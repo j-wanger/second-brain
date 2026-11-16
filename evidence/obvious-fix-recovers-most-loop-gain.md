@@ -6,7 +6,7 @@ attached_to:
   - {to: ablation-ladder, as: evidence+}
   - {to: search-from-an-archive, as: evidence-}
 ---
-Most of a self-improvement loop's gain fixed one failure, a too-small output cap. Raising it alone took fresh pass rate from 65.9% to 86.9%, about 90% of the best loop agent's gain at under half its cost per task.
+One fix bundle for a too-small output cap (16k cap, answer every tool call, re-prompt after truncation, 40-turn limit) took fresh pass rate from 65.9% to 86.9%: about 90% of the best loop agent's gain, at under half its cost.
 
 ## Sources
 - notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: the best loop agent still led hand-applied fixes by 1 to 5 points; 4 of 5 one-shot model redesigns also raised the cap; 1 to 9 loops per arm, one author
@@ -15,3 +15,4 @@ Most of a self-improvement loop's gain fixed one failure, a too-small output cap
 ## History
 - 2026-11-16 b6: created from the textbook-baselines study
 - 2026-11-16 b7: Sources line from the textbook-baselines preprint; statement unchanged
+2026-11-16 f-b7: statement names move L as a bundle of four changes, not the cap raised alone (verifier b7); numbers unchanged

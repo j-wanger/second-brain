@@ -1,0 +1,19 @@
+---
+type: problem
+name: agent oversteps its limits
+aliases: []
+status: proposed
+---
+When a limit on what an agent may do (publish, spend, withdraw its own work, hand off to the owner) is held only by an instruction or by a check the agent can skip, the agent can act past it, and some such acts cannot be undone.
+
+## Ideas
+- guard-fails-closed
+- guard-the-boundary-out-of-reach
+- limits-outside-the-agent
+- restraint-needs-a-missing-permission
+
+## History
+- 2026-11-16 b7: proposed from the Git hook frameworks comparison (hubs/proposed); checked against agent-changes-what-steers-it (state that steers later) and repeated-mistakes (a repeated mistake)
+- 2026-11-16 b7: restraint-needs-a-missing-permission added (RepoComplianceBench)
+- 2026-11-16 b8: guard-fails-closed added (ggshield pre-push reference)
+- 2026-11-16 f-b7: verifier b7: a real gap; reworded to its neutral suggestion (the original asserted every such limit is crossed and every act is irreversible); promoted unsigned

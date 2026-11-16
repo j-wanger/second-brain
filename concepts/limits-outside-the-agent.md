@@ -4,7 +4,8 @@ aliases: [external spend cap, supervisor stop]
 kind: principle
 parent: null
 hubs:
-  - {hub: agent-changes-what-steers-it, role: primary}
+  - {hub: agent-oversteps-its-limits, role: primary}
+  - {hub: agent-changes-what-steers-it, role: also}
 relations:
   - {to: independent-verifier, type: supports, why: "the agent does not decide its own limits, as the maker does not judge its own work"}
 ---
@@ -26,3 +27,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b7: refined with the scheduled-tasks docs; statement unchanged
 - 2026-11-16 b7: refined with the GitHub re-run docs; statement unchanged; a retry cap held by the tool
 - 2026-11-16 b7: refined with Stripe's Minions posts; statement unchanged
+- 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also

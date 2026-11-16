@@ -4,8 +4,8 @@ aliases: [restraint vs extension rules, owner-only acts need a missing permissio
 kind: principle
 parent: null
 hubs:
-  - {hub: repeated-mistakes, role: primary}
-  - {hub: agent-changes-what-steers-it, role: also}
+  - {hub: agent-oversteps-its-limits, role: primary}
+  - {hub: repeated-mistakes, role: also}
 relations:
   - {to: enforce-advice-at-action-points, type: bounds, why: "a check that sends work back lifts add-a-step rules but barely moves restraint"}
   - {to: guard-the-boundary-out-of-reach, type: supports, why: "restraint holds only where the agent cannot take the act"}
@@ -19,3 +19,4 @@ Agents follow rules that add a step (verify, disclose) far more readily than res
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
 - 2026-11-16 b8: refined with GEPA; statement unchanged
+- 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary repeated-mistakes kept as also; former also agent-changes-what-steers-it dropped (at most one also)

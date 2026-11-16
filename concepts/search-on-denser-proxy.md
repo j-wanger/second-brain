@@ -1,0 +1,16 @@
+---
+name: Search on a denser proxy, promote on the strict metric
+aliases: [training signal vs promotion metric, dense search signal]
+kind: pattern
+parent: null
+hubs:
+  - {hub: self-improvement-stalls, role: primary}
+relations: []
+---
+When the strict metric is too sparse to reward small changes, optimise a denser one during search and score the strict one only at the end.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-12289.md: TestHelix optimised the fail-then-pass rate during search because joint success was too sparse, and scored joint success only at the end (unmeasured)
+
+## History
+- 2026-11-16 f-b7: created from evidence/dense-proxy-during-search (b7), which verifier b7 judged a claim about which signal a search climbs, stored as a technique on search-from-an-archive (about drawing parents, not the metric)

@@ -9,8 +9,9 @@ Run the same search schedule with each child an exact copy of its parent. Its be
 
 ## Sources
 - notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: mode == 'placebo' in attempt(); the expected maximum of that many draws, 69%, matched the placebo best scores
-- notes/items/doi-org-10-5281-zenodo-23720889.md: the preprint proposes one exact copy of the current best per generation, scored like the others, as an empirical noise floor
+- notes/items/doi-org-10-5281-zenodo-23720889.md: the note author proposes, after the preprint's placebo loops, one exact copy of the current best per generation, scored like the others, as a noise floor
 
 ## History
 - 2026-11-16 b6: created from the textbook-baselines study
 - 2026-11-16 b7: Sources line from the textbook-baselines preprint; statement unchanged
+2026-11-16 f-b7: preprint Sources line corrected: the per-generation copy is the note author's proposal, not the preprint's method (verifier b7)

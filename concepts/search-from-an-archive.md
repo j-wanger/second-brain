@@ -27,3 +27,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 f7: primary hub moved to self-improvement-stalls (promoted f7); old hub kept as also
 - 2026-11-16 b7: one-change-per-variant and dense-proxy-during-search attached (TestPrism); statement unchanged
 - 2026-11-16 b7: resampling-matches-evolution attached as evidence- (textbook-baselines preprint); statement unchanged
+2026-11-16 f-b7: dense-proxy-during-search detached; it is now the idea search-on-denser-proxy (verifier b7); statement unchanged

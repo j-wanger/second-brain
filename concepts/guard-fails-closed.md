@@ -4,7 +4,8 @@ aliases: [fail closed, no silent skip]
 kind: principle
 parent: guard-the-boundary-out-of-reach
 hubs:
-  - {hub: agent-changes-what-steers-it, role: primary}
+  - {hub: agent-oversteps-its-limits, role: primary}
+  - {hub: agent-changes-what-steers-it, role: also}
 relations:
   - {to: grader-surfaces-uncertainty, type: overlaps, why: "shared: a broken setup must fail loudly, not fall back to a pass; differs: here the failed check is a guard before an irreversible action, so the safe default is to block"}
 ---
@@ -16,3 +17,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
+- 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also

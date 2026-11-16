@@ -132,7 +132,7 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - underpowered-is-no-verdict: the promotion ledger records "underpowered, no verdict" separately from "rejected"; the seat's "past memories did not help" result needs its own detectable effect before it counts as a negative.
 - many-comparisons-inflate-the-best: several one-gene variants per generation need a correction for the number compared, which the per-variant gate does not have (gap).
 - measure-checker-on-a-panel: track T's per-task pass is joint success: reject every planted bug in the split and accept every correct implementation; a third or fourth correct implementation per module catches over-specified tests (inferred).
-- dense-proxy-during-search: a denser training signal during search, the strict metric only at promotion, matches the anchor/training/promotion split.
+- search-on-denser-proxy: a denser training signal during search, the strict metric only at promotion, matches the anchor/training/promotion split.
 - memory-timing-schedule: each exposure mode maps to one pi mechanism (absent: --no-context-files/--no-skills; at start: before_agent_start sections; on request: a skill; after an event: tool_result middleware or a steer message), so a gene can be one generic extension rendering (content, exposure) (inferred).
 - withhold-headline-on-missing-pair: copy pi's evals protocol shape for track H (identical images but the element, read-only root, fresh dirs per arm, judges unreadable, plan before run, blocked pairs withhold the headline); keep own statistics.
 - separate-retrieval-from-use: build the H ledger from pi --mode json and session JSONL to tell "gene present" from "gene seen".

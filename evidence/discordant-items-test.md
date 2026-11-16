@@ -5,11 +5,11 @@ kind: technique
 attached_to:
   - {to: small-gaps-need-intervals, as: technique}
 ---
-For two systems on the same items, test only the discordant items (one right, one wrong) with McNemar's test. A two-sided exact test needs at least 6, all one way, to reach significance; check that count before running.
+For two systems scored on the same items, test only the discordant items (one right, one wrong) with McNemar's test. Power depends on the accuracy gap and the agreement rate; few discordant items leave little power.
 
 ## Sources
 - notes/items/arxiv-org-abs-2010-06595.md: Card et al., Section 3.1; the note author's exact sign-test calculation gave power about 0.33 for 24 items, 40% discordant, 75% wins
-- notes/items/arxiv-org-abs-2609-17394.md: the exact McNemar test is a two-sided binomial on discordant cells; five of five gives p = 0.0625
+- notes/items/arxiv-org-abs-2609-17394.md: the exact McNemar test is a two-sided binomial on discordant cells; it needs at least 6 discordant cells, all one way, to reach p < 0.05, and five of five gives p = 0.0625
 - notes/items/gh-controllablemodel-swe-skills-bench.md: a +0.3 pp mean hid about 300 discordant cells; report discordant counts and an exact sign test
 - notes/items/gh-intel-dokimi.md: dokimi's McNemar exact test on discordant cells needs 6 pairs, returns no p-value rather than no effect when nothing is discordant, and flags pseudo-replication
 
@@ -18,3 +18,4 @@ For two systems on the same items, test only the discordant items (one right, on
 - 2026-11-16 b7: Sources line from the SWE-bench convergence audit; statement now gives the minimum discordant count (minimal edit of an unsigned b7 statement)
 - 2026-11-16 b8: Sources line from SWE-Skills-Bench; statement unchanged
 - 2026-11-16 b8: Sources line from dokimi; statement unchanged
+2026-11-16 f-b7: statement restored to the agreement-rate sentence; the minimum discordant count moved to the 2609.17394 Sources line (verifier b7: the b7 edit dropped source 1's main point)

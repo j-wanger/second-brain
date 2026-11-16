@@ -4,8 +4,8 @@ aliases: [unskippable guard, publication boundary check, advisory vs enforced ch
 kind: principle
 parent: enforce-advice-at-action-points
 hubs:
-  - {hub: agent-changes-what-steers-it, role: primary}
-  - {hub: repeated-mistakes, role: also}
+  - {hub: agent-oversteps-its-limits, role: primary}
+  - {hub: agent-changes-what-steers-it, role: also}
 relations:
   - {to: limits-outside-the-agent, type: overlaps, why: "shared: the control sits where the agent cannot change it; differs: that one covers budget and stop for self-scheduling agents, this one any guard on an irreversible action"}
 ---
@@ -20,7 +20,7 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md: one check at push covers every route a commit can take (config override, --author, amend, skipped commit hooks) (unmeasured)
 - notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md: rewriting published commits is irreversible, so it goes to the owner as an ask with a safe default, not done inside a task (unmeasured)
 - notes/items/git-scm-com-docs-githooks.md: install the hook in the shared hooks directory, not a checked-in per-branch hooks path, so a branch cannot disable its own check (unmeasured)
-- +2 more like these: notes/items/gh-dagoste-squadra.md (registry refuses a close without a passing proof, unmeasured); notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md (a pushed branch is already public; CI only detects)
+- +3 more like these: notes/items/gh-dagoste-squadra.md (registry refuses a close without a passing proof, unmeasured); notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md (a pushed branch is already public; CI only detects); notes/items/gh-earendil-works-pi.md (an in-process gate has the agent's OS permissions; the case to avoid)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -32,3 +32,5 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b7: refined with the githooks reference; statement unchanged; local-hook-is-skippable attached
 - 2026-11-16 b8: refined with Squadra; statement unchanged
 - 2026-11-16 b8: refined with the ggshield pre-push reference; statement unchanged; guard-fails-closed placed as child, prepush-guard-fails-open (evidence-) and hook-install-doctor attached
+2026-11-16 f-b7: refined with the pi coding agent note (miss found by verifier b7); statement unchanged; a gate inside the actor's process
+- 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also; former also repeated-mistakes dropped (at most one also)

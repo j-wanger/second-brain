@@ -8,6 +8,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 
 ## Ideas
 - search-from-an-archive
+- search-on-denser-proxy
 
 ## Also relevant
 - ablation-ladder
