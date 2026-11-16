@@ -1,0 +1,130 @@
+{
+ "source": "notes/items/slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression.md",
+ "in_scope": true,
+ "summary": "Study of Slack's automated flaky-test detection and in-source suppression, with measured main-branch stability gains and lessons for agent test signals.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Slack's v1 filtered flaky results by failure rate over the last 50 main runs: main stability rose from 61% to 90% in a week, then broken new tests leaked in, failed fixes passed, and a backend outage failed CI.",
+   "quote": "Main stability rose from 61% to 90% in a week, then it failed three ways. Broken new tests leaked into main. A fix that did not work still passed.",
+   "limits": null,
+   "candidates": [
+    "isolation-hides-flakes",
+    "exceptions-retire-by-check",
+    "history-filters-dropped-runs",
+    "check-the-scoring-instrument",
+    "precise-flake-classifier-missed-faults",
+    "trivial-baseline-beside-skewed-scores"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not filter or silently retry flaky results in the runner; suppress in source through a reviewed commit linked to an issue, because filtering hides when a test changed state.",
+   "quote": "Lesson: filtering hides when a test changed state.",
+   "limits": null,
+   "candidates": [
+    "quarantine-still-runs-and-prints",
+    "exceptions-retire-by-check",
+    "randomize-and-rerun-each-in-ci",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Slack's v2 in-source suppression: main pass rate rose from 19.82% to 96% (July 2020 to February 2021); test job failures fell from 56.76% to 3.85%; 1,185 automated PRs saved an estimated 553 hours.",
+   "quote": "Main pass rate went from 19.82% to 96% between July 2020 and February 2021. Test job failures fell from 56.76% to 3.85%.",
+   "limits": "Hours saved is an estimate; rerun counts, thresholds and cadence not given; sized for 120 developers.",
+   "candidates": [
+    "hand-kept-flake-list-grows",
+    "exceptions-retire-by-check",
+    "triage-red-test-by-ordered-rules",
+    "retry-only-on-the-cause",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Re-enabling suppressed tests was the weak spot: 26% of surveyed developers found it hard.",
+   "quote": "Weak spot: re-enabling. 26% of surveyed developers found it hard.",
+   "limits": "Survey; the promised re-enabling follow-up was not found.",
+   "candidates": [
+    "quarantine-still-runs-and-prints",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tests with no history must not be counted as flaky; a new test needs reruns, else broken new tests reach main.",
+   "quote": "Treating tests with no history as flaky: this let broken new tests reach main. A new test needs reruns.",
+   "limits": null,
+   "candidates": [
+    "check-new-tests-for-flakiness",
+    "label-known-and-new-flakes",
+    "grader-surfaces-uncertainty",
+    "few-reruns-miss-flakes",
+    "zero-count-bounds-the-rate"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Suppress flaky tests only on main; a failure on a change branch may be the change's fault, so a flake label must not excuse it without main evidence.",
+   "quote": "Slack suppressed only on main, because a lane failure may be the change's fault.",
+   "limits": null,
+   "candidates": [
+    "flaky-list-from-base-commit",
+    "independent-verifier",
+    "count-only-failures-the-change-caused",
+    "small-shards-localize-failures",
+    "flakes-share-of-master-failures",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic flake labels: a file failing on attempt 1 and passing on attempt 2 at one SHA is flaky; a branch red on a file it did not change that also failed on main recently is a known flake.",
+   "quote": "Rule A: a file that fails on attempt 1 and passes on attempt 2 at one SHA is flaky. Rule B: a lane red on a file the lane did not change",
+   "limits": "Data inferred too thin for 50-run rates.",
+   "candidates": [
+    "flaky-list-from-base-commit",
+    "independent-verifier",
+    "same-commit-group-flake-label",
+    "grader-surfaces-uncertainty",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give any quarantined test an expiry; one still unfixed after it becomes a retirement candidate.",
+   "quote": "give any quarantine an expiry.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "quarantine-still-runs-and-prints"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent sees a red X and takes it as ground truth; quarantine flaky tests before the agent sees results, retry with attribution, and rerun on the base commit.",
+   "quote": "sees a red X and takes it as ground truth.",
+   "limits": null,
+   "candidates": [
+    "reflect-only-on-fixable-failures",
+    "retry-ten-times-to-label-flakes",
+    "retry-only-on-the-cause",
+    "label-flake-by-changed-code-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each agent-written test suite k times against each correct implementation and exclude or penalize tests whose outcome changes before scoring.",
+   "quote": "run each agent-written suite k times against each correct implementation. Exclude or penalize any test whose outcome changes before scoring.",
+   "limits": "Multiplies grading time by k.",
+   "candidates": [
+    "check-new-tests-for-flakiness",
+    "filter-suite-before-mutation-score",
+    "measure-checker-on-a-panel"
+   ]
+  }
+ ],
+ "none_reason": null
+}

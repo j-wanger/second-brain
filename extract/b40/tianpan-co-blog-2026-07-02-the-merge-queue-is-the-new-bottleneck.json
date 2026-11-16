@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck.md",
+ "in_scope": true,
+ "summary": "Study note on a blog post arguing that with coding agents the merge queue's CI throughput, not code writing, is the bottleneck.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agents make writing changes cheap but not landing them; the limit becomes how many candidate states of main CI can validate per hour, and agents add entries, retries and breakage.",
+   "quote": "Agents made writing changes cheap, not landing them. The limit is now how many candidate states of main CI can validate per hour, and agents add entries, retry loops and breakage.",
+   "limits": "Synthesis of vendor blogs; no measurements of its own.",
+   "candidates": [
+    "review-only-the-anomalies",
+    "exceptions-retire-by-check",
+    "full-suite-once-on-merge-commit",
+    "strong-model-writes-frozen-harness",
+    "log-compaction-per-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure queue arrival rate against service rate first, then put every required check in a tier.",
+   "quote": "First step: measure arrival rate against service rate, then put every required check in a tier.",
+   "limits": null,
+   "candidates": [
+    "check-run-against-own-observations",
+    "request-capture-exposure-check",
+    "test-tier-list-check",
+    "judge-cascade-with-untrusted-capabilities",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tier checks: pre-queue on every push (lint, typecheck, build, affected unit tests), in-queue integration tests on the merge candidate, post-merge slow suites with fast revert or feature-flag kill as remedy.",
+   "quote": "Post-merge: end-to-end, performance, platform matrix, with fast revert or a feature-flag kill as the remedy.",
+   "limits": null,
+   "candidates": [
+    "full-suite-once-on-merge-commit",
+    "test-tier-list-check",
+    "one-item-per-loop-back-pressure",
+    "one-rule-set-every-trigger",
+    "skip-rules-hid-tests"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Place fast checks early and slow, rarely failing checks late; a test that never fails is not worth running.",
+   "quote": "fast checks early, slow and rarely failing checks late, and \"if a test doesn't ever fail, it's not worth running.\"",
+   "limits": null,
+   "candidates": [
+    "declared-skip-not-early-return",
+    "full-suite-fails-plausible-patches",
+    "one-mutant-killed-needs-failing-count",
+    "hand-notes-hold-what-rarely-changes",
+    "counterexample-feedback-not-test-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skip checks the build graph proves a change cannot reach, and let independent changes pass each other in parallel queues.",
+   "quote": "skip what the build graph proves a change cannot reach; let independent changes pass each other.",
+   "limits": null,
+   "candidates": [
+    "run-by-default-skip-needs-reason",
+    "single-writer-agents",
+    "collected-equals-executed",
+    "checkable-conditions-only",
+    "per-change-fragments-compiled-once"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Quarantine known-flaky tests: they still run and report but stop blocking the merge.",
+   "quote": "a known-flaky test still runs and reports but stops blocking.",
+   "limits": "Neither source says how a test is judged flaky or how it leaves quarantine.",
+   "candidates": [
+    "quarantine-still-runs-and-prints",
+    "exceptions-retire-by-check",
+    "retry-only-failed-tests-with-caps",
+    "stress-rerun-exposed-known-flakes",
+    "probation-for-new-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give an agent a retry budget in the merge queue: two queue entries, then escalate to a human with the failure evidence attached.",
+   "quote": "Agent retry budget: two queue entries, then escalate to a human with the failure evidence attached.",
+   "limits": null,
+   "candidates": [
+    "escalate-tool-cut-runaway-and-unsafe",
+    "cleanup-failure-code-to-cause",
+    "ci-failure-digest",
+    "agents-flag-humans-confirm-task-audit",
+    "sort-memory-to-its-source"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one agent-lane repo, of 41 refused land attempts, 18 were 'main is not an ancestor' and 8 were conflicts on shared generated files; only 7 were lane CI red and 3 red main.",
+   "quote": "Of the 41 refusals, 18 were \"main is not an ancestor\" and 8 were conflicts or merge-semantics refusals on shared generated files",
+   "limits": "One repo, since 2026-11-01; cause attribution to lane races is inferred.",
+   "candidates": [
+    "merge-replay-conflicts-by-file",
+    "generated-files-drove-lane-conflicts",
+    "parallel-tasks-collide-in-shared-files",
+    "agent-pr-conflicts-mostly-source",
+    "removed-merge-gate-broke-main"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Cut shared generated files that every parallel lane rewrites, so lanes touching disjoint files invalidate each other less.",
+   "quote": "Cut shared generated files that every lane rewrites. This is \"parallel queues\" in reduction form: lanes touching disjoint files invalidate each other less.",
+   "limits": null,
+   "candidates": [
+    "generated-files-drove-lane-conflicts",
+    "merge-replay-conflicts-by-file",
+    "generated-docs-held-most-merge-hunks",
+    "parallel-tasks-collide-in-shared-files",
+    "change-coupling-from-log"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Batching, bisection and speculative merge groups suit hundreds of PRs a day, not small volumes where batching conflicts with per-change review.",
+   "quote": "Batching, bisection and speculative merge groups suit hundreds of PRs a day.",
+   "limits": null,
+   "candidates": [
+    "full-suite-once-on-merge-commit",
+    "history-filters-dropped-runs",
+    "matched-only-precision-ignores-volume",
+    "memory-systems-hurt-by-volume",
+    "review-ensemble-gain-raised-volume"
+   ]
+  }
+ ]
+}

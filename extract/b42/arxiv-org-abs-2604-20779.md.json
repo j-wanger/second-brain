@@ -1,0 +1,119 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-20779.md",
+ "in_scope": true,
+ "summary": "Paper and dataset (SWE-chat) of 17,819 real coding-agent sessions linked to commits with line-level human/agent attribution, measuring prompting, pushback, code survival and cost.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In 17,819 real sessions, 41% were vibe coding (agent wrote 99% or more of committed code); 59.4% of agent code survived to commit, most loss being lines the human deleted (29.8%).",
+   "quote": "41% of sessions are vibe coding (agent wrote 99% or more of committed code). 59.4% of agent code survives; most of the loss is lines the human deleted (29.8%).",
+   "limits": "Self-selected open-source early adopters; about 69% Claude Code, about 16% from one vendor's own repo; observational.",
+   "candidates": [
+    "code-survival-label",
+    "self-written-lessons-rarely-change-behavior",
+    "approval-names-head-sha",
+    "search-share-overstated-by-label",
+    "gate-writes-by-expected-lifespan",
+    "small-review-budget-recovers-most"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Vibe coding cost a median $2.71 per 100 committed lines against $0.92 for collaborative work, and added 0.47 Semgrep findings per 1K lines against 0.12 for human-only code.",
+   "quote": "Vibe coding costs a median $2.71 per 100 committed lines against $0.92 for collaborative work. It also adds 0.47 Semgrep findings per 1K lines against 0.12 for human-only code.",
+   "limits": "Observational; the Semgrep gap is not causal; self-selected users.",
+   "candidates": [
+    "handoff-checks-for-any-agent",
+    "print-state-only-on-change",
+    "review-rounds-until-nothing-new",
+    "lesson-adds-work-on-unrelated-tasks",
+    "fresh-clone-for-agent-replay",
+    "hybrid-stack-latency"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Claude Code stopped to ask in 3.0-3.2% of turns, while users interrupted in 3.5-5.2% and pushed back in about 46%.",
+   "quote": "Claude Code stops to ask in 3.0-3.2% of turns. Users interrupt in 3.5-5.2% and push back in about 46%.",
+   "limits": "One agent; counts only the AskUserQuestion tool, so plain-text questions may be uncounted (inferred).",
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "json-format-reask-rare",
+    "api-scores-move-between-reruns",
+    "judge-cascade-with-untrusted-capabilities",
+    "one-item-per-loop-back-pressure",
+    "stop-gate-fires-on-questions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 100 gold labels, human-human kappa for pushback was 0.83 and the best LLM judge scored 0.74 four-class and 0.83 binary; session-success ICC between two humans was only 0.50.",
+   "quote": "Human-human kappa for pushback was 0.83. The best LLM scored 0.74 accuracy on four classes and 0.83 on binary pushback. Session-success ICC between the two humans was 0.50.",
+   "limits": "100 gold labels from two authors; authors warn against taking labels at face value.",
+   "candidates": [
+    "audit-judge-against-humans",
+    "recall-leak-survives-prompt",
+    "judge-refused-transcripts",
+    "judge-per-dimension-with-insufficient-label",
+    "label-each-guard-refusal",
+    "judge-missed-most-human-flags"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure code survival: the share of the agent's net lines that reach the commit; a coding-efficiency variant also charges the agent for its own rewrites.",
+   "quote": "Code survival rate is the share of the agent's net lines that reach the commit. Coding efficiency also charges the agent for its own rewrites.",
+   "limits": null,
+   "candidates": [
+    "code-survival-label",
+    "pin-one-metric-definition",
+    "generation-unit-size-matters",
+    "isolation-rerun-diff",
+    "turn-metric-not-portable",
+    "distractor-probe"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count security regressions as static-analysis findings present after a commit and absent before, limited to the files the change touched.",
+   "quote": "Security uses Semgrep findings present after a commit and absent before, limited to touched files",
+   "limits": null,
+   "candidates": [
+    "gate-on-new-finding-set",
+    "off-workflow-findings-unacted",
+    "flag-only-fixable-introduced-bugs",
+    "scoped-hook-scan-capped-feedback",
+    "reuse-pass-only-at-identical-inputs",
+    "agent-pr-conflicts-often-outside-source"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label user pushback in each session as correction, rejection, failure report or none, judging each user turn against the full prior transcript.",
+   "quote": "Pushback types are correction, rejection, failure report or none, judged against the full prior transcript.",
+   "limits": null,
+   "candidates": [
+    "free-observation-then-cluster",
+    "count-feedback-rounds",
+    "harm-not-noncompliance-retires-rule",
+    "summary-claim-attribution-check",
+    "split-kills-explicit-implicit",
+    "failed-build-detection-loss"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent errors in real use surface only when someone inspects the output, so a checker that inspects and reports failures stands in for the human who says it still fails.",
+   "quote": "The paper backs the premise: in the field, errors surface only when someone inspects the output (Sec 5, F.2.4).",
+   "limits": "Note's inference from the paper; not measured.",
+   "candidates": [
+    "human-red-team-beats-search",
+    "deletion-reason-feeds-analysis",
+    "keep-private-values-out-of-context",
+    "suspect-link-stamps",
+    "skills-fix-execution-not-logic",
+    "own-unchecked-output-compounds"
+   ]
+  }
+ ]
+}

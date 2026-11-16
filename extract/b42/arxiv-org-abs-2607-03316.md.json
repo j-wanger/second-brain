@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-03316.md",
+ "in_scope": true,
+ "summary": "Paper mining developer replies to 31,073 CodeRabbit inline review comments to measure acceptance, rejection reasons, false-positive causes and a learned rejection filter.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Judge an automated reviewer's comments by the developer's written reply (accepted, discussion, rejected with a reason), not by benchmark match.",
+   "quote": "They measured help by the developer's written reply, not by benchmark match.",
+   "limits": null,
+   "candidates": [
+    "outdated-rate-from-version-control",
+    "run-all-on-a-sample-of-changes",
+    "unproductive-mutants-majority",
+    "behaviour-group-from-ten-runs",
+    "review-comment-expected-value",
+    "pin-one-metric-definition"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 31,073 answered bot review comments, 36.4% were accepted, 7.3% triggered discussion and 56.3% were rejected; 58.0% of rejections were invalid (false positive 43.3%, out of scope 10.0%, redundant 4.7%).",
+   "quote": "36.4% accepted, 7.3% discussion, 56.3% rejected. Of the rejections, 58.0% were invalid: false positive 43.3%, out of scope 10.0%, redundant 4.7%.",
+   "limits": "Only comments that got a human reply; one vendor; open-source repos; labels mostly from GPT-5.1 trained on 297 human labels.",
+   "candidates": [
+    "judged-false-positives-often-real",
+    "generated-tests-mostly-structural",
+    "place-checks-by-false-positive-bar",
+    "majority-vote-review-passes",
+    "review-comment-expected-value",
+    "delete-only-reflection-filter"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "42.0% of rejected review comments were valid but clashed with the developer's design or taste, so rejection is not the same as wrong.",
+   "quote": "Avoid using \"rejected\" as \"wrong\". 42% of rejections were valid but went against taste. A gate tuned on rejection would suppress real issues.",
+   "limits": null,
+   "candidates": [
+    "generators-discard-bug-finding-tests",
+    "effective-false-positive",
+    "stronger-verifier-over-rejects",
+    "accept-review-reject-policy",
+    "rejection-blocks-repeat-without-new-evidence",
+    "finding-versus-lead-bar"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Review false positives came 43.4% from misreading the code under review, 43.0% from lacking a view of system design, and 10.3% from lacking a view across files.",
+   "quote": "43.4% misread the code under review, 43.0% lacked a view of the system design, and 10.3% lacked a view across files.",
+   "limits": null,
+   "candidates": [
+    "judged-false-positives-often-real",
+    "place-checks-by-false-positive-bar",
+    "majority-vote-review-passes",
+    "path-check-flags-all-false",
+    "single-run-comparison-error-rates",
+    "hack-judge-too-few-positives"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A rejection-prediction gate: Qwen3-4B LoRA reached F1 0.76, ModernBERT 0.66-0.68, prompted GPT-5.1 0.06-0.24; an always-reject gate scores F1 0.68 on the 297-item test set, which the paper never reports.",
+   "quote": "A gate that always says \"reject\" scores P 0.52, R 1.0, F1 0.68. So ModernBERT ties the trivial gate. Prompted LLMs fall below it.",
+   "limits": "297 test items, no confidence interval; training labels from GPT-5.1; trivial baseline computed by the note's author.",
+   "candidates": [
+    "actionability-filter-beat-llm-judge",
+    "trivial-baseline-beside-skewed-scores",
+    "delete-only-reflection-filter",
+    "one-trigger-one-action-rules",
+    "review-filter-traded-recall",
+    "review-tools-union-beats-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-check each reviewer finding by rule before it reaches the author: does it cite a line inside the diff, does the cited symbol still exist at the tip, does an open issue already cover it.",
+   "quote": "Does the finding cite a line inside the diff? Without one it is out of scope.",
+   "limits": "Inferred design, not tested in the paper.",
+   "candidates": [
+    "cadence-diff-reviewer",
+    "fatal-and-advisory-leak-scan",
+    "lenses-stand-down-for-scanners",
+    "quote-locates-line",
+    "lint-changed-lines-only",
+    "search-replace-blocks-code-builds-diff"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Review false positives are mostly context gaps (the code, the system design, other files, open issues), so giving the reviewer that context should cut redundant and out-of-scope findings.",
+   "quote": "The paper predicts it reduces redundant and out-of-scope findings.",
+   "limits": "Inferred by the note's author; untested.",
+   "candidates": [
+    "small-review-budget-recovers-most",
+    "reviewer-has-no-write-tools",
+    "gold-set-mostly-from-two-producers",
+    "planted-ground-truth",
+    "finding-tool-rejects-out-of-scope",
+    "flag-only-fixable-introduced-bugs"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md",
+ "in_scope": true,
+ "summary": "Study of a blog post that commits agent plans, transcripts and summaries into the repo so teammates' agents can read the reasoning behind commits.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Committing agent plans, transcripts and a decision summary into the repo lets a teammate's agent answer why a choice was made; unmeasured, and the author calls it possibly a temporary problem.",
+   "quote": "Seroter commits that reasoning with the code, so a teammate's agent can answer \"why Cloud Run over Kubernetes?\".",
+   "limits": "No redaction, secret scan, size cap or pruning.",
+   "candidates": [
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At task end, before the PR, the agent writes a fixed-shape summary: objective, TL;DR, key decisions with why, course correction, files changed and how verified, learnings.",
+   "quote": "The agent first writes `summary.md` with a fixed shape: objective, date, conversation ID, a 1-2 sentence TL;DR, key decisions with \"why\"",
+   "limits": null,
+   "candidates": [
+    "typed-session-handoff",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A prose MUST rule in an agent instruction file is unenforced: the agreement lives in instructions, not a tool, so the agent can skip it silently.",
+   "quote": "the agreement lives in instructions, not a tool, so an agent can skip it silently.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "sort-rules-by-checker",
+    "deterministic-baseline-first",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store session transcripts outside the branch (own refs or a private repo) and link each commit to its record with a commit trailer, keeping traceability without copying records into the tree.",
+   "quote": "A commit trailer, `Entire-Checkpoint`, links the commit to its checkpoint.",
+   "limits": null,
+   "candidates": [
+    "review-lineage-label",
+    "independent-verifier",
+    "summary-plus-history-pointer",
+    "derived-knowledge-checkable-against-origin",
+    "run-log-as-git-notes",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Raw agent transcripts committed to a public repo expose their contents; without redaction or secret scanning they can leak identity or credentials.",
+   "quote": "Its README warns that a public repo exposes the transcripts.",
+   "limits": null,
+   "candidates": [
+    "encrypt-shared-traces",
+    "benchmark-contamination",
+    "keep-private-values-out-of-context"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Identify an agent session by explicit ID, not by the most recently modified folder; with parallel runs the fallback files one run's transcript under another.",
+   "quote": "With up to four parallel builds, this would file one lane's transcript under another lane (inferred).",
+   "limits": "Inferred.",
+   "candidates": [
+    "atomic-session-registry-with-owner-pid",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent-written session records should hold checkable fields (files changed, commands run), not unverifiable narrative such as an 'aha moment' section.",
+   "quote": "Keep checkable fields, such as files changed and commands run.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "final-report-claims-compliance",
+    "restraint-needs-a-missing-permission",
+    "check-run-against-own-observations"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Retrieval by having the agent read every session summary works for a few sessions but not for hundreds.",
+   "quote": "It works for three sessions, not hundreds of lanes.",
+   "limits": null,
+   "candidates": [
+    "long-context-degrades",
+    "keep-loaded-context-small",
+    "reading-is-a-stage",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "If summaries move into commit messages, the leak scan must read commit message text, not only file blobs.",
+   "quote": "If summaries move into commit bodies, the pre-push hook must scan message text too.",
+   "limits": "Inferred from the scanner's git calls.",
+   "candidates": [
+    "guard-blind-to-metadata",
+    "guard-the-boundary-out-of-reach",
+    "fatal-and-advisory-leak-scan",
+    "bound-eval-sandbox-by-information",
+    "per-commit-walk-not-net-diff"
+   ]
+  }
+ ],
+ "none_reason": null
+}

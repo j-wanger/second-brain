@@ -1,0 +1,175 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-29442.md",
+ "in_scope": true,
+ "summary": "Paper classifying developer-visible coding-agent failures (misalignment) in 20,574 real sessions by symptom, cause, cost and resolution, using a three-pass LLM pipeline with quoted evidence.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Count an agent failure only when the user visibly pushes back in the session, and anchor each extracted failure record to a quoted turn, favouring precision over recall.",
+   "quote": "A failure counts only when the developer visibly pushes back.",
+   "limits": null,
+   "candidates": [
+    "structured-validation-feedback",
+    "report-unfiltered-pass",
+    "counter-triggered-memory-review",
+    "exact-match-overstates-fabrication",
+    "admit-after-two-sightings",
+    "self-written-lessons-rarely-change-behavior"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A second LLM pass judges only the quoted evidence and rejects candidates by named categories, including labels that reflect the judge's own taste or agent actions the log cannot show.",
+   "quote": "a second pass judges only the quoted evidence. It has eight reject categories, such as `collaboration_style_without_pushback` (the judge's own taste) and `invisible_agent_action`.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "prompt-only-witness-reviewer",
+    "missing-verdict-pauses-not-rejects",
+    "judge-per-dimension-with-insufficient-label",
+    "skill-judge-failed-own-format",
+    "isolation-probe-controls"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The validation pass kept 16,118 of 29,896 LLM-extracted candidates (53.9%); the judge's own priors caused 42.28% of rejects.",
+   "quote": "It kept 16,118 of 29,896 candidates (53.9%). The judge's own priors caused 42.28% of rejects.",
+   "limits": null,
+   "candidates": [
+    "solver-traces-drive-heuristics",
+    "passing-llm-assertions-weak-kill",
+    "bloated-candidates-regressed",
+    "skill-judge-failed-own-format",
+    "keep-change-trajectory-with-inverses",
+    "cited-events-and-vote-quorum"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Human checks gave the LLM pipeline extraction precision 0.93 and annotation accuracy 0.82; cause labels (0.72) and damage labels (0.64) were weakest.",
+   "quote": "Human checks gave extraction precision 0.93 and annotation accuracy 0.82. Cause (0.72) and damage (0.64) were weakest.",
+   "limits": null,
+   "candidates": [
+    "shortcut-judges-weakest-on-recall",
+    "runtime-evidence-beat-transcript-detector",
+    "llm-review-resolution-below-human",
+    "solver-refinement-trades-error-types",
+    "label-first-unrecoverable-step",
+    "agent-auditors-undercount-broken-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Among visible failures: constraint violation 38.33%, misread intent 26.95%, inaccurate self-report 22.58%, faulty code 17.82%; top cause plain instruction-following failure, 36.49%; the log cannot explain 26.85%.",
+   "quote": "constraint violation 38.33%, misread intent 26.95%, inaccurate self-report 22.58%, faulty code 17.82%. The top cause is plain instruction-following failure, 36.49%. The log cannot explain 26.85%.",
+   "limits": "Opt-in logs of early adopters; LLM-labelled; cause labels 0.72 accuracy.",
+   "candidates": [
+    "sequential-milestones-score-far-lower",
+    "more-hidden-tests-fewer-spurious-passes",
+    "checks-cluster-on-easy-code",
+    "agents-cannot-predict-own-cost",
+    "restraint-needs-a-missing-permission",
+    "build-on-what-the-workspace-holds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Constraint violation was 49.49% of failures in CLI sessions against 32.26% in IDE sessions; CLI was mostly one agent.",
+   "quote": "Constraint violation is 49.49% in CLI sessions against 32.26% in IDE sessions.",
+   "limits": "Not causal: agent, task mix and period are tangled with the gap; CLI mostly means Claude Code.",
+   "candidates": [
+    "agents-build-what-they-cannot-test",
+    "constraints-stored-outside-summary",
+    "violate-each-checked-requirement",
+    "diagnosis-cost-mostly-constraint-generation",
+    "constraints-recalled-yet-broken",
+    "declared-field-ignored-by-scorer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The per-turn failure rate fell over time while the shares of constraint violation and inaccurate self-report rose.",
+   "quote": "The per-turn rate falls over time, but the shares of constraint violation and self-report rise.",
+   "limits": "A rising share is not a rising rate; the overall rate falls.",
+   "candidates": [
+    "constraint-text-loss-no-violations",
+    "judge-both-orders",
+    "per-edit-judge-mostly-false-blocks",
+    "unsourced-constraint-diff",
+    "flakes-share-of-master-failures",
+    "silent-policy-violations-dominated-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After a misaligned session, the next session was misaligned with probability 0.519, against 0.336 otherwise.",
+   "quote": "After a misaligned session, the next one is misaligned with probability 0.519, against 0.336.",
+   "limits": null,
+   "candidates": [
+    "repeated-calls-predict-failure",
+    "tool-error-circuit-breaker",
+    "rewrite-one-heuristic-per-failure",
+    "memory-can-raise-task-outcomes",
+    "stated-flake-and-failing-criteria",
+    "self-written-lessons-rarely-change-behavior"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Operational errors, such as using && in PowerShell, had the highest repeat lift across sessions, 4.10.",
+   "quote": "Operational errors, such as `&&` in PowerShell, have the highest repeat lift across sessions, 4.10.",
+   "limits": null,
+   "candidates": [
+    "tool-error-circuit-breaker",
+    "memory-can-raise-task-outcomes",
+    "cheapest-component-ladder",
+    "exit-codes-split-terminal-from-broken",
+    "three-channel-action-audit",
+    "skill-judge-failed-own-format"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Effort and trust costs made up 90.50% of the damage from visible agent failures.",
+   "quote": "Effort and trust costs make up 90.50%.",
+   "limits": null,
+   "candidates": [
+    "effort-regressions-were-rerun-noise",
+    "effort-multiplies-cost-on-easy-tasks",
+    "effort-raised-suite-strength-log-linear",
+    "priciest-rarely-on-frontier",
+    "no-effort-not-cheapest",
+    "effort-laddering"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Text constraints are the most common way coding agents fail users and their share grows as models improve, so a rule a user has to restate is a candidate for enforcement in the tool that acts.",
+   "quote": "Text constraints are the most common failure in Claude Code sessions, and their share grows as models improve. Inferred: a ruling the owner had to restate is a tool candidate.",
+   "limits": "Inference by the note's author; one agent dominates the CLI data.",
+   "candidates": [
+    "keep-core-rules-move-the-rest",
+    "dedupe-assertions-by-ast",
+    "named-clause-feedback-lifts-compliance",
+    "select-cases-by-changed-rules",
+    "score-each-demand",
+    "instruction-file-edit-rules"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Because agents' inaccurate self-reports are a rising failure share, the harness should run the completion checks itself when an agent stops rather than trust the agent's report.",
+   "quote": "rising self-report failures support the launcher running the code map, trace and README checks itself when a builder stops. It should not trust the builder's report.",
+   "limits": "Inference by the note's author.",
+   "candidates": [
+    "verify-at-stop-before-pr",
+    "handoff-checks-for-any-agent",
+    "runner-ignores-workspace-config",
+    "trust-gate-project-skills",
+    "evaluator-agent-read-not-ran",
+    "malware-drove-installed-agent-clis"
+   ]
+  }
+ ]
+}

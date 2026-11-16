@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/radicle-xyz-guides-protocol.md",
+ "in_scope": true,
+ "summary": "Study of Radicle collaborative objects (issues, patches, reviews as signed git objects in custom refs) and what it implies for storing agent process records.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Name each record by type and id with a two-field header of type and version, so records list by type without an index and format changes are detectable.",
+   "quote": "Records list by type without an index, and a format change is detectable. This costs a naming rule, not code.",
+   "limits": null,
+   "candidates": [
+    "versioned-status-envelope",
+    "answers-code-reads-go-through-typed-tools",
+    "typed-session-handoff",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate records at read time against the current branch: a land record counts only when its commit is an ancestor of main, so stale records drop out without a write-time consistency tool.",
+   "quote": "Copy Radicle's merge rule: a land record counts only when its commit is an ancestor of main.",
+   "limits": null,
+   "candidates": [
+    "rederive-flags-at-read",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Radicle binds each review verdict to one revision by recording revision and verdict together.",
+   "quote": "A review records `{revision, verdict}`, so a verdict is bound to one revision.",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "verdict-record-rules",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Records placed in custom refs of a public repo stay in the same object store and are public to anyone who fetches; a leak scan over one branch misses them. Use a separate private store.",
+   "quote": "Refs like `refs/records/*` stay in the same object store and stay public to anyone who fetches them.",
+   "limits": "Unverified whether GitHub accepts pushes to arbitrary custom ref namespaces.",
+   "candidates": [
+    "range-scan-silent-scope-gaps",
+    "tool-output-states-its-limits",
+    "guard-blind-to-metadata",
+    "guard-the-boundary-out-of-reach",
+    "prepush-guard-fails-open",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Append-only public stores are a trap for leaks: rewritten-away commits stay reachable by SHA, so text carrying a name is cheaper to keep out than to purge.",
+   "quote": "A review text carrying a name is cheaper to keep out than to purge.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "keep-private-values-out-of-context"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Radicle's commit-DAG record store needed signatures, DAG folding, pruning and a SQLite cache with migrations just to list issues; a single-writer store needs none of it.",
+   "quote": "Radicle needed signatures, DAG folding, pruning and a SQLite cache with migrations just to list issues quickly.",
+   "limits": null,
+   "candidates": [
+    "cut-instead-question-on-fixes",
+    "review-checks-correctness-not-need"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give run records content-addressed ids so ledgers written on different machines merge by plain set union.",
+   "quote": "give run records content-addressed ids so ledgers written on the Mac and on Windows merge by plain union.",
+   "limits": "Inferred; no two-machine ledger conflict on record yet.",
+   "candidates": [
+    "merge-replay-conflicts-by-file",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  }
+ ],
+ "none_reason": null
+}

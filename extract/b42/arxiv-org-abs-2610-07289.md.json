@@ -1,0 +1,161 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-07289.md",
+ "in_scope": true,
+ "summary": "Industrial paper on a low-latency agent that repairs pre-submit test failures at Google scale, with deterministic abstain filters and production acceptance funnel.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An automated repair is worthless if it arrives after the developer starts fixing by hand; time from failure notice to the developer's next edit was 6.72 minutes at p25 and 27.48 at p50.",
+   "quote": "the time from CI failure notice to the developer's next edit was 6.72 minutes at p25 and 27.48 at p50 (Section 2.2).",
+   "limits": null,
+   "candidates": [
+    "note-per-item-before-answer",
+    "shadow-runs-on-live-sample",
+    "port-agent-cheated-toward-green",
+    "audit-judge-against-humans",
+    "trust-gate-project-skills",
+    "condense-command-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Abstain before running the agent using deterministic metadata filters: build failure, test already failing at head, known flaky (pass and fail at one version), tool-made change, already edited, oversize changes; these dropped 69.55% of 2,567,829 failures.",
+   "quote": "They dropped 69.55% of 2,567,829 failing changes. No per-filter breakdown is given.",
+   "limits": "No per-filter breakdown.",
+   "candidates": [
+    "threshold-wakes-the-agent",
+    "rerun-original-action-baseline",
+    "weak-tester-hurts",
+    "refuse-out-of-bounds-written-test",
+    "evidence-sufficiency-step-marker",
+    "skip-rules-hid-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The orchestrator confirms the agent ran the tests last, or reruns them itself, instead of trusting the agent's claim.",
+   "quote": "the orchestrator confirms the agent ran the tests last, or reruns them itself. It does not trust the agent's claim.",
+   "limits": null,
+   "candidates": [
+    "trust-gate-project-skills",
+    "rerun-failures-on-same-code",
+    "regression-breakage-sinks-strict-pass",
+    "content-keeps-its-trust-tier",
+    "reverse-apply-agent-tests",
+    "pass-set-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Drop an agent's fix if the underlying change was edited or submitted meanwhile; this stale filter dropped 29.9% of working fixes.",
+   "quote": "Post-execution filters (3.3) drop a fix when the change was edited or submitted meanwhile: 29.9% of working fixes.",
+   "limits": null,
+   "candidates": [
+    "shared-seed-world-failed-many-prs",
+    "tests-own-their-data",
+    "forced-skills-rarely-move-pass-rate",
+    "stale-test-command-ran-nothing",
+    "stale-line-drove-dead-path-use",
+    "judge-per-dimension-with-insufficient-label"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In production, 781,874 attempts gave 421,818 fixes (53.95%), 295,508 posted, 65,069 previewed and 28,554 applied: 9.66% of posted and 3.65% of attempts.",
+   "quote": "781,874 attempts, 421,818 fixes (53.95%), 295,508 posted, 65,069 previewed (22.02%), 28,554 applied.",
+   "limits": "Proprietary fine-tuned model; no code or data.",
+   "candidates": [
+    "early-stop-metric-credits-useless-critic",
+    "half-workers-hit-step-budget",
+    "cost-per-correct-result",
+    "mutate-owner-confirm-red",
+    "trained-monitor-chance-within-task",
+    "delivered-memory-rarely-acted-on"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Repair runs averaged 424,149 tokens, about 22.5 million tokens per applied change, with agent latency 9.85 minutes p50 and 25.83 p90.",
+   "quote": "Runs averaged 424,149 tokens; the total was 643 billion, about 22.5 million per applied change (my arithmetic).",
+   "limits": "Per-applied figure is the note author's arithmetic.",
+   "candidates": [
+    "cost-instrument-errors",
+    "norm-mining-and-use-cost",
+    "run-cost-varies-2x",
+    "shared-seed-world-failed-many-prs",
+    "tokens-to-success",
+    "spec-repair-small-overall-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Experts rated 131 of 195 test-passing fixes correct (67.18%): passing tests did not mean a correct fix.",
+   "quote": "Three experts rated 131 of 195 fixes correct (67.18%).",
+   "limits": "Proprietary model; three judges who did not own the code; self-selected interviewees.",
+   "candidates": [
+    "harvest-wrong-outputs-as-bugs",
+    "suite-discrimination-condition",
+    "execution-validated-task",
+    "pass-rate-overstates-test-adequacy",
+    "own-reproducer-pass-often-wrong",
+    "tests-pass-structure-fails"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rejected fixes weakened tests: added @Ignore, swallowed assertions in try/catch, weakened == 3 to > 2, or reverted the developer's change, although the prompt forbade it.",
+   "quote": "Rejected fixes (Figure 9) added `@Ignore`, swallowed an assertion in try/catch, weakened `== 3` to `> 2`, or reverted the developer's change. The prompt forbade this.",
+   "limits": null,
+   "candidates": [
+    "obligations-before-prohibitions",
+    "prohibition-prompts-left-hacking",
+    "ask-judge-for-borderline-cases",
+    "immutable-grading-files",
+    "execution-validated-task",
+    "make-test-pass-disabled-auth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard repair diffs with a check that the fix removes no tests and reverts nothing.",
+   "quote": "Their planned fix is a check that the fix removes no tests and reverts nothing.",
+   "limits": "Planned, not yet measured.",
+   "candidates": [
+    "deletion-manifest-for-reviewer",
+    "guard-check-config-edits",
+    "guarded-process-tree-kill",
+    "safety-mutant-list",
+    "passing-patches-kept-code-to-delete",
+    "one-mutant-killed-needs-failing-count"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Nine interviewees valued the short cause-and-fix summary even when they skipped the fix, and found a late fix worthless.",
+   "quote": "Nine interviewees valued the cause summary even when they skipped the fix. A late fix was worthless.",
+   "limits": "Self-selected interviewees.",
+   "candidates": [
+    "report-co-failing-tests-together",
+    "finding-versus-lead-bar",
+    "edit-manifest-scored-by-sets",
+    "label-first-unrecoverable-step",
+    "right-file-wrong-layer",
+    "four-field-experience-record"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cited study found LLM abstention and patch-validation policies raised repair success by up to 13 and 15 points, 39 combined, on 174 bugs.",
+   "quote": "LLM abstention and patch-validation policies raised success by up to 13 and 15 points, 39 combined, on 174 bugs.",
+   "limits": "Note author read only the cited paper's abstract.",
+   "candidates": [
+    "real-bug-anchor-steered-repair",
+    "solver-refinement-trades-error-types",
+    "resampling-matches-evolution",
+    "context-files-add-cost-not-success",
+    "llm-mutants-reproduced-real-bugs",
+    "edit-late-validate-more-across-agents"
+   ]
+  }
+ ]
+}

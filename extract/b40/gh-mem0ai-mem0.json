@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/gh-mem0ai-mem0.md",
+ "in_scope": true,
+ "summary": "Study note on the mem0 memory library's v3 add-only write path and fused retrieval, read from source.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "mem0 v3 dropped LLM-decided UPDATE/DELETE for an add-only write path with deterministic exact-text (MD5) dedup.",
+   "quote": "The April 2026 \"v3\" algorithm is ADD-only.",
+   "limits": "Better recall and half latency are vendor claims, unverified.",
+   "candidates": [
+    "deterministic-memory-validator",
+    "retry-delete-only-transient-own-path",
+    "fatal-and-advisory-leak-scan",
+    "write-command-plus-diff-check",
+    "passing-patches-kept-code-to-delete"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace real item IDs with local integers before showing them to the model and map back in code, so it cannot invent or garble an ID.",
+   "quote": "Replace memory UUIDs with \"0\", \"1\", ... before showing them to the LLM, labelled \"anti-hallucination\" in the code.",
+   "limits": "Benefit not measured.",
+   "candidates": [
+    "short-id-aliasing",
+    "decision-first-schema-locked-choice",
+    "proposal-schema-with-evidence-ids",
+    "search-replace-blocks-code-builds-diff",
+    "local-pattern-provider"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ground relative dates in memory writes against an explicit observation date, and record both old and new state when a fact changes.",
+   "quote": "ground relative dates against an explicit \"Observation Date\"; write context-rich facts, and for a change, record both old and new state",
+   "limits": null,
+   "candidates": [
+    "probe-recognize-resist-act",
+    "drop-stale-before-exposure",
+    "save-record-in-finally",
+    "pin-result-to-item-version",
+    "parallel-change-steps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fused memory retrieval: over-fetch by embedding, drop under a semantic threshold, add normalized BM25 and a damped entity boost, normalize, and return per-signal explanations.",
+   "quote": "Add a normalized BM25 score over lemmatized text, plus an entity boost up to 0.5. The boost is damped for entities linked to many memories.",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "agentic-hybrid-skill-search",
+    "mechanical-repeat-detection",
+    "grep-baseline-near-embedding-recall",
+    "retrieval-gate-named-rejections"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Extract and merge memory entities without an LLM: spaCy extraction, merge on exact normalized text or cosine 0.95 or above.",
+   "quote": "extract entities with spaCy (not an LLM) and link them in a separate entity collection. An entity merges on exact normalized text or cosine 0.95 or above.",
+   "limits": null,
+   "candidates": [
+    "novelty-rejection-before-evaluation",
+    "each-experience-form-adds-a-failure",
+    "embedding-gate-then-model-merge",
+    "memory-can-raise-task-outcomes",
+    "rule-of-three-accuracy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "'When in doubt, extract' suits recall benchmarks where a miss costs more than noise; for agents whose context is being shaped, over-extraction adds noise.",
+   "quote": "It is tuned for personal recall benchmarks, where a miss costs more than noise.",
+   "limits": null,
+   "candidates": [
+    "give-the-located-target",
+    "unchecked-parallel-agents-amplify-errors",
+    "agents-md-delivery-flat",
+    "seed-flips-shared-across-arms",
+    "selector-recall-excludes-fallbacks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "mem0 procedural memory summarizes a whole agent run into one stored memory; expiration dates hide stale facts at read time.",
+   "quote": "a separate \"procedural memory\" mode summarizes a whole agent run into one stored memory",
+   "limits": null,
+   "candidates": [
+    "shift-ground-truth-and-retest",
+    "memory-fit-for-use",
+    "evaluate-memory-over-time",
+    "write-provenance-gate",
+    "memory-null-within-run-spread"
+   ]
+  }
+ ]
+}

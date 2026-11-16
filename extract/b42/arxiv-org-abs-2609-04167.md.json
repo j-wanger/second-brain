@@ -1,0 +1,147 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-04167.md",
+ "in_scope": true,
+ "summary": "Paper with replication repo turning real PR review comments into executable constraint tests and counting coding-agent patches that pass functional tests but break them.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Passing the functional tests overstates how often an agent's patch would be accepted; patches still break reviewer constraints the tests do not check.",
+   "quote": "The authors show that \"passes the tests\" overstates how often an agent's patch would be accepted.",
+   "limits": null,
+   "candidates": [
+    "only-the-running-reviewer-discriminated",
+    "post-cutoff-passes-mostly-wrong",
+    "passing-code-still-erodes",
+    "more-hidden-tests-fewer-spurious-passes",
+    "tests-passed-claim-raised-false-accepts",
+    "mean-success-overstates-repeat-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With the constraint stated, 221 of 644 test-passing patches broke it (34.3%); without it, 346 of 706 (49.0%), across four models on 303 instances.",
+   "quote": "With the constraint stated, 221 of 644 test-passing patches failed it (34.3%).",
+   "limits": "Instances were built to contain a separable trap, so the rate applies to trap-bearing tasks; Python only; one run per cell.",
+   "candidates": [
+    "only-the-running-reviewer-discriminated",
+    "removable-lines-in-passing-patches",
+    "post-cutoff-passes-mostly-wrong",
+    "full-suite-fails-plausible-patches",
+    "more-hidden-tests-fewer-spurious-passes",
+    "strengthened-tests-reject-passing-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stating the constraint in the prompt cut functional passes from 706 to 644 across four models: extra rule text cost some main-task success.",
+   "quote": "Stating the constraint cut functional passes from 706 to 644 across four models.",
+   "limits": "One run per cell; paper calls the ablation non-causal.",
+   "candidates": [
+    "heavier-frameworks-double-tokens",
+    "schema-in-prompt-cut-math-scores",
+    "compaction-dropped-constraint-text",
+    "effort-change-flipped-by-model",
+    "independent-review-beats-self-gates",
+    "freeze-safety-text"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Given the rule next to the issue, GPT-5.5 still broke it in 29.5% of test-passing patches; only one of four models gained significantly on joint success (56 vs 21, p = 0.0001).",
+   "quote": "Even GPT-5.5, given the rule next to the issue, still broke it in 29.5% of its test-passing patches. Weaker models showed no significant gain.",
+   "limits": "Sign test is the note author's, not the paper's; GPT-5.4-mini p = 0.34, DeepSeek-V4-Flash p = 0.08 not significant.",
+   "candidates": [
+    "constraint-store-matters-for-carry-over",
+    "finding-versus-lead-bar",
+    "named-clause-feedback-lifts-compliance",
+    "rule-gated-fitness",
+    "prompt-ban-did-not-stop-duplicates",
+    "prompt-search-null-on-strong-reasoners"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept a constraint check only if it discriminates: the original passes the functional test, the bug fails it, a non-compliant fix passes functional but fails the constraint, and the gold fix passes both.",
+   "quote": "original passes F; bug fails F; non-compliant passes F and fails C; gold passes both.",
+   "limits": "48 of 303 instances lack a stored matrix.",
+   "candidates": [
+    "norm-checks-calibrated-on-planted-violations",
+    "rejected-for-the-stated-reason",
+    "coverage-blind-to-correctness",
+    "known-green-known-red-harness-check",
+    "standing-gradeability-sweep",
+    "contrastive-pair-reflection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a candidate constraint only if one can describe a patch that fixes the bug yet breaks the constraint.",
+   "quote": "a candidate survives only if the model can describe a patch that fixes the bug yet breaks the constraint.",
+   "limits": null,
+   "candidates": [
+    "fail-to-pass-validates-synthetic-bug",
+    "refute-pass-with-witness-test",
+    "execution-first-best-of-n",
+    "bug-recall-falls-with-trigger-difficulty",
+    "compaction-dropped-constraint-text",
+    "cut-instead-question-on-fixes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Turn only review findings about executable behaviour into checks; naming, wording, docs, scope and process findings stay with the human or model reviewer.",
+   "quote": "Only findings about executable behaviour qualify; naming, wording, docs, scope and process stay with the reviewer.",
+   "limits": null,
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "deletion-reason-feeds-analysis",
+    "regex-severity-parser-broke-twice",
+    "verdict-consistency-checks",
+    "lint-changed-lines-only",
+    "grade-review-by-fix-outcome"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give patch-apply failures distinct exit codes so they are never counted as test failures.",
+   "quote": "Patch-apply failures return codes 90/91 in `run_eval.sh`, so they are never counted as test failures.",
+   "limits": null,
+   "candidates": [
+    "refuse-pass-without-run-evidence",
+    "infra-failure-by-column",
+    "exit-code-precedence-over-parsed-results",
+    "filter-after-sharding",
+    "charge-harness-errors-to-harness",
+    "unparseable-output-is-error-not-zero"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A constraint check should test the behaviour the finding named, not the shape of one fix; a shape-bound check fails correct alternative fixes.",
+   "quote": "A replayed check should test the behaviour the finding named, not the shape of the fix.",
+   "limits": null,
+   "candidates": [
+    "junk-test-patterns",
+    "grader-mutation-outcome-classes",
+    "standing-gradeability-sweep",
+    "audit-tasks-by-defect-class",
+    "mutant-strategy-groups",
+    "weak-suites-small-and-shape-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plant constraint mutants: bugs that keep the intended main behaviour but break a stated engineering rule (warn once, missing vs empty, idempotence, argument order) to test whether tests catch rule breaks.",
+   "quote": "a \"constraint mutant\" is a planted bug that keeps the intent's main behaviour but breaks a stated engineering rule.",
+   "limits": null,
+   "candidates": [
+    "keep-only-observable-planted-bugs",
+    "split-survivors-by-reach",
+    "norm-checks-calibrated-on-planted-violations",
+    "plants-disjoint-from-tool-mutants",
+    "judge-drifts-to-later-symptoms",
+    "witness-test-per-planted-bug"
+   ]
+  }
+ ]
+}

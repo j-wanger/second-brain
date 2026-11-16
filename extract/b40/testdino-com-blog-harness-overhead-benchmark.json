@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/testdino-com-blog-harness-overhead-benchmark.md",
+ "in_scope": true,
+ "summary": "Study of a vendor benchmark of first-call input tokens across 11 coding-agent harnesses and the Liu and Han paper on what a heavier harness buys.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "First-call input tokens on a trivial prompt: Kiro 31,798 (31,722 tool schemas), Claude Code 31,480 (34,161 with a real profile), Copilot 17,059, Codex 14,768, pi 1,894.",
+   "quote": "Kiro 31,798 (31,722 of it tool schemas), Claude Code 31,480 (34,161 with a real profile), Copilot 17,059, Codex 14,768, and pi lowest at 1,894.",
+   "limits": "Four tokenizers mixed, so 5-10% gaps are ties; pi figure from deprecated pi 0.73.1; median of three runs; vendor blog.",
+   "candidates": [
+    "harness-releases-raise-tokens-not-resolve",
+    "record-harness-version",
+    "cost-beside-accuracy",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With the model fixed, harness per-step preamble ranged from about 800 to 16,600 tokens; cost per task differed up to 3x while pass rates stayed within 5 points on 447 tasks.",
+   "quote": "Cost per task differs by up to 3x, while pass rates stay within 5 points on 447 tasks.",
+   "limits": "SWE-bench Verified, three harnesses.",
+   "candidates": [
+    "heavier-frameworks-double-tokens",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Swapping harnesses flipped 13% of hard tasks, the same share as a plain rerun, so small differences between variants can be rerun noise.",
+   "quote": "A harness swap flips 13% of the hard tasks, the same share as a plain rerun.",
+   "limits": null,
+   "candidates": [
+    "judge-eval-by-signal-to-noise",
+    "self-vs-self-noise-floor",
+    "small-gaps-need-intervals",
+    "review-verdict-flips-on-rerun",
+    "report-repeat-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About a quarter of the per-step token gap between harnesses comes from the preamble; carried history and step count make up the rest.",
+   "quote": "Table A4 attributes about a quarter of the per-step gap to the preamble. Carried history and step count make up the rest.",
+   "limits": null,
+   "candidates": [
+    "preamble-times-steps-sets-bill",
+    "keep-loaded-context-small",
+    "record-harness-version",
+    "tokens-track-turns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure a harness layer's fixed token weight: run a trivial-prompt probe several times with the layer on and off, same harness and model, reading provider-reported usage rather than characters.",
+   "quote": "Run the post's trivial-prompt probe three times with the pack on and three times with it off (pi).",
+   "limits": null,
+   "candidates": [
+    "count-loaded-tokens-apart",
+    "keep-loaded-context-small",
+    "first-call-context-ledger-row",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not turn token overhead into a CI gate: model and tool releases move it, adding flaky failures. Report the number, never gate on it.",
+   "quote": "Do not turn token overhead into a CI test. Model and tool releases move it, which would add the flaky class the lean track is cutting.",
+   "limits": null,
+   "candidates": [
+    "gate-membership-by-catches",
+    "checks-judged-by-action",
+    "time-based-promotion-promoted-nothing",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prompt caching cuts price, not context-window use.",
+   "quote": "Cache reads cut price, not context-window use.",
+   "limits": null,
+   "candidates": [
+    "cache-credited-input",
+    "cost-beside-accuracy",
+    "cache-convention-double-counted-cost",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record first-call tokens per variant as a cost column and prefer the lighter variant when two tie; run the champion twice to measure flip rate before trusting small gaps.",
+   "quote": "When two context variants tie on the sign test, prefer the lighter one.",
+   "limits": null,
+   "candidates": [
+    "cost-breaks-ties-only",
+    "regularize-search-moves",
+    "self-vs-self-noise-floor",
+    "small-gaps-need-intervals",
+    "flakiness-entropy-and-flip-rate",
+    "grader-surfaces-uncertainty"
+   ]
+  }
+ ],
+ "none_reason": null
+}

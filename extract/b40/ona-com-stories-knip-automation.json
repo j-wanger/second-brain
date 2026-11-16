@@ -1,0 +1,100 @@
+{
+ "source": "notes/items/ona-com-stories-knip-automation.md",
+ "in_scope": true,
+ "summary": "Study of Ona's daily pipeline where Knip's reachability graph finds dead code and an agent fixes one finding per auto-merge PR, with what transfers.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A deterministic finder (a reachability graph) should produce the cleanup list; the agent does not choose what to cut, it verifies, fixes tests and opens the change.",
+   "quote": "A deterministic finder writes the cut list; the builder does not choose.",
+   "limits": null,
+   "candidates": [
+    "dynamic-use-edges-for-dead-code",
+    "selective-repair",
+    "sole-run-files-before-deleting"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Daily dead-code pipeline: a tool emits JSON findings; the agent first reads open PRs to skip findings already being fixed, fixes one finding, runs build and lint, and opens an auto-merge PR needing one human approval.",
+   "quote": "It reads open PRs first and skips findings already being fixed.",
+   "limits": "The post gives no numbers: no PRs merged, no lines removed, no measured gain in agent quality.",
+   "candidates": [
+    "agent-prs-overlap-and-conflict",
+    "parallel-tasks-collide-in-shared-files",
+    "agent-pr-conflicts-mostly-source"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Dead-code findings come in chains: one unreached root makes everything below it look unused, so cut one root finding with its whole chain per change rather than paying review per export.",
+   "quote": "One unreached file explains a chain of exports and dependencies. Cutting one root keeps the lane small without paying review and CI per export.",
+   "limits": null,
+   "candidates": [
+    "group-tests-by-failing-run-set",
+    "error-analysis-before-evaluators",
+    "cleanup-failure-code-to-cause",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat test files as graph entry points so a reachability-based deletion finder can never propose deleting a test.",
+   "quote": "A reachability finder never proposes deleting a test.",
+   "limits": "It does not help test diets, which judge tests, not reachability.",
+   "candidates": [
+    "sole-run-files-before-deleting",
+    "selective-repair",
+    "reviewed-auto-deletions-still-slipped",
+    "block-before-delete"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A static reachability tool run unconfigured misses dynamic entry points (load-by-path, config fields, custom test runners) and flags live code; an agent trusting it could delete live code or its tests.",
+   "quote": "I infer Knip would flag many live files. A builder trusting it could delete live code or its tests.",
+   "limits": "Inferred, not run.",
+   "candidates": [
+    "dynamic-use-edges-for-dead-code",
+    "selective-repair",
+    "judged-false-positives-often-real",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Splitting work into very small units can lower median time per unit without raising throughput, gaming a per-unit time measure when fixed per-unit costs (review, CI) do not shrink with diff size.",
+   "quote": "Very small lanes would lower median lane hours without removing more lines per hour. That games the measure.",
+   "limits": "Inferred.",
+   "candidates": [
+    "feedback-raises-gaming",
+    "feedback-names-the-failure",
+    "net-syntax-units",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Ona runs scheduled background agents for codebase health (dead code, CVEs, stale PRs, dead flags, drifted docs), claiming unused code wastes agent tokens and adds context noise; unmeasured.",
+   "quote": "They say unused files and exports waste agent tokens and add noise to context.",
+   "limits": "The claim that dead code lowers agent quality is unmeasured.",
+   "candidates": [
+    "dead-surface-delta",
+    "passing-code-still-erodes",
+    "long-runs-mostly-context-replay",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Manual bulk dead-code removal produced big cleanup PRs that were risky, slow to review and went stale; unmeasured observation motivating small automated changes.",
+   "quote": "Running Knip by hand produced big cleanup PRs that were risky, slow to review and went stale.",
+   "limits": null,
+   "candidates": [
+    "review-comment-action-rate",
+    "checks-judged-by-action"
+   ]
+  }
+ ],
+ "none_reason": null
+}

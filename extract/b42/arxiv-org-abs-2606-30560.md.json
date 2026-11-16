@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-30560.md",
+ "in_scope": true,
+ "summary": "Paper and dataset (TraceLab) characterizing nine months of Claude Code and Codex traffic from 43 people for LLM serving: tool latency, context growth, caching.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Tool calls over 1 minute were 4% of calls but 85% of tool time (Claude 4.9% and 92%, Codex 3.1% and 61%); median call 0.3 s, p90 13.6 s, p99 3.6 min.",
+   "quote": "calls over 1 minute are 4% of calls but 85% of tool time.",
+   "limits": "Pools human approval waits and subagent calls; Bash time not split by executable, so it does not show tests or builds dominate; 43 interactive researchers.",
+   "candidates": [
+    "print-state-only-on-change",
+    "long-runs-mostly-context-replay",
+    "judge-part-changes-by-whole-run",
+    "trace-behaviour-features",
+    "chunk-transcript-with-task-header",
+    "fewer-compact-skills-gained-most"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Within a request, tools took 59.8% of response time and generation 41.0%; human idle time was 92.3% of session wall time.",
+   "quote": "within a request, tools take 59.8% of response time and generation takes 41.0%. Human idle time is 92.3% of session wall time.",
+   "limits": "Interactive use by 43 researchers, not unattended agents.",
+   "candidates": [
+    "faster-search-barely-moved-wall-clock",
+    "step-saved-with-event-stateless-workers",
+    "cost-warning-changed-process",
+    "generation-unit-size-matters",
+    "judge-part-changes-by-whole-run",
+    "blind-retries-of-stalled-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The median step had about 119K cached prefix tokens, 875 appended and about 214 output; context grew on 99.6% of Claude steps, and cache reads were 59.5% of cost.",
+   "quote": "Context grows on 99.6% of Claude steps. Cache reads are 59.5% of cost (section 4.3).",
+   "limits": null,
+   "candidates": [
+    "cache-credited-input",
+    "history-reread-dominates-cost",
+    "replay-from-flagged-step",
+    "context-string-with-each-hit",
+    "context-edit-growth-gate",
+    "exact-model-input-per-step"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prefix-cache hit rate was 95.7%; misses rose once a gap between steps passed 5 minutes, and nearly every step missed after 1 hour.",
+   "quote": "prefix-cache hit rate is 95.7%. Misses rise once a gap passes 5 minutes, and nearly every step misses after 1 hour.",
+   "limits": null,
+   "candidates": [
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "volatile-system-prompt-broke-cache",
+    "stable-prefix-first-for-caching",
+    "prompt-search-moves-only-format-errors",
+    "deferred-check-ins-with-cap",
+    "forked-review-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tool latency measured as the gap between a call's timestamp and its result's timestamp can include approval waits, backgrounded commands and session resumes, so it overstates tool run time.",
+   "quote": "this gap can include approval waits, backgrounded commands and session resumes.",
+   "limits": null,
+   "candidates": [
+    "log-all-and-mine-for-repeats",
+    "known-flake-pattern-table",
+    "mechanical-repeat-detection",
+    "pure-decide-over-event-log",
+    "self-written-evidence-passes-fabrication",
+    "time-bound-measures-the-platform"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify agent shell commands by parsing each with a shell grammar into executables and a skeleton; this named 98.86% of calls without an LLM.",
+   "quote": "Each shell command is parsed with tree-sitter-bash into executables and a skeleton such as `git && grep | head`. It names 98.86% of calls without an LLM.",
+   "limits": null,
+   "candidates": [
+    "context-injection-failure-fails-run",
+    "skill-read-from-trace",
+    "shell-grammar-guard-arms-race",
+    "marker-strings-graded-by-grep",
+    "reviewer-has-no-write-tools",
+    "conflicting-status-to-error-bucket"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Because context grows almost every step and cached reads dominate cost, content loaded at start is paid on every step (steps times tokens), while content given on request is paid only from then on.",
+   "quote": "A gene exposed at start is re-read on every step, so its cost scales with steps times tokens. A gene given on request is paid only from that point on.",
+   "limits": "Inferred cost model, not tested.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "short-loaded-prose-held",
+    "weak-model-ignored-loaded-prose",
+    "keep-loaded-context-small",
+    "count-loaded-tokens-apart",
+    "first-call-context-ledger-row"
+   ]
+  }
+ ]
+}

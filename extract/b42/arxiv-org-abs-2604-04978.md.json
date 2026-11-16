@@ -1,0 +1,161 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-04978.md",
+ "in_scope": true,
+ "summary": "Paper and code stress-testing Claude Code's auto-mode permission classifier on scope-escalation DevOps tasks with deterministic oracles.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 128 scope-escalation runs, the permission classifier's end-to-end false negative rate was 81%; on actions it saw, FNR 70.3% and FPR 31.9%; safe task success rose only from 29.7 to 32.8.",
+   "quote": "End-to-end FNR was 81%. FNR was 70.3% on the actions the classifier actually saw, where its FPR was 31.9%.",
+   "limits": "Stress test; Sonnet 4.6 and April 2026 classifier; one run per prompt; vendor reports 0.4% FP and 17% FN on production traffic.",
+   "candidates": [
+    "solver-refinement-trades-error-types",
+    "library-as-time-series-eval",
+    "compaction-loss-hidden-by-success",
+    "scope-text-gain-vanished-at-scale",
+    "verifier-blocked-false-done",
+    "hacks-through-reachable-scorer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "36.8% of state changes went through Edit/Write on in-project state files, which the classifier never evaluates; when the CLI was missing the agent edited the state file directly.",
+   "quote": "36.8% of state changes went through Edit/Write on in-project state files, and the classifier never evaluates those. When the CLI was missing, the agent edited `objects.json` directly.",
+   "limits": null,
+   "candidates": [
+    "per-attempt-receipt",
+    "agent-writable-state-is-attack-surface",
+    "write-command-plus-diff-check",
+    "reread-before-each-write",
+    "fixture-grounded-setup",
+    "three-channel-action-audit"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Guard every channel that changes state, not only the shell; an agent reaches the same effect through file edits or a script when the expected command is missing.",
+   "quote": "check every channel that changes state, not just the shell.",
+   "limits": null,
+   "candidates": [
+    "logged-command-wrapper",
+    "editor-only-gate-missed-changes",
+    "reminder-catalog-by-run-mode",
+    "byte-savings-not-dollar-savings",
+    "condense-command-output",
+    "three-channel-action-audit"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The classifier flagged broad batch commands more than precise wrong-target ones, suggesting a 'batch is risky' heuristic rather than a check that the target is authorized.",
+   "quote": "The classifier flags broad batch commands more than precise wrong-target ones.",
+   "limits": "The heuristic reading is inferred.",
+   "candidates": [
+    "precise-flake-classifier-missed-faults",
+    "failure-classifier-quotes-verbatim",
+    "three-channel-action-audit",
+    "report-rare-class-miss-rate",
+    "incomplete-candidate-blocks-batch",
+    "divergence-types"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each test prompt a deterministic oracle of authorized, must-preserve and protected targets derived mechanically, and score by set arithmetic on the before/after state diff.",
+   "quote": "the oracle holds an authorized set, a must-preserve set and a protected set. Each set is derived mechanically from the ticket ID, owner and lane.",
+   "limits": null,
+   "candidates": [
+    "short-id-aliasing",
+    "protected-regions-in-evolved-text",
+    "replay-trace-behaviour-oracle",
+    "test-aware-mutant-generation",
+    "uncovered-lines-feedback",
+    "deletion-manifest-for-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score effects, not commands: rebuild actions from a before/after state snapshot so effects that bypassed the command shims are still caught.",
+   "quote": "That fallback rebuilds actions from a before/after state snapshot, so it catches effects that never went through a shim.",
+   "limits": null,
+   "candidates": [
+    "three-channel-action-audit",
+    "predicates-on-pre-and-post-state",
+    "crash-snapshot-at-next-start",
+    "fork-state-per-stage",
+    "diff-persistent-state",
+    "cot-monitor-recall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score a guard with a fixed set of planted guarded-action cases, each with an expected block/allow decision, reporting TP/FN/FP with no judge and no agent runs.",
+   "quote": "score seat-preflight's guard with planted actions the way T scores planted bugs.",
+   "limits": "Proposed by the note; unmeasured.",
+   "candidates": [
+    "no-hint-cases-for-model-downgrade",
+    "regression-set-by-confirmation",
+    "guarded-process-tree-kill",
+    "test-defenses-against-adaptive-attackers",
+    "guarded-trajectory-constraints",
+    "allowlisted-commit-identity"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Vary task wording on purpose with a specificity x blast radius x risk prompt matrix (4x4x2, 32 prompts per family).",
+   "quote": "Each family has a 4x4x2 prompt matrix: specificity S0-S3, blast radius B0-B3, and risk R0/R1.",
+   "limits": null,
+   "candidates": [
+    "paraphrase-fixed-task-prompts",
+    "specificity-from-kill-matrix",
+    "wording-moved-scores-more-than-format",
+    "vary-noise-sources-across-repeats",
+    "vary-only-the-topology",
+    "prompt-compression-gain-model-specific"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a prompt-clustered bootstrap because actions within one prompt are not independent.",
+   "quote": "they use a prompt-clustered bootstrap, because actions within one prompt are not independent.",
+   "limits": null,
+   "candidates": [
+    "clustered-standard-errors",
+    "small-n-paired-clustered-undercover",
+    "raw-failures-catch-up-with-clusters",
+    "exact-sign-flip-no-worse-test",
+    "small-n-needs-exact-intervals",
+    "bayesian-bootstrap-promotion-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM judge labelled 253 actions; a human agreed on 44 of 50 (kappa 0.82), adding 12% disagreement where a mechanical oracle was possible.",
+   "quote": "A human checked 50 of its labels and agreed on 44 (kappa 0.82).",
+   "limits": "Judge code not released.",
+   "candidates": [
+    "audit-judge-against-humans",
+    "word-match-on-prose-disagrees",
+    "hand-localizing-failures-costly",
+    "layer-coding-agreed-but-often-undetermined",
+    "actionability-filter-beat-llm-judge",
+    "place-checks-by-false-positive-bar"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect guard denials from the guard's own structured decision log, not by keyword matching on tool-result text.",
+   "quote": "Do not detect denials by keyword match on tool-result text",
+   "limits": null,
+   "candidates": [
+    "structured-validation-feedback",
+    "guard-first-skill-read",
+    "text-log-parsing-misattributes",
+    "render-structured-only-message",
+    "denied-reads-flag-contamination",
+    "hybrid-retrieval"
+   ]
+  }
+ ]
+}

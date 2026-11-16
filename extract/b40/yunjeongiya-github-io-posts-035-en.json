@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/yunjeongiya-github-io-posts-035-en.md",
+ "in_scope": true,
+ "summary": "Study note on a blog post using an agent slash command to find and delete dead code in a monorepo, plus a grep reproduction.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Agent dead-code command in phases: parallel scans, git pickaxe history, a mandatory report, interactive cleanup, then a build gate that restores files on failure and records false positives.",
+   "quote": "Six phases in one slash command: frontend and backend scans (parallel subagents), `git log -S` history, a mandatory report, interactive cleanup, the build.",
+   "limits": null,
+   "candidates": [
+    "gate-in-worktree-before-cleanup",
+    "instruction-file-prefetch-checks",
+    "label-flake-by-changed-code-coverage",
+    "always-protected-write-paths",
+    "trajectory-scans-missed-cheating"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label each dead-code candidate from git pickaxe history as STALE, RECENT or ORPHANED; ORPHANED (a commit removed the last reference) is the strongest signal.",
+   "quote": "ORPHANED means a commit explicitly removed the last reference; that is the strongest signal.",
+   "limits": null,
+   "candidates": [
+    "orphan-scan-before-removal",
+    "git-history-leaked-task-fixes",
+    "scrub-history-abort-if-dirty",
+    "rebuild-repo-as-one-commit",
+    "label-flake-by-changed-code-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep an 'always alive' exclusion list (framework annotations, entities, schedulers, test dirs) and skip names appearing in string literals.",
+   "quote": "\"Always Alive\" exclusion list: Spring stereotype annotations, entities, schedulers, initializers and anything under `src/test/`.",
+   "limits": null,
+   "candidates": [
+    "atomic-session-registry-with-owner-pid",
+    "outcome-blind-exclusion-ledger",
+    "skip-nothing-when-skip-list-fails",
+    "tag-timing-failures-load-bound",
+    "open-agent-dirs-by-descriptor"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The agent found about 356 candidates and deleted 5,156 lines in 143 files in about two hours; the build caught two false positives and one agent error.",
+   "quote": "Result: about 356 candidates, 5,156 lines deleted in 143 files, about two hours.",
+   "limits": "False-positive rate counts only compile breaks; runtime-only breaks uncounted, so a lower bound.",
+   "candidates": [
+    "single-run-comparison-error-rates",
+    "observation-checks-caught-failures",
+    "statement-removal-rediscovered-test-bugs",
+    "generated-files-drove-lane-conflicts",
+    "unneeded-tool-passed-every-review"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Grep-based reference counting misses dynamic and indirect calls: a method called through an injected field name and a call form escaping the pattern were false positives; a batch edit broke an import.",
+   "quote": "A method called through an injected field name was missed. A repository call form escaped the grep pattern. A batch edit put a line break inside an import.",
+   "limits": null,
+   "candidates": [
+    "lsp-gain-tracks-grep-false-positives",
+    "exclude-environment-faults-from-comparisons",
+    "judged-false-positives-often-real",
+    "coverage-selection-misses-import-time-code",
+    "empty-tool-description-rejected"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A reproduction of grep-based dead-export detection found 8 of 30 flagged exports were false (imported via another extension), one a safety-critical pattern list.",
+   "quote": "My own run reproduced the post's blind spot: 8 of 30 false, one a safety line.",
+   "limits": "Small run on one repo; remaining 22 unverified by any build.",
+   "candidates": [
+    "path-check-flags-all-false",
+    "sole-run-files-before-deleting",
+    "orphan-scan-before-removal",
+    "erosion-and-verbosity-metrics",
+    "detection-diverges-from-slicing"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Code kept alive only by its own tests is dead code; exclude tests from entry points to find exports only tests import.",
+   "quote": "`--production` drops tests from the entries, so exports that only tests import show as unused.",
+   "limits": null,
+   "candidates": [
+    "dead-surface-delta",
+    "dynamic-use-edges-for-dead-code",
+    "orphan-scan-before-removal",
+    "cut-at-entry-then-delete-unreachable",
+    "compaction-entry-points-not-copies"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Removal changes create orphans: at the end of a cut, list exports that lost their last production caller in that change.",
+   "quote": "list exports that lost their last production caller in this lane. This is the observed failure, seen in two lanes",
+   "limits": null,
+   "candidates": [
+    "named-removal-list-checked-at-end",
+    "flag-files-outside-target-paths",
+    "orphan-scan-before-removal",
+    "prune-set-for-removal",
+    "reviewed-auto-deletions-still-slipped"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A build is a weaker deletion gate in dynamic languages than in compiled ones, since a missing function fails only when a test loads the importer.",
+   "quote": "Java fails the compile on a missing method; our JavaScript fails only when a test loads the importer (inferred).",
+   "limits": "Inferred.",
+   "candidates": [
+    "deletion-confidence-gate",
+    "deletion-reason-feeds-analysis",
+    "tests-pass-gate-runs-suite",
+    "dynamic-use-edges-for-dead-code",
+    "per-function-bug-scoring"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Avoid silent auto-restore loops in automated cleanup; they hide why the scan was wrong.",
+   "quote": "Silent auto-restore loops; they hide why the scan was wrong.",
+   "limits": null,
+   "candidates": [
+    "reviewed-auto-deletions-still-slipped",
+    "deletion-reason-feeds-analysis",
+    "busy-folder-was-a-leak",
+    "silent-policy-violations-dominated-failures",
+    "read-removal-tradeoffs-before-restore"
+   ]
+  }
+ ]
+}

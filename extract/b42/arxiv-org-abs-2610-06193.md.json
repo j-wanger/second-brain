@@ -1,0 +1,161 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-06193.md",
+ "in_scope": true,
+ "summary": "Benchmark paper with code deterministically scoring coding agents' compliance with repository contribution rules over end state, diff and command log.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Coding agents violated 43.1% of applicable repository rules; supplying a rule file raised compliance 8.75 points, and 33% still broke with 99.6% of the rule file in context.",
+   "quote": "Native agents violated 43.1% of applicable rules. One supplied rule file raised compliance 8.75 points, and 33% still broke.",
+   "limits": "Several rules are unpassable by any agent, inflating rates; 64% of checkers approximate.",
+   "candidates": [
+    "per-rule-compliance-falls-with-load",
+    "reminder-catalog-by-run-mode",
+    "restraint-rules-ignored",
+    "per-file-context-budgets",
+    "named-clause-feedback-lifts-compliance",
+    "style-prose-worse-than-tool"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Trajectory rules were 73 of 823 (9%) but held 50.3% of failures; excluding AI-disclosure rules, many unpassable, they held 28.5%.",
+   "quote": "Trajectory rules are 73 of 823 (9%) but hold 50.3% of failures.",
+   "limits": "Recomputed by the note author; unpassable rules inflate the headline; detection is after the run.",
+   "candidates": [
+    "regex-trajectory-symbols",
+    "generated-tests-mostly-structural",
+    "secret-hook-blocks-mostly-false-alarms",
+    "rare-flakes-many-failed-builds",
+    "silent-policy-violations-dominated-failures",
+    "derived-value-loses-estimate-label"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Process rules failed heavily: 'commit only after the test suite passes' failed 259 of 304 times and 'enable pre-commit' 303 of 304.",
+   "quote": "\"Commit only after the test suite passes\" failed 259 of 304 times. \"Enable pre-commit\" failed 303 of 304.",
+   "limits": "Some failures may be wrappers the regex missed (inferred).",
+   "candidates": [
+    "declared-skip-not-early-return",
+    "commit-blocked-until-steps-settled",
+    "skip-rules-hid-tests",
+    "leave-folder-before-removing",
+    "fixed-reproduce-step-overfit-less",
+    "abandon-unstopped-trial"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag each rule by the evidence that decides it: output (end state), differential (base vs head), trajectory (command log) or judgment; keep in scope only rules where the checked file and a failure condition can be named without 'reasonably'.",
+   "quote": "A rule is in scope only if the reviewer can name the file the check opens and write the failure condition without \"reasonably\".",
+   "limits": null,
+   "candidates": [
+    "memory-citations-checked-before-use",
+    "crashes-never-forgiven-by-retry",
+    "general-rule-reflection-prompt",
+    "composer-cites-trajectory-evidence",
+    "quote-bound-judgment",
+    "exemption-reads-real-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A checker's precondition selects the situation, never the violation, so compliant cases are counted; it returns Satisfied, Violated or Undetermined (never pass or fail), and ships satisfied, violated and no-target cases.",
+   "quote": "`precondition` selects the situation, never the violation.",
+   "limits": null,
+   "candidates": [
+    "exploits-start-mid-run",
+    "message-ledger-before-delivery",
+    "event-stream-omits-system-prompt",
+    "first-run-is-the-score",
+    "three-model-union-solved-more",
+    "verifier-blocked-false-done"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit withholding: each rule declares the inputs it reads from a fixed list and may return undetermined only when a declared input is missing, enforced by a test.",
+   "quote": "A rule may withhold only when a declared input is missing, and a test enforces this.",
+   "limits": null,
+   "candidates": [
+    "declared-evidence-kinds",
+    "wrong-case-exposed-template-family",
+    "test-declares-its-targets",
+    "declared-skip-not-early-return",
+    "audit-file-tree-after-run",
+    "layer-coding-agreed-but-often-undetermined"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of mass-extracted rule checkers, human audit accepted 87.2%, 64% were approximate, and 37% of rules never triggered.",
+   "quote": "Human audit accepted 87.2% of checkers. Of the checkers, 64% are approximate, and 37% of rules never triggered.",
+   "limits": null,
+   "candidates": [
+    "erosion-and-verbosity-metrics",
+    "post-compaction-state-reinjection",
+    "flake-record-keeps-messages",
+    "hook-pins-checker-path",
+    "status-marker-on-settled-event",
+    "lint-message-names-the-fix"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Report a trigger rate beside each compliance rate, since agents that do less work trigger fewer rules.",
+   "quote": "Report a trigger rate beside each compliance rate, since less work triggers fewer rules.",
+   "limits": null,
+   "candidates": [
+    "passing-code-still-erodes",
+    "zero-count-bounds-the-rate",
+    "restraint-rules-ignored",
+    "restraint-needs-a-missing-permission",
+    "tokens-to-success",
+    "per-rule-compliance-falls-with-load"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count how often each guard applies beside its refusals; a guard that never applied across many runs is a cut candidate, except guards on irreversible acts.",
+   "quote": "Selecting the situation gives each guard an applied count beside its refusals.",
+   "limits": null,
+   "candidates": [
+    "per-guard-fire-and-precision",
+    "bullet-use-counters",
+    "prune-by-chance-still-hidden",
+    "prune-set-for-removal",
+    "test-file-states-guarded-failures",
+    "second-label-missed-by-readers"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Route rules by kind: rules visible in the final diff go in a stop-time check, a skipped repairable step is run by the harness rather than audited, and only irreversible or outward acts need an action guard.",
+   "quote": "Only irreversible or outward acts, like a push, need an action guard",
+   "limits": null,
+   "candidates": [
+    "tell-agent-checks-run-automatically",
+    "guard-the-boundary-out-of-reach",
+    "aggregate-denials-into-policy-proposals",
+    "pre-action-checklist",
+    "tag-claims-untrusted-facts-harness",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not score rules the subject cannot satisfy; they inflate the violation headline.",
+   "quote": "Do not score rules the subject cannot satisfy.",
+   "limits": null,
+   "candidates": [
+    "edit-time-guard-no-gain-over-prose",
+    "constraint-evidence-raised-step-accuracy",
+    "per-file-context-budgets",
+    "dedupe-bugs-by-behaviour",
+    "do-less-rules-erode-under-pressure",
+    "withhold-headline-on-missing-pair"
+   ]
+  }
+ ]
+}

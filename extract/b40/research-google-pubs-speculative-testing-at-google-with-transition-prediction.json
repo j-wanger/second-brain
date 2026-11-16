@@ -1,0 +1,110 @@
+{
+ "source": "notes/items/research-google-pubs-speculative-testing-at-google-with-transition-prediction.md",
+ "in_scope": true,
+ "summary": "Study of Google's ICST 2025 paper on speculative post-submit testing with ML transition prediction, and its lessons for test selection with a full-run backstop.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Google's Transition Prediction running 25% of targets reached 85% recall against 56% for a random pick; median breakage detection time fell from 107 to 37 minutes.",
+   "quote": "at 25% of targets, recall is 85% against 56% for a random pick (Fig. 3). The text does not say which of its two criteria the 85% uses.",
+   "limits": "Unclear which criterion the 85% uses; conclusion says 'on average', conflicting with results section; rests on Google scale (120 billion target-cycle pairs).",
+   "candidates": [
+    "selection-halved-cost-at-high-recall",
+    "cost-beside-accuracy",
+    "one-hop-static-reach-test-baseline",
+    "deterministic-baseline-first",
+    "unlabelled-flakes-inflated-recall",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 3-week training window was best for transition prediction (AUC 0.824); 1 and 5 weeks were worse. Target-history features added the most.",
+   "quote": "A 3-week training window was best (AUC 0.824); 1 and 5 weeks were worse. Target-history features added the most.",
+   "limits": "Google scale only.",
+   "candidates": [
+    "stale-history-selection-degraded",
+    "memory-fit-for-use",
+    "test-dominance-rule",
+    "selective-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split training and evaluation data in time order, because random splits leak repository state.",
+   "quote": "Splits are time-ordered, because random splits leak repository state.",
+   "limits": null,
+   "candidates": [
+    "shuffled-split-inflated-flake-prediction",
+    "holdout-matches-the-claim",
+    "sealed-split-read-once"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A fast selective test tier never replaces the comprehensive run; full cycles keep running as the backstop that catches what selection misses.",
+   "quote": "Comprehensive cycles keep running as the backstop.",
+   "limits": null,
+   "candidates": [
+    "fast-presubmit-predicts-rest",
+    "deterministic-baseline-first",
+    "shadow-full-suite-for-selector",
+    "measure-checker-on-a-panel",
+    "selected-tests-passed-full-suite-failed",
+    "refine-to-green-overfits",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prediction-based test selection is justified only when the full run is too costly to run often; where it is cheap, run the full sharded suite, removing misses instead of predicting them.",
+   "quote": "That removes the misses instead of predicting them (inferred; needs one trial lane).",
+   "limits": "Inferred; needs one trial.",
+   "candidates": [
+    "selected-tests-passed-full-suite-failed",
+    "refine-to-green-overfits",
+    "guard-fails-closed",
+    "full-suite-once-on-merge-commit",
+    "bind-check-to-hash",
+    "fine-selection-slower-than-run-all",
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate a test selector by replaying its recall against a random pick of the same size on time-ordered history.",
+   "quote": "Replay recall against a random pick of the same size on time-ordered history.",
+   "limits": null,
+   "candidates": [
+    "positive-control-vs-random",
+    "check-the-scoring-instrument",
+    "random-retrieval-arm",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep an escape list: test files that failed on a fuller run after selection skipped them, admitted only after a rerun at the same commit confirms the failure; always run them.",
+   "quote": "It holds test files that failed on a fuller run after a lane's selection skipped them, kept only after a rerun at the same commit confirms they fail.",
+   "limits": "Worth it only if misses recur in the same files.",
+   "candidates": [
+    "run-all-on-a-sample-of-changes",
+    "label-independent-of-compared-systems",
+    "static-test-selection-against-run-all",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Deflake before counting: a failure that passes on rerun at the same commit is a flake, not a transition; culprits blamed by few targets are dropped as noise.",
+   "quote": "A failure that passes on rerun at the same commit is a flake, not a transition.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "grader-surfaces-uncertainty",
+    "same-commit-group-flake-label"
+   ]
+  }
+ ],
+ "none_reason": null
+}

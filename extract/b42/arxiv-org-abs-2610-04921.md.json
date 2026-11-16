@@ -1,0 +1,147 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-04921.md",
+ "in_scope": true,
+ "summary": "Paper with artifact measuring how poorly real agent harnesses test the code that consumes LLM output, and a contract-aware test generator for it.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In ten agent projects, LLM-dependent harness code was 22% of lines and 32% of branches; tests covered 44% of its lines and its mean mutation score was 33.6%.",
+   "quote": "LDH is 22% of lines and 32% of branches. Tests cover 44% of its lines. Its mean mutation score is 33.6%.",
+   "limits": null,
+   "candidates": [
+    "gate-model-test-rewrite-by-code",
+    "own-unchecked-output-compounds",
+    "waste-varies-by-task-and-harness",
+    "assertions-plus-trace-markers",
+    "self-editor-blind-to-regressions",
+    "skill-judge-failed-own-format"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of surviving mutants in LLM-dependent code, 38.4% sat on code no test runs and 25.9% on code tests run but never check, so coverage overstates protection.",
+   "quote": "Of the surviving mutants, 38.4% sit on code no test runs. Another 25.9% sit on code tests run but never check.",
+   "limits": null,
+   "candidates": [
+    "redundant-test-deletion-lost-coverage",
+    "criteria-barely-beat-random-on-llm-bugs",
+    "generated-suites-weak-on-real-code",
+    "one-test-pair-coverage-control",
+    "mutation-score-beats-coverage-on-real-faults",
+    "extreme-mutation-cheap-but-coarse"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 700 hand-labelled branches on model output, 47% are presence or shape checks and only 25.6% have every outcome covered; schema-bound tool payloads are covered best, free text and accumulated state worst.",
+   "quote": "47% are presence or shape checks on model output. Only 25.6% have every outcome covered.",
+   "limits": null,
+   "candidates": [
+    "verdict-consistency-checks",
+    "answers-code-reads-go-through-typed-tools",
+    "unlogged-firing-left-probe-inconclusive",
+    "one-finding-schema",
+    "success-as-observable-conditions",
+    "json-fine-on-classification"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test code that reads model output with fakes that keep real response shapes and sit at the real binding, ideally from reusable fake-response builders or a shared corpus of stored outputs.",
+   "quote": "keep real response shapes, and put fakes at the real binding.",
+   "limits": "Support for builders rests on a two-project comparison (70.9% mutation score vs low), not causal.",
+   "candidates": [
+    "recorded-fixtures-not-model-calls",
+    "planted-defects-cite-real-failures",
+    "facts-from-evidence-shapes",
+    "secret-hook-blocks-mostly-false-alarms",
+    "pin-one-metric-definition",
+    "fit-item-response-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing contract support halved the generator's coverage gain, and false positives were 14% with it versus 25% without; false positives were fixtures that broke production contracts.",
+   "quote": "False positives were 14% with contract support and 25% without it. The false positives were fixtures that broke production contracts.",
+   "limits": "Authors ran the evaluation, picked general-purpose baselines and judged bug matches by hand.",
+   "candidates": [
+    "test-pruning-collateral",
+    "judged-false-positives-often-real",
+    "secret-hook-blocks-mostly-false-alarms",
+    "place-checks-by-false-positive-bar",
+    "mutate-owner-confirm-red",
+    "observation-checks-caught-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a test-writing model an on-request deterministic definition lookup: it names a file and symbol and gets the definition, instead of loading code up front.",
+   "quote": "the model names a file and symbol and gets its definition",
+   "limits": null,
+   "candidates": [
+    "tool-descriptions-on-demand-cut-tokens",
+    "count-loaded-tokens-apart",
+    "on-demand-files-opened-rarely",
+    "one-hop-static-reach-test-baseline",
+    "ranked-capped-search-output",
+    "cheapest-component-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Track each generated test's oracle family and refuse one already tried; treat target code as reachability evidence, not an oracle.",
+   "quote": "It records each test's \"oracle family\" and refuses one already tried",
+   "limits": null,
+   "candidates": [
+    "weakened-tests-hide-planted-bug",
+    "passing-llm-assertions-weak-kill",
+    "invariants-and-controls-disjoint",
+    "generator-plus-checker",
+    "statement-cites-events-not-fix",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Confirm a test failure by fingerprint: hash sorted failed test ids, failure kind and excerpt with checkout paths masked, and count it only if two re-runs give the same hash.",
+   "quote": "one hash covers the sorted failed test ids, the failure kind and the excerpt, with checkout paths masked. A failure counts only if two re-runs give the same hash",
+   "limits": "Confirmation proves stability; it is not a retry to green.",
+   "candidates": [
+    "label-known-and-new-flakes",
+    "known-flake-pattern-table",
+    "repeat-new-tests-before-merge",
+    "retry-known-flakes-on-clean-machine",
+    "coverage-flake-labels-accurate",
+    "flag-unseen-failure-lines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep setup failures apart from assertion failures, and only repair setup failures.",
+   "quote": "Setup failures are kept apart from assertion failures, and only setup failures get repaired",
+   "limits": null,
+   "candidates": [
+    "tri-state-gate-result",
+    "split-elevated-setup-from-runner",
+    "oracle-follows-buggy-code",
+    "assertion-from-spec-only",
+    "step-monitor-synthetic-score-collapsed",
+    "tool-failure-streak-escalation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 250 past bugs the contract-aware generator found 43 versus 2 for the best baseline at $1.80 per bug; it found 88 new bugs, 69 confirmed by developers.",
+   "quote": "On 250 past bugs it found 43, against 2 for the best baseline, at $1.80 per bug.",
+   "limits": "Authors ran the evaluation, picked general-purpose baselines, judged bug matches by hand.",
+   "candidates": [
+    "union-of-cells-covers-more-bugs",
+    "build-on-the-surviving-parent",
+    "statement-removal-rediscovered-test-bugs",
+    "pbt-prompt-doubled-bug-recall",
+    "rerun-kind-not-count",
+    "mirror-past-fixes-as-bugs"
+   ]
+  }
+ ]
+}

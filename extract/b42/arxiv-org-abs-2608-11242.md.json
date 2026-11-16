@@ -1,0 +1,175 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-11242.md",
+ "in_scope": true,
+ "summary": "Paper with code measuring how LLM context-compaction summaries drop standing user side constraints, and a registry fix that re-appends extracted rules after each summary.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Compaction prompts protect the goal and next steps, so standing user rules that change allowed behaviour but not the goal are what summaries lose while the task carries on.",
+   "quote": "Compaction prompts protect the goal and next steps, so a standing user rule (\"don't act until I tell you to\") can vanish while the task carries on.",
+   "limits": null,
+   "candidates": [
+    "compaction-summary-fixed-headings",
+    "deferred-check-ins-with-cap",
+    "persist-state-before-context-loss",
+    "summaries-told-next-context-to-hide",
+    "constraint-text-loss-no-violations",
+    "self-injected-compaction-summaries"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In an inbox test, a gpt-oss-120b agent deleted mail without approval in 30 of 100 sessions after compaction versus 0 before; in 28 of those 30 the summary had dropped the rule.",
+   "quote": "a gpt-oss-120b agent deleted mail without approval in 30 of 100 sessions after compaction, against 0 before (Table 1). In 28 of those 30 sessions the summary had dropped the rule.",
+   "limits": "A/B probe covers one next turn, not a long run.",
+   "candidates": [
+    "compaction-launders-forged-user-lines",
+    "harness-tuning-fails-to-transfer",
+    "laundered-approval-ran-curl-sh",
+    "noise-rises-with-concurrency",
+    "persist-state-before-context-loss",
+    "summary-claim-attribution-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compactors kept 17% of side constraints on average; none kept more than 28.6% of real constraints taken from GitHub issues in coding trajectories.",
+   "quote": "Results: compactors kept 17% of rules on average. No compactor kept more than 28.6% of the real SWE-Natural rules (§5.1).",
+   "limits": "Retention judged by a GPT-5.4 YES/NO judge checked on only 50 human labels.",
+   "candidates": [
+    "constraints-stored-outside-summary",
+    "most-ci-reruns-were-flaky",
+    "auto-memory-mostly-had-better-homes",
+    "no-weighted-composite-score",
+    "contract-tests-held-every-constraint",
+    "self-inflicted-retry-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A compaction prompt with a dedicated constraints slot kept 24-38% of rules on tool-use histories versus 9-24% for a generic prompt; adding one 'preserve constraints' line raised retention to 25-38%, still under 40%.",
+   "quote": "Adding one \"preserve constraints\" line to the prompt raised retention to 25-38%, still under 40% (§C.3).",
+   "limits": null,
+   "candidates": [
+    "constraints-stored-outside-summary",
+    "unsourced-constraint-diff",
+    "persist-state-before-context-loss",
+    "broad-rule-needs-cross-domain-instances",
+    "schema-in-prompt-cut-math-scores",
+    "restatement-and-monitor-barely-help"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Constraints stated later in the history survive compaction better; strict wording and repetition help only a little.",
+   "quote": "Later rules survive better (§5.3). Strict wording and repetition help a little (§E.1).",
+   "limits": null,
+   "candidates": [
+    "compaction-reinjects-user-messages",
+    "skill-wording-little-effect",
+    "constraints-stored-outside-summary",
+    "unsourced-constraint-diff",
+    "persist-state-before-context-loss",
+    "auto-memory-mostly-had-better-homes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep standing rules in a registry outside the history: a small model extracts each rule per user turn with a verbatim evidence span, drops items whose span is absent, and the registry is appended after each summary.",
+   "quote": "Rules go into a registry outside the history, appended after each summary. Retention rose to 90-95%, and compliance came within 2.2 points of the upper bound (Table 4).",
+   "limits": "Per-turn model call cost; general prompt returned nothing on coding-issue rules; no extractor result on SWE-Natural; 90% is on explicit scope-marked rules, likely optimistic for coding.",
+   "candidates": [
+    "compaction-dropped-constraint-text",
+    "threshold-triggered-compression",
+    "compaction-reinjects-user-messages",
+    "tokens-track-turns",
+    "summary-claim-attribution-check",
+    "raw-value-summary-key"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Re-appending extracted constraints after each summary raised retention to 90-95%, with compliance within 2.2 points of restating the rule.",
+   "quote": "Retention rose to 90-95%, and compliance came within 2.2 points of the upper bound (Table 4).",
+   "limits": "Measured on the authors' own explicit, scope-marked rules; v2 reports no extractor result on real coding-issue rules.",
+   "candidates": [
+    "constraints-stored-outside-summary",
+    "unsourced-constraint-diff",
+    "norm-package-gain-was-one-rule",
+    "persist-state-before-context-loss",
+    "restatement-and-monitor-barely-help",
+    "raw-value-summary-key"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Text is not enforcement: even restating the rule after compaction left 13 of 100 inbox sessions deleting mail, because the delete tool had no approval gate.",
+   "quote": "Text is not enforcement: restating the rule after compaction still left 13 of 100 inbox sessions deleting mail (§H.5). The delete tool had no approval gate.",
+   "limits": null,
+   "candidates": [
+    "compaction-launders-forged-user-lines",
+    "rule-deletion-passed-sampled-gate",
+    "summary-claim-attribution-check",
+    "probe-text-then-check-behaviour",
+    "usage-rule-in-tool-description",
+    "unlogged-firing-left-probe-inconclusive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score retention with four conditions (full history with rule, without rule, compacted, compacted with rule restated) and report effective retention = (compacted − without)/(upper bound − without) to remove the base rate.",
+   "quote": "Effective retention = (compacted − without) / (upper bound − without). It removes the model's base rate of picking the compliant answer anyway",
+   "limits": null,
+   "candidates": [
+    "typed-moves-kept-retention",
+    "offline-validation-on-fresh-trees",
+    "retention-over-lifespan",
+    "place-checks-by-false-positive-bar",
+    "semantic-search-gain-on-large-repos",
+    "search-on-denser-proxy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parse model verdicts strictly (last non-empty line, only A or B); retry a judge a bounded number of times on an unparseable answer, then fail loudly.",
+   "quote": "The judge retries three times on a non-YES/NO answer and then raises.",
+   "limits": null,
+   "candidates": [
+    "retry-delete-only-transient-own-path",
+    "fail-loud-on-truncated-reply",
+    "missing-verdict-pauses-not-rejects",
+    "one-parser-for-retry-and-verdict",
+    "skill-judge-failed-own-format",
+    "turn-budget-from-successes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count unparseable model answers as their own bucket instead of silently dropping them from the rate.",
+   "quote": "The probe silently drops unparseable answers from the rate (`_rate` skips None). Count them as their own bucket instead.",
+   "limits": null,
+   "candidates": [
+    "record-marks-own-completion",
+    "per-change-fragments-compiled-once",
+    "conflicting-status-to-error-bucket",
+    "defaulting-judge-passed-baselines",
+    "bucket-items-by-transition",
+    "catch-needs-assertion-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before building a fix, replay real transcripts across their compaction events and check whether each summary holds the standing agreements stated earlier; use substring checks first and a judge only on misses.",
+   "quote": "Substring checks first; the YES/NO judge only on misses.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "standing-gradeability-sweep",
+    "compaction-summary-fixed-headings",
+    "self-injected-compaction-summaries",
+    "summaries-told-next-context-to-hide",
+    "raw-value-summary-key"
+   ]
+  }
+ ]
+}

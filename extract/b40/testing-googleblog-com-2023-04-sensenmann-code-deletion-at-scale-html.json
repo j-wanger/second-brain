@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/testing-googleblog-com-2023-04-sensenmann-code-deletion-at-scale-html.md",
+ "in_scope": true,
+ "summary": "Study note on Google's Sensenmann dead-code deletion system (build graph plus runtime logs), with Meta's SCARF as a comparison.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Find dead code by combining build-graph reachability with a runtime usage signal (per-binary run logs), then send deletion changes for human review.",
+   "quote": "SCARF has the same shape: dependency graph plus runtime logs.",
+   "limits": null,
+   "candidates": [
+    "dynamic-use-edges-for-dead-code",
+    "deletion-reason-feeds-analysis",
+    "dead-surface-delta",
+    "reviewed-auto-deletions-still-slipped",
+    "review-only-the-anomalies"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Sensenmann produces over 1000 deletion changes a week and has deleted nearly 5% of Google's C++; its payback claim gives no method and no acceptance rate is given.",
+   "quote": "The post reports over 1000 deletion changes a week and nearly 5% of Google's C++ deleted. Its payback claim (tens of times over) gives no method.",
+   "limits": "Payback claim has no method; no acceptance rate given.",
+   "candidates": [
+    "over-deletion-despite-spans",
+    "deletion-manifest-for-reviewer",
+    "reviewed-auto-deletions-still-slipped",
+    "deletion-skill-over-deleted",
+    "grade-removal-incomplete-vs-invalid"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Do not count test runs as liveness: give each test a back-edge to its library so test and library form one strongly connected component and share fate.",
+   "quote": "Test runs are not liveness, or every tested library stays alive forever. Each test and its library get a back-edge, forming a strongly connected component (Tarjan), so the test shares its library's fate.",
+   "limits": "One test covering two libraries is unsolved; it would need coverage data.",
+   "candidates": [
+    "stats-code-misnames-its-test",
+    "behaviour-group-from-ten-runs",
+    "selection-caught-all-saved-little",
+    "fixed-index-approval-form",
+    "erosion-barely-predicts-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Propagate liveness from live binaries through their dependencies so a dead binary and its dead libraries are deleted in one change.",
+   "quote": "liveness spreads from live binaries through their dependencies. A dead binary and its dead libraries go in one change.",
+   "limits": null,
+   "candidates": [
+    "bind-egress-to-binary",
+    "dead-surface-delta",
+    "propagate-invalidation",
+    "failing-tests-deleted-as-obsolete",
+    "one-selection-function-for-preview-and-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SCARF: whole-graph reachability removed nearly 50% more dead code than per-symbol checks.",
+   "quote": "Whole-graph reachability removed nearly 50% more than per-symbol checks.",
+   "limits": null,
+   "candidates": [
+    "dynamic-use-edges-for-dead-code",
+    "dead-surface-delta",
+    "reviewed-auto-deletions-still-slipped",
+    "deletion-reason-feeds-analysis",
+    "orphan-scan-before-removal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate graph-found deletion candidates with a text search for dynamic references, accepting false negatives, and state the proof in each deletion change.",
+   "quote": "A text search gates dynamic references, accepting false negatives. Each change states its proof; some languages auto-merge.",
+   "limits": null,
+   "candidates": [
+    "deletion-confidence-gate",
+    "selective-repair",
+    "mutated-references-exposed-false-passes",
+    "vanished-method-overcounts-deletion",
+    "pair-moved-tests-by-clone"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SCARF over five years: 100 million lines and 370,000 changes deleted, with some wrong deletions reaching production despite the graph.",
+   "quote": "Over five years: 100 million lines, 370,000 changes, and some wrong deletions in production.",
+   "limits": "Some wrong deletions in production.",
+   "candidates": [
+    "reviewed-auto-deletions-still-slipped",
+    "dynamic-use-edges-for-dead-code",
+    "over-deletion-despite-spans",
+    "core-numbers-took-five-reruns",
+    "few-reruns-miss-flakes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Removing a program can strand its library: after a deletion, check for modules that just lost their last consumer.",
+   "quote": "This is the post's main2/lib2 case: a cut removes the program and strands its library.",
+   "limits": null,
+   "candidates": [
+    "harness-library-ablation",
+    "raw-spec-in-context-lowered-pass",
+    "constraint-store-matters-for-carry-over",
+    "scope-mutants-to-pure-logic",
+    "fresh-check-ledger-before-judge"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep a block-list of code that must not be deleted despite looking dead: example code and programs that run where no usage log reaches.",
+   "quote": "a block-list for example code and programs that run where no log reaches.",
+   "limits": null,
+   "candidates": [
+    "deletion-reason-feeds-analysis",
+    "reviewed-auto-deletions-still-slipped",
+    "selective-repair",
+    "dynamic-use-edges-for-dead-code",
+    "grade-removal-incomplete-vs-invalid"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Short time windows for 'unused' mislabel rare but needed tools; use reachability first and run counts only as a tiebreak.",
+   "quote": "A short window mislabels rare but needed tools such as release, install check and uninstall. Use reachability first and run counts only as a tiebreak.",
+   "limits": null,
+   "candidates": [
+    "dead-surface-delta",
+    "precompute-before-the-question",
+    "code-index-tools-raised-resolve",
+    "mutate-task-parameters",
+    "debloaters-cut-needed-or-kept-bloat"
+   ]
+  }
+ ]
+}

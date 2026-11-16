@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-28281.md",
+ "in_scope": true,
+ "summary": "Benchmark paper with code scoring models as runtime controllers that read round summaries of a fixed coding worker and decide advance, verify or stop.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 80 full tasks by 3 runs, strict success was 27.50% with no controller, 31.25% with a fixed goal restatement ($9.47), 36.25% for the best model controller ($34.68); GLM 5.2 at 24.17% fell below no control.",
+   "quote": "No control: 27.50%, $2.61. Fixed control, which restates the goal at each handoff with no model: 31.25%, $9.47.",
+   "limits": "No significance tests; top four controllers differ by at most 6 of 240 runs.",
+   "candidates": [
+    "controller-cut-cost-held-pass",
+    "faster-search-barely-moved-wall-clock",
+    "frugal-search-beat-baselines-per-dollar",
+    "continuous-metrics-less-noisy",
+    "effort-changes-model-habit",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Race every adaptive control method against a fixed, model-free restatement baseline; a plain restatement can match or beat model controllers at a fraction of the cost.",
+   "quote": "Fixed control is the honest baseline. A plain restatement gained 3.75 points over no control, and two of six model Controllers lost to it.",
+   "limits": null,
+   "candidates": [
+    "match-compute-to-difficulty",
+    "anchored-evaluators-beat-fixed",
+    "absent-everything-control",
+    "test-defenses-against-adaptive-attackers",
+    "feature-off-and-outside-baseline-arms",
+    "more-adaptive-rounds-wider-val-test-gap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compile controller inputs deterministically: report claims must cite worker turns, unknown citations are rejected, each cited turn is quoted whole with its exact tool result, and old reports never accumulate.",
+   "quote": "It is deterministic. It rejects unknown citations, requires at least one, and quotes each cited turn whole: text, tool call and exact result. It never accumulates old reports.",
+   "limits": "The paper never checks whether reporter summaries were wrong or stale.",
+   "candidates": [
+    "quote-near-cited-line",
+    "lint-changed-lines-only",
+    "quote-bound-judgment",
+    "rejected-for-the-stated-reason",
+    "outcome-classed-from-repo-state",
+    "must-invoke-wording-anchored"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell the overseer that quoted tool results beat prose, worker text proves only what was said, its own earlier decisions are not evidence, and finishing the latest assignment is not task completion.",
+   "quote": "Quoted tool results beat the Reporter's prose. Worker text proves only what the agent said.",
+   "limits": null,
+   "candidates": [
+    "last-round-offers-only-output-and-done",
+    "trust-tier-channels",
+    "tool-output-names-next-action",
+    "content-keeps-its-trust-tier",
+    "self-written-evidence-passes-fabrication",
+    "matched-frozen-agent-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat an empty or missing test collection as a failure, and a wrapped or piped command as possibly hiding an earlier failing stage; do not generalize a focused check to the suite.",
+   "quote": "A pipeline or wrapper can hide an earlier failure, and an empty or missing test collection is not a passing test result.",
+   "limits": null,
+   "candidates": [
+    "path-compare-changed-collected-tests",
+    "collected-equals-executed",
+    "exit-zero-hides-provider-failure",
+    "executed-set-diff-against-last-good",
+    "one-mutant-killed-needs-failing-count",
+    "regression-gate-on-base-passes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build outcome-grounded decision items by freezing candidates, replaying all under two matched schedules, and keeping an item only if one candidate wins both; reject rather than repair the rest.",
+   "quote": "an item survives only if one candidate wins both, else it is rejected, not repaired",
+   "limits": null,
+   "candidates": [
+    "matched-only-precision-ignores-volume",
+    "candidate-set-is-the-bottleneck",
+    "one-selection-function-for-preview-and-run",
+    "build-on-the-surviving-parent",
+    "split-work-against-reference-oracle",
+    "staged-activation-with-repair-base"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log infrastructure failures apart from task failures, and never retry an invalid output into a different result.",
+   "quote": "Infrastructure failures are logged apart from task failures; invalid output is not retried",
+   "limits": null,
+   "candidates": [
+    "tri-state-gate-result",
+    "count-form-failures-apart",
+    "infra-failure-by-column",
+    "rule-in-the-cache-key",
+    "unparseable-output-is-error-not-zero",
+    "crashes-never-forgiven-by-retry"
+   ]
+  }
+ ]
+}

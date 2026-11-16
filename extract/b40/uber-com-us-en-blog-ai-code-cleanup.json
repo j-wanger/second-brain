@@ -1,0 +1,176 @@
+{
+ "source": "notes/items/uber-com-us-en-blog-ai-code-cleanup.md",
+ "in_scope": true,
+ "summary": "Study note on Uber's AutoClean: agentic feature-flag cleanup with a deterministic simplifier, scoped CI fixers and focused reviewer agents.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Give the cleanup agent a deterministic boolean-simplification tool (Piranha, over MCP) instead of letting it rewrite conditionals by hand, since a wrong simplification changes production behaviour.",
+   "quote": "a wrong boolean simplification \"can change which branch executes in production\".",
+   "limits": null,
+   "candidates": [
+    "reviewed-auto-deletions-still-slipped",
+    "trace-behaviour-features",
+    "single-harness-changes-shift-outcomes",
+    "rewrite-invariance-test-check",
+    "well-formed-but-wrong-on-easy-controls"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope agent fixers by file type: a test fixer may edit only test files, so it cannot make a failing test pass by changing production code.",
+   "quote": "A test fixer can only edit test files.",
+   "limits": null,
+   "candidates": [
+    "freeze-the-evolvable-surface",
+    "recheck-fix-on-touched-packages",
+    "immutable-grading-files",
+    "verify-on-stop-veto",
+    "classify-deleted-test-on-parent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Uber observed agents sometimes make a failing test pass by changing the production code underneath it.",
+   "quote": "an agent will sometimes make a failing test pass by changing the production code underneath it.",
+   "limits": "No frequency given.",
+   "candidates": [
+    "mutate-owner-confirm-red",
+    "make-test-pass-disabled-auth",
+    "counterexample-feedback-not-test-code",
+    "half-pass-earns-flake-mark",
+    "exit-code-precedence-over-parsed-results"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "CI healing: route each failure to deterministic fixers first, unknown failures to agentic fixers, looping until green or attempts run out.",
+   "quote": "deterministic fixers first (unused default, lint error), unknown failures to agentic fixers, looping \"until the diff is green or we run out of attempts\".",
+   "limits": null,
+   "candidates": [
+    "first-attempt-green-rate",
+    "raw-failures-catch-up-with-clusters",
+    "reflect-only-on-fixable-failures",
+    "observation-checks-caught-failures",
+    "ci-failure-digest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate with static checks, then several reviewer agents in parallel each checking one property (no additions, preserved semantics, no intent drift, no leftover agent comments); any failure abandons the diff.",
+   "quote": "Then CodeCourt runs four reviewer agents in parallel, one property each: no additions, preserved semantics, no intent drift, no leftover agent comments.",
+   "limits": null,
+   "candidates": [
+    "majority-vote-review-passes",
+    "batched-reflective-proposals",
+    "unknown-diff-runs-the-suite",
+    "rule-development-cycle",
+    "handoff-checks-for-any-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One end-to-end reviewer did worse than several focused single-property reviewers at Uber; no numbers given.",
+   "quote": "One end-to-end reviewer did worse than focused ones; no numbers given.",
+   "limits": "No numbers given.",
+   "candidates": [
+    "audit-reliably-failed-tasks",
+    "mutator-ignored-fitness-numbers",
+    "union-of-checkers-catches-more",
+    "shared-changelog-conflicts",
+    "mean-gate-passed-one-task-gain"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "In long instruction sets some constraints get buried or conflict, and the agent chases passing CI instead; split constraints across focused checks.",
+   "quote": "in long instruction sets \"some constraints get buried, some conflict in practice\", and the agent chases passing CI.",
+   "limits": null,
+   "candidates": [
+    "instruction-stacks-change-between-releases",
+    "auto-memory-mostly-had-better-homes",
+    "state-precedence-between-instruction-files",
+    "rules-as-checks-beat-missable-prose",
+    "exposure-checkpoints"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Abandon a failing generated diff before a human sees it rather than patching it.",
+   "quote": "Any failure abandons the diff before a human sees it.",
+   "limits": null,
+   "candidates": [
+    "collect-out-of-diff-context-first",
+    "revert-edit-on-suite-drop",
+    "strip-comments-from-planted-bugs",
+    "abandon-unstopped-trial",
+    "three-channel-action-audit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Named cleanup failure modes: deleting a test that covered behaviour that should stay, and stopping after inlining a flag without propagating.",
+   "quote": "deleting a test that covered behaviour that should stay; stopping after inlining without propagating.",
+   "limits": null,
+   "candidates": [
+    "edit-flags-were-cleanup",
+    "withheld-hunk-flags-mostly-false",
+    "cleanup-failure-code-to-cause",
+    "sole-run-files-before-deleting",
+    "busy-folder-was-a-leak"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "AutoClean removed over 16,000 flags and 1,000,000 lines over a few years; the older Piranha report says 65% of diffs landed unchanged.",
+   "quote": "The older Piranha report (`report.pdf`, 2017-2019) says 65% of diffs landed unchanged.",
+   "limits": "No acceptance rate, cost or model given for AutoClean.",
+   "candidates": [
+    "reviewed-auto-deletions-still-slipped",
+    "report-patch-applicability-apart",
+    "failed-build-detection-loss",
+    "truncate-old-output-with-rerun-marker",
+    "cap-output-with-removed-count"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Dead code makes agent sessions longer and more expensive.",
+   "quote": "They note dead code also makes agent sessions longer and dearer.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "selective-repair",
+    "dynamic-use-edges-for-dead-code",
+    "run-cost-varies-2x",
+    "actionability-filter-beat-llm-judge",
+    "cross-family-skeptic-proposes-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Turn a prose-only rule such as 'never delete a test the brief does not name' into a deterministic land-time check that lists deleted tests and refuses unless an allow-list names each.",
+   "quote": "It refuses unless the brief's may-delete list names each one.",
+   "limits": "Inferred design; not built.",
+   "candidates": [
+    "named-removal-list-checked-at-end",
+    "triage-doc-lines-after-enforcing",
+    "refuse-unnamed-test-removals",
+    "listed-paths-must-exist",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Piranha: tree-sitter rule graph whose rules propagate along edges until nothing matches, with guard filters that refuse unsafe deletes.",
+   "quote": "a rule edits its first match, then `propagate()` follows edges until nothing matches. Deletes carry guard filters",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "admit-rule-into-gate-criteria",
+    "model-audit-of-passing-logs",
+    "llm-survivors-one-fifth-equivalent",
+    "llm-mutants-reproduced-real-bugs"
+   ]
+  }
+ ]
+}

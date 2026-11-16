@@ -1,0 +1,108 @@
+{
+ "source": "notes/items/stripe-dev-blog-selective-test-execution-at-stripe-fast-ci-for-a-50m-line-ruby-m.md",
+ "in_scope": true,
+ "summary": "Study of Stripe's selective test execution, which records the files each test opens and selects tests whose read set meets the change.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Stripe's selective test execution runs a mean of about 5% of tests (median 0.5%) at under 10% of full-run compute.",
+   "quote": "It reports a mean of about 5% of tests run (median 0.5%) at under 10% of full-run compute.",
+   "limits": "No miss rate is given and no full-run audit is named.",
+   "candidates": [
+    "fine-selection-slower-than-run-all",
+    "judge-part-changes-by-whole-run",
+    "selected-tests-passed-full-suite-failed",
+    "refine-to-green-overfits",
+    "guard-fails-closed",
+    "dynamic-selection-time-vs-run-all",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record which files each test opens (an open() hook per process, one scope per test file), invert into a file-to-tests map, and run a test when its recorded read set meets the change.",
+   "quote": "An in-house C++ library loaded with LD_PRELOAD hooks `open` and its variants and follows child processes.",
+   "limits": "Native interceptor stripped by macOS SIP; no Windows equivalent.",
+   "candidates": [
+    "dynamic-selection-time-vs-run-all",
+    "cost-beside-accuracy",
+    "reflection-hid-dependencies-from-selection",
+    "guard-fails-closed",
+    "coverage-selection-misses-import-time-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect changes by content hash of every file, generated ones included, against the base build's inventory, because git diff would miss generated code.",
+   "quote": "hashdeep hashes every file, generated ones included, against the base build's inventory. Git diff would miss generated code.",
+   "limits": null,
+   "candidates": [
+    "reuse-pass-only-at-identical-inputs",
+    "bind-check-to-hash",
+    "hash-tree-per-action",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Selection guardrails: always rerun previously failing tests, always run tests that glob or discover files, and run everything when a file read in the global scope changes.",
+   "quote": "Previously failing tests always rerun. Tests that glob or discover files are \"mandatory\", because a new file was never opened.",
+   "limits": null,
+   "candidates": [
+    "coverage-selection-with-safety-rules",
+    "guard-fails-closed",
+    "empty-selection-is-not-green"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Read-set test selection misses newly added files by design, and a test skipped during recording opens nothing; treat such tests as having unknown dependencies and always run them.",
+   "quote": "Treat a test that skipped or failed during recording as having unknown dependencies and always run it.",
+   "limits": null,
+   "candidates": [
+    "propagate-invalidation",
+    "reflection-hid-dependencies-from-selection",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a new selector in shadow mode first: print both selections for N changes and count which caught each later full-run failure before replacing the old one.",
+   "quote": "Run it in shadow mode first: print both selections for N lanes and count which caught each main-red failure.",
+   "limits": "Inferred design.",
+   "candidates": [
+    "shadow-runs-on-live-sample",
+    "select-changes-with-the-deployed-agent",
+    "shadow-full-suite-for-selector",
+    "measure-checker-on-a-panel",
+    "shadow-then-rollback",
+    "note-is-a-bet"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A new mechanism earns its place only as a replacement: adopt it if it deletes the parts it supersedes; added on top of them, it fails.",
+   "quote": "It passes the subtraction test only as a replacement.",
+   "limits": null,
+   "candidates": [
+    "cheapest-component-ladder",
+    "enforce-advice-at-action-points",
+    "edit-before-create",
+    "note-is-a-bet",
+    "cut-instead-question-on-fixes",
+    "review-checks-correctness-not-need"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pick the selection base by ancestry and record it with the selection so any selection is reproducible.",
+   "quote": "Revision IDs that grow with ancestry let one database query pick the latest completed dataset. That makes any selection reproducible.",
+   "limits": null,
+   "candidates": [
+    "pin-every-input-to-a-commit",
+    "bind-check-to-hash"
+   ]
+  }
+ ],
+ "none_reason": null
+}

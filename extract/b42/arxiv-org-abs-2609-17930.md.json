@@ -1,0 +1,161 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-17930.md",
+ "in_scope": true,
+ "summary": "Preprint building a human-labeled benchmark for locating the first mistake in long agent runs, showing frontier judges do it poorly, and training a small localizer.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Long agent runs fail mostly because one early mistake goes uncaught and unreversed, not because mistakes are frequent.",
+   "quote": "long agent runs fail mostly because one early mistake goes uncaught and unreversed, not because mistakes are frequent.",
+   "limits": "v1 preprint with placeholders and internal conflicts; numbers preliminary.",
+   "candidates": [
+    "one-mistake-wrong-solutions",
+    "early-hint-helped-one-model",
+    "long-runs-mostly-context-replay",
+    "declared-skip-not-early-return",
+    "tutorial-skills-cost-without-gain",
+    "run-diff-flags-dropped-questions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label a step as an error only if it is a state-changing decision, wrong on the evidence available then (not hindsight), and sends the task off every path that could still solve it; never judge observations.",
+   "quote": "It is a state-changing decision. It is wrong on the evidence the agent had then, not in hindsight. It sends the task off every path that could still solve it.",
+   "limits": null,
+   "candidates": [
+    "label-first-unrecoverable-step",
+    "replay-from-flagged-step",
+    "probe-each-found-route",
+    "trajectory-classifiers-failed-silently",
+    "ranked-capped-search-output",
+    "trajectory-rewritten-every-step"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After the first mistake, 69.5% of runs never recover and 38.5% never notice it; after a wrong step the next is wrong 40-58% of the time versus 3-5% after a correct one.",
+   "quote": "after the first mistake, 69.5% of runs never recover. 38.5% never notice the mistake. After a wrong step the next is wrong 40-58% of the time, against 3-5% after a correct one.",
+   "limits": "v1 preprint; numbers preliminary.",
+   "candidates": [
+    "recovered-errors-count-as-failure",
+    "own-unchecked-output-compounds",
+    "one-mistake-wrong-solutions",
+    "agents-grew-test-binaries",
+    "lone-agent-claimed-done-early",
+    "self-review-recovered-none"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "84% of failed runs end on a step that looks fine, and about 43% of failed runs have no single turning point.",
+   "quote": "84% of failed runs end on a step that looks fine. About 43% of failed runs have no single turning point.",
+   "limits": null,
+   "candidates": [
+    "fine-selection-slower-than-run-all",
+    "hand-check-low-success-tasks",
+    "fixed-parent-accumulated-feedback",
+    "audit-reliably-failed-tasks",
+    "error-analysis-before-evaluators",
+    "zero-shot-agent-loops-often"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SWE agents missed 76% of their own mistakes yet solved 72% of tasks because tests and tracebacks caught the errors; noticing a mistake did not raise recovery (76% vs 76%).",
+   "quote": "SWE agents miss 76% of their own mistakes yet solve 72% of tasks, because tests and tracebacks catch the errors. Noticing a mistake did not raise recovery (76% vs 76% in SWE).",
+   "limits": null,
+   "candidates": [
+    "place-checks-by-false-positive-bar",
+    "keep-only-observable-planted-bugs",
+    "clean-context-reviewer-reports",
+    "review-best-run-not-reproduced",
+    "charge-harness-errors-to-harness",
+    "structured-reviewer-cheaper-and-better"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Frontier LLM judges hit the exact first-mistake step on only 7-27% of failed SWE runs; a three-step tolerance roughly doubles that.",
+   "quote": "Frontier judges hit the exact first-mistake step on 7-27% of failed SWE runs. A tolerance of three steps roughly doubles that.",
+   "limits": null,
+   "candidates": [
+    "marker-strings-graded-by-grep",
+    "defective-input-answer",
+    "label-first-unrecoverable-step",
+    "strict-parse-typed-error-fallback",
+    "trajectory-span-checks",
+    "quote-bound-judgment"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Judge model families lean opposite ways: GPT-5.5 over-flags mistakes (SWE recall 82%, precision 61%) while Claude Opus 4.6 under-flags (recall 32%).",
+   "quote": "GPT-5.5 over-flags (SWE recall 82%, precision 61%), and Claude Opus 4.6 under-flags (recall 32%).",
+   "limits": null,
+   "candidates": [
+    "comment-leak-hid-equivalence",
+    "agent-review-precise-pipeline-broad",
+    "spec-clarity-judges-low-recall",
+    "cross-family-judge-panel",
+    "review-filter-traded-recall",
+    "judge-direction-bias"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Action faults are 45% of mistakes but only 35% of them are root faults; most are fallout from earlier reasoning or planning errors.",
+   "quote": "Action faults are 45% of mistakes, but only 35% are root faults; most are fallout from earlier reasoning or planning errors.",
+   "limits": null,
+   "candidates": [
+    "recovered-errors-count-as-failure",
+    "generated-tests-trigger-not-detect",
+    "exclude-environment-faults-from-comparisons",
+    "own-unchecked-output-compounds",
+    "poka-yoke-tool-arguments",
+    "precise-flake-classifier-missed-faults"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two LLM judges agreed on 10 error families (kappa 0.66) but not on 88 fine categories (0.30): fine failure taxonomies do not reproduce.",
+   "quote": "Two LLM judges agree on families (kappa 0.66) but not fine categories (0.30).",
+   "limits": null,
+   "candidates": [
+    "fine-selection-slower-than-run-all",
+    "judges-agree-two-thirds",
+    "first-broken-stage-labeler",
+    "scalar-feedback-hurts-transfer",
+    "judge-refused-transcripts",
+    "taxonomy-checklist-for-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score step-labeled runs with a stickiness ratio: the chance of a wrong step after a wrong step versus after a correct one.",
+   "quote": "a stickiness ratio (chance of a wrong step after a wrong step versus after a correct one)",
+   "limits": null,
+   "candidates": [
+    "score-each-test-by-split",
+    "report-score-ceiling",
+    "two-by-two-checker-grid",
+    "fold-then-fuzzy-quote-check",
+    "run-disagreement-rate",
+    "pass-at-k-estimator"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 4B localizer used for best-of-N selection reached 90.2% on Terminal-Bench 2.0 and 78.0% on SWE-bench Verified.",
+   "quote": "Best-of-N selection by P(correct) reaches 90.2% on Terminal-Bench 2.0 and 78.0% on SWE-bench Verified (Fig. 4).",
+   "limits": "v1 reports no localizer accuracy; compares against other agents' pass@1, not single-sample or oracle lines; SWE gain about 2 points; costs N runs.",
+   "candidates": [
+    "trained-verifier-below-pass-at-k",
+    "discriminating-tester-lifts-selection",
+    "unlabelled-flakes-inflated-recall",
+    "oracle-best-of-n-inflates",
+    "benchmark-signals-fail-on-real-outcomes",
+    "prm-search-exploits-verifier"
+   ]
+  }
+ ]
+}

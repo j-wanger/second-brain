@@ -1,0 +1,163 @@
+{
+ "source": "notes/items/addyosmani-com-blog-audit-your-agent-files.md",
+ "in_scope": true,
+ "summary": "Study note on Addy Osmani's post on auditing agent configuration files, with linked smells and ablation papers.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent configuration decays: each mistake adds a rule, rules are never removed, the file grows and adherence drops; cut it back periodically.",
+   "quote": "Decay cycle: the agent errs, someone adds a rule, the file grows and adherence drops.",
+   "limits": null,
+   "candidates": [
+    "in-session-loop-removal-raised-breaks",
+    "diet-maps-every-cut-rule",
+    "refuse-unnamed-test-removals",
+    "rule-file-layout-no-effect",
+    "one-mistake-wrong-solutions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep in a context file only what the model cannot infer (how to run checks, what is expensive, what must not be touched); put hard constraints in a test, hook or permission.",
+   "quote": "Hard constraints belong \"in a test, hook, or permission rather than leaving it as prose.\"",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "per-file-context-budgets",
+    "context-imports-silently-dropped",
+    "scoped-hook-scan-capped-feedback",
+    "model-shaped-test-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Config audit: archive with a one-command restore, run a diagnostic and review memory, remove what is flagged, run a real task without it as a smoke test, then keep or restore.",
+   "quote": "archive with a one-command restore; run the in-session `/doctor` and review `/memory`; remove what is flagged; run a real task without it, \"a smoke test, not a proof\"; keep or restore.",
+   "limits": "A removal run is a smoke test, not a proof.",
+   "candidates": [
+    "mutate-owner-confirm-red",
+    "restore-config-from-trusted-base",
+    "instruction-file-edit-rules",
+    "test-pruning-collateral",
+    "replay-from-flagged-step"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Lint leakage (restating what a tool enforces) hit 62% of agent context files across 100 repos, detected by an LLM at 93% precision; conflicting instructions were detected at only 57% precision.",
+   "quote": "lint leakage, restating what a tool enforces, hit 62% of files, found by an LLM at 93% precision. Conflicting instructions were detected at only 57% precision.",
+   "limits": null,
+   "candidates": [
+    "compress-proposed-instructions",
+    "rule-match-classifier-overcredited",
+    "context-files-add-cost-not-success",
+    "agent-code-more-verbose-and-eroded",
+    "auto-memory-mostly-had-better-homes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 288 ablation runs correctness stayed flat within about 10 to 15 points; a note that the full suite is slow cut blind full-suite runs from 3.67 to 1.67 per cell.",
+   "quote": "correctness stayed flat, within about 10 to 15 points. A note that the full suite is slow cut blind full-suite runs from 3.67 to 1.67 per cell.",
+   "limits": "Exploratory (n=4, p=0.25).",
+   "candidates": [
+    "cost-warning-changed-process",
+    "cut-suite-kill-loss-stable-later",
+    "solver-refinement-trades-error-types",
+    "quick-suite-always-slow-tiers-by-path",
+    "coverage-blind-to-correctness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Anthropic removed over 80% of Claude Code's system prompt with no measurable loss on unnamed internal evals.",
+   "quote": "Anthropic removed over 80% of Claude Code's system prompt with \"no measurable loss\" on unnamed internal evals.",
+   "limits": "Evals unnamed and model-specific.",
+   "candidates": [
+    "summary-ranks-below-rebuilt-prompt",
+    "scope-judge-vetoed-then-dropped",
+    "persist-state-before-context-loss",
+    "rule-placement-compliance",
+    "vendor-harness-no-measurable-gain"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Only skill names and descriptions load, so an unused skill costs confusion more than tokens.",
+   "quote": "Only skill names and descriptions load, so an unused skill costs confusion more than tokens.",
+   "limits": null,
+   "candidates": [
+    "tool-descriptions-on-demand-cut-tokens",
+    "parallel-change-steps",
+    "spec-repair-small-overall-gain",
+    "tag-timing-failures-load-bound",
+    "skill-compression-cut-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Find rules already held by a tool by grepping the tool for its refusal rather than asking an LLM, and shrink such lines to a pointer.",
+   "quote": "Check it by grepping the tool for its refusal, not with an LLM.",
+   "limits": null,
+   "candidates": [
+    "pointer-left-for-enforced-rule",
+    "malware-drove-installed-agent-clis",
+    "instruction-file-edit-rules",
+    "rules-as-checks-beat-missable-prose",
+    "lenses-stand-down-for-scanners"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Include agent memory in config audits: stale preferences outlive cleaned rule files.",
+   "quote": "Add memory to the audit. Stale preferences outlive clean rule files.",
+   "limits": null,
+   "candidates": [
+    "stale-use-probe",
+    "distilled-skill-beats-cleaned-traces",
+    "drop-stale-before-exposure",
+    "memory-citations-checked-before-use",
+    "scoped-hook-scan-capped-feedback"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Delete obsolete rule text in the same change that alters the tool (event trigger) rather than on a calendar audit, which becomes ritual.",
+   "quote": "A calendar audit. It becomes ritual.",
+   "limits": "Inferred.",
+   "candidates": [
+    "mutate-instruction-files",
+    "rule-enforcement-audit-bins",
+    "one-rule-set-every-trigger",
+    "loaded-by-relevance-share",
+    "probe-text-then-check-behaviour"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When ablating a context component, score it on the failure it claims to prevent and log process measures, since overall outcome rates barely move.",
+   "quote": "Score each gene on the failure it claims to prevent, since overall catch rate barely moves.",
+   "limits": "Inferred.",
+   "candidates": [
+    "process-identity-before-signal",
+    "assert-removal-moved-mutation-not-coverage",
+    "admit-rule-into-gate-criteria",
+    "time-bound-measures-the-platform",
+    "borrowed-numbers-failed-recheck"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A one-line note on what is expensive can change agent behaviour cheaply, but a binding check remains the reliable version.",
+   "quote": "a one-line note on what is expensive changed behaviour cheaply in the ablation.",
+   "limits": null,
+   "candidates": [
+    "spec-and-tests-cover-each-other",
+    "agents-miss-stale-tests",
+    "actionability-filter-beat-llm-judge",
+    "hook-install-doctor",
+    "review-only-the-anomalies"
+   ]
+  }
+ ]
+}

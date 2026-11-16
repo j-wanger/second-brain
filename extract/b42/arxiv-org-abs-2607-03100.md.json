@@ -1,0 +1,133 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-03100.md",
+ "in_scope": true,
+ "summary": "Paper and code (Flow-A11y) for flow-aware accessibility testing where a browser agent records an event trace and an LLM judges only cited, mechanically resolved evidence.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Separate execution from assessment: record what happened once, let the model judge only what the record contains, and mechanically check its citations, so it cannot invent behaviour it never saw.",
+   "quote": "Their answer is to record the event chain first, then only let the model judge what the record contains, and mechanically check its citations.",
+   "limits": null,
+   "candidates": [
+    "see-and-use-rubric-on-discordant-pairs",
+    "quote-bound-judgment",
+    "point-of-use-memory-judge",
+    "audited-fallback-after-holds",
+    "evidence-predicate-judge",
+    "record-marks-own-completion"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before calling the model, check each criterion's required evidence fields: missing gives incomplete, irrelevant gives not_applicable, and the model is never called in either case.",
+   "quote": "Required fields missing: `incomplete`. Present but irrelevant (no media on the page): `not_applicable`. The model is never called in either case.",
+   "limits": null,
+   "candidates": [
+    "incomplete-candidate-blocks-batch",
+    "refuse-incomplete-lessons",
+    "declared-evidence-kinds",
+    "coverage-from-the-trace",
+    "default-fail-evidence-verifier",
+    "correction-pressure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A resolver walks each cited dotted or indexed path through the evidence JSON; a missing key, out-of-range index or empty value is unresolved, and an unsupported fail or warning is downgraded to incomplete.",
+   "quote": "It walks each dotted or indexed path through the evidence JSON. A missing key, an out-of-range index or an empty value counts as unresolved. An unsupported fail or warning is downgraded to `incomplete`.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "cited-memory-raised-merge-rate",
+    "see-and-use-rubric-on-discordant-pairs",
+    "contamination-evidence-tiers",
+    "evidence-gate-raised-resolve",
+    "resolve-temp-root-once"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-family deterministic rules require direct evidence for a fail, such as a keyboard-caused focus event in the same step; a fail with only indirect evidence becomes a warning.",
+   "quote": "A fail with only indirect evidence becomes a warning.",
+   "limits": "870 lines of hand-written special cases.",
+   "candidates": [
+    "evidence-sufficiency-step-marker",
+    "judge-drifts-to-later-symptoms",
+    "probation-for-new-checks",
+    "regex-trajectory-symbols",
+    "summary-claim-attribution-check",
+    "evidence-predicate-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before scoring, scan generated artifacts for oracle values to detect leakage of hidden labels.",
+   "quote": "A leakage check scans generated artifacts for oracle values before scoring.",
+   "limits": null,
+   "candidates": [
+    "scan-learned-text-for-training-specifics",
+    "fatal-and-advisory-leak-scan",
+    "search-picked-lookup-table-hack",
+    "generator-plus-checker",
+    "grader-owns-the-tests",
+    "harvest-wrong-outputs-as-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On one run of 17 scenarios (765 rows, 31 oracle failures), exact accuracy was 45.6% against 3.3% for a naive browser-agent audit; fail precision 41.4%, recall 38.7%.",
+   "quote": "Exact accuracy was 45.6% against 3.3% for a naive browser-agent audit. That baseline marked 94.5% of rows incomplete, so it is weak. Fail precision was 41.4%, recall 38.7%.",
+   "limits": "One run; only 31 positives; baseline marked 94.5% of rows incomplete so it is weak.",
+   "candidates": [
+    "constraint-evidence-raised-step-accuracy",
+    "reasoning-gain-small-at-cost",
+    "accuracy-split-by-cut-fields",
+    "evidence-predicate-judge",
+    "quote-bound-judgment",
+    "judge-per-dimension-with-insufficient-label"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Against an earlier pipeline, grounding raised fail precision from 23.5% and cut recall from 72.7%; API calls fell from 609 to 203 and invalid references from 35 to 0.",
+   "quote": "Against an earlier pipeline, precision rose from 23.5% and recall fell from 72.7%. API calls fell from 609 to 203. Invalid references fell from 35 to 0.",
+   "limits": "Authors call it descriptive; denominators and several parts differ; uncontrolled ablation; 31 positives from one run.",
+   "candidates": [
+    "comment-leak-hid-equivalence",
+    "agent-review-precise-pipeline-broad",
+    "spec-clarity-judges-low-recall",
+    "review-filter-traded-recall",
+    "secret-scanners-mostly-false-alarms",
+    "models-detect-ambiguity-poorly"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The zero invalid references was partly built in: a canonicalizer rewrote common model aliases to valid paths and silently dropped unresolved refs when at least one resolved.",
+   "quote": "When at least one ref resolves, it silently drops the unresolved ones.",
+   "limits": null,
+   "candidates": [
+    "published-scores-above-reruns",
+    "memory-citations-checked-before-use",
+    "surface-permission-denials",
+    "language-server-silently-partial",
+    "reference-executable-raised-validity-only",
+    "cost-split-by-outcome"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A citation that resolves proves the cited field exists, not that it supports the claim; path resolution checks only form, so rules on content must do the real work.",
+   "quote": "A resolvable path proves the field exists, not that it supports the claim. Path resolution checks only form.",
+   "limits": null,
+   "candidates": [
+    "rules-need-conditions-patterns-cannot-encode",
+    "memory-can-raise-task-outcomes",
+    "cited-memory-raised-merge-rate",
+    "turn-level-opportunity-verifier",
+    "evidence-sufficiency-step-marker",
+    "declarative-structural-checks"
+   ]
+  }
+ ]
+}

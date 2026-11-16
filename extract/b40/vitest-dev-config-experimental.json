@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/vitest-dev-config-experimental.md",
+ "in_scope": true,
+ "summary": "Study note on Vitest 5.1's recorded runtime dependencies and --since-last-run test selection for agents, read against source.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Select tests from dependencies recorded at runtime (modules actually evaluated per test file) instead of the static import graph, and run a test when its recorded set meets the changed files.",
+   "quote": "Otherwise a test runs when its recorded set meets the changed set.",
+   "limits": "Blind to files read with fs, externalized modules, and files no test loaded last time.",
+   "candidates": [
+    "coverage-deps-include-mocks",
+    "reverse-dependency-test-selection",
+    "one-hop-static-reach-test-baseline",
+    "coverage-selection-misses-import-time-code",
+    "coverage-selection-with-safety-rules"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Static import graphs overcount test dependencies (uncalled dynamic imports, mocked modules) and a Git baseline fails agents because it is empty right after a commit.",
+   "quote": "it counts imports a test never loads, such as uncalled dynamic imports and modules behind `vi.mock` factories. A Git baseline also fails agents: `--changed` is empty right after a commit and needs a repository.",
+   "limits": null,
+   "candidates": [
+    "coverage-deps-include-mocks",
+    "one-hop-static-reach-test-baseline",
+    "context-imports-silently-dropped",
+    "negative-change-budget",
+    "memory-fit-for-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent instruction: run only affected tests after each edit, and the whole suite once before finishing.",
+   "quote": "The recipe gives agents a two-line AGENTS.md snippet: `--since-last-run` after each edit, the whole suite once before finishing.",
+   "limits": null,
+   "candidates": [
+    "revert-edit-on-suite-drop",
+    "advisory-selection-before-promotion",
+    "quick-suite-always-slow-tiers-by-path",
+    "reverse-dependency-test-selection",
+    "run-only-agent-added-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Failed until pass: every test file that failed in its last run joins every later selection until it passes, because the cause can lie outside its recorded files.",
+   "quote": "adds every test file that failed in its last run to the selection, \"until it passes\", because the cause can lie outside the recorded files.",
+   "limits": null,
+   "candidates": [
+    "coverage-selection-with-safety-rules",
+    "reuse-pass-only-at-identical-inputs",
+    "refine-to-green-overfits",
+    "rerun-and-env-change-states",
+    "label-first-unrecoverable-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Honesty rules for selection records: a test with no record always runs, and a partial run may only extend a record, never create one.",
+   "quote": "A partial run (`-t`, `.only`) may only extend an existing record, never create one.",
+   "limits": null,
+   "candidates": [
+    "key-pass-by-environment",
+    "coverage-selection-with-safety-rules",
+    "select-cases-by-changed-rules",
+    "short-loaded-prose-held",
+    "advisory-selection-before-promotion"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Recorded-dependency selection misses files read with fs, externalized imports, files with checkout-set past mtimes, and a newly created .env file.",
+   "quote": "Named blind spots: files read with `fs` (fixtures), imports of externalized modules, file times set in the past by a checkout, and a file no test loaded last time.",
+   "limits": "Read from docs and source; not run.",
+   "candidates": [
+    "reverse-dependency-test-selection",
+    "untracked-file-changed-merge-result",
+    "stateless-subagents",
+    "rerun-and-env-change-states",
+    "recurring-class-scan-replayed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Test selection is not the gate: run the full suite before finishing, since no selection on one platform can pick platform-only tests.",
+   "quote": "Treating selection as the gate. Vitest itself says run the full suite before finishing.",
+   "limits": null,
+   "candidates": [
+    "advisory-selection-before-promotion",
+    "selected-tests-passed-full-suite-failed",
+    "shadow-full-suite-for-selector",
+    "test-admission-gate",
+    "quick-suite-always-slow-tiers-by-path"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An mtime baseline for change detection is unreliable across fresh clones and worktree copies; diff against a shared merge base instead.",
+   "quote": "Fresh clones and worktree copies set file times arbitrarily, and the docs warn about it.",
+   "limits": null,
+   "candidates": [
+    "count-only-failures-the-change-caused",
+    "offline-validation-on-fresh-trees",
+    "repeat-new-tests-before-merge",
+    "parallel-tasks-collide-in-shared-files",
+    "scan-whole-changed-files"
+   ]
+  }
+ ]
+}
