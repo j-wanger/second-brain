@@ -2,7 +2,7 @@
 name: Check for headroom before a powered run
 kind: technique
 attached_to:
-  - {to: preregister-runs-keep-failures, as: technique}
+  - {to: small-gaps-need-intervals, as: technique}
 ---
 Before the powered run of a preregistered experiment, run a headroom check; if it finds no room to improve, stop the run and report the null.
 
@@ -11,3 +11,4 @@ Before the powered run of a preregistered experiment, run a headroom check; if i
 
 ## History
 - 2026-11-16 b15: created from veriker admit-only-what-rederives
+- 2026-11-16 f-b15: moved from preregister-runs-keep-failures to small-gaps-need-intervals, beside power-before-running (verifier b15: sizing and stopping a comparison before it runs is already covered there; the b15 store_gap was wrong)

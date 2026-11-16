@@ -17,8 +17,6 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/arxiv-org-abs-2607-03691.md: 35 releases of one coding-agent harness run with the model fixed and self-hosted, so no silent provider updates
 - notes/items/arxiv-org-abs-2610-38610.md: each recorded repair score names its executor (model id, harness version, decoding settings), so scores go stale when the model behind a pinned name changes (unmeasured)
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md: reasoning effort changes cost 2-4x and outcome direction by model, so pin it beside the model in the run record and treat any change as a new baseline (unmeasured)
-- notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md: when the harness decides a task is done, the human becomes a messenger, so changes to the loop itself are to be kept legible (unmeasured, no mechanism given)
-- notes/items/parsimony-lasu-dev.md: each record carries hashes of its patches and results, the analyzer commit and the Python version; the task population is frozen before scores are viewed (unmeasured)
 - notes/items/arxiv-org-abs-2410-03492.md: record provider route, exact model string, sampling settings, date and repeat count with each run, and freeze sampling settings per run series (unmeasured)
 - notes/items/arxiv-org-abs-2505-20411.md: SWE-rebench runs every model in one minimal scaffold with one system prompt and fixed settings, so scores compare models, not scaffolds (unmeasured)
 
@@ -35,3 +33,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b15: log-compaction-per-run (technique) attached from OpenAI's compaction-summary misalignment reports; statement unchanged
 - 2026-11-16 b16: refined with the benchmark-nondeterminism study; provider-and-settings-move-the-mean (evidence+) attached; statement unchanged
 - 2026-11-16 b16: refined with SWE-rebench; statement unchanged
+- 2026-11-16 f-b15: Ronacher's The Coming Loop line removed (verifier b15: a wish for legible loop changes says nothing about recording versions); Parsimony line removed and split to pin-metric-tool-version and preregister-runs-keep-failures (verifier b15: the analyzer is the scoring tool, not the harness); statement unchanged

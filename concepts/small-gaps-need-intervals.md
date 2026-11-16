@@ -56,3 +56,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b16: refined with the benchmark-variance study; seed-spread-below-item-interval and item-subsets-raise-variance (evidence+), analytic-accuracy-interval (technique) attached; statement unchanged
 - 2026-11-16 b16: api-scores-move-between-reruns (evidence+) and prediction-interval-stopping-rule (technique) attached from the benchmark-nondeterminism study; statement unchanged
 - 2026-11-16 b16: seed-spread-on-coding-agent-runs (evidence+) attached from SWE-rebench; statement unchanged
+- 2026-11-16 f-b15: headroom-check-before-power-run (technique) attached, moved from preregister-runs-keep-failures (verifier b15: it sits beside power-before-running); statement unchanged

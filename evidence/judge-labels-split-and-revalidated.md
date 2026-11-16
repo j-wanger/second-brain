@@ -1,4 +1,5 @@
 ---
+merged_into: audit-judge-against-humans
 name: Validate a judge on a held-out label split, and again after changes
 kind: technique
 attached_to:
@@ -11,3 +12,4 @@ Validate each model judge on 50-100 human labels split 75/25 into iteration and 
 
 ## History
 - 2026-11-16 b15: created from Arize's agent-evals tutorial
+- 2026-11-16 f-b15: merged into audit-judge-against-humans (verifier b15: the same technique, created only because of the word cap)

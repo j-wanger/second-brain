@@ -25,6 +25,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 ## Also relevant
 - check-the-scoring-instrument
 - feedback-names-the-failure
+- freeze-accepted-stages
 - hacks-spread-between-agents
 - select-changes-with-the-deployed-agent
 

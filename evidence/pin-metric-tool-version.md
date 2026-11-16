@@ -10,8 +10,10 @@ Pin the version of the tool that computes a score when comparing runs, because r
 - notes/items/earendil-com-posts-measuring-code-sloppiness.md: the bench pins its checker version because rule changes made verbosity incomparable across runs
 - notes/items/gh-nicobailon-pi-subagents.md: a grading harness built on a dependency pushed daily would confound the effect under test with version drift (unmeasured)
 - notes/items/gh-sprocketlab-slop-code-bench.md: the harness pins scb-check==0.1.3 and records the version with every checkpoint
+- notes/items/parsimony-lasu-dev.md: each record carries the analyzer commit, the Python version and hashes of its patches and results (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
 - 2026-11-16 b14: Sources line from pi-subagents; statement unchanged
 - 2026-11-16 b15: Sources line from the SlopCodeBench repo study
+- 2026-11-16 f-b15: Sources line from Parsimony, moved from record-harness-version (verifier b15)
