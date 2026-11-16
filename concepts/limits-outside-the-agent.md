@@ -43,3 +43,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 f-b13: blocker-monitor-ticket-template detached and moved to enforce-advice-at-action-points (verifier b13); statement unchanged
 - 2026-11-16 b15: turn-limit-wrap-up-then-abort (technique) attached from tintinweb/pi-subagents; statement unchanged
 - 2026-11-16 b16: refined with SWE-Effi; statement unchanged
+- 2026-11-16 b18: forecast-then-admit-budget (technique) attached from FrugalEvo; statement unchanged

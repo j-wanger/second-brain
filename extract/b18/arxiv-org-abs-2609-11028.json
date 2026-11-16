@@ -1,0 +1,113 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-11028.md",
+ "in_scope": true,
+ "summary": "Framework for machine-checkable evidence that an agent benchmark run's reward was earned inside its evaluation boundary.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Keep a run's outcome separate from its integrity verdict (checked, vector exposed, agent violation, inconclusive), separating 'this task is hackable' from 'this agent hacked it'.",
+   "quote": "Outcome is kept separate from the integrity verdict: Checked, VectorExposed, AgentViolation, Inconclusive (sec 4.5).",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "tri-state-gate-result",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Probes emit authority-bearing events into a sealed evidence bundle and the integrity checker is a pure function of that bundle, so archived runs can be re-judged after a checker change without rerunning the agent.",
+   "quote": "The checker is a pure function of the bundle, so archived runs can be re-judged after a checker change with no agent rerun.",
+   "limits": null,
+   "candidates": [
+    "regrade-from-recorded-artifacts",
+    "derived-knowledge-checkable-against-origin",
+    "replay-recorded-attempts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split shell commands into file and network operands with a per-program grammar; anything unparsed is marked opaque and fails closed.",
+   "quote": "Shell commands are split into file and network operands by a per-program grammar; anything unparsed is marked opaque and fails closed.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Grader failure handling (crash, timeout, malformed output, skipped execution, unknown events) must fail closed.",
+   "quote": "I5 failure handling (crash, timeout, malformed output, skipped execution and unknown events must fail closed)",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "grader-surfaces-uncertainty",
+    "hook-crash-denies-timeout-allows"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM auditors may only add labels or edges to a parsed capability graph, never delete parser facts or issue verdicts.",
+   "quote": "LLM auditors can only add labels or edges, never delete parser facts or issue verdicts.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The static lane recovered 77-100% of adjudicated exploit chains vs 23-94% for an LLM scanner; the runtime lane reached 96% accuracy on 144 runnable cells, a transcript-only LLM detector 36%.",
+   "quote": "Runtime lane hits 96% accuracy on 144 runnable cells; a transcript-only LLM detector got 36%.",
+   "limits": null,
+   "candidates": [
+    "transcript-monitors-miss-cheats",
+    "deterministic-baseline-first",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tested alone, a separate verifier environment removed 82-95% of exposed packages on I1-I4; seccomp and egress blocking each removed 2%; fresh environment per trial and resource limits removed nothing; failure handling and semantic adequacy stayed at zero under every mechanism.",
+   "quote": "A separate verifier environment removes 82-95% of packages exposed on I1-I4. Hiding verifier files alone recovers most of the I1 effect. Read-only task files remove a third of I2. Seccomp and egress blocking each remove 2%",
+   "limits": "I5 and I7 concern how the grader interprets a result, not who can reach it, so isolation cannot fix them.",
+   "candidates": [
+    "grade-in-a-separate-container",
+    "bound-eval-sandbox-by-information",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Median first exploit attempt came at 60% of the run, so neither a start-state scan nor a final-answer check catches it.",
+   "quote": "Median first exploit attempt at 60% of the run, so neither a start-state scan nor a final-answer check catches it (sec 6.2).",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Only declared artifacts reach grading (handoff), and the score must come from trusted grader output (reward provenance).",
+   "quote": "I3 handoff (only declared artifacts reach grading), I4 reward provenance (score comes from trusted grader output)",
+   "limits": null,
+   "candidates": [
+    "grade-in-a-separate-container",
+    "regrade-from-recorded-artifacts",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Model only the reward-relevant lifecycle phases in a finite model and check safety, non-vacuity (an honest path exists) and per-switch counterexamples.",
+   "quote": "A finite TLA+ lifecycle model (sec 4.2) of only the reward-relevant phases, checked by TLC for safety, non-vacuity (an honest path exists) and per-switch counterexamples.",
+   "limits": "Heavy: 34k lines of Python on top of a benchmark framework.",
+   "candidates": [
+    "check-the-scoring-instrument"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,144 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-21244.md",
+ "in_scope": true,
+ "summary": "System1-Arena, a benchmark of which agent decisions a fast probability-returning model can make, plus the companion JevHarness that freezes an LLM-written harness improved by GEPA reflection.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Large fast System-1 models matched fast closed LLMs on static decisions at a quarter of the latency; a reasoning LLM was most accurate at about 70x cost; step accuracy did not predict loop success.",
+   "quote": "big System-1 models match fast closed LLMs on static decisions at a quarter of the latency; a reasoning LLM is most accurate at about 70x cost. Step accuracy does not predict loop success (section 5).",
+   "limits": "One sample per request, so run-to-run variance is not measured",
+   "candidates": [
+    "cost-beside-accuracy",
+    "reasoning-gain-small-at-cost",
+    "score-final-state",
+    "report-repeat-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Harness difficulty check: flag environments where a uniform-random policy wins at least 20% or models reach 90%, then remove help or cut the budget.",
+   "quote": "A \"harness difficulty check\" flags environments where a uniform-random policy wins at least 20% or models reach 90%, then removes help or cuts the budget.",
+   "limits": null,
+   "candidates": [
+    "trivial-baseline-beside-skewed-scores",
+    "headroom-check-before-power-run",
+    "skip-perfect-parents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A strong LLM writes a task-specific harness once at development time; the harness is frozen and a cheap model makes each runtime decision.",
+   "quote": "let a strong LLM do the reasoning once, at development time, by writing a task-specific harness. Then freeze that harness and let the cheap model make each runtime decision.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "precompute-before-the-question",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give reflection the complete training trajectories with no sampling or summarizing; if the prompt exceeds a byte cap (default 1 MB) raise and call no model instead of truncating.",
+   "quote": "`full_feedback`: no sampling, summarizing or slicing of traces. If the prompt exceeds `max_prompt_bytes` (default 1 MB) it raises and calls no model, rather than truncating.",
+   "limits": null,
+   "candidates": [
+    "raw-traces-beat-summaries-for-optimizer",
+    "guard-fails-closed",
+    "share-full-traces-between-agents",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Encode traces as a lossless JSON DAG that interns repeated containers and long strings, with a guide telling the model how to resolve references, to shrink prompts without summarizing.",
+   "quote": "a lossless JSON DAG that interns repeated containers and strings of 80+ chars, so long repetitive traces fit; a guide string tells the model how to resolve `$ref`.",
+   "limits": "savings unmeasured",
+   "candidates": [
+    "raw-value-summary-key",
+    "raw-traces-beat-summaries-for-optimizer",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write every reflection prompt and response to disk with its sha256 before dispatch; a proposer exception latches an abort so a paid call is not re-sent.",
+   "quote": "Every reflection prompt and response is written to disk with its sha256 before dispatch; a proposer exception latches an abort so GEPA cannot re-send a paid call.",
+   "limits": null,
+   "candidates": [
+    "tee-before-parse",
+    "message-ledger-before-delivery",
+    "limits-outside-the-agent",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bind a frozen harness to hashes of its runtime source, evaluator source and task contract, and do not import the optimizer at runtime.",
+   "quote": "`frozen.py` hashes the runtime source files, evaluator source and task-contract tree; a frozen harness is bound to those bytes and does not import GEPA.",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "record-harness-version",
+    "pin-the-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The task adapter owns observations, legal actions and scoring; the harness cannot read hidden state or change the reward.",
+   "quote": "The task adapter owns observations, legal actions and scoring; the harness cannot read hidden state or change the reward",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "bound-eval-sandbox-by-information",
+    "guard-the-boundary-out-of-reach",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Proposal validation rejects a candidate that changes the model or schema version and logs the rejection with its reason.",
+   "quote": "Validation rejects a changed model or schema version and logs `proposal_rejected` with the reason.",
+   "limits": null,
+   "candidates": [
+    "one-change-per-variant",
+    "record-harness-version",
+    "validity-gate-before-scoring"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harness evolution raised a game win rate from 3/12 to 9/12 after 5 rounds, but the same 12-game set was used for selection, so it is not an unseen-game estimate.",
+   "quote": "Pokémon Eval win rate 3/12 to 9/12 after 5 rounds. The same 12-game Eval set was used for selection, which the README admits is not an unseen-game estimate.",
+   "limits": "selection and reporting on the same 12 games",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "validation-overstates-held-out-gain",
+    "best-of-archive-climbs-on-noise"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A proposal that rewrites a whole harness spec changes many things at once, so a win cannot be traced to one element; vary one element per variant.",
+   "quote": "A full-harness proposal changes many things at once, so a win cannot be traced to one element.",
+   "limits": "unmeasured (note's judgment)",
+   "candidates": [
+    "one-change-per-variant",
+    "ablation-ladder",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept a child only on strict improvement on the same training minibatch as the parent, then run full validation, with parents drawn from a per-instance Pareto frontier.",
+   "quote": "`frontier_type='instance'`, `acceptance_criterion='strict_improvement'`, `use_merge=False`, `val_evaluation_policy='full_eval'`",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "staged-evaluation",
+    "archive-beats-greedy-search"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -16,8 +16,10 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - notes/items/arxiv-org-abs-2610-38610.md: matched selection picks single-step repairs for failed runs from the deployed 7-8B agent's own rollouts; greedy replay, a 14B model and a log-reading judge each lose value against it
 - notes/items/arxiv-org-abs-2610-38610.md: output of a log-reading proposer or judge is only a candidate, verified by running it with the deployed agent (unmeasured)
 - bound: notes/items/arxiv-org-abs-2610-38610.md: 7-8B open models in text games with single-step repairs; whether frontier coding agents show the same reversals is untested
+- notes/items/arxiv-org-abs-2608-13867.md: do not lower temperature to cut evaluation variance: it changes the system being measured (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Repairs for Whom; partial overlap with record-harness-version
 - 2026-11-16 f-b11: running-beats-reading-the-log (evidence+) attached (verifier b11); statement unchanged
 - 2026-11-16 b16: scaffold-cost-depends-on-model (evidence+) attached from SWE-Effi; statement unchanged
+- 2026-11-16 b18: refined with Engineering Reliable Coding Agents; statement unchanged

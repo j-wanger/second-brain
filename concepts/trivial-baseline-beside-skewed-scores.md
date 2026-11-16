@@ -17,3 +17,4 @@ When one label dominates the data, a classifier can score high accuracy or F1 by
 ## History
 - 2026-11-16 b12: created from the LLM flaky-test classification study; no idea names the trivial predictor on skewed data (cost-beside-accuracy's baselines are budget-matched systems)
 - 2026-11-16 b16: refined with SWE-rebench; statement unchanged
+- 2026-11-16 b18: random-policy-difficulty-check (technique) attached from System1-Arena; statement unchanged

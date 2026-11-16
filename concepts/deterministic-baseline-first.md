@@ -49,3 +49,8 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 f-b15: refined with Arize's agent evals from traces (counted line), moved from error-analysis-before-evaluators (verifier b15); testdesiderata gloss shortened for room; statement unchanged
 - 2026-11-16 f-b15: earendil and reviewdog glosses shortened for room; statement unchanged
 - 2026-11-16 b17: refined with EvilGenie (counted line); statement unchanged
+- 2026-11-16 b18: expressibility-audit-before-spend and search-replace-blocks-code-builds-diff (technique) attached from the act-context study; statement unchanged
+- 2026-11-16 b18: command-regex-then-model-confirm (technique) attached from SWE-Bench Pro Verified; statement unchanged
+- 2026-11-16 b18: runtime-evidence-beat-transcript-detector (evidence+) attached from BenchShield; statement unchanged
+- 2026-11-16 b18: offline-run-refuses-api-key (technique) attached from When Agent Evaluation Becomes Unreliable; statement unchanged
+- 2026-11-16 b18: strong-model-writes-frozen-harness (technique) attached from System1-Arena; statement unchanged

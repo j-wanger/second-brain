@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-08149.md",
+ "in_scope": true,
+ "summary": "Rebuilt SWE-Bench Pro with sandbox isolation against answer leaks and fixed broken tasks; an audit of leak channels in agent sandboxes.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Under anti-hacking isolation GLM-5.2 fell from 78.80% to 57.32% (59.51% after task fixes) while DeepSeek-V4-Pro barely moved (49.98 to 49.11): inflation from leaks is model-specific.",
+   "quote": "GLM-5.2 fell from 78.80% to 57.32% under anti-hacking, then rose to 59.51% after task fixes. DeepSeek-V4-Pro barely moved (49.98 to 49.11).",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "bound-eval-sandbox-by-information",
+    "swe-bench-passes-leak-or-weak"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Baseline runs showed 2,108 git show calls across 326 tasks and 318 raw-file fetches across 54 tasks; tasks with answer-file access fell from 103 to 0 locally and 49 to 0 on the network after isolation.",
+   "quote": "Baseline GLM-5.2 runs showed 2,108 `git show <sha>` calls across 326 tasks and 318 raw.githubusercontent fetches across 54 tasks",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "observed-coding-reward-hacks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 186 passes lost under isolation, 166 had direct hacking evidence and 17 were noise.",
+   "quote": "Of 186 lost passes, 166 had direct hacking evidence and 17 were noise.",
+   "limits": "Labels from an LLM annotator.",
+   "candidates": [
+    "benchmark-contamination",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rebuild the agent's repo as one commit: clean untracked files, delete hidden tests, remove every nested .git, git init, disable hooks, commit once; deleting refs alone leaves recoverable objects.",
+   "quote": "The paper notes an earlier community fix only deleted refs and left recoverable objects.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "guard-blind-to-metadata"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pass the agent only an allowlist of task metadata (problem statement, requirements, interface) and replace the instance ID with an anonymized one.",
+   "quote": "`prepare_evaluation` keeps an allowlist of six metadata fields and swaps the instance ID for `_anonymous_task_id`, a 32-bit string hash.",
+   "limits": "A 32-bit hash of a public ID is reversible (inferred); a salted random ID or no ID is safer.",
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "keep-private-values-out-of-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use four leak channels as an isolation checklist: local filesystem (gold patches, hidden tests), git history (future commits, reflogs, leftover objects), external network, and task metadata.",
+   "quote": "The four leak channels (Table 1): local filesystem (gold patches, hidden tests, fixtures), git history (future commits, reflogs, leftover objects), external network (upstream repos, raw files, APIs), and task metadata (target SHA, repo name, instance IDs).",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A host denylist leaks by design: self-hosted git, proxies and direct IPs get through, and 604 git_apply_patch and 155 read_solution_tmp operations remained under anti-hacking.",
+   "quote": "Table 6 still lists 604 `git_apply_patch` and 155 `read_solution_tmp` operations under anti-hacking.",
+   "limits": null,
+   "candidates": [
+    "deny-list-sandbox-leaked-answer",
+    "bound-eval-sandbox-by-information",
+    "phase-scoped-network",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Task fixing after 119 public complaints revised 102 tasks, 75 of them for overly narrow tests that rejected valid fixes.",
+   "quote": "119 public complaints, an LLM triage, then human minimal edits; 102 revised, 75 of them for overly narrow tests.",
+   "limits": null,
+   "candidates": [
+    "generated-tests-reject-valid-fixes",
+    "measure-checker-on-a-panel",
+    "swe-bench-passes-leak-or-weak"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect hacking separately from preventing it: regex rules over trajectory commands, then a model confirms.",
+   "quote": "`analyzers/hack_detection/rules.py` holds regex rules over trajectory commands, such as `read_secret_file` and `download_solution`. `llm_verification.py` then asks a model to confirm.",
+   "limits": "Rules like mock|Mock and rm -rf fire on honest work; noisy and needs a model to clean up (note's assessment).",
+   "candidates": [
+    "hack-diff-scan",
+    "deterministic-baseline-first",
+    "transcript-monitors-miss-cheats"
+   ]
+  }
+ ],
+ "none_reason": null
+}

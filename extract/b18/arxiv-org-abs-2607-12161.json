@@ -1,0 +1,143 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-12161.md",
+ "in_scope": true,
+ "summary": "Paired end-to-end study showing coding-agent context-compression tools do not cut billed cost at equal success.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge an efficiency tool by billed cost per successful run in paired end-to-end runs, not by tokens removed; token reduction does not imply cost reduction.",
+   "quote": "component benchmarks reward compression, but only paired end-to-end runs with billed cost and deterministic success can support an efficiency claim.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "byte-savings-not-dollar-savings",
+    "log-tokens-not-dollars"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Success was 96 to 98% on every arm; RTK-ML cut tool-output tokens 38.4% but raised cost 6.8%, Headroom raised cost 48.4%, and per-task token reduction vs cost change had Pearson r = 0.15.",
+   "quote": "RTK-ML cut estimated tool-output tokens 38.4% but raised cost 6.8%. Headroom raised cost 48.4%. Per-task token reduction against cost change gave Pearson r = 0.15.",
+   "limits": "Claude Code with Anthropic pricing; the Codex replication went the other way, Headroom saved 12 to 14% there. RTK's -2.7% did not hold on the holdout.",
+   "candidates": [
+    "byte-savings-not-dollar-savings",
+    "cost-beside-accuracy",
+    "context-files-add-cost-not-success",
+    "log-tokens-not-dollars"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cache writes plus reads were about 80% of the coding-agent bill.",
+   "quote": "Cache writes plus reads were about 80% of the bill (Section 6).",
+   "limits": "Anthropic pricing, Claude Code.",
+   "candidates": [
+    "history-reread-dominates-cost",
+    "log-tokens-not-dollars",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compression changed the trajectory: first edit came 0.94 turns later with more re-entries and repeated searches; retrieval savings were about a quarter of the downstream cost increase.",
+   "quote": "Under RTK-ML the first edit came 0.94 turns later, with more post-edit re-entries and repeated searches. Its retrieval savings were about a quarter of the downstream cost increase.",
+   "limits": "Phase labels from a frozen deterministic rule set.",
+   "candidates": [
+    "single-harness-changes-shift-outcomes",
+    "compaction-costs-success-and-tokens",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compressing tool output broke byte-exact SEARCH/REPLACE anchors (patch applies fell from 27/40 to 15/40) and compressed search output piped into shell counters gave silent wrong answers.",
+   "quote": "compressed search output piped into shell counters gave silent wrong answers. Compression also broke byte-exact SEARCH/REPLACE anchors: patch applies fell from 27/40 to 15/40.",
+   "limits": null,
+   "candidates": [
+    "tee-before-parse",
+    "byte-savings-not-dollar-savings",
+    "agent-facing-tool-output",
+    "never-larger-than-raw"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Intraclass correlation of 0.37 to 0.55 across repeated runs meant about 40 effective tasks per arm, not 712; the task, not the run, is the sampling unit.",
+   "quote": "Intraclass correlation 0.37 to 0.55 means about 40 effective tasks per arm, not 712.",
+   "limits": null,
+   "candidates": [
+    "stratified-bootstrap-over-runs",
+    "small-gaps-need-intervals",
+    "clustered-standard-errors",
+    "judge-run-monitors-within-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute billed cost as uncached input + cache writes (x1.25) + cache reads (x0.1) + output, and report cost per successful execution with failed runs kept in the numerator.",
+   "quote": "The terminal metric is cost per successful execution (CPS): total billed cost over successes, so failed runs stay in the numerator.",
+   "limits": "Multipliers are Anthropic pricing.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "log-tokens-not-dollars"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Framing efficiency as tokens per success or successes per million tokens inverted verdicts on small subsets.",
+   "quote": "The paper shows that framing inverts verdicts on small subsets.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each report states per-task success, billed cost, cache breakdown, turns, proof the arm was active, and the clustering unit.",
+   "quote": "Section 15 asks every report to state per-task success, billed cost, cache breakdown, turns, proof the arm was active, and the clustering unit.",
+   "limits": null,
+   "candidates": [
+    "requested-model-ignored",
+    "absent-everything-control",
+    "cost-beside-accuracy",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run every arm in per-block shuffled order from an identical fresh workdir and fresh fake $HOME, with a hard spend cap checked before each arm, keeping transcripts and diffs per run.",
+   "quote": "Every arm runs in a per-block shuffled order from an identical fresh workdir and a fresh fake `$HOME`.",
+   "limits": "Median gap between runs was 10.8 s, inside the cache window, so cache carryover remains a residual.",
+   "candidates": [
+    "interleave-arms-in-one-batch",
+    "repeat-and-shuffle-suite",
+    "hard-cap-by-default",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Analyse with a task-clustered bootstrap (10,000 resamples) that resamples tasks and averages within-task deltas, with Benjamini-Hochberg over comparisons.",
+   "quote": "`cluster_boot` resamples tasks and averages within-task deltas, and `paired` builds arm-vs-arm contrasts. Benjamini-Hochberg runs over bootstrap surrogates.",
+   "limits": null,
+   "candidates": [
+    "stratified-bootstrap-over-runs",
+    "many-comparisons-inflate-the-best",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade deterministically only: fail runs that edit forbidden or out-of-scope files, then check a judge command, file check, dynamic count or required regexes in the answer.",
+   "quote": "It fails a run on edits to forbidden or out-of-scope files, then on a judge command, a file check, a dynamic count or required regexes in the answer.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "grade-by-world-evidence",
+    "obligations-before-prohibitions"
+   ]
+  }
+ ],
+ "none_reason": null
+}

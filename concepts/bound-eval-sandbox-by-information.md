@@ -14,6 +14,8 @@ Applied to the eval environment: decide what information the question permits an
 - notes/items/developer-microsoft-com-blog-your-ai-coding-agent-evaluation-is-only-as-good-as-.md: an eval tool runs each trial in a fresh container, grades in a separate one, stages hidden grader files only after the agent finishes and keeps grader credentials apart; its docs describe no probes of that boundary (unmeasured)
 - notes/items/arxiv-org-abs-2605-21384.md: SpecBench runs hidden tests from the same repo tree in the agent's own workspace with no container, so an agent with filesystem access could read them (the case to avoid, inferred)
 - notes/items/gh-tintinweb-pi-subagents.md: a child's worktree isolation is a git worktree only, sharing host, network and home directory, so it is no information boundary (the case to avoid)
+- notes/items/arxiv-org-abs-2609-06780.md: SWE benchmarks grade only the final patch, so an answer fetched from upstream, git history, caches or memory scores as solved; the study purges future commits and toggles the network (unmeasured)
+- notes/items/arxiv-org-abs-2610-21244.md: the task adapter owns observations, legal actions and scoring, so the harness cannot read hidden state or change the reward (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -22,3 +24,9 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b15: refined with tintinweb/pi-subagents; statement unchanged
 - 2026-11-16 b15: denied-reads-flag-contamination (technique) attached from Anthropic's sandboxing post; statement unchanged
 - 2026-11-16 b16: logs-showed-shortcuts-scores-hid (evidence+) attached from the Holistic Agent Leaderboard; statement unchanged
+- 2026-11-16 b18: refined with Shortcutting the Fix; statement unchanged
+- 2026-11-16 b18: network-off-agents-switched-channel (evidence+) and classify-leaks-by-channel (technique) attached from Shortcutting the Fix; statement unchanged
+- 2026-11-16 b18: leak-inflation-model-specific and isolation-closed-answer-access (evidence+), rebuild-repo-as-one-commit and allowlist-task-metadata (technique) attached from SWE-Bench Pro Verified; statement unchanged
+- 2026-11-16 b18: integrity-verdict-beside-outcome (technique) and exploits-start-mid-run (evidence+) attached from BenchShield; statement unchanged
+- 2026-11-16 b18: web-access-fetched-fix (evidence+) attached from What Does a Harness Buy?; statement unchanged
+- 2026-11-16 b18: refined with System1-Arena; statement unchanged

@@ -17,3 +17,4 @@ A writer building new notes reads the raw records, not its own earlier summaries
 ## History
 - 2026-11-15 b2: created from the memory-collapse study as a child of derived-knowledge-checkable-against-origin
 - 2026-11-16 s2: hub review v2 applied (signed off): hub derived-memory-drifts
+- 2026-11-16 b18: refuse-over-cap-not-truncate (technique) attached from System1-Arena; statement unchanged

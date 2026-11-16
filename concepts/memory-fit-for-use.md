@@ -19,3 +19,4 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - 2026-11-15 b3: created from MemConflict as the general case of drop-stale-before-exposure, which covers only true updates
 - 2026-11-15 b3: refined with the always-on agents survey; statement unchanged; the applies-to-the-condition test holds for stored procedures too
 - 2026-11-16 s2: hub review v2 applied (signed off): hub stale-or-conflicting-facts
+- 2026-11-16 b18: retrieval-gate-named-rejections (technique) attached from DreamBench-SWE; statement unchanged

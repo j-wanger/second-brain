@@ -13,7 +13,11 @@ When several variants are compared in one round, chance wins add up across them,
 
 ## Implementations
 - notes/items/arxiv-org-abs-2010-06595.md: the note author infers that several one-change variants per round add up chance wins, which the paper's single-comparison power analysis does not address (unmeasured)
+- notes/items/arxiv-org-abs-2608-13867.md: retrying a flaky verifier until it passes, without counting attempts, is best-of-n selection on noise (unmeasured)
+- notes/items/arxiv-org-abs-2609-23570.md: keeping the memory record with the best uplift on a reference solver inflates that uplift, so transfer is reported on five held-out solvers (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility, as a child of small-gaps-need-intervals (adds the many-comparisons mechanism); best-of-archive-climbs-on-noise attached
 - 2026-11-16 b11: cross-fit-select-and-score (technique) attached from Repairs for Whom; statement unchanged
+- 2026-11-16 b18: refined with Engineering Reliable Coding Agents; statement unchanged
+- 2026-11-16 b18: refined with VibeMemBench; statement unchanged

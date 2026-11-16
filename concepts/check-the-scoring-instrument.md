@@ -57,3 +57,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b16: cost-instrument-errors (evidence+) attached from SWE-Effi; statement unchanged
 - 2026-11-16 b16: env-barriers-in-failures (evidence+) attached from the Holistic Agent Leaderboard; statement unchanged
 - 2026-11-16 b17: refined with SWE-rebench V2; statement unchanged
+- 2026-11-16 b18: integrity-check-from-sealed-bundle and model-check-reward-lifecycle (technique) attached from BenchShield; statement unchanged
+- 2026-11-16 b18: polarity-and-determinism-gate (technique) and cache-convention-double-counted-cost (evidence+) attached from Harness or Model?; statement unchanged
+- 2026-11-16 b18: regenerate-numbers-and-byte-compare (technique) attached from What Does a Harness Buy?; statement unchanged
+- 2026-11-16 b18: regrade-matched-archive and checksum-caught-replay-mismatch (evidence+) attached from Re-executing Coding-Agent Evaluations; statement unchanged
+- 2026-11-16 b18: oracle-mutated-state-graded-reference and invariants-and-controls-disjoint (evidence+), oracle-invariants (technique) attached from When Agent Evaluation Becomes Unreliable; statement unchanged

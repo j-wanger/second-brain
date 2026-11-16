@@ -20,6 +20,8 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/arxiv-org-abs-2410-03492.md: record provider route, exact model string, sampling settings, date and repeat count with each run, and freeze sampling settings per run series (unmeasured)
 - notes/items/arxiv-org-abs-2505-20411.md: SWE-rebench runs every model in one minimal scaffold with one system prompt and fixed settings, so scores compare models, not scaffolds (unmeasured)
 - bound: notes/items/arxiv-org-abs-2601-11868.md: Terminal-Bench 2.0 authors say model choice matters more than scaffold (unmeasured; contrasts model-scaffold-interaction)
+- notes/items/arxiv-org-abs-2608-13867.md: argues many "model" failures come from harness, retrieval, state or verifier, and pins model, decoding, prompts, task revision, tools, harness and evaluator versions, with three repeats minimum (unmeasured)
+- notes/items/arxiv-org-abs-2610-22791.md: a harness fallback that submits the sandbox git diff fixes agent mistakes outside the agent and inflates its score (note's judgment; the case to avoid)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -36,3 +38,8 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b16: refined with SWE-rebench; statement unchanged
 - 2026-11-16 f-b15: Ronacher's The Coming Loop line removed (verifier b15: a wish for legible loop changes says nothing about recording versions); Parsimony line removed and split to pin-metric-tool-version and preregister-runs-keep-failures (verifier b15: the analyzer is the scoring tool, not the harness); statement unchanged
 - 2026-11-16 b17: bound from Terminal-Bench 2.0; statement unchanged
+- 2026-11-16 b18: refined with Engineering Reliable Coding Agents; statement unchanged
+- 2026-11-16 b18: probe-served-model-backend and same-sandbox-for-every-harness (technique) attached from Harness or Model?; statement unchanged
+- 2026-11-16 b18: harness-losses-from-caps, preamble-times-steps-sets-bill and harness-parts-moved-cost-not-passes (evidence+) attached from What Does a Harness Buy?; statement unchanged
+- 2026-11-16 b18: bind-frozen-harness-to-hashes (technique) attached from System1-Arena; statement unchanged
+- 2026-11-16 b18: refined with Self-HPO; statement unchanged

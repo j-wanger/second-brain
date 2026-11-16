@@ -55,3 +55,5 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 b17: refined with Agentic Harness Engineering (counted line); statement unchanged
 - 2026-11-16 f-b16: refined with AlphaEvolve's per-ingredient ablations (counted line), moved from evolve-ablations-each-hurt (verifier b16: none of the ablations removes the archive, so they test ingredients, not archive over greedy); statement unchanged
 - 2026-11-16 f-b16: three counted tail entries and the memory-collapse line shortened for room, content kept; statement unchanged
+- 2026-11-16 b18: shuffle-arms-from-fresh-state (technique) attached from Token Reduction Is Not Cost Reduction; statement unchanged
+- 2026-11-16 b18: raw-trace-arm-beside-distilled (technique) attached from Engineering Reliable Coding Agents; statement unchanged

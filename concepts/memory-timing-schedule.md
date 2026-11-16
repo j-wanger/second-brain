@@ -35,3 +35,4 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-16 b8: refined with OpenSkillEval; statement unchanged
 - 2026-11-16 b9: refined with g-harness-evals; statement unchanged; rule-placement-compliance attached
 - 2026-11-16 b11: refined with the agent-skills study (form and timing confounded); statement unchanged
+- 2026-11-16 b18: memory-helps-only-with-headroom (evidence+) attached from VibeMemBench; statement unchanged

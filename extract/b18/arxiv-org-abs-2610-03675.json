@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-03675.md",
+ "in_scope": true,
+ "summary": "FrugalEvo, a paper and code for cost-aware LLM-guided program evolution judged by score per dollar under a fixed budget.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge LLM-guided search by score per dollar under a fixed budget, not score after N iterations, which rewards spending more.",
+   "quote": "usually judged by score after N iterations, which rewards spending more. The authors want score per dollar under a fixed dollar budget.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "cheap-baselines-before-crediting-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "BA-AUC: area under the best-so-far score curve with cumulative LLM cost on the x axis up to budget B; early stops hold their last score, overspend is cut at B.",
+   "quote": "This is the area under the best-so-far score curve, with cumulative LLM cost on the x axis, up to budget B. A run that stops early holds its last score; overspend is cut at B.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "performance-profile-and-improvement-probability"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split jobs by model: a strong model proposes several strategies in one call; a cheap model writes one trial per strategy, ranked by score.",
+   "quote": "A strong model proposes several strategies in one call, each saying what to change, why, and what limits to respect. A cheap model writes one trial per strategy, and the trials are ranked by score.",
+   "limits": "Part of the gain may be that strong-only runs exhausted the budget",
+   "candidates": [
+    "cost-beside-accuracy",
+    "search-from-an-archive",
+    "strong-signal-skip"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cold start: the cheap model refines the seed until the score stalls before any strong-model call.",
+   "quote": "The cheap model refines the seed until the score stalls, before any strong-model call.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "cheap-baselines-before-crediting-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Order prompts for provider caching: fixed instructions first, slow-changing elites next, random samples, then new feedback last, maximizing the shared prefix.",
+   "quote": "Fixed instructions come first, then slow-changing elites, then random samples, then new feedback at the end. This maximizes the shared prefix for provider prompt caching.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "rule-in-the-cache-key",
+    "log-tokens-not-dollars"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget admission: forecast each round's cost from the mean past cost per call type, narrow the batch until it fits the remaining budget, and stop when one candidate does not fit.",
+   "quote": "The controller forecasts each round's cost from the mean past cost of each call type. It narrows the batch until the forecast fits the remaining budget, and stops when one candidate does not fit.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "spend-before-the-run",
+    "hard-cap-by-default"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Within a round keep the parent fixed and append each failed attempt's feedback; end the round at the first improvement, which becomes the new incumbent.",
+   "quote": "A round keeps the parent fixed and appends each failed attempt's feedback. It ends at the first improvement, which becomes the new incumbent.",
+   "limits": "ablation evidence weak: two tasks and 3 runs",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "feedback-names-the-failure",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 10 math and systems tasks FrugalEvo matched or beat four open baselines on final score and had higher BA-AUC on 9; circle packing reached state of the art for $1.68 or $0.55.",
+   "quote": "On 10 math and systems tasks it matches or beats four open baselines on final score. It has higher BA-AUC on 9. Circle packing reaches state of the art for $1.68 (GPT-5.6 Terra/Luna) or $0.55 (GLM-5.3/Flash).",
+   "limits": "Means over 3 runs; ablation covers two tasks; controller of 3,266 lines with about 88 settings so no single part can be credited; some configs likely tuned per task",
+   "candidates": [
+    "cost-beside-accuracy",
+    "cheap-baselines-before-crediting-search",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Record token counts, including cached tokens, beside dollars, since prices change and a dollar-only ledger is rewritten by a price change.",
+   "quote": "Prices change; keep tokens.",
+   "limits": "unmeasured; note's inference",
+   "candidates": [
+    "log-tokens-not-dollars",
+    "token-shares-mislead-on-dollars",
+    "cost-beside-accuracy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

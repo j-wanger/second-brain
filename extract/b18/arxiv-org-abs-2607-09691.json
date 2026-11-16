@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-09691.md",
+ "in_scope": true,
+ "summary": "Paper isolating how code is shown to a one-shot coding agent from where to edit, with oracle edit locations; the pre-registered tiered-rendering claim failed.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With edit files given by oracle, dropping surrounding code (25/70) tied class skeletons and signatures (23/70), p=0.75, and beat whole files (19/70, p=0.07) at 19K vs 94K tokens per resolve.",
+   "quote": "Results (Section 5, N=70): full 19/70, tier 23/70, keep/drop 25/70. Tier vs keep/drop: 4 vs 6 discordant, p=0.75. Keep/drop vs full: 7 vs 1, p=0.07.",
+   "limits": "One shot, no test runs, one model, Python only, N=70; compressed arms leak the edit location, so all arms are ceilings, not usable policies.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "rag-ties-full-context",
+    "oracle-arm",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding a 215-token AST call-flow slice to the dropped-context arm gave 26/70, not a significant gain (4 vs 1 discordant, p=0.375).",
+   "quote": "Adding a 215-token AST call-flow slice gave 26/70 (4 vs 1, p=0.375).",
+   "limits": "Not significant; same one-shot, one-model regime.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 45 behavioral questions about held-out code, source answered 27/45, summaries 4/45 (both a 3B and a frontier summarizer), signatures 6/45: summaries and signatures lose most behavioral signal.",
+   "quote": "Source 27/45, summaries 4/45 for both a 3B and a frontier summarizer, signatures 6/45.",
+   "limits": "README quotes 30/45 vs 3/45 from an earlier results file; paper matches its own results file.",
+   "candidates": [
+    "raw-value-summary-key",
+    "derive-from-raw-not-prior-summaries",
+    "raw-traces-beat-summaries-for-optimizer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rerunning the same arm with identical prompts resolved 25 vs 23, with outcomes differing on 6 of 70 tasks, about 9%.",
+   "quote": "the keep/drop arm was re-run with the same prompts. 25 vs 23 resolved, symmetric difference 6 of 70, about 9%. This is one rerun pair, not a distribution.",
+   "limits": "One rerun pair, on a later day against an undated model alias, so it mixes provider drift with sampling nondeterminism.",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "run-agreement-under-nine-in-ten",
+    "small-gaps-need-intervals",
+    "single-run-cells-flip-both-ways"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before any paid run, check deterministically that each arm's context contains what a correct edit needs (every gold hunk's deleted lines verbatim), ruling out impossible cells for free.",
+   "quote": "before any API spend, every gold hunk's deleted lines must appear verbatim in each arm's context. 70 of 70 passed in every arm. This is a free, deterministic check",
+   "limits": null,
+   "candidates": [
+    "reference-solution-run",
+    "deterministic-baseline-first",
+    "validity-gate-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the model emit SEARCH/REPLACE blocks and let deterministic code build the diff with uniqueness checks; model-written unified diffs failed to apply in 7 of 9 development tries.",
+   "quote": "the agent emits SEARCH/REPLACE blocks; a deterministic builder turns them into a unified diff with uniqueness checks and up to two retry rounds. Model-written unified diffs failed to apply in 7 of 9 development tries.",
+   "limits": "7 of 9 is development tries, not a controlled comparison.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the edit location by oracle (the gold patch's files) so only the context representation varies, separating finding where to edit from knowing enough to edit.",
+   "quote": "Here the files to edit are given by an oracle (the gold patch's files), and only the way code is shown varies.",
+   "limits": null,
+   "candidates": [
+    "oracle-arm",
+    "separate-retrieval-from-use",
+    "ablation-ladder"
+   ]
+  }
+ ],
+ "none_reason": null
+}

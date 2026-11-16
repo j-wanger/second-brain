@@ -12,9 +12,11 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 
 ## Implementations
 - notes/items/arxiv-org-abs-2407-01502.md: AI Agents That Matter Table 1 matches in-distribution, out-of-distribution, held-out task and held-out domain sets to four levels of claim
+- notes/items/arxiv-org-abs-2610-21244.md: a harness evolution reports a win rate rising from 3/12 to 9/12 on the same 12 games used for selection, which its README admits is not an unseen-game estimate (the case to avoid)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
 - 2026-11-16 b10: in-domain-winner-loses-out-of-domain (evidence+) attached from BEIR; statement unchanged
 - 2026-11-16 b12: flake-classifiers-overfit-project-vocabulary (evidence+) attached; statement unchanged
 - 2026-11-16 b13: benchmark-signals-fail-on-real-outcomes (evidence+) attached; statement unchanged
+- 2026-11-16 b18: refined with System1-Arena; statement unchanged

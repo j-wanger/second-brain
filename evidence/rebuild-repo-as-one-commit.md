@@ -1,0 +1,13 @@
+---
+name: Rebuild the agent's repo as a single fresh commit
+kind: technique
+attached_to:
+  - {to: bound-eval-sandbox-by-information, as: technique}
+---
+Before the agent starts, clean untracked files, delete hidden tests, remove every nested .git, run git init, disable hooks and commit once. Deleting refs alone leaves recoverable objects.
+
+## Sources
+- notes/items/arxiv-org-abs-2609-08149.md: _isolate_agent_repository; an earlier community fix only deleted refs
+
+## History
+- 2026-11-16 b18: created from SWE-Bench Pro Verified

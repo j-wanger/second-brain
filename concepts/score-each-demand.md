@@ -18,3 +18,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-16 b5: created from One Skill Too Many; partial overlap with no-weighted-composite-score
 - 2026-11-16 b12: checker-blind-to-unencoded-demands (evidence+) and turn-level-opportunity-verifier (technique) attached; statement unchanged
 - 2026-11-16 b12: compaction-loss-hidden-by-success (evidence+) attached; statement unchanged
+- 2026-11-16 b18: must-and-must-not-verifiers (technique) attached from HANDBOOK.md; statement unchanged

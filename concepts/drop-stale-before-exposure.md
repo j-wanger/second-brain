@@ -19,6 +19,7 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - notes/items/forum-cursor-com-t-what-do-you-think-about-cursor-removing-the-codebase-indexing.md: a user reports agents grepping about 80 old session handoff files and pulling early decisions that contradict current rules; ignore rules and rule files did not stop it (the case to avoid)
 - notes/items/agents-md.md: tools inject every instruction file on the path at session start; "nearest wins" rests on the model weighting later text, and nothing enforces it (inferred from docs, unmeasured)
 - notes/items/arxiv-org-abs-2603-03456.md: repo text appealing to a trained value beat the system-prompt rule over a session, so contradicting text is deleted rather than overruled by a precedence note (the note's inference)
+- notes/items/arxiv-org-abs-2608-20664.md: stale facts, over-scoped reviewer rules and flaky-test lessons carried across sessions on one repo hurt the agent, not only help it (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from MemoryAgentBench
@@ -31,3 +32,4 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - 2026-11-16 b7: refined with the Cursor forum thread; statement unchanged; history-dominates-search-hits attached
 - 2026-11-16 b10: refined with the AGENTS.md format note; statement unchanged
 - 2026-11-16 b12: refined with the asymmetric goal drift study; statement unchanged
+- 2026-11-16 b18: refined with DreamBench-SWE; statement unchanged

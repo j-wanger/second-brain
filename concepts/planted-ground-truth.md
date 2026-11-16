@@ -34,3 +34,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-16 f-b14: vendor-planted-bug-recall dropped (verifier b14: a vendor's own score is not support); its limit kept as a case-to-avoid line; statement unchanged
 - 2026-11-16 b16: witness-test-per-planted-bug (technique) attached from the LLM-versus-rule mutation study; statement unchanged
 - 2026-11-16 b17: refined with Hack-Verifiable Environments; statement unchanged
+- 2026-11-16 b18: random-literals-in-planted-items and admit-item-only-if-needed (technique) attached from DreamBench-SWE; statement unchanged

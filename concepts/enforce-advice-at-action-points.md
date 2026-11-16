@@ -66,3 +66,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b16: fixed-reproduce-step-overfit-less (evidence+) attached from the program-repair agent trajectory study; statement unchanged
 - 2026-11-16 f-b15: refined with tintinweb/pi-subagents (counted line), moved from feedback-names-the-failure (verifier b15: delivery right after an event, the steer-gate pairing being the note's proposal); statement unchanged
 - 2026-11-16 f-b15: several counted-line glosses shortened for room, content kept; statement unchanged
+- 2026-11-16 b18: long-policy-compliance-low (evidence+) attached from HANDBOOK.md; statement unchanged

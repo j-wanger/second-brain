@@ -10,6 +10,8 @@ One model under different scaffolds varied by up to 29.8 points, more than the 8
 ## Sources
 - notes/items/arxiv-org-abs-2609-17394.md: Sec. 4; observational design, as the authors flag; advice to evaluate the deployed model-scaffold pair
 - conflicts with: harness-gains-transfer-across-models
+- conflicts with: harness-swap-flips-like-rerun
 
 ## History
 - 2026-11-16 b7: created from the SWE-bench convergence audit
+- 2026-11-16 b18: conflicts line added for harness-swap-flips-like-rerun; statement unchanged

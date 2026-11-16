@@ -29,3 +29,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-15 b3: refined with VitaBench 2.0; statement unchanged; whole-profile rewriting loses to raw history
 - 2026-11-16 s2: hub review v2 applied (signed off): hub derived-memory-drifts
 - 2026-11-16 b14: refined with Pydantic AI; statement unchanged
+- 2026-11-16 b18: forced-consolidation-scored-lower (evidence+) attached from DreamBench-SWE; statement unchanged

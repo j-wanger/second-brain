@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-11987.md",
+ "in_scope": true,
+ "summary": "A paper isolating harness from model effects in agentic coding on a contamination-controlled private 256-task suite, with an audit of its own instrumentation failures.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Vendor harness versus a neutral harness on the same model showed no measurable average difference: Opus -1.25 pp, GPT-5.5 +1.25 pp, with 95% CIs about 11-17 pp wide.",
+   "quote": "The answer was \"no measurable average difference\" (Opus -1.25 pp, GPT-5.5 +1.25 pp, 95% CIs about 11-17 pp wide).",
+   "limits": "CIs span 11-17 pp at 80 tasks; the 80-task pool oversampled discordant tasks (24 of 80); single author",
+   "candidates": [
+    "harness-pass-rates-indistinguishable",
+    "model-scaffold-interaction",
+    "small-gaps-need-intervals",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A probe of a tool-output truncation cap (100 KB vs 30 KB, 12 tasks) was inconclusive because raw output length and whether truncation fired were never logged, so the cap could not be shown to bind.",
+   "quote": "They never logged raw output length or whether truncation fired, so they could not show the cap ever bound.",
+   "limits": "12 tasks only",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "silent-instrument-errors",
+    "absent-available-told-arms",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log per call the raw size and whether a conditional policy actually fired, so a null result can distinguish an unused mechanism from a useless one.",
+   "quote": "Recommendation: log raw length and \"policy fired\" per tool call.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "absent-available-told-arms",
+    "log-compaction-per-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate each grading environment before scoring on polarity (gold patch passes, base fails) and determinism (repeat grading agrees).",
+   "quote": "Two invariants gate each environment before scoring: polarity (gold passes, base fails) and determinism (repeat grading agrees).",
+   "limits": null,
+   "candidates": [
+    "validity-gate-before-scoring",
+    "three-trial-test-admission",
+    "check-the-scoring-instrument",
+    "measure-checker-on-a-panel",
+    "repeat-and-shuffle-suite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A preflight check probes the exact served model backend before each phase; the model's self-reported identity or cutoff is treated as advisory only.",
+   "quote": "checks the served model id before each phase. After an incident, it was changed to probe the exact backend used. Model self-reported cutoff is \"advisory only\".",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "pin-the-verifier",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each run appends a ledger row with grade set to \"ungraded\"; a separate offline oracle fills the grade later, keeping run and grading records apart.",
+   "quote": "grade \"ungraded\" until the oracle updates it), plus `trace.jsonl` and `patch.diff`.",
+   "limits": null,
+   "candidates": [
+    "grade-in-a-separate-container",
+    "charge-harness-errors-to-harness",
+    "regrade-from-recorded-artifacts",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "22 of 81 runs that hit the wall-clock ceiling still passed, so correctness and completion were reported as separate endpoints; the neutral harness hit the ceiling 32 times against 1.",
+   "quote": "22 of 81 runs that hit the ceiling still passed. Correctness and completion are reported separately. The neutral harness hit the ceiling 32 times against 1 and made about twice the tool calls.",
+   "limits": null,
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "tri-state-gate-result",
+    "preregister-runs-keep-failures",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A usage normalizer applied one SDK's cache-token convention to all harnesses and double-counted cost; re-pricing from raw per-turn events fixed it, but a 25-29% unexplained bill residual remained.",
+   "quote": "a usage normalizer applied one SDK's cache-token convention to all harnesses and double-counted. Re-pricing from raw per-turn events fixed it. The Anthropic bill still has a 25-29% unexplained residual.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "silent-instrument-errors",
+    "log-tokens-not-dollars",
+    "token-shares-mislead-on-dollars",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Choosing the evaluation pool toward tasks where arms disagree inflates apparent effects; keep the audit split random, and declare any subgroup split before the run.",
+   "quote": "Selecting the evaluation pool toward discordant tasks. This inflates apparent effects. Keep the audit split random and untouched.",
+   "limits": "unmeasured (note's judgment); the paper's post-hoc repo-versus-contest result (p 0.003) is admitted post hoc",
+   "candidates": [
+    "mixed-outcome-subset-inflates-selection",
+    "grow-suite-with-discordant-tasks",
+    "preregister-runs-keep-failures",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Contamination control by provenance: tasks from private codebases with hidden tests plus contest problems published after a cutoff registry frozen before data collection.",
+   "quote": "179 come from four private production codebases, each with hidden tests and a gold patch. 77 are contest problems published after a frozen cutoff date.",
+   "limits": "No canary emission probe was run, so the contamination claim rests on provenance and cutoffs only.",
+   "candidates": [
+    "benchmark-contamination",
+    "post-cutoff-and-leak-filter",
+    "benchmark-canary-and-gated-posting"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each trial in its own fresh microVM and clone, with harness-native sandboxes disabled so all harnesses face the same limits.",
+   "quote": "one KVM microVM per run, a fresh clone, and harness-native sandboxes disabled, so all harnesses face the same limits.",
+   "limits": "Image digest was left unpinned",
+   "candidates": [
+    "record-harness-version",
+    "absent-everything-control",
+    "pin-metric-tool-version"
+   ]
+  }
+ ],
+ "none_reason": null
+}

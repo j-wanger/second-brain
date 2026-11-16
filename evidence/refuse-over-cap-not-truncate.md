@@ -1,0 +1,14 @@
+---
+name: Give reflection whole traces and refuse rather than truncate
+kind: technique
+attached_to:
+  - {to: guard-fails-closed, as: technique}
+  - {to: derive-from-raw-not-prior-summaries, as: technique}
+---
+Give the reflection step complete training trajectories with no sampling, summarizing or slicing; if the prompt exceeds a byte cap (default 1 MB), raise and call no model instead of truncating.
+
+## Sources
+- notes/items/arxiv-org-abs-2610-21244.md: reflection.py full_feedback
+
+## History
+- 2026-11-16 b18: created from System1-Arena

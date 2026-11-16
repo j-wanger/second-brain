@@ -41,3 +41,6 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b14: reread-before-injecting (technique) attached from Agent Orchestrator; statement unchanged
 - 2026-11-16 b15: refined with the SWE-agent review_on_submit_m study (counted line); statement unchanged
 - 2026-11-16 b15: tests-pass-gate-runs-suite (technique) attached from veriker admit-only-what-rederives; statement unchanged
+- 2026-11-16 b18: unparsed-command-fails-closed (technique) attached from BenchShield; statement unchanged
+- 2026-11-16 b18: swallowed-exception-voided-check (evidence+) and ran-flag-and-vacuity-guard (technique) attached from When Agent Evaluation Becomes Unreliable; statement unchanged
+- 2026-11-16 b18: refuse-over-cap-not-truncate (technique) attached from System1-Arena; statement unchanged

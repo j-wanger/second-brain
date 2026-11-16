@@ -20,3 +20,7 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-16 b14: refined with Commit0; statement unchanged
 - 2026-11-16 b16: refined with SWE-rebench; statement unchanged
 - 2026-11-16 b16: encrypt-shared-traces (technique) attached from the Holistic Agent Leaderboard; statement unchanged
+- 2026-11-16 b18: mutate-task-parameters (technique) attached from HANDBOOK.md; statement unchanged
+- 2026-11-16 b18: recall-leak-survives-prompt (evidence+) attached from Shortcutting the Fix; statement unchanged
+- 2026-11-16 b18: leak-inflation-model-specific (evidence+) attached from SWE-Bench Pro Verified; statement unchanged
+- 2026-11-16 b18: private-or-post-cutoff-tasks (technique) attached from Harness or Model?; statement unchanged

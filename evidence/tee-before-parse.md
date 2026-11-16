@@ -9,6 +9,8 @@ Write every output byte to an archive before parsing it, one file per attempt, a
 
 ## Sources
 - notes/items/gh-umputun-revmux.md: revmux's archive package
+- notes/items/arxiv-org-abs-2610-21244.md: every reflection prompt and response is written to disk with its sha256 before dispatch; a proposer exception latches an abort so a paid call is not re-sent
 
 ## History
 - 2026-11-16 b8: created from revmux
+- 2026-11-16 b18: Sources line from System1-Arena; statement unchanged

@@ -1,0 +1,135 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-22791.md",
+ "in_scope": true,
+ "summary": "Self-HPO, a paper and code alternating self-proposed harness code search with RL on the policy for coding agents, with deterministic mutation gates and act-marker attribution.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Two markers per mechanism: one proves wiring, the other is logged only when the mechanism actually changes the run; gains and losses are split by acted versus not-acted tasks, the latter treated as sampling noise.",
+   "quote": "Two markers: MARKER proves wiring; ACT_MARKER is recorded only when the mechanism actually changes the run. `record_result.py` splits gains and losses into acted vs not-acted tasks, and notes that not-acted differences are sampling noise.",
+   "limits": null,
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "absent-available-told-arms",
+    "memory-timing-schedule",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic gates before a scored run: all parent methods present, at least 85% of parent lines kept, banned overrides and imports checked, and a fire gate requiring the marker on 3 real tasks; failures go back to the proposer.",
+   "quote": "Enforced deterministically by `parent_check.py` (all parent methods present, at least 85% of parent code lines present), an AST check that bans overriding `run`/`query`",
+   "limits": "up to 5 fixes and 5 attempts",
+   "candidates": [
+    "one-change-per-variant",
+    "validity-gate-before-scoring",
+    "deterministic-baseline-first",
+    "staged-evaluation"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Each candidate harness adds exactly one new mechanism and keeps the parent verbatim.",
+   "quote": "Discipline on each candidate: \"add exactly one new mechanism, keep the parent verbatim\".",
+   "limits": null,
+   "candidates": [
+    "one-change-per-variant",
+    "ablation-ladder",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the harness proposer machine-computed diagnostics from the parent's runs (coverage gap, precision gap, submission loss), all prior candidates with scores and trajectories, last-candidate regressions, and append-only notes from earlier proposals.",
+   "quote": "machine-computed diagnostics from the parent's runs (coverage gap vs gold files, precision gap, \"submission loss\" where a diff existed but the final patch was empty, gold-fix archetypes), all prior candidates' code, scores and trajectories",
+   "limits": "Gold patches are for diagnosis only",
+   "candidates": [
+    "raw-traces-beat-summaries-for-optimizer",
+    "search-from-an-archive",
+    "feedback-names-the-failure",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-copy the grading scripts before every gate and evaluation, since the proposer runs with write access in the work directory.",
+   "quote": "`restore_infra` re-copies the grading scripts before every gate and eval, since the proposer runs with bypassPermissions in the work dir.",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "guard-the-boundary-out-of-reach",
+    "agent-writable-state-is-attack-surface",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On one 35B model (avg@3): base 57.8, harness-only 60.1, RL-only 61.9, alternating harness search and RL 64.8, frontier-proposed 66.3; cross-pairing gave harness +3.5, policy +3.4, both +8.5.",
+   "quote": "base 57.8 avg; harness-only 60.1; RL-only 61.9; Self-HPO 64.8; Opus-proposed HPO 66.3. Cross-pairing (Table 3): harness alone +3.5, policy alone +3.4, both +8.5 on Verified.",
+   "limits": "No total compute or API spend reported; many gaps are within about 1 point of reported standard deviations; 2 rounds, 1 base model",
+   "candidates": [
+    "select-changes-with-the-deployed-agent",
+    "scaffolding-expires-with-the-model",
+    "harness-tuning-fails-to-transfer",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Using a fixed search set instead of one evolved from never-solved tasks cost 1.5 points.",
+   "quote": "A fixed search set costs 1.5 points vs evolving.",
+   "limits": "gaps near reported standard deviations",
+   "candidates": [
+    "search-on-denser-proxy",
+    "skip-perfect-parents",
+    "headroom-check-before-power-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A harness tuned for one model checkpoint goes stale once the model is retrained, so harness and policy should be adapted together.",
+   "quote": "A harness tuned for one model checkpoint goes stale once the model is retrained",
+   "limits": null,
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "select-changes-with-the-deployed-agent",
+    "harness-tuning-fails-to-transfer",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Winning evolved mechanisms were event-timed: a step/time budget warning, an empty-patch guard, a delayed first submission forcing an API-signature check, and a fallback submitting the sandbox git diff.",
+   "quote": "the winning mechanisms were a step/time budget warning, an empty-patch guard, a delayed first submission forcing an API-signature check, and a fallback that submits the sandbox git diff.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "memory-timing-schedule",
+    "submission-checks-as-tool-output"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Harness code that rewrites the agent's submission, such as a git-diff fallback, inflates scores by fixing the agent's mistakes outside the agent, which is wrong when measuring what context helps.",
+   "quote": "Harness code that rewrites the submission (git diff fallback). It inflates scores by fixing the agent's mistakes outside the agent",
+   "limits": "unmeasured (note's judgment)",
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "grade-by-world-evidence",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Promotion rule: one run on the search set, promote if average beats best kept by 1.0 point, gained exceeds lost, and the mechanism acted at least once; an exact McNemar p is computed but unused.",
+   "quote": "promote if avg >= best kept + 1.0 point, gained > lost vs seed, and the mechanism acted at least once. It computes an exact McNemar p-value but does not use it to decide.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "best-of-archive-climbs-on-noise",
+    "discordant-items-test"
+   ]
+  }
+ ],
+ "none_reason": null
+}

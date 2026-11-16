@@ -1,0 +1,15 @@
+---
+name: Gate each grading environment on polarity and determinism
+kind: technique
+attached_to:
+  - {to: check-the-scoring-instrument, as: technique}
+---
+Before scoring, check each grading environment: the gold patch passes and the base fails (polarity), and grading twice agrees (determinism).
+
+## Sources
+- notes/items/arxiv-org-abs-2609-11987.md: §2.3; verdicts are pass, fail, timeout or apply_error; a full disk later caused 85 grader errors, fixed by an idempotent regrade
+- notes/items/arxiv-org-abs-2610-14460.md: a task counts only if the reference passes in all 3 repetitions and the empty patch fails in all 3; preregister how intermittent crashes are handled
+
+## History
+- 2026-11-16 b18: created from Harness or Model?
+- 2026-11-16 b18: Sources line from Re-executing Coding-Agent Evaluations; statement unchanged

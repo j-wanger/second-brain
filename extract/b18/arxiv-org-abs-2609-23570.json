@@ -1,0 +1,115 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-23570.md",
+ "in_scope": true,
+ "summary": "VibeMemBench, a paired benchmark testing whether memory systems raise coding agents' test pass rates on real repository tasks, with distractor controls and failure attribution.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Frozen distilled experience records gave +1.1 to +4.5 points on four of five held-out solvers and 0 on one; all five confidence intervals cross zero. Steps dropped on all five.",
+   "quote": "Frozen experience: +1.1 to +4.5 points on four of five solvers, 0 on one; all five confidence intervals cross zero. Steps drop on all five.",
+   "limits": "111 targets x 4 seeds; records were selected by uplift on a reference solver",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "distilled-skill-beats-cleaned-traces",
+    "abstract-over-concrete-memory",
+    "induce-routines-from-successes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Off-the-shelf memory systems (Mem0, SimpleMem, MemoryOS, A-MEM) retrieving from the same history were at or below memory-off in 11 of 12 pairings.",
+   "quote": "Mem0, SimpleMem, MemoryOS and A-MEM retrieving from the same history: 11 of 12 pairings at or below memory-off.",
+   "limits": null,
+   "candidates": [
+    "verbatim-rag-matches-memory-systems",
+    "memory-trades-accuracy-for-cost",
+    "memory-index-retrieve-read",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The main memory failure was record form, not retrieval: retrieved records averaged 65 lines; deleting random lines helped about as much as deleting instruction-like lines, so the harm came from volume.",
+   "quote": "Main failure is record form, not retrieval. Records average 65 lines against a 4-field frozen record. A strip ablation showed deleting random lines helps about as much as deleting \"instruction-like\" lines, so the harm is volume, not semantics.",
+   "limits": null,
+   "candidates": [
+    "reading-is-a-stage",
+    "long-context-degrades",
+    "keep-loaded-context-small",
+    "memory-index-retrieve-read"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Headroom sets memory's direction: with no memory failing and an anchored record, a solver gained on 55.2% of pairings with no observed loss; at a 4/4 ceiling even the frozen record lowered Resolved on 25.7%.",
+   "quote": "When a solver fails without memory and the record carries an anchor, it gains on 55.2% of pairings with no observed loss. At a 4/4 ceiling, even the frozen record lowers Resolved on 25.7%.",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "memory-on-retry",
+    "headroom-check-before-power-run",
+    "drop-stale-before-exposure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Distractor control: inject a fixed passage of irrelevant everyday text through the same insertion slot as memory, to separate content effects from any-text effects; it cost 0.7 to 3.4 points.",
+   "quote": "a distractor control that injects a fixed passage of everyday text through the same insertion rule.",
+   "limits": null,
+   "candidates": [
+    "length-matched-placebo-text",
+    "distractor-probe",
+    "random-retrieval-arm",
+    "off-topic-text-hurts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Distil each history-target pair into a short four-field record (bug class, root cause, fix pattern, reusable lesson), produced without seeing the target's gold patch or tests.",
+   "quote": "one record per history-target pair with four fields: bug class, root cause, fix pattern, reusable lesson. The distiller never sees the target's gold patch or tests.",
+   "limits": null,
+   "candidates": [
+    "abstract-over-concrete-memory",
+    "induce-routines-from-successes",
+    "freeze-memory-before-scoring",
+    "distilled-skill-beats-cleaned-traces"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Selecting which memory to keep by its uplift on the same solver used to score inflates the uplift; report transfer to held-out solvers instead.",
+   "quote": "The authors say plainly that this selection inflates uplift on the reference solver, so they report transfer to five held-out solvers instead.",
+   "limits": "stated by authors, not separately measured",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "validation-overstates-held-out-gain",
+    "select-changes-with-the-deployed-agent",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope each memory instance to one repository and a temporal cut point, build it fresh per target, and keep gold patches and tests out of the fed data.",
+   "quote": "The scope is \"repository x temporal cut point\", and a fresh instance is built per target. Gold patch and tests never enter the fed data.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "bound-eval-sandbox-by-information",
+    "measure-forward-transfer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic script labels each failing memory pairing with its first broken stage (coverage miss, ranking miss, form degradation, use failure) using shared files or identifiers as anchors; LLM judges auditing it agreed weakly (kappa 0.24-0.35).",
+   "quote": "a deterministic script labels each failing pairing with its first broken stage (coverage miss, ranking miss, form degradation, use failure)",
+   "limits": "LLM judge agreement on fine labels was weak (kappa 0.24-0.35)",
+   "candidates": [
+    "separate-retrieval-from-use",
+    "error-analysis-before-evaluators",
+    "deterministic-baseline-first",
+    "judges-agree-two-thirds"
+   ]
+  }
+ ],
+ "none_reason": null
+}

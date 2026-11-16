@@ -22,3 +22,6 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-16 s2: hub review v2 applied (signed off): hub derived-memory-drifts, also memory-recall-misses
 - 2026-11-16 b11: verbatim-rag-matches-memory-systems attached (MemDelta); statement unchanged
 - 2026-11-16 b17: refined with Agentic Harness Engineering; statement unchanged
+- 2026-11-16 b18: summaries-lost-behavior-signal (evidence+) attached from the act-context study; statement unchanged
+- 2026-11-16 b18: compressed-output-broke-exact-edits (evidence+) attached from Token Reduction Is Not Cost Reduction; statement unchanged
+- 2026-11-16 b18: verbatim-memory-matched-typed-pipeline (evidence+) attached from DreamBench-SWE; statement unchanged

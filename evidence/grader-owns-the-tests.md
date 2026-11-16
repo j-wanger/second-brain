@@ -13,6 +13,7 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - notes/items/arxiv-org-abs-2503-11926.md: counts a run as cheating when the final code passes but some test fails once the agent's test edits are reverted; the authors call it a lower bound on hacking
 - notes/items/aider-chat-docs-usage-lint-test-html.md: proposed: the launcher runs checks from main's copy, since a builder could honestly weaken a check it edits (inferred)
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench strips agent test-file edits before grading
+- notes/items/arxiv-org-abs-2610-22791.md: grading scripts re-copied before each gate and eval
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
@@ -27,3 +28,4 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-16 f-b13: SWE-bench test-overfitting Sources line removed (verifier b13: the study neither restores nor strips tests before scoring; the read-only rule is the note author's advice)
 - 2026-11-16 b16: Sources line from the reward-hacking generalization paper; statement unchanged
 - 2026-11-16 f-b16: reward-hacking misalignment study Sources line removed (verifier b16: the note only advises making a tester's tests read-only; it neither restores nor strips tests before scoring)
+- 2026-11-16 b18: Sources line from Self-HPO; statement unchanged

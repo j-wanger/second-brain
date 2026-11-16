@@ -37,3 +37,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 b11: distilled-skill-beats-cleaned-traces, skills-fix-execution-not-logic, plan-below-none-skill-above attached (agent-skills study); statement unchanged
 - 2026-11-16 b14: refined with rtk (counted line); statement unchanged
 - 2026-11-16 b16: refined with ShinkaEvolve; statement unchanged
+- 2026-11-16 b18: distilled-record-gain-within-noise (evidence+) and four-field-experience-record (technique) attached from VibeMemBench; statement unchanged

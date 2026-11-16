@@ -17,7 +17,9 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - notes/items/arxiv-org-abs-2610-36952.md: a reasoning-cost study reports thinking tokens (median per run, mean over five runs) beside paired accuracy for code generation and bug fixing
 - notes/items/arxiv-org-abs-2606-29914.md: MemDelta records each memory arm's write-path cost (ingest time, calls, dollars) beside accuracy and uses matched instances for costly arms
 - notes/items/anthropic-com-engineering-building-effective-agents.md: voting, running the same task several times and combining outputs, may raise a catch rate by volume alone, so it is scored on efficiency too (inferred)
+- notes/items/arxiv-org-abs-2607-12161.md: judges compression tools only by paired end-to-end billed cost at equal success; ratio framings inverted verdicts on small subsets
 - notes/items/konghq-com-blog-engineering-how-we-used-agentic-ai-to-fix-kong-gateways-flakiest.md: reports 12 of 15 flaky tests fixed beside 4 to 5 hours and 100k to 200k tokens each, but no dollar cost or baseline (self-report)
+- +1 more like these: notes/items/arxiv-org-abs-2610-03675.md (score per dollar under a fixed budget, not score after N iterations)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -38,3 +40,6 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b16: mean-and-pass-at-5-diverge (evidence+) attached from SWE-rebench; statement unchanged
 - 2026-11-16 b16: cost-split-by-outcome (technique) attached from SWE-Effi; statement unchanged
 - 2026-11-16 b16: priciest-rarely-on-frontier (evidence+) attached from the Holistic Agent Leaderboard; statement unchanged
+- 2026-11-16 b18: refined with Token Reduction Is Not Cost Reduction; token-cuts-raised-billed-cost, cache-was-most-of-the-bill, compression-lengthened-the-run (evidence+) and efficiency-report-fields (technique) attached; statement unchanged
+- 2026-11-16 b18: refined with FrugalEvo; budget-aware-auc (technique) and frugal-search-beat-baselines-per-dollar (evidence+) attached; statement unchanged
+- 2026-11-16 b18: step-accuracy-not-loop-success (evidence+) attached from System1-Arena; statement unchanged

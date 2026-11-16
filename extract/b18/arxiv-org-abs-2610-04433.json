@@ -1,0 +1,133 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-04433.md",
+ "in_scope": true,
+ "summary": "A paper testing whether swapping coding-agent harnesses under a fixed model moves scores more than rerunning, and decomposing where harness cost differences come from.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On the hardest 45 SWE-bench Verified tasks, a rerun and a harness swap each flipped 13% of tasks; harness wins did not repeat (5 same, 7 opposite, p = .77) while model-swap wins did (10 of 15).",
+   "quote": "rerun and harness swap both flip 13% of hard45 tasks (sec. 4.2). Harness wins did not repeat (5 same, 7 opposite, p = .77); model-swap wins did (10 of 15).",
+   "limits": "one benchmark; Terminal-Bench check is one model, one run",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "harness-pass-rates-indistinguishable",
+    "single-run-cells-flip-both-ways",
+    "small-gaps-need-intervals",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 447 tasks, Claude Code and mini-SWE-agent were equivalent within 5 points; the only effects above noise were OpenCode losses, half from a 32k output cap with no resume prompt.",
+   "quote": "On pool447, Claude Code and mini-SWE-agent are equivalent within 5 points. The only effects above noise are OpenCode losses, half from a 32k output cap with no resume prompt",
+   "limits": null,
+   "candidates": [
+    "harness-pass-rates-indistinguishable",
+    "record-harness-version",
+    "charge-harness-errors-to-harness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harness cost differed up to 3x per task; the bill is first-call size times step count plus per-step growth. Preambles were 16,581, 7,025 and 829 tokens while tool returns per call were about equal.",
+   "quote": "The bill is first-call size times step count, plus per-step growth. Preambles: 16,581 tokens (Claude Code), 7,025 (OpenCode), 829 (mini). Tool returns per call are about equal.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "tokens-track-turns",
+    "context-files-add-cost-not-success",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Inside one harness on one strong model, bash-only, no-shell and a year-old release all passed within one task of controls; the old release cost 0.44x because thinking was off by default.",
+   "quote": "bash-only, no-shell and a year-old release all pass within one task of controls. The old release costs 0.44x because thinking was off by default.",
+   "limits": null,
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "fewer-tools-same-model-faster",
+    "record-harness-version",
+    "single-harness-changes-shift-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With web access, 71% of DeepSeek and Qwen trials fetched the upstream fix.",
+   "quote": "with web access, 71% of DeepSeek and Qwen trials fetched the upstream fix.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "bound-eval-sandbox-by-information",
+    "denied-reads-flag-contamination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replication test: count tasks split in both runs as same versus opposite direction against a coin, with a model swap as positive control.",
+   "quote": "tasks split in both runs are counted same versus opposite direction against a coin. A model swap is the positive control.",
+   "limits": null,
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "significance-in-k-of-n-runs",
+    "positive-control-vs-random",
+    "report-repeat-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute power by treating the discordant count as binomial before running; an exact test cannot reject when fewer than 6 cells are discordant.",
+   "quote": "`exact_power()` treats the discordant count as binomial; the exact test cannot reject when fewer than 6 cells are discordant.",
+   "limits": null,
+   "candidates": [
+    "power-before-running",
+    "underpowered-is-no-verdict",
+    "discordant-items-test",
+    "power-by-simulation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record why each trial ended (pass, model stop, output cut, overflow, step cap, wall clock, infra) and hold caps equal across arms; one harness lost 6 trials to a cap one sixth of another's.",
+   "quote": "record why each trial ended (pass, model stop, output cut, overflow, step cap, wall clock, infra). Hold wall-clock caps equal across arms; their OpenCode lost 6 trials to a cap one sixth of Claude Code's.",
+   "limits": null,
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "preregister-runs-keep-failures",
+    "tri-state-gate-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Regenerate every reported number by script from one trial table and byte-compare against reference outputs.",
+   "quote": "`reproduce.sh` regenerates every number from `data/trials.csv` and byte-compares it with `reference_outputs/`.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "pin-one-metric-definition",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fix the score as the first scheduled run before reading results, and use whole difficulty bands so no task selection is tuned.",
+   "quote": "hard45 is the whole of the two hardest bands, so nothing is tuned. pool447 is the rest. The first scheduled run is the score, fixed before reading results.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "mixed-outcome-subset-inflates-selection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Transplanting a resume prompt was not significant (6 better, 2 worse, p = .29) and cost 1.23x steps.",
+   "quote": "The resume-prompt transplant was not significant (6 better, 2 worse, p = .29) and cost 1.23x steps.",
+   "limits": "not significant",
+   "candidates": [
+    "record-harness-version",
+    "spend-before-the-run"
+   ]
+  }
+ ],
+ "none_reason": null
+}

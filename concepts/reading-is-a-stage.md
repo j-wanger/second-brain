@@ -20,3 +20,4 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 ## History
 - 2026-11-16 s2: created in hub review v2 (signed off); sources taken from its attached evidence
 - 2026-11-16 b11: each-experience-form-adds-a-failure and similar-distractors-hurt-picking (evidence+), retrieval-diagnostics-diverge-from-success (evidence-) attached; statement unchanged
+- 2026-11-16 b18: memory-systems-hurt-by-volume (evidence+) attached from VibeMemBench; statement unchanged

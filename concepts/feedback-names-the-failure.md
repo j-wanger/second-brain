@@ -50,3 +50,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b15: naming-the-question-moved-retries (evidence+), retry-leak-gate (technique) and freezing-stages-beat-final-check (evidence-) attached from veriker admit-only-what-rederives; statement unchanged
 - 2026-11-16 b15: refined with Ronacher's The Coming Loop (counted line); statement unchanged
 - 2026-11-16 f-b15: tintinweb/pi-subagents removed from the counted line and moved to enforce-advice-at-action-points (verifier b15: the source shows a delivery channel and timing, not feedback naming the failing case, and steering gate output into a running child is the note's proposal); statement unchanged
+- 2026-11-16 b18: computed-diagnostics-to-proposer (technique) attached from Self-HPO; statement unchanged

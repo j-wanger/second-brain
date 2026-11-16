@@ -57,3 +57,11 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b16: api-scores-move-between-reruns (evidence+) and prediction-interval-stopping-rule (technique) attached from the benchmark-nondeterminism study; statement unchanged
 - 2026-11-16 b16: seed-spread-on-coding-agent-runs (evidence+) attached from SWE-rebench; statement unchanged
 - 2026-11-16 f-b15: headroom-check-before-power-run (technique) attached, moved from preregister-runs-keep-failures (verifier b15: it sits beside power-before-running); statement unchanged
+- 2026-11-16 b18: identical-rerun-flipped-nine-percent (evidence+) attached from the act-context study; statement unchanged
+- 2026-11-16 b18: repeat-runs-forty-effective-tasks (evidence+) attached from Token Reduction Is Not Cost Reduction; statement unchanged
+- 2026-11-16 b18: single-run-lead-shrank-with-repeats (evidence+) attached from Engineering Reliable Coding Agents; statement unchanged
+- 2026-11-16 b18: pair-only-identical-setups (technique) attached from Engineering Reliable Coding Agents; statement unchanged
+- 2026-11-16 b18: sign-flip-over-items (technique) attached from DreamBench-SWE; statement unchanged
+- 2026-11-16 b18: vendor-harness-no-measurable-gain (evidence+) attached from Harness or Model?; statement unchanged
+- 2026-11-16 b18: harness-swap-flips-like-rerun (evidence+) and replicate-split-direction (technique) attached from What Does a Harness Buy?; statement unchanged
+- 2026-11-16 b18: flips-to-reverse-margin (technique) attached from Re-executing Coding-Agent Evaluations; statement unchanged

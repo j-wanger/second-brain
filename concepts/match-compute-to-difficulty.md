@@ -16,3 +16,4 @@ The best way to spend extra inference compute (parallel samples, search against 
 
 ## History
 - 2026-11-16 b16: created from Snell et al. on test-time compute; no idea covered choosing a compute strategy per task
+- 2026-11-16 b18: strong-plans-cheap-implements and cheap-model-until-stall (technique) attached from FrugalEvo; statement unchanged

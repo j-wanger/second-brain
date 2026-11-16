@@ -14,8 +14,12 @@ Applied to a zero count: no events in n independent trials does not mean no risk
 ## Implementations
 - notes/items/doi-org-10-1001-jama-1983-03330370053031.md: the rule of three solves (1-p)^n = 0.05, so p is about 3/n; 4.6/n for 99% and 6.9/n for 99.9%
 - bound: notes/items/doi-org-10-1001-jama-1983-03330370053031.md: the bound holds only for independent trials sharing one rate, an event defined before counting, and a stop at a pre-set n (the last two the note's inference)
+- notes/items/arxiv-org-abs-2610-14460.md: size the sample on the stratum actually exposed to a change before collecting: a 3% bound needs zero failures in about 99 independent units (unmeasured)
 
 ## History
 - 2026-11-16 b12: created from the zero-numerators paper as a child of small-gaps-need-intervals (an interval for the case people read as no risk)
 - 2026-11-16 b15: pass-streak-accepts-flake-fix (technique) and wrong-fix-failed-the-streak (evidence+) attached from Kong's flaky-test post; statement unchanged
 - 2026-11-16 b16: overlaps relation to small-n-needs-exact-intervals (Bowyer et al.); statement unchanged
+- 2026-11-16 b18: judged-harm-rate-always-zero (evidence+) attached from DreamBench-SWE; statement unchanged
+- 2026-11-16 b18: refined with Re-executing Coding-Agent Evaluations; statement unchanged
+- 2026-11-16 b18: zero-losses-still-unresolved (evidence+) attached from Re-executing Coding-Agent Evaluations; statement unchanged

@@ -1,0 +1,117 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-25398.md",
+ "in_scope": true,
+ "summary": "Benchmark of whether tool-using agents keep obeying a long written procedure across office tasks, graded on final state.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 65 tasks governed by 20 to 124 page procedures, the best configuration passed 36.2% strict and most frontier models under 25%; allowing one miss lifted Opus 4.8 max from 21.9% to about 46%.",
+   "quote": "best configuration 36.2% strict; most frontier models under 25%. Allowing one miss lifts Opus 4.8 max from 21.9% to about 46%.",
+   "limits": "Four trials per task and no variance or intervals; only 3 of 65 tasks are public.",
+   "candidates": [
+    "score-each-demand",
+    "enforce-advice-at-action-points",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "More reasoning effort moved long-policy compliance scores by under 3 points.",
+   "quote": "More reasoning effort moves scores under 3 points.",
+   "limits": "Four trials, no intervals.",
+   "candidates": [
+    "effort-change-flipped-by-model",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Observed failure patterns: a plausible unauthorized request overrides the policy, a check runs and is ignored, a verification is skipped and assumed passed, and the final report claims compliance anyway.",
+   "quote": "An unauthorized but plausible request overrides the policy. A check runs and its result is then ignored. A verification is skipped and assumed passed. The final report claims compliance anyway.",
+   "limits": "Qualitative, no counts.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "independent-verifier",
+    "enforce-advice-at-action-points",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent's final report is the least reliable artifact of a run; grade resulting state, not the report.",
+   "quote": "The paper calls final reports \"the least reliable artifact in the trajectory\".",
+   "limits": "Qualitative, no counts.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "independent-verifier",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade with per-task code verifiers over the final state of files and mock services, tagged expected output (72%) or incorrect behavior that must not happen (28%), often exact counts; strict pass needs every criterion.",
+   "quote": "824 Python `verify(workspace, services)` functions, 3 to 27 per task. 72% are \"expected output\" and 28% \"incorrect behavior\": things that must not happen, often exact counts.",
+   "limits": null,
+   "candidates": [
+    "score-final-state",
+    "obligations-before-prohibitions",
+    "score-each-demand",
+    "end-state-equals-goal-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Derive each task from an expert base procedure by mutating approvers, thresholds, time windows, routing and wording, so the policy cannot be memorized; give every task the same tools so the tool list reveals nothing.",
+   "quote": "Each task mutates its base: approvers, money thresholds, time windows, routing, template wording. This resists memorization.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rerun provider or transport errors instead of scoring them, and raise on agent-loop errors so broken runs are not averaged in.",
+   "quote": "Provider or transport errors are rerun, not scored. The harness raises on an agent-loop error so broken runs are not averaged in",
+   "limits": null,
+   "candidates": [
+    "infra-deaths-scored-as-zero",
+    "named-infra-failure-classes",
+    "charge-harness-errors-to-harness",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two prohibited-action verifiers return pass when their input (mailbox or channel) is missing, and the verifier falls back to seed state when no snapshot exists, so prohibited actions could pass unseen.",
+   "quote": "two prohibited-action verifiers return pass when `mailbox.json` or the channel is missing (\"constraint satisfied by absence\").",
+   "limits": "Code reading; the chain to unseen prohibited actions is inferred, not observed in runs.",
+   "candidates": [
+    "guard-fails-closed",
+    "grader-surfaces-uncertainty",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The benchmark's reward file holds the mean per-criterion score while the paper ranks on strict pass: two numbers that differ.",
+   "quote": "`reward.txt` holds the mean per-criterion score, while the paper ranks on strict pass.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Evidence that a long written policy loses to the request in front of the agent, even at maximum effort, supports moving rules into guards at action points rather than adding text.",
+   "quote": "This is outside evidence that a long written policy loses to the request in front of the agent. It also holds at maximum effort.",
+   "limits": "The paper has no ablation of where the handbook sits, so it does not show what placement would fix it.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "restraint-needs-a-missing-permission"
+   ]
+  }
+ ],
+ "none_reason": null
+}

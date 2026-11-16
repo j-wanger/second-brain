@@ -44,3 +44,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b15: refined with tintinweb/pi-subagents; statement unchanged
 - 2026-11-16 b15: agent-facing-tool-output (technique) attached from knip; statement unchanged
 - 2026-11-16 b16: more-prompt-context-barely-moved-mutants (evidence+) attached from the LLM-versus-rule mutation study; statement unchanged
+- 2026-11-16 b18: dropped-context-tied-skeletons (evidence+) attached from the act-context study; statement unchanged
+- 2026-11-16 b18: memory-systems-hurt-by-volume (evidence+) attached from VibeMemBench; statement unchanged
+- 2026-11-16 b18: stable-prefix-first-for-caching (technique) attached from FrugalEvo; statement unchanged
+- 2026-11-16 b18: preamble-times-steps-sets-bill (evidence+) attached from What Does a Harness Buy?; statement unchanged
+- 2026-11-16 b18: lossless-trace-interning (technique) attached from System1-Arena; statement unchanged

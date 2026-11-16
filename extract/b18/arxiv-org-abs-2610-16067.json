@@ -1,0 +1,121 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-16067.md",
+ "in_scope": true,
+ "summary": "A paper auditing an agent benchmark's reward function as a test oracle, finding a state-mutating oracle bug and proposing invariants and known-answer controls to catch such failures.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A benchmark reward reset the database to replay the reference and never restored it; a harness re-reading state graded the reference, not the agent. Replayed success fell from 94.3% to 65.5% and the top agent changed.",
+   "quote": "Replayed success fell from 94.3% to 65.5%, and the top agent changed.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "silent-instrument-errors",
+    "grade-by-world-evidence",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Oracle invariants: a call leaves state unchanged; two calls agree; verdicts do not depend on scoring order; injected exceptions propagate and restore state; the session-ending step changes nothing else.",
+   "quote": "INV-1: one oracle call leaves the state unchanged. INV-2: two calls give the same verdict and state. INV-3: verdicts do not depend on scoring order.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "repeat-and-shuffle-suite",
+    "diff-persistent-state",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Known-answer controls for an oracle: a do-nothing episode and one that states outputs without writing must fail; the reference must pass; an accepted alternative must pass.",
+   "quote": "CTL-1: a do-nothing episode, and one that states outputs without writing, must fail. CTL-2: the reference solution must pass. CTL-3: an accepted alternative spelling must pass.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "reference-solution-run",
+    "validity-gate-before-scoring",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Invariants and known-answer controls caught disjoint defects: always-pass and database-blind oracles passed every invariant and only controls caught them; a cache was caught only by the order check. Together they caught 54 of 57.",
+   "quote": "Always-pass and database-blind oracles pass every invariant; only controls catch them. A module-level cache is caught only by INV-3.",
+   "limits": "54 of 57 holds only for the author's own injected faults; 21 variants on three targets",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "measure-checker-on-a-panel",
+    "repeat-and-shuffle-suite"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "All three misses were one defect, an oracle swallowing its own exception, which made the exception check report \"not applicable\": the defect removed the check's precondition.",
+   "quote": "All three misses are one variant: an oracle that swallows its own exception. INV-4 then reports \"not applicable\", so the defect removed the check's precondition.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "not-applicable-outside-denominator",
+    "per-check-run-log",
+    "tri-state-gate-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Vacuity guards: sample only cases where the check can bite (the reference really changes state), and give each result a ran flag so \"did not run\" is reported apart from \"passed\".",
+   "quote": "Vacuity guards: checks sample only tasks whose reference really changes the database, and each result carries a `ran` flag.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "per-check-run-log",
+    "tri-state-gate-result",
+    "not-applicable-outside-denominator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate the replay before trusting corrected rates: 137 labels reproduced and 33,402 tool observations matched exactly.",
+   "quote": "Before trusting corrected rates, the author validated the replay: 137 labels reproduced and 33,402 tool observations matched exactly.",
+   "limits": null,
+   "candidates": [
+    "replay-fidelity-check",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The check suite did not port to a second framework whose reference state existed only inside its own run loop.",
+   "quote": "The suite did not port to a second framework, whose reference state existed only inside its own run loop (section 4.3).",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An offline reproduction script refuses to run when a model API key variable is set in the environment.",
+   "quote": "The offline reproduction refuses to run when an API key variable is set (`artifact/scripts/reproduce.sh`).",
+   "limits": null,
+   "candidates": [
+    "recorded-fixtures-not-model-calls",
+    "guard-fails-closed",
+    "keep-private-values-out-of-context"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Report the evaluation instrument's own failure rate beside the score it produces.",
+   "quote": "The paper's advice to report the instrument's failure rate beside the score matches the per-file record.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "named-infra-failure-classes",
+    "cost-beside-accuracy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

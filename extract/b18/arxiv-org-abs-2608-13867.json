@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-13867.md",
+ "in_scope": true,
+ "summary": "Monograph on evaluating coding agents as systems, centrally how to separate a real configuration difference from run-to-run noise.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Many failures attributed to a coding agent's model come from the harness, retrieval, state or verifier, and small score deltas are usually noise.",
+   "quote": "The author argues that many \"model\" failures come from the harness, retrieval, state, or verifier, and that small score deltas are usually noise.",
+   "limits": "Author's argument; evidence graded by the author himself.",
+   "candidates": [
+    "record-harness-version",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A single-run lead of +0.054 shrank to +0.0035 with three repeats per config (95% CI -0.0005 to +0.0074); one task's +0.300 gain went to 0.000.",
+   "quote": "showed config B ahead by +0.054. Three repeats per config shrank it to +0.0035 (95% CI -0.0005 to +0.0074, paired t = 2.41 against a critical 2.776 at 4 df). One task's +0.300 gain went to 0.000.",
+   "limits": "Author-system case, self-reported illustration, not an independent result.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running",
+    "few-run-rankings-flipped"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cited study of 60,000 SWE-bench Verified trajectories found 2.2 to 6.0 pp single-run spread, with standard deviation above 1.5 pp even at temperature 0.",
+   "quote": "found 2.2 to 6.0 pp single-run spread. The standard deviation stayed above 1.5 pp even at temperature 0.",
+   "limits": "From the cited paper; fits SWE-bench-class tasks; spread depends on model, tasks and harness together, so estimate it locally.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "temperature-zero-answers-flip",
+    "run-agreement-under-nine-in-ten"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before running, state the smallest decision-changing effect, take variance from a pilot and solve for task and run counts or the minimum detectable effect; if the design cannot resolve it, give no verdict.",
+   "quote": "Get variance from a pilot, then solve for task and run counts, or for the minimum detectable effect when counts are fixed. If the design cannot resolve the effect, give no verdict.",
+   "limits": null,
+   "candidates": [
+    "power-before-running",
+    "underpowered-is-no-verdict",
+    "claimed-wins-below-detectable-effect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For pass/fail on the same items use McNemar's test on discordant pairs; a pair is valid only if both arms got the same repo state, tools, limits and scorer.",
+   "quote": "For pass/fail on the same items, use McNemar's test on discordant pairs. A pair is valid only if both arms got the same repo state, tools, limits and scorer.",
+   "limits": "The author found his own design broken because one arm transformed the repo first.",
+   "candidates": [
+    "discordant-items-test",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use three repeats per configuration as a working minimum and pin model version, decoding settings, exact prompts, task revision, tools, harness version and evaluator version.",
+   "quote": "It also lists what must be pinned: model version, decoding settings, exact prompts, task revision, tools, harness version and evaluator version.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "pin-metric-tool-version",
+    "pin-the-verifier",
+    "report-repeat-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ablate memory with three arms: no memory, raw prior trajectory, and distilled memory, so the raw arm tests whether distilling adds anything beyond keeping the evidence.",
+   "quote": "It uses three arms: no memory, raw prior trajectory, and distilled memory. The raw-trajectory arm tests whether the distilling step adds anything beyond keeping the evidence.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "derive-from-raw-not-prior-summaries",
+    "raw-traces-beat-summaries-for-optimizer",
+    "distilled-skill-beats-cleaned-traces"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each verifier verdict is accepted, rejected or indeterminate; indeterminate means retry, not reject; a pass for version X is never inherited by version Y.",
+   "quote": "Each verdict is accepted, rejected, or indeterminate. Indeterminate means a retry, not a rejection. A pass for version X is never inherited by version Y.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "tri-state-gate-result",
+    "bind-check-to-hash",
+    "missing-verdict-pauses-not-rejects"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Retrying a flaky verifier until it passes, without counting attempts, is best-of-n selection on noise.",
+   "quote": "Retrying until a flaky verifier passes, without counting attempts, is best-of-n selection on noise.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "many-comparisons-inflate-the-best",
+    "oracle-best-of-n-inflates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Comparison code uses an exact binomial on discordant pairs, refuses a verdict below 3 shared tasks, applies Holm across pairwise comparisons, and drops infrastructure casualties (quota, timeout, crash) instead of scoring them 0.0.",
+   "quote": "`compare_configs` refuses a verdict below `_MIN_PAIRED_TASKS = 3` shared tasks. `holm_adjusted` corrects across pairwise comparisons. `is_scorable_run` drops infrastructure casualties (quota, timeout, crash) from the population instead of scoring them 0.0.",
+   "limits": null,
+   "candidates": [
+    "discordant-items-test",
+    "many-comparisons-inflate-the-best",
+    "infra-deaths-scored-as-zero",
+    "underpowered-is-no-verdict"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A two-sided exact sign test needs at least 6 discordant cells all in one direction to reach p < 0.05 (2 x 0.5^6 = 0.031; 5 gives 0.0625), so check whether split sizes can ever yield a verdict.",
+   "quote": "A two-sided exact test needs at least 6 discordant cells, all in one direction, to reach p < 0.05: 2 x 0.5^6 = 0.031, while 5 gives 0.0625.",
+   "limits": "The note author's calculation, not the paper's.",
+   "candidates": [
+    "power-before-running",
+    "underpowered-is-no-verdict",
+    "discordant-items-test"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not lower temperature to cut variance in an evaluation: it changes the system being measured.",
+   "quote": "Do not lower temperature to cut variance. It changes the system being measured.",
+   "limits": null,
+   "candidates": [
+    "select-changes-with-the-deployed-agent",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A completion claim must resolve to a diff plus tests from the recorded workspace, never to the agent's checklist.",
+   "quote": "A completion claim must resolve to a diff plus tests from the recorded workspace, and never to the agent's checklist.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "independent-verifier"
+   ]
+  }
+ ],
+ "none_reason": null
+}

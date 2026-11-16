@@ -1,0 +1,121 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-14460.md",
+ "in_scope": true,
+ "summary": "A preregistered paper re-executing coding-agent evaluations: a hermetic grader policy test and a regrade of a self-improvement archive, finding decisions unchanged but the policy risk unresolved.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Regrading 1,929 frozen cells of a self-improvement archive matched 99.88% of archived verdicts; 2 cells were unstable and 23 (1.19%) drifted, from a revised test list, URL-fetching tests and one unexplained task; decisions did not move.",
+   "quote": "plain regrading matched 99.88% of archived verdicts. Only 2 cells were unstable, both on one Sphinx task. Drift hit 23 cells (1.19%), caused by a revised test list, tests that fetch a URL, and one unexplained Django task.",
+   "limits": "replays only grading of frozen patches; does not measure agent sampling noise",
+   "candidates": [
+    "regrade-flip-count",
+    "check-the-scoring-instrument",
+    "regrade-from-recorded-artifacts",
+    "pin-the-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count the minimum number of verdict flips needed to reverse each decision; margins of 13 (best node) and 7 (ranking) explained why decisions were stable against the noise.",
+   "quote": "they counted the minimum verdict flips needed to reverse each decision: 13 for best-node, 7 for the arm ranking. This explains the stability: the margins were large compared with the noise.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "regrade-flip-count",
+    "underpowered-is-no-verdict",
+    "self-vs-self-noise-floor"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Only 59 of 281 evaluable patches were exposed to the grader policy change; 0 losses gave an upper bound of 4.95%, above the 3% target, so the risk stayed unresolved.",
+   "quote": "Arms differ only for Go tasks, so only 59 of 281 evaluable patches were exposed. 0 losses gave an upper bound of 4.95%, above the 3% target.",
+   "limits": null,
+   "candidates": [
+    "zero-count-bounds-the-rate",
+    "power-before-running",
+    "underpowered-is-no-verdict"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Size the sample on the stratum actually exposed to the change before collecting; bounding a rate at 3% needs zero failures in about 99 independent units.",
+   "quote": "size the sample on the exposed stratum before collecting; zero failures in about 99 independent units are needed for a 3% bound.",
+   "limits": null,
+   "candidates": [
+    "zero-count-bounds-the-rate",
+    "power-before-running",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grader validity gate: a task counts only if the reference patch passes in all 3 repetitions and the empty patch fails in all 3.",
+   "quote": "a task counts under a policy only if the reference patch passes in all 3 repetitions and the empty patch fails in all 3.",
+   "limits": null,
+   "candidates": [
+    "validity-gate-before-scoring",
+    "three-trial-test-admission",
+    "measure-checker-on-a-panel",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split regrade disagreement into rerun instability (non-unanimous reruns), drift from the recorded verdict, and a resource-contention effect.",
+   "quote": "They split disagreement into three counts: rerun instability (Q1, non-unanimous reruns), drift from the recorded verdict (Q2), and contention effect (Q3).",
+   "limits": null,
+   "candidates": [
+    "regrade-flip-count",
+    "rerun-kind-not-count",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Checking replay fidelity by patch size and checksum caught a patch-filtering mismatch that matching commit records missed.",
+   "quote": "Check replay fidelity first: patch size and checksum comparison caught a patch-filtering mismatch that matching commit records missed.",
+   "limits": null,
+   "candidates": [
+    "replay-fidelity-check",
+    "bind-check-to-hash",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Validate a hermetic grader on accepted alternative solutions, not only on the reference solution.",
+   "quote": "Validate hermetic graders on accepted alternatives, not only the reference solution.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "reference-only-test-score-overstates",
+    "joint-success-on-panel"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Preregister how intermittent crashes are handled, for example with a reference-pass stability screen.",
+   "quote": "Preregister how intermittent crashes are handled, for example a reference-pass stability screen.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "three-trial-test-admission",
+    "tri-state-gate-result"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Regrading frozen outputs tests only the grader; it says nothing about noise from agent sampling, which needs rerunning the agent.",
+   "quote": "The paper freezes the patches and replays only grading. In na-na the main noise is inferred to come from agent sampling",
+   "limits": "note's inference, unmeasured",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "report-repeat-success",
+    "regrade-flip-count"
+   ]
+  }
+ ],
+ "none_reason": null
+}

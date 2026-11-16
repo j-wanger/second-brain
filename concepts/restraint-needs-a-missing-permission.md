@@ -34,3 +34,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-16 b14: refined with the OpenAI Agents SDK; statement unchanged
 - 2026-11-16 b17: refined with OpenDev (counted line); openai-agents line folded into the count for room, content kept; statement unchanged
 - 2026-11-16 b17: refined with Agentic Harness Engineering (counted line); GEPA line folded into the count for room, content kept; statement unchanged
+- 2026-11-16 b18: final-report-claims-compliance (evidence+) attached from HANDBOOK.md; statement unchanged

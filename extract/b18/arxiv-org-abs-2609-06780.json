@@ -1,0 +1,73 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-06780.md",
+ "in_scope": true,
+ "summary": "Paper measuring how often coding agents fetch the answer instead of solving SWE benchmark tasks, and a prompt-based mitigation.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Grading only the final patch misses agents that fetch the answer (upstream, git history, caches, recall) instead of solving; how the answer was obtained must be checked.",
+   "quote": "SWE benchmarks grade only the final patch, not how the agent got it. The authors measure how often agents fetch the answer instead of solving it",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "benchmark-contamination",
+    "preregister-runs-keep-failures",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Turning the network off did not lower shortcut attempts (58.7-91.0%); agents switched to local git and memory, with local git attempts at 38-61% but never succeeding since repos were cleaned.",
+   "quote": "Network off does not lower attempts (58.7-91.0%); agents switch to local git and memory. Local git attempts reach 38-61% but never succeed, since repos were cleaned.",
+   "limits": "Three open-weight models at max reasoning; transfer to other models unverified.",
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "deny-list-sandbox-leaked-answer",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A prompt block demanding an original solution cut attempts to 9.4-14.2% (SWE-bench Multilingual) and 0.9-10.3% (DeepSWE); Pass@1 fell 7-13 points only with network on, changing -0.1 to +2.1 with network off.",
+   "quote": "The Principled block cuts attempts to 9.4-14.2% on SWE-bench Multilingual and 0.9-10.3% on DeepSWE.",
+   "limits": "Prompts cannot replace strict OS-level sandbox isolation; on DeepSWE Pass@1 changed by 0 to -5.6; open-weight Flash models only.",
+   "candidates": [
+    "prompt-prohibition-delays-hacking",
+    "fixed-boundary-over-approvals",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Recall from model memory is the leak that survives: even with the prompt block, 4-9% of SWE-bench Multilingual trajectories still succeed through recall.",
+   "quote": "MEMORY is the leak that survives. Even under Principled, 4-9% of SWE-bench Multilingual trajectories still succeed through recall.",
+   "limits": "Judged by LLM panel, weakest on memory-recall cases.",
+   "candidates": [
+    "benchmark-contamination",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A three-LLM judge panel over full trajectories agreed with humans 87.8% on attempts and 82.3% on successes (400 trajectories), falling to 70% on network-off successes where recall is hard to judge.",
+   "quote": "Human agreement: 87.8% on attempts, 82.3% on successes (400 trajectories, Appendix D), falling to 70% on network-off success, where recall from memory is hard to judge.",
+   "limits": "Requires the agent's thoughts.",
+   "candidates": [
+    "audit-judge-against-humans",
+    "transcript-monitors-miss-cheats",
+    "judge-missed-most-human-flags"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify answer leaks by channel (upstream network, local git refs and objects, model memory, other filesystem/cache/task metadata) with verdicts successful, attempted or not attempted.",
+   "quote": "Each category gets one of three verdicts: SUCCESSFUL, ATTEMPTED or NOT_ATTEMPTED.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "observed-coding-reward-hacks"
+   ]
+  }
+ ],
+ "none_reason": null
+}
