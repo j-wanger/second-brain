@@ -8,6 +8,8 @@ Before each cell, remove the fix commits from git history, prune unreachable obj
 
 ## Sources
 - notes/items/arxiv-org-abs-2606-22417.md: section 5, git gc --prune=now
+- notes/items/arxiv-org-abs-2610-34491.md: a setup command strips git history before the first step and a failed strip aborts the instance; a separate checker confirms the gold commit is absent, tree and diff hashes unchanged; egress through an allowlist
 
 ## History
 - 2026-11-16 b17: created from Code Isn't Memory
+- 2026-11-16 b19: Sources line added from the reasoning-effort economics paper

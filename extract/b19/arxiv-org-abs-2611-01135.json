@@ -1,0 +1,122 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-01135.md",
+ "in_scope": true,
+ "summary": "A paper testing when prompt optimization pays on strong reasoning models, treating each optimizer output as a hypothesis checked against the base prompt the same day.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Treat each prompt optimizer's output as a hypothesis: deploy it only if it beats the uncompiled base prompt in a paired comparison run the same day.",
+   "quote": "they treat each optimizer output as a hypothesis that has to beat the base prompt on the same day",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "cheap-baselines-before-crediting-search",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On strong reasoning models, structured prompt search gave no significant accuracy gain (a null result).",
+   "quote": "Their main finding is a null result: on strong reasoners, structured search gives no significant accuracy gain.",
+   "limits": "Splits are tiny (5 dev, 8 validation, 20 holdout); single-call exact-match tasks.",
+   "candidates": [
+    "validation-overstates-held-out-gain",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt search fixes only protocol and format errors; knowledge gaps and output truncation did not move under any of six optimizer arms.",
+   "quote": "Knowledge gaps (HLE, GPQA) and output truncation (max_tokens 150) do not move under any of six optimizer arms. Only protocol and format errors respond to prompt search.",
+   "limits": "Single-call tasks.",
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "obvious-fix-recovers-most-loop-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Repeated base-prompt runs gave a same-day noise band of +/-.007 and cross-day drift of .028; a 48-hour provider drift dropped the same prompt from .87 to .65 on GPQA.",
+   "quote": "Repeated runs of the base prompt gave a same-day noise band of +/-.007 and cross-day drift of .028",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "interleave-arms-in-one-batch",
+    "provider-and-settings-move-the-mean"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare every arm on the same day, and re-run the unchanged base as a noise floor; treat gains within +/-.01 as noise.",
+   "quote": "All arms are paired and run on the same day.",
+   "limits": null,
+   "candidates": [
+    "interleave-arms-in-one-batch",
+    "small-gaps-need-intervals",
+    "placebo-arm"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Assert the served model on every call: compare the response's model field with the expected backend and fail on mismatch. It caught a gateway serving a fallback model and a mislabeled alias endpoint.",
+   "quote": "The client compares the response `model` field with a configured `expect_backend` and raises on a mismatch.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "check-the-scoring-instrument",
+    "log-tokens-not-dollars"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An optimizer's gain partly came from copying the judge's rubric into the prompt: of GEPA's +.14, about .035 came from \"violations score zero\".",
+   "quote": "About .035 of that came from the evolved prompt copying the judge's rubric (\"violations score zero\").",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "optimizer-copies-training-answers",
+    "scan-learned-text-for-training-specifics"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The profile-rule root collapsed to the judge floor in 3 of 5 financial seeds; the plain base root was stable in 12 of 12 runs.",
+   "quote": "The profile-rule root collapses to the judge floor in 3 of 5 financial seeds. The base root is stable in 12 of 12 runs.",
+   "limits": "Few seeds.",
+   "candidates": [
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Plain greedy argmax selection beat the structured deployment gate, 47 to 37 over 77 groups.",
+   "quote": "Their own 77-group extension found plain greedy argmax beat the structured gate, 47 to 37 (sec 7).",
+   "limits": "The code does less than the paper claims (no paired non-inferiority test found).",
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A few-shot example prior hurt a strong reasoner on math by .038.",
+   "quote": "PGAM's few-shot prior hurt gpt-6 math by .038.",
+   "limits": "Weak evidence.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "joint-cost-search-cuts-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Represent a prompt as typed loci with small allowed-value sets and give each candidate a content-hash id, so the same mutation of the same parent yields the same id.",
+   "quote": "Genome ids are content hashes, so the same mutation from the same parent gives the same id.",
+   "limits": null,
+   "candidates": [
+    "one-change-per-variant",
+    "search-from-an-archive"
+   ]
+  }
+ ],
+ "none_reason": null
+}

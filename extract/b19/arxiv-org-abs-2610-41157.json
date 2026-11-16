@@ -1,0 +1,107 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-41157.md",
+ "in_scope": true,
+ "summary": "A factorial study of short-budget LLM-guided prompt/code optimization separating the effect of parent inheritance from the feedback operator.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "In iterative LLM-guided optimization, rewriting the surviving parent (lineage) matters more than how rich the failure feedback is; lineage acts as memory.",
+   "quote": "how much of the gain comes from inheriting the parent versus from wider feedback",
+   "limits": "Short budgets; single-call task models.",
+   "candidates": [
+    "search-from-an-archive",
+    "archive-beats-greedy-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Parent inheritance added +0.238 held-out accuracy (gpt-4.1-mini) and +0.222 on Haiku; four raw failures with parent inheritance beat seed-reset with a full clustered summary by +0.157.",
+   "quote": "Parent inheritance adds +0.238 held-out accuracy across 7 tasks (gpt-4.1-mini), +0.222 on Haiku.",
+   "limits": "Five of seven primary tasks were built by hiding rules from the seed; on public tasks the lineage effect drops to +0.088. Task models are single LLM calls on 16-36 examples.",
+   "candidates": [
+    "search-from-an-archive",
+    "weighted-parents-and-bandit-beat-greedy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A bigger proposer model (gpt-4.1) gave no clear gain; lineage under it gave +0.380.",
+   "quote": "A bigger proposer (gpt-4.1) gave no clear gain; lineage under it gave +0.380 (Section 4.2).",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "bandit-picks-proposer-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Clustered failure summaries lead at round 2 but raw first-k failures catch up by round 4, because solved cases drop out and new categories enter.",
+   "quote": "Clustering leads at round 2 but first-k catches up by round 4, because solved cases drop out of the failure list and new categories enter the window",
+   "limits": "Under parent inheritance.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "derive-from-raw-not-prior-summaries",
+    "raw-traces-beat-summaries-for-optimizer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Random pass/fail minibatches as optimizer feedback hurt, spending slots on passing examples.",
+   "quote": "Random pass/fail minibatches hurt: they spend slots on passing examples.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Render each failure for the proposer as raw `input -> got X, expected Y`, fields cut at 300 chars, with no clustering step.",
+   "quote": "Each failure renders as `input -> got X, expected Y`, fields cut at 300 chars.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "raw-traces-beat-summaries-for-optimizer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell the proposer the task model never sees the feedback, so it must copy revealed facts into the candidate; lifted Banking77 from 0.372 to 0.856 at 43% of GEPA's tokens, but cost -0.061 where facts were already present.",
+   "quote": "CARRY_FACTS lifted Banking77 from 0.372 to 0.856 (GEPA 0.664) at 43% of GEPA's tokens, but cost -0.061 on BBH-STE where the facts were already in the seed.",
+   "limits": "Designed after looking at logs (Limitations, point four).",
+   "candidates": [
+    "search-from-an-archive",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In GEPA, reflection is 2-15% of tokens; validation and minibatch gating are 85-98%, so a smarter proposer is not the cost lever.",
+   "quote": "In GEPA, reflection is 2-15% of tokens; validation and minibatch gating are 85-98% (Section 4.7).",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run two cheap controls for any optimizer: a zero-feedback mutation baseline and a seed-reset (best-of-N) row, to show reflection and lineage each earn their place.",
+   "quote": "Run two cheap controls the paper argues every optimizer needs: a zero-feedback mutation baseline (does reflection beat blind one-gene proposals?) and a seed-reset row",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "cheap-baselines-before-crediting-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Strict-improvement greedy search can stall when the seed scores zero, rewriting the seed repeatedly (Banking77 stall).",
+   "quote": "if the seed context catches 0 training bugs, strict-improvement greedy keeps rewriting the seed. Their Banking77 stall is the warning.",
+   "limits": "One task.",
+   "candidates": [
+    "search-from-an-archive",
+    "search-on-denser-proxy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

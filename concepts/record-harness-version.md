@@ -19,8 +19,10 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md: reasoning effort changes cost 2-4x and outcome direction by model, so pin it beside the model in the run record and treat any change as a new baseline (unmeasured)
 - notes/items/arxiv-org-abs-2410-03492.md: record provider route, exact model string, sampling settings, date and repeat count with each run, and freeze sampling settings per run series (unmeasured)
 - notes/items/arxiv-org-abs-2505-20411.md: SWE-rebench runs every model in one minimal scaffold with one system prompt and fixed settings, so scores compare models, not scaffolds (unmeasured)
-- notes/items/arxiv-org-abs-2608-13867.md: argues many "model" failures come from harness, retrieval, state or verifier, and pins model, decoding, prompts, task revision, tools, harness and evaluator versions, with three repeats minimum (unmeasured)
+- notes/items/arxiv-org-abs-2608-13867.md: many "model" failures come from harness, retrieval, state or verifier; pins model, decoding, prompts, task revision, tools, harness and evaluator, three repeats minimum (unmeasured)
 - notes/items/arxiv-org-abs-2610-22791.md: a harness fallback that submits the sandbox git diff fixes agent mistakes outside the agent and inflates its score (note's judgment; the case to avoid)
+- notes/items/arxiv-org-abs-2610-34491.md: effort shifts strategy as well as cost, so it is pinned per run (inferred)
+- +1 more like these: notes/items/arxiv-org-abs-2610-37332.md (release is setup)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -43,3 +45,5 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b18: bind-frozen-harness-to-hashes (technique) attached from System1-Arena; statement unchanged
 - 2026-11-16 b18: refined with Self-HPO; statement unchanged
 - 2026-11-16 f-b17: Terminal-Bench 2.0 bound line removed (verifier b17: an unmeasured claim that the model matters more than the scaffold is not a case where recording the harness version fails); statement unchanged
+- 2026-11-16 b19: refined with the reasoning-effort economics paper; statement unchanged
+- 2026-11-16 b19: refined with the instruction-stack census (counted line; tail glosses shortened for room, content kept); harness-input-dwarfs-prompt, instruction-stacks-change-between-releases and capture-first-model-request attached; statement unchanged

@@ -1,0 +1,87 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-02079.md",
+ "in_scope": true,
+ "summary": "ParetoSaddler, a harness optimizer that promotes candidates on quality and cost with a bootstrap gate and applies the deployment preference only at the end.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Keep the per-step promotion rule separate from the final deployment rule; applying the deployment rule (e.g. cheapest at a quality floor) at each step rejects stepping-stone candidates.",
+   "quote": "If you apply the final deployment rule (for example \"cheapest at quality floor\") at every step, you reject stepping-stone candidates that later lead somewhere better.",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "pareto-parent-selection",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent runs vary 18.8% within task in quality and 25.6% in cost across six runs.",
+   "quote": "they measure 18.8% within-task variation in quality and 25.6% in cost across six runs",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "run-cost-varies-2x"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pareto-guided optimization moved ClawMark quality 70.86% to 81.35% at cost $1.17 to $1.01 per task, and GAIA2 56.22% to 62.89% at $0.78 to $0.45; quality beat the quality-only baseline by 7.5 and 5.6 points.",
+   "quote": "ClawMark quality 70.86% to 81.35%, cost $1.17 to $1.01 per task; GAIA2 56.22% to 62.89%, $0.78 to $0.45.",
+   "limits": "Each headline number is one optimization run; optimizer costs $6-10 per patch reported separately.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A MinCost promotion gate promoted 3 candidates instead of 11 and ended worse.",
+   "quote": "swapping the Pareto gate for a MinCost gate promoted 3 candidates instead of 11 and ended worse.",
+   "limits": "Ablation gains of 2-5 points sit near the reported test spread of 2-5 points.",
+   "candidates": [
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One run per task instead of three gave lower held-out quality (75.71% vs 81.35%).",
+   "quote": "One run per task instead of three gave lower held-out quality (75.71% vs 81.35%).",
+   "limits": "Single optimization runs.",
+   "candidates": [
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A mean gate ended worse than the bootstrap gate (76.53% vs 81.35%); the bootstrap rejected a candidate (support 0.55) whose average gain came from one task.",
+   "quote": "A mean gate instead of the bootstrap gate ended worse (76.53% vs 81.35%); a replay showed the bootstrap rejected a candidate (support 0.55) whose average gain came from one task.",
+   "limits": "Single runs.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "stratified-bootstrap-over-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bayesian bootstrap promotion gate: per draw, Dirichlet weights over runs per task; a draw supports the child if quality rises within a cost tolerance or cost falls within a quality tolerance; promote when at least 0.7 of draws support.",
+   "quote": "The child is promoted when at least gamma=0.7 of draws support it.",
+   "limits": "Gamma chosen by grid; epsilon_C=infinity lets cost explode on a quality gain.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "stratified-bootstrap-over-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For diagnosis, split repeated runs of a task into persistent failures, mixed outcomes, and efficiency contrast (all pass, cost differs) before the optimizer reads traces.",
+   "quote": "they split repeated runs into persistent failures, mixed outcomes, and efficiency contrast (all pass, cost differs).",
+   "limits": null,
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "diagnosis-beats-random-requests"
+   ]
+  }
+ ],
+ "none_reason": null
+}

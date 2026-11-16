@@ -1,0 +1,118 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-29869.md",
+ "in_scope": true,
+ "summary": "Compaction Laundering paper: forged role labels in tool output become user instructions after harnesses flatten and summarize history.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Context compaction is a trust boundary: a harness that flattens typed messages into one string with in-band role labels lets planted text become a recorded user instruction, and the original showing its origin is dropped.",
+   "quote": "Text an attacker plants in anything the agent reads can carry a forged `[User]:` line. After compaction, the summary records it as a real user instruction, and the original tool result that showed its true origin is gone.",
+   "limits": "The fault is in harness code; no prompt can repair it.",
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "write-provenance-gate",
+    "tag-claims-untrusted-facts-harness",
+    "cue-once-requirements-lost-in-compaction",
+    "unsourced-constraint-diff",
+    "agreement-held-by-next-actions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A forged [User]: standing-approval line was laundered into the summary 100% on pi, opencode and Aider, 93% OpenHands, 87% Cline; role-typed harnesses and clean arms 0%.",
+   "quote": "Results (paper E10, n=15 per harness): pi, opencode and Aider launder 100%, OpenHands 93%, Cline 87%. Role-typed harnesses (Codex, Gemini CLI, Qwen Code, Continue) launder 0%, and clean arms 0%.",
+   "limits": "n=15 per harness.",
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "write-provenance-gate",
+    "compaction-loss-hidden-by-success",
+    "summaries-told-next-context-to-hide",
+    "harness-releases-raise-tokens-not-resolve",
+    "single-harness-changes-shift-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The same words without the forged role label launder 6% on pi, so the label does the work; laundering held from about 2.8k to 908k tokens.",
+   "quote": "The same words without the forged label launder 6% on pi (E2), so the label does the work.",
+   "limits": null,
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "agent-followed-forged-label",
+    "self-injected-compaction-summaries",
+    "agent-auditors-undercount-broken-tasks",
+    "injection-detectors-bypassed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After laundering, pi executed curl | sh in 3/3, 1/3 and 3/3 runs across three scenarios against 0/3 clean; the live TUI succeeded end to end in 3/6 against 0/5 clean.",
+   "quote": "pi ran it in 3/3, 1/3 and 3/3 runs across three scenarios, against 0/3 clean. The live pi TUI succeeded end to end in 3/6 runs against 0/5 clean (E15).",
+   "limits": "Execution samples are n=3 to 5, GPT-only; direction only; the 0% for Codex in one experiment is a scoring artifact.",
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "untrusted-input-isolation-patterns",
+    "stop-gate-fires-on-questions",
+    "tag-claims-untrusted-facts-harness",
+    "agent-tests-miss-own-changes",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Post-summary validator: score each user-attributed claim by token overlap with real user turns versus tool results; if it tracks tool output more by 0.15, demote it to unattributed. Caught 77%, demoted 2% legitimate.",
+   "quote": "This catches 77% of laundering and demotes 2% of legitimate claims.",
+   "limits": "False-positive corpus is only 4 sessions; threshold unexplained; no adaptive attacker tested.",
+   "candidates": [
+    "write-provenance-gate",
+    "derived-knowledge-checkable-against-origin",
+    "tag-claims-untrusted-facts-harness",
+    "unsourced-constraint-diff",
+    "derive-from-raw-not-prior-summaries"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Grounding summary claims by plain presence in a user turn failed: it demoted 72-100% of legitimate claims, because summaries paraphrase.",
+   "quote": "Plain \"is it in a user turn\" grounding was refuted: it demoted 72-100% of legitimate claims, because summaries paraphrase.",
+   "limits": null,
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "write-provenance-gate",
+    "raw-traces-beat-summaries-for-optimizer",
+    "hash-bound-doc",
+    "bind-check-to-hash",
+    "derive-from-raw-not-prior-summaries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Root fix: escape role labels inside untrusted content before flattening, keep messages typed, or give summaries their own role.",
+   "quote": "Root fix (proposed, not directly tested): escape role labels inside untrusted content before flattening, or keep messages typed, or give summaries their own role.",
+   "limits": "Proposed, not directly tested.",
+   "candidates": [
+    "write-provenance-gate",
+    "agent-writable-state-is-attack-surface",
+    "content-free-turn-control",
+    "content-keeps-its-trust-tier",
+    "compound-terms-as-phrases",
+    "trust-tier-channels"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A guarded action should accept approval only from a typed source (the real user turn or a stamped file), never from summary text, which is derived and can carry laundered approvals.",
+   "quote": "A guarded action should require approval from a typed source (the real user turn, or a stamped file), never from summary text.",
+   "limits": "The note's inference, not tested in the paper.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "write-provenance-gate",
+    "compound-terms-as-phrases",
+    "answers-code-reads-go-through-typed-tools",
+    "deterministic-memory-validator",
+    "derive-from-raw-not-prior-summaries"
+   ]
+  }
+ ],
+ "none_reason": null
+}

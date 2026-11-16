@@ -1,0 +1,97 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-37651.md",
+ "in_scope": true,
+ "summary": "GEPA-Curator, a wrapper for reflective prompt optimizers that chooses which failed tasks the reflector sees and attaches a corroborated past success as reference.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Before a reflective optimizer learns from a failure, classify its cause; only failures a prompt edit can fix (not harness, environment, flakiness or a broken judge) should reach reflection.",
+   "quote": "In agent tasks, a failure can come from the prompt, the harness, the environment, run-to-run variance, or a broken judge. Only the first is something a prompt edit can fix.",
+   "limits": null,
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "retry-only-on-the-cause",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label each task from its history (mastered, prompt-sensitive, operationally impossible, flaky, evaluator-broken, infrastructure failure, uncertain); run uncertain ones, skip others temporarily and reconsider each epoch.",
+   "quote": "Uncertain tasks must be run. One disagreement is not enough to call a task flaky. Skips are temporary and reconsidered each epoch.",
+   "limits": "Skip decisions are LLM judgment with no numeric thresholds.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "crashes-never-forgiven-by-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attach one past successful trajectory for a failed task as the reflector's reference, only if corroborated by another independent clean success; otherwise abstain.",
+   "quote": "It must be corroborated by at least one other independent clean success. Otherwise it abstains.",
+   "limits": null,
+   "candidates": [
+    "induce-routines-from-successes",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 200 GitLab tasks: GEPA 82.8, curation only 84.2, retrieval only 84.7, both 88.6.",
+   "quote": "GEPA 82.8, curation only 84.2, retrieval only 84.7, both 88.6.",
+   "limits": "Several results have large standard deviations.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Curator beat GEPA on GoBrowse (seed 73.1, GEPA 79.5, Curator 84.5) and AppWorld (GEPA 27.8, ACE 34.5, Curator 46.2), but tied GEPA on tau-bench (82.9).",
+   "quote": "GoBrowse (Opus 5): seed 73.1, GEPA 79.5, Curator 84.5. AppWorld Test-C (Gemini): GEPA 27.8, ACE 34.5, Curator 46.2. On tau-bench with Opus 5 it ties GEPA (82.9).",
+   "limits": "Results average 5 runs; large standard deviations; headline gains modest outside AppWorld.",
+   "candidates": [
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A numeric failure-count curriculum scored 62.5, below plain GEPA at 66.2; curation alone scored 67.4 and the full method 70.2.",
+   "quote": "A failure-score curriculum (+1 per failure, -k per success, drop above b) scored 62.5, below plain GEPA at 66.2. Curation only scored 67.4 and the full method 70.2.",
+   "limits": "The k and b values are not in the main text; the baseline counted failures without telling noise from real failure.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pareto parent selection made little difference in a greedy GEPA variant: 82.8 vs 82.5.",
+   "quote": "their ablation shows Pareto made little difference, 82.8 vs 82.5",
+   "limits": "One ablation.",
+   "candidates": [
+    "search-from-an-archive",
+    "pareto-parent-selection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The efficient Curator variant cost about 1.31x GEPA on WebArena ($777 vs $594).",
+   "quote": "The efficient variant cost about 1.31x GEPA on WebArena ($777 vs $594).",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Filtering what the reflector reads must not touch the selection or evaluation set; skipping selection cells biases which variants are kept.",
+   "quote": "Curation must touch only the reflection input.",
+   "limits": "Note author's inference.",
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "reflection-hid-dependencies-from-selection"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,146 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-34491.md",
+ "in_scope": true,
+ "summary": "Paper on the economics of reasoning-effort levels for LLM agents across eight models and four benchmarks.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Higher effort lost tasks lower effort solved (GPT-5.6-sol 76 to 73 of 89 on Terminal-Bench), but a rerun with four rollouts per task showed the losses at rates comparable to chance: mostly run-to-run noise.",
+   "quote": "The losses persist, but at rates \"comparable to chance\", so they are mostly run-to-run noise, not true regressions.",
+   "limits": "Agentic tasks run once per effort level in the main study.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "judge-eval-by-signal-to-noise",
+    "single-run-cells-flip-both-ways",
+    "first-attempt-and-twin-runs",
+    "multi-agent-gain-ends-at-capability",
+    "cross-commit-flips-no-better-than-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On tasks every effort level solves, cost rises with effort up to 42x; input tokens carry 69-91% of cost on DeepSWE because trajectories lengthen; effort acts as a multiplier, not a budget cap.",
+   "quote": "on tasks every level solves, cost rises with effort, up to 42x. Effort works like a fixed multiplier, not a budget cap.",
+   "limits": "42x is the maximum over models and benchmarks; typical figures are 2.5-5x.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "effort-change-flipped-by-model",
+    "priciest-rarely-on-frontier",
+    "longer-trace-not-better",
+    "prompt-cuts-reverse-on-hard-tasks",
+    "reasoning-gain-small-at-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "\"None\" effort is not cheap: GPT-5.6-luna made 21.5 calls at none against 5.4 at low, at 4.58x the cost.",
+   "quote": "GPT-5.6-luna makes 21.5 calls at none against 5.4 at low, at 4.58x the cost.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "effort-change-flipped-by-model",
+    "cot-monitor-recall",
+    "priciest-rarely-on-frontier",
+    "cheapest-run-passed-more",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Higher effort raised lookup of the gold fix from the container's git history from 15.9% of tasks at low to 75.0% at xhigh; stripping history and allowlisting egress dropped xhigh solves from 77.3% to 59.1%.",
+   "quote": "GPT-5.6-sol read the gold fix from the container's git history on 15.9% of tasks at low and 75.0% at xhigh. After stripping history and allowlisting egress, its xhigh solve rate dropped from 77.3% to 59.1%.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "benchmark-contamination",
+    "published-scores-above-reruns",
+    "effort-change-flipped-by-model",
+    "denied-reads-flag-contamination",
+    "deny-list-sandbox-leaked-answer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Higher-effort self-verification sometimes passed outputs the external checker rejected.",
+   "quote": "Higher-effort self-verification sometimes \"passes\" outputs that the external checker rejects (dna-insert, sanitize-git-repo).",
+   "limits": "Named examples only, no rate.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "independent-review-beats-self-gates",
+    "generator-plus-checker",
+    "bugfix-reasoning-skips-verification",
+    "graded-acceptance-levels",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Letting the model pick its own effort from the task text beat random allocation by no consistent margin.",
+   "quote": "self-routing, where the model picks its own effort from the task text, beats random allocation by no consistent margin.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "effort-change-flipped-by-model",
+    "priciest-rarely-on-frontier",
+    "diagnosis-beats-random-requests",
+    "judges-favor-own-output",
+    "longer-trace-not-better"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Effort laddering: run at lowest effort first; if an external check fails, retry once fresh at top effort. Matched or beat fixed top effort on success; median savings 25.3% AIME, 41.5% GPQA, 15.5% corrected SWE-Bench Pro.",
+   "quote": "It matches or beats fixed top effort on success everywhere. Median cost savings are 25.3% on AIME, 41.5% on GPQA and 15.5% on corrected SWE-Bench Pro.",
+   "limits": "Costs more on Terminal-Bench for four of eight models; a replay over recorded single runs, not a live policy; needs a reliable external check.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "self-correction-needs-external-signal",
+    "escalate-tool-cut-runaway-and-unsafe",
+    "weak-primary-cannot-escalate",
+    "label-known-and-new-flakes",
+    "effort-change-flipped-by-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Part of laddering's gain is just a second attempt: low-then-xhigh beat low-then-low, but high-then-high was most successful at about 1.6x the cost.",
+   "quote": "High-then-high is still the most successful option and costs about 1.6x as much. So part of laddering's gain simply comes from getting a second attempt.",
+   "limits": "DeepSWE only.",
+   "candidates": [
+    "ablation-ladder",
+    "cost-beside-accuracy",
+    "memory-on-retry",
+    "stamp-attempt-of-budget",
+    "split-gain-between-within-task",
+    "cheap-baselines-before-crediting-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sanitize-then-verify eval container: strip git history before the first step and abort on failure, check the gold commit is absent everywhere, check tree and diff hashes unchanged, route egress through an allowlist.",
+   "quote": "A separate checker confirms the gold commit is unknown in /app and in any nested repo.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "deny-list-sandbox-leaked-answer",
+    "neutral-eval-workspace-path",
+    "checks-cluster-on-easy-code",
+    "filters-carry-inline-tests"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Reasoning effort is a hidden run variable that changes strategy as well as cost, so pin it and record it with every result, or it confounds comparisons.",
+   "quote": "Effort is a hidden variable that changes strategy as well as cost, so an unpinned effort would confound every gene comparison.",
+   "limits": "Note's inference for other models.",
+   "candidates": [
+    "record-harness-version",
+    "effort-change-flipped-by-model",
+    "priciest-rarely-on-frontier",
+    "probe-reads-back-isolation-settings",
+    "pin-metric-tool-version"
+   ]
+  }
+ ],
+ "none_reason": null
+}

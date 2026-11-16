@@ -1,0 +1,120 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-31972.md",
+ "in_scope": true,
+ "summary": "Paper on a reproducible offline eval for a production agent, used as a reward-hack-resistant fitness function for GEPA prompt compression.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Make replayed eval datapoints reproducible: each carries its slice of production state; tools are labelled settled (staged clock), current (frozen payload) or write (seeded, read back), and writes are graded on end state.",
+   "quote": "Each tool is labeled settled, current or write. Settled reads get a staged clock. Current-state reads get a frozen payload. Write tools are seeded, then read back. Writes are graded on end state, not transcript text.",
+   "limits": "A call escaping the staged scope hits live state and shows up only as an ordinary wrong answer.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "score-final-state",
+    "freezing-stages-beat-final-check",
+    "trajectory-span-checks",
+    "bound-eval-sandbox-by-information",
+    "diff-persistent-state"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When an agent eval replays against live, changing data, a fixed benchmark drifts and stops being trustworthy; it must be staged and rebuildable.",
+   "quote": "Replayed sessions drift as that data changes, so a fixed benchmark stops being trustworthy.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "deny-list-sandbox-leaked-answer",
+    "probe-reads-back-isolation-settings",
+    "check-ranking-by-order",
+    "spend-before-the-run",
+    "secret-scanners-mostly-false-alarms"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An eval used as an optimizer's fitness must not reward deleting rules: zero fitness if any mandatory rule is violated, checked deterministically on every candidate, not on a sample, and rechecked on each child.",
+   "quote": "The fix was a deterministic critical-rule gate that checks each candidate's actual compliance.",
+   "limits": "Per-child recheck is the note's inference.",
+   "candidates": [
+    "obligations-before-prohibitions",
+    "score-each-demand",
+    "keep-detectors-out-of-the-objective",
+    "completeness-query-before-work",
+    "routing-favoured-hacking-agents",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A compression candidate deleted a rule; its descendant inherited the deletion and passed because the sampled no-harm batch never exercised it and an LLM text-coverage judge accepted a duplicate; compliance fell 0.90 to 0.00.",
+   "quote": "The sampled no-harm batch never exercised the rule. A text-coverage LLM judge also accepted a duplicate of the rule's text elsewhere.",
+   "limits": "One near-miss in one company's agent.",
+   "candidates": [
+    "score-each-demand",
+    "obligations-before-prohibitions",
+    "optimizer-copies-training-answers",
+    "keep-detectors-out-of-the-objective",
+    "rules-as-checks-beat-missable-prose",
+    "observed-coding-reward-hacks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fitness = 0 on any mandatory-rule violation, else validation score minus 1e-6 x tokens / |D_val| so size only breaks ties; a no-harm gate zeroes candidates whose per-skill mean drops over 0.02 below the seed.",
+   "quote": "A no-harm gate zeroes any candidate whose per-skill mean falls more than 0.02 below the seed.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "obligations-before-prohibitions",
+    "scalar-feedback-hurts-transfer",
+    "bloated-candidates-regressed",
+    "validation-overstates-held-out-gain",
+    "rule-placement-compliance"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "GEPA compression of a spec-complete prompt: Sonnet 4.6 cut 7.6% tokens with +0.118 [+0.073, +0.164]; Gemini 3.7 Flash +0.016 [-0.001, +0.035]; GPT-5.6 +0.006 [-0.007, +0.021]; only the first gain is distinguishable from zero; none regressed.",
+   "quote": "Only the first gain is distinguishable from zero. No family regressed.",
+   "limits": "Single company, single agent, no code; gains 3.5-7.6% tokens; effects look model-specific.",
+   "candidates": [
+    "select-changes-with-the-deployed-agent",
+    "small-gaps-need-intervals",
+    "single-harness-changes-shift-outcomes",
+    "escape-hatch-cuts-cheating",
+    "forced-skills-rarely-move-pass-rate",
+    "policy-ablation-differs-by-domain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Admit a generated eval datapoint only if a generator agent with the same prompt and tools completes a trace deriving the ground truth, then a human checks it is well posed.",
+   "quote": "A generator agent with the same prompt and tools must complete a trace that derives the ground truth (\"exists\"). A human then checks the question is well posed and on the intended path (\"makes sense\").",
+   "limits": "Regeneration pipeline not evaluated for drift.",
+   "candidates": [
+    "planted-ground-truth",
+    "witness-test-per-planted-bug",
+    "test-admission-gate",
+    "reference-solution-run",
+    "pass-rate-overstates-test-adequacy",
+    "hand-notes-hold-what-rarely-changes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Joint GEPA candidates edited all components every step (system prompt, ten skills, tool descriptions); with module selector = all, which edit mattered cannot be attributed.",
+   "quote": "One joint candidate covers the system prompt, ten skill bodies and tool descriptions. Every reflection step may edit all of them, using training failures.",
+   "limits": "Attribution point is the note's critique, not measured.",
+   "candidates": [
+    "ablation-ladder",
+    "unmet-list-every-step",
+    "one-change-per-variant",
+    "entry-propagation-recovery",
+    "impossible-task-canary",
+    "own-unchecked-output-compounds"
+   ]
+  }
+ ],
+ "none_reason": null
+}

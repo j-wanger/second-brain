@@ -28,6 +28,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - freeze-accepted-stages
 - hacks-spread-between-agents
 - select-changes-with-the-deployed-agent
+- tool-output-states-its-limits
 
 ## History
 - 2026-11-16 s2: created in hub review v2, signed off

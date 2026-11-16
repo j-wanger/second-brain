@@ -19,6 +19,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - notes/items/gh-kensuh-open-agent-harness.md: landing requires review to approve exactly HEAD and reads CI at exact HEAD; missing CI blocks unless a reason is recorded for that head
 - bound: notes/items/gh-kensuh-open-agent-harness.md: with fast-forward-only landing, every move of main forces a rebase and a new review round (unmeasured)
 - notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md: the merge bot refuses to build when the approved commit differs from the head
+- notes/items/arxiv-org-abs-2611-02676.md: a failed build still wrote consistent stale outputs that matched their hash, so a matching hash alone does not authorise use; a failed check must stop later steps
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -34,3 +35,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b14: temp-index-tree-snapshot (technique) attached from pi-verified-goal; statement unchanged
 - 2026-11-16 b14: index-tree-unchanged-check (technique) attached from pi-subagents; statement unchanged
 - 2026-11-16 b14: review-planned-from-head-sha (technique) attached from Agent Orchestrator; statement unchanged
+- 2026-11-16 b19: refined with the judge input-assurance paper; exact-byte-hash-reverified-at-read, normalised-hash-passed-change and input-controls-stopped-faults attached; statement unchanged

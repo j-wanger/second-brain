@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-32110.md",
+ "in_scope": true,
+ "summary": "Paper showing tool formatter text that overstates scope, completeness, certainty or provenance misleads agents and their LLM verifiers.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A tool can compute the right answer while its formatter text overclaims (searched FULL text, a capped page read as total, an unlabelled estimate, bare IDs); agents pass these overclaims on to users.",
+   "quote": "In a production RAG archive system, every tool computed the right answer. The formatter text that reported the answer was wrong.",
+   "limits": null,
+   "candidates": [
+    "abstain-when-unsupported",
+    "agent-facing-tool-output",
+    "restraint-needs-a-missing-permission",
+    "write-provenance-gate",
+    "count-loaded-tokens-apart",
+    "trust-tier-channels"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Overclaims under warped vs disclosed text: scope 120/120 to 9/120, completeness 74/120 to 0/120, uncertainty 120/120 to 24/120, provenance 120/120 to 113/120.",
+   "quote": "Overclaims under A and then B: scope 120/120 to 9/120, completeness 74/120 to 0/120, uncertainty 120/120 to 24/120, provenance 120/120 to 113/120.",
+   "limits": "Single-shot, no tool loop, adversarially chosen cases; a stress test, not a base rate; B also carried instructions so disclosure is not isolated from instruction.",
+   "candidates": [
+    "abstain-when-unsupported",
+    "truncate-old-output-with-rerun-marker",
+    "submission-checks-as-tool-output",
+    "agent-facing-tool-output",
+    "check-wording-caused-complaints",
+    "plan-as-retrieval-query"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Verifiers accepted a false answer in 90/90 warped cases and rejected it in 90/90 disclosed cases; asking about correctness without the facts did nothing, facts alone helped partly, both together removed false acceptance.",
+   "quote": "In the fixed-answer test, verifiers accepted the false answer in 90/90 A cases and rejected it in 90/90 B cases, over three families.",
+   "limits": "Single-shot, adversarial setup.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "test-misses-are-information-gaps",
+    "abstain-when-unsupported",
+    "workspace-held-missing-information",
+    "bound-eval-sandbox-by-information",
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A verifier is only as good as the text it is given: an LLM verifier fails because it lacks information, not ability, so adding one does not fix misleading tool output.",
+   "quote": "The paper shows a verifier is only as good as the text it is given.",
+   "limits": null,
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "probe-each-found-route",
+    "bound-eval-sandbox-by-information",
+    "verifier-ensemble-synthetic",
+    "reference-solution-run",
+    "workspace-held-missing-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic contract checker, one rule per family: a capped search states the cap, a full page states the total, page estimates carry ESTIMATED, every ID has a namespace tag.",
+   "quote": "It has one rule per family. A capped search must state the cap and must not say \"FULL text\".",
+   "limits": "Flags 40/40 warped and 0/40 disclosed, but was built to match those cases: a construction check, not recall; confirms disclosure is present, not true.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "agent-facing-tool-output",
+    "submission-checks-as-tool-output",
+    "trust-tier-channels",
+    "lint-feedback-hurt-open-models",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Formatter audit: a coding agent lists every formatter, compares what it prints with what the code did, cites file, line and quoted output, and fixes nothing.",
+   "quote": "A coding agent lists every formatter. It compares what each formatter prints with what the code did, and cites file, line and quoted output. It fixes nothing.",
+   "limits": "One audit run shown (OpenClaw).",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "junk-test-patterns",
+    "test-authoring-questions",
+    "tag-claims-untrusted-facts-harness",
+    "harness-marker-audit",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Estimate laundering: agents hedged a labelled estimate but then stated a value derived from it as fact, and mislabelled IDs even when tagged.",
+   "quote": "Agents hedged a labeled number but then stated a value derived from it as fact.",
+   "limits": null,
+   "candidates": [
+    "abstain-when-unsupported",
+    "scan-learned-text-for-training-specifics",
+    "agents-cannot-predict-own-cost",
+    "memory-fit-for-use",
+    "probe-recognize-resist-act"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,19 @@
+---
+name: A search remembers named factors whose effect is tested, not summaries of past candidates
+aliases: [idea memory, factor memory, testable experience]
+kind: pattern
+parent: null
+hubs:
+  - {hub: self-improvement-stalls, role: primary}
+relations:
+  - {to: search-from-an-archive, type: supports, why: "the archive supplies the varied candidates whose factor labels are compared; this idea decides what the search remembers about them"}
+  - {to: ablation-ladder, type: borrows_from, why: "a factor's value is its score contrast, as an ingredient's value is its rung on the ladder"}
+  - {to: induce-routines-from-successes, type: overlaps, why: "shared: past runs are turned into reusable lessons; differs: here each lesson is a factor the search can add, remove or vary, admitted only after its effect on score is tested"}
+---
+When a search over programs or prompts keeps memory of past candidates, store named factors each candidate has or lacks, and test each factor's effect on score before steering by it. Free-text summaries of past candidates are the weaker form.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-29303.md: ExpEvolve keeps factors with a name, a code-pattern description, a type and a value set, labels every archived program per factor, and compiles admitted factors into add, remove or set actions
+
+## History
+- 2026-11-16 b19: created from ExpEvolve; no idea held what a search should remember about its candidates (search-from-an-archive covers parent choice, induce-routines-from-successes covers lessons from successes without a score test)

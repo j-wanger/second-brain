@@ -1,0 +1,134 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-36660.md",
+ "in_scope": true,
+ "summary": "PCE paper: harness evolution where the mutation step reads evidence from the whole population, not only the parent.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When an agent evolves its harness, the mutation step should read evidence from the whole population of evaluated children, including those not eligible as parents, not only the chosen parent; selection stays unchanged.",
+   "quote": "Their claim is that the mutation step should read evidence from the whole population, not only from the chosen parent. Selection stays the same.",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "weighted-parents-and-bandit-beat-greedy",
+    "placebo-arm",
+    "skip-perfect-parents",
+    "harness-writes-progress-block",
+    "state-the-score-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one GEA run the union of solved tasks beat the best agent by 15 points (9 of 60 tasks): the population knew more than its best member.",
+   "quote": "In one GEA run the union of solved tasks beat the best agent by 15 points (9 of 60 tasks).",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "coverage-grows-with-samples",
+    "uncovered-lines-feedback",
+    "redundant-test-deletion-lost-coverage",
+    "report-repeat-success",
+    "frontier-solves-nest"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "PCE scored 72.1% vs GEA 68.9% on SWE-bench and 96.7% vs 90.8% on Polyglot; the coverage gap fell from 14.2 to 10.0 points and from 10 points to 0.",
+   "quote": "SWE-bench: 72.1% overall vs GEA 68.9%. Polyglot: 96.7% vs 90.8%. Same models, same start harness, same schedule.",
+   "limits": "Two runs per method on SWE-bench, one on Polyglot; best agent picked on the same 60 search tasks; held-out sets evaluated once.",
+   "candidates": [
+    "search-from-an-archive",
+    "harness-writes-progress-block",
+    "evolve-ablations-each-hurt",
+    "resampling-matches-evolution",
+    "grade-by-world-evidence",
+    "agent-followed-forged-label"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: a parent-only distill step with the same model, budget and format scored 92.0%, same as GEA; full PCE 96.0%, so the gain came from wider evidence, not the extra analysis step.",
+   "quote": "A parent-only distill with the same model, budget and format scored 92.0% mean, the same as GEA. Full PCE scored 96.0%.",
+   "limits": "Polyglot, one run.",
+   "candidates": [
+    "ablation-ladder",
+    "search-from-an-archive",
+    "random-retrieval-arm",
+    "exposure-checkpoints",
+    "evidence-sufficiency-step-marker",
+    "unsafe-acts-follow-blocking-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With the population block, proposals moved from instruction tweaks toward episode-logic changes in 2 of 3 contexts; raw failure trajectories from other agents did not cause this shift.",
+   "quote": "With the block, proposals moved from instruction tweaks toward episode-logic changes in 2 of 3 contexts. Raw failure trajectories from other agents did not cause this shift.",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "raw-traces-beat-summaries-for-optimizer",
+    "derive-from-raw-not-prior-summaries",
+    "abstract-over-concrete-memory",
+    "induce-routines-from-successes",
+    "erosion-rose-in-most-trajectories"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Population block: outcome counts computed by a program, not an LLM, plus one short LLM observation; the prompt says start from solved rollouts, an attempt is not a fix, \"nothing to find\" is allowed, and do not restate counts.",
+   "quote": "It also tells the agent not to restate counts, because \"you are good at saying what you saw and bad at counting it\".",
+   "limits": null,
+   "candidates": [
+    "reading-is-a-stage",
+    "untrusted-input-isolation-patterns",
+    "one-change-per-variant",
+    "passing-llm-assertions-weak-kill",
+    "results-via-file-not-stdout",
+    "net-change-from-two-tree-counts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Coverage-gap metric: tasks solved by any population member minus those solved by the best one; a large gap signals a better combination exists.",
+   "quote": "Coverage gap: on SWE-bench it fell from 14.2 to 10.0 points, with equal union (about 85%).",
+   "limits": "Interpretation for gene combinations is the note's inference.",
+   "candidates": [
+    "search-from-an-archive",
+    "uncovered-lines-feedback",
+    "surprising-pass-trigger",
+    "early-stop-metric-credits-useless-critic",
+    "self-vs-self-noise-floor",
+    "cost-split-by-outcome"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strip gold test files from the analyser's workspace copy so population analysis cannot read the answers.",
+   "quote": "The distill workspace is an rsync copy with `eval.sh` files removed, because they hold the gold test patch (`SYNC_EXCLUDES`, `purge_excluded`).",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "bound-eval-sandbox-by-information",
+    "optimizer-copies-training-answers",
+    "filtered-resolution-halves",
+    "ngram-overlap-leak-check",
+    "logs-showed-shortcuts-scores-hid"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "PCE used 36% fewer tokens on SWE-bench and 59% fewer on Polyglot, from shorter trajectories.",
+   "quote": "Tokens: 36% fewer on SWE-bench and 59% fewer on Polyglot, from shorter trajectories.",
+   "limits": "The link to patch-check style fixes is inferred from one example, not a causal test.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "failing-runs-spend-more",
+    "harness-releases-raise-tokens-not-resolve",
+    "single-harness-changes-shift-outcomes",
+    "tokens-track-turns",
+    "evolve-ablations-each-hurt"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -9,6 +9,7 @@ hubs:
   - {hub: store-fills-with-the-wrong-things, role: also}
 relations:
   - {to: freeze-memory-before-scoring, type: supports, why: learned lessons must not be learned on scored items}
+  - {to: search-memory-as-tested-factors, type: overlaps, why: "shared: past runs become reusable lessons; differs: there each lesson is a factor admitted only after its score effect is tested"}
 ---
 Organize successful runs into a few reusable lessons (routines with placeholders, or a verified tool) for later tasks. Test them against the raw runs they came from; raw sometimes wins.
 
@@ -38,3 +39,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 b14: refined with rtk (counted line); statement unchanged
 - 2026-11-16 b16: refined with ShinkaEvolve; statement unchanged
 - 2026-11-16 b18: distilled-record-gain-within-noise (evidence+) and four-field-experience-record (technique) attached from VibeMemBench; statement unchanged
+- 2026-11-16 b19: overlaps relation to search-memory-as-tested-factors added (ExpEvolve); statement unchanged

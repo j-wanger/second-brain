@@ -13,14 +13,15 @@ relations:
 The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Check it with invariants before trusting scores: the graded fraction, a replay that reproduces recorded results, and who wrote each record.
 
 ## Implementations
-- notes/items/arxiv-org-abs-2611-04399.md: Silent Instrument Errors finds, in HAL and tau2-bench archives, ungraded runs scored as failures, doubled cost, grader actions in agent records and a name check falling to a default path
+- notes/items/arxiv-org-abs-2611-04399.md: Silent Instrument Errors finds in HAL and tau2-bench archives ungraded runs scored as failures, doubled cost, grader actions in agent records and a name check falling to a default path
 - notes/items/gh-gradle-test-retry-gradle-plugin.md: grade each test-designer suite on correct implementations; if most fail there, blame the harness (inferred, not tried)
-- notes/items/agents-md.md: one tool silently drops instruction files past a combined 32 KiB cap, so an arm's context can vanish; check payload size against each tool's cap (documented, unmeasured)
+- notes/items/agents-md.md: one tool silently drops instruction files past a combined 32 KiB cap, so an arm's context can vanish (documented, unmeasured)
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench's grader later dropped a union-merge fallback, so published numbers and the current grader differ (from code comments, unmeasured)
 - notes/items/gh-carlrannaberg-claudekit.md: parallel stop hooks rewrite one stats file and lose counts; a per-process debounce never applies (inferred from code)
 - notes/items/arxiv-org-abs-2508-13144.md: the released quick-start computes signal and noise differently from the paper, so its table is not the paper's metric (code read, not run; the case to avoid)
 - notes/items/arxiv-org-abs-2602-23866.md: SWE-rebench V2's grading image runs its install step as `( cmd ) || true`, which hides install failures (the case to avoid)
-- notes/items/arxiv-org-abs-2603-11337.md: RewardHackingAgents' logger misses child-process reads and a fallback injects a perfect-score patch, so its 50% tamper rate may be partly the fallback (code read, not run; the case to avoid)
+- notes/items/arxiv-org-abs-2603-11337.md: RewardHackingAgents' logger misses child-process reads and a fallback injects a perfect-score patch, maybe part of its 50% tamper rate (code read; the case to avoid)
+- +2 more like these: notes/items/arxiv-org-abs-2610-31972.md (replay drifts with live data, unmeasured); notes/items/arxiv-org-abs-2611-02676.md (judge input)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -65,3 +66,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b18: oracle-mutated-state-graded-reference and invariants-and-controls-disjoint (evidence+), oracle-invariants (technique) attached from When Agent Evaluation Becomes Unreliable; statement unchanged
 - 2026-11-16 f-b17: refined with RewardHackingAgents, replacing the dropped finding hack-bench-code-cannot-back-numbers (verifier b17: code read, not run, is an unmeasured observation); statement unchanged
 - 2026-11-16 f-b17: other Implementations glosses shortened for room (some detail cut); statement unchanged
+- 2026-11-16 b19: refined with the reproducible offline eval paper (counted line; two glosses shortened for room, content kept); staged-tool-state-replay and generated-task-solvable-gate attached; statement unchanged
+- 2026-11-16 b19: refined with the judge input-assurance paper (counted line); renderer-dropped-tool-calls and render-structured-only-message attached; statement unchanged

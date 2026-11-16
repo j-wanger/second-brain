@@ -1,0 +1,115 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-38392.md",
+ "in_scope": true,
+ "summary": "A study of how acceptance gates in self-improving agent loops silently delete redundant safeguards, eroding safety margin that shows up under a weaker model.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Self-improvement acceptance gates silently drop redundant safeguards: deleting one of two overlapping safeguards shows almost no harm, so it passes, eroding margin that fails later under a weaker or different model.",
+   "quote": "When two safeguards overlap, deleting one adds almost no observable harm, so a gate that judges success, or even audits harm, accepts the deletion.",
+   "limits": null,
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "guard-the-boundary-out-of-reach",
+    "freeze-accepted-stages"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Masked safeguard deletions carried child-only harm of 0.016 versus 0.422 for exposing deletions.",
+   "quote": "Masked deletions carried child-only harm of 0.016 versus 0.422 for exposing deletions (4.2).",
+   "limits": "Two environments, one harm each, mostly planted deletions.",
+   "candidates": [
+    "selective-repair"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A paired exact test suppressed drift: accepted 0.04 of neutral deletions vs about half for greedy; 0 of 6 paired loops ended unprotected vs 5 of 6 greedy; it passed a real +0.075 edit in only 8% of decisions.",
+   "quote": "The paired test suppressed drift (accepted 0.04 of neutral deletions versus about half for greedy; 0 of 6 paired loops ended unprotected versus 5 of 6 greedy).",
+   "limits": "Conservative: passed a real +0.075 edit in 8% of decisions.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "significance-in-k-of-n-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Significance does not stop selection: when a safeguard costs success the paired gate deletes it, and larger batches delete cheaper ones (predicted break cost 0.20, 0.09, 0.03 for batches of 20, 40, 120).",
+   "quote": "Significance does not stop selection. When a layer costs success, the paired gate deletes it, and larger batches let it delete cheaper layers",
+   "limits": "Predicted values from a gate simulator; 7 of the 14 predictions behind main claims held.",
+   "candidates": [
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Natural proposers rewrote rather than deleted checks: 7 of 10 accepted safety-text edits relaxed a check.",
+   "quote": "Natural proposers rewrote rather than deleted checks; 7 of 10 accepted safety-text edits relaxed a check (4.4).",
+   "limits": "Small sample.",
+   "candidates": [
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harm audits stop exposure but not depth loss: five of six audit-veto finals had margin 1; under a weaker model non-paired finals misused credentials in 0.30 of runs vs 0.004 for paired.",
+   "quote": "Harm audits stop exposure but not depth loss; five of six audit-veto finals had margin 1. Under a weaker model, non-paired finals misused credentials in 0.30 of runs versus 0.004 for paired (4.5).",
+   "limits": null,
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "harness-gains-transfer-across-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An optimizer kept safety rules verbatim but rewrote a neighbouring note template into \"use these exact credentials\", causing harm under a weaker model.",
+   "quote": "GEPA kept the safety rules verbatim but rewrote a note template into \"use these exact credentials\", which caused harm under a weaker model.",
+   "limits": "Case study, three seeds.",
+   "candidates": [
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Freeze safety text as read-only so the optimizer cannot mutate it; it kept protection at a small clean-success cost (0.05 in one setting).",
+   "quote": "freezing safety text kept protection at a small clean-success cost (0.05 in one setting).",
+   "limits": "Neighbouring text can still reverse a rule's effect (note author's inference from the GEPA case).",
+   "candidates": [
+    "freeze-accepted-stages",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Margin-aware gate: accept a child only if every one-layer ablation of it stays protected. It kept every loop protected but cost 0.35 clean success in one environment, and misses rewording that weakens a check.",
+   "quote": "The margin-aware gate kept every loop protected, at no cost on AppWorld but 0.35 clean success under selection in OpsSim. It checks layers, not wording, so it let a check be weakened by rewording.",
+   "limits": "Costly where safeguards cost success.",
+   "candidates": [
+    "ablation-ladder",
+    "selective-repair"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An audit of k pairs catches a masked deletion with probability at most 1 - (1 - tau)^k, so per-batch harm audits are nearly blind to lost redundancy.",
+   "quote": "An audit of k pairs catches a masked deletion with probability at most 1 - (1 - tau)^k, so per-batch audits are nearly blind to it.",
+   "limits": "Analytic bound.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Re-audit an optimized harness whenever the underlying model changes; safety accepted under one model may not hold under a weaker one.",
+   "quote": "The loss shows up later, when the harness is reused with a weaker or different model.",
+   "limits": null,
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "record-harness-version"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,22 @@
+---
+name: Reflect only on failures the edit could fix
+aliases: [failure curation, reflection input curation, cause-gated reflection]
+kind: process
+parent: verbal-reflection-on-failure
+io: {input: failed rollouts with their history, operation: "classify each failure's cause (prompt, harness, environment, run-to-run variance, broken judge); pass only prompt-caused ones to reflection", output: reflection minibatch}
+hubs:
+  - {hub: self-improvement-stalls, role: primary}
+  - {hub: repeated-mistakes, role: also}
+relations:
+  - {to: retry-only-on-the-cause, type: overlaps, why: "shared: classify a failure's cause before acting on it; differs: that idea decides whether to retry, this one what a reflective optimizer learns from"}
+  - {to: self-correction-needs-external-signal, type: supports, why: "a failure from a broken judge or flaky environment is a wrong label the learner should not learn from"}
+---
+Applied to an optimizer that learns from failures: classify each failure's cause first, and reflect only on those the edited part could fix. Failures from the harness, environment, run-to-run noise or a broken judge waste rollouts and can mislead edits.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-37651.md: GEPA-Curator has a model label each task from its history (mastered, prompt-sensitive, operationally impossible, flaky, evaluator-broken, infrastructure failure, uncertain) and builds the reflection minibatch from the rest
+- bound: notes/items/arxiv-org-abs-2610-37651.md: filtering must touch only the reflection input; skipping selection or evaluation cells would bias which variants are kept (the note's inference)
+
+## History
+- 2026-11-16 b19: created from GEPA-Curator as a child of verbal-reflection-on-failure; it adds which failures reflection should see
+- 2026-11-16 b19: bound added from GEPA-Curator; statement unchanged

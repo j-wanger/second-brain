@@ -1,0 +1,120 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-02676.md",
+ "in_scope": true,
+ "summary": "A paper on input assurance for LLM-judge evaluation pipelines, after a renderer silently dropped tool calls while hashes and checkers passed.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Verify that an LLM judge actually receives the content the evaluation requires; matching hashes and passing checkers do not show it.",
+   "quote": "what evidence shows the judge reads the bytes the evaluation needs, when hashes and green checkers said fine?",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "score-each-demand"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A trajectory renderer dropped every structured tool call, so 53 of 60 judged steps looked blank to the judge, yet every packet matched its hash and both checkers passed.",
+   "quote": "So 53 of 60 judged steps looked blank to the judge, yet every packet matched its recorded hash and both checkers passed.",
+   "limits": "One pipeline, 30 trajectories.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "checker-blind-to-unencoded-demands"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Regression-test the renderer with a message whose action sits only in a structured field (empty text, tool_calls set), checking name, arguments and position survive.",
+   "quote": "render a message whose action sits only in a structured field (empty text, tool_calls set), then check name, arguments and position against the source.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test each checker by violating each requirement it covers, and test one-to-one relations in both directions.",
+   "quote": "violate each requirement on the object and pipeline step it covers. Test one-to-one relations in both directions.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "mutate-owner-confirm-red",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two separately written checkers both checked only \"each call has a result\", not \"each result has a call\"; one hash check hashed the same text twice and could never fail.",
+   "quote": "Both separately written checkers only checked \"each call has a result\", not \"each result has a call\"",
+   "limits": "Independently written checkers shared the same blind spot.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "independent-verifier",
+    "verifier-ensemble-synthetic"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A failed check must stop later use; a matching hash does not authorise use, since a failed build can still write consistent stale outputs.",
+   "quote": "A failed build still wrote packet and manifest from the same altered text, so staging's hash check passed (Section IV-A). A matching hash does not authorise use.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "propagate-invalidation",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hash exact raw bytes at staging (not normalised text), record that this run validated, and re-verify the hash at read time before dispatch to the judge.",
+   "quote": "P2 exact-byte hashes recorded at staging, a check that this run validated, and a hash check at read time stopped 4 more.",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "hash-bound-doc"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Staging hashed text after CRLF-to-LF normalisation, so a line-ending change passed the check.",
+   "quote": "Staging hashed text after CRLF-to-LF normalisation, so a line-ending change passed (Section IV-A).",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 19 constructed fault cases, stopping on any failed step stopped 11, exact-byte hashes with read-time checks stopped 4 more, and reverse matching stopped the last 3.",
+   "quote": "P1 stop on any failed step or missing checker success stopped 11.",
+   "limits": "Controls built and tested on the same cohort with knowledge of the code.",
+   "candidates": [
+    "guard-fails-closed",
+    "bind-check-to-hash",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Judges never reported missing input; the answer schema had no \"defective input\" option, so abstentions on blank steps were counted as \"no error\".",
+   "quote": "judges never reported the missing input. One configuration abstained on blank steps; four others flagged blank steps as errors.",
+   "limits": "One pipeline.",
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the judge a \"cannot judge, input defective\" answer and count it apart from \"no error\".",
+   "quote": "The answer schema had no \"defective input\" option, so abstentions were counted as \"no error\".",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "judge-per-dimension-with-insufficient-label"
+   ]
+  }
+ ],
+ "none_reason": null
+}

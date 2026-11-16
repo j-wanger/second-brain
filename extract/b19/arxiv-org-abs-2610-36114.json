@@ -1,0 +1,176 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-36114.md",
+ "in_scope": true,
+ "summary": "Paper measuring information lost between a tool producing output and the model reading it in an agent harness.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A run log records what was delivered to the model, not what the tool produced, so loss upstream of the log (truncation, dropped hand-offs) is invisible; log both and count delivery loss per boundary.",
+   "quote": "A run log records what was delivered, not what was produced, so a loss upstream of the log cannot be seen in the log.",
+   "limits": null,
+   "candidates": [
+    "separate-retrieval-from-use",
+    "check-the-scoring-instrument",
+    "keep-loaded-context-small",
+    "obvious-fix-recovers-most-loop-gain",
+    "candidate-set-is-the-bottleneck",
+    "trajectory-span-checks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 6,000-character prefix slice cut 34% of 11,189 tool results over 720 runs, every cut result was broken JSON; one late field arrived in 4.7% of calls versus 99.3% for its neighbour.",
+   "quote": "S1 produce to deliver: a prefix slice at 6,000 characters cut 34% of 11,189 results over 720 runs, and every cut result was broken JSON.",
+   "limits": "One harness, one domain.",
+   "candidates": [
+    "separate-retrieval-from-use",
+    "answers-code-reads-go-through-typed-tools",
+    "obvious-fix-recovers-most-loop-gain",
+    "verdict-from-exit-code",
+    "validity-gate-before-scoring",
+    "continuation-dominates-restart"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Accuracy split with the truncation: 40 to 55 of 60 for spawned faults against 0 to 24 of 60 for resident faults whose evidence sat in cut fields.",
+   "quote": "Accuracy split the same way: 40 to 55 of 60 for spawned faults, 0 to 24 of 60 for resident ones.",
+   "limits": "Causal accuracy claim stays open by the authors' account.",
+   "candidates": [
+    "separate-retrieval-from-use",
+    "no-weighted-composite-score",
+    "judge-both-orders",
+    "tag-timing-failures-load-bound",
+    "crashes-never-forgiven-by-retry",
+    "coordination-failure-causes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Model-free replay of 864 results: every over-budget result broke under the prefix cut and none under a row-aware cut; only 2.5% of calls were affected, which is why it went unnoticed.",
+   "quote": "Every over-budget result broke under the prefix cut and none under the row-aware cut. Only 2.5% of calls were affected, which is why it went unnoticed.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "compound-terms-as-phrases",
+    "stop-on-repeated-failure-signature",
+    "half-trace-kept-accuracy",
+    "verdict-from-exit-code",
+    "recorded-fixtures-not-model-calls"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a preregistered 145-run experiment the cut did not change accuracy (15/15 vs 14/15) but raised tool calls 28 to 43% and cut yield from 0.61 to 0.31; the agent found the culprit by a second route.",
+   "quote": "The cut did not change accuracy (15/15 against 14/15). It raised tool calls 28 to 43%, roughly doubled computations, and cut yield (findings over computations) from 0.61 to 0.31.",
+   "limits": "5 recordings times 3 repeats, temperature 0.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "raw-value-summary-key",
+    "index-tree-unchanged-check",
+    "probe-each-found-route",
+    "lesson-adds-work-on-unrelated-tasks",
+    "own-unchecked-output-compounds"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Lost context hurts accuracy only where the agent has no second route to the evidence; elsewhere its cost appears first as extra work, so track tool calls and tokens, not only correctness.",
+   "quote": "Their refined rule: the cut hurts only where there is no second route, and the cost shows up as extra work before it shows up as errors.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "probe-each-found-route",
+    "lesson-adds-work-on-unrelated-tasks",
+    "own-unchecked-output-compounds",
+    "raw-value-summary-key",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "51% of 554 workers stopped exactly at the step budget.",
+   "quote": "S2 deliver to act: 51% of 554 workers stopped exactly at the step budget.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "unsafe-acts-follow-blocking-evidence",
+    "fixed-reproduce-step-overfit-less",
+    "peer-cross-validation",
+    "installed-skills-opened-half-the-time",
+    "escalate-tool-cut-runaway-and-unsafe"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With voluntary hand-off, 98 workers passed on nothing, which reads downstream as \"nothing found\"; an explicit empty report would distinguish the two.",
+   "quote": "S4 retain to transfer: hand-off was voluntary, and 98 workers passed on nothing, which reads as \"nothing found\".",
+   "limits": "The explicit empty report guard is the note's inference.",
+   "candidates": [
+    "single-writer-agents",
+    "share-full-traces-between-agents",
+    "blocker-monitor-ticket-template",
+    "handoff-tickets-omit-progress",
+    "logs-showed-shortcuts-scores-hid",
+    "generated-tests-reject-valid-fixes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A scorer that counted mentions rather than commitments inflated one arm from 2/15 to 14/15; it was caught at 46 runs.",
+   "quote": "Their first scorer counted mentions rather than commitments, inflating one arm from 2/15 to 14/15. They caught it at 46 runs.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "oracle-best-of-n-inflates",
+    "blank-comments-before-code-regex",
+    "planned-denominator-strict-variant",
+    "many-comparisons-inflate-the-best",
+    "mixed-outcome-subset-inflates-selection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A written procedure reached the same verdict at 35% of the tokens, but masked the truncation defect because the agent needed less evidence.",
+   "quote": "Section V adds that a written procedure reached the same verdict at 35% of the tokens. It masks the defect because the agent needs less evidence.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "scaffold-cost-depends-on-model",
+    "agent-tests-miss-own-changes",
+    "defaulting-judge-passed-baselines",
+    "pooled-auc-measures-difficulty",
+    "declared-evidence-kinds"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent frameworks truncate tool output silently by position: langchain-core keeps the first 500 characters; smolagents removes the middle over 20k characters.",
+   "quote": "langchain-core keeps the first 500 characters; smolagents removes the middle over 20k characters.",
+   "limits": "Unmeasured survey.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "truncate-old-output-with-rerun-marker",
+    "cap-output-with-removed-count",
+    "submission-checks-as-tool-output",
+    "agent-facing-tool-output",
+    "one-finding-schema"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Model-free CI tests for each pipeline boundary: store both the full tool result and the delivered text and replay results through the truncation step.",
+   "quote": "They stored both the full result and the delivered text for each call, then replayed 864 results through the prefix cut and a row-aware cut.",
+   "limits": "CI tests per boundary are proposed in Section VII.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "derived-knowledge-checkable-against-origin",
+    "recall-line-to-raw-output",
+    "obvious-fix-recovers-most-loop-gain",
+    "byte-savings-not-dollar-savings",
+    "replay-fidelity-check"
+   ]
+  }
+ ],
+ "none_reason": null
+}

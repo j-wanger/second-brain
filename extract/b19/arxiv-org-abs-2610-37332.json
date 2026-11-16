@@ -1,0 +1,89 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-37332.md",
+ "in_scope": true,
+ "summary": "A study capturing the hidden instruction stacks (instruction text plus tool definitions) of 1,886 releases of five coding agents and how they change across releases.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Harness-added input dwarfs the user prompt: tool definitions are 77%, 72% and 63% of the latest request in three coding agents; the user prompt is under 0.1%.",
+   "quote": "Tool definitions are 77% of Claude Code's latest request, 72% of Qwen Code's and 63% of OpenCode's.",
+   "limits": "The authors show no effect on correctness or cost; shares of text are not importance.",
+   "candidates": [
+    "record-harness-version",
+    "keep-loaded-context-small",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Behavioral rules sit in tool descriptions, not only the system prompt: one tool description runs 19,290 characters, longer than all the agent's instruction text.",
+   "quote": "Tool descriptions carry behavioral rules. One Claude Code tool description runs 19,290 characters, longer than all its instruction text.",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harness instruction stacks change between releases with the model fixed: only 29% of transitions change anything, rules flip across releases, and only 48% of change units explain why.",
+   "quote": "Only 29% of transitions change anything. Five to ten transitions make up half of all edits.",
+   "limits": "Census of five agents; no effect on outcomes measured.",
+   "candidates": [
+    "record-harness-version",
+    "harness-releases-raise-tokens-not-resolve"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The agent release is part of an experiment's setup: it adds a large hidden input that changes across versions, so studies must report and pin it, not only model and user prompt.",
+   "quote": "They wanted to show that the agent release is part of an experiment's setup.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Point the agent's provider base URL at a local capture server, keep the first main-model request, and store its JSON body with hashes, to see exactly what reached the model.",
+   "quote": "Each run script points the provider base URL at a local server.",
+   "limits": "The note author says first-request capture misses anything loaded later, such as on-request content or memory pulled after an event.",
+   "candidates": [
+    "record-harness-version",
+    "bind-check-to-hash",
+    "harness-scoped-child-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Some agents place harness text in user-role messages and insert fake assistant turns, so agent-authored instructions are not confined to the system role.",
+   "quote": "Gemini CLI and Qwen Code put agent text in user-role messages. They also insert fake assistant turns.",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Before adding a rule to an agent, read what its built-in instructions already say: a rule that repeats shipped text tests nothing, and one that conflicts muddies the comparison.",
+   "quote": "A gene that repeats a rule pi already ships, such as \"verify your edits\", tests nothing new.",
+   "limits": "Note author's inference, not measured.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "ablation-ladder",
+    "workflow-prompt-hurt"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Capability catalogs (skills, subagents) and subagent delegation became common to all five coding agents studied; shared adoption is not evidence of effectiveness.",
+   "quote": "Capability catalogs (skills, subagents) and subagent delegation became common to all five agents.",
+   "limits": "Unmeasured; authors say adoption is not effectiveness.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "keep-loaded-context-small"
+   ]
+  }
+ ],
+ "none_reason": null
+}

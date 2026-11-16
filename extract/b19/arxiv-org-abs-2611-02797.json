@@ -1,0 +1,109 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-02797.md",
+ "in_scope": true,
+ "summary": "SelfImprove-Bench, a benchmark using a generalization ladder to separate real improvement from task fitting in harness-only self-improving agents.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Score self-improving agents on a generalization ladder (replay of earlier tasks, unseen same-level, harder, related domain, unrelated domain), not one improved score, to separate real improvement from task fitting.",
+   "quote": "They built a benchmark to tell real improvement apart from fitting.",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "ablation-ladder",
+    "measure-forward-transfer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "16 of 18 method-game pairs gained on unseen same-difficulty tasks, but 8 of 18 regressed on replayed earlier tasks; gains often fell or reversed at harder difficulty and method rankings flipped.",
+   "quote": "16 of 18 method-game pairs gained at G1, but 8 of 18 regressed at G0 replay.",
+   "limits": "No seed counts or confidence intervals for the main table.",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "measure-forward-transfer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Transfer between games in one capability group was one-directional: Hero to Sweepmine worked, the reverse did not.",
+   "quote": "Transfer within a group was one-directional: Hero to Sweepmine worked, the reverse did not.",
+   "limits": "No variance reported.",
+   "candidates": [
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 915 retained improvement proposals, 87.9% were prompt or memory edits and 0% changed the improver; most were task-specific fixes for observed failures.",
+   "quote": "Of 915 retained proposals, 87.9% were prompt or memory edits and 0% were changes to the improver itself.",
+   "limits": "Scope labels by an LLM, agreement measured after human review, not blind.",
+   "candidates": [
+    "scan-learned-text-for-training-specifics",
+    "freeze-memory-before-scoring",
+    "one-change-per-variant"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One method repeated itself in 67.6% of its proposals on one game; more revision went with better results.",
+   "quote": "HyperAgents repeated itself in 67.6% of its Hero proposals.",
+   "limits": null,
+   "candidates": [
+    "same-file-repeat-stuck-signal",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count duplicate and revision proposals by hashing normalized proposal text; frequent repeats mean the optimizer is stuck.",
+   "quote": "A gene archive should hash normalized gene text and count repeat proposals per generation. Repeats mean the mutator is stuck.",
+   "limits": "Note author's adaptation.",
+   "candidates": [
+    "same-file-repeat-stuck-signal",
+    "one-off-duplicate-test-scan"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Training on random fresh tasks beat a fixed set on one game (1.433 vs 0.772) but reversed slightly on another.",
+   "quote": "training on random fresh tasks beat training on a fixed set on Combat (1.433 vs 0.772), but the result reversed slightly on Hero (Table 4).",
+   "limits": "One game each; no variance reported.",
+   "candidates": [
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate the holdout tasks first so they are fixed before training, fingerprint task descriptors, load the committed agent read-only for holdout, and validate candidates only on training tasks.",
+   "quote": "The holdout tasks are generated first, so they are fixed before training starts",
+   "limits": "Different descriptors can still produce the same game state.",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "freeze-memory-before-scoring",
+    "benchmarks-without-holdout"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag a proposed improvement whose text names identifiers or values specific to the training task as fitted rather than general.",
+   "quote": "A gene that names `parseDate` is fitted to one module, not general.",
+   "limits": "Inferred by the note author; will miss paraphrased fitting.",
+   "candidates": [
+    "scan-learned-text-for-training-specifics",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A headroom-closed index divides by starting headroom with hand-picked reference constants, so a low baseline inflates it and values above 100% were reported.",
+   "quote": "It divides by the starting headroom, so a low baseline inflates it, and the paper reports values above 100%.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "small-gaps-need-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

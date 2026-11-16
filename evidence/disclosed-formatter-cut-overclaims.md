@@ -1,0 +1,13 @@
+---
+name: Disclosing limits in tool text cut agent overclaims
+kind: finding
+attached_to:
+  - {to: tool-output-states-its-limits, as: evidence+}
+---
+Over 120 answers per family, overclaims fell from warped to disclosed tool text: scope 120/120 to 9/120, completeness 74/120 to 0/120, uncertainty 120/120 to 24/120, provenance 120/120 to 113/120.
+
+## Sources
+- notes/items/arxiv-org-abs-2610-32110.md: Sec. 4; single-shot, no tool loop, adversarially chosen cases: a stress test, not a base rate; the disclosed text also carried instructions
+
+## History
+- 2026-11-16 b19: created from the formatter-overclaim paper

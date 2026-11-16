@@ -13,6 +13,8 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 
 ## Implementations
 - notes/items/gh-pydantic-pydantic-ai.md: one framework's context rules: tool output and file contents never go in system voice, and data frames escape every registered tag (unmeasured)
+- notes/items/arxiv-org-abs-2610-29869.md: Compaction Laundering: harnesses that flatten typed messages into one string with in-band role labels let a forged user line in tool output become a recorded user instruction after compaction; role-typed harnesses do not (the case to avoid)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
+- 2026-11-16 b19: refined with Compaction Laundering; statement unchanged; compaction-launders-forged-user-lines attached

@@ -1,0 +1,22 @@
+---
+name: Tool output states its own limits
+aliases: [formatter overclaims, disclosed tool output, honest formatter]
+kind: principle
+parent: null
+hubs:
+  - {hub: missing-information, role: primary}
+  - {hub: unchecked-verdicts, role: also}
+relations:
+  - {to: abstain-when-unsupported, type: supports, why: "an agent can only hedge a limit the tool output discloses"}
+  - {to: grade-by-world-evidence, type: supports, why: "a model verifier reading only the tool's words accepts what they claim; given the facts, it rejects the false answer"}
+---
+Text a tool returns states its own limits: a cap, a partial page, an estimate, which namespace an ID belongs to. Agents and model verifiers repeat whatever scope or certainty the text claims, even when the tool computed correctly.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-32110.md: in one retrieval system every tool computed the right answer while its formatter claimed a full-text search over a capped one, a capped page as the total, and an unlabelled estimate as exact
+- notes/items/arxiv-org-abs-2610-32110.md: a verifier is only as good as the text it is given; adding one does not fix misleading tool output (the paper's claim, from the fixed-answer test)
+- notes/items/arxiv-org-abs-2610-36114.md: agent frameworks truncate tool output silently by position: one keeps the first 500 characters, another removes the middle over 20k (unmeasured survey; the case to avoid)
+
+## History
+- 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
+- 2026-11-16 b19: refined with the tool-output delivery-loss paper; statement unchanged

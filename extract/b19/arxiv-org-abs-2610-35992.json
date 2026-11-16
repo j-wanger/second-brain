@@ -1,0 +1,119 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-35992.md",
+ "in_scope": true,
+ "summary": "Paper auditing whether coding-agent guidance gates actually deliver guidance before the first source change, measured by filesystem state.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "\"Guidance before the first edit\" hides five separately failing events (assigned, eligible, triggered, delivered, source changed); check each, and treat a run where guidance did not arrive before the first change as unexposed.",
+   "quote": "The author shows that this claim hides five separate events: a policy is assigned, a request is eligible under it, the trigger fires, a plan is delivered, and the source actually changes.",
+   "limits": "Paper measures timing only, not whether guidance helps.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "separate-retrieval-from-use",
+    "lenses-stand-down-for-scanners",
+    "loading-probe-tokens",
+    "requested-model-ignored",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Find the first durable change by hashing every source file before and after each action; the first nonempty diff marks it, independent of what the tool call looked like.",
+   "quote": "Before and after every executed action, the runner computes a SHA-256 map of every regular `.py` file in a fresh temporary repo. The first nonempty diff marks the first durable source change.",
+   "limits": "Blind spots: non-Python files, writes reverted within one action, symlinks, unlogged concurrent writers.",
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "guard-the-boundary-out-of-reach",
+    "agent-writable-state-is-attack-surface",
+    "success-as-observable-conditions",
+    "harness-writes-progress-block",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a controlled 39-cell suite, editor-only gating preceded only 3 of 24 changes, literal shell markers 9, all-request 24, but all-request also injected guidance on 15 actions with no change.",
+   "quote": "In a controlled 39-cell suite, editor-only gating preceded only 3 of 24 changes, literal markers 9, all-request 24, but all-request also injected guidance on 15 actions with no change.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "guard-the-boundary-out-of-reach",
+    "always-protected-write-paths",
+    "poka-yoke-tool-arguments",
+    "rules-as-checks-beat-missable-prose",
+    "deterministic-memory-validator"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Public traces show shell and python3 -c writes that literal marker lists miss.",
+   "quote": "Public PAUSE and SI2CA traces show shell and `python3 -c` writes that marker lists miss.",
+   "limits": "Traces lack per-step filesystem state, so exact first mutations cannot be confirmed.",
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "condense-command-output",
+    "always-protected-write-paths",
+    "fixture-grounded-setup",
+    "harness-marker-audit",
+    "byte-savings-not-dollar-savings"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 38 repeat pairs at temperature 0.7, only 1 executed the same action sequence.",
+   "quote": "Of 38 repeat pairs, only 1 executed the same action sequence. Run-to-run variation is large.",
+   "limits": "Qwen2.5-Coder 14B, 19 SWE-bench Lite tasks.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "report-repeat-success",
+    "same-file-repeat-stuck-signal",
+    "flaky-tests-are-common",
+    "temperature-zero-answers-flip",
+    "significance-in-k-of-n-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Guidance preceded every observed first change, but only 15 of 76 arms changed any file (target 20 missed) and every first change used replace_text, so no shell-first write was tested live.",
+   "quote": "Guidance preceded every observed first change, but every first change used `replace_text`. No live shell-first write was ever tested.",
+   "limits": "Only 15 changed arms, 14B model, same model as planner and executor.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "anti-slop-prompt-shifted-level-not-slope",
+    "tag-timing-failures-load-bound",
+    "gate-beat-guidance-and-prose",
+    "pin-every-input-to-a-commit",
+    "off-topic-text-hurts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Snapshot the workspace around any injected side call (such as a planner) and assert it left the workspace unchanged.",
+   "quote": "The runner also snapshots around the planner call and asserts the planner did not touch the workspace.",
+   "limits": null,
+   "candidates": [
+    "fork-state-per-stage",
+    "regrade-from-recorded-artifacts",
+    "harness-marker-audit",
+    "capped-workspace-map",
+    "workspace-held-missing-information",
+    "llm-flake-classification-near-chance"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A replay tool that rebuilds each base commit and re-checks every recorded action reproduced final hashes for all 15 changed arms and tool outputs for 75 of 76.",
+   "quote": "Replay reproduced final hashes for all 15 changed arms and tool outputs for 75 of 76.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "replay-fidelity-check",
+    "harness-writes-progress-block",
+    "replay-recorded-attempts",
+    "audit-loop-exits-from-ledger"
+   ]
+  }
+ ],
+ "none_reason": null
+}

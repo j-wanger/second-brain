@@ -20,6 +20,7 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - notes/items/arxiv-org-abs-2510-09023.md: an attack search keeps a MAP-Elites grid binned by length and diversity, one elite per cell, and a mutator sees eight sampled past candidates with scores
 - notes/items/arxiv-org-abs-2506-13131.md: AlphaEvolve keeps programs in a MAP-Elites grid mixed with islands, has a cheap model propose in volume and a stronger one rarely, and co-evolves its prompts scored by the same evaluator
 - notes/items/arxiv-org-abs-2509-19349.md: ShinkaEvolve keeps an island archive, samples parents by weight and, when no correct program exists, repairs an incorrect one; it reached circle packing in fewer than 150 evaluations
+- +1 more like these: notes/items/arxiv-org-abs-2610-41157.md (lineage outweighed feedback richness)
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine; no hub's problem fits (closest store-fills-with-the-wrong-things); proposal self-improvement-stalls
@@ -36,3 +37,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 b16: refined with ShinkaEvolve; evolve techniques and weighted-parents-and-bandit-beat-greedy (evidence+) attached; statement unchanged
 - 2026-11-16 f-b16: evolve-ablations-each-hurt detached and dropped (verifier b16: no ablation removes the archive); statement unchanged
 - 2026-11-16 f-b16: bandit-picks-proposer-model detached and dropped (verifier b16: a proposer-model bandit is not keeping variants in an archive and drawing parents from it); statement unchanged
+- 2026-11-16 b19: refined with the lineage-versus-feedback factorial (counted line); parent-inheritance-beat-seed-reset (evidence+) attached, in conflict with resampling-matches-evolution; statement unchanged

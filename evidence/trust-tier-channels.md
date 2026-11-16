@@ -8,7 +8,9 @@ Map trust tiers to message channels: operator text to system, user text to user,
 
 ## Sources
 - notes/items/gh-pydantic-pydantic-ai.md: agent docs of one framework; unmeasured beyond one framing probe
+- notes/items/arxiv-org-abs-2610-29869.md: Compaction Laundering's root fix: escape role labels inside untrusted content before flattening, keep messages typed, or give summaries their own role (proposed, not directly tested)
 
 ## History
 - 2026-11-16 b14: created from Pydantic AI
 - 2026-11-16 f-b14: moved from write-provenance-gate to the new idea content-keeps-its-trust-tier (verifier b14: the b14 store_gap said write-provenance-gate covers memory writes, not what enters the prompt, so the outcome is new)
+- 2026-11-16 b19: Sources line added from Compaction Laundering

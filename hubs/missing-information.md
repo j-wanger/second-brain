@@ -12,6 +12,7 @@ When the information an agent needs was never given or the request is ambiguous,
 - build-on-what-the-workspace-holds
 - share-full-traces-between-agents
 - single-writer-agents
+- tool-output-states-its-limits
 
 ## History
 - 2026-11-16 s2: created in hub review v2, signed off

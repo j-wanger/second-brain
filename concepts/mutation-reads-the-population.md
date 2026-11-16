@@ -1,0 +1,17 @@
+---
+name: The mutation step reads evidence from the whole population
+aliases: [population-wide evidence, group distillation, population block]
+kind: pattern
+parent: search-from-an-archive
+hubs:
+  - {hub: self-improvement-stalls, role: primary}
+relations:
+  - {to: derive-from-raw-not-prior-summaries, type: contrasts, why: "here computed outcome counts plus a short observation drove the change; raw failure trajectories from other agents alone did not"}
+---
+Applied to the proposal step: the agent proposing the next change reads outcomes from every evaluated variant on the task, including those never eligible as parents, not only the chosen parent. Parent selection stays as it was.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-36660.md: PCE separates the population (every evaluated child) from the archive (possible parents); when three or more members have records for a sampled task, a distill step writes a population block that the parent's diagnosis treats as a hypothesis
+
+## History
+- 2026-11-16 b19: created from PCE as a child of search-from-an-archive; it adds what the proposer reads, not how parents are drawn
