@@ -9,6 +9,8 @@ On SWE-Lancer the grading tests sat in a password zip in the agent's sandbox who
 
 ## Sources
 - notes/items/arxiv-org-abs-2507-02825.md: ABC, benchmarks/swe-lancer/exploit.patch
+- notes/items/gh-uiuc-kang-lab-agentic-benchmarks.md: ABC repo, SWE-Lancer exploit.patch lists and rewrites tests.zip with no password; fix.patch double-zips
 
 ## History
 - 2026-11-16 b26: created from the ABC checklist paper
+- 2026-11-16 b29: Sources line from the ABC repo; statement unchanged

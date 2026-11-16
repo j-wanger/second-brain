@@ -23,6 +23,7 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - notes/items/parsimony-lasu-dev.md: code footprint stays a reported column or correctness-gated tie-breaker; as fitness it would reward deleting needed checks and test-shaped hacks (the note's recommendation)
 - bound: notes/items/arxiv-org-abs-2511-18397.md: a hack check scored at grade time keeps selection from rewarding hacks, while filtering hacked runs out afterwards did not remove learned misalignment (the note's judgement)
 - +4 more like these: notes/items/gh-meridianlabs-ai-inspect-scout.md, notes/items/gh-metr-inspect-agents.md (model scanners only flag runs for a human, unmeasured); notes/items/gh-transluceai-docent.md (rubric labels explain a result, never change the ledger); notes/items/gh-mizchi-mutator.md
+- +4 more like these: notes/items/st-cs-uni-saarland-de-publications-files-schuler-stvr-2013-pdf.md (self-equality asserts game checked coverage); notes/items/gh-meridianlabs-ai-inspect-scout.md, notes/items/gh-metr-inspect-agents.md (flag runs for a human); notes/items/gh-transluceai-docent.md (labels never change the ledger)
 
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper; no idea covered optimizing against the detector; monitor-pressure-hides-hacks and cot-monitor-recall attached
@@ -41,3 +42,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-16 b24: refined with Docent; last line made a counted line; parsimony and knip glosses shortened for room; statement unchanged
 - 2026-11-16 b24: two-hack-detectors-each-missed (evidence+) attached from METR's reward-hacking post; statement unchanged
 - 2026-11-16 b28: refined with mutator (counted line); statement unchanged
+- 2026-11-16 b29: refined with Schuler and Zeller, STVR 2013 (counted line; three glosses shortened for room); statement unchanged

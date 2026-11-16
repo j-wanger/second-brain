@@ -16,6 +16,12 @@ Before scoring, check each grading environment: the gold patch passes and the ba
 - notes/items/gh-zlab-princeton-sweeper-bench.md: workflows must fail on the buggy commit and pass on the reference; verifier 0.2% false pass, 99.8% reference pass
 - notes/items/gh-cooperbench-cooperbench.md: check_gradeable.py, through the real grading path
 - notes/items/gh-gair-nlp-openswe.md: polarity only
+- notes/items/gh-facebookresearch-swe-sweep.md: gold fixes run first; a miss marks environment drift
+- notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md: oracle twice (same reward), no-op once (scores 0)
+- notes/items/gh-scaleapi-swe-bench-pro-os.md: gold resolves 642/642, empty 0/642; files pinned by sha256
+- notes/items/gh-swe-bench-swe-bench.md: --gold and --no-patch runs through the same grading path
+- notes/items/gh-zlab-princeton-sweeper-bench.md: workflows must fail on the buggy commit and pass on the reference; verifier 0.2% false pass, 99.8% reference pass
+- notes/items/preferencemodel-com-blog-terminal-bench-4-is-saturated.md: failing reference raises a grading error; work run twice and byte-compared
 
 ## History
 - 2026-11-16 b18: created from Harness or Model?
@@ -28,3 +34,4 @@ Before scoring, check each grading environment: the gold patch passes and the ba
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 0 lines counted; four Sources lines shortened
 - 2026-11-16 b27: Sources line from the CooperBench repo; one earlier gloss tightened to fit the body cap
 - 2026-11-16 b28: Sources line added, from OpenSWE
+- 2026-11-16 b29: Sources line from the Terminal Bench 4 audit post (three glosses shortened for room); statement unchanged

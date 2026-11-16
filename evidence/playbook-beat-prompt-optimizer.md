@@ -1,0 +1,13 @@
+---
+name: An accumulated playbook beat a prompt optimizer
+kind: finding
+attached_to:
+  - {to: append-only-memory, as: evidence+}
+---
+A playbook grown by merged deltas raised an app benchmark average from 42.4 to 59.4 offline against 46.4 for a prompt optimizer, and finance from 69.1 to 81.9 against 72.5, with about 82% less latency and 75% fewer rollouts.
+
+## Sources
+- notes/items/arxiv-org-abs-2510-04618.md: ACE Tables 1, 2 and 4; without the reflector and multi-epoch training it scored 55.1 (Table 3); the released code only adds bullets, so gains likely come from accumulation (inferred)
+
+## History
+- 2026-11-16 b29: created from ACE

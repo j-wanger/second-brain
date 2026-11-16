@@ -21,6 +21,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/gh-nodejs-reliability.md: a printed green-rate line passes only if a rule acts on it, such as a file with two rerun passes taking the next fix slot (the note's reading, unmeasured)
 - notes/items/arxiv-org-abs-2102-11378.md: Google's mutation testing surfaces only mutants a reviewer would act on, since noisy findings make developers opt out
 - notes/items/gh-neu-se-llmorpheus.md: LLMorpheus's recorded mutant fixture holds trivial logging edits such as console.log to console.error, findings nobody acts on (one fixture, the case to avoid)
+- notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md: ReviewBench's online precision for a code reviewer is the addressed rate, the share of comments the author acted on
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -36,3 +37,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b25: acceptance-varies-by-team (evidence-) attached from ACH; statement unchanged (it prescribes a rule; the limit is that the acted-on rate also reflects the reader)
 - 2026-11-16 b28: refined with the LLMorpheus repo; statement unchanged
 - 2026-11-16 b28: skip-trivial-code-from-mutation (technique) attached; statement unchanged
+- 2026-11-16 b29: refined with ReviewBench; statement unchanged

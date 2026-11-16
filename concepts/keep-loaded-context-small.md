@@ -19,6 +19,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/gh-tintinweb-pi-subagents.md: a child's prompt starts with the parent's system prompt verbatim so the cached prefix is reused, cut before the parent's skills so none arrive twice (unmeasured)
 - notes/items/gh-tintinweb-pi-subagents.md: a per-agent memory file is injected only up to its first 200 lines, read-only for agents without write tools, symlinks refused (unmeasured)
 - +2 more like these: notes/items/gh-balanov-uncut.md (four-sentence system prompt); notes/items/gh-microsoft-debug-gym.md (per-block cap)
+- notes/items/gh-tintinweb-pi-subagents.md: a per-agent memory file is injected only up to its first 200 lines (unmeasured)
+- +3 more like these: notes/items/arxiv-org-abs-2510-00615.md (outcome-tuned compression); notes/items/gh-balanov-uncut.md (four-sentence system prompt); notes/items/gh-trailofbits-skills-tree-main-plugins-mutation-testing.md (per-route skill references)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -56,3 +58,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b22: continuation-note-not-resent-prompt (technique) attached from Symphony; statement unchanged
 - 2026-11-16 b23: compress-proposed-instructions (technique) attached from DSPy; statement unchanged
 - 2026-11-16 b28: refined with debug-gym (counted line); statement unchanged
+- 2026-11-16 b29: refined with the Trail of Bits mutation-testing skill (counted line); statement unchanged
+- 2026-11-16 b29: refined with ACON (counted line; one gloss shortened for room); statement unchanged; trim-by-what-the-next-step-used, threshold-triggered-compression (technique) and optimized-compression-kept-accuracy (evidence+) attached

@@ -10,7 +10,9 @@ For a set of compared systems, drop items every one of them solves or every one 
 ## Sources
 - notes/items/arxiv-org-abs-2609-17394.md: Sec. 3.1 and Fig. 4, p0_neff_gate.py; the paired test already ignores those items
 - notes/items/gh-intel-dokimi.md: dokimi flags items where the no-skill arm already scores 0.9 or more, or every arm scores 0, as adding no power
+- notes/items/preview-aclanthology-org-ingest-acl-2026-findings-acl-1976.md: a planted bug killed by every variant or by none yields no discordant cells for a sign test (the note's adaptation, unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the SWE-bench convergence audit
 - 2026-11-16 b8: Sources line from dokimi; statement unchanged
+- 2026-11-16 b29: Sources line from the SWE-Mutation final PDF note; statement unchanged

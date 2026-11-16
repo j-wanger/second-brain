@@ -21,6 +21,7 @@ The outside check should return the failing case and why it failed, not only a p
 - notes/items/aider-chat-docs-usage-lint-test-html.md: aider lints after each edit, runs tests only on lint-clean code and resends the failure output, within 3 reflections
 - notes/items/arxiv-org-abs-2601-13295.md: send feedback between agents as a checkable artifact (failing test name, command, output), not prose, since unverifiable claims and broken commitments hurt coordination (unmeasured)
 - +8 more like these: notes/items/arxiv-org-abs-2402-09171.md (error messages fed forward, inferred); notes/items/arxiv-org-abs-2607-03523.md; notes/items/gh-anthropics-sandbox-runtime.md (deny reasons); notes/items/gh-carlrannaberg-claudekit.md (stop checks print name, output, fix); notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md (resume carries exact check output, inferred); notes/items/gh-algorithmicsuperintelligence-openevolve.md (evaluator stderr, unmeasured); notes/items/gh-infini-ai-lab-hermit.md (full judge return); notes/items/gh-mizchi-mutator.md
+- +8 more like these: notes/items/arxiv-org-abs-2410-10762.md (unmeasured); notes/items/arxiv-org-abs-2402-09171.md (error messages fed forward, inferred); notes/items/arxiv-org-abs-2607-03523.md; notes/items/gh-anthropics-sandbox-runtime.md (deny reasons); notes/items/gh-carlrannaberg-claudekit.md (stop checks print name, output, fix); notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md (resume carries exact check output, inferred); notes/items/gh-algorithmicsuperintelligence-openevolve.md (evaluator stderr, unmeasured); notes/items/gh-infini-ai-lab-hermit.md (full judge return)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -62,3 +63,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b27: escape-feedback-without-the-diff (technique) attached from SessionFarmer; statement unchanged
 - 2026-11-16 b28: agent-closes-one-mutant-gap (technique) attached; statement unchanged
 - 2026-11-16 b28: refined with mutator (counted line); statement unchanged
+- 2026-11-16 b29: refined with AFlow (counted line); statement unchanged

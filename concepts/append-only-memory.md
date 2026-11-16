@@ -19,9 +19,8 @@ New facts are added and linked to related old ones; old entries are marked inval
 - notes/items/arxiv-org-abs-2605-12978.md: memory-collapse study: seven frameworks and five backbones rise then fall under repeated LLM consolidation; one-shot consolidation stays at ceiling, so the damage is the rewriting
 - notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0 rewrite backend merges the whole profile in one LLM call per step and trails full context (0.454 vs 0.503), though it beats RAG
 - notes/items/gh-pydantic-pydantic-ai.md: message history is append-only: changed instructions are appended as delta parts, never re-rendered, which keeps the prompt cache intact (unmeasured)
-- notes/items/gh-balanov-uncut.md: the session is append-only versioned JSONL with fsync after each append; a partial or invalid line refuses to load rather than being skipped (unmeasured)
-- notes/items/gh-langfuse-langfuse.md: trace and score tables are append-only: a change is a new row with a later timestamp and a delete is a tombstone row (unmeasured)
-- +1 more like these: notes/items/gh-ukgovernmentbeis-inspect-ai.md (score edits kept as history with author and reason; invalid runs marked, never deleted)
+- bound: notes/items/arxiv-org-abs-2510-04618.md: the authors say concise instructions win on HotPotQA and Game of 24, and an unbounded append-only playbook will crowd the prompt (unmeasured)
+- +4 more like these: notes/items/arxiv-org-abs-2510-04618.md (ACE: playbook grown by deltas code merges; released curator only adds); notes/items/gh-ukgovernmentbeis-inspect-ai.md (score edits kept as history); notes/items/gh-balanov-uncut.md (append-only JSONL session); notes/items/gh-langfuse-langfuse.md (tombstone rows)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -36,3 +35,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-16 b20: refined with UNCUT; statement unchanged
 - 2026-11-16 b22: refined with Langfuse; statement unchanged
 - 2026-11-16 b24: refined with Inspect AI (counted line); statement unchanged
+- 2026-11-16 b29: refined with ACE (counted line and a bound; UNCUT and Langfuse lines moved into the count, no source dropped); statement unchanged; full-rewrite-context-collapsed, playbook-beat-prompt-optimizer (evidence+), delta-ops-merged-by-code and collapse-check-on-rewrite (technique) attached

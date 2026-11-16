@@ -9,6 +9,7 @@ When a system with several parts scores higher or fails, you cannot tell which p
 ## Ideas
 - ablation-ladder
 - fork-state-per-stage
+- label-first-unrecoverable-step
 - record-harness-version
 - separate-retrieval-from-use
 - small-shards-localize-failures

@@ -9,6 +9,8 @@ Of 10 audited agent benchmarks, 7 failed outcome validity, 7 failed task validit
 ## Sources
 - notes/items/arxiv-org-abs-2507-02825.md: ABC checklist, Section 5 assessments; one-line reasons, not reproducible measurements
 - notes/items/arxiv-org-abs-2507-02825.md: the abstract's relative error figure, from the reproduced exploits
+- notes/items/gh-uiuc-kang-lab-agentic-benchmarks.md: the repo's ten assessment files hold 99 failed and 170 passed checks; their item IDs drifted from the checklist's
 
 ## History
 - 2026-11-16 b26: created from the ABC checklist paper
+- 2026-11-16 b29: Sources line from the ABC repo; statement unchanged

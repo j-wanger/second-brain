@@ -9,7 +9,9 @@ Before applying a mutant, confirm the selected tests pass on the original code. 
 ## Sources
 - notes/items/gh-smixs-code-quality.md: code-quality's one-mutant proof tool restores the file after each run; exit 0 killed, 1 survived, 2 error
 - notes/items/arxiv-org-abs-2605-22175.md: the released kill rule counts any failure or error and never checks the clean suite first, so a suite failing everywhere kills everything; a mutant that no longer applies must fail closed
+- notes/items/stryker-mutator-io-blog-announcing-stryker-js-5-brave-new-dimension.md: StrykerJS refuses to start when any test fails on the unmutated code
 
 ## History
 - 2026-11-16 b15: created from smixs/code-quality
 - 2026-11-16 b26: Sources line from SWE-Mutation; statement unchanged
+- 2026-11-16 b29: Sources line from the StrykerJS 5 post; statement unchanged

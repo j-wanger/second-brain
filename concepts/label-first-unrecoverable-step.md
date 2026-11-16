@@ -1,0 +1,18 @@
+---
+name: Blame a failed run on the first step it never recovers from
+aliases: [critical step, first unrecoverable step, root-cause localization]
+kind: process
+parent: error-analysis-before-evaluators
+io: {input: one failed trajectory, operation: "find the earliest step the run never recovers from (not the first error) and give it one root cause from a fixed taxonomy", output: "a step index and one category per failed run"}
+hubs:
+  - {hub: unattributed-results, role: primary}
+relations: []
+---
+Applied to one failed run: label the earliest step the run never recovers from, not the first error, with one root cause from a fixed list. Errors the run recovers from, and later symptoms, are not the cause.
+
+## Implementations
+- notes/items/arxiv-org-abs-2602-02475.md: AgentRx names the first unrecoverable step and one of 9 categories per failed trajectory, on a 170-trajectory benchmark with human labels
+- notes/items/arxiv-org-abs-2604-11641.md: CodeTraceBench traces back from the failing test to the first wrong decision, typed from a fixed list
+
+## History
+- 2026-11-16 b29: created from AgentRx as a child of error-analysis-before-evaluators (adds: the unrecoverable step, not the first error, per run)
