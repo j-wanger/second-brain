@@ -44,6 +44,10 @@ elif cmd == 'fix':
 #   ./sb batch lane NAME [B]      create the worktree from main HEAD; with B, also preregister B inside it
 #   ./sb batch merge NAME ...     merge lane branches into main (union merge for store text), commit extracts
 #                                 and verifier files, regenerate INDEX, lint; remove merged worktrees
+elif cmd == 'commit':
+    lint = sb('lint')
+    h = commit(STORE + ['review'], ' '.join(sys.argv[2:])[:1500] or 'store commit')
+    print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': [l for l in lint.stdout.split('\n') if l.startswith('ERROR')][:30] + lint.stdout.strip().split('\n')[-1:]}))
 elif cmd == 'lane':
     name = B; wt = os.path.join(os.path.dirname(ROOT), 'second-brain-lanes', name)
     if os.path.exists(wt): sh('git', 'worktree', 'remove', '--force', wt, check=False)
