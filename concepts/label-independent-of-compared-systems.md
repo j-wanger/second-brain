@@ -14,21 +14,13 @@ Labels drawn from one compared system's output can favour that system: what only
 
 ## Implementations
 - notes/items/arxiv-org-abs-2104-08663.md: BEIR measures the unlabelled share of each retriever's top 10 (Hole@10) and relabels one dataset to show the bias
-- notes/items/doi-org-10-1145-2950290-2950361.md: a test selector scored against another selector measures disagreement, not misses; use the tests that failed in a full run (the case to avoid)
-- notes/items/arxiv-org-abs-2307-00714.md: SecretBench mined its candidates with two compared tools' regexes, which the authors admit favours those tools' recall (the case to avoid)
-- notes/items/arxiv-org-abs-2603-23448.md: c-CRAB keeps only tests one fixer agent can pass, then scores review tools with that same fixer, biasing the set toward what it can fix (the case to avoid)
-- notes/items/gh-scaleapi-swe-bench-pro-os.md: a hard subset of tasks two of five model families fail may overstate gaps on those models (the case to avoid; unmeasured)
-- notes/items/aclanthology-org-2026-findings-acl-1976.md: a difficulty filter that keeps bugs evading one model's suites tunes difficulty to that model; filter with a different model or keep filtered items out of the audit split (unmeasured)
-- notes/items/arxiv-org-abs-2504-21798.md: bugs kept only when the existing suite catches them are bugs that suite finds, so they say nothing of hardness for another tester (the note's reading, unmeasured)
-- notes/items/arxiv-org-abs-2609-35841.md: a bug planter from the scored tester's model lineage may share its blind spots; plant with another (unmeasured)
-- notes/items/arxiv-org-abs-2504-21798.md, notes/items/gh-swe-bench-swe-smith.md: bugs kept only when the existing suite catches them are bugs that suite finds, so they say nothing of hardness for another tester (the note's reading, unmeasured)
 - notes/items/doi-org-10-1145-2950290-2950361.md: a selector scored against another selector measures disagreement, not misses; use the tests that failed in a full run (the case to avoid)
 - notes/items/arxiv-org-abs-2307-00714.md: SecretBench mined its candidates with two compared tools' regexes, which the authors admit favours those tools' recall (the case to avoid)
 - notes/items/arxiv-org-abs-2603-23448.md: c-CRAB keeps only tests one fixer agent can pass, then scores review tools with that same fixer, biasing the set toward what it can fix (the case to avoid)
-- notes/items/gh-scaleapi-swe-bench-pro-os.md: a hard subset of tasks at least two of five model families fail likely overstates gaps on those models (the case to avoid; unmeasured)
 - notes/items/aclanthology-org-2026-findings-acl-1976.md: a difficulty filter that keeps bugs evading one model's suites tunes difficulty to that model; filter with a different model or keep filtered items out of the audit split (unmeasured)
-- notes/items/arxiv-org-abs-2504-21798.md: bugs kept only when the existing suite catches them are bugs that suite finds, so they say nothing of hardness for another tester (the note's reading, unmeasured)
+- notes/items/arxiv-org-abs-2504-21798.md, notes/items/gh-swe-bench-swe-smith.md: bugs kept only when the existing suite catches them are bugs that suite finds, so they say nothing of hardness for another tester (the note's reading, unmeasured)
 - notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md: ReviewBench labels each system's unmatched findings afterwards, so augmented recall's denominator depends on the system: a diagnostic, not a ranking (unmeasured)
+- +2 more like these: notes/items/arxiv-org-abs-2609-35841.md (planter from the tester's lineage, unmeasured); notes/items/gh-scaleapi-swe-bench-pro-os.md (hard subset from model failures; avoid, unmeasured)
 
 ## History
 - 2026-11-16 b10: created from BEIR; no idea covered labels pooled from a compared system
@@ -42,3 +34,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-16 b27: refined with the test-aware mutant generation paper; two earlier glosses shortened for room; statement unchanged
 - 2026-11-16 b28: refined with the SWE-smith repo (added to the SWE-smith paper line, same reading); statement unchanged
 - 2026-11-16 b29: refined with ReviewBench; two glosses shortened for room; statement unchanged; gold-set-mostly-from-two-producers and leave-producer-out-scoring attached
+- 2026-11-16 m-b27: trimmed after merging parallel lanes

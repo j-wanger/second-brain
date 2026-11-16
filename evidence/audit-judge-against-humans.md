@@ -9,10 +9,6 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 
 ## Sources
 - notes/items/arxiv-org-abs-2605-14678.md: pi-Bench humans rechecked 120 trajectories
-- notes/items/arxiv-org-abs-2605-06527.md: STALE reports 95.8% human agreement with its judge
-- notes/items/arxiv-org-abs-2606-13174.md: TellOnce activates a check only if it reproduces a separate model's blind labels
-- notes/items/arxiv-org-abs-2607-27080.md: MemSecBench judge agreed with two annotators on 90.6% and 91.8% of 500 records
-- notes/items/gh-hamelsmu-evals-skills.md: TPR, TNR, Rogan-Gladen correction
 - notes/items/arxiv-org-abs-2605-06527.md: STALE judge: 95.8% human agreement
 - notes/items/arxiv-org-abs-2606-13174.md: TellOnce activates a check only once it reproduces another model's blind labels
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench judge agreed 90.6% and 91.8% with two annotators, 500 records
@@ -41,3 +37,4 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - 2026-11-16 b26: Sources line from the ABC checklist paper; statement unchanged
 - 2026-11-16 b29: Sources line from the ReviewBench post (two glosses shortened for room); statement unchanged
 - 2026-11-16 f-b26: verifier b26 (log 3267): 'human' and 'LLM' restored to the evals-skills line, cut unlogged in b26; STALE, TellOnce and MemSecBench lines reworded for room, content kept; statement unchanged
+- 2026-11-16 m-b27: trimmed after merging parallel lanes

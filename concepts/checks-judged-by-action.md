@@ -18,10 +18,9 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/arxiv-org-abs-2307-00714.md: where true positives are rare, even a fairly precise detector raises mostly false alerts, and a hook that cries wolf teaches bypass (the note's base-rate inference, unmeasured)
 - notes/items/gh-binwiederhier-ntfy.md: pushing every builder step trains the owner to ignore alerts, so only a few events plus deadlines push (unmeasured)
 - notes/items/gh-reviewdog-reviewdog.md: linters on legacy code flood untouched lines and get ignored or switched off; reporting only the findings the current change introduced keeps them adoptable (unmeasured)
-- notes/items/gh-nodejs-reliability.md: a printed green-rate line passes only if a rule acts on it, such as a file with two rerun passes taking the next fix slot (the note's reading, unmeasured)
 - notes/items/arxiv-org-abs-2102-11378.md: Google's mutation testing surfaces only mutants a reviewer would act on, since noisy findings make developers opt out
-- notes/items/gh-neu-se-llmorpheus.md: LLMorpheus's recorded mutant fixture holds trivial logging edits such as console.log to console.error, findings nobody acts on (one fixture, the case to avoid)
 - notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md: ReviewBench's online precision for a code reviewer is the addressed rate, the share of comments the author acted on
+- +2 more like these: notes/items/gh-nodejs-reliability.md (a green-rate line needs a rule acting on it, unmeasured); notes/items/gh-neu-se-llmorpheus.md (trivial logging mutants nobody acts on; avoid)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -38,3 +37,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b28: refined with the LLMorpheus repo; statement unchanged
 - 2026-11-16 b28: skip-trivial-code-from-mutation (technique) attached; statement unchanged
 - 2026-11-16 b29: refined with ReviewBench; statement unchanged
+- 2026-11-16 m-b27: trimmed after merging parallel lanes
