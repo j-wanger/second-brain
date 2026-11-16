@@ -7,6 +7,7 @@ status: agreed
 When an agent searches over its own harness, prompts or code, it finds little real gain, or reports noise or an obvious fix as a gain.
 
 ## Ideas
+- build-on-the-surviving-parent
 - mutation-reads-the-population
 - promote-loosely-select-at-the-end
 - reflect-only-on-fixable-failures

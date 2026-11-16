@@ -22,3 +22,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-16 b19: refined with Compaction Laundering; statement unchanged; compaction-launders-forged-user-lines attached
 - 2026-11-16 b20: refined with How Compaction Works in Pi; statement unchanged
 - 2026-11-16 b20: refined with the Claude Code GitHub Action; restore-config-from-trusted-base (technique) attached; statement unchanged
+- 2026-11-16 f-b19: harness-text-in-user-role detached (verifier b19: the harness's own text in user and assistant roles is not tool, file or web output promoted); statement unchanged

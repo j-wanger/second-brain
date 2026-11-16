@@ -25,3 +25,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-16 b19: refined with SelfImprove-Bench; ladder findings and holdout-fixed-before-training attached; statement unchanged
 - 2026-11-16 b20: refined with the continual harness-evolution paper; paraphrase-fixed-task-prompts (technique) attached; statement unchanged
 - 2026-11-16 b20: shuffled-split-inflated-flake-prediction (evidence+) attached from the Chromium execution-failure flakiness paper; statement unchanged
+- 2026-11-16 f-b19: fresh-tasks-versus-fixed-set (evidence+) dropped (verifier b19: a training-schedule result, mixed, not about the held-out set); statement unchanged

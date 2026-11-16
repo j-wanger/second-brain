@@ -9,6 +9,7 @@ hubs:
 relations:
   - {to: note-is-a-bet, type: contrasts, why: "there, low performers are retired; here, lower-scoring variants are kept because a later improvement may build on them"}
   - {to: self-correction-needs-external-signal, type: borrows_from, why: "the benchmark score that weights parents is the outside check"}
+  - {to: build-on-the-surviving-parent, type: contrasts, why: "here parents come from an archive, not only the best; there, under a small evaluation budget, rewriting the greedy best beat rewriting the seed, with no archive in either arm"}
 ---
 When an agent searches over its own harness or prompts, keep varied variants in an archive and draw parents from it, weighting good and little-explored ones, rather than only improving the current best. Whether it beats greedy search is disputed.
 
@@ -20,7 +21,7 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - notes/items/arxiv-org-abs-2510-09023.md: an attack search keeps a MAP-Elites grid binned by length and diversity, one elite per cell, and a mutator sees eight sampled past candidates with scores
 - notes/items/arxiv-org-abs-2506-13131.md: AlphaEvolve keeps programs in a MAP-Elites grid mixed with islands, has a cheap model propose in volume and a stronger one rarely, and co-evolves its prompts scored by the same evaluator
 - notes/items/arxiv-org-abs-2509-19349.md: ShinkaEvolve keeps an island archive, samples parents by weight and, when no correct program exists, repairs an incorrect one; it reached circle packing in fewer than 150 evaluations
-- +2 more like these: notes/items/arxiv-org-abs-2610-41157.md (lineage outweighed feedback richness); notes/items/gh-algorithmicsuperintelligence-openevolve.md (island grids, unmeasured)
+- +1 more like these: notes/items/gh-algorithmicsuperintelligence-openevolve.md (island grids, unmeasured)
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine; no hub's problem fits (closest store-fills-with-the-wrong-things); proposal self-improvement-stalls
@@ -39,3 +40,5 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 f-b16: bandit-picks-proposer-model detached and dropped (verifier b16: a proposer-model bandit is not keeping variants in an archive and drawing parents from it); statement unchanged
 - 2026-11-16 b19: refined with the lineage-versus-feedback factorial (counted line); parent-inheritance-beat-seed-reset (evidence+) attached, in conflict with resampling-matches-evolution; statement unchanged
 - 2026-11-16 b20: refined with OpenEvolve; Sources lines on staged-evaluation and novelty-rejection-before-evaluation; statement unchanged
+- 2026-11-16 f-b19: improver-repeated-own-proposals (evidence+) dropped and folded into count-repeat-proposals-by-hash (verifier b19: the source does not tie the repeats to a missing archive); statement unchanged
+- 2026-11-16 f-b19: lineage-versus-feedback factorial counted line moved to the new idea build-on-the-surviving-parent, and parent-inheritance-beat-seed-reset detached to it (verifier b19, logs 2282-2283: the winning arm rewrites the greedy best so far, the foil this idea argues against, and neither arm keeps an archive); contrasts relation added; statement unchanged

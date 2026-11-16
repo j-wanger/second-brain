@@ -24,3 +24,4 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-16 b18: refined with VibeMemBench; statement unchanged
 - 2026-11-16 f-b18: holm-across-round-comparisons (technique) attached from codeprobe, DreamBench-SWE and Token Reduction Is Not Cost Reduction (verifier b18: missed item); statement unchanged
 - 2026-11-16 b20: refined with PROMOTE; statement widened from one round to across rounds and repeated looks, since the source measures inflation from monitoring and adaptive births; three findings and three techniques attached
+- 2026-11-16 f-b19: greedy-argmax-beat-structured-gate (evidence-) dropped (verifier b19: the gate tested had no many-comparisons correction); statement unchanged

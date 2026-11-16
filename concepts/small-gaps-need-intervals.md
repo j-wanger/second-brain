@@ -70,3 +70,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b20: refined with ECC; fact-forcing-gate-unconfirmed (evidence+) attached and Sources line on discordant-items-test; statement unchanged
 - 2026-11-16 b20: refined with OpenEvolve; statement unchanged
 - 2026-11-16 b20: Sources line on self-vs-self-noise-floor from the signal-and-noise repo; statement unchanged
+- 2026-11-16 f-b19: prompt-compression-gain-model-specific (evidence+) attached, moved from select-changes-with-the-deployed-agent (verifier b19); statement unchanged

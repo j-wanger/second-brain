@@ -50,3 +50,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b20: one-gate-zeroed-the-harness (evidence+) and transfer-snapshot-fresh-baseline (technique) attached from the continual harness-evolution paper; statement unchanged
 - 2026-11-16 b20: waste-varies-by-task-and-harness (evidence+) attached from the token-waste paper; statement unchanged
 - 2026-11-16 b20: Sources line on log-compaction-per-run from How Compaction Works in Pi; statement unchanged
+- 2026-11-16 f-b19: harness-text-in-user-role (evidence+) attached, moved from content-keeps-its-trust-tier (verifier b19): an observed hidden input beside the census findings; statement unchanged

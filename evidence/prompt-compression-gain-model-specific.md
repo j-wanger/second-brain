@@ -1,8 +1,8 @@
 ---
-name: One prompt optimizer's gain held for one model family only
+name: A prompt optimizer's gain was clear for one model family of three
 kind: finding
 attached_to:
-  - {to: select-changes-with-the-deployed-agent, as: evidence+}
+  - {to: small-gaps-need-intervals, as: evidence+}
 ---
 Optimizing one spec-complete prompt per model family gave +0.118 [+0.073, +0.164] for one family and +0.016 [-0.001, +0.035] and +0.006 [-0.007, +0.021] for two others; only the first is distinguishable from zero.
 
@@ -11,3 +11,4 @@ Optimizing one spec-complete prompt per model family gave +0.118 [+0.073, +0.164
 
 ## History
 - 2026-11-16 b19: created from the reproducible offline eval paper
+- 2026-11-16 f-b19: moved from select-changes-with-the-deployed-agent to small-gaps-need-intervals, name reworded (verifier b19, log 2202: each family ran its own optimization, so no change's value was compared across models; the intervals are what show two of three gains indistinguishable from zero)

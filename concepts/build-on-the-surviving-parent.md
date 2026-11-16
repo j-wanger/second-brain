@@ -1,0 +1,18 @@
+---
+name: Under a small budget, build on the best so far, not the original
+aliases: [lineage is memory, parent inheritance, seed-reset versus parent]
+kind: principle
+parent: null
+hubs:
+  - {hub: self-improvement-stalls, role: primary}
+relations:
+  - {to: search-from-an-archive, type: contrasts, why: "there parents come from an archive, not only the best; here rewriting the greedy best beat rewriting the seed each round, and neither arm kept an archive"}
+---
+Under a small evaluation budget, have each new candidate rewrite the best one so far rather than the original. Inheriting the parent can matter more than giving the proposer richer failure feedback.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-41157.md: a crossed factorial of seed-reset versus parent inheritance times six feedback operators, 8 to 12 evaluations per run; four raw failures with inheritance beat a clustered summary with seed-reset
+- bound: notes/items/arxiv-org-abs-2610-41157.md: five of seven primary tasks hid rules from the seed, which favours accumulation; on public tasks the effect dropped, and task models were single calls, not coding agents
+
+## History
+- 2026-11-16 f-b19: created (verifier b19, log 2282: the lineage-versus-feedback factorial was a refine of search-from-an-archive, but its winning arm is the greedy best-so-far that idea argues against, so no idea held it); counted line and parent-inheritance-beat-seed-reset moved here from search-from-an-archive
