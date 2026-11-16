@@ -20,7 +20,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - notes/items/arxiv-org-abs-2605-20744.md: Hack-Verifiable Environments plants known shortcuts (a hidden solution file, buggy game code, a leaked prompt) among decoy files and counts any use with a code check, so hacks are counted by construction
 - notes/items/gh-ethz-spylab-agentdojo.md: environments are data files with placeholders filled per attack; every user task is crossed with every injection task (unmeasured)
 - notes/items/gh-harbor-framework-terminal-bench-2.md: a setup script plants the defect, such as a commit left on a detached HEAD, and the verifier compares file hashes against the planted versions (unmeasured)
-- +4 more like these: notes/items/arxiv-org-abs-2404-09952.md (equivalent plants are uncatchable, unmeasured); notes/items/arxiv-org-abs-2504-21798.md (many bugs per environment); notes/items/arxiv-org-abs-2512-18552.md; notes/items/arxiv-org-abs-2510-19898.md
+- +5 more like these: notes/items/arxiv-org-abs-2404-09952.md (equivalent plants are uncatchable, unmeasured); notes/items/arxiv-org-abs-2504-21798.md (many bugs per environment); notes/items/arxiv-org-abs-2512-18552.md; notes/items/arxiv-org-abs-2510-19898.md; notes/items/gh-facebookresearch-testgeneval.md (no equivalence filter; avoid)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -50,3 +50,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-16 b26: refined with BugPilot; statement unchanged; harvest-bugs-from-feature-work and difficulty-from-fixed-panel-miss-rate (technique), instructed-bugs-easier-than-accidental (evidence-) attached
 - 2026-11-16 b26: refined with Self-Play SWE-RL; statement unchanged; five techniques and bug-injection-style-matters (evidence-) attached
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 4 lines counted (two count lines from parallel lanes joined)
+- 2026-11-16 b27: test-aware-mutant-generation, label-mutants-by-differential-outputs (technique), test-aware-mutants-raise-yield-not-subtlety (evidence+) and undetected-mutants-mostly-real (evidence+ and evidence-) attached from the test-aware mutant generation paper; statement unchanged
+- 2026-11-16 b27: plant-in-test-reached-functions, bug-preserving-difficulty-transforms (technique), injected-bugs-pass-as-historical (evidence+) and a Sources line on deterministic-mutant-acceptance from WitnessGym; statement unchanged
+- 2026-11-16 b27: planted-defects-cite-real-failures (technique) attached from evalmut; statement unchanged
+- 2026-11-16 b27: refined with the TestGenEval repo (counted line, the case to avoid); statement unchanged

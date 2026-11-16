@@ -64,3 +64,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-16 b26: refined with EvoSkill; statement unchanged
 - 2026-11-16 b26: refined with the Mendel Godel Machine; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 13 lines counted
+- 2026-11-16 b27: statement-cites-events-not-fix (technique) attached from SessionFarmer; statement unchanged

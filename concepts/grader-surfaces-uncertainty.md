@@ -65,3 +65,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b25: refined with TDD-Bench Verified (counted line; one gloss shortened for room); statement unchanged
 - 2026-11-16 b25: asymmetric-flake-rule (technique) and flagged-patches-mostly-uncertain (evidence+) attached from the PatchDiff study; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 7 lines counted
+- 2026-11-16 b27: mutation-operator-declines-when-unsure (technique) attached from evalmut; statement unchanged

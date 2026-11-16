@@ -9,6 +9,8 @@ After publication, 24 of 199 features failed "tests fail on base, pass on gold";
 
 ## Sources
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench CHANGELOG.md; none of this was visible from reading the specs
+- notes/items/gh-cooperbench-cooperbench.md: check_gradeable.py docstring records the feature whose tests passed 6/6 on an untouched tree
 
 ## History
 - 2026-11-16 b13: created from CooperBench
+- 2026-11-16 b27: Sources line from the CooperBench repo

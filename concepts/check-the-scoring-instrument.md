@@ -18,10 +18,10 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/agents-md.md: one tool silently drops instruction files past a combined 32 KiB cap, so an arm's context can vanish (documented)
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench's grader later dropped a union-merge fallback, so published numbers and the current grader differ (from code comments)
 - notes/items/gh-carlrannaberg-claudekit.md: parallel stop hooks rewrite one stats file and lose counts (inferred from code)
-- notes/items/arxiv-org-abs-2508-13144.md: the released quick-start computes signal and noise differently from the paper (the case to avoid)
+- notes/items/arxiv-org-abs-2508-13144.md: the released quick-start computes signal and noise differently from the paper (avoid)
 - notes/items/arxiv-org-abs-2602-23866.md: SWE-rebench V2's grading image runs its install step as `( cmd ) || true`, which hides install failures (the case to avoid)
 - notes/items/arxiv-org-abs-2603-11337.md: RewardHackingAgents' logger misses child-process reads and a fallback injects a perfect-score patch, maybe part of its 50% tamper rate (code read; the case to avoid)
-- +11 more like these: notes/items/arxiv-org-abs-2412-02883.md (text-parsed grading; avoid); notes/items/arxiv-org-abs-2410-00752.md (failed runs dropped; avoid); notes/items/arxiv-org-abs-2507-02825.md; notes/items/gh-facebookresearch-swe-sweep.md; notes/items/arxiv-org-abs-2610-31972.md (replay drift); notes/items/arxiv-org-abs-2611-02676.md; notes/items/ddkang-substack-com-p-swe-bench-verified-is-flawed-despite.md (parser as oracle); notes/items/gh-int128-parallel-test-action.md (drops nested suites); notes/items/gh-langfuse-langfuse.md; notes/items/gh-metr-task-standard.md; notes/items/gh-microsoft-skillopt.md (wording bonus; avoid)
+- +14 more like these: notes/items/arxiv-org-abs-2412-02883.md (text-parsed grading); notes/items/arxiv-org-abs-2410-00752.md (failed runs dropped; avoid); notes/items/arxiv-org-abs-2507-02825.md; notes/items/gh-facebookresearch-swe-sweep.md; notes/items/arxiv-org-abs-2610-31972.md (replay drift); notes/items/arxiv-org-abs-2611-02676.md; notes/items/ddkang-substack-com-p-swe-bench-verified-is-flawed-despite.md (parser as oracle); notes/items/gh-int128-parallel-test-action.md (drops nested suites); notes/items/gh-langfuse-langfuse.md; notes/items/gh-metr-task-standard.md; notes/items/gh-microsoft-skillopt.md (wording bonus; avoid); notes/items/gh-cooperbench-cooperbench.md (unmeasured); notes/items/gh-evalplus-evalplus.md; notes/items/gh-facebookresearch-testgeneval.md (avoid)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -98,3 +98,12 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b25: refined with TDD-Bench Verified (counted line; two glosses shortened for room); Sources line on reference-solution-run; statement unchanged
 - 2026-11-16 b26: refined with the ABC checklist paper; statement unchanged; five findings attached
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 11 lines counted; glosses shortened, no source dropped
+- 2026-11-16 b27: harness-defect-and-raw-test-gate (evidence+) and known-green-known-red-harness-check (technique) attached from the independent verifier study; statement unchanged
+- 2026-11-16 b27: offline-validation-on-fresh-trees (technique) and gold-failed-own-quality-gate (evidence+) attached from SessionFarmer; statement unchanged
+- 2026-11-16 b27: mutant-timeout-from-baseline (technique) attached from the Trail of Bits mutation testing post; statement unchanged
+- 2026-11-16 b27: refined with the CooperBench repo; statement unchanged
+- 2026-11-16 b27: core-numbers-took-five-reruns (evidence+) attached from the CooperBench repo; statement unchanged
+- 2026-11-16 b27: broken-scorer-negative-control, green-baseline-before-mutating and grader-invocation-witness (technique) attached from evalmut; statement unchanged
+- 2026-11-16 b27: refined with EvalPlus (counted line; one gloss shortened for room); statement unchanged
+- 2026-11-16 b27: drop-items-reference-tests-miss (technique) attached from the TestGenEval repo; statement unchanged
+- 2026-11-16 b27: refined with the TestGenEval repo (counted line, the case to avoid; one gloss shortened for room); statement unchanged

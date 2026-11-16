@@ -17,8 +17,9 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/gh-webpro-nl-knip.md: a production-mode reachability run finds code reached only by tests, proposed as a check that a test writer stayed on the public interface (inferred, not run)
 - notes/items/arxiv-org-abs-2606-26294.md: a reviewer wrote its acceptance checklist from the task statement alone before seeing the patch, yet still accepted nearly every patch; one search run
 - notes/items/arxiv-org-abs-2402-09171.md: TestGen-LLM discards generated tests failing on current code, lacking an oracle to tell a bug from a wrong assertion (unmeasured)
-- notes/items/arxiv-org-abs-2410-00752.md: TestGenEval keeps only generated tests that pass alone on the real code and scores the rest, which also rewards writing many weak tests and misses order-dependent ones (the case to avoid)
+- notes/items/arxiv-org-abs-2410-00752.md: TestGenEval keeps only generated tests passing alone on the real code, which also rewards many weak tests and misses order-dependent ones (the case to avoid)
 - notes/items/arxiv-org-abs-2501-12862.md: ACH uses the current code as oracle, so by its authors' account it cannot find existing bugs (unmeasured)
+- +1 more like these: notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -32,3 +33,7 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b25: refined with TestGen-LLM; statement unchanged
 - 2026-11-16 b25: refined with TestGenEval; statement unchanged
 - 2026-11-16 b25: refined with ACH; two earlier glosses shortened for room; statement unchanged
+- 2026-11-16 b27: assertion-from-spec-only (technique), spec-guided-oracle-gain-capped and code-shown-lowered-detection (evidence+) attached from the traditional test criteria study; statement unchanged
+- 2026-11-16 b27: prompt-only-witness-reviewer (technique) attached from TestJack; statement unchanged
+- 2026-11-16 b27: spec-first-then-mutants-verifier (technique) and spec-phase-found-most-faults (evidence+) attached from the independent verifier study; statement unchanged
+- 2026-11-16 b27: refined with the Trail of Bits mutation testing post (counted line; one gloss shortened for room); statement unchanged

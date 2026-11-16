@@ -21,3 +21,5 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-16 b12: compaction-loss-hidden-by-success (evidence+) attached; statement unchanged
 - 2026-11-16 b18: must-and-must-not-verifiers (technique) attached from HANDBOOK.md; statement unchanged
 - 2026-11-16 b19: refined with the reproducible offline eval paper; rule-deletion-passed-sampled-gate (evidence+) and rule-gated-fitness (technique) attached; statement unchanged
+- 2026-11-16 b27: requirement-coverage-patch-audit (technique) attached from TestJack; statement unchanged
+- 2026-11-16 b27: clause-bound-mutants (technique) attached from SessionFarmer; statement unchanged

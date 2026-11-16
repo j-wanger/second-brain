@@ -8,6 +8,8 @@ On real Python files, the best model's generated tests reached 35.2% coverage bu
 
 ## Sources
 - notes/items/arxiv-org-abs-2410-00752.md: TestGenEval Table 2, GPT-4o, 1,210 code-test file pairs
+- notes/items/gh-facebookresearch-testgeneval.md: the repo README gives the 35.2% average coverage headline for GPT-4o; white-box prompt with the whole source file
 
 ## History
 - 2026-11-16 b25: created from TestGenEval
+- 2026-11-16 b27: Sources line from the TestGenEval repo

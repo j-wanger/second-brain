@@ -35,3 +35,6 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-16 b22: refined with Inspect Scout and METR inspect-agents (counted line, which now also holds the BenchShield line, gloss shortened); statement unchanged
 - 2026-11-16 b24: one-packet-many-lenses (technique) attached from coop; statement unchanged
 - 2026-11-16 b24: refined with Docent (counted line); TestHelix and 2603-03800 glosses shortened for room, content kept; statement unchanged
+- 2026-11-16 b27: verbatim-check-on-proposed-facts and cited-events-and-vote-quorum (technique) attached from SessionFarmer; statement unchanged
+- 2026-11-16 b27: script-pins-claim-graders-miss (technique) attached from the Trail of Bits mutation testing post; statement unchanged
+- 2026-11-16 b27: failure-classifier-quotes-verbatim (technique) attached from TestSuiteBench; statement unchanged
