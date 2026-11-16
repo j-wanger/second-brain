@@ -29,7 +29,7 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - preregister-runs-keep-failures: count "no verdict" from a reviewer as its own outcome with a rate, apart from a parse crash or a block.
 - rival-skill-diverts-use: delete overlapping user-scope skills and keep pack names distinct; personal-scope pack skills hide same-name project skills; move no must-hold rule into a skill.
 - score-each-demand: when replaying lost rounds, score whether the specific agreement held, not whether the lane passed.
-- answer-through-typed-tool: the reviewer verdict is parsed from prose by regex (readVerdict); a submit_verdict tool call with an enum, or a schema for the Claude reviewer, would remove the unparseable-verdict failure.
+- answers-code-reads-go-through-typed-tools: the reviewer verdict is parsed from prose by regex (readVerdict); a submit_verdict tool call with an enum, or a schema for the Claude reviewer, would remove the unparseable-verdict failure.
 - scaffolding-expires-with-the-model: give each always-on rule and hook a provenance line (failure fixed, model seen on) and remove one at a time on real lanes, gated per roster slot, with an escape switch.
 - hand-notes-hold-what-rarely-changes: docs/code-map.md (5,025 lines, changed in 905 of 3,816 commits) is the atlas to avoid; render it in memory, keep AGENTS.md Layout coarse with invariants as absences, and check that every named path exists.
 - hybrid-retrieval: give the knowledge lookup trial a plain rg arm over the same roots on 5-10 real seat lookups; if rg ties, nana-knowledge becomes a cut candidate.

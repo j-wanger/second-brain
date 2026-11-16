@@ -94,6 +94,30 @@ Provisional: a concept has at most one parent, so the hierarchy is a tree Jake c
 
 Provisional (inferred from the layer rule, not stated by Jake): Jake's own systems are not implementation lines on a concept; they appear in the consumption layer, as `applies_to` and `verified_against`.
 
+### Consumption layer shape (provisional, 2026-11-16, designed at Jake's request: "project and features, features governed by agreed concepts")
+
+```
+consumption/projects/<project>/
+  project.md            type: project; name, repo, status; one-sentence purpose
+  features/<slug>.md    type: feature; status built|partial|planned; implemented_in (paths in the repo);
+                        governed_by: [{concept, status: met|partial|gap, how, check}]
+                        body: what the feature does (<= 40 words); ## Gaps (one line per partial or gap); ## History
+  applies.md            loose "- <idea>: how it applies" lines from ingest agents, before anyone turns them into features
+```
+
+- **Feature**: a capability of a project that someone can point at in its repo. It is the unit that gets built and checked.
+- **governed_by** (Feature → Idea) replaces `verified_against`. It carries a verdict: `met`, `partial` or `gap`. It says how the feature meets the idea, and which `check` shows it.
+- A `met` counts as verified only when its check runs as code (`./sb ...`, `scripts/*.py`, `git ...`). Anything else is the maker's claim, and lint says so (grade-by-world-evidence).
+- Only signed-off ideas should govern. Lint warns on a feature governed by an idea that is not signed off, or by one reworded since sign-off; the second case means re-check the feature (propagate-invalidation).
+- The gaps (`partial` and `gap`) are the project's backlog, derived from the ideas rather than written as tasks.
+- In the Atlas, the Projects view shows projects, their features, and only the ideas that govern them, coloured met / partial / gap. Each idea's sheet lists the features it governs.
+- First project modelled: second-brain itself (12 features). na-na, nana-pi, knowledge-wiki and nanaclaw have a project.md and their old lines in applies.md, but no features yet.
+
+Open:
+- Who writes features for the other projects? Jake knows them, and an agent could draft features from each repo for Jake to correct.
+- Do applies.md lines turn into features over time (knowledge-moves-between-layers)?
+- Should a feature be able to cite a finding, not only an idea?
+
 ## 5. Process
 
 1. **Ingest** a source.
