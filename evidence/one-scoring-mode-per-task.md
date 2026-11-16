@@ -1,5 +1,6 @@
 ---
 name: A task is scored at the end or mid-run, never both
+status: dropped
 kind: technique
 attached_to:
   - {to: score-final-state, as: technique}
@@ -11,3 +12,4 @@ Define each task's score one way: end scoring of one submission, or intermediate
 
 ## History
 - 2026-11-16 b22: created from the METR Task Standard
+- 2026-11-16 f-b22: dropped (verifier b22, log 2746: allowing a mid-run score log to be the score does not carry out score-final-state); now an Implementations line on score-final-state

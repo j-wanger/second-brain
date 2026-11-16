@@ -7,7 +7,8 @@ attached_to:
 Rerun only the failed parts of a change's CI, and refuse when the change's head no longer matches the approved commit or when any failure log names a file the change touched.
 
 ## Sources
-- notes/items/gh-nodejs-reliability.md: node-core-utils resume_ci.js with failure_file_scanner.js, which maps test/x.js to x
+- notes/items/gh-nodejs-reliability.md: node-core-utils resume_ci.js with failure_file_scanner.js, which maps test/x.js to x; landed 2026-09-24, after which monthly mean green rates rose from 10-21% to 40% in October and 47% in November, but the rate is per attempt, so reruns themselves add green builds, and causation is unverified
 
 ## History
 - 2026-11-16 b22: created from Node.js reliability reports
+- 2026-11-16 f-b22: Sources line gains the green-rate dates with the per-attempt caveat, moved from guarded-rerun-green-rate-rise (verifier b22, log 2780)

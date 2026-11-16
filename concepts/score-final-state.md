@@ -13,6 +13,7 @@ In a multi-turn run, judge what holds at the end. Crediting a check that passed 
 ## Implementations
 - notes/items/arxiv-org-abs-2605-14678.md: pi-Bench merges checklist scores with an OR across turns (the case to avoid)
 - notes/items/arxiv-org-abs-2608-00267.md: LoopsBench keeps each passed unit's tests active for the rest of the run, so later work that breaks it counts as a regression event
+- notes/items/gh-metr-task-standard.md: a task may be scored by aggregating a score log of intermediate scores the agent can request any time, the route this idea warns about; the spec forbids defining both that and end scoring (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from pi-Bench
@@ -21,3 +22,4 @@ In a multi-turn run, judge what holds at the end. Crediting a check that passed 
 - 2026-11-16 b14: evaluate-each-commit (technique) attached from Commit0; statement unchanged
 - 2026-11-16 b14: regression-breakage-sinks-strict-pass (evidence+) attached from the SlopCodeBench post; statement unchanged
 - 2026-11-16 b22: one-scoring-mode-per-task (technique) attached from the METR Task Standard; statement unchanged
+- 2026-11-16 f-b22: one-scoring-mode-per-task (technique) detached; METR intermediate scoring kept as an Implementations line naming it the route the idea warns about (verifier b22, log 2746); statement unchanged
