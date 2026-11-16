@@ -12,6 +12,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 ## Implementations
 - Article: a wrong note was fixed against the transcript
 - notes/items/arxiv-org-abs-2605-12978.md: memory-collapse repo recomputes its 675 published numbers from raw per-task rows in CI
+- notes/items/gh-coldteadotai-abide.md: Abide's compiled rubric quotes each rule's source line and hashes the source files; a changed hash asks for a recompile
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -19,3 +20,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-15 s1: added "and never replaces it" so raw-value-summary-key and note-what-the-record-lacks become children (their overlaps both named the raw record as the source of truth); project content moved to consumption layer
 - 2026-11-15 b3: quote-bound-judgment placed as child (TellOnce)
 - 2026-11-16 s2: hub review v2 applied (signed off): hub derived-memory-drifts
+- 2026-11-16 b5: refined with Abide; statement unchanged; a source hash detects when the derived copy is out of date

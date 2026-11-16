@@ -1,0 +1,16 @@
+---
+name: Check only the lines the agent changed
+aliases: [changed-line filter]
+kind: technique
+attached_to:
+  - {to: enforce-advice-at-action-points, as: technique}
+---
+Check the rule on every edit and at stop, keeping only findings on lines the agent added (diff against HEAD plus untracked files), so old failures do not block it. Feed findings back once; a second stop passes.
+
+## Sources
+- notes/items/gh-clirimajeti-agent-rules-bench.md: tool_result lints each edited file; a settle hook lints the turn's edits and continues once
+- notes/items/gh-coldteadotai-abide.md: Abide snapshots the tree at turn start, diffs at stop (shell writes included), allows two stop checks per turn and never re-blocks an unchanged diff
+
+## History
+- 2026-11-16 b5: created from agent-rules-bench
+- 2026-11-16 b5: Sources line from Abide; statement unchanged

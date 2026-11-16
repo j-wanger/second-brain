@@ -17,6 +17,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - notes/items/arxiv-org-abs-2507-05257.md: MemoryAgentBench zero-shot control (under 4% without history vs 48.6% with) and a compute-matched comparison
 - notes/items/arxiv-org-abs-2508-00031.md: GCC adds roadmap, then log plus reads, metadata, branches one rung at a time (one run per row); it also makes more tool calls than baselines, an uncontrolled confound
 - notes/items/arxiv-org-abs-2605-12978.md: memory collapse: a raw-rollout rung for each distillation method; it often won
+- notes/items/arxiv-org-abs-2602-11988.md: AGENTS.md study scores no file, generated file and developer file, plus a docs-removed arm, on success and cost
 - bound: notes/items/arxiv-org-abs-2608-08311.md: Ouroboros never compares an evolved harness with its starting harness under the same model, so self-evolution's share of its scores is unknown (the case to avoid)
 
 ## History
@@ -29,3 +30,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-15 b3: entry-propagation-recovery placed as child (Compliance Trap)
 - 2026-11-15 b3: refined with Ouroboros; a missing baseline rung
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unattributed-results
+- 2026-11-16 b5: refined with the AGENTS.md evaluation; statement unchanged; an absent-file rung for a context element

@@ -10,7 +10,9 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 ## Sources
 - notes/items/arxiv-org-abs-2510-20270.md: ImpossibleBench reset_tests re-applies the task's test patch before running; Figure 7 compares hidden, read-only and writable tests
 - notes/items/arxiv-org-abs-2609-09133.md: ExecCritic freezes the test bundle across repair rounds; the repairer never sees the test file, only failure output capped at 6,000 characters
+- notes/items/gh-clirimajeti-agent-rules-bench.md: each diff is applied to a clean pinned checkout without the arm's docs before tests run
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
 - 2026-11-16 b4: Sources line from ExecCritic; statement unchanged
+- 2026-11-16 b5: Sources line from agent-rules-bench; statement unchanged

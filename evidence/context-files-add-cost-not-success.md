@@ -1,0 +1,14 @@
+---
+name: Repository context files add cost, not success
+aliases: [AGENTS.md evaluation]
+kind: finding
+attached_to:
+  - {to: keep-loaded-context-small, as: evidence+}
+---
+On 138 repo tasks plus SWE-bench Lite, LLM-generated context files changed success by -0.5 to -2 points (not significant) and raised cost 20-23%; developer-written files gained 2.4 points (not significant) at up to 19% more cost.
+
+## Sources
+- notes/items/arxiv-org-abs-2602-11988.md: four agents, no file vs generated vs developer file; agents obeyed tool instructions (uv used 1.6 vs under 0.01 times per task) yet success did not move
+
+## History
+- 2026-11-16 b5: created from the AGENTS.md evaluation paper

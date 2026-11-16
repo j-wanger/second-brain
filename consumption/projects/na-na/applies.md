@@ -102,3 +102,9 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - check-the-scoring-instrument: grader records caught, missed and ungraded; sign test on graded cells only; report graded fraction per variant; sum token cost from root calls only (from Silent Instrument Errors; about 20 lines).
 - error-analysis-before-evaluators: seat reads 30-50 failed T and B transcripts, notes the first wrong step, builds a 5-10 category taxonomy; each category becomes a candidate gene or a harness fix that needs no gene (from evals-skills; 2-4 hours reading).
 - audit-judge-against-humans: label about 50 briefs for the seat-preflight reader; measure its TPR and TNR on a held-out split (from evals-skills; one script).
+- context-files-add-cost-not-success: score every context gene against an absent arm on cost as well as catches; a repo-overview gene is expected null, a tool-instruction gene is a lever to test separately.
+- rules-as-checks-beat-missable-prose: lint after each edit, at settle, or a pointer at start is the gene-timing axis; confirm an at-start gene is read by weak models before scoring it.
+- canary-marker-rule: add one trivial marker rule to a gene in separate calibration cells and count it with grep, to tell "gene ignored" from "gene did not help".
+- rival-skill-diverts-use: log which skill files each run reads and treat unread runs as unexposed, or on-request genes look weaker than they are.
+- hand-notes-hold-what-rarely-changes: gene pair "short hand-written codemap with invariants, at start" vs "generated module map, on request", track B first.
+- truncate-old-output-with-rerun-marker: a deterministic truncate-and-rerun rule could be one "after an event" builder-context gene inside na-na's own runner.

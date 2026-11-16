@@ -5,7 +5,8 @@ kind: principle
 parent: null
 hubs:
   - {hub: misleading-scores, role: primary}
-relations: []
+relations:
+  - {to: score-each-demand, type: overlaps, why: "shared: one top-line number hides a part that got worse; differs: there the parts are demands inside one task"}
 ---
 Report a result per question or task class, not as one combined score. Weights are knobs, and an average hides a change that helps one class and hurts another.
 
@@ -22,3 +23,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-15 s1: project content moved to consumption layer
 - 2026-11-15 b3: refined with pi-Bench; statement unchanged; two scores of one run that rank models differently
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
+- 2026-11-16 b5: overlaps relation to score-each-demand added (One Skill Too Many); statement unchanged

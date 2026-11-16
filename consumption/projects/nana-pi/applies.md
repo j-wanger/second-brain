@@ -21,3 +21,15 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - check-the-scoring-instrument: keep "unread" verdicts as their own count, gated as failed but never counted as a failed review; report read fraction per reviewer model; keep both flake-rerun attempts (from Silent Instrument Errors; about 10 lines).
 - replay-fidelity-check: before a lost-round replay, confirm it reproduces the recorded outcome on one control lane (from Silent Instrument Errors; minutes).
 - grader-surfaces-uncertainty: exact-name checks (verdict parsing, roster slots, CI leg names) refuse unknown names instead of falling to a default (from Silent Instrument Errors; inferred).
+- lint-changed-lines-only: a settle/Stop hook running the launcher's deterministic checks once, on changed lines only, is the nearest precedent for fast checks when a builder stops; nana-pi has no settle hook today.
+- pointer-left-for-enforced-rule: when a ruling is moved into a check, shrink its text to a pointer naming the check rather than deleting it.
+- sort-rules-by-checker: tag rulings and seat bullets into the five buckets; counting goes to a script, process rules cannot be checked on code.
+- per-edit-judge-mostly-false-blocks: keep the no-LLM-judge-at-a-gate rule; at 26% edit precision three blocks in four waste a repair turn.
+- rule-file-layout-no-effect: stop spending lanes on rule-file layout for adherence; cut rule text only for token cost, and move must-hold rules into launch or turn-end guards.
+- preregister-runs-keep-failures: count "no verdict" from a reviewer as its own outcome with a rate, apart from a parse crash or a block.
+- rival-skill-diverts-use: delete overlapping user-scope skills and keep pack names distinct; personal-scope pack skills hide same-name project skills; move no must-hold rule into a skill.
+- score-each-demand: when replaying lost rounds, score whether the specific agreement held, not whether the lane passed.
+- answer-through-typed-tool: the reviewer verdict is parsed from prose by regex (readVerdict); a submit_verdict tool call with an enum, or a schema for the Claude reviewer, would remove the unparseable-verdict failure.
+- scaffolding-expires-with-the-model: give each always-on rule and hook a provenance line (failure fixed, model seen on) and remove one at a time on real lanes, gated per roster slot, with an escape switch.
+- hand-notes-hold-what-rarely-changes: docs/code-map.md (5,025 lines, changed in 905 of 3,816 commits) is the atlas to avoid; render it in memory, keep AGENTS.md Layout coarse with invariants as absences, and check that every named path exists.
+- hybrid-retrieval: give the knowledge lookup trial a plain rg arm over the same roots on 5-10 real seat lookups; if rg ties, nana-knowledge becomes a cut candidate.

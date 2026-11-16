@@ -20,6 +20,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/arxiv-org-abs-2609-09133.md: ExecCritic: timeouts, collection and infrastructure errors are inconclusive, not evidence against the patch, and add no revision budget
 - notes/items/arxiv-org-abs-2404-13076.md: the self-recognition code drops judge rows whose answer token is unexpected without counting the drops (the case to avoid)
 - notes/items/arxiv-org-abs-2611-04399.md: Silent Instrument Errors: re-grading matched solo mode by one exact agent name, so a related name fell to a default path and scores dropped 59-82 points with no error (the case to avoid)
+- notes/items/gh-clirimajeti-agent-rules-bench.md: a linter crash or timeout becomes a note for the report, not a finding and not a pass
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -30,3 +31,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b4: refined with ExecCritic; statement unchanged
 - 2026-11-16 b4: refined with LLM Evaluators Recognize and Favor Their Own Generations; statement unchanged; silent drops of unparseable verdicts
 - 2026-11-16 b4: refined with Silent Instrument Errors; statement unchanged; overlaps relation to check-the-scoring-instrument added
+- 2026-11-16 b5: refined with agent-rules-bench; statement unchanged

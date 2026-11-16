@@ -1,0 +1,18 @@
+---
+name: Task success hides dropped demands
+aliases: [requirement-level fidelity, core-function scoring]
+kind: principle
+parent: null
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: no-weighted-composite-score, type: overlaps, why: "shared: one top-line number hides a part that got worse; differs: here the parts are the demands inside one task, not classes across tasks"}
+  - {to: obligations-before-prohibitions, type: supports, why: each demand the agent was given is an obligation scored on its own}
+---
+A task can pass while specific demands given to the agent, such as a rule or a skill's requirement, are silently dropped. Score each demand as checked in the output, not only whether the task passed.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-11647.md: co-installed rival skills left task completion unchanged (+1.9) while fidelity on the installed skill's exclusive requirements fell 5.6 points; a near-copy skill led the agent to commit despite a git ban, and both runs passed
+
+## History
+- 2026-11-16 b5: created from One Skill Too Many; partial overlap with no-weighted-composite-score

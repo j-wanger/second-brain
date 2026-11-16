@@ -14,6 +14,7 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - notes/items/arxiv-org-abs-2505-16067.md: memory-management study charges each task's outcome to the record it retrieved and deletes low scorers after n uses
 - notes/items/arxiv-org-abs-2508-06433.md: Memp keeps hit and success counts per procedure and deletes any with 3+ hits under 50% success; more retrieved items help, plateau, then hurt
 - notes/items/arxiv-org-abs-2605-12978.md: memory-collapse study: utility rises, peaks, then falls as lessons accumulate; pruning whole entries beat append-only (64.0 vs 50.0)
+- notes/items/gh-coldteadotai-abide.md: Abide lists rules checked 20 or more times that never fired, and switches off rules that never decide or fire on 60% of hunks
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -23,3 +24,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-15 s1: project content moved to consumption layer
 - 2026-11-15 b3: gate-writes-by-expected-lifespan placed as child (PerMemBench)
 - 2026-11-16 s2: hub review v2 applied (signed off): hub store-fills-with-the-wrong-things; relations to experience-copying dropped
+- 2026-11-16 b5: refined with Abide; statement unchanged; rules as bets, retired when they never fire

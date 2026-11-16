@@ -17,6 +17,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - notes/items/arxiv-org-abs-2409-07429.md: bound: AWM workflows exposed as callable actions were rarely used and success fell (3.6 vs 4.8) vs prompt-at-start
 - notes/items/arxiv-org-abs-2508-00031.md: GCC shows only the latest commit (K=1) and serves finer slices on request; it forces a read on resume and before merge
 - bound: notes/items/arxiv-org-abs-2604-04759.md: OpenClaw agents left an installed safety skill unused despite a matching description
+- bound: notes/items/arxiv-org-abs-2610-11647.md: a similar co-installed skill cut use of the intended one by 19.9 points; a same-name personal skill hid the project one (-35.0); the first skill read decided the run
+- notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code replaced pre-retrieval from a vector index with Grep so the model builds its own context; skills are files that point to files
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -26,3 +28,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-15 b2: bounded with OpenClaw; on-request content unused again
 - 2026-11-15 s1: placed under new parent keep-loaded-context-small, which takes the cost and error-spread sentence; overlap with bounded-recent-memory dropped (shared part is the parent); project content moved to consumption layer
 - 2026-11-16 s2: hub review v2 applied (signed off): hub context-budget; statement replaced by the agreed text
+- 2026-11-16 b5: bounded with One Skill Too Many; statement unchanged; on-request fetch also fails when a rival item is fetched instead
+- 2026-11-16 b5: refined with "Seeing like an agent"; statement unchanged
