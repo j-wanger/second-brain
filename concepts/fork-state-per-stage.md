@@ -7,6 +7,7 @@ io: {input: "a multi-stage test (write, then use, then cleanup)", operation: ver
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:
+  - {to: small-shards-localize-failures, type: overlaps, why: "shared: isolate parts so one failure does not blur another; differs: this splits stages of a run, that one splits one change"}
   - {to: tests-own-their-data, type: overlaps, why: "shared: isolate state so one failure cannot spoil another measurement; differs: that idea keeps each test off shared mutable data"}
   - {to: agent-writable-state-is-attack-surface, type: overlaps, why: "shared: snapshot persistent state around a run; differs: that one diffs to see what changed, this one branches to isolate later stages (via diff-persistent-state)"}
 ---
@@ -19,3 +20,4 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - 2026-11-15 b3: created from MemSecBench
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unattributed-results
 - 2026-11-16 b11: overlaps relation to tests-own-their-data added; statement unchanged
+- 2026-11-16 b12: overlaps relation to small-shards-localize-failures added; statement unchanged

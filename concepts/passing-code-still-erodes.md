@@ -16,3 +16,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
+- 2026-11-16 b12: unneeded-tool-passed-every-review (evidence+) and one-off-duplicate-test-scan (technique) attached; statement unchanged

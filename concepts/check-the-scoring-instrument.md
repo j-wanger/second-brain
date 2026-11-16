@@ -33,3 +33,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b11: done-signal-never-read (evidence+) and audit-loop-exits-from-ledger (technique) attached from Tokenomics; statement unchanged
 - 2026-11-16 b11: pin-metric-tool-version (technique) attached from Measuring Code Sloppiness; statement unchanged
 - 2026-11-16 b11: two-metric-definitions-neither-reproduced (evidence+) and net-change-from-two-tree-counts (technique) attached from the scc study; statement unchanged
+- 2026-11-16 b12: hand-audit-automatic-matcher (technique) attached; statement unchanged
+- 2026-11-16 b12: judge-missed-most-human-flags (evidence+) attached from DriftBench; statement unchanged

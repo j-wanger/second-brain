@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/aider-chat-docs-usage-lint-test-html.md",
+ "in_scope": true,
+ "summary": "Study of aider's lint-and-test loop, which runs the user's linters and tests after each edit and feeds failures back to the model under a shared retry budget.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Aider lints edited files after every edit, runs tests only on lint-clean code, and resends failures to the model, with one hard-coded budget of 3 reflections shared by all failure sources.",
+   "quote": "Four sources share the counter: malformed edits (`apply_updates`), file mentions to add, lint errors and test errors.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "self-correction-needs-external-signal",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep one fix budget across all check kinds and across the whole run; separate budgets let checks bounce the agent back and forth, and a per-message reset gives each resume a fresh budget.",
+   "quote": "Keep one budget across all check kinds, not one per check. #4503 shows a test fix causing a lint error; separate budgets would let checks bounce a builder back and forth.",
+   "limits": "Inferred from issues, not measured.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Treating any nonzero exit as a code bug makes the agent fix code that is not broken (a login failure, a stopped server); classify the failure before resuming the agent.",
+   "quote": "Any nonzero exit means \"fix the code\". Issue #5825 notes that a test command failing on login or a stopped server makes aider fix code that is not broken.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "crashes-never-forgiven-by-retry",
+    "fault-versus-bad-answer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the automatic loop to fatal lint codes (parse errors, undefined names); style rules stay out, likely to avoid loops.",
+   "quote": "`aider/linter.py` checks Python with tree-sitter parse errors, `compile()`, and flake8 limited to fatal codes (E9, F821, F823 and a few more). Style rules never enter the loop by default.",
+   "limits": "That style rules would loop is inferred.",
+   "candidates": [
+    "lint-changed-lines-only",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Send the agent the check name, file, line and message once, stripped of timings and absolute paths; raw output sent twice fills history.",
+   "quote": "Send the builder check name, file, line and message, once, without timings or absolute paths.",
+   "limits": "Raw-output harm is a user's belief in an issue.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "truncate-old-output-with-rerun-marker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 69 leaderboard rows, one retry with test output added a median of 29 points, and 58% of final passes came on try 2.",
+   "quote": "Across 69 leaderboard rows, the retry added a median of 29 points, and 58% of final passes came on try 2",
+   "limits": "The model never sees the test files on try 1, so the retry also reveals the spec and overstates the gain.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "self-correction-needs-external-signal",
+    "count-feedback-rounds"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Run checks from a copy the agent cannot edit, since an agent could honestly weaken a check it edits.",
+   "quote": "a builder could honestly weaken a check it edits. The launcher should run checks from main's copy (inferred).",
+   "limits": "Inferred.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "grader-owns-the-tests",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell the model in its prompt that the checks run automatically, so it does not run or suggest them itself.",
+   "quote": "The system prompt says the user's pre-commit runs these lint commands, \"don't suggest running them\"",
+   "limits": null,
+   "candidates": [
+    "build-on-what-the-workspace-holds"
+   ]
+  }
+ ],
+ "none_reason": null
+}

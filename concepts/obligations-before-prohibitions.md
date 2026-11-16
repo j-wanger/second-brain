@@ -19,3 +19,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-15 b3: created from the always-on agents survey
 - 2026-11-15 b3: overlap added to selective-repair (MemSecBench)
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
+- 2026-11-16 b12: drift-over-answered-turns-rewarded-abstention (evidence+) attached; statement unchanged

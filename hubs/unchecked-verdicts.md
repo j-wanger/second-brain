@@ -9,12 +9,15 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 ## Ideas
 - bind-check-to-hash
 - checker-sees-intent-not-code
+- completeness-query-before-work
 - grade-by-world-evidence
 - grader-surfaces-uncertainty
+- green-steps-or-the-agent-cheats
 - independent-verifier
 - keep-detectors-out-of-the-objective
 - measure-checker-on-a-panel
 - quote-bound-judgment
+- review-checks-correctness-not-need
 - self-correction-needs-external-signal
 
 ## Also relevant

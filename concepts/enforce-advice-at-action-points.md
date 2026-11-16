@@ -20,7 +20,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/andymadge-com-2026-03-10-git-hooks-comparison.md: moving a scan from a remembered rule into a pre-push hook makes the check fire at the push, so the reminder text can go (unmeasured)
 - notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md: a context rule forbidding the account email relies on compliance; the control moves to a deterministic check at the Git boundary (unmeasured)
 - notes/items/gh-bretfisher-agent-concurrency.md: the repo's AGENTS.md uses trigger-scoped lines, before changing X read Y (unmeasured)
-- +7 more like these: notes/items/gh-dagoste-squadra.md (registry refuses stale-hash reviews and closes without a passing proof); notes/items/git-scm-com-docs-githooks.md, notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md, notes/items/gh-awslabs-git-secrets.md, notes/items/gh-evilmartians-lefthook-issues-1612.md (a push hook replaces a remembered scan step); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (the launching tool, not memory, picks try-jobs); notes/items/gh-kensuh-open-agent-harness.md (loop stops for a human when a finding class repeats after correction)
+- +9 more like these: notes/items/gh-binwiederhier-ntfy.md (acting tools send pushes); notes/items/sourcegraph-com-blog-large-scale-code-changes.md (review-time backsliding check); notes/items/gh-dagoste-squadra.md (registry refuses stale-hash reviews); notes/items/git-scm-com-docs-githooks.md, notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md, notes/items/gh-awslabs-git-secrets.md, notes/items/gh-evilmartians-lefthook-issues-1612.md (a push hook replaces a remembered scan step); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (the tool picks try-jobs); notes/items/gh-kensuh-open-agent-harness.md (stops when a corrected finding repeats)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -45,3 +45,6 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b11: off-workflow-findings-unacted, survivor-effect-at-check-time (evidence+), place-checks-by-false-positive-bar and fix-backlog-before-blocking (techniques) attached from the Google static analysis study; supports relation from checks-judged-by-action; statement unchanged
 - 2026-11-16 b11: anti-slop-prompt-shifted-level-not-slope attached; statement unchanged
 - 2026-11-16 b11: scope-judge-vetoed-then-dropped (evidence-) and repo-activated-verify-tool (technique) attached from Spotify; statement unchanged
+- 2026-11-16 b12: refined with Sourcegraph's large-scale changes post (Google's review-time backsliding check); statement unchanged
+- 2026-11-16 b12: contract-tests-held-every-constraint (evidence+) and restatement-and-monitor-barely-help (evidence-) attached from DriftBench; statement unchanged
+- 2026-11-16 b12: refined with ntfy; statement unchanged

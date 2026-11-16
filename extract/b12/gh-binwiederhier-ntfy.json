@@ -1,0 +1,57 @@
+{
+ "source": "notes/items/gh-binwiederhier-ntfy.md",
+ "in_scope": true,
+ "summary": "Study of ntfy, a push notification server reachable by one HTTP POST, read for agent alerting and an off-machine dead man's switch.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Off-machine deadline: when a wait starts, schedule a delayed alert on an outside server and keep pushing it forward; it fires only if the process stalls or dies, which an in-process notifier cannot catch.",
+   "quote": "When the wait ends, replace or delete it. If the wait hangs, the laptop sleeps or the seat dies, ntfy.sh still delivers. An in-process notifier cannot catch this, because the sender is what stopped.",
+   "limits": "Inferred value; not built or run.",
+   "candidates": [
+    "multi-source-liveness",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "ntfy's delayed messages replaced by the same sequence ID implement a dead man's switch: a sender that keeps pushing an alert forward is alerted only when it dies.",
+   "quote": "So a sender that keeps pushing an `In: 5m` alert forward gets alerted only when it dies",
+   "limits": null,
+   "candidates": [
+    "multi-source-liveness",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Emit notifications from the tools that act (land, CI red, a blocking ask), not from the agent's memory, so agreements live in tools and the agent remembers nothing.",
+   "quote": "Agreements then live in the tools that act; the seat remembers nothing.",
+   "limits": "Unmeasured design proposal.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "rules-as-checks-beat-missable-prose"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Alert on few events: pushing every step trains the owner to ignore notifications.",
+   "quote": "Pushing every builder step trains the owner to ignore it. Keep three events plus deadlines.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "visible-bypass"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A public notification topic is readable by anyone who knows its name, so send only a name and state and keep the topic URL out of the repo.",
+   "quote": "A free ntfy.sh topic is readable by anyone who knows its name, and content passes through Firebase. Send a lane name and state only.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "lethal-trifecta"
+   ]
+  }
+ ],
+ "none_reason": null
+}

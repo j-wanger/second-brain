@@ -38,3 +38,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b11: running-beats-reading-the-log attached (Repairs for Whom); supports relation added; statement unchanged
 - 2026-11-16 b11: refined with The Test Suite Was the Incident; statement unchanged
 - 2026-11-16 b11: refined with the runner-images Defender script and issue 14326; settings-call-silently-dropped and probe-reads-back-isolation-settings attached; statement unchanged
+- 2026-11-16 b12: child completeness-query-before-work created; statement unchanged
+- 2026-11-16 b12: drift-reported-as-compliance (evidence+) and blank-comments-before-code-regex (technique) attached; statement unchanged
+- 2026-11-16 b12: self-checklist-marked-departures-compliant and word-match-on-prose-disagrees (evidence+) attached from DriftBench; statement unchanged

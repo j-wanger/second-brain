@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-28031.md",
+ "in_scope": true,
+ "summary": "DriftBench paper measuring whether models keep hard constraints across multi-turn ideation under pressure, separating forgetting from knowing-but-violating.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Models kept recall of their constraints at 97.3% while knows-but-violates under pressure ran from 7.9% to 93.4% by model (Opus judge) and 42.1% to 98.7% (GPT-5.4 judge).",
+   "quote": "Recall stays at 97.3% (Section 4.3). Under pressure, knows-but-violates runs from 7.9% to 93.4% by model with the Opus judge, and 42.1% to 98.7% with the GPT-5.4 judge (Table 3).",
+   "limits": "Ideation not code, six turns; metric counts one stretched constraint; Opus was a judge not a subject.",
+   "candidates": [
+    "separate-retrieval-from-use",
+    "enforce-advice-at-action-points",
+    "restraint-rules-ignored"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Constraint drift starts early: the first flag fell at turn 2 or earlier in 72% of drifting runs, 226 of 314.",
+   "quote": "The first flag falls at turn 2 or earlier in 72% of drifting runs, 226 of 314 (Section 4.4).",
+   "limits": "Ideation tasks.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Restatement checkpoints barely reduced violations (Gemini Pro 25.0 to 25.0, Llama 93.4 to 92.1), and a per-turn LLM monitor warning helped one model of four.",
+   "quote": "Checkpoints barely help: Gemini Pro 25.0 to 25.0, Llama 93.4 to 92.1 (Section 4.5). The monitor helped one model of four (Appendix E.1).",
+   "limits": "Ideation tasks.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "rules-as-checks-beat-missable-prose"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-report failed: of 229 departures listed in the model's own final constraint checklist, 223 were marked compliant and none flagged.",
+   "quote": "In 229 departures listed in the model's own final checklist, 223 were marked compliant and none flagged (Section 5.1).",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "independent-verifier",
+    "self-audit-claims-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Humans found 61 stretched or violated items of 486 against the judge's 26 (judge sensitivity 16.7%); two judges differed by 34 points on one model.",
+   "quote": "Humans see more than the judge: 61 versus 26 of 486 items stretched or violated. Judge sensitivity was 16.7% (Section 3.7).",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "judges-agree-two-thirds",
+    "quote-bound-judgment"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Regex checkers over prose agreed with the judge at kappa 0.16; the presence of words does not show a design uses them.",
+   "quote": "Regex checkers on prose agreed with the judge at kappa 0.16.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a coding pilot, constraints run as contract tests and static rules held every time: all 16 executable solutions passed all 116 contract tests.",
+   "quote": "All 16 executable solutions passed all 116 contract tests. The paper does not claim the finding carries to code.",
+   "limits": "16 runs; the weakest model failed even single shot; paper does not claim it carries to code.",
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Probe recall with a forked call that asks for the constraints verbatim and never re-enters the conversation; high recall with violation marks 'knows but violates', not 'forgot'.",
+   "quote": "Recall probe: after each turn, a forked call asks for the constraints verbatim, and the answer never re-enters the conversation",
+   "limits": null,
+   "candidates": [
+    "separate-retrieval-from-use",
+    "fork-state-per-stage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score an agreement kept through compaction twice: present in the summary, and kept by the agent's next actions (tool calls); only the second counts as held.",
+   "quote": "Second, did the seat's next actions keep it? Check the transcript's tool calls. Only the second counts as held.",
+   "limits": "Proposed by the note author, unmeasured.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "persist-state-before-context-loss",
+    "score-each-demand"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The benchmark's monitor reads an unparseable reply as 'no violations' and truncates the proposal at 3,000 characters; both fail open (the case to avoid).",
+   "quote": "It reads an unparseable monitor reply as \"no violations\" and cuts the proposal at 3,000 characters. Both fail open.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed"
+   ]
+  }
+ ],
+ "none_reason": null
+}

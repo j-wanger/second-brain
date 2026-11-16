@@ -20,6 +20,7 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - notes/items/arxiv-org-abs-2507-00014.md: SWE-Bench-CL stores failed attempts unfiltered; memory on par or worse (weak, confounded harness)
 - notes/items/arxiv-org-abs-2508-06433.md: Memp validation update stores only reward-1 runs; reflect lets an LLM rewrite a procedure after failure with no check (the case to avoid)
 - notes/items/arxiv-org-abs-2606-04329.md: MPBench false-precedent class: a saved 'we always do X' from a wrong run poisons later runs with no attacker, the honest version of an ungated write
+- notes/items/anthropic-com-engineering-building-effective-agents.md: use an evaluator-optimizer loop only when feedback demonstrably improves output and the evaluator can give meaningful feedback (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion; widened with AWM from revising to learning across runs (bad labels corrupt stored lessons); further evidence from Dynamic Cheatsheet, the memory-management study (cleanest: four agents) and SWE-Bench-CL (weak)
@@ -28,3 +29,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-15 b3: refined with MPBench; statement unchanged; an ungated lesson write is the same failure as a poisoning attack
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unchecked-verdicts, also repeated-mistakes
 - 2026-11-16 b11: hidden-outcome-labels-hurt-distillation attached (agent-skills study); statement unchanged
+- 2026-11-16 b12: refined with Building effective agents; statement unchanged

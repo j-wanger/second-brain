@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-05465.md",
+ "in_scope": true,
+ "summary": "SANER 2026 negative-results paper testing whether LLMs or humans can classify flaky tests from test code alone.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Off-the-shelf LLMs classifying flaky tests from test code alone reached best MCC 0.27 on IDoFT and 0.17 on FlakeBench; on IDoFT no prompt beat the all-flaky F1 of 0.92.",
+   "quote": "RQ1 (\u00a7VI-A): best MCC 0.27 on IDoFT (GPT-OSS, few-shot) and 0.17 on FlakeBench. On IDoFT no prompt beat the \"all flaky\" F1 of 0.92.",
+   "limits": "Java only, three older models, no repository access; shows test code alone is too little, not that models cannot help fix a flake.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "flaky-tests-are-common",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At temperature 0, repeated LLM runs disagreed on up to 25% of tests (GPT-4o, reasoning prompt) and 12-15% for GPT-OSS on IDoFT.",
+   "quote": "RQ2 (\u00a7VI-B): at temperature 0, repeated runs disagreed on up to 25% of tests (GPT-4o, reasoning prompt, FlakeBench); GPT-OSS on 12-15% of IDoFT.",
+   "limits": "Rates slightly inflated: the notebook merges on test name and 22 names repeat.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "run-agreement-under-nine-in-ten"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A prior study's per-project flakiness models scored F1 91.5% while calling every test flaky; on skewed data, accuracy or F1 must be shown beside the trivial baseline.",
+   "quote": "\u00a7IV: a prior study's per-project models scored F1 91.5% while calling every test flaky.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "check-the-scoring-instrument",
+    "planned-denominator-strict-variant"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Earlier test-code flakiness classifiers reported F1 above 0.9 but overfit project vocabulary and failed on new projects or later revisions.",
+   "quote": "Replications showed they overfit to project vocabulary and fail on new projects or later revisions.",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two human reviewers rating 50 flaky tests agreed at kappa 0.57; collection-order and assertion causes were visible in test code, shared state changed by helper side effects was not.",
+   "quote": "RQ3 (\u00a7VI-C): two reviewers rated 50 flaky tests, kappa 0.57.",
+   "limits": "50 tests, Java.",
+   "candidates": [
+    "build-on-what-the-workspace-holds",
+    "record-first-failure-before-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label a test flaky by rerunning it at the same revision: one pass and one fail makes it flaky; never ask a model to judge flake or real.",
+   "quote": "Run each generated test file several times against both correct implementations and label it flaky on a pass and a fail. Never ask a model.",
+   "limits": "A red rerun proves nothing, since a flake that fails often fails twice (inferred).",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "retry-only-on-the-cause",
+    "label-known-and-new-flakes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not put a model gate in front of a decision when its answer changes on re-ask; quarantining or skipping by prediction hides real failures.",
+   "quote": "A gate whose answer changes on re-ask is worse than the flake.",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a flake fixer the test, its helpers and the recorded failure messages per run leg, and keep leg, commit and message in each flake record rather than a count.",
+   "quote": "So the fixing builder's brief carries the test, its helpers, and recorded failure messages per leg.",
+   "limits": "Authors' informal tries found adding code under test helped (unmeasured).",
+   "candidates": [
+    "record-first-failure-before-retry",
+    "feedback-names-the-failure",
+    "build-on-what-the-workspace-holds"
+   ]
+  }
+ ],
+ "none_reason": null
+}

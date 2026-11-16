@@ -15,6 +15,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - bound: notes/items/arxiv-org-abs-2606-04329.md: MPBench: compaction summaries written to memory carry untrusted text unfiltered, and an attacker can push the compaction trigger
 - notes/items/code-claude-com-docs-en-scheduled-tasks.md: a resume drops background tasks and their exit notices can be lost, so a recurring check reconciles state from durable records rather than waiting for notifications (unmeasured)
 - notes/items/cognition-ai-blog-dont-build-multi-agents.md: a compression model condenses long history into key details, events and decisions; the vendor calls it hard to get right and fine-tuned smaller models for it (unmeasured)
+- notes/items/neurips-cc-virtual-2026-176245.md: a coding-agent harness reruns its session-start hooks after each compaction, so the objective block and memory pointer come back at the boundary (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -23,3 +24,6 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 b7: refined with the scheduled-tasks docs; statement unchanged
 - 2026-11-16 b9: refined with Cognition's multi-agent posts; statement unchanged
 - 2026-11-16 b10: Agent Skills spec: implementation or technique added; statement unchanged
+- 2026-11-16 b12: agreement-held-by-next-actions (technique) attached from DriftBench; statement unchanged
+- 2026-11-16 b12: constraint-store-matters-for-carry-over (evidence+) attached; statement unchanged
+- 2026-11-16 b12: refined with the instruction-survival compaction study; four findings attached; statement unchanged

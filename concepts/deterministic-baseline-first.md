@@ -15,9 +15,8 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros commit gate runs version coherence, syntax and hermetic tests before any paid reviewer is called
 - notes/items/gh-hamelsmu-evals-skills.md: evals-skills: per failure category, fix it directly first, then prefer a code check over an LLM judge
 - notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: Stripe's blueprints are code state machines where linting and pushing are plain code nodes and only implement and fix steps are agent loops; known CI failure types get code autofixes before the agent sees anything (unmeasured)
-- notes/items/testdesiderata-com.md: a test linter checks six or seven of twelve test properties with static pattern rules and sends only the subjective two to a model reviewer; the rules are proxies that can punish legitimate tests (unmeasured)
 - notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md: skills ship deterministic work as scripts the agent runs, not reads; their output enters context, their source does not, since code is cheaper and more repeatable than token generation (unmeasured)
-- notes/items/earendil-com-posts-measuring-code-sloppiness.md: code quality of passing agent code is scored by deterministic metrics, since model judges gave random-looking scores whose preferences flipped under renaming (unmeasured)
+- +5 more like these: notes/items/anthropic-com-engineering-building-effective-agents.md (start with the simplest system; code gates between chained calls); notes/items/earendil-com-posts-measuring-code-sloppiness.md (deterministic code-quality metrics over model judges); notes/items/code-claude-com-docs-en-remote-control.md (permission prompts push by rule); notes/items/testdesiderata-com.md (static rules for most test properties, a model for the subjective two); notes/items/arxiv-org-abs-2602-05465.md (no flake-or-real model gate whose answer changes on re-ask)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -33,3 +32,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b10: refined with Anthropic's Agent Skills post; statement unchanged
 - 2026-11-16 b10: bm25-beat-most-neural-zero-shot (evidence+) attached from BEIR; statement unchanged
 - 2026-11-16 b11: refined with Measuring Code Sloppiness; statement unchanged
+- 2026-11-16 b12: refined with the LLM flaky-test classification study; llm-flake-classification-near-chance attached; statement unchanged
+- 2026-11-16 b12: refined with the Remote Control docs; statement unchanged
+- 2026-11-16 b12: tell-agent-checks-run-automatically (technique) attached; statement unchanged
+- 2026-11-16 b12: refined with Building effective agents; the earendil line folded into the counted tail; statement unchanged

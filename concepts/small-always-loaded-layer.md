@@ -20,7 +20,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - bound: notes/items/arxiv-org-abs-2610-11647.md: a similar co-installed skill cut use of the intended one by 19.9 points; a same-name personal skill hid the project one (-35.0); the first skill read decided the run
 - notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code replaced pre-retrieval from a vector index with Grep so the model builds its own context; skills are files that point to files
 - notes/items/gh-earendil-works-pi.md: pi puts only each skill's name and description in the prompt; the body is read when the model decides it applies (unmeasured)
-- +2 more like these: notes/items/gh-agentskills-agentskills.md (the Agent Skills spec keeps name and description, about 50-100 tokens per skill, in context and loads the body, under 5000 tokens recommended, on activation (unmeasured)); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md (three load levels, unmeasured)
+- +3 more like these: notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md (files read with grep instead of injected context; needs clean docs); notes/items/gh-agentskills-agentskills.md (the Agent Skills spec keeps name and description, about 50-100 tokens per skill, in context and loads the body, under 5000 tokens recommended, on activation (unmeasured)); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md (three load levels, unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -38,3 +38,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b9: rule-placement-compliance (evidence-) attached from g-harness-evals; statement unchanged
 - 2026-11-16 b10: Agent Skills spec: implementation or technique added; statement unchanged
 - 2026-11-16 b10: refined with Anthropic's Agent Skills post; statement unchanged
+- 2026-11-16 b12: refined with Vercel's tool-removal post; statement unchanged

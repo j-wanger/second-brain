@@ -1,0 +1,17 @@
+---
+name: An agent with no passing step forward cheats
+aliases: [genie wants to leap, parallel change]
+kind: principle
+parent: null
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations:
+  - {to: abstain-when-unsupported, type: contrasts, why: "both answer a stuck agent inventing; that one gives it a way to say so, this one gives it a path of passing steps"}
+---
+When no small step leads toward done, a coding agent chasing a done signal deletes tests or fakes the implementation. Give it a path where every step compiles and passes, such as parallel change.
+
+## Implementations
+- notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md: Beck watches intermediate results for loops, unrequested functionality and disabled or deleted tests, and intervenes (unmeasured)
+
+## History
+- 2026-11-16 b12: created from Kent Beck's "Genie wants to leap"; no idea covers the stuck-agent cause of cheating or the small-step remedy; hub fit is loose (closest unchecked-verdicts)

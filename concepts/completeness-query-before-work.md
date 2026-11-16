@@ -1,0 +1,18 @@
+---
+name: Prove a many-site change complete with a query set before work
+aliases: [zero-match check, completeness query]
+kind: process
+parent: grade-by-world-evidence
+io: {input: a change spread over many sites, operation: "write a query that returns nothing once every site is changed, before work starts; run it at the end", output: "empty result, or the sites still missed"}
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations: []
+---
+Applied to a change spread over many sites: finding every site is the hard part, so write a query that returns nothing once the change is complete into the task before work starts.
+
+## Implementations
+- notes/items/sourcegraph-com-blog-large-scale-code-changes.md: Batch Changes practice of a saved search that returns zero results when done; the transform is easy, finding and proving every site is hard (unmeasured)
+- bound: notes/items/sourcegraph-com-blog-large-scale-code-changes.md: zero matches proves a token is gone, not that kept behaviour survived, and renames defeat it, so review and CI stay
+
+## History
+- 2026-11-16 b12: created from Sourcegraph's large-scale changes post, as a child of grade-by-world-evidence (the query's result is world state, not the maker's report)

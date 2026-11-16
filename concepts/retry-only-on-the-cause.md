@@ -17,11 +17,10 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - notes/items/docs-github-com-en-actions-writing-workflows-choosing-what-your-workflow-does-co.md: a CI waiter called any cancelled run with no failed jobs a capacity cancel and re-ran it; reruns of superseded runs cancelled newer runs in the same concurrency group (the case to avoid)
 - bound: notes/items/go-dev-wiki-watchflakes.md: one rerun can hide a real intermittent break; a race failing half the time passes its rerun half the time (inferred arithmetic, unmeasured)
 - notes/items/gh-gradle-test-retry-gradle-plugin.md: the README says retry alone is not a fix; it must go with tracking and fixing flakes, or flakes vanish into quiet retry-to-green (unmeasured)
-- notes/items/gh-gradle-test-retry-gradle-plugin.md: when the failure cap stops retries nothing is logged; every no-retry and every retry that did not count should print its reason (the case to avoid, issue report)
 - bound: notes/items/gh-gradle-test-retry-gradle-plugin.md: each extra retry round raises the chance a real intermittent bug passes, so more than one re-run is avoided (unmeasured)
 - notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md: no automatic retry; a person reads each failure before retrying, and flakes are filed as issues by class and fixed, never quarantined (unmeasured)
 - notes/items/nodejs-org-api-child-process-html-spawning-bat-and-cmd-files-on-windows.md: file a deterministic launch failure (spawn ENOENT, EINVAL) as a defect, not a flake (unmeasured)
-- +2 more like these: notes/items/nodejs-org-api-process-html-a-note-on-process-io.md (check output size before labelling a timeout, unmeasured); notes/items/gh-actions-runner-images-blob-main-images-windows-scripts-build-configure-window.md (fix a file-lock flake's own cause, not another retry, inferred)
+- +5 more like these: notes/items/gh-gradle-test-retry-gradle-plugin.md (unlogged no-retry decisions, the case to avoid); notes/items/aider-chat-docs-usage-lint-test-html.md (exit code as the only signal); notes/items/cs-cornell-edu-legunsen-pubs-belletal18deflaker-pdf.md (failed reruns prove nothing); notes/items/nodejs-org-api-process-html-a-note-on-process-io.md (check output size before calling a timeout); notes/items/gh-actions-runner-images-blob-main-images-windows-scripts-build-configure-window.md (fix a file-lock flake's cause, inferred)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -35,3 +34,5 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b10: refined with the Node batch-file spawning docs; statement unchanged
 - 2026-11-16 b10: refined with the Node process I/O docs; statement unchanged
 - 2026-11-16 b11: refined with the runner-images Defender script; statement unchanged
+- 2026-11-16 b12: refined with DeFlaker; rerun-kind-not-count and coverage-flake-labels-accurate (evidence+), label-flake-by-changed-code-coverage and record-which-rerun-turned-green (techniques) attached; statement unchanged
+- 2026-11-16 b12: refined with aider's lint and test loop; statement unchanged

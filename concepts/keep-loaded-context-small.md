@@ -30,3 +30,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b11: rag-ties-full-context attached (MemDelta); statement unchanged
 - 2026-11-16 b11: each-experience-form-adds-a-failure attached (agent-skills study); statement unchanged
 - 2026-11-16 b11: trim-check-output-to-errors (technique) attached; statement unchanged
+- 2026-11-16 b12: cap-output-with-removed-count (technique) attached; statement unchanged
+- 2026-11-16 b12: one-restatement-helps-more-do-not (evidence+) attached; statement unchanged

@@ -17,6 +17,7 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - notes/items/arxiv-org-abs-2505-22954.md: Darwin Godel Machine has a model read one failed task's log and the agent's code, write a problem statement, and the agent edits itself to fix it
 - notes/items/arxiv-org-abs-2507-19457.md: GEPA has a reflection model read a few traces with feedback and write a new instruction for one module per iteration
 - notes/items/gh-gepa-ai-gepa.md: GEPA's agent proposer gets the parent, the reflective dataset and a history file of every prior iteration's plan and score (unmeasured)
+- notes/items/anthropic-com-engineering-building-effective-agents.md: the companion evaluator-optimizer loop regenerates with all previous attempts and the feedback in context; the note infers that may anchor on failed code (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -26,3 +27,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-16 b6: refined with Darwin Godel Machine; statement unchanged; a written diagnosis of one failure steers each self-edit
 - 2026-11-16 b6: refined with GEPA; statement unchanged; reflection-beats-rl-rollouts attached
 - 2026-11-16 b8: refined with GEPA; statement unchanged
+- 2026-11-16 b12: refined with Building effective agents; statement unchanged

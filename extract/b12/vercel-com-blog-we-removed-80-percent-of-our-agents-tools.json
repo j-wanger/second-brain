@@ -1,0 +1,71 @@
+{
+ "source": "notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md",
+ "in_scope": true,
+ "summary": "Vercel post on cutting a text-to-SQL agent from 17 tools to bash plus SQL, with the bash-tool repo it later published.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Cutting an agent from 17 tools to 2 (bash and SQL) on the same model moved 5 representative queries from 4/5 to 5/5 success, 274.8 s to 77.4 s, 37% fewer tokens, about 12 to 7 steps.",
+   "quote": "Results on \"5 representative queries\": success 4/5 to 5/5, mean time 274.8 s to 77.4 s, mean tokens about 102k to 61k (37% fewer), mean steps about 12 to 7.",
+   "limits": "Five queries, one run each, no named grader; exact sign test p = 1.0; vendor post.",
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "cost-beside-accuracy",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tools that make thinking choices for the model (clarify, plan, find joins, recall context) cost upkeep: every edge case adds a patch and every model update means recalibrating; keep tools that act at a boundary.",
+   "quote": "Every edge case meant another patch, and every model update meant re-calibrating our constraints.",
+   "limits": "Unmeasured beyond the five-query comparison.",
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A pre-check that copies a deterministic check downstream (the database's own error) only adds upkeep; let the real boundary be the validator.",
+   "quote": "Inferred: the database's own error was the deterministic check, so a pre-check that copied it only added upkeep.",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "guard-the-boundary-out-of-reach",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Move from injected context to well-named files the agent reads on request with ls, grep and cat; this works only if the files are already clean documentation, otherwise you get faster bad answers.",
+   "quote": "The post's own caveat names the real variable: it only works because the semantic layer was already clean, well-named documentation.",
+   "limits": "Depends on clean, well-named docs.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "keep-loaded-context-small",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Removing scaffolding tools does not remove the need for isolation: the safety came from the sandbox, so giving more freedom without an isolation layer widens the blast radius.",
+   "quote": "Do not cut boundary guards along with scaffolds. Vercel's safety came from the sandbox, not from the tools.",
+   "limits": "Reasoned, unmeasured.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cut tool output over 30,000 characters with a marker saying how much was removed, and optionally tee each pipeline stage's output to a file so a truncated view loses nothing.",
+   "quote": "Output over 30,000 characters is cut with a marker saying how many characters were removed.",
+   "limits": null,
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "keep-loaded-context-small"
+   ]
+  }
+ ],
+ "none_reason": null
+}

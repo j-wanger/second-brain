@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/sourcegraph-com-blog-large-scale-code-changes.md",
+ "in_scope": true,
+ "summary": "A vendor post on large-scale code changes, read with Google's SWE book ch. 22 and Chromium's LSC process: finding every site and proving completeness is the hard part.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "For a change spread over many sites, the transform is easy; finding every site, tracking each change and proving nothing was missed are the hard parts.",
+   "quote": "The transform is easy; finding every site, tracking every pull request and proving nothing was missed are hard.",
+   "limits": null,
+   "candidates": [
+    "score-each-demand",
+    "propagate-invalidation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make completeness checkable: a saved query that returns zero results when the change is done, written into the task before work starts.",
+   "quote": "make completeness checkable with a saved search that returns zero results when done.",
+   "limits": "Zero matches proves a token is gone, not that kept behaviour survived; renames defeat it.",
+   "candidates": [
+    "orphan-scan-before-removal",
+    "stale-use-probe",
+    "deletion-ledger",
+    "dry-run-rule-over-history"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A zero-match rule holds when a check fires automatically at the moment of change (presubmit or review time flagging new uses of a deprecated name), not when it is run by hand; this prevents backsliding.",
+   "quote": "Google's lesson is that a zero-match rule holds when it fires at the moment of change, not by hand.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Zero matches after a removal proves a token is gone, not that kept behaviour survived; renames defeat it, so reviewer and CI stay.",
+   "quote": "It proves a token is gone, not that kept behaviour survived. Renames defeat it",
+   "limits": "Reasoned, not measured.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "obligations-before-prohibitions",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Preview every computed diff before touching anything, and read a surprising preview as a wrong selection query; roll out in draft waves, one changeset per repo or directory.",
+   "quote": "preview every time, and read a surprising preview as a wrong query; roll out in draft waves",
+   "limits": null,
+   "candidates": [
+    "dry-run-rule-over-history",
+    "diff-persistent-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When testing a change, ignore presubmit failures that predate it and recently flaky tests, so only failures the change caused count.",
+   "quote": "It ignores presubmit failures that predate the change, and recently flaky tests.",
+   "limits": "Note warns silently skipping flaky tests can hide real failures.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "retry-only-on-the-cause",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A global approver auto-approves changes matching expected patterns and reads only anomalies, because local owners trust the generator of mass changes too much.",
+   "quote": "A global approver auto-approves expected patterns and reads only anomalies, because local owners \"trust the engineers generating LSCs too much\".",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "mass-action-tripwire"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Sharding a large change by ownership makes root causes easy to find, at the price of more test reruns.",
+   "quote": "Small shards make root causes easy to find, at the price of more test reruns.",
+   "limits": "Note infers more lanes per cut likely raise total hours where CI is a large share of time.",
+   "candidates": [
+    "fork-state-per-stage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Vendor case studies report 80% less time for batch-change tooling (Workiva).",
+   "quote": "Evidence: two vendor case studies (Workiva 80% less time), unverified.",
+   "limits": "Vendor claims, unverified.",
+   "candidates": []
+  },
+  {
+   "kind": "idea",
+   "text": "Cosmetic mass changes are rarely worth doing unless they enable automation or a check.",
+   "quote": "calls cosmetic changes \"rarely worth doing\" unless they enable automation.",
+   "limits": null,
+   "candidates": []
+  }
+ ],
+ "none_reason": null
+}

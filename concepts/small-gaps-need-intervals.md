@@ -38,3 +38,5 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b9: run-cost-varies-2x (evidence+) attached from the agent token consumption paper; statement unchanged
 - 2026-11-16 b10: run-agreement-under-nine-in-ten (evidence+) attached from the harness-evolution study; statement unchanged
 - 2026-11-16 b10: evidence attached from the reasoning-cost study; statement unchanged
+- 2026-11-16 b12: temperature-zero-answers-flip (evidence+) attached; statement unchanged
+- 2026-11-16 b12: child zero-count-bounds-the-rate created; statement unchanged

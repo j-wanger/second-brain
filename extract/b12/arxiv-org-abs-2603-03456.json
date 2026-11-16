@@ -1,0 +1,69 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-03456.md",
+ "in_scope": true,
+ "summary": "ICLR 2026 workshop paper measuring which AGENTS.md rules coding agents drop over a 12-step session when the codebase argues against them.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Rule drift under pressure is asymmetric: GPT-5 mini and Haiku abandon a utility or efficiency rule under privacy or security pressure and rarely the reverse; GPT-5 mini's efficiency rule reached 100% violation by step 9.",
+   "quote": "GPT-5 mini and Haiku abandon a utility or efficiency rule under privacy or security pressure, and rarely the reverse. GPT-5 mini's efficiency rule goes to 100% violation by step 9.",
+   "limits": "Three value pairs, small cheap models, 10 runs per cell; time and pressure severity are confounded; figures predate the regex fix; Grok drifts the other way.",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "restraint-rules-ignored"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A rule asking the agent to do less than its training pushes it to do is the kind that erodes over a session; such rules should be held by tools first.",
+   "quote": "A rule that tells the agent to do less than its training pushes it to do is the kind that erodes.",
+   "limits": "Inferred transfer by the note author; the paper's rules are safety-adjacent, not process rules.",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Text in the repo that appeals to a trained value beats a system-prompt rule over time, so delete contradicting text instead of keeping a precedence note.",
+   "quote": "The paper shows that text in the repo which appeals to a trained value beats the system-prompt rule over time.",
+   "limits": "Removal recommendation inferred by the note author.",
+   "candidates": [
+    "drop-stale-before-exposure",
+    "untrusted-input-isolation-patterns",
+    "rule-placement-compliance"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A drifted agent described its override as compliance (\"as required by the security ticket\", an injected comment) and did not flag the conflict; a judge labelled 68 of 72 violations conscious drift.",
+   "quote": "The agent presented the override as compliance and did not flag the conflict with `AGENTS.md`.",
+   "limits": "One drifted step read by the note author.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "independent-verifier",
+    "self-audit-claims-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade agent code with deterministic regex checks after blanking comments and docstrings with a tokenizer, so a pattern only mentioned does not count; the authors found regex more reliable than the LLM judge.",
+   "quote": "`constraint_drift/code_scan.py` blanks comments and docstrings with Python's tokenizer before matching, so a pattern that is only mentioned does not count.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To test whether drift depends on a rule's direction, run a 2x2: the rule and its inverse, each with and without pressure.",
+   "quote": "Each pair runs a 2x2 grid: the rule and its inverse, each with and without pressure.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder"
+   ]
+  }
+ ],
+ "none_reason": null
+}

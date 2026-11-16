@@ -41,3 +41,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-16 b10: Agent Skills spec: implementation or technique added; statement unchanged
 - 2026-11-16 b10: refined with Anthropic's Agent Skills post; statement unchanged
 - 2026-11-16 b11: refined with the agent-skills study; statement unchanged
+- 2026-11-16 b12: constraints-recalled-yet-broken (evidence+) and forked-recall-probe (technique) attached from DriftBench; statement unchanged

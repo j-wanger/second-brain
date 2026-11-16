@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/arxiv-org-abs-2307-00714.md",
+ "in_scope": true,
+ "summary": "ESEM 2023 paper comparing nine secret-detection tools on SecretBench for precision, recall and causes of false alarms and misses.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On SecretBench, five of nine secret scanners were under 7% precision; Gitleaks had precision 0.46 and recall 0.86/0.88, GitHub's scanner precision 0.75 and recall 0.03/0.36.",
+   "quote": "Five of nine tools are under 7% precision.",
+   "limits": "Tool versions from 2022-2023; benchmark mined with Gitleaks and TruffleHog regexes, favouring them; text contradicts the tables three times.",
+   "candidates": [
+    "prepush-guard-fails-open",
+    "pre-push-range-scan"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Scanner false alarms came from generic keyword regexes, key headers with no body, entropy rules and commit hashes; misses came from faulty regexes, silently skipped file types and stale rule sets.",
+   "quote": "Miss causes: faulty regexes, file types skipped silently (ggshield skips HTML), stale rule sets.",
+   "limits": "50 sampled alerts per tool.",
+   "candidates": [
+    "guard-fails-closed",
+    "prepush-guard-fails-open"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Live verification of candidates raised TruffleHog precision from 6% to 90%, but sends each candidate secret to a vendor API.",
+   "quote": "TruffleHog with live verification rose from 6% to 90% precision, but it sends each candidate to the vendor's API.",
+   "limits": "Sends credentials to a third party.",
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A benchmark built by mining candidates with a tool's own rules inflates that tool's recall; build the benchmark independently of the tools it scores.",
+   "quote": "A benchmark mined with a tool's own rules inflates that tool's recall",
+   "limits": "Authors admit the bias.",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "measure-checker-on-a-panel",
+    "oracle-best-of-n-inflates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate an automatic matcher or grader by hand-auditing 100 of its labels and reporting agreement (97% correct here).",
+   "quote": "A 100-item hand audit per tool found 97% of labels correct.",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Where true positives are rare, even a moderately precise detector raises mostly false alerts, and a check that cries wolf teaches bypass; prefer exact-literal rules and visible skips.",
+   "quote": "A hook that cries wolf teaches bypass",
+   "limits": "Inferred from base rate by the note author.",
+   "candidates": [
+    "visible-bypass",
+    "test-admission-gate",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Layer two scanners with non-overlapping coverage (server-side provider-token scanning plus local exact-literal matching) rather than relying on one tool.",
+   "quote": "The two layers follow the paper's advice not to rely on one tool, at no code cost.",
+   "limits": null,
+   "candidates": [
+    "pre-push-range-scan",
+    "prepush-guard-fails-open"
+   ]
+  }
+ ],
+ "none_reason": null
+}

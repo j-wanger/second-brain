@@ -27,6 +27,8 @@ When a single reported score is taken at face value, it overstates the system (l
 - score-final-state
 - small-gaps-need-intervals
 - test-defenses-against-adaptive-attackers
+- trivial-baseline-beside-skewed-scores
+- zero-count-bounds-the-rate
 
 ## Also relevant
 - grader-surfaces-uncertainty

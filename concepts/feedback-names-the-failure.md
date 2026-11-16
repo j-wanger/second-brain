@@ -18,6 +18,7 @@ The outside check should return the failing case and why it failed, not only a p
 - notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: an open-source harness resets the conversation to the kickoff message when its turn-end checks fail, apparently discarding the failure text (the case to avoid; inferred from code)
 - notes/items/gh-gepa-ai-gepa.md: GEPA's reflection model gets each example's inputs, outputs and feedback, betting that full traces teach more per rollout than a scalar reward (unmeasured)
 - notes/items/nodejs-org-api-child-process-html-spawning-bat-and-cmd-files-on-windows.md: a failure report names the spawn error code; a bare "exited 1" hid the cause (unmeasured)
+- notes/items/aider-chat-docs-usage-lint-test-html.md: aider lints edited files after each edit, runs tests only on lint-clean code and resends the failure output to the model, within one budget of 3 reflections
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -31,3 +32,5 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b11: check-wording-caused-complaints attached; statement unchanged
 - 2026-11-16 b11: trim-check-output-to-errors (technique) attached; statement unchanged
 - 2026-11-16 f-b10: refined with the Node batch-file spawning note (verifier b10 missed item); statement unchanged
+- 2026-11-16 b12: flake-record-keeps-messages (technique) attached; statement unchanged
+- 2026-11-16 b12: refined with aider's lint and test loop; retry-with-test-output-gain attached; statement unchanged

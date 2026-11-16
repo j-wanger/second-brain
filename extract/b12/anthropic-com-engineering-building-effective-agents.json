@@ -1,0 +1,90 @@
+{
+ "source": "notes/items/anthropic-com-engineering-building-effective-agents.md",
+ "in_scope": true,
+ "summary": "Anthropic's 2024 pattern catalogue for agentic systems: workflows vs agents, five workflow patterns, and tool (agent-computer interface) design advice, with no measurements.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Start with the simplest system, one well-prompted call or a fixed workflow, and add steps or autonomy only when results measurably improve.",
+   "quote": "start with the simplest thing, and add steps or autonomy only when results measurably improve.",
+   "limits": "Advice from customer patterns, no ablations.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "simple-loops-match-complex-agents",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prompt chaining with programmatic gates: fixed code paths run model calls in sequence with code checks between steps.",
+   "quote": "Prompt chaining, with programmatic gates between steps.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parallelization as voting: run the same task several times and combine the outputs.",
+   "quote": "Parallelization, as sectioning (split into independent parts) or voting (run the same task several times).",
+   "limits": "Union by volume may raise catch rate, so score on efficiency too (inferred).",
+   "candidates": [
+    "cost-beside-accuracy",
+    "oracle-best-of-n-inflates"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Use an evaluator-optimizer loop only when feedback demonstrably improves output and the evaluator can give meaningful feedback.",
+   "quote": "Use the loop only when feedback demonstrably improves output and the evaluator can give meaningful feedback.",
+   "limits": null,
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "generator-plus-checker",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agents need stopping conditions such as an iteration cap and human checkpoints, and belong in sandboxes, because errors compound.",
+   "quote": "a tool loop grounded in environment feedback at each step, with human checkpoints and stopping conditions such as an iteration cap. Use them only in sandboxes, because errors compound.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "hard-cap-by-default"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The companion evaluator-optimizer cookbook loops with no iteration cap and an LLM judging correctness and style, contradicting the post's own advice.",
+   "quote": "The loop is `while True` with no iteration cap. The evaluator is an LLM judging \"correctness, complexity, style\".",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "self-correction-needs-external-signal",
+    "hard-cap-by-default"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Poka-yoke tool design: write tool docs like docstrings, choose formats the model writes easily, test tools on many inputs, and shape arguments so mistakes are hard; requiring absolute paths removed a class of errors.",
+   "quote": "\"Poka-yoke\" the arguments so mistakes are hard to make. On their SWE-bench agent they spent more time on tools than on the prompt. Requiring absolute file paths removed a whole class of errors.",
+   "limits": "Observation with no numbers.",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluator-optimizer context: on each failure, regenerate with all previous attempts and the feedback added to context.",
+   "quote": "On anything but PASS, it regenerates with all previous attempts and the feedback added to the context.",
+   "limits": "The note infers the all-attempts form may anchor on failed code.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "memory-on-retry"
+   ]
+  }
+ ],
+ "none_reason": null
+}

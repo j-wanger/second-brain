@@ -18,3 +18,4 @@ Score how many correction rounds an agent needs before it succeeds (first try, w
 - 2026-11-15 b2: created from PERMA
 - 2026-11-15 b3: overlap added to hidden-requirement-status (pi-Bench)
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
+- 2026-11-16 b12: retry-with-test-output-gain (evidence+) attached; statement unchanged

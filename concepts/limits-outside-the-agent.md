@@ -19,6 +19,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/docs-github-com-en-actions-how-tos-manage-workflow-runs-re-run-workflows-and-job.md: a re-run cap is enforced by the tool reading the attempt counter, not by asking the agent; otherwise a run can be re-run until green and the first failure leaves no trace (inferred from code, no case observed)
 - notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: the automated fix loop is capped by the blueprint at two CI rounds, then the branch goes to a human (unmeasured)
 - notes/items/arxiv-org-abs-2601-14470.md: cap a checker-to-builder refinement loop's rounds and read its exit signal from the checker's own output (unmeasured)
+- +2 more like these: notes/items/aider-chat-docs-usage-lint-test-html.md (one fix budget across check kinds and the whole run, inferred); notes/items/anthropic-com-engineering-building-effective-agents.md (an iteration cap and a sandbox for agents; its companion cookbook loop has no cap, the case to avoid)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -31,3 +32,6 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also
 - 2026-11-16 b9: failing-runs-spend-more, agents-cannot-predict-own-cost (evidence+) and same-file-repeat-stuck-signal (technique) attached from the agent token consumption paper; statement unchanged
 - 2026-11-16 b11: refined with Tokenomics; statement unchanged
+- 2026-11-16 b12: off-machine-dead-mans-switch (technique) attached; statement unchanged
+- 2026-11-16 b12: refined with aider's lint and test loop; statement unchanged
+- 2026-11-16 b12: refined with Building effective agents; aider line moved into a counted tail; statement unchanged

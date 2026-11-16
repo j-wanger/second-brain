@@ -1,0 +1,81 @@
+{
+ "source": "notes/items/matthiasnehlsen-substack-com-p-13671-lines-deleted.md",
+ "in_scope": true,
+ "summary": "A post on deleting a 13,671-line agent-built tool whose premise was wrong; builders and AI reviewers checked correctness, never need.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "AI builders and AI reviewers check whether code is correct, not whether it should exist; a wrong premise therefore survives every review, so questioning the premise stays with someone who holds the intent.",
+   "quote": "His claim: AI builders and AI reviewers check correctness, so a wrong premise survives every review.",
+   "limits": "One maintainer's anecdote.",
+   "candidates": [
+    "independent-verifier",
+    "abstain-when-unsupported",
+    "build-on-what-the-workspace-holds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An agent-built tool later deleted removed 13,671 lines across 65 files, 5,440 of them tests (40%); about 490 lines of duplicate tests passed every AI review; the replacement was about 200 lines.",
+   "quote": "So about 490 lines of duplicate tests passed every review (verified).",
+   "limits": "One maintainer's anecdote; the 77-hour figure was revised from 95; no cost measured other than his time.",
+   "candidates": [
+    "independent-verifier",
+    "pass-rate-overstates-test-adequacy",
+    "test-pruning-collateral"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two AI review bots reviewed every PR, an agent added complexity gates and another took an architect-review role; none asked whether the tool should exist, and on the deletion PR the reviewer still flagged only correctness.",
+   "quote": "Gemini Code Assist and CodeRabbit reviewed every PR. Claude added cyclomatic-complexity gates that failed builds. Codex took an architect-review role. None asked whether the tool should exist.",
+   "limits": "Single case.",
+   "candidates": [
+    "independent-verifier",
+    "extra-verify-stage-mostly-recalibrates"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tests and quality gates do not show that code is needed: tests that pin a tool's own implementation make an unneeded tool look careful.",
+   "quote": "Tests that pin a tool's own implementation make an unneeded tool look careful.",
+   "limits": "Inferred by the note author from one case.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "pass-rate-overstates-test-adequacy",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a tool breaks or needs a rewrite, ask before fixing what removing it would lose and its line count; the real fix here came from rereading upstream docs that already did the job.",
+   "quote": "Faced with a rewrite, the author reread the upstream documentation and found that it already did the job.",
+   "limits": "Proposed by the note author, unmeasured.",
+   "candidates": [
+    "build-on-what-the-workspace-holds",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check the premise at plan time, not review: ask for several readings of the intent and an outside precedent naming an existing project to adopt, borrow or skip; reviewers lack the owner's intent.",
+   "quote": "It asks for an Outside precedent naming an open-source project to adopt, borrow or skip.",
+   "limits": "Note says reviewers lack owner intent; a premise rule in review would widen scope. Unmeasured.",
+   "candidates": [
+    "build-on-what-the-workspace-holds",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Find cheap cuts by scanning for duplicate test bodies: hash normalized test functions; run once rather than as a standing check.",
+   "quote": "A one-off scan for duplicate test bodies (hash normalized test functions) during the diet could find cheap cuts.",
+   "limits": "Suggested, not run; keep only if it finds something.",
+   "candidates": [
+    "hidden-body-placeholders",
+    "orphan-scan-before-removal"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -27,3 +27,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-16 s2: hub review v2 applied (signed off): hub store-fills-with-the-wrong-things; relations to experience-copying dropped
 - 2026-11-16 b5: refined with Abide; statement unchanged; rules as bets, retired when they never fire
 - 2026-11-16 b11: refined with the agent-skills study; statement unchanged
+- 2026-11-16 b12: futility-stop-count (technique) attached; statement unchanged

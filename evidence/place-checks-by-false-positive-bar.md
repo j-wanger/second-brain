@@ -10,6 +10,8 @@ Blocking checks have zero effective false positives, cover correctness only and 
 
 ## Sources
 - notes/items/doi-org-10-1145-3188720.md: compiler errors versus code-review warnings; the 10% review bar was "chosen somewhat arbitrarily"
+- notes/items/aider-chat-docs-usage-lint-test-html.md: aider's automatic fix loop runs only fatal lint codes (parse errors, undefined names); style rules stay out
 
 ## History
 - 2026-11-16 b11: created from the Google static analysis study
+- 2026-11-16 b12: Sources line from aider's lint and test loop

@@ -16,6 +16,7 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - notes/items/arxiv-org-abs-2610-12289.md: TestHelix's independent reviewer, with no access to repairs, must back every blocking finding with a citation to the task text or a repo line, and the host checks the citations; an uncited finding is only a suggestion
 - notes/items/arxiv-org-abs-2607-26819.md: RepoComplianceBench runs a mechanical pass first, then an LLM judge with per-rule rubrics whose answers cite trajectory evidence and fail closed
 - notes/items/gh-umputun-revmux.md: revmux overwrites finding ids and sources in code; synthesis must cite merged ids, and an unknown or double-claimed id is a hard error (unmeasured)
+- notes/items/neurips-cc-virtual-2026-172912.md: check results fed into a judge prompt may anchor it on green, so they are stated as fixed facts and the judge is pointed at what checks cannot read (untested inference)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as a child of derived-knowledge-checkable-against-origin
@@ -24,3 +25,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-16 b7: refined with TestPrism (TestHelix); statement unchanged
 - 2026-11-16 b7: refined with RepoComplianceBench; statement unchanged
 - 2026-11-16 b8: refined with revmux; statement unchanged
+- 2026-11-16 b12: refined with the persistent constraint compliance audit; statement unchanged

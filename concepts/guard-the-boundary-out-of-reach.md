@@ -20,7 +20,7 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md: one check at push covers every route a commit can take (config override, --author, amend, skipped commit hooks) (unmeasured)
 - notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md: rewriting published commits is irreversible, so it goes to the owner as an ask with a safe default, not done inside a task (unmeasured)
 - notes/items/git-scm-com-docs-githooks.md: install the hook in the shared hooks directory, not a checked-in per-branch hooks path, so a branch cannot disable its own check (unmeasured)
-- +5 more like these: notes/items/christophermeiklejohn-com-ai-zabriskie-agents-reliability-testing-2026-06-10-the.md (opt-in hooks ignored; a broken PR merged once protection was relaxed, the case to avoid); notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md (CI only detects); notes/items/gh-earendil-works-pi.md (in-process gate, the case to avoid); notes/items/gh-awslabs-git-secrets.md (in-tree allowlist, the case to avoid)
+- +6 more like these: notes/items/code-claude-com-docs-en-remote-control.md (project settings can disable, never enable); notes/items/christophermeiklejohn-com-ai-zabriskie-agents-reliability-testing-2026-06-10-the.md (relaxed protection merged a broken PR, the case to avoid); notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md (CI only detects); notes/items/gh-earendil-works-pi.md (in-process gate, the case to avoid); notes/items/gh-awslabs-git-secrets.md (in-tree allowlist, the case to avoid)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -41,3 +41,5 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b10: malware-drove-installed-agent-clis (evidence+) attached; statement unchanged
 - 2026-11-16 b11: refined with The Test Suite Was the Incident; statement unchanged
 - 2026-11-16 b11: verify-at-stop-before-pr (technique) attached; statement unchanged
+- 2026-11-16 b12: layer-scanners-with-disjoint-coverage (technique) attached; statement unchanged
+- 2026-11-16 b12: refined with the Remote Control docs; statement unchanged

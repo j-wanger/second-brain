@@ -17,3 +17,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
 - 2026-11-16 b8: refined with revmux; statement unchanged
 - 2026-11-16 b11: done-signal-never-read attached from Tokenomics; statement unchanged
+- 2026-11-16 b12: poka-yoke-tool-arguments (technique) attached; statement unchanged

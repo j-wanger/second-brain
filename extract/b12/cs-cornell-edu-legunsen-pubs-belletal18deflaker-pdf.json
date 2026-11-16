@@ -1,0 +1,96 @@
+{
+ "source": "notes/items/cs-cornell-edu-legunsen-pubs-belletal18deflaker-pdf.md",
+ "in_scope": true,
+ "summary": "Study of DeFlaker (ICSE 2018), which labels a new test failure flaky when the test hit no changed code, plus a measured comparison of rerun kinds.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Rerun kind decides how many flakes are confirmed: of 5,328 new failures, same-JVM reruns confirmed 1,162, adding fresh-JVM reruns reached 4,186, adding clean build and reboot reached 5,075; same-JVM found 22.9%.",
+   "quote": "Same-JVM reruns, Maven's default, confirmed 1,162. Adding fresh-JVM reruns reached 4,186. Adding `mvn clean` and a machine reboot reached 5,075. Same-JVM found 22.9% of confirmed flakes.",
+   "limits": "Historical commits were chosen because they held known flaky tests, so the flaky share is a selection effect, not a base rate.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "retry-known-flakes-on-clean-machine",
+    "retry-only-on-the-cause",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One rerun per kind is enough: first attempts found 994 of 1,162 same-JVM flakes, 2,913 of 3,024 fresh-JVM and 889 of 889 reboot flakes. Change the rerun kind, not the count.",
+   "quote": "First attempts found 994 of 1,162 same-JVM flakes, 2,913 of 3,024 fresh-JVM flakes and 889 of 889 reboot flakes. The authors conclude: change the kind of rerun, not the count.",
+   "limits": null,
+   "candidates": [
+    "retry-known-flakes-on-clean-machine",
+    "retry-only-on-the-cause",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A passing rerun proves a test is flaky; failing reruns prove nothing, and a green rerun does not prove the product is fine.",
+   "quote": "flaky means it passes and fails on the same code. A passing rerun proves flakiness; failing reruns prove nothing.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "half-pass-earns-flake-mark",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Differential coverage: diff the commit against the last build, probe only changed statements, and label a failing test that executed no changed code as flaky; warn only when non-code files changed.",
+   "quote": "a failing test that hit no changed line or class is labelled flaky. When non-Java files changed, it only warns.",
+   "limits": "Coverage misses data files, config and reflection.",
+   "candidates": [
+    "label-known-and-new-flakes",
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "DeFlaker labelled 4,846 of 5,075 confirmed flakes (95.5%) with 80 unconfirmed labels (1.5%) at 4.6% average overhead; live, it found 87 unknown flaky tests across 96 projects, 7 of 19 reported were addressed.",
+   "quote": "DeFlaker labelled 4,846 of 5,075 confirmed flakes (95.5%), with 80 unconfirmed labels (1.5%). Overhead averaged 4.6%.",
+   "limits": "Commits selected for known flaky tests; Java and Maven only.",
+   "candidates": [
+    "flaky-tests-are-common",
+    "label-known-and-new-flakes",
+    "retry-known-flakes-on-clean-machine"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Coverage-based labels are a report, not a gate: coverage misses data files, config and reflection, so a real regression can read as flaky; a green rerun is still needed.",
+   "quote": "Coverage labels as a gate. Coverage misses data files, config and reflection, so a real regression can read as \"flaky\".",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "guard-the-boundary-out-of-reach",
+    "label-known-and-new-flakes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Error asymmetry sets which way to approximate: a flake detector may under-count coverage since a miss only adds a false flaky label, but a test selector must over-count since a miss skips a test that catches a bug.",
+   "quote": "A flake detector may under-count coverage, because a miss only adds a false \"flaky\" label. A test selector must over-count, because a miss skips a test that would catch a bug.",
+   "limits": null,
+   "candidates": [
+    "rule-based-test-selection",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record which kind of rerun turned a failure green, as one field per flake record, and try a cheaper retry only if records show it would suffice.",
+   "quote": "Record which kind turned the leg green, as one field per flake record. Measure a cheaper in-job retry only if records show it would suffice.",
+   "limits": null,
+   "candidates": [
+    "record-first-failure-before-retry",
+    "retry-known-flakes-on-clean-machine",
+    "retry-only-on-the-cause"
+   ]
+  }
+ ],
+ "none_reason": null
+}

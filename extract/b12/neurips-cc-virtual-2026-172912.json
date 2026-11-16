@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/neurips-cc-virtual-2026-172912.md",
+ "in_scope": true,
+ "summary": "NeurIPS 2026 workshop paper auditing the authors' own multi-turn constraint-compliance score, finding saturation, coverage confounding and blend masking, and proposing a turn-level opportunity-adjusted verifier.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A deterministic check sat at its ceiling in 99% of runs: weighted 0.55 in the composite, it carried 1.5% of the variance, so passing reduced to the LLM judge threshold.",
+   "quote": "The deterministic check sat at its ceiling in 99% of runs. It carried weight 0.55 but 1.5% of the composite's variance, so passing reduced to a judge threshold.",
+   "limits": "Abstract only; full text unverified.",
+   "candidates": [
+    "no-weighted-composite-score",
+    "weights-change-only-printed-score",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Drift computed only over turns where a system answered rewarded abstention: baselines answered on 65% and 44% of constrained turns, the system on 100%, so near-zero baseline drift partly reflected not answering.",
+   "quote": "Drift was computed only over turns where a system returned products. Baselines answered on 65% and 44% of constrained turns, MACS on 100%. Near-zero baseline drift partly rewarded abstention.",
+   "limits": "Abstract only.",
+   "candidates": [
+    "planned-denominator-strict-variant",
+    "abstain-when-unsupported",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A blended composite score hides which component moved; keep deterministic checks and judges as separate gates and report each.",
+   "quote": "Blend masking. One composite hides which component moved.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "weights-change-only-printed-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Turn-level opportunity-adjusted verifier: score every machine-checkable constraint on every turn where it applies, print the denominator, and split carry-over checks from those answerable from the current turn.",
+   "quote": "It scores every encoded machine-checkable constraint on every turn where it applies, and prints the denominator. It splits checks needing cross-turn retention (carry-over) from checks answerable from the current turn.",
+   "limits": null,
+   "candidates": [
+    "planned-denominator-strict-variant",
+    "score-each-demand",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing the constraint store kept 60 of 60 just-stated checks but violated 10 of 55 carry-over checks under matched denominators.",
+   "quote": "Under matched denominators, removing the constraint store kept 60 of 60 just-stated checks but violated 10 of 55 carry-over checks (95% CI 0.00 to 0.55; one scenario, 5 of 5 runs).",
+   "limits": "95% CI 0.00 to 0.55; effect carried by one scenario, 5 of 5 runs; ten scenarios.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "ablation-ladder",
+    "score-each-demand"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The agent dropped a requested brand in all 5 runs while the deterministic checker scored 1.00, because ground truth lacked that constraint; only the judge caught it.",
+   "quote": "In a second channel the agent dropped a requested brand in all 5 runs while the checker scored 1.00, because ground truth lacked that constraint. Only the judge caught it.",
+   "limits": null,
+   "candidates": [
+    "score-each-demand",
+    "measure-checker-on-a-panel",
+    "shift-ground-truth-and-retest"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 7 of 10 scenarios a stated constraint is read by no deterministic path; 7 of those 9 have no catalog field at all.",
+   "quote": "In 7 of 10 scenarios, a stated constraint is read by no deterministic path; 7 of those 9 have no catalog field at all.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "score-each-demand"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A silently defaulting judge gave baselines an implausible 100% pass.",
+   "quote": "They also found a harness defect: a silently defaulting judge gave baselines an implausible 100% pass.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A guard with zero refusals over many chances is saturated and its count proves nothing; report its opportunities beside its refusals, and only removal shows its value.",
+   "quote": "A guard with zero refusals over many chances is saturated and its count proves nothing. Only removal shows value, as the store ablation did (inferred).",
+   "limits": "The note's inference.",
+   "candidates": [
+    "obligations-before-prohibitions",
+    "ablation-ladder",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A cancelled or skipped rerun is no result, never green; print checks ran over checks required.",
+   "quote": "A cancelled or skipped re-run is \"no result\", never green.",
+   "limits": "Inferred risk, not an observed bug.",
+   "candidates": [
+    "retry-counts-only-if-rerun-ran",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Feeding check results into a judge's prompt may anchor it on green; state them as fixed facts and point the judge at what the checks cannot read.",
+   "quote": "Feeding check results into the judge prompt as MACS did. It may anchor the judge on green; the paper does not test this (inferred).",
+   "limits": "Not tested by the paper.",
+   "candidates": [
+    "independent-verifier",
+    "judge-both-orders",
+    "quote-bound-judgment"
+   ]
+  }
+ ],
+ "none_reason": null
+}

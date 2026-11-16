@@ -39,3 +39,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b8: overlaps relation to guard-fails-closed (ggshield pre-push reference); statement unchanged
 2026-11-16 f-b7: 37% green-suite calculation added to the flaky tests line (verifier b7: the b7 log claimed it but the file lacked it); statement unchanged
 - 2026-11-16 b9: refined with the Treeherder Confirm Failure note; statement unchanged; a passing rerun marks the red, never replaces it
+- 2026-11-16 b12: defaulting-judge-passed-baselines (evidence+) attached; statement unchanged

@@ -17,7 +17,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/arxiv-org-abs-2609-09133.md: ExecCritic: when one agent writes both patch and tests they share its misreading, so a separate tester that never sees the fix writes the tests
 - notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness proposer never runs benchmarks; the outer loop validates, smoke-tests and scores each candidate
 - notes/items/gh-clirimajeti-agent-rules-bench.md: the grader applies each diff to a clean pinned checkout without the arm's docs
-- +7 more like these: notes/items/engineering-atspotify-com-2025-12-feedback-loops-background-coding-agents-part-3.md (passing CI but wrong costs most; separate validation service; review became the bottleneck); notes/items/gh-earendil-works-pi.md (judges root-only, unmeasured); notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md (human review of every PR, unmeasured); notes/items/gh-harbor-framework-harbor.md (grading in the agent's container, the case to avoid); notes/items/gh-intel-dokimi.md (judge cannot be the answerer); notes/items/gh-dagoste-squadra.md (cross-client review enforced in code, unmeasured); notes/items/gh-kensuh-open-agent-harness.md (cross-family review, unmeasured)
+- +8 more like these: notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md (tester's tests out of the builder's write reach, inferred); notes/items/engineering-atspotify-com-2025-12-feedback-loops-background-coding-agents-part-3.md (separate validation service); notes/items/gh-earendil-works-pi.md (judges root-only, unmeasured); notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md (human review of every PR, unmeasured); notes/items/gh-harbor-framework-harbor.md (grading in the agent's container, the case to avoid); notes/items/gh-intel-dokimi.md (judge cannot be the answerer); notes/items/gh-dagoste-squadra.md (cross-client review enforced in code, unmeasured); notes/items/gh-kensuh-open-agent-harness.md (cross-family review)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -50,3 +50,5 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b10: agent-auditors-undercount-broken-tasks (evidence+) attached from OpenAI's SWE-bench posts; statement unchanged
 - 2026-11-16 f-b9: observed-coding-reward-hacks (evidence+) attached from the CoT monitoring paper (verifier b9: most of its hacks tamper with or exploit a grader in the agent's reach); statement unchanged
 - 2026-11-16 b11: refined with Spotify feedback loops; statement unchanged
+- 2026-11-16 b12: anomaly-only-global-approver (technique) attached; statement unchanged
+- 2026-11-16 b12: refined with Kent Beck's post; statement unchanged

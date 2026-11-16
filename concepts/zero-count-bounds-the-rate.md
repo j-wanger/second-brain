@@ -1,0 +1,18 @@
+---
+name: Zero events in n trials bounds the rate, it does not erase it
+aliases: [rule of three, zero numerator]
+kind: principle
+parent: small-gaps-need-intervals
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: note-is-a-bet, type: supports, why: "a retire-on-no-use decision needs a stop count, which the zero-count bound gives"}
+---
+Applied to a zero count: no events in n independent trials does not mean no risk, since the 95% upper bound on the rate is about 3/n. Report that bound beside every zero.
+
+## Implementations
+- notes/items/doi-org-10-1001-jama-1983-03330370053031.md: the rule of three solves (1-p)^n = 0.05, so p is about 3/n; 4.6/n for 99% and 6.9/n for 99.9%
+- bound: notes/items/doi-org-10-1001-jama-1983-03330370053031.md: the bound holds only for independent trials sharing one rate, an event defined before counting, and a stop at a pre-set n (the last two the note's inference)
+
+## History
+- 2026-11-16 b12: created from the zero-numerators paper as a child of small-gaps-need-intervals (an interval for the case people read as no risk)

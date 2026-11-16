@@ -189,3 +189,5 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - measure-checker-on-a-panel: the second correct implementation differs on purpose in helper names, message text and output order; each never-killed planted bug needs a witness test through the public interface or leaves the denominator.
 - no-weighted-composite-score: report test-quality columns side by side (kill rate, false failures on correct implementations, determinism, isolation, specificity, wall time), never one weighted total.
 - ablation-ladder: run pi with -nc (or a pinned agent dir) and record a manifest of every context file on the path per cell, so a stray ancestor AGENTS.md cannot leak into absent cells.
+- obligations-before-prohibitions: compute T's kill rate over all planted bugs, not over tests that ran, so writing fewer tests cannot win; report ceiling hits per split, since a split every variant clears cannot select.
+- self-correction-needs-external-signal: track B experiment, builder alone versus builder plus a test-running evaluator, capped at a fixed round count stored as a sealed tunable; the grade comes from execution, never an LLM judge.
