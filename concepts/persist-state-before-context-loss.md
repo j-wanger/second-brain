@@ -8,6 +8,7 @@ hubs:
 relations:
   - {to: capture-now-organize-later, type: contrasts, why: forces capture at a fixed point rather than deferring it}
   - {to: knowledge-moves-between-layers, type: supports, why: the saved state is the layer that survives eviction}
+  - {to: learn-the-context-policy, type: overlaps, why: "shared: deciding what survives when context must shrink; differs: there the model edits the live context under a learned policy"}
 ---
 Before context is dropped by eviction, compaction or a session end, the agent writes what it must keep to durable storage, so the work can continue from it.
 
@@ -38,3 +39,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 b20: refined with How Compaction Works in Pi (two lines); Sources line on log-compaction-per-run is under record-harness-version; statement unchanged
 - 2026-11-16 b20: Sources line on harness-writes-progress-block from the agent stall-watchdog issue; statement unchanged
 - 2026-11-16 b22: save-then-apply-copy-out (technique) attached from Sandcastle; statement unchanged
+- 2026-11-16 b30: overlaps relation to learn-the-context-policy added (Context Language Models); statement unchanged

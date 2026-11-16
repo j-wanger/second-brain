@@ -35,3 +35,5 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-16 b22: refined with Inspect Scout and METR inspect-agents (counted line, which now also holds the BenchShield line, gloss shortened); statement unchanged
 - 2026-11-16 b24: one-packet-many-lenses (technique) attached from coop; statement unchanged
 - 2026-11-16 b24: refined with Docent (counted line); TestHelix and 2603-03800 glosses shortened for room, content kept; statement unchanged
+- 2026-11-16 b30: composer-cites-trajectory-evidence (technique) attached from Harness^2; statement unchanged
+- 2026-11-16 b30: point-of-use-memory-judge (technique) attached from MemUse; statement unchanged

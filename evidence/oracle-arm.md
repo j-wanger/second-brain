@@ -11,8 +11,10 @@ The rung is the ingredient supplied perfectly. If even perfect content adds litt
 - notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0 groundtruth backend hands the agent the true preference text beside null, full-context, rewrite and RAG arms
 - notes/items/arxiv-org-abs-2410-10813.md: LongMemEval oracle setting gives the reader only the evidence sessions
 - notes/items/arxiv-org-abs-2607-09691.md: act-context study gives the gold patch's files as oracle edit locations, so only the code representation varies across arms
+- notes/items/arxiv-org-abs-2607-24882.md: seed pilot arms none, random non-gold, three retrievers and oracle gold, with tool calls and read tokens fixed
 
 ## History
 - 2026-11-15 b3: created from VitaBench 2.0 as a child of ablation-ladder; LongMemEval's oracle setting, already cited in long-context-degrades, added as a second instance
 - 2026-11-16 s2: moved from concepts/ to evidence/ as a technique attached to ablation-ladder (hub review v2, signed off); hub links and concept relations dropped
 - 2026-11-16 f-b18: act-context study added as a source, moved from separate-retrieval-from-use (verifier b18: an oracle arm, not an unmeasured instance)
+- 2026-11-16 b30: Sources line from Agent Retrieval Bench; statement unchanged

@@ -37,3 +37,6 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-16 b11: refined with the agent-skills study (form and timing confounded); statement unchanged
 - 2026-11-16 b18: memory-helps-only-with-headroom (evidence+) attached from VibeMemBench; statement unchanged
 - 2026-11-16 b20: refined with UNCUT; statement unchanged
+- 2026-11-16 b30: skill-gain-falls-with-realistic-access (evidence+) attached from the skills-in-the-wild benchmark; statement unchanged
+- 2026-11-16 b30: no-skills-beat-skills-untrained and trained-selective-invocation (evidence+) attached from Skill or Skip; statement unchanged
+- 2026-11-16 b30: always-on-memory-restated (evidence+) attached from MemUse; statement unchanged

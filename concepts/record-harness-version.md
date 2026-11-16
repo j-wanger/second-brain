@@ -16,12 +16,12 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 ## Implementations
 - notes/items/arxiv-org-abs-2607-03691.md: 35 releases of one coding-agent harness run with the model fixed and self-hosted
 - notes/items/arxiv-org-abs-2610-38610.md: each recorded repair score names its executor (model id, harness version, decoding settings), so scores go stale when the model behind a pinned name changes (unmeasured)
-- notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md: reasoning effort changes cost 2-4x and outcome direction by model, so pin it beside the model and treat any change as a new baseline (unmeasured)
+- notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md: reasoning effort changes cost 2-4x and outcome direction by model, so pin it beside the model; any change is a new baseline (unmeasured)
 - notes/items/arxiv-org-abs-2410-03492.md: record provider route, exact model string, sampling settings, date and repeat count per run; freeze sampling per series (unmeasured)
-- notes/items/arxiv-org-abs-2505-20411.md: SWE-rebench runs every model in one minimal scaffold with one system prompt and fixed settings, so scores compare models, not scaffolds (unmeasured)
+- notes/items/arxiv-org-abs-2505-20411.md: SWE-rebench runs every model in one minimal scaffold with fixed settings, so scores compare models (unmeasured)
 - notes/items/arxiv-org-abs-2608-13867.md: many "model" failures come from harness, retrieval, state or verifier; pins model, decoding, prompts, task revision, tools, harness and evaluator, three repeats minimum (unmeasured)
 - notes/items/arxiv-org-abs-2610-22791.md: a harness fallback that submits the sandbox git diff fixes agent mistakes and inflates its score (note's judgment; the case to avoid)
-- +11 more like these: notes/items/arxiv-org-abs-2610-34491.md (effort pinned per run); notes/items/arxiv-org-abs-2610-37332.md (release is setup); notes/items/gh-human-agent-society-reef.md (rollback-able releases); notes/items/gh-metr-inspect-agents.md; notes/items/gh-openai-symphony.md; notes/items/gh-proteus-evolve-proteus.md; notes/items/gh-trailofbits-claude-code-devcontainer.md (agent CLI unpinned); notes/items/gh-ukgovernmentbeis-inspect-ai.md (commit, packages, limits); notes/items/nullprogram-com-blog-2026-10-31.md (count silent harness repairs); notes/items/arxiv-org-abs-2404-09952.md (frozen grading set); notes/items/thinkingmachines-ai-blog-defeating-nondeterminism-in-llm-inference.md (snapshot id and request time)
+- +12 more like these: notes/items/arxiv-org-abs-2608-03392.md (deeper changes harder to attribute and reverse); notes/items/arxiv-org-abs-2610-34491.md (effort pinned per run); notes/items/arxiv-org-abs-2610-37332.md (release is setup); notes/items/gh-human-agent-society-reef.md (rollback-able releases); notes/items/gh-metr-inspect-agents.md; notes/items/gh-openai-symphony.md; notes/items/gh-proteus-evolve-proteus.md; notes/items/gh-trailofbits-claude-code-devcontainer.md (agent CLI unpinned); notes/items/gh-ukgovernmentbeis-inspect-ai.md (commit, packages, limits); notes/items/nullprogram-com-blog-2026-10-31.md (count silent harness repairs); notes/items/arxiv-org-abs-2404-09952.md (frozen grading set); notes/items/thinkingmachines-ai-blog-defeating-nondeterminism-in-llm-inference.md (snapshot id and request time)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -70,3 +70,6 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b25: refined with Thinking Machines' nondeterminism post (counted line; one gloss shortened for room); statement unchanged
 - 2026-11-16 b25: refined with LLMorpheus (counted line; three glosses shortened for room); record-and-replay-model-calls (technique) attached; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 11 lines counted; glosses shortened, no source dropped
+- 2026-11-16 b30: skill-effect-flips-across-harnesses (evidence+) attached from SWE-Skills-Bench; statement unchanged
+- 2026-11-16 b30: refined with the self-evolving coding agents survey (counted line); two glosses shortened for room; statement unchanged
+- 2026-11-16 b30: effort-changes-model-habit (evidence+) attached from Same Context, Different Agents; statement unchanged

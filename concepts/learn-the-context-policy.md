@@ -1,0 +1,22 @@
+---
+name: Learn the context policy instead of fixing it
+aliases: [self-edited context, context language models]
+kind: pattern
+parent: null
+hubs:
+  - {hub: context-budget, role: primary}
+relations:
+  - {to: persist-state-before-context-loss, type: overlaps, why: "shared: deciding what survives when context must shrink; differs: here the model edits the live context under a learned policy rather than saving state before a fixed drop"}
+  - {to: agent-writable-state-is-attack-surface, type: contrasts, why: an editable context is agent-writable state that steers later turns, so injected or self-written instructions can persist}
+  - {to: raw-value-summary-key, type: supports, why: a fixed summary policy loses verbatim facts the model could have kept}
+---
+Every fixed context-management policy, such as compaction at a threshold or a fixed tool menu, fails on some task. Learn the policy instead, from runs: let the model edit its own context, or an outside controller choose what to load.
+
+## Implementations
+- notes/items/arxiv-org-abs-2609-37725.md: context written to a file the model edits with shell tools; system prompt and task re-pinned as a protected prefix; policy learned by prompt evolution or RL
+- notes/items/arxiv-org-abs-2609-37725.md: injected or self-written instructions can persist in an editable context, a risk the authors name (unmeasured)
+- notes/items/arxiv-org-abs-2610-22732.md: TokenEconomizer: a controller outside the agent learns per repository which facts, tools and turn budget to give, from the agent's own traces, using only levers the CLI exposes
+
+## History
+- 2026-11-16 b30: created from Context Language Models
+- 2026-11-16 b30: refined with TokenEconomizer; statement widened to cover a controller outside the agent (minimal edit of an unsigned b30 statement); fixed-context-tricks-vary-by-repo, controller-cut-cost-held-pass (evidence+) and learned-context-pays-after-six-tasks (evidence-) attached

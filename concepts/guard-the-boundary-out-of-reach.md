@@ -65,3 +65,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 f-b22: other Implementations glosses tightened to fit the body cap after the verifier b22 marks; no source dropped; statement unchanged
 - 2026-11-16 b24: guarded-process-tree-kill (technique) attached from Prospero; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 14 lines counted
+- 2026-11-16 b30: network-block-held-hook-ignored (evidence+) attached from TokenEconomizer; statement unchanged

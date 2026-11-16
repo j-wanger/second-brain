@@ -13,13 +13,14 @@ relations:
 An aid added for one model's weakness, such as a periodic reminder or a forced tool, can constrain a stronger model. Record the failure and model each aid addresses, and remove it per model once that failure stops.
 
 ## Implementations
-- notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code injected a todo reminder every 5 turns for forgetful models; later models read it as an order to stick to the list, so todo tools moved to editable tasks and were then removed on newer models behind an escape flag
+- notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code injected a todo reminder every 5 turns for forgetful models; later models read it as an order, so todo tools were removed on newer models behind an escape flag
 - notes/items/arxiv-org-abs-2605-10039.md: rule-file compliance was 12.8 points lower on one model than another at the same config
 - notes/items/forum-cursor-com-t-what-do-you-think-about-cursor-removing-the-codebase-indexing.md: Cursor removed semantic search once models used grep well, then asked users for request IDs where work got worse, to decide whether it must come back (unmeasured)
 - bound: notes/items/forum-cursor-com-t-what-do-you-think-about-cursor-removing-the-codebase-indexing.md: the removal also dropped a search-only ignore layer users relied on and left grep as the only path, which ran at 100% CPU on one platform; check unofficial uses and keep safety checks on the remaining path (unmeasured)
 - notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md: d0 cut tools that made thinking choices (plan, join finding, a syntax pre-check the database already did), since each model update meant re-calibrating them; it kept tools that act (unmeasured)
 - bound: notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md: safety came from the sandbox, not the cut tools; keep the isolation layer (unmeasured)
 - bound: notes/items/doi-org-10-1001-jama-1983-03330370053031.md: zero hits in n chances still allows a rate near 3/n, so a guard against an irreversible event is not removed for catching nothing (unmeasured)
+- notes/items/arxiv-org-abs-2607-10113.md: weaker backbones gain more from skill libraries (graded C, suggestive only)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -39,3 +40,6 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 b14: lint-feedback-hurt-open-models (evidence+) attached from Commit0; statement unchanged
 - 2026-11-16 f-b14: lint-feedback-hurt-open-models detached (verifier b14: the aid hurt the weaker model, not a stronger one, so it does not support the idea); statement unchanged
 - 2026-11-16 b18: harness-and-policy-gains-compound (evidence+) attached from Self-HPO; statement unchanged
+- 2026-11-16 b30: refined with the skill-library lifecycle survey; Claude Code gloss shortened for room (some detail cut); statement unchanged
+- 2026-11-16 b30: forced-semantic-tool-hurt (evidence+) attached from the LSP-versus-grep study; statement unchanged
+- 2026-11-16 b30: loaded-description-replaced-looking (evidence+) attached from Same Context, Different Agents; statement unchanged

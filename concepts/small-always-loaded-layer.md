@@ -20,7 +20,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - bound: notes/items/arxiv-org-abs-2610-11647.md: a similar co-installed skill cut use of the intended one by 19.9 points; a same-name personal skill hid the project one (-35.0); the first skill read decided the run
 - notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code replaced pre-retrieval from a vector index with Grep so the model builds its own context; skills are files that point to files
 - notes/items/gh-earendil-works-pi.md: pi puts only each skill's name and description in the prompt; the body is read when the model decides it applies (unmeasured)
-- +4 more like these: notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md (files read with grep instead of injected context; needs clean docs); notes/items/gh-agentskills-agentskills.md (name and description, about 50-100 tokens per skill, in context; body under 5000 tokens loaded on activation, unmeasured); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md (three load levels, unmeasured); notes/items/arxiv-org-abs-2610-37332.md (catalogs common to five agents; adoption, not effect)
+- +5 more like these: notes/items/blog-langchain-com-evaluating-skills.md (a skill helps only if opened); notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md (files read with grep instead of injected context; needs clean docs); notes/items/gh-agentskills-agentskills.md (name and description in context, body on activation, unmeasured); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md (three load levels, unmeasured); notes/items/arxiv-org-abs-2610-37332.md (catalogs common to five agents; adoption, not effect)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -42,3 +42,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b14: capped-workspace-map (technique) attached from the OpenAI Agents SDK; statement unchanged
 - 2026-11-16 b17: on-demand-layout-fanout-tax (evidence-) and root-file-with-open-triggers (technique) attached from SkillJuror; statement unchanged
 - 2026-11-16 b19: refined with the instruction-stack census (counted line; tail glosses shortened for room, content kept); statement unchanged
+- 2026-11-16 b30: skill-gain-falls-with-realistic-access and skill-load-rate-falls-with-noise (evidence-) attached from the skills-in-the-wild benchmark; statement unchanged
+- 2026-11-16 b30: flat-skill-retrieval-degrades-with-size (evidence+) attached from the skill-library lifecycle survey; statement unchanged
+- 2026-11-16 b30: stub-plus-fetch (technique), on-demand-blocks-cut-input (evidence+), on-demand-no-gain-short-skill and eager-load-instruction-added-input (evidence-) attached from Skill Blocks; statement unchanged
+- 2026-11-16 b30: refined with LangChain's Evaluating Skills (counted line; agentskills gloss shortened for room); skills-uninvoked-despite-prompt and must-invoke-wording-anchored (evidence-), similar-skills-misselected-at-twenty (evidence+) and skill-trigger-table-in-loaded-file (technique) attached; statement unchanged

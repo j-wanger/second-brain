@@ -9,6 +9,8 @@ Across 980 paired single-run cells per configuration, about 30% were discordant,
 
 ## Sources
 - notes/items/gh-controllablemodel-swe-skills-bench.md: a count from the released result files of SWE-Skills-Bench, not from the paper; no repeat run exists to separate skill effect from noise
+- notes/items/arxiv-org-abs-2603-15401.md: the paper reports 69% of pairs identical with and without the skill; each arm ran once
 
 ## History
 - 2026-11-16 b8: created from SWE-Skills-Bench
+- 2026-11-16 b30: Sources line from the SWE-Skills-Bench paper; statement unchanged

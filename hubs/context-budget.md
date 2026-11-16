@@ -10,6 +10,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - generation-unit-size-matters
 - keep-loaded-context-small
 - knowledge-moves-between-layers
+- learn-the-context-policy
 - persist-state-before-context-loss
 - scaffolding-expires-with-the-model
 - small-always-loaded-layer

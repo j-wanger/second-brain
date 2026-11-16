@@ -88,3 +88,5 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b25: vary-noise-sources-across-repeats placed as child; data-sampling-largest-noise-source, split-noise-is-binomial, single-run-comparison-error-rates (evidence+), significant-and-meaningful-win (technique) attached and a Sources line on power-before-running, from Accounting for Variance in ML Benchmarks; statement unchanged
 - 2026-11-16 b25: Sources line on api-scores-move-between-reruns from LLMorpheus; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 13 lines counted
+- 2026-11-16 b30: few-tasks-detect-only-huge-effects (evidence+) attached from the two-agent context-file ablation; statement unchanged
+- 2026-11-16 b30: memory-null-within-run-spread (evidence+) attached from MemUse; statement unchanged

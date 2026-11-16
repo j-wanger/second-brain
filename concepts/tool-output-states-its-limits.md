@@ -25,3 +25,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-16 b20: refined with antfu/dev-container; statement unchanged
 - 2026-11-16 f-b19: disclosed-formatter-cut-overclaims also attached as evidence- and derived-value-loses-estimate-label changed to evidence- (verifier b19: disclosure did not carry to provenance, derived values or tagged IDs); statement unchanged
 - 2026-11-16 b23: refined with mini-swe-agent; statement unchanged
+- 2026-11-16 b30: language-server-silently-partial (evidence+) attached from the LSP-versus-grep study; statement unchanged

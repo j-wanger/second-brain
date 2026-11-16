@@ -66,3 +66,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b25: refined with ACH (counted line; three glosses shortened for room); kill-gated-test-admission (technique) and ach-mutant-funnel (evidence+) attached; statement unchanged
 - 2026-11-16 b26: refined with PROBE; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 16 lines counted
+- 2026-11-16 b30: facts-from-evidence-shapes (technique) attached from TokenEconomizer; statement unchanged

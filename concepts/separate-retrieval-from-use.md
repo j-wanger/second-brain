@@ -19,7 +19,7 @@ When an agent fails, check first whether it found the needed information and the
 - bound: notes/items/arxiv-org-abs-2605-25535.md: PerMemBench judges a fact retained only if it shows in the top-10 similar entries, so a retrieval miss counts as forgetting (two failures mixed)
 - notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0: oracle preference text barely beats real memory, so most of the gap is applying, not recalling; agents fall back to popular items
 - notes/items/arxiv-org-abs-2607-10608.md: Compliance Trap scores whether the agent followed a memory apart from the damage when it did, telling 'ignored' from 'followed and harmful'
-- +9 more like these: notes/items/arxiv-org-abs-2512-13564.md, notes/items/arxiv-org-abs-2604-14004.md, notes/items/arxiv-org-abs-2607-27080.md (read vs adopted: 76.1% vs 53.7%); notes/items/gh-earendil-works-pi.md (skill-read event log, proposed); notes/items/gh-agentskills-agentskills.md (log whether a skill was read (unmeasured)); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md; notes/items/arxiv-org-abs-2608-14036.md (paired outcome scored, opened items diagnostic, unmeasured); notes/items/arxiv-org-abs-2606-11543.md (per-trial skill-resource touches by run third); notes/items/arxiv-org-abs-2610-36114.md (delivery loss)
+- +11 more like these: notes/items/arxiv-org-abs-2611-01718.md (irrelevant, ignored or mixed use told apart); notes/items/arxiv-org-abs-2607-10113.md (use is not utility); notes/items/arxiv-org-abs-2512-13564.md, notes/items/arxiv-org-abs-2604-14004.md, notes/items/arxiv-org-abs-2607-27080.md (read vs adopted: 76.1% vs 53.7%); notes/items/gh-earendil-works-pi.md (skill-read event log, proposed); notes/items/gh-agentskills-agentskills.md (log whether a skill was read (unmeasured)); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md; notes/items/arxiv-org-abs-2608-14036.md (paired outcome scored, opened items diagnostic, unmeasured); notes/items/arxiv-org-abs-2606-11543.md (per-trial skill-resource touches by run third); notes/items/arxiv-org-abs-2610-36114.md (delivery loss)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -55,3 +55,8 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-16 b24: see-and-use-rubric-on-discordant-pairs (technique) attached from Docent; statement unchanged
 - 2026-11-16 b24: discovery-not-repair-limits-bug-finding (evidence+) attached from SWEeper-Bench; statement unchanged
 - 2026-11-16 b25: file-selection-outweighed-the-fix (evidence+) attached from TDD-Bench Verified; statement unchanged
+- 2026-11-16 b30: skill-load-rate-falls-with-noise (evidence+) attached from the skills-in-the-wild benchmark; statement unchanged
+- 2026-11-16 b30: refined with the skill-library lifecycle survey (counted line); statement unchanged
+- 2026-11-16 b30: agents-never-touch-gold-files (evidence+) attached from Agent Retrieval Bench; statement unchanged
+- 2026-11-16 b30: refined with MemUse (counted line); record-at-model-api-boundary, acted-on-needs-specific-content (technique) and delivered-memory-rarely-acted-on (evidence+) attached; statement unchanged
+- 2026-11-16 b30: skill-wording-little-effect (evidence+) and cross-pointer-with-content (technique) attached from LangChain's Evaluating Skills; statement unchanged

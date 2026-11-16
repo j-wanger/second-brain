@@ -17,3 +17,4 @@ The bet is placed before writing: skip material unlikely to be needed again for 
 ## History
 - 2026-11-15 b3: created from PerMemBench as a child of note-is-a-bet (the bet made at write time rather than settled by outcomes)
 - 2026-11-16 s2: hub review v2 applied (signed off): hub store-fills-with-the-wrong-things; statement replaced by the agreed text
+- 2026-11-16 b30: admit-after-two-sightings (technique) attached from the always-loaded context curation paper; statement unchanged

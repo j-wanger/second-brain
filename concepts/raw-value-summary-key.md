@@ -25,3 +25,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-16 b18: summaries-lost-behavior-signal (evidence+) attached from the act-context study; statement unchanged
 - 2026-11-16 b18: compressed-output-broke-exact-edits (evidence+) attached from Token Reduction Is Not Cost Reduction; statement unchanged
 - 2026-11-16 b18: verbatim-memory-matched-typed-pipeline (evidence+) attached from DreamBench-SWE; statement unchanged
+- 2026-11-16 b30: each-fixed-context-policy-fails (evidence+) attached from Context Language Models; statement unchanged
