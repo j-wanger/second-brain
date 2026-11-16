@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Concept Atlas</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,9 +65,9 @@ label.tog { display: inline-flex; gap: 5px; align-items: center; cursor: pointer
 .legend i.ok { background: var(--agreed); }
 .zoom { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 4px; }
 .zoom button { width: 30px; height: 30px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; font: 500 15px var(--f-mono); cursor: pointer; }
-text.lbl { font-family: var(--f-body); font-size: 11px; fill: var(--ink-2); paint-order: stroke; stroke: var(--label-halo); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
-text.lbl.hub { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; fill: var(--ink); font-weight: 500; }
-text.lbl.center { font-weight: 600; fill: var(--ink); font-size: 12.5px; }
+text.lbl { font-family: var(--f-body); fill: var(--ink-2); paint-order: stroke; stroke: var(--label-halo); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+text.lbl.hub { font-family: var(--f-mono); text-transform: uppercase; letter-spacing: .06em; fill: var(--ink); font-weight: 500; }
+text.lbl.center { font-weight: 600; fill: var(--ink); }
 .sheet h2 { font-family: var(--f-display); font-weight: 500; font-size: 23px; line-height: 1.2; margin: 6px 0 10px; text-wrap: balance; letter-spacing: -.01em; }
 .statement { font-size: 15.5px; line-height: 1.55; margin: 0 0 14px; }
 .problem { border-left: 3px solid var(--line); padding: 2px 0 2px 12px; color: var(--ink-2); margin: 0 0 14px; }
@@ -201,19 +202,30 @@ function color(n) {
   const i = colorBy === 'hub' ? hubIdx.get(hubOf(n)) : n.cluster;
   return i == null || i < 0 ? '#888' : PAL[i % PAL.length];
 }
-const visible = n => (n.type !== 'source' || showSrc) && (!(n.type === 'evidence' || n.type === 'technique') || showAtt);
+const visible = n => (n.type !== 'hub' || colorBy === 'hub') && (n.type !== 'source' || showSrc) && (!(n.type === 'evidence' || n.type === 'technique') || showAtt);
 
-const sim = d3.forceSimulation(nodes)
-  .force('link', d3.forceLink(links).id(d => d.id).distance(l => l.kind === 'source' ? 55 : l.kind === 'hub' ? 70 : 45).strength(l => Math.min(1, l.w / 4)))
-  .force('charge', d3.forceManyBody().strength(d => d.type === 'hub' ? -420 : d.type === 'source' ? -40 : -140))
+links.forEach(l => { l.source = nodeById.get(l.source); l.target = nodeById.get(l.target); });
+const linkForce = d3.forceLink([]).distance(l => l.kind === 'source' ? 60 : l.kind === 'hub' ? 38 : l.kind === 'hub2' ? 120 : 34);
+const nClusters = DATA.clusters.length, anchor = {};
+DATA.clusters.forEach((c, i) => { const ring = i < 8 ? 0 : 1, idx = ring ? i - 8 : i, cnt = ring ? nClusters - 8 : Math.min(8, nClusters), R = ring ? 620 : 320, a = 2 * Math.PI * idx / cnt + (ring ? .3 : 0); anchor[c.id] = [R * Math.cos(a), R * Math.sin(a)]; });
+const ax = d => colorBy === 'cluster' && anchor[d.cluster] ? anchor[d.cluster][0] : 0, ay = d => colorBy === 'cluster' && anchor[d.cluster] ? anchor[d.cluster][1] : 0;
+function applyLayout() {
+  const c = colorBy === 'cluster';
+  linkForce.strength(l => (l.kind === 'hub' || l.kind === 'hub2') ? (c ? 0 : l.kind === 'hub' ? 1 : .05) : c && l.source.cluster !== l.target.cluster ? .01 : l.kind === 'source' ? .08 : l.kind === 'parent' ? .6 : .25);
+  sim.force('x', d3.forceX(ax).strength(d => c ? (d.type === 'hub' ? .01 : .35) : .04)).force('y', d3.forceY(ay).strength(d => c ? (d.type === 'hub' ? .01 : .35) : .05));
+  sim.force('charge').strength(d => d.type === 'hub' ? (c ? -60 : -520) : d.type === 'source' ? -30 : -70);
+}
+const sim = d3.forceSimulation([])
+  .force('link', linkForce)
+  .force('charge', d3.forceManyBody().strength(d => d.type === 'hub' ? -520 : d.type === 'source' ? -30 : -70).distanceMax(400))
   .force('collide', d3.forceCollide(d => radius(d) + 3))
-  .force('x', d3.forceX().strength(.04)).force('y', d3.forceY().strength(.05));
+  ;
 
 let edgeSel, nodeSel, lblSel;
 function draw() {
   const vn = nodes.filter(visible); const vs = new Set(vn.map(n => n.id));
-  const vl = links.filter(l => vs.has(l.source.id || l.source) && vs.has(l.target.id || l.target));
-  edgeSel = gEdge.selectAll('line').data(vl, l => (l.source.id || l.source) + '>' + (l.target.id || l.target) + l.kind)
+  const vl = links.filter(l => vs.has(l.source.id) && vs.has(l.target.id));
+  edgeSel = gEdge.selectAll('line').data(vl, l => l.source.id + '>' + l.target.id + l.kind)
     .join('line').attr('stroke', 'var(--edge)').attr('stroke-width', l => l.kind === 'hub' ? 1.3 : l.kind === 'parent' ? 1.6 : .8)
     .attr('stroke-dasharray', l => l.kind === 'hub2' ? '3 3' : l.kind === 'source' ? '1 3' : null);
   nodeSel = gNode.selectAll('path').data(vn, d => d.id).join('path')
@@ -225,9 +237,8 @@ function draw() {
       .on('drag', (ev, d) => { d.fx = ev.x; d.fy = ev.y; }).on('end', (ev, d) => { if (!ev.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
   nodeSel.selectAll('title').data(d => [d]).join('title').text(d => d.label);
   lblSel = gLbl.selectAll('text').data(vn, d => d.id).join('text')
-    .attr('class', d => 'lbl' + (d.type === 'hub' ? ' hub' : centers.has(d.id) ? ' center' : ''))
-    .text(d => d.label.length > 46 ? d.label.slice(0, 44) + '…' : d.label).attr('dy', d => -radius(d) - 4).attr('text-anchor', 'middle');
-  sim.nodes(nodes); paint();
+    .text(d => d.label.length > 38 ? d.label.slice(0, 36) + '…' : d.label).attr('dy', d => -radius(d) - 4).attr('text-anchor', 'middle');
+  sim.nodes(vn); linkForce.links(vl); paint();
 }
 let hovered = null;
 function hover(id) { hovered = id; paint(); }
@@ -240,24 +251,46 @@ function paint() {
     .attr('opacity', d => !focus || d.id === focus || near.has(d.id) ? 1 : .18);
   edgeSel.attr('stroke', l => focus && (l.source.id === focus || l.target.id === focus) ? 'var(--edge-hi)' : 'var(--edge)')
     .attr('opacity', l => !focus || l.source.id === focus || l.target.id === focus ? 1 : .25);
+  const lead = colorBy === 'hub' ? hubLeads : centers;
+  lblSel.attr('class', d => 'lbl' + (d.type === 'hub' ? ' hub' : lead.has(d.id) ? ' center' : ''));
+  const k = zoomK, fs = d => (d.type === 'hub' ? 11.5 : lead.has(d.id) ? 12.5 : 11) / k;
+  lblSel.style('font-size', d => fs(d) + 'px').style('stroke-width', 3 / k).attr('dy', d => -radius(d) - 4 / k);
   lblSel.attr('opacity', d => {
-    const base = d.type === 'hub' || centers.has(d.id) || zoomK > 1.7 && d.type === 'idea' || zoomK > 2.6;
+    const base = (colorBy === 'hub' ? d.type === 'hub' : lead.has(d.id)) || zoomK > 1.9 && (d.type === 'idea' || lead.has(d.id)) || zoomK > 3;
     if (focus) return d.id === focus || near.has(d.id) ? 1 : 0;
     return base ? 1 : 0;
   });
+  declutter();
 }
+function declutter() {
+  // Greedy: show labels in order of importance; hide any that would overlap one already shown.
+  const shown = [];
+  const items = [];
+  lblSel.each(function (d) { if (+this.getAttribute('opacity') > 0) items.push([this, d]); });
+  const lead = colorBy === 'hub' ? hubLeads : centers;
+  const prio = d => (d.id === selected ? 1e6 : 0) + (d.id === hovered ? 1e6 : 0) + (d.type === 'hub' ? 1e4 : 0) + (lead.has(d.id) ? 1e3 : 0) + d.pr;
+  items.sort((x, y) => prio(y[1]) - prio(x[1]));
+  for (const [el] of items) {
+    const r = el.getBoundingClientRect(); const pad = 2;
+    if (shown.some(o => r.left < o.right + pad && r.right > o.left - pad && r.top < o.bottom + pad && r.bottom > o.top - pad)) el.setAttribute('opacity', 0);
+    else shown.push(r);
+  }
+}
+let settleT = null;
+sim.on('end', () => paint());
 sim.on('tick', () => {
   edgeSel.attr('x1', l => l.source.x).attr('y1', l => l.source.y).attr('x2', l => l.target.x).attr('y2', l => l.target.y);
   nodeSel.attr('transform', d => `translate(${d.x},${d.y})`);
   lblSel.attr('x', d => d.x).attr('y', d => d.y);
 });
-const zoom = d3.zoom().scaleExtent([.2, 6]).on('zoom', ev => { root.attr('transform', ev.transform); const k = ev.transform.k; if ((k > 1.7) !== (zoomK > 1.7) || (k > 2.6) !== (zoomK > 2.6)) { zoomK = k; paint(); } zoomK = k; });
+let paintQueued = false;
+const zoom = d3.zoom().scaleExtent([.2, 6]).on('zoom', ev => { root.attr('transform', ev.transform); zoomK = ev.transform.k; if (!paintQueued) { paintQueued = true; requestAnimationFrame(() => { paintQueued = false; paint(); }); } });
 svg.call(zoom).on('click', () => { selected = null; renderAll(); });
 function size() { const r = document.getElementById('graph').getBoundingClientRect(); return [r.width, r.height]; }
 function fitTo(ns, dur = 600) {
   const pts = ns.filter(n => n.x != null); if (!pts.length) return;
   const [w, h] = size(); const x0 = d3.min(pts, d => d.x), x1 = d3.max(pts, d => d.x), y0 = d3.min(pts, d => d.y), y1 = d3.max(pts, d => d.y);
-  const k = Math.min(4, .85 / Math.max((x1 - x0 + 80) / w, (y1 - y0 + 80) / h));
+  const k = Math.min(2.2, .85 / Math.max((x1 - x0 + 80) / w, (y1 - y0 + 80) / h));
   const t = d3.zoomIdentity.translate(w / 2, h / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
   svg.transition().duration(matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : dur).call(zoom.transform, t);
 }
@@ -279,13 +312,14 @@ function renderRail() {
     fitTo(nodes.filter(n => visible(n) && it.members(n))); select(it.focus, false);
   });
 }
+const hubLeads = new Set(DATA.hubs.map(h => 'c:' + topIdeaOfHub(h.slug)));
 function topIdeaOfHub(slug) {
   const ideas = nodes.filter(n => n.type === 'idea' && n.hub === slug);
   return (ideas.sort((a, b) => b.pr - a.pr)[0] || {}).slug;
 }
 
 // ---------- sheet ----------
-function link(id, text) { return `<button class="nl" data-go="${esc(id)}">${esc(text || (nodeById.get(id) || {}).label || id)}</button>`; }
+function link(id, text) { return `<a class="nl" href="#" data-go="${esc(id)}">${esc(text || (nodeById.get(id) || {}).label || id)}</a>`; }
 function implLine(s) {
   return esc(s).replace(/notes\/items\/[\w.-]+\.md/g, p => link('s:' + p, srcTitle(p))).replace(/^bound:/, '<span class="chip warn">bound</span>').replace(/^child:\s*([\w-]+)/, (m, c) => 'child: ' + link('c:' + c));
 }
@@ -362,7 +396,7 @@ function overview() {
     ${DATA.dropped.length ? `<h3>Dropped in the hub pass</h3><ul>${DATA.dropped.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}`;
 }
 function bindSheet(el) {
-  el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const id = b.dataset.go; const n = nodeById.get(id); if (n && !visible(n)) { if (n.type === 'source') { showSrc = true; document.getElementById('showSrc').checked = true; } else { showAtt = true; document.getElementById('showAtt').checked = true; } draw(); } select(id); });
+  el.querySelectorAll('[data-go]').forEach(b => b.onclick = (ev) => { ev.preventDefault(); const id = b.dataset.go; const n = nodeById.get(id); if (n && !visible(n)) { if (n.type === 'source') { showSrc = true; document.getElementById('showSrc').checked = true; } else { showAtt = true; document.getElementById('showAtt').checked = true; } draw(); } select(id); });
   el.querySelectorAll('[data-st]').forEach(b => b.onclick = () => setState(nodeById.get(selected), b.dataset.st));
 }
 function renderProgress() {
@@ -396,7 +430,8 @@ function pick(i) { const n = hits[i]; res.hidden = true; q.value = ''; if (!visi
 document.addEventListener('click', e => { if (!e.target.closest('.search')) res.hidden = true; });
 
 // ---------- controls ----------
-function setColor(m) { colorBy = m; activeCluster = null; document.getElementById('byHub').classList.toggle('on', m === 'hub'); document.getElementById('byCluster').classList.toggle('on', m === 'cluster'); try { localStorage.setItem('atlas.color', m); } catch (e) {} renderRail(); paint(); }
+function setColor(m) { const changed = m !== colorBy; colorBy = m; activeCluster = null;
+  if (changed && nodeSel) { applyLayout(); draw(); applyLayout(); selected = null; sim.alpha(.9).restart(); setTimeout(() => fitTo(nodes.filter(visible)), 1600); renderSheet(); } document.getElementById('byHub').classList.toggle('on', m === 'hub'); document.getElementById('byCluster').classList.toggle('on', m === 'cluster'); try { localStorage.setItem('atlas.color', m); } catch (e) {} renderRail(); paint(); }
 document.getElementById('byHub').onclick = () => setColor('hub');
 document.getElementById('byCluster').onclick = () => setColor('cluster');
 document.getElementById('showAtt').onchange = e => { showAtt = e.target.checked; draw(); sim.alpha(.3).restart(); };
@@ -406,7 +441,9 @@ new MutationObserver(paint).observe(document.documentElement, { attributes: true
 
 try { const m = localStorage.getItem('atlas.color'); if (m === 'cluster') colorBy = 'cluster'; } catch (e) {}
 setColor(colorBy);
+applyLayout();
 draw();
+window.__atlas = { sim, nodes, anchor, get colorBy() { return colorBy; } };
 for (let i = 0; i < 260; i++) sim.tick();
 sim.alpha(.05).restart();
 fitTo(nodes.filter(visible), 0);
