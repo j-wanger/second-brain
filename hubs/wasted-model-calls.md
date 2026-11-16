@@ -7,6 +7,7 @@ status: agreed
 When a model call does work that code, or idle time before the question, could do, you pay more, wait longer and get less predictable results.
 
 ## Ideas
+- answers-code-reads-go-through-typed-tools
 - deterministic-baseline-first
 - precompute-before-the-question
 

@@ -35,12 +35,14 @@ A product name, a benchmark score or a feature list is never an idea. If a sourc
 3. **Find candidates.** For each item, run `./sb find "<the item in your own words>"` and look at INDEX.md under the hub it belongs to. Read the top candidates in full. Compare content, not names.
 4. **Resolve.** Exactly one outcome per item:
    - `refine`: an existing idea is the same idea. Add an Implementations line. Change the statement only per hard rule 4.
-   - `attach`: a finding or technique. Create the evidence file, or add a Sources line to an existing evidence item that says the same thing. An evidence item may attach to more than one idea.
+   - `attach`: a finding or technique. Create the evidence file, or add a Sources line to an existing evidence item whose *statement* the source also supports (same topic is not enough). An evidence item may attach to more than one idea. Before attaching as `evidence+`, check whether the same finding also limits the idea; if so, attach it as `evidence-` too.
+   - If your `store_gap` would say "no idea covers this", the outcome is `new` (with a hub proposal if needed), never `attach` to the nearest idea.
+   - When two findings contradict each other, attach both, and say in each one's Sources line which finding it conflicts with. Do not pick a winner.
    - `partial`: a real idea that overlaps an existing one without being the same. Create it with an `overlaps` relation on both sides that says which part is shared.
    - `new`: an idea nothing in the store matches. Before choosing it, check whether an existing idea is its general case. If yours only adds an example, refine the general one. If it adds a real condition or mechanism, make it a child (`parent:`). A child's statement says only what it adds.
    - `merge`: two existing ideas turn out to be one. Keep the older slug, move every alias, source and line, record why, and set `merged_into: <slug>` on the other file. Do not merge a signed-off idea; log it as a `store_gap` instead.
    - `none`: the source holds nothing in scope (log one line with `concept: null`).
-5. **Place** each new idea under exactly one primary hub from INDEX.md (`role: primary`), plus at most one `role: also`. If no hub's problem fits, use the closest hub, set `store_gap` to say so, and write a hub proposal to `hubs/proposed/<slug>.md` (frontmatter `type: problem`, `name`; body: the problem in one sentence, as a failure, then the ideas that would sit under it).
+5. **Place** each new idea under exactly one primary hub from INDEX.md (`role: primary`), plus at most one `role: also`. If no hub's problem fits, use the closest hub, set `store_gap` to say so, and write a hub proposal to `hubs/proposed/<slug>.md` (frontmatter `type: problem`, `name`; body: the problem in one sentence, as a failure, then the ideas that would sit under it). A proposal names at least two ideas whose failure no existing hub's sentence covers, and quotes the closest existing hub sentence it was checked against. The owner decides proposals.
 6. **Quote.** Every `new`, `refine`, `partial` and `attach` log line carries `quote`: up to 40 words copied verbatim from the source note that support the decision. Code checks it. Every rule a file prescribes ("do X", "count Y as Z") must be in the source; do not add a step the source does not give. When you add a second source to an existing evidence item, log a separate `attach` line for that source with its own quote.
 7. Run `./sb lint --agent`; fix errors; go to the next source.
 
@@ -95,7 +97,8 @@ Quote YAML values that contain a colon followed by a space, or commas inside flo
 
 - Idea statement at most 40 words and 2 sentences; body at most 250 words, not counting History.
 - Evidence statement at most 40 words; evidence body at most 150 words, not counting History.
-- When an Implementations list passes 8 lines, keep the 8 most distinct and count the rest ("+12 more like these").
+- When an Implementations list passes 8 lines, keep the 8 most distinct and count the rest ("+12 more like these"). Do not move instances into evidence to save room.
+- Every file change has its own log line, including a Sources line added to existing evidence and a line moved between files.
 
 ## Log line
 

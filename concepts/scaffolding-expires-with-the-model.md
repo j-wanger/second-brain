@@ -14,6 +14,9 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 ## Implementations
 - notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code injected a todo reminder every 5 turns for forgetful models; later models read it as an order to stick to the list, so todo tools moved to editable tasks and were then removed on newer models behind an escape flag
 
+- notes/items/arxiv-org-abs-2605-10039.md: rule-file compliance was 12.8 points lower on one model than another at the same config
+
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
 - 2026-11-16 b6: harness-gains-transfer-across-models (evidence-) and harness-tuning-fails-to-transfer (evidence+) attached; statement unchanged
+- 2026-11-16 f5: measured support added from the factorial rule-file study (miss found by verifier b5)

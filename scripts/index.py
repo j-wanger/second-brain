@@ -34,7 +34,7 @@ out += ['## Evidence items (findings and techniques; they attach to ideas, they 
 for v, vd in sorted(V.items()):
     out.append(f'- {v} [{vd.fm.get("kind")} -> ' + ', '.join(f'{a.get("as")} {a.get("to")}' for a in vd.fm.get('attached_to') or []) + ']')  # statements via ./sb find or the file
 pr = P('hubs', 'proposed')
-if os.path.isdir(pr) and os.listdir(pr):
-    out += ['', '## Proposed hubs (not yet signed off)', ''] + [f'- {f[:-3]}' for f in sorted(os.listdir(pr))]
+if os.path.isdir(pr) and any(f.endswith('.md') for f in os.listdir(pr)):
+    out += ['', '## Proposed hubs (not yet signed off)', ''] + [f'- {f[:-3]}' for f in sorted(os.listdir(pr)) if f.endswith('.md')]
 open(P('INDEX.md'), 'w').write('\n'.join(out) + '\n')
 print(f'INDEX.md: {len(" ".join(out).split())} words')

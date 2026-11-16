@@ -1,4 +1,5 @@
 ---
+merged_into: answers-code-reads-go-through-typed-tools
 name: Take answers code must read through a typed tool call
 aliases: [verdict as a tool call, structured output over parsed prose]
 kind: technique
@@ -12,3 +13,4 @@ When code consumes an agent's answer (a verdict, a question with options), requi
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"
+- 2026-11-16 f5: promoted to the idea answers-code-reads-go-through-typed-tools (verifier b5: wrong kind)
