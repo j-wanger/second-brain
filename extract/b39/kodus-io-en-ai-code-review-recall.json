@@ -1,0 +1,136 @@
+{
+ "source": "notes/items/kodus-io-en-ai-code-review-recall.md",
+ "in_scope": true,
+ "summary": "Kodus's post on 20 experiments to raise AI code review recall on 136 labelled bugs, measuring where findings are lost between pipeline stages.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Score a multi-stage review pipeline at each stage: the judge scores the finding pool and the delivered set separately, to see where a found bug disappears.",
+   "quote": "The judge scores pool and delivered set separately.",
+   "limits": null,
+   "candidates": [
+    "freeze-accepted-stages",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Merging several finder passes raised found bugs from 72 to 84 but false positives from 170 to 328, dropping precision from 30% to 20%.",
+   "quote": "baseline 72 bugs with 170 false positives (precision 30%). Several merged finder passes gave 84 bugs with 328 false positives (precision 20%).",
+   "limits": "136 labelled bugs from five repositories.",
+   "candidates": [
+    "majority-vote-review-passes",
+    "union-of-checkers-catches-more",
+    "union-of-cells-covers-more-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Majority vote over several verifiers cut the pool from 83 true and 294 false to 52 true and 159 false: precision rose two points, recall lost 31 real bugs.",
+   "quote": "Majority vote over several verifiers took the pool from 83 true and 294 false to 52 true and 159 false. Precision rose two points; recall lost 31 real bugs.",
+   "limits": null,
+   "candidates": [
+    "majority-vote-review-passes",
+    "strict-majority-split-is-ambiguous"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make a verifier remove a finding only on refutation, not doubt, with keep as default; this roughly doubled delivered recall in one comparison.",
+   "quote": "\"The bar to remove a finding is a REFUTATION, not a doubt\"",
+   "limits": "No exact figures given.",
+   "candidates": [
+    "cross-family-skeptic-proposes-only",
+    "evidence-predicate-judge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 154 production verifier runs, 20% gave no verdict, mostly because the run hit its step cap while still calling tools; some models wrote the verdict as text instead of calling the tool.",
+   "quote": "Across 154 production runs, 20% gave no verdict at all, mostly because the run hit its step cap while still calling tools.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "deterministic-parse-cascade",
+    "verdict-record-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Read a verdict from the tool payload then final text with key recovery; remove tools on the last step; record how each verdict was read; gate PRs on a fixture replay through the production parser.",
+   "quote": "A finalize policy removes tools on the last step. Each verdict records how it was read: tool, text, default, or verifier error.",
+   "limits": null,
+   "candidates": [
+    "deterministic-parse-cascade",
+    "closed-verdict-grammar-with-malformed-state",
+    "verdict-record-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Forcing strict schema output on Claude cut finder recall from 0.357 to 0.100 on a 15-PR A/B; they kept free text plus a tolerant parser.",
+   "quote": "Forcing strict schema output on Claude cut finder recall from 0.357 to 0.100 on a 15-PR A/B",
+   "limits": "Measured on the finder and one model.",
+   "candidates": [
+    "schema-in-prompt-cut-math-scores",
+    "answers-code-reads-go-through-typed-tools",
+    "deterministic-parse-cascade"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across about 600 tool calls the agent never called a call-graph tool, because a flattened call graph already sat in the prompt.",
+   "quote": "Graph tool: across about 600 tool calls the agent never called `getCallers`, because a flattened call graph already sat in the prompt.",
+   "limits": null,
+   "candidates": [
+    "on-demand-files-opened-rarely",
+    "unused-helper-reverted",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Model swaps kept delivered F1 between 0.33 and 0.40; prompt tweaks were mostly neutral.",
+   "quote": "Model swaps kept delivered F1 between 0.33 and 0.40; prompt tweaks were mostly neutral.",
+   "limits": null,
+   "candidates": [
+    "review-benchmark-rerun-noise",
+    "mutant-generator-swap-barely-moved"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Since about six golden bugs swing between identical runs, require two runs per side, a paired 95% bootstrap interval, and a distinct not-measured exit.",
+   "quote": "Run noise: about six goldens swing between identical runs. Their eval rules (`evals/README.md`) require two runs per side and a paired 95% bootstrap interval. Exit 2 means \"not measured\".",
+   "limits": null,
+   "candidates": [
+    "paired-difference-comparison",
+    "small-gaps-need-intervals",
+    "grader-surfaces-uncertainty",
+    "review-benchmark-rerun-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select evals or tests by recording, via a preload hook, every repo file each one actually reads; rerun one only when a recorded file changed, and fail if a recorded file is outside the CI path filter.",
+   "quote": "A `--require` preload patches `require` and `fs` reads and records every repo file each eval loads. The nightly runs an eval only when one of its recorded files changed.",
+   "limits": "Misses reads by child processes and newly added files, so a periodic full run stays (inferred).",
+   "candidates": [
+    "coverage-deps-include-mocks",
+    "record-missing-reads",
+    "coverage-selection-with-safety-rules"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A verifier may default to keep when no verdict is read if a human reads the output later, but a land gate must fail closed.",
+   "quote": "Fail-open defaults. Kodus keeps a finding when no verdict is read, because a human reads the comment later. A land gate must fail closed",
+   "limits": "Design judgment, unmeasured.",
+   "candidates": [
+    "guard-fails-closed",
+    "guard-the-boundary-out-of-reach"
+   ]
+  }
+ ],
+ "none_reason": null
+}

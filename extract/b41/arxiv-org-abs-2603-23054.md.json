@@ -1,0 +1,119 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-23054.md",
+ "in_scope": true,
+ "summary": "Paper (SCOUT) on triaging CI failures as flaky or real under a rerun budget, treating flaky labels as censored by the budget.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Whether a failure is flaky is not a fact about it but an output of the rerun budget paid; the label only grows with the budget, so a small budget under-observes flakiness.",
+   "quote": "\"flaky\" is not a fact about a failure. It is an output of how many reruns you paid for.",
+   "limits": null,
+   "candidates": [
+    "same-commit-group-flake-label",
+    "co-failure-predictor-leaky-split",
+    "rerun-failures-on-same-code",
+    "derived-value-loses-estimate-label",
+    "unlabelled-flakes-inflated-recall",
+    "hand-kept-flake-list-grows"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rerun when the calibrated score exceeds tau* = (c_auto + c_fp) / (c_fp + c_fn); when escalating a flake costs far more than a rerun, tau* is near zero and always rerunning is right.",
+   "quote": "Rerun when the calibrated score exceeds tau* = (c_auto + c_fp) / (c_fp + c_fn).",
+   "limits": "Always-rerun conclusion inferred by the note.",
+   "candidates": [
+    "asymmetric-flake-rule",
+    "auto-close-by-silence",
+    "identical-rerun-flipped-nine-percent",
+    "known-wrong-answers-calibrate-judge",
+    "review-verdict-flips-on-rerun",
+    "bootstrap-rank-stability-biased"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use only pre-failure data as features and ban logs to avoid leakage; when key features are missing, disable auto-rerun and escalate.",
+   "quote": "If key features are missing, auto-rerun is disabled and the failure escalates.",
+   "limits": null,
+   "candidates": [
+    "tool-call-fingerprint-loop-detector",
+    "weak-primary-cannot-escalate",
+    "predictive-test-selection",
+    "isolation-rerun-diff",
+    "freeze-memory-before-scoring",
+    "retry-counts-only-if-rerun-ran"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Correct budget-censored labels with a Beta prior on per-rerun pass chance fit by method of moments, retargeting training labels to a larger budget.",
+   "quote": "After R all-fail reruns, put a Beta prior on the per-rerun pass chance, fit by method of moments.",
+   "limits": null,
+   "candidates": [
+    "pass-at-k-estimator",
+    "effort-regressions-were-rerun-noise",
+    "match-compute-to-difficulty",
+    "visible-gap-grows-with-size",
+    "delete-setup-statement-probe",
+    "pass-hat-k-estimator"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Training on R=3 labels against an R=8 oracle, budget correction cut calibration error from 0.320 to 0.027 and decision cost from 757.4 to 591.7; on TiDB cost fell from 60.0 to 45.8.",
+   "quote": "calibration error fell from 0.320 to 0.027 and decision cost from 757.4 to 591.7. On TiDB, cost fell from 60.0 to 45.8.",
+   "limits": "Main data is simulated fault injection; 89.1% of GitHub Actions episodes had no observed rerun, selection bias flagged.",
+   "candidates": [
+    "escalate-tool-cut-runaway-and-unsafe",
+    "verifier-ensemble-synthetic",
+    "budget-aware-auc",
+    "precise-flake-classifier-missed-faults",
+    "most-synthesized-environments-dropped",
+    "solver-refinement-trades-error-types"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A pass within the rerun budget is not proof of a test problem: it hides intermittent product bugs, and raising the budget lets more of them pass.",
+   "quote": "Do not read a pass-within-R as proof of a test problem; it hides intermittent product bugs.",
+   "limits": null,
+   "candidates": [
+    "half-pass-earns-flake-mark",
+    "flaky-tests-hid-product-bugs",
+    "logged-command-wrapper",
+    "evaluator-epochs-at-spaced-checkpoints",
+    "count-feedback-rounds",
+    "controller-cut-cost-held-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record three outcomes per failing item (fail-then-pass, fail-then-fail, censored) and rank items by first-attempt failures, which do not depend on the budget.",
+   "quote": "Rank files by first-attempt failures, which do not depend on the budget.",
+   "limits": "Proposed by the note.",
+   "candidates": [
+    "retry-ten-times-to-label-flakes",
+    "rerun-failures-on-same-code",
+    "unparseable-output-is-error-not-zero",
+    "tri-state-gate-result",
+    "fit-item-response-model",
+    "stamp-attempt-of-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "If the change under test touched the failing file or its module, treat the failure as real instead of rerunning.",
+   "quote": "if the landed commit touched the failing file or its subject module, treat the red as real.",
+   "limits": "Inferred; not from the paper.",
+   "candidates": [
+    "guarded-failed-part-rerun",
+    "agent-output-is-hostile-at-copy-out",
+    "clustered-standard-errors",
+    "replay-code-diff-to-score-test-selector",
+    "recheck-fix-on-touched-packages",
+    "reported-test-edits-against-diff"
+   ]
+  }
+ ]
+}

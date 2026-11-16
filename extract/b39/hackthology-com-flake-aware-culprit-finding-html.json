@@ -1,0 +1,114 @@
+{
+ "source": "notes/items/hackthology-com-flake-aware-culprit-finding-html.md",
+ "in_scope": true,
+ "summary": "Google's ICST 2023 paper on flake-aware Bayesian culprit finding and deterministic verification of its verdicts, plus a rerun measurement on the owner's CI.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Under flaky failures, plain bisection blames the wrong commit, and k reruns per step raise cost linearly while accuracy stalls.",
+   "quote": "Flaky failures make plain bisection blame the wrong commit, and k reruns per step raise cost linearly while accuracy stalls.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "non-flaky-label-needs-sized-reruns",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Find culprits with a probability per suspect commit plus a no-culprit slot: a pass is trusted and clears earlier suspects; a fail may be a flake at the test's historical rate f.",
+   "quote": "The key asymmetry: a pass is trusted, but a fail may be a flake at a rate f taken from the test's history.",
+   "limits": null,
+   "candidates": [
+    "asymmetric-flake-rule",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check each culprit-finder verdict deterministically: a flake verdict needs a passing rerun at the failing version; a culprit verdict needs culprit failing and predecessor passing; repeat x = ceil(log(1-C)/log f) times.",
+   "quote": "A flake verdict is wrong if no rerun at the failing version passes. A culprit verdict is wrong if the failing version or the culprit passes, or its predecessor never passes.",
+   "limits": "f floored at 0.1.",
+   "candidates": [
+    "non-flaky-label-needs-sized-reruns",
+    "independent-verifier",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit an automated decider by sampling a small share of its verdicts for an expensive deterministic recheck; a 1% sample gave 144,130 verified verdicts in 60 days.",
+   "quote": "A 1% sample gave 144,130 verified verdicts in 60 days.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "model-audit-of-passing-logs",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 13,600 breakages, about 40% of breakages and about two thirds of unique ranges had no culprit.",
+   "quote": "Results (Sec. V, 13,600 breakages): about 40% of breakages, and about two thirds of unique ranges, had no culprit.",
+   "limits": null,
+   "candidates": [
+    "most-ci-reruns-were-flaky",
+    "flaky-tests-are-common",
+    "unlabelled-flakes-inflated-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Every flake-aware variant beat every bisection variant on accuracy (p < 1e-12), but with a real culprit the gap is small: Bisect(1) about 96.1% vs FACF(all) about 97.5%; most of the win is on flaky ranges.",
+   "quote": "Every FACF variant beat every Bisect(k) variant on accuracy (p < 1e-12). With a real culprit the gap is small: Bisect(1) scored about 96.1% and FACF(all) about 97.5%.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "asymmetric-flake-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Build-graph and history priors cut culprit-finding cost, not error; information-gain stopping thresholds had no measurable effect.",
+   "quote": "Priors cut cost, not error. The information-gain thresholds had no measurable effect.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A follow-up automatic-revert system reached 77% per-change culprit accuracy; flake history was its most useful revert feature.",
+   "quote": "Follow-up SafeRevert (ICST 2024, summary page only): per-change culprit accuracy 77%; flake history is its most useful revert feature.",
+   "limits": "Read from a summary page only.",
+   "candidates": [
+    "fault-tests-lack-flake-history",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On one project's last 200 main CI runs, 49 first attempts failed; 23 were rerun at the same commit and 18 went green, so at least 18 of 49 reds (37%) were flakes or runner trouble.",
+   "quote": "In the last 200 main push runs, 49 first attempts failed. 23 of those were rerun at the same commit, and 18 went green. So at least 18 of 49 reds (37%) were flakes or runner trouble",
+   "limits": "Lower bound; only 23 of 49 reds were rerun.",
+   "candidates": [
+    "most-ci-reruns-were-flaky",
+    "first-attempt-green-rate",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Trusting every pass is a risk: a test that skipped itself, such as a platform-only test on another OS, is a false pass.",
+   "quote": "Trusting every pass: a test that skipped itself (a Windows-only test on Linux) is a false pass (inferred risk).",
+   "limits": "Inferred risk, unmeasured.",
+   "candidates": [
+    "retry-counts-only-if-rerun-ran",
+    "obligations-before-prohibitions",
+    "grader-surfaces-uncertainty"
+   ]
+  }
+ ],
+ "none_reason": null
+}

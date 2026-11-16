@@ -1,0 +1,189 @@
+{
+ "source": "notes/items/arxiv-org-abs-2408-08435.md",
+ "in_scope": true,
+ "summary": "Paper and code (ADAS) where a meta agent searches agent designs written as code, using an archive of all scored past designs as context.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Showing a design proposer the full archive of past variants, failures included, with each one's score and stated rationale lets it build on earlier designs over time.",
+   "quote": "an archive of past designs used as context lets a meta agent build on earlier designs over time.",
+   "limits": "No selection rule; the archive only grows and is pasted whole into the prompt.",
+   "candidates": [
+    "edit-ledger-for-proposer",
+    "search-from-an-archive",
+    "regression-breakage-sinks-strict-pass",
+    "sequential-milestones-score-far-lower",
+    "novelty-decayed-parent-weight",
+    "staged-evaluation"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Writing each agent design as code makes the design space complete, so a model can search agent designs itself rather than researchers finding patterns one at a time.",
+   "quote": "Their real claim is that code is a complete search space",
+   "limits": "Single-step QA only, one objective (accuracy), needs ground truth.",
+   "candidates": [
+    "cross-family-skeptic-proposes-only",
+    "completeness-query-before-work",
+    "untrusted-input-isolation-patterns",
+    "generation-unit-size-matters",
+    "rules-need-conditions-patterns-cannot-encode",
+    "gate-writes-by-expected-lifespan"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Meta agent search beat hand-designed agents on held-out test sets with GPT-3.5: DROP F1 79.4 vs 65.8, MGSM 53.4% vs 39.0%, ARC 13.7% vs 8.0%.",
+   "quote": "DROP F1 79.4 vs 65.8; MGSM 53.4% vs 39.0%; ARC 13.7% vs 8.0% with GPT-3.5.",
+   "limits": "ARC search used 20 validation questions; later work questioned the gains (unverified); budget 25-30 iterations.",
+   "candidates": [
+    "population-evidence-beat-parent-only",
+    "harness-tuning-fails-to-transfer",
+    "anchored-evaluators-beat-fixed",
+    "selected-adapter-fell-on-test",
+    "workflow-search-beat-manual",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Searched agent designs transferred to other models and sets: ARC with Claude Sonnet 48.3% vs 39.3%, GSM8K 69.5% vs 43.6%.",
+   "quote": "Agents transferred to other models (ARC with Claude Sonnet 48.3% vs 39.3%) and to other math sets (GSM8K 69.5% vs 43.6%).",
+   "limits": null,
+   "candidates": [
+    "harness-gains-transfer-across-models",
+    "feedback-rounds-spread-hacks",
+    "searched-workflows-model-specific",
+    "same-task-peer-ratio",
+    "independent-review-beats-self-gates",
+    "population-evidence-beat-parent-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Gains from searched agent designs were small on MMLU (69.6 vs 65.9) and GPQA (34.6 vs 31.6).",
+   "quote": "Gains on MMLU (69.6 vs 65.9) and GPQA (34.6 vs 31.6) were small.",
+   "limits": null,
+   "candidates": [
+    "high-snr-subsets-decide-better",
+    "searched-workflows-model-specific",
+    "low-snr-subtasks-hold-label-errors",
+    "independent-review-beats-self-gates",
+    "vary-only-the-topology",
+    "few-run-rankings-flipped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a proposed variant crashes or scores near zero, return the error to the proposer for up to 3 repair tries before it takes a scored slot.",
+   "quote": "On an exception, or near-zero accuracy, the error goes back to the meta agent for up to 3 debug tries",
+   "limits": null,
+   "candidates": [
+    "planned-denominator-strict-variant",
+    "check-crash-goes-to-operator",
+    "discrimination-gates-coverage-score",
+    "asymmetric-bandit-over-mutators",
+    "catch-needs-assertion-failure",
+    "dedupe-bugs-by-behaviour"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Search on a small validation split and report final scores for every archive entry on a larger held-out test set the search loop never sees.",
+   "quote": "After search, `evaluate()` scores every archive entry on a held-out test set (MMLU 800 questions; ARC 60). The search loop never sees the test set.",
+   "limits": null,
+   "candidates": [
+    "fixed-plus-fresh-iteration-set",
+    "staged-evaluation",
+    "search-from-an-archive",
+    "best-of-archive-climbs-on-noise",
+    "reflect-on-train-select-on-val",
+    "optimizer-sees-aggregates-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the proposer each variant's fitness as a median with a 95% bootstrap confidence interval, not a single number.",
+   "quote": "Fitness: a string holding the median and a 95% bootstrap confidence interval",
+   "limits": null,
+   "candidates": [
+    "source-blind-selector",
+    "non-inferiority-bound",
+    "novelty-decayed-parent-weight",
+    "analytic-accuracy-interval",
+    "replay-mrr-gain-within-noise",
+    "clt-interval-undercovers"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Wins found on very small validation sets (20 questions) may be noise; do not read single-generation wins as real.",
+   "quote": "Small validation sets with noisy medians. ARC search used 20 questions. Many reported \"discoveries\" may be noise",
+   "limits": "Inferred by the note author; not measured.",
+   "candidates": [
+    "split-noise-is-binomial",
+    "flake-rate-sets-noise-load",
+    "single-run-comparison-error-rates",
+    "many-comparisons-inflate-the-best",
+    "prediction-interval-stopping-rule",
+    "two-hack-detectors-each-missed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Asking for novelty only in words, with no novelty measure, tends to produce rewordings of earlier designs.",
+   "quote": "There is no measure, so \"interesting\" often means a rewording of an earlier design",
+   "limits": "Inferred from the prompt design; not measured in the paper.",
+   "candidates": [
+    "novelty-rejection-before-evaluation",
+    "measure-forward-transfer",
+    "evolve-the-mutation-instructions",
+    "embedding-filter-beat-judge-add",
+    "novelty-by-tool-path-overlap",
+    "find-ambiguity-by-divergent-readings"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An archive pasted whole into the proposer's prompt grows without bound and crowds context; cap or summarize it.",
+   "quote": "Whole archive in the prompt. This grows without bound and will crowd the proposer's context after tens of entries. Cap it or summarize it.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "refuse-over-cap-not-truncate",
+    "instruction-length-cap",
+    "tee-before-parse",
+    "rewrite-scratchpad-not-append",
+    "context-edit-growth-gate",
+    "multi-source-liveness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record with each variant why it was tried (a thought or expected effect) so the archive is readable and the hypothesis can be tested against the outcome.",
+   "quote": "Each ADAS design records why it was tried.",
+   "limits": "Usefulness inferred; ADAS does not measure it.",
+   "candidates": [
+    "mutation-reads-the-population",
+    "expected-test-names-exactly-once",
+    "retire-unused-skills-by-age",
+    "refuse-symlinked-mount-roots",
+    "edit-ledger-for-proposer",
+    "regrade-matched-archive"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Generated agent code run with exec() in the host process is unsafe; run it isolated in containers with manual inspection.",
+   "quote": "generated code is run with `exec`, and the paper advises containers and manual inspection.",
+   "limits": null,
+   "candidates": [
+    "misconfigured-containers-escaped",
+    "egress-proxy-outside-sandbox",
+    "harden-grader-against-agent-code",
+    "repeat-and-shuffle-suite",
+    "guarded-process-tree-kill",
+    "runner-ignores-workspace-config"
+   ]
+  }
+ ]
+}

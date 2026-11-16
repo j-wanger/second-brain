@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/alatas-dev-blog-ai-agents-made-my-personal-github-repo-need-a-merge-queue-html.md",
+ "in_scope": true,
+ "summary": "A practitioner's homemade CI merge queue for a user-owned GitHub repo where several Claude Code loops open pull requests in parallel.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "When several agents open pull requests on one repo, each merge moves main and forces rebases and CI re-runs on the others; the cost is handoff latency, not CI minutes.",
+   "quote": "Each merge moves `main`. Branch protection required branches to be up to date, so every other approved PR needed a rebase and another CI run of about ten minutes.",
+   "limits": "The post gives no before/after numbers.",
+   "candidates": [
+    "agent-prs-overlap-and-conflict",
+    "parallel-tasks-collide-in-shared-files",
+    "verify-at-stop-before-pr",
+    "review-comment-action-rate",
+    "cost-warning-changed-process"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A serial merge queue for parallel agent PRs ran stably (1,358 runs; last 100 had 93 successes, 7 cancels) but did not raise throughput: 332 PRs merged since launch against 360 in the prior 30 days.",
+   "quote": "Use: 1,358 queue runs from 14 Oct to 10 Nov; the last 100 had 93 successes and 7 cancels. The repo merged 332 PRs since 14 Oct, against 360 in the 30 days before.",
+   "limits": "Throughput conclusion is inferred by the note; no controlled comparison.",
+   "candidates": [
+    "full-suite-once-on-merge-commit",
+    "shared-seed-world-failed-many-prs",
+    "parallel-tasks-collide-in-shared-files",
+    "loops-over-parallelize-serial-work",
+    "changed-lines-mostly-unrun"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Order merges so the PR already testing or green on the current main keeps the head; others wait behind it instead of rebasing, avoiding wasted rebase rounds.",
+   "quote": "A PR already testing or green on the current main keeps the head. Others get \"queued at N, behind #M\". A red PR is skipped until its author pushes.",
+   "limits": null,
+   "candidates": [
+    "localize-the-edit-site",
+    "unknown-property-throws",
+    "approval-names-head-sha",
+    "review-planned-from-head-sha",
+    "no-unbounded-waits-unattended"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stale-result guard: post a green status only if main, the PR head and approval state still match what they were when the test started; otherwise a newer run owns the result.",
+   "quote": "`queue.sh report`: posts green only if main, the PR head, the label and auto-merge all still match the test's start. Otherwise a newer run owns the result.",
+   "limits": null,
+   "candidates": [
+    "approval-names-head-sha",
+    "superseded-tip-guard",
+    "trigger-snapshot-is-stale",
+    "retry-only-on-the-cause",
+    "collected-equals-executed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test the PR rebased onto the current main inside the runner without pushing anything; a rebase conflict fails the test.",
+   "quote": "checks it equals the picked SHA, and rebases it onto the picked main inside the runner. Nothing is pushed. A conflict fails the test.",
+   "limits": null,
+   "candidates": [
+    "in-run-retry-flake-definition-misses",
+    "label-known-and-new-flakes",
+    "test-hook-faked-perfect-score",
+    "prepush-reads-head-not-pushed-refs",
+    "accept-review-reject-policy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Any push to a queued PR drops its queue label and auto-merge, so the new head needs approval again.",
+   "quote": "`unqueue.yml`: every push to a PR removes the label and turns auto-merge off, so the new head needs approval again.",
+   "limits": null,
+   "candidates": [
+    "full-suite-once-on-merge-commit",
+    "approval-names-head-sha",
+    "pre-push-range-scan",
+    "execution-validated-task",
+    "superseded-tip-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split CI permissions: the job that runs untrusted PR code gets read-only access; jobs that write statuses run trusted code checked out from main.",
+   "quote": "Permissions: the job that runs PR code holds `contents: read` only. The status-writing jobs check out `main`'s copy of `queue.sh`. Forks are never queued.",
+   "limits": null,
+   "candidates": [
+    "write-provenance-gate",
+    "restore-config-from-trusted-base",
+    "half-pass-earns-flake-mark",
+    "prepush-reads-head-not-pushed-refs",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A tool that writes public text copies only content it produced itself, verified by a pattern, never free text from untrusted inputs.",
+   "quote": "`board` job: rewrites a pinned issue with PR numbers only. It copies only text the script wrote itself, checked by regex.",
+   "limits": null,
+   "candidates": [
+    "trust-tier-channels",
+    "store-produced-and-delivered",
+    "tag-claims-untrusted-facts-harness",
+    "write-provenance-gate",
+    "content-keeps-its-trust-tier"
+   ]
+  }
+ ],
+ "none_reason": null
+}

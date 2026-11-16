@@ -1,0 +1,175 @@
+{
+ "source": "notes/items/arxiv-org-abs-2507-16459.md",
+ "in_scope": true,
+ "summary": "Paper and code (ToolGuard) that compiles free-form policy documents into deterministic per-tool guard code run before each tool call.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Policy given only as prompt text is followed best-effort; enforce it deterministically at the tool call, the one point that changes state.",
+   "quote": "They wanted rules enforced deterministically at the one point that changes state: the tool call.",
+   "limits": null,
+   "candidates": [
+    "long-policy-compliance-low",
+    "rule-placement-compliance",
+    "staged-tool-state-replay",
+    "skill-read-from-trace",
+    "log-whether-policy-fired",
+    "agent-followed-forged-label"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Policy misunderstanding accounts for about a quarter of tau-bench failures.",
+   "quote": "the authors cite policy misunderstanding in about a quarter of tau-bench failures.",
+   "limits": "Cited figure, not measured in this paper.",
+   "candidates": [
+    "run-all-on-a-sample-of-changes",
+    "silent-policy-violations-dominated-failures",
+    "policy-ablation-differs-by-domain",
+    "mean-success-overstates-repeat-success",
+    "breaks-repeat-flakes-do-not",
+    "do-nothing-agent-scored-38"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split compound policy rules into atomic items bound to tools, each with a verbatim reference that must be an exact substring of the policy; reject items without a reference and diff the document to find orphan rules.",
+   "quote": "Every reference must be an exact substring of the policy file. Near misses snap to the closest bullet or are dropped. An item with no reference is rejected.",
+   "limits": null,
+   "candidates": [
+    "one-trigger-one-action-rules",
+    "requirement-coverage-patch-audit",
+    "merge-lessons-keep-exact-names",
+    "decouple-tests-from-reference",
+    "neighbour-text-reversed-a-rule",
+    "protected-regions-in-evolved-text"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate one check per atomic rule, each tested by one compliance and one violation example.",
+   "quote": "One atomic check per rule, each tested by one compliance and one violation example.",
+   "limits": null,
+   "candidates": [
+    "per-rule-compliance-falls-with-load",
+    "rule-deletion-passed-sampled-gate",
+    "loaded-rule-value-peaks-then-falls",
+    "named-clause-feedback-lifts-compliance",
+    "rule-gated-fitness",
+    "requirement-coverage-patch-audit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Generated guard tests passed 0.82 with GPT-4.1 on hand-made mappings, 0.75 on automatic mappings, and 0.31 with GPT-4o.",
+   "quote": "guard tests pass 0.82 with GPT-4.1 on hand-made mappings, 0.75 on automatic ones, 0.31 with GPT-4o.",
+   "limits": "61 author-written guard tests; one domain.",
+   "candidates": [
+    "generated-tests-reject-valid-fixes",
+    "generated-test-passes-overfit-patches",
+    "generated-suites-weak-on-real-code",
+    "suite-passed-with-guard-removed",
+    "augmented-tests-expose-passing-patches",
+    "hand-audit-automatic-matcher"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 22 tau-bench Airline tasks, tool guards raised pass^1 from 0.45 to 0.685 and pass^10 from 0.227 to 0.50; prompt reflection reached 0.273 pass^10.",
+   "quote": "pass^1 rose from 0.45 to 0.685 and pass^10 from 0.227 to 0.50. Prompt reflection reached 0.273 pass^10. No cost is reported.",
+   "limits": "One domain, 22 tasks, no cost figures.",
+   "candidates": [
+    "policy-ablation-differs-by-domain",
+    "pre-write-gates-raised-success",
+    "do-nothing-agent-scored-38",
+    "mean-success-overstates-repeat-success",
+    "pass-hat-k-estimator",
+    "localized-skill-edits-fewer-regressions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Pre-call guards cannot force a call; restate a required omission as a precondition of a later gated act.",
+   "quote": "Pre-call guards cannot force a call (paper Limitations).",
+   "limits": "Re-expressing as a later precondition is inferred, not from the paper.",
+   "candidates": [
+    "precondition-error-ignored",
+    "precondition-held-in-tool-hook",
+    "pre-push-range-scan",
+    "budget-match-closed-little-gap",
+    "check-run-against-own-observations",
+    "answer-in-prose-then-convert"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Generator shipped a pass stub when generation failed and the runtime returned silently for tools with no guard, so coverage looked real when it was not (case to avoid).",
+   "quote": "When generation fails, the generator ships the stub, `pass #FIXME`, and only logs an error. `guard_toolcall` returns silently for any tool with no guard.",
+   "limits": null,
+   "candidates": [
+    "blind-retries-of-stalled-agent",
+    "language-server-silently-partial",
+    "guard-fails-closed",
+    "grader-surfaces-uncertainty",
+    "prepush-guard-fails-open",
+    "diagnosis-cost-mostly-constraint-generation"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When tests and code come from the same model and the loop only rewrites the code until tests pass, a wrong test bends the code to fit it; check generated tests red-first or by mutation.",
+   "quote": "Tests and guard come from the same model, and the green loop only rewrites the guard. A wrong test bends the guard to fit it.",
+   "limits": "Observed bug in one few-shot prompt; no measurement.",
+   "candidates": [
+    "rewrite-invariance-test-check",
+    "refine-to-green-overfits",
+    "pass-correct-only-reward-lets-wrong-pass",
+    "revert-edit-on-suite-drop",
+    "suite-discrimination-condition",
+    "mutate-owner-confirm-red"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Triage rules before building guards with rejection reasons: mis-bound, orchestration-level, foreign domain, vacuous permit, nothing to guard, duplicate, definition-not-rule.",
+   "quote": "The design doc lists rejection reasons: mis-bound, orchestration-level, foreign domain, vacuous permit, nothing to guard, duplicate, definition-not-rule.",
+   "limits": null,
+   "candidates": [
+    "obligations-before-prohibitions",
+    "dedupe-and-log-rejected-proposals",
+    "orchestration-realm-blocks-nondeterminism",
+    "triage-doc-lines-after-enforcing",
+    "novelty-rejection-before-evaluation",
+    "suite-passed-with-guard-removed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the LLM vote 3-5 times per item at review and enrich stages and reconcile votes with plain logic.",
+   "quote": "Review and enrich stages vote 3-5 times per item and reconcile votes with plain logic",
+   "limits": null,
+   "candidates": [
+    "output-vote-filter",
+    "binary-judge-per-item",
+    "cited-events-and-vote-quorum",
+    "majority-vote-review-passes",
+    "separate-call-validates-candidates",
+    "skills-fix-execution-not-logic"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Guards were handed the full tool invoker, so read-only access was a prompt convention, not enforced (case to avoid).",
+   "quote": "Guards get the full tool invoker (`runtime.py`, `clazz(delegate)`). Read-only access is a prompt convention, not enforced",
+   "limits": "Inferred from the code.",
+   "candidates": [
+    "harness-scoped-child-agent",
+    "independence-enforced-before-spawn",
+    "share-full-traces-between-agents",
+    "event-stream-omits-system-prompt",
+    "keep-private-values-out-of-context",
+    "forked-review-agent"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "source": "notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md",
+ "in_scope": true,
+ "summary": "Notes on Mario Zechner's post on building pi, a minimal coding agent with a small prompt and four tools, checked against pi 1.4.0.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "pi keeps the system prompt and four tools (read, write, edit, bash) under 1,000 tokens to control exactly what enters context.",
+   "quote": "The coding agent has a system prompt and four tools (read, write, edit, bash) under 1,000 tokens.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "small-always-loaded-layer",
+    "short-loaded-prose-held"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate tool arguments against a schema and return validation errors to the model; split a tool result into text for the model and details for the UI.",
+   "quote": "AJV validates the arguments and returns errors to the model. A tool result splits into text for the model and `details` for the UI.",
+   "limits": null,
+   "candidates": [
+    "poka-yoke-tool-arguments",
+    "feedback-names-the-failure",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "pi omits permission prompts and relies on running the agent in a container instead.",
+   "quote": "Deliberate omissions: permission prompts (run it in a container instead)",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "hardened-container-flags"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Instead of declaring MCP tools up front, pi uses CLI tools with a README read on demand; later MCP tools stay undeclared until searched and skills expose only name and description.",
+   "quote": "MCP now exists but defaults to `codemode` exposure, so tools are not declared until searched. Compaction exists. Skills put only name and description in the prompt.",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "tool-descriptions-on-demand-cut-tokens",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The author endorses sub-agents only for code review and calls parallel sub-agents building features an anti-pattern; this is one person's experience with no data.",
+   "quote": "He endorses one use: code review. He calls parallel sub-agents building features \"an anti-pattern\".",
+   "limits": "The claim is one person's experience with no data.",
+   "candidates": [
+    "single-writer-agents",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Running a benchmark, the author saw provider error rates rise in US Pacific hours, so time of day can bias comparisons between agent variants.",
+   "quote": "He saw provider error rates rise in US Pacific hours.",
+   "limits": "One Terminal-Bench 2.0 run with one model; scores were images, unverified.",
+   "candidates": [
+    "same-day-noise-and-provider-drift",
+    "interleave-arms-in-one-batch",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run champion and variant on the same task in the same time window so provider error swings do not land on one side of the comparison.",
+   "quote": "Run champion and variant on the same cell in the same time window. Otherwise provider error swings can land on one side of the sign test.",
+   "limits": "Suggestion by the note author, not tested.",
+   "candidates": [
+    "interleave-arms-in-one-batch",
+    "same-day-noise-and-provider-drift",
+    "vary-noise-sources-across-repeats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build the system prompt from named sections and send only changed sections, so updates can arrive mid-session while the cache stays warm.",
+   "quote": "the prompt is a set of named sections. `diffSystemPromptSections` sends only changed sections.",
+   "limits": "Event-timed delivery is inferred from the code, not tested.",
+   "candidates": [
+    "volatile-system-prompt-broke-cache",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Instead of compaction, gather context in a separate session that ends in a file, then start fresh from that file.",
+   "quote": "He works without compaction and gathers context in a separate session that ends in a file.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "post-compaction-state-reinjection",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The author's list of things pi would never have aged within a year: the small core held, but \"never\" became \"load on demand\"; treat such omissions as defaults.",
+   "quote": "The small core held; \"never\" became \"load on demand\".",
+   "limits": null,
+   "candidates": [
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A structured verdict tool with schema checks turns a malformed reviewer verdict into an in-session retry instead of a lost round from free-text parsing.",
+   "quote": "A reviewer-only `submit_verdict` tool would turn a malformed verdict into a retry inside the session, not a lost round.",
+   "limits": "Proposed by the note author, untested.",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "verdict-parser-grew-per-format",
+    "verdict-consistency-checks"
+   ]
+  }
+ ]
+}

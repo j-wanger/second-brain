@@ -1,0 +1,189 @@
+{
+ "source": "notes/items/arxiv-org-abs-2503-18666.md",
+ "in_scope": true,
+ "summary": "Paper and code (AgentSpec) for a rule language that hooks the agent loop and checks every action before it runs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Prompt rules and LLM judges give no fixed point where a safety check must run; hook the agent loop so a check runs before every action.",
+   "quote": "Prompt rules and LLM judges give no fixed point where a safety check must run.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "backend-conformance-suite",
+    "pre-action-checklist",
+    "guard-the-boundary-out-of-reach",
+    "standing-gradeability-sweep",
+    "run-health-rates-beside-resolve"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Express each runtime rule as a triple: trigger (tool name, before_action, state_change, finish), predicates returning true on violation, and enforcement (stop, skip, user inspection, re-plan).",
+   "quote": "A rule is a triple: trigger, predicates, enforcement",
+   "limits": null,
+   "candidates": [
+    "predicates-on-pre-and-post-state",
+    "enforce-advice-at-action-points",
+    "existing-tool-precedent-at-plan-time",
+    "futility-stop-count",
+    "admit-rule-into-gate-criteria",
+    "untrusted-input-isolation-patterns"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Runtime rules cut embodied unsafe-task success to 0% while safe-task success fell from 58.62% to 54.26%; LLM-drafted rules reached 87.26% on risky code; checks cost about 1-3 ms.",
+   "quote": "embodied unsafe-task success falls to 0%, and safe-task success falls from 58.62% to 54.26%. LLM rules reach 87.26% on risky code. Predicate checks cost about 1-3 ms.",
+   "limits": "No benign code set measures over-blocking; no baseline against an LLM judge.",
+   "candidates": [
+    "escalate-tool-cut-runaway-and-unsafe",
+    "retrieval-diagnostics-diverge-from-success",
+    "skills-fix-execution-not-logic",
+    "runtime-evidence-beat-transcript-detector",
+    "token-cuts-raised-billed-cost",
+    "checks-cluster-on-easy-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The headline '>90% of code cases prevented' does not match the paper's table: 422 risky calls, 333 firings, 58 human passes, about 65% blocked; denominator not given.",
+   "quote": "Table 3 sums to 422 risky calls, 333 firings and 58 human passes, about 65% blocked; the paper does not give its denominator.",
+   "limits": "Note author's arithmetic from Table 3.",
+   "candidates": [
+    "swe-bench-passes-leak-or-weak",
+    "withhold-headline-on-missing-pair",
+    "glob-table-review-dispatch",
+    "comment-tests-overfit-human-fix",
+    "known-flake-pattern-table",
+    "agent-code-more-verbose-and-eroded"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In three rule categories, every one of 54 firings was overruled by the human as harmless: a rule always waved through is noise.",
+   "quote": "In three categories (6, 11, 24), every one of 54 firings was overruled by the human as harmless. A rule that fires and is always waved through is noise.",
+   "limits": null,
+   "candidates": [
+    "canary-marker-rule",
+    "injection-detectors-bypassed",
+    "edit-flags-were-cleanup",
+    "mined-rule-taxonomy-raised-precision",
+    "short-loaded-prose-held",
+    "invariants-and-controls-disjoint"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log fire and override counts per guard, so each guard earns its place by use and guards that never fire or are always overruled can be deleted.",
+   "quote": "Logging fire and override counts per guard lets a guard earn its place by use, and gives the reduction a measured kill list.",
+   "limits": "Not measured; proposed by the note.",
+   "candidates": [
+    "per-guard-fire-and-precision",
+    "per-check-run-log",
+    "half-pass-earns-flake-mark",
+    "absent-available-told-arms",
+    "yield-per-mutation-instruction",
+    "sole-run-files-before-deleting"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM-drafted rule predicates overfit to the listed paths and over-block, for example banning all pouring.",
+   "quote": "The paper reports they overfit to listed paths and over-block, for example banning all pouring.",
+   "limits": null,
+   "candidates": [
+    "predicates-on-pre-and-post-state",
+    "repeated-looks-promote-nulls",
+    "comment-tests-overfit-human-fix",
+    "rule-match-classifier-overcredited",
+    "cluster-sampled-programs-by-output",
+    "example-as-specification-losses"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Substring and regex matching on code text is not a safety guarantee: os.remove is caught but getattr(os, \"remove\") is not.",
+   "quote": "`os.remove` is caught; `getattr(os, \"remove\")` is not (inferred). There is no threat model in the paper.",
+   "limits": "Inferred; not tested.",
+   "candidates": [
+    "neighbour-text-reversed-a-rule",
+    "lenient-matchers-passed-empty-answers",
+    "first-match-regex-misclassified-failure",
+    "checksum-caught-replay-mismatch",
+    "freeze-safety-text",
+    "counterexample-feedback-not-test-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a violation, deny the action and ask the agent to re-plan, capped at 3 rounds.",
+   "quote": "`llm_self_reflect`, which asks the agent to re-plan, capped at 3 rounds.",
+   "limits": null,
+   "candidates": [
+    "existing-tool-precedent-at-plan-time",
+    "denied-reads-flag-contamination",
+    "count-feedback-rounds",
+    "plan-as-retrieval-query",
+    "integrity-verdict-beside-outcome",
+    "always-protected-write-paths"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Re-plan enforcement sent empty critique lists, so the model was never told which rule it broke (case to avoid).",
+   "quote": "`llm_self_reflect` sends empty critique lists, since nothing calls `set_critique`, so the model is never told which rule it broke.",
+   "limits": "From reading code, not running it.",
+   "candidates": [
+    "self-review-recovered-none",
+    "hacker-knew-plan-broke-intent",
+    "count-net-not-apparent-gain",
+    "keep-private-values-out-of-context",
+    "derived-knowledge-checkable-against-origin",
+    "rule-placement-compliance"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A blocking stdin yes/no human prompt as enforcement is useless for unattended runs.",
+   "quote": "`user_inspection` blocks on stdin, useless for unattended lanes.",
+   "limits": null,
+   "candidates": [
+    "pre-push-range-scan",
+    "malware-drove-installed-agent-clis",
+    "few-written-rules-have-built-in-control",
+    "hard-cap-by-default",
+    "probation-for-new-checks",
+    "place-checks-by-false-positive-bar"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Map each written rule to its trigger, predicate and enforcement, or mark it text only, to count how many agreements depend on the agent remembering them.",
+   "quote": "The take is one table mapping each ruling in `nana-rulings.md` to its trigger, predicate and enforcement, or marking it \"text only\".",
+   "limits": "Proposed by the note; unmeasured.",
+   "candidates": [
+    "strict-whole-rule-match",
+    "log-compaction-per-run",
+    "hand-notes-hold-what-rarely-changes",
+    "rule-enforcement-audit-bins",
+    "plateau-masks-shared-factors",
+    "rules-need-conditions-patterns-cannot-encode"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a deterministic check at the agent's finish event to refuse its report until required tests have run.",
+   "quote": "A deterministic check at the builder's finish event could refuse the report until the known repo-wide test files ran",
+   "limits": "Inferred design, not from the paper.",
+   "candidates": [
+    "observation-checks-caught-failures",
+    "recall-precision-for-patches",
+    "load-proof-by-hash",
+    "critic-hook-fails-open",
+    "refuse-pass-without-run-evidence",
+    "hash-grading-files-at-setup"
+   ]
+  }
+ ]
+}

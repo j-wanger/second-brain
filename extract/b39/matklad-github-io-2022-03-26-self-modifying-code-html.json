@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/matklad-github-io-2022-03-26-self-modifying-code-html.md",
+ "in_scope": true,
+ "summary": "Notes on matklad's post on code generation via a test that rewrites its own file, followed through rust-analyzer, Go and expect-test.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A test regenerates code between region markers in its own file, writes only when the text differs, then fails so the next run passes.",
+   "quote": "It writes the file only when the text differs, then panics \"source was not up-to-date\". The next run passes.",
+   "limits": "Freshness is not enforced at compile time, only when tests run.",
+   "candidates": [
+    "write-command-plus-diff-check",
+    "hash-bound-doc"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "rust-analyzer moved most generation out of tests because a doc or config fixup should not need to build the whole workspace to run generation tests.",
+   "quote": "rust-analyzer then moved most generation out of tests in 2024",
+   "limits": "No measurement given.",
+   "candidates": [
+    "judge-part-changes-by-whole-run",
+    "write-command-plus-diff-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make a generation check either write or fail, never both; CI runs the check-only mode.",
+   "quote": "`ensure_file_contents(..., check)` either writes or panics, never both.",
+   "limits": null,
+   "candidates": [
+    "write-command-plus-diff-check",
+    "hash-bound-doc"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check generated files by regenerating into a temp dir and comparing against the tree, never writing the source; also fail on files claiming to be generated that no generator made.",
+   "quote": "regenerates into `t.TempDir()` and compares against the tree. It never writes the source tree. It also fails when a file carries the \"Code generated\" header but no generator produced it.",
+   "limits": null,
+   "candidates": [
+    "write-command-plus-diff-check",
+    "temp-index-tree-snapshot",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rewrite test expectations in place only when an explicit environment flag is set.",
+   "quote": "expect-test rewrites test expectations in place, but only when `UPDATE_EXPECT=1` is set.",
+   "limits": null,
+   "candidates": [
+    "write-command-plus-diff-check",
+    "no-snapshots-from-test-designer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A derived file that is not committed needs no freshness check; generating it on read keeps it current by construction.",
+   "quote": "a file that lanes do not commit needs no lane freshness check.",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "rederive-flags-at-read",
+    "derived-knowledge-checkable-against-origin",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A check that repairs itself hides signal from agents: a builder rerunning tests accepts whatever the generator wrote, including generator bugs; keep the generated diff visible as evidence.",
+   "quote": "Self-repair hides signal from agents. A builder that runs tests twice accepts whatever the generator wrote, including a generator bug (inferred).",
+   "limits": "Inferred, not observed.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "weakened-tests-hide-planted-bug",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tests that write tracked files can flake when suites run in parallel across worktrees, and on CI the write is lost anyway.",
+   "quote": "A test that rewrites `docs/code-map.md` while another reads it could flake (inferred). On CI the write is lost anyway.",
+   "limits": "Inferred.",
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "reproduce-flake-under-load",
+    "tests-own-their-data"
+   ]
+  }
+ ]
+}

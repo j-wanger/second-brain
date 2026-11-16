@@ -1,0 +1,118 @@
+{
+ "source": "notes/items/linear-app-blog-ci-bottleneck-reworked.md",
+ "in_scope": true,
+ "summary": "Notes on Linear's 2026 post on reworking CI after agents nearly quadrupled its test suite, cutting fixed per-job cost instead of shrinking the suite.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "After agents grew the suite by about 2,000 tests a week, cutting each job's fixed cost (not the suite) took PR wait from over 6 minutes to just over 5 and roughly halved runner time per test.",
+   "quote": "PR wait fell from over 6 minutes to just over 5, and runner time per test roughly halved.",
+   "limits": "Figures as reported by a summarizing fetch tool; one company's post.",
+   "candidates": [
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fixed setup cost per shard caps what sharding can gain; cut setup before adding shards.",
+   "quote": "Fixed setup caps sharding. At the old setup cost, eight shards would spend 15-19 runner-minutes on setup alone.",
+   "limits": null,
+   "candidates": [
+    "filter-after-sharding",
+    "small-shards-localize-failures",
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Base image plus filtered install and a schema snapshot instead of migration replay cut setup per shard from 110-140 s to about 40 s.",
+   "quote": "Setup per shard fell from 110-140 s to about 40 s.",
+   "limits": null,
+   "candidates": [
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A dependency cache can lose to a rebuild: restoring node_modules took 28 s against 7.5 s to rebuild, so the cache was dropped.",
+   "quote": "They dropped the `node_modules` cache because a restore took 28 s and a rebuild 7.5 s.",
+   "limits": null,
+   "candidates": [
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Abort a stalled network checkout after about 30 s and retry with backoff, instead of waiting out a long job timeout.",
+   "quote": "a custom checkout retries with backoff and aborts a stall after about 30 s.",
+   "limits": "Built after real stalls on new runners; value against other hangs inferred.",
+   "candidates": [
+    "no-unbounded-waits-unattended",
+    "model-call-on-search-stall",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Move non-gating writes (cache markers) off the critical path into a later job that gates nothing; saved 42 s per PR.",
+   "quote": "Cache-marker writes moved into a later job that gates nothing, saving 42 s per PR.",
+   "limits": null,
+   "candidates": [
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Merging seven short checks, each paying boot, checkout and install, into two jobs saved 11.8% of CI minutes.",
+   "quote": "Seven short checks became two jobs, saving 11.8% of CI minutes.",
+   "limits": null,
+   "candidates": [
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Sharing one module registry per worker for opted-in test files (isolate: false) was the largest single win: slowest shard fell from 300-379 s to about 195 s.",
+   "quote": "This was the largest single win; the slowest shard fell from 300-379 s to about 195 s.",
+   "limits": "Shared state risks failures that depend on test order; opt-in per file.",
+   "candidates": [
+    "isolation-hides-flakes",
+    "tests-own-their-data",
+    "flake-fixes-add-condition-waits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shard by measured file duration rather than file count, and split the largest test files, so the slowest shard nears the mean.",
+   "quote": "Vitest shards by file, not duration, so they split their largest files, then went from 3 to 8 shards.",
+   "limits": null,
+   "candidates": [
+    "small-shards-localize-failures",
+    "filter-after-sharding"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When agents write the tests, put test-writing constraints into the agent's skills so generated tests follow them by default.",
+   "quote": "They updated agent skills so generated tests follow the opt-in rule.",
+   "limits": "The post never covers a check that enforces the opt-in comment.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "usage-rule-in-tool-description",
+    "fix-the-class-at-a-shared-point"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Reusing test results keyed by inputs is unsafe when a run executed only a selected subset, unless the key includes the selection.",
+   "quote": "Lane CI runs only a selected subset, so reuse on main would skip tests that never ran unless the key includes the selection.",
+   "limits": "Inferred by the note author, not from the post.",
+   "candidates": [
+    "reuse-pass-only-at-identical-inputs",
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "stop-reuse-at-first-input-mismatch",
+    "score-cache-keyed-by-context"
+   ]
+  }
+ ]
+}

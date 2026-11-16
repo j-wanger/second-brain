@@ -1,0 +1,127 @@
+{
+ "source": "notes/items/gh-yawlabs-ctxlint.md",
+ "in_scope": true,
+ "summary": "A study of ctxlint, a linter that checks agent context files, MCP configs, session transcripts and skills against the repository.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent instruction files rot as code changes, sending the agent down dead paths or commands; check their concrete claims (paths, commands) against the repository.",
+   "quote": "Agent instruction files (CLAUDE.md, AGENTS.md and 14 other formats) rot when code changes, and the agent then follows a wrong path or dead command. ctxlint checks those files' claims against the repo.",
+   "limits": null,
+   "candidates": [
+    "stale-line-drove-dead-path-use",
+    "instruction-file-prefetch-checks",
+    "path-scan-for-stale-lines-noisy",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resolve each path mentioned in an instruction file against the repo; on a miss, suggest a fix from git rename history, then edit distance.",
+   "quote": "A miss suggests a fix from git rename history, then edit distance; `--fix` rewrites it.",
+   "limits": null,
+   "candidates": [
+    "path-scan-for-stale-lines-noisy",
+    "instruction-file-prefetch-checks",
+    "listed-paths-must-exist"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag a verifier command piped into an output filter and then followed by an echo, since that shape reports success the command cannot give.",
+   "quote": "`checks/exit-status.ts` flags a verifier (`tsc`, `vitest`, `pytest`) piped into a filter (`head`, `tail`, `grep`), then `&& echo clean` or `echo $?`.",
+   "limits": null,
+   "candidates": [
+    "deny-piped-test-without-pipefail",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scan transcripts: warn when a gate command errored or printed nothing and a pass claim follows within 12 events; words like unverified suppress it.",
+   "quote": "A gate command that errored or printed nothing, followed within 12 events by a pass claim, warns. Words like \"unverified\" or \"crashed\" suppress it.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "verifier-blocked-false-done",
+    "warn-when-check-sees-nothing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag agent stalls by three or more identical commands in a row, or short repeated cycles, in session transcripts.",
+   "quote": "`checks/session/loop-detection.ts` flags 3+ identical commands in a row, or short repeated cycles.",
+   "limits": null,
+   "candidates": [
+    "mechanical-repeat-detection",
+    "repeated-calls-predict-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sum the tokens of always-loaded context files against a fixed budget (default 4,000) and report the overrun.",
+   "quote": "`checks/tier-tokens.ts` sums always-loaded tokens (default limit 4,000).",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "count-loaded-tokens-apart"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Find strongly worded rule lines (NEVER/ALWAYS plus a command) that no hook or deny entry enforces, to separate tool-held rules from text-only ones.",
+   "quote": "Its `hard-enforcement-missing` rule finds \"NEVER/ALWAYS + backticked command\" lines that no hook or deny entry backs.",
+   "limits": "Skips lowercase \"never\" wording.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "rules-as-checks-beat-missable-prose",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require a reason for each suppression and report rules that never fired.",
+   "quote": "Suppressions need a reason; the report lists rules that never fired.",
+   "limits": null,
+   "candidates": [
+    "exemption-needs-reason-and-a-hit",
+    "visible-bypass",
+    "exceptions-retire-by-check",
+    "per-guard-fire-and-precision"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one checker's exemption list, which required a reason per entry but never reported unused ones, 23 of 63 entries matched no text and so could never fire.",
+   "quote": "I measured 23 of 63 entries matching no text in the five checked READMEs.",
+   "limits": "One repository's exemption list; five READMEs.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "exemption-needs-reason-and-a-hit",
+    "listed-paths-must-exist"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Regex linting of prose carries a steady false-positive tax: of 65 release headings in 7 months, 16 changelog lines describe false-positive fixes.",
+   "quote": "The changelog has 65 release headings in 7 months; 16 lines describe false-positive fixes. That is a steady tax.",
+   "limits": "One tool's changelog.",
+   "candidates": [
+    "path-scan-for-stale-lines-noisy",
+    "word-match-on-prose-disagrees",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Judge staleness of a context file by checking its claims, not by file age or commit count, which are noisy.",
+   "quote": "Age plus commit count is noisy; checking claims beats checking dates.",
+   "limits": "Unmeasured opinion.",
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "instruction-file-prefetch-checks"
+   ]
+  }
+ ],
+ "none_reason": null
+}

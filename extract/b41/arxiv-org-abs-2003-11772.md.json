@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2003-11772.md",
+ "in_scope": true,
+ "summary": "MSR 2020 empirical study of manually restarted and flaky builds on Travis CI across 3,286,773 builds.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "1.72% of Travis builds were restarted, in 13% of repositories; 46.77% of restarted red builds went green, so at least 0.80% of all builds were flaky.",
+   "quote": "46.77% of restarted red builds went green, so at least 0.80% of all builds were flaky.",
+   "limits": "Restart counts are lower bounds; only reds a person chose to restart.",
+   "candidates": [
+    "most-ci-reruns-were-flaky",
+    "first-attempt-green-rate",
+    "agents-left-far-breaking-tests",
+    "swallowed-exception-voided-check",
+    "flaky-build-categories"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Restart flip rates depend on failure cause: restarts after dependency-install errors went green over 78% of the time, after failing tests about 55%.",
+   "quote": "Restarts after dependency-install errors went green over 78% of the time. Restarts after failing tests had the lowest flip rate, about 55%",
+   "limits": "Reasons found for only 19,730 of 56,522 restarted builds.",
+   "candidates": [
+    "freeze-dependencies-after-first-install",
+    "flaky-tests-fail-in-groups",
+    "promotion-ledger-no-free-restarts",
+    "report-co-failing-tests-together",
+    "guarded-failed-part-rerun"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Restarting green builds was waste: restarted green builds stayed green 92.62% of the time.",
+   "quote": "Restarted green builds stayed green 92.62% of the time, for no reason the authors found.",
+   "limits": null,
+   "candidates": [
+    "first-attempt-green-rate",
+    "unsaved-exit-status-voided-records",
+    "rule-in-the-cache-key",
+    "guarded-failed-part-rerun",
+    "unenforced-target-never-met"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "42.01% of restarts came within 30 minutes and 53.42% within an hour, indicating people were waiting on CI.",
+   "quote": "Of restarts, 42.01% came within 30 minutes and 53.42% within an hour (Figure 10). So people were waiting on CI.",
+   "limits": "Paper also states 54.42% elsewhere.",
+   "candidates": [
+    "hand-localizing-failures-costly",
+    "most-ci-reruns-were-flaky",
+    "deferred-check-ins-with-cap",
+    "harness-losses-from-caps",
+    "long-runs-mostly-context-replay"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Median merge time was 4h in projects with no restarts, 16h for restart-free PRs in restarting projects, and 48h for PRs with a restart.",
+   "quote": "Median merge time was 4h for PRs in projects with no restarts and 16h for restart-free PRs in projects that restart. PRs with a restart took 48h.",
+   "limits": "Correlational; PR size and builds per PR not controlled; causation may run both ways.",
+   "candidates": [
+    "promotion-ledger-no-free-restarts",
+    "llm-review-resolution-below-human",
+    "obsolete-tests-outlive-their-code",
+    "restart-gain-is-between-task",
+    "faster-search-barely-moved-wall-clock"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Classifying CI failures by hand regexes over logs found reasons for only 19,730 of 56,522 restarted builds, and the parsers had bugs; read structured test records instead.",
+   "quote": "Reasons were found for 19,730 of 56,522 restarted builds.",
+   "limits": null,
+   "candidates": [
+    "text-log-parsing-misattributes",
+    "unsaved-exit-status-voided-records",
+    "generated-tests-reject-valid-fixes",
+    "test-pruning-collateral",
+    "flaky-tests-also-reveal-faults"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When re-running a failed job, keep the first attempt's result; Travis erased the original result on restart, hiding flakiness.",
+   "quote": "Travis erased the original result on restart, so the authors built a live crawler to see restarts at all.",
+   "limits": null,
+   "candidates": [
+    "fixed-parent-accumulated-feedback",
+    "record-first-failure-before-retry",
+    "first-attempt-green-rate",
+    "replay-recorded-attempts",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-run failed legs only, once, and label the flake by cause (infrastructure such as install or network versus a named test file), since causes flip at very different rates.",
+   "quote": "Split the flake record by cause: install, network or runner timeout versus a named test file. The paper shows these flip at very different rates.",
+   "limits": "Single re-run rule is the note's inference.",
+   "candidates": [
+    "label-known-and-new-flakes",
+    "fixed-note-per-non-evidence-outcome",
+    "flake-record-keeps-messages",
+    "label-first-unrecoverable-step",
+    "breaks-repeat-flakes-do-not"
+   ]
+  }
+ ],
+ "none_reason": null
+}

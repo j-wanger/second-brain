@@ -1,0 +1,118 @@
+{
+ "source": "notes/items/github-blog-engineering-engineering-principles-reducing-flaky-builds-by-18x.md",
+ "in_scope": true,
+ "summary": "GitHub's post on cutting flaky-test red builds 18x through targeted retries and impact-ranked fixes, with a measurement on the owner's CI.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In GitHub's monolith, red builds caused by flaky tests fell from 1 in 11 commits (about 9%) to under 0.5% (1 in 200) within about six weeks.",
+   "quote": "In GitHub's monolith, 1 in 11 commits (about 9%) had a red build caused by a flaky test.",
+   "limits": "One monolith; no public code.",
+   "candidates": [
+    "rare-flakes-many-failed-builds",
+    "flaky-build-categories",
+    "label-known-and-new-flakes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Aim to manage inevitable test flakiness rather than fix every flaky test, so a red build again means change something, not rerun.",
+   "quote": "It was \"to manage the inevitability of flaky tests\", so that a red build again means \"change something\", not \"hit Rebuild\".",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "exceptions-retire-by-check",
+    "label-known-and-new-flakes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Comparing builds with the same tree hash plus a same-build rerun caught 25% of flaky failures; three targeted retries caught 90%.",
+   "quote": "Together these caught 25% of flaky failures.",
+   "limits": "Numbers from the post; no data released.",
+   "candidates": [
+    "rerun-kind-not-count",
+    "few-reruns-miss-flakes",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On test failure, run three targeted retries: same process, same process with simulated time shifted forward, and a fresh host; which one passes hints at the cause.",
+   "quote": "Same process (randomness or a race). Same process with simulated time shifted forward (time assumptions). A different host with a fresh VM and database (order dependence or shared state).",
+   "limits": null,
+   "candidates": [
+    "rerun-kind-not-count",
+    "record-which-rerun-turned-green",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each flaky test an impact score (failures, branches, developers, deploys affected); above a threshold, auto-open an issue for whoever last changed it, with the likely introducing commit.",
+   "quote": "Each flaky test gets an impact score: failures, plus branches, developers and deploys affected.",
+   "limits": null,
+   "candidates": [
+    "published-flake-table-cut-flakiness",
+    "label-flake-by-changed-code-coverage",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Flakiness is long-tailed: about a quarter of tests flaked on three or more branches in two years, but only 0.4% failed 100 times or more; fixing that tail was the focus.",
+   "quote": "about a quarter of tests had flaked on three or more branches in two years, but only 0.4% failed 100 times or more. They fixed that tail.",
+   "limits": null,
+   "candidates": [
+    "flaky-tests-are-common",
+    "few-tests-ever-catch-breaks",
+    "flaky-build-categories"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a smaller CI, 58 first-attempt file failures all passed on the final attempt; 26 files flipped, and the top 7 held 32 of 58 (55%), the same long-tail shape.",
+   "quote": "26 distinct files flipped. The top 7 (worker-claude, component-audit, pi-launch-limits, mutation-runner, objective-golden, test-locked, worker-lane) hold 32 of 58 (55%).",
+   "limits": "Undercounts: runs superseded by a new push rather than re-run are missing.",
+   "candidates": [
+    "flaky-tests-are-common",
+    "first-attempt-green-rate",
+    "label-known-and-new-flakes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Marking a flaky test to run alone did not cure it: it still flipped 4 times; an in-file timing bound is the inferred cause.",
+   "quote": "It still flipped 4 times on macOS between 10-29 and 11-01. Running alone did not cure it; an in-file timing bound is the inferred cause.",
+   "limits": "Cause inferred, one test.",
+   "candidates": [
+    "isolation-hides-flakes",
+    "time-bound-measures-the-platform",
+    "tag-timing-failures-load-bound"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keeping a build green when a retry passes, without a ledger of flips, can hide a real race, which can pass 4 runs in 5.",
+   "quote": "Auto-green without a ledger. A real race can pass 4 runs in 5",
+   "limits": "A point from blog comments, unmeasured.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "label-known-and-new-flakes",
+    "non-flaky-label-needs-sized-reruns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When grading tests against correct implementations, drop a test that fails then passes on the same correct implementation as flaky; do not count it as a false failure or mutant kill.",
+   "quote": "A test that fails then passes on the same correct implementation should be dropped as flaky. It should not count as a false failure or a mutant kill.",
+   "limits": "Proposed, not built.",
+   "candidates": [
+    "repeat-runs-cut-unknown-mutants",
+    "measure-checker-on-a-panel",
+    "check-new-tests-for-flakiness"
+   ]
+  }
+ ],
+ "none_reason": null
+}

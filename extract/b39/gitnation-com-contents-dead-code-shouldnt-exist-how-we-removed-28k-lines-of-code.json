@@ -1,0 +1,101 @@
+{
+ "source": "notes/items/gitnation-com-contents-dead-code-shouldnt-exist-how-we-removed-28k-lines-of-code.md",
+ "in_scope": true,
+ "summary": "A Sentry talk on removing about 28,000 lines of dead frontend code with Knip and gating it in CI, with a read-only check on the owner's repo.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Import-graph dead-code removal at Sentry took out about 28,000 lines, roughly 3% of the codebase, over 50 PRs in a few weeks.",
+   "quote": "Reported result: about 28,000 lines, roughly 3% of the codebase, over 50 PRs in a few weeks.",
+   "limits": "Read from a summary; a podcast by the same speaker says 20,000 lines, gap unexplained.",
+   "candidates": [
+    "dead-surface-delta",
+    "orphan-scan-before-removal",
+    "reviewed-auto-deletions-still-slipped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-run dead-code analysis after each removal until clean, since each removal exposes more dead code.",
+   "quote": "Iteration. Each removal exposes more. One file went from 565 to 191 lines after three unused exports cascaded. They re-ran Knip until clean.",
+   "limits": null,
+   "candidates": [
+    "orphan-scan-before-removal",
+    "dead-surface-delta"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Drop test entry points from the reachability graph to find code kept alive only by tests; over two-thirds of what that mode removed was such code.",
+   "quote": "Production mode (`--production`, patterns suffixed with `!`) drops test entries, so code kept alive only by tests shows up. The speaker says this was over two-thirds of what production mode removed.",
+   "limits": "Speaker's claim; test helpers and fixtures must be excluded.",
+   "candidates": [
+    "dynamic-use-edges-for-dead-code",
+    "orphan-scan-before-removal"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A CI gate on dead-code analysis keeps dead code from returning; the speaker calls it the biggest win.",
+   "quote": "The speaker calls the CI gate the biggest win.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "fix-the-class-at-a-shared-point"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail the analysis run when an ignore entry is no longer needed, and give each extra entry a reason.",
+   "quote": "`treatConfigHintsAsErrors: true` fails the run on stale ignore entries. Each extra production entry carries a reason",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "exemption-needs-reason-and-a-hit",
+    "exact-mode-fails-unused-declared-edges"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Static reachability misses dynamically loaded code: forms deleted on the analyzer's word broke at run time with no type error; the fix was declaring the folder an entry.",
+   "quote": "A dynamic `require.context` form loader gave false positives. Forms deleted on its word broke at run time with no type error; the fix was declaring that folder an entry.",
+   "limits": null,
+   "candidates": [
+    "dynamic-use-edges-for-dead-code",
+    "reviewed-auto-deletions-still-slipped",
+    "deletion-confidence-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Successive removal changes left an orphan: one kept a module for a factory, another cut that factory the same day and left the 181-line chain with no importer.",
+   "quote": "Lane 95f20f3e kept it for the memory factory; lane 55d0f9f9 cut that factory the same day and left it.",
+   "limits": "One recorded instance.",
+   "candidates": [
+    "orphan-scan-before-removal",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Export pruning yields few lines: of 1,189 exports, 115 were named in no other file and only 4 were also unused in their own file.",
+   "quote": "A rough regex count over 195 source files finds 1,189 exports. 115 are named in no other file, and only 4 of those are unused in their own file too.",
+   "limits": "Regex count, not a parser; inferred error of a few percent.",
+   "candidates": [
+    "dead-surface-delta"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A secret-leak check for a public repo must run on every push and fail closed, since CI runs only after the push, when the leak is already public.",
+   "quote": "For a public repo, CI runs after the push, when a leak is already public. The leak hook must run on every push and fail closed; CI stays a backstop.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "guard-fails-closed",
+    "pre-push-range-scan"
+   ]
+  }
+ ],
+ "none_reason": null
+}

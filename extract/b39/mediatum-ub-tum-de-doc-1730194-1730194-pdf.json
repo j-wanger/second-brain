@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/mediatum-ub-tum-de-doc-1730194-1730194-pdf.md",
+ "in_scope": true,
+ "summary": "Notes on an industrial case study (TU Munich with CQSE) modeling and measuring the cost of flaky tests in CI for one 30-developer project.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Automatic reruns were 0.63% of test executions, about $3 a month; most (0.54 points) re-confirmed real failures and only 0.09 points caught flakes.",
+   "quote": "Reruns were 0.63% of test executions, about $3 a month. Most (0.54 points) re-confirmed real failures; 0.09 points caught flakes.",
+   "limits": "One project of about 30 developers; UI tests only, one rerun.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "failure-history-mostly-flakes",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An independence-based model predicted 66.6% flaky pipeline failures with no rerun; observed was 51.9%, because flakes cluster.",
+   "quote": "Eq. 8 predicted 66.6% flaky pipeline failures with no rerun, 3.4% with one. The observed no-rerun figure was 51.9%; the authors blame the independence assumption.",
+   "limits": null,
+   "candidates": [
+    "isolation-hides-flakes",
+    "vary-noise-sources-across-repeats"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Investigating each red pipeline took 2:16 minutes, 1.1% of developer time; manual whole-job restarts used 2.81% of UI job runtime, more than all automatic reruns.",
+   "quote": "Investigation took 2:16 minutes per labelled red, which developers called low: 1.1% of developer time. Manual whole-job restarts used 2.81% of UI job runtime, more than all automatic reruns.",
+   "limits": "One project.",
+   "candidates": [
+    "rerun-kind-not-count",
+    "flakes-share-of-master-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Infrastructure was the top cause of red main pipelines, 278 of 686 labels.",
+   "quote": "Infrastructure was the top cause, 278 of 686 labels.",
+   "limits": "One project.",
+   "candidates": [
+    "flaky-build-categories",
+    "flakes-share-of-master-failures",
+    "label-first-unrecoverable-step"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Flaky-test repair took about 1% of developer time; 75% of fixes changed only the test; the median repair ticket grew from 27 to 109 minutes over five years.",
+   "quote": "Repair was about 1% of developer time. 75% of fixes changed only the test. The median ticket grew from 27 to 109 minutes over five years.",
+   "limits": null,
+   "candidates": [
+    "flake-fixes-add-condition-waits",
+    "hand-kept-flake-list-grows"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Total flaky-test cost was at least 2.5% of developer time, with delay and missed bugs set to zero on developers' word; compute is cheap, attention is not.",
+   "quote": "Total: at least 2.5% of developer time. Delay and missed bugs were set to zero on developers' word.",
+   "limits": "Delay and production-bug factors were zeroed, not measured.",
+   "candidates": [
+    "flakes-share-of-master-failures",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A weekly rotating owner tags each red main pipeline with one cause: build, deterministic test, flaky test or infrastructure.",
+   "quote": "The officer tags each red main pipeline with one cause: build, deterministic test, flaky test or infrastructure.",
+   "limits": null,
+   "candidates": [
+    "label-first-unrecoverable-step",
+    "flaky-build-categories",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After raising reruns to five, logging every flake and reviewing the worst tests weekly, 4.8% of pipelines needed more than one rerun; 'no new missed bugs' was only an impression.",
+   "quote": "Afterwards 4.8% of pipelines needed more than one rerun. \"No new missed bugs\" is an impression, not a measure.",
+   "limits": "Missed bugs not measured.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "hand-kept-flake-list-grows",
+    "flaky-tests-hid-product-bugs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Escalating rerun counts hides more faults with each step; a rerun can hide a race the commit added.",
+   "quote": "Escalating rerun counts, as CQSE did to five and ten. Each step hides more faults.",
+   "limits": "Note author's judgment.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "retry-known-flakes-on-clean-machine",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Building a dedicated flaky-test tracker cost at least 78 logged hours.",
+   "quote": "CQSE logged at least 78 hours on theirs",
+   "limits": "One project.",
+   "candidates": [
+    "hand-kept-flake-list-grows",
+    "cost-beside-accuracy"
+   ]
+  }
+ ]
+}

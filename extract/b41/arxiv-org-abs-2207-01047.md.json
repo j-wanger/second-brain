@@ -1,0 +1,60 @@
+{
+ "source": "notes/items/arxiv-org-abs-2207-01047.md",
+ "in_scope": true,
+ "summary": "ICSME 2022 empirical study classifying causes and developer fixes of flaky tests in 358 commits from popular JavaScript repos.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Of 358 JavaScript flaky-test fix commits, causes were concurrency 74 (20.7%), async wait 70 (19.6%), OS 66 (18.4%), network 45 (12.6%), platform 37 (10.3%); test-order dependence was rare.",
+   "quote": "Causes (IV-A, Table III, n=358): concurrency 74 (20.7%), async wait 70 (19.6%), OS 66 (18.4%), network 45 (12.6%), platform 37 (10.3%)",
+   "limits": "Labels from commit text, nothing run; Node.js core gave 467 of 735 matched commits; Table III sums to 365.",
+   "candidates": [
+    "flaky-build-categories",
+    "throttling-exposes-hidden-flakes",
+    "platform-fixes-mostly-cross-run",
+    "flaky-tests-are-common",
+    "flaky-detectors-fell-to-constant"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Developers labelled 295 (82%) flaky-test commits as fixes, plus 26 skips, 8 quarantines and 6 removals; 350 changed only test code, 8 touched code under test.",
+   "quote": "Responses (IV-B, Fig. 2): fix 295 (82%), improve 23, skip 26, quarantine 8, remove 6. 350 commits changed only test code; 8 touched the code under test.",
+   "limits": "Fix is a label from commit text; nothing re-run; many fixes add time; authors say fixes may not fully remove flakiness.",
+   "candidates": [
+    "coverage-flake-labels-accurate",
+    "label-flake-by-changed-code-coverage",
+    "cross-commit-flips-no-better-than-rule",
+    "throttling-exposes-hidden-flakes",
+    "rule-based-test-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fix a timing flake by waiting on the event itself (process exit, lock acknowledgement, port read back) rather than a fixed sleep; raising a timeout only improves it.",
+   "quote": "a source fix replaces a fixed wait with a wait on the event itself. Examples are child `exit` or `close`, a lock acknowledgement, or a port read back after listen.",
+   "limits": "Rule is the note's synthesis from the paper's fix patterns.",
+   "candidates": [
+    "tag-timing-failures-load-bound",
+    "take-launches-out-of-timed-window",
+    "results-via-file-not-stdout",
+    "report-co-failing-tests-together",
+    "tests-pass-gate-runs-suite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each agent-generated test at least twice against a correct implementation; a test that both passes and fails there is a defect, not a catch.",
+   "quote": "A test that both passes and fails on a correct implementation is a defect, not a catch (inferred).",
+   "limits": "Inferred, not measured.",
+   "candidates": [
+    "four-cell-test-outcomes",
+    "asymmetric-flake-rule",
+    "flake-by-rate-test-against-baseline",
+    "witness-test-per-planted-bug",
+    "obligations-before-prohibitions"
+   ]
+  }
+ ],
+ "none_reason": null
+}

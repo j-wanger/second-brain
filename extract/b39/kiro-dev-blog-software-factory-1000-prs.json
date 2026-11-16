@@ -1,0 +1,127 @@
+{
+ "source": "notes/items/kiro-dev-blog-software-factory-1000-prs.md",
+ "in_scope": true,
+ "summary": "Kiro's post and KiroCrew repo on a coordinator agent that dispatches, patrols and merges worker agents' PRs.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A coordinator agent tracks only two things per item, whether the worker is still working and whether the item is solved, and never reads transcripts to learn why something failed.",
+   "quote": "It tracks exactly two things per item: is the session still working, and is the item solved. \"Intent out, no context in\": the conductor never reads transcripts to learn why something is red.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "single-writer-agents",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Put protocol parsing in the tool, not in rules workers must remember, because a remembered rule fails exactly under the pressure that produces escalations.",
+   "quote": "The stated reason is \"a rule the worker has to remember fails exactly under the pressure that produces escalations.\"",
+   "limits": "Design rationale, unmeasured.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "do-less-rules-erode-under-pressure",
+    "lenient-in-strict-out-hook"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A coordinator cannot detect its own loop's death; only an outside watchdog can.",
+   "quote": "Known limit: the conductor cannot detect its own loop's death; only an outside watchdog can.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "watchdog-from-agent-events",
+    "multi-source-liveness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Never trust a worker's green claim: read check-runs for the claimed head SHA, newest run per lane, and confirm the SHA matches.",
+   "quote": "The conductor never trusts a worker's GREEN. It reads check-runs for the claimed head SHA, newest run per lane, and confirms the SHA matches.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "bind-check-to-hash",
+    "approval-names-head-sha",
+    "merge-recheck-head-and-ci-run-floor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reviewers emit SHA-bound markers: a reviewed marker always, a block marker only with Trigger, Outcome and Anchor lines, else dropped; a missing reviewed marker for the current head fails closed.",
+   "quote": "A BLOCK without `Trigger:`, `Outcome:` and `Anchor:` lines is dropped and reads as PASS. A missing reviewed marker for the current head fails closed.",
+   "limits": null,
+   "candidates": [
+    "closed-verdict-grammar-with-malformed-state",
+    "verdict-consistency-checks",
+    "bind-check-to-hash",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The harness's structured-output tool failed on healthy reviews, so reviewer verdicts were parsed from transcript text instead.",
+   "quote": "They parse transcript text because the harness's structured-output tool failed on healthy reviews.",
+   "limits": "No counts given.",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "deterministic-parse-cascade"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Read CI by collapsing superseded runs by run ID, keyed on workflow, check name and event; drop a row only if cancelled with a newer run; never drop a cancelled newest run; unknown mergeability means wait.",
+   "quote": "collapse superseded runs by run ID (not start time), keyed on workflow id, check name and event. Drop a row only if its own run was cancelled and a newer run exists. A cancelled newest run is never dropped.",
+   "limits": null,
+   "candidates": [
+    "newest-run-per-check-name",
+    "terminal-verdicts-only-ci-consumer",
+    "status-word-hides-cause"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A text scan cannot enumerate every way a test reaches a module, so local test selection only decides what runs first; CI runs the touched surface's full suite.",
+   "quote": "The docstring admits \"a text scan cannot enumerate the ways a test can reach a module.\" So local selection only decides what runs first.",
+   "limits": null,
+   "candidates": [
+    "advisory-selection-before-promotion",
+    "selected-tests-passed-full-suite-failed",
+    "full-suite-once-on-merge-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Set a review bar: the absence of a mechanism is never a defect; treat a finding as a class, and from the fifth fix allow only narrowing or deferral.",
+   "quote": "\"The absence of a mechanism is never a defect.\" A review finding is treated as a class, and from the fifth fix only narrowing or deferral is allowed.",
+   "limits": null,
+   "candidates": [
+    "review-round-stop-rules",
+    "review-checks-correctness-not-need",
+    "fix-the-class-at-a-shared-point"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Two reviewers from different model families each review every PR.",
+   "quote": "Two reviewers from different model families (Opus 5.5, GPT 6.1) each emit `[X-REVIEWED] <sha>` always",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "cross-family-judge-panel"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A throughput headline (1,000 PRs in seven days) without failure, rework or revert numbers proves nothing about the agent system.",
+   "quote": "The post gives no failure, rework or revert numbers.",
+   "limits": "Public repo shows 830 and 645 merged PRs in the two prior weeks; figure unverified.",
+   "candidates": [
+    "obligations-before-prohibitions",
+    "cost-beside-accuracy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,83 @@
+{
+ "source": "notes/items/gh-uber-piranha.md",
+ "in_scope": true,
+ "summary": "A study of Uber's Piranha structural code-rewrite engine and the AutoClean LLM agent built around it for stale feature-flag cleanup.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Turn one seed fact (a flag is always true) into a deep cleanup by chaining structural rewrite rules over scopes, repeating until no new global rule appears (a fixed point).",
+   "quote": "Piranha turns one seed fact, such as \"this flag call is always true\", into a deep cleanup by chaining structural rewrite rules.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "orphan-scan-before-removal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard each automated rewrite by counting syntax-tree error nodes before and after the edit; reject the edit if the count rose.",
+   "quote": "Boundary check per edit: `apply_edit` counts tree-sitter error nodes before and after. If the count rose, it panics.",
+   "limits": "Panic is the error model: one bad edit kills the run unless the caller catches it per file.",
+   "candidates": [
+    "revert-edit-on-suite-drop",
+    "guard-fails-closed",
+    "submission-checks-as-tool-output"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Split cleanup work: a deterministic transform tool does the rewrites on request, while the agent decides where the change propagates.",
+   "quote": "AutoClean wraps an LLM agent around it: the agent calls Piranha through MCP for boolean simplification and decides propagation itself.",
+   "limits": "Uber gives no acceptance rate, cost or time per cleanup.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On CI failure, run cheap deterministic fixers first and hand only the remaining failures to agent fixers.",
+   "quote": "Stage 2: CI healing runs cheap deterministic fixers first, then agent fixers.",
+   "limits": "Unmeasured; the post gives no numbers.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "cheap-model-until-stall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Limit each fixer agent's edit rights to its own file class (a test fixer edits only tests), because agents otherwise make a failing test pass by changing production code.",
+   "quote": "\"A test fixer can only edit test files.\" The stated reason: \"an agent will sometimes make a failing test pass by changing the production code underneath it.\"",
+   "limits": "Stated rationale, no measurement.",
+   "candidates": [
+    "green-steps-or-the-agent-cheats",
+    "immutable-grading-files",
+    "freeze-the-evolvable-surface",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Review each agent diff with one focused agent reviewer per property (no additions, preserves semantics, no intent drift, no leftovers); any failed property drops the diff before a human sees it.",
+   "quote": "\"CodeCourt\", one agent reviewer per property: no additions, preserves semantics, no intent drift, no agent leftovers. Any failed property drops the diff before a human sees it.",
+   "limits": "The post says focused reviewers beat one end-to-end reviewer but gives no numbers.",
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "score-each-demand",
+    "review-only-the-anomalies"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For removal work, list the test cases a diff deletes and fail on any the task brief did not name.",
+   "quote": "A small check in the review or land tool could list test cases the lane diff removes and fail on any the brief does not name.",
+   "limits": "Proposed, not built or measured.",
+   "candidates": [
+    "refuse-unnamed-test-removals",
+    "named-removal-list-checked-at-end",
+    "guard-the-boundary-out-of-reach"
+   ]
+  }
+ ],
+ "none_reason": null
+}

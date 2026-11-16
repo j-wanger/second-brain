@@ -1,0 +1,175 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-00822.md",
+ "in_scope": true,
+ "summary": "Paper and code (ContextCov) that compiles agent instruction files into executable checks run while the agent works.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agents treat instruction files as advice and break them, mostly when context is full or local code contradicts them; turn each rule into a check that fires while the agent works.",
+   "quote": "Agents treat AGENTS.md as advice and break it, mostly when context is full or local code contradicts it.",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "absent-everything-control",
+    "pre-action-checklist",
+    "repo-activated-verify-tool",
+    "note-what-the-record-lacks",
+    "short-loaded-prose-held"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sort each written rule into a check kind (per-file source check, command/process rule, deterministic import-graph or path query, warn-only LLM judge); vague rules get none and are reported as not enforced.",
+   "quote": "An LLM sorts each rule into one or more of four kinds.",
+   "limits": null,
+   "candidates": [
+    "sort-rules-by-checker",
+    "rule-match-classifier-overcredited",
+    "reminder-catalog-by-run-mode",
+    "write-command-plus-diff-check",
+    "ranked-capped-search-output",
+    "rule-enforcement-audit-bins"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-bench Lite (300 tasks), clean patches were 88.3% with executable checks, 67.0% prompt only, 50.3% with an Opus 4.5 critic; resolved 57.3% vs 53.0% vs 52.3%, 22 to 9 discordant, p = 0.031.",
+   "quote": "Clean patches: 88.3% ContextCov, 67.0% prompt only, 50.3% with an Opus 4.5 critic. Resolved: 57.3% vs 53.0% vs 52.3%",
+   "limits": "No correction across three tests; 88.3% is circular (same checks seen in-loop); instruction files LLM-generated.",
+   "candidates": [
+    "augmented-tests-expose-passing-patches",
+    "harness-moved-cost-more-than-success",
+    "exact-power-table-before-runs",
+    "zero-tests-scored-resolved",
+    "critic-flips-below-random-on-new-model",
+    "trajectory-length-sign-flips"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A deterministic violation trace after each attempt works better than an LLM critique: the critic made compliance worse than no feedback and cost three times as much input.",
+   "quote": "The critic made compliance worse than no feedback (50.3% vs 67.0%) and cost three times as much input.",
+   "limits": "Single study; compliance headline partly circular.",
+   "candidates": [
+    "binary-score-search-random",
+    "contrastive-pair-reflection",
+    "test-feedback-raised-pass-at-high-cost",
+    "per-attempt-receipt",
+    "style-prose-worse-than-tool",
+    "probe-backed-critic"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deterministic violation feedback used 6.3k vs 19.5k characters of input and 28 s vs 134 s compared with an LLM critic.",
+   "quote": "Feedback input was 6.3k vs 19.5k characters, and feedback time 28 s vs 134 s.",
+   "limits": null,
+   "candidates": [
+    "verbatim-check-on-proposed-facts",
+    "survival-filter-beat-learned-critic",
+    "leakage-denylist-before-critic",
+    "binary-score-search-random",
+    "render-failure-as-got-expected",
+    "judge-missed-identical-repeat"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Generated checks: 788 across 12 repos; extraction precision 82.8% on 384 sampled flags, so roughly one flag in six is wrong.",
+   "quote": "Extraction precision was 82.8% on 384 sampled flags.",
+   "limits": "One in six wrong is inferred from sampled precision.",
+   "candidates": [
+    "cluster-sampled-programs-by-output",
+    "augmented-tests-expose-passing-patches",
+    "parser-returns-fix-flags",
+    "agent-code-more-verbose-and-eroded",
+    "differential-oracle-against-reference",
+    "logs-showed-shortcuts-scores-hid"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A generated check validated only by not crashing on an empty input can be one that never fires; prove each check with a planted-violation fixture.",
+   "quote": "A generated check passes if it does not crash on an empty file, so a check that never fires is \"valid\". No planted-violation fixture proves a check catches its rule.",
+   "limits": null,
+   "candidates": [
+    "contract-filter-on-generated-inputs",
+    "mutation-operator-declines-when-unsure",
+    "suite-run-three-outcomes",
+    "witness-test-per-planted-bug",
+    "per-guard-fire-and-precision",
+    "cautious-vs-overeager-admission"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Rules vanished unreported on a router parse error and process checks failed open on internal error (case to avoid).",
+   "quote": "Process checks also fail open on any internal error (`check_process.py`).",
+   "limits": "Inferred from the code; not run.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "grader-surfaces-uncertainty",
+    "declarative-structural-checks",
+    "unparseable-output-is-error-not-zero",
+    "guard-fails-closed",
+    "stop-hook-gate-with-release"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Key each instruction segment by a hash of heading path plus text so regeneration touches only edited sections.",
+   "quote": "Markdown becomes leaf segments keyed by a hash of heading path plus text, so regeneration touches only edited sections.",
+   "limits": null,
+   "candidates": [
+    "workspace-path-invariants",
+    "stop-reuse-at-first-input-mismatch",
+    "raw-value-summary-key",
+    "validate-copy-out-paths",
+    "removing-correct-pointer-cost-most-tokens",
+    "load-proof-by-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce command rules with PATH shims that check, then exec the real binary; an absolute path bypasses them.",
+   "quote": "PATH shims are bypassed by an absolute path",
+   "limits": null,
+   "candidates": [
+    "enforce-no-network-by-principal",
+    "egress-locked-no-push-pod",
+    "network-block-held-hook-ignored",
+    "exclude-environment-faults-from-comparisons",
+    "command-regex-then-model-confirm",
+    "write-command-plus-diff-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An unattended agent that blocks on a check with about one false flag in six stalls; false blocks are a cost of adding checks.",
+   "quote": "An unattended lane that blocks on that rate stalls.",
+   "limits": "Inferred.",
+   "candidates": [
+    "within-task-quality-and-cost-variation",
+    "observation-checks-caught-failures",
+    "malware-drove-installed-agent-clis",
+    "list-checks-not-reviewed",
+    "parser-returns-fix-flags",
+    "per-check-run-log"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "LLM-written check code is run through exec() with full user rights (case to avoid).",
+   "quote": "LLM-written Python run through `exec()` with full user rights.",
+   "limits": null,
+   "candidates": [
+    "enforce-no-network-by-principal",
+    "generated-test-filter-chain",
+    "planted-ground-truth",
+    "content-keeps-its-trust-tier",
+    "guard-fails-closed",
+    "checker-sees-intent-not-code"
+   ]
+  }
+ ]
+}

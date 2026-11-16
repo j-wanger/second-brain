@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md",
+ "in_scope": true,
+ "summary": "A practitioner post and repo on per-rule fresh-context LLM reviewer gates (Orca flow) inside a Claude coding loop, trading PR latency for correctness.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Instruction-file lines repeating style rules did not stick for a coding agent, so each complaint was written once as an automated check run on the agent's work.",
+   "quote": "The author kept repeating the same style complaints to Claude, and CLAUDE.md lines did not stick. He wanted each complaint written once as a check.",
+   "limits": "No defect counts and no token cost reported.",
+   "candidates": [
+    "agents-route-around-stale-rules",
+    "memory-systems-hurt-by-volume",
+    "prompt-prohibition-delays-hacking",
+    "lint-changed-lines-only",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "One reviewer rule per file phrased 'Flag X. Not: Y.', a file-path regex drops irrelevant reviewers deterministically, an LLM picks among the rest, each reviewer a fresh-context agent.",
+   "quote": "Rules live in `.orca/reviewers/*.md`, 11 files, phrased \"Flag X. Not: Y.\" A `files:` regex drops irrelevant reviewers deterministically. An LLM picker chooses among the rest",
+   "limits": "Reviewer and coder share one model family.",
+   "candidates": [
+    "collect-out-of-diff-context-first",
+    "llm-mutants-realistic-but-less-valid",
+    "command-regex-then-model-confirm",
+    "pruning-ignored-rules-raised-action",
+    "collapse-check-on-rewrite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Review-fix loop stops on a clean round, a fixer that fixed nothing, or a cap of 5 turns; the fixer may decline a finding with a reason, and open findings are carried forward and reported, not dropped.",
+   "quote": "`orca/review/ReviewLoop.scala` stops on a clean round, a fixer that fixed nothing, or the cap. The fixer may decline a finding with a reason. Open findings carry forward with that reason.",
+   "limits": null,
+   "candidates": [
+    "review-rounds-until-nothing-new",
+    "grade-review-by-fix-outcome",
+    "pass-streak-accepts-flake-fix",
+    "obvious-fix-recovers-most-loop-gain",
+    "finding-tool-rejects-out-of-scope"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic checks feed findings into the same fixer path as LLM reviewers.",
+   "quote": "`claude/orca-checks.scala` adds one deterministic `ReviewCheck`, a commit-message scan. Its findings reach the fixer like a reviewer's",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "extra-verify-stage-mostly-recalibrates",
+    "grade-review-by-fix-outcome",
+    "one-finding-schema",
+    "submission-checks-as-tool-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reviewers in the next round are not told what was fixed.",
+   "quote": "Reviewers are not told what was fixed.",
+   "limits": "Value not measured.",
+   "candidates": [
+    "fixed-parent-accumulated-feedback",
+    "bounded-correction-rounds",
+    "summaries-told-next-context-to-hide",
+    "review-rounds-until-nothing-new",
+    "retry-counts-only-if-rerun-ran"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM reviewer rule did not hold: a later agent PR reintroduced the forbidden test names widely, contrary to the claim a caught pattern never gets through again.",
+   "quote": "A rule leaked. PR #70 reintroduced test names `tests.md` forbids, and they were widespread.",
+   "limits": "Single repo observation.",
+   "candidates": [
+    "report-silent-watcher-caught",
+    "probe-each-found-route",
+    "retry-counts-only-if-rerun-ran",
+    "prompt-only-witness-reviewer",
+    "hide-the-evaluated-design"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A rule moved up a ladder: an LLM reviewer rule was replaced by a compile-time check two days later and its text deleted; rules otherwise arrived one at a time after the first offense.",
+   "quote": "A rule was promoted. PR #76 added a reviewer rule on 2026-11-06. PR #91 replaced it with a compile-time check two days later and deleted the text.",
+   "limits": "Single repo.",
+   "candidates": [
+    "harnesses-moving-policy-into-hooks",
+    "mined-rule-taxonomy-raised-precision",
+    "obsolete-tests-outlive-their-code",
+    "cheapest-component-ladder",
+    "survivor-effect-at-check-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prose describing a check drifted from the code: the README says the commit check flags long subjects while the code deliberately does not.",
+   "quote": "The prose drifted. `claude/README.md` says the commit check flags long subjects. The code says it deliberately does not.",
+   "limits": null,
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "answer-in-prose-then-convert",
+    "well-formed-but-wrong-on-easy-controls",
+    "formatter-contract-checker",
+    "context-gain-task-prompt-drifted"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Per-task review gates cost 30 to 120 minutes per PR over 50+ PRs, with no evidence that fewer defects reached main.",
+   "quote": "The 30 to 120 minutes per PR is real, and nothing shows fewer defects reached main.",
+   "limits": "No defect counts or token cost reported.",
+   "candidates": [
+    "verbatim-rag-matches-memory-systems",
+    "runtime-evidence-beat-transcript-detector",
+    "review-tools-union-beats-best",
+    "disclosed-formatter-cut-overclaims",
+    "significant-gate-still-deletes-costly-safeguards"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The nominal gate is soft: the PR opens anyway listing open findings, so the human merge is the real gate.",
+   "quote": "The gate is softer than the post claims. `openPrIfGitHub` opens the PR anyway and lists open findings in its body. The human merge is the real gate.",
+   "limits": null,
+   "candidates": [
+    "online-rate-plus-offline-benchmark",
+    "gold-set-mostly-from-two-producers",
+    "effective-false-positive",
+    "clt-interval-undercovers",
+    "verify-at-stop-before-pr"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mine past human review comments into reviewer rules, refusing to run below about 20 reviewed PRs; frequency ranks rules but never gates them.",
+   "quote": "The post's bootstrap prompt mines human review comments into rules. Two parts transfer. It refuses to run below about 20 reviewed PRs. Frequency ranks rules but never gates them.",
+   "limits": null,
+   "candidates": [
+    "mined-rule-taxonomy-raised-precision",
+    "llm-review-resolution-below-human",
+    "pruning-ignored-rules-raised-action",
+    "review-tools-union-beats-best",
+    "clean-context-reviewer-reports"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run only targeted tests per task during the agent loop, the full suite once at the end, with CI as backstop.",
+   "quote": "Per task the brief allows targeted tests only. The full suite runs once at the end, then the PR opens. CI is the backstop.",
+   "limits": "One practitioner's choice, not evidence it catches enough (inferred).",
+   "candidates": [
+    "run-only-covering-tests-per-mutant",
+    "selected-tests-passed-full-suite-failed",
+    "full-suite-once-on-merge-commit",
+    "evaluate-each-commit",
+    "repeat-and-shuffle-suite"
+   ]
+  }
+ ],
+ "none_reason": null
+}

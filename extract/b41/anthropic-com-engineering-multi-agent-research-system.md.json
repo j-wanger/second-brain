@@ -1,0 +1,190 @@
+{
+ "source": "notes/items/anthropic-com-engineering-multi-agent-research-system.md",
+ "in_scope": true,
+ "summary": "Anthropic engineering post on its orchestrator-worker multi-agent research system: delegation, effort scaling, evaluation and reliability lessons.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A multi-agent research setup beat single-agent Opus 4 by 90.2% on an internal eval.",
+   "quote": "Headline numbers (post, internal evals): the multi-agent setup beat single-agent Opus 4 by 90.2%.",
+   "limits": "One internal eval set, no published method details.",
+   "candidates": [
+    "multi-agent-helped-only-weak-model",
+    "internal-network-key-gateway",
+    "critic-flips-below-random-on-new-model",
+    "tuned-single-agent-beat-scaling-per-token",
+    "chained-tasks-dropped-pass-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On BrowseComp, token usage alone explained 80% of score variance; tokens, tool-call count and model choice together explained 95%.",
+   "quote": "On BrowseComp, token usage alone explained 80% of score variance; tokens, tool-call count and model choice together explained 95%.",
+   "limits": null,
+   "candidates": [
+    "log-tokens-not-dollars",
+    "tokens-track-turns",
+    "trained-selective-invocation",
+    "trajectory-skills-raised-score",
+    "split-noise-is-binomial"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents use about 4x the tokens of chat and multi-agent systems about 15x; this suits parallel high-value tasks, not most tightly coupled coding.",
+   "quote": "Agents use about 4x the tokens of chat; multi-agent about 15x. The authors say this suits parallel, high-value tasks, and not most coding, which is tightly coupled.",
+   "limits": null,
+   "candidates": [
+    "token-shares-mislead-on-dollars",
+    "verbatim-rag-matches-memory-systems",
+    "installed-skills-opened-half-the-time",
+    "matched-compute-claim-unverified",
+    "real-faults-mostly-coupled-to-mutants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each subagent brief carries an objective, output format, background, key questions, sources to use and avoid, tools and scope limits; vague briefs caused duplicated work and drift.",
+   "quote": "each subagent brief must carry one core objective, an expected output format, background on how it fits the plan, key questions, starting sources and sources to avoid, which tools to use, and scope limits.",
+   "limits": null,
+   "candidates": [
+    "generous-judge-passed-vague-answers",
+    "answers-code-reads-go-through-typed-tools",
+    "tool-output-states-its-limits",
+    "run-log-as-git-notes",
+    "scope-judge-vetoed-then-dropped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Delegation sufficiency test: if every subagent followed its brief well, the combined results must answer the question.",
+   "quote": "The prompt adds a sufficiency test: if every subagent followed its brief well, the results together must answer the question.",
+   "limits": null,
+   "candidates": [
+    "byte-cap-always-paid-components",
+    "generated-task-solvable-gate",
+    "well-formed-but-wrong-on-easy-controls",
+    "split-noise-is-binomial",
+    "standing-gradeability-sweep"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Written rules scale subagent count to query complexity (1, 2-3, 3-5, 5-10, cap 20), preferring fewer, more capable subagents.",
+   "quote": "written rules map query complexity to subagent count: 1, 2-3, 3-5, 5-10, with a hard cap of 20. It says \"prefer fewer, more capable subagents\".",
+   "limits": "Tuned for web research breadth.",
+   "candidates": [
+    "stateless-subagents",
+    "reminder-catalog-by-run-mode",
+    "erosion-and-verbosity-metrics",
+    "refuse-out-of-bounds-written-test",
+    "completeness-query-before-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each subagent sets a tool-call budget and stops on diminishing returns, with a hard termination at 20 calls or 100 sources.",
+   "quote": "each subagent sets a tool-call budget (under 5 to about 15) and stops at about 15 calls. It is terminated at 20 calls or 100 sources.",
+   "limits": null,
+   "candidates": [
+    "hard-cap-by-default",
+    "preamble-times-steps-sets-bill",
+    "budget-match-closed-little-gap",
+    "three-outcome-tool-guardrail",
+    "hide-later-calls-when-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Subagents must flag speculation, aggregators and marketing language and report source problems rather than present them as fact.",
+   "quote": "subagents must mark speculation, aggregators and marketing language, and report problems with sources rather than present them as fact.",
+   "limits": null,
+   "candidates": [
+    "stale-use-probe",
+    "soft-isolation-leaked-source",
+    "known-answer-controls-for-oracle",
+    "coverage-grows-with-samples",
+    "memory-fit-for-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A tool-testing agent that used a flawed tool, diagnosed it and rewrote its description made later agents finish tasks 40% faster.",
+   "quote": "a tool-testing agent used a flawed tool, diagnosed it and rewrote its description. Later agents finished tasks 40% faster.",
+   "limits": null,
+   "candidates": [
+    "extreme-mutation-cheap-but-coarse",
+    "faster-search-barely-moved-wall-clock",
+    "one-line-made-agents-use-the-browser",
+    "terminal-bench-tasks-mostly-flawed",
+    "harness-input-dwarfs-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Starting evaluation with about 20 real queries sufficed because early effect sizes were large.",
+   "quote": "they started with about 20 real queries, because early effect sizes were large.",
+   "limits": null,
+   "candidates": [
+    "retrieval-fixture",
+    "seed-context-pilot",
+    "lone-agent-claimed-done-early",
+    "real-faults-mostly-coupled-to-mutants",
+    "criteria-barely-beat-random-on-llm-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM-judge rubric missed problems humans caught, such as a preference for content-farm sources.",
+   "quote": "Humans caught what the judge missed, such as a preference for content-farm sources.",
+   "limits": null,
+   "candidates": [
+    "judge-missed-most-human-flags",
+    "holdout-split-misses-heuristics",
+    "self-preference-tracks-quality",
+    "transcript-monitors-miss-cheats",
+    "checksum-caught-replay-mismatch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Because errors compound in stateful agent runs, resume from checkpoints instead of restarting; roll out new versions gradually.",
+   "quote": "errors compound in stateful runs, so they resume from checkpoints instead of restarting.",
+   "limits": null,
+   "candidates": [
+    "compound-terms-as-phrases",
+    "small-n-needs-exact-intervals",
+    "pin-metric-tool-version",
+    "exclude-environment-faults-from-comparisons",
+    "stop-reuse-at-first-input-mismatch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Subagents write artifacts to a filesystem and pass back references instead of relaying full content through the lead.",
+   "quote": "subagents write artifacts to a filesystem and pass back references, which avoids a \"game of telephone\".",
+   "limits": null,
+   "candidates": [
+    "results-via-file-not-stdout",
+    "stop-on-repeated-failure-signature",
+    "share-full-traces-between-agents",
+    "diff-references-for-spec-gaps",
+    "typed-moves-kept-retention"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The lead saves its plan to external memory because context truncates; long tasks summarize finished phases into memory and start fresh subagents with handoffs.",
+   "quote": "Long tasks summarize finished phases into memory and start fresh subagents with handoffs.",
+   "limits": null,
+   "candidates": [
+    "rewrite-scratchpad-not-append",
+    "plan-as-retrieval-query",
+    "stateless-subagents",
+    "memory-timing-schedule",
+    "recovery-note-after-compaction"
+   ]
+  }
+ ],
+ "none_reason": null
+}

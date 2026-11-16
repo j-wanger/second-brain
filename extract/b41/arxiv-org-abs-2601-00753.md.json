@@ -1,0 +1,147 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-00753.md",
+ "in_scope": true,
+ "summary": "MSR 2026 short paper predicting which agent-written pull requests will draw high review effort, with code-vs-paper discrepancies checked in its replication package.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Change size, mostly added lines, carries almost all the signal for predicting how much review an agent-written pull request will need.",
+   "quote": "The usable result is narrow: size, mostly added lines, carries almost all the signal.",
+   "limits": "Repo-disjoint size-alone AUC drops to 0.65; suspected leakage.",
+   "candidates": [
+    "on-request-skills-lose-at-fetching",
+    "diff-filter-scope",
+    "joint-retune-after-structure-change",
+    "pr-under-prompter-identity",
+    "code-survival-label",
+    "constraint-text-loss-no-violations"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Predicting high review effort on 33,707 agent PRs: temporal-split AUC 0.957 vs 0.933 for size alone; repo-disjoint 0.83 vs 0.65; CodeBERT on the description 0.52.",
+   "quote": "temporal split AUC 0.957; size alone, log(total changes), 0.933. Repo-disjoint: full model 0.83, size alone 0.65. CodeBERT on the description: 0.52.",
+   "limits": "Temporal split not in the package; post-feedback commits may leak into size; effort is message count not time.",
+   "candidates": [
+    "co-failure-predictor-leaky-split",
+    "turn-metric-not-portable",
+    "pooled-auc-measures-difficulty",
+    "split-half-rank-agreement",
+    "fresh-from-description-operator",
+    "routing-description-train-split"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reviewing the top 20% of predicted PRs catches 69% of high-cost ones; within size quartiles AUC is 0.82-0.96, but small-quartile precision at 20% is 0.035.",
+   "quote": "Reviewing the top 20% catches 69% of high-cost PRs. Within size quartiles AUC is 0.82-0.96 (Table 4), but small-quartile precision at 20% is 0.035",
+   "limits": "The 69% uses a model including num_commits, which grows with review rounds (inferred).",
+   "candidates": [
+    "pooled-auc-measures-difficulty",
+    "review-ensemble-gain-raised-volume",
+    "selection-halved-cost-at-high-recall",
+    "benchmark-signals-fail-on-real-outcomes",
+    "significant-gate-still-deletes-costly-safeguards",
+    "similar-distractors-hurt-picking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "28.3% of agent PRs merge in under a minute and are smaller (median 68 vs 104 lines); ghosting, the agent going silent after feedback, is 3.8% of rejected PRs with feedback.",
+   "quote": "28.3% merge in under a minute; they are smaller (median 68 vs 104 lines) and touch config less. Ghosting is 3.8% of rejected PRs with feedback.",
+   "limits": "Package README reports 64.5% ghosting and paper elsewhere says 10%.",
+   "candidates": [
+    "agent-tests-miss-own-changes",
+    "uncovered-lines-feedback",
+    "shared-seed-world-failed-many-prs",
+    "changed-lines-mostly-unrun",
+    "unique-line-coverage-score",
+    "on-request-skills-lose-at-fetching"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count added and deleted lines separately; a total-change rule flags deletion-heavy cleanup changes that are wanted.",
+   "quote": "Count additions and deletions apart.",
+   "limits": null,
+   "candidates": [
+    "edit-flags-were-cleanup",
+    "propagate-invalidation",
+    "cut-instead-question-on-fixes",
+    "rule-deletion-passed-sampled-gate",
+    "per-file-context-budgets",
+    "deletion-manifest-for-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At the first build, report deleted test files and test cases against the brief's allowed-deletion list, putting the check at the moment of failure.",
+   "quote": "Report deleted test files and test cases at build 1.",
+   "limits": "Proposed by the note; the paper finds a test-touch flag adds signal beyond size.",
+   "candidates": [
+    "named-removal-list-checked-at-end",
+    "deletion-manifest-for-reviewer",
+    "label-flake-by-changed-code-coverage",
+    "refuse-unnamed-test-removals",
+    "sole-run-files-before-deleting",
+    "raw-failures-catch-up-with-clusters"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stratify scores by patch size before crediting a variant, so one that only shrinks output does not win.",
+   "quote": "stratify scores by patch size before crediting a gene, as Table 4 does, so a gene that only shrinks output does not win.",
+   "limits": null,
+   "candidates": [
+    "cheap-baselines-before-crediting-search",
+    "planned-denominator-strict-variant",
+    "minimise-patch-by-removal",
+    "log-compaction-per-run",
+    "effective-size-per-comparison",
+    "compare-test-writers-at-matched-size"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A hard size cap forces work splits that each pay fixed overhead, so the median per unit can fall while total time rises, gaming the measure.",
+   "quote": "Median lane hours could fall while total hours rise, which games the measure.",
+   "limits": "Inferred; unmeasured.",
+   "candidates": [
+    "coverage-weak-once-size-fixed",
+    "vary-only-the-topology",
+    "judge-excused-retry-loops",
+    "noise-rises-with-concurrency",
+    "agent-closes-one-mutant-gap",
+    "generation-unit-size-matters"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Paper's practical rule: flag PRs over 500 additions, fast-fail PRs without a plan, close after 14 days.",
+   "quote": "flag PRs over 500 additions, fast-fail PRs without a plan, close after 14 days.",
+   "limits": "Plan regex in code is looser than the paper states.",
+   "candidates": [
+    "edit-flags-were-cleanup",
+    "auto-close-by-silence",
+    "rule-file-layout-no-effect",
+    "watched-honeypot-folder",
+    "flag-unseen-failure-lines",
+    "model-audit-of-passing-logs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The replication package diverges from the paper (looser plan regex, no temporal split, other ghosting numbers) and cannot run as shipped.",
+   "quote": "The pipeline cannot run as shipped: no script writes the `valid_features.csv` it reads.",
+   "limits": null,
+   "candidates": [
+    "one-parser-for-retry-and-verdict",
+    "layer-scanners-with-disjoint-coverage",
+    "orchestration-realm-blocks-nondeterminism",
+    "text-log-parsing-misattributes",
+    "harnesses-ship-weekly",
+    "regex-audit-for-task-names"
+   ]
+  }
+ ]
+}

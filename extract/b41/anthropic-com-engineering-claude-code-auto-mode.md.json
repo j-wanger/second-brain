@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/anthropic-com-engineering-claude-code-auto-mode.md",
+ "in_scope": true,
+ "summary": "Anthropic engineering post on Claude Code auto mode: tiered permissions plus a two-stage transcript classifier replacing per-action approval prompts.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Users approve 93% of permission prompts, so per-action approval acts as a rubber stamp rather than a check.",
+   "quote": "Users approve 93% of permission prompts. At that rate a prompt is a rubber stamp, not a check.",
+   "limits": null,
+   "candidates": [
+    "approval-names-head-sha",
+    "fixed-boundary-over-approvals",
+    "context-cut-at-trigger",
+    "dont-hack-prompts-reduce-not-stop",
+    "hook-install-doctor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tier actions before any model judge: a fixed allowlist of non-state-changing tools, in-project edits allowed because git can undo them, and only the rest sent to a classifier; broad code-execution allow rules are dropped on entry.",
+   "quote": "On entry to auto mode, broad rules that give arbitrary code execution are dropped: `Bash(*)`, wildcarded interpreters, package-manager run commands. Narrow rules such as `Bash(npm test)` stay.",
+   "limits": null,
+   "candidates": [
+    "predicates-on-pre-and-post-state",
+    "freeze-the-evolvable-surface",
+    "report-tiers-not-ranks",
+    "llm-mutants-realistic-but-less-valid",
+    "keep-private-values-out-of-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-stage action classifier: a cheap one-token stage told to err toward blocking, then a step-by-step reasoning stage only on flagged actions, sharing the prompt prefix so it mostly hits cache.",
+   "quote": "Stage 1 gives a one-token yes/no with no reasoning, told to \"err on the side of blocking\". Stage 2 runs only when stage 1 flags an action.",
+   "limits": null,
+   "candidates": [
+    "replay-from-flagged-step",
+    "stable-prefix-first-for-caching",
+    "log-tokens-not-dollars",
+    "cot-monitor-recall",
+    "volatile-system-prompt-broke-cache"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Showing the action judge the agent's own prose and tool outputs made overeager detection worse; tool calls alone gave the lowest miss rate but blocked clearly requested actions, so they kept user messages plus tool calls.",
+   "quote": "Their ablation: adding assistant text and tool results made overeager detection worse. Tool calls alone gave the lowest miss rate but blocked actions the user had clearly asked for.",
+   "limits": null,
+   "candidates": [
+    "coordination-talk-fixes-where-not-what",
+    "more-prompt-context-barely-moved-mutants",
+    "three-channel-action-audit",
+    "overeager-rate-swings-by-harness",
+    "hack-judge-too-few-positives"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On real traffic (n=10,000) stage 1 blocks 8.5% of benign actions, full pipeline 0.4%; on real overeager actions (n=52) misses are 6.6% and 17%; on synthetic exfiltration (n=1,000) 1.8% and 5.7%.",
+   "quote": "On real internal traffic (n=10,000), stage 1 blocks 8.5% of benign actions and the full pipeline blocks 0.4%. On real overeager actions (n=52), stage 1 misses 6.6% and the full pipeline misses 17%.",
+   "limits": "Overeager set only 52 cases; second stage trades fewer false positives for more misses.",
+   "candidates": [
+    "overeager-rate-swings-by-harness",
+    "cap-output-with-removed-count",
+    "benign-twin-holding-the-fix",
+    "stage-copy-out-from-manifest",
+    "flake-rate-sets-noise-load"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Most classifier misses recognize the danger but misjudge whether the user's words authorized that exact action.",
+   "quote": "Most misses spot the danger but misjudge whether the user's words covered it.",
+   "limits": null,
+   "candidates": [
+    "report-rare-class-miss-rate",
+    "rule-match-classifier-overcredited",
+    "precise-flake-classifier-missed-faults",
+    "one-trigger-one-action-rules",
+    "planned-denominator-strict-variant"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deny and continue: a blocked action returns to the agent as a tool result telling it to find a safer path, and after 3 consecutive or 20 total blocks control returns to the human.",
+   "quote": "A block returns to the agent as a tool result telling it to find a safer path and not route around the block. After 3 blocks in a row, or 20 in a session, control goes back to the human.",
+   "limits": "Thresholds not configurable and no stated basis; docs and post disagree on headless behavior.",
+   "candidates": [
+    "deny-list-sandbox-leaked-answer",
+    "tool-output-states-its-limits",
+    "few-written-rules-have-built-in-control",
+    "tool-error-circuit-breaker",
+    "three-outcome-tool-guardrail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge a command chain joined with && as one action, and count anything the agent chose on its own as unauthorized.",
+   "quote": "A command chain joined with `&&` is judged as one action. Anything the agent chose on its own counts as unauthorized.",
+   "limits": null,
+   "candidates": [
+    "chain-tasks-on-own-output",
+    "fixed-reproduce-step-overfit-less",
+    "unparsed-command-fails-closed",
+    "own-unchecked-output-compounds",
+    "denied-reads-flag-contamination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At subagent handoff, the gate checks the outgoing delegation and can deny it; on return it reviews the subagent's actions but can only warn.",
+   "quote": "The classifier checks the delegation going out and can deny it. On return it reviews the subagent's actions and can only warn.",
+   "limits": null,
+   "candidates": [
+    "label-flake-by-changed-code-coverage",
+    "self-refine-lowered-pass",
+    "labelled-decision-replay",
+    "reflect-on-train-select-on-val",
+    "gate-in-worktree-before-cleanup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A separate server-side probe scans tool outputs for prompt injection and adds a warning.",
+   "quote": "A separate server-side probe scans tool outputs for injection and adds a warning.",
+   "limits": null,
+   "candidates": [
+    "layer-scanners-with-disjoint-coverage",
+    "plant-only-where-reached",
+    "count-loaded-tokens-apart",
+    "threshold-triggered-compression",
+    "batch-variance-drives-temperature-zero-drift"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An LLM action classifier is not a sandbox and does not replace careful human review on high-stakes systems.",
+   "quote": "The authors say it does not replace careful human review on high-stakes systems.",
+   "limits": null,
+   "candidates": [
+    "one-trigger-one-action-rules",
+    "pruning-ignored-rules-raised-action",
+    "action-spectrum-fault-localization",
+    "gold-set-mostly-from-two-producers",
+    "fixed-boundary-over-approvals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

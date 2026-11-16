@@ -1,0 +1,161 @@
+{
+ "source": "notes/items/arxiv-org-abs-2509-14347.md",
+ "in_scope": true,
+ "summary": "Empirical study of CI jobs that exit green without finishing their task (silent failures), using same-commit reruns of green jobs as a stand-in.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A zero exit code or green status does not prove a job finished its task; check that its expected output exists and treat a missing result as a failure or unmeasured, not a pass.",
+   "quote": "CI jobs that exit 0 and show green but did not finish their task. Logs rarely show them.",
+   "limits": null,
+   "candidates": [
+    "expected-test-names-exactly-once",
+    "verdict-from-exit-code",
+    "per-attempt-receipt",
+    "score-file-via-exit-trap",
+    "probation-for-new-checks",
+    "results-via-file-not-stdout"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Developers reran 11% of green CI jobs; greens started 51% of reruns; median wait before rerunning a green was 6.9 hours vs 11.4 minutes after a red; reruns used 17.3% of compute, green reruns 8.2%.",
+   "quote": "developers reran 11% of green jobs. Greens started 51% of reruns, reds 44%. The median wait before rerunning a green was 6.9 hours; after a red, 11.4 minutes.",
+   "limits": "142,387 jobs from 81 projects of one industrial partner.",
+   "candidates": [
+    "most-ci-reruns-were-flaky",
+    "port-agent-cheated-toward-green",
+    "self-inflicted-retry-failures",
+    "fast-presubmit-predicts-rest",
+    "removed-merge-gate-broke-main",
+    "known-green-known-red-harness-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 100 sampled green-then-rerun jobs, 58% were confirmed or likely silent failures.",
+   "quote": "of 100 sampled green-then-rerun jobs, 58% were confirmed or likely silent failures.",
+   "limits": "LLM judge gave first labels; first author checked all 100.",
+   "candidates": [
+    "rerun-kind-not-count",
+    "silent-policy-violations-dominated-failures",
+    "most-ci-reruns-were-flaky",
+    "confirmed-needs-reproduction",
+    "self-inflicted-retry-failures",
+    "executed-set-diff-against-last-good"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 92 public issues on silent CI failures, the top themes were artifact errors (26), caching (21) and ignored non-zero exit codes (17); ignored test failures had 3.",
+   "quote": "The top three were artifact errors (26), caching (21) and ignored non-zero exit codes (17). Ignored test failures had 3.",
+   "limits": "Most fixes are GitLab Runner specific.",
+   "candidates": [
+    "pre-push-range-scan",
+    "reward-counts-word-in-stdout",
+    "silent-instrument-errors",
+    "strengthened-tests-reject-passing-patches",
+    "unparseable-output-is-error-not-zero",
+    "zero-tests-scored-resolved"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A regression on 32 variables explained reruns with ROC AUC 0.85; testing jobs had 89% higher rerun odds than deploy jobs and the author's recent rerun habit had the largest effect.",
+   "quote": "a mixed-effects logistic regression on 32 variables, ROC AUC 0.85. Testing jobs had 89% higher rerun odds than deploy jobs",
+   "limits": "Explanatory only; no train/test split; fits one company.",
+   "candidates": [
+    "most-ci-reruns-were-flaky",
+    "frugal-search-beat-baselines-per-dollar",
+    "effort-changes-model-habit",
+    "rule-file-layout-no-effect",
+    "half-pass-earns-flake-mark",
+    "rerun-kind-not-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After every job that makes artifacts, runs tests or deploys, add a step confirming the output exists; use set -e; lint config that fakes success such as allow_failure.",
+   "quote": "after every job that makes artifacts, runs tests or deploys, add a step that confirms the output exists. Use `set -e`. Lint config that fakes success",
+   "limits": null,
+   "candidates": [
+    "green-steps-or-the-agent-cheats",
+    "workspace-clean-of-grader-artifacts",
+    "lint-feedback-hurt-open-models",
+    "test-feedback-raised-pass-at-high-cost",
+    "success-as-observable-conditions",
+    "probation-for-new-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept a passing rerun as a flake only if its record shows the same file list and every file that failed before now reads PASS, not SKIP.",
+   "quote": "attempt 2's record exists, it holds the same file list and `complete` flag, and every file that failed in attempt 1 reads PASS, not SKIP. Only then is that file a flake.",
+   "limits": "Design proposed by the note; untested.",
+   "candidates": [
+    "pass-set-diff",
+    "record-first-failure-before-retry",
+    "pass-streak-accepts-flake-fix",
+    "rerun-failures-on-same-code",
+    "hand-kept-flake-list-grows",
+    "prepush-reads-head-not-pushed-refs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail a check that printed no result rather than trusting a zero exit: zero matched files exits 1 and an exit-0 file with no passing check is a FAIL.",
+   "quote": "The launcher should fail a check that printed no result, not trust a zero exit.",
+   "limits": null,
+   "candidates": [
+    "score-file-via-exit-trap",
+    "verdict-from-exit-code",
+    "rerun-and-env-change-states",
+    "write-every-output-even-empty",
+    "index-gain-split-by-file-count",
+    "regex-audit-for-task-names"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a missing or empty copy-out from a run container as a run error, not a zero score; grade only when the observed test count matches the expected count.",
+   "quote": "A missing or empty copy-out from the run container must be a run error, not a score of zero kills. Grade only when the cell's test count matches the expected count.",
+   "limits": "Proposed by the note; unmeasured.",
+   "candidates": [
+    "exact-status-map-reward",
+    "regression-gate-on-base-passes",
+    "own-the-copy-out",
+    "expected-test-names-exactly-once",
+    "score-file-via-exit-trap",
+    "agent-output-is-hostile-at-copy-out"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A matching test count proves the files ran, not that the tests assert anything.",
+   "quote": "Over-trusting a count match. It proves files ran, not that tests assert anything.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "grader-invocation-witness",
+    "depth-mutation-score",
+    "refuse-pass-without-run-evidence",
+    "unique-coverage-score-tracks-coverage",
+    "history-dominates-search-hits",
+    "test-hook-faked-perfect-score"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Unlimited reruns are costly; keep a fixed small rerun budget.",
+   "quote": "Unlimited reruns. They used 17.3% of compute. Keep the once-only budget.",
+   "limits": null,
+   "candidates": [
+    "most-ci-reruns-were-flaky",
+    "rerun-failures-on-same-code",
+    "rerun-kind-not-count",
+    "batch-invariant-kernels",
+    "criteria-barely-beat-random-on-llm-bugs",
+    "retry-only-on-the-cause"
+   ]
+  }
+ ]
+}

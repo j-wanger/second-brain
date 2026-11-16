@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/nodejs-org-api-test-html.md",
+ "in_scope": true,
+ "summary": "Notes on the Node.js built-in test runner docs and source: watch-affected selection, sharding, rerun-failures, tags and isolation.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Select affected tests by runtime fact: the runner records which modules each test process loaded and reruns only the owners of a changed module.",
+   "quote": "So \"affected\" means modules the test process itself loaded on its last run.",
+   "limits": "Blind to modules loaded by spawned processes and to files read as text; experimental.",
+   "candidates": [
+    "coverage-deps-include-mocks",
+    "reverse-dependency-test-selection",
+    "coverage-selection-with-safety-rules"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Import-graph or coverage-based test selection misses tests that build paths in pieces, read files as text, or fail only on one platform; run those in an always-run set.",
+   "quote": "Neither an import graph nor coverage catches those (inferred). They belong in an always-run pack, not a smarter selector.",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "coverage-selection-misses-import-time-code",
+    "static-test-selection-against-run-all",
+    "dynamic-selection-time-vs-run-all",
+    "quick-suite-always-slow-tiers-by-path"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rerun only failed tests by recording passed tests keyed by file:line:column and replaying them as no-ops on the next run.",
+   "quote": "Each passed test is keyed by relative `file:line:column`, plus a counter for duplicate keys.",
+   "limits": "The file process still starts and its top-level code still runs.",
+   "candidates": [
+    "guarded-failed-part-rerun",
+    "rerun-and-env-change-states",
+    "coverage-selection-with-safety-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rerun only failed files during iteration, then the full selection once before review; a partial rerun is never merge evidence.",
+   "quote": "Keep the failed-file list from the suite record, rerun just those, then the full selection once before review. It is never land evidence.",
+   "limits": "Passes only if logs show rounds spent rerunning green files; unmeasured.",
+   "candidates": [
+    "selected-tests-passed-full-suite-failed",
+    "guarded-failed-part-rerun",
+    "freeze-accepted-stages"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Read structured event records, never human-facing reporter text, when a program consumes test or verdict output.",
+   "quote": "the docs warn that reporter text \"should not be relied on programmatically\". Read `TestsStream` events instead.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "text-log-parsing-misattributes",
+    "deterministic-parse-cascade"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Round-robin sharding by file position moves other files between shards when a file is added; a stable hash is stabler.",
+   "quote": "Round-robin, so adding a file moves others between shards.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Give each test a stable id (file:line:col) via a structured reporter so a grader can tally which test killed which planted bug without a custom parser.",
+   "quote": "give a stable per-test id (`file:line:col`). A grader can tally which test killed which mutant with no custom parser.",
+   "limits": "Proposed, untested.",
+   "candidates": [
+    "per-bug-kill-record",
+    "grader-mutation-outcome-classes"
+   ]
+  }
+ ]
+}

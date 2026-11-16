@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/nx-dev-docs-concepts-sync-generators.md",
+ "in_scope": true,
+ "summary": "Notes on Nx sync generators and nx sync:check for keeping committed derived files in sync, read with Nx source.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Detect drift of derived files with a dry-run overlay that records writes and drops a write whose bytes equal the file on disk; any remaining change means out of sync.",
+   "quote": "`FsTree` records each write. A write whose bytes equal the file on disk drops the record",
+   "limits": "Docs and code disagree on CI behaviour.",
+   "candidates": [
+    "write-command-plus-diff-check",
+    "hash-bound-doc"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On drift in a non-interactive shell (such as an agent), exit 1 with the check's message, per-item details and one fix command, so the agent can act without reading the script.",
+   "quote": "In a non-TTY shell, such as an agent, it prints the message and exits 1.",
+   "limits": null,
+   "candidates": [
+    "lint-message-names-the-fix",
+    "feedback-names-the-failure",
+    "rule-id-in-check-message"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report a crashed generator with its own message, separate from out-of-date files.",
+   "quote": "A generator that throws gets its own message, \"probably out of sync because a sync generator failed\", separate from drift.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "fault-versus-bad-answer",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not show agents failure text that explains how to disable the check; it invites turning the check off. Keep the escape hatch with the owner.",
+   "quote": "Shown to a builder agent, that invites turning the check off.",
+   "limits": "Note author's judgment, unobserved.",
+   "candidates": [
+    "escape-hatch-cuts-cheating",
+    "restraint-needs-a-missing-permission",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Nx docs say a CI task run fails when out of sync, but current code returns early in CI, so only an explicit sync:check step guards CI.",
+   "quote": "The docs say a CI task run fails when out of sync. Current master returns early when `isCI()`, so in CI the only guard is an explicit `nx sync:check` step.",
+   "limits": "When it changed is unverified.",
+   "candidates": [
+    "docs-disagree-with-code",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Sync checks reran after every edit took 27 to 36 seconds per run at 2.4k projects.",
+   "quote": "27 to 36 seconds per run at 2.4k projects, rerun after every edit",
+   "limits": "From an open issue.",
+   "candidates": [
+    "post-merge-regeneration-costs",
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Commit derived files only when a foreign tool reads them from disk; when only your own tools read them, generate on read and drop the freshness check.",
+   "quote": "when only our own tools read a file, generate it on read.",
+   "limits": null,
+   "candidates": [
+    "rederive-flags-at-read",
+    "derived-knowledge-checkable-against-origin",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A freshness check on generated files is honest only when the generator is deterministic across machines; otherwise it flaps.",
+   "quote": "A freshness check is honest only when the generator is deterministic across machines.",
+   "limits": null,
+   "candidates": [
+    "hash-bound-doc",
+    "write-command-plus-diff-check"
+   ]
+  }
+ ]
+}

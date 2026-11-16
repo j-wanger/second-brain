@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/linear-app-now-ci-bottleneck-reworked.md",
+ "in_scope": true,
+ "summary": "Second set of notes on Linear's 2026 post on keeping PR wait flat as agent-written tests nearly quadrupled the suite.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With agents writing about 2,000 tests a week, Linear kept every test and made each cheaper: PR wait fell from over 6 minutes to just over 5 and runner time per test roughly halved.",
+   "quote": "Wait fell from over 6 minutes to just over 5. Runner time per test roughly halved. They kept every test and made each one cheaper to run.",
+   "limits": "One company's post.",
+   "candidates": [
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Per-shard setup cost bounds sharding: with high setup, more shards spend more time on setup than on tests, so cut setup first.",
+   "quote": "At 110-140 s of setup per shard, eight shards would spend more time on setup than on tests. Setup cuts came first.",
+   "limits": null,
+   "candidates": [
+    "filter-after-sharding",
+    "small-shards-localize-failures",
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rewriting lint rules to read only syntax, not type information, cut lint time 55-68%.",
+   "quote": "Lint rules were rewritten to read only syntax, cutting lint time 55-68%.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reinstalling dependencies beat restoring a cache: restore took 28 s against 7.5 s to reinstall.",
+   "quote": "They dropped the `node_modules` cache, because restore took 28 s against 7.5 s to reinstall.",
+   "limits": null,
+   "candidates": [
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Set low-speed limits on git fetch with retry and backoff so a stalled fetch aborts after about 30 s.",
+   "quote": "A composite action retries with backoff and sets `GIT_HTTP_LOW_SPEED_LIMIT`/`GIT_HTTP_LOW_SPEED_TIME`, so a stalled fetch aborts after about 30 s.",
+   "limits": "Built after real hangs on the new runners.",
+   "candidates": [
+    "no-unbounded-waits-unattended",
+    "model-call-on-search-stall",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Combining seven tiny checks that each paid boot, checkout and install into two jobs saved 11.8% of CI usage.",
+   "quote": "Seven tiny checks, each paying boot, checkout and install, became two jobs. That saved 11.8% of CI usage.",
+   "limits": null,
+   "candidates": [
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An opt-in shared-module-registry test project (isolate: false) gave the largest single gain, about 17%, and was the riskiest change.",
+   "quote": "It was the largest single gain, about 17%, and the riskiest.",
+   "limits": "Author calls shared state their highest correctness risk; each file needs an opt-in comment and teardown.",
+   "candidates": [
+    "isolation-hides-flakes",
+    "tests-own-their-data",
+    "flake-fixes-add-condition-waits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put constraints on generated tests into the skills agents use to write tests, so they hold by default.",
+   "quote": "They updated their agent skills so generated tests follow these constraints by default.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "usage-rule-in-tool-description",
+    "fix-the-class-at-a-shared-point"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Coarse selection (gate whole jobs by touched paths, then run the whole suite) cannot miss a test outside the change, unlike fine per-test selection.",
+   "quote": "Linear gates whole jobs by touched paths, then runs the whole API suite (inferred from the post). That cannot miss a test outside the change",
+   "limits": "Inferred from the post; fine-selection misses are from the note author's own lanes.",
+   "candidates": [
+    "fine-selection-slower-than-run-all",
+    "static-test-selection-against-run-all",
+    "selected-tests-passed-full-suite-failed",
+    "full-suite-once-on-merge-commit"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/arxiv-org-abs-2406-00215.md",
+ "in_scope": true,
+ "summary": "TOSEM paper introducing HumanEvalComm, a benchmark of deliberately flawed specs measuring whether code LLMs and a multi-round agent ask clarifying questions.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On flawed specs, over 60% of model responses wrote code anyway; ChatGPT, CodeLlama and CodeQwen asked under 20% of the time, and Pass@1 fell 35% to 52%.",
+   "quote": "More than 60% of model responses wrote code anyway on flawed specs. ChatGPT, CodeLlama and CodeQwen asked under 20% of the time. Pass@1 fell 35% to 52% against the original problems.",
+   "limits": null,
+   "candidates": [
+    "agents-build-what-they-cannot-test",
+    "model-sabotaged-hack-classifier",
+    "mean-success-overstates-repeat-success",
+    "reference-only-test-score-overstates",
+    "model-tests-rarely-failing-and-correct"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A write-then-ask agent raised the asking rate by 58 points and Pass@1 by 8 points on flawed specs, but asked needless questions on clean ones, dropping Pass@1 on original problems well below the bare model.",
+   "quote": "Okanagan on ChatGPT raised the asking rate by an absolute 58 points and Pass@1 by 8 points. It also asked needless questions on clean problems",
+   "limits": "Needless questions on clean specs cost accuracy.",
+   "candidates": [
+    "hidden-code-moves-pass-not-adequacy",
+    "stop-gate-fires-on-questions",
+    "ask-before-acting-when-ambiguous",
+    "self-refine-lowered-pass",
+    "trained-verifier-below-pass-at-k"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write-then-ask: draft code first, then ask questions given the spec and the draft (or return none), then rewrite with the answers.",
+   "quote": "Round 1 writes code. Round 2 asks questions given the spec and that code, or returns `NO_QUESTIONS`",
+   "limits": null,
+   "candidates": [
+    "spec-first-then-mutants-verifier",
+    "preview-mass-change-diffs",
+    "self-review-recovered-none",
+    "optimizer-copies-training-answers",
+    "patch-spec-only-where-at-fault"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure clarification-asking with seeded flawed specs (ambiguous, inconsistent, incomplete) plus unedited controls, so false alarms on clean specs are counted.",
+   "quote": "They took the 164 HumanEval problems and hand-edited each one into up to six variants: 1a ambiguous, 1c inconsistent, 1p incomplete, and the pairs 2ac, 2cp, 2ap. That gives 762 problems.",
+   "limits": null,
+   "candidates": [
+    "topic-word-scanner-false-alarms",
+    "reviewer-with-execution-fewer-false-alarms",
+    "routing-favoured-hacking-agents",
+    "ask-before-acting-when-ambiguous",
+    "secret-scanners-mostly-false-alarms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Making spec text vague alone did not trigger questions, because examples and the signature still gave the answer; a seeded defect counts only if nothing else resolves it.",
+   "quote": "Making text vague alone did not trigger questions, because examples and the signature still gave the answer away.",
+   "limits": null,
+   "candidates": [
+    "verifier-follows-tool-text",
+    "generous-judge-passed-vague-answers",
+    "discriminability-only-items-flat",
+    "compute-strategy-flips-with-difficulty",
+    "more-prompt-context-barely-moved-mutants"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM-generated spec edits failed to produce changes that forced a clarifying question.",
+   "quote": "An LLM asked to make the edits produced changes that did not force a question.",
+   "limits": null,
+   "candidates": [
+    "generated-tests-trigger-not-detect",
+    "ask-before-acting-when-ambiguous",
+    "spec-audit-changed-a-sixth-of-features",
+    "assert-weakest-guaranteed-property",
+    "outcome-clarification-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM judge of question quality, which also played the user, disagreed with human labels, a gap the authors list as a limitation.",
+   "quote": "The paper itself lists gaps between the judge's Good Question Rate and human labels as a limitation",
+   "limits": "Human check: six graduate students labelled 60 samples per model.",
+   "candidates": [
+    "audit-judge-against-humans",
+    "ask-before-acting-when-ambiguous",
+    "judge-per-dimension-with-insufficient-label",
+    "skills-fix-execution-not-logic",
+    "local-green-official-suite-failed"
+   ]
+  }
+ ],
+ "none_reason": null
+}

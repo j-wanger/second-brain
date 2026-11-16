@@ -1,0 +1,115 @@
+{
+ "source": "notes/items/mill-build-org-blog-3-selective-testing-html.md",
+ "in_scope": true,
+ "summary": "Notes on Li Haoyi's Mill post on selective testing in CI and its follow-up on flaky tests, read with Mill's source.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "CI only needs every bad change to break at least one test, which bounds how much test selection can trim.",
+   "quote": "CI only needs every bad change to break one test.",
+   "limits": null,
+   "candidates": [
+    "few-tests-ever-catch-breaks",
+    "replay-code-diff-to-score-test-selector"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Folder-based test selection misses downstream breakage: a change passes its own folder, breaks a dependent module, and reaches main.",
+   "quote": "The miss: a change passes its own folder, breaks a downstream module, and the breakage reaches main.",
+   "limits": null,
+   "candidates": [
+    "nearby-dependency-test-selection",
+    "reverse-dependency-test-selection",
+    "advisory-selection-before-promotion"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Use heuristic test selection only before merge, run everything after merge, and bisect or revert what slips; it pays when skipped time exceeds post-merge break time.",
+   "quote": "Use them before merge only, run everything after merge, and bisect or revert what slips through. It pays when skipped time exceeds post-merge break time.",
+   "limits": null,
+   "candidates": [
+    "full-suite-once-on-merge-commit",
+    "selected-tests-passed-full-suite-failed",
+    "advisory-selection-before-promotion"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record tool and runtime versions with input hashes; a changed tool or runtime selects everything and records why, otherwise walk reversed dependency edges from changed inputs.",
+   "quote": "A changed tool or JVM version selects everything and records why. Otherwise it diffs the hash maps and walks reversed edges breadth-first.",
+   "limits": null,
+   "candidates": [
+    "coverage-selection-with-safety-rules",
+    "static-test-selection-against-run-all",
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a missing selection snapshot as an error but a blank one as a deliberate run-all, and print the chain from each changed input to each selected test.",
+   "quote": "a missing snapshot file is an error (\"forgot prepare\"). A blank file means \"run all\" on purpose. `selective.resolveTree` prints the chain from each changed input to each selected test.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "empty-selection-is-not-green",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Define a flaky test as one that fails then passes on a retry of the same code; retry after the whole suite ends, ideally on a clean machine, since neighbours or dirty disks repeat the failure.",
+   "quote": "Retry after the whole suite ends, ideally on a clean machine, because neighbour tests or dirty disks repeat the failure.",
+   "limits": null,
+   "candidates": [
+    "retry-known-flakes-on-clean-machine",
+    "rerun-failures-on-same-code",
+    "in-run-retry-flake-definition-misses"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One retry turns a 1% flake into 0.01%, but blanket retries of every test make real breaks cost triple runs.",
+   "quote": "One retry turns a 1% flake into 0.01%.",
+   "limits": "Arithmetic, assumes independent failures; blanket retries cost real breaks triple runs.",
+   "candidates": [
+    "retry-known-flakes-on-clean-machine",
+    "rerun-failures-on-same-code",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pass-fail-pass run across consecutive main commits is a free second flake signal.",
+   "quote": "A pass-fail-pass run across consecutive main commits is a free second signal.",
+   "limits": null,
+   "candidates": [
+    "same-commit-group-flake-label",
+    "rerun-failures-on-same-code",
+    "stated-flake-and-failing-criteria"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Heuristic selection (depth caps, hand-coded edges, trained models) is a black box nobody can judge; add exceptions only with an incident.",
+   "quote": "He calls all of them black boxes.",
+   "limits": null,
+   "candidates": [
+    "static-test-selection-against-run-all",
+    "advisory-selection-before-promotion"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hash-based selection snapshots break across operating systems, paths and file permissions.",
+   "quote": "Mill's snapshots break across operating systems, paths and file permissions.",
+   "limits": null,
+   "candidates": [
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "score-cache-keyed-by-context"
+   ]
+  }
+ ]
+}

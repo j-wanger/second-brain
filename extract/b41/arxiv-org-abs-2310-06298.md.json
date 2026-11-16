@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/arxiv-org-abs-2310-06298.md",
+ "in_scope": true,
+ "summary": "ICSME 2024 industry paper (KAIST, SAP HANA) on just-in-time flaky failure detection by matching abstracted failure symptoms.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "At SAP HANA 87% of test failures were flaky; re-running each failed suite three times cost 10% of test time on average.",
+   "quote": "SAP HANA runs pre-submit tests about 80 times a day, and 87% of its test failures are flaky. Each failed suite is re-run three times, costing 10% of test time on average.",
+   "limits": null,
+   "candidates": [
+    "most-ci-reruns-were-flaky",
+    "retry-ten-times-to-label-flakes",
+    "full-suite-fails-plausible-patches",
+    "throttling-exposes-hidden-flakes",
+    "failure-history-mostly-flakes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Call a failure flaky on sight by abstracting each failed test's stack trace and message (keep file and function names, mask digits and hex) and looking it up in a table of symptoms previously proven flaky by re-runs.",
+   "quote": "Stack frames keep only file and function names, dropping line numbers and test entry frames. Every digit run and hex literal becomes `#`, which removes IP addresses, ports and ids.",
+   "limits": null,
+   "candidates": [
+    "known-flake-pattern-table",
+    "exit-zero-hides-provider-failure",
+    "guarded-failed-part-rerun",
+    "failure-history-mostly-flakes",
+    "force-each-branch-outcome"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store only symptoms proven flaky: a passing re-run can prove a failure flaky, but re-runs can never prove it real.",
+   "quote": "Only flaky symptoms are stored. Re-runs can prove a failure flaky, never real.",
+   "limits": null,
+   "candidates": [
+    "judge-drifts-to-later-symptoms",
+    "mutation-operator-declines-when-unsure",
+    "crashes-never-forgiven-by-retry",
+    "pass-streak-accepts-flake-fix",
+    "tests-pass-gate-runs-suite"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replayed over six months (13,168 failures) from empty memory, symptom matching had precision at least 0.958 for all thresholds 1 to 6 and recall 0.42 to 0.76.",
+   "quote": "Precision was at least 0.958 for every T and W from 1 to 6. Recall ranged from 0.42 to 0.76.",
+   "limits": "Needs recurrence: a flake seen once never matches.",
+   "candidates": [
+    "checksum-caught-replay-mismatch",
+    "retrieval-diagnostics-diverge-from-success",
+    "comment-leak-hid-equivalence",
+    "grep-baseline-near-embedding-recall",
+    "shared-seed-world-failed-many-prs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Abstracting symptoms raised recall from 0.50 to 0.76 and cut unique symptoms by 84%; one symptom covered 1,522 failures across 120 tests.",
+   "quote": "Abstraction raised recall from 0.50 to 0.76 and cut unique symptoms by 84%. One symptom covered 1,522 failures across 120 tests.",
+   "limits": null,
+   "candidates": [
+    "judge-drifts-to-later-symptoms",
+    "unique-line-coverage-score",
+    "covered-outcomes-flip-unnoticed",
+    "verbatim-rag-matches-memory-systems",
+    "unique-coverage-score-tracks-coverage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Matching saved 58% of re-run machine time (62% in the arXiv v2).",
+   "quote": "Savings: the published version says 58% of re-run machine time. The arXiv v2 says 62%",
+   "limits": "Versions swap time and executions.",
+   "candidates": [
+    "same-run-reference-baseline",
+    "input-controls-stopped-faults",
+    "success-as-observable-conditions",
+    "nested-vm-sandbox",
+    "observation-checks-caught-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 82 false positives, 24 were real flakes that three re-runs mislabelled as real; most others had generic messages like test timeout.",
+   "quote": "False positives (Section 5.4): 24 of 82 were real flakes mislabelled by three re-runs. Most others had generic messages",
+   "limits": "Three re-runs themselves mislabel flakes.",
+   "candidates": [
+    "unlabelled-flakes-inflated-recall",
+    "single-run-comparison-error-rates",
+    "observation-checks-caught-failures",
+    "hack-judge-too-few-positives",
+    "flake-rate-sets-noise-load"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "70% of failures came from setup, teardown or timeouts with no usable symptom and were excluded from the method.",
+   "quote": "Limit (Section 6.2): 70% of failures came from setup, teardown or timeouts with no usable symptom, and were excluded.",
+   "limits": null,
+   "candidates": [
+    "judge-drifts-to-later-symptoms",
+    "shared-seed-world-failed-many-prs",
+    "flakes-share-of-master-failures",
+    "skills-fix-execution-not-logic",
+    "right-file-wrong-layer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One test produced both flaky and real failures, so marking a test or file flaky must not excuse a new symptom in it.",
+   "quote": "The paper's central warning: one test produced both flaky and real failures (Figure 2). A file marked flaky must not excuse a new symptom in it.",
+   "limits": null,
+   "candidates": [
+    "llm-mutants-reproduced-real-bugs",
+    "precise-flake-classifier-missed-faults",
+    "judge-drifts-to-later-symptoms",
+    "unlabelled-flakes-inflated-recall",
+    "right-file-wrong-layer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Informative failure output (assertions reporting values, timeouts saying what they waited for) drives both flake detection and debugging.",
+   "quote": "Informative failure output drove both detection and debugging. For our spawn and timing tests, a timeout should print what it waited for.",
+   "limits": "Not measured.",
+   "candidates": [
+    "log-links-cut-debugging",
+    "spec-guided-oracle-gain-capped",
+    "force-each-branch-outcome",
+    "junk-test-patterns",
+    "passing-llm-assertions-weak-kill"
+   ]
+  }
+ ],
+ "none_reason": null
+}

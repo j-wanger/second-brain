@@ -1,0 +1,57 @@
+{
+ "source": "notes/items/ichard26-github-io-blog-2025-03-faster-pip-ci-on-windows-d-drive.md",
+ "in_scope": true,
+ "summary": "A pip maintainer's post on speeding Windows CI by moving TEMP to the faster D: drive, checked against the owner's CI.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Moving TEMP to the faster D: drive on hosted Windows runners cut pip's Python 3.8 shards by 28% (17:37 to 12:41, 14:58 to 10:44) and 3.13 shards by 10 to 11%.",
+   "quote": "Measured on the mean of 50 main runs: the Python 3.8 shards fell 28% (17:37 to 12:41, 14:58 to 10:44); the 3.13 shards fell 10 to 11%.",
+   "limits": "One project's suite; windows-2025 reportedly lost D: access for a month in 2025.",
+   "candidates": [
+    "windows-runner-disk-gap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare speed variants inside one job on one machine, running the suite once per variant, so runner variance drops out of the A/B.",
+   "quote": "The PR ran the whole suite three times in one job: TEMP on D:, on a ReFS drive, then on C:. One machine runs all three, so runner variance drops out.",
+   "limits": null,
+   "candidates": [
+    "paired-difference-comparison",
+    "vary-noise-sources-across-repeats",
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Within one job, ReFS saved about one minute on the slowest shard while the D: drive saved nearly five.",
+   "quote": "ReFS saved about one minute on the slowest shard; D: saved nearly five.",
+   "limits": null,
+   "candidates": [
+    "windows-runner-disk-gap"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not judge a CI speed change from one run: run-to-run variance (Windows shard jobs took 7.7 to 14.5 minutes) exceeds the expected gain.",
+   "quote": "Do not judge from one run; run-to-run variance exceeds the expected gain.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An environment change made for speed can silently stop exercising platform bugs the old setup caught by accident, such as cross-drive renames and short path names.",
+   "quote": "Temp on C: beside a checkout on D:, and the 8.3 `RUNNER~1` temp form, have found real Windows bugs",
+   "limits": "Inferred risk; explicit guards may already cover it.",
+   "candidates": [
+    "key-pass-by-environment",
+    "environment-reference-hash"
+   ]
+  }
+ ],
+ "none_reason": null
+}
