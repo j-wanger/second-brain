@@ -14,6 +14,7 @@ When a system with several parts scores higher or fails, you cannot tell which p
 - separate-retrieval-from-use
 - small-shards-localize-failures
 - tests-own-their-data
+- time-bound-measures-the-platform
 
 ## Also relevant
 - error-analysis-before-evaluators

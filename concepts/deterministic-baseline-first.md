@@ -73,3 +73,6 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b28: gate-model-test-rewrite-by-code (technique) attached; statement unchanged
 - 2026-11-16 b28: refined with Pynguin (counted line); statement unchanged
 - 2026-11-16 b30: facts-from-evidence-shapes (technique) attached from TokenEconomizer; statement unchanged
+- 2026-11-16 f-b25: llm-mutants-reproduced-real-bugs changed from evidence+ to evidence- (verifier b25, log 3168): the model step did what rule operators cannot; statement unchanged
+- 2026-11-16 f-b25: edit-format-raised-patch-apply (evidence+) attached from SWT-Bench, moved from answers-code-reads-go-through-typed-tools (verifier b25, log 3173); statement unchanged
+- 2026-11-16 f-b26: verifier b26 (log 3327): records that b26 shortened the Stripe line; its clause on code autofixes for known CI failure types is present in the current line; statement unchanged

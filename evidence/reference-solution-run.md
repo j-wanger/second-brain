@@ -30,3 +30,4 @@ Run the task's reference solution through the same harness in place of a model, 
 - 2026-11-16 b25: Sources line from TDD-Bench Verified; two glosses shortened for room
 - 2026-11-16 b26: Sources line from the ABC checklist paper; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 3 lines counted (duplicate Harbor, reasoning-cost and veriker lines merged; one shortened)
+- 2026-11-16 f-b26: verifier b26 (log 3265): records that b26 reworded the Harbor line ('instead of a model' to ', no model'; wording only); statement unchanged

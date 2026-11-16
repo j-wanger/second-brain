@@ -26,3 +26,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-16 b25: agentic-mutants-spread-models (evidence+) and self-play-difficulty-filter (technique) attached from SWE-Mutation; statement unchanged
 - 2026-11-16 b26: refined with PSN-IRT; fit-item-response-model (technique), high-information-items-rank-better and discriminability-only-items-flat (evidence+) attached; statement unchanged
 - 2026-11-16 b28: refined with OpenSWE; statement unchanged
+- 2026-11-16 f-b26: PSN-IRT bound line removed (verifier b26, log 3246): the limit is on the four-parameter fitting technique, not on the idea; moved to a Sources line on fit-item-response-model; statement unchanged

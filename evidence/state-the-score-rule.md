@@ -11,9 +11,11 @@ Define the score explicitly instead of inheriting a tool's: the mutation-testing
 - notes/items/arxiv-org-abs-2410-00752.md: TestGenEval's per-mutant timeout is max(10 s, 1.5 times the test time) under a 3600 s cap, and its code leaves open whether a timeout counts as killed
 - notes/items/gh-stryker-mutator-stryker-js.md: StrykerJS caps each mutant at timeoutFactor x net time + timeoutMS (1.5, 5000 ms) and counts a timeout as detected
 - notes/items/gh-trailofbits-necessist.md: Necessist skips a file whose unmodified run fails, records passed, failed, timed-out or nonbuildable per removal, and reports only passed
+- notes/items/arxiv-org-abs-2410-00752.md: TestGenEval's per-mutant timeout is max(10 s, 1.5 times the test time) under a 3600 s cap, which hits about 20% of files and adds about 1.1% average uncertainty; its code leaves open whether a timeout counts as killed
 
 ## History
 - 2026-11-16 b10: created from the mutation-testing-elements schema
 - 2026-11-16 b25: Sources line from TestGenEval
 - 2026-11-16 b28: Sources line added, from StrykerJS
 - 2026-11-16 b29: Sources line from Necessist; statement unchanged
+- 2026-11-16 f-b25: TestGenEval Sources line gained the cap's reported effect, moved from mutation-cap-adds-uncertainty (verifier b25, log 3185); statement unchanged

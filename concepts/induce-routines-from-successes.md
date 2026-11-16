@@ -44,3 +44,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 b28: refined with the EvoSkill repo (counted line); statement unchanged
 - 2026-11-16 b30: refined with the skill-library lifecycle survey (counted line, two survey patterns); statement unchanged
 - 2026-11-16 b30: refuse-incomplete-lessons (technique) and harness-library-ablation (evidence+) attached from Harness^2; statement unchanged
+- 2026-11-16 f-b26: evolved-skills-raised-qa-scores (evidence+) attached from EvoSkill, moved from search-from-an-archive (verifier b26, log 3295); statement unchanged

@@ -64,3 +64,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b28: agent-closes-one-mutant-gap (technique) attached; statement unchanged
 - 2026-11-16 b28: refined with mutator (counted line); statement unchanged
 - 2026-11-16 b29: refined with AFlow (counted line); statement unchanged
+- 2026-11-16 f-b26: verifier b26 (log 3365): records that b26 reworded the claudekit counted-line gloss (wording only); statement unchanged

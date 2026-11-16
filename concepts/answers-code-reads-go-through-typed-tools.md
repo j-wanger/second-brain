@@ -34,3 +34,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b25: edit-format-raised-patch-apply (evidence+) attached from SWT-Bench; statement unchanged
 - 2026-11-16 b28: finding-tool-rejects-out-of-scope (technique) attached; statement unchanged
 - 2026-11-16 b28: harness-builds-the-command (technique) attached; statement unchanged
+- 2026-11-16 f-b25: edit-format-raised-patch-apply detached (verifier b25, log 3173): SWT-Bench compares two text formats, so it does not test typed tool calls; moved to deterministic-baseline-first; statement unchanged

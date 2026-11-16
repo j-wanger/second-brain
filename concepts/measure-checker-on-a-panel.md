@@ -111,3 +111,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b28: extreme-mutation-cheap-but-coarse (evidence+) attached; statement unchanged
 - 2026-11-16 b28: run-only-covering-tests-per-mutant (technique) attached; statement unchanged
 - 2026-11-16 b29: refined with Schuler and Zeller, STVR 2013 (counted line; one gloss dropped for room, no source dropped); statement unchanged; checked-coverage, split-kills-explicit-implicit (technique), assert-removal-moved-mutation-not-coverage (evidence+) and implicit-kills-without-asserts (evidence-) attached
+- 2026-11-16 f-b26: verifier b26 (log 3247): records that the b26 refine also reworded the doi-10-1145-3213846 and Treeherder counted-line glosses (wording only); statement unchanged
+- 2026-11-16 f-b26: discriminating-tester-lifts-selection (evidence+) attached from CURE, moved from independent-verifier (verifier b26, log 3250); statement unchanged

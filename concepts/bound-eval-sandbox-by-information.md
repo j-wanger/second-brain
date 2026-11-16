@@ -55,3 +55,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b28: refined with Open SWE (counted line); statement unchanged
 - 2026-11-16 b30: fatal-and-advisory-leak-scan (technique) attached from Agent Retrieval Bench; statement unchanged
 - 2026-11-16 b30: egress-locked-no-push-pod (technique) attached from the two-agent context-file ablation; statement unchanged
+- 2026-11-16 f-b26: verifier b26 (log 3266): records that b26 reworded the tintinweb/pi-subagents counted-line gloss (wording only); statement unchanged

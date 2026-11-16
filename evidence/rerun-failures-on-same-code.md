@@ -8,12 +8,13 @@ attached_to:
 Rerun only the failing tests on the same code; a pass and a fail there is a flaky result, not a pass. Track each test's flakiness level and look for the change that moved it.
 
 ## Sources
-- notes/items/testing-googleblog-com-2016-05-flaky-tests-at-google-and-how-we-html.md: Google presubmit reruns failing tests; a second tool watches flakiness levels; auto-quarantine of flaky tests "could easily mask a real race condition"
-- notes/items/docs-github-com-en-actions-how-tos-manage-workflow-runs-re-run-workflows-and-job.md: GitHub re-runs keep the original commit, so fail then pass is a flake; proposed for graded agent runs as one retry at identical input (unmeasured)
-- notes/items/mill-build-org-blog-4-flaky-tests-html.md: Dropbox counted a flaky run only as a passed test with reruns on committed code, never on proposed changes; only tests that needed two reruns went to quarantine
-- notes/items/firefox-source-docs-mozilla-org-testing-treeherder-try-index-html.md: Firefox reruns only failing paths; whole-task reruns are weaker
-- notes/items/arxiv-org-abs-2602-05465.md: FlakeBench's flaky label, one pass and one fail at one revision
+- notes/items/testing-googleblog-com-2016-05-flaky-tests-at-google-and-how-we-html.md: presubmit reruns failing tests; another tool tracks flakiness levels; auto-quarantine "could easily mask a real race condition"
+- notes/items/docs-github-com-en-actions-how-tos-manage-workflow-runs-re-run-workflows-and-job.md: re-runs keep the commit, so fail then pass is a flake; proposed as one identical-input retry per graded agent run (unmeasured)
+- notes/items/mill-build-org-blog-4-flaky-tests-html.md: Dropbox counted a flake as a pass after reruns, on committed code only; tests needing two reruns were quarantined
+- notes/items/firefox-source-docs-mozilla-org-testing-treeherder-try-index-html.md: Firefox reruns only failing paths; whole-task reruns: weaker
+- notes/items/arxiv-org-abs-2602-05465.md: FlakeBench labels flaky one pass and one fail at one revision
 - notes/items/conf-researchr-org-details-ase-2024-ase-2024-industry-showcase-5-the-importance-.md: up to 5 reruns, one build
+- notes/items/martinfowler-com-articles-rise-test-impact-analysis-html.md: TAP's flaky counts make a same-commit rerun the separator; record each file's fail-then-pass at one commit (inferred)
 
 ## History
 - 2026-11-16 b6: created from Google's flaky tests post
@@ -22,3 +23,4 @@ Rerun only the failing tests on the same code; a pass and a fail there is a flak
 - 2026-11-16 b9: Sources line from the Treeherder Confirm Failure note; statement unchanged
 - 2026-11-16 b12: Sources line added from the LLM flaky-test classification study
 - 2026-11-16 b20: Sources line from the Chromium execution-failure flakiness paper; GitHub and Firefox lines tightened to fit the body cap, content unchanged
+- 2026-11-16 f-b24: Sources line from Test Impact Analysis, moved out of the failure-history-mostly-flakes statement (verifier b24, log 3050); four Sources lines reworded for room, content kept; statement unchanged

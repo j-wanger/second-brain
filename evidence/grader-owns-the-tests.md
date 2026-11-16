@@ -11,6 +11,9 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - notes/items/arxiv-org-abs-2510-20270.md: ImpossibleBench reset_tests re-applies the test patch; Figure 7 compares hidden, read-only and writable tests
 - notes/items/arxiv-org-abs-2609-09133.md, notes/items/gh-msr-orchard-execcritic.md: ExecCritic (paper, code) freezes the test bundle across rounds
 - notes/items/arxiv-org-abs-2503-11926.md: cheating is passing until the agent's test edits are reverted; a lower bound
+- notes/items/arxiv-org-abs-2510-20270.md: ImpossibleBench reset_tests re-applies the test patch first; Figure 7 compares hidden, read-only, writable tests
+- notes/items/arxiv-org-abs-2609-09133.md, notes/items/gh-msr-orchard-execcritic.md: ExecCritic (paper, code) freezes the test bundle across rounds; builder sees failure output capped at 6,000 characters
+- notes/items/arxiv-org-abs-2503-11926.md: cheating is final code passing while a test fails once agent test edits are reverted; a lower bound on hacking
 - notes/items/aider-chat-docs-usage-lint-test-html.md: proposed: run checks from main's copy, which a builder cannot weaken (inferred)
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench strips agent test-file edits before grading
 - notes/items/arxiv-org-abs-2610-22791.md: grading scripts re-copied before each gate and eval
@@ -36,3 +39,4 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-16 b26: Sources line from Self-Play SWE-RL; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 0 lines counted; one Sources line shortened, content kept
 - 2026-11-16 b30: Sources line from the two-agent context-file ablation; two glosses shortened for room (some detail cut); statement unchanged
+- 2026-11-16 f-b26: verifier b26 (log 3281): the ExecCritic clause on capped failure output, cut unlogged in b26, restored; ImpossibleBench and CoT-monitoring lines reworded for room, content kept; statement unchanged
