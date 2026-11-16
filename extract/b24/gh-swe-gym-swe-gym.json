@@ -1,0 +1,90 @@
+{
+ "source": "notes/items/gh-swe-gym-swe-gym.md",
+ "in_scope": true,
+ "summary": "Study of SWE-Gym, a training set of real-repo coding tasks with executable environments, plus trained verifiers and run metrics.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A verifier trained on test-result labels picked runs far below what the samples contained: Best@8 29.8% vs Pass@8 37.8%, and Best@16 32.0% vs Pass@16 42.8% on SWE-Bench Verified with a 32B agent.",
+   "quote": "With the 32B agent on SWE-Bench Verified, Pass@8 is 37.8% but Best@8 with the trained verifier is 29.8%. At k=16 the figures are 42.8% and 32.0%.",
+   "limits": "One 32B agent on one benchmark.",
+   "candidates": [
+    "pickers-plateau-below-coverage",
+    "match-compute-to-difficulty",
+    "independent-verifier",
+    "benchmark-signals-fail-on-real-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A zero-shot 32B coding agent was stuck in a loop (same action for the last three turns) on 30% of runs; fine-tuning on successful runs cut this by 4.6 to 18.6 points.",
+   "quote": "A zero-shot 32B model got stuck 30% of the time; fine-tuning cut this by 4.6 to 18.6 points.",
+   "limits": null,
+   "candidates": [
+    "same-file-repeat-stuck-signal",
+    "tool-call-fingerprint-loop-detector",
+    "stop-on-repeated-failure-signature"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report cheap deterministic run metrics beside resolve rate: empty patch rate and stuck-in-loop rate, where stuck means the same action repeated for the last three turns. No judge needed.",
+   "quote": "Beyond resolve rate they report Empty Patch % and Stuck in Loop %. Stuck in loop means the same action repeated for the last three turns.",
+   "limits": null,
+   "candidates": [
+    "tool-call-fingerprint-loop-detector",
+    "same-file-repeat-stuck-signal",
+    "submission-checks-as-tool-output",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Task environments carried git history with future commits: an agent ran git log --all in the workspace and found commits holding the fix. The authors now advise a git cleanup before use but ship none.",
+   "quote": "In that issue an agent ran `git log --all` in the workspace and found future commits that held the fix.",
+   "limits": "Single reported incident (SWE-Bench issue 465); no rate given.",
+   "candidates": [
+    "scrub-history-abort-if-dirty",
+    "effort-raises-answer-lookup",
+    "bound-eval-sandbox-by-information",
+    "classify-leaks-by-channel",
+    "rebuild-repo-as-one-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade a patch by applying it in the task image and running hidden tests: fail-to-pass tests must flip and pass-to-pass tests must stay green; admit a task only if the human patch makes its tests pass.",
+   "quote": "FAIL_TO_PASS tests must flip and PASS_TO_PASS tests must stay green",
+   "limits": "Grader scheme inferred from the reused SWE-Bench script; the repo has no grader code.",
+   "candidates": [
+    "full-partial-no-resolution",
+    "execution-validated-task",
+    "exact-status-map-reward",
+    "obligations-before-prohibitions",
+    "three-trial-test-admission"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Building executable training tasks is costly: 64,689 raw instances yielded 2,438 validated ones, after about 200 human hours and 10k CPU hours configuring dependencies for 11 repos.",
+   "quote": "For 11 repos they set up dependencies by hand per version, about 200 human hours and 10k CPU hours.",
+   "limits": null,
+   "candidates": [
+    "execution-validated-task",
+    "freeze-dependencies-after-first-install"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Train an outcome verifier on one example per run (issue, code spans viewed, before and after code) labelled by the test result, capping positives at 2 per task and subsampling failures to balance.",
+   "quote": "Its label is the test result `resolved`, as True or False.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "hidden-outcome-labels-hurt-distillation",
+    "survival-filter-beat-learned-critic"
+   ]
+  }
+ ],
+ "none_reason": null
+}

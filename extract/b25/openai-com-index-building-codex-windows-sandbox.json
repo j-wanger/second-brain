@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/openai-com-index-building-codex-windows-sandbox.md",
+ "in_scope": true,
+ "summary": "A study of OpenAI's Codex Windows sandbox design (post via secondary summary, checked against code): OS-enforced write and network limits by a separate principal, plus escape smoke tests.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "An agent sandbox replaces per-command approval with OS-enforced limits: writes allowed only in the workspace via a write-restricted token, network blocked by firewall rules keyed on a dedicated offline user.",
+   "quote": "Codex users on Windows had two bad options: approve nearly every command, or run with no limits.",
+   "limits": "Post read through a machine-written third-party summary; exact wording unverified.",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "phase-scoped-network",
+    "classify-leaks-by-channel",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A network block held by proxy environment variables or stub binaries on PATH is advisory, not isolation: any process opening its own socket escapes it. Enforce no-network by OS principal.",
+   "quote": "The network block was advisory: dead proxy variables and a `denybin` folder of stub ssh/scp first on PATH. Anything opening its own socket escaped it.",
+   "limits": null,
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "seccomp-closes-side-channels",
+    "bind-egress-to-binary",
+    "hardened-container-flags"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inside a writable workspace, explicitly deny writes to control folders such as .git and agent config folders.",
+   "quote": "Writes to `.git`, `.codex` and `.agents` are explicitly denied",
+   "limits": null,
+   "candidates": [
+    "always-protected-write-paths",
+    "read-only-overlays-on-writable-mounts",
+    "deny-list-sandbox-leaked-answer",
+    "open-agent-dirs-by-descriptor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prove isolation with smoke tests run through the real sandbox: an outbound curl must fail, junction and symlink escapes must fail, writes outside the workspace must fail.",
+   "quote": "runs real cases through the sandbox: curl to example.com must fail, loopback proxy fixtures, junction and symlink escapes, and writes inside versus outside the workspace.",
+   "limits": null,
+   "candidates": [
+    "deny-list-sandbox-leaked-answer",
+    "validate-copy-out-paths",
+    "probe-reads-back-isolation-settings",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the elevated one-time setup in a separate binary and run each command through an unelevated runner that restricts its own token, bounding what each run can do.",
+   "quote": "keep the elevated, one-time setup in a separate binary and keep the runner unelevated. This bounds what each run can do.",
+   "limits": null,
+   "candidates": [
+    "seccomp-closes-side-channels",
+    "hash-grading-files-at-setup",
+    "hardened-container-flags",
+    "grade-in-a-separate-container"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolation probes should test a real outbound connection, not only a name lookup, since a DNS filter can miss cached name resolution.",
+   "quote": "The WFP DNS filter misses cached name resolution, per their own code comment. Probes should test a real connect, not only a lookup.",
+   "limits": "Based on a code comment; not measured.",
+   "candidates": [
+    "probe-reads-back-isolation-settings",
+    "isolation-closed-answer-access",
+    "refuse-run-on-escape-surfaces",
+    "credentials-held-by-proxy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

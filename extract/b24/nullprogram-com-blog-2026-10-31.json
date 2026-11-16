@@ -1,0 +1,163 @@
+{
+ "source": "notes/items/nullprogram-com-blog-2026-10-31.md",
+ "in_scope": true,
+ "summary": "Post and repo for Prospero, a native C++ coding harness for long unattended local-model runs built on the rule 'never wait forever', with a built-in sign-test eval.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An unattended harness never waits forever: every wait has a deadline (watchdogs on first byte, idle stream 90 s, progress 600 s) and transient failures retry with capped backoff, at most 10 times.",
+   "quote": "Watchdogs cover first byte, idle stream (90 s) and progress (600 s). Transient failures retry with capped backoff, at most 10 times.",
+   "limits": null,
+   "candidates": [
+    "stall-watchdog-killed-or-hung",
+    "cadence-diff-reviewer",
+    "off-machine-dead-mans-switch",
+    "malware-drove-installed-agent-clis",
+    "named-infra-failure-classes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a response breaks after text has streamed, keep the partial text and tell the agent to continue.",
+   "quote": "When a response breaks after text has streamed, the partial text is kept and the agent is told to continue.",
+   "limits": null,
+   "candidates": [
+    "futility-stop-count",
+    "spend-before-the-run",
+    "multi-source-liveness",
+    "retry-known-flakes-on-clean-machine",
+    "score-decisions-as-made"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In unattended runs, deny the agent's questions to the user at once, returned as a tool result that says what to do instead.",
+   "quote": "The denial goes back as a tool result that says what to do instead.",
+   "limits": null,
+   "candidates": [
+    "stop-gate-fires-on-questions",
+    "structured-validation-feedback",
+    "guard-check-config-edits",
+    "generation-unit-size-matters",
+    "cut-instead-question-on-fixes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A shell command that passes its timeout (120 s default) keeps running as a background job rather than being killed or blocking.",
+   "quote": "After 120 s by default, a command keeps running as a job.",
+   "limits": null,
+   "candidates": [
+    "probation-for-new-checks",
+    "gate-in-worktree-before-cleanup",
+    "full-suite-once-on-merge-commit",
+    "hook-crash-denies-timeout-allows",
+    "unparsed-command-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Kill the agent's whole process tree together, sending every signal through one guard that refuses pid 0, -1, 1 and wrapped values.",
+   "quote": "Every signal goes through one guard, which refuses pid 0, -1 and 1 and wrapped values.",
+   "limits": null,
+   "candidates": [
+    "topic-disjoint-split",
+    "evaluate-each-commit",
+    "exit-cuts-piped-output",
+    "self-injected-compaction-summaries",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A real incident: an unguarded kill(-1) from the harness killed a desktop session.",
+   "quote": "A code comment records a real incident on 2026-10-21, when `kill(-1)` killed a desktop session.",
+   "limits": "single incident",
+   "candidates": [
+    "harness-scoped-child-agent",
+    "multi-source-liveness",
+    "harness-text-in-user-role",
+    "sort-rules-by-checker",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject capped nudges by kind (continue, empty, loop, stop, todo...), cap 2 or 3 each; a successful tool call resets counts and passing a cap ends the turn.",
+   "quote": "Each injected message has a kind and a cap of 2 or 3. The kinds are continue, empty, length, loop, guard, stop, todo and todo_reminder. A tool call that succeeds resets the counts, and passing a cap ends the turn.",
+   "limits": "unmeasured whether nudges help",
+   "candidates": [
+    "event-driven-capped-reminders",
+    "dedupe-feedback-by-signature",
+    "multi-source-liveness",
+    "snapshot-around-side-call",
+    "checkpoint-at-milestones"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Catch a final reply that announces work never done (\"Let me run the tests.\") and nudge; refuse the same tool calls repeated five steps in a row.",
+   "quote": "\"Stop\" catches a final reply that announces work it never did (\"Let me run the tests.\"). The loop guard refuses the same calls five steps in a row.",
+   "limits": "unmeasured",
+   "candidates": [
+    "fail-loud-on-truncated-reply",
+    "code-survival-label",
+    "one-item-per-loop-back-pressure",
+    "command-regex-then-model-confirm",
+    "step-accuracy-not-loop-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each eval run appends one record with pass, end reason, failed edits, denials, repairs, nudges, retries, tokens, time and diff; a run whose model never answered is an error to rerun, not a fail.",
+   "quote": "A run whose model never answered is an error to re-run, not a fail.",
+   "limits": null,
+   "candidates": [
+    "exit-zero-hides-provider-failure",
+    "orchestration-realm-blocks-nondeterminism",
+    "named-infra-failure-classes",
+    "retry-counts-only-if-rerun-ran",
+    "probe-each-found-route"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare variants task by task with exact sign tests over ordered criteria: pass rate, then failed edits, steps and tokens; the first with p < 0.05 decides.",
+   "quote": "Formats are compared task by task with exact sign tests. Pass rate comes first, then failed edits, steps and tokens. The first criterion with p < 0.05 decides.",
+   "limits": null,
+   "candidates": [
+    "exact-sign-flip-no-worse-test",
+    "compare-test-writers-at-matched-size",
+    "discordant-items-test",
+    "agent-fixed-versus-task-fixed",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test the harness itself against a fake provider whose model name selects a scripted fault (drop, stall, loop), checking events, files, exit code and wall time.",
+   "quote": "The model name selects a scripted fault: a drop, a stall or a loop. The real binary runs against it, with checks on events, files, exit code and wall time.",
+   "limits": null,
+   "candidates": [
+    "request-capture-exposure-check",
+    "named-infra-failure-classes",
+    "recorded-fixtures-not-model-calls",
+    "single-harness-changes-shift-outcomes",
+    "precise-flake-classifier-missed-faults"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Harness repairs that silently fix bad tool calls should be kept out of graded runs or counted, since they hide behavior the score should see.",
+   "quote": "Keep harness \"repairs\" (silent fixes of bad calls) out of graded runs, or at least count them, as Prospero does. Otherwise they hide behaviour the score should see.",
+   "limits": "unmeasured",
+   "candidates": [
+    "split-enforced-by-the-run-tool",
+    "validity-gate-before-scoring",
+    "settings-call-silently-dropped",
+    "submission-checks-as-tool-output",
+    "prefix-cut-dropped-late-fields"
+   ]
+  }
+ ]
+}

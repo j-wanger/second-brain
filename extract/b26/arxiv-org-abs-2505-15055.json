@@ -1,0 +1,102 @@
+{
+ "source": "notes/items/arxiv-org-abs-2505-15055.md",
+ "in_scope": true,
+ "summary": "Study of PSN-IRT, which fits a four-parameter item response model to LLM benchmark results to judge item quality and select informative items.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Benchmark disagreement and saturation are best understood at the item level: fit an item response model to the model-by-item matrix and judge items by difficulty, discriminability, guessing and feasibility.",
+   "quote": "Their answer works at the level of single items. They fit an item response model to a response matrix of 12 LLMs by 41,871 items from 11 benchmarks.",
+   "limits": null,
+   "candidates": [
+    "item-subsets-raise-variance",
+    "judge-eval-by-signal-to-noise",
+    "bin-by-model-relative-difficulty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "PSN-IRT predicted held-out cells at 0.80 accuracy and 0.85 AUC versus about 0.72 for classical fits; rank stability Kendall τ 1.0 versus 0.97; 30-70% item subsets correlated 0.74-0.95 with the full fit.",
+   "quote": "PSN-IRT gets 0.80 accuracy and 0.85 AUC in predicting held-out cells, against about 0.72 for classical MLE, MCMC or VI fits of the four-parameter model (Table 2).",
+   "limits": null,
+   "candidates": [
+    "item-subsets-raise-variance",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Item text embeddings and a GNN did worse than one-hot item ids, since textual similarity does not reflect measurement characteristics.",
+   "quote": "text embeddings and a GNN both did worse, because \"semantic similarity between item texts does not reflect similarity in measurement characteristics.\"",
+   "limits": null,
+   "candidates": [
+    "item-subsets-raise-variance"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The 1,000 highest-Fisher-information items ranked models at τ 0.90 against the arena; the full set gave 0.24 and random 1,000 gave 0.38.",
+   "quote": "the 1,000 items with the highest Fisher information give τ 0.90 against the arena ranking when weak models are excluded. The full set gives 0.24 and random 1,000 give 0.38.",
+   "limits": "Holds when weak models are excluded.",
+   "candidates": [
+    "high-snr-subsets-decide-better",
+    "item-subsets-raise-variance",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Selecting items on discriminability alone gave zero score variance among strong models, because it only separates broad tiers.",
+   "quote": "Selecting on discriminability alone gave zero score variance among strong models, because it only separates broad tiers.",
+   "limits": null,
+   "candidates": [
+    "item-subsets-raise-variance",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit benchmark items with fitted parameters: a high guessing rate flags contamination or format cues; low feasibility flags underspecified or flawed questions.",
+   "quote": "high guessing rates flag possible contamination or format cues. Low feasibility flags underspecified or flawed questions.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "answer-key-errors-cap-the-score",
+    "benchmark-validity-rubric"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cheap deterministic item audit without IRT: per item, compute the catch rate, the catch rate by a trivial baseline, and point-biserial correlation with each examinee's total.",
+   "quote": "Per bug, compute three numbers over the archive's runs: the catch rate, the catch rate by a fixed smoke suite, and the point-biserial correlation of catch with each suite's total.",
+   "limits": "Inferred adaptation; rates are noise below about 20 runs.",
+   "candidates": [
+    "trivial-baseline-beside-skewed-scores",
+    "drop-flaky-items-from-selection-split",
+    "per-bug-kill-record"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not select evaluation items using statistics from the same runs that will be scored on them; that is selection on the outcome and inflates gains.",
+   "quote": "Do not select promotion or audit bugs using statistics from the same runs that will be scored on them. That is selection on the outcome, and it would inflate gains.",
+   "limits": null,
+   "candidates": [
+    "cross-fit-select-and-score",
+    "many-comparisons-inflate-the-best",
+    "mixed-outcome-subset-inflates-selection"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "With few examinees and items, a four-parameter-per-item model is badly underdetermined; prefer simple per-item statistics.",
+   "quote": "We have tens of suites and 72 bugs, so four parameters per item would be badly underdetermined.",
+   "limits": null,
+   "candidates": [
+    "small-n-needs-exact-intervals",
+    "deterministic-baseline-first"
+   ]
+  }
+ ],
+ "none_reason": null
+}

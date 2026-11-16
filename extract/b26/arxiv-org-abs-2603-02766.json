@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-02766.md",
+ "in_scope": true,
+ "summary": "Study of EvoSkill (Sentient), which improves a frozen coding-agent harness by evolving SKILL.md folders from failure traces with a proposer and a skill builder.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A frozen agent harness can improve on a task family by evolving reusable skill folders (procedures plus scripts) rather than tuning prompt strings; skills can transfer across tasks.",
+   "quote": "The unit of improvement is a skill folder (SKILL.md plus optional scripts), not a prompt string. Skills are meant to be reusable and transferable",
+   "limits": null,
+   "candidates": [
+    "induce-routines-from-successes",
+    "community-skills-cost-tokens",
+    "distilled-skill-beats-cleaned-traces",
+    "harness-tuning-fails-to-transfer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Loop: pick a parent from a top-k frontier, run stratified training items, treat scores below 0.8 as failures, have a proposer read failures and a builder write the child skill, admit it if it beats the weakest frontier member.",
+   "quote": "Any item scoring below 0.8 counts as a failure. No failures means the iteration is skipped.",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "staged-evaluation",
+    "build-on-the-surviving-parent",
+    "reflect-only-on-fixable-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the proposer an outcome-annotated history of past proposals (IMPROVED/KEPT/DISCARDED, score delta) and require it to cite related discarded attempts and say how the new idea differs.",
+   "quote": "It also asks the proposer to cite related discarded attempts and say how the new idea differs.",
+   "limits": null,
+   "candidates": [
+    "edit-ledger-for-proposer",
+    "count-repeat-proposals-by-hash",
+    "search-memory-as-tested-factors",
+    "mutation-reads-the-population"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Proposer rule: check whether an existing skill should have handled the failure and edit it before creating a new one.",
+   "quote": "It asks the proposer to check whether one should have handled the failure and to edit it if so.",
+   "limits": null,
+   "candidates": [
+    "edit-ledger-for-proposer",
+    "regularize-search-moves"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rule for choosing the fix type: if the fix says what steps to take, make a skill; if it says how to think, change the prompt.",
+   "quote": "If the fix says what steps to take, it is a skill; if it says how to think, it is a prompt.",
+   "limits": null,
+   "candidates": [
+    "induce-routines-from-successes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Context-limit fallback: on proposer failure, retry with progressively tighter trace head/tail truncation and fewer failures, finally the single shortest failure.",
+   "quote": "If the proposer call fails, it retries with tighter truncation: 60k/60k chars of trace head/tail, then 20k/10k with 3 failures, then 5k/2k with 2.",
+   "limits": null,
+   "candidates": [
+    "named-infra-failure-classes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "OfficeQA exact match rose 60.6 to 65.8 with 10% train data; SealQA rose 26.6 to 38.7; the SealQA skill transferred unchanged to BrowseComp, 43.5 to 48.8 on 128 items.",
+   "quote": "OfficeQA exact match rose from 60.6 to 65.8 with 10% train data.",
+   "limits": "One run per configuration, no variance, 17-item validation set, no cost or iteration counts, no ablations; the 15% split scored below the 10% split.",
+   "candidates": [
+    "harness-gains-transfer-across-models",
+    "small-n-needs-exact-intervals",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A proposer that sees ground truth can write improvements that name the answers; restrict it to anonymised failure signals and deterministically scan outputs for quoted ground truth.",
+   "quote": "a mutation proposer that sees the mutants can write genes that name them. That is contamination.",
+   "limits": "The paper has no check for this; note author's inference.",
+   "candidates": [
+    "carry-facts-into-candidate",
+    "leakage-denylist-before-critic",
+    "optimizer-copied-judge-rubric",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sample training failures round-robin across categories so the proposer does not fix only the most common class.",
+   "quote": "Sample about 2 training items from each of 3 categories in round-robin order.",
+   "limits": null,
+   "candidates": [
+    "raw-failures-catch-up-with-clusters",
+    "error-analysis-before-evaluators"
+   ]
+  }
+ ],
+ "none_reason": null
+}

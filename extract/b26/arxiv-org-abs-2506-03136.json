@@ -1,0 +1,94 @@
+{
+ "source": "notes/items/arxiv-org-abs-2506-03136.md",
+ "in_scope": true,
+ "summary": "Study of CURE, which co-trains one LLM as coder and unit tester with RL, rewarding tests by how they split the coder's own samples.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Best-of-N selection by test pass count works only if generated tests separate correct from wrong code; a tester can be rewarded purely on how its tests split candidate solutions.",
+   "quote": "That only works if the tests separate right code from wrong code.",
+   "limits": null,
+   "candidates": [
+    "oracle-best-of-n-inflates",
+    "pass-rate-overstates-test-adequacy",
+    "execution-first-best-of-n",
+    "weak-tester-hurts"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Ranking candidates by pass count converges to the right ranking as tests grow iff mu = p_u(1 - p01) - (1 - p_u)p00 > 0; larger mu means fewer tests needed.",
+   "quote": "ranking by pass count converges to the right ranking as tests grow if and only if mu = p_u(1 - p01) - (1 - p_u)p00 > 0.",
+   "limits": "Theoretical result (Theorem 3.1), not a measurement.",
+   "candidates": [
+    "weak-tester-hurts",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score each test on its own: sign +1 if it passes every correct solution, else -1; magnitude is the fraction of wrong solutions it kills or lets through, so a correct test killing nothing scores 0.",
+   "quote": "a test's sign is +1 if it passes every correct solution, else -1. The scale is the fraction of wrong solutions it kills (for a correct test) or the fraction of wrong solutions it lets through",
+   "limits": null,
+   "candidates": [
+    "tests-that-kill-nothing",
+    "one-mistake-wrong-solutions",
+    "kill-surviving-wrong-mutants",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "CURE raised unit-test accuracy 37.8%, one-shot code 5.3% and Best-of-N 9.0% on average; 14B LiveBench unit-test accuracy rose from 27.8 to 73.3.",
+   "quote": "averaged over benchmarks, unit-test accuracy up 37.8%, one-shot code up 5.3%, Best-of-N up 9.0%. The 14B LiveBench unit-test accuracy rose from 27.8 to 73.3.",
+   "limits": "Single runs per benchmark; no variance reported.",
+   "candidates": [
+    "generated-tests-lift-debugging",
+    "weak-tester-hurts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A trained 4B tester lifted GPT-4o-mini's Best-of-N by about 5.5%, so a tester transfers to a different coder.",
+   "quote": "Their 4B tester lifted GPT-4o-mini Best-of-N about 5.5%.",
+   "limits": "Single runs; no variance reported.",
+   "candidates": [
+    "generated-tests-lift-debugging",
+    "harness-gains-transfer-across-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: the naive 'passes correct code' tester reward gave a wrong-solution false-pass rate p01 of 42.2% versus 36.5% with the discrimination reward.",
+   "quote": "Ablation: the naive \"passes correct code\" reward gave p01 42.2% versus 36.5% with their reward.",
+   "limits": null,
+   "candidates": [
+    "one-mistake-wrong-solutions",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use per-test kill profiles over a test-by-(correct implementations, mutants) matrix to find dead tests (kill nothing) and duplicates (identical kill sets).",
+   "quote": "a test that kills nothing is redundant, and two tests with the same kill set are duplicates (inferred use, not in the paper).",
+   "limits": "Inferred use, not in the paper.",
+   "candidates": [
+    "tests-that-kill-nothing",
+    "specificity-from-kill-matrix",
+    "per-bug-kill-record"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Test-quality grading must stay anchored to verified correct implementations and known bugs; self-play labels from a trained tester invite reward hacking.",
+   "quote": "Our grading must stay anchored to hand-checked correct implementations and planted mutants, or reward hacking becomes possible.",
+   "limits": "Note author's reasoning; unmeasured.",
+   "candidates": [
+    "witness-test-per-planted-bug",
+    "measure-checker-on-a-panel",
+    "independent-verifier"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,129 @@
+{
+ "source": "notes/items/gh-twaldin-hone.md",
+ "in_scope": true,
+ "summary": "Study of twaldin/hone, a GEPA-labelled prompt and program optimizer with a protected evaluator, noise-calibrated promotion and grader admission checks.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Before trusting an evaluator, require it to rank four reference solutions in order: naive, improved, broken (must fail) and a shortcut that games visible cases (must not win); record an ordering report.",
+   "quote": "before a capsule is admitted, its evaluator must rank four reference solutions in order: naive, improved, broken (must fail), and a \"shortcut\" that games visible cases (must not win).",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "known-answer-controls-for-oracle",
+    "null-and-tamper-agent-floor",
+    "three-trial-test-admission"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Promote a child only if its delta beats a calibrated noise envelope; with no calibration, refuse; deltas between floor and envelope are labelled indeterminate, not wins.",
+   "quote": "a child is promoted only if its delta beats a calibrated noise envelope. With no calibration it refuses.",
+   "limits": null,
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "regularize-search-moves",
+    "tri-state-gate-result",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The mutation prompt asks for one hypothesis, one coherent change and one bounded smoke check, then a yield call with summary, approach label and files changed; the first yield ends the session.",
+   "quote": "form one hypothesis, make one coherent change, run one bounded smoke check, then call a yield tool with summary, approach label and files changed.",
+   "limits": null,
+   "candidates": [
+    "one-change-per-variant",
+    "edit-ledger-for-proposer",
+    "regularize-search-moves"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The mutator's context holds the parent's trusted per-example scores (of 16, the 8 lowest and 8 highest), a lineage list of approach label and score delta, remaining budget, and a pointer to the full record.",
+   "quote": "Over 16 examples, it shows the 8 lowest and 8 highest scores, plus a pointer to the full record on disk.",
+   "limits": null,
+   "candidates": [
+    "edit-ledger-for-proposer",
+    "mutation-reads-the-population",
+    "computed-diagnostics-to-proposer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep every search constant (restart probability, repair count, timeout, feedback cap) in one policy file, the first surface an outer optimizer should edit.",
+   "quote": "every search constant in one file (restart probability, one repair, 1800 s session timeout, 4000-char feedback cap).",
+   "limits": null,
+   "candidates": [
+    "freeze-the-evolvable-surface",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Greedy loop with epsilon restart: each episode mutates the incumbent, or the baseline with probability 0.2; an invalid candidate gets one repair episode.",
+   "quote": "Each episode mutates the incumbent, or the baseline with probability 0.2 (epsilon restart).",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "parent-inheritance-beat-seed-reset",
+    "build-on-the-surviving-parent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An evolved bug-fix system prompt for Claude Haiku 4.5 rose from 0.55 to 0.92 on 20 training bugs and from 0.65 to 0.85 on 9 unseen hold-out bugs, 3 samples each.",
+   "quote": "Training: 0.55 to 0.92 on 20 bugs. Hold-out: 0.65 to 0.85 on 9 unseen bugs, 3 samples each.",
+   "limits": "Nine hold-out bugs, three samples, no significance test; the note treats it as anecdote.",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "validation-overstates-held-out-gain",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt optimization trained on only 3 bugs overfit and regressed on hold-out, from 0.92 to 0.81.",
+   "quote": "A previous 3-bug training run overfit and regressed on hold-out (0.92 to 0.81).",
+   "limits": "Single run.",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "validation-overstates-held-out-gain",
+    "regularize-search-moves"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On gpt-5.4 the seed prompt was already saturated and prompt optimization improved nothing.",
+   "quote": "On gpt-5.4, the seed prompt was already saturated and nothing improved.",
+   "limits": "One run on one model.",
+   "candidates": [
+    "prompt-search-null-on-strong-reasoners",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A metering proxy classifies provider errors: pause at once on 401/402/429, retry 5xx three times.",
+   "quote": "classifies provider errors (401/402/429 pause at once, 5xx retry three times).",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "fault-versus-bad-answer",
+    "named-infra-failure-classes",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The optimizer is built so the component writing a change never grades its own work: a protected evaluator in a pinned image scores candidates.",
+   "quote": "The author wanted an optimization loop where the thing writing the change never grades its own work.",
+   "limits": "Recursive self-improvement transfer has not been shown, per the README.",
+   "candidates": [
+    "independent-verifier",
+    "always-protected-write-paths"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,87 @@
+{
+ "source": "notes/items/gh-tencent-skillhone.md",
+ "in_scope": true,
+ "summary": "Study of Tencent SkillHone, a CLI that evolves Agent Skill bundles through recorded issue/test/diff units and a frozen-benchmark optimization loop.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Freeze the eval at campaign start: pin the eval repo commit and the sha256 of each split file, and abort the campaign if any hash or the commit changed.",
+   "quote": "`loadCampaign` aborts if any hash or the commit changed",
+   "limits": null,
+   "candidates": [
+    "bind-frozen-harness-to-hashes",
+    "pin-the-verifier",
+    "pin-every-input-to-a-commit",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound what a skill optimizer sees: redacted probe questions, an aggregate score and counted top failure categories; never gold answers, verifier code, validation or test inputs, or the eval path. The evaluator runs outside it.",
+   "quote": "It never sees gold answers, verifier code, `pr_val` or `test` inputs, or the eval path. The evaluator runs outside the optimizer.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "bound-eval-sandbox-by-information",
+    "split-enforced-by-the-run-tool",
+    "computed-diagnostics-to-proposer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Spend splits lazily: a candidate is scored on the validation split only after passing the probe gate (gain of at least 0.02), and the test split is run once, by hand, after selection.",
+   "quote": "`pr_val` is only spent on candidates that already passed the probe gate. `test` is run once, by hand, after selection.",
+   "limits": null,
+   "candidates": [
+    "staged-evaluation",
+    "holdout-matches-the-claim",
+    "promotion-ledger-no-free-restarts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the repairing agent in a temporary clone with the remote removed and no eval repo beside it; fetch back only a clean committed result and fast-forward it with an expected old value.",
+   "quote": "the repair runs in a temporary `git clone` with the remote removed and no eval repo as a sibling. Only a clean, committed result is fetched back",
+   "limits": "The docs say plainly this is not container-grade isolation.",
+   "candidates": [
+    "own-the-copy-out",
+    "bound-eval-sandbox-by-information",
+    "fork-state-per-stage"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each skill fix lands as a reviewable unit (issue, focused regression test, diff, run log, wiki note), and rejected candidates also get a record, so later agents can see why the skill looks as it does.",
+   "quote": "The authors want each fix to land as a reviewable unit (issue, regression test, diff, run log, wiki note) so the next agent can see why the skill looks the way it does.",
+   "limits": "Unmeasured design rationale.",
+   "candidates": [
+    "note-what-the-record-lacks",
+    "edit-ledger-for-proposer",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The optimized unit is the whole skill bundle (instructions, scripts, references, assets), not only prompt text.",
+   "quote": "The treated unit is the whole skill bundle (SKILL.md, scripts, references, assets), not only the prompt text.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "freeze-the-evolvable-surface",
+    "induce-routines-from-successes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A greedy single-candidate hill climb keeps a candidate on a fixed 0.02 gain threshold with no significance test, which on small splits accepts noise (the case to avoid).",
+   "quote": "There is no population or archive; it is a greedy hill climb with a fixed threshold.",
+   "limits": "Unmeasured; the noise concern is the note's reasoning.",
+   "candidates": [
+    "regularize-search-moves",
+    "small-gaps-need-intervals",
+    "search-from-an-archive",
+    "self-vs-self-noise-floor"
+   ]
+  }
+ ],
+ "none_reason": null
+}

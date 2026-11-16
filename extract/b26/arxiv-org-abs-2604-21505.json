@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-21505.md",
+ "in_scope": true,
+ "summary": "Study note on Orchid, a benchmark measuring how ambiguous requirements hurt LLM code generation and whether models notice the ambiguity.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Rewriting requirements to be ambiguous, with tasks and tests fixed, dropped Pass@1 by 7.22 points on average (16.25% relative); GPT-4 on BigCodeBench dropped about 29-30 points.",
+   "quote": "Average Pass@1 drop 7.22 points (16.25% relative); GPT-4 on BCB drops about 29-30 points for every type.",
+   "limits": "Older models; examples were stripped before rewriting; Expand set not hand-checked.",
+   "candidates": [
+    "hand-check-low-success-tasks",
+    "mean-success-overstates-repeat-success",
+    "rival-skill-diverts-use",
+    "test-misses-are-information-gaps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ambiguity raised output disagreement: GPT-4 intra-model conflict on HumanEval rose from 14.09% to 28.29%, DeepSeek-V3 from 6.83% to 17.45%.",
+   "quote": "GPT-4 intra-model conflict on HEval rises from 14.09% to 28.29%; DeepSeek-V3 from 6.83% to 17.45%. Inter-model on BCB rises 51.04% to 57.28%.",
+   "limits": "CodeLlama text vs Table 5 inconsistency (23.96% to 38.61%).",
+   "candidates": [
+    "lint-feedback-hurt-open-models",
+    "judges-favor-own-output",
+    "oracle-follows-buggy-code",
+    "blind-spot-grows-with-maker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Models asked whether a requirement is ambiguous had about 50% precision; Claude-3.5 recall exceeded 96% but it flagged clear text too; localization rarely exceeded 23%.",
+   "quote": "Ambiguity detection precision is about 50% for all models. Claude-3.5 recall is over 96% but it flags clear requirements too. Localization rarely exceeds 23%.",
+   "limits": "Graded by a GPT-4 judge (96% agreement with humans on 50 samples).",
+   "candidates": [
+    "self-editor-blind-to-regressions",
+    "spec-clarity-judges-low-recall",
+    "retrieval-diagnostics-diverge-from-success",
+    "grade-review-by-fix-outcome"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Conflict rate: for each task, a pair of responses conflicts if their test-outcome vectors differ on any test; rate is conflicting pairs over all pairs.",
+   "quote": "For each task, take every pair of responses; a pair conflicts if their test-outcome vectors differ on at least one test. Rate = conflicting pairs / C(r,2), averaged over tasks.",
+   "limits": null,
+   "candidates": [
+    "withhold-headline-on-missing-pair",
+    "drop-tasks-unstable-over-reruns",
+    "execution-validated-task",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Detect an ambiguous spec deterministically by running the agent on it several times and diffing outputs against fixed tests, rather than asking a model whether it is ambiguous.",
+   "quote": "run the builder (or the test designer) on it N times, run every output against a fixed test set, and compute the paper's conflict rate. A high rate means the intent admits several readings.",
+   "limits": "Inferred application; paper never tests clarification.",
+   "candidates": [
+    "ambiguous-tests-drew-hacks",
+    "report-repeat-success",
+    "ask-before-acting-when-ambiguous",
+    "hand-check-low-success-tasks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Read output-disagreement rates against a baseline from known-clear specs at the same temperature, since clear requirements already show sampling divergence.",
+   "quote": "Clear requirements already give GPT-4 14% conflict. A raw threshold would flag sampling noise.",
+   "limits": null,
+   "candidates": [
+    "mixed-outcome-subset-inflates-selection",
+    "temperature-zero-answers-flip",
+    "note-what-the-record-lacks",
+    "provider-and-settings-move-the-mean"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Single-sample evaluation cells are unreliable when same-model runs diverge 14-28%; use paired, repeated cells.",
+   "quote": "With 14-28% intra-model divergence, one run per cell can flip a sign-test cell.",
+   "limits": "Inferred for newer models; the paper tests older ones.",
+   "candidates": [
+    "single-run-cells-flip-both-ways",
+    "hash-sampling-repeats-subsets",
+    "stratified-bootstrap-over-runs",
+    "temperature-zero-answers-flip"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When a test fails on a known-correct implementation, the cause may be an ambiguous spec sentence rather than a weak test writer; trace failures to spec sentences to separate the two.",
+   "quote": "the cause is often an ambiguous intent sentence, not a bad test designer.",
+   "limits": "Inferred from the paper's result.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "ambiguous-tests-drew-hacks",
+    "impossible-task-canary",
+    "named-trace-defects"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Input/output examples in a requirement may reduce ambiguity cost; stripping them is part of what hurt generation.",
+   "quote": "The paper's first step strips examples, and that removal is part of what hurts.",
+   "limits": "Inferred; the paper does not isolate examples alone.",
+   "candidates": [
+    "pass-fail-minibatch-feedback-hurt",
+    "probe-backed-critic",
+    "more-prompt-context-barely-moved-mutants",
+    "byte-savings-not-dollar-savings"
+   ]
+  }
+ ],
+ "none_reason": null
+}

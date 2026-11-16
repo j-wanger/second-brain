@@ -1,0 +1,140 @@
+{
+ "source": "notes/items/arxiv-org-abs-2504-21798.md",
+ "in_scope": true,
+ "summary": "Study note on SWE-smith, which builds one environment per repository and synthesizes many validated bugs from five sources to generate training tasks for software engineering agents.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Invert task creation: build one execution environment per repository, then synthesize many bugs in it, keeping a candidate only if it breaks tests that passed before.",
+   "quote": "They build one execution environment per repository, then synthesize many bugs inside it. A candidate counts as a task only when it breaks tests that passed before.",
+   "limits": null,
+   "candidates": [
+    "execution-first-best-of-n",
+    "mine-bugs-at-peak-release",
+    "regression-gate-on-base-passes",
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The pipeline produced 50,137 valid tasks from 128 repos for about $1,360 total, and trained SWE-agent-LM-32B to 40.2% on SWE-bench Verified.",
+   "quote": "there were 50,137 valid tasks from 128 repos, at about $1,360 total.",
+   "limits": null,
+   "candidates": [
+    "scaffold-cost-depends-on-model",
+    "multi-agent-helped-only-weak-model",
+    "audit-reliably-failed-tasks",
+    "cost-per-correct-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LM Rewrite: remove a function body and have a model reimplement it from signature, docstring and file context; rewrites that fail tests become natural bugs.",
+   "quote": "The function body is removed. The model reimplements it from the signature, docstring and file context. Rewrites that fail tests become bugs.",
+   "limits": null,
+   "candidates": [
+    "docstring-stub-for-test-designer",
+    "checker-sees-intent-not-code",
+    "execution-validated-task",
+    "dedupe-feedback-by-signature"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LM Modify bug prompt: one function, three shuffled bug-kind examples, and tips to be subtle, keep the signature, and leave no comments revealing the bug.",
+   "quote": "subtle, no signature change, no comments revealing the bug.",
+   "limits": null,
+   "candidates": [
+    "scaffold-leaked-benchmark-examples",
+    "docstring-stub-for-test-designer",
+    "flaky-tests-also-reveal-faults",
+    "tutorial-skills-cost-without-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Procedural bugs: about 17 AST transforms (invert if/else, flip operators, swap operands, change constants, remove loop/condition/assignment), each with applicability tags and a minimum complexity, applied with seeded likelihood.",
+   "quote": "About 17 AST transforms: invert if/else, flip operators, swap operands, change constants, remove a loop, condition or assignment, swap break and continue.",
+   "limits": null,
+   "candidates": [
+    "parallel-change-steps",
+    "flips-to-reverse-margin",
+    "delete-and-resume-shift-test",
+    "memory-fit-for-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Combine: merge two or more already-validated bug patches in one file or module to make multi-fault tasks at zero cost.",
+   "quote": "This merges two or more already-validated patches in one file or module. It costs nothing.",
+   "limits": null,
+   "candidates": [
+    "interaction-contrast",
+    "generators-discard-bug-finding-tests",
+    "untracked-file-changed-merge-result",
+    "tutorial-skills-cost-without-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate a synthetic bug by applying it, running the suite under a time cap, and diffing against a clean reference run; keep only patches with at least one fail-to-pass test.",
+   "quote": "The suite runs with a time cap (two minutes per the paper), and the result is diffed against a clean reference run. Only patches with at least one fail-to-pass test are kept.",
+   "limits": null,
+   "candidates": [
+    "four-cell-test-outcomes",
+    "revert-edit-on-suite-drop",
+    "static-test-selection-against-run-all",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Yield is not usefulness: LM Modify had the highest yield after Combine (56.0%) but its tasks trained a 7B student least well: PR Mirror 9.2, LM Rewrite 8.8, Procedural 8.6, LM Modify 5.7.",
+   "quote": "The student resolved this share of SWE-bench Verified: PR Mirror 9.2, LM Rewrite 8.8, Procedural 8.6, LM Modify 5.7. LM Modify gave the highest yield but the least useful tasks.",
+   "limits": "1,000 tasks per source.",
+   "candidates": [
+    "narrow-and-wide-tests",
+    "lost-context-shows-as-extra-work",
+    "agent-auditors-undercount-broken-tasks",
+    "generated-tests-lift-debugging"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A learned difficulty rater put all bug sources at about 5.3 to 5.7 on a 1-9 scale; SWE-bench itself rated 5.0.",
+   "quote": "A learned difficulty rater put all sources at about 5.3 to 5.7 on a 1-9 scale. SWE-bench itself rated 5.0.",
+   "limits": null,
+   "candidates": [
+    "author-difficulty-moderate",
+    "rl-attacker-games-rater",
+    "scaffold-leaked-benchmark-examples",
+    "restart-gain-is-between-task"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Validating bugs by 'breaks an existing test' means every kept bug is one the reference tests already catch, so it says nothing about hardness for another tester; measure hardness separately.",
+   "quote": "Validity is judged by the existing suite, so every kept bug is one the reference tests already catch.",
+   "limits": null,
+   "candidates": [
+    "passing-llm-assertions-weak-kill",
+    "flaky-tests-also-reveal-faults",
+    "keep-only-observable-planted-bugs",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Reimplementations that pass every test are candidate extra correct implementations, but only after a human or differential check, since passing tests is not proof of correctness.",
+   "quote": "Rewrites that pass every test are candidate extra correct implementations for the false-failure check. Only after a human or differential check, because passing tests is not proof of correctness.",
+   "limits": "Inferred application; not tested in the paper.",
+   "candidates": [
+    "differential-oracle-against-reference",
+    "witness-test-per-planted-bug",
+    "pass-rate-overstates-test-adequacy",
+    "review-checks-correctness-not-need"
+   ]
+  }
+ ],
+ "none_reason": null
+}

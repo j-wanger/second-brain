@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2505-07270.md",
+ "in_scope": true,
+ "summary": "Study of SpecFix (ASE 2025), which detects and repairs ambiguous code-generation task descriptions by clustering sampled programs by execution behaviour.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Detect ambiguity in a task description by measuring divergence among independently sampled implementations, not by asking a model whether the text is ambiguous.",
+   "quote": "Their real point is that asking an LLM \"is this ambiguous, please clarify\" works badly.",
+   "limits": null,
+   "candidates": [
+    "hand-check-low-success-tasks",
+    "spec-clarity-judges-low-recall",
+    "named-technique-copied-in-form",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM classify-then-clarify baselines (Vanilla Repair, ClarifyGPT-auto) often lowered Pass@1 or added 400-500% more text.",
+   "quote": "Their own \"Vanilla Repair\" and \"ClarifyGPT-auto\" baselines often made Pass@1 worse or added 400-500% more text.",
+   "limits": null,
+   "candidates": [
+    "spec-clarity-judges-low-recall",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sample N=20 programs from the spec, run all on model-generated inputs, cluster identical outputs; flag the spec when normalised semantic entropy > 0 or example consistency < 1.",
+   "quote": "The tool samples N=20 programs from the description. It asks the same model for test inputs, runs every program on them, and groups programs with identical outputs into \"semantic clusters\"",
+   "limits": null,
+   "candidates": [
+    "hand-check-low-success-tasks",
+    "ambiguous-tests-drew-hacks",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Contrastive specification repair: show the model the selected program and up to 5 rejected ones with diverging inputs; it names the ambiguous span, then writes a minimal rewrite admitting only the selected behaviour.",
+   "quote": "The model sees the selected program and up to 5 rejected programs, each with an input where they diverge. It first names the ambiguous span and analyses it",
+   "limits": null,
+   "candidates": [
+    "spec-and-tests-cover-each-other",
+    "existing-tool-precedent-at-plan-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic accept loop for spec rewrites: re-sample and re-cluster; keep a rewrite only if consistency rises or ties with lower entropy; at most 3 attempts.",
+   "quote": "It keeps a rewrite only if consistency rises, or ties with lower entropy. There are at most 3 attempts.",
+   "limits": null,
+   "candidates": [
+    "anchor-gated-evaluator-replacement",
+    "revert-edit-on-suite-drop"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SpecFix modified 43.6% of descriptions; Pass@1 rose 30.9% on that subset but only 4.09% absolute over the whole benchmark; each repair cost 36.7 s and about 6,770 tokens.",
+   "quote": "the tool modified 43.6% of descriptions. Pass@1 rose 30.9% on that modified subset, but only 4.09% absolute over the whole benchmark.",
+   "limits": "Needs code that runs on its own and some near-correct candidates; depends on embedded examples as ground truth.",
+   "candidates": [
+    "hand-check-low-success-tasks",
+    "underspecified-tasks-score-lower"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Repaired descriptions transferred across models with a +10.48% gain, so clarified text helps a different model too.",
+   "quote": "Repairs moved across models with a +10.48% gain.",
+   "limits": null,
+   "candidates": [
+    "harness-gains-transfer-across-models"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Choosing the largest example-consistent cluster picks the majority reading and can lock in a wrong reading when no example decides the question.",
+   "quote": "Watch the selection bias: \"largest example-consistent cluster wins\" picks the majority reading. It can lock in a wrong reading when no example decides the question.",
+   "limits": "Inferred by the note author, not measured.",
+   "candidates": [
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An ambiguous spec can make a missed bug look like a test-design failure; audit intent ambiguity before scoring test designers.",
+   "quote": "If an intent sentence has two readings, a \"missed bug\" may be a spec defect, not a test-design failure.",
+   "limits": "Inferred; unmeasured.",
+   "candidates": [
+    "hand-check-low-success-tasks",
+    "keep-only-observable-planted-bugs",
+    "underspecified-tasks-score-lower",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a test designer a few inputs where plausible readings of the intent diverge, without saying which is right, to push tests toward boundary cases.",
+   "quote": "Give the test designer, at start or on request, a few inputs where plausible readings of the intent diverge, without saying which is right.",
+   "limits": "Inferred and unmeasured.",
+   "candidates": [
+    "docstring-stub-for-test-designer",
+    "existing-tool-precedent-at-plan-time",
+    "checker-sees-intent-not-code"
+   ]
+  }
+ ],
+ "none_reason": null
+}

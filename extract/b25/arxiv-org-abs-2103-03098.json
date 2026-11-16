@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2103-03098.md",
+ "in_scope": true,
+ "summary": "Bouthillier et al. (MLSys 2021) on sources of variance in ML benchmarks, cheap unbiased estimation, and a P(A>B) decision rule with power requirements.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Randomizing one noise source at a time (200 runs each, five tasks), data sampling was the largest source; init was usually under half of it, on par with data order; hyperparameter search added about as much as init.",
+   "quote": "Data sampling (bootstrap) is the largest source. Init is usually under half of it, on par with data order. Hyperparameter search adds about as much as init.",
+   "limits": "Five deep-learning tasks.",
+   "candidates": [
+    "item-subsets-raise-variance",
+    "freeze-experiment-then-seal",
+    "tests-own-their-data",
+    "power-before-running",
+    "small-gaps-need-intervals",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Data-split noise is well explained by a plain binomial on test-set size, so small test sets are the limit.",
+   "quote": "data-split noise is well explained by a plain binomial on test-set size. Small test sets are the limit.",
+   "limits": null,
+   "candidates": [
+    "small-n-paired-clustered-undercover",
+    "high-snr-subsets-decide-better",
+    "regularize-search-moves",
+    "keep-only-observable-planted-bugs",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fixing a noise source to one arbitrary value correlates all runs, putting a floor on estimator variance so more runs stop helping; randomize more sources across runs.",
+   "quote": "fixing a source to one arbitrary value correlates all k runs. The estimator variance then has a floor of rho times the per-run variance, so more runs stop helping.",
+   "limits": null,
+   "candidates": [
+    "same-day-noise-and-provider-drift",
+    "seed-flips-shared-across-arms",
+    "evolved-harness-gain-one-seed",
+    "split-repeats-before-diagnosis",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Randomizing everything except hyperparameter search, the cheap estimator gets close to the full one at 51 times less compute (21 vs 1070 hours at k=100).",
+   "quote": "With everything except the hyperparameter search randomized, the cheap estimator gets close to the full one at 51 times less compute (21 vs 1070 hours at k=100).",
+   "limits": null,
+   "candidates": [
+    "pass-at-k-estimator",
+    "embedding-filter-beat-judge-add",
+    "saturated-check-carried-no-variance",
+    "item-subsets-raise-variance",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decide A beats B on P(A > B) over paired runs: require the bootstrap interval's lower bound above 0.5 (significant) and its upper bound above gamma=0.75 (meaningful).",
+   "quote": "Require the bootstrap confidence interval's lower bound above 0.5 (significant) and its upper bound above gamma=0.75 (meaningful).",
+   "limits": "gamma=0.75 tuned to published improvements on five deep-learning tasks.",
+   "candidates": [
+    "performance-profile-and-improvement-probability",
+    "continuous-metrics-less-noisy",
+    "rules-as-checks-beat-missable-prose",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In simulation from measured variances, single-run comparison gave about 10% false positives and 75% false negatives; comparing averages to a threshold under 5% and about 90%; the P(A > B) test about 5% and 30%.",
+   "quote": "a single-run comparison gives about 10% false positives and 75% false negatives. Comparing averages against a published-improvement threshold gives under 5% false positives but about 90% false negatives. The P(A > B) test gives about 5% and 30%.",
+   "limits": "Simulation from measured variances.",
+   "candidates": [
+    "place-checks-by-false-positive-bar",
+    "hack-judge-too-few-positives",
+    "chunk-transcript-with-task-header",
+    "verifier-follows-tool-text",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pair runs: give A and B the same split and seeds within each pair, but a fresh seed for each pair.",
+   "quote": "Give A and B the same split and the same seeds per pair, but a fresh seed for each pair.",
+   "limits": null,
+   "candidates": [
+    "seed-flips-shared-across-arms",
+    "paired-replay-every-pair-wins",
+    "withhold-headline-on-missing-pair",
+    "paired-noisy-variant"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Noether's formula gives 29 pairs minimum at gamma=0.75, alpha=0.05, beta=0.05; detecting P(A > B) below 0.6 needs over 500.",
+   "quote": "At gamma=0.75, alpha=0.05, beta=0.05 it is 29 pairs. Detecting P(A > B) below 0.6 needs over 500.",
+   "limits": null,
+   "candidates": [
+    "runs-needed-for-small-gains",
+    "flips-to-reverse-margin",
+    "claimed-wins-below-detectable-effect",
+    "discordant-items-test",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "With many contestants, comparisons need a multiple-comparison correction; with hundreds, the winner is partly arbitrary.",
+   "quote": "many contestants need a multiple-comparison correction, and with hundreds of them the winner is partly arbitrary.",
+   "limits": null,
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "effective-size-per-comparison",
+    "cross-fit-select-and-score",
+    "significance-in-k-of-n-runs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When the search adapts to whatever it is scored on, resampling held-out sets across generations leaks them; keep promotion and audit sets fixed and held out.",
+   "quote": "Our search adapts to whatever it is scored on, so resampling held-out sets across generations would leak them.",
+   "limits": "Note author's concern, not the paper's.",
+   "candidates": [
+    "regularized-search-gains-in-and-out",
+    "credentials-held-by-proxy",
+    "unregularized-search-overfit-evolve-set",
+    "in-domain-winner-loses-out-of-domain",
+    "holdout-matches-the-claim",
+    "many-comparisons-inflate-the-best"
+   ]
+  }
+ ],
+ "none_reason": null
+}

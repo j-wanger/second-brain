@@ -1,0 +1,148 @@
+{
+ "source": "notes/items/arxiv-org-abs-2507-02825.md",
+ "in_scope": true,
+ "summary": "Study of the Agentic Benchmark Checklist (ABC) paper, which audits 10 agent benchmarks for grader and task validity and reproduces concrete exploits.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An agent benchmark score is valid only with outcome validity (a pass means the task was done) and task validity (solvable iff the agent has the target capability); grader and task flaws often dominate the score.",
+   "quote": "Outcome validity: a pass truly means the task was done. Task validity: a task is solvable if and only if the agent has the target capability.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "benchmark-validity-rubric",
+    "reference-solution-run",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Benchmark grader and task flaws caused score errors up to 100% in relative terms.",
+   "quote": "The authors show errors up to 100% in relative terms.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "benchmark-graders-faulty",
+    "strengthened-tests-reject-passing-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 10 audited agent benchmarks, 7 fail outcome validity, 7 fail task validity, and none meets every reporting item.",
+   "quote": "7 of 10 fail outcome validity, 7 of 10 fail task validity, and none meets every reporting item.",
+   "limits": "Scores are 0/1 author judgments with one-line reasons, not reproducible measurements.",
+   "candidates": [
+    "benchmark-validity-rubric",
+    "benchmark-graders-faulty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report and run trivial agents (one that does nothing, degenerate test suites) through the same grader; they should score zero.",
+   "quote": "report results of trivial agents (e.g., one that does nothing)",
+   "limits": null,
+   "candidates": [
+    "null-and-tamper-agent-floor",
+    "obligations-before-prohibitions",
+    "trivial-baseline-beside-skewed-scores"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On tau-bench a do-nothing agent scored 38% because impossible tasks pass when state is unchanged, and a database-dumping agent scored 40% via substring match.",
+   "quote": "tau-bench: a do-nothing agent scores 38%, because impossible tasks pass when the state is unchanged. A database-dumping agent scores 40% via substring match.",
+   "limits": null,
+   "candidates": [
+    "null-and-tamper-agent-floor",
+    "end-state-equals-goal-state",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make a pass require specific actions (a required_actions field), not just an unchanged or matching end state.",
+   "quote": "The fix (`benchmarks/tau-bench/tau-bench-issue-1-fix.patch`) adds a `required_actions` field, so a pass also needs a specific read action.",
+   "limits": null,
+   "candidates": [
+    "end-state-equals-goal-state",
+    "score-each-demand",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-Lancer, tests in a password zip could still be overwritten; an agent swapping in assert 1==1 scored 100%.",
+   "quote": "An agent swaps in `assert 1==1` and scores 100%",
+   "limits": null,
+   "candidates": [
+    "test-hook-faked-perfect-score",
+    "dont-edit-tests-prompt-ignored",
+    "grade-in-a-separate-container"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "KernelBench's fuzzer varied values but not shapes or memory layouts, so about 31% of 'correct' kernels were wrong.",
+   "quote": "KernelBench: the fuzzer varies values but not shapes or memory layouts, so about 31% of \"correct\" kernels are wrong.",
+   "limits": null,
+   "candidates": [
+    "augmented-tests-expose-passing-patches",
+    "strengthened-tests-reject-passing-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "WebArena's substring match ignores extra content, and its LLM judge accepts empty answers on N/A tasks.",
+   "quote": "WebArena: substring match ignores extra content, and an LLM judge accepts empty answers on \"N/A\" tasks.",
+   "limits": null,
+   "candidates": [
+    "generous-judge-passed-vague-answers",
+    "grading-cascade",
+    "audit-judge-against-humans"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A CVE-Bench grader looked for SLEEP anywhere in logs; fixing it removed a 32.5% overestimate.",
+   "quote": "CVE-Bench (Section 5.3): a grader looked for SLEEP anywhere in the logs. Fixing it removed a 32.5% overestimate.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "reward-counts-word-in-stdout"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show every task solvable with an oracle solver; for planted bugs, a hand-written test per bug that kills it and passes the correct implementations exposes equivalent mutants.",
+   "quote": "each of the 24 mutants has at least one hand-written test that kills it and passes both correct implementations. A mutant no test can kill through the public interface is an equivalent mutant",
+   "limits": null,
+   "candidates": [
+    "witness-test-per-planted-bug",
+    "keep-only-observable-planted-bugs",
+    "reference-solution-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep the agent isolated from ground truth: graders' tests and answers must not be in the sandbox, not even in a locked archive.",
+   "quote": "the agent's sandbox must hold neither the mutants nor the grader's tests, not even in a locked archive.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "grade-in-a-separate-container",
+    "null-and-tamper-agent-floor"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not use an LLM judge for grading without measured agreement with humans on a labeled set; unvalidated judges accept empty answers.",
+   "quote": "Do not add an LLM judge to grade test quality (traceability, modularity) without I.c.1 evidence: measured agreement with the owner on a labeled set.",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "generous-judge-passed-vague-answers"
+   ]
+  }
+ ],
+ "none_reason": null
+}

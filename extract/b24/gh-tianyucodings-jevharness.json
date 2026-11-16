@@ -1,0 +1,130 @@
+{
+ "source": "notes/items/gh-tianyucodings-jevharness.md",
+ "in_scope": true,
+ "summary": "Study of JevHarness, which has a strong LLM author a frozen task harness for a small judgment model and evolves it with GEPA reflection over full traces.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "After 5 reflection rounds the eval win rate rose from 3/12 to 9/12, but the same eval set was used for selection, so the number is not an estimate on unseen data.",
+   "quote": "Eval win rate rose from 3/12 to 9/12 after 5 reflection rounds. The README itself says Eval was used for selection, so that number is not an unseen-data estimate.",
+   "limits": "12 eval games; selection and reporting on the same split.",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "validation-overstates-held-out-gain",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Archive each exact reflection prompt under its SHA-256 before dispatch, record coverage counts (episodes, traces, nodes), and if it exceeds a byte cap (default 1,000,000) raise and call no model instead of truncating.",
+   "quote": "if the prompt exceeds `max_prompt_bytes` (default 1,000,000) it raises and calls no model. Nothing is truncated.",
+   "limits": null,
+   "candidates": [
+    "refuse-over-cap-not-truncate",
+    "tee-before-parse",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell the proposer not to change the model, task contract or evaluator, then enforce it with deterministic validation that rejects such proposals and logs each rejection with its reason.",
+   "quote": "Validation (`validate_spec`) then rejects any proposal that changes the model or schema version. Rejections are stored as `proposal_rejected` events with the reason.",
+   "limits": null,
+   "candidates": [
+    "one-component-edit-gate",
+    "freeze-the-evolvable-surface",
+    "guard-the-boundary-out-of-reach",
+    "visible-bypass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log parent selection as an event (frontier, raw frontier, each candidate's selection probability) and keep rejected proposals, so the search record has an honest denominator.",
+   "quote": "A wrapper `Selector` records the frontier, the raw frontier and each candidate's selection probability as a `parent_selected` event before returning GEPA's choice.",
+   "limits": null,
+   "candidates": [
+    "edit-ledger-for-proposer",
+    "preregister-runs-keep-failures",
+    "pareto-parent-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell the proposer that outcomes are hindsight feedback, never runtime observations, so it does not write grading facts into the candidate.",
+   "quote": "The instruction says outcomes are hindsight only, never runtime observations",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "carry-facts-into-candidate",
+    "freeze-memory-before-scoring",
+    "computed-diagnostics-to-proposer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shrink repetitive traces losslessly: intern every dict, list and long string into an object pool with reference pointers, plus a guide telling the model how to resolve them, instead of summarizing.",
+   "quote": "`pack_json` interns every dict, list and string of 80+ characters into an object pool with `{\"$ref\": N}` pointers, plus a plain-English guide telling the model how to resolve them.",
+   "limits": null,
+   "candidates": [
+    "lossless-trace-interning",
+    "raw-value-summary-key",
+    "refuse-over-cap-not-truncate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On any proposer exception, latch an abort so a library's internal retry cannot resend a paid call; on resume, replay archived responses instead of calling again.",
+   "quote": "Any proposer exception latches `reflection_abort` so GEPA's internal retry cannot resend a paid call; resumes replay archived responses (`rounds.replay`).",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "tee-before-parse",
+    "replay-recorded-attempts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the reflection proposer with no tools, empty MCP config, safe mode and no session persistence, so it can only read the prompt and return JSON.",
+   "quote": "the reflector can only read the prompt and return JSON.",
+   "limits": null,
+   "candidates": [
+    "harness-scoped-child-agent",
+    "answers-code-reads-go-through-typed-tools",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Treating the whole candidate spec as one component rewritten every round makes it impossible to say which change helped (the case to avoid).",
+   "quote": "One component, rewritten each round, makes it impossible to say which change helped.",
+   "limits": "Note's reasoning, unmeasured.",
+   "candidates": [
+    "one-change-per-variant",
+    "regularize-search-moves",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Accepting a child on strict improvement over the parent on one training minibatch accepts lucky children on noisy small batches (the case to avoid).",
+   "quote": "On noisy small batches this accepts lucky children.",
+   "limits": "Note's reasoning, unmeasured.",
+   "candidates": [
+    "regularize-search-moves",
+    "small-gaps-need-intervals",
+    "staged-evaluation",
+    "zero-seed-stalls-greedy"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A strong model reasons once at authoring time and writes a task-specific harness (code plus questions for a small fast model); at run time only the frozen harness and small model run.",
+   "quote": "They want a strong LLM to do its reasoning once, at authoring time, and write it down as a task-specific \"harness\"",
+   "limits": "Unmeasured; partly a product demo.",
+   "candidates": [
+    "precompute-before-the-question",
+    "deterministic-baseline-first"
+   ]
+  }
+ ],
+ "none_reason": null
+}

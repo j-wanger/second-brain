@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/neurips-cc-virtual-2026-172887.md",
+ "in_scope": true,
+ "summary": "NeurIPS 2026 workshop paper (abstract only) on finding false passes in a tool-agent benchmark grader by mutating reference solutions, plus null-agent, fail-closed and scorer-hash guards.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A grader's false passes never appear when auditing failures; find them by corrupting verified reference solutions and checking that the grader rejects each corruption.",
+   "quote": "Auditing failures never finds this, because false passes never show up as failures.",
+   "limits": null,
+   "candidates": [
+    "three-trial-test-admission",
+    "decouple-tests-from-reference",
+    "admit-item-only-if-needed",
+    "impossible-task-canary",
+    "nop-oracle-controls-found-nothing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mutation probes found 527 passing mutants; hardening added 310 constraints; 240 mutants still pass under the final scorer, each with a recorded adjudication.",
+   "quote": "The probes found 527 passing mutants. Hardening added 310 constraints. Under the final scorer, 240 mutants still pass, and each one has a recorded adjudication",
+   "limits": "abstract only; 800-scenario video-editing benchmark",
+   "candidates": [
+    "unsourced-constraint-diff",
+    "population-evidence-beat-parent-only",
+    "passing-llm-assertions-weak-kill",
+    "constraints-stored-outside-summary",
+    "probe-served-model-backend"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The audit found 20 defect classes; the main one was 115 constraints declaring a direction field the scorer ignored.",
+   "quote": "Audit result: 20 defect classes. The headline one: 115 constraints declared a direction field that the scorer ignored.",
+   "limits": "abstract only",
+   "candidates": [
+    "ambiguous-tests-drew-hacks",
+    "declared-evidence-kinds",
+    "clean-context-reviewer-reports",
+    "done-signal-never-read",
+    "parallel-change-steps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A stricter contract moved the median score by -2.14 percentage points with rank correlation 0.9974: grader fixes changed absolute scores but barely the ranking.",
+   "quote": "A sensitivity check under a stricter preservation contract moved the median score by -2.14 percentage points, with rank correlation 0.9974.",
+   "limits": "abstract only",
+   "candidates": [
+    "no-erasure-rankings-froze",
+    "self-improvement-gains-fade-up-the-ladder",
+    "no-weighted-composite-score",
+    "buggy-code-warning-did-not-help",
+    "few-run-rankings-flipped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Null-agent guard: score an agent that does nothing; it must score zero, or some constraints pass on the untouched starting state.",
+   "quote": "Score an agent that does nothing. It must score zero. If it does not, some constraints pass on the untouched starting state.",
+   "limits": null,
+   "candidates": [
+    "null-and-tamper-agent-floor",
+    "obligations-before-prohibitions",
+    "missing-stays-null",
+    "known-answer-controls-for-oracle",
+    "fold-then-fuzzy-quote-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail-closed predicate registry: each constraint check is registered with its own fixtures, and an unknown predicate or predicate error counts as a fail.",
+   "quote": "Each constraint predicate is registered with its own test fixtures. An unknown predicate or a predicate error counts as a fail, not a pass (inferred from \"fail-closed\").",
+   "limits": "mechanism inferred from abstract",
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "tri-state-gate-result",
+    "polarity-and-determinism-gate",
+    "standing-gradeability-sweep",
+    "not-applicable-outside-denominator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stamp each score with a content hash of the scorer code, so scores from different scorer versions are never mixed.",
+   "quote": "Each score carries a hash of the scorer code, so scores from different scorer versions are never mixed (inferred use).",
+   "limits": "use inferred",
+   "candidates": [
+    "score-cache-keyed-by-context",
+    "pin-metric-tool-version",
+    "invalidate-scores-by-evaluator-version",
+    "record-harness-version",
+    "replay-fidelity-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep stored agent run records and rescore them under the new scorer, so grader hardening needs no new agent runs.",
+   "quote": "Old agent runs are kept and re-graded under the new scorer, so hardening does not need new agent runs.",
+   "limits": null,
+   "candidates": [
+    "rescore-earlier-tasks-after-evolving",
+    "approval-names-head-sha",
+    "pre-action-checklist",
+    "shift-ground-truth-and-retest",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  }
+ ]
+}

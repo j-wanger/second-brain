@@ -1,0 +1,140 @@
+{
+ "source": "notes/items/arxiv-org-abs-2404-09952.md",
+ "in_scope": true,
+ "summary": "Study note on LLMorpheus, which uses an LLM to propose realistic mutants at AST-selected sites in JavaScript code and runs them through StrykerJS.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Fixed mutation operators cannot simulate many real bugs; an LLM asked for behaviour-changing replacements at chosen sites produces mutants that look like developer bugs without hand-written operators.",
+   "quote": "Fixed mutation operators (swap `+` for `-`, drop a body) cannot simulate many real bugs",
+   "limits": null,
+   "candidates": [
+    "passing-llm-assertions-weak-kill",
+    "llm-mutants-realistic-but-less-valid",
+    "check-ranking-by-order",
+    "generated-tests-mostly-structural"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Choose mutation sites deterministically from the AST (conditions, loop heads, call callee, receiver and arguments); prompt with the file, the site replaced by a placeholder, and ask for three behaviour-changing one-line replacements with explanations.",
+   "quote": "the whole file with one fragment replaced by `<PLACEHOLDER>`, plus the original fragment, plus a request for three buggy one-line replacements \"that have different behavior\"",
+   "limits": null,
+   "candidates": [
+    "completeness-query-before-work",
+    "checkable-conditions-only",
+    "tool-call-fingerprint-loop-detector",
+    "no-erasure-rankings-froze"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter LLM mutants deterministically: parse each, drop syntax errors, candidates identical to the original, duplicates, and mutants contained inside another's span.",
+   "quote": "each candidate is parsed with `@babel/parser`; syntax errors are dropped, as are candidates identical to the original, and duplicates.",
+   "limits": null,
+   "candidates": [
+    "retention-over-lifespan",
+    "prompt-ban-did-not-stop-duplicates",
+    "net-syntax-units",
+    "mechanical-repeat-detection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 517 hand-checked surviving LLM mutants, 78% were behavioural changes, 20% equivalent, 2% unknown; StrykerJS survivors had far fewer equivalents (about 1%).",
+   "quote": "Of 517 surviving mutants hand-checked, 78% were behavioral changes, 20% equivalent, 2% unknown",
+   "limits": "The StrykerJS figure of about 1% was read from a fragment and is approximate.",
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "kill-surviving-wrong-mutants",
+    "witness-test-per-planted-bug",
+    "generated-tests-mostly-structural"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A surviving mutant is not necessarily a good bug: equivalent mutants are uncatchable and silently lower every test suite's score, so survivors need an equivalence guard.",
+   "quote": "Do not trust \"survived\" as \"good bug\". One in five survivors was equivalent in their study.",
+   "limits": null,
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "llm-mutants-realistic-but-less-valid",
+    "witness-test-per-planted-bug",
+    "depth-mutation-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The full prompt template (with explanation and instructions, three mutations) beat every ablation.",
+   "quote": "The full template beat every ablation.",
+   "limits": null,
+   "candidates": [
+    "forced-skills-rarely-move-pass-rate",
+    "gate-beat-guidance-and-prose",
+    "neighbour-text-reversed-a-rule",
+    "same-failure-every-trial-flags-spec"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Even at temperature 0, mixtral, llama-3.3 and gpt-4o-mini produced different mutants between runs.",
+   "quote": "Even at temperature 0, mixtral, llama-3.3 and gpt-4o-mini varied between runs.",
+   "limits": null,
+   "candidates": [
+    "api-scores-move-between-reruns",
+    "generous-judge-passed-vague-answers",
+    "prompt-ban-did-not-stop-duplicates",
+    "ten-run-spread-coding-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Save every prompt and completion and support replay from the recorded completions, so a generated mutant set is a fixed, versioned artifact.",
+   "quote": "every prompt and completion is saved; `--replay <dir>` and `src/model/ReplayModel.ts` / `CachingModel.ts` rerun from recorded completions.",
+   "limits": null,
+   "candidates": [
+    "save-then-apply-copy-out",
+    "log-tokens-not-dollars",
+    "replay-reproduced-hashes",
+    "replay-fidelity-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Because LLM generation is nondeterministic, generate a mutant set once and freeze it; regenerating per run makes runs incomparable.",
+   "quote": "Do not regenerate mutants per run. Nondeterminism would make generations incomparable.",
+   "limits": null,
+   "candidates": [
+    "pin-metric-tool-version",
+    "kill-surviving-wrong-mutants",
+    "freeze-dependencies-after-first-install",
+    "generation-unit-size-matters"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a case study on 4 Bugs.js bugs, the tool each time produced the real bug or a mutant with the same test failures.",
+   "quote": "In a case study on 4 Bugs.js bugs, each time it produced the real bug or a mutant with the same test failures.",
+   "limits": "Only 4 bugs.",
+   "candidates": [
+    "generators-discard-bug-finding-tests",
+    "llm-mutants-realistic-but-less-valid",
+    "test-pruning-collateral",
+    "wrong-fix-failed-the-streak"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-filter known equivalent-mutant patterns with AST rules (negation replaced by null/undefined checks, substring swapped for substr or slice, extra ignored call arguments); authors expect about 40% removal.",
+   "quote": "Common equivalent patterns: `!x` replaced by `x === null` or `x === undefined`, `substring` swapped for `substr` or `slice`, extra call arguments the callee ignores. The authors expect AST filters to remove about 40% of them.",
+   "limits": "About 40% is the authors' expectation, not a measurement.",
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "requested-model-ignored",
+    "rule-file-layout-no-effect",
+    "lenses-stand-down-for-scanners"
+   ]
+  }
+ ],
+ "none_reason": null
+}

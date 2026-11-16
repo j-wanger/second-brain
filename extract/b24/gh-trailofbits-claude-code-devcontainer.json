@@ -1,0 +1,74 @@
+{
+ "source": "notes/items/gh-trailofbits-claude-code-devcontainer.md",
+ "in_scope": true,
+ "summary": "Study of Trail of Bits' devcontainer for running Claude Code in bypass-permissions mode on untrusted code, focused on its mounts, copy-out and network recipe.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Bind-mount read-only over the writable workspace anything the host later runs or reads as config (.git/hooks, .git/config, the container config), so the agent cannot plant a deferred escape.",
+   "quote": "This stops the agent planting a git hook or a new mount that later runs on the host.",
+   "limits": null,
+   "candidates": [
+    "always-protected-write-paths",
+    "restore-config-from-trusted-base",
+    "agent-writable-state-is-attack-surface",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic preflight on the container config refuses to start if a capability (SYS_ADMIN) would let the container undo its read-only mounts.",
+   "quote": "refuses to start if `SYS_ADMIN` is in `runArgs`, because that would let the container remount the read-only paths.",
+   "limits": null,
+   "candidates": [
+    "refuse-run-on-escape-surfaces",
+    "probe-reads-back-isolation-settings",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Copy agent state out by allowlist of file type, never the whole tree: copy only *.jsonl, skip symlinked dirs, namespace each destination, and ask for confirmation, so the container cannot plant memory files the host agent loads.",
+   "quote": "copying everything would let the container plant `memory/*.md` that host Claude Code loads into context.",
+   "limits": null,
+   "candidates": [
+    "own-the-copy-out",
+    "agent-writable-state-is-attack-surface",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Disable package install scripts in the agent sandbox (NPM_CONFIG_IGNORE_SCRIPTS=true), with exact saves and a minimum release age.",
+   "quote": "Install scripts do not run inside the box.",
+   "limits": null,
+   "candidates": [
+    "install-without-lifecycle-scripts"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A firewall configured inside the container can be removed by the agent, since the in-container user has sudo and NET_ADMIN; egress control must sit outside the agent's reach.",
+   "quote": "the in-container user has sudo and `NET_ADMIN`, so the agent can remove the rules.",
+   "limits": "README also lists DNS exfiltration, CDN IP sharing, unfiltered IPv6 and rules lost on restart; unmeasured.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "limits-outside-the-agent",
+    "egress-proxy-outside-sandbox",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin sandbox base images by sha256 digest and tool versions explicitly, so run environments are reproducible.",
+   "quote": "base images pinned by sha256 digest; tool versions pinned with renovate comments.",
+   "limits": "The agent CLI itself is installed unpinned, so its version drifts per build (inferred).",
+   "candidates": [
+    "record-harness-version",
+    "freeze-dependencies-after-first-install",
+    "pin-metric-tool-version"
+   ]
+  }
+ ],
+ "none_reason": null
+}

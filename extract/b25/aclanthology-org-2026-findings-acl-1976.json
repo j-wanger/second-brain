@@ -1,0 +1,136 @@
+{
+ "source": "notes/items/aclanthology-org-2026-findings-acl-1976.md",
+ "in_scope": true,
+ "summary": "SWE-Mutation (ACL 2026 Findings): an agentic mutant-generation benchmark for grading LLM-written test suites, with harder mutants than rule-based ones.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Rule-based mutants are killed at a mean 71.04% versus 39.81% for agentic mutants; agentic mutants spread models apart while rule-based ones do not.",
+   "quote": "Results: rule-based mutants give a mean detection of 71.04%, agentic mutants 39.81% (Table 5). Agentic mutants spread models apart; rule-based ones do not.",
+   "limits": "Numbers loose: text says 85.40% where Table 5 says 75.43; 2,636 mutants vs 3,934 released records unexplained.",
+   "candidates": [
+    "prompt-ban-did-not-stop-duplicates",
+    "refine-to-green-overfits",
+    "llm-mutants-realistic-but-less-valid",
+    "blocker-monitor-ticket-template",
+    "judge-eval-by-signal-to-noise",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Locate mutations to files the golden fix touched, using the fail-to-pass test trace on the call graph; without this only 15% of mutants trip a fail-to-pass test, with it 69%.",
+   "quote": "Ablation (App. D.1): without Locate, only 15% of mutants trip a fail-to-pass test; with it, 69%.",
+   "limits": null,
+   "candidates": [
+    "depth-mutation-score",
+    "one-mutant-killed-needs-failing-count",
+    "label-flake-by-changed-code-coverage",
+    "llm-mutants-realistic-but-less-valid"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate mutants in five strategy groups: API contracts, boundaries, data shape, state and sequence, and expectation detail, requiring the model to explain each mutation.",
+   "quote": "one round per strategy group, five groups.",
+   "limits": "Expectation-detail mutants mostly reward brittle exact-match assertions (note author).",
+   "candidates": [
+    "state-the-score-rule",
+    "keep-only-observable-planted-bugs",
+    "per-bug-kill-record",
+    "witness-test-per-planted-bug"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept a generated mutant only by deterministic checks: edits stay in allowed files, the patch applies and compiles, and at least one golden fail-to-pass test fails; rejects return with feedback, retry limit 3.",
+   "quote": "Judge (sec 3.1.4): deterministic. Edits stay in the allowed files, the patch applies and compiles, and at least one golden fail-to-pass test fails.",
+   "limits": null,
+   "candidates": [
+    "witness-test-per-planted-bug",
+    "repeat-and-shuffle-suite",
+    "saturated-check-carried-no-variance",
+    "llm-mutants-realistic-but-less-valid"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter mutants by difficulty via self-play: run 10 model-written suites, keep mutants evading more than 3, then the top 50% by survival.",
+   "quote": "Candidates are kept if they evade more than 3 suites, top 50% by survival",
+   "limits": "Filter uses one model's tests; difficulty may be tuned to that model.",
+   "candidates": [
+    "reduced-suites-miss-real-failures",
+    "depth-mutation-score",
+    "keep-only-observable-planted-bugs",
+    "two-kind-hidden-suites"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Swapping the mutant generator model moved the detection metric under 1.5 points, with rank correlation 0.93-0.96.",
+   "quote": "Swapping the mutant generator to DeepSeek or Qwen moves RDR under 1.5 points, rank correlation 0.93-0.96 (App. D.2).",
+   "limits": "Covers only the generator, not the self-play filter.",
+   "candidates": [
+    "evaluator-agent-read-not-ran",
+    "generated-task-solvable-gate",
+    "check-ranking-by-order",
+    "multi-agent-gain-ends-at-capability",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Golden tests lift resolve rates 18-36% (relative) over self-written tests.",
+   "quote": "App. B shows golden tests lift resolve rates 18-36% (relative) over self-written tests",
+   "limits": "Relative lift.",
+   "candidates": [
+    "self-written-lessons-rarely-change-behavior",
+    "comment-tests-overfit-human-fix",
+    "passing-code-still-erodes",
+    "obvious-fix-recovers-most-loop-gain",
+    "independent-verifier",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The kill check counts mutants killed whether or not the generated suite passes on the golden code, so a suite that fails everywhere kills every mutant and scores high (case to avoid).",
+   "quote": "A suite that fails everywhere kills every mutant and scores a high RDR.",
+   "limits": null,
+   "candidates": [
+    "depth-mutation-score",
+    "revert-edit-on-suite-drop",
+    "kill-surviving-wrong-mutants",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An exception during a self-play run counts as an evasion, inflating survival so broken harness runs pick 'hard' bugs (case to avoid; fail closed).",
+   "quote": "In `self_play.py` an exception during a run counts as an evasion. That inflates survival and lets broken harness runs pick \"hard\" bugs. Fail closed instead.",
+   "limits": null,
+   "candidates": [
+    "step-accuracy-not-loop-success",
+    "unparsed-command-fails-closed",
+    "swallowed-exception-voided-check",
+    "pass-set-diff",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A difficulty filter that selects items against one model family's outputs tunes difficulty to that model; use a different model for the filter or keep filtered items out of the audit split.",
+   "quote": "If the filter uses the same model family we then score, difficulty is tuned to that model.",
+   "limits": "Note author's reasoning; untested.",
+   "candidates": [
+    "evolved-harness-named-benchmark-tasks",
+    "audit-reliably-failed-tasks",
+    "wider-evidence-not-extra-step",
+    "provider-and-settings-move-the-mean",
+    "many-comparisons-inflate-the-best",
+    "holdout-matches-the-claim"
+   ]
+  }
+ ],
+ "none_reason": null
+}

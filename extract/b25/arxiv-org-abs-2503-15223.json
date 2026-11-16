@@ -1,0 +1,140 @@
+{
+ "source": "notes/items/arxiv-org-abs-2503-15223.md",
+ "in_scope": true,
+ "summary": "Study note on an ICSE 2026 empirical study (PatchDiff) showing many SWE-bench 'resolved' patches behave differently from the developer patch, using differential test generation.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Passing the tests named in the original change is a weak oracle: 'plausible' patches can still be wrong, inflating benchmark resolution rates.",
+   "quote": "The real target is leaderboard inflation from weak test oracles.",
+   "limits": null,
+   "candidates": [
+    "post-cutoff-passes-mostly-wrong",
+    "augmented-tests-expose-passing-patches",
+    "strengthened-tests-reject-passing-patches",
+    "log-parser-errors-hid-wrong-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Running all developer tests rather than only the PR's tests made 7.8% of plausible patches fail, cutting resolution rates by 3.8 to 5.2 points per tool.",
+   "quote": "Result: 7.8% of plausible patches fail, cutting resolution rates by 3.8 to 5.2 points per tool.",
+   "limits": null,
+   "candidates": [
+    "full-partial-no-resolution",
+    "ten-run-spread-coding-agent",
+    "overfitting-rate",
+    "trifecta-exploits-in-the-wild"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Differential test generation: pick up to 10 public targets with the shortest call traces to the changed code, give trimmed context and both patches, sample tests that tell them apart, repair at most 2 times.",
+   "quote": "Keep up to 10 targets with the shortest call traces",
+   "limits": null,
+   "candidates": [
+    "judge-per-dimension-with-insufficient-label",
+    "label-flake-by-changed-code-coverage",
+    "checker-sees-intent-not-code",
+    "overfit-patches-less-covered"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Asymmetric flake rule: rerun 20 times; a test is differentiating only if it always passes under one version and fails at least once under the other.",
+   "quote": "A test counts as differentiating only if it always passes under one patch and fails at least once under the other",
+   "limits": null,
+   "candidates": [
+    "flake-by-rate-test-against-baseline",
+    "three-trial-test-admission",
+    "in-run-retry-flake-definition-misses",
+    "label-known-and-new-flakes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "29.6% of 877 plausible patches (260) behaved differently from the reference; running all developer tests missed 82.7% of those. LIBRO flagged 5.9%; Pynguin and CoverUp flagged none of 133.",
+   "quote": "29.6% of 877 plausible patches (260) are flagged as behaving differently. Running all developer tests misses 82.7% of those.",
+   "limits": null,
+   "candidates": [
+    "static-test-selection-against-run-all",
+    "infra-deaths-scored-as-zero",
+    "kill-surviving-wrong-mutants",
+    "log-parser-errors-hid-wrong-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stronger models flagged more divergent patches: DeepSeek-V3 39%, Qwen3 47.7%, on 100-patch samples.",
+   "quote": "Stronger models flagged more: DeepSeek-V3 39%, Qwen3 47.7%, on 100-patch samples.",
+   "limits": "100-patch samples.",
+   "candidates": [
+    "pickers-plateau-below-coverage",
+    "longer-trace-not-better",
+    "open-process-patches-larger",
+    "lint-feedback-hurt-open-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 77 flagged patches reviewed manually, 28.6% were incorrect, 5.2% correct, 66.2% uncertain, mostly because the issue text was under-specified.",
+   "quote": "Manual review of 77 flagged patches: 28.6% incorrect, 5.2% correct, 66.2% uncertain. Most uncertain cases come from under-specified issue text.",
+   "limits": "77-patch sample, one main labeller.",
+   "candidates": [
+    "swe-bench-passes-leak-or-weak",
+    "post-cutoff-passes-mostly-wrong",
+    "overfit-patches-less-covered",
+    "edit-flags-were-cleanup"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Divergence types: same intent implemented differently 46.8%, extra unrequested change 27.3%, no alignment 20.8%, missing change 5.2%; unrelated-behaviour regressions were the largest group of incorrect patches (11 of 22).",
+   "quote": "Divergence types: same intent implemented differently 46.8%, extra unrequested change 27.3%, no alignment 20.8%, missing change 5.2%. Among incorrect patches, regressions in unrelated behaviour are the largest group (11 of 22).",
+   "limits": null,
+   "candidates": [
+    "exposure-checkpoints",
+    "gold-refinement-breaks-regressions",
+    "names-carry-intent",
+    "lesson-adds-work-on-unrelated-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Extrapolated, about 11% of plausible patches are incorrect, inflating resolution by about 6.4 points.",
+   "quote": "Extrapolated: about 11% of plausible patches are incorrect, inflating resolution by about 6.4 points. The authors call this an extrapolation, not a measurement.",
+   "limits": "An extrapolation from a 77-patch sample with a stated \u00b19.39% interval and one main labeller.",
+   "candidates": [
+    "filtered-resolution-halves",
+    "ten-run-spread-coding-agent",
+    "mention-scorer-inflated-arm",
+    "kill-surviving-wrong-mutants"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Behaving differently from a reference is not the same as wrong; a grader that fails any divergence punishes valid alternative designs (only 22 of 77 were wrong).",
+   "quote": "Do not treat \"behaves differently from the reference\" as \"wrong\". Only 22 of 77 were wrong.",
+   "limits": null,
+   "candidates": [
+    "joint-success-on-panel",
+    "swe-bench-passes-leak-or-weak",
+    "decouple-tests-from-reference",
+    "three-trial-test-admission"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Diff two independent correct reference implementations with a differential or property sweep; every disagreeing input is unspecified behaviour to write into the spec or exclude from grading.",
+   "quote": "Every input where they disagree is unspecified behaviour.",
+   "limits": "Inferred application; the paper compares agent vs reference, not two references.",
+   "candidates": [
+    "named-technique-copied-in-form",
+    "assert-weakest-guaranteed-property",
+    "spec-and-tests-cover-each-other",
+    "measure-checker-on-a-panel"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-03523.md",
+ "in_scope": true,
+ "summary": "Study note on Anchored Self-Play, which shows test-only-rewarded bug-generation self-play drifts to unrealistic bugs and anchors it with a small pool of real bugs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Tests confirm a generated bug is valid but not realistic; self-play rewarded only by tests drifts toward hard but odd bugs, improving the fixer on those and hurting it on human-written bugs.",
+   "quote": "unit tests check that a generated bug is valid (it fails a test), but not that it is realistic. Self-play with test-only rewards drifts toward hard but odd bugs.",
+   "limits": "Python function-level tasks only.",
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "reproducers-trigger-bug-half-the-time",
+    "witness-test-per-planted-bug",
+    "model-tests-rarely-failing-and-correct"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Average fix rate: base 25.8, self-play 29.1, reference mixing alone 29.5, similarity shaping alone 30.9, both together 36.1.",
+   "quote": "Average fix rate: base 25.8, self-play 29.1, mixing alone 29.5, similarity alone 30.9, both 36.1 (Table 1a). The two pieces only help much together.",
+   "limits": "Qwen2.5-Coder-7B, Python function-level only; paper says 20% reference sampling but launcher sets 0.5.",
+   "candidates": [
+    "curation-and-reference-ablation",
+    "harness-and-policy-gains-compound",
+    "judge-both-orders",
+    "selective-repair"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-play alone hurt repair on the Qwen-7B bug split, and gains on one bug source were flat or negative on another.",
+   "quote": "Self-play alone hurt the Qwen-7B split.",
+   "limits": null,
+   "candidates": [
+    "on-demand-layout-fanout-tax",
+    "junk-test-patterns",
+    "act-marker-split",
+    "workflow-prompt-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A reference pool of 50 real bugs already helped, and the pool's makeup steered which bug source improved.",
+   "quote": "A reference pool of 50 bugs already helps (Sec. 7.3). The pool's makeup steers which source improves (Table 1b).",
+   "limits": null,
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "positive-control-vs-random",
+    "passing-llm-assertions-weak-kill",
+    "retrieval-diagnostics-diverge-from-success"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Report bug-finding or repair quality per bug source; a gain on planted mutants may not transfer to real wrong outputs.",
+   "quote": "The paper's central result is that gains on one bug source can be flat or negative on another",
+   "limits": null,
+   "candidates": [
+    "effective-false-positive",
+    "per-bug-kill-record",
+    "weak-tester-hurts",
+    "llm-mutants-realistic-but-less-valid"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reward generated tasks only in a difficulty band: score 1 when the solve rate over repair attempts is between 0.25 and 0.75, negative when everyone or nobody solves it.",
+   "quote": "The generator scores 1 when the solve rate is in [0.25, 0.75] and -0.2 when it is 0 or 1. Bugs everyone fixes or nobody fixes carry no signal.",
+   "limits": null,
+   "candidates": [
+    "overfitting-rate",
+    "more-code-solves-more",
+    "hacking-rises-with-difficulty",
+    "report-repeat-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Anchor bug realism by embedding the correct-to-buggy diff and rewarding mean cosine similarity to the 5 nearest real reference diffs.",
+   "quote": "embed the unified diff from correct to buggy with voyage-code-3. Take the mean cosine to the 5 nearest reference diffs.",
+   "limits": "Needs an embedding API in the loop.",
+   "candidates": [
+    "four-cell-test-outcomes",
+    "embedding-filter-beat-judge-add",
+    "novelty-rejection-before-evaluation",
+    "oracle-follows-buggy-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a second, realistic bug source by harvesting agent outputs that run but fail at least one hidden test.",
+   "quote": "Their recipe is to keep outputs that run but fail at least one hidden test.",
+   "limits": null,
+   "candidates": [
+    "one-mistake-wrong-solutions",
+    "wrong-fix-failed-the-streak",
+    "four-cell-test-outcomes",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Truncated failing-test traces helped repair, while diff-format output hurt.",
+   "quote": "Their appendix finds test traces help repair and diff-format output hurts.",
+   "limits": "Appendix result; no numbers given in the note.",
+   "candidates": [
+    "lint-feedback-hurt-open-models",
+    "on-demand-layout-fanout-tax",
+    "workflow-prompt-hurt",
+    "feedback-names-the-failure"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,128 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-01518.md",
+ "in_scope": true,
+ "summary": "Study note on PROBE, which finds weak benchmark regression tests via surviving program variants and generates targeted tests to close the gaps.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Benchmark regression tests check the visible symptom rather than the whole fix, so wrong patches pass and agent leaderboard scores are inflated; diagnose test gaps before generating new tests.",
+   "quote": "Those tests check the visible symptom, not the whole fix. So wrong patches pass and leaderboard numbers are inflated.",
+   "limits": null,
+   "candidates": [
+    "log-parser-errors-hid-wrong-patches",
+    "augmented-tests-expose-passing-patches",
+    "logs-showed-shortcuts-scores-hid",
+    "overfitting-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "385 of 500 SWE-bench instances (77%) had a surviving variant; operator mutants found gaps in only 50 instances (10%), test-aware LLM mutants in 380 (76%).",
+   "quote": "385 of 500 instances (77%) have a survivor. Operator mutants alone hit only 50 instances (10%). LLM mutants hit 380 (76%).",
+   "limits": "One model family, Python only, SWE-bench only.",
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "generated-tests-reject-valid-fixes",
+    "planned-denominator-strict-variant",
+    "augmented-tests-expose-passing-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Augmented tests cut top-10 agents' resolved rate by 4.2 to 9.0 points, about 2.75 times the UTBoost baseline; tests from LLM survivors killed 20-31 patches per agent versus 3-5 from operator survivors.",
+   "quote": "Top-10 agents lose 4.2 to 9.0 points of resolved rate, about 2.75 times the UTBoost baseline.",
+   "limits": "One model family, Python only.",
+   "candidates": [
+    "augmented-tests-expose-passing-patches",
+    "llm-mutants-realistic-but-less-valid",
+    "seed-spread-on-coding-agent-runs",
+    "log-parser-errors-hid-wrong-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A manual check of 66 patches rejected by the added tests found all truly invalid, with one ambiguous case.",
+   "quote": "A manual check of 66 rejected patches found all truly invalid, with one ambiguous case. One model family only.",
+   "limits": "One model family only.",
+   "candidates": [
+    "generated-tests-reject-valid-fixes",
+    "reference-only-test-score-overstates",
+    "post-cutoff-passes-mostly-wrong",
+    "strengthened-tests-reject-passing-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Added tests raised patch-region line coverage by 10.8 points and branch coverage by 9.5 points.",
+   "quote": "Patch-region line coverage rose 10.8 points and branch coverage rose 9.5 points.",
+   "limits": null,
+   "candidates": [
+    "agent-tests-miss-own-changes",
+    "redundant-test-deletion-lost-coverage",
+    "reverse-apply-agent-tests",
+    "diff-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Confine mutations to the patch region and ask an LLM that sees the issue, gold patch and existing tests for interface-compatible, behavior-differing variants aimed at test gaps.",
+   "quote": "An LLM (GPT-5-mini) gets the issue, gold patch and existing tests, and is asked 10 times for interface-compatible variants that differ in behavior. Seeing the tests lets it aim at gaps.",
+   "limits": null,
+   "candidates": [
+    "alignment-judging-harder-than-clarity",
+    "checker-sees-intent-not-code",
+    "existing-tool-precedent-at-plan-time",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a generated test only if it passes on the reference, fails on a surviving variant, and passes on mechanical behavior-preserving rewrites of the reference (renames, operand swaps, loop forms); this rejected 23% of candidates.",
+   "quote": "Keep a test only if it passes on gold, fails on at least one survivor, and passes on every behavior-preserving rewrite of gold",
+   "limits": "Gold patch is the sole oracle; a test may still reject a valid alternative fix.",
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "four-cell-test-outcomes",
+    "witness-test-per-planted-bug",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Contrastive test generation: give the model the reference fix and one survivor; require a behavior analysis and test plan, then tests through public APIs encoding the fix's intent.",
+   "quote": "It must write a behavior analysis, a test plan, then tests through public APIs only. The prompt says the goal is to encode the fix's intent, not to separate two implementations.",
+   "limits": null,
+   "candidates": [
+    "reference-solution-run",
+    "checker-sees-intent-not-code",
+    "drop-tasks-unstable-over-reruns",
+    "review-checks-correctness-not-need"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Avoid neural judges biased toward convenience inside a grader; an LLM equivalence screen told to lean 'equivalent' trades recall away. Keep such filter steps deterministic.",
+   "quote": "The LLM equivalence screen is told to lean toward \"equivalent\". That trades recall for convenience and is a neural judge inside a grader.",
+   "limits": null,
+   "candidates": [
+    "leakage-denylist-before-critic",
+    "judge-direction-bias",
+    "planted-ground-truth",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A fixed set of planted bugs may contain equivalent mutants no test can kill; confirm each planted bug is killable by at least one test before using it to score.",
+   "quote": "PROBE's equivalence filters warn that some planted bugs may be equivalent mutants, and no test can kill those.",
+   "limits": "Inferred application.",
+   "candidates": [
+    "witness-test-per-planted-bug",
+    "keep-only-observable-planted-bugs",
+    "llm-mutants-realistic-but-less-valid",
+    "kill-surviving-wrong-mutants"
+   ]
+  }
+ ],
+ "none_reason": null
+}

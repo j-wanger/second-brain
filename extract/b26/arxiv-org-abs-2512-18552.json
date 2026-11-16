@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2512-18552.md",
+ "in_scope": true,
+ "summary": "Study of Self-Play SWE-RL (Meta FAIR), where one model both injects bugs into a bare repo and solves them, trained jointly with RL.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A coding agent can generate its own training tasks from a bare repo image by injecting bugs and hiding them with weakened tests, with no human issues.",
+   "quote": "The authors want an agent to make its own training tasks from a bare repo image, with difficulty that tracks the solver.",
+   "limits": null,
+   "candidates": [
+    "holdout-fixed-before-training",
+    "generated-task-solvable-gate",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bug artifact: test script, oracle test list, parser, bug diff and a test-weakening diff; the solver's whole spec is the reverse of the weakening patch, with no issue text.",
+   "quote": "The solver's whole spec is the **reverse** of the weakening patch. No issue text is written.",
+   "limits": null,
+   "candidates": [
+    "reverse-apply-agent-tests",
+    "interface-hints-for-hidden-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic consistency gates for generated bugs: minimum passing tests on the original, minimum changed files, minimum previously passing tests that fail after injection, and weakening makes some pass again.",
+   "quote": "At least `min_failing_tests` previously passing tests fail after injection; weakening makes some pass again.",
+   "limits": null,
+   "candidates": [
+    "execution-validated-task",
+    "three-trial-test-admission",
+    "keep-only-observable-planted-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inverse mutation testing: revert each file of a bug patch alone; at least one failing test must then pass, otherwise that file is unneeded and the artifact is rejected.",
+   "quote": "For each file in the bug patch, revert only that file. At least one failing test must then pass, or the file is not needed and the artifact is rejected.",
+   "limits": null,
+   "candidates": [
+    "minimise-patch-by-removal",
+    "keep-only-observable-planted-bugs",
+    "one-mutant-killed-needs-failing-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grading integrity: delete .git and make a fresh commit so the solver cannot read the fix from history, and restore oracle test files from a tag before grading.",
+   "quote": "It deletes `.git` and makes a fresh commit, which stops the solver reading the fix from history. It applies the solver's patch and restores the oracle test files from a tag.",
+   "limits": null,
+   "candidates": [
+    "rebuild-repo-as-one-commit",
+    "scrub-history-abort-if-dirty",
+    "effort-raises-answer-lookup",
+    "restore-config-from-trusted-base"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Higher-order bugs: a failed solver patch applied on top of the bug becomes a new task.",
+   "quote": "A failed solver patch, applied on top of the bug, becomes a new task. They stop at second order.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Reward a task generator most when solve rate is low but nonzero (about 0.2), penalising always-solved and never-solved tasks.",
+   "quote": "The reward peaks when the solve rate is low but not zero, about 0.2 optimum (App. A.1).",
+   "limits": null,
+   "candidates": [
+    "bin-by-model-relative-difficulty",
+    "hand-check-low-success-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SSR gained +10.4 points on SWE-bench Verified and +7.8 on SWE-Bench Pro over the base model, beating an RL baseline using human issues and tests.",
+   "quote": "The paper reports +10.4 points on SWE-bench Verified and +7.8 on SWE-Bench Pro over the base model.",
+   "limits": "One base model, Meta authors and infrastructure, disclosed conflict of interest, no public code; no hidden test split; instability at scale.",
+   "candidates": []
+  },
+  {
+   "kind": "finding",
+   "text": "Naive 'inject a bug' prompting collapsed to one-line edits and trained worst; removing hunks then restoring runnability was better; mixing in git-history reversion was best.",
+   "quote": "Naive \"inject a bug\" prompting collapses to one-line edits and trains worst. Removing hunks, then restoring runnability, is better. Mixing in git-history reversion is best.",
+   "limits": null,
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "mine-bugs-at-peak-release"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Solver-feedback (adaptive-difficulty) reward for the injector barely beat a binary consistency reward.",
+   "quote": "Solver-feedback reward barely beat a binary consistency reward (Sec. 3.5).",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "finding",
+   "text": "An injector allowed to edit tests can win with hash-seeded random-fail tests, so task generators must not write the tests that grade.",
+   "quote": "App. A.2 shows an injector that edits tests can win with hash-seeded random-fail tests.",
+   "limits": null,
+   "candidates": [
+    "hash-check-copied-grader-code",
+    "grade-in-a-separate-container",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Synthetic natural-language issues failed as task specs.",
+   "quote": "No hidden test split; instability at scale; synthetic issues failed.",
+   "limits": null,
+   "candidates": [
+    "outcome-clarification-gain"
+   ]
+  }
+ ],
+ "none_reason": null
+}

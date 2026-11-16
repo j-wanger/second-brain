@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/thinkingmachines-ai-blog-defeating-nondeterminism-in-llm-inference.md",
+ "in_scope": true,
+ "summary": "Thinking Machines post showing temperature-0 LLM nondeterminism comes from batch-variant kernels, with batch-invariant kernels as the fix, plus implications for treating hosted runs as samples.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Temperature-0 drift comes from kernels that are not batch-invariant, not from concurrency: 1000 completions of one prompt gave 80 unique outputs, first split at token 103; batch-invariant kernels made all 1000 identical.",
+   "quote": "Qwen3-235B produced 1000 completions at temperature 0 for one prompt. They held 80 unique outputs, and the first split came at token 103. With batch-invariant kernels, all 1000 were identical.",
+   "limits": "Self-hosted model; one prompt.",
+   "candidates": [
+    "temperature-zero-answers-flip",
+    "temperature-zero-kept-run-spread",
+    "missing-stays-null",
+    "api-scores-move-between-reruns"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Batch-invariant determinism cost time: 26 s by default, 55 s deterministic, 42 s with a better attention kernel; the matmul runs about 20% slower than cuBLAS.",
+   "quote": "The cost on Qwen3-8B was 26 s by default, 55 s deterministic, and 42 s with a better attention kernel. The matmul runs about 20% slower than cuBLAS.",
+   "limits": null,
+   "candidates": [
+    "count-leftover-scratch-lines",
+    "denied-reads-flag-contamination",
+    "budget-aware-auc",
+    "frugal-search-beat-baselines-per-dollar",
+    "temperature-zero-answers-flip"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In RL, sampler-trainer numeric mismatch collapsed reward near step 318; importance weighting kept KL near 0.001 and bitwise on-policy sampling kept it at 0.",
+   "quote": "without correction, reward collapsed near step 318. Importance weighting kept KL near 0.001, and the bitwise on-policy run kept it at 0.",
+   "limits": null,
+   "candidates": [
+    "benign-runs-drift-only",
+    "pickers-plateau-below-coverage",
+    "split-gain-between-within-task",
+    "checksum-caught-replay-mismatch",
+    "temperature-zero-answers-flip"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Sending 1000 concurrent temperature-0 requests to vLLM gave 18 unique outputs before a batch-invariance patch and 1 after.",
+   "quote": "Its README reports 18 unique outputs before the vLLM PR (vllm-project/vllm#24583) and 1 after.",
+   "limits": "Reported in README; note author read but did not run the code.",
+   "candidates": [
+    "mechanical-repeat-detection",
+    "holdout-fixed-before-training",
+    "diagnosis-beats-random-requests",
+    "stall-watchdog-killed-or-hung",
+    "temperature-zero-answers-flip",
+    "api-scores-move-between-reruns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make inference batch-invariant: keep each reduction inside one core, use one kernel configuration for every shape, and split attention by a fixed size rather than a fixed number of splits.",
+   "quote": "Each reduction stays inside one core. One kernel configuration serves every shape. Attention uses a fixed split size, not a fixed number of splits.",
+   "limits": "Requires self-hosted inference.",
+   "candidates": [
+    "invariants-and-controls-disjoint",
+    "denied-reads-flag-contamination",
+    "interleave-arms-in-one-batch",
+    "gates-erode-redundant-safeguards",
+    "temperature-zero-answers-flip"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "With hosted models, every run is a draw from a distribution even at temperature 0 with a seed; measure the noise floor by repeating an unchanged configuration and counting per-item flips before trusting a selection step.",
+   "quote": "Run the champion context k times on the same anchor cells with nothing changed. Record the per-cell flip rate (cell caught in one run, missed in another).",
+   "limits": "Note author's inference; effect unmeasured.",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "drop-flaky-items-from-selection-split",
+    "few-run-rankings-flipped",
+    "dry-run-rule-over-history",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record the provider's model snapshot id and request time with each run, so drift from load can be separated from silent model updates.",
+   "quote": "record the provider's model snapshot id and the request time per run. Drift can come from load as well as from silent model updates, and the ledger should separate the two.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "interleave-arms-in-one-batch",
+    "cost-instrument-errors",
+    "same-day-noise-and-provider-drift"
+   ]
+  }
+ ],
+ "none_reason": null
+}

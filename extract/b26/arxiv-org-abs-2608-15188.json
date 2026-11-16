@@ -1,0 +1,128 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-15188.md",
+ "in_scope": true,
+ "summary": "Study note on a paper finding Claude-authored Python tests non-inferior to human tests, using a per-test scoring protocol of fault injection plus a judged rubric.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Claude-authored tests were not weaker than human ones: revert EFFECTIVE 96.6% vs Django 97.7% and Pandas 95.4%; per-commit kill rates 53.2%, 48.0%, 45.0%.",
+   "quote": "revert EFFECTIVE was 96.6% for Extractor, 97.7% for Django and 95.4% for Pandas. Per-commit kill rates were 53.2%, 48.0% and 45.0%.",
+   "limits": "One author, AI corpus is his own project, Python and Claude only, small base rates; non-inferiority not superiority.",
+   "candidates": [
+    "ambiguous-tests-drew-hacks",
+    "test-feedback-raised-pass-at-high-cost",
+    "approval-names-head-sha",
+    "harness-text-in-user-role"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "5 defects turned up among the 42 lowest-kill-rate tests and none among the 25 highest, so low mutation kill rate is a good triage order for review.",
+   "quote": "5 defects turned up in the 42 lowest-kill-rate Extractor tests, and none in the 25 highest.",
+   "limits": "Single project.",
+   "candidates": [
+    "low-snr-subtasks-hold-label-errors",
+    "no-effort-not-cheapest",
+    "invariants-and-controls-disjoint",
+    "tests-that-kill-nothing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Critical-quality tests fell across model generations: Opus 4.5 and earlier had 24 critical in 233, later models 8 in 214.",
+   "quote": "Quay tests from Opus 4.5 and earlier had 24 critical in 233; later models had 8 in 214.",
+   "limits": "Judge model unnamed; small counts.",
+   "candidates": [
+    "critic-flips-below-random-on-new-model",
+    "pass-and-quality-moved-apart",
+    "loops-regress-passed-units",
+    "rescore-earlier-tasks-after-evolving"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Score each test individually against injected faults rather than the suite as a whole, so you see which tests need attention.",
+   "quote": "Every test is scored on its own, never as a suite. The paper argues this shows which tests need attention.",
+   "limits": null,
+   "candidates": [
+    "evidence-sufficiency-step-marker",
+    "per-bug-kill-record",
+    "mutation-score-also-size-confounded",
+    "reverse-apply-agent-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split each non-kill using coverage: the faulted lines ran (weak assertion) versus never ran (missing input).",
+   "quote": "SURVIVED if the reverted lines ran (a weak oracle), UNREACHABLE if they never ran.",
+   "limits": null,
+   "candidates": [
+    "holdout-split-misses-heuristics",
+    "judge-schema-lacked-defective-input",
+    "refuse-unnamed-test-removals",
+    "agent-tests-miss-own-changes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give environment skips, baseline failures and harness errors their own verdicts, never folded into pass or fail; keep verdict rules as pure logic apart from git and subprocess code.",
+   "quote": "Environment skips, baseline failures and harness errors get their own verdicts and are never folded into a pass or fail.",
+   "limits": null,
+   "candidates": [
+    "verdict-from-exit-code",
+    "tri-state-gate-result",
+    "count-form-failures-apart",
+    "defaulting-judge-passed-baselines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Exclude foundational lines that most tests execute incidentally when computing per-test mutation kill rate, so it measures code specific to the test.",
+   "quote": "it excludes framework lines that most tests run incidentally, so the kill rate measures code specific to the test.",
+   "limits": null,
+   "candidates": [
+    "specificity-from-kill-matrix",
+    "agent-tests-miss-own-changes",
+    "per-bug-kill-record",
+    "tests-that-kill-nothing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In judged test review, a critical verdict needs a three-agent panel majority and live proof that a code patch leaves the test passing; source-only reasoning is capped at moderate.",
+   "quote": "A critical verdict needs a three-agent panel majority and, per the severity CSVs, live proof",
+   "limits": "Judge model unnamed; rubric prompts not in the archive.",
+   "candidates": [
+    "removable-lines-in-passing-patches",
+    "shortcut-judges-weakest-on-recall",
+    "post-cutoff-passes-mostly-wrong",
+    "grade-review-by-fix-outcome"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect dead-lever setup mechanically: delete each setup statement and rerun against the correct implementation; a removal that changes nothing marks a dead input.",
+   "quote": "Dead lever, meaning a configured input whose removal changes nothing, can be checked mechanically by deleting each setup statement and rerunning against the correct implementation.",
+   "limits": "Inferred.",
+   "candidates": [
+    "orphan-scan-before-removal",
+    "dead-surface-delta",
+    "judge-missed-identical-repeat",
+    "second-implementation-differs-on-purpose"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare test-quality rates with Wilson 95% intervals and one-sided non-inferiority bounds from 5,000 bootstrap resamples.",
+   "quote": "Rates carry Wilson 95% intervals. Comparisons use one-sided 95% non-inferiority bounds from 5,000 bootstrap resamples.",
+   "limits": null,
+   "candidates": [
+    "small-n-needs-exact-intervals",
+    "stats-code-misnames-its-test",
+    "small-n-paired-clustered-undercover",
+    "stratified-bootstrap-over-runs"
+   ]
+  }
+ ],
+ "none_reason": null
+}

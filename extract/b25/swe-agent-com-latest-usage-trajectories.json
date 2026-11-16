@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/swe-agent-com-latest-usage-trajectories.md",
+ "in_scope": true,
+ "summary": "Study of SWE-agent's trajectory records, resume logic and inspector tooling, and mini-swe-agent's slimmed successor format.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Record each agent step with the exact message list sent to the model, raw response, action, observation and environment state, plus a replay config that reruns the task.",
+   "quote": "`query` (the exact message list sent to the model at that step)",
+   "limits": null,
+   "candidates": [
+    "stop-reuse-at-first-input-mismatch",
+    "store-produced-and-delivered",
+    "evaluate-each-commit",
+    "replay-from-flagged-step",
+    "check-the-scoring-instrument",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Let the record mark its own completion: on resume, skip a task only when its record has an exit status; empty, unparseable or statusless records mean the task reruns.",
+   "quote": "a task is skipped when its `.traj` has an exit status. An empty file, a file that fails to parse, or one with no exit status is deleted and the task reruns. Completion is read from the record itself.",
+   "limits": null,
+   "candidates": [
+    "invalidate-scores-by-evaluator-version",
+    "recorded-fixtures-not-model-calls",
+    "verdict-consistency-checks",
+    "record-which-rerun-turned-green",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before a rerun, delete the task's old record and prediction line, and save the record in a finally block so a crash still leaves a record with its traceback.",
+   "quote": "It saves in a `finally` block, so a crash still leaves a record with the traceback.",
+   "limits": null,
+   "candidates": [
+    "record-which-rerun-turned-green",
+    "save-then-apply-copy-out",
+    "invalidate-scores-by-evaluator-version",
+    "propagate-invalidation"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The successor tool cut the per-step struct, three log levels, web inspector and replay tooling down to a plain message list, an info block and a format version tag.",
+   "quote": "SWE-agent's per-step struct, three log levels, web inspector and replay tooling were cut down to \"message list plus info block plus a format tag.\"",
+   "limits": null,
+   "candidates": [
+    "flake-record-keeps-messages",
+    "retry-leak-gate",
+    "absent-everything-control",
+    "one-finding-schema",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Silently deleting unparseable or unfinished run records loses evidence of crashes or contamination; keep and flag damaged records instead.",
+   "quote": "`should_skip()` deletes unparseable or unfinished records silently. For the H track, a damaged record is evidence of contamination or a crash, and it should be kept and flagged.",
+   "limits": "Note author's judgment, unmeasured.",
+   "candidates": [
+    "prepush-reads-head-not-pushed-refs",
+    "triage-doc-lines-after-enforcing",
+    "pin-result-to-item-version",
+    "record-which-rerun-turned-green",
+    "preregister-runs-keep-failures",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Default record paths embed the OS login name and path stripping covers only paths under the repo root, so records published as written would leak the owner's identity.",
+   "quote": "The default path holds the OS login name, and stripping only covers paths under the repo root. Records written that way into a public repo would leak owner identity.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "guard-blind-to-metadata",
+    "email-push-block-tip-only",
+    "neutral-eval-workspace-path"
+   ]
+  }
+ ],
+ "none_reason": null
+}

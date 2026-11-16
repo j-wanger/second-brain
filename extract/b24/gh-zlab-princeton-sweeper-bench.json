@@ -1,0 +1,163 @@
+{
+ "source": "notes/items/gh-zlab-princeton-sweeper-bench.md",
+ "in_scope": true,
+ "summary": "Repo and paper for SWEeper-Bench, a benchmark of whether agents can discover unreported user-facing bugs in web apps, with an isolated runner and validated browser verifier.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Finding a bug, not fixing it, is the bottleneck: the best of 15 agents passes 59% when told only to find and fix issues; with the bug described agents pass about 96%.",
+   "quote": "Their main finding: the best of 15 agents passes 59%. With the bug described, agents pass about 96%. Finding the bug is the hard part, not fixing it.",
+   "limits": "200 tasks from web apps",
+   "candidates": [
+    "generators-discard-bug-finding-tests",
+    "strengthened-tests-reject-passing-patches",
+    "bugfix-reasoning-skips-verification",
+    "effective-false-positive",
+    "keep-only-observable-planted-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One prompt line telling the agent to use the browser moved browser use from 2/200 to 200/200 tasks; pass rate rose 2.5 points for one model and 12 for another.",
+   "quote": "One prompt line moved browser use from 2/200 to 200/200 tasks. The pass rate rose 2.5 points for one model and 12 points for another.",
+   "limits": null,
+   "candidates": [
+    "spec-and-tests-cover-each-other",
+    "must-and-must-not-verifiers",
+    "compaction-launders-forged-user-lines",
+    "one-finding-schema",
+    "pin-metric-tool-version"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stage funnel: agents reach the feature 75% of the time, identify the buggy behavior 50%, and pass 41%.",
+   "quote": "Agents reach the feature 75% of the time, identify the buggy behavior 50%, and pass 41%. A model (GPT-5.6 Luna) judged these stages, so the funnel is an LLM judgment.",
+   "limits": "stages judged by an LLM; diagnostic, weak as a score",
+   "candidates": [
+    "null-and-tamper-agent-floor",
+    "committed-copies-drifted",
+    "wrong-fix-failed-the-streak",
+    "shortcut-taxonomy-audit",
+    "not-useful-rate-probation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pass rates rise from 20 to 40 minutes of time budget, then plateau.",
+   "quote": "Pass rates rise from 20 to 40 minutes, then plateau; not significant at n=40.",
+   "limits": "not significant at n=40",
+   "candidates": [
+    "workflow-prompt-hurt",
+    "report-repeat-success",
+    "match-compute-to-difficulty",
+    "minimise-patch-by-removal",
+    "raw-spec-in-context-lowered-pass"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The same model ranges 35-42.5% across five harnesses, so harness alone moves the headline about 7 points.",
+   "quote": "The same model ranges 35-42.5% across five harnesses.",
+   "limits": null,
+   "candidates": [
+    "evolved-harness-named-benchmark-tasks",
+    "harness-swap-flips-like-rerun",
+    "holdout-matches-the-claim",
+    "pin-metric-tool-version",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split the task payload: the agent side receives only ID, repo, base commit and task text; behavior tests, reference fix, issue and PR never reach it.",
+   "quote": "The prediction side receives only ID, repo, base commit and the task text. Behavior tests, reference commit, issue and PR never reach it.",
+   "limits": null,
+   "candidates": [
+    "admit-item-only-if-needed",
+    "three-trial-test-admission",
+    "watched-honeypot-folder",
+    "reference-solution-run",
+    "plant-only-where-reached"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before the agent starts, probe the workspace: history has one commit and the reference fix is unreachable; otherwise rebuild or refuse to run.",
+   "quote": "Before the agent starts it probes that the reference commit is not reachable (`git cat-file -e`) and that history has one commit. If not, it rebuilds or refuses.",
+   "limits": null,
+   "candidates": [
+    "scrub-history-abort-if-dirty",
+    "three-trial-test-admission",
+    "workspace-clean-of-grader-artifacts",
+    "probe-reads-back-isolation-settings",
+    "reference-solution-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grader verdict is pass, fail or uncertain; uncertain is only for infrastructure problems, retried a bounded number of times, and exhausted uncertainty never becomes pass.",
+   "quote": "\"fail\" means product behavior was observed to violate the workflow. \"uncertain\" is only for infrastructure problems.",
+   "limits": null,
+   "candidates": [
+    "history-labels-with-temporary-skips",
+    "tri-state-gate-result",
+    "results-via-file-not-stdout",
+    "grader-surfaces-uncertainty",
+    "underpowered-is-no-verdict"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Every hidden target test must fail on the buggy commit and pass on the reference, rechecked in evaluation phases; verifier false pass is 0.2% on buggy, 99.8% pass on reference, at $0.16 per task.",
+   "quote": "Every target test must fail on the buggy commit and pass on the reference fix. Preservation must pass on both.",
+   "limits": "LLM browser verifier accurate only because workflows were hand-validated",
+   "candidates": [
+    "four-cell-test-outcomes",
+    "admit-item-only-if-needed",
+    "pass-rate-overstates-test-adequacy",
+    "execution-validated-task",
+    "exact-status-map-reward"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route the agent's access to the product through one wrapper that logs every command with its exit code, so the command log is a by-product.",
+   "quote": "It reaches the product only through `/workspace/task-shell` (`harnesses/prediction/task_shell.sh`). That wrapper reads a root-owned container pin and logs every command with exit code to `status.shell.txt`.",
+   "limits": null,
+   "candidates": [
+    "run-log-as-git-notes",
+    "always-protected-write-paths",
+    "condense-command-output",
+    "denied-reads-flag-contamination",
+    "unparsed-command-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "During the agent run, an egress proxy allows only model-provider hosts.",
+   "quote": "An HTTPS CONNECT proxy permits only model-provider hosts during prediction.",
+   "limits": null,
+   "candidates": [
+    "phase-scoped-network",
+    "egress-proxy-outside-sandbox",
+    "egress-log-as-isolation-evidence",
+    "fixed-boundary-over-approvals",
+    "classify-leaks-by-channel"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The design document states plainly which isolation is not enforced (Docker socket mounted, verifier on host network, logs not tamper-proof).",
+   "quote": "It says plainly what isolation is not enforced: the Docker socket is mounted, the verifier has host network, and logs are not tamper-proof.",
+   "limits": "unmeasured",
+   "candidates": [
+    "assert-weakest-guaranteed-property",
+    "untrusted-input-isolation-patterns",
+    "isolation-closed-answer-access",
+    "harness-scoped-child-agent",
+    "probe-reads-back-isolation-settings"
+   ]
+  }
+ ]
+}

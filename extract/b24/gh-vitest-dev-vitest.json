@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/gh-vitest-dev-vitest.md",
+ "in_scope": true,
+ "summary": "Study of the Vitest test runner as a grading runner: DOM environments, worker isolation, JSON per-test results, guards against vacuous tests and affected-test selection.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Make the grading test runner reject vacuous tests: fail any test with zero assertions and fail a run that found no tests, rather than letting empty tests pass against every implementation.",
+   "quote": "Turn on `expect.requireAssertions` and set `passWithNoTests: false`. A test with no assertion then fails before grading, instead of passing against every correct implementation and wasting a slot.",
+   "limits": null,
+   "candidates": [
+    "strict-reward-file-contract",
+    "stuck-agent-deleted-tests",
+    "steer-on-visible-score-on-hidden",
+    "test-misses-are-information-gaps",
+    "junk-test-patterns"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A test runner default that passes a run with no tests is a quiet false-pass risk for a grader; the grader must override it so an empty run fails.",
+   "quote": "Defaults that pass empty runs are a quiet false-pass risk for a grader.",
+   "limits": "unmeasured design reasoning",
+   "candidates": [
+    "tests-pass-gate-runs-suite",
+    "test-admission-gate",
+    "standing-gradeability-sweep",
+    "three-trial-test-admission",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Per-file worker or vm-context isolation in a test runner separates module state, not filesystem or network; it is not a security boundary, so a container remains the sandbox.",
+   "quote": "Pools isolate module state between files, not the file system or network. Docker and WSL2 stay the boundary.",
+   "limits": "unmeasured",
+   "candidates": [
+    "probe-reads-back-isolation-settings",
+    "fixed-boundary-over-approvals",
+    "bound-eval-sandbox-by-information",
+    "egress-proxy-outside-sandbox",
+    "results-via-file-not-stdout"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A grader must run every test against every mutant; selecting affected tests by static import graph can hide kills through dynamic imports the graph cannot see.",
+   "quote": "The grader must run every test against every mutant. Skipping by import graph could hide a kill the static graph misses (dynamic imports, which `affected-modules.ts` cannot see).",
+   "limits": "unmeasured",
+   "candidates": [
+    "static-test-selection-against-run-all",
+    "reflection-hid-dependencies-from-selection",
+    "observed-coding-reward-hacks",
+    "hacks-in-failing-runs",
+    "contract-tests-held-every-constraint"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Forbid snapshot assertions in tests written by an agent test designer, or grade them as no assertion, because a snapshot taken against buggy code encodes the bug.",
+   "quote": "A snapshot written against the mutant would encode the bug. Ban `toMatchSnapshot` in T outputs, or grade snapshots as no assertion.",
+   "limits": null,
+   "candidates": [
+    "generators-discard-bug-finding-tests",
+    "four-cell-test-outcomes",
+    "four-field-experience-record",
+    "reproducers-trigger-bug-half-the-time",
+    "model-tests-rarely-failing-and-correct"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use the runner's machine-readable per-test result report to build a mutant-by-test kill matrix, showing which test caught which planted bug.",
+   "quote": "The per-test `assertionResults` give a mutant-by-test kill matrix directly.",
+   "limits": null,
+   "candidates": [
+    "specificity-from-kill-matrix",
+    "kill-surviving-wrong-mutants",
+    "tests-that-kill-nothing",
+    "redundant-means-no-unique-kill",
+    "significance-in-k-of-n-runs"
+   ]
+  }
+ ]
+}

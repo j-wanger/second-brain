@@ -1,0 +1,95 @@
+{
+ "source": "notes/items/gh-ukgovernmentbeis-inspect-ai.md",
+ "in_scope": true,
+ "summary": "Study of UK AISI's Inspect AI eval framework, focused on run records, score provenance, rescoring, sandbox abstraction and its model-call bridge.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Separate solving from scoring so a finished run log can be rescored with new scorers, appending or overwriting, without rerunning the agent or importing the task file.",
+   "quote": "rescoring a finished log without rerunning the agent and without importing the task file.",
+   "limits": null,
+   "candidates": [
+    "regrade-from-recorded-artifacts",
+    "check-the-scoring-instrument",
+    "replay-fidelity-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep score edits as a history with provenance (timestamp, author, reason), and mark an invalid run with an author and reason instead of deleting it.",
+   "quote": "a run is marked invalid with an author and reason rather than deleted.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "integrity-verdict-beside-outcome",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record with each eval run its identity: a stable eval id hash, task args, git origin and commit, installed package versions, and every configured limit (tokens, turns, time, cost).",
+   "quote": "`revision: EvalRevision` (git origin + commit), and `packages` (versions of installed packages).",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "invalidate-scores-by-evaluator-version",
+    "pin-every-input-to-a-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each sample record keeps failed attempts in an error_retries list rather than overwriting them, plus which limit was hit and why.",
+   "quote": "`error` plus `error_retries` (failed attempts kept, not overwritten)",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "record-first-failure-before-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Point an external agent's model client at a proxy inside the sandbox that routes and logs every model call as an event; the eval config, not the agent, governs request options.",
+   "quote": "every model call is routed through Inspect and logged as an event. The eval config, not the agent, governs request options.",
+   "limits": null,
+   "candidates": [
+    "capture-first-model-request",
+    "egress-log-as-isolation-evidence",
+    "limits-outside-the-agent",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Define a small sandbox interface (exec, write_file, read_file) and a conformance test suite every backend must pass.",
+   "quote": "`self_check.py` is a conformance test suite any backend must pass.",
+   "limits": null,
+   "candidates": [
+    "probe-reads-back-isolation-settings",
+    "standing-gradeability-sweep"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Running scorers inside the same sandbox the agent used is convenient but lets the agent tamper with what the grader sees; grading in a separate container is stronger.",
+   "quote": "Convenient, but it lets the agent tamper with what the grader sees.",
+   "limits": "Note's reasoning, unmeasured; scorer sharing is inferred.",
+   "candidates": [
+    "null-and-tamper-agent-floor",
+    "guard-the-boundary-out-of-reach",
+    "independent-verifier",
+    "phase-scoped-network"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write eval logs incrementally to a journal inside the log archive so a crashed run can be recovered.",
+   "quote": "a `_journal/` dir for incremental writes",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "tee-before-parse"
+   ]
+  }
+ ],
+ "none_reason": null
+}

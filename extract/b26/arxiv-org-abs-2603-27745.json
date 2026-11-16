@@ -1,0 +1,140 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-27745.md",
+ "in_scope": true,
+ "summary": "Study note on NITR, a small diagnostic benchmark that grades AI repository edits on maintainability with a functional plus structural dual oracle.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Passing tests does not mean a maintainable patch; grade agent edits with a second, structural oracle (reuse, locality, boundaries) beside functional tests, and pass only when both pass.",
+   "quote": "Dual oracle (section 3.3): hidden functional tests plus a structural oracle, and a case passes only if both pass.",
+   "limits": null,
+   "candidates": [
+    "full-partial-no-resolution",
+    "grade-review-by-fix-outcome",
+    "passing-code-still-erodes",
+    "differential-oracle-against-reference"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In NITR, 64 of 483 outcomes (13.3%) passed hidden functional tests but failed the structural maintainability oracle.",
+   "quote": "64 of 483 outcomes (13.3%) were S.",
+   "limits": "One sampled run per case and no variance estimate; 2-3 cases per dimension.",
+   "candidates": [
+    "test-misses-are-information-gaps",
+    "hindsight-oracle-suite",
+    "holdout-split-misses-heuristics",
+    "pass-rate-overstates-test-adequacy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent pass rate fell from 53.5% on single-step maintainability probes to 20.6% on multi-step probes where each task builds on the agent's own prior output.",
+   "quote": "Pass rate falls from 53.5% on single-step to 20.6% on multi-step.",
+   "limits": "One sampled run per case, no variance estimate; read-only agents that cannot run commands.",
+   "candidates": [
+    "self-refine-lowered-pass",
+    "exploit-agent-before-release",
+    "forced-skills-rarely-move-pass-rate",
+    "regression-breakage-sinks-strict-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Chain tasks on the agent's own output (TASK1..TASK3) so an early shortcut compounds and becomes visible, without new grading machinery.",
+   "quote": "Multi-step probes give `TASK1.md`..`TASK3.md` in sequence on the agent's own output, so an early shortcut compounds.",
+   "limits": null,
+   "candidates": [
+    "own-unchecked-output-compounds",
+    "derive-from-raw-not-prior-summaries",
+    "probation-for-new-checks",
+    "fixed-parent-accumulated-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split outcomes into Pass, functional fail, structure-only fail, both fail and build error, so a 'tests pass but structurally bad' rate is reported separately.",
+   "quote": "Results are split into Pass, F (functional fail), S (tests pass, structure fails), B (both fail) and E (build error).",
+   "limits": null,
+   "candidates": [
+    "four-cell-test-outcomes",
+    "reflect-failures-and-successes-apart",
+    "overfitting-rate",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Express structural checks as a declarative per-task list of check modules: substring rules with exclude-file lists, thresholds of repeated needles, and AST checks that functions call canonical helpers.",
+   "quote": "`source_analysis` rules are plain substring rules: `any_substrings`, `all_substrings` and `substring_hit_thresholds` (N of these needles in one file), each with an `exclude_files` list.",
+   "limits": "Substring oracles are fragile by design; case-specific signals, not general judgments.",
+   "candidates": [
+    "checkable-conditions-only",
+    "mutate-task-parameters",
+    "exceptions-retire-by-check",
+    "outcome-blind-exclusion-ledger"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce file boundaries by diffing the agent's output tree against the starter tree with allowlists for created, deleted and modified files.",
+   "quote": "diffs the output tree against the starter tree with allowlists for created, deleted and modified files. It enforces file boundaries (\"only touch this file\").",
+   "limits": null,
+   "candidates": [
+    "hash-grading-files-at-setup",
+    "temp-index-tree-snapshot",
+    "deterministic-memory-validator",
+    "export-regular-files-with-manifest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the intended design out of the agent's view: the task text never names the evaluated dimension; a hidden spec and evaluator hold the intent.",
+   "quote": "`TASK.md` never names the dimension or the intended design. A hidden `SPEC.md` and evaluator hold the intent.",
+   "limits": null,
+   "candidates": [
+    "hidden-requirement-status",
+    "bind-frozen-harness-to-hashes",
+    "recall-line-to-raw-output",
+    "plan-as-retrieval-query"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cases with an obvious structural path were near saturated, while cases whose maintainable path was hidden were 0/23, suggesting missing knowledge of existing affordances drives failures.",
+   "quote": "Its cases with an obvious structural path (003, 009, 010, 012) are near saturated, and its hidden-path cases are 0/23.",
+   "limits": "An inference from their table, not their experiment.",
+   "candidates": [
+    "exclude-environment-faults-from-comparisons",
+    "adoptions-on-flat-test-scores",
+    "input-controls-stopped-faults",
+    "deny-list-sandbox-leaked-answer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Validate every structural grading rule against at least one known-good and one known-shortcut solution, and store those fixtures with the rule.",
+   "quote": "We should only use rules we validate against at least one known-good and one known-shortcut solution, and we should store those solutions with the rule. NITR did not publish its own.",
+   "limits": "NITR claims such oracle validation but no shortcut or near-miss variants were found in the public clone.",
+   "candidates": [
+    "reference-solution-run",
+    "selective-repair",
+    "build-on-what-the-workspace-holds",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure whether a failure mode occurs (e.g. a tests-pass-but-structure-fails rate) before building checks for it; skip the checks if the rate is near zero.",
+   "quote": "If the S rate on our modules is near zero, skip it. The measurement comes first; the rule files come second.",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "test-admission-gate",
+    "passing-code-still-erodes",
+    "report-repeat-success"
+   ]
+  }
+ ],
+ "none_reason": null
+}

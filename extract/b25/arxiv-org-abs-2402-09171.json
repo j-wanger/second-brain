@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/arxiv-org-abs-2402-09171.md",
+ "in_scope": true,
+ "summary": "Study note on Meta's TestGen-LLM (FSE 2024), which adds LLM-written unit tests only after a deterministic filter chain, plus the qodo-cover reimplementation.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Generated tests reach humans only with machine-checked guarantees (builds, passes, not flaky, adds something measurable), so acceptance does not depend on trusting the model; the problem is assurance, not generation.",
+   "quote": "The real problem was assurance, not generation: every test that reaches a human must come with a machine-checked guarantee that it builds, passes, is not flaky, and adds something measurable.",
+   "limits": null,
+   "candidates": [
+    "hand-notes-hold-what-rarely-changes",
+    "llm-flake-classification-near-chance",
+    "post-cutoff-passes-mostly-wrong",
+    "flaky-tests-also-reveal-faults"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Admit a generated test only if it builds, passes on first run, passes all 5 repeated runs (flake filter), raises line coverage, and is not a syntactic duplicate of an existing test body.",
+   "quote": "each candidate test must (1) build, (2) pass on first run, (3) pass all of 5 repeated runs (flake filter), (4) raise line coverage over the existing class.",
+   "limits": null,
+   "candidates": [
+    "group-failures-by-first-line",
+    "uncovered-lines-feedback",
+    "prune-by-chance-still-hidden",
+    "first-attempt-green-rate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Restricting the tool to adding tests to existing test classes means it cannot regress anything by construction.",
+   "quote": "Because the tool only adds tests to existing Kotlin test classes, it cannot regress anything by construction (section 2.1.2).",
+   "limits": null,
+   "candidates": [
+    "test-hook-faked-perfect-score",
+    "existing-tool-precedent-at-plan-time",
+    "impossible-task-canary",
+    "unparsed-command-fails-closed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Discard failing generated tests only when there is no oracle to tell a real bug from a wrong assertion; with an independent oracle, a failing test may be the point.",
+   "quote": "Failing tests are discarded because the tool cannot tell a real bug from a wrong assertion.",
+   "limits": null,
+   "candidates": [
+    "test-admission-gate",
+    "weak-tester-hurts",
+    "measure-checker-on-a-panel",
+    "model-tests-rarely-failing-and-correct"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Funnel: 75% of test classes got a building test, 57% one that builds and passes reliably, 25% one that also raises coverage; per-trial success in deployment was only 4-5%.",
+   "quote": "75% of test classes got a test that builds, 57% one that builds and passes reliably, 25% one that also raises coverage. Per-trial success in deployment was only 4-5% (Tables 3-6).",
+   "limits": null,
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "flaky-tests-also-reveal-faults",
+    "label-known-and-new-flakes",
+    "reduced-suites-miss-real-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Engineers accepted 73% of improvements; 11.5% of classes the tool was applied to were improved. Rejections were for trivial getter tests, missing assertions, and tests doing more than one thing.",
+   "quote": "73% of improvements were accepted by engineers; 11.5% of classes it was applied to were improved.",
+   "limits": "73% is acceptance of tests that already passed four filters, not a measure of test quality.",
+   "candidates": [
+    "named-infra-failure-classes",
+    "obligations-before-prohibitions",
+    "rescore-earlier-tasks-after-evolving",
+    "judge-schema-lacked-defective-input"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ensemble of two LLMs and four prompts: on 86 components LLM1 alone produced 13 surviving tests, LLM2 16; most prompts contributed unique survivors.",
+   "quote": "On 86 components, LLM1 alone produced 13 surviving tests, LLM2 16; most prompts contributed unique survivors.",
+   "limits": "Temperature data are confounded (section 4, Table 4); with 4-5% per-trial yield the ensemble bought volume, not quality.",
+   "candidates": [
+    "llm-flake-classification-near-chance",
+    "kill-surviving-wrong-mutants",
+    "llm-mutants-realistic-but-less-valid",
+    "verifier-ensemble-synthetic"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Line coverage is an expedient proxy for test value; mutation testing is likely the better admission criterion but was not used because of cost.",
+   "quote": "named as \"likely\" the better criterion than line coverage, which the authors call \"an expedient proxy\", but not used because of cost.",
+   "limits": "The paper does not show data that coverage misses what mutants catch.",
+   "candidates": [
+    "redundant-test-deletion-lost-coverage",
+    "depth-mutation-score",
+    "tutorial-skills-cost-without-gain",
+    "hidden-code-moves-pass-not-adequacy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a failed generated test, roll the file back, keep the failure with an extracted error message, and feed it into the next generation prompt; roll back unless total coverage strictly increased.",
+   "quote": "failed attempts are kept in failed_test_runs with an extracted error message and fed into the next prompt (inferred from the field name and use; not traced end to end).",
+   "limits": "Inferred from field name and use; not traced end to end.",
+   "candidates": [
+    "keep-newest-unless-clearly-worse",
+    "check-crash-goes-to-operator",
+    "exit-zero-hides-provider-failure",
+    "trim-check-output-to-errors"
+   ]
+  }
+ ],
+ "none_reason": null
+}

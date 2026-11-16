@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/martinfowler-com-articles-rise-test-impact-analysis-html.md",
+ "in_scope": true,
+ "summary": "Paul Hammant's 2017 post on test impact analysis, comparing coverage-built maps with declared build graphs for selecting tests per change, read with Google's TAP paper.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Run fewer tests per change by mapping source files to the tests that reach them, built from per-test coverage or from a declared dependency graph, and run tests for the changed files.",
+   "quote": "A diff from a reference point gives changed files, and the map gives tests.",
+   "limits": null,
+   "candidates": [
+    "throttling-exposes-hidden-flakes",
+    "strip-gold-tests-from-analysis-copy",
+    "untracked-file-changed-merge-result",
+    "flag-files-outside-target-paths",
+    "label-flake-by-changed-code-coverage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Google chose a declared build graph over coverage maps because coverage at every milestone cost too much and code churn made maps stale.",
+   "quote": "TAP (Section I) says Google chose this because coverage at every milestone cost too much and churn made it stale.",
+   "limits": null,
+   "candidates": [
+    "shift-ground-truth-and-retest",
+    "exceptions-retire-by-check",
+    "significant-gate-still-deletes-costly-safeguards",
+    "pickers-plateau-below-coverage",
+    "exact-status-map-reward"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A coverage-based selector cannot see tests' dependence on non-code resource files; users list them or it reruns everything; savings averaged 60 to 70%, less when a widely used method changed.",
+   "quote": "the tool \"cannot automatically determine which tests depend on a given resource file\". Users list such files, or it reruns everything. Savings averaged 60 to 70%, less when a widely used method changed.",
+   "limits": "one tool's 2007-era self-report",
+   "candidates": [
+    "reflection-hid-dependencies-from-selection",
+    "label-flake-by-changed-code-coverage",
+    "holdout-split-misses-heuristics",
+    "one-mutant-killed-needs-failing-count",
+    "flake-by-rate-test-against-baseline"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "With many kinds of tests and enough hardware, running all tests in parallel is more reliable than selecting a subset; selection suits very slow tests or limited hardware.",
+   "quote": "With many kinds of tests and \"enough hardware resources\", \"running all tests with a high degree of parallelization is more reliable.\"",
+   "limits": "Dmitriev's view of Testar, not verified as Google's position",
+   "candidates": [
+    "static-test-selection-against-run-all",
+    "collected-equals-executed",
+    "rule-based-test-selection",
+    "reflection-hid-dependencies-from-selection",
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At Google, 46,694 of 115,160 targets that both passed and failed were flaky, so rerunning recently failed tests mostly reruns flakes.",
+   "quote": "TAP (Table II): 46,694 of 115,160 targets that both passed and failed were flaky. So \"rerun tests that failed recently\" mostly reruns flakes.",
+   "limits": null,
+   "candidates": [
+    "throttling-exposes-hidden-flakes",
+    "history-labels-with-temporary-skips",
+    "coverage-flake-labels-accurate",
+    "fault-tests-lack-flake-history",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Running a subset per commit with a full run only nightly delays bad news; keep the lag of the full run small.",
+   "quote": "A per-commit subset plus a nightly full run \"delays bad news\".",
+   "limits": null,
+   "candidates": [
+    "full-suite-once-on-merge-commit",
+    "evaluate-each-commit",
+    "flakiness-entropy-and-flip-rate",
+    "off-workflow-findings-unacted",
+    "net-change-from-two-tree-counts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a generated test map out of developers' commits: only one CI job may write it, or it is rebuilt each build.",
+   "quote": "Hammant commits the map, and \"only the CI job in question should have permission\" to update it.",
+   "limits": "Hammant's own format \"will not scale\"",
+   "candidates": [
+    "context-files-add-cost-not-success",
+    "survivor-effect-at-check-time",
+    "scope-decided-by-base",
+    "generated-statements-leaked-fix",
+    "same-writer-full-input-control"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A change the selector cannot map, or a change to the selector's own inputs, selects every test rather than none.",
+   "quote": "An unmapped path, or a change to the selector's own inputs (`FAIL_SAFE_PATHS`), selects every module test.",
+   "limits": null,
+   "candidates": [
+    "full-partial-no-resolution",
+    "refuse-unnamed-test-removals",
+    "execution-validated-task",
+    "port-agent-cheated-toward-green",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate flakes from real breaks with a same-commit rerun: record per test whether it failed then passed at one commit.",
+   "quote": "TAP shows why a same-commit re-run is the honest separator: failure history mostly picks flakes. Record per file the fail-then-pass at one commit.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "rerun-kind-not-count",
+    "regrade-flip-count",
+    "flaky-tests-are-common",
+    "superseded-tip-guard"
+   ]
+  }
+ ]
+}

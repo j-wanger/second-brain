@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-22175.md",
+ "in_scope": true,
+ "summary": "Study note on SWE-Mutation, which builds harder agentic mutants to judge LLM-generated test suites, read for a standing safety-mutant check.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "LLM-generated test suites applied and ran 75-99% of the time, but only 10-59% failed on the bug and passed on the fix.",
+   "quote": "Pass@1 is 75-99% but VRR only 10-59% (Tables 2-3).",
+   "limits": "Paper has internal number inconsistencies (85.40% text vs 75.43 table; 2,636 vs 3,934 mutants).",
+   "candidates": [
+    "wrong-fix-failed-the-streak",
+    "overfit-patches-less-covered",
+    "per-bug-kill-record",
+    "llm-mutants-realistic-but-less-valid"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rule-based mutants were killed at 56-75% with models clustered; agentic mutants at 26-64% and spread apart, so rule-based mutants do not separate test suites.",
+   "quote": "Rule-based mutants are killed at 56-75% with models clustered; agentic ones at 26-64%, spread apart (Table 5).",
+   "limits": "Text says 85.40% where Table 5 says 75.43.",
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "prompt-ban-did-not-stop-duplicates",
+    "depth-mutation-score",
+    "per-bug-kill-record"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Restricting mutation to files the fix touched, guided by the fail-to-pass trace, raised mutants tripping a fail-to-pass test from 15% to 69%.",
+   "quote": "Without it, 15% of mutants trip a fail-to-pass test; with it, 69% (App. D.1).",
+   "limits": null,
+   "candidates": [
+    "passing-llm-assertions-weak-kill",
+    "depth-mutation-score",
+    "gates-caused-most-forgetting",
+    "regression-gate-on-base-passes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept a mutant only if it stays in allowed files, applies, compiles, and fails at least one fail-to-pass test on top of the golden code and tests.",
+   "quote": "The candidate must stay in allowed files, apply, compile, and fail at least one fail-to-pass test.",
+   "limits": null,
+   "candidates": [
+    "execution-validated-task",
+    "collected-equals-executed",
+    "one-mutant-killed-needs-failing-count",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select hard mutants by self-play: generate ten model-written suites per instance and keep mutants that evade more than three, top half by survival.",
+   "quote": "ten model-written suites per instance. Mutants that evade more than three are kept, top half by survival.",
+   "limits": null,
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "cross-fit-select-and-score",
+    "execution-first-best-of-n",
+    "pareto-parent-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a short list of safety mutants, each naming one guard line, its replacement and the test that must fail, and run it before review to catch deleted guard tests.",
+   "quote": "a short list of safety mutants, each naming one guard line, its replacement and the test that must fail. A diet lane runs it before review.",
+   "limits": "Benefit inferred.",
+   "candidates": [
+    "keep-only-observable-planted-bugs",
+    "unneeded-tool-passed-every-review",
+    "refuse-unnamed-test-removals",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify a test that claims to pin a recorded failure by running it against the fix commit's parent; it must fail there.",
+   "quote": "Run the kept test against the fix commit's parent; it must fail there.",
+   "limits": "A platform-specific pin (e.g. Windows-only) would wrongly look like it pins nothing on another OS.",
+   "candidates": [
+    "classify-deleted-test-on-parent",
+    "test-admission-gate",
+    "flake-record-keeps-messages",
+    "record-first-failure-before-retry"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A mutant kill rule must require the suite to pass on unmutated code first and the named test to fail by assertion, not load error; a mutant that no longer applies must fail closed.",
+   "quote": "Our check must pass on unmutated code first, then see the named test fail, not a load error.",
+   "limits": null,
+   "candidates": [
+    "tri-state-gate-result",
+    "specificity-from-kill-matrix",
+    "drop-tasks-unstable-over-reruns",
+    "refuse-unnamed-test-removals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store each mutant as one find-and-replace pair rather than a unified diff, so it survives unrelated nearby edits and a miss fails loudly.",
+   "quote": "one find-and-replace pair per mutant survives refactors better, and a miss fails loudly.",
+   "limits": "Inferred.",
+   "candidates": [
+    "search-replace-blocks-code-builds-diff",
+    "distractor-probe",
+    "selective-repair",
+    "expected-test-names-exactly-once"
+   ]
+  }
+ ],
+ "none_reason": null
+}

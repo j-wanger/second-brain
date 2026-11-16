@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/arxiv-org-abs-2410-00752.md",
+ "in_scope": true,
+ "summary": "Study note on Meta's TestGenEval benchmark, which grades generated unit tests on real Python code by pass rate, coverage and mutation score.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Coverage and pass rate can be gamed by generated tests; mutation score is harder to game and is the better measure of test value.",
+   "quote": "Appendix D.2.1 says coverage and pass rate can be gamed, and mutation score is harder to game.",
+   "limits": null,
+   "candidates": [
+    "redundant-means-no-unique-kill",
+    "depth-mutation-score",
+    "redundant-test-deletion-lost-coverage",
+    "revert-edit-on-suite-drop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split a generated test file into single tests, run each alone against the real code, keep only those that pass, rerun the kept set together and score it; record separately whether every test survived (unfiltered pass).",
+   "quote": "Each test is written out alone with the preamble and run alone against the real code. Only the tests that pass alone are kept.",
+   "limits": null,
+   "candidates": [
+    "revert-edit-on-suite-drop",
+    "invalidate-scores-by-evaluator-version",
+    "one-mutant-killed-needs-failing-count",
+    "steer-on-visible-score-on-hidden"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Dropping failing generated tests before scoring rewards writing many weak tests, since wrong ones are discarded free, and misses order-dependent tests; score the suite as written or penalize false failures.",
+   "quote": "Dropping failing tests and scoring the rest rewards an agent that writes many weak tests: the wrong ones are thrown away at no cost.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "model-tests-rarely-failing-and-correct",
+    "behavior-contract-before-test",
+    "revert-edit-on-suite-drop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-mutant timeout of max(10 s, 1.5 times the measured test time), whole mutation run capped at 3600 s; score is 100 minus estimated survival rate with a logged confidence half-width.",
+   "quote": "The per-mutant timeout is max(10 s, 1.5 \u00d7 the measured test time), and the whole run is capped at 3600 s",
+   "limits": null,
+   "candidates": [
+    "redundant-means-no-unique-kill",
+    "state-the-score-rule",
+    "report-repeat-success",
+    "kill-surviving-wrong-mutants"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The 1-hour mutation cap hits about 20% of files and adds about 1.1% average uncertainty to the score.",
+   "quote": "Section 5 says the 1-hour cap hits about 20% of files and adds about 1.1% average uncertainty.",
+   "limits": null,
+   "candidates": [
+    "history-dominates-search-hits",
+    "mutation-score-also-size-confounded",
+    "one-component-edit-gate",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Best model GPT-4o reached 35.2% coverage and 18.8% mutation score; only 7.5% of its generated suites passed in full.",
+   "quote": "the best model is GPT-4o, with 35.2% coverage and 18.8% mutation score. Only 7.5% of its generated suites pass in full.",
+   "limits": null,
+   "candidates": [
+    "redundant-test-deletion-lost-coverage",
+    "mutation-score-also-size-confounded",
+    "test-suite-failure-mix",
+    "depth-mutation-score"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Decide explicitly whether a timed-out mutant counts as killed and pin the rule; leaving it implicit can inflate scores on slow suites.",
+   "quote": "record whether a timed-out mutant counts as killed. Their code does not say which way it goes.",
+   "limits": "That cosmic-ray counts timeouts as killed is inferred, not checked in its source.",
+   "candidates": [
+    "state-the-score-rule",
+    "reduced-suites-miss-real-failures",
+    "one-mutant-killed-needs-failing-count",
+    "specificity-from-kill-matrix"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Scores scraped from free-text logs fail silently: a parse miss became -1 and was dropped from the mean. Write structured per-item results and fail loudly on any missing one.",
+   "quote": "a scraping miss silently becomes -1, which is then dropped from the mean. Our grader should write structured per-mutant results (id, outcome, duration) and fail loudly when any is missing.",
+   "limits": null,
+   "candidates": [
+    "pin-result-to-item-version",
+    "text-log-parsing-misattributes",
+    "grader-surfaces-uncertainty",
+    "expected-test-names-exactly-once"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Averaging only over runs that produced a value hides failure modes and misleads comparisons across different failure rates.",
+   "quote": "Means taken only over runs that produced a value hide failure modes.",
+   "limits": null,
+   "candidates": [
+    "sign-flip-over-items",
+    "holm-across-round-comparisons",
+    "throttling-exposes-hidden-flakes",
+    "token-shares-mislead-on-dollars"
+   ]
+  }
+ ],
+ "none_reason": null
+}

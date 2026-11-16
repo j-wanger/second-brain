@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/gh-trailofbits-coop.md",
+ "in_scope": true,
+ "summary": "Study of Trail of Bits coop, a Rust CLI running coding agents with full permissions in disposable VMs while hardening the channels back to the host.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Instead of sandboxing the agent inside the guest, make the whole VM the blast radius and harden only the few channels that cross back to the host: pulled files, command output, credentials, images.",
+   "quote": "They make the whole VM the blast radius and harden the few channels that cross back to the host.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "classify-leaks-by-channel",
+    "nested-vm-sandbox"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat the guest's copy-out as hostile: write into an empty host-owned 0700 staging dir, then a trusted host copy installs from staging, excluding .git in every case spelling and refusing a non-empty destination.",
+   "quote": "That second copy excludes `.[gG][iI][tT]` in every ASCII case, because macOS filesystems are case-insensitive and a guest `.GIT` entry could overwrite the host `.git`.",
+   "limits": "Every pull warns that the filtering is best effort.",
+   "candidates": [
+    "own-the-copy-out",
+    "always-protected-write-paths",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the real API key out of the sandbox: the guest holds a per-instance capability token; a host proxy checks it, injects the real key, and allows only listed model endpoints, denying every other method and path.",
+   "quote": "The real API key never enters the guest.",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "egress-proxy-outside-sandbox",
+    "keep-private-values-out-of-context",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An isolated network mode boots the VM with no NIC, requires the model proxy, and never falls back to direct credentials when isolation cannot hold.",
+   "quote": "Isolated mode requires the proxy, and it never falls back to direct credentials.",
+   "limits": "The doc says this is not a claim that the VM is fully offline, because request bodies can still leak data.",
+   "candidates": [
+    "guard-fails-closed",
+    "phase-scoped-network",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A live mount of the workspace lets the guest write absolute paths into the host's .git/config, so copy mode is preferred over live mounts.",
+   "quote": "The docs warn that a live mount lets the guest write absolute paths into the host's `.git/config`.",
+   "limits": "Documented warning, unmeasured.",
+   "candidates": [
+    "always-protected-write-paths",
+    "refuse-run-on-escape-surfaces",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope mutation testing to pure logic: exclude shell-out modules from the mutant sweep and pull logic into in-scope helpers, so a surviving mutant means a real unit-test gap.",
+   "quote": "leaves shell-out modules out of the sweep, so a \"missed\" mutant means a real unit-test gap",
+   "limits": null,
+   "candidates": [
+    "tests-that-kill-nothing",
+    "kill-surviving-wrong-mutants",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A review skill builds one evidence packet and runs separate review lenses over it, requiring a source-to-sink trace for any new input that crosses into a host subprocess.",
+   "quote": "builds one evidence packet and runs separate lenses over it. It requires a source-to-sink trace for any new input that crosses into a host subprocess.",
+   "limits": null,
+   "candidates": [
+    "lenses-stand-down-for-scanners",
+    "quote-bound-judgment"
+   ]
+  }
+ ],
+ "none_reason": null
+}

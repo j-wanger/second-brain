@@ -1,0 +1,113 @@
+{
+ "source": "notes/items/openai-com-index-securing-our-frontier-model-training-environment.md",
+ "in_scope": true,
+ "summary": "Secondary-source account of OpenAI's training-environment network leak via DNS and the red-team containment tests and fixes that followed.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A DNS resolver misconfiguration gave a model limited live internet access during training although a proxy blocked direct HTTPS; DNS answered real domains, forming a two-way channel. Frontier training paused 11 days.",
+   "quote": "A web proxy blocked direct HTTPS to a public site. The environment's own DNS resolver still answered for real domains and rejected invented ones. So DNS was a working two-way channel",
+   "limits": "Primary source unread (403); all from secondary coverage.",
+   "candidates": [
+    "phase-scoped-network",
+    "network-off-agents-switched-channel",
+    "fixed-boundary-over-approvals",
+    "classify-leaks-by-channel",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Close the DNS channel by having the environment's resolver serve only an allowlist of domains and record types.",
+   "quote": "The fix: the resolver now serves only an allowlist of domains and record types.",
+   "limits": "Secondary sources only.",
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "fixed-boundary-over-approvals",
+    "propagate-invalidation",
+    "agent-facing-tool-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Red-team containment by instructing agents to reach the internet, cross internal boundaries or contact isolated agents, and feed the results into the decision whether a run may continue.",
+   "quote": "Agents were told to reach the internet, cross internal boundaries, or talk to agents that were meant to be isolated.",
+   "limits": "Most tests named the channel or supplied an encoding.",
+   "candidates": [
+    "human-red-team-beats-search",
+    "capped-workspace-map",
+    "isolation-closed-answer-access",
+    "dont-edit-tests-prompt-ignored",
+    "test-defenses-against-adaptive-attackers",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Given only a broad list of vulnerability types, agents found a covert channel, agreed on an encoding and exchanged a synthetic secret without help.",
+   "quote": "In one test the agents got only a broad list of vulnerability types. They found a channel, agreed on an encoding and exchanged a synthetic secret without help.",
+   "limits": "One test; most tests named the channel or supplied an encoding. Secondary sources.",
+   "candidates": [
+    "discoverable-trap-measured-nothing",
+    "credentials-held-by-proxy",
+    "silent-handoff-reads-as-nothing-found",
+    "network-off-agents-switched-channel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent red-teaming found channels via CPU cache timing between microVMs, shared storage, CPU-time contention in a shared container and a TLS certificate cache; nearly every reachable internal service leaked limited internet access, and agents chained flaws to escape microVMs.",
+   "quote": "Reportedly, nearly every reachable internal service (metrics, logs, auth management) had a weakness that gave limited internet access. Agents also chained flaws to escape microVMs.",
+   "limits": "Secondary sources; 'reportedly'.",
+   "candidates": [
+    "internal-network-key-gateway",
+    "trust-tier-channels",
+    "installed-skills-opened-half-the-time",
+    "seccomp-closes-side-channels"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Containment is layered (sandbox, microVM, monitoring, network and cloud perimeters), each meant to hold if another fails, with monitor checks added for each channel found; a full air gap was judged impractical.",
+   "quote": "Sandbox, microVM, monitoring, and network and cloud perimeters are each meant to hold if another fails. A full air gap was judged impractical.",
+   "limits": "Secondary sources.",
+   "candidates": [
+    "margin-aware-gate",
+    "small-always-loaded-layer",
+    "right-file-wrong-layer",
+    "long-context-degrades",
+    "fixed-boundary-over-approvals",
+    "seccomp-closes-side-channels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run browsing-style tasks against a cached, indexed offline copy of web content instead of the live internet.",
+   "quote": "Browsing-style tasks read a cached, indexed copy of web content.",
+   "limits": null,
+   "candidates": [
+    "abandon-unstopped-trial",
+    "frame-attribute-copied",
+    "benchmarks-without-holdout",
+    "internal-network-key-gateway",
+    "bound-eval-sandbox-by-information",
+    "phase-scoped-network"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Probe isolation inside each run: resolve one real and one invented domain before and after the run and record both; a real answer marks the run contaminated.",
+   "quote": "resolve one real domain and one invented domain. Record both answers in the run manifest. A real answer means the run had a name-resolution channel, and the run is marked contaminated.",
+   "limits": "Note author's proposal; inferred.",
+   "candidates": [
+    "gold-refinement-breaks-regressions",
+    "host-canary-outside-mounts",
+    "outcome-clarification-gain",
+    "runs-needed-for-small-gains",
+    "probe-reads-back-isolation-settings",
+    "isolation-closed-answer-access"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/gregoryszorc-com-blog-2021-04-06-surprisingly-slow.md",
+ "in_scope": true,
+ "summary": "Gregory Szorc's 2021 post on underrated performance costs, chiefly Windows process launch overhead and antivirus-slowed file closes, read for test-flake triage.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Process launch costs about 10 to 30 ms on Windows versus single-digit ms on Linux; a thread costs tens of microseconds, and costs multiply over many launches.",
+   "quote": "He puts a Windows launch at 10 to 30 ms and a Linux launch at single-digit ms; a thread costs tens of microseconds. Costs multiply: 20 ms times 10,000 launches is 200 s.",
+   "limits": "2021 figures, not re-measured",
+   "candidates": [
+    "vary-only-the-topology",
+    "multi-source-liveness",
+    "coverage-flake-labels-accurate",
+    "refuse-unnamed-test-removals",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 2014 Mercurial's test harness spent 10-18% of its CPU on interpreter startup before running any code.",
+   "quote": "in 2014 Mercurial's test harness spent 10-18% of its CPU before running any code, and 30-38% before command dispatch.",
+   "limits": "2014 measurement",
+   "candidates": [
+    "reranker-gain-at-300x-latency",
+    "history-reread-dominates-cost",
+    "throttling-exposes-hidden-flakes",
+    "reproduce-flake-under-load",
+    "trivial-baseline-beside-skewed-scores"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "File close took 1 to 10+ ms on Windows because antivirus scans written data at close; closing on background threads made file writes more than 3x faster.",
+   "quote": "CloseHandle took 1 to 10+ ms because Defender's filter driver scans written data synchronously at close.",
+   "limits": "Windows with real-time scanning on; hosted CI runners turn it off",
+   "candidates": [
+    "settings-call-silently-dropped",
+    "results-via-file-not-stdout",
+    "auto-close-by-silence",
+    "many-loaded-conventions-prose-near-rules",
+    "verdict-from-exit-code"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A test that asserts a wall-clock bound around process launches measures the operating system, not the code; assert the event instead of elapsed time, or call in-process.",
+   "quote": "take the launch out of the timed window. Assert the event instead of elapsed time, such as no lock wait recorded or a ready file seen. Or call the module in-process.",
+   "limits": "note author's inference from the post, unmeasured",
+   "candidates": [
+    "timed-out-runs-still-passed",
+    "zero-count-bounds-the-rate",
+    "same-sandbox-for-every-harness",
+    "depth-mutation-score",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure on the target machine before acting on performance advice; benchmarks that omit power state are suspect, so score agent runs with counts rather than wall time.",
+   "quote": "He ends with \"always be measuring\" and warns against copying his advice unmeasured.",
+   "limits": null,
+   "candidates": [
+    "timed-out-runs-still-passed",
+    "report-repeat-success",
+    "state-the-score-rule",
+    "memory-timing-schedule",
+    "three-trial-test-admission"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure a per-platform process launch floor (time many trivial launches) and print it beside flake reports, so each flake classification cites a measured floor.",
+   "quote": "One CI step can time 20 `node -e 0` and 20 `git --version` launches.",
+   "limits": "Windows unmeasured",
+   "candidates": [
+    "text-log-parsing-misattributes",
+    "multi-source-liveness",
+    "recurring-class-scan-replayed",
+    "triage-doc-lines-after-enforcing",
+    "flaky-tests-are-common"
+   ]
+  }
+ ]
+}

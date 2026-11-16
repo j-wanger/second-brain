@@ -1,0 +1,134 @@
+{
+ "source": "notes/items/arxiv-org-abs-2102-11378.md",
+ "in_scope": true,
+ "summary": "Google's practical mutation testing paper: diff-scoped mutants filtered by hand-curated arid-node rules and context-based selection so developers act on surviving mutants.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Findings a developer cannot act on (equivalent mutants, or ones killable only by change-detector tests) destroy trust; noisy findings make people opt out, so surface only productive ones.",
+   "quote": "The real problem was trust: noisy findings make people opt out.",
+   "limits": null,
+   "candidates": [
+    "paired-noisy-variant",
+    "survivor-effect-at-check-time",
+    "cadence-diff-reviewer",
+    "one-finding-schema",
+    "measure-checker-on-a-panel",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Early on, developers rated 85% of reported mutants unproductive: equivalent to the original or killable only by a test nobody should write.",
+   "quote": "Early on, developers rated 85% of reported mutants \"unproductive\": either equivalent to the original, or killable only by a test nobody should write",
+   "limits": null,
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "kill-surviving-wrong-mutants",
+    "witness-test-per-planted-bug",
+    "adoptions-on-flat-test-scores",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Suppress mutation of 'arid' AST nodes matched by hand-curated expert rules (logging, cache lookups, deadlines, capacity hints, counters, flags); a compound node is arid only if all its children are.",
+   "quote": "A simple node is arid if a hand-curated `expert` rule matches it. A compound node is arid only if all its children are arid. Arid nodes are never mutated.",
+   "limits": null,
+   "candidates": [
+    "mutate-task-parameters",
+    "depth-mutation-score",
+    "llm-mutants-realistic-but-less-valid",
+    "self-edit-removed-grader-markers",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Arid rules for logging, time and flags alone moved mutant productivity from about 15% to about 80%.",
+   "quote": "Logging, time and flags alone moved productivity from about 15% to about 80% (Sec. 3.2.5).",
+   "limits": null,
+   "candidates": [
+    "lenses-stand-down-for-scanners",
+    "guard-check-config-edits",
+    "one-mutant-killed-needs-failing-count",
+    "tests-that-kill-nothing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over 16.9M mutants across 776,740 changelists, median mutants per changelist fell from 820 to 77 (one per line) to 7 (arid plus one per line); 87.5% were killed.",
+   "quote": "Median mutants per changelist fell from 820 with no suppression, to 77 with one per line, to 7 with arid plus one per line. 87.5% were killed.",
+   "limits": null,
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "reduced-suites-miss-real-failures",
+    "more-prompt-context-barely-moved-mutants",
+    "group-failures-by-first-line"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Productivity among 66,798 mutants with feedback was 82% overall, ending near 89%; AOR and UOI operators scored lowest, near 75%.",
+   "quote": "Productivity among the 66,798 mutants with feedback was 82% overall, ending near 89%. AOR and UOI scored lowest, near 75%.",
+   "limits": "Counts only mutants that got feedback, in Google's code style.",
+   "candidates": [
+    "pass-rate-overstates-test-adequacy",
+    "coverage-weak-once-size-fixed",
+    "one-mutant-killed-needs-failing-count",
+    "tests-that-kill-nothing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Context-based selection by nearest-neighbour lookup over past mutants raised survival by over 40% and 'Please fix' rate by almost 50% versus random selection.",
+   "quote": "Context-based selection raised survival by over 40% and \"Please fix\" rate by almost 50% compared with random selection.",
+   "limits": "Needs millions of labelled past mutants.",
+   "candidates": [
+    "dry-run-rule-over-history",
+    "code-survival-label",
+    "survival-filter-beat-learned-critic",
+    "reading-is-a-stage",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope mutants to changed lines covered by at least one test, at most one mutant per line and at most 7 surfaced per file.",
+   "quote": "Mutants are made only on changed lines that at least one test covers.",
+   "limits": null,
+   "candidates": [
+    "redundant-test-deletion-lost-coverage",
+    "diff-coverage",
+    "per-bug-kill-record",
+    "agent-tests-miss-own-changes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attach 'Please fix' and 'Not useful' links to each surfaced finding and turn 'Not useful' reports into new suppression rules by hand.",
+   "quote": "Each surfaced mutant carries \"Please fix\" and \"Not useful\" links. \"Not useful\" reports become new expert rules, by hand.",
+   "limits": null,
+   "candidates": [
+    "guard-check-config-edits",
+    "lenses-stand-down-for-scanners",
+    "fixed-parent-accumulated-feedback",
+    "lint-changed-lines-only",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate each planted bug: it must be killed by at least one reference test using only the public interface and asserting specified behaviour; otherwise drop or rewrite it.",
+   "quote": "Each planted bug must be killed by at least one reference test that uses only the public interface and asserts specified behaviour. A bug no such test can kill is dropped or rewritten.",
+   "limits": "Note author's proposal.",
+   "candidates": [
+    "per-bug-kill-record",
+    "witness-test-per-planted-bug",
+    "keep-only-observable-planted-bugs",
+    "spec-clarity-judges-low-recall"
+   ]
+  }
+ ],
+ "none_reason": null
+}

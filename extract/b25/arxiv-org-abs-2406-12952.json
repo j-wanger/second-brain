@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/arxiv-org-abs-2406-12952.md",
+ "in_scope": true,
+ "summary": "Study note on SWT-Bench (NeurIPS 2024), a benchmark of whether code agents can write tests that reproduce real reported bugs, scored by pre/post fix execution.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Grade generated tests with six runs per instance in fresh containers: candidate tests, gold tests and the bare suite, each before and after the reference fix, bucketing every test as pass, fail or missing.",
+   "quote": "Six runs per instance (`src/run_evaluation.py`, `run_instance`, lines 177-196): model tests on the original code, model tests on the gold-fixed code, gold tests pre and post, and the bare suite pre and post.",
+   "limits": null,
+   "candidates": [
+    "tests-pass-gate-runs-suite",
+    "test-admission-gate",
+    "joint-success-on-panel",
+    "overfitting-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A generated test suite succeeds only if it adds at least one new fail-to-pass test over the bare baseline and no new pass-to-fail or fail-to-fail test; one test failing everywhere disqualifies it.",
+   "quote": "An instance succeeds only if the model adds at least one new fail-to-pass test over the bare baseline, and adds no new pass-to-fail and no new fail-to-fail test.",
+   "limits": null,
+   "candidates": [
+    "revert-edit-on-suite-drop",
+    "pair-only-identical-setups",
+    "drop-tasks-unstable-over-reruns",
+    "overfitting-rate"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Count a test as catching a bug only on a real assertion failure, not an import or collection error, or report the two separately; otherwise crashing tests earn credit.",
+   "quote": "We should require that a \"kill\" is a real assertion failure, not an error, or at least report the two separately.",
+   "limits": null,
+   "candidates": [
+    "tri-state-gate-result",
+    "check-crash-goes-to-operator",
+    "two-kind-hidden-suites",
+    "per-bug-kill-record"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "GPT-4 unified diffs applied only 48.6% of the time; a custom function-level replace/insert/delete edit format raised that to 89.5%.",
+   "quote": "unified diffs from GPT-4 applied only 48.6% of the time. A custom function-level replace/insert/delete format raised that to 89.5%.",
+   "limits": null,
+   "candidates": [
+    "search-replace-blocks-code-builds-diff",
+    "mean-success-overstates-repeat-success",
+    "harness-gains-transfer-across-models",
+    "judges-favor-own-output"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Bug-reproduction success: zero-shot 3.6% to 9.4%, LIBRO 14.1%, SWE-Agent 15.9%, SWE-Agent told to run its tests 18.5%, pass@5 oracle 20.3%.",
+   "quote": "zero-shot 3.6% to 9.4% S, LIBRO 14.1%, SWE-Agent 15.9%, SWE-Agent told to run its tests 18.5%.",
+   "limits": "Run-your-tests gain is small, single model, 2024.",
+   "candidates": [
+    "reference-solution-run",
+    "null-and-tamper-agent-floor",
+    "flag-tests-failing-on-guessed-names",
+    "execution-first-best-of-n"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Methods are complementary: the top four together solve 87 instances versus 51 for the best single one.",
+   "quote": "The top four methods together solve 87 instances versus 51 for the best single one (section 5.4).",
+   "limits": null,
+   "candidates": [
+    "review-tools-union-beats-best",
+    "build-on-the-surviving-parent",
+    "effort-laddering",
+    "leaderboard-top-cannot-be-ordered"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Keeping only agent fixes whose own independently written tests go fail-to-pass raised fix precision from about 20% to 47.8%, at about 20% recall.",
+   "quote": "keeping only SWE-Agent fixes whose own tests go fail-to-pass raised fix precision from about 20% to 47.8%, at about 20% recall.",
+   "limits": "Recall was low (about 20%), so such a gate should filter, not block everything.",
+   "candidates": [
+    "self-editor-blind-to-regressions",
+    "secret-scanners-mostly-false-alarms",
+    "retrieval-fixture",
+    "agent-tests-miss-own-changes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Change coverage (line coverage of the gold patch's changed lines) mostly tracks success anyway.",
+   "quote": "the paper shows it mostly tracks success anyway.",
+   "limits": null,
+   "candidates": [
+    "diff-coverage",
+    "overfit-patches-less-covered",
+    "diff-filter-scope",
+    "changed-lines-mostly-unrun"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Contamination risk is high because most benchmark issues predate model training cutoffs.",
+   "quote": "Contamination risk is high: most issues predate model cutoffs (section 6).",
+   "limits": null,
+   "candidates": [
+    "post-cutoff-and-leak-filter",
+    "post-cutoff-passes-mostly-wrong",
+    "benchmark-contamination",
+    "models-reproduce-gold-patches"
+   ]
+  }
+ ],
+ "none_reason": null
+}

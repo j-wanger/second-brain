@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-07645.md",
+ "in_scope": true,
+ "summary": "Study note on the Mendel Godel Machine, which improves self-modifying coding agents by diagnosing from comparative evidence across tasks and peer agents.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When a self-improving agent proposes a change, diagnose from comparisons (the same agent across tasks, other agents on the same task) rather than from one failed task.",
+   "quote": "The authors want the self-modification step to diagnose from comparisons, not from one failure.",
+   "limits": null,
+   "candidates": [
+    "trajectory-length-sign-flips",
+    "agent-fixed-versus-task-fixed",
+    "same-task-peer-ratio",
+    "diagnosis-beats-random-requests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cross-lineage reflection: show the reflector a failing and a succeeding agent's run logs and patches on the same task side by side, asking for a transferable lesson, not a copied diff.",
+   "quote": "The prompt (`STRATEGY_C_INTRO_ONE_SUCCEEDED_SWE`) shows both run logs and patches side by side. It asks for a transferable lesson, not a copy of the diff.",
+   "limits": "Not crossover; a single-parent mutation with peer evidence.",
+   "candidates": [
+    "failing-prompt-lowers-output-accuracy",
+    "predicates-on-pre-and-post-state",
+    "corroborated-success-as-reference",
+    "label-flake-by-changed-code-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-task reflection: show one agent's results on two different tasks, at least one failed, and ask for one concrete improvement.",
+   "quote": "two different tasks on the same agent, at least one failed.",
+   "limits": null,
+   "candidates": [
+    "same-task-peer-ratio",
+    "performance-profile-and-improvement-probability",
+    "ask-before-acting-when-ambiguous",
+    "agent-fixed-versus-task-fixed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Steer evaluation toward tasks other agents already attempted via a shared failed-task pool so comparable success/failure pairs exist.",
+   "quote": "A shared failed-task pool steers evaluation toward tasks other agents already attempted, so C finds overlapping pairs more often.",
+   "limits": null,
+   "candidates": [
+    "grow-suite-with-discordant-tasks",
+    "peer-cross-validation",
+    "population-block-shifted-proposals",
+    "retrieval-diagnostics-diverge-from-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Comparative diagnosis beat single-failure diagnosis: SWE-bench Verified-60 78.3 vs 73.3, Polyglot-60 93.2 vs 77.9, transfer to SWE-bench Pro 26.7 vs 13.3, at about equal wall-clock.",
+   "quote": "SWE-bench Verified-60 went 68.3 to 73.3 (HGM) vs 78.3 (MGM). Polyglot-60 went 50.8 to 77.9 vs 93.2. Transfer to SWE-bench Pro was 16.7 to 13.3 (HGM) vs 26.7 (MGM).",
+   "limits": "Single point estimates on 60-task subsets; no seeds, intervals or significance; the 5-point Verified gap is 3 tasks.",
+   "candidates": [
+    "archive-beats-greedy-search",
+    "multi-agent-helped-only-weak-model",
+    "timed-out-runs-still-passed",
+    "diagnosis-beats-random-requests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The theoretical claim that comparative evidence shrinks the candidate defect set is shown only with surrogate simulations on binary genotypes, not on real agents.",
+   "quote": "Proposition 1 says comparative evidence shrinks the candidate defect set, so B and C fix a defect with higher probability than A. It is shown with surrogate simulations under stated assumptions, not on real agents.",
+   "limits": "Surrogate simulations under stated assumptions.",
+   "candidates": [
+    "procedure-masked-truncation",
+    "declared-evidence-kinds",
+    "candidate-set-is-the-bottleneck",
+    "population-evidence-fewer-tokens"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Feed the reflection step paired success and failure transcripts from discordant evaluation cells already computed for selection; keep it only if more proposals survive selection.",
+   "quote": "Feeding GEPA-style reflection the champion-vs-variant pair on each discordant training cell is nearly free. It reuses data the selection step already produces.",
+   "limits": "Unmeasured; passes only if gene survival rate moves.",
+   "candidates": [
+    "single-run-cells-flip-both-ways",
+    "reflect-only-on-fixable-failures",
+    "keep-newest-unless-clearly-worse",
+    "reflect-failures-and-successes-apart"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Comparative reflection prompts leak answers easily; never show the reflector transcripts from audit or promotion splits.",
+   "quote": "Avoid letting the reflector see audit or promotion split transcripts. Comparative prompts make leakage easy, because the \"context\" agent's transcript holds the answer.",
+   "limits": null,
+   "candidates": [
+    "encrypt-shared-traces",
+    "corroborated-success-as-reference",
+    "act-only-after-promotion",
+    "dont-hack-prompts-reduce-not-stop"
+   ]
+  }
+ ],
+ "none_reason": null
+}

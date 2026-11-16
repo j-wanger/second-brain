@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/arxiv-org-abs-2501-12862.md",
+ "in_scope": true,
+ "summary": "Study note on Meta's ACH (FSE 2025), which generates concern-specific mutants with an LLM and then generates tests that kill them, with an LLM equivalence judge in between.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Generate tests fault-first: make a realistic fault for a named concern, then ask for a test that catches it, so the fault justifies the test instead of chasing coverage.",
+   "quote": "It first makes a realistic fault for the concern, then asks for a test that catches that fault. The fault is the test's justification.",
+   "limits": null,
+   "candidates": [
+    "uncovered-lines-feedback",
+    "fix-backlog-before-blocking",
+    "refuse-unnamed-test-removals",
+    "reduced-suites-miss-real-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put rule-based filters between LLM agents: a mutant must build and pass existing tests and not be identical; a kept test must build, pass repeatedly on the original, and kill a mutant no existing test kills.",
+   "quote": "A kept test must build, pass repeatedly on the original (flakiness check), and kill a mutant no existing test kills.",
+   "limits": null,
+   "candidates": [
+    "pass-rate-overstates-test-adequacy",
+    "kill-surviving-wrong-mutants",
+    "one-mutant-killed-needs-failing-count",
+    "tests-that-kill-nothing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Funnel: 31,677 mutants over 10,795 classes; 9,095 built and passed; 2,246 were identical to the original; the judge called 1,016 equivalent, 1,173 unsure, 4,660 non-equivalent.",
+   "quote": "31,677 mutants over 10,795 classes; 9,095 built and passed; 2,246 of those were identical to the original; the judge called 1,016 equivalent, 1,173 unsure, 4,660 non-equivalent.",
+   "limits": null,
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "community-skills-cost-tokens",
+    "kill-surviving-wrong-mutants",
+    "generous-judge-passed-vague-answers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The LLM equivalence judge had precision 0.97, recall 0.44 as built; stripping comments before judging raised it to precision 0.95, recall 0.96 (381 human-labelled mutants, 36% truly equivalent).",
+   "quote": "precision 0.97, recall 0.44 as built. Stripping comments before judging raised it to precision 0.95, recall 0.96.",
+   "limits": null,
+   "candidates": [
+    "alignment-judging-harder-than-clarity",
+    "llm-mutants-realistic-but-less-valid",
+    "audit-judge-against-humans",
+    "spec-clarity-judges-low-recall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strip comments from every LLM-generated mutant before it reaches a judge, grader or agent, because generated mutants often carry a comment stating the bug, leaking the answer.",
+   "quote": "An LLM-written mutant often carries a comment that states the bug, and that leaks the answer.",
+   "limits": null,
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "witness-test-per-planted-bug",
+    "audit-judge-against-humans",
+    "reduced-suites-miss-real-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Engineers accepted 140 of 191 reviewed tests (73%); about a third were privacy-relevant. Acceptance was 56% at WhatsApp and 89% at Messenger at similar relevance.",
+   "quote": "140 of 191 reviewed tests accepted (73%). About a third were judged privacy-relevant. WhatsApp accepted 56%, Messenger 89%, at similar relevance.",
+   "limits": "Acceptance depends on team culture; it is not evidence tests are good. Kotlin/Android, 70B model, 2024.",
+   "candidates": [
+    "random-retrieval-arm",
+    "paired-gate-suppressed-drift",
+    "verifier-follows-tool-text",
+    "audit-reliably-failed-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About half of the tests that uniquely killed a mutant added no line coverage, so coverage-based admission would have discarded them.",
+   "quote": "about half of the tests that uniquely killed a mutant added no line coverage. Coverage alone would have thrown them away.",
+   "limits": null,
+   "candidates": [
+    "one-mutant-killed-needs-failing-count",
+    "redundant-means-no-unique-kill",
+    "kill-surviving-wrong-mutants",
+    "pass-rate-overstates-test-adequacy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Using the current implementation as the test oracle yields regression tests only; it cannot find bugs that already exist.",
+   "quote": "the system is a regression tool that uses the current code as the oracle, so it cannot find existing bugs.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "differential-oracle-against-reference",
+    "passing-llm-assertions-weak-kill",
+    "agents-seldom-run-right-regressions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An LLM equivalence judge is needed only when mutants are made at scale without ground truth; where known-good bugs and a deterministic check exist, do not use it as a grading gate.",
+   "quote": "ACH needed the judge only because it makes mutants at scale with no ground truth.",
+   "limits": null,
+   "candidates": [
+    "checker-blind-to-unencoded-demands",
+    "llm-mutants-realistic-but-less-valid",
+    "deterministic-baseline-first",
+    "planted-ground-truth"
+   ]
+  }
+ ],
+ "none_reason": null
+}

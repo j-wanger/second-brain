@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/gh-transluceai-docent.md",
+ "in_scope": true,
+ "summary": "Study of Transluce Docent, a platform for searching, judging and clustering agent transcripts with rubric-based model judges and checked citations.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A model judge must cite exact text spans from numbered transcript blocks; a deterministic pass checks each quoted span appears in the cited block and reduces a failing span to a bare block citation before storing.",
+   "quote": "a deterministic pass checks that each quoted span really appears in the cited block. A span that fails is reduced to a bare block citation, so a made-up quote never gets stored.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "fold-then-fuzzy-quote-check",
+    "quote-near-cited-line",
+    "exact-match-overstates-fabrication"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To sharpen a vague rubric, run a second judge prompt that asks for borderline near-miss examples instead of certain matches, for a human to review.",
+   "quote": "A second prompt asks for borderline examples, not certain matches, so a human can make a vague rubric sharper.",
+   "limits": null,
+   "candidates": [
+    "known-wrong-answers-calibrate-judge",
+    "audit-judge-against-humans",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An agent drafts a rubric as framing, a decision tree and an output schema, asks the user clarifying questions one at a time, reads the user's labels before each revision, and keeps each revision minimal.",
+   "quote": "It then asks the user clarifying questions one at a time and reads the user's labels (`get_labels`) before each revision.",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "audit-judge-against-humans",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Judge output is validated against a JSON schema and a failure becomes None, so schema failures are silently dropped rather than surfaced (the case to avoid).",
+   "quote": "The output is checked with `jsonschema.validate`, and a failure becomes `None`.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "defaulting-judge-passed-baselines",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cluster transcripts with a model: propose cluster descriptions from a seeded sample, judge each item-centroid pair yes or no, drop clusters overlapping a bigger one, and repeat on unassigned items until under 5% remain.",
+   "quote": "Unassigned items go into another round, which runs until fewer than 5% are left or the round limit is reached.",
+   "limits": "Thresholds (0.4, 0.5, 300, 5%) are hand-picked; N x K model calls; output is a description, not a test.",
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "free-observation-then-cluster",
+    "cluster-every-failure-before-proposing"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Rubric judge labels may explain a result but must never change the score ledger, since the judge reads the whole run in one prompt and drops schema failures.",
+   "quote": "Labels can explain a result but must never change the ledger.",
+   "limits": "Note's recommendation, unmeasured.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "deterministic-baseline-first",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For each pair where two variants disagree, run one fixed-enum rubric with cited evidence asking whether the agent saw and used a given context element, then count labels by winner, to check the effect's path.",
+   "quote": "run a single rubric, \"did the agent see and use element G?\", with a fixed enum schema and cited evidence. Then count labels by winner.",
+   "limits": "Proposed in the note, not built or measured.",
+   "candidates": [
+    "separate-retrieval-from-use",
+    "agent-fixed-versus-task-fixed",
+    "quote-bound-judgment"
+   ]
+  }
+ ],
+ "none_reason": null
+}

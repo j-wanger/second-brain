@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/arxiv-org-abs-2412-02883.md",
+ "in_scope": true,
+ "summary": "Study note on IBM's TDD-Bench Verified, a benchmark for writing fail-before, pass-after tests from an issue before the fix exists, with a multiplicative coverage-weighted score.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Score each generated test contribution as coverage of changed lines times fail-before times pass-after, so a test that never discriminates scores zero whatever its coverage.",
+   "quote": "per instance, `final_score = cov_score * fail_before * pass_after`.",
+   "limits": null,
+   "candidates": [
+    "steer-on-visible-score-on-hidden",
+    "test-admission-gate",
+    "overfit-patches-less-covered",
+    "diff-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate the benchmark's own oracle: drop instances whose reference tests do not pass the same grader (500 minus 7 unbuildable minus 44 leaves 449).",
+   "quote": "So the benchmark validates its own oracle: the reference tests must pass the same grader.",
+   "limits": null,
+   "candidates": [
+    "oracle-best-of-n-inflates",
+    "oracle-invariants",
+    "generated-tests-reject-valid-fixes",
+    "reference-solution-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run only the tests the agent added or changed, before and after the fix in separate runs of the same image, to isolate the agent's contribution.",
+   "quote": "Only the model's own tests run.",
+   "limits": null,
+   "candidates": [
+    "rebuild-repo-as-one-commit",
+    "reverse-apply-agent-tests",
+    "grade-in-a-separate-container",
+    "lint-task-image-for-test-leaks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "GPT-4o Auto-TDD scored 22.6 (23.6% fail-to-pass) versus 17.2 zero-shot; Llama-3.1 got worse with the few-shot Auto-TDD method, 10.3 to 7.8.",
+   "quote": "GPT-4o Auto-TDD scored 22.6 with 23.6% fail-to-pass, zero-shot 17.2. Llama-3.1 got worse with Auto-TDD (10.3 to 7.8).",
+   "limits": null,
+   "candidates": [
+    "hidden-outcome-labels-hurt-distillation",
+    "failure-count-curriculum-hurt",
+    "judge-both-orders",
+    "pair-only-identical-setups"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM test-file selection was 56-62% accurate versus 15.4% for BM25; removing it cost the most, about 8.5-9 points, while giving the golden fix in the prompt added only 1 point.",
+   "quote": "Removing LLM file selection cost the most, about 8.5-9 points. Giving the golden fix in the prompt added only 1 point.",
+   "limits": null,
+   "candidates": [
+    "step-accuracy-not-loop-success",
+    "peer-cross-validation",
+    "guards-ablation-voting-backtracking",
+    "workflow-prompt-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The union of three models solved 30% of instances, versus 23.6% fail-to-pass for the best single setup.",
+   "quote": "The union of three models solved 30% of instances.",
+   "limits": null,
+   "candidates": [
+    "population-solves-more-than-best",
+    "review-tools-union-beats-best",
+    "population-evidence-beat-parent-only",
+    "build-on-the-surviving-parent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Coverage does not show test correctness: fail-to-pass tests reached 0.91-0.95 coverage, but about 35% of GPT-4o's non-flipping tests also had full coverage.",
+   "quote": "fail-to-pass tests reach 0.91-0.95 coverage, near developer tests. But about 35% of GPT-4o's non-flipping tests also had full coverage, so coverage alone does not show correctness.",
+   "limits": null,
+   "candidates": [
+    "flaky-tests-are-common",
+    "overfit-patches-less-covered",
+    "holdout-split-misses-heuristics",
+    "failing-prompt-lowers-output-accuracy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Grading by parsing text (splitting on test-name patterns, reading report columns by position) works for known inputs and breaks silently elsewhere; use structured output.",
+   "quote": "It works for 12 known repos and will break silently elsewhere. Use structured output (JSON coverage, test runner reporters).",
+   "limits": null,
+   "candidates": [
+    "text-log-parsing-misattributes",
+    "render-structured-only-message",
+    "answers-code-reads-go-through-typed-tools",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Counting an ERROR (such as an import error) as a valid fail-before rewards tests that crash rather than tests that assert.",
+   "quote": "An import error of a missing name counts as failing on old code. In TDD that is partly legitimate, but it rewards tests that crash.",
+   "limits": null,
+   "candidates": [
+    "decouple-tests-from-reference",
+    "grader-surfaces-uncertainty",
+    "snapshot-around-side-call",
+    "tag-misses-by-construct"
+   ]
+  }
+ ],
+ "none_reason": null
+}

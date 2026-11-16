@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/arxiv-org-abs-2510-19898.md",
+ "in_scope": true,
+ "summary": "Study of BugPilot (Microsoft Research), which generates training bugs by having an agent add features to repos and keeping runs that break existing tests.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Bugs that an agent introduces accidentally while adding a feature are more realistic and harder training data than bugs it plants on instruction.",
+   "quote": "The real goal is a scalable source of bugs that look like the ones developers make by accident.",
+   "limits": null,
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "mine-bugs-at-peak-release",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "FeatAdd: an agent implements a new feature while preserving existing functionality; a run counts as a bug if at least one existing test fails; the bug is the diff plus failing tests.",
+   "quote": "FeatAdd: the agent invents and implements a new feature \"while preserving existing functionality\".",
+   "limits": null,
+   "candidates": [
+    "execution-validated-task",
+    "mine-bugs-at-peak-release"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A strong agent's solve rate was 63.5% on R2E-Gym bugs, 65.9% on SWE-Smith, 54.6% on BugInstruct and 41.4% on FeatAdd; GPT-5 also ranked FeatAdd hardest (53.4%).",
+   "quote": "It was 63.5% on R2E-Gym bugs, 65.9% on SWE-Smith, 54.6% on BugInstruct and 41.4% on FeatAdd. GPT-5 ranked FeatAdd hardest too (53.4%).",
+   "limits": "The difficulty drop may partly reflect bigger diffs and vaguer issue text, not only realism; not separated.",
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "FeatAdd bug diffs average 4,376 tokens, 4.2 files and 416 net lines, about half docs and half new files.",
+   "quote": "FeatAdd diffs average 4,376 tokens, 4.2 files and 416 net lines.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "finding",
+   "text": "FrogBoss, Qwen3-32B trained on FeatAdd data, reached 54.6% on SWE-Bench Verified.",
+   "quote": "FrogBoss, a Qwen3-32B trained with FeatAdd data, reached 54.6% on SWE-Bench Verified.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Define task or bug difficulty by measurement: the solve rate of a fixed strong agent (or share of a fixed panel of baseline suites that miss it), not by label.",
+   "quote": "Difficulty (Section 5.1, Table 1) is the solve rate of a strong agent, Sonnet 4 in the R2E-Gym scaffold over 4 attempts.",
+   "limits": null,
+   "candidates": [
+    "bin-by-model-relative-difficulty",
+    "author-difficulty-moderate",
+    "hand-check-low-success-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents told to preserve existing behaviour while adding features still broke existing tests.",
+   "quote": "is roughly what FeatAdd agents were told, and they still broke tests. The paper does not report how often, so any gene claim here is unsupported.",
+   "limits": "Rate not reported.",
+   "candidates": [
+    "gold-refinement-breaks-regressions",
+    "changed-lines-mostly-unrun",
+    "regression-breakage-sinks-strict-pass"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A 'keep editing until tests fail' loop turns accidental bugs back into deliberate ones and hides the natural yield.",
+   "quote": "Do not use the \"keep editing until tests fail\" loop. It turns accidental bugs back into planted ones and hides the yield.",
+   "limits": "Inferred; the paper does not report how often the loop fires.",
+   "candidates": [
+    "refine-to-green-overfits",
+    "planted-ground-truth"
+   ]
+  }
+ ],
+ "none_reason": null
+}

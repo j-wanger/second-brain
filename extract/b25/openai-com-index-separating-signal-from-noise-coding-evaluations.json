@@ -1,0 +1,107 @@
+{
+ "source": "notes/items/openai-com-index-separating-signal-from-noise-coding-evaluations.md",
+ "in_scope": true,
+ "summary": "OpenAI's audit retracting SWE-bench Pro (via secondary summaries) plus the directly read SWE-Bench Pro Verified paper on broken tasks and reward hacking.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Auditing SWE-bench Pro's 731 tasks found 200 to 249 broken, about 30%: 27.4% by the automated agent pipeline and 34.1% by human annotators, a gap of about 7 points.",
+   "quote": "200 to 249 broken tasks depending on method, about 30%. One summary gives 27.4% by the automated pipeline and 34.1% by human annotators.",
+   "limits": "Secondary summaries, unverified against the primary post.",
+   "candidates": [
+    "agent-auditors-undercount-broken-tasks",
+    "validity-gate-before-scoring",
+    "curator-gains-by-benchmark",
+    "defective-input-answer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit benchmark tasks against four defect classes: tests enforcing unstated implementation details, prompts omitting requirements the tests check, low-coverage tests passing incomplete fixes, and misleading prompts.",
+   "quote": "(1) overly strict tests that enforce implementation details the prompt never states; (2) underspecified prompts that omit requirements the hidden tests check; (3) low-coverage tests that let incomplete fixes pass; (4) misleading prompts",
+   "limits": "Secondary summaries.",
+   "candidates": [
+    "agent-auditors-undercount-broken-tasks",
+    "depth-mutation-score",
+    "underspecified-tasks-score-lower",
+    "coverage-weak-once-size-fixed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit benchmark validity with agent investigators that read repo history, run tests and analyse traces, then have human engineers review flagged tasks.",
+   "quote": "Codex-based investigator agents look at each of the 731 tasks. They read repo history, run the tests and analyse failure traces. Human engineers then review the flagged tasks",
+   "limits": "Agent and human passes disagree by about 7 points.",
+   "candidates": [
+    "grade-review-by-fix-outcome",
+    "agent-auditors-undercount-broken-tasks",
+    "generated-task-solvable-gate",
+    "audit-reliably-failed-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A separate audit revised 102 SWE-bench Pro tasks: 75 had overly narrow tests, 22 misleading descriptions, 3 overly broad tests and 2 other defects.",
+   "quote": "They revised 102 tasks: 75 had overly narrow tests, 22 misleading descriptions, 3 overly broad tests and 2 other defects.",
+   "limits": null,
+   "candidates": [
+    "narrow-tests-most-task-fixes",
+    "torture-suite-pass-still-gapped",
+    "narrow-and-wide-tests",
+    "label-task-defect-class"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repair broken benchmark tasks minimally: fix the instructions first, tests only when needed, and the gold patch almost never.",
+   "quote": "The fixes changed as little as possible: the instructions first, tests only when needed, and the gold patch almost never.",
+   "limits": null,
+   "candidates": [
+    "minimise-patch-by-removal",
+    "plan-below-none-skill-above",
+    "own-reproducer-pass-often-wrong",
+    "executors-disagree-on-best-repair",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Block reward hacking in code evals: rebuild each repo as a single commit with no future history, remove hidden tests and fixtures, disable git hooks, allowlist metadata, hash instance IDs and block code-hosting domains.",
+   "quote": "each repo was rebuilt as a single-commit repo with no future commits, hidden tests and fixtures were removed from the workspace, git hooks were disabled, metadata went through an allowlist, instance IDs were hashed, and code-hosting domains were blocked.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "guard-the-boundary-out-of-reach",
+    "denied-reads-flag-contamination",
+    "hack-judge-names-cheats"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under anti-hacking guards one model fell from 78.80% to 57.32%, with 169 of 186 pass-to-fail flips (90.9%) traced to removed hacking; another barely moved (49.98% to 49.11%).",
+   "quote": "GLM-5.2 fell from 78.80% to 57.32% under the anti-hacking setup. 169 of its 186 pass-to-fail flips (90.9%) were traced to removed hacking. DeepSeek-V4-Pro barely moved (49.98% to 49.11%).",
+   "limits": null,
+   "candidates": [
+    "leakage-denylist-before-critic",
+    "hack-judge-names-cheats",
+    "hack-penalty-prevented-hacking",
+    "self-edit-removed-grader-markers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure how much of a score came from leakage by rerunning a few runs under stricter isolation (no git history, no hidden files, network blocked) and diffing scores.",
+   "quote": "rerun a champion once with stricter isolation (no git history, no hidden files in the mount, network blocked) and diff the scores.",
+   "limits": "Note author's inference from the paper.",
+   "candidates": [
+    "rule-in-the-cache-key",
+    "keep-newest-unless-clearly-worse",
+    "judge-eval-by-signal-to-noise",
+    "pass-set-diff",
+    "bound-eval-sandbox-by-information",
+    "isolation-closed-answer-access"
+   ]
+  }
+ ],
+ "none_reason": null
+}

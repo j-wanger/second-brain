@@ -1,0 +1,128 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-15229.md",
+ "in_scope": true,
+ "summary": "Study note on PBT-Bench, a benchmark of agents writing property-based tests that must find stealthy injected bugs from documentation.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Opus 4.8 bug recall went from 39.3% with an open 'write a failing test' prompt to 81.2% with a property-based-testing prompt; under baseline it found some bug on 97% of problems but all bugs on 12%.",
+   "quote": "Opus 4.8 goes from 39.3% (Baseline) to 81.2% (PBT). Under Baseline it finds a bug on 97% of problems but all bugs on only 12%.",
+   "limits": null,
+   "candidates": [
+    "holdout-split-misses-heuristics",
+    "text-log-parsing-misattributes",
+    "keep-only-observable-planted-bugs",
+    "test-pruning-collateral"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For the strongest model, the framework instruction alone gave almost all the gain; the property taxonomy and template helped mid-strength models.",
+   "quote": "for the strongest model, the framework instruction alone gives almost all of the gain; the taxonomy and template help mid-strength models.",
+   "limits": null,
+   "candidates": [
+    "multi-agent-helped-only-weak-model",
+    "gain-was-answer-form",
+    "restraint-rules-ignored",
+    "lint-feedback-hurt-open-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mean bug recall fell with difficulty: 66% for single-constraint bugs, 60% for multi-constraint, 51% for cross-function or stateful bugs.",
+   "quote": "Mean recall falls L1 66%, L2 60%, L3 51%.",
+   "limits": null,
+   "candidates": [
+    "turn-level-opportunity-verifier",
+    "generators-discard-bug-finding-tests",
+    "multi-agent-gain-ends-at-capability",
+    "self-improvement-gains-fade-up-the-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The best single model/condition cell covered 86.8% of bugs while the union of 16 cells covered 99.5%, so diverse agents find complementary bugs.",
+   "quote": "Best single cell covers 86.8% of bugs; the union of 16 cells covers 99.5%.",
+   "limits": null,
+   "candidates": [
+    "index-gain-split-by-file-count",
+    "restraint-rules-ignored",
+    "population-solves-more-than-best",
+    "review-tools-union-beats-best"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under property-based testing, 31% of failures were assume() filters discarding the trigger inputs and 31% were wrong generator ranges.",
+   "quote": "under PBT, 31% are `assume()` filters that discard the trigger inputs and 31% are wrong strategy ranges.",
+   "limits": null,
+   "candidates": [
+    "generator-plus-checker",
+    "surprising-pass-trigger",
+    "generated-tests-lift-debugging",
+    "generated-test-passes-overfit-patches"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score each test function alone against the buggy code and the code with one bug reversed; count a bug found if a function fails on buggy and passes on fixed; report useful functions over total.",
+   "quote": "A bug counts as found if any function fails on buggy and passes on fixed. A 30 s per-function limit treats a hang as failure.",
+   "limits": null,
+   "candidates": [
+    "four-cell-test-outcomes",
+    "erosion-and-verbosity-metrics",
+    "generators-discard-bug-finding-tests",
+    "pure-function-selection-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label each planted bug with a trigger condition and a difficulty level defined by how hard random search hits the trigger in 200 examples.",
+   "quote": "The level is defined by how hard it is for random search to hit the trigger in 200 examples.",
+   "limits": null,
+   "candidates": [
+    "match-compute-to-difficulty",
+    "author-difficulty-moderate",
+    "joint-cost-search-cuts-cost",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep bugs stealthy and the benchmark discriminating: upstream tests must still pass on the buggy version, and problems that two reference models fully solve are retired.",
+   "quote": "the existing upstream suite must still pass on the buggy version; problems that two reference models both fully solve are retired.",
+   "limits": null,
+   "candidates": [
+    "reference-solution-run",
+    "benchmark-graders-faulty",
+    "checker-sees-intent-not-code",
+    "mine-bugs-at-peak-release"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Soft isolation leaked: source stayed in the workspace with only a prompt request not to read it, and agents reached .orig backups in 8% of runs; keep hidden code physically absent.",
+   "quote": "Soft isolation: the source sits in the workspace and the prompt only asks the agent not to read it. They also leaked `.orig` backups in 8% of runs.",
+   "limits": null,
+   "candidates": [
+    "probe-reads-back-isolation-settings",
+    "deny-list-sandbox-leaked-answer",
+    "absent-everything-control",
+    "egress-log-as-isolation-evidence"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Retire planted bugs that every variant catches; they produce no discordant cells, adding cost but no selection signal.",
+   "quote": "Headroom gate: retire mutants that every variant catches. They create no discordant cells, so they add cost but no selection signal for our sign test",
+   "limits": "Inferred from the note's method, not the paper's claim.",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "discordant-items-test",
+    "planted-ground-truth",
+    "single-run-cells-flip-both-ways"
+   ]
+  }
+ ],
+ "none_reason": null
+}
