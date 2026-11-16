@@ -47,3 +47,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b14: execution-validated-task (technique) attached from R2E-Gym; statement unchanged
 - 2026-11-16 f-b13: verifier b13: restored the unmeasured marker on the latent-space tail entry, dropped when b13 refines rewrote the counted tail; UTGen kept as a counted entry; statement unchanged
 - 2026-11-16 b15: footprint-misreads-crafted-edits (evidence+) attached from Parsimony; statement unchanged
+- 2026-11-16 f-b14: execution-validated-task detached (verifier b14: its one-old/one-new filter is the single-reference check this idea says overrates a checker); moved to independent-verifier; statement unchanged

@@ -2,7 +2,7 @@
 name: Admit a mined task only if its tests separate old from new code
 kind: technique
 attached_to:
-  - {to: measure-checker-on-a-panel, as: technique}
+  - {to: independent-verifier, as: technique}
 ---
 Run a candidate task's tests on old and new commits; reject it if any test passing on old fails on new, if the test sets differ, or if nothing improved. Fail-to-pass tests become hidden targets; all other results are frozen.
 
@@ -11,3 +11,4 @@ Run a candidate task's tests on old and new commits; reject it if any test passi
 
 ## History
 - 2026-11-16 b14: created from R2E-Gym
+- 2026-11-16 f-b14: moved from measure-checker-on-a-panel to independent-verifier, beside test-admission-gate (verifier b14: a one-old/one-new check is what measure-checker-on-a-panel calls overrating, so filing it as that idea's technique inverts the idea)

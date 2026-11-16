@@ -63,3 +63,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b15: hack-diff-scan gained a Sources line from Ronacher's The Coming Loop; statement unchanged
 - 2026-11-16 b15: scope-decided-by-base (technique) attached from Parsimony; statement unchanged
 - 2026-11-16 b15: judge-labels-split-and-revalidated (technique) attached from Arize's agent-evals tutorial; statement unchanged
+- 2026-11-16 f-b14: execution-validated-task (technique) attached from R2E-Gym, beside test-admission-gate (verifier b14: moved from measure-checker-on-a-panel); statement unchanged

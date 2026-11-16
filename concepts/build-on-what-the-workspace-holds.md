@@ -19,3 +19,4 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - 2026-11-16 b9: created from Req2Test-Bench; no existing idea prescribes using information already in reach (abstain-when-unsupported covers information never given); fixture-grounded-setup, workspace-held-missing-information and own-prior-tests-raise-retry attached
 - 2026-11-16 b11: contrasts relation to tests-own-their-data added; statement unchanged
 - 2026-11-16 b14: own-earlier-code-order-hurt (evidence+) attached from Commit0, supporting the verified qualifier; statement unchanged
+- 2026-11-16 f-b14: own-earlier-code-order-hurt detached and moved to the new idea own-unchecked-output-compounds (verifier b14); supports relation added from there; statement unchanged

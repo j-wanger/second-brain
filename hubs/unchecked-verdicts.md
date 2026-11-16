@@ -16,6 +16,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - independent-verifier
 - keep-detectors-out-of-the-objective
 - measure-checker-on-a-panel
+- own-unchecked-output-compounds
 - quote-bound-judgment
 - refine-to-green-overfits
 - review-checks-correctness-not-need

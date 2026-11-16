@@ -1,0 +1,19 @@
+---
+name: Building on its own unchecked output can compound an agent's errors
+aliases: [conditioning on wrong earlier code, own output as context]
+kind: principle
+parent: null
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+  - {hub: derived-memory-drifts, role: also}
+relations:
+  - {to: build-on-what-the-workspace-holds, type: supports, why: "explains why that idea limits reuse of the agent's own work to work already verified"}
+  - {to: derive-from-raw-not-prior-summaries, type: overlaps, why: "shared: a model conditioning on its own earlier output compounds its errors; differs: that one covers summaries of records, this any earlier output such as code"}
+---
+An agent that conditions on its own earlier output before anything has checked it can carry that output's errors into later work. The evidence so far is an attribution, not a tested cause.
+
+## Implementations
+- notes/items/gh-commit-0-commit0.md: the baseline fills stubbed files in import-graph order, so each file is written against the agent's own earlier, untested files (the case to avoid)
+
+## History
+- 2026-11-16 f-b14: created from evidence/own-earlier-code-order-hurt (b14, Commit0), which verifier b14 judged an item no idea covered (b14 store_gap), wrongly attached to build-on-what-the-workspace-holds

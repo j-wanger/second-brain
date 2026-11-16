@@ -10,6 +10,7 @@ relations:
   - {to: agent-writable-state-is-attack-surface, type: supports, why: closes write paths from untrusted sources}
   - {to: deterministic-baseline-first, type: overlaps, why: "shared: a code check at the write boundary; differs: this checks where the content came from, and demotes untrusted entries at retrieval too (via deterministic-memory-validator)"}
   - {to: derived-knowledge-checkable-against-origin, type: supports, why: the source field is the pointer back to the origin}
+  - {to: content-keeps-its-trust-tier, type: overlaps, why: "shared: content is handled by where it came from; differs: this gates memory writes and retrieval, that one places content in prompt channels by tier"}
 ---
 Record where each memory entry came from. Accept writes only from trusted sources (the owner, graded outcomes), keep untrusted text out of compaction summaries, and rank untrusted entries lower at retrieval.
 
@@ -23,3 +24,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-16 s2: hub review v2 applied (signed off): hub agent-changes-what-steers-it, also store-fills-with-the-wrong-things
 - 2026-11-16 b10: Agent Skills spec: implementation or technique added; statement unchanged
 - 2026-11-16 b14: trust-tier-channels (technique) attached from Pydantic AI; statement unchanged
+- 2026-11-16 f-b14: trust-tier-channels detached and moved to the new idea content-keeps-its-trust-tier (verifier b14); overlaps relation added; statement unchanged

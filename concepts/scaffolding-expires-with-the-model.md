@@ -37,3 +37,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 b13: critic-flips-below-random-on-new-model (evidence+) attached; statement unchanged
 - 2026-11-16 b14: weak-model-ignored-loaded-prose (evidence+) attached from codemyrules; statement unchanged
 - 2026-11-16 b14: lint-feedback-hurt-open-models (evidence+) attached from Commit0; statement unchanged
+- 2026-11-16 f-b14: lint-feedback-hurt-open-models detached (verifier b14: the aid hurt the weaker model, not a stronger one, so it does not support the idea); statement unchanged

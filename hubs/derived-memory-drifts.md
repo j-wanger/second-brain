@@ -14,5 +14,8 @@ When memory holds notes, summaries or rewrites in place of the record they came 
 - note-what-the-record-lacks
 - raw-value-summary-key
 
+## Also relevant
+- own-unchecked-output-compounds
+
 ## History
 - 2026-11-16 s2: created in hub review v2, signed off

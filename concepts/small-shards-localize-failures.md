@@ -16,3 +16,4 @@ Split a large change into small shards, each tested on its own, so a failure poi
 ## History
 - 2026-11-16 b12: created from Sourcegraph's large-scale changes post (Google SWE book ch. 22); no idea covers splitting one change to attribute failures
 - 2026-11-16 b14: whole-module-beat-per-function (evidence-) attached from Commit0: smaller units of generation also cost quality, not only test runs; statement unchanged
+- 2026-11-16 f-b14: whole-module-beat-per-function detached and moved to the new idea generation-unit-size-matters (verifier b14: the finding is about the unit of generation, not sharding a change for testing); statement unchanged

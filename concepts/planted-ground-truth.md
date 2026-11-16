@@ -16,6 +16,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - notes/items/arxiv-org-abs-2604-20006.md: Memora builds ground truth from a simulator that writes the full memory state before and after each session, not from labelling
 - notes/items/arxiv-org-abs-2603-23231.md: PERMA plants preferences as first statements and later refinements across sessions and domains, so a task needs several pieces combined
 - notes/items/arxiv-org-abs-2605-20926.md: MemConflict plants conflicts at chosen distances with distractors inside the span, but an LLM judges the gold memory's rank instead of matching an ID (the case to avoid)
+- notes/items/gh-openqodex-openqodex.md: a reviewer vendor scores recall on its own planted bugs with its own word matcher, so the plants may be written to be found (the case to avoid, inferred)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -29,3 +30,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-15 b3: retention-over-lifespan placed as child (PerMemBench)
 - 2026-11-16 s2: hub review v2 applied (signed off): hub ground-truth-unknown
 - 2026-11-16 b14: vendor-planted-bug-recall (evidence+) attached from OpenQodex, with its limits in the Sources line; statement unchanged
+- 2026-11-16 f-b14: vendor-planted-bug-recall dropped (verifier b14: a vendor's own score is not support); its limit kept as a case-to-avoid line; statement unchanged
