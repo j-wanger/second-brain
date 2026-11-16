@@ -9,7 +9,9 @@ Report each guard's fire count and precision separately rather than one score fo
 ## Sources
 - notes/items/arxiv-org-abs-2607-07405.md: the note's lesson from the per-gate audit
 - notes/items/arxiv-org-abs-2608-23550.md: recommendation: log when each rule would have applied; the note adds that a tool-held rule that never fires in a month is a deletion candidate
+- notes/items/arxiv-org-abs-2611-03434.md: a use gate beside the outcome gate: a guard that never fires over N runs is a removal candidate, counted from transcripts (the note's application; unmeasured)
 
 ## History
 - 2026-11-16 b33: created from Reason Less, Verify More
 - 2026-11-16 b33: Sources line added from When Do Not Is Not Deny
+- 2026-11-16 m-b31: Sources line from CLEO, merged from never-firing-guard-is-removal-candidate (b34 lane duplicate of this b33 technique)

@@ -14,13 +14,11 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 ## Implementations
 - notes/items/arxiv-org-abs-2610-36660.md: PCE separates the population (every evaluated child) from the archive (possible parents); with three or more members' records on a task, a distill step writes a population block the parent's diagnosis treats as a hypothesis
 - notes/items/gh-microsoft-skillopt.md: the optimizer gets a buffer of past steps: failure patterns with task IDs and, for rejected steps, the exact edits tried and the score drop (unmeasured)
-- notes/items/gh-sakanaai-shinkaevolve.md: mutation prompts carry archive samples and the top-k programs as inspirations, with diff, full-rewrite and crossover mutations (unmeasured)
 - notes/items/arxiv-org-abs-2608-07645.md: Mendel Godel Machine diagnoses from comparisons, the same agent across tasks and other agents on the same task, instead of one failed task; selection is inherited unchanged
 - notes/items/arxiv-org-abs-2608-07645.md: feed the reflection step paired success and failure transcripts from discordant cells already computed for selection; keep it only if more proposals survive selection (unmeasured)
 - notes/items/gh-cmpnd-ai-skilled-proposer.md: a journal of each proposal with parent, new text, change summary and word delta; the newest 12 entries go into every later proposal prompt (unmeasured)
-- notes/items/gh-letta-ai-letta-code.md: a mod-learning loop generates N candidates with diversity hints, each reading prior attempts' reports from disk, scored by deterministic assertions with negative controls; selection greedy, ties to the earliest (unmeasured)
 - notes/items/gh-stanford-iris-lab-meta-harness.md: the proposer reads a per-candidate ledger (hypothesis, changes, per-task scores, delta) to avoid repeats (unmeasured)
-- notes/items/letta-com-blog-skill-learning.md: a guide points the proposer to every prior candidate's report, source and full eval output; diagnose a concrete failure, not the aggregate (unmeasured)
+- +3 more like these: notes/items/gh-sakanaai-shinkaevolve.md (archive samples and top-k as inspirations, unmeasured); notes/items/letta-com-blog-skill-learning.md (every prior candidate's report and eval output, unmeasured); notes/items/gh-letta-ai-letta-code.md (N candidates read prior attempts' reports from disk, unmeasured)
 
 ## History
 - 2026-11-16 b19: created from PCE as a child of search-from-an-archive; it adds what the proposer reads, not how parents are drawn
@@ -34,3 +32,4 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - 2026-11-16 b31: refined with Letta Code; statement unchanged
 - 2026-11-16 b32: refined with the Meta-Harness repo; proposer-read-82-files (evidence+) attached; statement unchanged
 - 2026-11-16 b32: refined with Letta's learning harness; statement unchanged
+- 2026-11-16 m-b31: trimmed after merging parallel lanes
