@@ -20,8 +20,7 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - notes/items/parsimony-lasu-dev.md: Parsimony reports code added per fix, recomputed from published benchmark patches, beside the solve rate, since benchmarks do not penalize oversized fixes
 - notes/items/arxiv-org-abs-2603-13428.md: passing patches misplaced a check, deleted an API, or degraded a typed field and duplicated 35 lines (hand-picked)
 - notes/items/arxiv-org-abs-2603-13428.md: check duplicated helpers by code (duplicate-block counts, new exports against the interface), not tests (unmeasured)
-- +4 more like these: notes/items/gh-mrzoyo-deslop-gpt.md (unmeasured); notes/items/arxiv-org-abs-2608-03392.md (fixes pile up as rules; measure structural cost, unmeasured); notes/items/arxiv-org-abs-2603-27745.md (dual functional and structural oracle)
-- +4 more like these: notes/items/arxiv-org-abs-2608-03392.md (fixes pile up as rules, unmeasured); notes/items/arxiv-org-abs-2603-27745.md (dual functional and structural oracle); notes/items/gh-scanaislop-aislop.md (scanner for agent leftovers)
+- +4 more like these: notes/items/gh-mrzoyo-deslop-gpt.md (unmeasured); notes/items/arxiv-org-abs-2608-03392.md (fixes pile up as rules; measure structural cost, unmeasured); notes/items/arxiv-org-abs-2603-27745.md (dual functional and structural oracle); notes/items/gh-scanaislop-aislop.md (scanner for agent leftovers)
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -42,3 +41,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-16 b34: Implementations line from the CodeScene refactoring case (counted in the overflow); statement unchanged
 - 2026-11-16 b37: refined with deslop (counted line); negative-change-budget (technique) attached; statement unchanged
 - 2026-11-16 b38: refined with aislop (counted line); statement unchanged
+- 2026-11-16 m-b35: trimmed after merging parallel lanes

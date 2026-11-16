@@ -19,8 +19,7 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/arxiv-org-abs-2402-09171.md: TestGen-LLM discards generated tests failing on current code, lacking an oracle to tell a bug from a wrong assertion (unmeasured)
 - notes/items/arxiv-org-abs-2410-00752.md: TestGenEval keeps only generated tests passing alone on the real code, which also rewards many weak tests and misses order-dependent ones (the case to avoid)
 - notes/items/arxiv-org-abs-2501-12862.md: ACH uses the current code as oracle, so by its authors' account it cannot find existing bugs (unmeasured)
-- +3 more like these: notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md (unmeasured); notes/items/gh-se2p-pynguin.md (mutant diffs reveal the code; inferred); notes/items/docs-openclaw-ai-help-testing-writing-tests.md (expected values not from the subject)
-- +3 more like these: notes/items/gh-mrzoyo-deslop-gpt.md (outside root, unmeasured); notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md (unmeasured); notes/items/gh-se2p-pynguin.md (mutant diffs reveal the code; inferred)
+- +4 more like these: notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md (unmeasured); notes/items/gh-se2p-pynguin.md (mutant diffs reveal the code; inferred); notes/items/docs-openclaw-ai-help-testing-writing-tests.md (expected values not from the subject); notes/items/gh-mrzoyo-deslop-gpt.md (outside root, unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -43,3 +42,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 f-b28: pi-subagent-manager line shortened for room (dropped the forks-for-continuation clause, not about the checker); statement unchanged
 - 2026-11-16 b35: refined with OpenClaw's test-writing guide (counted line); statement unchanged
 - 2026-11-16 b37: refined with deslop (counted line); statement unchanged
+- 2026-11-16 m-b35: trimmed after merging parallel lanes

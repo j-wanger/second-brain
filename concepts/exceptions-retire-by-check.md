@@ -16,12 +16,10 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - notes/items/gh-oven-sh-bun-blob-main-test-flaky-tests-txt.md: Bun's skip list header warns an entry removes a whole file and goes stale invisibly; the known-flake list is pruned by a stated rule
 - notes/items/gh-jsdom-jsdom.md: a conformance suite's ledger gives each expected non-pass a reason, and a test that passes while marked fail is reported as an error, so the ledger cannot go stale silently
 - notes/items/gh-nodejs-reliability.md: a flaky test unfixed for a month gets a FLAKY entry in a status file, so its failure reports as TODO and the build passes; 25 entries, no retirement check described (the case to avoid)
-- notes/items/gh-mizchi-mutator.md: mutator records accepted equivalent mutants with a reason in a committed file and reports entries gone stale (unmeasured)
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: Flakinator moves a flagged test out of the blocking pipeline but keeps running it elsewhere, and reintroduces it after a configured healthy period (vendor claim; period not given)
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: Bitbucket's shipped quarantine is only metadata the build must turn into a skip, with no documented automatic exit; such lists rot (the case to avoid)
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: give each quarantine entry an expiry date in config, so on expiry the test rejoins the blocking set without anyone remembering (unmeasured)
-- +2 more like these: notes/items/docs-openclaw-ai-help-testing-writing-tests.md (test-line grants with no exit; avoid, inferred); notes/items/factory-ai-using-linters-to-direct-agents.md (rules never retired; avoid)
-- +2 more like these: notes/items/gh-python-cpython-blob-main-tools-build-compute-changes-py.md (entries name their source failure; proposed); notes/items/gh-rwx-research-captain.md (quarantined tests still run)
+- +5 more like these: notes/items/docs-openclaw-ai-help-testing-writing-tests.md (test-line grants with no exit; avoid, inferred); notes/items/factory-ai-using-linters-to-direct-agents.md (rules never retired; avoid); notes/items/gh-python-cpython-blob-main-tools-build-compute-changes-py.md (entries name their source failure; proposed); notes/items/gh-rwx-research-captain.md (quarantined tests still run); notes/items/gh-mizchi-mutator.md (stale accepted mutants reported, unmeasured)
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)
@@ -46,3 +44,4 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 b38: refined with CPython's CI change router (counted line); statement unchanged
 - 2026-11-16 b38: refined with Captain (counted line); quarantine-still-runs-and-prints (technique) attached; statement unchanged
 - 2026-11-16 b38: exact-mode-fails-unused-declared-edges and exemption-needs-reason-and-a-hit (techniques) attached from tach; statement unchanged
+- 2026-11-16 m-b35: trimmed after merging parallel lanes

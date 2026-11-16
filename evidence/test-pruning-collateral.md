@@ -11,12 +11,10 @@ One test-pruning campaign removed 48,278 test and support lines (40.7%). An inde
 ## Sources
 - notes/items/gh-openclaw-openclaw-tree-main-agents-skills-test-audit.md: one campaign on one subsystem
 - notes/items/docs-openclaw-ai-help-testing-writing-tests.md: the campaign file: independent reviewers hunted contracts that lost their only proof and found nine real gaps
-
-## History
-- 2026-11-16 b8: created from the test-audit skill
-- 2026-11-16 b35: Sources line added from OpenClaw's test-writing guide
 - notes/items/gh-openclaw-openclaw-blob-main-test-test-audit-ledger-md.md: the Telegram campaign: three real baseline bugs, nine gaps found by review
 
 ## History
 - 2026-11-16 b8: created from the test-audit skill
 - 2026-11-16 b38: Sources line from the test-audit ledger
+- 2026-11-16 b35: Sources line added from OpenClaw's test-writing guide
+- 2026-11-16 m-b35: History blocks from two lanes joined after the union merge

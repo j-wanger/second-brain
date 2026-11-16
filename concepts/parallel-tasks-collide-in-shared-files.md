@@ -16,23 +16,13 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/arxiv-org-abs-2607-04697.md: a clean textual merge is not evidence of a safe merge; build and semantic conflicts go unmeasured, so CI on the merge result stays the guard (unmeasured)
 - notes/items/arxiv-org-abs-2607-04697.md: a union merge driver on a ledger with row IDs would hide two parallel writers claiming the same ID (unmeasured inference)
 - notes/items/docs-gitlab-com-development-changelog.md: build a derived file such as a changelog or code map when someone reads it, from its record, and refuse a hand-written copy at the boundary (unmeasured)
-
-## History
-- 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
-- 2026-11-16 b35: refined with GitLab's changelog docs; shared-changelog-conflicts (evidence+) and records-in-ci-data-built-on-read (technique) attached; statement unchanged
-- 2026-11-16 b35: change-coupling-from-log (technique) attached from the Code Maat repo; statement unchanged
-- notes/items/gh-ark0n-codeman.md: many agents share one checkout and rules such as never staging everything compensate; a worktree per lane is sounder (the note's view; the case to avoid, unmeasured)
 - notes/items/gh-doorstop-dev-doorstop.md: Doorstop renders reports on request, ignores the output in git, and its check validates the item files rather than a committed copy (unmeasured)
 - notes/items/gh-doorstop-dev-doorstop.md: highest-plus-one numbering collides across branches even with one file per item; Doorstop added a number server (the case to avoid)
 - notes/items/gh-doorstop-dev-doorstop.md: order stored in each item spreads ordering conflicts across files, and one reorder touches all of them (the case to avoid)
-
-## History
-- 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
-- 2026-11-16 b36: refined with Codeman; statement unchanged
-- 2026-11-16 b36: refined with Doorstop (three lines); generated-docs-held-most-merge-hunks (evidence+) and render-derived-diff-for-review (technique) attached; statement unchanged
 - notes/items/gh-protocolbuffers-protobuf-blob-main-ci-push-auto-update-sh.md: generated files stay committed, but pull requests skip the staleness check, a bot regenerates them on main after each merge, and a scheduled run enforces the check as backstop (unmeasured)
 - notes/items/gh-twisted-towncrier.md: a changelog every change edited is replaced by one fragment file per change; only the release step writes the compiled file (unmeasured in the tool)
 - notes/items/gh-twisted-towncrier.md: git's union merge on a shared table would keep both versions of an edited row and create duplicate IDs (unmeasured inference)
+- +1 more like these: notes/items/gh-ark0n-codeman.md (shared checkout, worktree per lane sounder; avoid, unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -40,3 +30,8 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 b38: refined with towncrier; merge-replay-conflicts-by-file and fragments-clear-appends-not-edits (evidence+), per-change-fragments-compiled-once and replay-merges-to-count-conflicts (techniques) attached; statement unchanged
 - 2026-11-16 b38: refined with towncrier; union-merge line from a second source; statement unchanged
 - 2026-11-16 f-b33: statement's second clause made neutral (verifier b33, log 4360): the public data has source as 84.4% of conflicted files (66% without two outlier pairs), and the bookkeeping majority comes from one repository; agent-pr-conflicts-mostly-source attached as evidence-
+- 2026-11-16 b35: refined with GitLab's changelog docs; shared-changelog-conflicts (evidence+) and records-in-ci-data-built-on-read (technique) attached; statement unchanged
+- 2026-11-16 b35: change-coupling-from-log (technique) attached from the Code Maat repo; statement unchanged
+- 2026-11-16 b36: refined with Codeman; statement unchanged
+- 2026-11-16 b36: refined with Doorstop (three lines); generated-docs-held-most-merge-hunks (evidence+) and render-derived-diff-for-review (technique) attached; statement unchanged
+- 2026-11-16 m-b35: trimmed after merging parallel lanes
