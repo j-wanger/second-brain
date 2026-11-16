@@ -11,3 +11,7 @@ When harness aids written for one model's weaknesses (reminders, forced tools, a
 ## Verifier b5 (2026-11-16)
 
 Recommends rejecting: the failure is the retire-nothing failure of store-fills-with-the-wrong-things applied to human-written guidance, plus context cost already in context-budget; rests on one unmeasured post. Alternative: widen store-fills-with-the-wrong-things to all loaded guidance and make scaffolding-expires-with-the-model a child of note-is-a-bet. Owner decides.
+
+## Decision (2026-11-16 f7)
+
+Rejected on the verifier's recommendation: covered by store-fills-with-the-wrong-things and context-budget. Widening store-fills-with-the-wrong-things would reword a signed-off hub, so it is left for the owner.

@@ -4,7 +4,8 @@ aliases: [lethal trifecta, prompt injection exfiltration]
 kind: principle
 parent: null
 hubs:
-  - {hub: agent-changes-what-steers-it, role: primary}
+  - {hub: untrusted-input-steers-the-agent, role: primary}
+  - {hub: agent-changes-what-steers-it, role: also}
 relations:
   - {to: agent-writable-state-is-attack-surface, type: overlaps, why: "shared: text an attacker influences steers the agent; differs: there it persists in state and acts in later sessions, here it acts in the same session through an outbound channel"}
   - {to: write-provenance-gate, type: supports, why: "both treat untrusted text as unable to command the agent"}
@@ -17,3 +18,4 @@ An agent that can read private data, reads content an attacker can influence, an
 
 ## History
 - 2026-11-16 b6: created from Willison's lethal trifecta post, partial overlap with agent-writable-state-is-attack-surface; no hub's problem fits (closest agent-changes-what-steers-it); proposal untrusted-input-steers-the-agent
+- 2026-11-16 f7: primary hub moved to untrusted-input-steers-the-agent (promoted f7); old hub kept as also

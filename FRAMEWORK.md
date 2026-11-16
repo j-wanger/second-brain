@@ -84,7 +84,7 @@ Provisional: a concept has at most one parent, so the hierarchy is a tree Jake c
 |---|---|
 | Project | Jake's own work |
 | Experiment | Something to try |
-| State | Jake's read and sign-off state per concept. Stored in the Concept Atlas page's database (collection `state`, one document per concept slug: state, the exact statement agreed, time). Agreed holds only while the current statement equals the agreed one. A copy is pulled into `consumption/agreed.json` before each batch so code can protect signed-off text. |
+| State | Jake's read and sign-off state per concept. Stored in the Concept Atlas page's database (collection `state`, one document per concept slug: state, the exact statement agreed, time). Agreed holds only while the current statement equals the agreed one. A copy is pulled into `consumption/agreed.json` before each batch so code can protect signed-off text. Hubs carry sign-off too: the 13 signed off in the hub review hold `status: agreed` in their files; hubs promoted later hold `status: proposed` and are signed off in the Atlas (document `hub:<slug>`). |
 
 | Edge | Connects | Comes from |
 |---|---|---|
@@ -93,6 +93,10 @@ Provisional: a concept has at most one parent, so the hierarchy is a tree Jake c
 | `verified_against` | Jake's implementation or tool → Concept | downstream checking |
 
 Provisional (inferred from the layer rule, not stated by Jake): Jake's own systems are not implementation lines on a concept; they appear in the consumption layer, as `applies_to` and `verified_against`.
+
+### Hub proposals (decided 2026-11-16)
+
+Jake: "Why do hub proposals need my verification?" They do not. Ideas enter the store unsigned and are signed off by reading; hubs now work the same way. The verifier accepts or rejects each proposal (VERIFY.md); accepted hubs are promoted with `status: proposed` and appear in the Atlas reading queue. Cost of a wrong hub is low: no statement changes, only `hubs:` placement fields, and code regenerates the lists. Exception: widening or rewording a signed-off hub resets its sign-off, so that still waits for Jake.
 
 ### Consumption layer shape (provisional, 2026-11-16, designed at Jake's request: "project and features, features governed by agreed concepts")
 

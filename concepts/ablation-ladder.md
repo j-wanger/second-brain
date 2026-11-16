@@ -6,6 +6,7 @@ parent: null
 io: {input: a system with several ingredients, operation: "score baseline, then each added piece in turn (instructions only, raw history, curated memory)", output: the effect of each piece}
 hubs:
   - {hub: unattributed-results, role: primary}
+  - {hub: self-improvement-stalls, role: also}
 relations:
   - {to: separate-retrieval-from-use, type: supports, why: both split one result into causes}
 ---
@@ -33,3 +34,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unattributed-results
 - 2026-11-16 b5: refined with the AGENTS.md evaluation; statement unchanged; an absent-file rung for a context element
 - 2026-11-16 b6: refined with Meta-Harness; statement unchanged
+- 2026-11-16 f7: also under self-improvement-stalls: a reported gain may come from a prompt or compute, not the search

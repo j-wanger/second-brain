@@ -43,6 +43,9 @@ h1 small { font-family: var(--f-mono); font-size: 11px; font-weight: 400; color:
 label.tog { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
 .progress { font-family: var(--f-mono); font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; display: flex; gap: 10px; }
 .progress b { font-weight: 500; color: var(--ink); }
+button.next { font: inherit; font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--read); background: none; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.progress button.next { font-family: var(--f-mono); font-size: 11px; padding: 2px 8px; }
+button.next:hover { background: var(--read); color: var(--panel); }
 .main { display: grid; grid-template-columns: 250px minmax(0, 1fr) 380px; min-height: 0; }
 .rail, .sheet { background: var(--panel); overflow: auto; min-height: 0; }
 .rail { border-right: 1px solid var(--line); padding: 12px 10px 24px; }
@@ -168,20 +171,21 @@ document.getElementById('built').textContent = 'built ' + DATA.built;
 
 // ---------- state (consumption layer) ----------
 let STATE = {}; let db = null; let canWrite = false; let stateNote = 'Connecting to your sign-off store…';
+const skey = n => n.sk || n.slug;
 const stateOf = n => {
-  const s = STATE[n.slug];
-  if (!s) return { k: 'proposed' };
+  const s = STATE[skey(n)];
+  if (!s) return { k: n.signed ? 'agreed' : 'proposed' };
   if (s.state === 'agreed' && s.statement !== n.statement) return { k: 'reworded', s };
   return { k: s.state, s };
 };
 async function setState(n, k) {
-  const prev = STATE[n.slug];
+  const key = skey(n); const prev = STATE[key];
   const doc = k === 'proposed' ? null : { state: k, statement: n.statement, at: new Date().toISOString() };
-  if (doc) STATE[n.slug] = doc; else delete STATE[n.slug];
+  if (doc) STATE[key] = doc; else delete STATE[key];
   renderAll();
   if (!db) return;
-  try { const ref = db.collection('state').doc(n.slug); doc ? await ref.set(doc) : await ref.delete(); }
-  catch (e) { if (prev) STATE[n.slug] = prev; else delete STATE[n.slug]; stateNote = 'Could not save: ' + (e.message || e.code); renderAll(); }
+  try { const ref = db.collection('state').doc(key); doc ? await ref.set(doc) : await ref.delete(); }
+  catch (e) { if (prev) STATE[key] = prev; else delete STATE[key]; stateNote = 'Could not save: ' + (e.message || e.code); renderAll(); }
 }
 (async () => {
   const timer = setTimeout(() => { if (!db) { stateNote = 'Sign-off store not reachable here. Marks you make will not be saved.'; renderSheet(); } }, 10000);
@@ -369,6 +373,18 @@ function wordDiff(a, b) {
   }
   return out.join(' ');
 }
+// Reading queue: everything that carries sign-off and is not agreed. Reworded first, then unread, then read;
+// hubs before their ideas, then by hub, then most central first.
+const QORD = { reworded: 0, proposed: 1, read: 2 };
+function queue() {
+  return nodes.filter(n => (n.type === 'idea' || n.type === 'hub') && stateOf(n).k !== 'agreed')
+    .sort((a, b) => QORD[stateOf(a).k] - QORD[stateOf(b).k] || (hubIdx.get(hubOf(a)) ?? 99) - (hubIdx.get(hubOf(b)) ?? 99) || (a.type === 'hub' ? -1 : 0) - (b.type === 'hub' ? -1 : 0) || b.pr - a.pr);
+}
+function nextToRead() {
+  const q = queue(); if (!q.length) return;
+  const i = q.findIndex(n => n.id === selected);
+  select(q[(i + 1) % q.length].id);
+}
 function stateBox(n) {
   const st = stateOf(n); const dis = (db && !canWrite) ? 'disabled' : '';
   const lab = { proposed: 'Proposed. You have not read this yet.', read: 'Read. Not yet agreed.', agreed: 'Agreed. You signed off on this wording.', reworded: 'Reworded since you agreed. Back to Read until you agree again.' }[st.k];
@@ -376,6 +392,7 @@ function stateBox(n) {
     ${st.k === 'proposed' ? `<button data-st="read" ${dis}>Mark read</button>` : ''}
     ${st.k !== 'agreed' ? `<button class="primary" data-st="agreed" ${dis}>Agree</button>` : ''}
     ${st.k !== 'proposed' ? `<button data-st="proposed" ${dis}>Reset</button>` : ''}
+    ${(() => { const q = queue().filter(x => x.id !== n.id); return q.length ? `<button class="next" data-next title="Shortcut: n">Next to read (${q.length}) →</button>` : '<span class="lab">Nothing else to read.</span>'; })()}
     ${st.k === 'reworded' ? `<div class="diff">${wordDiff(st.s.statement, n.statement)}</div>` : ''}
     ${stateNote ? `<div class="note">${esc(stateNote)}</div>` : ''}</div>`;
 }
@@ -389,9 +406,12 @@ function renderSheet() {
     const tops = ideas.filter(x => !x.parent || nodeById.get('c:' + x.parent)?.hub !== hub.slug);
     const tree = x => `<li>${link(x.id)}${(children.get(x.id) || []).filter(c => nodeById.get(c)?.hub === hub.slug).length ? '<ul>' + (children.get(x.id) || []).map(c => nodeById.get(c)).filter(c => c && c.hub === hub.slug).map(tree).join('') + '</ul>' : ''}</li>`;
     const second = nodes.filter(x => x.type === 'idea' && x.hub2 === hub.slug);
-    h = `<div class="chips"><span class="chip">Problem hub</span></div><h2>${esc(n.label)}</h2><p class="statement">${esc(n.problem)}</p>
+    const hs = stateOf(n).k;
+    h = `<div class="chips"><span class="chip">Problem hub</span>${hs === 'proposed' ? '' : `<span class="chip ${hs === 'agreed' ? 'agreed' : 'read'}">${hs}</span>`}</div><h2>${esc(n.label)}</h2><p class="statement">${esc(n.problem)}</p>
+      ${hs === 'agreed' && n.signed && !STATE[skey(n)] ? '' : stateBox(n)}
       <h3>Ideas (${ideas.length})</h3><ul>${tops.map(tree).join('')}</ul>
-      ${second.length ? `<h3>Also relevant</h3><ul>${second.map(x => `<li>${link(x.id)}</li>`).join('')}</ul>` : ''}`;
+      ${second.length ? `<h3>Also relevant</h3><ul>${second.map(x => `<li>${link(x.id)}</li>`).join('')}</ul>` : ''}
+      ${(n.history || []).length ? `<details><summary>History (${n.history.length})</summary><ul>${n.history.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}`;
   } else if (n.type === 'project') {
     const fs = nodes.filter(x => x.type === 'feature' && x.project === n.label);
     const ap = nodes.filter(x => (x.applies || []).some(a => a.project === n.label));
@@ -437,7 +457,7 @@ function renderSheet() {
 }
 function overview() {
   const ideas = nodes.filter(n => n.type === 'idea');
-  const unread = ideas.filter(n => stateOf(n).k === 'proposed' && !n.new).sort((a, b) => b.pr - a.pr).slice(0, 8);
+  const q = queue();
   const fresh = new Map(); const grp = n => /^f/.test(n.new) ? 'fixes' : n.new;
   nodes.filter(n => n.new).forEach(n => (fresh.get(grp(n)) || fresh.set(grp(n), []).get(grp(n))).push(n));
   const freshHtml = [...fresh.keys()].sort((a, b) => (a === 'fixes') - (b === 'fixes') || b.localeCompare(a)).map(b => { const xs = fresh.get(b); const ii = xs.filter(n => n.type === 'idea'), ee = xs.filter(n => n.type !== 'idea');
@@ -446,20 +466,24 @@ function overview() {
   return `<div class="chips"><span class="chip">Overview</span></div><h2>Agentic engineering</h2>
     <p class="statement">${DATA.hubs.length} problem hubs, ${ideas.length} ideas, ${nodes.filter(n => n.type === 'evidence' || n.type === 'technique').length} evidence and technique notes, from ${nodes.filter(n => n.type === 'source').length} sources.</p>
     <p class="empty">Pick a hub or cluster on the left to zoom to it. Click any node to read it and sign off. Diamonds are problems; circles are ideas, sized by how central they are.</p>
+    ${q.length ? `<h3>To read (${q.length})</h3><p><button class="next" data-next>Start reading →</button></p><ul>${q.map(n => `<li>${n.type === 'hub' ? 'Hub: ' : ''}${link(n.id)} <span class="empty">(${stateOf(n).k === 'proposed' ? 'unread' : stateOf(n).k})</span></li>`).join('')}</ul>` : '<p class="empty">Everything that carries sign-off is agreed.</p>'}
     ${reworded.length ? `<h3>Reworded since you agreed (${reworded.length})</h3><ul>${reworded.map(n => `<li>${link(n.id)}</li>`).join('')}</ul>` : ''}
     ${freshHtml}
-    ${unread.length ? `<h3>Most central older ideas you have not read</h3><ul>${unread.map(n => `<li>${link(n.id)}</li>`).join('')}</ul>` : ''}
     ${DATA.dropped.length ? `<h3>Dropped in the hub pass</h3><ul>${DATA.dropped.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}`;
 }
 function bindSheet(el) {
   const tm = el.querySelector('.tomap'); if (tm) tm.onclick = () => document.getElementById('graph').scrollIntoView({ behavior: 'smooth', block: 'start' });
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = (ev) => { ev.preventDefault(); const id = b.dataset.go; const n = nodeById.get(id); if (n && !visible(n)) { if (n.type === 'source') { showSrc = true; document.getElementById('showSrc').checked = true; } else { showAtt = true; document.getElementById('showAtt').checked = true; } draw(); } select(id); });
   el.querySelectorAll('[data-st]').forEach(b => b.onclick = () => setState(nodeById.get(selected), b.dataset.st));
+  el.querySelectorAll('[data-next]').forEach(b => b.onclick = nextToRead);
 }
 function renderProgress() {
-  const ideas = nodes.filter(n => n.type === 'idea'); const c = { proposed: 0, read: 0, agreed: 0, reworded: 0 };
-  ideas.forEach(n => c[stateOf(n).k]++);
-  document.getElementById('progress').innerHTML = `<span><b>${c.agreed}</b> agreed</span><span><b>${c.read + c.reworded}</b> read</span><span><b>${c.proposed}</b> to read</span>`;
+  const items = nodes.filter(n => n.type === 'idea' || n.type === 'hub'); const c = { proposed: 0, read: 0, agreed: 0, reworded: 0 };
+  items.forEach(n => c[stateOf(n).k]++);
+  const left = c.proposed + c.read + c.reworded;
+  const pg = document.getElementById('progress');
+  pg.innerHTML = `<span><b>${c.agreed}</b> agreed</span>${left ? `<button class="next" id="nextRead" title="Next item to read (shortcut: n)"><b>${left}</b> to read →</button>` : '<span><b>0</b> to read</span>'}`;
+  const nb = document.getElementById('nextRead'); if (nb) nb.onclick = nextToRead;
 }
 function select(id, pan = true) {
   selected = id; renderAll();
@@ -477,6 +501,10 @@ q.addEventListener('input', () => {
     .sort((a, b) => (b.label.toLowerCase().includes(s) - a.label.toLowerCase().includes(s)) || b.pr - a.pr).slice(0, 12); hi = 0;
   res.innerHTML = hits.map((n, i) => `<button data-i="${i}" class="${i === hi ? 'on' : ''}"><span class="t">${n.type}</span>${esc(n.label)}</button>`).join('') || '<div class="empty" style="padding:8px 10px">No match.</div>';
   res.hidden = false; res.querySelectorAll('button').forEach(b => b.onclick = () => pick(+b.dataset.i));
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'n' || e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  e.preventDefault(); nextToRead();
 });
 q.addEventListener('keydown', e => {
   if (e.key === 'Enter' && hits[hi]) pick(hi);

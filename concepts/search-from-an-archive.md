@@ -4,7 +4,8 @@ aliases: [stepping-stone archive, open-ended search, keep more than the champion
 kind: pattern
 parent: null
 hubs:
-  - {hub: store-fills-with-the-wrong-things, role: primary}
+  - {hub: self-improvement-stalls, role: primary}
+  - {hub: store-fills-with-the-wrong-things, role: also}
 relations:
   - {to: note-is-a-bet, type: contrasts, why: "there, low performers are retired; here, lower-scoring variants are kept because a later improvement may build on them"}
   - {to: self-correction-needs-external-signal, type: borrows_from, why: "the benchmark score that weights parents is the outside check"}
@@ -23,3 +24,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 b6: refined with Meta-Harness; statement unchanged; an archive with parent choice left to the proposer
 - 2026-11-16 b6: bound from the textbook-baselines study; statement unchanged; best-of-archive-climbs-on-noise and obvious-fix-recovers-most-loop-gain attached
 - 2026-11-16 f6: statement no longer asserts that greedy search stalls (disputed by attached evidence; verifier b6); replication result moved to evidence dgm-best-agent-did-not-beat-start
+- 2026-11-16 f7: primary hub moved to self-improvement-stalls (promoted f7); old hub kept as also

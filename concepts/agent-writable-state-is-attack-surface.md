@@ -5,6 +5,7 @@ kind: principle
 parent: null
 hubs:
   - {hub: agent-changes-what-steers-it, role: primary}
+  - {hub: untrusted-input-steers-the-agent, role: also}
 relations:
   - {to: lethal-trifecta, type: overlaps, why: "shared: text an attacker influences steers the agent; differs: here it persists in state and acts in later sessions, there it acts in the same session through an outbound channel"}
   - {to: keep-loaded-context-small, type: supports, why: errors in what is loaded every turn spread; a poisoned file is the worst case}
@@ -25,3 +26,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-15 b3: refined with Ouroboros; statement unchanged; a read-only always-loaded core
 - 2026-11-16 s2: hub review v2 applied (signed off): hub agent-changes-what-steers-it
 - 2026-11-16 b6: overlap added to lethal-trifecta; statement unchanged
+- 2026-11-16 f7: also under untrusted-input-steers-the-agent (the persistent case)

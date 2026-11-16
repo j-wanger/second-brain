@@ -1,14 +1,16 @@
 ---
 type: problem
 name: untrusted input steers the agent
+aliases: []
+status: proposed
 ---
 When an agent reads text an attacker can influence (a web page, an issue, a tool result), that text can steer its next actions, so it leaks private data or takes actions its owner never asked for.
 
-## Ideas that would sit under it
+## Ideas
 - lethal-trifecta
-- untrusted-input-isolation-patterns (technique)
-- agent-writable-state-is-attack-surface (the persistent case)
 
-## Verifier b6 (2026-11-16)
+## Also relevant
+- agent-writable-state-is-attack-surface
 
-A real gap: no hub covers an attack within one session. Owner decides.
+## History
+- 2026-11-16 f7: proposed in b6 (hubs/proposed); verifier b6: a real gap, no hub covers an attack within one session; promoted unsigned in f7

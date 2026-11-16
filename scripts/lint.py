@@ -84,6 +84,8 @@ for s, d in V.items():
 # --- hubs
 for s, d in H.items():
     if d.fm.get('type') != 'problem': err(d.path, 'type must be problem')
+    if d.fm.get('status') not in ('agreed', 'proposed'): err(d.path, 'status must be agreed (signed off) or proposed (promoted, unsigned)')
+    if not any(primary_hub(c) == s for c in C.values() if c.live): warn(d.path, 'no idea has this hub as primary')
     if re.search(PROJECT_WORDS, d.text): err(d.path, 'project or person name in a hub')
 
 # --- consumption: projects and features governed by ideas

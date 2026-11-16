@@ -23,6 +23,8 @@ For every log line with action `new`, `refine`, `partial`, `attach` or `merge`, 
   - `layer`: project-specific content in the brain layer.
 - `unclear`: the evidence does not settle it. Say what would settle it. Never force a verdict.
 
+Also judge every new file in `hubs/proposed/`: `accept` (two or more ideas whose failure no existing hub sentence covers), `reject` (an existing hub covers it; name it), or `unclear`. If the sentence builds in a disputed cause, give neutral wording in `should_be`. Log it as `{"concept": "<proposal slug>", "action": "hub", "verdict": "accept|reject|unclear", ...}`. Accepted hubs are promoted unsigned; the owner signs them off by reading, as with ideas.
+
 Also check, per source: did the batch miss an idea the source states plainly? Log a miss as `{"concept": null, "action": "missed", ...}`.
 
 Write one JSON line per judgment to `review/verify-<B>.jsonl`:

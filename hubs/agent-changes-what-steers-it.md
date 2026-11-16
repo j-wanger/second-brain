@@ -8,10 +8,12 @@ When an agent can change state that later steers it (memory, files, its own sche
 
 ## Ideas
 - agent-writable-state-is-attack-surface
-- lethal-trifecta
 - limits-outside-the-agent
 - selective-repair
 - write-provenance-gate
+
+## Also relevant
+- lethal-trifecta
 
 ## History
 - 2026-11-16 s2: created in hub review v2, signed off

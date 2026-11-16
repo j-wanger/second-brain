@@ -10,11 +10,11 @@ When an agent curates its own memory, the store fills with one-offs and unproven
 - capture-now-organize-later
 - gate-writes-by-expected-lifespan
 - note-is-a-bet
-- search-from-an-archive
 
 ## Also relevant
 - induce-routines-from-successes
 - knowledge-moves-between-layers
+- search-from-an-archive
 - write-provenance-gate
 
 ## History

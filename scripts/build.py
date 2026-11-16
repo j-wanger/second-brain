@@ -19,7 +19,8 @@ nodes, edges = {}, []
 def edge(a, b, kind, w):
     if a in nodes and b in nodes and a != b: edges.append({'s': a, 't': b, 'kind': kind, 'w': w})
 for s, d in H.items():
-    nodes['hub:' + s] = {'id': 'hub:' + s, 'type': 'hub', 'label': s.replace('-', ' '), 'problem': d.statement}
+    nodes['hub:' + s] = {'id': 'hub:' + s, 'type': 'hub', 'label': s.replace('-', ' '), 'problem': d.statement, 'statement': d.statement,
+                         'sk': 'hub:' + s, 'signed': d.fm.get('status') == 'agreed', 'history': d.lines('History')}
 for s, d in C.items():
     it = intents.get(s, {}); b = created(d)
     nodes['c:' + s] = {'id': 'c:' + s, 'type': 'idea', 'label': d.fm.get('name') or s, 'slug': s, 'statement': d.statement,
