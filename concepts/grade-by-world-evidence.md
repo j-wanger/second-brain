@@ -78,3 +78,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b27: refined with WitnessGym (counted line; three glosses shortened for room); statement unchanged
 - 2026-11-16 b27: audit-file-tree-after-run (technique) attached from WitnessGym; statement unchanged
 - 2026-11-16 b30: process-up-accuracy-down (evidence+) and trace-behaviour-features (technique) attached from Same Context, Different Agents; statement unchanged
+- 2026-11-16 b32: verifier-blocked-false-done (evidence+) and default-fail-evidence-verifier (technique) attached from agent-context-lab; statement unchanged
+- 2026-11-16 b32: assertions-plus-trace-markers (technique) attached from Letta's learning harness; statement unchanged
+- 2026-11-16 b32: reviewer-with-execution-fewer-false-alarms (evidence+) attached from OpenAI's code-verification post; statement unchanged

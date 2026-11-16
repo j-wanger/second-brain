@@ -12,8 +12,14 @@ Split a large change into small shards, each tested on its own, so a failure poi
 
 ## Implementations
 - notes/items/sourcegraph-com-blog-large-scale-code-changes.md: Google's Rosie shards a large change by ownership and runs each shard through its own test pipeline (unmeasured)
+- notes/items/abseil-io-resources-swe-book-html-ch22-html.md: the chapter: shards split by project and ownership are tested, reviewed and submitted alone, with dependent edits kept in one shard
+- notes/items/abseil-io-resources-swe-book-html-ch22-html.md: "cattle versus pets": a failing shard is dropped cheaply and the tool remakes it, rather than repairing it by hand (unmeasured)
+- notes/items/abseil-io-resources-swe-book-html-ch23-html.md: post-submit testing batches changes and splits a failing batch to find the culprit (unmeasured)
 
 ## History
 - 2026-11-16 b12: created from Sourcegraph's large-scale changes post (Google SWE book ch. 22); no idea covers splitting one change to attribute failures
 - 2026-11-16 b14: whole-module-beat-per-function (evidence-) attached from Commit0: smaller units of generation also cost quality, not only test runs; statement unchanged
 - 2026-11-16 f-b14: whole-module-beat-per-function detached and moved to the new idea generation-unit-size-matters (verifier b14: the finding is about the unit of generation, not sharding a change for testing); statement unchanged
+- 2026-11-16 b32: refined with the Google SWE book ch. 22 (two lines); statement unchanged
+- 2026-11-16 b32: refined with the Google SWE book ch. 23; statement unchanged
+- 2026-11-16 b32: split-work-against-reference-oracle (technique) attached from the C compiler post; statement unchanged

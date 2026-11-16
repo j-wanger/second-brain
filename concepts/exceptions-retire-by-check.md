@@ -29,3 +29,4 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 b22: refined with Node.js reliability reports; statement unchanged
 - 2026-11-16 b28: refined with mutator; statement unchanged
 - 2026-11-16 b28: hand-kept-flake-list-grows (evidence+) attached; statement unchanged
+- 2026-11-16 b32: commit-locks-went-stale (evidence+) attached from the C compiler post; statement unchanged

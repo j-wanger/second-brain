@@ -77,3 +77,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 f-b24: verifier b24 (log 2999): 'outside the agent' restored to the 2610-22791 gloss and 'in the run record' to the HumanLayer gloss, cut by the b24 trim; two other glosses reworded for room, content kept; statement unchanged
 - 2026-11-16 f-b24: refined with Szorc's Surprisingly Slow (counted line; verifier b24 missed item at log 3045); three glosses reworded for room, content kept; statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 b32: harness-moved-cost-more-than-success, non-native-harness-often-best and post-hoc-turn-cap-changed-success (evidence+) attached from HarnessTax; statement unchanged

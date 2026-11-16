@@ -17,7 +17,7 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - notes/items/arxiv-org-abs-2611-03219.md: a harness evolver picks the winner by pass rate on the same tasks it evolved on, with no held-out split, and reports 94-100% (the case to avoid)
 - notes/items/gh-jennyzzt-dgm.md: the self-improvement diagnoser reads private test patches and results from the same task pools that score children, so selection partly fits the eval set (the case to avoid)
 - notes/items/arxiv-org-abs-2607-03523.md: report bug-finding or repair per bug source; a gain on planted mutants may not carry to real wrong outputs
-- +5 more like these: notes/items/gh-proteus-evolve-proteus.md (hidden scores still used for selection; avoid); notes/items/gh-rohithreddybc-agentstats.md (each claim names its estimand); notes/items/gh-skillberry-ai-cap-evolve.md (fit rows without holdout flagged by the authors); notes/items/gh-cmpnd-ai-skilled-proposer.md; notes/items/arxiv-org-abs-2608-03392.md (three data roles kept apart; family splits)
+- +6 more like these: notes/items/gh-stanford-iris-lab-meta-harness.md (avoid); notes/items/gh-proteus-evolve-proteus.md (hidden scores still used for selection; avoid); notes/items/gh-rohithreddybc-agentstats.md (each claim names its estimand); notes/items/gh-skillberry-ai-cap-evolve.md (fit rows without holdout flagged by the authors); notes/items/gh-cmpnd-ai-skilled-proposer.md; notes/items/arxiv-org-abs-2608-03392.md (three data roles kept apart; family splits)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
@@ -45,3 +45,5 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-16 b27: refined with skilled-proposer; statement unchanged
 - 2026-11-16 b30: refined with the self-evolving coding agents survey (counted line); statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 b32: refined with the Meta-Harness repo (counted line); regex-audit-for-task-names (technique) attached; statement unchanged
+- 2026-11-16 b32: co-failure-predictor-leaky-split (evidence+) attached from Systemic Flakiness; statement unchanged

@@ -60,3 +60,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-16 b30: agents-never-touch-gold-files (evidence+) attached from Agent Retrieval Bench; statement unchanged
 - 2026-11-16 b30: refined with MemUse (counted line); record-at-model-api-boundary, acted-on-needs-specific-content (technique) and delivered-memory-rarely-acted-on (evidence+) attached; statement unchanged
 - 2026-11-16 b30: skill-wording-little-effect (evidence+) and cross-pointer-with-content (technique) attached from LangChain's Evaluating Skills; statement unchanged
+- 2026-11-16 b32: probe-text-then-check-behaviour (technique) attached from agent-context-lab; statement unchanged

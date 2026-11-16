@@ -37,3 +37,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-16 b30: bounded with the always-loaded context curation paper; explore-then-commit-edits (technique) attached; statement unchanged
 - 2026-11-16 b30: fact-lifecycle-gate (technique) attached from TokenEconomizer; statement unchanged
 - 2026-11-16 b30: few-memory-cards-did-most-harm (evidence+) attached from MemUse; statement unchanged
+- 2026-11-16 b32: few-tests-ever-catch-breaks (evidence+) attached from the Google SWE book ch. 23; statement unchanged

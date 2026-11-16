@@ -20,7 +20,7 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md: d0 cut tools that made thinking choices (plan, join finding, a syntax pre-check the database already did), since each model update meant re-calibrating them; it kept tools that act (unmeasured)
 - bound: notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md: safety came from the sandbox, not the cut tools; keep the isolation layer (unmeasured)
 - bound: notes/items/doi-org-10-1001-jama-1983-03330370053031.md: zero hits in n chances still allows a rate near 3/n, so a guard against an irreversible event is not removed for catching nothing (unmeasured)
-- notes/items/arxiv-org-abs-2607-10113.md: weaker backbones gain more from skill libraries (graded C, suggestive only)
+- +2 more like these: notes/items/arxiv-org-abs-2603-29919.md (obsolete rules); notes/items/arxiv-org-abs-2607-10113.md (weaker backbones gain more)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -43,3 +43,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 b30: refined with the skill-library lifecycle survey; Claude Code gloss shortened for room (some detail cut); statement unchanged
 - 2026-11-16 b30: forced-semantic-tool-hurt (evidence+) attached from the LSP-versus-grep study; statement unchanged
 - 2026-11-16 b30: loaded-description-replaced-looking (evidence+) attached from Same Context, Different Agents; statement unchanged
+- 2026-11-16 b32: refined with SkillReducer; statement unchanged

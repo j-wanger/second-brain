@@ -8,6 +8,7 @@ hubs:
   - {hub: untrusted-input-steers-the-agent, role: also}
 relations:
   - {to: lethal-trifecta, type: overlaps, why: "shared: an injected agent is contained by cutting its way out; differs: this one says to hold the cut as a fixed boundary instead of a person approving each action"}
+  - {to: review-only-the-anomalies, type: overlaps, why: "shared: people asked to approve at volume stop reading; differs: there code clears expected changes and a person reads only the anomalies"}
   - {to: guard-the-boundary-out-of-reach, type: overlaps, why: "shared: the limit sits where the agent cannot switch it off; differs: that one checks each irreversible action, this one replaces per-action checks with a boundary"}
 ---
 Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary can contain even a successful injection. It needs both filesystem and network limits.
@@ -44,3 +45,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 b25: refined with OpenAI's training-environment post (counted line; three glosses shortened for room); dns-channel-open-under-proxy-block and agents-found-many-containment-leaks (evidence-) attached, so "contains" became "can contain"; allowlist-dns-resolver and offline-web-copy (technique) attached
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 12 lines counted; glosses shortened, no source dropped
 - 2026-11-16 f-b23: verifier b23 (log 2836): 'host mounts' restored to the LiteLLM gloss, cut by the b23 trim; statement unchanged
+- 2026-11-16 b32: overlaps relation to review-only-the-anomalies added (Google SWE book ch. 22); statement unchanged

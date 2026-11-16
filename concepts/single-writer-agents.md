@@ -16,6 +16,7 @@ When several agents work on one task, only one of them changes the work. Each ac
 - notes/items/cognition-ai-blog-dont-build-multi-agents.md: a big model describing edits for a small model to apply was fragile, since small ambiguities produced wrong edits; one model now decides and edits in one action (unmeasured)
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench gives two peer agents compatible features on overlapping code and compares them with one solo agent doing both; the second agent cost more than it added
 - notes/items/gh-championswimmer-pi-subagent-manager.md: a proposed tester session beside the builder, read-and-run only, whose messages reach the builder mid-run or between turns (unmeasured)
+- bound: notes/items/anthropic-com-engineering-building-c-compiler.md: 16 parallel writers with lock files and standing roles (dedupe, speed, design critique, docs) built a compiler, yet on one shared bug they overwrote each other (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from Cognition's multi-agent posts; no idea covered agents splitting one task; closest hub missing-information (each writer acts on a guess at the others' unstated choices); clean-context-reviewer-reports attached to independent-verifier
@@ -30,3 +31,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-16 b22: refined with a personal chat-agent repo; statement unchanged
 - 2026-11-16 f-b21: container-use line removed (verifier b21: it isolates parallel writers in separate containers and branches for a human to merge, not one writer per task); statement unchanged
 - 2026-11-16 f-b22: NanoClaw line removed (verifier b22, log 2772: a host-agent mailbox is one agent passing messages, not several agents on one task); statement unchanged
+- 2026-11-16 b32: bounded with the C compiler post; claim-task-by-lock-commit (technique) attached; statement unchanged

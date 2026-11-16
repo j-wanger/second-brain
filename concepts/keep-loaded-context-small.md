@@ -66,3 +66,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b30: fixed-context-tricks-vary-by-repo (evidence+) and prune-unused-tools-with-reaudit (technique) attached from TokenEconomizer; statement unchanged
 - 2026-11-16 b30: always-on-memory-restated (evidence+) attached from MemUse; statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 b32: volatile-system-prompt-broke-cache (evidence+) attached from agent-context-lab; statement unchanged
+- 2026-11-16 b32: four-tool-harness-on-frontier and personal-config-tax (evidence+), first-call-context-ledger-row (technique) attached from HarnessTax; statement unchanged
+- 2026-11-16 b32: hunk-to-enclosing-function-context (technique) attached from BitsAI-CR; statement unchanged
+- 2026-11-16 b32: review-guidelines-mattered-most (evidence+) attached from RovoDev Code Reviewer; statement unchanged
+- 2026-11-16 b32: skill-compression-cut-input (evidence+) attached from SkillReducer; statement unchanged

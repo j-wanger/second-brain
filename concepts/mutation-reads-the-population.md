@@ -12,12 +12,14 @@ relations:
 Applied to the proposal step: the agent proposing the next change reads outcomes from every evaluated variant on the task, including those never eligible as parents, not only the chosen parent. Parent selection stays as it was.
 
 ## Implementations
-- notes/items/arxiv-org-abs-2610-36660.md: PCE separates the population (every evaluated child) from the archive (possible parents); when three or more members have records for a sampled task, a distill step writes a population block that the parent's diagnosis treats as a hypothesis
+- notes/items/arxiv-org-abs-2610-36660.md: PCE separates the population (every evaluated child) from the archive (possible parents); with three or more members' records on a task, a distill step writes a population block the parent's diagnosis treats as a hypothesis
 - notes/items/gh-microsoft-skillopt.md: the optimizer gets a buffer of past steps: failure patterns with task IDs and, for rejected steps, the exact edits tried and the score drop (unmeasured)
 - notes/items/gh-sakanaai-shinkaevolve.md: mutation prompts carry archive samples and the top-k programs as inspirations, with diff, full-rewrite and crossover mutations (unmeasured)
 - notes/items/arxiv-org-abs-2608-07645.md: Mendel Godel Machine diagnoses from comparisons, the same agent across tasks and other agents on the same task, instead of one failed task; selection is inherited unchanged
 - notes/items/arxiv-org-abs-2608-07645.md: feed the reflection step paired success and failure transcripts from discordant cells already computed for selection; keep it only if more proposals survive selection (unmeasured)
 - notes/items/gh-cmpnd-ai-skilled-proposer.md: a journal of each proposal with parent, new text, change summary and word delta; the newest 12 entries go into every later proposal prompt (unmeasured)
+- notes/items/gh-stanford-iris-lab-meta-harness.md: the proposer reads a per-candidate ledger (hypothesis, changes, per-task scores, delta) to avoid repeats (unmeasured)
+- notes/items/letta-com-blog-skill-learning.md: a guide points the proposer to every prior candidate's report, source and full eval output; diagnose a concrete failure, not the aggregate (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from PCE as a child of search-from-an-archive; it adds what the proposer reads, not how parents are drawn
@@ -28,3 +30,5 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - 2026-11-16 b26: refined with the Mendel Godel Machine; statement unchanged; comparative-diagnosis-beat-single-failure (evidence+) and two techniques attached
 - 2026-11-16 b27: refined with skilled-proposer; statement unchanged
 - 2026-11-16 b29: overlaps relation to evolve-the-mutation-instructions; lineage-of-elites-to-mutator (technique) and mutator-ignored-fitness-numbers (evidence-) attached from Promptbreeder; statement unchanged
+- 2026-11-16 b32: refined with the Meta-Harness repo; proposer-read-82-files (evidence+) attached; statement unchanged
+- 2026-11-16 b32: refined with Letta's learning harness; statement unchanged

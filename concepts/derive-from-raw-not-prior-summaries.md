@@ -14,9 +14,11 @@ A writer building new notes reads the raw records, not its own earlier summaries
 ## Implementations
 - notes/items/arxiv-org-abs-2605-12978.md: memory-collapse study: letting old abstractions condition new ones cut the score 20 points against a writer that saw only raw trajectories
 - notes/items/earendil-com-posts-compaction-in-pi.md: each compaction passes the previous summary into the next summarization, with thinking dropped and tool results cut to 2000 characters (the case to avoid)
+- notes/items/gh-stanford-iris-lab-meta-harness.md: the harness optimizer greps every prior candidate's code, scores and full execution traces as files, not a score or summary
 
 ## History
 - 2026-11-15 b2: created from the memory-collapse study as a child of derived-knowledge-checkable-against-origin
 - 2026-11-16 s2: hub review v2 applied (signed off): hub derived-memory-drifts
 - 2026-11-16 b18: refuse-over-cap-not-truncate (technique) attached from System1-Arena; statement unchanged
 - 2026-11-16 b20: refined with How Compaction Works in Pi; statement unchanged
+- 2026-11-16 b32: refined with the Meta-Harness repo; statement unchanged

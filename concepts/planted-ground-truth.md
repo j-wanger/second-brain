@@ -14,12 +14,12 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 ## Implementations
 - notes/items/arxiv-org-abs-2410-10813.md: LongMemEval hides indirect evidence statements in filler sessions, labelled has_answer and answer_session_ids
 - notes/items/arxiv-org-abs-2604-20006.md: Memora builds ground truth from a simulator that writes the full memory state before and after each session, not from labelling
-- notes/items/arxiv-org-abs-2603-23231.md: PERMA plants preferences as first statements and later refinements across sessions and domains, so a task needs several pieces combined
 - notes/items/arxiv-org-abs-2605-20926.md: MemConflict plants conflicts at chosen distances, but an LLM judges the gold memory's rank instead of matching an ID (the case to avoid)
 - notes/items/gh-openqodex-openqodex.md: a reviewer vendor scores recall on its own planted bugs with its own word matcher, so the plants may be written to be found (the case to avoid, inferred)
 - notes/items/arxiv-org-abs-2605-20744.md: Hack-Verifiable Environments plants known shortcuts (a hidden solution file, buggy game code, a leaked prompt) among decoy files and counts any use with a code check, so hacks are counted by construction
+- bound: notes/items/alignment-openai-com-scaling-code-verification.md: recall scored only against known issues leaves real new findings unscored
 - bound: notes/items/arxiv-org-abs-2404-09952.md: an equivalent planted bug cannot be caught, so exact scoring fails unless survivors are checked for equivalence
-- +9 more like these: notes/items/gh-harbor-framework-terminal-bench-2.md (setup script plants, verifier hash-checks; unmeasured); notes/items/arxiv-org-abs-2504-21798.md (many bugs per environment); notes/items/arxiv-org-abs-2512-18552.md; notes/items/arxiv-org-abs-2510-19898.md; notes/items/gh-facebookresearch-testgeneval.md (no equivalence filter; avoid); notes/items/gh-gair-nlp-openswe.md; notes/items/gh-microsoft-debug-gym.md (feature-work audit split); notes/items/gh-stryker-mutator-stryker-js.md; notes/items/gh-ethz-spylab-agentdojo.md (placeholders filled per attack, every user task crossed with every injection, unmeasured)
+- +10 more like these: notes/items/arxiv-org-abs-2603-23231.md (preferences planted then refined across sessions); notes/items/gh-harbor-framework-terminal-bench-2.md (setup script plants, verifier hash-checks; unmeasured); notes/items/arxiv-org-abs-2504-21798.md (many bugs per environment); notes/items/arxiv-org-abs-2512-18552.md; notes/items/arxiv-org-abs-2510-19898.md; notes/items/gh-facebookresearch-testgeneval.md (no equivalence filter; avoid); notes/items/gh-gair-nlp-openswe.md; notes/items/gh-microsoft-debug-gym.md (feature-work audit split); notes/items/gh-stryker-mutator-stryker-js.md; notes/items/gh-ethz-spylab-agentdojo.md (placeholders filled per attack, every user task crossed with every injection, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -62,3 +62,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-16 b28: mirror-past-fixes-as-bugs (technique) attached; statement unchanged
 - 2026-11-16 f-b25: the 2404-09952 counted-line entry made a bound line (verifier b25, log 3164): an uncatchable equivalent plant is a case where the idea fails, not another realization; AgentDojo line folded into the counted line for room; count stays 4; statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 b32: refined with OpenAI's code-verification post (counted line); statement unchanged

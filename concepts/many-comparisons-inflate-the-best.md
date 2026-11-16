@@ -20,7 +20,7 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md: optional best-of-N runs parallel editors under forced strategy hints and keeps the highest raw pass rate, with no significance test (the case to avoid)
 - notes/items/arxiv-org-abs-2103-03098.md: a search that adapts to what it is scored on leaks held-out sets resampled each generation, so promotion and audit sets stay fixed (the note's concern, unmeasured)
 - notes/items/arxiv-org-abs-2505-15055.md: choosing evaluation items by statistics from the same runs later scored on them is selection on the outcome and inflates gains; compute item statistics on other runs (unmeasured)
-- +3 more like these: notes/items/arxiv-org-abs-2103-03098.md (hundreds of contestants need a correction); notes/items/gh-huangshengzebluesky-dsh-harness-evolution.md (test-set selection; avoid); notes/items/arxiv-org-abs-2610-36774.md (unmeasured)
+- +4 more like these: notes/items/gh-stanford-iris-lab-meta-harness.md (avoid); notes/items/arxiv-org-abs-2103-03098.md (hundreds of contestants need correction); notes/items/gh-huangshengzebluesky-dsh-harness-evolution.md (test-set selection; avoid); notes/items/arxiv-org-abs-2610-36774.md (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility, as a child of small-gaps-need-intervals (adds the many-comparisons mechanism); best-of-archive-climbs-on-noise attached
@@ -44,3 +44,4 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 2 lines counted
 - 2026-11-16 b27: more-adaptive-rounds-wider-val-test-gap (evidence+) attached from the batched GEPA paper; statement unchanged
 - 2026-11-16 b27: refined with the batched GEPA paper; statement unchanged
+- 2026-11-16 b32: refined with the Meta-Harness repo (counted line); statement unchanged

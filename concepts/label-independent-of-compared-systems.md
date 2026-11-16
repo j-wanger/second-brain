@@ -35,3 +35,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-16 b28: refined with the SWE-smith repo (added to the SWE-smith paper line, same reading); statement unchanged
 - 2026-11-16 b29: refined with ReviewBench; two glosses shortened for room; statement unchanged; gold-set-mostly-from-two-producers and leave-producer-out-scoring attached
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 b32: run-all-on-a-sample-of-changes (technique) attached from Predictive Test Selection; statement unchanged
