@@ -46,3 +46,6 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b34: Implementations lines from the Bugbot post (per-rule acceptance rate; counts beside the rate), counted in the overflow; statement unchanged
 - 2026-11-16 f-b28: skip-trivial-code-from-mutation merged into arid-node-suppression, already a technique here (verifier b28, log 3675); statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 b36: agent-review-precise-pipeline-broad (evidence+) attached from AACR-Bench; statement unchanged
+- 2026-11-16 b36: guard-holds-mostly-scratch-deletes (evidence+) attached from pi-warden; statement unchanged
+- 2026-11-16 b36: curator-proposals-never-applied and path-check-flags-all-false (evidence+) attached from the AGENTS.md curator issue; statement unchanged

@@ -9,6 +9,8 @@ Once a lint rule run in the agent's session holds a convention, triage each doc 
 
 ## Sources
 - notes/items/gh-clirimajeti-codemyrules.md: doc-triage step of one skill; the companion bench supports dropping mechanical text and keeping a pointer
+- notes/items/gh-factory-ai-eslint-plugin.md: the note's rule that a check replacing a prose rule pays only if the prose is deleted; adding checks beside the prose adds load (unmeasured)
 
 ## History
 - 2026-11-16 b14: created from codemyrules
+- 2026-11-16 b36: Sources line from Factory's lint plugin

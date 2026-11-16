@@ -36,3 +36,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-16 b27: refined with TestJack; statement unchanged
 - 2026-11-16 b28: refined with Proven; statement unchanged
 - 2026-11-16 f-b23: refined with SWE-bench's two-list grade, moved from a Sources line on exact-status-map-reward (verifier b23, log 2937); statement unchanged
+- 2026-11-16 b36: variant-experiment-with-guardrails (technique) attached from gh-aw; statement unchanged

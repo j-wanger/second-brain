@@ -23,3 +23,4 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - 2026-11-16 b24: refined with Test Impact Analysis; statement unchanged
 - 2026-11-16 b33: refined with the Harness Engineering source study; inventory-claims-decayed-structure-held attached; statement unchanged
 - 2026-11-16 b34: bound line from the stale instruction files study; statement unchanged
+- 2026-11-16 b36: instruction-file-drifted-after-refactor (evidence+) attached from the AGENTS.md curator issue; statement unchanged

@@ -1,0 +1,13 @@
+---
+name: Repeat new and edited tests before merge to catch flakes
+kind: technique
+attached_to:
+  - {to: retry-only-on-the-cause, as: technique}
+---
+Re-run tests that are new, or whose lines overlap the change's diff, several times before merge, with the repeat count set by duration bucket. A failure in any repeat flags the test flaky before it merges.
+
+## Sources
+- notes/items/gh-datadog-dd-trace-js.md: early flake detection (efd-retry-policy.js); buckets under 5 s, 10 s, 30 s, 5 min; read, not run
+
+## History
+- 2026-11-16 b36: created from dd-trace-js

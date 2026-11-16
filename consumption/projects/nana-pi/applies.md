@@ -167,3 +167,8 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - passing-code-still-erodes: a deterministic CI ratchet so the test file or case count cannot rise without a named exception
 - limits-outside-the-agent: check whether timed child calls outside pi-watchdog escalate to SIGKILL; a hung child can ignore Node's default SIGTERM
 - refuse-unnamed-test-removals: a land check that every deleted test file appears in the brief's named removal list stops cut lanes deleting a safety test (from the earlier repeated-failures ruling).
+- watchdog-from-agent-events: pi-worker records no stop reason today; a fixed label (done, turn limit, stall kill, error) is what a replay of lost rounds needs
+- small-always-loaded-layer: crew runs as `pi -p`, so guidance delivered only through a TUI briefing never reaches it; only tool-output text at the moment of use does
+- answers-code-reads-go-through-typed-tools: review-round.mjs parses a VERDICT line with lookalike folding; a single report tool with lane and round bound by the launcher would replace it, keeping the grammar as a recorded fallback
+- coverage-manifest-sweeps-undecided: one pure function mapping a diff to the tests that must run, with each test recorded and ending passed, failed with a class, or not run, would show a skipped repo-wide test as a gap
+- guard-fails-closed: nana-waking.mjs swallows every error and exits 0 by design, so a broken guard looks like a quiet one; replay saved real Stop and PreToolUse payloads once to confirm each expected block fires

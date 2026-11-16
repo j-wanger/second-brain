@@ -17,10 +17,10 @@ Labels drawn from one compared system's output can favour that system: what only
 - notes/items/doi-org-10-1145-2950290-2950361.md: a selector scored against another selector measures disagreement, not misses; use the tests that failed in a full run (the case to avoid)
 - notes/items/arxiv-org-abs-2307-00714.md: SecretBench mined its candidates with two compared tools' regexes, which the authors admit favours those tools' recall (the case to avoid)
 - notes/items/arxiv-org-abs-2603-23448.md: c-CRAB keeps only tests one fixer agent can pass, then scores review tools with that same fixer, biasing the set toward what it can fix (the case to avoid)
-- notes/items/aclanthology-org-2026-findings-acl-1976.md: a difficulty filter that keeps bugs evading one model's suites tunes difficulty to that model; filter with a different model or keep filtered items out of the audit split (unmeasured)
+- notes/items/aclanthology-org-2026-findings-acl-1976.md: a difficulty filter keeping bugs that evade one model's suites tunes difficulty to that model (unmeasured)
 - notes/items/arxiv-org-abs-2504-21798.md, notes/items/gh-swe-bench-swe-smith.md: bugs kept only when the existing suite catches them are bugs that suite finds, so they say nothing of hardness for another tester (the note's reading, unmeasured)
 - notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md: ReviewBench labels each system's unmatched findings afterwards, so augmented recall's denominator depends on the system: a diagnostic, not a ranking (unmeasured)
-- +3 more like these: notes/items/arxiv-org-abs-2609-35841.md (planter from the tester's lineage, unmeasured); notes/items/gh-scaleapi-swe-bench-pro-os.md (hard subset from model failures; avoid, unmeasured); notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md (replay label from baseline reads; avoid)
+- +4 more like these: notes/items/arxiv-org-abs-2609-35841.md (planter from the tester's lineage, unmeasured); notes/items/gh-scaleapi-swe-bench-pro-os.md (hard subset from model failures; avoid, unmeasured); notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md (replay label from baseline reads; avoid); notes/items/gh-alibaba-aacr-bench.md (labels mostly from scored models; avoid)
 
 ## History
 - 2026-11-16 b10: created from BEIR; no idea covered labels pooled from a compared system
@@ -37,3 +37,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
 - 2026-11-16 b31: refined with Entire's agentic-search post (counted line); statement unchanged
 - 2026-11-16 b32: run-all-on-a-sample-of-changes (technique) attached from Predictive Test Selection; statement unchanged
+- 2026-11-16 b36: refined with AACR-Bench (counted line); one older gloss shortened for room, wording only; statement unchanged

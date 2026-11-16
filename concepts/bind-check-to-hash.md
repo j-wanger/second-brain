@@ -14,13 +14,13 @@ Hash what was checked before and after the check, and attach the result to that 
 ## Implementations
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros fingerprints the staged diff before and after review; any write during review aborts the commit
 - bound: notes/items/gh-bretfisher-agent-concurrency.md: reusing a test result because the source tree matches does not prove equal tests when base, config or toolchain differ (unmeasured)
-- notes/items/gh-dagoste-squadra.md: Squadra's prove snapshots the source before and after the test run, stores the proved tree by sha256, and review and close check against it (unmeasured)
+- notes/items/gh-dagoste-squadra.md: Squadra snapshots the source around the test run and review checks against the proved tree's sha256 (unmeasured)
 - notes/items/gh-evilmartians-lefthook-issues-1612.md: pre-push tools pick files from HEAD or the working tree, not the object ids git is pushing, so a clean checkout passes a bad branch push (the case to avoid)
 - notes/items/gh-kensuh-open-agent-harness.md: landing requires review to approve exactly HEAD and reads CI at exact HEAD; missing CI blocks unless a reason is recorded for that head
 - bound: notes/items/gh-kensuh-open-agent-harness.md: with fast-forward-only landing, every move of main forces a rebase and a new review round (unmeasured)
-- notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md: the merge bot refuses to build when the approved commit differs from the head
-- notes/items/arxiv-org-abs-2611-02676.md: a failed build still wrote consistent stale outputs that matched their hash, so a matching hash alone does not authorise use; a failed check must stop later steps
-- +5 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run)
+- notes/items/arxiv-org-abs-2611-02676.md: a failed build still wrote stale outputs matching their hash, so a matching hash alone does not authorise use
+- bound: notes/items/gh-giampaolo-psutil.md: a re-check of process identity before acting narrows the race; only a stable handle closes it (unmeasured)
+- +7 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (approved commit must be the head)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -44,3 +44,5 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b27: refined with the Trail of Bits mutation testing post; statement unchanged
 - 2026-11-16 b28: refined with Proven (counted line); statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 b36: pass-cache-keyed-by-tree-and-toolchain (technique) attached from prepush-ci; statement unchanged
+- 2026-11-16 b36: bounded with psutil (check-then-act only narrows the race); rustc line moved into the counted line and two glosses shortened for room, wording only; statement unchanged

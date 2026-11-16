@@ -12,13 +12,13 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 ## Implementations
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros fixed self-review context overflow with a bounded review pack ranked by import-graph centrality (unmeasured)
 - notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code moved self-knowledge from a docs link that pulled in large chunks to a subagent that searches in its own context and returns only the answer
-- notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: Stripe scopes rule files to folders so they attach as the agent walks the tree, keeps global rules rare, and gives each agent a small subset of about 500 tools (unmeasured)
+- notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: Stripe scopes rule files to folders, keeps global rules rare, and gives each agent a small subset of about 500 tools (unmeasured)
 - notes/items/cognition-ai-blog-dont-build-multi-agents.md: subagents that answer bounded questions and never run in parallel keep investigation out of the main agent's history (unmeasured)
 - notes/items/agents-md.md: AGENTS.md is one always-loaded file holding only what an agent needs that a human README would not (build, test, conventions) (unmeasured)
 - notes/items/engineering-atspotify-com-2025-12-feedback-loops-background-coding-agents-part-3.md: an unwatched background agent gets only verify, a no-push git tool and allowlisted Bash, since more tools add unpredictability (unmeasured)
 - notes/items/gh-tintinweb-pi-subagents.md: a child's prompt starts with the parent's system prompt verbatim so the cached prefix is reused, cut before the parent's skills so none arrive twice (unmeasured)
 - notes/items/gh-tintinweb-pi-subagents.md: a per-agent memory file is injected only up to its first 200 lines (unmeasured)
-- +6 more like these: notes/items/gh-balanov-uncut.md (four-sentence system prompt); notes/items/gh-microsoft-debug-gym.md (per-block cap); notes/items/arxiv-org-abs-2510-00615.md (outcome-tuned compression); notes/items/gh-trailofbits-skills-tree-main-plugins-mutation-testing.md (per-route skill references); notes/items/arxiv-org-abs-2610-11007.md (under dilution, appending every useful rule loses value without limit; theory); notes/items/gh-ace-agent-ace.md (prompt-only budget; avoid)
+- +8 more like these: notes/items/gh-balanov-uncut.md (four-sentence system prompt); notes/items/gh-microsoft-debug-gym.md (per-block cap); notes/items/arxiv-org-abs-2510-00615.md (outcome-tuned compression); notes/items/gh-trailofbits-skills-tree-main-plugins-mutation-testing.md (per-route skill references); notes/items/arxiv-org-abs-2610-11007.md (appending every useful rule loses value; theory); notes/items/gh-ace-agent-ace.md (prompt-only budget; avoid); notes/items/gh-alexparamonov-pi-subagents-lite.md (guidance moved from tool descriptions to results); notes/items/gh-githubnext-gh-cao-issues-1578.md
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -76,3 +76,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b32: hunk-to-enclosing-function-context (technique) attached from BitsAI-CR; statement unchanged
 - 2026-11-16 b32: review-guidelines-mattered-most (evidence+) attached from RovoDev Code Reviewer; statement unchanged
 - 2026-11-16 b32: skill-compression-cut-input (evidence+) attached from SkillReducer; statement unchanged
+- 2026-11-16 b36: refined with pi-subagents-lite (counted line); empty-tool-description-rejected (evidence-) attached; two older glosses shortened for room, wording only; statement unchanged
+- 2026-11-16 b36: refined with the AGENTS.md curator issue (counted line); instruction-file-edit-rules (technique) attached; statement unchanged

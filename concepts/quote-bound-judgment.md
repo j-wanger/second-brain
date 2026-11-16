@@ -46,3 +46,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-16 b33: refined with SWE-Marathon (counted line; one tail gloss shortened for room); statement unchanged
 - 2026-11-16 b33: refined with RepoNorm (counted line; two tail glosses cut for room); statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 b36: quote-locates-line (technique) attached from the ocr repo; statement unchanged
