@@ -20,6 +20,7 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md: one check at push covers every route a commit can take (config override, --author, amend, skipped commit hooks) (unmeasured)
 - notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md: rewriting published commits is irreversible, so it goes to the owner as an ask with a safe default, not done inside a task (unmeasured)
 - notes/items/git-scm-com-docs-githooks.md: install the hook in the shared hooks directory, not a checked-in per-branch hooks path, so a branch cannot disable its own check (unmeasured)
+- +2 more like these: notes/items/gh-dagoste-squadra.md (registry refuses a close without a passing proof, unmeasured); notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md (a pushed branch is already public; CI only detects)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -29,3 +30,5 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b7: refined with the Aident post; statement unchanged; guard-blind-to-metadata (evidence-) attached
 - 2026-11-16 b7: refined with the Aident post; statement unchanged; an irreversible act goes to the owner
 - 2026-11-16 b7: refined with the githooks reference; statement unchanged; local-hook-is-skippable attached
+- 2026-11-16 b8: refined with Squadra; statement unchanged
+- 2026-11-16 b8: refined with the ggshield pre-push reference; statement unchanged; guard-fails-closed placed as child, prepush-guard-fails-open (evidence-) and hook-install-doctor attached

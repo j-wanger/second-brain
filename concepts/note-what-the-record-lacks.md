@@ -13,6 +13,8 @@ When a full record already exists, such as git history, rebuild views from it an
 - notes/items/arxiv-org-abs-2508-00031.md: GCC v2 skill rebuilds context from git show and stores only an intent line and an optional decision note per commit
 - notes/items/arxiv-org-abs-2602-11988.md: repo context files mostly repeat existing docs; generated files helped (+2.7 points) only once the repo's docs were deleted
 - notes/items/docs-github-com-en-code-security-how-tos-secure-your-secrets-prevent-future-leak.md: write the split between guards (credentials server-side, identity and paths local) where the hook is declared, so nobody later adds a duplicate scanner 'for completeness' (unmeasured)
+- notes/items/go-dev-wiki-watchflakes.md: watchflakes keeps no state of its own and rereads the dashboards and issues on every run (unmeasured)
+- notes/items/gh-itsallcode-openfasttrace.md: OpenFastTrace computes the requirement trace from committed specs and code tags in CI, keeps it as a run artifact and commits nothing derived (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
@@ -20,3 +22,5 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-16 s2: hub review v2 applied (signed off): hub derived-memory-drifts
 - 2026-11-16 b5: refined with the AGENTS.md evaluation; statement unchanged; a context file is a note over the repo and pays off only for what the repo's docs do not already show
 - 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged; a rejected duplicate recorded where it would be added
+- 2026-11-16 b8: refined with Go's watchflakes; statement unchanged
+- 2026-11-16 b8: refined with OpenFastTrace; statement unchanged

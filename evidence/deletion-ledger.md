@@ -1,0 +1,14 @@
+---
+name: Ledger every test before deleting any
+aliases: [R F C D marks, missing evidence means no deletion]
+kind: technique
+attached_to:
+  - {to: selective-repair, as: technique}
+---
+A read-only pass marks every test: retain (names contract and bug), fix a vacuous assertion, consolidate (names the owner) or delete (names the remaining proof). Before deleting, record what the test detects and a validation command; no evidence, no deletion.
+
+## Sources
+- notes/items/gh-openclaw-openclaw-tree-main-agents-skills-test-audit.md: the test-audit campaign ledger; one trial ledgered 329 declarations as 296 retain, 26 consolidate, 7 delete, so the method does not push deletion counts
+
+## History
+- 2026-11-16 b8: created from the test-audit skill

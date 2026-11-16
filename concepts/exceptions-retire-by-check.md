@@ -1,0 +1,18 @@
+---
+name: Every exception entry carries a retirement check
+aliases: [known-flake list pruning, skip list staleness, forced retirement]
+kind: process
+parent: note-is-a-bet
+io: {input: "an exception list (known flakes, known failures, skipped tests, rules)", operation: "state with each entry the condition that retires it, and have code check that condition", output: "a list that shrinks when entries stop holding"}
+hubs:
+  - {hub: store-fills-with-the-wrong-things, role: primary}
+relations:
+  - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: an aid or exception is removed once the failure it answers stops; differs: this covers any exception list, and the exit is checked by code"}
+---
+An exception list (known flakes, skipped tests, rules) states for each entry when it retires, and code checks that condition. Entries with no checked exit go stale unseen and keep hiding what they cover.
+
+## Implementations
+- notes/items/gh-oven-sh-bun-blob-main-test-flaky-tests-txt.md: Bun's skip list header warns an entry removes a whole file and goes stale invisibly; the known-flake list is pruned by a stated rule
+
+## History
+- 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)

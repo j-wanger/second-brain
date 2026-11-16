@@ -1,0 +1,122 @@
+{
+ "source": "notes/items/gh-intel-dokimi.md",
+ "in_scope": true,
+ "summary": "Repo that tests skills and repo guidance with paired on/off arms, exact paired statistics, placebo and shuffled controls, a loading probe and a leak audit.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run the same questions or tasks with and without one context layer, grade both the same way, report the paired delta with a p-value per model, and correct across arms sharing one baseline.",
+   "quote": "It applies Holm or BH correction across the arms against one shared baseline.",
+   "limits": null,
+   "candidates": [
+    "paired-difference-comparison",
+    "small-gaps-need-intervals",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For pass/fail, use McNemar's exact test on discordant pairs; return no p-value, not 'no effect', when nothing is discordant; flag pseudo-replication when repeat cells outnumber independent tasks.",
+   "quote": "It returns `p_exact=None` with no discordant pair, never \"no effect\".",
+   "limits": null,
+   "candidates": [
+    "paired-difference-comparison",
+    "small-gaps-need-intervals",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add a placebo arm (domain-mismatched text of equal length) and a shuffled arm (same text, seeded shuffle) so gains from length or wording are separated from content.",
+   "quote": "`placebo` (domain-mismatched text of equal length) and `shuffled` (same text, seeded shuffle)",
+   "limits": null,
+   "candidates": [
+    "placebo-arm",
+    "oracle-arm",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Placebo text pushed two models well below baseline (0.104 vs 0.352).",
+   "quote": "Placebo text pushed two models well below baseline (0.104 vs 0.352).",
+   "limits": "33-skill study; human gold sheets not yet filled in.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "placebo-arm",
+    "workflow-prompt-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A plausible wrong value planted in a skill was repeated by the agent in 85-94% of cases.",
+   "quote": "A plausible wrong value planted in a skill was repeated in 85-94% of cases.",
+   "limits": "Human gold sheets not yet filled in.",
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "keep-loaded-context-small",
+    "drop-stale-before-exposure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two model judges agreed on 0.664 of six-way verdicts and 0.852 after collapsing to binary.",
+   "quote": "Two judges agreed on 0.664 of six-way verdicts and on 0.852 after the binary collapse.",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag items where the no-context arm already scores 0.9 or more or every arm scores 0; they add no power. Items under 3 reps are provisional, and pooling refuses runs with differing config.",
+   "quote": "flags items where the no-skill arm already scores 0.9 or more (ceiling), or every arm scores 0 (floor).",
+   "limits": null,
+   "candidates": [
+    "power-before-running",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plant head and tail tokens in each guidance file and ask the agent which it sees, labelling each file loaded, truncated, fetched or not loaded, instead of trusting documented loading rules.",
+   "quote": "It never trusts the harness's documented loading rules.",
+   "limits": null,
+   "candidates": [
+    "separate-retrieval-from-use",
+    "encountered-loaded-consulted-recurred",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Assert that no harness or tool marker appears in the agent's command, argv, cwd or prompt; after renaming leaked markers, earlier runs were declared not comparable.",
+   "quote": "assert that no tool marker appears in the agent's command, argv, cwd or prompt.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test whether two treatments combine with the paired contrast AB - A - B + baseline, corrected across the family.",
+   "quote": "tests the paired contrast AB - A - B + baseline, with correction across the family.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In the novelty probe, the baseline gets only the question, the judge cannot be the answerer, and self-confidence is recorded but never scored.",
+   "quote": "the judge cannot be the answerer, and self-confidence is recorded but never scored.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "judges-favor-own-output"
+   ]
+  }
+ ],
+ "none_reason": null
+}

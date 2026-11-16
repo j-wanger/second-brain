@@ -10,6 +10,8 @@ Before any rerun, read the current branch head; if it is no longer the run's com
 
 ## Sources
 - notes/items/docs-github-com-en-actions-writing-workflows-choosing-what-your-workflow-does-co.md: proposed fix of about 5 to 10 lines, with a test that replays the incident timeline
+- notes/items/gh-bretfisher-agent-concurrency.md: before acting on a cancelled run, check whether a newer run on a commit that contains this one replaced it; after a force push the new head is not a descendant, so keep the old behaviour then
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs
+- 2026-11-16 b8: Sources line from agent-concurrency; statement unchanged

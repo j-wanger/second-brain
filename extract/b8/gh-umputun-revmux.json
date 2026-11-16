@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/gh-umputun-revmux.md",
+ "in_scope": true,
+ "summary": "Study of revmux, a Go tool that runs code reviewers as supervised subprocesses and returns a stable, schema-checked JSON report to a calling agent.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Force reviewer verdicts through a JSON schema flag and read only the structured output object; for a model without a schema flag, append a JSON-only contract and take the first decodable object.",
+   "quote": "Only the `structured_output` object on the final `result` event is read",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "escape-hatch-cuts-cheating",
+    "deterministic-baseline-first",
+    "quote-bound-judgment",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After decoding, require the expected top-level key, because another shape decodes to an empty list and reads as no problems; map an out-of-enum verdict word to unverified.",
+   "quote": "requires the top-level key, because another shape decodes to an empty list and reads as \"no problems\"",
+   "limits": null,
+   "candidates": [
+    "validity-gate-before-scoring",
+    "answers-code-reads-go-through-typed-tools",
+    "short-id-aliasing",
+    "hand-notes-hold-what-rarely-changes",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry once on faults (stall, rate limit, dead process, empty answer) but never on a wrong-shape answer; mark that source degraded, and if all are degraded exit 2, never a clean empty report.",
+   "quote": "A wrong-shape answer is not retried; that source is marked degraded. All sources degraded means exit 2, never a clean empty report.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "derived-knowledge-checkable-against-origin",
+    "validity-gate-before-scoring",
+    "memory-on-retry",
+    "replay-fidelity-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge liveness from several sources (stdout, stderr, a growing session file) with an idle timer of 2m and a hard timeout of 20m per attempt.",
+   "quote": "An idle timer (2m) is reset by stdout, stderr, and for codex by its session rollout file growing; a hard timeout (20m) caps each attempt",
+   "limits": null,
+   "candidates": [
+    "rule-file-layout-no-effect",
+    "hash-bound-doc",
+    "hard-cap-by-default",
+    "memory-on-retry",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without partial-message streaming the final schema call arrives as one late line, and an idle watchdog was measured killing synthesis twice at 120s.",
+   "quote": "`--include-partial-messages` exists because the final schema call otherwise arrives as one late line; they measured it killing synthesis twice at 120s.",
+   "limits": null,
+   "candidates": [
+    "precompute-before-the-question",
+    "lesson-adds-work-on-unrelated-tasks",
+    "score-final-state",
+    "audit-judge-against-humans",
+    "truncate-old-output-with-rerun-marker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The requested model can be silently ignored: a run requesting haiku executed sonnet, so read the model that actually ran from the run's usage record.",
+   "quote": "`--model` can be silently ignored; they measured a `haiku` run that executed sonnet. The actual model comes from `modelUsage`.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "separate-retrieval-from-use",
+    "harness-gains-transfer-across-models",
+    "scaffolding-expires-with-the-model",
+    "paired-noisy-variant"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Surface the reviewer's permission denials, because a denied reviewer narrows its work silently and still returns a full-looking report.",
+   "quote": "`permission_denials` are surfaced, because a denied reviewer narrows silently and still returns a full-looking report.",
+   "limits": null,
+   "candidates": [
+    "paired-difference-comparison",
+    "experience-copying",
+    "memory-trades-accuracy-for-cost",
+    "no-weighted-composite-score",
+    "count-feedback-rounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write every output byte to an archive before parsing, one file per retry, and keep the exact prompt sent plus an event log of stalls and retries.",
+   "quote": "Every byte reaches the archive before parsing; a retry gets its own file. The archive keeps the exact prompt sent, contracts included",
+   "limits": null,
+   "candidates": [
+    "bounded-recent-memory",
+    "best-of-archive-climbs-on-noise",
+    "write-provenance-gate",
+    "preregister-runs-keep-failures",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Assign finding ids and sources in code; synthesis must cite merged ids, and an unknown or double-claimed id is a hard error.",
+   "quote": "Finding ids and sources are overwritten in Go. Synthesis must cite merged ids; an unknown or double-claimed id is a hard error",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "grader-surfaces-uncertainty",
+    "short-id-aliasing",
+    "self-audit-claims-success",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed prior review rounds with a guard that a prior round reporting an issue is not evidence that it is real.",
+   "quote": "\"A prior round reporting an issue is not evidence that it is real\"",
+   "limits": null,
+   "candidates": [
+    "independent-review-beats-self-gates",
+    "probe-backed-critic",
+    "trifecta-exploits-in-the-wild",
+    "guard-first-skill-read",
+    "quote-bound-judgment"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tests never spawn a model: record a few real fixtures and derive stall, truncation and rate-limit cases by patching them.",
+   "quote": "No test spawns a model. Four recorded fixtures exist; stall, truncation and rate-limit cases are patched from them",
+   "limits": null,
+   "candidates": [
+    "feedback-raises-gaming",
+    "hand-notes-hold-what-rarely-changes",
+    "error-analysis-before-evaluators",
+    "audit-judge-against-humans",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A separate verify stage over reviewer findings rejected 2 of 150 findings and lowered 21 severities, so the extra pass mostly recalibrated.",
+   "quote": "verify rejected 2 of 150 findings and lowered 21 severities, so the extra pass mostly recalibrates.",
+   "limits": null,
+   "candidates": [
+    "fork-state-per-stage",
+    "independent-review-beats-self-gates",
+    "capture-now-organize-later",
+    "note-what-the-record-lacks",
+    "oracle-arm"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -13,6 +13,10 @@ Applied to a test suite or other checker: passing one reference and failing the 
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-12289.md: TestPrism scores each generated suite against a hidden per-task panel of the initial state, the reference, four valid alternatives and five invalid candidates from real agents
+- notes/items/gh-controllablemodel-swe-skills-bench.md: hidden tests are generated from the same requirement document the agent sees, so they may reward following the document over correctness (unmeasured)
+- notes/items/gh-openclaw-openclaw-tree-main-agents-skills-test-audit.md: agents kept adding tests that restate the implementation or repeat one contract at several layers, so maintainers gated tests at writing time (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
+- 2026-11-16 b8: refined with SWE-Skills-Bench; statement unchanged
+- 2026-11-16 b8: refined with the test-audit skill; statement unchanged

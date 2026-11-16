@@ -9,6 +9,8 @@ For each validation instance, record which candidates score best on it; prune ca
 
 ## Sources
 - notes/items/arxiv-org-abs-2507-19457.md: GEPA select_program_candidate_from_pareto_front, remove_dominated_programs
+- notes/items/gh-gepa-ai-gepa.md: GEPA's select_program_candidate_from_pareto_front with dominance pruning; parents sampled in proportion to examples won
 
 ## History
 - 2026-11-16 b6: created from GEPA
+- 2026-11-16 b8: Sources line from GEPA; statement unchanged

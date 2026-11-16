@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/gh-dagoste-squadra.md",
+ "in_scope": true,
+ "summary": "Study of Squadra, an event-sourced local registry that coordinates several coding-agent windows with assignments, proofs, reviews and owner decisions.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "An append-only event log records every command and refuses state changes that break team rules, such as a review bound to an old candidate hash or a close without a passing proof on the current candidate.",
+   "quote": "It refuses a review bound to an old candidate hash. It refuses an author reviewing under another seat ID. It refuses a close without a passing proof on the current candidate",
+   "limits": null,
+   "candidates": [
+    "hash-bound-doc",
+    "append-only-memory",
+    "grade-by-world-evidence",
+    "bind-check-to-hash",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bind proof to bytes: snapshot the source before and after the test run and store the proved tree by sha256; review and close check against that hash.",
+   "quote": "`prove` snapshots the source before and after the run. `frozen_candidate.py` stores the proved tree by sha256, and review and close check against it.",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "hash-bound-doc",
+    "fork-state-per-stage",
+    "derived-knowledge-checkable-against-origin",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The tool refuses a reviewer from the same client as the author unless a same-client reason is recorded, enforcing cross-model review in code; unmeasured.",
+   "quote": "`task --reviewer` refuses a reader from the owner's client unless a `--same-client-reason` is recorded",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "scaffolding-expires-with-the-model",
+    "rerun-failures-on-same-code",
+    "keep-loaded-context-small",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Take review verdicts through a JSON schema flag and reject inconsistent ones: accepted with findings, changes-required without findings, blocked without limitations, or no completed turn. Nothing is parsed from free text.",
+   "quote": "`validate_reply` refuses an accepted verdict with findings and a changes-required verdict without findings. It also refuses a blocked verdict without limitations, and a run with no completed turn. Nothing is parsed from free text.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "lint-changed-lines-only",
+    "paired-difference-comparison",
+    "note-per-item-before-answer",
+    "prior-driven-checks-cannot-fail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A test run fails if the collected test IDs differ from the executed IDs, and skips count as failures, so silent non-runs cannot pass.",
+   "quote": "The run fails if collected IDs differ from executed IDs. Skips count as failures.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "flaky-tests-are-common",
+    "check-the-scoring-instrument",
+    "grader-surfaces-uncertainty",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep known failing tests in a file with reason, since and retire_when; accept a run only if every failure is listed, and block on an entry that passes again until it is removed.",
+   "quote": "An entry that passes again is reported stale and blocks until someone removes it.",
+   "limits": null,
+   "candidates": [
+    "selective-repair",
+    "write-provenance-gate",
+    "lint-changed-lines-only",
+    "grader-owns-the-tests",
+    "lesson-adds-work-on-unrelated-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Declare a short list of repo-wide quick checks (at most 32, 120 s in total) and run them on the exact candidate before delivery, whatever the change touched.",
+   "quote": "`.squadra-precheck.json` lists repo-wide quick checks (at most 32, 120 s in total, argv only). `scripts/precheck.py` runs them on the exact candidate before delivery.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "diff-persistent-state",
+    "short-id-aliasing",
+    "replay-fidelity-check",
+    "score-decisions-as-made"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a bounded resume packet (8,000 characters) from the structured registry, not transcripts, and refuse instead of truncating when required state does not fit.",
+   "quote": "builds an 8,000-character packet from the registry, not from transcripts. If the required state does not fit, it refuses instead of truncating.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "selective-repair",
+    "grader-owns-the-tests",
+    "generator-plus-checker",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Rules need a retirement path that something forces; when every rule's only exit is an owner decision, none gets retired (82 rules, none retired).",
+   "quote": "All 82 rules in `references/regole.md` share one exit, the owner's decision, and none has been retired. Retirement fields need a forcing check.",
+   "limits": null,
+   "candidates": [
+    "sort-rules-by-checker",
+    "limits-outside-the-agent",
+    "short-loaded-prose-held",
+    "write-provenance-gate",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route small changes (up to 80 lines in 4 files, outside protected paths) through a lighter process.",
+   "quote": "treats a change of up to 80 lines in 4 files, outside protected paths, as small.",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "rule-file-layout-no-effect",
+    "limits-outside-the-agent",
+    "guard-first-skill-read",
+    "keep-loaded-context-small"
+   ]
+  }
+ ],
+ "none_reason": null
+}

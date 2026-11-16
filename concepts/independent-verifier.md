@@ -17,7 +17,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/arxiv-org-abs-2609-09133.md: ExecCritic: when one agent writes both patch and tests they share its misreading, so a separate tester that never sees the fix writes the tests
 - notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness proposer never runs benchmarks; the outer loop validates, smoke-tests and scores each candidate
 - notes/items/gh-clirimajeti-agent-rules-bench.md: the grader applies each diff to a clean pinned checkout without the arm's docs
-- +2 more like these: notes/items/gh-earendil-works-pi.md (pi's evals harness drops the agent to an unprivileged user before prompting and keeps judges and fixtures root-only, so the agent cannot read them (unmeasured)); notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md (another engineer reviews every agent PR; 1,300+ merged PRs a week, with no success, revert or cost figures (unmeasured))
+- +5 more like these: notes/items/gh-earendil-works-pi.md (agent runs unprivileged; judges and fixtures root-only, unmeasured); notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md (another engineer reviews every agent PR, unmeasured); notes/items/gh-harbor-framework-harbor.md (default grading in the agent's own container invites tampering, the case to avoid); notes/items/gh-intel-dokimi.md (judge cannot be the answerer; self-confidence never scored); notes/items/gh-dagoste-squadra.md (cross-client review enforced in code, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -37,3 +37,6 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b7: measure-checker-on-a-panel placed as child; peer-cross-validation attached (TestPrism); statement unchanged
 - 2026-11-16 b7: refined with pi; statement unchanged
 - 2026-11-16 b7: refined with Stripe's Minions posts; statement unchanged
+- 2026-11-16 b8: refined with Harbor; statement unchanged
+- 2026-11-16 b8: refined with dokimi; statement unchanged
+- 2026-11-16 b8: refined with Squadra; statement unchanged

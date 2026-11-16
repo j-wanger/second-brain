@@ -1,0 +1,117 @@
+{
+ "source": "notes/items/gh-controllablemodel-swe-skills-bench.md",
+ "in_scope": true,
+ "summary": "Repo and paper benchmarking whether SKILL.md files change coding-agent pass rates on real repos, with an infra-failure gate and the note author's own count of discordant paired cells.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Forcing a skill into the prompt moved mean pass rate from 76.6% to 76.9% across four agent-model setups; 92 of 98 skills showed no significant effect.",
+   "quote": "mean pass rate moves from 76.6% to 76.9%, and 92 of 98 skills show no significant effect",
+   "limits": "One run per cell; skill forced in at prompt start, not on request; hidden tests LLM-generated; no none-vs-none repeat to separate skill effect from noise.",
+   "candidates": [
+    "tutorial-skills-cost-without-gain",
+    "context-files-add-cost-not-success",
+    "workflow-prompt-hurt",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Helpful skills supplied a step the agent would otherwise skip; harmful skills anchored the agent on the skill's own template and overrode the task's explicit instructions.",
+   "quote": "anchor the agent on the skill's own template and override the task's explicit instructions.",
+   "limits": "Stated from the paper abstract; no counts given in the note.",
+   "candidates": [
+    "rival-skill-diverts-use",
+    "score-each-demand",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An audit found 63 fake zeros: runs where the harness died at turn 0 scored as a plausible 0 instead of being flagged as infrastructure failures.",
+   "quote": "because a turn-0 death scores as a plausible 0. Their audit found 63 such fake zeros.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "silent-instrument-errors",
+    "validity-gate-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep one catalog of named harness failure classes (rate limit, lost workspace, OOM); check the grade report and the head of the trajectory log; an infra-failed cell is N/A and rerun, not scored 0. Timeouts count as failures.",
+   "quote": "harness failures (unknown slash command, API unreachable, rate limit, workspace lost, tool",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "validity-gate-before-scoring",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About 30% of single-run paired cells were discordant, split almost evenly (one config 163 up / 150 down / 667 tied, p=0.50; best 159/131, p=0.11); 78 to 117 cells per config swung 20 points or more.",
+   "quote": "of cells are discordant, split almost evenly (for example Haiku 163 up / 150 down / 667 tied,",
+   "limits": "The note author's own count from released result CSVs; the paper body was not checked; no repeat run exists to measure pure noise.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "paired-difference-comparison",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before trusting a paired test of a variant, run the current system against itself on the same split and count discordant cells; that gives the noise floor a variant must beat.",
+   "quote": "run champion vs champion on the anchor split and count discordant cells.",
+   "limits": "Proposed by the note author; not run.",
+   "candidates": [
+    "placebo-arm",
+    "small-gaps-need-intervals",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Taking the newest clean report per cell across reruns can quietly select a lucky rerun; fix which run counts before seeing scores.",
+   "quote": "With repeated runs this could quietly select a lucky rerun.",
+   "limits": "Unmeasured; note author's reasoning.",
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "best-of-archive-climbs-on-noise"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Hidden tests generated from the same requirement document the agent sees may reward following the document rather than correctness.",
+   "quote": "the agent sees, so they may reward doc-following over correctness.",
+   "limits": "Unmeasured concern.",
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "grader-owns-the-tests",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A mean delta as headline hides offsetting changes: a +0.3 pp mean hid about 300 discordant cells. Report discordant counts and an exact sign test.",
+   "quote": "Mean delta as the headline. A mean of +0.3 pp hides 300 discordant cells.",
+   "limits": null,
+   "candidates": [
+    "paired-difference-comparison",
+    "small-gaps-need-intervals",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The benchmark tests a skill forced in at the start of the prompt, not one available on request, so it measures one exposure schedule only.",
+   "quote": "So the test is \"skill forced in at start\", not \"skill available on request\".",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "exposure-checkpoints"
+   ]
+  }
+ ],
+ "none_reason": null
+}

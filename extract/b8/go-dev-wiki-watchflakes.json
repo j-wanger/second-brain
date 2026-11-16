@@ -1,0 +1,107 @@
+{
+ "source": "notes/items/go-dev-wiki-watchflakes.md",
+ "in_scope": true,
+ "summary": "A large project's stateless tool that separates real CI breaks from flakes and routes each flake to one issue by pattern, read against its code.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Treat four or more consecutive failures on one builder as a break; hold back one to three failures at the newest end as too few to tell.",
+   "quote": "Four or more failures in a row on one builder are a break.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skip a commit that more than a quarter of builders failed as broken, and cap a build at 3 reported failures and one new issue, since many failures mean the build is broken.",
+   "quote": "The code skips a commit that more than a quarter of builders failed, or fewer than a quarter passed.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tripwire: a run that would open 100 or more issues waits 30 minutes, then crashes; a short or empty read from an outside service is treated as an error, not nothing to do.",
+   "quote": "A run that would open 100 or more issues waits 30 minutes, then crashes.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The tripwire was added after the issue service returned a short issue list with no error, which would have caused mass misfiling.",
+   "quote": "GitHub returned a short issue list with no error.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "silent-instrument-errors"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Both long-open misattribution bugs (one posted to the wrong package's issue) came from parsing text logs to name the failing test; key on structured results.",
+   "quote": "Go issues 60295 and 61070, open since 2023, both come from parsing text logs.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The tool keeps no state of its own and rebuilds its view from the dashboards and issues on every run.",
+   "quote": "It keeps no state of its own; each run rereads the dashboards and the issues.",
+   "limits": null,
+   "candidates": [
+    "note-what-the-record-lacks",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Auto-close only issues carrying the tool's own marker, when (span/(span+silence))^(n-1) < 0.01, quiet exceeds any past gap and 20 builds passed since the last flake; reopen only for a failure dated after the close.",
+   "quote": "A closed issue reopens only for a failure dated after its close.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Query mode runs one pattern over history without posting, so a rule can be replayed on past data before it acts.",
+   "quote": "Query mode runs one pattern over history without posting.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "replay-fidelity-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The wiki and the code disagree on the window (60 vs 45 days), the broken-commit rule and routing; a summary that repeats the wiki is wrong.",
+   "quote": "Window: 60 days per the wiki, 45 in the code.",
+   "limits": null,
+   "candidates": [
+    "hand-notes-hold-what-rarely-changes",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "One rerun can hide a real intermittent break: a new race that fails half the time passes its rerun half the time.",
+   "quote": "A new race that fails half the time passes its rerun half the time (inferred arithmetic).",
+   "limits": "Inferred arithmetic, not measured.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common"
+   ]
+  }
+ ],
+ "none_reason": null
+}

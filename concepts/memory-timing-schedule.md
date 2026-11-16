@@ -16,9 +16,10 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - notes/items/arxiv-org-abs-2604-04759.md: OpenClaw: one checklist text, loaded at start vs installed for on-request use, gave a 7x difference in effect
 - notes/items/arxiv-org-abs-2606-04329.md: MPBench: an agent that injects all memory at start was far more exploitable than one that retrieves on request; timing raises effect for good and bad content alike
 - notes/items/arxiv-org-abs-2607-10608.md: Compliance Trap holds memory text fixed and varies only schedule (step 1, every step, from step 3); schedule changed harm, placement in the prompt did not
-- notes/items/gh-earendil-works-pi.md: pi exposes schedules as hooks: one runs before every model call on a copy of the message list, and text can be injected mid-run, after the run or at the next turn, for example from a tool-result handler (unmeasured)
+- notes/items/gh-earendil-works-pi.md: pi exposes schedules as hooks: before every model call, mid-run, after the run or at the next turn (unmeasured)
 - notes/items/code-claude-com-docs-en-scheduled-tasks.md: a recurring instruction file is delivered in full on first delivery, after any edit and after a compaction, and as a one-line pointer otherwise (read from the binary, undocumented)
 - notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: before the agent starts, code runs fetch tools over links in the request to pre-load context (unmeasured)
+- +2 more like these: notes/items/gh-controllablemodel-swe-skills-bench.md (skill forced at start only); notes/items/arxiv-org-abs-2605-23657.md (leaderboard scores only the told arm, the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the memory survey, partial overlap with small-always-loaded-layer
@@ -30,3 +31,5 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-16 b7: refined with pi; statement unchanged
 - 2026-11-16 b7: refined with the scheduled-tasks docs; statement unchanged; after-compaction as a trigger
 - 2026-11-16 b7: refined with Stripe's Minions posts; statement unchanged
+- 2026-11-16 b8: refined with SWE-Skills-Bench; statement unchanged
+- 2026-11-16 b8: refined with OpenSkillEval; statement unchanged

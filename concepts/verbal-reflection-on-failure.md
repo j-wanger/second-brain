@@ -16,6 +16,7 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - notes/items/arxiv-org-abs-2303-11366.md: Reflexion writes a few sentences of first-person diagnosis after failed tests and puts it in the next retry's context
 - notes/items/arxiv-org-abs-2505-22954.md: Darwin Godel Machine has a model read one failed task's log and the agent's code, write a problem statement, and the agent edits itself to fix it
 - notes/items/arxiv-org-abs-2507-19457.md: GEPA has a reflection model read a few traces with feedback and write a new instruction for one module per iteration
+- notes/items/gh-gepa-ai-gepa.md: GEPA's agent proposer gets the parent, the reflective dataset and a history file of every prior iteration's plan and score (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -24,3 +25,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-16 s2: hub review v2 applied (signed off): hub repeated-mistakes
 - 2026-11-16 b6: refined with Darwin Godel Machine; statement unchanged; a written diagnosis of one failure steers each self-edit
 - 2026-11-16 b6: refined with GEPA; statement unchanged; reflection-beats-rl-rollouts attached
+- 2026-11-16 b8: refined with GEPA; statement unchanged

@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/gh-oven-sh-bun-blob-main-test-flaky-tests-txt.md",
+ "in_scope": true,
+ "summary": "A large project's CI known-flake list that labels retried failures as known or new without failing the build, with the history of a reverted strict mode and a prune rule.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Making an unlisted flaky failure fail the build was reverted within four days, because unlisted flakes failed builds on main and pull requests; the list became labels only.",
+   "quote": "reverted it, because unlisted flakes failed builds on main and pull requests. The list became labels only.",
+   "limits": "One project's CI.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry failing test files; a file that fails then passes is dropped from results but reported as known flake if listed, or as new flake with higher priority if not.",
+   "quote": "\"flaky\" if listed, else \"flaky-new\" with higher priority",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Never let a passing retry forgive crashes, aborts, kills or sanitizer reports; they stay failures.",
+   "quote": "If it happens in CI, it will happen to our users.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prune known-flake entries by the chance of staying hidden: an entry seen 1 in 80 has about a 0.2% chance of 500 clean builds in a row; 44 of 153 entries were pruned after reading 708 builds.",
+   "quote": "An entry seen 1 in 80 has about a 0.2% chance of 500 clean builds in a row.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reproduce a flake under load before fixing it (96 copies on 32 cores, or CPU caps of 25%, 12% and 6%), then show the count drop after the fix.",
+   "quote": "reproduce a flake under load first: 96 copies on 32 cores, or a CPU cap of 25%, 12% and 6%.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under load reproduction, one flaky test went from 14 failures in 288 runs to 0 in 1,152 after its fix.",
+   "quote": "One test went from 14 failures in 288 runs to 0 in 1,152.",
+   "limits": "One test.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two scripts read only the known-flake label and never saw new-flake files, so new flakes went unseen; two labels with separate readers drift.",
+   "quote": "The lane also found two scripts that read only \"flaky\" and never saw \"flaky-new\" files.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "silent-instrument-errors"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A skip list deletes coverage and goes stale invisibly; quiet retries with flakes dropped from totals hide flakes unless someone reads the labels.",
+   "quote": "Its header warns that an entry removes the whole file, matches by substring, and goes stale invisibly.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Hand-kept occurrence counts drifted into three formats with nothing checking them; compute counts from CI records instead.",
+   "quote": "Bun's comments mix three formats",
+   "limits": null,
+   "candidates": [
+    "note-what-the-record-lacks",
+    "hand-notes-hold-what-rarely-changes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

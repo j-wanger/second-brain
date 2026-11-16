@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/gh-openclaw-openclaw-tree-main-agents-skills-test-audit.md",
+ "in_scope": true,
+ "summary": "Study of OpenClaw's test-audit agent skill: a writing-time gate against low-value agent-written tests and a ledgered method for pruning tests without losing protection.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agents left alone add tests that restate the implementation or repeat one contract at several layers; gate new tests at writing time.",
+   "quote": "Agents kept adding tests that restate the implementation or repeat one contract at several layers. The maintainers wanted a gate at writing time",
+   "limits": null,
+   "candidates": [
+    "rule-based-test-selection",
+    "gate-writes-by-expected-lifespan",
+    "ablation-ladder",
+    "deterministic-baseline-first",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before writing any test, answer four questions: what observable behaviour it protects, which credible regression makes it fail, why existing proof misses it, and whether it needs a test-only hook.",
+   "quote": "What observable behaviour does it protect? Which credible regression makes it fail? Why does existing proof miss it? Does it need a test-only export or hook?",
+   "limits": null,
+   "candidates": [
+    "assert-weakest-guaranteed-property",
+    "gate-writes-by-expected-lifespan",
+    "hybrid-retrieval",
+    "planted-ground-truth",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each contract one owner test at its strongest boundary, and a bug fix one regression test, not one per layer.",
+   "quote": "Each contract gets one owner test at its strongest boundary. A bug fix gets one regression, not one per layer.",
+   "limits": null,
+   "candidates": [
+    "rule-based-test-selection",
+    "verbal-reflection-on-failure",
+    "assert-weakest-guaranteed-property",
+    "tutorial-skills-cost-without-gain",
+    "deterministic-memory-validator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag junk test patterns: self-comparisons, source greps, call-shape assertions, expected values computed by the subject, mocks supplying the asserted behaviour, negative controls passing on the wrong guard.",
+   "quote": "self-comparisons, source greps, call-shape assertions, expected values computed by the subject, mocks that supply the asserted behaviour, negative controls that pass on the wrong guard.",
+   "limits": null,
+   "candidates": [
+    "obligations-before-prohibitions",
+    "generator-plus-checker",
+    "validity-gate-before-scoring",
+    "assert-weakest-guaranteed-property",
+    "self-written-lessons-rarely-change-behavior"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One pruning campaign removed 48,278 test and support lines (40.7%); an independent review then found nine coverage gaps, which were restored, and three baseline failures were real delivery bugs.",
+   "quote": "It removed 48,278 test and support lines (40.7%). An independent review then found nine coverage gaps, which were restored. Three baseline failures turned out to be real delivery bugs.",
+   "limits": "One campaign on one subsystem.",
+   "candidates": [
+    "flaky-tests-are-common",
+    "encountered-loaded-consulted-recurred",
+    "open-output-over-multiple-choice",
+    "error-analysis-before-evaluators",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A failing baseline test may be a product bug to fix, never by itself a reason to delete the test.",
+   "quote": "A baseline failure may be a product bug to fix, never a reason to delete.",
+   "limits": null,
+   "candidates": [
+    "test-admission-gate",
+    "feedback-raises-gaming",
+    "feedback-names-the-failure",
+    "encountered-loaded-consulted-recurred",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before deleting a test, record the failure it detects, non-test callers, the stronger proof that remains, history and a validation command; missing evidence means no deletion. Discovery is read-only.",
+   "quote": "\"Missing evidence: no deletion.\" Discovery is read-only and reports before edits.",
+   "limits": null,
+   "candidates": [
+    "exposure-checkpoints",
+    "scaffolding-expires-with-the-model",
+    "grader-owns-the-tests",
+    "propagate-invalidation",
+    "selective-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A read-only agent marks every test declaration with one of four marks: R retain (names contract and bug), F fix vacuous assertion, C consolidate (names owner), D delete (names remaining proof).",
+   "quote": "There are four marks, not two. `R` retains and names the contract and the bug it catches. `F` keeps the contract but repairs a vacuous assertion. `C` consolidates and names the absorbing owner.",
+   "limits": null,
+   "candidates": [
+    "rule-based-test-selection",
+    "memory-index-retrieve-read",
+    "named-technique-copied-in-form",
+    "write-provenance-gate",
+    "note-per-item-before-answer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For each restored contract, make one deliberate mutation of the production owner, confirm the keeper test goes red, then restore the source byte for byte.",
+   "quote": "For each restored contract, make one deliberate mutation of the production owner. Confirm the keeper goes red, then restore the source byte for byte.",
+   "limits": null,
+   "candidates": [
+    "write-provenance-gate",
+    "shift-ground-truth-and-retest",
+    "rule-based-test-selection",
+    "grader-owns-the-tests",
+    "tutorial-skills-cost-without-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A read-only agent ledgered a 15-file plugin: 329 declarations, 296 R, 26 C, 7 D, so the method does not push deletion counts.",
+   "quote": "a read-only agent ledgered a 15-file plugin: 329 declarations, 296 R, 26 C, 7 D. So it does not push deletion counts.",
+   "limits": "One trial on one plugin.",
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "checkpoint-at-milestones",
+    "propagate-invalidation",
+    "grader-owns-the-tests",
+    "self-audit-claims-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Turn an observed failure into a gate: removed tests orphan support files and exports that PR CI misses, so deadcode scans run before removal batches.",
+   "quote": "on 2026-10-19 the audit added CI's deadcode scans before removal batches. Removed tests orphan support files and exports that ordinary PR CI misses.",
+   "limits": null,
+   "candidates": [
+    "test-admission-gate",
+    "deterministic-baseline-first",
+    "validity-gate-before-scoring",
+    "selective-repair",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap test volume with a shrink-only line ceiling (6,322,351 test lines) where growth needs a per-change allocation record (1,045 exist).",
+   "quote": "a shrink-only ceiling of 6,322,351 test lines; growth needs one of 1,045 per-change allocation records.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "lint-changed-lines-only",
+    "self-written-lessons-rarely-change-behavior",
+    "write-provenance-gate",
+    "oracle-arm"
+   ]
+  }
+ ],
+ "none_reason": null
+}

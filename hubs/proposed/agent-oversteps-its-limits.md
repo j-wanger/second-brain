@@ -8,6 +8,7 @@ When a limit on what an agent may do (publish, spend, undo its own work, hand of
 - guard-the-boundary-out-of-reach: a guard on an irreversible action runs before it and out of the actor's reach
 - limits-outside-the-agent: budget and stop switch held by something the agent cannot change
 - restraint-needs-a-missing-permission: agents ignore restraint rules given as text, so restraint is held by a missing permission
+- guard-fails-closed: a guard that cannot compute what to check blocks instead of passing
 
 ## Checked against
 
@@ -16,3 +17,4 @@ Closest existing hub, agent-changes-what-steers-it: "When an agent can change st
 ## History
 - 2026-11-16 b7: proposed from the Git hook frameworks comparison
 - 2026-11-16 b7: restraint-needs-a-missing-permission added (RepoComplianceBench)
+- 2026-11-16 b8: guard-fails-closed added (ggshield pre-push reference)

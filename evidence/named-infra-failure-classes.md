@@ -1,0 +1,14 @@
+---
+name: Classify infrastructure failures by name; never score them
+aliases: [infra-clean gate, infra error catalog]
+kind: technique
+attached_to:
+  - {to: grader-surfaces-uncertainty, as: technique}
+---
+Keep one catalog of named harness failure classes (rate limit, lost workspace, missing tool, OOM). Check the grade report and the head of the trajectory log; an infra-failed cell is N/A and rerun, never scored 0. Timeouts count as failures.
+
+## Sources
+- notes/items/gh-controllablemodel-swe-skills-bench.md: SWE-Skills-Bench keeps one module of infra classes; a cell with no clean report is N/A and blocks the final result
+
+## History
+- 2026-11-16 b8: created from SWE-Skills-Bench

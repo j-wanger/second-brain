@@ -1,0 +1,18 @@
+---
+name: A guard that cannot check blocks
+aliases: [fail closed, no silent skip]
+kind: principle
+parent: guard-the-boundary-out-of-reach
+hubs:
+  - {hub: agent-changes-what-steers-it, role: primary}
+relations:
+  - {to: grader-surfaces-uncertainty, type: overlaps, why: "shared: a broken setup must fail loudly, not fall back to a pass; differs: here the failed check is a guard before an irreversible action, so the safe default is to block"}
+---
+Applied to a guard's own failures: when it cannot read or compute what to check (an unreadable range, empty input, input over a cap), it blocks instead of passing. A guard that fails open lets exactly the unusual case through.
+
+## Implementations
+- notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md: ggshield's pre-push scan prints a skip message and returns 0 when it cannot get the commit range (the case to avoid)
+- notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md: chained hooks share stdin; if an earlier hook drains it, the scan sees an empty push and passes (the case to avoid; inferred, untested)
+
+## History
+- 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty

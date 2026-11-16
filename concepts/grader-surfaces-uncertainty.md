@@ -7,6 +7,7 @@ hubs:
   - {hub: unchecked-verdicts, role: primary}
   - {hub: misleading-scores, role: also}
 relations:
+  - {to: guard-fails-closed, type: overlaps, why: "shared: a broken setup must fail loudly, not fall back to a pass; differs: that idea is a guard before an irreversible action, whose safe default is to block"}
   - {to: check-the-scoring-instrument, type: overlaps, why: "shared: a broken setup must fail loudly, not fall back; differs: that one covers counting, cost and record-keeping code, not one verdict"}
   - {to: abstain-when-unsupported, type: overlaps, why: "shared: say it is unknown rather than invent an answer; differs: this is the grader, not the agent under test"}
 ---
@@ -35,3 +36,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b7: underpowered-is-no-verdict attached (With Little Power Comes Great Responsibility); statement unchanged
 - 2026-11-16 b7: withhold-headline-on-missing-pair attached (pi); statement unchanged
 - 2026-11-16 b7: refined with Li Haoyi's flaky tests post; statement unchanged
+- 2026-11-16 b8: overlaps relation to guard-fails-closed (ggshield pre-push reference); statement unchanged

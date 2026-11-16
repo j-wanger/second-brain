@@ -1,0 +1,100 @@
+{
+ "source": "notes/items/gh-gepa-ai-gepa.md",
+ "in_scope": true,
+ "summary": "Repo of a reflective text-evolution optimizer that mutates prompts or skills from execution traces and keeps a Pareto archive of candidates.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "For each validation example keep the candidates best on it, drop candidates dominated on every example, and sample parents in proportion to how many examples they win.",
+   "quote": "Parents are then sampled with probability proportional to how many examples they win.",
+   "limits": null,
+   "candidates": [
+    "pareto-parent-selection",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Design bet: a strong model reading full execution traces and feedback learns more per rollout than a scalar reward; the reflection model gets inputs, outputs and feedback per example.",
+   "quote": "a strong LLM reading full execution traces and feedback learns more per rollout than a scalar reward does.",
+   "limits": "Design rationale, not measured in the note.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "raw-traces-beat-summaries-for-optimizer",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Accepting a child when its minibatch score sum strictly beats the parent's, with no statistical test, lets a single lucky run in on 3-5 noisy examples.",
+   "quote": "On 3-5 noisy examples a single lucky run gets accepted.",
+   "limits": "Note author's reasoning; full validation re-evaluation partly guards it.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "best-of-archive-climbs-on-noise",
+    "staged-evaluation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skip mutation when the parent already scores perfect on the sampled minibatch.",
+   "quote": "if the parent already scores perfect on the minibatch, no mutation is tried.",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "staged-evaluation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mutate one component at a time, round-robin; merge two descendants of a common ancestor that changed different components and test the merge.",
+   "quote": "It finds two descendants of a common ancestor that changed different components and combines them",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An agent proposer gets the parent, the reflective dataset and a history file of every prior iteration's plan and score.",
+   "quote": "every prior iteration's plan and score",
+   "limits": null,
+   "candidates": [
+    "raw-traces-beat-summaries-for-optimizer",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Evolving a repo skill file was claimed to raise pass rate from 55% to 82% on Jinja and 24% to 93% on Bleve, transferring to another agent.",
+   "quote": "Claimed 55% to 82% on Jinja and 24% to 93% on Bleve with mini-swe-agent, transferring to Claude Code.",
+   "limits": "The authors' blog claims, not verified by the note.",
+   "candidates": [
+    "context-files-add-cost-not-success",
+    "tutorial-skills-cost-without-gain",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A reflection prompt that asks to capture domain facts invites leaking training-item specifics into the evolved text on small sets.",
+   "quote": "asks for a new instruction that captures domain facts and any generalizable strategy",
+   "limits": "Inferred risk, not measured.",
+   "candidates": [
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Write isolation between concurrent agent proposers is by convention only; the note holds isolation must be enforced, not instructed.",
+   "quote": "Write isolation between concurrent proposers is convention only, by their own admission.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "agent-writable-state-is-attack-surface"
+   ]
+  }
+ ],
+ "none_reason": null
+}

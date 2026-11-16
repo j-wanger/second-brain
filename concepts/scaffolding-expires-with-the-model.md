@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: context-budget, role: primary}
 relations:
+  - {to: exceptions-retire-by-check, type: overlaps, why: "shared: an aid or exception is removed once the failure it answers stops; differs: that idea covers any exception list with a code-checked exit"}
   - {to: note-is-a-bet, type: borrows_from, why: each aid is a bet on a failure; it is retired when that failure stops showing}
   - {to: ablation-ladder, type: supports, why: removing one aid at a time is a ladder run downward}
 ---
@@ -25,3 +26,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 b7: refined with the Cursor forum thread; statement unchanged; remove first, then collect concrete misses
 - 2026-11-16 b7: bounded with the Cursor forum thread; statement unchanged
 - 2026-11-16 b7: model-scaffold-interaction attached (SWE-bench convergence audit); statement unchanged
+- 2026-11-16 b8: overlaps relation to exceptions-retire-by-check (Bun's flaky-tests list); statement unchanged

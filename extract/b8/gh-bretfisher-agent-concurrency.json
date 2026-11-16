@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/gh-bretfisher-agent-concurrency.md",
+ "in_scope": true,
+ "summary": "Study of a GitHub Action and write-ups for cancelling obsolete CI runs when agents push and stack PRs faster than CI finishes.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Filtering on the trigger event payload misses state that appeared just before the job: github.event is frozen at trigger time, so opening runs carried stack: null although the stack existed 2 s before the job started.",
+   "quote": "showed `github.event` is frozen at trigger time: opening runs carried `stack: null` although the stack existed 2 s before the job started. So the filter misses every first run.",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "canary-marker-rule",
+    "persist-state-before-context-loss",
+    "generator-plus-checker",
+    "probe-recognize-resist-act"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before cancelling or rerunning a cancelled run, check whether a newer run on a commit that contains this one replaced it; if so, report it superseded and do nothing.",
+   "quote": "The transferable idea is the replacement check: before acting on a cancelled run, ask whether a newer run, on a commit that contains this one, replaced it.",
+   "limits": "After a force push the new head is not a descendant; keep the old behaviour then.",
+   "candidates": [
+    "drop-stale-before-exposure",
+    "stale-use-probe",
+    "bind-check-to-hash",
+    "deterministic-baseline-first",
+    "encountered-loaded-consulted-recurred"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cancel only what something replaced: re-read current state before each write, act only on runs created before the pruning run, and treat missing or invalid opt-in as keep.",
+   "quote": "It cancels only lower runs created before the prune run, re-reading stack, replacement and candidate attempt before each write.",
+   "limits": null,
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "hard-cap-by-default",
+    "preregister-runs-keep-failures",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report asynchronous action outcomes with distinct words (accepted and pending, finished, already finished, request failed, dry run); one cancel took over a minute to land, so send all requests then report what is pending.",
+   "quote": "One cancel took over a minute to land, so the action sends all requests first, then reports what is still pending.",
+   "limits": null,
+   "candidates": [
+    "diagnosis-beats-random-requests",
+    "enforce-advice-at-action-points",
+    "grade-by-world-evidence",
+    "score-decisions-as-made",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Reusing a test result because the source tree matches does not prove equal tests when base, config or toolchain differ.",
+   "quote": "The author notes a matching tree does not prove equal tests when base, config or toolchain differ.",
+   "limits": null,
+   "candidates": [
+    "test-admission-gate",
+    "rerun-failures-on-same-code",
+    "rule-based-test-selection",
+    "short-loaded-prose-held",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding the stacked event to work workflows produced one extra run per PR, and the author could not show a net saving.",
+   "quote": "The author saw one extra run per PR and could not show a net saving.",
+   "limits": null,
+   "candidates": [
+    "self-audit-claims-success",
+    "rules-as-checks-beat-missable-prose",
+    "encountered-loaded-consulted-recurred",
+    "lesson-adds-work-on-unrelated-tasks",
+    "audit-judge-against-humans"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The repo's AGENTS.md uses trigger-scoped lines of the form 'before changing X, read Y' to attach context to the action it applies to; unmeasured.",
+   "quote": "The repo's `AGENTS.md` uses \"before changing X, read Y\" lines, a trigger-scoped context instruction.",
+   "limits": "Inferred and weak per the note.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "untrusted-input-isolation-patterns",
+    "context-files-add-cost-not-success",
+    "memory-pressure-warning",
+    "pre-action-checklist"
+   ]
+  }
+ ],
+ "none_reason": null
+}

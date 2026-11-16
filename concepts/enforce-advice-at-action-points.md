@@ -19,6 +19,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/andymadge-com-2026-03-10-git-hooks-comparison.md: moving a scan from a remembered rule into a pre-push hook makes the check fire at the push, so the reminder text can go (unmeasured)
 - notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md: a context rule forbidding the account email relies on compliance; the control moves to a deterministic check at the Git boundary (unmeasured)
 - notes/items/git-scm-com-docs-githooks.md: a pre-push hook gets the exact ref updates and can veto the whole push before any object leaves, turning a rule the operator must remember into a check at that moment (unmeasured)
+- notes/items/gh-bretfisher-agent-concurrency.md: the repo's AGENTS.md uses trigger-scoped lines, before changing X read Y (unmeasured)
+- +1 more like these: notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md (pre-push hook replaces a remembered scan-then-push step)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -30,3 +32,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b7: refined with the Aident post; statement unchanged; allowlisted-commit-identity attached
 - 2026-11-16 b7: restraint-rules-ignored (evidence-), named-clause-feedback-lifts-compliance and policy-file-rarely-opened attached (RepoComplianceBench); statement unchanged
 - 2026-11-16 b7: refined with the githooks reference; statement unchanged
+- 2026-11-16 b8: refined with agent-concurrency; statement unchanged
+- 2026-11-16 b8: refined with the ggshield pre-push reference; statement unchanged

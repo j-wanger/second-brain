@@ -52,3 +52,9 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - rerun-failures-on-same-code: count flakes only as same-commit pairs on main, keep capacity-cancel reruns out of the flake count, and keep two counts (passed on rerun; failed both attempts), the second going first to a fix lane; would have kept lands open on 18 of run 5's 49 first-attempt reds.
 - deterministic-baseline-first: run the generators nana-land runs at merge in the builder's loop before push, so a stale map or ledger test stops costing a CI round; a lane blueprint chaining build, regenerate, packs, leak scan, push, CI wait, one fix and reviewer in code would replace the seat's manual chaining.
 - limits-outside-the-agent: a second red CI round puts the lane on the owner's "needs you" list instead of starting a third build.
+- weights-change-only-printed-score: nana-knowledge sorts by ORDER BY f.rank, so its 4x title weight changes only the printed score; sort by the weighted expression.
+- verdict-consistency-checks: review-round.mjs parses a VERDICT: line with two grammars; take the verdict through --json-schema (or a pi record_verdict tool) and copy the consistency checks.
+- exceptions-retire-by-check: a known-reds file with retire_when and a stale check lets CI separate new reds from known runner-only reds.
+- deletion-ledger: the second diet brief writes a ledger first, each D naming remaining proof, plus one mutation per restored or safety-line keeper.
+- surface-permission-denials: read modelUsage and permission_denials from the reviewer's stream-json result, refusing a verdict whose model lineage matches the builder's.
+- guard-fails-closed: the pre-push hook loops over every stdin line, reads stdin once, and exits nonzero when the base ref does not resolve; delete the seat rule's manual scan-then-push step.

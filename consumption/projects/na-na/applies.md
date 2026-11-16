@@ -150,3 +150,8 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - model-scaffold-interaction: re-score an evolved context if the model pin changes rather than carrying it over (inferred).
 - interleave-arms-in-one-batch: run champion and variants in one batch ordered rep, task, agent; never compare arms across batches or hours without a same-batch seed reference.
 - obvious-fix-recovers-most-loop-gain: the runner logs stop reason, truncation and empty turns per run; an "at start" gene may look harmful only because it lengthens reasoning into a cap (inferred).
+- self-vs-self-noise-floor: run champion vs champion on the anchor split and count discordant cells before trusting a sign-test win of a one-gene variant.
+- grade-in-a-separate-container: the runner grades only in a separate container fed by a declared-artifact manifest; the manifest doubles as contamination evidence.
+- scan-learned-text-for-training-specifics: a string check rejects a reflected gene holding mutant IDs, line numbers, literals or expected values before it enters the archive.
+- absent-available-told-arms: na-na records "opened" per cell so an on-request gene that was never requested counts as unexposed, not useless.
+- loading-probe-tokens: before scoring an "at start" gene, prove pi loaded it with head and tail tokens, so truncation does not score as "gene does nothing".

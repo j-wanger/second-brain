@@ -1,0 +1,71 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-23657.md",
+ "in_scope": true,
+ "summary": "Paper with code auditing whether community skill packs help agents on non-coding tasks, at what token cost, and how often agents open an available skill.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Agents opened an installed skill in about 48% of tasks unprompted (one model about 20%); told to use it, 94%, and first access moved from step 4.4 to 3.3.",
+   "quote": "read the skill in about 20% of tasks. Under `force-using` the average rose to 94%",
+   "limits": "100 sampled tasks per agent, no interval or test; non-coding tasks; even when told, one model stayed under 50% on charts and reports.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "separate-retrieval-from-use",
+    "enforce-advice-at-action-points",
+    "rival-skill-diverts-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents told to follow a skill still skipped and contradicted its steps.",
+   "quote": "Told agents still skip and contradict steps.",
+   "limits": "Labelled by an agent judge from the same model family as some judged agents.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "score-each-demand",
+    "rival-skill-diverts-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Skills cost about 3-5x the tokens; the best skill clearly beat no skill only on slides (+0.20) and posters (+0.16), and in every family the worst skill scored below no skill.",
+   "quote": "In every family the worst skill scored below no-skill.",
+   "limits": "677 LLM-built non-coding cases, 30 community skills.",
+   "candidates": [
+    "tutorial-skills-cost-without-gain",
+    "context-files-add-cost-not-success",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A model judge's quality verdicts were rated 2.86 of 3 by human raters on 100 cases.",
+   "quote": "human raters gave its verdicts 2.86 of 3 on 100 cases",
+   "limits": "100 cases.",
+   "candidates": [
+    "audit-judge-against-humans"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run three arms (absent, available, told) and log from each trajectory whether and at which step the agent opened the item, so a null splits into never read versus read and unhelpful.",
+   "quote": "checked whether the trajectory shows SKILL.md being opened, and at which step.",
+   "limits": null,
+   "candidates": [
+    "separate-retrieval-from-use",
+    "encountered-loaded-consulted-recurred",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The public leaderboard runs only the told and no-skill arms, so it scores the told setting, not the default availability agents see in use.",
+   "quote": "So the leaderboard measures the told arm, not the default one.",
+   "limits": null,
+   "candidates": [
+    "open-output-over-multiple-choice"
+   ]
+  }
+ ],
+ "none_reason": null
+}

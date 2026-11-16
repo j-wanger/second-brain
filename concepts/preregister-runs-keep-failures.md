@@ -20,7 +20,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: three frozen pre-registrations, per-task results kept, and a replay script that regenerates every reported number and checks file hashes
 - notes/items/arxiv-org-abs-2010-06595.md: Card et al.: fix the number of runs in advance; topping up runs until a variant crosses significance is invalid, and post-hoc power restates the p-value (unmeasured)
 - notes/items/gh-earendil-works-pi.md: pi's evals runner plans every (case, variant, run) arm before running and alternates order by run number (unmeasured)
-- +2 more like these: notes/items/docs-github-com-en-actions-how-tos-manage-workflow-runs-re-run-workflows-and-job.md (the newest-attempt view drops the first failure after a green re-run, so flake data must be read from each attempt explicitly (the case to avoid)); notes/items/arxiv-org-abs-2609-17394.md (grade internal suites from stored artifacts, never the agent's own report, and pre-register how missing or timed-out verdicts count)
+- +4 more like these: notes/items/docs-github-com-en-actions-how-tos-manage-workflow-runs-re-run-workflows-and-job.md (newest-attempt view hides the first failure, the case to avoid); notes/items/arxiv-org-abs-2609-17394.md (pre-register how missing verdicts count); notes/items/gh-controllablemodel-swe-skills-bench.md (newest clean report may pick a lucky rerun); notes/items/gh-harbor-framework-harbor.md (per-run lock pins inputs)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -33,3 +33,5 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 b7: refined with pi; statement unchanged
 - 2026-11-16 b7: refined with the GitHub re-run docs; statement unchanged
 - 2026-11-16 b7: refined with the SWE-bench convergence audit; statement unchanged
+- 2026-11-16 b8: refined with SWE-Skills-Bench; statement unchanged
+- 2026-11-16 b8: refined with Harbor; statement unchanged

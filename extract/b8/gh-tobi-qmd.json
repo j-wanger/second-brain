@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-tobi-qmd.md",
+ "in_scope": true,
+ "summary": "Study of qmd, a local agent-facing search engine over markdown notes (SQLite FTS5 BM25, optional query expansion, vectors and rerank).",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run a cheap BM25 probe first and skip the costly model expansion when the top hit scores at least 0.85 and leads the runner-up by at least 0.15; escalate only when the cheap stage is ambiguous.",
+   "quote": "If the top score is at least 0.85, leads the runner-up by at least 0.15, and no intent was given, it skips expansion",
+   "limits": null,
+   "candidates": [
+    "staged-evaluation",
+    "ask-before-acting-when-ambiguous",
+    "deterministic-baseline-first",
+    "fork-state-per-stage",
+    "cheap-baselines-before-crediting-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SQLite FTS5 ORDER BY rank uses unweighted bm25 unless the table's rank option is set, so column weights change only the printed score; a toy table put a title hit second under rank, first under the weighted expression.",
+   "quote": "a title hit ranked second under `ORDER BY rank`, first under the weighted expression",
+   "limits": "Toy FTS5 table only; effect on a live index unmeasured.",
+   "candidates": [
+    "no-weighted-composite-score",
+    "hybrid-retrieval",
+    "grade-by-world-evidence",
+    "staged-evaluation",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For typed keyword queries, AND the terms, prefix-match plain terms, and turn terms with separators (IDs, file paths, versions) into adjacent phrases; deleting separators instead made searches return nothing, silently.",
+   "quote": "Two past bugs (#757, #916) deleted separators instead, so searches returned nothing, silently.",
+   "limits": "Tighter matching than OR is inferred, not measured.",
+   "candidates": [
+    "hybrid-retrieval",
+    "answers-code-reads-go-through-typed-tools",
+    "grader-surfaces-uncertainty",
+    "keep-loaded-context-small",
+    "plan-as-retrieval-query"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score retrieval with a fixture of real queries each paired with the file that answers it, reporting precision@k, recall, MRR and latency per backend.",
+   "quote": "`qmd bench` scores a fixture of queries with expected files: precision@k, recall, MRR and latency per backend",
+   "limits": null,
+   "candidates": [
+    "memory-trades-accuracy-for-cost",
+    "small-gaps-need-intervals",
+    "paired-difference-comparison",
+    "separate-retrieval-from-use",
+    "validity-gate-before-scoring"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On the author's own 10-query fixture, bm25 scored about 0.50 and hybrid about 1.00.",
+   "quote": "The README's bench result (bm25 about 0.50, hybrid about 1.00) comes from the author's own 10-query fixture.",
+   "limits": "One author wrote the 10 queries and the corpus; the note says not to cite it.",
+   "candidates": [
+    "hybrid-retrieval",
+    "rule-file-layout-no-effect",
+    "pointer-left-for-enforced-rule",
+    "self-audit-claims-success",
+    "memory-trades-accuracy-for-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The vector, expansion and rerank stack (about 2 GB of local models) costs about 16 s per warm CLI query and about 10 s with a daemon, per qmd's own changelog.",
+   "quote": "qmd's own changelog (0.9.0, 2026-02-15) gives about 16 s per warm CLI query and about 10 s with the daemon. The 19 s cold figure stays unverified.",
+   "limits": "Self-reported changelog figures; 19 s cold figure unverified.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "keep-loaded-context-small",
+    "memory-fit-for-use",
+    "judges-favor-own-output",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attach a per-folder or per-collection context string to every search hit so the agent sees where a result comes from.",
+   "quote": "Context tree: global, collection and folder-prefix strings come back with every hit",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "self-preference-tracks-quality",
+    "bind-check-to-hash",
+    "cheap-baselines-before-crediting-search",
+    "long-context-degrades"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "qmd fuses keyword and vector results with RRF (k=60) and reranks the top 30 with a small model: one more hybrid retrieval implementation, unmeasured beyond the author fixture.",
+   "quote": "RRF fusion (k=60, original query weighted x2, bonus for a top-ranked hit, `src/store.ts:5371`) feeds the top 30 to a 0.6B reranker.",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "per-edit-judge-mostly-false-blocks",
+    "small-always-loaded-layer",
+    "obvious-fix-recovers-most-loop-gain",
+    "write-provenance-gate"
+   ]
+  }
+ ],
+ "none_reason": null
+}

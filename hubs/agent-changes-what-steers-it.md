@@ -8,6 +8,7 @@ When an agent can change state that later steers it (memory, files, its own sche
 
 ## Ideas
 - agent-writable-state-is-attack-surface
+- guard-fails-closed
 - guard-the-boundary-out-of-reach
 - limits-outside-the-agent
 - retry-only-on-the-cause

@@ -1,0 +1,121 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-12601.md",
+ "in_scope": true,
+ "summary": "Paper giving a topic-disjoint, multi-seed protocol for measuring how much of a reflective prompt-optimization gain on a deep-research agent transfers versus memorizes training items.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A validation-only workflow would have reported a gain of 0.202; the topic-disjoint held-out gain was 0.079, so validation overstated it about 2.6 times.",
+   "quote": "The topic-disjoint held-out gain was 0.079, so validation overstated it about 2.6 times.",
+   "limits": "One deep-research agent, one optimizer, train 24 and validation 24.",
+   "candidates": [
+    "best-of-archive-climbs-on-noise",
+    "search-from-an-archive",
+    "measure-forward-transfer",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Group tasks by source article and assign whole groups to test, then validation, then train, so no topic is shared across splits.",
+   "quote": "tasks are grouped by source article, and whole groups go to test, then validation, then train. Overlap is zero.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "measure-forward-transfer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across three seeds the held-out gain was positive and significant each time (0.079 to 0.130), while the validation-minus-test gap swung from 0.034 to 0.160, read as selection noise.",
+   "quote": "Held-out gain was positive and significant every time (0.079 to 0.130).",
+   "limits": "Three seeds.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "best-of-archive-climbs-on-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The optimizer wrote verbatim training questions with answers into the prompt from the first accepted edit; they made up 52% of the winning orchestrator prompt and 39% of the researcher prompt.",
+   "quote": "These appear at the first accepted edit and make up 52% of the winning orchestrator prompt and 39% of the researcher prompt.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The memorized training answers added only 0.090 on the exact questions they encode, no better than held-out; memorized families gained less than others.",
+   "quote": "The memorized key added only 0.090 on the exact questions it encodes, which is no better than held-out.",
+   "limits": "Held for an LLM-judged citation reward where a memorized fact did not move the gate; the note warns leaks could pay where a hint directly solves an item.",
+   "candidates": [
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Collapsing per-criterion feedback to a scalar made transfer negative; coarse versus fine scoring did not raise transfer.",
+   "quote": "Collapsing per-lever feedback to a scalar made transfer negative.",
+   "limits": "Four verifier configurations, two seeds each, held-out n=120.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "raw-traces-beat-summaries-for-optimizer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Repeating the LLM judge 3x during optimization did not raise transfer; it only cut spread across seeds.",
+   "quote": "Repetition only cut seed spread.",
+   "limits": "Two seeds per configuration.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stripping the optimized prompt to its five describable rules recovered about 57% of the gain on 100 tasks; the rest of the search's gain was not significant.",
+   "quote": "This recovered about 57% of the gain on 100 tasks.",
+   "limits": "100 tasks.",
+   "candidates": [
+    "obvious-fix-recovers-most-loop-gain",
+    "ablation-ladder",
+    "induce-routines-from-successes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Candidates that grew to 3261 words regressed; Pareto selection rejected them.",
+   "quote": "candidates 5 and 6 grew to 3261 words and regressed.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade answers with a cascade: deterministic substring match, then a token-coverage router, and an LLM judge only in the near-miss band; a wrong answer zeroes the reward.",
+   "quote": "deterministic substring match, then a token-coverage router, and an LLM judge only in the near-miss band.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before a proposed prompt enters the archive, a script scans it for training-split specifics (IDs, literals, expected values) and rejects or strips any hit.",
+   "quote": "a script scans its text for training-split specifics.",
+   "limits": "The note author's proposal; the paper only detects leaks after the fact. Unmeasured.",
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "write-provenance-gate",
+    "deterministic-baseline-first"
+   ]
+  }
+ ],
+ "none_reason": null
+}

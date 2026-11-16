@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents-part-2.md",
+ "in_scope": true,
+ "summary": "Study of Stripe's post on Minions, unattended coding agents that turn a Slack request into a CI-passing pull request, with a look at goose's retry loop.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Unattended agents run with full permissions inside pre-warmed isolated dev machines with no production data or open egress, replacing permission prompts with isolation; unmeasured.",
+   "quote": "Pre-warmed EC2 dev machines are ready in 10 s, on a QA network with no production data or open egress. Mistakes stay in one box, so the agent runs with full permissions.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "search-from-an-archive",
+    "preregister-runs-keep-failures",
+    "lethal-trifecta",
+    "trifecta-exploits-in-the-wild"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the agent as a coded state machine mixing agent nodes with deterministic nodes (linters, push) that never call a model; each node gets its own tools, prompt and trimmed conversation.",
+   "quote": "Agent nodes (\"Implement task\", \"Fix CI failures\") mix with deterministic nodes (\"Run configured linters\", \"Push changes\") that never call an LLM. Each node gets its own tools, prompt and trimmed conversation.",
+   "limits": "Savings in tokens and CI are claimed with no numbers.",
+   "candidates": [
+    "self-edit-removed-grader-markers",
+    "grade-by-world-evidence",
+    "deterministic-baseline-first",
+    "prior-driven-checks-cannot-fail",
+    "quote-bound-judgment"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep almost no global rules; attach rules scoped to directories or file patterns as the agent walks the tree, from one source synced to several agent tools.",
+   "quote": "There are almost no global rules. Rules scoped to directories or file patterns attach as the agent walks the tree.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "write-provenance-gate",
+    "rules-as-checks-beat-missable-prose",
+    "hash-bound-doc",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hold many tools (about 500) on a central server but give each agent a small curated subset.",
+   "quote": "A central MCP server holds about 500 tools, and each agent gets a small curated subset.",
+   "limits": null,
+   "candidates": [
+    "rule-file-layout-no-effect",
+    "trifecta-exploits-in-the-wild",
+    "short-id-aliasing",
+    "power-before-running",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run tools deterministically over links in the request before the agent starts, so their content is ready at start.",
+   "quote": "tools run deterministically over links in the request before the run starts.",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "small-always-loaded-layer",
+    "preregister-runs-keep-failures",
+    "trifecta-exploits-in-the-wild",
+    "precompute-before-the-question"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound the unattended fix loop: lint locally before pushing, feed remaining CI failures back to an agent node once, and hand the branch to a human after the second CI run whatever the result.",
+   "quote": "Remaining failures go back to an agent node once. After the second CI run the branch goes to a human whatever the result.",
+   "limits": "The two-round cap is justified only by \"we feel\"; no data on how often round two rescues a run.",
+   "candidates": [
+    "lint-changed-lines-only",
+    "enforce-advice-at-action-points",
+    "error-analysis-before-evaluators",
+    "rules-as-checks-beat-missable-prose",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The post claims over 1,300 merged minion pull requests a week, all human-reviewed; this is volume, not a success rate.",
+   "quote": "The post claims over 1,300 merged minion pull requests a week, all human-reviewed. That is volume, not a success rate (unverified).",
+   "limits": "Unverified; volume not success rate.",
+   "candidates": [
+    "diagnosis-beats-random-requests",
+    "self-audit-claims-success",
+    "audit-judge-against-humans",
+    "trifecta-exploits-in-the-wild",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a failed check, goose resets the conversation to the kickoff message so the retry sees only file state, whereas Stripe sends the failure to a fix node.",
+   "quote": "a failed check resets the conversation to the kickoff message, so the retry sees only file state.",
+   "limits": "Stripe's failure-fed retry is inferred; the pair is untested.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "test-admission-gate",
+    "memory-on-retry",
+    "feedback-names-the-failure",
+    "diagnosis-beats-random-requests"
+   ]
+  }
+ ],
+ "none_reason": null
+}

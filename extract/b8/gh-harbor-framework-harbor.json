@@ -1,0 +1,102 @@
+{
+ "source": "notes/items/gh-harbor-framework-harbor.md",
+ "in_scope": true,
+ "summary": "Repo of a large harness that runs agent CLIs on containerised tasks and grades them through a reward-file contract, with an optional separate verifier container, regrading and an oracle agent.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Upload the grading tests only after the agent stops; the agent sees only the instruction and the environment, never the grader.",
+   "quote": "so the agent never sees the grader",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The grader's whole interface is a script writing a number to a file; the verifier deletes stale reward files first and rejects empty, non-numeric and non-finite values.",
+   "quote": "The verifier deletes stale reward files before running, then rejects empty, non-numeric and non-finite values",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "validity-gate-before-scoring",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade in a fresh container that receives only declared artifacts copied out of the agent's container, with its own network policy.",
+   "quote": "starts a fresh container. The verifier gets only declared artifacts copied out of the agent's container",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "independent-verifier",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Grading inside the agent's own container lets the agent tamper with the grading environment, so grading should happen elsewhere.",
+   "quote": "Grading in the agent's container lets an agent tamper with the grading environment.",
+   "limits": "Unmeasured; note author's reasoning. Shared mode is the framework's default.",
+   "candidates": [
+    "grader-owns-the-tests",
+    "independent-verifier",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Collect declared output paths into one directory with a manifest of every collection attempt; refuse overlapping claims and paths that traverse symlinks.",
+   "quote": "It refuses overlapping claims (first wins, warns)",
+   "limits": null,
+   "candidates": [
+    "fork-state-per-stage",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Regrade a recorded run with a new verifier from its stored artifacts without rerunning the agent; allowed only if the verifier's declared inputs appear in the recorded manifest, and the record is never modified.",
+   "quote": "A trial is regradable only if the new verifier's declared inputs appear in the source manifest.",
+   "limits": null,
+   "candidates": [
+    "replay-fidelity-check",
+    "fork-state-per-stage",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the reference solution through the same harness in place of a model, to prove the task is solvable and the tests pass on a known-good answer.",
+   "quote": "to prove the task is solvable and the tests pass on a known-good answer",
+   "limits": null,
+   "candidates": [
+    "impossible-task-canary",
+    "check-the-scoring-instrument",
+    "oracle-arm"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the agent phase and the grading phase separate network policies; the agent's allowlist adds only the model inference host.",
+   "quote": "Allowlist mode adds only the exact model inference host.",
+   "limits": null,
+   "candidates": [
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A per-run lock file records the task digest, agent config, timeouts, environment and verifier, so each run's inputs are pinned and comparable.",
+   "quote": "so a run's inputs are pinned and comparable",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "replay-fidelity-check"
+   ]
+  }
+ ],
+ "none_reason": null
+}

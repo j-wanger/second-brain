@@ -18,7 +18,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - notes/items/arxiv-org-abs-2411-00640.md: Adding Error Bars to Evals treats questions as a sample and gives standard errors, clustered and paired forms, and sample-size planning
 - notes/items/arxiv-org-abs-2610-34577.md: Rethinking Verification compares 17 designs on 31-task and reduced subsets with no visible intervals, while one design's gain ranged from -1.2 to +19.0 across models (the case to avoid)
 - notes/items/danluu-com-agentic-testing.md: Dan Luu runs about 80 runs per cell and shows 50% bootstrap intervals beside cost
-- +4 more like these: notes/items/arxiv-org-abs-2505-22954.md, notes/items/arxiv-org-abs-2010-06595.md, notes/items/mill-build-org-blog-4-flaky-tests-html.md (single runs with a fixed noise leeway, the case to avoid; underpowered tests inflate wins or flip their sign; about 300 runs to show a test is not 1% flaky); notes/items/arxiv-org-abs-2609-17394.md (repeat submissions of the same scaffold and model moved by several instances, so a single run per cell is not stable)
+- +5 more like these: notes/items/arxiv-org-abs-2505-22954.md, notes/items/arxiv-org-abs-2010-06595.md, notes/items/mill-build-org-blog-4-flaky-tests-html.md (single runs with a fixed noise leeway, the case to avoid; about 300 runs to show a test is not 1% flaky); notes/items/arxiv-org-abs-2609-17394.md (a single run per cell is not stable); notes/items/gh-gepa-ai-gepa.md (strict-sum acceptance on 3-5 examples, the case to avoid)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -32,3 +32,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b7: refined with With Little Power Comes Great Responsibility; statement unchanged; claimed-wins-below-detectable-effect, power-by-simulation, discordant-items-test and underpowered-is-no-verdict attached; the DGM line folded into the count
 - 2026-11-16 b7: refined with Li Haoyi's flaky tests post; statement unchanged
 - 2026-11-16 b7: refined with the SWE-bench convergence audit; statement unchanged; effective-size-per-comparison, leaderboard-top-cannot-be-ordered, frontier-solves-nest, report-tiers-not-ranks and grow-suite-with-discordant-tasks attached
+- 2026-11-16 b8: refined with GEPA; statement unchanged

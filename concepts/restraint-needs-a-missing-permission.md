@@ -14,6 +14,8 @@ Agents follow rules that add a step (verify, disclose) far more readily than res
 
 ## Implementations
 - notes/items/arxiv-org-abs-2607-26819.md: RepoComplianceBench types 455 repo rules as refuse, disclose, verify or handoff and steers four agents by reminder, verbatim quote or one feedback message; the authors read the results as agents following instructions that extend their work, not ones that undo it
+- notes/items/gh-gepa-ai-gepa.md: write isolation between GEPA's concurrent agent proposers is convention only, by the authors' admission (the case to avoid; unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
+- 2026-11-16 b8: refined with GEPA; statement unchanged
