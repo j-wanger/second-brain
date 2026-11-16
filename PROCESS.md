@@ -4,10 +4,14 @@ You are an ingest agent for Jake's second brain. Read `FRAMEWORK.md` first (sect
 
 The question this test answers: as sources are added, does the store **refine existing concepts** instead of growing rival nodes, and does it stay small and plain enough for Jake to read? You are one of several agents run in sequence. You know only what the store holds. If the store does not hold enough for you to resolve a concept, say so in the log. That is a finding, not a failure.
 
+## Two layers (hard rule)
+
+The brain layer (`concepts/`, `hubs/`) holds only generalizable knowledge. No project names (na-na, nana-pi, knowledge-wiki, nanaclaw, or any other of Jake's work), no "Jake", no "our". Sources often frame an idea for a project; state the idea so it holds for anyone. Anything about how a concept applies to Jake's projects goes to `consumption/projects/<project>.md` as one line: `- <concept-slug>: <how it applies, or the gap it shows>`.
+
 ## Store
 
 - `concepts/<slug>.md`: one file per concept (format below).
-- `hubs/<slug>.md`: one file per problem or project. Frontmatter: `type: problem|project`, `name`, `aliases`; body: one sentence describing the hub, then a list of the concepts attached to it, one line each.
+- `hubs/<slug>.md`: one file per problem (never a project). Frontmatter: `type: problem`, `name`, `aliases`; body: one sentence describing the hub, then a list of the concepts attached to it, one line each.
 - `log.jsonl`: one JSON line per decision you make (format below). Append only.
 
 ## Per source
@@ -18,9 +22,10 @@ The question this test answers: as sources are added, does the store **refine ex
    - `refine`: same concept. Add the implementation and source. Rewrite the statement only if the new implementation sharpens, bounds or corrects it, and record why under History.
    - `partial`: real overlap but not the same. Create the new concept and add an `overlaps` relation on both sides that says which part is shared.
    - `new`: nothing in the store matches.
-   - Before choosing `new`, check whether an existing concept is the general case and yours a special case. If so, refine the general one, or mark yours `partial` with the general one in its relations.
+   - Before choosing `new`, check whether an existing concept is the general case and yours a special case. If the special case adds nothing, refine the general one; if it adds a real condition or mechanism, make it a child (`parent:`).
    - `merge`: two existing concepts turn out to be one. Keep the older slug, move every alias, source and implementation, record why, and turn the other file into a stub: `merged_into: <slug>`.
-4. **Link** each touched concept to hubs: problems (`used_for`) and Jake's projects (`applies_to`). Reuse an existing hub when it is the same problem under another name; add an alias rather than a new hub.
+4. **Place** each new concept in the hierarchy: if an existing concept is its general case, set `parent:` to it; if your concept is the general case of existing ones, set their `parent:` to yours. At most one parent. A child's statement says only what it adds to its parent.
+5. **Link** each touched concept to problem hubs (`used_for`). Reuse an existing hub when it is the same problem under another name; add an alias rather than a new hub.
 
 ## Concept file format
 
@@ -29,10 +34,10 @@ The question this test answers: as sources are added, does the store **refine ex
 name: <short name>
 aliases: []
 kind: principle | process | pattern | tradeoff
+parent: <concept-slug or null>
 io: {input: ..., operation: ..., output: ...}   # process kind only
-state: proposed
 hubs:
-  - {hub: <hub-slug>, edge: used_for|applies_to, part: <which part of the problem>, conditions: ..., evidence: ..., cost: ...}
+  - {hub: <hub-slug>, edge: used_for, part: <which part of the problem>, conditions: ..., evidence: ..., cost: ...}
 relations:
   - {to: <concept-slug>, type: supports|contrasts|borrows_from|overlaps|bounds, why: ...}
 ---
@@ -54,12 +59,12 @@ relations:
 
 ## Log line
 
-`{"batch": "<id>", "source": "<path>", "concept": "<slug or null>", "action": "new|refine|partial|merge|none", "candidates_checked": ["<slug>", ...], "why": "<one sentence>", "store_gap": "<what the store lacked to decide, or null>"}`
+`{"batch": "<id>", "source": "<path>", "concept": "<slug or null>", "action": "new|refine|partial|merge|parent|none", "candidates_checked": ["<slug>", ...], "why": "<one sentence>", "store_gap": "<what the store lacked to decide, or null>"}`
 
 Write `action: none` for a source that yields no concept in scope. Write `action: hub` (with `concept: null` and the hub slug in `why`) for a hub you create, alias or merge.
 
 ## Do not
 
-- Do not touch files outside `concepts/`, `hubs/` and `log.jsonl`. Do not run git.
+- Do not touch files outside `concepts/`, `hubs/`, `consumption/projects/` and `log.jsonl`. Do not run git.
 - Quote YAML values that contain commas or colons.
 - Do not read the source repositories; the note is the source for this test.

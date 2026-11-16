@@ -2,15 +2,13 @@
 name: Check memory rules with code, not a model
 aliases: [deterministic validators at boundaries]
 kind: principle
-state: proposed
+parent: deterministic-baseline-first
 hubs:
   - {hub: agent-memory, edge: used_for, part: "keeping memory within budget and protected paths", conditions: null, evidence: "letta-code (design, not measured); Mem0 reversal from LLM-judged updates to code dedup (gain unverified)", cost: "low"}
-  - {hub: na-na, edge: applies_to, part: "harness rule; nana already caps memory lines", conditions: null, evidence: "source says it fits the owner's posture", cost: "low"}
 relations:
   - {to: small-always-loaded-layer, type: supports, why: "enforces the budget"}
-  - {to: deterministic-baseline-first, type: overlaps, why: "shared: prefer code over model judgment; differs: this enforces limits at a boundary, that one is the order to try methods in"}
 ---
-Limits on what an agent may store (size budgets, depth, read-only files, well-formed updates, duplicates) are enforced by code at the boundary, not left to the model. A malformed update leaves the old memory in place.
+Applied to memory writes: code at the boundary enforces size budgets, depth, read-only files, well-formed updates and duplicates. A malformed update leaves the old memory in place.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2310-08560.md: letta-code validates the memory tree for depth, per-file and total char budgets, and read-only globs against a trusted prior tree
@@ -23,3 +21,4 @@ Limits on what an agent may store (size budgets, depth, read-only files, well-fo
 - 2026-11-15 b1: refined with Dynamic Cheatsheet; added the keep-old-on-bad-update guard, and DC shows a prompt-only cap lets the curator silently drop content
 - 2026-11-15 b1: refined with Mem0; added duplicates to what code checks; Mem0's reversal is the first evidence (unverified) rather than design argument
 - 2026-11-15 b2: refined with PAHF; statement unchanged; a model-gated, threshold-less merge is a silent corruption path
+- 2026-11-15 s1: overlaps with deterministic-baseline-first turned into parent; statement cut to what it adds; project content moved to consumption layer

@@ -2,13 +2,10 @@
 name: Note only what the primary record cannot show
 aliases: [decision notes, derive views from git]
 kind: principle
-state: proposed
+parent: derived-knowledge-checkable-against-origin
 hubs:
   - {hub: agent-memory, edge: used_for, part: "what a memory entry should add on top of an existing log", conditions: "a complete primary record exists (git history, step log)", evidence: "GCC v2 skill design; not measured", cost: "low"}
-  - {hub: na-na, edge: applies_to, part: "track B gene: short list of decision notes (rejected alternatives) on request", conditions: null, evidence: "proposed", cost: "cheap"}
-relations:
-  - {to: raw-value-summary-key, type: overlaps, why: "shared: the raw record stays the source of truth; differs: that one uses summaries as lookup keys, this one limits notes to what the record cannot show"}
-  - {to: derived-knowledge-checkable-against-origin, type: supports, why: "views rebuilt from the record cannot drift from it"}
+relations: []
 ---
 When a full record already exists, such as git history, rebuild views from it and write notes only for what it cannot show, such as rejected alternatives.
 
@@ -17,3 +14,4 @@ When a full record already exists, such as git history, rebuild views from it an
 
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
+- 2026-11-15 s1: supports relation to derived-knowledge-checkable-against-origin turned into parent; sibling overlap with raw-value-summary-key dropped; project content moved to consumption layer

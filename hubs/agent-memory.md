@@ -16,7 +16,7 @@ How an agent keeps, finds and corrects what it learned across sessions.
 - stateless-subagents: Subagents start without memory
 - induce-routines-from-successes: Distill reusable lessons from successful runs
 - abstract-over-concrete-memory: Abstract memory transfers, concrete memory misleads
-- deterministic-baseline-first: Try the deterministic version before the model
+- deterministic-baseline-first: Deterministic first: code before model judgment
 - raw-value-summary-key: Store raw text; use summaries only to find it
 - note-per-item-before-answer: Take a note on each retrieved item before answering
 - abstain-when-unsupported: Say it is missing instead of inventing it
@@ -28,3 +28,4 @@ How an agent keeps, finds and corrects what it learned across sessions.
 - drop-stale-before-exposure: Remove superseded facts before the agent sees them
 - note-what-the-record-lacks: Note only what the primary record cannot show
 - memory-timing-schedule: When memory is used is a design choice of its own
+- keep-loaded-context-small: Keep what is loaded every turn small

@@ -46,38 +46,57 @@ He asks four questions:
 
 Open: whether there are other questions he habitually asks. Each one would become an edge type.
 
-## 4. The model: a heterogeneous graph
+## 4. The model: two layers
 
 Decided: the second brain is a graph with nodes of different types and edges of different types.
 
-### Node types (provisional)
+Decided (2026-11-15): it has two layers.
+
+- **Brain layer**: generalizable knowledge only. No project, no person, no state about Jake. A concept statement must hold for anyone building agentic systems.
+- **Consumption layer**: everything about Jake. His projects, how concepts apply to them, verification of his systems against concepts, and his read and sign-off state.
+
+Decided (2026-11-15): concepts form a hierarchy. A sub-concept is a special case of its parent (for example, "check memory rules with code" under "deterministic first").
+
+### Brain layer
 
 | Node | What it is |
 |---|---|
 | Source | An article, paper, repo or log |
-| Implementation | One concrete instance of an idea, found in a source or in Jake's own systems |
+| Implementation | One concrete instance of an idea, found in a source |
 | Concept | The idea behind several implementations, stated once and refined over time |
-| Problem | Something a concept can be used for |
-| Project | Jake's own work |
-| Experiment | Something to try |
-
-### Edge types (provisional)
+| Problem | Something a concept can be used for (a hub) |
 
 | Edge | Connects | Comes from |
 |---|---|---|
 | `stated_in` | Implementation → Source | provenance |
 | `realizes` | Implementation → Concept | extraction |
+| `parent` | Concept → Concept | hierarchy: the child is a special case of the parent |
 | `used_for` | Concept → Problem | question 1 |
-| `supports`, `contrasts`, `borrows_from`, `overlaps` | Concept → Concept | question 2 |
+| `supports`, `contrasts`, `borrows_from`, `overlaps`, `bounds` | Concept → Concept | question 2 |
+
+Provisional: a concept has at most one parent, so the hierarchy is a tree Jake can read top-down; other links between concepts are relations. A child's statement says only what it adds to its parent.
+
+### Consumption layer
+
+| Node or record | What it is |
+|---|---|
+| Project | Jake's own work |
+| Experiment | Something to try |
+| State | Jake's read and sign-off state per concept |
+
+| Edge | Connects | Comes from |
+|---|---|---|
 | `applies_to` | Concept → Project | question 3 |
 | `tested_by` | Concept → Experiment | question 4 |
-| `verified_against` | Implementation or tool → Concept | downstream checking |
+| `verified_against` | Jake's implementation or tool → Concept | downstream checking |
+
+Provisional (inferred from the layer rule, not stated by Jake): Jake's own systems are not implementation lines on a concept; they appear in the consumption layer, as `applies_to` and `verified_against`.
 
 ## 5. Process
 
 1. **Ingest** a source.
 2. **Extract** its implementations and every concept in them. Decided: no relevance filter at this step, because any concept may be consumed later.
-3. **Link** each concept to problems and projects. These are the hubs.
+3. **Link** each concept to problems (the hubs) and place it in the hierarchy. Links to projects belong to the consumption layer.
 4. **Resolve** wherever concepts meet at a hub. Decided: agents do this on their own.
 5. **Refine** the concept's statement across its implementations. The refined statement is "our understanding".
 6. **Consume**: a separate track about Jake (section 7).
@@ -152,7 +171,7 @@ Experiments suggested by the article:
 3. Provisional (inferred from the revision, not stated by Jake): prior knowledge counts. Jake can agree a concept directly, whatever its origin.
 4. May agents build on concepts that are not yet agreed, marked as provisional?
 5. Does a sign-off lapse when a new implementation changes the concept's statement?
-6. Who creates and maintains problem hubs?
+6. Who creates and maintains problem hubs? Hub formation also tests the hierarchy: do problems need a hierarchy too?
 7. How is the graph stored?
 8. Resolved: the na-na research repo is at ~/na-na-research (1,398 item notes, coverage.jsonl). It is the seed corpus.
 

@@ -11,3 +11,5 @@ How an agent keeps working when its task or conversation outgrows the context wi
 - memory-pressure-warning: Warn the agent before its context fills
 - long-context-degrades: More context lowers accuracy
 - checkpoint-at-milestones: Checkpoint progress at milestones, read it on resume
+- keep-loaded-context-small: Keep what is loaded every turn small
+- persist-state-before-context-loss: Save working state before context is lost

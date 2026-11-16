@@ -2,7 +2,7 @@
 name: Combine keyword, semantic and entity search
 aliases: [hybrid retrieval, BM25 plus embeddings]
 kind: pattern
-state: proposed
+parent: null
 hubs:
   - {hub: agent-memory, edge: used_for, part: "finding stored items", conditions: null, evidence: "Mem0 code; no ablation reported", cost: "index per method"}
 relations:

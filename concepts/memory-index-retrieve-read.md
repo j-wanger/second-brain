@@ -2,8 +2,8 @@
 name: Memory is index, retrieve, read
 aliases: [memory design control points]
 kind: process
+parent: null
 io: {input: "history", operation: "form/index (value granularity, key), evolve (consolidate, update, forget), retrieve (timing, query, strategy), read (reading strategy)", output: "answer"}
-state: proposed
 hubs:
   - {hub: agent-memory, edge: used_for, part: "comparing memory designs on one map", conditions: null, evidence: "LongMemEval maps nine systems onto it (Table 2); the 2025 memory survey uses formation, evolution, retrieval", cost: null}
 relations:

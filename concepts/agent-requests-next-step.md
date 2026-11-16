@@ -2,7 +2,7 @@
 name: The agent asks for its next step
 aliases: [heartbeat chaining]
 kind: pattern
-state: proposed
+parent: null
 hubs:
   - {hub: agent-loop-control, edge: used_for, part: "continue vs hand back control", conditions: null, evidence: "MemGPT design", cost: null}
 relations: []

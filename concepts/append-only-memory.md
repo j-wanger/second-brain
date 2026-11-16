@@ -2,10 +2,9 @@
 name: Memory only adds; nothing is overwritten
 aliases: [append-only store, invalidate don't delete]
 kind: pattern
-state: proposed
+parent: null
 hubs:
   - {hub: agent-memory, edge: used_for, part: "how to write and correct memory", conditions: "needs dedup and retrieval that copes with a growing store", evidence: "Mem0 moved from LLM-picked ADD/UPDATE/DELETE to add-only and reports a large gain (unverified)", cost: "store grows"}
-  - {hub: knowledge-wiki, edge: applies_to, part: "append-only episodic log", conditions: null, evidence: "FRAMEWORK section 8", cost: null}
 relations:
   - {to: drop-stale-before-exposure, type: contrasts, why: "keeping superseded facts in the store is fine only if they are filtered out before the agent reads them"}
   - {to: capture-now-organize-later, type: supports, why: "cheap capture is append-only; organizing comes later"}
@@ -20,3 +19,4 @@ New facts are added and linked to related old ones; nothing is edited or deleted
 ## History
 - 2026-11-15 b1: created from Mem0
 - 2026-11-15 b2: bounded with Memp; statement unchanged; one weak counterexample where in-place LLM rewrite did marginally better
+- 2026-11-15 s1: project content moved to consumption layer

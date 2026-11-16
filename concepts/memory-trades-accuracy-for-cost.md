@@ -2,7 +2,7 @@
 name: Retrieved memory trades accuracy for cost
 aliases: [memory vs full context]
 kind: tradeoff
-state: proposed
+parent: null
 hubs:
   - {hub: agent-memory, edge: used_for, part: "whether to build a memory layer at all", conditions: "history fits the window; depends on the task class", evidence: "Mem0 on LoCoMo (~26k, LLM judge): full context 72.9% vs best memory 68.4%; MemoryAgentBench: RAG wins pinpoint retrieval, long context wins learning and integration", cost: null}
   - {hub: agent-cost-latency, edge: used_for, part: "tokens and latency per turn", conditions: null, evidence: "Mem0 p95 latency 17.1s vs 1.44s, ~7% of tokens", cost: null}

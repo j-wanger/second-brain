@@ -2,10 +2,9 @@
 name: Score finding separately from using
 aliases: [retrieval recall vs answer accuracy]
 kind: principle
-state: proposed
+parent: null
 hubs:
   - {hub: agent-evaluation, edge: used_for, part: "diagnosing why a context element had no effect", conditions: "needs labels for where the evidence is", evidence: "LongMemEval: bad reading cost up to 10 points with perfect retrieval", cost: "logging reads"}
-  - {hub: na-na, edge: applies_to, part: "harness probe: did the agent open element X before the result was scored", conditions: "if transcripts log file reads (unverified)", evidence: "inferred: may explain null gene effects", cost: "about a day"}
 relations:
   - {to: planted-ground-truth, type: borrows_from, why: "needs known evidence locations to score recall exactly"}
 ---
@@ -18,5 +17,6 @@ When an agent fails, check first whether it found the needed information and the
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
-- 2026-11-15 b2: refined with GCC; statement unchanged; adds the on-request case: an exposure the agent never calls must be logged or the cell is uninterpretable
+- 2026-11-15 b2: refined with GCC; statement unchanged; adds the on-request case: an exposure the agent never calls must be logged or the result is uninterpretable
 - 2026-11-15 b2: refined with the memory survey (trustworthy-memory traceability); statement unchanged
+- 2026-11-15 s1: project content moved to consumption layer

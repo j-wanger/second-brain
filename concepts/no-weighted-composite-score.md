@@ -2,10 +2,9 @@
 name: Score per class, not one combined number
 aliases: [avoid weighted composite scores, per-competency scoring]
 kind: principle
-state: proposed
+parent: null
 hubs:
   - {hub: agent-evaluation, edge: used_for, part: "choosing the headline metric", conditions: null, evidence: "SWE-Bench-CL CL-score (design argument); MemoryAgentBench: RAG wins retrieval while long context wins learning and integration, hidden by any average", cost: "a tag per case"}
-  - {hub: na-na, edge: applies_to, part: "exact sign tests on discordant cells, run per planted-case class (recall, apply rule, integrate, superseded fact)", conditions: null, evidence: "proposed", cost: "a few hours"}
 relations: []
 ---
 Report a result per question or task class, not as one combined score. Weights are knobs, and an average hides a change that helps one class and hurts another.
@@ -17,3 +16,4 @@ Report a result per question or task class, not as one combined score. Weights a
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
 - 2026-11-15 b1: refined with MemoryAgentBench; widened from "no weighted composites" to "score per class", since both are the same harm (aggregation hides effects)
+- 2026-11-15 s1: project content moved to consumption layer
