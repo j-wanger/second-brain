@@ -65,3 +65,6 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b29: refined with AFlow (counted line); statement unchanged
 - 2026-11-16 f-b26: verifier b26 (log 3365): records that b26 reworded the claudekit counted-line gloss (wording only); statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 b32: verifier-logs-raised-skill-gain (evidence+) attached from Letta's skill-learning post; statement unchanged
+- 2026-11-16 b32: log-links-cut-debugging (evidence+) attached from the Google SWE book ch. 23; statement unchanged
+- 2026-11-16 b32: model-shaped-test-output (technique) attached from the C compiler post; statement unchanged

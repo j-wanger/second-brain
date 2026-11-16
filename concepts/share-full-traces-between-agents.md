@@ -17,6 +17,7 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - notes/items/gh-openai-openai-agents-python.md: the default handoff filter collapses prior turns into one summary and drops raw tool calls, outputs and reasoning, so exact tool output is lost (the case to avoid; inferred risk)
 - notes/items/gh-tintinweb-pi-subagents.md: children get no parent trace by default, only by an explicit mode; the inherited conversation keeps user and assistant text and compaction summaries but drops all tool results (the case to avoid; unmeasured)
 - notes/items/arxiv-org-abs-2611-02440.md: a task author given the full multi-session episode covered more requirements than one given the first message or first session; no numbers in the note
+- notes/items/gh-stanford-iris-lab-meta-harness.md: the optimizer skill forbids delegating to subagents because "constraints get lost" (unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from Cognition's multi-agent posts (verifier b9: trace sharing is a separate claim from single-writer-agents); the trace-sharing Implementations line and the clean-context bound moved here from single-writer-agents
@@ -25,3 +26,4 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-16 b15: refined with tintinweb/pi-subagents; statement unchanged
 - 2026-11-16 f-b15: tintinweb/pi-subagents line marked as the case to avoid (verifier b15: no trace by default and an inherited trace that drops tool results is the failure the idea warns against, not a realization); statement unchanged
 - 2026-11-16 b27: refined with SessionFarmer; statement unchanged
+- 2026-11-16 b32: refined with the Meta-Harness repo; statement unchanged

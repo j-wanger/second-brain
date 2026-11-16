@@ -96,3 +96,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b30: memory-null-within-run-spread (evidence+) attached from MemUse; statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
 - 2026-11-16 b31: replay-mrr-gain-within-noise (evidence+) attached from Entire's agentic-search post; statement unchanged
+- 2026-11-16 b32: unique-coverage-score-tracks-coverage (evidence+) attached from MultiFileTest; statement unchanged

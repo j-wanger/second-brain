@@ -80,3 +80,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b31: refined with the Claude Code memory docs (counted line); statement unchanged
 - 2026-11-16 b31: log-rendered-start-context (technique) attached from Gas Town; statement unchanged
 - 2026-11-16 b31: refined with the Letta repo (counted line: results named after a retired system measure the old server; one older gloss shortened for room, wording only); statement unchanged
+- 2026-11-16 b32: harness-moved-cost-more-than-success, non-native-harness-often-best and post-hoc-turn-cap-changed-success (evidence+) attached from HarnessTax; statement unchanged

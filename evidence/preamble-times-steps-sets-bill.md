@@ -9,6 +9,8 @@ Harness cost differed up to 3x per task under one model: the bill is first-call 
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-04433.md: sec. 4.4, App. G
+- notes/items/harnesstax-github-io.md: a personal config's cost tracked the tokens it added to the first call, 9.9k on a 1.3k base
 
 ## History
 - 2026-11-16 b18: created from What Does a Harness Buy?
+- 2026-11-16 b32: Sources line added, from HarnessTax

@@ -15,12 +15,13 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 ## Implementations
 - notes/items/doi-org-10-1145-3188720.md: Google judges each analyzer by defects fixed, not reported; a Not useful click files a bug to the check's owner, and a high not-useful rate puts the analyzer on probation
 - bound: notes/items/doi-org-10-1145-3188720.md: when the reader is a model, acted-on is a weak signal, since agents tend to act on most feedback (the note's inference, unmeasured)
-- notes/items/arxiv-org-abs-2307-00714.md: where true positives are rare, even a fairly precise detector raises mostly false alerts, and a hook that cries wolf teaches bypass (the note's base-rate inference, unmeasured)
+- notes/items/arxiv-org-abs-2307-00714.md: where true positives are rare, even a fairly precise detector raises mostly false alerts, and a hook that cries wolf teaches bypass (base-rate inference, unmeasured)
 - notes/items/gh-binwiederhier-ntfy.md: pushing every builder step trains the owner to ignore alerts, so only a few events plus deadlines push (unmeasured)
 - notes/items/gh-reviewdog-reviewdog.md: linters on legacy code flood untouched lines and get ignored or switched off; reporting only the findings the current change introduced keeps them adoptable (unmeasured)
 - notes/items/arxiv-org-abs-2102-11378.md: Google's mutation testing surfaces only mutants a reviewer would act on, since noisy findings make developers opt out
 - notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md: ReviewBench's online precision for a code reviewer is the addressed rate, the share of comments the author acted on
 - +3 more like these: notes/items/gh-nodejs-reliability.md (a green-rate line needs a rule acting on it, unmeasured); notes/items/gh-neu-se-llmorpheus.md (trivial logging mutants nobody acts on; avoid); notes/items/docs-github-com-en-copilot-concepts-agents-copilot-memory.md (lookup tool, unmeasured)
+- +5 more like these: notes/items/arxiv-org-abs-2501-15134.md; notes/items/alignment-openai-com-scaling-code-verification.md (precision over recall; unmeasured); notes/items/abseil-io-resources-swe-book-html-ch23-html.md (a flaky failure is a spurious page); notes/items/gh-nodejs-reliability.md (a green-rate line needs a rule acting on it, unmeasured); notes/items/gh-neu-se-llmorpheus.md (trivial mutants nobody acts on; avoid)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -39,3 +40,8 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b29: refined with ReviewBench; statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
 - 2026-11-16 b31: refined with the Copilot Memory docs (counted line); statement unchanged
+- 2026-11-16 b32: refined with the Google SWE book ch. 23 (counted line); flake-rate-sets-noise-load (evidence+) and gate-membership-by-catches (technique) attached; statement unchanged
+- 2026-11-16 b32: refined with OpenAI's code-verification post (one line, one counted); review-comment-action-rate (evidence+), review-comment-expected-value and flag-only-fixable-introduced-bugs (technique) attached; statement unchanged
+- 2026-11-16 b32: failure-history-best-predictor (evidence+) attached from Predictive Test Selection; statement unchanged
+- 2026-11-16 b32: refined with BitsAI-CR (counted line); review-filter-traded-recall and pruning-ignored-rules-raised-action (evidence+), outdated-rate-from-version-control and rule-blocker-and-comment-dedupe (technique) attached; statement unchanged
+- 2026-11-16 b32: llm-review-resolution-below-human and actionability-filter-beat-llm-judge (evidence+) attached from RovoDev Code Reviewer; statement unchanged

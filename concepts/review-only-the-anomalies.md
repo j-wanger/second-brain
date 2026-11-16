@@ -1,0 +1,19 @@
+---
+name: For cheap mass changes, people review only the anomalies
+aliases: [global approver, reviewer load]
+kind: principle
+parent: null
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations:
+  - {to: fixed-boundary-over-approvals, type: overlaps, why: "shared: people asked to approve at volume stop reading; differs: there a boundary replaces approval, here code checks each change against the expected pattern and a person reads what differs"}
+  - {to: deterministic-baseline-first, type: borrows_from, why: "the pattern check that clears expected changes is code, not judgment"}
+---
+When tools make many similar changes cheap, human review becomes the binding cost and reviewers stop reading closely. Check each change against the expected pattern with code, and send a person only the ones that differ.
+
+## Implementations
+- notes/items/abseil-io-resources-swe-book-html-ch22-html.md: Google's large-scale changes: one author can load hundreds of reviewers, so a global approver who knows the change's failure modes runs pattern tooling and reads only odd shards (unmeasured)
+- notes/items/abseil-io-resources-swe-book-html-ch22-html.md: routing shards to their local owners gave only a quick look (observed, no numbers)
+
+## History
+- 2026-11-16 b32: created from the Google SWE book ch. 22; no idea covered review load from cheap mass changes; anomaly-only-global-approver also attached here as technique

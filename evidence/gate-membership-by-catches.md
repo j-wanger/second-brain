@@ -1,0 +1,13 @@
+---
+name: Choose a gate's tests by their recorded catches
+kind: technique
+attached_to:
+  - {to: checks-judged-by-action, as: technique}
+---
+Count each test's real pass-to-fail transitions from suite and CI records. A test with no real transition over many changes moves out of the blocking gate or is deleted; one that caught a break the gate missed moves in.
+
+## Sources
+- notes/items/abseil-io-resources-swe-book-html-ch23-html.md: the note's proposal, inferred and unmeasured, from the 1.23% finding
+
+## History
+- 2026-11-16 b32: created from the Google SWE book ch. 23

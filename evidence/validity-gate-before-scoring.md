@@ -12,9 +12,11 @@ Before scoring a variant, a code check drops it if its output lacks the expected
 - notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness validates the import and smoke-tests each candidate before the full benchmark run
 - notes/items/arxiv-org-abs-2610-21244.md: JevHarness rejects a proposal that changes the model or schema version and logs the reason
 - notes/items/arxiv-org-abs-2610-22791.md: code gates require all parent methods and 85% of parent lines (one new mechanism, parent verbatim), ban overrides, and require the marker on 3 real tasks
+- notes/items/gh-stanford-iris-lab-meta-harness.md: the repo loop import-checks each candidate, smoke-tests it on one task, then benchmarks it
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine
 - 2026-11-16 b6: Sources line from Meta-Harness; statement unchanged
 - 2026-11-16 b18: Sources line from System1-Arena; statement unchanged
 - 2026-11-16 b18: Sources line from Self-HPO; statement unchanged
+- 2026-11-16 b32: Sources line added, from the Meta-Harness repo

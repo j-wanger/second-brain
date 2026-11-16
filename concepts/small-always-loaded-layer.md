@@ -52,3 +52,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b31: status-query-start-brief (technique) attached from Basic Memory; statement unchanged
 - 2026-11-16 b31: loaded-by-relevance-share (technique) attached from backpass; statement unchanged
 - 2026-11-16 b31: refined with the Letta repo (counted line: core files pasted in full, deferred folders shown only as index path lines); statement unchanged
+- 2026-11-16 b32: skill-bodies-mostly-not-rules and typed-moves-kept-retention (evidence+), example-as-specification-losses and on-demand-files-opened-rarely (evidence-), shrink-description-under-router-check and keep-core-rules-move-the-rest (technique) attached from SkillReducer; statement unchanged

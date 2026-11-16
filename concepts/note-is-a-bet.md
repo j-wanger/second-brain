@@ -43,3 +43,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-16 b31: refined with Letta Code (counted line); statement unchanged
 - 2026-11-16 b31: refined with Hermes Agent (counted line: no eval of whether the learning loop improves outcomes, the case to avoid); statement unchanged
 - 2026-11-16 b31: retire-unused-skills-by-age (technique) attached from Hermes Agent; statement unchanged
+- 2026-11-16 b32: few-tests-ever-catch-breaks (evidence+) attached from the Google SWE book ch. 23; statement unchanged

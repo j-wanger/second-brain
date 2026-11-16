@@ -17,6 +17,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - bound: notes/items/gh-tintinweb-pi-subagents.md: structured output is a tool whose input schema is the caller's, but the platform cannot force the call, so it relies on validation errors and one retry prompt
 - notes/items/gh-tintinweb-pi-subagents.md: workflow children with no schema get only a text block saying no person reads it, return only the answer (the case to avoid; unmeasured)
 - notes/items/gh-mattpocock-sandcastle.md: answers come as the last tagged block in stdout, validated strictly against a schema with no tolerant parsing, and a failure carries the session id for a resume (the text route, hardened; unmeasured)
+- notes/items/alignment-openai-com-scaling-code-verification.md: a reviewer plugin passes a strict verdict schema; the core still parses free text
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -35,3 +36,5 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b28: finding-tool-rejects-out-of-scope (technique) attached; statement unchanged
 - 2026-11-16 b28: harness-builds-the-command (technique) attached; statement unchanged
 - 2026-11-16 f-b25: edit-format-raised-patch-apply detached (verifier b25, log 3173): SWT-Bench compares two text formats, so it does not test typed tool calls; moved to deterministic-baseline-first; statement unchanged
+- 2026-11-16 b32: refined with OpenAI's code-verification post; statement unchanged
+- 2026-11-16 b32: json-mode-skipped-reasoning, schema-in-prompt-cut-math-scores and parse-failures-not-the-format-gap (evidence-), json-fine-on-classification and structured-output-rerun-equal-or-better (evidence+), answer-in-prose-then-convert (technique) attached from "Let Me Speak Freely?"; statement unchanged

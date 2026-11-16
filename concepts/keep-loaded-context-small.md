@@ -71,3 +71,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b31: reminder-catalog-by-run-mode (technique) attached from the Letta repo; statement unchanged
 - 2026-11-16 b31: frozen-capped-memory-snapshot (technique) attached from Hermes Agent; statement unchanged
 - 2026-11-16 b31: per-file-context-budgets (technique) attached from OpenClaw; statement unchanged
+- 2026-11-16 b32: volatile-system-prompt-broke-cache (evidence+) attached from agent-context-lab; statement unchanged
+- 2026-11-16 b32: four-tool-harness-on-frontier and personal-config-tax (evidence+), first-call-context-ledger-row (technique) attached from HarnessTax; statement unchanged
+- 2026-11-16 b32: hunk-to-enclosing-function-context (technique) attached from BitsAI-CR; statement unchanged
+- 2026-11-16 b32: review-guidelines-mattered-most (evidence+) attached from RovoDev Code Reviewer; statement unchanged
+- 2026-11-16 b32: skill-compression-cut-input (evidence+) attached from SkillReducer; statement unchanged

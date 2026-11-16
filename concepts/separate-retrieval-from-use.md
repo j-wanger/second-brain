@@ -63,3 +63,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-16 b31: refined with ai-memory (counted line; agentskills gloss shortened for room, wording only); statement unchanged
 - 2026-11-16 b31: refined with anthropics/skills (counted line; one older gloss shortened for room, wording only); statement unchanged
 - 2026-11-16 b31: retrieval-or-answerer-miss (technique) attached from Basic Memory; statement unchanged
+- 2026-11-16 b32: probe-text-then-check-behaviour (technique) attached from agent-context-lab; statement unchanged

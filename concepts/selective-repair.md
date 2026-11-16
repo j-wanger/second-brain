@@ -24,3 +24,4 @@ Score a cleanup on both sides: the bad entry no longer acts as guidance, and eve
 - 2026-11-16 b11: refined with Understanding Test Deletion; redundant-test-deletion-lost-coverage and redundant-means-no-unique-kill attached; statement unchanged
 - 2026-11-16 b11: reduced-suites-miss-real-failures attached; statement unchanged
 - 2026-11-16 b29: refined with the StrykerJS 5 post; statement unchanged
+- 2026-11-16 b32: unique-line-coverage-score and sole-run-files-before-deleting (technique) attached from MultiFileTest; statement unchanged

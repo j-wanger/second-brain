@@ -20,6 +20,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - quote-bound-judgment
 - refine-to-green-overfits
 - review-checks-correctness-not-need
+- review-only-the-anomalies
 - self-correction-needs-external-signal
 - union-of-checkers-catches-more
 

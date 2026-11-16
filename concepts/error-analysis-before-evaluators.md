@@ -39,3 +39,5 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-16 b24: ask-judge-for-borderline-cases and model-clustering-rounds (techniques) attached from Docent; statement unchanged
 - 2026-11-16 b26: refined with NITR; statement unchanged
 - 2026-11-16 b29: child label-first-unrecoverable-step created from AgentRx; statement unchanged
+- 2026-11-16 b32: flaky-tests-fail-in-groups (evidence+) and group-tests-by-failing-run-set (technique) attached from Systemic Flakiness; statement unchanged
+- 2026-11-16 b32: flaky-build-categories (evidence+) attached from Flaky Builds in GitHub Actions; statement unchanged
