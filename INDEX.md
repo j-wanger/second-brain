@@ -86,11 +86,11 @@ When a single reported score is taken at face value, it overstates the system (l
 - score-final-state: In a multi-turn run, judge what holds at the end. Crediting a check that passed in any turn rewards work that was right once and later broken. [evidence: 4]
 - small-gaps-need-intervals: Run repeats or compute intervals and report the spread with each score. On a few hundred items, gaps of a few points are often noise, and a ranking without spread cannot tell. [evidence: 69]
   - judge-eval-by-signal-to-noise: Applied to choosing an eval: whether it can rank options depends on the spread between compared systems divided by one system's rerun noise. Neither alone predicts it; raise the ratio by dropping noisy items or scoring continuously. [evidence: 7]
-  - many-comparisons-inflate-the-best: When many variants are compared, in one round, across rounds, or by rechecking each until it looks good, chance wins add up, so the best looks better than it is. A test sized for one comparison does not cover this. [evidence: 12]
+  - many-comparisons-inflate-the-best: When many variants are compared, in one round, across rounds, or by rechecking each until it looks good, chance wins add up, so the best looks better than it is. A test sized for one comparison does not cover this. [evidence: 11]
   - small-n-needs-exact-intervals: Applied to evals of fewer than a few hundred items: mean plus or minus 1.96 standard errors is too narrow and collapses at 0 or N successes. Use a Wilson or Beta-posterior interval instead. [evidence: 3]
   - zero-count-bounds-the-rate: Applied to a zero count: no events in n independent trials does not mean no risk, since the 95% upper bound on the rate is about 3/n. Report that bound beside every zero. [evidence: 6]
 - test-defenses-against-adaptive-attackers: Judge a defense against injection or jailbreaks by an attacker who knows its design and adapts to it. Near-zero success against a fixed attack set says little about what an adapting attacker achieves. [evidence: 4]
-- trivial-baseline-beside-skewed-scores: When one label dominates the data, a classifier can score high accuracy or F1 by always giving that label. Print the score of that trivial answer beside every rate. [evidence: 4]
+- trivial-baseline-beside-skewed-scores: When one label dominates the data, a classifier can score high accuracy or F1 by always giving that label. Print the score of that trivial answer beside every rate. [evidence: 5]
 - also relevant: grader-surfaces-uncertainty, label-independent-of-compared-systems, measure-checker-on-a-panel, record-harness-version, regularize-search-moves, rescore-earlier-tasks-after-evolving
 
 ## missing-information
@@ -106,7 +106,7 @@ When the information an agent needs was never given or the request is ambiguous,
 ## repeated-mistakes
 When an agent has failed, been corrected, or solved a similar task before, it repeats the same mistake or re-derives the same fix.
 
-- enforce-advice-at-action-points: An agent that has a correction in memory or prompt often repeats the mistake. Attach the advice to the moments it applies (before an action, on an artifact, at delivery) as a check that can send work back. [evidence: 46]
+- enforce-advice-at-action-points: An agent that has a correction in memory or prompt often repeats the mistake. Attach the advice to the moments it applies (before an action, on an artifact, at delivery) as a check that can send work back. [evidence: 45]
 - (self-correction-needs-external-signal: unchecked-verdicts)
   - feedback-names-the-failure: The outside check should return the failing case and why it failed, not only a pass rate. The agent acts more directly on a named error than on a number. [evidence: 24]
 - freeze-accepted-stages: In a chained agent pipeline, check each stage when it finishes and freeze it once accepted, so a retry redoes only the stage that failed. One check at the end, even with many retries, may recover nothing. [evidence: 1]
@@ -124,7 +124,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - regularize-search-moves: A harness search can climb its evolve set while out-of-distribution gains shrink. Keep the edit space open but regulate how the search moves: few edits per candidate, no gain accepted inside run-to-run noise, no added cost without gain. [evidence: 7]
 - (score-final-state: misleading-scores)
   - rescore-earlier-tasks-after-evolving: Applied to an agent improved over a sequence of task types: re-score every earlier task set after each later stage. Evolving on a new task can erase earlier gains, most when the task types differ. [evidence: 3]
-- search-from-an-archive: When an agent searches over its own harness or prompts, keep varied variants in an archive and draw parents from it, weighting good and little-explored ones, rather than only improving the current best. Whether it beats greedy search is disputed. [evidence: 17]
+- search-from-an-archive: When an agent searches over its own harness or prompts, keep varied variants in an archive and draw parents from it, weighting good and little-explored ones, rather than only improving the current best. Whether it beats greedy search is disputed. [evidence: 18]
   - mutation-reads-the-population: Applied to the proposal step: the agent proposing the next change reads outcomes from every evaluated variant on the task, including those never eligible as parents, not only the chosen parent. Parent selection stays as it was. [evidence: 8]
   - promote-loosely-select-at-the-end: Applied to a search with several goals, such as quality and cost: promote a candidate that improves any goal within tolerance, and apply the deployment preference only once, at the end. Applied every step, it rejects stepping stones. [evidence: 2]
 - search-memory-as-tested-factors: When a search over programs or prompts keeps memory of past candidates, store named factors each candidate has or lacks, and test each factor's effect on score before steering by it. Free-text summaries of past candidates are the weaker form. [evidence: 6]
@@ -186,7 +186,7 @@ When an agent reads text an attacker can influence (a web page, an issue, a tool
 
 - content-keeps-its-trust-tier: Content entering an agent's prompt keeps the trust tier of its source and is never promoted: tool, file and web output never speaks in the operator's or user's voice. [evidence: 3]
 - keep-private-values-out-of-context: A private value in an agent's context can surface in its tool calls, such as commit metadata or request headers, with no attacker involved. Keep it out: the owner inspects such values, and guards print fixed messages, never the value. [evidence: 5]
-- lethal-trifecta: An agent that can read private data, reads content an attacker can influence, and can send data out can be made to leak that data, since models cannot separate instructions from data. Remove one of the three. [evidence: 10]
+- lethal-trifecta: An agent that can read private data, reads content an attacker can influence, and can send data out can be made to leak that data, since models cannot separate instructions from data. Remove one of the three. [evidence: 9]
 - also relevant: agent-writable-state-is-attack-surface, fixed-boundary-over-approvals, test-defenses-against-adaptive-attackers
 
 ## wasted-model-calls

@@ -1,5 +1,6 @@
 ---
 name: A gate valid under endless monitoring caught real effects slowly
+status: dropped
 kind: finding
 attached_to:
   - {to: many-comparisons-inflate-the-best, as: evidence-}
@@ -11,3 +12,4 @@ The price of covering every look is power: a funded anytime-valid gate caught a 
 
 ## History
 - 2026-11-16 b20: created from PROMOTE; limits the idea's remedy, not its claim
+- 2026-11-16 f-b20: dropped (verifier b20, log 2368: low power of the remedy does not limit the claim that chance wins add up); the power cost now sits in the Sources line of funded-candidate-wealth

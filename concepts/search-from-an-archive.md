@@ -45,3 +45,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 b21: stall-slot-for-untried-component (technique) attached from RRSI; statement unchanged
 - 2026-11-16 b21: refined with Reef (counted line); statement unchanged
 - 2026-11-16 b21: DGM repo study added to the DGM Implementations line (patch-chain lineage) and the counted line (unchecked selection code); statement unchanged
+- 2026-11-16 f-b20: pure-function-selection-rules (technique) attached from OpenEvolve (verifier b20, log 2433: the strategy boundary was logged as a refine but not stored); statement unchanged

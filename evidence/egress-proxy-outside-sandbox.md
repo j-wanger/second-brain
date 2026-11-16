@@ -8,8 +8,8 @@ The sandbox's only network path is a unix socket to a proxy outside it, which en
 
 ## Sources
 - notes/items/anthropic-com-engineering-claude-code-sandboxing.md: sandbox-runtime's host-side HTTP and SOCKS proxies; interactive mode asks the user about new domains; read, not run
-- notes/items/gh-antfu-dev-container.md: agent services join only an internal Docker network; the broker joins both with IP forwarding off and is reached through proxy environment variables and its public CA
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post
 - 2026-11-16 b20: Sources line from antfu/dev-container
+- 2026-11-16 f-b20: antfu/dev-container Sources line removed (verifier b20, log 2448: open egress by default, no private-address refusal and no unix-socket path, so it does not support this statement); now a counted line on fixed-boundary-over-approvals

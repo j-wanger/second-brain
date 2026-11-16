@@ -70,3 +70,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b19: refined with the guidance-timing audit (counted line; two tail glosses shortened for room); editor-only-gate-missed-changes (evidence+) attached; statement unchanged
 - 2026-11-16 b20: fact-forcing-gate-unconfirmed (evidence-) attached from ECC; statement unchanged
 - 2026-11-16 f-b19: editor-only-gate-missed-changes changed from evidence+ to evidence- (verifier b19: a tool-name action point misses other write routes); statement unchanged
+- 2026-11-16 f-b20: fact-forcing-gate-unconfirmed (evidence-) detached (verifier b20: an underpowered, unconfirmed gain is no verdict against the idea); statement unchanged
