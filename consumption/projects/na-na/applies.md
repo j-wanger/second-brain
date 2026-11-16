@@ -321,3 +321,19 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - fork-state-per-stage: na-na cells start from a fresh workspace on every attempt, never one reused across retries
 - fixed-boundary-over-approvals: copy OpenHands' docker run flags (non-root, cap-drop ALL, no-new-privileges, core=0, pids and memory caps, loopback-only port, three named mounts) and add the network limit to the model endpoint it lacks
 - independent-verifier: a "verifier-is-read-only" rule for the builder: it must not edit hidden tests or grader expectations, and reports a mismatch instead
+- find-ambiguity-by-divergent-readings: sample about 20 implementations per module from intent plus interface, cluster them on generated inputs, and fix any intent with more than one cluster before scoring test designers
+- check-the-scoring-instrument: per planted bug compute catch rate, catch rate by a fixed smoke suite and point-biserial with suite totals, to find dead or equivalent bugs, once about 20 suite runs exist
+- measure-checker-on-a-panel: add a per-test column (sign from passing both correct implementations, magnitude from fraction of mutants killed) and the suite's mu beside mutants caught
+- check-the-scoring-instrument: run degenerate suites (empty file, expect(true), throws on import, fails every case) through the track T grader; each must score zero catches
+- bound-eval-sandbox-by-information: the agent sandbox holds neither the mutants nor the grader's tests, not even in a locked archive (the SWE-Lancer failure)
+- planted-ground-truth: rate each planted bug's difficulty as the share of the fixed baseline-suite panel that misses it; try 10-20 feature-adding builder runs on one module as a second bug source and compare catch rates
+- planted-ground-truth: inverse-mutation check on multi-hunk planted bugs (revert each hunk alone; some catching test must flip, or the hunk is noise)
+- mutation-reads-the-population: proposer brief names the nearest discarded gene from the ledger and says how the new one differs; edit an existing gene before adding one
+- obligations-before-prohibitions: score track B builders on recall (new holdout tests fixed) and precision (previously passing tests broken) separately
+- passing-code-still-erodes: a per-module structural rule file (e.g. tests import the shared fixture helper, threshold on repeated setup blocks) beside mutant kills, with a structure-only fail rate; only after a run shows that rate is above zero
+- measure-checker-on-a-panel: run designer tests on 4-6 mechanical AST rewrites of the reference (renames, operand swap, if split, for/while); a test failing a rewrite is overfit; audit the B holdout with surviving wrong variants once per module
+- find-ambiguity-by-divergent-readings: log which intent sentence each false-failing designed test traces to, so unclear intent is told apart from a weak designer
+- planted-ground-truth: add a trigger condition and an L1/L2/L3 difficulty to each of the 72 mutants; score each test function alone and report useful functions over total
+- holdout-matches-the-claim: harvest track B outputs that run but fail a hidden test into a held-out bug split and report track T catch rate per bug source
+- mutation-reads-the-population: give GEPA-style reflection the champion and variant transcripts on each discordant training cell; run with and without for a few generations and count genes surviving the sign test
+- measure-checker-on-a-panel: score each generated test against each planted mutant and split every non-kill into reached-but-passed and never-reached using Stryker per-test coverage

@@ -27,3 +27,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-16 b16: full-partial-no-resolution (technique) attached from SWE-rebench; statement unchanged
 - 2026-11-16 b17: refined with SWE-rebench V2; statement unchanged
 - 2026-11-16 b21: regression-gate-on-base-passes (technique) attached from SWE-sweep; statement unchanged
+- 2026-11-16 b26: do-nothing-agent-scored-38 (evidence+) and require-actions-for-pass (technique) attached from the ABC checklist paper; statement unchanged

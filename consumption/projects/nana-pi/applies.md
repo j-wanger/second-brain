@@ -110,3 +110,4 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - retry-only-on-the-cause: copy the resume guard: before a rerun green counts as a flake, check whether the failing test file is in the landed change; if it is, call it suspect and keep main red
 - preregister-runs-keep-failures: count first-attempt green legs (run_attempt) so the flake rate stays visible once reruns stop blocking lands; count one failure per commit, not per leg
 - checks-judged-by-action: a green-rate threshold needs a bound action, such as a file with two rerun passes taking the next fix slot; no daily issue, and no two-change threshold at a few lanes a day
+- measure-checker-on-a-panel: a standing safety-mutant list (guard line, replacement, test that must fail) run by test-reduction lanes before review, starting from the two recorded guard-test cuts

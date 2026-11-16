@@ -1,0 +1,15 @@
+---
+name: Judge benchmark items by a fitted item response model
+aliases: [item response theory, IRT item audit]
+kind: technique
+attached_to:
+  - {to: judge-eval-by-signal-to-noise, as: technique}
+---
+Fit a four-parameter item response model to the system-by-item pass matrix and judge each item by its difficulty, discriminability, guessing rate and feasibility ceiling, then keep the items that carry the most information.
+
+## Sources
+- notes/items/arxiv-org-abs-2505-15055.md: PSN-IRT over 12 models and 41,871 items; it predicted held-out cells at 0.80 accuracy and 0.85 AUC against about 0.72 for classical fits, rank stability tau 1.0 against 0.97
+- notes/items/arxiv-org-abs-2505-15055.md: text embeddings and a GNN for items did worse than one-hot item ids, since similar item text does not mean similar measurement behaviour
+
+## History
+- 2026-11-16 b26: created from PSN-IRT

@@ -9,7 +9,9 @@ Rerun the suite at each snapshot and record newly failed = tests passing at the 
 ## Sources
 - notes/items/arxiv-org-abs-2608-00267.md: LoopsBench regression_harness.py, observation_history.jsonl; snapshots run in a second container when the diff grows past a threshold; no re-run before counting, so a flapping test counts twice
 - notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md: the AHE repo keeps a 9-state per-task transition matrix between iterations and labels tasks stable pass, stable fail or unstable after 3+ iterations
+- notes/items/arxiv-org-abs-2603-13428.md: SWE-Milestone tracks each pass-to-fail test forward across milestones as root, inherited, missing or healed; root causes labelled by a model judge
 
 ## History
 - 2026-11-16 b13: created from LoopsBench
 - 2026-11-16 b21: Sources line from the AHE repo; statement unchanged
+- 2026-11-16 b26: Sources line from SWE-Milestone; statement unchanged

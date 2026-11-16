@@ -17,3 +17,5 @@ An agent that conditions on its own earlier output before anything has checked i
 
 ## History
 - 2026-11-16 f-b14: created from evidence/own-earlier-code-order-hurt (b14, Commit0), which verifier b14 judged an item no idea covered (b14 store_gap), wrongly attached to build-on-what-the-workspace-holds
+- 2026-11-16 b26: sequential-milestones-score-far-lower (evidence+) attached from SWE-Milestone; statement unchanged, since the drop mixes regression counting with building on wrong code
+- 2026-11-16 b26: evidence attached from NITR; statement unchanged

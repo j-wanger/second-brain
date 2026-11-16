@@ -10,6 +10,7 @@ When the information an agent needs was never given or the request is ambiguous,
 - abstain-when-unsupported
 - ask-before-acting-when-ambiguous
 - build-on-what-the-workspace-holds
+- find-ambiguity-by-divergent-readings
 - share-full-traces-between-agents
 - single-writer-agents
 - tool-output-states-its-limits

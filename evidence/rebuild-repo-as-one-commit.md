@@ -9,7 +9,9 @@ Before the agent starts, clean untracked files, delete hidden tests, remove ever
 ## Sources
 - notes/items/arxiv-org-abs-2609-08149.md: _isolate_agent_repository; an earlier community fix only deleted refs
 - notes/items/gh-facebookresearch-swe-sweep.md: SWE-sweep deletes every .git, makes a one-commit baseline and runs the agent phase with no network
+- notes/items/arxiv-org-abs-2512-18552.md: Self-Play SWE-RL deletes .git and commits fresh so the solver cannot read the fix
 
 ## History
 - 2026-11-16 b18: created from SWE-Bench Pro Verified
 - 2026-11-16 b21: Sources line from SWE-sweep; statement unchanged
+- 2026-11-16 b26: Sources line from Self-Play SWE-RL; statement unchanged

@@ -1,0 +1,13 @@
+---
+name: Retry an overflowing proposer call with less trace
+kind: technique
+attached_to:
+  - {to: keep-loaded-context-small, as: technique}
+---
+When the proposer call fails on context length, retry with tighter head and tail truncation of each trace and fewer failures, ending with the single shortest failure.
+
+## Sources
+- notes/items/arxiv-org-abs-2603-02766.md: EvoSkill _mutate_with_fallback, 60k/60k characters down to 5k/2k with 2 failures; the note calls it machinery for a problem not yet hit
+
+## History
+- 2026-11-16 b26: created from EvoSkill

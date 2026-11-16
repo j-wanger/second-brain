@@ -22,6 +22,7 @@ Before building evaluators, read real traces, note the first thing that went wro
 - notes/items/arize-com-resources-agent-evals-from-traces.md: a vendor tutorial: read traces end to end, open-code defects, group them by axial coding, rank categories by frequency and severity, one evaluator each (unmeasured)
 - notes/items/arxiv-org-abs-2510-11977.md: model rubric analysis of transcripts, spot-checked by hand, only proposes failure classes; deterministic checks then grade them (the note's recommendation, unmeasured)
 - notes/items/arxiv-org-abs-2604-11641.md: CodeTraceBench labels each failed run by tracing back from the failing test to the first wrong decision, typed from a fixed list; 15% double-labelled
+- +1 more like these: notes/items/arxiv-org-abs-2603-27745.md (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from evals-skills; no idea in the store covers choosing what to measure
@@ -35,3 +36,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-16 f-b15: the two-reviewers code-versus-judge rule removed from the Arize line and moved to deterministic-baseline-first (verifier b15: that idea is its home); statement unchanged
 - 2026-11-16 b17: refined with CodeTracer; statement unchanged
 - 2026-11-16 b22: group-failures-by-first-line (technique) attached from Node.js reliability reports; statement unchanged
+- 2026-11-16 b26: refined with NITR; statement unchanged

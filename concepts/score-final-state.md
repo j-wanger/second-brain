@@ -13,6 +13,7 @@ In a multi-turn run, judge what holds at the end. Crediting a check that passed 
 ## Implementations
 - notes/items/arxiv-org-abs-2605-14678.md: pi-Bench merges checklist scores with an OR across turns (the case to avoid)
 - notes/items/arxiv-org-abs-2608-00267.md: LoopsBench keeps each passed unit's tests active for the rest of the run, so later work that breaks it counts as a regression event
+- notes/items/arxiv-org-abs-2603-13428.md: SWE-Milestone runs milestones in sequence on one persistent codebase, so each starts from the agent's own earlier work and its regressions count
 
 ## History
 - 2026-11-15 b3: created from pi-Bench
@@ -21,3 +22,4 @@ In a multi-turn run, judge what holds at the end. Crediting a check that passed 
 - 2026-11-16 b14: evaluate-each-commit (technique) attached from Commit0; statement unchanged
 - 2026-11-16 b14: regression-breakage-sinks-strict-pass (evidence+) attached from the SlopCodeBench post; statement unchanged
 - 2026-11-16 b22: one-scoring-mode-per-task (technique) attached from the METR Task Standard; statement unchanged
+- 2026-11-16 b26: refined with SWE-Milestone; statement unchanged; sequential-milestones-score-far-lower and regressions-cap-long-runs (evidence+) attached
