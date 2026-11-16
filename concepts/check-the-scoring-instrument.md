@@ -27,3 +27,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b10: exit-cuts-piped-output (evidence+) and two techniques attached from the Node process I/O docs; statement unchanged
 - 2026-11-16 b10: repeat-and-shuffle-suite (technique) attached from Test Desiderata; statement unchanged
 - 2026-11-16 b10: refined with the AGENTS.md format note; statement unchanged
+- 2026-11-16 f-b9: cost-per-correct-result detached (verifier b9: a cost denominator is a metric design choice, covered by cost-beside-accuracy); statement unchanged

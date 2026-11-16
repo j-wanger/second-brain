@@ -19,7 +19,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/andymadge-com-2026-03-10-git-hooks-comparison.md: moving a scan from a remembered rule into a pre-push hook makes the check fire at the push, so the reminder text can go (unmeasured)
 - notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md: a context rule forbidding the account email relies on compliance; the control moves to a deterministic check at the Git boundary (unmeasured)
 - notes/items/gh-bretfisher-agent-concurrency.md: the repo's AGENTS.md uses trigger-scoped lines, before changing X read Y (unmeasured)
-- +7 more like these: notes/items/gh-dagoste-squadra.md (registry refuses stale-hash reviews and closes without a passing proof); notes/items/git-scm-com-docs-githooks.md, notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md, notes/items/gh-awslabs-git-secrets.md, notes/items/gh-evilmartians-lefthook-issues-1612.md, notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (a push hook replaces a remembered scan step); notes/items/gh-kensuh-open-agent-harness.md (loop stops for a human when a finding class repeats after correction)
+- +7 more like these: notes/items/gh-dagoste-squadra.md (registry refuses stale-hash reviews and closes without a passing proof); notes/items/git-scm-com-docs-githooks.md, notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md, notes/items/gh-awslabs-git-secrets.md, notes/items/gh-evilmartians-lefthook-issues-1612.md (a push hook replaces a remembered scan step); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (the launching tool, not memory, picks try-jobs); notes/items/gh-kensuh-open-agent-harness.md (loop stops for a human when a finding class repeats after correction)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -40,3 +40,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b9: refined with the rustc-dev-guide CI page; statement unchanged
 - 2026-11-16 f-b8: Squadra line moved here from guard-the-boundary-out-of-reach (verifier b8: a check at delivery that can send work back); statement unchanged
 - 2026-11-16 b10: recurring-class-scan-replayed (evidence+) attached from the Node batch-file spawning docs; statement unchanged
+- 2026-11-16 f-b9: rustc-dev-guide tail entry regrouped under its own note (verifier b9: the source never says a push hook replaces a scan step; it says a remembered local run or try-job line should be decided by the launching tool); statement unchanged

@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
+  - {to: benchmark-contamination, type: overlaps, why: "shared: test answers reaching the model inflate the score; differs: there through training data, here through learned memory or context helpers"}
   - {to: score-decisions-as-made, type: overlaps, why: "shared: later information must not flatter the score; differs: here it leaks into the agent's context, there into grading its past decisions"}
   - {to: induce-routines-from-successes, type: supports, why: bounds where lessons may be learned}
   - {to: precompute-before-the-question, type: supports, why: bounds what the offline pass may see}
@@ -45,3 +46,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-16 b9: observed-coding-reward-hacks (evidence+) attached from the CoT monitoring paper; statement unchanged
 - 2026-11-16 b10: child bound-eval-sandbox-by-information created (eval-sandbox post); statement unchanged
 - 2026-11-16 b10: benchmark-canary-and-gated-posting (technique) attached from OpenAI's SWE-bench post; statement unchanged
+- 2026-11-16 f-b9: models-reproduce-gold-patches and contamination-auditor-agent moved to the new idea benchmark-contamination, overlaps relation added (verifier b9: pretraining contamination is not a leak through learned memory or helpers); statement unchanged

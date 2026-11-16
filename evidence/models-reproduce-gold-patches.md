@@ -3,7 +3,7 @@ name: An auditor agent got frontier models to reproduce gold patches
 aliases: [benchmark contamination probe]
 kind: finding
 attached_to:
-  - {to: freeze-memory-before-scoring, as: evidence+}
+  - {to: benchmark-contamination, as: evidence+}
 ---
 Probing one public benchmark, an auditor agent got three frontier models to reproduce gold patches and sometimes task IDs; canary strings did not help because the source repositories carry none. A newer benchmark showed only weak familiarity.
 
@@ -15,3 +15,4 @@ Probing one public benchmark, an auditor agent got three frontier models to repr
 ## History
 - 2026-11-16 b9: created from the SWE-bench Verified retirement writeup
 - 2026-11-16 b10: Sources line from OpenAI's post; statement unchanged
+- 2026-11-16 f-b9: reattached from freeze-memory-before-scoring to the new idea benchmark-contamination (verifier b9: no idea covered pretraining contamination; the gap makes the outcome new, not attach to the nearest idea)

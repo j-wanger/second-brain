@@ -20,3 +20,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper; no idea covered optimizing against the detector; monitor-pressure-hides-hacks and cot-monitor-recall attached
 - 2026-11-16 b9: overlaps relation to test-defenses-against-adaptive-attackers; rl-attacker-games-rater (evidence+) attached from The Attacker Moves Second; statement unchanged
+- 2026-11-16 f-b9: rl-attacker-games-rater detached and moved to search-on-denser-proxy as evidence- (verifier b9: the gamed rater was the objective, not a misbehavior detector); statement unchanged

@@ -48,3 +48,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b10: evidence attached from the reasoning-cost study; statement unchanged
 - 2026-11-16 b10: child checker-sees-intent-not-code created; judge-direction-bias (evidence+) attached (LLM-generated oracles paper); statement unchanged
 - 2026-11-16 b10: agent-auditors-undercount-broken-tasks (evidence+) attached from OpenAI's SWE-bench posts; statement unchanged
+- 2026-11-16 f-b9: observed-coding-reward-hacks (evidence+) attached from the CoT monitoring paper (verifier b9: most of its hacks tamper with or exploit a grader in the agent's reach); statement unchanged

@@ -1,0 +1,17 @@
+---
+name: A public benchmark's score can reflect memorised answers
+aliases: [pretraining contamination, benchmark contamination]
+kind: principle
+parent: null
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: freeze-memory-before-scoring, type: overlaps, why: "shared: test answers reaching the model inflate the score; differs: here through training data, there through learned memory or context helpers"}
+---
+A public benchmark's score can reflect answers the model memorised in training rather than skill. Probe the model for familiarity with the test answers before trusting the score.
+
+## Implementations
+- notes/items/latent-space-reading-end-swe-bench-verified.md: the benchmark's maintainers stopped reporting its score once probing found memorised answers, and recommend a successor with less detected contamination, for relative comparison, not proof of none (unmeasured)
+
+## History
+- 2026-11-16 f-b9: created from the SWE-bench Verified retirement writeup (verifier b9: the b9 resolver's store_gap said no idea covered pretraining contamination, so the outcome is new); models-reproduce-gold-patches (evidence+) and contamination-auditor-agent (technique) moved here from freeze-memory-before-scoring; post-cutoff-and-leak-filter (technique) also attached

@@ -15,3 +15,4 @@ When the strict metric is too sparse to reward small changes, optimise a denser 
 ## History
 - 2026-11-16 f-b7: created from evidence/dense-proxy-during-search (b7), which verifier b7 judged a claim about which signal a search climbs, stored as a technique on search-from-an-archive (about drawing parents, not the metric)
 - 2026-11-16 b9: binary-score-search-random (evidence+) attached from The Attacker Moves Second; statement unchanged
+- 2026-11-16 f-b9: rl-attacker-games-rater (evidence-) attached from The Attacker Moves Second (verifier b9: a dense model rater used as the optimization signal was gamed); statement unchanged
