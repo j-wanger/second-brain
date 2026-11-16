@@ -40,3 +40,5 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-16 b27: failure-classifier-quotes-verbatim (technique) attached from TestSuiteBench; statement unchanged
 - 2026-11-16 b28: refined with Proven (counted line); statement unchanged
 - 2026-11-16 b28: evidence-predicate-judge (technique) attached; statement unchanged
+- 2026-11-16 b30: composer-cites-trajectory-evidence (technique) attached from Harness^2; statement unchanged
+- 2026-11-16 b30: point-of-use-memory-judge (technique) attached from MemUse; statement unchanged

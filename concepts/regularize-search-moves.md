@@ -41,3 +41,4 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 2 lines counted; SkillHone and JevHarness moved into the count line
 - 2026-11-16 b27: refined with the batched GEPA paper; statement unchanged
 - 2026-11-16 b28: refined with the EvoSkill repo (counted line, the case to avoid: any-margin frontier entry and large single edits); one counted gloss shortened for room; statement unchanged
+- 2026-11-16 b30: cost-breaks-ties-only (technique) attached from Context Language Models; statement unchanged

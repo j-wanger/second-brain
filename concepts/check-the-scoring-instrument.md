@@ -114,3 +114,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b28: dedupe-assertions-by-ast (technique) attached; statement unchanged
 - 2026-11-16 b28: paper-pareto-code-scalar (evidence+) attached; statement unchanged
 - 2026-11-16 b29: refined with the ABC repo (counted line; two glosses shortened for room, no source dropped); statement unchanged
+- 2026-11-16 b30: turn-metric-not-portable (evidence+) attached from the two-agent context-file ablation; statement unchanged
+- 2026-11-16 b30: token-log-near-zero (evidence+) attached from the LSP-versus-grep study; statement unchanged

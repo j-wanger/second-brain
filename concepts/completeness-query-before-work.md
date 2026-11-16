@@ -16,3 +16,4 @@ Applied to a change spread over many sites: finding every site is the hard part,
 
 ## History
 - 2026-11-16 b12: created from Sourcegraph's large-scale changes post, as a child of grade-by-world-evidence (the query's result is world state, not the maker's report)
+- 2026-11-16 b30: recall-ceiling-is-thoroughness (evidence+) attached from the LSP-versus-grep study; statement unchanged

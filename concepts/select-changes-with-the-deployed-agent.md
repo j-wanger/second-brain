@@ -18,6 +18,8 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - bound: notes/items/arxiv-org-abs-2610-38610.md: 7-8B open models in text games with single-step repairs; whether frontier coding agents show the same reversals is untested
 - notes/items/arxiv-org-abs-2608-13867.md: do not lower temperature to cut evaluation variance: it changes the system being measured (unmeasured)
 - notes/items/gh-rsi-gear-gear.md: a strong meta agent proposes harness edits from failed trajectories, and each candidate is scored by runs of the cheaper task agent it is for (unmeasured)
+- notes/items/arxiv-org-abs-2610-11007.md: score a rule by its value inside the whole loaded file, not alone; solo value overstates it under dilution (theory)
+- notes/items/arxiv-org-abs-2610-20959.md: one baseline agent with three context switches across 7 models; a technique's sign follows the model's habit, and the strongest models are most often made worse
 
 ## History
 - 2026-11-16 b11: created from Repairs for Whom; partial overlap with record-harness-version
@@ -29,3 +31,7 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-16 b23: refined with Gear; statement unchanged
 - 2026-11-16 b25: few-shot-method-split-by-model (evidence+) attached from TDD-Bench Verified; statement unchanged
 - 2026-11-16 b28: shadow-runs-on-live-sample (technique) attached; statement unchanged
+- 2026-11-16 b30: skill-effect-flips-across-harnesses (evidence+) attached from SWE-Skills-Bench; statement unchanged
+- 2026-11-16 b30: refined with the always-loaded context curation paper; statement unchanged
+- 2026-11-16 b30: contrast-runs-as-edit-signal (technique) attached from Harness^2; statement unchanged
+- 2026-11-16 b30: refined with Same Context, Different Agents; orchestration-sign-by-model-habit (evidence+) and behaviour-group-from-ten-runs (technique) attached; statement unchanged

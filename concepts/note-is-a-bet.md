@@ -16,6 +16,9 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - notes/items/arxiv-org-abs-2605-12978.md: memory-collapse study: utility rises, peaks, then falls as lessons accumulate; pruning whole entries beat append-only (64.0 vs 50.0)
 - notes/items/gh-coldteadotai-abide.md: Abide lists rules checked 20 or more times that never fired, and switches off rules that never decide or fire on 60% of hunks
 - notes/items/arxiv-org-abs-2608-14036.md: a skill should stay only if paired runs show it beats its absence, since each adds its own misapplication mode (unmeasured)
+- notes/items/arxiv-org-abs-2607-10113.md: survey patterns: focused skill libraries beat comprehensive ones, even subsets; prune and merge are load-bearing at moderate size, monotonic growth the common failure (graded B/C, second-hand)
+- notes/items/arxiv-org-abs-2608-03392.md: more retained experience is not necessarily better; pruning sometimes beats accumulation, and items with small or negative removal contribution go up for retirement (survey, second-hand)
+- bound: notes/items/arxiv-org-abs-2610-11007.md: transcripts show compliance and harm of loaded rules but never their gain, and deleting the most-ignored rule is blind to value; retire by measured gain (theory)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -29,3 +32,8 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-16 b11: refined with the agent-skills study; statement unchanged
 - 2026-11-16 b12: futility-stop-count (technique) attached; statement unchanged
 - 2026-11-16 b21: shadow-then-rollback (technique) attached from dsh-soul; statement unchanged
+- 2026-11-16 b30: refined with the skill-library lifecycle survey (two survey patterns); statement unchanged
+- 2026-11-16 b30: refined with the self-evolving coding agents survey; statement unchanged
+- 2026-11-16 b30: bounded with the always-loaded context curation paper; explore-then-commit-edits (technique) attached; statement unchanged
+- 2026-11-16 b30: fact-lifecycle-gate (technique) attached from TokenEconomizer; statement unchanged
+- 2026-11-16 b30: few-memory-cards-did-most-harm (evidence+) attached from MemUse; statement unchanged

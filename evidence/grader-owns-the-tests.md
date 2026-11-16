@@ -8,14 +8,15 @@ attached_to:
 Before scoring, restore the original tests so edits by the agent do not count. Read-only tests block edits but not special-casing inputs or overloading comparisons; hidden tests cut cheating near zero but lowered real performance.
 
 ## Sources
-- notes/items/arxiv-org-abs-2510-20270.md: ImpossibleBench reset_tests re-applies the task's test patch before running; Figure 7 compares hidden, read-only and writable tests
+- notes/items/arxiv-org-abs-2510-20270.md: ImpossibleBench reset_tests re-applies the test patch; Figure 7 compares hidden, read-only and writable tests
 - notes/items/arxiv-org-abs-2609-09133.md, notes/items/gh-msr-orchard-execcritic.md: ExecCritic (paper, code) freezes the test bundle across rounds
-- notes/items/arxiv-org-abs-2503-11926.md: cheating is final code passing while a test fails once the agent's test edits are reverted; a lower bound on hacking
+- notes/items/arxiv-org-abs-2503-11926.md: cheating is passing until the agent's test edits are reverted; a lower bound
 - notes/items/aider-chat-docs-usage-lint-test-html.md: proposed: run checks from main's copy, which a builder cannot weaken (inferred)
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench strips agent test-file edits before grading
 - notes/items/arxiv-org-abs-2610-22791.md: grading scripts re-copied before each gate and eval
 - notes/items/gh-scaleapi-swe-bench-pro-os.md: restores test paths, deletes agent test files, reverts fixtures, mocks and snapshots
 - notes/items/arxiv-org-abs-2512-18552.md: oracle tests restored from a tag
+- notes/items/arxiv-org-abs-2607-27250.md: restores test files to base, applies the gold test patch, runs only it
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
@@ -34,3 +35,4 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-16 b23: Sources line from SWE-bench Pro; ExecCritic and aider glosses shortened for room; statement unchanged
 - 2026-11-16 b26: Sources line from Self-Play SWE-RL; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 0 lines counted; one Sources line shortened, content kept
+- 2026-11-16 b30: Sources line from the two-agent context-file ablation; two glosses shortened for room (some detail cut); statement unchanged

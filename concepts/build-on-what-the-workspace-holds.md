@@ -23,3 +23,4 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - 2026-11-16 b20: discoverable-trap-measured-nothing (evidence-) attached from ECC; statement unchanged
 - 2026-11-16 b24: one-line-made-agents-use-the-browser (evidence+) attached from SWEeper-Bench; statement unchanged
 - 2026-11-16 b26: evidence attached from NITR; statement unchanged
+- 2026-11-16 b30: answers-without-looking-wrong (evidence+) attached from Same Context, Different Agents; statement unchanged

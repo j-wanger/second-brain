@@ -1,0 +1,13 @@
+---
+name: Language-server queries silently returned partial references
+kind: finding
+attached_to:
+  - {to: tool-output-states-its-limits, as: evidence+}
+---
+One language server returned about a third of cross-file references, and a cold query at a definition in another returned 1 result until every file was opened, with nothing marking either as partial.
+
+## Sources
+- notes/items/arxiv-org-abs-2608-13568.md: jedi and pyright (warmup_references); a warmed index took about 15 s per episode
+
+## History
+- 2026-11-16 b30: created from the LSP-versus-grep study

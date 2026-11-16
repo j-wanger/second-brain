@@ -1,0 +1,13 @@
+---
+name: Cross trigger pointers with skill content as separate arms
+kind: technique
+attached_to:
+  - {to: separate-retrieval-from-use, as: technique}
+---
+Cross what the always-loaded file says about skills with what the skill holds: no pointer, a 'check skills' line only, guidance in the always-loaded file, and guidance moved out of the skill.
+
+## Sources
+- notes/items/blog-langchain-com-evaluating-skills.md: the LCC_CLAUDE_* treatments
+
+## History
+- 2026-11-16 b30: created from LangChain's Evaluating Skills

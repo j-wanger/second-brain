@@ -57,3 +57,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 b27: batched-reflective-proposals (technique) attached from the batched GEPA paper; statement unchanged
 - 2026-11-16 b28: best-per-goal-archive (technique) attached; statement unchanged
 - 2026-11-16 b29: refined with AFlow (counted line; GEPA gloss shortened for room); statement unchanged; uniform-plus-softmax-parent-pick, workflow-search-beat-manual attached; child evolve-the-mutation-instructions and tournament-overwrites-loser, evolved-prompts-beat-baselines-unmatched, fresh-from-description-operator from Promptbreeder
+- 2026-11-16 b30: two-lane-harness-proposals (technique) attached from Harness^2; statement unchanged

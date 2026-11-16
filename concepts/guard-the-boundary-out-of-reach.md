@@ -67,3 +67,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 14 lines counted
 - 2026-11-16 b27: refined with evalmut; statement unchanged
 - 2026-11-16 b28: refuse-out-of-bounds-written-test (technique) attached; statement unchanged
+- 2026-11-16 b30: network-block-held-hook-ignored (evidence+) attached from TokenEconomizer; statement unchanged

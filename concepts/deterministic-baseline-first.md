@@ -72,3 +72,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b28: model-call-on-search-stall (technique) attached; statement unchanged
 - 2026-11-16 b28: gate-model-test-rewrite-by-code (technique) attached; statement unchanged
 - 2026-11-16 b28: refined with Pynguin (counted line); statement unchanged
+- 2026-11-16 b30: facts-from-evidence-shapes (technique) attached from TokenEconomizer; statement unchanged

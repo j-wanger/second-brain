@@ -23,3 +23,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-16 b19: refined with the reproducible offline eval paper; rule-deletion-passed-sampled-gate (evidence+) and rule-gated-fitness (technique) attached; statement unchanged
 - 2026-11-16 b27: requirement-coverage-patch-audit (technique) attached from TestJack; statement unchanged
 - 2026-11-16 b27: clause-bound-mutants (technique) attached from SessionFarmer; statement unchanged
+- 2026-11-16 b30: per-rule-compliance-falls-with-load (evidence+) attached from the always-loaded context curation paper; statement unchanged

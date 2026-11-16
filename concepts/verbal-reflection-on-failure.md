@@ -36,3 +36,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-16 b23: contrastive-pair-reflection (technique) attached from DSPy; statement unchanged
 - 2026-11-16 b27: general-rule-reflection-prompt (technique) attached from skilled-proposer; statement unchanged
 - 2026-11-16 b28: solver-traces-drive-heuristics (evidence+) attached; statement unchanged
+- 2026-11-16 b30: cited-cause-full-rewrite-proposals (technique) attached from Context Language Models; statement unchanged

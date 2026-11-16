@@ -81,3 +81,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b27: refined with SkillMorph (counted line; one gloss shortened for room); statement unchanged
 - 2026-11-16 b28: unenforced-test-convention-partial (evidence+) attached; statement unchanged
 - 2026-11-16 b29: refined with the Trail of Bits mutation-testing skill (counted line; three glosses shortened for room); statement unchanged
+- 2026-11-16 b30: precondition-error-ignored (evidence-) attached from Skill or Skip; statement unchanged

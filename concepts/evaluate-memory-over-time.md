@@ -18,3 +18,4 @@ Score memory at several points as facts are added, changed and aged out, not in 
 
 ## History
 - 2026-11-16 s2: created in hub review v2 (signed off); sources taken from its attached evidence
+- 2026-11-16 b30: library-as-time-series-eval (technique) attached from the skill-library lifecycle survey; statement unchanged

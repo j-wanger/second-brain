@@ -50,3 +50,8 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b22: refined with Symphony (counted line); statement unchanged
 - 2026-11-16 b24: refined with Test Impact Analysis (counted line); voting gloss shortened for room, content kept; statement unchanged
 - 2026-11-16 b27: sample-one-trial-replay-witness (technique) attached from TestJack; statement unchanged
+- 2026-11-16 b30: cost-warning-changed-process (evidence+) attached from the two-agent context-file ablation; statement unchanged
+- 2026-11-16 b30: tokens-to-success (technique) attached from the LSP-versus-grep study; statement unchanged
+- 2026-11-16 b30: cache-credited-input (technique) attached from Skill Blocks; statement unchanged
+- 2026-11-16 b30: orchestration-sign-by-model-habit and budget-match-closed-little-gap (evidence+) attached from Same Context, Different Agents; statement unchanged
+- 2026-11-16 b30: failed-runs-overspend (evidence+) attached from TokenEconomizer; statement unchanged

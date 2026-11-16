@@ -64,3 +64,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 b27: run-diff-flags-dropped-questions (technique) attached from evalmut; statement unchanged
 - 2026-11-16 b28: drop-runs-using-known-shortcut (technique) attached; statement unchanged
 - 2026-11-16 b28: model-audit-of-passing-logs (technique) attached; statement unchanged
+- 2026-11-16 b30: keep-change-trajectory-with-inverses (technique) attached from the self-evolving coding agents survey; statement unchanged

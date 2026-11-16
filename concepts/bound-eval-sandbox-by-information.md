@@ -53,3 +53,5 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b26: refined with the ABC checklist paper; statement unchanged; locked-test-archive-overwritten (evidence+) attached
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 8 lines counted; glosses shortened, no source dropped
 - 2026-11-16 b28: refined with Open SWE (counted line); statement unchanged
+- 2026-11-16 b30: fatal-and-advisory-leak-scan (technique) attached from Agent Retrieval Bench; statement unchanged
+- 2026-11-16 b30: egress-locked-no-push-pod (technique) attached from the two-agent context-file ablation; statement unchanged

@@ -1,0 +1,13 @@
+---
+name: A cost warning in a context file changed process, not pass rate
+kind: finding
+attached_to:
+  - {to: cost-beside-accuracy, as: evidence+}
+---
+On one repo, a context-file warning that the full suite takes 20 minutes cut an agent's blind full-suite runs from 3.67 to 2.44 to 1.67 across arms and wall time about 24 percent, with pass rate flat.
+
+## Sources
+- notes/items/arxiv-org-abs-2607-27250.md: Table 2; the author flags it as exploratory
+
+## History
+- 2026-11-16 b30: created from the two-agent context-file ablation

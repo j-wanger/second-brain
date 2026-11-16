@@ -22,3 +22,5 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-16 b5: bounded with the grep-vs-embeddings post; statement unchanged; agent-driven keyword search may make ranking quality matter less on small corpora (unmeasured)
 - 2026-11-16 b7: bounded with the Cursor forum thread on removing semantic indexing; statement unchanged; semantic-search-gain-on-large-repos attached
 - 2026-11-16 b8: refined with qmd; statement unchanged; hybrid-stack-latency attached as a cost limit
+- 2026-11-16 b30: agentic-hybrid-skill-search (evidence+) attached from the skills-in-the-wild benchmark; statement unchanged
+- 2026-11-16 b30: lsp-gain-tracks-grep-false-positives and grep-beat-lsp-on-renames (evidence+) attached from the LSP-versus-grep study; statement unchanged

@@ -37,3 +37,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-16 b18: final-report-claims-compliance (evidence+) attached from HANDBOOK.md; statement unchanged
 - 2026-11-16 b24: hacker-knew-plan-broke-intent (evidence+) attached from METR's reward-hacking post; statement unchanged
 - 2026-11-16 b28: reviewer-has-no-write-tools (technique) attached; statement unchanged
+- 2026-11-16 b30: selectivity-prompt-failed (evidence+) attached from Skill or Skip; statement unchanged

@@ -24,3 +24,4 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - 2026-11-15 b3: refined with VitaBench 2.0; statement unchanged; a minimal two-call interface (evolve, read) for comparing backends
 - 2026-11-15 b3: refined with the always-on agents survey; widened with a govern step (validate, audit, roll back), the least-studied part
 - 2026-11-16 s2: hub review v2 applied (signed off): hub memory-recall-misses
+- 2026-11-16 b30: library-transition-operators (technique) attached from the skill-library lifecycle survey; statement unchanged

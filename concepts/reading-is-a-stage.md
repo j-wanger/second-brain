@@ -22,3 +22,7 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 - 2026-11-16 b11: each-experience-form-adds-a-failure and similar-distractors-hurt-picking (evidence+), retrieval-diagnostics-diverge-from-success (evidence-) attached; statement unchanged
 - 2026-11-16 b18: memory-systems-hurt-by-volume (evidence+) attached from VibeMemBench; statement unchanged
 - 2026-11-16 b22: chunk-transcript-with-task-header (technique) attached from METR inspect-agents; statement unchanged
+- 2026-11-16 b30: retrieved-skills-below-no-skill (evidence+) attached from the skills-in-the-wild benchmark; statement unchanged
+- 2026-11-16 b30: inline-text-cut-file-reads (evidence+) attached from the LSP-versus-grep study; statement unchanged
+- 2026-11-16 b30: delivered-memory-rarely-acted-on (evidence+) attached from MemUse; statement unchanged
+- 2026-11-16 b30: unopened-distractor-check (technique) attached from LangChain's Evaluating Skills; statement unchanged

@@ -12,7 +12,7 @@ relations:
 Agent code can pass its tests while growing verbose and tangled across iterations, so a pass rate hides it. Track structure with a deterministic measure beside the pass rate.
 
 ## Implementations
-- notes/items/earendil-com-posts-measuring-code-sloppiness.md: SlopCodeBench scores passing agent checkpoints by verbosity (pattern-rule and clone lines over all lines) and erosion (complexity mass in branchy functions), not by a model judge
+- notes/items/earendil-com-posts-measuring-code-sloppiness.md: SlopCodeBench scores passing agent checkpoints by verbosity and erosion, not by a model judge
 - notes/items/arxiv-org-abs-2607-18161.md: TRIM defines slop by behaviour, as lines of a passing patch that can be deleted while it still passes its tests, left over from failed attempts
 - notes/items/gh-sprocketlab-slop-code-bench.md: verbosity as a ratio rewards padding with unflagged lines, so report raw clone lines beside it (unmeasured)
 - bound: notes/items/gh-sprocketlab-slop-code-bench.md: on small modules a function rarely passes complexity 10, so erosion may always read 0 and cannot select; check it varies between variants that tie on the pass rate first (inferred)
@@ -20,7 +20,7 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - notes/items/parsimony-lasu-dev.md: Parsimony reports how much code each agent adds per fix, recomputed from published benchmark patches, beside the solve rate, since benchmarks do not penalize a fix far larger than needed
 - notes/items/arxiv-org-abs-2603-13428.md: passing patches misplaced a check, deleted an API, or degraded a typed field and duplicated 35 lines (hand-picked)
 - notes/items/arxiv-org-abs-2603-13428.md: check duplicated helpers by code (duplicate-block counts, new exports against the interface), not tests (unmeasured)
-- +1 more like these: notes/items/arxiv-org-abs-2603-27745.md (dual functional and structural oracle)
+- +2 more like these: notes/items/arxiv-org-abs-2608-03392.md (fixes pile up as rules; measure structural cost, unmeasured); notes/items/arxiv-org-abs-2603-27745.md (dual functional and structural oracle)
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -36,3 +36,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-16 b16: open-process-patches-larger (evidence+) attached from the program-repair agent trajectory study; statement unchanged
 - 2026-11-16 b26: refined with SWE-Milestone; statement unchanged
 - 2026-11-16 b26: refined with NITR; statement unchanged; tests-pass-structure-fails (evidence+) and three techniques attached
+- 2026-11-16 b30: refined with the self-evolving coding agents survey (counted line); SlopCodeBench gloss shortened for room (some detail cut); statement unchanged
