@@ -18,6 +18,7 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - notes/items/gh-jennyzzt-dgm.md: the self-improvement diagnoser reads private test patches and results from the same task pools that score children, so selection partly fits the eval set (the case to avoid)
 - +3 more like these: notes/items/gh-proteus-evolve-proteus.md (hidden scores still used for selection; avoid); notes/items/gh-rohithreddybc-agentstats.md (each claim names its estimand); notes/items/gh-skillberry-ai-cap-evolve.md (fit rows without holdout flagged by the authors)
 - notes/items/gh-tianyucodings-jevharness.md: JevHarness selects and reports on the same 12-game eval set (3/12 to 9/12 after 5 reflection rounds), so the headline is not an unseen-data estimate; its README says so (the case to avoid)
+- notes/items/arxiv-org-abs-2607-03523.md: report bug-finding or repair per bug source; a gain on planted mutants may not carry to real wrong outputs
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
@@ -40,3 +41,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-16 b23: refined with cap-evolve; the Proteus, agentstats and cap-evolve lines (all b23) folded into one counted line for room, content kept; statement unchanged
 - 2026-11-16 b24: refined with JevHarness; statement unchanged
 - 2026-11-16 b24: prompt-lift-shrank-on-unseen-bugs (evidence+) attached from hone; statement unchanged
+- 2026-11-16 b26: refined with Anchored Self-Play; statement unchanged

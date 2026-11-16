@@ -14,6 +14,8 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - notes/items/arxiv-org-abs-2508-13144.md: Signal and Noise rates benchmarks by this ratio and checks it against how often small-scale rankings hold at scale
 - notes/items/arxiv-org-abs-2508-13144.md: with only a few compared variants, measure spread by standard deviation or mean pairwise gap, not the maximum gap one outlier sets (inferred)
 - notes/items/gh-allenai-signal-and-noise.md: the code computes signal as the largest pairwise gap of mean scores over their mean and noise as one candidate's spread over its last checkpoints; another file uses the std of means; with a handful of variants one lucky one sets the max gap, so use it as a warning, not a selection rule (inferred)
+- notes/items/arxiv-org-abs-2505-15055.md: PSN-IRT judges each item by fitted difficulty, discriminability, guessing and feasibility, and ranks with the most informative items
+- bound: notes/items/arxiv-org-abs-2505-15055.md: with tens of examinees, a four-parameter-per-item fit is badly underdetermined; simple per-item statistics are the usable form (unmeasured)
 
 ## History
 - 2026-11-16 b16: created from Signal and Noise, as a child of small-gaps-need-intervals: it adds that the ratio of spread to noise, not noise alone, decides whether an eval can rank
@@ -21,3 +23,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-16 b23: run-disagreement-rate and split-half-rank-agreement (technique) attached from agentstats; statement unchanged
 - 2026-11-16 b25: batch-invariant-kernels (technique) attached from Thinking Machines' nondeterminism post; statement unchanged
 - 2026-11-16 b25: agentic-mutants-spread-models (evidence+) and self-play-difficulty-filter (technique) attached from SWE-Mutation; statement unchanged
+- 2026-11-16 b26: refined with PSN-IRT; fit-item-response-model (technique), high-information-items-rank-better and discriminability-only-items-flat (evidence+) attached; statement unchanged

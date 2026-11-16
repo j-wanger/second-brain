@@ -117,3 +117,4 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - selector-blind-to-resource-files: WATCH_GLOBS is the hand-listed resource-file list; label each lost lane round as missing code edge, missing watch entry, Windows-only cause or flake
 - failure-history-mostly-flakes: record per file the fail-then-pass at one commit instead of choosing tests by failure history
 - hand-notes-hold-what-rarely-changes: the selector rebuilds from source, so dropping the per-lane code-map commit cannot make selection stale; list the 16 files that read the committed map first
+- measure-checker-on-a-panel: a standing safety-mutant list (guard line, replacement, test that must fail) run by test-reduction lanes before review, starting from the two recorded guard-test cuts

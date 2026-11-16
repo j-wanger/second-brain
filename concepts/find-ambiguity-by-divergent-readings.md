@@ -1,0 +1,25 @@
+---
+name: Find ambiguity by where independent readings diverge
+aliases: [semantic clustering of samples, divergence-based ambiguity detection]
+kind: pattern
+parent: ask-before-acting-when-ambiguous
+hubs:
+  - {hub: missing-information, role: primary}
+relations:
+  - {to: deterministic-baseline-first, type: borrows_from, why: "an execution diff decides ambiguity instead of a model's opinion"}
+---
+Applied to finding the gap: produce several independent readings of the task, such as sampled implementations, and look for inputs where their behaviour diverges. Asking a model whether the text is ambiguous works worse.
+
+## Implementations
+- notes/items/arxiv-org-abs-2505-07270.md: SpecFix samples 20 programs per description, clusters them by output on generated inputs, and flags the description when more than one cluster appears
+- notes/items/arxiv-org-abs-2505-07270.md: an intent with two readings can turn a missed bug into a spec defect, so audit intents this way before scoring test designers (unmeasured)
+- bound: notes/items/arxiv-org-abs-2505-07270.md: the method needs code that runs on its own and some near-correct candidates; a brief that does not compile cannot be clustered by execution
+- bound: notes/items/arxiv-org-abs-2505-07270.md: picking the largest example-consistent cluster takes the majority reading and can lock in a wrong one when no example decides it (unmeasured)
+- notes/items/arxiv-org-abs-2505-07270.md: give a test designer a few inputs where plausible readings diverge, without saying which is right, to push tests toward boundary cases (unmeasured)
+- notes/items/arxiv-org-abs-2604-21505.md: run the builder on an intent several times against fixed tests and compute the conflict rate, as a one-time audit before the bench is frozen (unmeasured)
+- notes/items/arxiv-org-abs-2604-21505.md: read a conflict rate only against the rate on a known-clear spec at the same temperature (unmeasured)
+- notes/items/arxiv-org-abs-2604-21505.md: a test failing on a known-correct implementation may trace to an ambiguous spec sentence, not a weak test writer (unmeasured)
+
+## History
+- 2026-11-16 b26: created from SpecFix; child of ask-before-acting-when-ambiguous (detection of the specific unknown before asking)
+- 2026-11-16 b26: refined with Orchid; statement unchanged; three findings and a technique attached

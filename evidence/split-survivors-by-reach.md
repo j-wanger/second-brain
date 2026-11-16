@@ -1,0 +1,13 @@
+---
+name: Split each surviving fault into reached-but-passed and never-reached
+kind: technique
+attached_to:
+  - {to: measure-checker-on-a-panel, as: technique}
+---
+When a test does not catch an injected fault, use branch coverage to tell whether the faulted lines ran: ran means a weak assertion, never ran means a missing input. Each points to a different fix.
+
+## Sources
+- notes/items/arxiv-org-abs-2608-15188.md: verdict SURVIVED against UNREACHABLE, coverage.py --branch
+
+## History
+- 2026-11-16 b26: created from the Claude-authored tests study

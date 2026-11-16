@@ -15,6 +15,7 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench strips agent test-file edits before grading
 - notes/items/arxiv-org-abs-2610-22791.md: grading scripts re-copied before each gate and eval
 - notes/items/gh-scaleapi-swe-bench-pro-os.md: restores test paths, deletes agent test files, reverts fixtures, mocks and snapshots
+- notes/items/arxiv-org-abs-2512-18552.md: oracle tests restored from a tag
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
@@ -31,3 +32,4 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-16 f-b16: reward-hacking misalignment study Sources line removed (verifier b16: the note only advises making a tester's tests read-only; it neither restores nor strips tests before scoring)
 - 2026-11-16 b18: Sources line from Self-HPO; statement unchanged
 - 2026-11-16 b23: Sources line from SWE-bench Pro; ExecCritic and aider glosses shortened for room; statement unchanged
+- 2026-11-16 b26: Sources line from Self-Play SWE-RL; statement unchanged

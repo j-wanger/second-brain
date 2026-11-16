@@ -8,16 +8,17 @@ aliases: [judge audit, human agreement rate, fixture-gated check activation]
 Compare a model grader's verdicts with labels made without it: humans relabel a sample, or blind-labelled cases it must reproduce before activation. Report the disagreement as its measured error.
 
 ## Sources
-- notes/items/arxiv-org-abs-2605-14678.md: pi-Bench humans re-checked 120 trajectories
-- notes/items/arxiv-org-abs-2605-06527.md: STALE reports 95.8% human agreement with its LLM judge
+- notes/items/arxiv-org-abs-2605-14678.md: pi-Bench humans rechecked 120 trajectories
+- notes/items/arxiv-org-abs-2605-06527.md: STALE reports 95.8% human agreement with its judge
 - notes/items/arxiv-org-abs-2606-13174.md: TellOnce activates a check only if it reproduces a separate model's blind labels
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench judge agreed with two annotators on 90.6% and 91.8% of 500 records
-- notes/items/gh-hamelsmu-evals-skills.md: train/dev/test human labels; true-positive and true-negative rates; Rogan-Gladen correction
+- notes/items/gh-hamelsmu-evals-skills.md: train/dev/test labels; TPR and TNR; Rogan-Gladen correction
 - notes/items/arxiv-org-abs-2605-23657.md: human raters gave a model judge's quality verdicts 2.86 of 3 on 100 cases
 - notes/items/openai-com-index-why-we-no-longer-evaluate-swe-bench-verified.md: engineers labelled blind to pipeline output
 - notes/items/arxiv-org-abs-2603-00520.md: SWE-ABS mutant judge agreed 98% on 100 hand-labelled mutants
 - notes/items/arize-com-resources-agent-evals-from-traces.md: 50-100 human labels, 75/25 split; revalidate on rubric, model or agent change (unmeasured)
 - notes/items/arxiv-org-abs-2601-11868.md: Terminal-Bench judge agreed 90%, 120 human-labelled traces
+- notes/items/arxiv-org-abs-2507-02825.md: ABC I.c.1
 
 ## History
 - 2026-11-15 b3: created from pi-Bench as a child of independent-verifier (it measures the checker); STALE's agreement figure added from the store
@@ -32,3 +33,4 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - 2026-11-16 f-b15: TellOnce and evals-skills lines shortened for room
 - 2026-11-16 b17: Sources line from Terminal-Bench 2.0; statement unchanged
 - 2026-11-16 b17: pi-Bench, Arize and OpenAI glosses shortened for room
+- 2026-11-16 b26: Sources line from the ABC checklist paper; statement unchanged

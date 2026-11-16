@@ -29,3 +29,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-16 b14: refined with pi-subagents; statement unchanged
 - 2026-11-16 b20: no-pass-without-deciding-fact (evidence+) attached from ECC; statement unchanged
 - 2026-11-16 b24: refined with Docent; statement unchanged
+- 2026-11-16 b26: ambiguous-requirements-cut-pass (evidence+) attached from Orchid; find-ambiguity-by-divergent-readings created as a child from SpecFix; statement unchanged

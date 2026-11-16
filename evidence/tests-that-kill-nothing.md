@@ -8,6 +8,8 @@ Link each mutant to the tests that covered and killed it, mark each test Killing
 
 ## Sources
 - notes/items/gh-stryker-mutator-mutation-testing-elements.md: the metrics library's relate step
+- notes/items/arxiv-org-abs-2506-03136.md: per-test kill profiles over correct implementations and mutants show dead tests (kill nothing) and duplicates (identical kill sets), inferred use
 
 ## History
 - 2026-11-16 b10: created from the mutation-testing-elements schema
+- 2026-11-16 b26: Sources line from CURE; statement unchanged

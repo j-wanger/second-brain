@@ -13,3 +13,8 @@ Run null, random and state-tampering agents through the grader; any score above 
 ## History
 - 2026-11-16 b20: created from Epoch AI's SWE-bench Verified review
 - 2026-11-16 b24: gained a Sources line from Red-Teaming the Grader
+- notes/items/arxiv-org-abs-2507-02825.md: ABC III.13 asks to report trivial agents, such as one that does nothing
+
+## History
+- 2026-11-16 b20: created from Epoch AI's SWE-bench Verified review
+- 2026-11-16 b26: Sources line from the ABC checklist paper; statement unchanged

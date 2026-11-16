@@ -14,6 +14,8 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - notes/items/arxiv-org-abs-2610-36660.md: PCE separates the population (every evaluated child) from the archive (possible parents); when three or more members have records for a sampled task, a distill step writes a population block that the parent's diagnosis treats as a hypothesis
 - notes/items/gh-microsoft-skillopt.md: the optimizer gets a buffer of past steps: failure patterns with task IDs and, for rejected steps, the exact edits tried and the score drop (unmeasured)
 - notes/items/gh-sakanaai-shinkaevolve.md: mutation prompts carry archive samples and the top-k programs as inspirations, with diff, full-rewrite and crossover mutations (unmeasured)
+- notes/items/arxiv-org-abs-2608-07645.md: Mendel Godel Machine diagnoses from comparisons, the same agent across tasks and other agents on the same task, instead of one failed task; selection is inherited unchanged
+- notes/items/arxiv-org-abs-2608-07645.md: feed the reflection step paired success and failure transcripts from discordant cells already computed for selection; keep it only if more proposals survive selection (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from PCE as a child of search-from-an-archive; it adds what the proposer reads, not how parents are drawn
@@ -21,3 +23,4 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - 2026-11-16 b22: refined with SkillOpt; statement unchanged
 - 2026-11-16 b23: proposer-sees-last-rejection (technique) attached from RSI-Flow; statement unchanged
 - 2026-11-16 b23: refined with the ShinkaEvolve repo; statement unchanged
+- 2026-11-16 b26: refined with the Mendel Godel Machine; statement unchanged; comparative-diagnosis-beat-single-failure (evidence+) and two techniques attached

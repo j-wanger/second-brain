@@ -17,6 +17,7 @@ Applied to the eval environment: decide what information the question permits an
 - notes/items/arxiv-org-abs-2610-21244.md: the task adapter owns observations, legal actions and scoring, so the harness cannot read hidden state or change the reward (unmeasured)
 - notes/items/gh-balanov-uncut.md: file tools check paths against the workspace root while the shell is unconfined, so the path check is not isolation (the case to avoid; the README says it is not a sandbox)
 - +6 more like these: notes/items/gh-tintinweb-pi-subagents.md (a worktree shares host and network; avoid); notes/items/gh-dagger-container-use.md (privileged nesting exposes the engine API, inferred; avoid); notes/items/gh-harbor-framework-terminal-bench-2.md (grading in the agent's container, internet on; avoid); notes/items/gh-maximerobeyns-self-improving-coding-agent.md (experiment dir mounted read-write; avoid); notes/items/gh-metr-task-standard.md; notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md (leak check by file name; avoid)
+- +7 more like these: notes/items/arxiv-org-abs-2507-02825.md (locked archive; avoid); notes/items/gh-tintinweb-pi-subagents.md (worktree shares host and network; avoid); notes/items/gh-dagger-container-use.md (privileged nesting exposes the engine API, inferred; avoid); notes/items/gh-harbor-framework-terminal-bench-2.md (grading in the agent's container, internet on; avoid); notes/items/gh-maximerobeyns-self-improving-coding-agent.md (experiment dir mounted read-write; avoid); notes/items/gh-metr-task-standard.md; notes/items/gh-openai-codex.md (keyword denial heuristic)
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -50,3 +51,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b24: split-task-payload-by-side (technique) attached from SWEeper-Bench; statement unchanged
 - 2026-11-16 b25: isolation-rerun-diff (technique) attached and Sources lines on rebuild-repo-as-one-commit and leak-inflation-model-specific, from OpenAI's SWE-bench Pro audit note; statement unchanged
 - 2026-11-16 b25: strip-comments-from-planted-bugs (technique) attached from ACH; statement unchanged
+- 2026-11-16 b26: refined with the ABC checklist paper; statement unchanged; locked-test-archive-overwritten (evidence+) attached
