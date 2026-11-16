@@ -1,0 +1,23 @@
+---
+name: Retrieved memory trades accuracy for cost
+kind: finding
+attached_to:
+  - {to: keep-loaded-context-small, as: evidence-}
+aliases: [memory vs full context]
+---
+When history fits in the window, sending all of it is usually more accurate than retrieval memory, except for pinpoint lookups where retrieval can win. Memory's main gain is cost and latency.
+
+## Sources
+- notes/items/arxiv-org-abs-2504-19413.md: Mem0 keeps most of full-context accuracy at about 7% of the tokens; full context still wins every accuracy column
+- notes/items/arxiv-org-abs-2507-05257.md: MemoryAgentBench finds RAG best at accurate retrieval, long context best at test-time learning and long-range understanding
+- notes/items/arxiv-org-abs-2603-23231.md: PERMA: no memory system beats full context on preference tasks; their gain is tokens
+- notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0 full-context backend (truncated at 102k) beats rewrite and RAG memory for most strong models
+- notes/items/arxiv-org-abs-2606-30306.md: always-on survey cites naive recent history beating several purpose-built memory systems (no effect sizes given)
+
+## History
+- 2026-11-15 b1: created from Mem0
+- 2026-11-15 b1: corrected with MemoryAgentBench; "more accurate than any retrieval memory" was too strong, retrieval wins pinpoint lookup
+- 2026-11-15 b2: refined with PERMA; statement unchanged; a third benchmark where full context wins accuracy
+- 2026-11-15 b3: refined with VitaBench 2.0; statement unchanged; a fourth benchmark, with model-dependent exceptions
+- 2026-11-15 b3: refined with the always-on agents survey; statement unchanged; secondhand, unquantified support
+- 2026-11-16 s2: moved from concepts/ to evidence/ as a finding attached to keep-loaded-context-small (hub review v2, signed off); hub links and concept relations dropped

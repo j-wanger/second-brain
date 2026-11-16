@@ -4,9 +4,10 @@ aliases: [retrieval recall vs answer accuracy]
 kind: principle
 parent: null
 hubs:
-  - {hub: agent-evaluation, edge: used_for, part: "diagnosing why a context element had no effect", conditions: "needs labels for where the evidence is", evidence: "LongMemEval: bad reading cost up to 10 points with perfect retrieval", cost: "logging reads"}
+  - {hub: unattributed-results, role: primary}
+  - {hub: ground-truth-unknown, role: also}
 relations:
-  - {to: planted-ground-truth, type: borrows_from, why: "needs known evidence locations to score recall exactly"}
+  - {to: planted-ground-truth, type: borrows_from, why: needs known evidence locations to score recall exactly}
 ---
 When an agent fails, check first whether it found the needed information and then whether it used it. "Never read" and "read and ignored" need different fixes.
 
@@ -14,7 +15,6 @@ When an agent fails, check first whether it found the needed information and the
 - notes/items/arxiv-org-abs-2410-10813.md: LongMemEval scores retrieval recall against labelled evidence sessions, then answer accuracy separately
 - notes/items/arxiv-org-abs-2508-00031.md: GCC context reads are at the agent's discretion, so log whether CONTEXT was called; a run that never reads is a run without the element
 - notes/items/arxiv-org-abs-2603-23231.md: PERMA: RAG retrieves the closest fragments (best BERT-F1) yet scores worse on tasks than memory systems that build a coherent picture
-- child: probe-recognize-resist-act (use itself splits into knowing, resisting a false premise, acting)
 - notes/items/arxiv-org-abs-2605-20926.md: MemConflict reports Hit@3 minus accuracy as an evidence-utilization gap and labels each miss a retrieval or a utilization failure
 - bound: notes/items/arxiv-org-abs-2605-25535.md: PerMemBench judges a fact retained only if it shows in the top-10 similar entries, so a retrieval miss counts as forgetting (two failures mixed)
 - notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0: oracle preference text barely beats real memory, so most of the gap is applying, not recalling; agents fall back to popular items
@@ -34,3 +34,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-15 b3: refined with the Compliance Trap; statement unchanged
 - 2026-11-15 b3: refined with MemSecBench; statement unchanged
 - 2026-11-15 b3: implementations compacted to the 8 most distinct; three trace-style entries counted
+- 2026-11-16 s2: hub review v2 applied (signed off): hub unattributed-results, also ground-truth-unknown

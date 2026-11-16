@@ -4,7 +4,7 @@ aliases: [indirect invalidation, implicit conflict Type II, unknown-current stat
 kind: pattern
 parent: drop-stale-before-exposure
 hubs:
-  - {hub: agent-memory, edge: used_for, part: "finding facts made stale by a change elsewhere", conditions: "needs a map of what depends on what; LLM-built maps add cost and fit the benchmark's own domains", evidence: "STALE: dependent-attribute conflicts harder than same-attribute ones for every model; CUPMem 8.7% to 68.0% overall (GPT-4o-mini)", cost: "a dependency step per write"}
+  - {hub: stale-or-conflicting-facts, role: primary}
 relations: []
 ---
 A change or deletion can invalidate what depends on it: an injury changes the commute; a deleted fact survives in summaries built from it. Record dependencies; mark dependents stale, or unknown when nothing replaces them.
@@ -16,3 +16,4 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 ## History
 - 2026-11-15 b2: created from STALE as a child of drop-stale-before-exposure
 - 2026-11-15 b3: refined with the always-on agents survey; statement adds deletion and derived summaries as dependents
+- 2026-11-16 s2: hub review v2 applied (signed off): hub stale-or-conflicting-facts

@@ -1,0 +1,21 @@
+---
+name: How the agent reads what it retrieved is its own stage
+aliases: []
+kind: principle
+parent: memory-index-retrieve-read
+hubs:
+  - {hub: memory-recall-misses, role: primary}
+  - {hub: context-budget, role: also}
+relations: []
+---
+Retrieving the right item does not mean using it: irrelevant neighbours mislead, and more retrieved items can hurt. How the agent reads retrieved material (filter it, note each item, allow "nothing relevant") is a design choice of its own.
+
+## Implementations
+- notes/items/arxiv-org-abs-2410-10813.md: LongMemEval long-context GPT-4o fell about 30% from oracle to the S haystack
+- notes/items/arxiv-org-abs-2410-10813.md: LongMemEval reading step uses Chain-of-Note, one extra call per chunk
+- notes/items/arxiv-org-abs-2507-05257.md: MemoryAgentBench multi-hop conflict resolution solvable at 6K, fails at 32K
+- notes/items/arxiv-org-abs-2603-23231.md: PERMA scores fall between right-after and end-of-history checkpoints; raising retrieval top-k from 10 to 20 hurts memory systems, helps only RAG
+- notes/items/arxiv-org-abs-2605-20926.md: MemConflict scores fall with history length, inserted distractors and the distance between conflicting memories
+
+## History
+- 2026-11-16 s2: created in hub review v2 (signed off); sources taken from its attached evidence

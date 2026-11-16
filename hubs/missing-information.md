@@ -1,0 +1,14 @@
+---
+type: problem
+name: missing information
+aliases: []
+status: agreed
+---
+When the information an agent needs was never given or the request is ambiguous, it acts on an invented or guessed answer instead of saying so or asking.
+
+## Ideas
+- abstain-when-unsupported
+- ask-before-acting-when-ambiguous
+
+## History
+- 2026-11-16 s2: created in hub review v2, signed off

@@ -1,13 +1,13 @@
 ---
-name: Build each summary from raw records, not earlier summaries
+name: "Build each summary from raw records, not earlier summaries"
 aliases: [prior store hidden from the writer, no summary of summaries]
 kind: principle
 parent: derived-knowledge-checkable-against-origin
 hubs:
-  - {hub: agent-memory, edge: used_for, part: "what the memory writer may read", conditions: "raw records must still fit the writer's context", evidence: "Memory collapse ablation (ARC, GPT-5.4, step 400): append-only with prior store visible 50.0 vs hidden 70.0", cost: "re-reading raw records"}
+  - {hub: derived-memory-drifts, role: primary}
 relations:
-  - {to: append-only-memory, type: supports, why: "both stop a writer from compounding its own drift"}
-  - {to: knowledge-moves-between-layers, type: supports, why: "folding without a link back to detail loses it"}
+  - {to: append-only-memory, type: supports, why: both stop a writer from compounding its own drift}
+  - {to: knowledge-moves-between-layers, type: supports, why: folding without a link back to detail loses it}
 ---
 A writer building new notes reads the raw records, not its own earlier summaries; summarising summaries compounds their errors.
 
@@ -16,3 +16,4 @@ A writer building new notes reads the raw records, not its own earlier summaries
 
 ## History
 - 2026-11-15 b2: created from the memory-collapse study as a child of derived-knowledge-checkable-against-origin
+- 2026-11-16 s2: hub review v2 applied (signed off): hub derived-memory-drifts

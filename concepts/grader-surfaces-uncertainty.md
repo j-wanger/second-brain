@@ -4,7 +4,8 @@ aliases: [UNCLEAR label]
 kind: principle
 parent: null
 hubs:
-  - {hub: agent-evaluation, edge: used_for, part: "keeping wrong verdicts out of results", conditions: null, evidence: "OpenClaw CIK-Bench marks leftovers UNCLEAR; Memora's silent single-judge fallback produced numbers that did not match the paper", cost: "a third label to report"}
+  - {hub: unchecked-verdicts, role: primary}
+  - {hub: misleading-scores, role: also}
 relations:
   - {to: abstain-when-unsupported, type: overlaps, why: "shared: say it is unknown rather than invent an answer; differs: this is the grader, not the agent under test"}
 ---
@@ -21,3 +22,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-15 b2: refined with Memora; widened from undecided cases to a degraded grading setup, the same harm (a confident verdict the grader cannot back)
 - 2026-11-15 b3: refined with TellOnce; statement adds that an unknown never cancels an earlier fail; not_applicable is a further label
 - 2026-11-15 b3: refined with Ouroboros; statement unchanged; the positive case of a degraded grader failing loudly
+- 2026-11-16 s2: hub review v2 applied (signed off): hub unchecked-verdicts, also misleading-scores

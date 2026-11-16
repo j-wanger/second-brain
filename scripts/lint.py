@@ -1,0 +1,145 @@
+# lint.py: checks the store rules in code and names each failure. Exit 1 on any error.
+# Usage: ./sb lint [--batch ID] [--agent]
+#   --batch ID  also check that batch's log lines (quotes, manifest coverage)
+#   --agent     also check that only agent-writable paths changed since HEAD
+import sys, re, json, subprocess, os
+sys.path.insert(0, os.path.dirname(__file__)); from store import *
+args = sys.argv[1:]
+batch = args[args.index('--batch') + 1] if '--batch' in args else None
+E, W = [], []
+err = lambda f, m: E.append(f'{f}: {m}')
+warn = lambda f, m: W.append(f'{f}: {m}')
+
+C, ce = load('concepts'); V, ve = load('evidence'); H, he = load('hubs')
+for f, m in ce + ve + he: err(f, m)
+live = {k for k, d in C.items() if d.live}
+evid = {k for k, d in V.items() if d.live}
+L = log()
+AG = agreed()
+
+# --- concepts (ideas)
+def words(s): return len(s.split())
+for s, d in C.items():
+    if not d.live: continue
+    f = d.path; fm = d.fm
+    for k in ('name', 'kind', 'hubs'):
+        if not fm.get(k): err(f, f'missing frontmatter key "{k}"')
+    if 'parent' not in fm: err(f, 'missing frontmatter key "parent" (use null)')
+    if not d.statement: err(f, 'empty statement')
+    signed = AG.get(s, {}).get('statement') == d.statement  # signed-off text is grandfathered: rewording it resets the sign-off
+    if words(d.statement) > 40: (warn if signed else err)(f, f'statement {words(d.statement)} words (cap 40)' + (' but signed off as is' if signed else '; cut words, keep the vocabulary'))
+    if len(re.findall(r'[.!?](\s|$)', d.statement)) > 2: (warn if signed else err)(f, 'statement has more than 2 sentences' + (' but signed off as is' if signed else ''))
+    if re.search(PERSON_WORDS, d.statement, re.I): err(f, 'statement uses "we/our/us"; state it for anyone')
+    if d.body_words > 250: err(f, f'body {d.body_words} words excluding History (cap 250); keep the 8 most distinct Implementations lines and count the rest')
+    p = fm.get('parent')
+    if p:
+        if p not in live: err(f, f'parent "{p}" is not a live concept')
+        seen, cur = {s}, p
+        while cur and cur in C:
+            if cur in seen: err(f, f'parent cycle through {cur}'); break
+            seen.add(cur); cur = C[cur].fm.get('parent')
+    hs = fm.get('hubs') or []
+    if sum(1 for h in hs if h.get('role') == 'primary') != 1: err(f, 'needs exactly one hub with role: primary')
+    for h in hs:
+        if h.get('hub') not in H: err(f, f'hub "{h.get("hub")}" does not exist in hubs/ (propose a hub instead: see PROCESS.md)')
+    for r in fm.get('relations') or []:
+        if r.get('to') not in live: err(f, f'relation to "{r.get("to")}" which is not a live concept')
+        if r.get('type') not in REL_TYPES: err(f, f'relation type "{r.get("type")}" not in {sorted(REL_TYPES)}')
+    srcs = d.sources()
+    if not srcs: err(f, 'no source: every idea needs at least one Implementations line with a notes/items path')
+    for sp in srcs:
+        if note_text(sp) is None: err(f, f'source {sp} does not exist in ~/na-na-research')
+    impl = d.lines('Implementations')
+    if len(impl) > 9 and not any(re.search(r'\+\d+ more', l) for l in impl): warn(f, f'{len(impl)} Implementations lines; keep 8 and count the rest')
+    for l in impl:
+        if l.startswith('- child:'): err(f, 'child: lines are derived by code; remove them')
+    if re.search(PROJECT_WORDS, d.text): err(f, f'project or person name in brain layer: "{re.search(PROJECT_WORDS, d.text).group(0)}"; move it to consumption/projects/')
+    if not d.lines('History'): err(f, 'no History')
+
+# --- evidence
+for s, d in V.items():
+    if not d.live: continue
+    f = d.path; fm = d.fm
+    if fm.get('kind') not in ('finding', 'technique'): err(f, 'kind must be finding or technique')
+    at = fm.get('attached_to') or []
+    if not at: err(f, 'attached_to is empty')
+    for a in at:
+        if a.get('to') not in live: err(f, f'attached to "{a.get("to")}" which is not a live concept')
+        if a.get('as') not in ATTACH_AS: err(f, f'attached as "{a.get("as")}" not in {sorted(ATTACH_AS)}')
+    if words(d.statement) > 40: err(f, f'statement {words(d.statement)} words (cap 40)')
+    if d.body_words > 150: err(f, f'body {d.body_words} words excluding History (cap 150)')
+    if not d.sources(): err(f, 'no source line')
+    if re.search(PROJECT_WORDS, d.text): err(f, 'project or person name in brain layer')
+    if s in live: err(f, f'slug "{s}" exists both as concept and evidence')
+
+# --- hubs
+for s, d in H.items():
+    if d.fm.get('type') != 'problem': err(d.path, 'type must be problem')
+    if re.search(PROJECT_WORDS, d.text): err(d.path, 'project or person name in a hub')
+
+# --- log
+known = set(C) | set(V)
+for n, x in enumerate(L, 1):
+    for k in ('batch', 'action', 'why'):
+        if k not in x: err(f'log.jsonl:{n}', f'missing "{k}"')
+    if x.get('action') not in ACTIONS: err(f'log.jsonl:{n}', f'action "{x.get("action")}" not in {sorted(ACTIONS)}')
+    if x.get('action') in ('new', 'refine', 'partial', 'merge', 'parent', 'attach') and x.get('concept') not in known:
+        err(f'log.jsonl:{n}', f'concept "{x.get("concept")}" has no file')
+    if 'statement_before' in x and 'statement_after' not in x: err(f'log.jsonl:{n}', 'statement_before without statement_after')
+
+# --- quotes (quote-bound): from batch b4 on, every new/refine/attach line carries a verbatim quote from its source
+def qbatch(b): m = re.match(r'b(\d+)$', b or ''); return m and int(m.group(1)) >= 4
+for n, x in enumerate(L, 1):
+    if not qbatch(x.get('batch')) or x.get('action') not in ('new', 'refine', 'partial', 'attach'): continue
+    if batch and x['batch'] != batch: continue
+    qt, src = x.get('quote'), x.get('source')
+    if not qt: err(f'log.jsonl:{n}', f'{x.get("concept")}: no "quote" (verbatim words from the source that support this decision)'); continue
+    t = note_text(src or '')
+    if t is None: err(f'log.jsonl:{n}', f'source {src} not found'); continue
+    if norm(qt) not in norm(t): err(f'log.jsonl:{n}', f'{x.get("concept")}: quote not found verbatim in {src}: "{qt[:80]}"')
+    if words(qt) > 40: err(f'log.jsonl:{n}', 'quote over 40 words')
+
+# --- agreed statements: a change needs a logged before/after, and resets Jake's sign-off
+AG = agreed()
+for s, a in AG.items():
+    if a.get('state') != 'agreed' or s not in C: continue
+    if C[s].statement != a.get('statement'):
+        ok = any(x.get('concept') == s and x.get('statement_before') == a['statement'] and x.get('statement_after') == C[s].statement for x in L)
+        (warn if ok else err)(C[s].path, 'agreed statement reworded' + (' (logged; Jake sign-off resets to Read)' if ok else ' WITHOUT a log line carrying statement_before/statement_after'))
+        for c, d in C.items():
+            if d.live and d.fm.get('parent') == s and AG.get(c, {}).get('state') == 'agreed':
+                warn(d.path, f'agreed under the old text of its parent {s}; check it still only adds to the parent')
+
+# --- append-only: History lines and log.jsonl may only grow (compared with git HEAD)
+def head(path):
+    r = subprocess.run(['git', 'show', f'HEAD:{path}'], cwd=ROOT, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+old_log = head('log.jsonl')
+if old_log is not None and not open(P('log.jsonl')).read().startswith(old_log): err('log.jsonl', 'existing lines were changed or removed (append only)')
+for d in list(C.values()) + list(V.values()):
+    o = head(d.path)
+    if o is None: continue
+    oh = [l for l in o.split('## History')[-1].split('\n') if l.startswith('- ')] if '## History' in o else []
+    if d.lines('History')[:len(oh)] != oh: err(d.path, 'History lines changed or removed (append only)')
+
+# --- batch coverage: every preregistered source has a log line
+if batch:
+    mp = P('runs', f'{batch}.json')
+    if not os.path.exists(mp): err(f'runs/{batch}.json', 'no manifest: write it before the batch starts')
+    else:
+        man = json.load(open(mp))
+        done = {x.get('source') for x in L if x.get('batch') == batch}
+        for s in man['sources']:
+            if s not in done: err(f'runs/{batch}.json', f'source {s} has no log line')
+
+# --- agent may only touch its paths
+if '--agent' in args:
+    st = subprocess.run(['git', 'status', '--porcelain'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n')
+    for l in filter(None, st):
+        path = l[3:].split(' -> ')[-1]
+        if not re.match(r'(concepts/|evidence/|hubs/proposed/|consumption/projects/|log\.jsonl$)', path): err(path, 'outside the paths an ingest agent may write')
+
+for w in W: print('WARN ', w)
+for e in E: print('ERROR', e)
+print(f'lint: {len(E)} errors, {len(W)} warnings, {len(live)} live ideas, {len(evid)} evidence items, {len(H)} hubs')
+sys.exit(1 if E else 0)

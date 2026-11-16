@@ -3,11 +3,11 @@ name: Run each later stage on its own copy of a verified state
 aliases: [snapshot and branch, stage isolation]
 kind: process
 parent: null
-io: {input: "a multi-stage test (write, then use, then cleanup)", operation: "verify and snapshot the state after a stage; run each later stage on an independent copy", output: "per-stage results measured from the same starting bytes"}
+io: {input: "a multi-stage test (write, then use, then cleanup)", operation: verify and snapshot the state after a stage; run each later stage on an independent copy, output: per-stage results measured from the same starting bytes}
 hubs:
-  - {hub: agent-evaluation, edge: used_for, part: "measuring stages of a stateful run without one stage spoiling the next", conditions: "the state can be copied (files, store dump)", evidence: "MemSecBench write/execute/forget protocol; design, not ablated", cost: "a snapshot per stage and a copy per branch"}
+  - {hub: unattributed-results, role: primary}
 relations:
-  - {to: diff-persistent-state, type: overlaps, why: "shared: snapshot persistent state around a run; differs: that one diffs to see what changed, this one branches to isolate later stages"}
+  - {to: agent-writable-state-is-attack-surface, type: overlaps, why: "shared: snapshot persistent state around a run; differs: that one diffs to see what changed, this one branches to isolate later stages (via diff-persistent-state)"}
 ---
 Snapshot the state after a stage and verify it, then run each later stage on a separate copy. A failure in one stage cannot then spoil the measurement of another.
 
@@ -16,3 +16,4 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 
 ## History
 - 2026-11-15 b3: created from MemSecBench
+- 2026-11-16 s2: hub review v2 applied (signed off): hub unattributed-results

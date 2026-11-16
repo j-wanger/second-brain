@@ -1,10 +1,10 @@
 ---
-name: Score per class, not one combined number
+name: "Score per class, not one combined number"
 aliases: [avoid weighted composite scores, per-competency scoring]
 kind: principle
 parent: null
 hubs:
-  - {hub: agent-evaluation, edge: used_for, part: "choosing the headline metric", conditions: null, evidence: "SWE-Bench-CL CL-score (design argument); MemoryAgentBench: RAG wins retrieval while long context wins learning and integration, hidden by any average", cost: "a tag per case"}
+  - {hub: misleading-scores, role: primary}
 relations: []
 ---
 Report a result per question or task class, not as one combined score. Weights are knobs, and an average hides a change that helps one class and hurts another.
@@ -21,3 +21,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-15 b2: refined with Memora; statement unchanged; a weighted penalty both reveals and dilutes the harm it measures
 - 2026-11-15 s1: project content moved to consumption layer
 - 2026-11-15 b3: refined with pi-Bench; statement unchanged; two scores of one run that rank models differently
+- 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores

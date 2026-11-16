@@ -1,0 +1,14 @@
+---
+type: problem
+name: wasted model calls
+aliases: []
+status: agreed
+---
+When a model call does work that code, or idle time before the question, could do, you pay more, wait longer and get less predictable results.
+
+## Ideas
+- deterministic-baseline-first
+- precompute-before-the-question
+
+## History
+- 2026-11-16 s2: created in hub review v2, signed off

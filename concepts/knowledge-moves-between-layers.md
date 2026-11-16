@@ -1,11 +1,11 @@
 ---
-name: Knowledge moves between layers, both ways
+name: "Knowledge moves between layers, both ways"
 aliases: [memory paging, eviction with summary]
 kind: principle
 parent: null
 hubs:
-  - {hub: agent-memory, edge: used_for, part: "what to keep loaded vs archived", conditions: null, evidence: article, cost: null}
-  - {hub: context-window-limits, edge: used_for, part: "evicting old context without losing it", conditions: null, evidence: "MemGPT nested KV retrieval held through 4 levels where GPT-4 alone hit 0% at 3", cost: "summary calls; agent must decide what to page"}
+  - {hub: context-budget, role: primary}
+  - {hub: store-fills-with-the-wrong-things, role: also}
 relations: []
 ---
 Knowledge moves up layers as it proves useful, and detail moves back down when it is no longer needed, leaving a link behind.
@@ -22,3 +22,4 @@ Knowledge moves up layers as it proves useful, and detail moves back down when i
 - 2026-11-15 b2: refined with GCC; statement unchanged; its ablation puts most of the gain on keeping the detailed log and reading it back (69.1 to 75.3), i.e. on the link down, not the summary
 - 2026-11-15 b2: refined with the memory survey; statement unchanged; state folding is the downward move without a link, the weaker variant
 - 2026-11-15 s1: project content moved to consumption layer
+- 2026-11-16 s2: hub review v2 applied (signed off): hub context-budget, also store-fills-with-the-wrong-things

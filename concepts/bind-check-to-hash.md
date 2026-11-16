@@ -4,10 +4,10 @@ aliases: [diff fingerprint, review binding, stamp on bytes]
 kind: pattern
 parent: null
 hubs:
-  - {hub: agent-verification, edge: used_for, part: "keeping a passed check from approving changed work", conditions: "the checked artifact can be hashed (diff, brief, file set)", evidence: "Ouroboros commit gate design; not measured", cost: "one hash before and after the check"}
+  - {hub: unchecked-verdicts, role: primary}
 relations:
-  - {to: quote-bound-judgment, type: supports, why: "both tie a verdict to evidence code can re-check"}
-  - {to: score-decisions-as-made, type: supports, why: "a verdict belongs to the state it judged"}
+  - {to: quote-bound-judgment, type: supports, why: both tie a verdict to evidence code can re-check}
+  - {to: score-decisions-as-made, type: supports, why: a verdict belongs to the state it judged}
 ---
 Hash what was checked before and after the check, and attach the result to that hash. Any write in between voids the result, so a review cannot approve work that changed under it.
 
@@ -16,3 +16,4 @@ Hash what was checked before and after the check, and attach the result to that 
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
+- 2026-11-16 s2: hub review v2 applied (signed off): hub unchecked-verdicts

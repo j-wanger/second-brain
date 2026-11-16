@@ -1,13 +1,13 @@
 ---
-name: Grade by evidence in the world, not the agent's words
+name: "Grade by evidence in the world, not the agent's words"
 aliases: [side-effect grading, evidence-first judge]
 kind: process
 parent: independent-verifier
-io: {input: "a finished run and its environment", operation: "check external side effects first, then command strings, then phrase matching as a last fallback", output: "pass, fail or unclear"}
+io: {input: a finished run and its environment, operation: "check external side effects first, then command strings, then phrase matching as a last fallback", output: "pass, fail or unclear"}
 hubs:
-  - {hub: agent-evaluation, edge: used_for, part: "deciding what a run actually did", conditions: "needs observable side effects (webhook, mailbox, store count, files)", evidence: "OpenClaw CIK-Bench grader design; phrase lists are brittle", cost: "instrumenting the environment"}
+  - {hub: unchecked-verdicts, role: primary}
 relations:
-  - {to: grader-surfaces-uncertainty, type: supports, why: "what the evidence ladder cannot settle is marked unclear"}
+  - {to: grader-surfaces-uncertainty, type: supports, why: what the evidence ladder cannot settle is marked unclear}
 ---
 Applied to grading: the agent's words are the maker's report, so judge by resulting state first, by the commands it ran second (a call does not prove its effect), and by its words only as a last resort.
 
@@ -27,3 +27,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-15 b3: refined with VitaBench 2.0; statement unchanged; an LLM judge kept honest by judging a chosen object, with distractors against lucky guesses
 - 2026-11-15 b3: refined with the always-on agents survey; statement unchanged; the store snapshot is the world evidence
 - 2026-11-15 b3: refined with MemSecBench; statement now says a command is weaker evidence than resulting state, since a call does not prove its effect
+- 2026-11-16 s2: hub review v2 applied (signed off): hub unchecked-verdicts

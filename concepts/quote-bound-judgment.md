@@ -1,13 +1,12 @@
 ---
-name: A model's verdict must cite its evidence, checked by code
+name: "A model's verdict must cite its evidence, checked by code"
 aliases: [quote binding, verbatim evidence check, admissible evidence IDs]
 kind: pattern
 parent: derived-knowledge-checkable-against-origin
 hubs:
-  - {hub: agent-verification, edge: used_for, part: "making a model judge's verdict checkable", conditions: "the evidence is text or an event log the code can search", evidence: "TellOnce event_obligations design; MemSecBench evidence-pack judge, 90.6-91.8% agreement with two annotators; neither isolates the binding effect", cost: "a string search per quote"}
-  - {hub: agent-grounding, edge: used_for, part: "keeping a judge from citing evidence that does not exist", conditions: null, evidence: "same", cost: null}
+  - {hub: unchecked-verdicts, role: primary}
 relations:
-  - {to: deterministic-baseline-first, type: supports, why: "code verifies the quotes and computes ordering verdicts; the model only finds evidence"}
+  - {to: deterministic-baseline-first, type: supports, why: code verifies the quotes and computes ordering verdicts; the model only finds evidence}
 ---
 Applied to a model judge: it cites evidence with each claim (verbatim quotes or evidence IDs), code confirms each citation exists and is admissible, and verdicts code can compute (such as ordering) come from code.
 
@@ -18,3 +17,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 ## History
 - 2026-11-15 b3: created from TellOnce as a child of derived-knowledge-checkable-against-origin
 - 2026-11-15 b3: refined with MemSecBench; widened from quotes to any checkable citation (evidence IDs) plus an admissibility gate; name changed from quote to cite
+- 2026-11-16 s2: hub review v2 applied (signed off): hub unchecked-verdicts

@@ -4,12 +4,12 @@ aliases: [source provenance, trusted-source writes, source-aware retrieval]
 kind: pattern
 parent: null
 hubs:
-  - {hub: agent-security, edge: used_for, part: "stopping untrusted input from becoming trusted memory", conditions: "content classifiers miss entries that read like normal facts, so trust follows the source, not the wording", evidence: "MPBench: PromptArmor caught 84% of command-like attacks but 43% of normal-looking ones; other filters flagged 45-53% of benign text; mitigations proposed, not tested", cost: "a source field per entry and a check at write and read"}
-  - {hub: agent-memory, edge: used_for, part: "which writes to accept and how to rank entries by trust", conditions: null, evidence: "same", cost: null}
+  - {hub: agent-changes-what-steers-it, role: primary}
+  - {hub: store-fills-with-the-wrong-things, role: also}
 relations:
-  - {to: agent-writable-state-is-attack-surface, type: supports, why: "closes write paths from untrusted sources"}
-  - {to: deterministic-memory-validator, type: overlaps, why: "shared: a code check at the write boundary; differs: this checks where the content came from, and demotes untrusted entries at retrieval too"}
-  - {to: derived-knowledge-checkable-against-origin, type: supports, why: "the source field is the pointer back to the origin"}
+  - {to: agent-writable-state-is-attack-surface, type: supports, why: closes write paths from untrusted sources}
+  - {to: deterministic-baseline-first, type: overlaps, why: "shared: a code check at the write boundary; differs: this checks where the content came from, and demotes untrusted entries at retrieval too (via deterministic-memory-validator)"}
+  - {to: derived-knowledge-checkable-against-origin, type: supports, why: the source field is the pointer back to the origin}
 ---
 Record where each memory entry came from. Accept writes only from trusted sources (the owner, graded outcomes), keep untrusted text out of compaction summaries, and rank untrusted entries lower at retrieval.
 
@@ -20,3 +20,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 ## History
 - 2026-11-15 b3: created from MPBench
 - 2026-11-15 b3: refined with the always-on agents survey; statement unchanged
+- 2026-11-16 s2: hub review v2 applied (signed off): hub agent-changes-what-steers-it, also store-fills-with-the-wrong-things

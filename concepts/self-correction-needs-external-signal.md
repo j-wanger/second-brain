@@ -4,10 +4,11 @@ aliases: [success filter for learned memory]
 kind: principle
 parent: independent-verifier
 hubs:
-  - {hub: agent-self-correction, edge: used_for, part: "knowing whether a revision is better, when to stop, and which runs to learn from", conditions: null, evidence: "Reflexion ablation: reflection without tests 0.52 vs base 0.60; AWM reports wrong judge labels poison workflow memory; DC self-graded curator spreads wrong heuristics, small models lose; memory study: add-all below no memory on all 4 agents, strict ground-truth gate best, fine-tuned judge in between", cost: null}
+  - {hub: unchecked-verdicts, role: primary}
+  - {hub: repeated-mistakes, role: also}
 relations:
-  - {to: verbal-reflection-on-failure, type: supports, why: "bounds when reflection helps"}
-  - {to: induce-routines-from-successes, type: supports, why: "induction is only as good as its success label"}
+  - {to: verbal-reflection-on-failure, type: supports, why: bounds when reflection helps}
+  - {to: induce-routines-from-successes, type: supports, why: induction is only as good as its success label}
 ---
 When an agent revises or learns from its own runs, the outside check (tests, environment result) also picks what it learns from. Without one it gets worse: it cannot tell when to stop, and wrong success labels poison lessons.
 
@@ -25,3 +26,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-15 b2: refined with Memp; statement unchanged; another reward-gated store, and an unchecked LLM rewrite as the risky alternative
 - 2026-11-15 s1: placed under independent-verifier (supports relation was really parent-child); statement now says what it adds: the check also gates what is learned; project content moved to consumption layer
 - 2026-11-15 b3: refined with MPBench; statement unchanged; an ungated lesson write is the same failure as a poisoning attack
+- 2026-11-16 s2: hub review v2 applied (signed off): hub unchecked-verdicts, also repeated-mistakes

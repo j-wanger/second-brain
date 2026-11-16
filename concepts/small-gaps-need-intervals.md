@@ -4,7 +4,7 @@ aliases: [confidence intervals, repeated runs, noise floor]
 kind: principle
 parent: null
 hubs:
-  - {hub: agent-evaluation, edge: used_for, part: "deciding whether a difference between systems is real", conditions: "small or synthetic test sets, single runs", evidence: "MemConflict ranks six systems to two decimals on ~200 static queries with no intervals; pi-Bench reports 3 runs with SD mostly under 2 points", cost: "repeated runs or a bootstrap"}
+  - {hub: misleading-scores, role: primary}
 relations:
   - {to: no-weighted-composite-score, type: supports, why: "per-class scores shrink each sample, so spread matters more"}
 ---
@@ -20,3 +20,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
 - 2026-11-15 b3: refined with the Compliance Trap; statement unchanged; pairing on task and seed as the way to get tight intervals
 - 2026-11-15 b3: refined with MemSecBench; statement unchanged
+- 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores

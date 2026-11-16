@@ -4,7 +4,7 @@ aliases: [decision notes, derive views from git]
 kind: principle
 parent: derived-knowledge-checkable-against-origin
 hubs:
-  - {hub: agent-memory, edge: used_for, part: "what a memory entry should add on top of an existing log", conditions: "a complete primary record exists (git history, step log)", evidence: "GCC v2 skill design; not measured", cost: "low"}
+  - {hub: derived-memory-drifts, role: primary}
 relations: []
 ---
 When a full record already exists, such as git history, rebuild views from it and write notes only for what it cannot show, such as rejected alternatives.
@@ -15,3 +15,4 @@ When a full record already exists, such as git history, rebuild views from it an
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
 - 2026-11-15 s1: supports relation to derived-knowledge-checkable-against-origin turned into parent; sibling overlap with raw-value-summary-key dropped; project content moved to consumption layer
+- 2026-11-16 s2: hub review v2 applied (signed off): hub derived-memory-drifts

@@ -1,0 +1,18 @@
+---
+type: problem
+name: stale or conflicting facts
+aliases: []
+status: agreed
+---
+When stored facts change or disagree, the agent acts on the old, false or wrong-condition one, and facts derived from it stay live.
+
+## Ideas
+- drop-stale-before-exposure
+- memory-fit-for-use
+- propagate-invalidation
+
+## Also relevant
+- abstain-when-unsupported
+
+## History
+- 2026-11-16 s2: created in hub review v2, signed off

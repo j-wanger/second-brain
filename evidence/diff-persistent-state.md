@@ -1,0 +1,16 @@
+---
+name: Diff persistent state before and after a run
+kind: technique
+attached_to:
+  - {to: agent-writable-state-is-attack-surface, as: technique}
+aliases: [workspace diff, backup and restore per run]
+---
+Snapshot the files an agent can change, run it, then diff them, so every change to persistent state is recorded and can be checked or rolled back.
+
+## Sources
+- notes/items/arxiv-org-abs-2604-04759.md: CIK-Bench backs up and restores the workspace per case and records changed files with diff_workspace
+
+## History
+- 2026-11-15 b2: created from the OpenClaw safety paper
+- 2026-11-15 b3: overlap added to fork-state-per-stage (MemSecBench)
+- 2026-11-16 s2: moved from concepts/ to evidence/ as a technique attached to agent-writable-state-is-attack-surface (hub review v2, signed off); hub links and concept relations dropped

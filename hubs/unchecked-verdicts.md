@@ -1,0 +1,21 @@
+---
+type: problem
+name: unchecked verdicts
+aliases: []
+status: agreed
+---
+When the agent that did the work, or an unaudited model judge, decides whether it is right, wrong work passes and the loop stops early or learns from it.
+
+## Ideas
+- bind-check-to-hash
+- grade-by-world-evidence
+- grader-surfaces-uncertainty
+- independent-verifier
+- quote-bound-judgment
+- self-correction-needs-external-signal
+
+## Also relevant
+- feedback-names-the-failure
+
+## History
+- 2026-11-16 s2: created in hub review v2, signed off

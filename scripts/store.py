@@ -1,0 +1,53 @@
+# store.py: one parser for the store, used by every tool (lint, index, find, measure, build).
+import os, re, json, glob, yaml
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NOTES = os.path.expanduser('~/na-na-research')
+P = lambda *a: os.path.join(ROOT, *a)
+REL_TYPES = {'supports', 'contrasts', 'borrows_from', 'overlaps', 'bounds'}
+ATTACH_AS = {'evidence+', 'evidence-', 'technique'}
+ACTIONS = {'new', 'refine', 'partial', 'merge', 'parent', 'move', 'none', 'hub', 'attach', 'drop', 'layer'}  # layer: legacy s1, content moved to consumption layer
+PROJECT_WORDS = r'\b(na-na|nana-pi|nana|knowledge-wiki|nanaclaw|Jake)\b'
+PERSON_WORDS = r'\b(our|we|us)\b'  # statements only
+
+class Doc:
+    def __init__(self, path):
+        self.path = os.path.relpath(path, ROOT); self.slug = os.path.basename(path)[:-3]
+        self.text = open(path).read()
+        parts = self.text.split('---', 2)
+        if len(parts) < 3 or parts[0].strip(): raise ValueError('no frontmatter block')
+        self.fm = yaml.safe_load(parts[1]) or {}
+        body = parts[2].strip('\n')
+        self.statement = body.strip().split('\n## ')[0].strip()
+        self.sections = {}
+        for s in ('\n' + body).split('\n## ')[1:]:
+            head, _, rest = s.partition('\n'); self.sections[head.strip()] = [l for l in rest.split('\n') if l.startswith('- ')]
+        self.body_words = len(body.split('## History')[0].split())
+    @property
+    def live(self): return not self.fm.get('status') in ('dropped',) and not self.fm.get('merged_into')
+    def lines(self, sec): return self.sections.get(sec, [])
+    def sources(self):
+        return sorted(set(re.findall(r'notes/items/[\w.-]+\.md', '\n'.join(sum(self.sections.values(), [])))))
+
+def load(kind):
+    out, errs = {}, []
+    for f in sorted(glob.glob(P(kind, '*.md'))):
+        try: d = Doc(f); out[d.slug] = d
+        except Exception as e: errs.append((os.path.relpath(f, ROOT), f'unparseable frontmatter: {str(e).splitlines()[0]}'))
+    return out, errs
+
+def ideas(): return {k: v for k, v in load('concepts')[0].items() if v.live}
+def evidence(): return {k: v for k, v in load('evidence')[0].items() if v.live}
+def hubs(): return load('hubs')[0]
+def log():
+    return [json.loads(l) for l in open(P('log.jsonl')) if l.strip()]
+def primary_hub(d):
+    for h in d.fm.get('hubs') or []:
+        if h.get('role') == 'primary': return h.get('hub')
+def also_hubs(d): return [h.get('hub') for h in d.fm.get('hubs') or [] if h.get('role') != 'primary']
+def note_text(path):
+    p = os.path.join(NOTES, path)
+    return open(p).read() if os.path.exists(p) else None
+def norm(s): return re.sub(r'\s+', ' ', re.sub(r'[*_`>]', '', s)).strip().lower()
+def agreed():
+    p = P('consumption', 'agreed.json')
+    return json.load(open(p)) if os.path.exists(p) else {}

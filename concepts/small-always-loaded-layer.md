@@ -4,13 +4,12 @@ aliases: [paging on request, index-first memory]
 kind: principle
 parent: keep-loaded-context-small
 hubs:
-  - {hub: agent-memory, edge: used_for, part: "what goes in always-loaded context", conditions: null, evidence: article, cost: null}
-  - {hub: context-window-limits, edge: used_for, part: "what sits in the prompt vs behind a lookup", conditions: "on-request lookup needs a model good at tool calls and a reason to ask; weak models stop paging early, and AWM agents called workflow tools in only 18.5% of tasks", evidence: "MemGPT deep retrieval 32% to 92% (GPT-4, chat tasks)", cost: "lookup calls; model-skill confound"}
+  - {hub: context-budget, role: primary}
 relations:
-  - {to: deterministic-memory-validator, type: supports, why: "the budget is enforced by code"}
+  - {to: deterministic-baseline-first, type: supports, why: the budget is enforced by code (via deterministic-memory-validator)}
   - {to: memory-timing-schedule, type: overlaps, why: "shared: preload vs fetch on request; differs: that one is the whole schedule axis, including never and on a trigger"}
 ---
-Across sessions, the always-loaded layer holds an index and pointers, not content; the rest is fetched on request.
+Across sessions, the always-loaded layer holds an index and pointers, not content; the rest is fetched on request, which works only if the agent reliably fetches it.
 
 ## Implementations
 - Article: always-loaded memory costs tokens each session; errors spread
@@ -26,3 +25,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-15 b2: refined with GCC; statement unchanged; forcing the read at fixed points (resume, merge) is one answer to agents not knowing when to ask
 - 2026-11-15 b2: bounded with OpenClaw; on-request content unused again
 - 2026-11-15 s1: placed under new parent keep-loaded-context-small, which takes the cost and error-spread sentence; overlap with bounded-recent-memory dropped (shared part is the parent); project content moved to consumption layer
+- 2026-11-16 s2: hub review v2 applied (signed off): hub context-budget; statement replaced by the agreed text

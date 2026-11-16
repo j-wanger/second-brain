@@ -1,0 +1,20 @@
+---
+type: problem
+name: store fills with the wrong things
+aliases: []
+status: agreed
+---
+When an agent curates its own memory, the store fills with one-offs and unproven notes chosen without hindsight, and nothing decides what to retire.
+
+## Ideas
+- capture-now-organize-later
+- gate-writes-by-expected-lifespan
+- note-is-a-bet
+
+## Also relevant
+- induce-routines-from-successes
+- knowledge-moves-between-layers
+- write-provenance-gate
+
+## History
+- 2026-11-16 s2: created in hub review v2, signed off

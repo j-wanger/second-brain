@@ -1,0 +1,15 @@
+---
+type: problem
+name: unattributed results
+aliases: []
+status: agreed
+---
+When a system with several parts scores higher or fails, you cannot tell which part, stage or confound produced the result.
+
+## Ideas
+- ablation-ladder
+- fork-state-per-stage
+- separate-retrieval-from-use
+
+## History
+- 2026-11-16 s2: created in hub review v2, signed off

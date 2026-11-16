@@ -4,9 +4,9 @@ aliases: [open generation over MCQ]
 kind: principle
 parent: null
 hubs:
-  - {hub: agent-evaluation, edge: used_for, part: "choosing the answer format to score", conditions: "open output needs a grader; keep it exact (planted tokens, tests) where possible", evidence: "PERMA: MCQ accuracy hides memory problems that open generation exposes (paper claim; table labels partly mismatched)", cost: "a grader for open output"}
+  - {hub: misleading-scores, role: primary}
 relations:
-  - {to: planted-ground-truth, type: supports, why: "planted known items let open output be scored exactly"}
+  - {to: planted-ground-truth, type: supports, why: planted known items let open output be scored exactly}
 ---
 Score the agent on the kind of output it gives in real use, not on picking among offered options. Choices hint at the answer and hide failures that open output exposes.
 
@@ -15,3 +15,4 @@ Score the agent on the kind of output it gives in real use, not on picking among
 
 ## History
 - 2026-11-15 b2: created from PERMA
+- 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores

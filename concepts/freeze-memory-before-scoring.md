@@ -4,13 +4,13 @@ aliases: [no online learning on the test stream, learn on training then freeze, 
 kind: principle
 parent: null
 hubs:
-  - {hub: agent-evaluation, edge: used_for, part: "keeping learned memory and prepared context from contaminating scores", conditions: null, evidence: "design argument in AWM, DC and sleep-time notes; not measured", cost: "lose test-time gains"}
+  - {hub: misleading-scores, role: primary}
 relations:
   - {to: score-decisions-as-made, type: overlaps, why: "shared: later information must not flatter the score; differs: here it leaks into the agent's context, there into grading its past decisions"}
-  - {to: induce-routines-from-successes, type: supports, why: "bounds where lessons may be learned"}
-  - {to: precompute-before-the-question, type: supports, why: "bounds what the offline pass may see"}
+  - {to: induce-routines-from-successes, type: supports, why: bounds where lessons may be learned}
+  - {to: precompute-before-the-question, type: supports, why: bounds what the offline pass may see}
 ---
-Memory an agent learns must be built on training items and frozen before scoring, and any helper that prepares its context must see no more than the agent may. Otherwise test information leaks in.
+Memory an agent learns must not use test labels or gold answers, and any helper that prepares its context or simulates the user must see no more than the agent may. Otherwise test information leaks in. Learning online over unlabeled test inputs is a separate setting; report it as such.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2504-07952.md: Dynamic Cheatsheet learns online over the test set in order (the case to avoid)
@@ -26,3 +26,4 @@ Memory an agent learns must be built on training items and frozen before scoring
 - 2026-11-15 s1: sleep-time implementation line restated for any system; project content moved to consumption layer
 - 2026-11-15 b3: overlap added to score-decisions-as-made (PerMemBench)
 - 2026-11-15 b3: refined with Ouroboros; statement unchanged; the agent itself must not fetch test answers
+- 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores; statement replaced by the agreed text

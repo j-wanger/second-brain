@@ -1,0 +1,20 @@
+---
+name: "Test memory over time, not once"
+aliases: []
+kind: principle
+parent: null
+hubs:
+  - {hub: ground-truth-unknown, role: primary}
+relations: []
+---
+Score memory at several points as facts are added, changed and aged out, not in one snapshot. A single scored run cannot show a fact never stored, evicted early, buried, or used after it went stale.
+
+## Implementations
+- notes/items/arxiv-org-abs-2507-05257.md: MemoryAgentBench FactConsolidation plants an old fact and its correction and checks which one is used
+- notes/items/arxiv-org-abs-2602-16173.md: PAHF swaps each persona for an evolved version between learning phases
+- notes/items/arxiv-org-abs-2603-23231.md: PERMA asks each task at three checkpoints (zero-memory control, right after the relevant sessions, at the end) and at 10% to 100% of history length
+- notes/items/arxiv-org-abs-2604-20006.md: Memora gives each question memory evidence (must appear) and forgetting evidence (deleted or replaced, must not appear), taken from a simulator's memory trace
+- notes/items/arxiv-org-abs-2605-25535.md: PerMemBench Memory Retention Rate samples 20 checkpoints per fact; presence is judged by an LLM over the top-10 similar entries
+
+## History
+- 2026-11-16 s2: created in hub review v2 (signed off); sources taken from its attached evidence

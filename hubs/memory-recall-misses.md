@@ -1,0 +1,19 @@
+---
+type: problem
+name: memory recall misses
+aliases: []
+status: agreed
+---
+When an agent draws on stored memory, it misses the relevant item, gets it at the wrong moment, or is misled by what it got.
+
+## Ideas
+- hybrid-retrieval
+- memory-index-retrieve-read
+- memory-timing-schedule
+- reading-is-a-stage
+
+## Also relevant
+- raw-value-summary-key
+
+## History
+- 2026-11-16 s2: created in hub review v2, signed off
