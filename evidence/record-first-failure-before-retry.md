@@ -14,6 +14,7 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - notes/items/arxiv-org-abs-2607-09345.md: proposed by the note: latest attempt can stay the verdict if the earlier failing attempt is kept as flake evidence
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: silently passing on retry without a record lets flakes pile up (the note's judgement)
 - notes/items/gh-mictx-spec-harness.md: a latest-record-only gate hides flakes (avoid)
+- notes/items/arxiv-org-abs-2003-11772.md: Travis erased the original result on restart, so the authors needed a live crawler to see restarts at all (the case to avoid)
 
 ## History
 - 2026-11-16 b9: created from the Gradle test-retry plugin
@@ -22,3 +23,4 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - 2026-11-16 b33: Sources line added from the flaky-detection limits paper
 - 2026-11-16 b34: Sources line from the Atlassian flakiness post
 - 2026-11-16 b37: Sources line from spec-harness
+- 2026-11-16 b41: Sources line from the Travis CI restarted-builds study

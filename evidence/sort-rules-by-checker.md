@@ -12,8 +12,12 @@ Tag each instructing sentence by its checker: a linter, a script (counting, orde
 - notes/items/gh-coldteadotai-abide.md: Abide compiles instruction-file rules into five buckets, each quoting the user's words and line
 - notes/items/gh-eqtylab-cupcake.md: the note proposes one tag per rule naming the tool that enforces it, or text, so rules held by tools show apart from those that need memory
 - notes/items/gh-yawlabs-ctxlint.md: hard-enforcement-missing finds NEVER/ALWAYS lines naming a command that no hook or deny entry backs, a first pass at tool-held versus text-only; skips lowercase wording
+- notes/items/arxiv-org-abs-2603-00822.md: an LLM router sorts each rule into source, process, deterministic architecture or warn-only semantic checks; a vague rule gets none
+- notes/items/gh-resharma-contextcov.md: src/router.py asks which evidence can decide each rule (one file, one command line, paths and import graph, a warn-only reviewer); one rule may get several engines, a vague rule none
 
 ## History
 - 2026-11-16 b5: created from Abide
 - 2026-11-16 b36: Sources line from Cupcake
 - 2026-11-16 b39: Sources line added from ctxlint
+- 2026-11-16 b41: Sources line from the ContextCov paper
+- 2026-11-16 b41: Sources line from the ContextCov repo

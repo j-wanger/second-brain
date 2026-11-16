@@ -21,6 +21,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - notes/items/earendil-com-posts-compaction-in-pi.md: the system prompt is re-sent whole, so an instruction placed there survives every compaction, while one in the first user message is paraphrased into the summary (inferred from the cut rule)
 - notes/items/gh-qin-sor-agent-context-lab.md: re-injecting constraints after compaction keeps them by construction (unmeasured)
 - +5 more like these: notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-gastownhall-gastown.md (external tracker); notes/items/anthropic-com-engineering-building-c-compiler.md (fresh session per loop); notes/items/alignment-openai-com-misalignment-reports-self-generated-prompt-injections-in-co.md (auto-compaction fires near the window limit; self-written constraints land in its summary, unmeasured); notes/items/gh-ark0n-codeman.md (clear-and-continue cycles lose agreements; avoid, inferred)
+- notes/items/anthropic-com-engineering-multi-agent-research-system.md: the lead saves its plan to external memory because context truncates past 200k tokens; finished phases are summarized into memory before fresh subagents take over (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -52,3 +53,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 f-b32: misalignment-reports counted-entry gloss gets back 'auto-compaction fires near the window limit' (verifier b32, log 4245: the b32 trim lost the compaction trigger point); statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
 - 2026-11-16 b39: fresh-session-from-gathered-file (technique) attached from the pi post; statement unchanged
+- 2026-11-16 b41: refined with Anthropic's multi-agent research post; statement unchanged

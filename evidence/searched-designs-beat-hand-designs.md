@@ -1,0 +1,13 @@
+---
+name: Searched agent designs beat hand designs on held-out tests, by little on knowledge sets
+kind: finding
+attached_to:
+  - {to: search-from-an-archive, as: evidence+}
+---
+With GPT-3.5, searched agent designs beat hand designs on held-out tests: DROP F1 79.4 vs 65.8, MGSM 53.4% vs 39.0%, ARC 13.7% vs 8.0%; gains on MMLU (69.6 vs 65.9) and GPQA (34.6 vs 31.6) were small.
+
+## Sources
+- notes/items/arxiv-org-abs-2408-08435.md: ADAS paper sections 4.1-4.2; ARC search used 20 validation questions and 25 iterations; later work questioned the gains (unverified in the note)
+
+## History
+- 2026-11-16 b41: created from the ADAS paper

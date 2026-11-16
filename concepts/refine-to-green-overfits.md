@@ -17,7 +17,7 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - notes/items/gh-commit-0-commit0.md: the agent's feedback loop runs the same test files the score uses, so the score measures fixing toward visible tests, not correctness (the case to avoid)
 - bound: notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md: harness loops suit output that is disposable or a mechanical translation a test can check (ports, performance search, security scans, research), not lasting code (opinion, unmeasured)
 - notes/items/arxiv-org-abs-2607-19653.md: a coverage-selected set serves speed in the inner loop and only the full suite run later is a soundness claim; selection goes blind where coverage cannot see, such as static files
-- +2 more like these: notes/items/gh-ace-agent-ace.md (retries until it matches ground truth; avoid, unmeasured); notes/items/arxiv-org-abs-2609-35841.md (planter retries fed the hidden verdict, unmeasured)
+- +4 more like these: notes/items/gh-ace-agent-ace.md (retries until it matches ground truth; avoid, unmeasured); notes/items/arxiv-org-abs-2609-35841.md (planter retries fed the hidden verdict, unmeasured); notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md; notes/items/arxiv-org-abs-2507-16459.md
 
 ## History
 - 2026-11-16 b13: created from the SWE-bench test-overfitting study, as a child of self-correction-needs-external-signal (adds that the signal used to stop the loop cannot also judge it)
@@ -31,3 +31,5 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - 2026-11-16 b31: refined with the ACE repo; statement unchanged
 - 2026-11-16 b33: refined with PerfAgent; selected-tests-passed-full-suite-failed attached; statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 b41: refined with the Orca reviewer-gates post; statement unchanged
+- 2026-11-16 b41: refined with ToolGuard; statement unchanged

@@ -14,9 +14,11 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md: before crediting a tool change with a time saving, split agent time into model time and tool time from the run journals (the note's advice, unmeasured)
 - notes/items/linear-app-blog-ci-bottleneck-reworked.md: Linear measured fixed setup per shard before adding shards; at the old setup cost, eight shards would spend 15-19 runner-minutes on setup alone
 - notes/items/linear-app-now-ci-bottleneck-reworked.md: at 110-140 s of setup per shard, eight shards would spend more time on setup than on tests, so setup cuts came first
+- notes/items/arxiv-org-abs-2601-00753.md: a hard size cap forces work splits that each pay fixed CI overhead, so median time per unit can fall while total time rises (the note's inference)
 
 ## History
 - 2026-11-16 b31: created from Entire's agentic-search post; no idea covered measuring a part's share of the run before crediting a change to it
 - 2026-11-16 b35: fine-selection-slower-than-run-all (evidence+) attached from the Ekstazi paper; statement unchanged
 - 2026-11-16 b39: refined with Linear's CI post; linear-ci-wait-flat-as-suite-grew, shard-setup-cut-to-40s, cache-restore-lost-to-rebuild, merged-short-checks-saved-ci, shared-module-registry-biggest-win (evidence+), non-gating-writes-off-critical-path and shard-by-measured-duration (technique) attached; statement unchanged
 - 2026-11-16 b39: refined with the second Linear note; statement unchanged
+- 2026-11-16 b41: refined with the agent PR review-effort paper; statement unchanged

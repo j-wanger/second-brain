@@ -1,0 +1,13 @@
+---
+name: Many re-run green CI jobs had silently failed, mostly through artifacts, caches and ignored exit codes
+kind: finding
+attached_to:
+  - {to: check-the-scoring-instrument, as: evidence+}
+---
+Of 100 sampled green CI jobs rerun at the same commit, 58% were confirmed or likely silent failures; in 92 public issues, the top causes were artifact errors (26), caching (21) and ignored non-zero exit codes (17).
+
+## Sources
+- notes/items/arxiv-org-abs-2509-14347.md: a model judge gave first labels and the first author checked all 100; most fixes are GitLab Runner specific
+
+## History
+- 2026-11-16 b41: created from the silent CI failures study

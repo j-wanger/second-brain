@@ -17,6 +17,7 @@ Do not stop a live run on a predicted failure to cold-restart it; within a hard 
 - notes/items/arxiv-org-abs-2610-35971.md: set the budget or model before launch from task signals rather than stopping mid-run (unmeasured; the supporting scaffold figure was lost in the note's extraction)
 - notes/items/gh-championswimmer-pi-subagent-manager.md: interrupted child agents come back paused, never auto-restarted, and report-only timeouts wake the parent without killing the child (unmeasured)
 - notes/items/nullprogram-com-blog-2026-10-31.md: when a response breaks after text has streamed, Prospero keeps the partial text and tells the agent to continue (unmeasured)
+- notes/items/anthropic-com-engineering-multi-agent-research-system.md: errors compound in stateful agent runs, so a failed run resumes from a checkpoint instead of restarting (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the continue-or-restart paper; wasted-model-calls is the closest hub
@@ -27,3 +28,4 @@ Do not stop a live run on a predicted failure to cold-restart it; within a hard 
 - 2026-11-16 b16: overlaps relation to match-compute-to-difficulty (Snell et al. on test-time compute); statement unchanged
 - 2026-11-16 b20: stall-watchdog-killed-or-hung (evidence+) attached from the agent stall-watchdog issue; statement unchanged
 - 2026-11-16 b24: refined with Prospero; statement unchanged
+- 2026-11-16 b41: refined with Anthropic's multi-agent research post; statement unchanged

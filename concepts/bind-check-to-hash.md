@@ -24,6 +24,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - bound: notes/items/gh-giampaolo-psutil.md: a re-check of process identity before acting narrows the race; only a stable handle closes it (unmeasured)
 - notes/items/ichard26-github-io-blog-2025-03-faster-pip-ci-on-windows-d-drive.md: moving temp to the checkout's drive for speed stops exercising cross-drive renames and short path names a suite caught by accident (inferred risk, unmeasured)
 - bound: notes/items/linear-app-blog-ci-bottleneck-reworked.md: reusing a pass keyed by inputs is unsafe when that run executed only a selected subset, unless the key includes the selection (inferred)
+- notes/items/alatas-dev-blog-ai-agents-made-my-personal-github-repo-need-a-merge-queue-html.md: a merge queue posts green only if main, PR head, label and auto-merge still match the test's start; otherwise a newer run owns the result
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -61,3 +62,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b39: bounded with Linear's CI post; statement unchanged
 - 2026-11-16 b39: hash-selection-snapshots-break-across-platforms (evidence-) attached from Mill's selective-testing post; statement unchanged
 - 2026-11-16 b39: partial-rerun-never-merge-evidence (technique) attached from the Node.js test runner docs; statement unchanged
+- 2026-11-16 b41: refined with the spool merge-queue post; statement unchanged

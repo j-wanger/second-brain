@@ -499,3 +499,7 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - ablation-ladder: an on-request gene is untested while the same content also arrives at start; remove the static copy and log whether the tool was called (Kodus recall post).
 - small-gaps-need-intervals: run champion and variant on the same cell in the same time window so provider error swings do not land on one side of the sign test (pi post).
 - measure-checker-on-a-panel: "every bad change breaks at least one test" supports scoring the test designer on unique catches, not total failing tests (Mill selective-testing post).
+- tier-actions-before-the-judge: seat-preflight puts a deterministic allow tier first (reads, edits inside the worktree), strips broad allow rules when unattended mode starts, and lets any model judge see only what is left
+- multi-agent-gain-tracks-tokens: log tokens with every scored variant in H's ledger, so a gene that wins only by spending more tokens is told apart from a real gain
+- seeded-flawed-specs-with-controls: seed briefs by hand with one defect each (contradiction, missing fact, open choice) beside clean controls, each seed noting why the rest cannot resolve it; score seat-preflight's brief checker on naming the seeded spot and on control false alarms
+- record-why-each-variant-was-tried: add a one-line expected effect per gene variant and show the proposer the archive ledger (training-split results only); preflight a proposed gene deterministically before any pi run

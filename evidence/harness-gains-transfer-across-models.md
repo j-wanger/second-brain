@@ -15,6 +15,7 @@ Harness or prompt changes found with one model also raised others: Claude 3.7 So
 - notes/items/arxiv-org-abs-2509-19349.md: ShinkaEvolve's AIME scaffold found on gpt-4.1-nano (3 generators, 3 reviewers, 1 synthesizer) transfers to bigger models
 - notes/items/arxiv-org-abs-2505-07270.md: SpecFix descriptions repaired with one model gave +10.48% on other models
 - conflicts with: searched-workflows-model-specific
+- notes/items/arxiv-org-abs-2408-08435.md: ADAS designs found with GPT-3.5 raised Claude Sonnet on ARC (48.3% vs 39.3%) and transferred to GSM8K (69.5% vs 43.6%)
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine
@@ -24,3 +25,4 @@ Harness or prompt changes found with one model also raised others: Claude 3.7 So
 - 2026-11-16 b16: Sources line from ShinkaEvolve; statement unchanged
 - 2026-11-16 b26: Sources line from SpecFix; statement unchanged
 - 2026-11-16 b29: conflict with searched-workflows-model-specific listed (AFlow); statement unchanged
+- 2026-11-16 b41: Sources line from ADAS
