@@ -9,12 +9,13 @@ attached_to:
 In a self-improvement loop, describe the strategy as a fixed schema and let each proposal change one field, with lessons stripped of task IDs, so each variant's effect can be traced to one change.
 
 ## Sources
-- notes/items/arxiv-org-abs-2610-12289.md: TestHelix outer loop mutates an 11-field strategy schema, one field per proposal (App C.3.1); the evolved strategy added 4.33-4.67 points
-- notes/items/gh-earendil-works-pi.md: pi patches only changed prompt sections; replacing the whole prompt causes cache misses and makes two variants differ in more than one place
+- notes/items/arxiv-org-abs-2610-12289.md: TestHelix mutates an 11-field strategy schema, one field per proposal; +4.33-4.67 points
+- notes/items/gh-earendil-works-pi.md: pi patches only changed prompt sections, so variants differ in one place
 - notes/items/doi-org-10-5281-zenodo-23720889.md: stacked, dependent self-edits could not be removed one at a time, blocking ablation (§5.4)
 - notes/items/gh-gepa-ai-gepa.md: GEPA mutates one named component per candidate, round-robin, and can merge descendants that changed different components
 - notes/items/arxiv-org-abs-2506-13131.md: the note rejects random template variants as noise (unmeasured)
 - notes/items/arxiv-org-abs-2611-01135.md: typed prompt loci, one changed per mutation; content-hash ids make the same mutation of the same parent the same id
+- notes/items/arxiv-org-abs-2410-10762.md: AFlow: one detail point, at most 5 changed lines
 
 ## History
 - 2026-11-16 b7: created from TestPrism (TestHelix)
@@ -23,3 +24,4 @@ In a self-improvement loop, describe the strategy as a fixed schema and let each
 - 2026-11-16 b8: Sources line from GEPA; statement unchanged
 - 2026-11-16 b16: Sources line from AlphaEvolve; statement unchanged
 - 2026-11-16 b19: Sources line added from the prompt-search null-result paper; older Sources lines shortened for room, content kept
+- 2026-11-16 b29: Sources line from AFlow (two older glosses shortened for room); statement unchanged

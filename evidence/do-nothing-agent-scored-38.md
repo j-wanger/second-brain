@@ -9,6 +9,8 @@ On tau-bench a do-nothing agent scored 38%, because impossible tasks pass when t
 
 ## Sources
 - notes/items/arxiv-org-abs-2507-02825.md: ABC, reproduced with a patch under benchmarks/tau-bench
+- notes/items/gh-uiuc-kang-lab-agentic-benchmarks.md: ABC repo, tau-bench exploit-1 and exploit-2 patches against a pinned upstream commit
 
 ## History
 - 2026-11-16 b26: created from the ABC checklist paper
+- 2026-11-16 b29: Sources line from the ABC repo; statement unchanged

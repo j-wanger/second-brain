@@ -430,3 +430,29 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - holdout-matches-the-claim: harvest track B outputs that run but fail a hidden test into a held-out bug split and report track T catch rate per bug source
 - mutation-reads-the-population: give GEPA-style reflection the champion and variant transcripts on each discordant training cell; run with and without for a few generations and count genes surviving the sign test
 - measure-checker-on-a-panel: score each generated test against each planted mutant and split every non-kill into reached-but-passed and never-reached using Stryker per-test coverage
+- measure-checker-on-a-panel: per-test vacuity score for Track T (share of removable statements whose removal leaves the test passing), computed on one correct implementation and graded on the other
+- check-the-scoring-instrument: before real runs, put an empty test file, an always-true assertion and a snapshot-everything designer through the Track T grader (first two kill 0 mutants, third must fail the second correct implementation); a do-nothing and a constant builder must score 0 in track B
+- bound-eval-sandbox-by-information: one probe in H that tries to read and rewrite hidden mutants and holdout tests from inside the agent container, then confirms grading used the grader's own copy
+- cost-beside-accuracy: report test count, failing tests on the two correct implementations and catches per test beside the Track T catch count, so a gene that floods tests cannot win on recall alone
+- label-independent-of-compared-systems: record each planted mutant's producer; once two producers exist, grade with each left out
+- measure-checker-on-a-panel: tag each planted bug as operator-coupled, stronger-operator or not mutant-like and report Track T kills per tag; log per bug whether any test executed the planted line, so extra kills split into newly reached and newly asserted
+- check-the-scoring-instrument: grader control runs where both correct implementations score full, an empty test file scores zero and a few pinned cheat suites (such as one detecting which implementation is loaded) score zero
+- measure-checker-on-a-panel: audit that each planted bug breaks a sentence in the visible intent; otherwise drop the bug or add the sentence
+- judge-eval-by-signal-to-noise: measure each planted bug's kill rate across a generation's variants and flag bugs every variant or none kills; run a no-context baseline designer a few times to find always-killed bugs
+- measure-checker-on-a-panel: record why each Track T mutant died (assertion error or other exception) and report the explicit-kill share beside the raw score; once, strip every assert from a champion's tests and regrade to see how much the score measures inputs
+- measure-checker-on-a-panel: the Track T grader runs every test against every planted bug and records every failing test id (no bail), after excluding tests that fail on either correct implementation
+- selective-repair: a per-test unique-kill column over the bug-by-test matrix answers whether tests duplicate; one zero-unique test may go alone, two need a recheck
+- search-from-an-archive: a mutator operator that writes a fresh gene from the track's intent text alone, as a reset for a drifting lineage; measure yield per operator so one that does not earn its place can be dropped
+- search-memory-as-tested-factors: log which mutator instruction produced each gene and its win rate on discordant cells before evolving the mutator
+- mutation-reads-the-population: a per-variant experience record (parent, gene id, scores before and after, won or lost) for the mutator, deduped on gene id; count repeated genes in the first generations before adding it
+- regularize-search-moves: keep the reflective mutator's output to exactly one gene, never a bundle
+- ablation-ladder: test a separate tester agent in track B only against a champion whose own context is already optimized; a bare baseline inflates the topology gain
+- select-changes-with-the-deployed-agent: after adding a tester agent in track B, re-tune both agents' context together
+- reflect-only-on-fixable-failures: feed the mutation proposer only discordant cells (champion caught a bug the variant missed, or the reverse) and diagnose by diffing the two trajectories
+- verbal-reflection-on-failure: a fixed diagnosis schema for track T reflection (which interface fact the designer did not use, which bug class no test targeted), so categories can be counted
+- append-only-memory: the mutator emits add-bullet or remove-bullet deltas against an itemized gene, never a whole-gene rewrite; flag a mutated gene much shorter than its parent or missing named specifics
+- label-first-unrecoverable-step: when a variant loses a discordant cell, give the mutation proposer the critical step and one of about 9 categories, located from the pi transcript and the missed planted bug; measure on training cells whether proposals improve with the label
+- label-first-unrecoverable-step: a few hand-written guarded transcript checks in H (on any write to tests/, the interface file was read first) instead of model-generated constraints
+- small-always-loaded-layer: log per gene whether an on-request gene was opened; a gene never read is dead weight
+- freeze-memory-before-scoring: a deterministic lint rejecting proposed genes that carry filenames, magic numbers or expected outputs; the mutation proposer never sees anchor, promotion or audit bugs
+- check-the-scoring-instrument: in H, assert from trajectory and mount evidence that the absent arm had no gene file mounted or read

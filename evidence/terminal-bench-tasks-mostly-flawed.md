@@ -1,0 +1,13 @@
+---
+name: A transcript audit found most tasks of one agent benchmark flawed
+kind: finding
+attached_to:
+  - {to: check-the-scoring-instrument, as: evidence+}
+---
+A transcript audit of 65 tasks of a terminal-agent benchmark found a problem in 60: 44 were cheatable and 41 graded a rule the instructions did not state, with 242 findings listed.
+
+## Sources
+- notes/items/preferencemodel-com-blog-terminal-bench-4-is-saturated.md: Preference Model's audit of Terminal Bench 4; the authors sell training environments, and the internal reviewer used is undescribed
+
+## History
+- 2026-11-16 b29: created from the Terminal Bench 4 audit post

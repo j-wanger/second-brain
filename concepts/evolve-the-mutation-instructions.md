@@ -1,0 +1,18 @@
+---
+name: Evolve the mutation instructions along with the candidates
+aliases: [hypermutation, self-referential prompt evolution, evolving mutation prompts]
+kind: pattern
+parent: search-from-an-archive
+hubs:
+  - {hub: self-improvement-stalls, role: primary}
+relations:
+  - {to: mutation-reads-the-population, type: overlaps, why: "shared: both change the proposal step, not parent selection; differs: there the proposer reads more outcomes, here the instruction that makes proposals is itself mutated and selected"}
+---
+Applied to the proposal step: let the instructions that produce mutations evolve with the candidates, since one fixed mutation prompt loses diversity and its gains flatten. Its value is shown only with thousands of cheap evaluations.
+
+## Implementations
+- notes/items/arxiv-org-abs-2309-16797.md: Promptbreeder binds a mutation prompt to each unit and mutates it by zero- and first-order hypermutation; earlier methods with one fixed mutation prompt flattened after a few rounds (the authors' account)
+- bound: notes/items/arxiv-org-abs-2309-16797.md: a run takes 1-2k fitness evaluations; where each evaluation is a full agent run, the meta level likely gets too little signal (the note's inference)
+
+## History
+- 2026-11-16 b29: created from Promptbreeder as a child of search-from-an-archive (adds varying the mutation instruction, not the parent pool)

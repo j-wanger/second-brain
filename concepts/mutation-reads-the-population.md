@@ -6,6 +6,7 @@ parent: search-from-an-archive
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:
+  - {to: evolve-the-mutation-instructions, type: overlaps, why: "shared: both change the proposal step, not parent selection; differs: here the proposer reads more outcomes, there the instruction that makes proposals is itself mutated and selected"}
   - {to: derive-from-raw-not-prior-summaries, type: contrasts, why: "here computed outcome counts plus a short observation drove the change; raw failure trajectories from other agents alone did not"}
 ---
 Applied to the proposal step: the agent proposing the next change reads outcomes from every evaluated variant on the task, including those never eligible as parents, not only the chosen parent. Parent selection stays as it was.
@@ -24,3 +25,4 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - 2026-11-16 b23: proposer-sees-last-rejection (technique) attached from RSI-Flow; statement unchanged
 - 2026-11-16 b23: refined with the ShinkaEvolve repo; statement unchanged
 - 2026-11-16 b26: refined with the Mendel Godel Machine; statement unchanged; comparative-diagnosis-beat-single-failure (evidence+) and two techniques attached
+- 2026-11-16 b29: overlaps relation to evolve-the-mutation-instructions; lineage-of-elites-to-mutator (technique) and mutator-ignored-fitness-numbers (evidence-) attached from Promptbreeder; statement unchanged

@@ -38,3 +38,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-16 b22: group-failures-by-first-line (technique) attached from Node.js reliability reports; statement unchanged
 - 2026-11-16 b24: ask-judge-for-borderline-cases and model-clustering-rounds (techniques) attached from Docent; statement unchanged
 - 2026-11-16 b26: refined with NITR; statement unchanged
+- 2026-11-16 b29: child label-first-unrecoverable-step created from AgentRx; statement unchanged

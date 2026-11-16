@@ -118,3 +118,5 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - failure-history-mostly-flakes: record per file the fail-then-pass at one commit instead of choosing tests by failure history
 - hand-notes-hold-what-rarely-changes: the selector rebuilds from source, so dropping the per-lane code-map commit cannot make selection stale; list the 16 files that read the committed map first
 - measure-checker-on-a-panel: a standing safety-mutant list (guard line, replacement, test that must fail) run by test-reduction lanes before review, starting from the two recorded guard-test cuts
+- measure-checker-on-a-panel: one-off statement-removal pass on the safety-line tests the test diets keep; a safety test still passing with its guarded call removed is a false pin
+- measure-checker-on-a-panel: a kept test claiming to pin a recorded failure runs once against the reverted fix and must fail with that failure's message; one planted leak per leak-hook pattern, rejected with its pattern name
