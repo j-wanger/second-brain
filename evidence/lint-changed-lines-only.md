@@ -13,7 +13,6 @@ Check the rule on every edit and at stop, keeping only findings on lines the age
 - notes/items/doi-org-10-1145-3188720.md: code-review findings show only on changed lines by default, while compile-time checks still run everywhere
 - notes/items/gh-clirimajeti-codemyrules.md: fast tier per edit, full tier at turn end, errors only on lines changed since HEAD, 20-finding cap; block once, then report
 - notes/items/gh-smixs-code-quality.md: baseline snapshot of old findings; only new findings on changed lines reported
-- notes/items/gh-scanaislop-aislop.md: touched files rescanned at stop; block once
 
 ## History
 - 2026-11-16 b5: created from agent-rules-bench
@@ -22,3 +21,4 @@ Check the rule on every edit and at stop, keeping only findings on lines the age
 - 2026-11-16 b14: Sources line from codemyrules; statement unchanged
 - 2026-11-16 b15: Sources line from smixs/code-quality
 - 2026-11-16 b38: Sources line from aislop
+- 2026-11-16 f-b38: aislop Sources line removed (verifier b38, log 5252): aislop rescans whole touched files against a score baseline, not only added lines; its scoped scan is already scoped-hook-scan-capped-feedback

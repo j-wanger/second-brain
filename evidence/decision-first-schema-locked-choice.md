@@ -1,13 +1,14 @@
 ---
-name: With decision ids before analysis, the model could not take a choice back
-kind: finding
+name: Put the analysis field before the decision fields in a verdict schema
+kind: technique
 attached_to:
-  - {to: answers-code-reads-go-through-typed-tools, as: evidence+}
+  - {to: answers-code-reads-go-through-typed-tools, as: technique}
 ---
-In replayed sessions of a structured verdict tool whose schema put decision ids before the analysis field, the model could not take back a choice it had made; the schema now puts analysis first.
+In a typed verdict tool, order the schema so the analysis field comes before the decision ids, so the model reasons before it commits to a choice.
 
 ## Sources
-- notes/items/gh-alibaba-open-code-review.md: code comment in agent.go; observed in replays, no counts
+- notes/items/gh-alibaba-open-code-review.md: code comment in agent.go: with ids first, the model could not take back a choice in replayed sessions; no counts
 
 ## History
 - 2026-11-16 b36: created from the ocr repo
+- 2026-11-16 f-b36: restated as a technique (field order inside a typed verdict tool), with the replay observation in Sources (verifier b36, log 4892): the observation neither supports nor limits typed tools over text formats; slug kept

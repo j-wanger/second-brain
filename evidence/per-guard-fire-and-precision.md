@@ -5,14 +5,14 @@ attached_to:
   - {to: checks-judged-by-action, as: technique}
   - {to: scaffolding-expires-with-the-model, as: technique}
 ---
-Report each guard's fire count and precision separately rather than one score for the bundle; a guard that never fires, or whose fires are later overridden, is a removal candidate.
+Report fires and precision per guard, not per bundle; a guard never firing, or overridden, is a removal candidate.
 
 ## Sources
-- notes/items/arxiv-org-abs-2607-07405.md: lesson from the per-gate audit
-- notes/items/arxiv-org-abs-2608-23550.md: log when each rule would have applied; the note adds that a tool-held rule never firing in a month is a deletion candidate
+- notes/items/arxiv-org-abs-2607-07405.md: the note's lesson from the per-gate audit
+- notes/items/arxiv-org-abs-2608-23550.md: recommendation: log when each rule would have applied; the note adds that a tool-held rule never firing in a month is a deletion candidate
 - notes/items/dev-to-ji-ai-claude-code-pretooluse-hook-80-of-91-secret-blocks-were-false-alarm.md: a guard with zero real catches in a labelled window is a cut candidate unless its rare catch is costly (the note's lesson; unmeasured)
 - notes/items/gh-qybaihe-mu.md: proposed: an off/shadow/active switch and one ledger line per firing for each guard; cut guards that never change an outcome over a set window
-- notes/items/arxiv-org-abs-2611-03434.md: a guard that never fires over N runs, counted from transcripts, is a removal candidate (the note's application; unmeasured); zero fires in N runs still allows a rate near 3/N
+- notes/items/arxiv-org-abs-2611-03434.md: a guard that never fires over N runs, counted from transcripts, is a removal candidate (the note's application; unmeasured); zero fires in N runs still allows a rate near 3/N; an irreversible-event guard stays despite catching nothing (scaffolding-expires-with-the-model bound)
 
 ## History
 - 2026-11-16 b33: created from Reason Less, Verify More
@@ -22,3 +22,5 @@ Report each guard's fire count and precision separately rather than one score fo
 - 2026-11-16 b38: Sources line from mu
 - 2026-11-16 f-b34: also attached to scaffolding-expires-with-the-model as a technique, with a note against its zero-count bound (verifier b34, log 4515, on the CLEO rule merged in from never-firing-guard-is-removal-candidate: a guard that never fires has no unacted findings, so removal of unused aids is its home)
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 f-m-b35: CLEO line's counter-clause and the 'the note's lesson' and 'recommendation:' attributions restored (verifier m-b35, log 5392); statement unchanged
+- 2026-11-16 f-m-b35: statement reworded shorter, meaning kept, and the restored CLEO clause written tightly, so the restored text fits the 150-word cap without shortening any other source's line

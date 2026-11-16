@@ -20,7 +20,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - bound: notes/items/gh-kensuh-open-agent-harness.md: with fast-forward-only landing, every move of main forces a rebase and a new review round (unmeasured)
 - notes/items/arxiv-org-abs-2611-02676.md: a failed build still wrote consistent stale outputs that matched their hash, so a matching hash alone does not authorise use; a failed check must stop later steps
 - bound: notes/items/doi-org-10-1145-2771783-2771784.md: one run's record misses paths a nondeterministic test takes in other runs
-- +9 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (bot refuses a changed head); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (approved commit must be the head); notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-strictdoc-project-strictdoc.md (avoid)
+- +8 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (approved commit must be the head); notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-strictdoc-project-strictdoc.md (avoid)
 - bound: notes/items/gh-giampaolo-psutil.md: a re-check of process identity before acting narrows the race; only a stable handle closes it (unmeasured)
 
 ## History
@@ -53,3 +53,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b38: newest-run-per-check-name and wait-ends-when-head-moves (techniques) attached from shepherd-pr; statement unchanged
 - 2026-11-16 b38: refined with StrictDoc (counted line); statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 f-m-b35: second rustc-dev-guide lane gloss (bot refuses a changed head) removed so the one refine is listed once (verifier m-b35, log 5368); count +9 to +8; statement unchanged

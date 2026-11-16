@@ -17,7 +17,8 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - notes/items/gh-openai-openai-agents-python.md: two-phase memory consolidates rollouts into an always-loaded summary, a grep-able handbook, skills and rollout summaries, with raw rollouts kept as immutable evidence (unmeasured)
 - notes/items/gh-swe-agent-swe-agent-tree-main-tools-review-on-submit-m.md: the README and a config comment contradicted the code on how submit works; the note checked the code, which won (the case to avoid)
 - notes/items/arxiv-org-abs-2608-20664.md: an append-only raw episode log beside a derived store with provenance, scope and status; maintenance never touches raw evidence (unmeasured; the pipeline did not beat a verbatim store)
-- +7 more like these: notes/items/earendil-com-posts-compaction-in-pi.md (grading reads the raw session file, never the compaction summary, unmeasured); notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md (editor reads unverified LLM trace digests before raw traces, case to avoid); notes/items/gh-langfuse-langfuse.md; notes/items/gh-akitaonrails-ai-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-ark0n-codeman.md (fix in one copy only; avoid); notes/items/gh-rtk-ai-rtk.md (condensed output called complete; avoid, inferred)
+- notes/items/gh-rtk-ai-rtk.md: an agent-facing note says condensed output is complete and to bypass it only when empty, contradicting the exit code or garbled, possibly hiding the symptom a fix needs (inferred; the case to avoid)
+- +6 more like these: notes/items/earendil-com-posts-compaction-in-pi.md (grading reads the raw session file, never the compaction summary, unmeasured); notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md (editor reads unverified LLM trace digests before raw traces, case to avoid); notes/items/gh-langfuse-langfuse.md; notes/items/gh-akitaonrails-ai-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-ark0n-codeman.md (fix in one copy only; avoid)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -46,3 +47,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 b38: dangling-marker-fails-build (technique) attached from StrictDoc; statement unchanged
 - 2026-11-16 f-b31: earendil counted-entry gloss gets back 'file' (verifier b31, log 4081: the b31 refine edited another source's gloss); rtk line reworded one word shorter for room, content kept; statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 f-m-b35: rtk entry unfolded back to its full line (verifier m-b35, log 5372); count +7 to +6; statement unchanged

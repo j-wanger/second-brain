@@ -254,3 +254,4 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - coverage-selection-with-safety-rules: join runtime-measure.mjs coverage with the static selection: select a test file when any file it executed changed; new and last-failed files run, a Node or lockfile change runs all; ship reorder-only first; keep the full suite in CI
 - merge-replay-conflicts-by-file: since November 1, 67 of 118 merges conflicted; removing the generated map and tree from lanes would clear 29; re-run the merge-tree replay two weeks after the change
 - fragments-clear-appends-not-edits: REQUIREMENTS.md had 11 conflicting merges; a per-lane file of new rows folded in by nana-land's computed merge clears appends, not row edits
+- retry-only-on-the-cause: blanket retries would hide nana-pi's deterministic failures (unselected tests, Windows-only path bugs, hung CI waits); retry only where the cause is a known flake

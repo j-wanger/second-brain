@@ -1,5 +1,6 @@
 ---
 name: A scanner silently dropped any detector that threw
+status: dropped
 kind: finding
 attached_to:
   - {to: guard-fails-closed, as: evidence+}
@@ -11,3 +12,4 @@ Read in code, a scanner used as an agent gate runs its 22 detectors with Promise
 
 ## History
 - 2026-11-16 b38: created from aislop
+- 2026-11-16 f-b38: dropped (verifiers b38, logs 5253 and 5258): read in code, not run, so not a finding; now a case-to-avoid counted Implementations line on guard-fails-closed

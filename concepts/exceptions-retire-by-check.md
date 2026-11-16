@@ -19,7 +19,8 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: Flakinator moves a flagged test out of the blocking pipeline but keeps running it elsewhere, and reintroduces it after a configured healthy period (vendor claim; period not given)
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: Bitbucket's shipped quarantine is only metadata the build must turn into a skip, with no documented automatic exit; such lists rot (the case to avoid)
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: give each quarantine entry an expiry date in config, so on expiry the test rejoins the blocking set without anyone remembering (unmeasured)
-- +5 more like these: notes/items/docs-openclaw-ai-help-testing-writing-tests.md (test-line grants with no exit; avoid, inferred); notes/items/factory-ai-using-linters-to-direct-agents.md (rules never retired; avoid); notes/items/gh-python-cpython-blob-main-tools-build-compute-changes-py.md (entries name their source failure; proposed); notes/items/gh-rwx-research-captain.md (quarantined tests still run); notes/items/gh-mizchi-mutator.md (stale accepted mutants reported, unmeasured)
+- notes/items/gh-mizchi-mutator.md: mutator records accepted equivalent mutants with a reason in a committed file and reports entries gone stale (unmeasured)
+- +1 more like these: notes/items/factory-ai-using-linters-to-direct-agents.md (rules never retired; avoid)
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)
@@ -45,3 +46,6 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 b38: refined with Captain (counted line); quarantine-still-runs-and-prints (technique) attached; statement unchanged
 - 2026-11-16 b38: exact-mode-fails-unused-declared-edges and exemption-needs-reason-and-a-hit (techniques) attached from tach; statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 f-b35: OpenClaw counted entry removed (verifier b35, log 4756: stored twice, and 'no exit' is not in the note); test-line-ratchet-grants-piled-up detached (log 4755)
+- 2026-11-16 f-b38: CPython counted entry removed (verifier b38, log 5224: the widening list is the note's proposal for a project, kept only as its applies line) and Captain counted entry removed (log 5241: already stored as quarantine-still-runs-and-prints)
+- 2026-11-16 f-m-b35: mutator entry unfolded back to its full line (verifier m-b35, log 5375: the fold lost that each accepted exception carries a reason in a committed file); count +5 to +1 with the three removals above; statement unchanged

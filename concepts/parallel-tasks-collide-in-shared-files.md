@@ -20,9 +20,8 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/gh-doorstop-dev-doorstop.md: highest-plus-one numbering collides across branches even with one file per item; Doorstop added a number server (the case to avoid)
 - notes/items/gh-doorstop-dev-doorstop.md: order stored in each item spreads ordering conflicts across files, and one reorder touches all of them (the case to avoid)
 - notes/items/gh-protocolbuffers-protobuf-blob-main-ci-push-auto-update-sh.md: generated files stay committed, but pull requests skip the staleness check, a bot regenerates them on main after each merge, and a scheduled run enforces the check as backstop (unmeasured)
-- notes/items/gh-twisted-towncrier.md: a changelog every change edited is replaced by one fragment file per change; only the release step writes the compiled file (unmeasured in the tool)
 - notes/items/gh-twisted-towncrier.md: git's union merge on a shared table would keep both versions of an edited row and create duplicate IDs (unmeasured inference)
-- +1 more like these: notes/items/gh-ark0n-codeman.md (shared checkout, worktree per lane sounder; avoid, unmeasured)
+- notes/items/gh-ark0n-codeman.md: many agents share one checkout and rules such as never staging everything compensate; a worktree per lane is sounder (the note's view; the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -35,3 +34,5 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 b36: refined with Codeman; statement unchanged
 - 2026-11-16 b36: refined with Doorstop (three lines); generated-docs-held-most-merge-hunks (evidence+) and render-derived-diff-for-review (technique) attached; statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 f-b38: towncrier Implementations line removed (verifier b38, log 5283): the same mechanism is stored as the technique per-change-fragments-compiled-once
+- 2026-11-16 f-m-b35: Codeman entry unfolded back to its full line (verifier m-b35, log 5397: lines past the first 8 are not counted, so no fold was needed); statement unchanged

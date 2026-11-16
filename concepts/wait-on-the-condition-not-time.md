@@ -1,0 +1,17 @@
+---
+name: A test waits on the state the work produces, not on time
+aliases: [condition waits, async-wait flakes, sleep-based tests]
+kind: principle
+parent: null
+hubs:
+  - {hub: unattributed-results, role: primary}
+relations:
+  - {to: time-bound-measures-the-platform, type: overlaps, why: "shared: assert the event, not elapsed time; differs: there the timed window holds process launches, here any wait on asynchronous work"}
+---
+A test that waits on asynchronous work by sleeping or a fixed timeout fails when timing shifts, not when the code breaks. Wait on a condition the work produces; a longer sleep is no fix.
+
+## Implementations
+- notes/items/doi-org-10-1145-3476105.md: the flaky-test survey files async wait as an external flake cause and advises condition waits over longer bounds or more reruns (the advice; the cause shares are attached as a finding)
+
+## History
+- 2026-11-16 f-b35: created (verifier b35, log 4795): no idea covered tests that wait on time instead of the produced state; time-bound-measures-the-platform holds only process launches; async-wait-leads-flake-causes moved here

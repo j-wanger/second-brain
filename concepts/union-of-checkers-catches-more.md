@@ -14,7 +14,7 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 ## Implementations
 - notes/items/arxiv-org-abs-2406-12952.md: SWT-Bench compares zero-shot, LIBRO and agent test writers on reproducing reported bugs; the top four methods' solved sets only partly overlap
 - notes/items/docs-datadoghq-com-tests-test-impact-analysis-setup-javascript.md: union runtime-coverage edges with static import-graph edges for test selection, catching tests that build paths in pieces or spawn processes (the note's proposal, unmeasured)
-- bound: notes/items/gh-kyy-logs-code-review-gate-skill.md: several fresh probe agents each write their own findings, but all share one model and no comparison with a single reviewer exists, at about four times the cost (unmeasured)
+- notes/items/gh-kyy-logs-code-review-gate-skill.md: several fresh probe agents each write their own findings, but all share one model and no comparison with a single reviewer exists, at about four times the cost (unmeasured)
 
 ## History
 - 2026-11-16 b25: created from SWT-Bench; no idea covered combining complementary checkers (review-tools-union-beats-best had been parked on independent-verifier); test-writers-union-beats-best and review-tools-union-beats-best (evidence+) attached
@@ -22,3 +22,4 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-16 f-b26: union-of-cells-covers-more-bugs (evidence+) attached from PBT-Bench, moved from search-from-an-archive (verifier b26, log 3341); statement unchanged
 - 2026-11-16 b35: refined with the Datadog Test Impact Analysis docs; statement unchanged
 - 2026-11-16 b37: bounded with code-review-gate-skill; statement unchanged
+- 2026-11-16 f-b37: kyy-logs line's bound: prefix removed (verifier b37, log 5040): the source measured nothing and shows no failure, only that no comparison exists; kept as an unmeasured line; strongest-verdict-wins (technique) attached here from Cupcake (f-b36, verifier b36 log 4934); statement unchanged
