@@ -102,7 +102,7 @@ Quote YAML values that contain a colon followed by a space, or commas inside flo
 
 - Idea statement at most 40 words and 2 sentences; body at most 250 words, not counting History.
 - Evidence statement at most 40 words; evidence body at most 150 words, not counting History.
-- When an Implementations list passes 8 lines, keep the 8 most distinct and count the rest ("+12 more like these"). Do not move instances into evidence to save room.
+- Implementations lines past the first 8 (Sources lines past the first 6) are kept and not counted against the cap; each such line is at most 30 words. Never shorten or rewrite another source's line to make room. Do not move instances into evidence to save room.
 - Every file change has its own log line, including a Sources line added to existing evidence and a line moved between files.
 
 ## Log line

@@ -56,6 +56,13 @@ for f in sorted(glob.glob(P('review', 'verify-*.jsonl'))):
         if not l.strip(): continue
         v = json.loads(l); n = nodes.get('c:' + str(v.get('concept')))
         if n is not None: n.setdefault('verify', []).append({k: v.get(k) for k in ('batch', 'action', 'verdict', 'failure', 'should_be', 'why')})
+fixed = {(x.get('concept'), x['batch'][2:]) for x in log() if str(x.get('batch', '')).startswith('f-')}
+def bnum(b): m = re.match(r'b(\d+)$', b or ''); return int(m.group(1)) if m else -1
+for n in nodes.values():
+    vs = sorted(n.get('verify') or [], key=lambda v: bnum(v.get('batch')))
+    if not vs: continue
+    last = vs[-1]
+    n['vstate'] = None if last['verdict'] == 'correct' else 'fixed' if (n.get('slug'), last.get('batch')) in fixed else last['verdict']
 srcs = set()
 for n in list(nodes.values()):
     for s in n.get('sources', []): srcs.add(s)

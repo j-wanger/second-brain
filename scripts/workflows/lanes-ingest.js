@@ -1,22 +1,25 @@
 export const meta = {
   name: 'second-brain-lanes-ingest',
-  description: 'Ingest remaining research notes in parallel lanes (git worktrees), merged per round, verified and fixed one round behind',
+  description: 'Ingest remaining research notes in parallel lanes (git worktrees), merged per round; batches, fixes and merge repairs verified one round behind',
   phases: [
     { title: 'Extract', detail: 'parallel readers write extract/<batch>/*.json, one round ahead' },
     { title: 'Resolve', detail: '4 resolvers per round, each in its own worktree' },
-    { title: 'Verify', detail: 'verifiers for the previous round, in the main tree, read-only' },
+    { title: 'Verify', detail: 'verifiers for the previous round (batches, fix commit, merge repair), read-only' },
     { title: 'Fix', detail: 'one fixer per round in its own worktree' },
-    { title: 'Merge', detail: 'code merges lanes; a merge agent repairs overlaps and lint errors' },
-    { title: 'Clerk', detail: './sb batch lane/open/close/merge/commit (code does git)' },
+    { title: 'Merge', detail: 'code merges lanes; a merge agent repairs overlaps, duplicates and lint errors' },
+    { title: 'Clerk', detail: 'sb batch commands; code does git and every gate' },
   ],
 }
+// v2 (audit s3): gates read exit codes, not agent prose; lanes are closed by main's tools; verifier counts come from
+// the verify files (./sb batch vcount); fix and merge-repair commits are verified like batches; each round's
+// diagnoses are written to review/rounds.jsonl; a token budget guard; a dead verifier stops the run.
 
 const ROOT = '/Users/jwang/second-brain'
 const LANES_DIR = '/Users/jwang/second-brain-lanes'
 const LANES = 4
 const CHUNK = 8
-const ids = []
-for (let n = args.from; n <= args.to; n++) ids.push({ id: 'b' + n, size: n === 85 ? 5 : 16 })
+const PY = `uv run -q --with pyyaml python ${ROOT}/scripts/batch.py`
+const ids = Object.keys(args.sizes).sort((a, b) => +a.slice(1) - +b.slice(1)).map(id => ({ id, size: args.sizes[id] }))
 const rounds = []
 for (let k = 0; k < ids.length; k += LANES) rounds.push(ids.slice(k, k + LANES))
 
@@ -26,20 +29,18 @@ const RESOLVE = { type: 'object', properties: {
   signed_off_reworded: { type: 'array', items: { type: 'string' } }, store_gaps: { type: 'array', items: { type: 'string' } },
   hub_proposals: { type: 'array', items: { type: 'string' } }, lint_clean: { type: 'boolean' } },
   required: ['report', 'new_ideas', 'evidence_items', 'signed_off_reworded', 'store_gaps', 'hub_proposals', 'lint_clean'] }
-const VERDICTS = { type: 'object', properties: {
-  correct: { type: 'integer' }, wrong: { type: 'integer' }, unclear: { type: 'integer' }, missed: { type: 'integer' },
-  hubs_accepted: { type: 'array', items: { type: 'string' } }, report: { type: 'string' } },
-  required: ['correct', 'wrong', 'unclear', 'missed', 'report'] }
+const VREPORT = { type: 'object', properties: { report: { type: 'string' }, prevention: { type: 'string', description: 'what in PROCESS.md would have prevented the wrong decisions' } }, required: ['report'] }
 const FIXED = { type: 'object', properties: {
   applied: { type: 'integer' }, not_applied: { type: 'array', items: { type: 'string' } },
-  unclear_for_owner: { type: 'array', items: { type: 'string' } }, lint_clean: { type: 'boolean' }, report: { type: 'string' } },
-  required: ['applied', 'not_applied', 'unclear_for_owner', 'lint_clean', 'report'] }
+  unclear_for_owner: { type: 'array', items: { type: 'string' } }, report: { type: 'string' } },
+  required: ['applied', 'not_applied', 'unclear_for_owner', 'report'] }
 
 const q = s => "'" + String(s).replace(/'/g, "'\\''") + "'"
 const clerk = (dir, cmds, label) => agent(
-  `Run these commands in order, exactly, each from the directory ${dir}, and stop at the first that exits non-zero:\n${cmds.map(c => '  cd ' + dir + ' && ' + c).join('\n')}\nDo nothing else: no edits, no other git commands. The shell is zsh: check each exit code with $? right after the command. Return ok=true only if every command exited 0, and output = the commands' raw stdout and stderr copied verbatim (last 60 lines), with no summary or commentary.`,
+  `Run these commands in order, exactly, each from the directory ${dir}, and stop at the first that exits non-zero:\n${cmds.map(c => '  cd ' + dir + ' && ' + c).join('\n')}\nDo nothing else: no edits, no other git commands. The shell is zsh: check each exit code with $? right after the command. Return ok=true only if every command exited 0, and output = the commands' raw stdout and stderr copied verbatim (last 80 lines), with no summary or commentary.`,
   { label, phase: 'Clerk', schema: CLERK, effort: 'low' })
-const lintOk = c => c && c.ok && /"lint_ok": true/.test(c.output)
+const jsonLines = s => (s || '').split('\n').map(l => { try { return JSON.parse(l.trim()) } catch (e) { return null } }).filter(Boolean)
+const commitOf = c => { const j = c && jsonLines(c.output).find(x => x.commit); return j && /^[0-9a-f]{6,}$/.test(j.commit) ? j.commit : null }
 
 const extractions = new Map()
 function startExtract(b) {
@@ -51,48 +52,61 @@ function startExtract(b) {
     { label: `extract ${b.id}.${j + 1}`, phase: 'Extract' }))))
 }
 
-const verifier = id => agent(
-  `You are the verifier for batch ${id}. Working directory ${ROOT}. Follow ${ROOT}/VERIFY.md exactly for batch ${id}. The batch's commit range: from the start_commit in runs/${id}.json to the commit whose subject starts "${id}: ingest" (find it with git log --all --format='%H %s'). Judge from files and notes, not from the log's description. Cite log_line as the line number in ${ROOT}/log.jsonl now. Write only ${ROOT}/review/verify-${id}.jsonl. Do not run git commands that change anything.`,
-  { label: `verify ${id}`, phase: 'Verify', schema: VERDICTS })
+// p: {id} for a batch, or {id, commit} for a fix or merge-repair commit
+const verifier = p => agent(p.commit
+  ? `You are the verifier for ${p.id}, commit ${p.commit}. Working directory ${ROOT}. Follow ${ROOT}/VERIFY.md, section "Fix and repair commits". Judge from the diff and the notes. Cite log_line as the line number in ${ROOT}/log.jsonl now. Write only ${ROOT}/review/verify-${p.id}.jsonl. Do not run git commands that change anything.`
+  : `You are the verifier for batch ${p.id}. Working directory ${ROOT}. Follow ${ROOT}/VERIFY.md exactly for batch ${p.id}. Start commit: start_commit in runs/${p.id}.json. End commit: the commit whose subject starts "${p.id}: ingest" (git log --all --format='%H %s'). Read files as of the end commit. Cite log_line as the line number in ${ROOT}/log.jsonl now. Write only ${ROOT}/review/verify-${p.id}.jsonl. Do not run git commands that change anything.`,
+  { label: `verify ${p.id}`, phase: 'Verify', schema: VREPORT })
 
 const out = { rounds: [], stopReason: null }
 let pending = args.pending || []
 let badStreak = 0
 
 for (let r = 0; r < rounds.length; r++) {
+  if (budget.total && budget.remaining() < 1500000) { out.stopReason = `token budget nearly spent before round ${r + 1}`; break }
   const R = rounds[r]
   R.forEach(startExtract); (rounds[r + 1] || []).forEach(startExtract)
   const fixName = pending.length ? 'fix-' + R[0].id : null
-  const mk = await clerk(ROOT, [...R.map(b => `./sb batch lane ${b.id} ${b.id}`), ...(fixName ? [`./sb batch lane ${fixName}`] : [])], `lanes ${R[0].id}..`)
-  if (!mk || !mk.ok) { out.stopReason = `could not create lanes for round ${r}: ${mk ? mk.output.slice(-500) : 'clerk failed'}`; break }
-  const rec = { batches: R.map(b => b.id), resolve: {}, verify: {}, fix: null }
+  const mk = await clerk(ROOT, [...R.map(b => `${PY} lane ${b.id} ${b.id}`), ...(fixName ? [`${PY} lane ${fixName}`] : [])], `lanes ${R[0].id}..`)
+  if (!mk || !mk.ok) { out.stopReason = `could not create lanes for round ${r + 1}: ${mk ? mk.output.slice(-500) : 'clerk failed'}`; break }
+  const rec = { batches: R.map(b => b.id), resolve: {}, vcount: {}, vreport: {}, fix: null }
 
   const lanes = R.map(b => (async () => {
     const wt = `${LANES_DIR}/${b.id}`
     await extractions.get(b.id)
     const res = await agent(
-      `You are the resolver (ingest agent) for batch ${b.id}. Your working directory is the git worktree ${wt}: run every ./sb command there and edit only files there. Follow ${wt}/PROCESS.md exactly (v3). The extraction files are in ${ROOT}/extract/${b.id}/ (read them there). The manifest is ${wt}/runs/${b.id}.json; process its sources in order. Every source needs at least one log line with batch "${b.id}". Run ./sb lint --agent after each source and finish with zero errors. Do not run git. Other resolvers work on other batches in parallel in their own worktrees; their items reach your store only after this round.`,
+      `You are the resolver (ingest agent) for batch ${b.id}. Your working directory is the git worktree ${wt}: run every ./sb command there and edit only files there. Follow ${wt}/PROCESS.md exactly. The extraction files are in ${ROOT}/extract/${b.id}/ (read them there). The manifest is ${wt}/runs/${b.id}.json; process its sources in order. Every source needs at least one log line with batch "${b.id}". Run ./sb lint --agent after each source and finish with zero errors. Do not run git. Other resolvers work on other batches in parallel in their own worktrees; their items reach your store only after this round.`,
       { label: `resolve ${b.id}`, phase: 'Resolve', schema: RESOLVE })
-    rec.resolve[b.id] = res
-    let cl = await clerk(wt, [`./sb batch close ${b.id} ${q(res ? `${res.new_ideas} new ideas, ${res.evidence_items} evidence; reworded signed-off: ${res.signed_off_reworded.join(', ') || 'none'}` : 'resolver failed')}`], `close ${b.id}`)
-    if (!lintOk(cl)) {
-      await agent(`Working directory: the git worktree ${wt}. Batch ${b.id} was committed with lint errors:\n${cl ? cl.output.slice(-2500) : ''}\nFix every error following ${wt}/PROCESS.md (a source with no log line: process it as PROCESS.md says; extractions are in ${ROOT}/extract/${b.id}/). Run ./sb lint --batch ${b.id} there until it reports 0 errors. Do not run git.`,
+    rec.resolve[b.id] = res ? { new_ideas: res.new_ideas, evidence_items: res.evidence_items, reworded: res.signed_off_reworded, gaps: res.store_gaps, hubs: res.hub_proposals, report: res.report.slice(0, 2000) } : null
+    const closeCmd = note => `SB_ROOT=${wt} ${PY} close ${b.id} ${q(note)}`
+    let cl = await clerk(wt, [closeCmd(res ? `${res.new_ideas} new ideas, ${res.evidence_items} evidence; reworded signed-off: ${res.signed_off_reworded.join(', ') || 'none'}` : 'resolver failed')], `close ${b.id}`)
+    if (!cl || !cl.ok) {
+      await agent(`Working directory: the git worktree ${wt}. Batch ${b.id} was closed with lint errors:\n${cl ? cl.output.slice(-2500) : ''}\nFix every error following ${wt}/PROCESS.md (a source with no log line: process it as PROCESS.md says; extractions are in ${ROOT}/extract/${b.id}/). Run ./sb lint --batch ${b.id} there until it reports 0 errors. Do not run git.`,
         { label: `repair ${b.id}`, phase: 'Resolve' })
-      cl = await clerk(wt, [`./sb batch close ${b.id} ${q('after lint repair')}`], `reclose ${b.id}`)
+      cl = await clerk(wt, [closeCmd('after lint repair')], `reclose ${b.id}`)
     }
-    return lintOk(cl) ? b.id : null
+    return cl && cl.ok ? b.id : null
   })())
 
   const fixLane = fixName ? (async () => {
-    const vs = await parallel(pending.map(id => () => verifier(id)))
-    let work = 0
-    pending.forEach((id, k) => { const v = vs[k]; rec.verify[id] = v; if (v) work += v.wrong + v.missed + (v.hubs_accepted || []).length })
+    const vs = await parallel(pending.map(p => () => verifier(p)))
+    pending.forEach((p, k) => { rec.vreport[p.id] = vs[k] })
+    const dead = pending.filter((p, k) => !vs[k]).map(p => p.id)
+    const vc = await clerk(ROOT, pending.map(p => `${PY} vcount ${p.id}`), `count ${pending.map(p => p.id).join(',')}`)
+    const counts = jsonLines(vc && vc.output).filter(x => x.batch)
+    counts.forEach(c => { rec.vcount[c.batch] = c })
+    const missing = pending.map(p => p.id).filter(id => !counts.find(c => c.batch === id && !c.missing))
+    if (dead.length || missing.length) rec.verifyProblem = `verifier dead: ${dead.join(', ') || '-'}; no verify file: ${missing.join(', ') || '-'}`
+    const work = counts.reduce((a, c) => a + (c.wrong || 0) + (c.missed || 0) + (c.hub_accept || 0), 0)
     if (!work) return fixName
     const wt = `${LANES_DIR}/${fixName}`
-    rec.fix = await agent(
-      `You apply verifier judgments for batches ${pending.join(', ')}. Your working directory is the git worktree ${wt}: run every ./sb command there and edit only files there. Follow ${wt}/FIX.md exactly, once per batch, reading each verifier file from ${ROOT}/review/verify-<batch>.jsonl (log lines use batch "f-<batch>"). Log-line numbers in those files refer to ${ROOT}/log.jsonl, whose lines your worktree also holds at the same numbers. Use ./sb log. Do not run git.`,
-      { label: `fix ${pending.join(',')}`, phase: 'Fix', schema: FIXED })
-    const c = await clerk(wt, [`./sb batch commit ${q('verifier fixes for ' + pending.join(', '))}`], `commit ${fixName}`)
+    const todo = counts.filter(c => (c.wrong || 0) + (c.missed || 0) + (c.hub_accept || 0) > 0).map(c => c.batch)
+    const fx = await agent(
+      `You apply verifier judgments for ${todo.join(', ')}. Your working directory is the git worktree ${wt}: run every ./sb command there and edit only files there. Follow ${wt}/FIX.md exactly, once per name, reading each verifier file from ${ROOT}/review/verify-<name>.jsonl (log lines use batch "f-<name>"). Log-line numbers in those files refer to ${ROOT}/log.jsonl, whose lines your worktree also holds at the same numbers. Use ./sb log. Do not run git.`,
+      { label: `fix ${todo.join(',')}`, phase: 'Fix', schema: FIXED })
+    rec.fix = fx
+    const c = await clerk(wt, [`SB_ROOT=${wt} ${PY} commit ${q('verifier fixes for ' + todo.join(', '))}`], `commit ${fixName}`)
+    rec.fixCommit = commitOf(c)
     return c && c.ok ? fixName : null
   })() : null
 
@@ -101,54 +115,56 @@ for (let r = 0; r < rounds.length; r++) {
   const toMerge = [...done, ...(fixDone ? [fixDone] : [])]
   const failedLanes = R.map(b => b.id).filter(id => !done.includes(id))
 
-  const mg = await clerk(ROOT, [`./sb batch merge ${toMerge.join(' ')}`], `merge ${R[0].id}..`)
-  const ran = !!(mg && /"merged": \[/.test(mg.output))
-  const mergeFailed = !ran || /"failed": \[\s*\{/.test(mg.output)
-  let mergeOk = ran && /"lint_ok": true/.test(mg.output)
-  const overlap = ran && /"overlap": \{[^}]/.test(mg.output)
-  if (ran && (!mergeOk || overlap)) {
+  const mg = await clerk(ROOT, [`${PY} merge ${toMerge.join(' ')}`], `merge ${R[0].id}..`)
+  const mj = jsonLines(mg && mg.output).find(x => x.merged) || null
+  rec.merge = mj ? { merged: mj.merged, failed: mj.failed, overlapFiles: Object.keys(mj.overlap || {}).length, lint_ok: mj.lint_ok } : null
+  let mergeOk = !!(mj && mj.lint_ok)
+  let repairCommit = null
+  if (mj && (!mj.lint_ok || Object.keys(mj.overlap || {}).length)) {
     await agent(
-      `Working directory ${ROOT} (the main store). Parallel lanes for batches ${done.join(', ')} were just merged with a union merge. The merge report:\n${mg.output.slice(-3500)}\n0. Body caps: union merges push files over the caps. For each over-cap file follow PROCESS.md "Limits": keep the 8 most distinct Implementations lines and replace the rest with one count line ("+N more like these: <short names>"); for evidence over 150 words shorten and merge Sources lines. Never change a statement. Add a History line "- 2026-11-16 m-${R[0].id}: trimmed after merging parallel lanes" and log one "move" line per file with batch "m-${R[0].id}".\n1. For each file listed under "overlap", read it and repair merge damage: a file added by two lanes (status A in both) holds two items mixed together; keep one item with both lanes' Sources and History lines, or split into two files if they are different findings. Lines appended by both lanes to the same section are fine.\n2. Run ./sb find for every idea and evidence item created in this round's batches (log.jsonl lines with batch ${done.map(d => '"' + d + '"').join(' or ')} and action new or partial) and merge true duplicates across lanes as PROCESS.md says for merge (log with batch "m-${R[0].id}", use ./sb log).\n3. Run ./sb index, then ./sb lint, and fix every error.\nFollow ${ROOT}/PROCESS.md rules (append-only History and log). Do not run git.`,
+      `Working directory ${ROOT} (the main store). Parallel lanes for batches ${done.join(', ')} were just merged with a union merge. The merge report:\n${JSON.stringify(mj).slice(0, 4000)}\n1. For each file listed under "overlap", read it and repair merge damage: a file added by two lanes (status A in both) holds two items mixed together; keep one item with both lanes' Sources and History lines, or split it into two files if they are different findings. Lines appended by both lanes to the same section are fine; never shorten or rewrite them (lines past the first 8 Implementations / 6 Sources do not count against the cap).\n2. Duplicates across lanes: list every idea and evidence file added in this round (git diff --name-status --diff-filter=A ${mj.base} HEAD -- concepts evidence). For each, run ./sb find on its statement and compare with the other files added this round. Merge true duplicates (the same claim, or the same finding from the same study even under two note paths) as PROCESS.md says for merge, logging with batch "m-${R[0].id}" via ./sb log.\n3. Run ./sb index, then ./sb lint, and fix every error.\nFollow ${ROOT}/PROCESS.md rules (append-only History and log). Do not run git.`,
       { label: `merge-repair ${R[0].id}..`, phase: 'Merge' })
-    const c = await clerk(ROOT, [`./sb batch commit ${q('m-' + R[0].id + ': merge repair and cross-lane dedup')}`], `commit m-${R[0].id}`)
-    mergeOk = lintOk(c)
+    const c = await clerk(ROOT, [`${PY} commit ${q('m-' + R[0].id + ': merge repair and cross-lane dedup')}`], `commit m-${R[0].id}`)
+    mergeOk = !!(c && c.ok); repairCommit = commitOf(c)
   }
-  rec.merged = mg ? mg.output.slice(-300) : null
+
+  for (const id of Object.keys(rec.vcount)) {
+    const v = rec.vcount[id]; if (!v || v.missing) continue
+    log(`${id} verified: ${v.correct}/${v.wrong}/${v.unclear} +${v.missed} (bad ${v.bad_rate})`)
+    if (/^b\d+$/.test(id)) badStreak = v.bad_rate > 0.3 ? badStreak + 1 : 0
+  }
+  rec.spent = budget.spent()
+  const recJson = JSON.stringify({ ...rec, fix: rec.fix ? { applied: rec.fix.applied, not_applied: rec.fix.not_applied, unclear_for_owner: rec.fix.unclear_for_owner } : null })
+  await clerk(ROOT, [`printf '%s' ${q(recJson)} | ${PY} record r-${R[0].id}`], `record ${R[0].id}`)
   out.rounds.push(rec)
-  for (const id of Object.keys(rec.verify)) {
-    const v = rec.verify[id]; if (!v) continue
-    const judged = v.correct + v.wrong + v.unclear, rate = judged ? (v.wrong + v.missed) / judged : 0
-    log(`${id} verified: ${v.correct}/${v.wrong}/${v.unclear} +${v.missed} (bad ${rate.toFixed(2)})`)
-    badStreak = rate > 0.3 ? badStreak + 1 : 0
-  }
   log(`round ${r + 1}/${rounds.length}: merged ${toMerge.join(', ')}${failedLanes.length ? '; FAILED ' + failedLanes.join(', ') : ''}${mergeOk ? '' : '; lint not clean after merge'}`)
-  if (mergeFailed) { out.stopReason = `merge failed: ${mg ? mg.output.slice(-800) : 'clerk failed'}`; break }
+  if (!mj) { out.stopReason = `merge did not run: ${mg ? mg.output.slice(-800) : 'clerk failed'}`; break }
+  if (mj.failed && mj.failed.length) { out.stopReason = `merge refused lanes: ${JSON.stringify(mj.failed).slice(0, 800)}`; break }
   if (!mergeOk) { out.stopReason = `lint errors remain after merge repair in round ${r + 1}`; break }
   if (failedLanes.length) { out.stopReason = `lanes ${failedLanes.join(', ')} could not reach clean lint; not merged (worktrees kept)`; break }
+  if (rec.verifyProblem) { out.stopReason = rec.verifyProblem; break }
   if (badStreak >= 2) { out.stopReason = 'verifier bad rate above 0.3 twice running'; break }
-  pending = done
+  pending = [...done.map(id => ({ id })), ...(rec.fixCommit ? [{ id: fixName, commit: rec.fixCommit }] : []), ...(repairCommit ? [{ id: 'm-' + R[0].id, commit: repairCommit }] : [])]
 }
 
 // last round's verification and fixes, in the main tree
 if (!out.stopReason && pending.length) {
-  const vs = await parallel(pending.map(id => () => verifier(id)))
-  const last = { batches: [], verify: {}, fix: null }
-  pending.forEach((id, k) => last.verify[id] = vs[k])
-  last.fix = await agent(
-    `You apply verifier judgments for batches ${pending.join(', ')}. Working directory ${ROOT}. Follow ${ROOT}/FIX.md exactly, once per batch (log lines use batch "f-<batch>"). Use ./sb log. Do not run git.`,
-    { label: `fix ${pending.join(',')}`, phase: 'Fix', schema: FIXED })
-  await clerk(ROOT, [`./sb batch commit ${q('verifier fixes for ' + pending.join(', '))}`], 'commit final fixes')
-  out.rounds.push(last)
+  const vs = await parallel(pending.map(p => () => verifier(p)))
+  const vc = await clerk(ROOT, pending.map(p => `${PY} vcount ${p.id}`), 'count final')
+  const fx = await agent(
+    `You apply verifier judgments for ${pending.map(p => p.id).join(', ')}. Working directory ${ROOT}. Follow ${ROOT}/FIX.md exactly, once per name (log lines use batch "f-<name>"). Use ./sb log. Do not run git.`,
+    { label: `fix final`, phase: 'Fix', schema: FIXED })
+  const c = await clerk(ROOT, [`${PY} commit ${q('verifier fixes for ' + pending.map(p => p.id).join(', '))}`], 'commit final fixes')
+  out.rounds.push({ final: true, vcount: jsonLines(vc && vc.output), fix: fx, commit: commitOf(c), verifiersDead: vs.filter(v => !v).length })
 }
 
 const all = out.rounds
 return {
-  stopReason: out.stopReason, rounds: all.length,
+  stopReason: out.stopReason, rounds: all.length, spent: budget.spent(),
   newIdeas: all.reduce((a, r) => a + Object.values(r.resolve || {}).reduce((s, x) => s + ((x && x.new_ideas) || 0), 0), 0),
   evidence: all.reduce((a, r) => a + Object.values(r.resolve || {}).reduce((s, x) => s + ((x && x.evidence_items) || 0), 0), 0),
-  reworded: all.flatMap(r => Object.values(r.resolve || {}).flatMap(x => (x && x.signed_off_reworded) || [])),
-  hubProposals: all.flatMap(r => Object.values(r.resolve || {}).flatMap(x => (x && x.hub_proposals) || [])),
-  hubsAccepted: all.flatMap(r => Object.values(r.verify || {}).flatMap(v => (v && v.hubs_accepted) || [])),
-  verify: all.flatMap(r => Object.entries(r.verify || {}).map(([id, v]) => v ? `${id} ${v.correct}/${v.wrong}/${v.unclear}+${v.missed}` : `${id} -`)),
+  reworded: all.flatMap(r => Object.values(r.resolve || {}).flatMap(x => (x && x.reworded) || [])),
+  hubProposals: all.flatMap(r => Object.values(r.resolve || {}).flatMap(x => (x && x.hubs) || [])),
+  verify: all.flatMap(r => Object.values(r.vcount || {}).map(v => `${v.batch} ${v.correct}/${v.wrong}/${v.unclear}+${v.missed}`)),
   unclearForOwner: all.flatMap(r => (r.fix && r.fix.unclear_for_owner) || []).slice(0, 100),
 }

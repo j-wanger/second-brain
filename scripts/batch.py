@@ -58,7 +58,7 @@ elif cmd == 'commit':
     print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': errs(lint)})); sys.exit(0 if lint.returncode == 0 else 1)
 elif cmd == 'vcount':  # verifier counts computed from the file, not from the verifier's own report
     vf = P('review', f'verify-{B}.jsonl')
-    if not os.path.exists(vf): print(json.dumps({'batch': B, 'missing': True})); sys.exit(1)
+    if not os.path.exists(vf): print(json.dumps({'batch': B, 'missing': True})); sys.exit(0)
     V = [json.loads(l) for l in open(vf) if l.strip()]
     c = {'correct': 0, 'wrong': 0, 'unclear': 0, 'missed': 0, 'hub_accept': 0, 'failures': {}}
     for v in V:
@@ -81,11 +81,13 @@ elif cmd == 'lane':
     sh('git', 'worktree', 'add', '-q', '-B', f'lane-{name}', wt, 'HEAD')
     out = {'worktree': wt, 'base': sh('git', 'rev-parse', '--short', 'HEAD').stdout.strip()}
     if len(sys.argv) > 3:
-        r = subprocess.run(['./sb', 'batch', 'open', sys.argv[3]], cwd=wt, capture_output=True, text=True)
+        r = subprocess.run(['uv', 'run', '-q', '--with', 'pyyaml', 'python', os.path.join(HERE, 'batch.py'), 'open', sys.argv[3]],
+                           cwd=wt, capture_output=True, text=True, env={**os.environ, 'SB_ROOT': wt})
         out['open'] = (r.stdout + r.stderr).strip(); out['ok'] = r.returncode == 0
     print(json.dumps(out))
 elif cmd == 'merge':
     names = sys.argv[2:]; merged, failed = [], []
+    base = sh('git', 'rev-parse', 'HEAD').stdout.strip()
     touched = {}
     for n in names:
         mb = sh('git', 'merge-base', 'HEAD', f'lane-{n}').stdout.strip()
@@ -124,5 +126,5 @@ elif cmd == 'merge':
     for n in merged:
         wt = os.path.join(os.path.dirname(ROOT), 'second-brain-lanes', n)
         sh('git', 'worktree', 'remove', '--force', wt, check=False); sh('git', 'branch', '-D', f'lane-{n}', check=False)
-    print(json.dumps({'merged': merged, 'failed': failed, 'commit': h, 'overlap': overlap, 'deduped': deduped, 'lint_ok': lint.returncode == 0, 'lint': errs(lint)}))
+    print(json.dumps({'merged': merged, 'failed': failed, 'base': base, 'commit': h, 'overlap': overlap, 'deduped': deduped, 'lint_ok': lint.returncode == 0, 'lint': errs(lint)}))
     sys.exit(0 if not failed else 2)
