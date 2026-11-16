@@ -47,3 +47,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 b37: refined with config-drift-checker (counted line); no-plugin-arm-flags-model-defaults (technique) and instruction-mutants-mostly-missed (evidence+) attached; statement unchanged
 - 2026-11-16 f-b32: 2607-10113 counted entry gets back '(graded C, suggestive only)' (verifier b32, log 4323: moving it into the count dropped its evidence-strength qualifier); statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b40: system-prompt-cut-no-measurable-loss (evidence+) attached from Osmani's agent-file audit post; statement unchanged

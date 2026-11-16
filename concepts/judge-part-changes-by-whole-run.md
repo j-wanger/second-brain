@@ -16,3 +16,5 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 ## History
 - 2026-11-16 b31: created from Entire's agentic-search post; no idea covered measuring a part's share of the run before crediting a change to it
 - 2026-11-16 b35: fine-selection-slower-than-run-all (evidence+) attached from the Ekstazi paper; statement unchanged
+- 2026-11-16 b40: selected-job-slower-than-sharded-full (evidence+) attached from Google's speculative testing paper; statement unchanged
+- 2026-11-16 b40: queue-arrival-vs-service-rate (technique) attached from Tian Pan's merge-queue post; statement unchanged

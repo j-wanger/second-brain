@@ -495,3 +495,17 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - planted-ground-truth: hidden fallbacks and silent recovery are planted-bug classes for tracks T and B; they pass tests while hiding failure
 - split-survivors-by-reach: in track T, per-test coverage could separate 'never reached the planted bug' from 'reached it but did not assert' (untested)
 - per-change-fragments-compiled-once: each run writes one ledger file named by run id and the report compiles them, so parallel runs never contend (inferred)
+- content-addressed-record-ids: give run ledger records content-addressed ids so ledgers written on the Mac and on Windows merge by plain union (inferred; no conflict on record yet)
+- filter-suite-before-mutation-score: run each agent-written suite k times against each correct implementation and drop tests whose outcome flips before scoring, since a flaky test corrupts the score selection depends on
+- cost-breaks-ties-only: record first-call tokens per context variant as a cost column; prefer the lighter variant on a sign-test tie, and rerun the champion to measure the flip rate before trusting small gaps
+- retry-budget-then-escalate: two tries then escalate with evidence suits track B's builder-tester loop
+- fixer-write-scope-by-file-type: write scope as a track B gene: the tester writes only test files, the builder only non-test files; test focused versus single reviewers on planted bugs
+- orphan-scan-before-removal: orphans left after a cut are a cheap deterministic grade for a builder doing removal work (inferred fit for track B)
+- raw-trace-arm-beside-distilled: score every memory gene against absent, raw retrieval over past run logs, and the distilled form; a gene earns its place only if it beats the raw arm
+- benefit-and-tax-per-query: report both discordant-cell counts beside the net in the sign test; tax cells could feed reflective mutation (inferred)
+- raw-value-summary-key: a recovery-path gene exposes distilled memory at start plus a pointer to the raw log or diff on request
+- distilled-lessons-below-no-memory: agrees with the finding that past memories did not help builders; weak support (4B model, other setting)
+- equalize-retrieval-scope: hold token budgets roughly equal across compared genes
+- short-id-aliasing: number findings, mutants or requirement rows locally in prompts and map back in code, about 20 lines in the harness (inferred benefit)
+- hybrid-retrieval: if a "past lessons on request" gene is tested, use BM25 plus exact identifier match before embeddings, keeping each signal visible
+- ablation-ladder: the removal test is a gene ablation; score each gene on the failure it claims to prevent and log test runs and tokens per cell, where context effects showed (inferred)

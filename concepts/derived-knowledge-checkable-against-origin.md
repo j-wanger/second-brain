@@ -46,3 +46,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 b38: dangling-marker-fails-build (technique) attached from StrictDoc; statement unchanged
 - 2026-11-16 f-b31: earendil counted-entry gloss gets back 'file' (verifier b31, log 4081: the b31 refine edited another source's gloss); rtk line reworded one word shorter for room, content kept; statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b40: summary-plus-link-trailer (technique) attached from public-inbox; statement unchanged

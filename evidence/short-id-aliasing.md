@@ -9,8 +9,10 @@ When a model must refer to stored records, swap long IDs for small integers befo
 
 ## Sources
 - notes/items/arxiv-org-abs-2504-19413.md: Mem0 replaces memory UUIDs with small integers in the extraction prompt
+- notes/items/gh-mem0ai-mem0.md: the open-source v3 write path still swaps memory UUIDs for integers, labelled anti-hallucination in the code; benefit unmeasured
 
 ## History
 - 2026-11-15 b1: created from Mem0
 - 2026-11-15 s1: project content moved to consumption layer
 - 2026-11-16 s2: moved from concepts/ to evidence/ as a technique attached to quote-bound-judgment (hub review v2, signed off); hub links and concept relations dropped
+- 2026-11-16 b40: Sources line from the mem0 repo

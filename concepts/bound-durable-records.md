@@ -17,3 +17,4 @@ A durable record of agent runs, such as a session log, stores pointers to what i
 
 ## History
 - 2026-11-16 b38: created from the Codex session-log growth issue; no idea covered how big a durable agent record may grow
+- 2026-11-16 b40: records-outside-source-keyed-by-commit (technique) attached from public-inbox; statement unchanged

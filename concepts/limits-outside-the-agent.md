@@ -62,3 +62,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b38: refined with the Codex session-log growth issue (counted line); unbounded-compaction-retries-filled-disk (evidence+) attached; statement unchanged
 - 2026-11-16 b38: refined with shepherd-pr (counted line); statement unchanged
 - 2026-11-16 b38: loop-guard-by-commit-title (technique) attached from protobuf's post-merge regeneration script; statement unchanged
+- 2026-11-16 b40: retry-budget-then-escalate (technique) attached from Tian Pan's merge-queue post; statement unchanged

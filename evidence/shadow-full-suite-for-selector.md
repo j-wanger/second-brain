@@ -9,7 +9,9 @@ On sampled CI runs, execute the full suite while storing what the test selector 
 ## Sources
 - notes/items/gh-pramodbasavarajmenasi-siftwise.md: core/shadow.py; causes budget, new_test, flaky_history, unknown, config_gap, no_link
 - notes/items/gh-tach-org-tach.md: tach's impact selection is report-only by default: it prints how many tests could be skipped, needs an opt-in to skip, and the note proposes comparing that with real CI failures first
+- notes/items/stripe-dev-blog-selective-test-execution-at-stripe-fast-ci-for-a-50m-line-ruby-m.md: proposed: print both selectors' picks for N changes and count which caught each later full-run failure before replacing the old one (inferred)
 
 ## History
 - 2026-11-16 b38: created from siftwise
 - 2026-11-16 b38: Sources line from tach
+- 2026-11-16 b40: Sources line from Stripe's selective test execution post

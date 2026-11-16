@@ -16,6 +16,10 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - notes/items/abseil-io-resources-swe-book-html-ch22-html.md: the chapter: shards split by project and ownership are tested, reviewed and submitted alone, with dependent edits kept in one shard
 - notes/items/abseil-io-resources-swe-book-html-ch22-html.md: "cattle versus pets": a failing shard is dropped cheaply and the tool remakes it, rather than repairing it by hand (unmeasured)
 - notes/items/abseil-io-resources-swe-book-html-ch23-html.md: post-submit testing batches changes and splits a failing batch to find the culprit (unmeasured)
+- notes/items/ona-com-stories-knip-automation.md: hand-run bulk dead-code cleanups gave big changes that were risky, slow to review and went stale; one finding per automated change replaced them (unmeasured)
+- bound: notes/items/ona-com-stories-knip-automation.md: per-change review and CI cost does not shrink with diff size, so very small changes lower time per change without raising throughput (inferred)
+- bound: notes/items/tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck.md: batching, bisection and speculative merge groups pay at hundreds of changes a day, not at tens where batching conflicts with per-change review (inferred)
+- notes/items/uber-com-us-en-blog-ai-code-cleanup.md: any failed check abandons the generated change before a person sees it, rather than patching it (unmeasured)
 
 ## History
 - 2026-11-16 b12: created from Sourcegraph's large-scale changes post (Google SWE book ch. 22); no idea covers splitting one change to attribute failures
@@ -25,3 +29,6 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - 2026-11-16 b32: refined with the Google SWE book ch. 22 (two lines); statement unchanged
 - 2026-11-16 b32: refined with the Google SWE book ch. 23; statement unchanged
 - 2026-11-16 b32: split-work-against-reference-oracle (technique) attached from the C compiler post; statement unchanged
+- 2026-11-16 b40: refined and bounded with Ona's Knip automation post; one-root-finding-per-change (technique) attached; statement unchanged
+- 2026-11-16 b40: bounded with Tian Pan's merge-queue post; statement unchanged
+- 2026-11-16 b40: refined with Uber's AutoClean post (overflow line); statement unchanged

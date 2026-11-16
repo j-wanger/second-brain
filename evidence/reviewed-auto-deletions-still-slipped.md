@@ -8,6 +8,8 @@ Automated dead-code deletion, each change reviewed by engineers, removed over 10
 
 ## Sources
 - notes/items/engineering-fb-com-2023-10-24-developer-tools-automating-dead-code-cleanup.md: Meta's SCARF; no count of wrong deletions given
+- notes/items/testing-googleblog-com-2023-04-sensenmann-code-deletion-at-scale-html.md: the note restates SCARF's five-year figures and its wrong deletions in production
 
 ## History
 - 2026-11-16 b35: created from Meta's SCARF post
+- 2026-11-16 b40: Sources line from Google's Sensenmann post

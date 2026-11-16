@@ -22,6 +22,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - bound: notes/items/gh-alexparamonov-pi-subagents-lite.md: a briefing sent on request only from the interactive UI never reaches headless runs (unmeasured)
 - +10 more like these: notes/items/blog-langchain-com-evaluating-skills.md (a skill helps only if opened); notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md (grep over files, not injected context; needs clean docs); notes/items/gh-agentskills-agentskills.md (name and description in context, body on activation, unmeasured); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md (three load levels, unmeasured); notes/items/arxiv-org-abs-2610-37332.md (catalogs common to five agents; adoption, not effect); notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-anthropics-skills.md; notes/items/gh-letta-ai-letta.md; notes/items/gh-githubnext-gh-cao-issues-1578.md (facts always, procedures on request; proposed, untested); notes/items/gh-open-inspect-background-agents.md
 - notes/items/gh-earendil-works-pi.md: pi puts only each skill's name and description in the prompt; the body is read when the model decides it applies (unmeasured)
+- notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md: retrieval by an agent reading every session summary works for three sessions, not hundreds (the case to avoid, unmeasured)
+- notes/items/addyosmani-com-blog-audit-your-agent-files.md: only skill names and descriptions load, so an unused skill costs confusion more than tokens (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -58,3 +60,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b36: refined with the AGENTS.md curator issue (counted line); statement unchanged
 - 2026-11-16 b37: refined with Open-Inspect background agents (counted line; one gloss shortened for room, wording only); statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b40: refined with Seroter's agent-artifact sharing post (overflow line); statement unchanged
+- 2026-11-16 b40: refined with Osmani's agent-file audit post (overflow line); statement unchanged

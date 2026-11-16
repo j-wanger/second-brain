@@ -17,6 +17,7 @@ Rerun only the failing tests on the same code; a pass and a fail there is a flak
 - notes/items/martinfowler-com-articles-rise-test-impact-analysis-html.md: same-commit rerun separates flakes; record each file's fail-then-pass per commit (inferred)
 - notes/items/arxiv-org-abs-2602-02307.md: fail and pass across one run's attempts; cancellations excluded
 - notes/items/gh-nodejs-node-blob-main-test-common-index-js.md: --measure-flakiness prints "failed k out of N+1"
+- notes/items/research-google-pubs-speculative-testing-at-google-with-transition-prediction.md: verified culprits come from a rerun verifier; culprits blamed by few targets are dropped as noise
 
 ## History
 - 2026-11-16 b6: created from Google's flaky tests post
@@ -30,3 +31,4 @@ Rerun only the failing tests on the same code; a pass and a fail there is a flak
 - 2026-11-16 f-b28: Sources line from Node's test runner, merged from flakiness-as-k-of-n (verifier b28, log 3638); Google, GitHub, Firefox and Test Impact Analysis glosses shortened for room; statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
 - 2026-11-16 f-b32: Firefox Sources line gets back 'whole-task reruns: weaker' (verifier b32, log 4307: adding a Sources line dropped another source's claim; the GitHub line's '(unmeasured)' is present); Test Impact Analysis, Chromium and GitHub lines reworded shorter, content kept; statement unchanged
+- 2026-11-16 b40: Sources line from Google's speculative testing paper

@@ -8,6 +8,8 @@ In prompt selection, a candidate wins if its mean reward gain exceeds one paired
 
 ## Sources
 - notes/items/arxiv-org-abs-2609-37725.md: clm_icl/evolve.py and stepwise GRPO, Section 4.2
+- notes/items/testdino-com-blog-harness-overhead-benchmark.md: proposed: record first-call tokens per context variant as a cost column and prefer the lighter one when two tie on the sign test
 
 ## History
 - 2026-11-16 b30: created from Context Language Models
+- 2026-11-16 b40: Sources line from TestDino's harness overhead benchmark

@@ -23,6 +23,8 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/gh-twisted-towncrier.md: a changelog every change edited is replaced by one fragment file per change; only the release step writes the compiled file (unmeasured in the tool)
 - notes/items/gh-twisted-towncrier.md: git's union merge on a shared table would keep both versions of an edited row and create duplicate IDs (unmeasured inference)
 - +1 more like these: notes/items/gh-ark0n-codeman.md (shared checkout, worktree per lane sounder; avoid, unmeasured)
+- notes/items/tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck.md: agents make writing changes cheap, not landing them; queue entries, retries and breakage add up (vendor synthesis, unmeasured)
+- notes/items/tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck.md: cut shared generated files every lane rewrites, so lanes touching disjoint files invalidate each other less (unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -35,3 +37,5 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 b36: refined with Codeman; statement unchanged
 - 2026-11-16 b36: refined with Doorstop (three lines); generated-docs-held-most-merge-hunks (evidence+) and render-derived-diff-for-review (technique) attached; statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b40: content-addressed-record-ids (technique) attached from Radicle's protocol guide; statement unchanged
+- 2026-11-16 b40: refined with Tian Pan's merge-queue post (two overflow lines); refused-lands-mostly-races (evidence+) and parallel-queues-for-independent-changes (technique) attached; statement unchanged

@@ -35,3 +35,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-16 b30: refined with the always-loaded context curation paper; statement unchanged
 - 2026-11-16 b30: contrast-runs-as-edit-signal (technique) attached from Harness^2; statement unchanged
 - 2026-11-16 b30: refined with Same Context, Different Agents; orchestration-sign-by-model-habit (evidence+) and behaviour-group-from-ten-runs (technique) attached; statement unchanged
+- 2026-11-16 b40: cross-model-memory-dropped-more (evidence+) attached from Memory Tax; statement unchanged

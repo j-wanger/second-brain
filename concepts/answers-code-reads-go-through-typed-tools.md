@@ -53,3 +53,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b38: evidence or technique attached from mu (see b38 log); statement unchanged
 - 2026-11-16 f-b34: boundaryml counted entry labelled 'the text route, hardened' like the sandcastle line (verifier b34, log 4564: a lenient text-parsing rule is the alternative route, not an unmarked implementation); statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b40: typed-versioned-record-names (technique) attached from Radicle's protocol guide; statement unchanged

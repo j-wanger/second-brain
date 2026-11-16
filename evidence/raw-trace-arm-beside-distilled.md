@@ -8,6 +8,8 @@ Ablate memory with three arms: no memory, the raw prior trajectory, and distille
 
 ## Sources
 - notes/items/arxiv-org-abs-2608-13867.md: Ch 2.1; proposed design, no result reported
+- notes/items/arxiv-org-abs-2610-34073.md: a memory component earns its place only by beating retrieval over raw history, not only no memory (the note's reading of the paper)
 
 ## History
 - 2026-11-16 b18: created from Engineering Reliable Coding Agents
+- 2026-11-16 b40: Sources line from Memory Tax

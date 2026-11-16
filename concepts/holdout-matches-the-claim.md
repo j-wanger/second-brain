@@ -53,3 +53,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-16 b35: refined with Agent Memory, Revisited (counted line); borrowed-numbers-failed-recheck (evidence+) attached; SelfImprove-Bench gloss shortened for room, content kept; statement unchanged
 - 2026-11-16 f-b32: refined with Systemic Flakiness (counted line, the case to avoid), replacing the dropped finding co-failure-predictor-leaky-split (verifier b32, log 4298: the leak's effect is inferred, not measured); statement unchanged; SelfImprove-Bench, 2611-03219 and DGM lines reworded shorter for room, content kept
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b40: time-ordered-splits (technique) attached from Google's speculative testing paper; statement unchanged

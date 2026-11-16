@@ -20,7 +20,7 @@ New facts are added and linked to related old ones; old entries are marked inval
 - notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0 rewrite backend merges the whole profile in one LLM call per step and trails full context (0.454 vs 0.503), though it beats RAG
 - notes/items/gh-pydantic-pydantic-ai.md: message history is append-only: changed instructions are appended as delta parts, never re-rendered, which keeps the prompt cache intact (unmeasured)
 - bound: notes/items/arxiv-org-abs-2510-04618.md: the authors say concise instructions win on HotPotQA and Game of 24, and an unbounded append-only playbook will crowd the prompt (unmeasured)
-- +6 more like these: notes/items/arxiv-org-abs-2510-04618.md (ACE: playbook grown by deltas code merges; released curator only adds); notes/items/gh-ukgovernmentbeis-inspect-ai.md (score edits kept as history); notes/items/gh-balanov-uncut.md (append-only JSONL session); notes/items/gh-langfuse-langfuse.md (tombstone rows); notes/items/gh-ace-agent-ace.md; notes/items/gh-akitaonrails-ai-memory.md (zero-LLM aging, no hard delete)
+- +7 more like these: notes/items/arxiv-org-abs-2510-04618.md (ACE: playbook grown by deltas code merges; released curator only adds); notes/items/gh-ukgovernmentbeis-inspect-ai.md (score edits kept as history); notes/items/gh-balanov-uncut.md (append-only JSONL session); notes/items/gh-langfuse-langfuse.md (tombstone rows); notes/items/gh-ace-agent-ace.md; notes/items/gh-akitaonrails-ai-memory.md (zero-LLM aging, no hard delete); notes/items/gh-mem0ai-mem0.md (v3 add-only, exact-text hash dedup; gains claimed)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -39,3 +39,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-16 b31: refined with the ACE repo (counted line); statement unchanged
 - 2026-11-16 b31: refined with ai-memory (counted line); statement unchanged
 - 2026-11-16 b35: self-memory-scratchpad-below-retrieval (evidence+, within noise) attached from Agent Memory, Revisited; statement unchanged
+- 2026-11-16 b40: refined with the mem0 repo (counted line); statement unchanged
