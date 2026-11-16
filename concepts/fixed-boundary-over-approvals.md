@@ -11,7 +11,7 @@ relations:
   - {to: review-only-the-anomalies, type: overlaps, why: "shared: people asked to approve at volume stop reading; differs: there code clears expected changes and a person reads only the anomalies"}
   - {to: guard-the-boundary-out-of-reach, type: overlaps, why: "shared: the limit sits where the agent cannot switch it off; differs: that one checks each irreversible action, this one replaces per-action checks with a boundary"}
 ---
-Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary can contain even a successful injection. It needs both filesystem and network limits.
+Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary contains even a successful injection. It needs both filesystem and network limits.
 
 ## Implementations
 - notes/items/anthropic-com-engineering-claude-code-sandboxing.md: a coding agent's sandboxed shell uses OS primitives whose limits cover every child process; the vendor reports 84% fewer permission prompts internally, no method given

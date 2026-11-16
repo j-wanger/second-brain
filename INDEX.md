@@ -17,7 +17,7 @@ When an agent can change state that later steers it (memory, files, its own sche
 When a limit on what an agent may do (publish, spend, withdraw its own work, hand off to the owner) is held only by an instruction or by a check the agent can skip, the agent can act past it, and some such acts cannot be undone.
 
 - agent-output-is-hostile-at-copy-out: When the host copies or applies what an agent wrote in its sandbox, treat it all as hostile: paths, symlinks, git metadata and names that can change between check and use. Careless copy-out lets the agent reach past its sandbox. [evidence: 1]
-- fixed-boundary-over-approvals: Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary can contain even a successful injection. It needs both filesystem and network limits. [evidence: 17]
+- fixed-boundary-over-approvals: Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary contains even a successful injection. It needs both filesystem and network limits. [evidence: 17]
 - (enforce-advice-at-action-points: repeated-mistakes)
   - guard-the-boundary-out-of-reach: Applied to irreversible actions such as publishing: the check runs before the action and where the actor cannot skip or switch it off. A skippable check is only advisory; a check after the action only reports the damage. [evidence: 43]
     - guard-fails-closed: Applied to a guard's own failures: when it cannot read or compute what to check (an unreadable range, empty input, input over a cap), it blocks instead of passing. A guard that fails open lets exactly the unusual case through. [evidence: 51]
@@ -52,7 +52,7 @@ When memory holds notes, summaries or rewrites in place of the record they came 
 When test ground truth is decided after the fact or checked at one moment, you cannot score exactly whether the agent found, kept and correctly used the right item.
 
 - evaluate-memory-over-time: Score memory at several points as facts are added, changed and aged out, not in one snapshot. A single scored run cannot show a fact never stored, evicted early, buried, or used after it went stale. [evidence: 5]
-- label-independent-of-compared-systems: Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared. [evidence: 5]
+- label-independent-of-compared-systems: Labels drawn from one compared system's output favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared. [evidence: 5]
 - planted-ground-truth: Hide known items with labelled locations inside realistic filler, so both whether they were found and whether the final answer is right can be scored exactly. [evidence: 51]
 - also relevant: separate-retrieval-from-use
 
