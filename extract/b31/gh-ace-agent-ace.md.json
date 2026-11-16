@@ -1,0 +1,114 @@
+{
+ "source": "notes/items/gh-ace-agent-ace.md",
+ "in_scope": true,
+ "summary": "Reference implementation of ACE (Agentic Context Engineering), which keeps an agent's context as an append-only playbook of IDed bullets updated by generator, reflector and curator LLM roles.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Optimizers that rewrite the whole prompt each step shorten and blur it over time (context collapse, brevity bias); keeping context as small itemized entries appended or edited locally preserves learned detail.",
+   "quote": "Prompt optimizers that rewrite the whole prompt each step (GEPA, Dynamic Cheatsheet) tend to shorten and blur it over time.",
+   "limits": null,
+   "candidates": [
+    "append-only-memory",
+    "event-stream-omits-system-prompt",
+    "isolation-closed-answer-access",
+    "answer-prompt-beat-memory-system"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The README claims ACE cuts latency 82% and rollouts 75% versus GEPA offline on AppWorld, and gains 10.6% on agent tasks.",
+   "quote": "the README claims -82% latency and -75% rollouts vs GEPA offline on AppWorld, and +10.6% on agent tasks.",
+   "limits": "The paper's numbers, not checked; the AppWorld code is not in the repo.",
+   "candidates": [
+    "append-only-memory",
+    "induce-routines-from-successes",
+    "reflection-beats-rl-rollouts",
+    "cost-instrument-errors",
+    "reflect-only-on-fixable-failures",
+    "reranker-gain-at-300x-latency"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store learned lessons as one-line items with stable IDs, so a run can report which items it used and an ablation can drop a single item.",
+   "quote": "so a later run can say which items it used and an ablation can drop one item.",
+   "limits": null,
+   "candidates": [
+    "search-memory-as-tested-factors",
+    "ablation-ladder",
+    "per-bug-kill-record",
+    "self-written-lessons-rarely-change-behavior",
+    "one-change-per-variant",
+    "fit-item-response-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After a wrong answer, a reflector writes error, root cause, correct approach and key insight, and tags each used item helpful, harmful or neutral.",
+   "quote": "writes error, root cause, correct approach, key insight, and tags each used bullet helpful / harmful / neutral.",
+   "limits": "Reflection compares with ground truth; tasks are QA and web actions.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "two-by-two-checker-grid",
+    "replay-from-flagged-step",
+    "right-file-wrong-layer",
+    "four-field-experience-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a wrong answer, reflect and regenerate up to 3 times, stopping when correct.",
+   "quote": "on a wrong answer, reflect and regenerate up to `max_num_rounds` (default 3) times, stopping when correct.",
+   "limits": "Uses ground truth in the loop; weak evidence it transfers to code.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "refine-to-green-overfits",
+    "model-clustering-rounds",
+    "count-feedback-rounds",
+    "search-replace-blocks-code-builds-diff",
+    "regenerate-numbers-and-byte-compare"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A context budget stated only in the curator prompt is not enforced by code, so an add-only playbook only grows; a cap must be checked by code.",
+   "quote": "We would need a hard cap checked by code, not a number in a prompt.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "keep-loaded-context-small",
+    "sealed-split-read-once",
+    "blind-spot-grows-with-maker",
+    "hard-cap-by-default"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Item usefulness judged by the agent's self-reported usage and LLM-tagged helpful/harmful counts is a model judge of attribution; an ablation measures an item's effect directly.",
+   "quote": "These are a neural judge of attribution.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "independent-verifier",
+    "forced-skills-rarely-move-pass-rate",
+    "judged-harm-rate-always-zero",
+    "deterministic-memory-validator",
+    "must-and-must-not-verifiers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Constrain a prompt mutator to emit one add or delete of a single item per variant instead of rewriting, so each variant differs by one line.",
+   "quote": "Our GEPA-style mutator could be constrained to emit ADD-one-bullet operations instead of rewriting an element.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "regularize-search-moves",
+    "search-memory-as-tested-factors",
+    "annealed-edit-budget",
+    "check-edit-boundary-on-real-diff",
+    "edit-ledger-for-proposer"
+   ]
+  }
+ ]
+}

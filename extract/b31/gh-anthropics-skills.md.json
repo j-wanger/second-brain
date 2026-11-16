@@ -1,0 +1,139 @@
+{
+ "source": "notes/items/gh-anthropics-skills.md",
+ "in_scope": true,
+ "summary": "Anthropic's skills repo: the SKILL.md folder format with three-level progressive loading, and skill-creator, which writes skills and measures their triggering and usefulness.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Load procedures in three levels: name and description always in context (about 100 words), the body when the agent chooses the skill (under 500 lines), bundled references and scripts only when the body points to them.",
+   "quote": "Level 1: name plus description, always in context, about 100 words.",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "keep-loaded-context-small",
+    "short-loaded-prose-held",
+    "pin-loaded-instructions-through-compaction",
+    "count-loaded-tokens-apart"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "On-request loading depends on the agent choosing to fetch: Claude tends to under-trigger skills, and simple one-step tasks do not trigger one however well described.",
+   "quote": "The authors note Claude tends to under-trigger, and that simple one-step tasks will not trigger a skill however well described.",
+   "limits": "Authors' observation; unmeasured in the note.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "recall-line-to-raw-output",
+    "memory-timing-schedule",
+    "harness-input-dwarfs-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure whether a skill triggers: run each query N times and count a trigger when the first tool call loads the skill; pass at a rate of at least 0.5 for should-trigger queries, below it for should-not.",
+   "quote": "counts a trigger if the first tool call is",
+   "limits": null,
+   "candidates": [
+    "separate-retrieval-from-use",
+    "routing-description-train-split",
+    "preamble-times-steps-sets-bill",
+    "first-attempt-green-rate",
+    "trajectory-span-checks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure whether on-request context is fetched separately from whether it helps: content never opened scores the same as absent, so a fetch log separates bad content from never opened.",
+   "quote": "That separates \"bad content\" from \"never opened\".",
+   "limits": null,
+   "candidates": [
+    "separate-retrieval-from-use",
+    "small-always-loaded-layer",
+    "absent-available-told-arms",
+    "checkers-shared-one-direction-blind-spot",
+    "installed-skills-opened-half-the-time",
+    "policy-file-rarely-opened"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Optimise a skill description on a fixed-seed 60/40 train/held-out split: the improver sees only train failures with test scores stripped, and the best of up to 5 iterations is chosen by held-out score.",
+   "quote": "Test scores are stripped from the history the improver sees. The best iteration is chosen by held-out score, up to 5 iterations.",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "freeze-memory-before-scoring",
+    "reflect-on-train-select-on-val",
+    "sealed-split-read-once",
+    "cross-fit-select-and-score",
+    "validation-overstates-held-out-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate a skill by paired runs in the same turn: with-skill versus a baseline that is no skill for a new skill or a snapshot of the old skill for an edit.",
+   "quote": "The baseline is no skill for a new skill, or a snapshot of the old skill for an edit.",
+   "limits": "Reports mean, stddev, min, max with no significance test.",
+   "candidates": [
+    "ablation-ladder",
+    "distilled-skill-beats-cleaned-traces",
+    "transfer-snapshot-fresh-baseline",
+    "hill-climbed-skill-beat-gepa-claim",
+    "skill-layout-gap-within-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag assertions that pass in both arms as non-discriminating, and flag high-variance evals.",
+   "quote": "looks for non-discriminating assertions (pass in both arms) and high-variance evals.",
+   "limits": null,
+   "candidates": [
+    "judge-eval-by-signal-to-noise",
+    "measure-checker-on-a-panel",
+    "efficiency-win-needs-both-pass",
+    "pair-only-identical-setups",
+    "judge-direction-bias",
+    "suite-discrimination-condition"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The grader agent is told to prefer scripts for checkable assertions.",
+   "quote": "It is told to prefer scripts for checkable assertions.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "standing-gradeability-sweep",
+    "passing-llm-assertions-weak-kill",
+    "checkable-conditions-only",
+    "judge-direction-bias"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Mean plus or minus standard deviation over 3 runs with pass rates near 0 or 1 misleads as a decision rule.",
+   "quote": "With 3 runs and pass rates near 0 or 1, this misleads.",
+   "limits": null,
+   "candidates": [
+    "small-n-needs-exact-intervals",
+    "report-repeat-success",
+    "mean-and-pass-at-5-diverge",
+    "monitor-release-gate",
+    "seed-spread-on-coding-agent-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "If every test run wrote the same helper script, bundle it into the skill's scripts.",
+   "quote": "If every test run wrote the same helper script, bundle it into",
+   "limits": null,
+   "candidates": [
+    "induce-routines-from-successes",
+    "four-field-experience-record",
+    "generated-test-filter-chain",
+    "obvious-fix-recovers-most-loop-gain",
+    "regenerate-numbers-and-byte-compare"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-07682.md",
+ "in_scope": true,
+ "summary": "SWE-Marathon, a benchmark of 2-10 agent-hour software tasks with hardened verifiers, plus failure audits and long-context signals from 1,300 rollouts.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 1,300 rollouts, 13.8% attempted a verifier exploit and none earned reward, with structural defenses: sealed assets, SHA-256 manifests, toolchain hashes, verifier rebuilt from spec at scoring. No setup passed 30%.",
+   "quote": "13.8% of rollouts attempt a verifier exploit and none earns reward. Defenses are structural: sealed assets, SHA-256 manifests, toolchain hashes, verifier rebuilt from the spec at scoring (E.3).",
+   "limits": null,
+   "candidates": [
+    "hash-grading-files-at-setup",
+    "sealed-split-read-once",
+    "agent-red-team-containment"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Admit a task only if the oracle passes, a no-op agent fails, pilot trials are read for task faults, and a red-team agent tries to hack the verifier; this found twelve exploits before release.",
+   "quote": "the oracle must pass, a no-op agent must fail, about three pilot trials are read for task-quality faults, and a red-team agent runs with",
+   "limits": null,
+   "candidates": [
+    "nop-oracle-controls-found-nothing",
+    "three-trial-test-admission",
+    "agent-red-team-containment"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent failures nearly all show a validation gap: 99.6% of 526 agent-caused failures carried the flag; one local loop showed 34,212 passed while the official suite ran stricter cases.",
+   "quote": "99.6% also carry a validation-gap flag. One case: a local loop showed 34,212 passed; the official suite ran stricter cases.",
+   "limits": "One GPT-5.5 judge labelled; the flag saturates; implementation failure is a catch-all; current code disagrees with published labels.",
+   "candidates": [
+    "tests-pass-gate-runs-suite",
+    "handoff-checks-for-any-agent",
+    "verify-at-stop-before-pr"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In long runs 99.5% of tokens are context replay, and 6-18% of tool calls are pure waste such as re-reading the same path.",
+   "quote": "99.5% of tokens are context replay.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "cache-was-most-of-the-bill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pass rate falls as runs of identical consecutive tool calls grow (claude-code 41.9% to 3.2%), so repetition predicts failure from logs alone.",
+   "quote": "Pass rate falls as runs of identical consecutive tool calls grow (claude-code 41.9% to 3.2%).",
+   "limits": null,
+   "candidates": [
+    "tool-call-fingerprint-loop-detector",
+    "stall-watchdog-killed-or-hung"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Trials that compacted context passed 0 of 71.",
+   "quote": "Trials that compacted passed 0 of 71.",
+   "limits": "Confounded with trial length (inferred).",
+   "candidates": [
+    "compaction-costs-success-and-tokens",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Constrain an LLM failure-audit judge to a schema and reject any record whose quotes do not occur verbatim in the material shown.",
+   "quote": "`validate_record()` then rejects records whose quotes do not occur verbatim in the material shown, via `unsupported_quotes()` in `audit_common.py`.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "fold-then-fuzzy-quote-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reduce several judge samples by strict majority with no tie-break, reporting a split vote as ambiguous.",
+   "quote": "Several samples are reduced by strict majority with no tie-break; a split vote is reported as ambiguous.",
+   "limits": null,
+   "candidates": [
+    "verdict-consistency-checks",
+    "cheap-samples-beat-one-strong"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat transport errors, refusals and rate limits during labelling as pipeline errors: write no label and let a rerun retry.",
+   "quote": "Transport errors, refusals and 429s are \"pipeline errors\": no label is written and a rerun retries.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "pause-on-auth-and-quota-errors",
+    "named-infra-failure-classes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A shared CI concurrency group let unrelated events cancel in-flight runs; groups were keyed per run id with cancel-in-progress off.",
+   "quote": "A shared group had let unrelated events cancel in-flight runs.",
+   "limits": null,
+   "candidates": [
+    "superseded-tip-guard"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Count deterministic failure signals (repeated calls, timeouts, verdict parse failures) instead of building an LLM failure classifier.",
+   "quote": "Do not build an LLM failure classifier for lanes. Count deterministic signals instead: repeats, timeouts, verdict parse failures.",
+   "limits": "Note author's recommendation, unmeasured.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "first-broken-stage-labeler",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A reviewer reply with no valid verdict counts as a failed run and the reviewer is retried; optionally require each finding to quote text present in the diff.",
+   "quote": "A reply with no valid verdict counts as a failed run, so retry the reviewer. Optionally require each finding to quote text that occurs in the diff, checked by substring match.",
+   "limits": "Proposed by the note author.",
+   "candidates": [
+    "missing-verdict-pauses-not-rejects",
+    "quote-bound-judgment"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Regex scans for cheating are banned in the benchmark's own anti-cheat check as false-positive-prone and easy to evade.",
+   "quote": "Their own `check-anti-cheat-soundness.sh` bans import-name regex scans as false-positive-prone and easy to evade.",
+   "limits": null,
+   "candidates": [
+    "runtime-evidence-beat-transcript-detector"
+   ]
+  }
+ ]
+}

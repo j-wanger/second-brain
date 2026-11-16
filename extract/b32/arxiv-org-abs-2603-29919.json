@@ -1,0 +1,128 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-29919.md",
+ "in_scope": true,
+ "summary": "Notes on SkillReducer (2026): a study of bloat in 55,315 agent skills and a two-stage compressor for skill descriptions and bodies with retention gates.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In 55,315 public agent skills, only 38.5% of sampled body paragraphs were core rules; 40.7% background, 12.9% examples, 7.6% templates; mean description 46 tokens against 2,796 for a body.",
+   "quote": "In 15,107 sampled body paragraphs, only 38.5% were core rules; 40.7% were background, 12.9% examples, 7.6% templates. Mean description is 46 tokens against 2,796 for a body.",
+   "limits": "Paragraph labels from an LLM classifier with no reported human agreement.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "absent-everything-control",
+    "harness-scoped-child-agent",
+    "cluster-sampled-programs-by-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compress a skill description by delta debugging its clauses while a simulated router still picks the skill from a pool of the target, TF-IDF-nearest skills and an LLM-made shadow skill, then confirm with a real trigger check.",
+   "quote": "Delta debugging removes clauses while a simulated router still picks the skill from a pool: the target, four TF-IDF-nearest skills, and one LLM-made \"shadow\" skill.",
+   "limits": null,
+   "candidates": [
+    "retrieval-diagnostics-diverge-from-success",
+    "routing-description-train-split",
+    "reward-similarity-to-real-bugs",
+    "minimise-patch-by-removal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label each skill paragraph by type; keep only core rules always loaded, move deduplicated examples, templates and summarized background to on-demand files each with a 'when' clause.",
+   "quote": "Only core rules stay in the always-loaded body. Examples and templates are deduplicated and moved to `examples.md` and `templates.md`; background is summarized into `background.md`; redundant text is dropped.",
+   "limits": null,
+   "candidates": [
+    "count-loaded-tokens-apart",
+    "pin-loaded-instructions-through-compaction",
+    "small-always-loaded-layer",
+    "short-loaded-prose-held"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compression cut skill bodies 39% mean and descriptions 48%, reducing end-to-end input by up to 26.8%.",
+   "quote": "Body cut 39% mean; description cut 48%; end-to-end input down up to 26.8%.",
+   "limits": null,
+   "candidates": [
+    "same-writer-full-input-control",
+    "single-harness-changes-shift-outcomes",
+    "render-failure-as-got-expected",
+    "hidden-code-moves-pass-not-adequacy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mean task scores: no skill 0.684, original skill 0.722, compressed 0.742; skills added about 4 points over no skill, and 10.7% of skills were obsolete.",
+   "quote": "Mean scores D 0.684, A 0.722, C 0.742. Skills add about 4 points over no skill. 10.7% of skills were obsolete.",
+   "limits": "Gate 2 is both target and score; 47.7% of scoring is an LLM judge; on SkillsBench no skill already passes 86 of 87 tasks.",
+   "candidates": [
+    "distilled-skill-beats-cleaned-traces",
+    "community-skills-cost-tokens",
+    "forced-skills-rarely-move-pass-rate",
+    "single-run-cells-flip-both-ways"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: deduplicating references alone kept retention at 1.000; compressing without type labels dropped it 6.8 points, the largest ablation loss.",
+   "quote": "deduplicating references alone kept retention at 1.000. Compressing without the type labels dropped it 6.8 points, the largest ablation loss.",
+   "limits": null,
+   "candidates": [
+    "semantic-search-gain-on-large-repos",
+    "hidden-outcome-labels-hurt-distillation",
+    "constraints-stored-outside-summary",
+    "not-useful-loop-kept-rate-low"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "14.0% of compressed skills got worse, 4.7% true losses, mainly from example-as-specification: a rule that lives only inside an example gets moved out.",
+   "quote": "14.0% of skills got worse; a third of those (4.7% of all) were true losses. The main cause is \"example-as-specification\": a rule that lives only inside an example gets moved out.",
+   "limits": null,
+   "candidates": [
+    "hidden-outcome-labels-hurt-distillation",
+    "gate-reading-flat-while-error-rose",
+    "harness-losses-from-caps",
+    "zero-losses-still-unresolved"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On-demand skill files were opened in about 30% of tasks, so 'load on request' content may behave mostly as absent.",
+   "quote": "On-demand files were opened in about 30% of tasks (aggregate, from Gate 2 tool logs).",
+   "limits": "Aggregate figure; the 'mostly absent' reading is inferred.",
+   "candidates": [
+    "on-demand-layout-fanout-tax",
+    "skill-layout-gap-within-noise",
+    "small-always-loaded-layer",
+    "installed-skills-opened-half-the-time"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When evaluating context such as skills, always score a no-context arm: skills added only about 4 points and 10.7% were obsolete.",
+   "quote": "**For na-na: always score the no-context arm.** Their 4-point skill effect and 10.7% obsolete rate say so.",
+   "limits": null,
+   "candidates": [
+    "explicit-context-per-arm",
+    "absent-everything-control",
+    "independent-review-beats-self-gates",
+    "short-loaded-prose-held"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Remove always-loaded rule text that is obsolete (a fresh session already does it or a tool already refuses it), and give each rule one home with others pointing to it.",
+   "quote": "If a fresh session already does it, or a tool already refuses it, the line goes",
+   "limits": null,
+   "candidates": [
+    "weak-model-ignored-loaded-prose",
+    "short-loaded-prose-held",
+    "rules-as-checks-beat-missable-prose",
+    "triage-doc-lines-after-enforcing"
+   ]
+  }
+ ],
+ "none_reason": null
+}

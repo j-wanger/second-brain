@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-28887.md",
+ "in_scope": true,
+ "summary": "Paper measuring deletion avoidance in LLM code edits (kept code behind new guards) and which cues fix it, with deterministic absence tests and the CanItDelete benchmark.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 197 SWE-bench Verified tasks solved by all five submissions, deletion recall was 65.2 to 71.7%; models touched the right file for over 92% of targets but removed the exact line in only 44.6 to 51.6%.",
+   "quote": "On 197 tasks all five solve, deletion recall is 65.2 to 71.7%. Models touch the right file for over 92% of targets but remove the exact line in only 44.6 to 51.6%.",
+   "limits": "Five submissions on one scaffold; moved lines excluded.",
+   "candidates": [
+    "selective-repair",
+    "grade-review-by-fix-outcome",
+    "deletion-ledger",
+    "passing-code-still-erodes",
+    "strengthened-tests-reject-passing-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Guard-and-Go (old logic kept behind a new condition) made up 29.0% of passing patches; its main form keeps the removed path as the live default.",
+   "quote": "Guard-and-Go (old logic kept behind a new condition) is 29.0% of passing patches. Its main form keeps the removed path as the live default.",
+   "limits": "Labels come from an LLM classifier over 2,358 patches.",
+   "candidates": [
+    "superseded-tip-guard",
+    "fix-backlog-before-blocking",
+    "benchmark-canary-and-gated-posting",
+    "tests-pass-gate-runs-suite",
+    "save-record-in-finally"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deletion-sensitive test: read the source as text and assert the normalized deleted lines are absent (file-wide or in a stable enclosing scope), never importing project code; keep only tests that fail on base and pass on the reference fix.",
+   "quote": "The test reads the source as text and asserts the normalized lines are absent, file-wide or within a stable enclosing function or class. It never imports project code.",
+   "limits": null,
+   "candidates": [
+    "absent-everything-control",
+    "tests-own-their-data",
+    "docstring-stub-for-test-designer",
+    "planted-bug-needs-spec-test",
+    "assert-weakest-guaranteed-property"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding deletion-sensitive tests dropped four current models from 63.2% to 41.9% passing.",
+   "quote": "Four current models fall from 63.2% to 41.9% passing.",
+   "limits": "34 retrofitted tasks, instructions drafted by an evaluated model, no variance.",
+   "candidates": [
+    "grade-review-by-fix-outcome",
+    "patch-region-test-aware-variants",
+    "deletion-ledger",
+    "selective-repair",
+    "unneeded-tool-passed-every-review"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An explicit 'delete, no guards' instruction moved deletion success by only -2.5 to +2.5 points; giving exact spans to delete moved every model, by 6.5 to 31.5 points.",
+   "quote": "From Table 16, the explicit instruction moved success by -2.5 to +2.5 points (my arithmetic). Exact spans moved every model, by 6.5 to 31.5 points.",
+   "limits": "Arithmetic on Table 16 by the note author; delete-only single-file multi-hunk edits.",
+   "candidates": [
+    "must-and-must-not-verifiers",
+    "benchmark-signals-fail-on-real-outcomes",
+    "restraint-needs-a-missing-permission",
+    "seed-workspace-from-committed-head",
+    "population-block-shifted-proposals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Even with exact spans, GPT-5.6 Sol made invalid edits (over-deletion or out-of-scope) on 16.5% of tasks, Opus 4.8 on 1.7%.",
+   "quote": "Even with spans, GPT-5.6 Sol makes invalid edits on 16.5% of tasks; Opus 4.8 on 1.7%.",
+   "limits": null,
+   "candidates": [
+    "scope-judge-vetoed-then-dropped",
+    "minimise-patch-by-removal",
+    "retrieval-gate-named-rejections",
+    "in-session-loop-removal-raised-breaks",
+    "scope-mutants-to-pure-logic"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cue ladder: add one signal per step (plain request, explicit instruction, region pointer, exact spans) so the step where success jumps shows which information the agent was missing.",
+   "quote": "A cue ladder adds one signal per step: plain request, an explicit \"delete, no guards\" instruction, a region pointer, then exact spans.",
+   "limits": null,
+   "candidates": [
+    "workspace-held-missing-information",
+    "pareto-selection-little-difference",
+    "ablation-ladder",
+    "one-gate-zeroed-the-harness",
+    "joint-cuts-missed-by-single-ablation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade removal edits deterministically: anchor each target by hunk and AST, count commented-out or dead-branch targets as not deleted, and split failures into incomplete deletion versus complete but invalid (over-deletion, out-of-scope).",
+   "quote": "A deterministic evaluator anchors each occurrence by hunk, uses AST structure, and catches targets commented out or wrapped in dead branches.",
+   "limits": null,
+   "candidates": [
+    "retired-reference-trace-rule",
+    "leakage-denylist-before-critic",
+    "self-edit-removed-grader-markers",
+    "cadence-diff-reviewer",
+    "denied-reads-flag-contamination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For removal work, the task names exact paths and symbols that must be gone; an end check asserts each is absent and that deleted tests are a subset of an allowed list, catching both leftovers and over-deletion.",
+   "quote": "At build end a check asserts each path is absent at the tip and each symbol has no word-match hits in tracked files. Exact spans were the only cue that helped every model.",
+   "limits": "Proposed, untested; renaming defeats a text-absence check.",
+   "candidates": [
+    "unproductive-mutants-majority",
+    "flag-files-outside-target-paths",
+    "label-known-and-new-flakes",
+    "lesson-adds-work-on-unrelated-tasks",
+    "prune-set-for-removal"
+   ]
+  }
+ ],
+ "none_reason": null
+}

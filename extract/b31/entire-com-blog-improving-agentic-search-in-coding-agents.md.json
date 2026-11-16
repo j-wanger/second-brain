@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md",
+ "in_scope": true,
+ "summary": "Entire's post and pgr repo measuring where coding-agent search time goes and whether faster search or better ranking helps, from mined traces, an end-to-end run and offline replay.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In 202,142 tool calls from 766 sessions, 48.8% were labelled search-related, but that count includes 48,322 file reads; pure search was roughly 25% of calls.",
+   "quote": "The post calls 98,555 of them (48.8%) \"search-related\". That count includes 48,322 file reads.",
+   "limits": "One public repo's traces; the 25% figure is the note author's arithmetic.",
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "share-full-traces-between-agents",
+    "child-trace-left-out-of-count",
+    "arrival-not-pointer-localization",
+    "agreement-held-by-next-actions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A faster search backend cut median search time from 14.7 ms to 1.7 ms, yet wall clock moved only from 38.6 s to 37.0 s; tool execution was under 0.5% of wall clock.",
+   "quote": "fff cut median search time from 14.7 ms to 1.7 ms, yet wall clock moved only from 38.6 s to 37.0 s. Tool execution was under 0.5% of wall clock.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "timed-out-runs-still-passed",
+    "take-launches-out-of-timed-window",
+    "cost-instrument-errors",
+    "comparative-diagnosis-beat-single-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ranked search output cut search calls by 9.5% and cost by 8.2% on 60 tasks, but read calls rose from 8.55 to 9.98 and total tool calls rose 2.4%.",
+   "quote": "On the 60-task run, pgr cut search calls by 9.5% and cost by 8.2%. Read calls rose from 8.55 to 9.98, and total tool calls rose 2.4%.",
+   "limits": "One repeat, a 12-turn cap, answers never graded; extra reads offset saved searches.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "preregister-runs-keep-failures",
+    "joint-cost-search-cuts-cost",
+    "failing-runs-spend-more",
+    "budget-aware-auc",
+    "pareto-search-raised-quality-cut-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In offline replay, ranking raised first-search MRR from 0.318 to 0.405 with a confidence interval crossing zero; only pre-read Hit@3 (+10.4 points, CI +0.8 to +20.0) cleared zero.",
+   "quote": "In replay, pgr raised first-search MRR from 0.318 to 0.405, but the confidence interval crosses zero. Only the pre-read Hit@3 gain (+10.4 points, CI +0.8 to +20.0) clears zero.",
+   "limits": "Small sample; label biased toward the baseline agent's reads.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "clt-interval-undercovers",
+    "check-ranking-by-order",
+    "skill-layout-gap-within-noise",
+    "distilled-record-gain-within-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replay real tool queries extracted from recorded traces against a changed tool backend, labelling relevance by what the agent read next, before paying for agent runs.",
+   "quote": "Replay suits the harness: run recorded tool queries against a changed tool deterministically before paying for agent runs.",
+   "limits": "The label cannot show a backend found a better file the baseline never opened.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "check-the-scoring-instrument",
+    "replay-reproduced-hashes",
+    "replay-fidelity-check",
+    "replay-recorded-attempts",
+    "retrieval-fixture"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A relevance label taken from what one compared system's agent chose to read favours that system and cannot credit a better result it never opened.",
+   "quote": "The replay label is biased toward what the baseline agent chose to read. It cannot show that a backend found a better file the baseline never opened.",
+   "limits": null,
+   "candidates": [
+    "label-independent-of-compared-systems",
+    "report-score-ceiling",
+    "answer-key-errors-cap-the-score",
+    "trivial-baseline-beside-skewed-scores"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shape search output for an agent: group matches by file, sort by definition line present then path bucket (source, test, vendor), cap at 10 files and 3 matches each, add a summary header and next-step hint.",
+   "quote": "Output is capped at 10 files and 3 matches per file.",
+   "limits": "Evidence for the output shaping is weak; definition detection by keyword prefix is crude.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "tool-output-states-its-limits",
+    "agreement-held-by-next-actions",
+    "bounded-correction-rounds",
+    "guard-first-skill-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before crediting a tool change with a time saving, split agent time into model time and tool time from the run journals.",
+   "quote": "split builder time into model time and tool time using the build journals.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "ablation-ladder",
+    "split-enforced-by-the-run-tool",
+    "shuffled-split-inflated-flake-prediction",
+    "llm-mutants-reproduced-real-bugs",
+    "cost-split-by-outcome"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A search tool truncated results before summarizing, so its reported total never exceeded the cap, misstating its own scope.",
+   "quote": "truncates before summarizing, so \"N total\" never exceeds",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "truncate-old-output-with-rerun-marker",
+    "cost-instrument-errors",
+    "declared-precheck-list"
+   ]
+  }
+ ]
+}

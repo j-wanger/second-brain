@@ -1,0 +1,78 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-19653.md",
+ "in_scope": true,
+ "summary": "PerfAgent, a profiler-guided iterative loop for repository-level Python performance optimization, with selective test validation and a tamper guard.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A harness that ran the profiler and injected its summary scored 44.1 GSO Opt@1, against 17.6 for a prompt telling the agent to use the profiler.",
+   "quote": "A prompt telling the agent to use the profiler scored 17.6 GSO Opt@1. The harness running it and injecting the summary scored 44.1 (Table VII).",
+   "limits": null,
+   "candidates": [
+    "tell-agent-checks-run-automatically",
+    "harness-input-dwarfs-prompt",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pass/fail test feedback alone made the optimization agent timid: GSO Opt@1 fell from 33.3 to 24.5, while correctness rose 91.2 to 96.1.",
+   "quote": "Test feedback alone made the agent timid: GSO Opt@1 fell from 33.3 to 24.5 (Table II, single runs).",
+   "limits": "Single runs.",
+   "candidates": [
+    "pass-fail-minibatch-feedback-hurt",
+    "weak-tester-hurts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Coverage-based test selection cut tests run 66-99% (pandas 130,002 to 4,691) but was never compared with the full suite; 2 of 100 final patches passed in-loop tests and failed the final run, and some tasks selected 0 tests.",
+   "quote": "In the published reports, 2 of 100 SWE-fficiency final patches passed in-loop tests but failed one test each at the end.",
+   "limits": "Soundness came from the benchmark's final full run; up to 10 may have escaped (inferred).",
+   "candidates": [
+    "selector-blind-to-resource-files",
+    "full-suite-once-on-merge-commit"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Use a selected test set for speed in the inner loop and treat only the full suite as a soundness claim; selection goes blind where coverage cannot see.",
+   "quote": "Selection goes blind where coverage cannot see. llama-cpp tasks selected 0 tests. testmon's docs say it ignores static files.",
+   "limits": null,
+   "candidates": [
+    "selector-blind-to-resource-files",
+    "diff-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Calibrate a stable suite by running it 5 times with shuffled seeds and order and excluding any test that failed once, only when a full gate runs later.",
+   "quote": "They ran each base suite 5 times with shuffled seeds and order. Any test that failed once was excluded, and so were slow ones.",
+   "limits": "Only sound because a full gate runs later.",
+   "candidates": [
+    "repeat-and-shuffle-suite",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the test script, workload and suite files immutable so the agent can run the tests but cannot edit them.",
+   "quote": "The test script, workload and suite files are made immutable (`chattr +i`). The agent can run the tests but cannot edit them.",
+   "limits": null,
+   "candidates": [
+    "hash-grading-files-at-setup",
+    "workspace-clean-of-grader-artifacts",
+    "dont-edit-tests-prompt-ignored"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reject a diff identical to an earlier attempt without charging an attempt, record only passing patches, and keep the best one.",
+   "quote": "A diff identical to an earlier one is rejected without using an attempt. Only passing patches are recorded, and the fastest wins.",
+   "limits": null,
+   "candidates": [
+    "first-attempt-and-twin-runs"
+   ]
+  }
+ ]
+}

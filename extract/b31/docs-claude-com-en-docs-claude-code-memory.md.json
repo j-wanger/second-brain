@@ -1,0 +1,114 @@
+{
+ "source": "notes/items/docs-claude-com-en-docs-claude-code-memory.md",
+ "in_scope": true,
+ "summary": "Vendor documentation of Claude Code's memory: hierarchical CLAUDE.md files, path-scoped rules, and an agent-written auto memory with an index plus on-demand topic files.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Instruction and memory files are context the agent may ignore, not enforcement; an action that must be blocked belongs in a hook that runs before the tool call.",
+   "quote": "both are context, not enforcement: \"To block an action regardless of what Claude decides, use a PreToolUse hook.\"",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "guard-the-boundary-out-of-reach",
+    "hash-tree-per-action",
+    "hard-cap-by-default",
+    "restore-config-from-trusted-base"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Auto memory keeps an always-loaded index file, one line per memory, capped at the first 200 lines or 25KB, with topic files read on demand through ordinary file tools.",
+   "quote": "is an index, one line per memory. Only the first 200 lines or 25KB load at session start.",
+   "limits": "The advice to keep files under 200 lines is a vendor heuristic; the note says no evidence is given for it.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "keep-loaded-context-small",
+    "count-loaded-tokens-apart",
+    "memory-index-retrieve-read",
+    "pin-loaded-instructions-through-compaction"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Instructions can be exposed on an event: a subdirectory instruction file, or a rule with path globs, loads only when the agent touches a matching file, not at launch.",
+   "quote": "A CLAUDE.md in a subdirectory loads only when Claude reads, writes or edits a file there.",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "enforce-advice-at-action-points",
+    "trust-gate-project-skills",
+    "root-file-with-open-triggers",
+    "capped-workspace-map",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the agent writes its own memory, tell it to skip anything derivable from the code or already in the instruction files.",
+   "quote": "The agent is told to skip anything derivable from code or already in CLAUDE.md.",
+   "limits": null,
+   "candidates": [
+    "note-what-the-record-lacks",
+    "gate-writes-by-expected-lifespan",
+    "pin-loaded-instructions-through-compaction",
+    "skip-perfect-parents",
+    "existing-tool-precedent-at-plan-time"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Instruction files from several levels are concatenated without resolving conflicts, so contradictory instructions produce arbitrary behaviour; an audit command looks for stale or contradictory instructions and missing file references.",
+   "quote": "Conflicts are not resolved: \"Claude may pick one arbitrarily.\"",
+   "limits": "Vendor statement; unmeasured.",
+   "candidates": [
+    "memory-fit-for-use",
+    "propagate-invalidation",
+    "spec-and-tests-cover-each-other",
+    "gates-caused-most-forgetting",
+    "junk-test-patterns",
+    "pattern-monitor-in-reward-cut-hacks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "After compaction the root instruction file is re-read from disk, while instructions given only in conversation are lost.",
+   "quote": "Instructions given only in conversation are lost.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "pin-loaded-instructions-through-compaction",
+    "compaction-loss-hidden-by-success",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On-demand files over a size cap are truncated with a note telling the agent to read the rest, rather than silently cut.",
+   "quote": "with a note telling Claude to Read the rest.",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "keep-loaded-context-small",
+    "capped-workspace-map",
+    "loading-probe-tokens",
+    "cap-output-with-removed-count",
+    "condense-command-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log the exact context each agent saw at start (which memory files, how many bytes) so an effect can be attributed to what was actually loaded.",
+   "quote": "The runner should log the exact bytes each agent saw at start",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "separate-retrieval-from-use",
+    "exact-byte-hash-reverified-at-read",
+    "git-history-leaked-task-fixes",
+    "harness-scoped-child-agent",
+    "memory-timing-schedule"
+   ]
+  }
+ ]
+}

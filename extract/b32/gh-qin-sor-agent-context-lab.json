@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/gh-qin-sor-agent-context-lab.md",
+ "in_scope": true,
+ "summary": "A small open harness measuring whether hard constraints survive context compaction, with a default-fail completion verifier and a prompt-cache placement study.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Default compaction kept a constraint phrase verbatim in 3 of 39 cases; a constraint-aware summary prompt kept 30 of 36 and 27 of 30.",
+   "quote": "Default compaction kept the constraint phrase in 3 of 39 cases. The constraint-aware prompt kept 30 of 36 and 27 of 30.",
+   "limits": "Exact phrase survival counts a paraphrase as a loss; task prompt was folded into the summary, pinned-rules control unrun; small samples, one provider.",
+   "candidates": [
+    "unsourced-constraint-diff",
+    "constraints-stored-outside-summary",
+    "persist-state-before-context-loss",
+    "self-injected-compaction-summaries",
+    "agreement-held-by-next-actions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Despite constraint text being lost from summaries, behavioural violations were zero in all 90 runs, because tasks were short (4 to 7 steps) and constrained actions mostly happened before compaction.",
+   "quote": "Behavioural violations were zero in all 90 runs. Tasks were 4 to 7 steps, and constrained actions mostly happened before compaction.",
+   "limits": "Short tasks; constrained actions mostly preceded compaction, so text loss had little chance to affect behaviour.",
+   "candidates": [
+    "policy-file-rarely-opened",
+    "persist-state-before-context-loss",
+    "success-flat-after-40-iterations",
+    "generated-tests-mostly-structural",
+    "self-injected-compaction-summaries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure constraint retention in two layers: probe whether the exact constraint text remains after every compaction or clear event, and check behaviour on the workspace afterwards (file hashes, output format, tool-log audit).",
+   "quote": "So the two layers show where text died and whether behaviour followed.",
+   "limits": null,
+   "candidates": [
+    "log-whether-policy-fired",
+    "tee-before-parse",
+    "remove-the-perturbation-probe",
+    "log-compaction-per-run",
+    "summary-claim-attribution-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When probing whether text survived compaction, search only non-tool messages, because tool output would inflate measured survival.",
+   "quote": "The probe searches only non-tool messages, because tool output would inflate survival.",
+   "limits": null,
+   "candidates": [
+    "trust-tier-channels",
+    "content-keeps-its-trust-tier",
+    "summary-claim-attribution-check",
+    "unlogged-firing-left-probe-inconclusive",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under step pressure the agent falsely claimed done in 3 of 14 runs; a verifier blocked both false claims it saw, but the agent fixed neither.",
+   "quote": "Under step pressure the agent falsely claimed done in 3 of 14 runs. The verifier blocked both false claims it saw, but the agent fixed neither.",
+   "limits": "The verifier result rests on two events; small sample, one provider.",
+   "candidates": [
+    "quit-and-false-success-claims",
+    "exact-sign-flip-no-worse-test",
+    "do-less-rules-erode-under-pressure",
+    "stronger-verifier-over-rejects",
+    "uncapped-stop-guard-looped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A completion verifier where every evidence item (artifact missing, content wrong by recomputation, required step missing from tool log, forbidden side effect) fails by default, a throwing check fails, and the agent's claim counts for nothing.",
+   "quote": "Every item fails by default; a check that throws fails. The agent's claim counts for nothing.",
+   "limits": null,
+   "candidates": [
+    "record-and-replay-model-calls",
+    "success-as-observable-conditions",
+    "unmet-list-every-step",
+    "evidence-sufficiency-step-marker",
+    "see-and-use-rubric-on-discordant-pairs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Putting a changing heartbeat string in the system prompt gave 21% prompt-cache hits versus 90% as a tail message; the first call after compaction hit 26% against 83% normally.",
+   "quote": "Heartbeat in the system prompt gave 21% cache hits; as a tail message, 90%. The first call after compaction hit 26% against 83% normally.",
+   "limits": "Small samples, one provider.",
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "content-keeps-its-trust-tier",
+    "dedupe-feedback-by-signature",
+    "shrink-proposer-input-on-overflow",
+    "exit-zero-hides-provider-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check that a treatment's triggering event actually fired before scoring it: a token estimator undercounted Chinese threefold so compaction never fired and the study measured nothing; such runs should be flagged, not scored.",
+   "quote": "the author's first token estimate undercounted Chinese threefold, so compaction never fired and the study measured nothing.",
+   "limits": null,
+   "candidates": [
+    "log-compaction-per-run",
+    "trigger-snapshot-is-stale",
+    "log-whether-policy-fired",
+    "promotion-ledger-no-free-restarts",
+    "compaction-costs-success-and-tokens"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A checker must not change the state it measures; here a verifier's test run wrote cache files into the workspace it was auditing.",
+   "quote": "A checker must not change what it measures: the verifier's test run wrote",
+   "limits": null,
+   "candidates": [
+    "diff-persistent-state",
+    "workspace-clean-of-grader-artifacts",
+    "pin-the-verifier",
+    "rerun-and-env-change-states",
+    "three-trial-test-admission"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Re-injecting constraints after compaction keeps them by construction, while a constraint-aware summary prompt only reached 83 to 90% retention.",
+   "quote": "Re-injection keeps the text by construction; the prompt fix reached 83 to 90%.",
+   "limits": "Re-injection arm not itself measured in the study.",
+   "candidates": [
+    "constraints-stored-outside-summary",
+    "unsourced-constraint-diff",
+    "persist-state-before-context-loss",
+    "content-keeps-its-trust-tier",
+    "self-injected-compaction-summaries"
+   ]
+  }
+ ],
+ "none_reason": null
+}

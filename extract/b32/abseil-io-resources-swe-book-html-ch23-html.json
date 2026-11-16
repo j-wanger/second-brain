@@ -1,0 +1,177 @@
+{
+ "source": "notes/items/abseil-io-resources-swe-book-html-ch23-html.md",
+ "in_scope": true,
+ "summary": "Google SWE book chapter on continuous integration, with test-size and flake math from Ch. 11 and Google TAP data from Memon et al. 2017.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Gate submits only on fast, reliable tests and move slower tests to later stages, accepting some lost coverage and rollbacks in exchange for timely proof.",
+   "quote": "Presubmit rule: \"only fast, reliable ones\", usually the project's own small tests.",
+   "limits": null,
+   "candidates": [
+    "reduced-suites-miss-real-failures",
+    "freezing-stages-beat-final-check",
+    "redundant-test-deletion-lost-coverage",
+    "flaky-tests-are-common",
+    "evidence-gate-raised-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A presubmit pass predicts 95%+ pass on the remaining tests; average submit wait is about 11 minutes.",
+   "quote": "A presubmit pass predicts 95%+ pass on the rest; average submit wait is about 11 minutes.",
+   "limits": "Google-scale data.",
+   "candidates": [
+    "ambiguous-requirements-cut-pass",
+    "mean-success-overstates-repeat-success",
+    "wait-only-on-accepted-delete",
+    "rerun-failures-on-same-code",
+    "verbatim-rag-matches-memory-systems"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "CI is alerting: a flaky failure is a spurious page, demanding 100% green is as costly as 100% uptime, and blocking all commits on red is misguided when the cause is understood and harmless.",
+   "quote": "a flaky failure is a spurious page. 100% green is as costly as 100% uptime.",
+   "limits": null,
+   "candidates": [
+    "first-match-regex-misclassified-failure",
+    "failure-count-curriculum-hurt",
+    "coverage-flake-labels-accurate",
+    "guarded-failed-part-rerun",
+    "crashes-never-forgiven-by-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a broken build, prefer rollback over fixing forward, and roll back high-confidence culprits automatically.",
+   "quote": "Rollback is preferred over fixing forward, and TAP rolls back high-confidence culprits itself.",
+   "limits": null,
+   "candidates": [
+    "shadow-then-rollback",
+    "memory-index-retrieve-read",
+    "load-proof-by-hash",
+    "breaks-repeat-flakes-do-not",
+    "repair-in-detached-clone"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Batch changes for post-submit testing and split a failing batch to find the culprit.",
+   "quote": "It batches changes and splits a failing batch to find the culprit.",
+   "limits": null,
+   "candidates": [
+    "byte-cap-always-paid-components",
+    "batch-variance-drives-temperature-zero-drift",
+    "reflect-failures-and-successes-apart",
+    "property-test-failure-mix",
+    "batch-invariant-kernels"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Failure messages with direct log links cut team debugging involvement by 35%.",
+   "quote": "failure messages with direct log links cut team debugging involvement 35%.",
+   "limits": "Single team case (Takeout).",
+   "candidates": [
+    "named-trace-defects",
+    "coordination-talk-fixes-where-not-what",
+    "vary-only-the-topology",
+    "flake-record-keeps-messages",
+    "finding-feedback-links"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag a known-failing test with a bug to suppress it, and have the suite prompt cleanup when it keeps passing.",
+   "quote": "A failing test tagged with a bug is suppressed, and the suite prompts cleanup when it keeps passing.",
+   "limits": null,
+   "candidates": [
+    "pbt-prompt-doubled-bug-recall",
+    "selective-repair",
+    "fail-to-pass-validates-synthetic-bug",
+    "hindsight-oracle-suite",
+    "label-known-and-new-flakes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At 0.1% flake per test and 10,000 runs a day, a team chases 10 flakes daily; tests lose value near 1% flakiness.",
+   "quote": "At 0.1% flake per test and 10,000 runs a day, a team chases 10 flakes daily. Tests lose value near 1% flakiness.",
+   "limits": null,
+   "candidates": [
+    "flakiness-entropy-and-flip-rate",
+    "label-known-and-new-flakes",
+    "not-useful-loop-kept-rate-low",
+    "unenforced-target-never-met",
+    "second-label-missed-by-readers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 5.5M affected test targets, 63K ever failed; after removing flakes, 1.23% ever caught a real breakage or fix and 91.3% never failed.",
+   "quote": "of 5.5M affected test targets, 63K ever failed. After removing flakes, 1.23% ever caught a real breakage or fix; 91.3% never failed.",
+   "limits": "Google's repository and test graph.",
+   "candidates": [
+    "failure-history-mostly-flakes",
+    "funded-candidate-wealth",
+    "feedback-raises-gaming",
+    "second-label-missed-by-readers",
+    "coverage-flake-labels-accurate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Breaking test targets sat within 10 dependency edges of the change; running only those saved 42% of resources and missed no breakage.",
+   "quote": "Breaking targets sat within 10 dependency edges of the change. Running only those saved 42% of resources and missed no breakage in their data.",
+   "limits": "Measured on Google's graph; misses from reads the graph cannot see would not be caught.",
+   "candidates": [
+    "diff-filter-scope",
+    "plausible-patches-diverge",
+    "reflection-hid-dependencies-from-selection",
+    "static-test-selection-against-run-all",
+    "success-as-observable-conditions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Automatic retries of failing tests only delay fixing the cause.",
+   "quote": "Ch. 11 says retries only delay fixing the cause",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "retry-known-flakes-on-clean-machine",
+    "edit-manifest-scored-by-sets",
+    "feedback-raises-gaming",
+    "freezing-stages-beat-final-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With about 5,000 test cases and an independent 0.01% flake rate each, a full run is green about 61% of the time; at 0.1% it is green under 1% of the time.",
+   "quote": "With about 5,000 test cases and an independent 0.01% flake rate per case, a full run is green about 61% of the time. At 0.1% it is green under 1% of the time.",
+   "limits": "Arithmetic assuming independent flakes; real rate unmeasured.",
+   "candidates": [
+    "first-attempt-green-rate",
+    "not-useful-loop-kept-rate-low",
+    "reproduce-flake-under-load",
+    "flake-by-rate-test-against-baseline",
+    "rule-in-the-cache-key"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decide which tests gate a change by measurement: count each test's real pass-to-fail transitions over many changes, demote or delete tests that never catch anything, and promote ones that caught breaks.",
+   "quote": "Count per-file pass-to-fail transitions on lane tips and main from the suite and CI records",
+   "limits": "Inferred proposal, unmeasured.",
+   "candidates": [
+    "group-failures-by-first-line",
+    "exact-status-map-reward",
+    "tests-pass-gate-runs-suite",
+    "per-item-catch-statistics",
+    "tri-state-gate-result"
+   ]
+  }
+ ],
+ "none_reason": null
+}

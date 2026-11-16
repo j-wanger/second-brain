@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/harnesstax-github-io.md",
+ "in_scope": true,
+ "summary": "Berkeley blog study of how harness choice changes coding-agent success and cost with the model fixed, plus a replication measuring the cost of personal config.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With the model fixed, harness choice moved success by about ±2 points on SWE-bench Lite and ±5 on Terminal-Bench, while Claude Code cost about 2.0x pi on SWE-bench Lite and 1.5x on Terminal-Bench.",
+   "quote": "harness moved success by about ±2 points on SWE-bench Lite and about ±5 on Terminal-Bench. Claude Code cost about 2.0x pi on SWE-bench Lite and 1.5x on Terminal-Bench.",
+   "limits": "Descriptive only, no confirmatory test; 30 tasks per benchmark; public benchmarks may be in training data.",
+   "candidates": [
+    "context-files-add-cost-not-success",
+    "evolved-harness-gain-one-seed",
+    "code-index-tools-raised-resolve",
+    "harness-moved-one-model-7-points",
+    "harness-releases-raise-tokens-not-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Claude Code's first-call context was over 10x pi's; pi, with four tools (read, write, edit, bash), sat on the cost-success Pareto frontier on both benchmarks.",
+   "quote": "Claude Code's first-call context was over 10x pi's. pi has four tools (read, write, edit, bash) and sat on the cost-success Pareto frontier on both benchmarks.",
+   "limits": "Descriptive; public benchmarks; n = 30.",
+   "candidates": [
+    "priciest-rarely-on-frontier",
+    "effort-laddering",
+    "keep-loaded-context-small",
+    "context-files-add-cost-not-success",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A non-native harness gave the best observed success in 9 of 12 model-benchmark comparisons.",
+   "quote": "A non-native harness gave the best observed success in 9 of 12 model-benchmark comparisons.",
+   "limits": "Descriptive; wide intervals.",
+   "candidates": [
+    "evolved-harness-named-benchmark-tasks",
+    "small-n-paired-clustered-undercover",
+    "harness-gains-transfer-across-models",
+    "single-run-comparison-error-rates",
+    "population-evidence-beat-parent-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding a lived-in personal config cost pi 1.67x more (costlier on 30 of 30 tasks) and lost 6.7 points; Claude Code with config cost 1.35x more for 0 points; Codex cost 1.06x more and gained 7.8 points.",
+   "quote": "the owner's config cost pi 1.67x more (costlier on 30 of 30 tasks) and lost 6.7 points. Claude Code with config cost 1.35x more for 0 points.",
+   "limits": "One model, n = 30, both success differences near the edge of their intervals.",
+   "candidates": [
+    "context-files-add-cost-not-success",
+    "always-protected-write-paths",
+    "multi-agent-helped-only-weak-model",
+    "read-only-overlays-on-writable-mounts",
+    "independent-review-beats-self-gates"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The cost added by a config tracked the tokens it added to the first call: 9.9k on pi's 1.3k base.",
+   "quote": "The config tax tracked the tokens it added to the first call: 9.9k on pi's 1.3k base.",
+   "limits": "Single replication, one model.",
+   "candidates": [
+    "tokens-track-turns",
+    "restore-config-from-trusted-base",
+    "preamble-times-steps-sets-bill",
+    "flag-tokens-at-zero-cost",
+    "log-tokens-not-dollars"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Truncating Codex trials at 100 calls after the fact changed success from 82.2% to 76.7%; a turn cap must be enforced live or its effect is confused with the treatment.",
+   "quote": "Codex trials truncated after the fact at 100 calls changed success from 82.2% to 76.7%. A turn cap must be enforced live, or its effect gets confused with the treatment.",
+   "limits": null,
+   "candidates": [
+    "evaluate-memory-over-time",
+    "stale-use-probe",
+    "seccomp-closes-side-channels",
+    "continuation-note-not-resent-prompt",
+    "refuse-over-cap-not-truncate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record first-call context per trial as uncached input plus cache write plus cache read, alongside token kinds, turns and wall time, one ledger row per trial.",
+   "quote": "The row records first-call context (uncached input plus cache write plus cache read), token kinds, turns and wall time.",
+   "limits": null,
+   "candidates": [
+    "log-tokens-not-dollars",
+    "tokens-track-turns",
+    "cache-was-most-of-the-bill",
+    "cost-per-correct-result",
+    "charge-harness-errors-to-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare cost between arms as the geometric mean of per-task cost ratios under one fixed price list, with bootstrap intervals over task means.",
+   "quote": "The cost ratio is the geometric mean of per-task ratios, using one fixed API price list.",
+   "limits": null,
+   "candidates": [
+    "small-n-paired-clustered-undercover",
+    "small-n-needs-exact-intervals",
+    "stratified-bootstrap-over-runs",
+    "mean-gate-passed-one-task-gain",
+    "bayesian-bootstrap-promotion-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fix the run count before starting with no early stop, and run trials sequentially.",
+   "quote": "The run count was fixed in advance, with no early stop.",
+   "limits": null,
+   "candidates": [
+    "zero-count-bounds-the-rate",
+    "pass-hat-k-estimator",
+    "web-access-fetched-fix",
+    "reproduce-flake-under-load",
+    "superseded-tip-guard"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Added context should be scored on cost as well as benefit: extra config can cost much more with no gain or even a loss.",
+   "quote": "The replication shows added context can cost 1.67x with no gain, or even a loss.",
+   "limits": "Inferred by the note from the replication data, not stated as advice by the authors.",
+   "candidates": [
+    "distractor-probe",
+    "independent-review-beats-self-gates",
+    "wider-evidence-not-extra-step",
+    "trajectory-rewritten-every-step",
+    "memory-helps-only-with-headroom"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce a turn cap live with a small harness extension that counts turn-end events and aborts at the cap.",
+   "quote": "is a 14-line pi extension that counts",
+   "limits": null,
+   "candidates": [
+    "turn-limit-wrap-up-then-abort",
+    "cache-convention-double-counted-cost",
+    "rule-placement-compliance",
+    "cadence-diff-reviewer",
+    "obvious-fix-recovers-most-loop-gain"
+   ]
+  }
+ ],
+ "none_reason": null
+}

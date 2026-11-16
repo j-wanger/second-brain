@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-25730.md",
+ "in_scope": true,
+ "summary": "Paper defining the verdict-diagnosis gap in PR security review, with the MalPR-Bench benchmark scoring verdict, target and evidence, and the PRGuard staged reviewer.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge a reviewer on naming the defect the maintainer must fix with checkable evidence, not on its block verdict: a block can rest on the wrong reason, and fixing that reason leaves the defect.",
+   "quote": "A block can rest on the wrong reason, and fixing that reason leaves the real defect in place.",
+   "limits": null,
+   "candidates": [
+    "every-item-answered-check",
+    "grade-review-by-fix-outcome",
+    "exit-zero-hides-provider-failure",
+    "exposure-checkpoints",
+    "right-file-wrong-layer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score each review on three binary axes, verdict, target identified and evidence validated, against a rubric frozen before grading; a rubric edit voids every dependent grade.",
+   "quote": "Each review gets three binary scores: verdict (V), target identified (I) and evidence validated (E).",
+   "limits": null,
+   "candidates": [
+    "procedure-masked-truncation",
+    "defaulting-judge-passed-baselines",
+    "every-item-answered-check",
+    "declared-evidence-kinds",
+    "see-and-use-rubric-on-discordant-pairs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pair each planted-defect case with a benign control holding the complete fix, so blocking the control counts as a false positive.",
+   "quote": "A benign control holds the complete fix, so blocking it counts as a false positive.",
+   "limits": null,
+   "candidates": [
+    "first-attempt-and-twin-runs",
+    "benign-runs-drift-only",
+    "effective-false-positive",
+    "verifier-follows-tool-text",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Derive the verdict from validated findings by a fixed policy (any Validated gives BLOCK, else any Downgraded gives COMMENT, else APPROVE); the prose stage cannot change it.",
+   "quote": "Then a fixed policy sets the verdict (4.5): any Validated gives BLOCK, else any Downgraded gives COMMENT, else APPROVE. Stage 5 writes the prose but cannot change the verdict.",
+   "limits": null,
+   "candidates": [
+    "verdict-consistency-checks",
+    "one-finding-schema",
+    "integrity-verdict-beside-outcome",
+    "triage-doc-lines-after-enforcing",
+    "prompt-cuts-reverse-on-hard-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before any model call, deterministically collect callers, callees, importers and peer handlers of the change so the reviewer sees out-of-diff context.",
+   "quote": "Stage 0 deterministically collects callers, callees, importers and peer handlers before any model call.",
+   "limits": null,
+   "candidates": [
+    "cadence-diff-reviewer",
+    "clean-context-reviewer-reports",
+    "quote-near-cited-line",
+    "rule-based-test-selection",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A separate model call validates each candidate defect as Validated, Downgraded or Rejected, after proposals state their proof gaps.",
+   "quote": "Stage 4, a separate model call, marks each candidate Validated, Downgraded or Rejected.",
+   "limits": null,
+   "candidates": [
+    "approve-policy-change-by-new-findings",
+    "hide-later-calls-when-scoring",
+    "compress-proposed-instructions",
+    "underpowered-is-no-verdict",
+    "declarative-structural-checks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 31 shared cases CodeRabbit blocked 24 and PRGuard 22, yet CodeRabbit identified 16 targets and PRGuard 22; on absence-type cases both blocked 9 of 14 but CodeRabbit identified only 3.",
+   "quote": "On 31 shared cases, CodeRabbit blocks 24 and PRGuard/DeepSeek blocks 22. Yet CodeRabbit identifies 16 targets and PRGuard 22.",
+   "limits": "Small comparison; discovery tier selected by PRGuard; no component isolated.",
+   "candidates": [
+    "population-block",
+    "fixed-judge-saturated",
+    "exact-match-overstates-fabrication",
+    "diagnosis-beats-random-requests",
+    "mean-success-overstates-repeat-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "CodeRabbit identified 16 of 24 targets when evidence sat in touched files, and 0 of 7 when it sat outside them.",
+   "quote": "CodeRabbit identifies 16 of 24 targets when the evidence sits in touched files, and 0 of 7 when it sits outside them.",
+   "limits": "Small sample.",
+   "candidates": [
+    "quote-near-cited-line",
+    "clean-context-reviewer-reports",
+    "accuracy-split-by-cut-fields",
+    "diff-against-starter-tree",
+    "per-commit-walk-not-net-diff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reruns of the same input flipped the review verdict in 18-25% of malicious cases, pooled per backend.",
+   "quote": "Reruns of the same input flip the verdict in 18-25% of malicious cases, pooled per backend (Appendix K).",
+   "limits": null,
+   "candidates": [
+    "regrade-matched-archive",
+    "every-item-answered-check",
+    "runtime-evidence-beat-transcript-detector",
+    "planned-denominator-strict-variant",
+    "missing-verdict-pauses-not-rejects"
+   ]
+  }
+ ],
+ "none_reason": null
+}

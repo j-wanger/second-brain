@@ -1,0 +1,177 @@
+{
+ "source": "notes/items/anthropic-com-engineering-building-c-compiler.md",
+ "in_scope": true,
+ "summary": "Anthropic engineering post on 16 parallel unattended Claude sessions building a C compiler, focused on the harness: fresh-session loop, file locks, model-oriented test output and external oracles.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run long work as a loop of fresh sessions, each in a new container with no memory beyond the repo: state lives in files and each loop does one task.",
+   "quote": "Each session starts fresh in a new container, with no memory beyond the repo. It is the Ralph loop (ghuntley.com/ralph): state in files, one task per loop.",
+   "limits": null,
+   "candidates": [
+    "measure-forward-transfer",
+    "copy-out-by-type-allowlist",
+    "agent-writable-state-is-attack-surface",
+    "encountered-loaded-consulted-recurred",
+    "repo-activated-verify-tool"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Coordinate parallel agents without an orchestrator: claim a task by committing a lock file to a shared repo, and a push race makes the loser pick another task.",
+   "quote": "a push race makes the loser pick another task.",
+   "limits": null,
+   "candidates": [
+    "freeze-the-evolvable-surface",
+    "evolved-skill-claimed-gains",
+    "unchecked-parallel-agents-amplify-errors",
+    "holdout-matches-the-claim",
+    "one-line-made-agents-use-the-browser"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Commit-based locking was costly and left stale claims: in the last 1,000 commits, 477 were lock claims and 89 unlocks, and thirteen locks with no owner or lease remained at the end.",
+   "quote": "In the last 1,000 commits, 477 are lock claims and 89 are unlocks. Thirteen locks remain in",
+   "limits": "Some locks probably abandoned (inferred).",
+   "candidates": [
+    "approval-names-head-sha",
+    "unlogged-firing-left-probe-inconclusive",
+    "truncate-old-output-with-rerun-marker",
+    "obsolete-tests-outlive-their-code",
+    "harness-writes-progress-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shape test output for a model: print a few lines and log the rest to a file, put ERROR and its reason on one line for grep, and precompute summary counts.",
+   "quote": "print a few lines and log the rest to a file.",
+   "limits": null,
+   "candidates": [
+    "filters-carry-inline-tests",
+    "trim-check-output-to-errors",
+    "marker-strings-graded-by-grep",
+    "poka-yoke-tool-arguments",
+    "triage-doc-lines-after-enforcing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Against time blindness, default to a fast run of a 1% or 10% test sample, fixed per agent so regressions show cleanly and random across machines so coverage accumulates.",
+   "quote": "The sample is fixed per agent, so a regression shows cleanly, and random across machines, so coverage accumulates.",
+   "limits": null,
+   "candidates": [
+    "coverage-weak-once-size-fixed",
+    "step-accuracy-not-loop-success",
+    "lint-changed-lines-only",
+    "judge-run-monitors-within-task",
+    "loops-regress-passed-units"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A random test sample is a fast dev-loop check, not a merge gate: at 10% it misses a given test nine times in ten.",
+   "quote": "It is a fast dev-loop check; at 10% it misses a given test nine times in ten.",
+   "limits": null,
+   "candidates": [
+    "step-accuracy-not-loop-success",
+    "hash-sampling-repeats-subsets",
+    "refine-to-green-overfits",
+    "comment-tests-overfit-human-fix",
+    "sequential-defect-sample"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without a CI gate, new features kept breaking old ones until a CI gate was added late.",
+   "quote": "A CI gate came late, after new features kept breaking old ones.",
+   "limits": null,
+   "candidates": [
+    "second-label-missed-by-readers",
+    "regressions-cap-long-runs",
+    "diff-filter-scope",
+    "append-only-memory",
+    "parallel-change-steps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When parallel agents all hit the same failure, split the work against a known-good oracle: compile a random part with the reference compiler and the rest with the new one, then narrow failures so agents fix different files.",
+   "quote": "on the kernel, all 16 agents hit the same bug and overwrote each other. The fix compiled a random part with GCC and the rest with CCC, then narrowed failures, so agents fixed different files.",
+   "limits": null,
+   "candidates": [
+    "reference-solution-run",
+    "lesson-adds-work-on-unrelated-tasks",
+    "reflect-only-on-fixable-failures",
+    "mechanical-repeat-detection",
+    "reproduce-flake-under-load"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Unattended agents stay on track through a near-perfect external verifier; the lesson is to find oracles, not to add self-written tests.",
+   "quote": "The near-perfect verifier was external.",
+   "limits": "Inferred by the note.",
+   "candidates": [
+    "golden-tests-beat-self-written",
+    "higher-effort-self-check-passed-rejected",
+    "four-field-experience-record",
+    "limits-outside-the-agent",
+    "malware-drove-installed-agent-clis"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The run took about 2,000 sessions over two weeks, 2B input and 140M output tokens, under $20,000.",
+   "quote": "about 2,000 sessions over two weeks, 2B input and 140M output tokens, under $20,000",
+   "limits": null,
+   "candidates": [
+    "token-shares-mislead-on-dollars",
+    "obvious-fix-recovers-most-loop-gain",
+    "byte-savings-not-dollar-savings",
+    "shared-seed-world-failed-many-prs",
+    "cost-instrument-errors"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With no reviewer and direct push, the project got late regressions and docs that contradict the post.",
+   "quote": "No reviewer, direct push. The result: late regressions, and docs that contradict the post.",
+   "limits": null,
+   "candidates": [
+    "dns-channel-open-under-proxy-block",
+    "prepush-guard-fails-open",
+    "hill-climbed-skill-beat-gepa-claim",
+    "reviewer-without-secrets",
+    "full-suite-once-on-merge-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give some parallel agents standing roles: one coalesces duplicate code, others take speed, design critique and docs.",
+   "quote": "one agent coalesced duplicate code; others took speed, a Rust-expert design critique, and docs.",
+   "limits": null,
+   "candidates": [
+    "verdict-from-exit-code",
+    "one-off-duplicate-test-scan",
+    "unchecked-parallel-agents-amplify-errors",
+    "review-agents-skip-design",
+    "published-scores-above-reruns"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agents that each pick the next obvious problem with no goal process drift from priorities.",
+   "quote": "Agents choosing the next obvious problem is our seat-drift failure, built in on purpose.",
+   "limits": "Note's critique, unmeasured.",
+   "candidates": [
+    "keep-newest-unless-clearly-worse",
+    "benchmark-signals-fail-on-real-outcomes",
+    "open-process-patches-larger",
+    "drift-reported-as-compliance",
+    "hidden-affordance-cases-unsolved"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-00006.md",
+ "in_scope": true,
+ "summary": "Source-code study of eleven coding-agent harnesses' subsystems and a 90-day diff, plus a direct read of Hermes's verify-on-stop guard.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "User hooks spread across harnesses: in April only Claude Code had them; by July 9 of 11 harnesses did, and Codex copied Claude Code's event names verbatim.",
+   "quote": "in April only Claude Code had user hooks; by July 9 of 11 do.",
+   "limits": "Source reading only; no runtime measurement; counts decay within weeks.",
+   "candidates": [
+    "install-without-lifecycle-scripts",
+    "event-stream-omits-system-prompt",
+    "model-check-reward-lifecycle",
+    "one-component-edit-gate",
+    "byte-cap-always-paid-components"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harnesses are moving policy out of prompt text: Codex and Mistral Vibe replaced prompt rules with flags and config, while OpenCode's claimed read-before-edit has no tracking in its source.",
+   "quote": "Codex and Mistral Vibe replaced prompt rules with flags and config. OpenCode's edit tool claims to enforce read-before-edit, but no tracking exists in its source.",
+   "limits": "Source reading, qualitative.",
+   "candidates": [
+    "log-whether-policy-fired",
+    "workflow-prompt-hurt",
+    "freeze-the-evolvable-surface",
+    "policy-ablation-differs-by-domain",
+    "harness-and-policy-gains-compound"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prompt text is a behavioral wish, not a mechanism; policy that must hold belongs in code or config.",
+   "quote": "The authors' line: \"prompt text is a behavioral wish, not a mechanism.\"",
+   "limits": null,
+   "candidates": [
+    "stated-rules-recover-most-gain",
+    "neighbour-text-reversed-a-rule",
+    "enforce-advice-at-action-points",
+    "profile-rule-root-collapsed",
+    "policy-ablation-differs-by-domain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify-on-stop guard: veto a final answer when the turn edited code without fresh verification evidence; skip prose-only edits and stop nudging after two attempts.",
+   "quote": "Hermes vetoes a final answer when the turn edited code without fresh verification evidence",
+   "limits": "Default is off; a targeted pass satisfies it, so it does not force tests outside the change.",
+   "candidates": [
+    "probation-for-new-checks",
+    "lint-changed-lines-only",
+    "critic-hook-fails-open",
+    "evaluator-agent-read-not-ran",
+    "stats-code-misnames-its-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verification evidence ledger: record each check run's kind, scope, own exit status and staleness after later edits; runs hidden by a pipe or `|| true` are unattributed and do not count.",
+   "quote": "It reads the check's own exit status (PIPESTATUS) and marks runs hidden by `|| true` or a pipe as unattributed",
+   "limits": null,
+   "candidates": [
+    "harness-writes-progress-block",
+    "exceptions-retire-by-check",
+    "refuse-pass-without-run-evidence",
+    "record-marks-own-completion",
+    "trajectory-rewritten-every-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Truncation guard: when an assistant message is cut off, fail all its tool calls unexecuted, since salvage-parsed arguments can validate while incomplete.",
+   "quote": "when an assistant message is cut off, all its tool calls fail unexecuted, because salvage-parsed arguments can validate while incomplete.",
+   "limits": null,
+   "candidates": [
+    "cap-output-with-removed-count",
+    "loading-probe-tokens",
+    "condense-command-output",
+    "fail-loud-on-truncated-reply",
+    "audit-items-by-fitted-parameters"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compaction envelope re-injects the user's earlier messages verbatim so goals survive a context reset.",
+   "quote": "Mistral Vibe's compaction envelope re-injects the user's earlier messages, so goals survive a reset",
+   "limits": null,
+   "candidates": [
+    "summary-claim-attribution-check",
+    "compaction-launders-forged-user-lines",
+    "content-keeps-its-trust-tier",
+    "cue-once-requirements-lost-in-compaction",
+    "unsourced-constraint-diff"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Pi exposes a tool_call event with mutable arguments and a block-with-reason veto, letting hooks gate tool calls.",
+   "quote": "its `tool_call` event gives mutable arguments plus a block-with-reason veto",
+   "limits": null,
+   "candidates": [
+    "hash-tree-per-action",
+    "enforce-advice-at-action-points",
+    "hide-later-calls-when-scoring",
+    "guard-the-boundary-out-of-reach",
+    "cot-monitor-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Inventory claims about harnesses (counts, version pins) decayed within weeks while structural claims held.",
+   "quote": "Inventory claims (counts, version pins) decayed within weeks; structural claims held",
+   "limits": null,
+   "candidates": [
+    "trap-strength-precheck",
+    "verifier-follows-tool-text",
+    "anti-slop-prompt-shifted-level-not-slope",
+    "five-way-outcome-split",
+    "propagate-invalidation"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tests that pin inventory (counts, exact strings, lists) decay fast while tests pinning structure endure, which can order test deletions.",
+   "quote": "tests that pin inventory (counts, exact strings, lists) decay fast, while tests that pin structure endure.",
+   "limits": "Inferred analogy, not measured.",
+   "candidates": [
+    "generated-tests-mostly-structural",
+    "tests-pass-structure-fails",
+    "graded-acceptance-levels",
+    "mutant-strategy-groups",
+    "five-way-outcome-split"
+   ]
+  }
+ ],
+ "none_reason": null
+}

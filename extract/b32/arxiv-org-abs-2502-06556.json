@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/arxiv-org-abs-2502-06556.md",
+ "in_scope": true,
+ "summary": "Notes on MultiFileTest (ProjectTest), a multi-file unit-test generation benchmark, focusing on its unique-contribution coverage metric for test redundancy.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Unique-contribution metric: run each test alone under coverage, and score lines covered by exactly one test (covered lines minus the union of all other tests) over the project's line count.",
+   "quote": "For each test it takes covered lines minus the union of all other tests' lines. The score is lines covered by exactly one test, divided by a hand-typed line count per project.",
+   "limits": "Line coverage only, never branches or mutants.",
+   "candidates": [
+    "redundant-test-deletion-lost-coverage",
+    "diff-coverage",
+    "discrimination-gates-coverage-score",
+    "overfit-patches-less-covered"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Unique-contribution scores ranged from 2.70 to 17.05 across models; the claim that more tests lower the score rests on one pair (36.35 tests scoring 6.75 vs 12.65 scoring 15.10).",
+   "quote": "scores run from 2.70 (CodeGemma) to 17.05 (Gemini-3.0-Pro). The \"more tests, lower score\" claim rests on one pair",
+   "limits": "Python only; no human-written baseline.",
+   "candidates": [
+    "discrimination-gates-coverage-score",
+    "model-scaffold-interaction",
+    "run-only-agent-added-tests",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 11 models the score's rank correlation with test count was -0.13 (weak) and with line coverage 0.66, so the unique-contribution score mostly tracks coverage.",
+   "quote": "the rank correlation of test count with the score is -0.13 across 11 models, which is weak. Its rank correlation with line coverage is 0.66.",
+   "limits": "Note author's own check on Table 5.",
+   "candidates": [
+    "grader-fixes-kept-the-ranking",
+    "coverage-weak-once-size-fixed",
+    "discrimination-gates-coverage-score",
+    "redundant-test-deletion-lost-coverage"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Coverage overlap is not redundancy: two tests can run the same lines and check different things, so a coverage-unique score would mark an assertion-only safety test as redundant.",
+   "quote": "Do not equate coverage overlap with redundancy. Two tests can run the same lines and check different things.",
+   "limits": null,
+   "candidates": [
+    "redundant-means-no-unique-kill",
+    "redundant-test-deletion-lost-coverage",
+    "split-survivors-by-reach",
+    "unique-kills-add-no-coverage"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not use a unique-coverage score as an optimization objective: it rises when tests merge, rewarding fewer, larger tests over modular ones; use it as a report column only.",
+   "quote": "It rises when tests merge: a single test that covers everything scores the full coverage as unique.",
+   "limits": null,
+   "candidates": [
+    "unique-kills-add-no-coverage",
+    "depth-mutation-score",
+    "redundant-test-deletion-lost-coverage",
+    "redundant-means-no-unique-kill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "With planted bugs, measure test redundancy by unique kills: the share of tests that kill no bug alone, and the share whose kill set is a subset of another test's.",
+   "quote": "the right analogue is unique kills, not unique lines.",
+   "limits": "Few bugs per split leave most tests tied at zero (inferred).",
+   "candidates": [
+    "planted-bug-needs-spec-test",
+    "kill-gated-test-admission",
+    "difficulty-from-fixed-panel-miss-rate",
+    "witness-test-per-planted-bug"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before deleting tests, list the source files only the deleted test executes (sole-run files) from per-test coverage, and require a named reason when one is safety-critical.",
+   "quote": "A diet lane could list the sole-run files of every test it deletes.",
+   "limits": "Catches only sole-executor deletions.",
+   "candidates": [
+    "safety-mutant-list",
+    "refuse-unnamed-test-removals",
+    "uncovered-lines-feedback",
+    "redundant-means-no-unique-kill"
+   ]
+  }
+ ],
+ "none_reason": null
+}

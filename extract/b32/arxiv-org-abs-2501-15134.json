@@ -1,0 +1,128 @@
+{
+ "source": "notes/items/arxiv-org-abs-2501-15134.md",
+ "in_scope": true,
+ "summary": "Notes on ByteDance's BitsAI-CR (FSE 2025 industry): an LLM code reviewer with a rule taxonomy, a filter model, and an Outdated Rate metric that drives rule retirement.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A mined rule taxonomy (219 rules, about 40 categories) mattered most offline: review precision rose from 16.8% without it to 57.0% at the same data volume.",
+   "quote": "Offline this mattered most: precision rose from 16.8% (same data volume, no taxonomy) to 57.0% (Table 2).",
+   "limits": "Offline judge is the system's own base model; ablation text (54.5 to 67.1) contradicts Table 2.",
+   "candidates": [
+    "secret-scanners-mostly-false-alarms",
+    "rule-file-layout-no-effect",
+    "capture-now-organize-later",
+    "memory-systems-hurt-by-volume"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prepare review context by splitting the diff by hunk, expanding each hunk to its enclosing function with tree-sitter (capped at 3-4x diff size), and tagging each line as added, deleted or unchanged with line numbers.",
+   "quote": "split the diff by hunk, expand each hunk to its enclosing function with tree-sitter (capped at 3-4x the diff size), and tag every line",
+   "limits": null,
+   "candidates": [
+    "diff-filter-scope",
+    "lint-changed-lines-only",
+    "net-syntax-units",
+    "clean-context-reviewer-reports"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For a fine-tuned comment filter, conclusion-first output gave 77.1% precision at 1.7 s, reasoning-first 65.8% at 31 s, bare yes/no 63.3% (400 cases).",
+   "quote": "conclusion-first (decision token, then rationale) 77.1% precision at 1.7 s; reasoning-first 65.8% at 31 s; bare yes/no 63.3%.",
+   "limits": "Applies to a fine-tuned binary classifier trained on that shape; may not hold for a prompted reviewer.",
+   "candidates": [
+    "trained-monitor-chance-within-task",
+    "filters-carry-inline-tests",
+    "report-rare-class-miss-rate",
+    "survival-filter-beat-learned-critic"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A second filter model trades recall for precision: offline precision/recall went from 57.0/45.5 to 65.6/39.8.",
+   "quote": "The filter trades recall for precision: 57.0/45.5 became 65.6/39.8 offline.",
+   "limits": null,
+   "candidates": [
+    "independent-tests-filter-fixes",
+    "comment-leak-hid-equivalence",
+    "spec-clarity-judges-low-recall",
+    "secret-scanners-mostly-false-alarms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Outdated Rate: share of review comments where any flagged line changed in a later commit within one week, computed from version control alone as a label-free usefulness signal.",
+   "quote": "the share of comments, within one week, where any line in the flagged range changed in a later commit. Computed from version control alone.",
+   "limits": "Counts any edit to the range, including unrelated refactors; no control group.",
+   "candidates": [
+    "code-survival-label",
+    "grade-review-by-fix-outcome",
+    "flakiness-entropy-and-flip-rate",
+    "review-lineage-label"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Human reviewers scored 35-46% Outdated Rate; the LLM reviewer in Go rose from about 15% to 26.7% over 18 weeks, lifted by pruning rules from week 14.",
+   "quote": "Human reviewers score 35-46%; BitsAI-CR in Go went from about 15% to 26.7% over 18 weeks (Fig 7).",
+   "limits": "No control group; any edit counts.",
+   "candidates": [
+    "fixed-judge-saturated",
+    "harnesses-ship-weekly",
+    "named-clause-feedback-lifts-compliance",
+    "first-attempt-and-twin-runs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Retire, don't retrain: a review rule with high precision but low acted-on rate is correct but ignored, and should be deleted; pruning such rules gave the biggest online gain.",
+   "quote": "A rule with high precision but a low Outdated Rate is correct but ignored, and is retired.",
+   "limits": null,
+   "candidates": [
+    "ladder-gain-partly-second-attempt",
+    "checks-judged-by-action",
+    "review-checks-correctness-not-need",
+    "note-is-a-bet"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Magic-number comments were 20.6% of all review comments at 18.9% outdated, an example of a correct but ignored rule that was retired.",
+   "quote": "magic numbers were 20.6% of all comments at 18.9% outdated.",
+   "limits": null,
+   "candidates": [
+    "rules-with-owner-only-exit-never-retire",
+    "retired-reference-trace-rule",
+    "edit-flags-were-cleanup",
+    "review-tools-union-beats-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A per-category blocker switches a review rule off without retraining the model; similar comments are deduplicated by embedding cosine similarity, keeping one per group.",
+   "quote": "A category blocker switches a rule off without retraining.",
+   "limits": null,
+   "candidates": [
+    "reward-similarity-to-real-bugs",
+    "blocker-monitor-ticket-template",
+    "novelty-rejection-before-evaluation",
+    "embedding-filter-beat-judge-add"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A diff-scoped, function-level reviewer has weak cross-file context and will not catch failures from code outside the change; those need test selection and CI.",
+   "quote": "The authors say their review is function-level with weak cross-file context (Sec 7).",
+   "limits": null,
+   "candidates": [
+    "diff-filter-scope",
+    "clean-context-reviewer-reports",
+    "turn-level-opportunity-verifier",
+    "bug-recall-falls-with-trigger-difficulty"
+   ]
+  }
+ ],
+ "none_reason": null
+}

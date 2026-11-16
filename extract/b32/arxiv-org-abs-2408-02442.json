@@ -1,0 +1,128 @@
+{
+ "source": "notes/items/arxiv-org-abs-2408-02442.md",
+ "in_scope": true,
+ "summary": "Notes on 'Let Me Speak Freely?' (EMNLP 2024 Industry), which measures how JSON/XML format restrictions affect LLM reasoning and classification, plus the disputed rerun.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "JSON-mode constrained decoding scored worst on reasoning tasks; GPT-3.5 in JSON-mode put the answer key before the reason key in 100% of Last Letter replies, answering with no reasoning.",
+   "quote": "JSON-mode scores worst on reasoning. GPT-3.5 in JSON-mode put the answer key before the reason key in 100% of Last Letter replies, so it answered with no reasoning (Section 4.1).",
+   "limits": "2024 small or mid models; effect shrank on gpt-4o-mini and a rival rerun reversed it.",
+   "candidates": [
+    "drift-over-answered-turns-rewarded-abstention",
+    "shape-check-after-decode",
+    "answer-prompt-beat-memory-system",
+    "answer-key-errors-cap-the-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding a schema to 'reply in JSON' on GSM8K dropped claude-3-haiku from 86.99 to 23.44 (std 22.9) and gpt-3.5 from 74.70 to 49.25; Gemini barely moved.",
+   "quote": "Adding a schema to \"reply in JSON\" on GSM8K dropped claude-3-haiku from 86.99 to 23.44 (std 22.9) and gpt-3.5 from 74.70 to 49.25. Gemini barely moved (Table 1).",
+   "limits": "Model dependent; large variance across prompt wordings.",
+   "candidates": [
+    "verdict-consistency-checks",
+    "answers-code-reads-go-through-typed-tools",
+    "leak-inflation-model-specific",
+    "restatement-and-monitor-barely-help"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "NL-to-Format: let the model answer in free prose, then convert to the required format in a second call; it scored about the same as free prose.",
+   "quote": "NL-to-Format, which answers in prose and converts in a second call.",
+   "limits": null,
+   "candidates": [
+    "one-finding-schema",
+    "footprint-misreads-crafted-edits",
+    "wider-evidence-not-extra-step",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On classification tasks, JSON-mode was competitive with or better than free prose, unlike on reasoning tasks.",
+   "quote": "On classification, JSON-mode is competitive or better.",
+   "limits": null,
+   "candidates": [
+    "longer-trace-not-better",
+    "many-loaded-conventions-prose-near-rules",
+    "gate-beat-guidance-and-prose",
+    "agent-rpc-over-pipes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Parse failures did not explain the format quality gap; one cheap 'fix the syntax' call repaired most of them.",
+   "quote": "Parse failures do not explain the gap. One cheap \"fix the syntax\" call repairs most of them (Section 5.3).",
+   "limits": null,
+   "candidates": [
+    "skills-fix-execution-not-logic",
+    "count-form-failures-apart",
+    "parse-and-dedupe-model-mutants",
+    "prompt-search-moves-only-format-errors"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On gpt-4o-mini with JSON-schema the format gap was small: GSM8K 94.57 prose against 91.71; Last Letter 83.11 against 86.07.",
+   "quote": "On gpt-4o-mini with JSON-schema the gap is small: GSM8K 94.57 prose against 91.71; Last Letter 83.11 against 86.07.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "oracle-follows-buggy-code",
+    "blind-spot-grows-with-maker",
+    "many-loaded-conventions-prose-near-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A rerun with matched prompts found structured output equal or better (Last Letter .73 prose, .77 structured), and a flexible regex beat the LLM answer extractor (.61 against .57).",
+   "quote": "found structured output equal or better (Last Letter .73 prose, .77 structured). A flexible regex beat the LLM extractor (.61 against .57).",
+   "limits": "Llama-3-8B only; disputed by the original authors.",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "truncate-old-output-with-rerun-marker",
+    "cheap-baselines-before-crediting-search",
+    "short-loaded-prose-held"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt wording moved scores more than output format: Outlines JSON scored 0.15 against prose 0.70 over one set of prompts, but 0.63 against 0.71 with the rival's wording.",
+   "quote": "Outlines JSON scored 0.15 against prose 0.70 over their 9 prompts, but 0.63 against 0.71 with dottxt's wording. Prompt wording moved scores more than format did.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "prompt-search-moves-only-format-errors",
+    "paraphrase-fixed-task-prompts",
+    "reflect-on-train-select-on-val"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A result measured under one prompt wording is a single draw; across 9 wordings the spread reached 22.9 points, so test a winner under at least two wordings before promoting it.",
+   "quote": "across 9 wordings the spread reached 22.9 points. A gene tested in one wording is one draw.",
+   "limits": "Inferred recommendation; spread is from 2024 models.",
+   "candidates": [
+    "ten-run-spread-coding-agent",
+    "see-and-use-rubric-on-discordant-pairs",
+    "model-scaffold-interaction",
+    "fail-to-pass-validates-synthetic-bug"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep reviewer output as free prose ending in one fixed verdict line, and make the deterministic parser tolerant (treat a restated verdict as conflict only if it names a different verdict) instead of adding schemas or LLM extractors.",
+   "quote": "call a first-line mention a conflict only when it names a different verdict word. This is the paper's \"looser format\" lesson, applied on the reader side with no model call.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "word-match-on-prose-disagrees",
+    "expected-test-names-exactly-once",
+    "verdict-from-exit-code"
+   ]
+  }
+ ],
+ "none_reason": null
+}

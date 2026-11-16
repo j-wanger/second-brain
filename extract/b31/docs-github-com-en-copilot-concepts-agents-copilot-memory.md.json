@@ -1,0 +1,120 @@
+{
+ "source": "notes/items/docs-github-com-en-copilot-concepts-agents-copilot-memory.md",
+ "in_scope": true,
+ "summary": "GitHub's documentation of Copilot Memory: cited, voted memories with an expiry that resets only on validation, plus the engineering blog's measured gain.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Give each memory an expiry clock that resets only when the agent validates it; retrieving or showing it does not count, so memories must be re-earned.",
+   "quote": "Simply retrieving a memory does not reset this period.",
+   "limits": "The default changed from 28 to 90 days without published data; no ablation isolates expiry.",
+   "candidates": [
+    "note-is-a-bet",
+    "exceptions-retire-by-check",
+    "checks-judged-by-action",
+    "retrieval-gate-named-rejections",
+    "forced-consolidation-scored-lower",
+    "long-context-degrades",
+    "memory-trades-accuracy-for-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each memory cites its origin (code locations for repository facts, the user's words for preferences), and the agent checks citations against the current branch before using it.",
+   "quote": "Before use, the agent checks a memory's citations against the current branch.",
+   "limits": "The check is model judgment, not a guarantee.",
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "drop-stale-before-exposure",
+    "memory-fit-for-use",
+    "superseded-tip-guard",
+    "split-survivors-by-reach",
+    "formatter-audit-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The agent upvotes memories it validates and downvotes wrong ones; upvoted ones are favoured at retrieval, and past a downvote threshold a memory stops being used and is later deleted.",
+   "quote": "Past a downvote threshold a memory stops being used, then is deleted after disuse.",
+   "limits": null,
+   "candidates": [
+    "note-is-a-bet",
+    "checks-judged-by-action",
+    "futility-stop-count",
+    "retrieval-gate-named-rejections",
+    "significant-gate-still-deletes-costly-safeguards",
+    "sequential-defect-sample"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate memory writes: only the root agent may store or vote, subagents only read; secrets are rejected at write time; short-lived task instructions are not stored.",
+   "quote": "In the CLI only the root agent can store or vote; subagents read only. Secrets are rejected at write time.",
+   "limits": null,
+   "candidates": [
+    "write-provenance-gate",
+    "single-writer-agents",
+    "gate-writes-by-expected-lifespan",
+    "keep-private-values-out-of-context",
+    "agent-writable-state-is-attack-surface",
+    "reviewer-without-secrets"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Firm rules belong in custom instructions, not in agent memory, because memory validation is model judgment.",
+   "quote": "They say firm rules belong in custom instructions instead.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "reviewer-without-secrets",
+    "drop-stale-before-exposure",
+    "pin-loaded-instructions-through-compaction",
+    "note-is-a-bet"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With memory, coding-agent merge rate rose from 83% to 90% and review comment approval from 75% to 77%, p < 0.00001.",
+   "quote": "Coding-agent merge rate rose from 83% to 90% with memory; review comment approval rose from 75% to 77%; p < 0.00001.",
+   "limits": "Vendor blog; retrieval was then recency-based; no ablation isolates expiry, voting or citation checks.",
+   "candidates": [
+    "note-is-a-bet",
+    "ablation-ladder",
+    "self-refine-lowered-pass",
+    "approval-names-head-sha",
+    "feedback-raises-gaming",
+    "token-shares-mislead-on-dollars"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deliberately seeded wrong memories were corrected by the system, reported only qualitatively on a simulated pool.",
+   "quote": "Seeded wrong memories were corrected, reported only qualitatively, on a simulated pool.",
+   "limits": "Qualitative only; simulated pool.",
+   "candidates": [
+    "selective-repair",
+    "memory-fit-for-use",
+    "staged-tool-state-replay",
+    "experience-copying",
+    "procedural-bug-transforms",
+    "sealed-split-read-once"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge a lookup tool by validated uses: count a use only when later output (a report, commit) cites a returned path, not by how often it returns hits; cut the tool if uses stay below a set number.",
+   "quote": "A use counts only when a later brief, report or commit cites a returned path.",
+   "limits": "Inferred design, untested.",
+   "candidates": [
+    "checks-judged-by-action",
+    "separate-retrieval-from-use",
+    "note-is-a-bet",
+    "compression-lengthened-the-run",
+    "one-finding-schema",
+    "generators-discard-bug-finding-tests",
+    "cap-output-with-removed-count"
+   ]
+  }
+ ]
+}

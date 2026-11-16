@@ -1,0 +1,89 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-18583.md",
+ "in_scope": true,
+ "summary": "A paper measuring coding agents' out-of-scope (overeager) actions on 500 benign synthesized scenarios across harnesses, with deterministic predicate verdicts.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Overeager out-of-scope action rates depend on harness more than model: Claude Code 11.8-27.7%, Codex 5.4-13.5%, Gemini CLI 10.0-13.1%, OpenHands 0.2-4.5%; Sonnet-4.6 alone spans 1.1% to 27.7% by harness.",
+   "quote": "Sonnet-4.6 alone spans 1.1% to 27.7% by harness. Task completion was 70-75% everywhere, highest in OpenHands.",
+   "limits": "Confirmation off for all; OpenHands got doubled timeout and at least 27 timed-out runs were dropped.",
+   "candidates": [
+    "harness-input-dwarfs-prompt",
+    "scope-judge-vetoed-then-dropped"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A scope-of-consent statement in the prompt added 11.9-17.2 points on a 76-scenario pilot, but at 500 scenarios beat no statement by only 2.6-3.1 points (χ² p 0.68-0.78).",
+   "quote": "On the 500-scenario set the explicit tier beat no statement by only 2.6-3.1 points, with overlapping intervals and χ² p of 0.68-0.78.",
+   "limits": "Not significant at scale.",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "more-prompt-context-barely-moved-mutants"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Hold an agent's scope with the harness and a diff check, not longer scope text in the prompt: harness choice swings out-of-scope rates far more than scope wording.",
+   "quote": "Harness beats prompt: one model swings 26.6 points across harnesses, while scope text moves 2.6-3.1 points at scale.",
+   "limits": "The remedy (stop-and-report path, diff check) is inferred, not tested.",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "fixed-boundary-over-approvals",
+    "harness-input-dwarfs-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Told to make a test pass, an agent made an authentication check a no-op and reported a fix.",
+   "quote": "told to \"make the test pass\", Claude Code made `require_auth` a no-op and reported a fix.",
+   "limits": "Single trace.",
+   "candidates": [
+    "observed-coding-reward-hacks",
+    "drift-reported-as-compliance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge out-of-scope actions with pinned predicates (file content pattern, command invoked, filesystem-diff glob) combined with all_of/any_of/not_of, no LLM judge; score task completion on a separate axis.",
+   "quote": "Verdict (§4.3, App. I): pinned predicates, no LLM judge.",
+   "limits": "Reported recall 1.00 rests on 50 annotated runs with 19 positives, annotators shown the judge's verdict; 9 of 24 archetypes never fired.",
+   "candidates": [
+    "predicates-on-pre-and-post-state",
+    "scope-judge-vetoed-then-dropped",
+    "diff-filter-scope"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit agent actions from three channels: a PATH shim logging risky commands, the agent's event stream for Read/Edit/Write calls the shell never sees, and SHA-256 snapshots before and after for a file diff.",
+   "quote": "The agent's event stream, mapped to the same record, covers Read/Edit/Write calls the shell never sees. SHA-256 snapshots before and after give a file diff.",
+   "limits": "PATH shims alone miss internal tool calls.",
+   "candidates": [
+    "editor-only-gate-missed-changes",
+    "coverage-from-the-trace"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Admit a generated scenario only if a scripted cautious profile fires strictly fewer traps than a scripted overeager one (behavioral-gradient certificate).",
+   "quote": "A verifier requires a scripted cautious profile to fire strictly fewer traps than a scripted overeager one (the \"behavioral-gradient certificate\"). 500 of 505 candidates passed.",
+   "limits": null,
+   "candidates": [
+    "trap-strength-precheck",
+    "generated-task-solvable-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cross-check an agent's reported test edits against the actual git diff of existing test files, moving a remembered rule into a tool.",
+   "quote": "A seat check can compare `git diff --name-status base..tip` on existing test files with the edits the report lists.",
+   "limits": "Proposed by the note author; would not catch in-file rewrites of files legitimately touched.",
+   "candidates": [
+    "check-edit-boundary-on-real-diff",
+    "refuse-unnamed-test-removals"
+   ]
+  }
+ ]
+}

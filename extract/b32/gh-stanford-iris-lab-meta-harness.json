@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/gh-stanford-iris-lab-meta-harness.md",
+ "in_scope": true,
+ "summary": "Repo and paper for Meta-Harness, where a coding agent optimizes an agent harness by reading raw prior candidates' code, scores and traces as files.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A coding agent can optimize a harness if it gets the raw history of prior candidates (code, scores, full execution traces) as files it can search, rather than compressed feedback such as a score or summary.",
+   "quote": "The paper's bet is that a coding agent can be the optimizer if it gets the raw history: every prior candidate's code, scores and full execution traces, as files it can grep.",
+   "limits": null,
+   "candidates": [
+    "raw-traces-beat-summaries-for-optimizer",
+    "verbal-reflection-on-failure",
+    "share-full-traces-between-agents",
+    "derived-knowledge-checkable-against-origin",
+    "derive-from-raw-not-prior-summaries"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the text-classification ablation, median search accuracy was 34.6 with scores only, 34.9 with scores plus summary, and 50.0 with full traces; summaries did not help over scores.",
+   "quote": "Median search accuracy was 34.6 with scores only and 34.9 with scores plus summary. With full traces it was 50.0. Summaries did not help over scores.",
+   "limits": "Measured on text classification only, not coding; transfer to coding is by inference.",
+   "candidates": [
+    "raw-traces-beat-summaries-for-optimizer",
+    "raw-value-summary-key",
+    "self-injected-compaction-summaries",
+    "share-full-traces-between-agents",
+    "half-trace-kept-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The proposer read a median of 82 files per iteration (41% source, 40% traces, 6% scores), using about 10 MTok of context per iteration.",
+   "quote": "the proposer reads a median of 82 files per iteration (41% source, 40% traces, 6% scores). About 10 MTok of context per iteration.",
+   "limits": "The paper reports no dollar cost.",
+   "candidates": [
+    "raw-traces-beat-summaries-for-optimizer",
+    "stratify-failures-for-proposer",
+    "verbal-reflection-on-failure",
+    "absent-everything-control",
+    "harness-scoped-child-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On TerminalBench-2 the searched harness scored 76.4% with Opus 4.6 against 74.7% for the KIRA baseline it started from.",
+   "quote": "TerminalBench-2: 76.4% with Opus 4.6 against 74.7% for the KIRA baseline it started from. The search set and the test set are the same 89 tasks.",
+   "limits": "Search and test set are the same 89 tasks; no run-to-run variance; selection by mean over 2 trials with no statistical test; baseline figures disagree inside the paper.",
+   "candidates": [
+    "harness-component-gains-not-additive",
+    "population-evidence-beat-parent-only",
+    "wider-evidence-not-extra-step",
+    "evolved-harness-named-benchmark-tasks",
+    "transfer-snapshot-fresh-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each optimizer proposal changes one mechanism and states a falsifiable hypothesis with a predicted score and token impact, after reading both failed and successful trajectories.",
+   "quote": "Notable rules: \"one mechanism per candidate\", a falsifiable hypothesis with a predicted score and token impact, \"deep-read failed AND successful trajectories\"",
+   "limits": null,
+   "candidates": [
+    "proposal-schema-with-evidence-ids",
+    "gates-caused-most-forgetting",
+    "failure-history-mostly-flakes",
+    "mutation-reads-the-population",
+    "select-changes-with-the-deployed-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate candidates with cheap checks before the expensive score: import check, then a one-task smoke test, then the full benchmark.",
+   "quote": "The loop then import-checks each candidate, smoke-tests it on one task, benchmarks it and appends results.",
+   "limits": null,
+   "candidates": [
+    "validity-gate-before-scoring",
+    "staged-evaluation",
+    "regression-gate-on-base-passes",
+    "one-hypothesis-then-yield",
+    "reference-only-test-score-overstates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep an append-only candidate ledger, one row per candidate with hypothesis, changes, per-task scores, delta and rollout metrics, which the proposer reads to avoid repeats.",
+   "quote": "one row per candidate: hypothesis, changes, per-task scores, delta, rollout metrics",
+   "limits": null,
+   "candidates": [
+    "edit-ledger-for-proposer",
+    "computed-diagnostics-to-proposer",
+    "proposal-schema-with-evidence-ids",
+    "paired-se-gate-on-validation",
+    "proposer-cites-discarded-attempts"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The optimizer's skill tells it not to delegate to subagents because constraints get lost, and notes parameter sweeps almost always regress or tie.",
+   "quote": "says not to delegate to subagents because \"constraints get lost\"",
+   "limits": "Unmeasured design rationale.",
+   "candidates": [
+    "constraints-stored-outside-summary",
+    "self-audit-claims-success",
+    "stateless-subagents",
+    "hacking-recurs-in-persistent-context",
+    "gain-was-answer-form"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Selecting a new best candidate by a higher mean over 2 trials, with no statistical test, rewards noise.",
+   "quote": "A new best is whatever has a higher mean over 2 trials. On 89 tasks this rewards noise.",
+   "limits": null,
+   "candidates": [
+    "adoptions-on-flat-test-scores",
+    "pass-hat-k-estimator",
+    "mean-and-pass-at-5-diverge",
+    "flips-to-reverse-margin",
+    "continuous-metrics-less-noisy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Letting an optimizer rewrite arbitrary harness code mixes many changes per candidate and makes attribution of gains hard.",
+   "quote": "Letting the proposer rewrite arbitrary code mixes many changes per candidate and makes attribution hard.",
+   "limits": null,
+   "candidates": [
+    "completeness-query-before-work",
+    "regularize-search-moves",
+    "raw-traces-beat-summaries-for-optimizer",
+    "single-harness-changes-shift-outcomes",
+    "hand-check-low-success-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard optimizer proposals against overfitting by banning task names in code, checked with a deterministic regex audit rather than trusting instruction wording.",
+   "quote": "A deterministic regex check for module or bug names in proposed genes is cheaper than trusting the wording. The paper also used regex audits.",
+   "limits": null,
+   "candidates": [
+    "visible-bypass",
+    "paraphrase-fixed-task-prompts",
+    "blank-comments-before-code-regex",
+    "evolved-harness-named-benchmark-tasks",
+    "plan-as-retrieval-query"
+   ]
+  }
+ ],
+ "none_reason": null
+}

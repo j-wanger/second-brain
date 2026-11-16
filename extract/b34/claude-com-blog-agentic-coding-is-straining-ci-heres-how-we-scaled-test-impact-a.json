@@ -1,0 +1,128 @@
+{
+ "source": "notes/items/claude-com-blog-agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-a.md",
+ "in_scope": true,
+ "summary": "Study of Anthropic's post on keeping a history-based test impact analysis service fresh under agent-driven CI growth, plus linked on-call and source-control posts.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agents need a specific set of valid tests to check their own work, because unlike humans they cannot ignore irrelevant red tests.",
+   "quote": "agents need \"a specific set of valid tests\" to check their own work, because they cannot ignore irrelevant reds as humans do.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "green-steps-or-the-agent-cheats",
+    "checks-cluster-on-easy-code",
+    "agents-flag-humans-confirm-task-audit",
+    "obsolete-tests-outlive-their-code",
+    "sequential-milestones-score-far-lower"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With agentic coding, CI jobs rose 25x in six months while code per engineer rose 8x and tests rose 10x.",
+   "quote": "Anthropic's CI jobs rose 25x in six months, as code per engineer rose 8x and tests rose 10x.",
+   "limits": "Single company, self-reported.",
+   "candidates": [
+    "raw-pass-rose-clean-collapsed",
+    "stall-watchdog-killed-or-hung",
+    "capture-now-organize-later",
+    "blind-reimplementation-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "History-based test selection degrades silently when its history goes stale: with listener lag, new or fixed tests did not run, and past an hour selection mostly ran tests already flaky or failing everywhere.",
+   "quote": "Past an hour of lag, results were lost, and selection mostly ran tests already flaky or failing everywhere.",
+   "limits": "Selection rule, recall and miss rate not reported.",
+   "candidates": [
+    "memory-fit-for-use",
+    "drop-stale-before-exposure",
+    "label-known-and-new-flakes",
+    "exceptions-retire-by-check",
+    "no-new-fail-to-fail",
+    "rule-based-test-selection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Incremental patches to a stateful service bought shrinking time under growing load: doubling cores 70 days, sharding 29 days, daily restarts under a day; a stateless redesign took one engineer three weeks.",
+   "quote": "Three patches came first: double the cores (70 days), shard state per package with one writer each (29 days), daily restarts (under a day, and lag grew).",
+   "limits": null,
+   "candidates": [
+    "reproduce-flake-under-load",
+    "unenforced-target-never-met",
+    "same-day-noise-and-provider-drift",
+    "one-gate-zeroed-the-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wake a long-running agent session with a fixed deterministic threshold (listener lag above 50,000 jobs) rather than having it judge when to act.",
+   "quote": "A long-running Claude session pinged the author when listener lag passed 50,000 jobs. A fixed threshold woke the agent.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "deterministic-baseline-first",
+    "novelty-rejection-before-evaluation",
+    "fixed-judge-saturated",
+    "saturated-check-carried-no-variance",
+    "submission-checks-as-tool-output"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "44 tests silently stopped running when a feature flag switched on skip rules.",
+   "quote": "44 tests silently stopped running when a feature flag switched on skip rules.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "check-the-scoring-instrument",
+    "context-imports-silently-dropped",
+    "nested-vm-sandbox",
+    "requested-model-ignored"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep an append-only lessons file read at the start of every investigation, and promote repeated patterns into a skill.",
+   "quote": "An append-only lessons.md is read at the start of every investigation, and repeated patterns become a skill.",
+   "limits": null,
+   "candidates": [
+    "induce-routines-from-successes",
+    "knowledge-moves-between-layers",
+    "append-only-memory",
+    "mount-allowlist-outside-agent-reach",
+    "repeated-looks-promote-nulls",
+    "local-pattern-provider"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Instrument a results pipeline so jobs in equals jobs out, making lost records visible.",
+   "quote": "Lessons: plan for exponential load, keep state out of the process, check that jobs in equal jobs out.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "summaries-lost-behavior-signal",
+    "silent-instrument-errors",
+    "share-full-traces-between-agents",
+    "in-domain-winner-loses-out-of-domain"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Test history may only widen a selection, never narrow it: never skip a test because history says it passes, always run changed tests, and widen when history is stale.",
+   "quote": "Never skip a test because history says it passes. Stale history is the post's failure: new and fixed tests did not run.",
+   "limits": "Note author's inference from the post.",
+   "candidates": [
+    "guard-fails-closed",
+    "memory-fit-for-use",
+    "crashes-never-forgiven-by-retry",
+    "exceptions-retire-by-check",
+    "rule-based-test-selection",
+    "effort-change-flipped-by-model"
+   ]
+  }
+ ],
+ "none_reason": null
+}

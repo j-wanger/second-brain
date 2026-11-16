@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/gh-kunchenguid-backpass.md",
+ "in_scope": true,
+ "summary": "Repo study of backpass, a tool that updates an agent's AGENTS.md from session transcripts in small, quote-grounded, human-reviewed edits.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent memory files grow by accretion and are never pruned; update them in small, budgeted, evidence-backed steps where one bad session never rewrites the file.",
+   "quote": "Memory files grow by accretion and are never pruned.",
+   "limits": "backpass never measures whether accepted edits improve later sessions.",
+   "candidates": [
+    "drop-stale-before-exposure",
+    "compress-proposed-instructions",
+    "lenses-stand-down-for-scanners",
+    "note-what-the-record-lacks",
+    "deterministic-memory-validator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Distill transcripts deterministically (turns verbatim, one line per tool call, outputs truncated, secrets redacted) and append the raw path as an escape hatch.",
+   "quote": "Claimed 96-99% reduction; the raw path is appended as an escape hatch.",
+   "limits": "Reduction is claimed, not verified.",
+   "candidates": [
+    "reviewer-without-secrets",
+    "recall-line-to-raw-output",
+    "truncate-old-output-with-rerun-marker",
+    "share-full-traces-between-agents",
+    "log-whether-policy-fired"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a model-extracted item only if its quote is at least 8 chars and appears in the distilled trace after whitespace folding.",
+   "quote": "An item survives only if its quote is at least 8 chars long and appears in the distilled trace after whitespace folding.",
+   "limits": "Check is skipped when the model reports opening the raw transcript.",
+   "candidates": [
+    "fold-then-fuzzy-quote-check",
+    "exact-match-overstates-fabrication",
+    "raw-value-summary-key",
+    "raw-trace-arm-beside-distilled",
+    "lossless-trace-interning"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify each negative signal against a rule as harm (following it caused damage), non-compliance (ignored) or irrelevant; removal needs harm-class evidence from at least 2 sessions.",
+   "quote": "Removal needs at least 2 sessions of harm-class evidence. Non-compliance never counts toward it.",
+   "limits": "Classes come from one unverified cheap model call.",
+   "candidates": [
+    "experience-copying",
+    "final-report-claims-compliance",
+    "neighbour-text-reversed-a-rule",
+    "rule-deletion-passed-sampled-gate",
+    "lesson-adds-work-on-unrelated-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Any add, rewrite or removal needs quotes from 2 or more distinct sessions, counted by code, never by the model.",
+   "quote": "Add, rewrite and remove need quotes from 2 or more distinct sessions, counted by backpass, never by the model.",
+   "limits": null,
+   "candidates": [
+    "fail-loud-on-truncated-reply",
+    "same-writer-full-input-control",
+    "lint-task-image-for-test-leaks",
+    "scope-judge-vetoed-then-dropped",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap each update at 5 edits (up to 20 when over budget) and keep the always-loaded file within a 5,000-token budget.",
+   "quote": "The surface must fit a 5,000-token budget (bytes/4), or shrink if it is already over.",
+   "limits": "Budget is a chosen value, unmeasured.",
+   "candidates": [
+    "spend-before-the-run",
+    "rules-as-checks-beat-missable-prose",
+    "many-loaded-conventions-prose-near-rules",
+    "one-component-edit-gate",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the model edit a staging copy, then diff it and let the model only annotate the measured hunks; a write outside staging is an error.",
+   "quote": "A strong model edits a staging copy; backpass diffs it and the model only annotates measured hunks.",
+   "limits": null,
+   "candidates": [
+    "temp-index-tree-snapshot",
+    "fault-first-test-generation",
+    "results-via-file-not-stdout",
+    "untrusted-input-isolation-patterns",
+    "self-play-difficulty-filter"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a rule always loaded only if relevant in 20% or more of sessions or safety-critical; a narrow rule with a detectable trigger becomes a skill, one without a trigger is a deletion candidate.",
+   "quote": "A rule relevant in 20% or more of sessions, or safety-critical, stays always-loaded.",
+   "limits": "The 20% cut is a chosen value; no measurement backs it.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "short-loaded-prose-held",
+    "triage-doc-lines-after-enforcing",
+    "rule-file-layout-no-effect",
+    "weak-model-ignored-loaded-prose"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Track gap sightings across runs in a ledger, one count per session, expiring after 90 days.",
+   "quote": "Gap sightings persist across runs in a ledger, one count per session, expiring after 90 days.",
+   "limits": null,
+   "candidates": [
+    "laundered-approval-ran-curl-sh",
+    "coverage-gap-metric",
+    "audit-loop-exits-from-ledger",
+    "tokens-track-turns",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count mistakes caused by the brief or harness separately from project mistakes, and never write them into project memory.",
+   "quote": "Mistakes caused by the brief or harness are counted separately and never written into project memory.",
+   "limits": null,
+   "candidates": [
+    "coverage-from-the-trace",
+    "refuse-unnamed-test-removals",
+    "count-only-failures-the-change-caused",
+    "poka-yoke-tool-arguments",
+    "judge-excused-retry-loops"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A human accepts proposed edits one at a time, and a rejected edit is not re-proposed without new evidence.",
+   "quote": "Edits are accepted one at a time; a rejection is not re-proposed without new evidence.",
+   "limits": null,
+   "candidates": [
+    "edit-before-create",
+    "regularize-search-moves",
+    "zero-unreachable-task-deltas",
+    "narrow-tests-most-task-fixes",
+    "leakage-denylist-before-critic"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A memory-update loop that never checks whether an accepted edit improved later sessions uses a corroboration count as a proxy for outcome (the case to avoid).",
+   "quote": "backpass never measures whether an accepted edit improved later sessions.",
+   "limits": null,
+   "candidates": [
+    "measure-forward-transfer",
+    "self-correction-needs-external-signal",
+    "entry-propagation-recovery",
+    "note-is-a-bet",
+    "deterministic-memory-validator"
+   ]
+  }
+ ],
+ "none_reason": null
+}

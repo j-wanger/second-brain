@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-06946.md",
+ "in_scope": true,
+ "summary": "Single-operator case study proposing criteria to attribute mechanisms and failures to agent harness, cross-run factory, or domain layers, with an incident coding manual and small validation.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Attribute each mechanism to a layer: confined to one run is harness; coordinating runs, holding state a later run reads, or a controller updated from other runs is factory; a static file every run loads is not factory.",
+   "quote": "C2 means factory when the mechanism (i) coordinates two or more runs, (ii) holds state one run writes and a later run reads, or (iii) is a controller updated from other runs' outcomes.",
+   "limits": "One operator, four weeks; usefulness not tested.",
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "copy-out-by-type-allowlist",
+    "record-harness-version",
+    "frame-attribute-copied",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reader test for persisted state: it counts as a cross-run mechanism only when a later run actually reads it; state with no reader is a cut candidate.",
+   "quote": "C2(ii) holds only when a later run actually reads the state.",
+   "limits": null,
+   "candidates": [
+    "separate-retrieval-from-use",
+    "act-marker-split",
+    "bind-check-to-hash",
+    "retry-only-on-the-cause",
+    "reread-before-each-write"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agreement later runs depend on needs a mechanism outside run authority, one the run can neither modify nor forge; static text each session loads can be lost.",
+   "quote": "can the run neither modify the mechanism nor forge its output?",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "event-stream-omits-system-prompt",
+    "bound-eval-sandbox-by-information",
+    "exploits-start-mid-run",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record incidents with separate fields: failing artefact, defect origin, environment evidence, control gap, fix layer; a missing gate is a control gap, never the origin, and fix location is never evidence of origin.",
+   "quote": "A missing gate is a control gap, never the origin. Where the fix landed is never evidence of origin.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "charge-harness-errors-to-harness",
+    "score-each-demand",
+    "declared-evidence-kinds",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Re-running or waiting without changing an artefact is containment, not a fix; a baseline that fails the same way shows only non-regression.",
+   "quote": "Re-running or waiting without changing an artefact is containment (NOT_FIXED). A baseline that fails the same way shows only non-regression.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "stats-code-misnames-its-test",
+    "select-changes-with-the-deployed-agent",
+    "paired-replay-every-pair-wins",
+    "rerun-original-action-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade environment evidence on a scale (swap, named, baseline-only, none): a failure only on one platform shows the environment contributed, not that it caused the defect.",
+   "quote": "A Windows-only failure shows the environment contributed, not caused it",
+   "limits": null,
+   "candidates": [
+    "small-shards-localize-failures",
+    "check-the-scoring-instrument",
+    "exit-zero-hides-provider-failure",
+    "record-harness-version",
+    "environment-reference-hash"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "48 runs of two execution backends with the same model showed no functional difference; calibration caught a HOME mismatch and a grader bug that would have read as agent differences.",
+   "quote": "E1: 48 runs of two execution backends, same model, showed no functional difference. Its calibration caught a HOME mismatch and a grader bug",
+   "limits": "Only two backends of one agent family; does not show verification matters more than harness.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "flag-tests-failing-on-guessed-names",
+    "small-gaps-need-intervals",
+    "paired-difference-comparison",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Calibrate the grader on known-correct patches and unfixed baselines before comparing; per run assert the same input hash, model, effort and baseline tree; never regrade a turn that already saw feedback.",
+   "quote": "Check the grader on known-correct patches and unfixed baselines first. Per run, assert the same input hash, model, effort and baseline tree.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "cheap-baselines-before-crediting-search",
+    "check-the-scoring-instrument",
+    "reference-solution-run",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About 40 platform fixes in four weeks were mostly factory-layer: locks, cache, dispatch order.",
+   "quote": "E6: about 40 platform fixes in four weeks, mostly factory-layer (locks, cache, dispatch order).",
+   "limits": "Author-reported, one operator.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "cache-was-most-of-the-bill",
+    "record-harness-version",
+    "waste-varies-by-task-and-harness",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 18 incidents, 10 never recorded which control should have caught them; the control gap must be recorded at fix time or it is lost.",
+   "quote": "Of the author's own 18 incidents, 10 never recorded which control should have caught them.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "known-answer-controls-for-oracle",
+    "lethal-trifecta",
+    "untrusted-input-isolation-patterns",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two same-family model coders on 46 held-out units agreed on 26/26 mechanisms and 18-19/20 incident fields (kappa 0.86-0.93), but marked 8-13 of 20 incidents undetermined per field, mostly for missing facts.",
+   "quote": "two same-family model coders on 46 held-out units agreed on 26/26 mechanisms and 18-19/20 incident fields (kappa 0.86-0.93). They marked 8-13 of 20 incidents undetermined per field, mostly for missing facts.",
+   "limits": "Usefulness and human coders were not tested.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "word-match-on-prose-disagrees",
+    "error-analysis-before-evaluators",
+    "prior-driven-checks-cannot-fail",
+    "deterministic-baseline-first"
+   ]
+  }
+ ]
+}

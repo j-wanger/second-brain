@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/gh-openclaw-openclaw.md",
+ "in_scope": true,
+ "summary": "Repo study of OpenClaw, a personal-agent gateway that keeps persona, preferences and memory as fixed markdown files with per-session exposure and budgets.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Decide which context files each session kind sees with a hard-coded table: subagents get only the rules file, and group, channel, subagent and cron sessions never get the memory file.",
+   "quote": "Group, channel, subagent and cron sessions never get root MEMORY.md.",
+   "limits": "The table is chosen, not measured.",
+   "candidates": [
+    "stateless-subagents",
+    "keep-loaded-context-small",
+    "drop-stale-before-exposure",
+    "context-string-with-each-hit",
+    "absent-everything-control"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Load context files in a fixed order and print a one-line role statement per file saying what it is for and what overrides it.",
+   "quote": "sorts them by a fixed rank map and prints a one-line role statement per file",
+   "limits": null,
+   "candidates": [
+    "absent-everything-control",
+    "diff-scoped-covered-mutants",
+    "content-keeps-its-trust-tier",
+    "log-compaction-per-run",
+    "root-file-with-open-triggers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget context per file (20,000 chars each, 60,000 total) with user preferences capped separately at 4,000 so they cannot crowd out rules; truncate to 75% head and 25% tail with a notice.",
+   "quote": "20,000 chars per file, 60,000 total, USER.md capped separately at 4,000 so preferences cannot crowd out rules.",
+   "limits": null,
+   "candidates": [
+    "loading-probe-tokens",
+    "tool-output-states-its-limits",
+    "shrink-proposer-input-on-overflow",
+    "seed-workspace-from-committed-head",
+    "bounded-resume-packet"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When truncating a rules file, first pull lines matching must, never, do not, security, test or commit into the kept text.",
+   "quote": "lines matching must/never/do not/security/test/commit are pulled into the kept text before the head and tail.",
+   "limits": "Note calls regex selection brittle across languages; untested.",
+   "candidates": [
+    "docstring-stub-for-test-designer",
+    "diff-coverage",
+    "neighbour-text-reversed-a-rule",
+    "in-session-loop-removal-raised-breaks",
+    "hash-grading-files-at-setup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record per session which context files were injected, with origin, missing flag, and raw versus injected sizes, viewable on demand.",
+   "quote": "records `injectedWorkspaceFiles` (name, path, origin, missing) and raw versus injected sizes per session",
+   "limits": null,
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "absent-everything-control",
+    "log-compaction-per-run",
+    "on-demand-layout-fanout-tax",
+    "cluster-sampled-programs-by-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put stable context above a prompt-cache boundary and per-turn facts below it, so the cached prefix stays byte-identical.",
+   "quote": "stable workspace files go above a prompt-cache boundary; tool catalogs and per-turn facts go below, so the cached prefix stays byte-identical.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "keep-loaded-context-small",
+    "score-cache-keyed-by-context",
+    "rule-in-the-cache-key",
+    "cluster-sampled-programs-by-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep user directives dated and marked active or superseded, superseding in place rather than appending a contradiction.",
+   "quote": "USER.md holds dated directives marked active or superseded (supersede in place, never append a contradiction).",
+   "limits": null,
+   "candidates": [
+    "append-only-memory",
+    "superseded-tip-guard",
+    "post-cutoff-and-leak-filter",
+    "constraints-stored-outside-summary",
+    "summary-claim-attribution-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Index daily notes for search rather than injecting them, except today's and yesterday's on a fresh session.",
+   "quote": "daily notes are indexed for search, not injected, except today and yesterday on a fresh session.",
+   "limits": null,
+   "candidates": [
+    "reread-before-injecting",
+    "cheap-estimator-near-full",
+    "classify-repeats-before-comparing",
+    "auto-report-issues-unread",
+    "cheap-baselines-before-crediting-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before compaction, run a silent turn asking the agent to append new facts to the daily note, rejecting replayed paragraphs by an exact-text check.",
+   "quote": "A silent turn before compaction asks the agent to append new facts to the daily note; replayed paragraphs are rejected by an exact-text check.",
+   "limits": null,
+   "candidates": [
+    "trap-strength-precheck",
+    "verifier-follows-tool-text",
+    "novelty-rejection-before-evaluation",
+    "compress-proposed-instructions",
+    "exact-byte-hash-reverified-at-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Promote notes to curated memory in a scheduled sweep only when score, recall count and query diversity thresholds all pass, excluding untrusted candidates and logging each sweep.",
+   "quote": "A scheduled sweep promotes daily-note items to MEMORY.md only when score, recall count and query diversity thresholds all pass; untrusted candidates are excluded",
+   "limits": "Signals and thresholds chosen without published measurement (inferred).",
+   "candidates": [
+    "arid-node-suppression",
+    "repeated-looks-promote-nulls",
+    "search-memory-as-tested-factors",
+    "raw-pass-rose-clean-collapsed",
+    "suite-discrimination-condition"
+   ]
+  }
+ ],
+ "none_reason": null
+}

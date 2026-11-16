@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/abseil-io-resources-swe-book-html-ch22-html.md",
+ "in_scope": true,
+ "summary": "Google SWE book chapter on large-scale changes: authorization, tool-made changes, sharding, global approvers and anti-backsliding checks.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When tools make changes cheap, the binding cost of a large change is human review: one author can load hundreds of reviewers.",
+   "quote": "The harder problem is human cost: cheap tools let one author load hundreds of reviewers.",
+   "limits": null,
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "small-shards-localize-failures",
+    "anomaly-only-global-approver",
+    "audit-reliably-failed-tasks",
+    "completeness-query-before-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split a change too big for one commit into shards by project and ownership, each tested, reviewed and submitted alone, keeping dependent edits in one shard.",
+   "quote": "the global change splits by project and ownership into shards that are tested, reviewed and submitted alone. Dependent edits stay in one shard.",
+   "limits": null,
+   "candidates": [
+    "small-shards-localize-failures",
+    "review-planned-from-head-sha",
+    "anomaly-only-global-approver",
+    "propagate-invalidation",
+    "fixture-registry-and-narrow-first-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Treat tool-generated change units as cattle, not pets: drop a failing one cheaply and regenerate it rather than repairing it by hand.",
+   "quote": "a shard is dropped cheaply, because the tool can remake it.",
+   "limits": null,
+   "candidates": [
+    "derive-variant-then-unit-diff",
+    "revert-edit-on-suite-drop",
+    "generators-discard-bug-finding-tests",
+    "checker-sees-intent-not-code",
+    "llm-survivors-one-fifth-equivalent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Routing shards of a large change to their local owners for review produced only a quick look from those owners.",
+   "quote": "Reviewing: trusting owners gave only a quick look.",
+   "limits": "Observation, no numbers.",
+   "candidates": [
+    "anomaly-only-global-approver",
+    "small-shards-localize-failures",
+    "review-checks-correctness-not-need",
+    "declared-precheck-list",
+    "coverage-gap-metric"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route most shards to one global approver who knows the change's failure modes and uses pattern-based tooling to approve shards matching expectations, reading only the odd ones.",
+   "quote": "That person runs pattern-based tooling that approves shards matching expectations, and reads only the odd ones, such as merge conflicts or tool faults.",
+   "limits": null,
+   "candidates": [
+    "anomaly-only-global-approver",
+    "small-shards-localize-failures",
+    "generated-tests-mostly-structural",
+    "pattern-monitor-in-reward-cut-hacks",
+    "approve-policy-change-by-new-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After removing something, add a review-time static check that flags new uses of it to stop backsliding.",
+   "quote": "a review-time static check flags new uses of the removed thing, to stop backsliding.",
+   "limits": null,
+   "candidates": [
+    "dedupe-feedback-by-signature",
+    "one-off-duplicate-test-scan",
+    "lint-task-image-for-test-leaks",
+    "lint-changed-lines-only",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rename gradually in three steps: add the new name beside the old, move users over many commits, then delete the old name.",
+   "quote": "Add the new name beside the old one, move users over many commits, then delete the old name.",
+   "limits": null,
+   "candidates": [
+    "parallel-change-steps",
+    "save-record-in-finally",
+    "append-only-memory",
+    "fix-backlog-before-blocking",
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A cleanup with no way to prevent recurrence is low value and should be rejected; a removal that can come back needs a guard.",
+   "quote": "They reject only dangerous or low-value cleanups, such as fixing a common typo \"without any way of preventing recurrence\".",
+   "limits": null,
+   "candidates": [
+    "visible-bypass",
+    "selective-repair",
+    "withheld-hunk-flags-mostly-false",
+    "depth-mutation-score",
+    "repair-in-detached-clone"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Above about 500 edits, a transform tool beats hand edits.",
+   "quote": "Above about 500 edits, a tool beats hand edits.",
+   "limits": "Rule of thumb from Google; no measurement given.",
+   "candidates": [
+    "significant-and-meaningful-win",
+    "evolved-harness-gain-one-seed",
+    "compression-lengthened-the-run",
+    "generated-tests-reject-valid-fixes",
+    "llm-survivors-one-fifth-equivalent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A mechanical manifest of what a large deletion changes (deleted tests, requirement status flips, reused IDs) lets a reviewer read a list instead of every deleted line.",
+   "quote": "The reviewer reads that list, not every deleted line.",
+   "limits": "Inferred and unmeasured; judging status flips still needs a reader.",
+   "candidates": [
+    "propagate-invalidation",
+    "safety-mutant-list",
+    "redundant-test-deletion-lost-coverage",
+    "unneeded-tool-passed-every-review",
+    "cut-instead-question-on-fixes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

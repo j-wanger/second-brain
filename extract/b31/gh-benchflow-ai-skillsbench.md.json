@@ -1,0 +1,144 @@
+{
+ "source": "notes/items/gh-benchflow-ai-skillsbench.md",
+ "in_scope": true,
+ "summary": "SkillsBench, a paired benchmark and paper measuring the effect of skill folders on agent task success across no-skill, curated, self-generated and distractor conditions.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Over 7,308 trajectories, curated skills raised success by 16.2 pp on average, from +4.5 pp in software engineering to +51.9 pp in healthcare; 16 of 84 tasks got worse.",
+   "quote": "curated skills +16.2 pp on average, from +4.5 pp in software engineering to +51.9 pp in healthcare; 16 of 84 tasks got worse",
+   "limits": "From the abstract and summaries, full PDF not read; repo figure scripts use placeholder data; mostly non-software domains.",
+   "candidates": [
+    "no-weighted-composite-score",
+    "keep-loaded-context-small",
+    "hidden-outcome-labels-hurt-distillation",
+    "models-reproduce-gold-patches",
+    "retrieval-diagnostics-diverge-from-success",
+    "installed-skills-opened-half-the-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Skills the model wrote for itself changed success by -1.3 pp.",
+   "quote": "self-generated skills -1.3 pp",
+   "limits": "Skills were written before the task with no feedback loop, so it does not test reflection from graded results.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "induce-routines-from-successes",
+    "context-files-add-cost-not-success",
+    "buggy-code-warning-did-not-help",
+    "injection-detectors-bypassed",
+    "skills-fix-execution-not-logic"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Focused skills with 2-3 modules beat long documentation.",
+   "quote": "focused skills with 2-3 modules beat long documentation.",
+   "limits": "From the abstract and summaries.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "short-id-aliasing",
+    "rules-as-checks-beat-missable-prose",
+    "community-skills-cost-tokens",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A distractor (irrelevant) skill lowered success by 6.3 pp.",
+   "quote": "a distractor-skill condition (-6.3 pp)",
+   "limits": "Figure scripts in the repo use synthetic placeholder data.",
+   "candidates": [
+    "reading-is-a-stage",
+    "keep-loaded-context-small",
+    "distractor-probe",
+    "long-context-degrades",
+    "shift-ground-truth-and-retest"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With Codex CLI, curated skills scored about equal to no skill, which the authors attribute to the harness, not the model.",
+   "quote": "Codex CLI shows curated about equal to no-skill, which they attribute to the harness, not the model.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "select-changes-with-the-deployed-agent",
+    "random-policy-difficulty-check",
+    "infra-deaths-scored-as-zero",
+    "writable-roots-in-candidate-identity",
+    "buggy-code-warning-did-not-help"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "15 trials labelled no-skill actually had skills mounted in the image; the fix was to inject skills per run instead of baking them into images.",
+   "quote": "lists 15 \"no-skill\" trials that actually had skills mounted under",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "bound-eval-sandbox-by-information",
+    "distilled-skill-beats-cleaned-traces",
+    "community-skills-cost-tokens",
+    "explicit-context-per-arm",
+    "delete-and-resume-shift-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect condition contamination from trajectory evidence graded by confidence: path seen plus invocation, partial invocation, metadata only.",
+   "quote": "graded by evidence strength (path seen plus invocation, partial invocation, metadata only).",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "grade-by-world-evidence",
+    "command-regex-then-model-confirm",
+    "probe-backed-critic",
+    "raw-trace-arm-beside-distilled",
+    "shortcut-taxonomy-audit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A human-written oracle solution must score 1.0 on the verifier before any agent run is graded.",
+   "quote": "human-written reference that must score 1.0 first",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "measure-checker-on-a-panel",
+    "known-answer-controls-for-oracle",
+    "reference-solution-run",
+    "polarity-and-determinism-gate",
+    "one-mistake-wrong-solutions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verifier tests check the result, not the process; tests that check which tools were used are forbidden.",
+   "quote": "test the result, not the process",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "score-final-state",
+    "results-via-file-not-stdout",
+    "harness-scoped-child-agent",
+    "take-launches-out-of-timed-window",
+    "exit-cuts-piped-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make context exposure a run-time switch with graded nudge levels (off, name, description, full) rather than baking it into the environment; prompts must not name skills.",
+   "quote": "Skill exposure is a run-time switch, not baked into the image",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "small-always-loaded-layer",
+    "rag-ties-full-context",
+    "tool-call-fingerprint-loop-detector",
+    "exposure-checkpoints"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "source": "notes/items/builders-ramp-com-post-why-we-built-our-background-agent.md",
+ "in_scope": true,
+ "summary": "Study of Ramp's in-house background coding agent (Inspect) and its open reimplementation: sandbox snapshots, tool-hook preconditions, verification skills and review routing.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Give a coding agent the same verification tools an engineer has (tests, telemetry, feature flags, a browser) so it can close its own verification loop.",
+   "quote": "Ramp wanted an agent that closes its own verification loop. It gets the tools an engineer has (tests, telemetry, feature flags, a browser), so only model skill limits it.",
+   "limits": "Usage figures self-reported; no quality, revert or review-round data.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "self-correction-needs-external-signal",
+    "feature-off-and-outside-baseline-arms",
+    "private-config-for-agent-cli",
+    "stuck-agent-deleted-tests",
+    "code-index-tools-raised-resolve"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hold a precondition in a tool hook rather than the prompt: block the agent's write and edit calls until git sync finishes, while allowing reads.",
+   "quote": "An OpenCode plugin on `tool.execute.before` blocks write and edit calls until sync completes.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "enforce-advice-at-action-points",
+    "guard-first-skill-read",
+    "note-per-item-before-answer",
+    "agent-output-is-hostile-at-copy-out",
+    "local-hook-is-skippable"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rebuild each repo's sandbox image on a schedule (every 30 minutes), running install, setup and the test suite once to warm caches, so sessions start from a recent snapshot.",
+   "quote": "Ramp rebuilds each repo's image every 30 minutes. The build clones, installs, runs setup, and even runs the app and test suite once to warm caches.",
+   "limits": null,
+   "candidates": [
+    "precompute-before-the-question",
+    "split-elevated-setup-from-runner",
+    "offline-dependency-closure",
+    "shared-seed-world-failed-many-prs",
+    "pass-set-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Open the agent's PR under the prompting user's identity so that user cannot approve it, forcing review by someone else.",
+   "quote": "the PR opens under the prompting user's GitHub token, so that user cannot approve it.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "bind-check-to-hash",
+    "agent-email-leaks",
+    "stop-gate-fires-on-questions",
+    "pbt-prompt-doubled-bug-recall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write verification as a skill with explicit done criteria: the task is not complete until evidence (a capture) is uploaded and its artifact id reported.",
+   "quote": "The task is not complete until a capture is uploaded and its artifact id reported.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "score-each-demand",
+    "handoff-tickets-omit-progress",
+    "probe-backed-critic",
+    "completeness-query-before-work",
+    "verification-steps-track-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap agent child-session spawning with a maximum spawn depth of 2 plus a concurrency cap, held in the control plane.",
+   "quote": "Child spawning is capped: `MAX_SPAWN_DEPTH = 2` plus a concurrency cap",
+   "limits": "The original post says no limit is needed; the cap is in the reimplementation.",
+   "candidates": [
+    "limits-outside-the-agent",
+    "evict-sections-and-name-them",
+    "absent-everything-control",
+    "weak-model-ignored-loaded-prose",
+    "noise-rises-with-concurrency"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Let the agent read its own harness's source code to learn how the harness behaves rather than guess.",
+   "quote": "The agent reads OpenCode's own source to learn its behaviour rather than guess.",
+   "limits": null,
+   "candidates": [
+    "build-on-what-the-workspace-holds",
+    "audited-fallback-after-holds",
+    "bind-frozen-harness-to-hashes",
+    "soft-isolation-leaked-source",
+    "defaulting-judge-passed-baselines"
+   ]
+  }
+ ],
+ "none_reason": null
+}

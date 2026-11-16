@@ -1,0 +1,100 @@
+{
+ "source": "notes/items/codescene-com-blog-case-study-refactoring-at-scale-with-agents.md",
+ "in_scope": true,
+ "summary": "Study of CodeScene's case study of agents refactoring a 300k-line C decompilation to a maximal code-health score, with a replay oracle and a score-ratchet pre-commit hook.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Agents raised average Code Health of about 300k lines of C from 5.6 to 10.0 in three part-time weeks for about $4,000 in tokens, via 2,903 commits and 54 PRs.",
+   "quote": "In three part-time weeks, agents raised average Code Health from 5.6 to 10.0 for about $4,000 in tokens.",
+   "limits": "Vendor post; 10.0 is a score, not proven maintainability; playbook and harness not ablated; cost per model not given; 70% defect and 45% token cuts are projections.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "agent-tests-miss-own-changes",
+    "scope-judge-vetoed-then-dropped",
+    "changed-lines-mostly-unrun",
+    "discriminating-tester-lifts-selection"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent will optimise any metric it is given, so pair the metric with a behaviour oracle that checks behaviour did not change.",
+   "quote": "The post warns that an agent \"will happily optimize for any metric.\"",
+   "limits": null,
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "search-on-denser-proxy",
+    "divergence-types",
+    "spec-and-tests-cover-each-other",
+    "differential-oracle-against-reference"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Behaviour oracle for refactoring: a replay-trace harness compares the rollback state hash frame by frame, run as a pre-commit hook.",
+   "quote": "A replay-trace harness \"compared the rollback state hash frame by frame.\" Per InfoQ, it ran as a pre-commit hook",
+   "limits": "Relies on the game's deterministic rollback state, which most legacy code lacks; harness unpublished.",
+   "candidates": [
+    "independent-verifier",
+    "checker-sees-intent-not-code",
+    "oracle-mutated-state-graded-reference",
+    "names-carry-intent",
+    "evaluate-each-commit",
+    "predicates-on-pre-and-post-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate as a ratchet against the base rather than a threshold: fail the commit when any file's score drops from the base.",
+   "quote": "It fails when any file's score drops, or when a new file has a score. That makes it a ratchet against the base, not a threshold.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "regression-gate-on-base-passes",
+    "fail-level-on-reported-findings",
+    "monitor-release-gate",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The quality gate fails open: its analyzer returns passed on empty or unparseable scorer output and the hook ignores the scorer's exit status, so a crashed scorer lets commits through.",
+   "quote": "`analyze_delta_output` returns `passed` on empty or unparseable output. The hook ignores the exit status and stderr of `cs`.",
+   "limits": "Read, not run; the crash consequence is inferred.",
+   "candidates": [
+    "guard-fails-closed",
+    "record-marks-own-completion",
+    "critic-hook-fails-open",
+    "prepush-reads-head-not-pushed-refs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agents build a playbook of recipes with preconditions plus notes, and also record failed attempts, including ones that lowered the score.",
+   "quote": "Agents built 22 recipes with preconditions, plus 82 notes. They also recorded failed attempts, including ones that lowered the score.",
+   "limits": "No ablation of the playbook.",
+   "candidates": [
+    "induce-routines-from-successes",
+    "search-memory-as-tested-factors",
+    "memory-helps-only-with-headroom",
+    "failed-build-detection-loss",
+    "first-attempt-green-rate",
+    "invalidate-scores-by-evaluator-version"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Smaller models plateaued at local optima under the score; Opus did most of the work.",
+   "quote": "Opus did most of it. Smaller models \"plateaued\" at local optima.",
+   "limits": "One anecdote.",
+   "candidates": [
+    "match-compute-to-difficulty",
+    "network-off-agents-switched-channel",
+    "critical-tests-fell-across-models",
+    "more-code-solves-more",
+    "long-policy-compliance-low"
+   ]
+  }
+ ],
+ "none_reason": null
+}

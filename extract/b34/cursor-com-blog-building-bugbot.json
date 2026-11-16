@@ -1,0 +1,129 @@
+{
+ "source": "notes/items/cursor-com-blog-building-bugbot.md",
+ "in_scope": true,
+ "summary": "Study of Cursor's post on improving Bugbot with a resolution-rate metric, plus its docs and the dynamic context discovery post.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Score a review bot by resolution rate: at merge, a model judges whether the author resolved each flagged bug in the final code; rate = resolved / flagged.",
+   "quote": "At PR merge time, an LLM decides whether the author resolved each posted bug in the final code. Rate = resolved / flagged.",
+   "limits": "LLM judge spot-checked with PR authors, right on \"nearly all\"; no count or error rate given.",
+   "candidates": [
+    "checks-judged-by-action",
+    "grade-review-by-fix-outcome",
+    "self-checklist-marked-departures-compliant",
+    "review-checks-correctness-not-need",
+    "code-survival-label"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Bugbot resolution rate rose from 52% to over 70% over 40 major experiments; bugs flagged per run rose from 0.4 to 0.7 and resolved bugs per PR from about 0.2 to 0.5.",
+   "quote": "The rate rose from 52% to over 70% over 40 major experiments, Version 1 (July 2025) to Version 11 (Jan 2026). Bugs flagged per run rose from 0.4 to 0.7",
+   "limits": "Vendor-reported; offline benchmark not public.",
+   "candidates": [
+    "checks-judged-by-action",
+    "harness-releases-raise-tokens-not-resolve",
+    "prompt-lift-shrank-on-unseen-bugs",
+    "judge-excused-retry-loops",
+    "variant-guided-tests-cut-resolved"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Report absolute counts beside a rate: a checker that flags less can raise its precision-style rate, so the counts guard the rate.",
+   "quote": "A bot that flags less can raise its rate, so the counts guard the rate (inferred motive).",
+   "limits": "Motive inferred by the note author.",
+   "candidates": [
+    "trivial-baseline-beside-skewed-scores",
+    "checks-judged-by-action",
+    "report-rare-class-miss-rate",
+    "verdict-carries-its-counts",
+    "run-health-rates-beside-resolve",
+    "pooled-auc-measures-difficulty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pair an online live metric with an offline benchmark of real code diffs with human-annotated bugs.",
+   "quote": "Online, they track the live resolution rate. Offline, they use BugBench, \"real code diffs with human annotated bugs\".",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "label-independent-of-compared-systems",
+    "reward-similarity-to-real-bugs",
+    "mine-bugs-at-peak-release",
+    "offline-web-copy",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run several review passes with randomized diff order, drop bugs found by only one pass by majority vote, then a category filter, a validator model for false positives, and dedupe against earlier runs.",
+   "quote": "Eight parallel passes ran, each with a randomized diff order. A majority vote dropped bugs found in only one pass.",
+   "limits": "Cursor later moved past this pipeline.",
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "own-earlier-code-order-hurt",
+    "place-checks-by-false-positive-bar",
+    "single-run-comparison-error-rates",
+    "pickers-plateau-below-coverage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The biggest gain came from a fully agentic reviewer that calls tools and picks where to dig; it was too cautious until prompts flipped from restraint to aggressive flagging, and many changes regressed the metrics.",
+   "quote": "The biggest gain came from a fully agentic reviewer (fall 2025) that calls tools and picks where to dig. That version was too cautious, so prompts flipped from restraint to aggressive flagging.",
+   "limits": "No effect sizes given for individual changes.",
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "edit-manifest-scored-by-sets",
+    "editor-only-gate-missed-changes",
+    "search-on-denser-proxy",
+    "harness-component-gains-not-additive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Track an acceptance rate per review rule so each rule earns its place with data.",
+   "quote": "Each rule gets an \"acceptance rate\", so a rule earns its place with data.",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "exceptions-retire-by-check",
+    "per-check-run-log",
+    "place-checks-by-false-positive-bar",
+    "acceptance-varies-by-team"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After summarization, give the agent a pointer to the full chat history file so it can recover lost details.",
+   "quote": "After summarization, the agent gets a pointer to the full chat history file to recover lost details.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "small-always-loaded-layer",
+    "raw-traces-beat-summaries-for-optimizer",
+    "triage-doc-lines-after-enforcing",
+    "arrival-not-pointer-localization",
+    "history-reread-dominates-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Moving MCP tool descriptions into a folder fetched on demand cut tokens by 46.9% in runs that called an MCP tool (vendor A/B test).",
+   "quote": "Putting MCP tool descriptions in a folder cut tokens by 46.9% in runs that called an MCP tool (their A/B test).",
+   "limits": "Only runs that called an MCP tool; vendor A/B.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "small-always-loaded-layer",
+    "count-loaded-tokens-apart",
+    "spec-repair-small-overall-gain",
+    "precise-flake-classifier-missed-faults",
+    "loading-probe-tokens"
+   ]
+  }
+ ],
+ "none_reason": null
+}

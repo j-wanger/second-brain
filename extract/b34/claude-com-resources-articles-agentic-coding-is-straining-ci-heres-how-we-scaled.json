@@ -1,0 +1,130 @@
+{
+ "source": "notes/items/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-we-scaled.md",
+ "in_scope": true,
+ "summary": "Study of the same Anthropic test impact analysis post plus the anthropics/oncall-kit repo's triage rules (silent-skip check, missing-signal rule, blinded holdout replay).",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agents need a specific set of valid tests to self-verify.",
+   "quote": "It also says agents need \"a specific set of valid tests\" to self-verify.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "green-steps-or-the-agent-cheats",
+    "ambiguous-tests-drew-hacks",
+    "test-only-bug-generation-drifts",
+    "ask-before-acting-when-ambiguous",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "CI jobs grew 25x in six months and tests grew 10x; successive patches to the selection service bought 70 days, then 29, then under a day.",
+   "quote": "CI jobs grew 25x in six months; tests grew 10x. Stale history picks the wrong tests. The lesson is \"plan for the exponential\": patches bought 70 days, then 29, then under a day.",
+   "limits": "Single company, self-reported.",
+   "candidates": [
+    "interleave-arms-in-one-batch",
+    "obsolete-tests-outlive-their-code",
+    "bloated-candidates-regressed",
+    "stable-prefix-first-for-caching"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Silent-skip check: diff the executed test set of the last good build against the current one; a shrinking set with a green pipeline signals a filter bug.",
+   "quote": "diff the executed test set of the last good build against the current one. A shrinking set with a green pipeline is a filter bug.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "check-the-scoring-instrument",
+    "label-flake-by-changed-code-coverage",
+    "post-cutoff-and-leak-filter",
+    "declarative-structural-checks",
+    "collected-equals-executed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A missing signal is never a green signal: a failed fetch of a check result reads as unavailable, not passed.",
+   "quote": "\"A missing signal is never a green signal\"; a failed fetch reads as unavailable.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "tool-output-states-its-limits",
+    "retry-counts-only-if-rerun-ran",
+    "missing-verdict-pauses-not-rejects",
+    "tests-pass-gate-runs-suite",
+    "ci-failure-digest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade agent playbooks on blinded holdout incidents in a fresh context that never wrote the diagnosis.",
+   "quote": "`eval/replay.md` grades playbooks on blinded holdout incidents, in a fresh context that never wrote the diagnosis.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "holdout-matches-the-claim",
+    "grade-in-a-separate-container",
+    "holdout-split-misses-heuristics",
+    "verbal-reflection-on-failure",
+    "proposer-sees-last-rejection"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When an evaluation dimension has no holdout, report it as untested, not as zero failures.",
+   "quote": "when a dimension has no holdout, the results must say \"untested\", not \"zero failures\".",
+   "limits": null,
+   "candidates": [
+    "zero-count-bounds-the-rate",
+    "tool-output-states-its-limits",
+    "withhold-headline-on-missing-pair",
+    "reflect-only-on-fixable-failures",
+    "judge-per-dimension-with-insufficient-label"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag mined claims with provenance and count (\"seen 2x, unverified\") and promote a repeating pattern from a lessons file into a skill.",
+   "quote": "Mined claims carry \"(seen 2x, unverified)\". A pattern that repeats gets promoted from `lessons.md` into the skill.",
+   "limits": null,
+   "candidates": [
+    "knowledge-moves-between-layers",
+    "write-provenance-gate",
+    "induce-routines-from-successes",
+    "evolved-skill-claimed-gains",
+    "hill-climbed-skill-beat-gepa-claim",
+    "flag-unseen-failure-lines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Instrument a CI pipeline so jobs in equals jobs out; a waiter counts pushed tips against terminal runs and names any tip with no run.",
+   "quote": "Instrument so that jobs in equals jobs out.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "email-push-block-tip-only",
+    "workspace-path-invariants",
+    "superseded-tip-guard",
+    "reference-solution-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use static selection with run-all on uncertain impact as the base; failure history only adds tests and never removes them, since a history-only selector forgets new and fixed tests.",
+   "quote": "A history-only selector forgets new tests and fixed tests until history arrives. Keep static selection plus \"all on uncertain impact\" as the base. History only adds tests and never removes them.",
+   "limits": "Note author's inference.",
+   "candidates": [
+    "guard-fails-closed",
+    "memory-fit-for-use",
+    "static-test-selection-against-run-all",
+    "history-labels-with-temporary-skips",
+    "known-failures-with-retire-when",
+    "reflection-hid-dependencies-from-selection"
+   ]
+  }
+ ],
+ "none_reason": null
+}

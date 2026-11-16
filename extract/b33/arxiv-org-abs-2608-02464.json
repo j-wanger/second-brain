@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-02464.md",
+ "in_scope": true,
+ "summary": "Paper on a cheap echo-state step monitor, deterministic trajectory checks, tool circuit breakers and rollback repair for LLM agent failures.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A cheap echo-state monitor trained on healthy runs detected 71% only in simulation; on AFTraj-2K it detected 4.8% at a 5% false-alarm budget, 31% on ATBench, and 3 of 15 real healthy runs false-alarmed.",
+   "quote": "On the external AFTraj-2K corpus the monitor detects 4.8% at that budget. On ATBench it detects 31%. On the real Gemini corpus, 3 of 15 healthy runs raised false alarms.",
+   "limits": "The 71% headline is a simulator result.",
+   "candidates": [
+    "drift-reported-as-compliance",
+    "paired-gate-suppressed-drift",
+    "private-config-for-agent-cli",
+    "green-steps-or-the-agent-cheats",
+    "monitor-pressure-hides-hacks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without recalibration, the monitor's cross-family AUROC fell to 0.527.",
+   "quote": "Without recalibration, cross-family AUROC falls to 0.527 (section 11).",
+   "limits": "Needs a healthy baseline per model and serving setup.",
+   "candidates": [
+    "harness-tuning-fails-to-transfer",
+    "model-scaffold-interaction",
+    "tokens-track-turns",
+    "topic-disjoint-split",
+    "evolved-harness-named-benchmark-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Three deterministic checks over what the run observed caught 60% of failures, or 96% with the coverage check, with 0 of 63 false positives.",
+   "quote": "Together they caught 60% of failures, or 96% with coverage, with 0 of 63 false positives.",
+   "limits": null,
+   "candidates": [
+    "trajectory-span-checks",
+    "regex-trajectory-symbols",
+    "crashes-never-forgiven-by-retry",
+    "per-item-catch-statistics",
+    "submission-checks-as-tool-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check the run against its own observations: confirm every declared required tool call happened, recompute stated totals from received tool results, and fullmatch each tool result against a declared shape.",
+   "quote": "`required_coverage` confirms every declared required call happened. `total_consistency` recomputes the stated total from received tool results.",
+   "limits": null,
+   "candidates": [
+    "count-loaded-tokens-apart",
+    "three-outcome-tool-guardrail",
+    "rederive-flags-at-read",
+    "store-produced-and-delivered",
+    "nonce-on-judge-markers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Readers fail closed: 'unverifiable' is a separate state from pass, input outside the declared format is refused, and contracts use fullmatch so a legal prefix on a malformed result still fails.",
+   "quote": "`unverifiable` is kept distinct from a pass. Readers refuse input outside their declared format, since an unread figure would otherwise count as a pass.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "unparsed-command-fails-closed",
+    "critic-hook-fails-open",
+    "input-controls-stopped-faults",
+    "rule-in-the-cache-key"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry decision and verdict share one parser; a second reader of the same output could answer differently.",
+   "quote": "The checks reuse the monitor's parser; a comment says a second reader \"would answer differently\".",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "see-and-use-rubric-on-discordant-pairs",
+    "diff-references-for-spec-gaps",
+    "verdict-from-exit-code",
+    "agents-flag-humans-confirm-task-audit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Circuit breaker in the harness: stop issuing a tool call after 3 consecutive errors from one tool or 4 across all tools; flag a run stuck when its last 2 calls all errored or repeated.",
+   "quote": "After 3 consecutive errors from one tool, or 4 across all tools, the harness stops making the call.",
+   "limits": null,
+   "candidates": [
+    "failing-runs-spend-more",
+    "prefix-cut-dropped-late-fields",
+    "hide-later-calls-when-scoring",
+    "timed-out-runs-still-passed",
+    "verify-at-stop-before-pr"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompting the agent to stop did not end a retry loop, because the tool answering 'retry' was more immediate than any instruction; only a harness breaker stopped it.",
+   "quote": "A code comment says prompting the agent to stop did not end the loop, because \"the tool answering 'retry' is more immediate than any instruction\".",
+   "limits": "Observation in a code comment; not measured.",
+   "candidates": [
+    "obvious-fix-recovers-most-loop-gain",
+    "limits-outside-the-agent",
+    "egress-proxy-outside-sandbox",
+    "dont-edit-tests-prompt-ignored",
+    "stop-on-repeated-failure-signature"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rollback repair: plain resample recovered 16%, a 'located' hint naming the failed check without values 45% (n=55), and a value-bearing 'specific' hint 36%; only the located hint survived Bonferroni correction.",
+   "quote": "A plain resample control recovered 16%. A \"located\" hint, naming the failed check without values, recovered 45% (n=55). It alone survives Bonferroni correction.",
+   "limits": "Arithmetic booking task on 7B models; transfer to code is a hypothesis.",
+   "candidates": [
+    "named-clause-feedback-lifts-compliance",
+    "freezing-stages-beat-final-check",
+    "feedback-names-the-failure",
+    "weak-tester-hurts",
+    "selective-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge a repair intervention against a plain resample from the same rollback checkpoint, so it gets no credit for retry luck.",
+   "quote": "Credit a feedback or after-event gene only if it beats a plain resample from the same checkpoint.",
+   "limits": null,
+   "candidates": [
+    "novelty-rejection-before-evaluation",
+    "isolation-probe-controls",
+    "exposure-checkpoints",
+    "replicate-split-direction",
+    "random-retrieval-arm"
+   ]
+  }
+ ],
+ "none_reason": null
+}

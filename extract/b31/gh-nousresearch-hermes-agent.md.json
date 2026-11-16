@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/gh-nousresearch-hermes-agent.md",
+ "in_scope": true,
+ "summary": "Repo study of NousResearch's Hermes Agent, a personal agent whose background review loop turns transcripts into capped memory files and skills.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Trigger memory and skill review by counters, not judgment: every 10 user turns for memory and every 10 tool iterations for skills, reset when fired.",
+   "quote": "`agent/agent_init.py` sets `_memory_nudge_interval` (user turns, default 10) and `_skill_nudge_interval` (tool iterations, default 10).",
+   "limits": null,
+   "candidates": [
+    "explicit-context-per-arm",
+    "summary-claim-attribution-check",
+    "community-skills-cost-tokens",
+    "distilled-skill-beats-cleaned-traces",
+    "stop-gate-fires-on-questions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run review in a forked agent that reuses the parent's prompt cache; a fork on a cheaper model gets the last 24 messages verbatim and older turns as one-line summaries.",
+   "quote": "A fork routed to a cheaper model gets a digest: the last 24 messages verbatim, older turns collapsed into one-line summaries (`_digest_history`).",
+   "limits": null,
+   "candidates": [
+    "share-full-traces-between-agents",
+    "truncate-old-output-with-rerun-marker",
+    "forked-recall-probe",
+    "flag-unseen-failure-lines",
+    "summaries-told-next-context-to-hide"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Advertise the parent's full tool list to the review fork for cache parity, but whitelist at dispatch so it may only call memory, skill and read-only tools.",
+   "quote": "The fork advertises the same tools as the parent (cache parity) but may only call memory and skill tools plus read-only `read_file`/`search_files`",
+   "limits": null,
+   "candidates": [
+    "share-full-traces-between-agents",
+    "harness-scoped-child-agent",
+    "guard-first-skill-read",
+    "checkable-conditions-only",
+    "three-outcome-tool-guardrail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Save only facts grounded in a user message or tool result; write a pitfall as a general rule plus one clause of why, with no incident narrative or PR numbers; one fact in one store.",
+   "quote": "save only facts grounded in a user message or tool result; a pitfall is a general rule plus one clause of why, no incident narrative, no PR numbers",
+   "limits": null,
+   "candidates": [
+    "named-clause-feedback-lifts-compliance",
+    "retention-over-lifespan",
+    "finding-fingerprint-tuple",
+    "raw-value-summary-key",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Never capture environment failures, negative claims about tools, transient errors, or untested failed attempts presented as a workflow.",
+   "quote": "Never save environment failures, negative claims about tools (\"X is broken\"), transient errors, or untested failed attempts dressed as a workflow.",
+   "limits": "Rules come from incident reports, not a scored eval.",
+   "candidates": [
+    "exclude-environment-faults-from-comparisons",
+    "charge-harness-errors-to-harness",
+    "self-inflicted-retry-failures",
+    "env-barriers-in-failures",
+    "named-infra-failure-classes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Update procedural memory in order: patch the skill loaded this session, then an umbrella skill, then add a reference file, and create a new skill only last.",
+   "quote": "Patch the skill loaded this session, then an existing umbrella skill, then add a topical `references/` file, and create a new class-level skill only last.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "edit-before-create",
+    "minimise-patch-by-removal",
+    "triage-doc-lines-after-enforcing",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refuse a patch to an existing skill unless the reviewer loaded it with the view tool during this review; content quoted earlier in the transcript does not count.",
+   "quote": "a patch to an existing SKILL.md is refused unless `skill_view` loaded it during this review.",
+   "limits": null,
+   "candidates": [
+    "grade-review-by-fix-outcome",
+    "share-full-traces-between-agents",
+    "refuse-unnamed-test-removals",
+    "count-loaded-tokens-apart",
+    "quote-near-cited-line"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap memory files (2,200 and 1,375 chars) and inject them as a frozen snapshot at session start; writes during the session go to disk only.",
+   "quote": "MEMORY.md is capped at 2,200 chars and USER.md at 1,375.",
+   "limits": null,
+   "candidates": [
+    "drop-stale-before-exposure",
+    "precompute-before-the-question",
+    "freeze-experiment-then-seal",
+    "diff-persistent-state",
+    "harness-scoped-child-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retire agent-created skills by usage: unused ones go stale at 14 days and archived at 30, archive is a move not a delete, pinned ones exempt; LLM consolidation is opt-in.",
+   "quote": "Unused skills move active to stale at 14 days and to archived at 30. Archive is a move, never a delete.",
+   "limits": null,
+   "candidates": [
+    "forced-skills-rarely-move-pass-rate",
+    "regrade-matched-archive",
+    "reread-before-each-write",
+    "append-only-memory",
+    "save-record-in-finally"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A self-learning memory loop tuned by incident reports with no eval of whether it improves task outcomes (the case to avoid).",
+   "quote": "I found no eval in `evals/` that measures whether the learning loop improves task outcomes.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "measure-forward-transfer",
+    "bound-eval-sandbox-by-information",
+    "self-correction-needs-external-signal",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A review prompt that pushes the model to write something most sessions biases memory toward volume (the case to avoid).",
+   "quote": "The skill prompt pushes the model to write something most sessions.",
+   "limits": "Note's judgment, unmeasured.",
+   "candidates": [
+    "gate-writes-by-expected-lifespan",
+    "retained-proposals-task-specific",
+    "restraint-needs-a-missing-permission",
+    "abstract-over-concrete-memory",
+    "memory-systems-hurt-by-volume"
+   ]
+  }
+ ],
+ "none_reason": null
+}

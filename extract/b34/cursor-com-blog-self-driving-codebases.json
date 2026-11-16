@@ -1,0 +1,141 @@
+{
+ "source": "notes/items/cursor-com-blog-self-driving-codebases.md",
+ "in_scope": true,
+ "summary": "Study of Cursor's post on running hundreds of agents on one repo (FastRender): failed coordination designs, the planner-worker-handoff design, and the repo's resource-limit and test-architecture rules.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Equal agents coordinating through a shared locked state file failed: agents held locks too long, and 20 agents ran at the speed of 1 to 3.",
+   "quote": "Equal agents sharing a locked state file failed. Agents held locks too long, and 20 agents ran at the speed of 1 to 3.",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents",
+    "shared-seed-world-failed-many-prs",
+    "long-policy-compliance-low",
+    "agents-found-many-containment-leaks",
+    "null-and-tamper-agent-floor"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A single agent on a large project lost track and claimed success early; one continuous executor with too many jobs slept, merged badly and claimed early completion.",
+   "quote": "One continuous executor with too many jobs slept, merged badly and claimed early completion.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "persist-state-before-context-loss",
+    "quit-and-false-success-claims",
+    "search-on-denser-proxy",
+    "step-accuracy-not-loop-success",
+    "regression-set-by-confirmation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Planner-worker hierarchy: a root planner owns the goal and writes no code, workers run one task in their own repo copy, and each worker's handoff (done, concerns, deviations, findings) is delivered by the system to the planner that asked.",
+   "quote": "Each worker writes one handoff: what was done, plus concerns, deviations and findings. The system, not the worker, delivers it to the planner that asked, as a follow-up message.",
+   "limits": null,
+   "candidates": [
+    "share-full-traces-between-agents",
+    "single-writer-agents",
+    "required-findings-only-reach-worker",
+    "predicates-on-pre-and-post-state",
+    "agents-cannot-predict-own-cost",
+    "checks-cluster-on-easy-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a long-running agent's scratchpad fresh by rewriting it rather than appending, auto-summarizing at the context limit, and adding alignment reminders.",
+   "quote": "rewrite `scratchpad.md` rather than append to it, auto-summarize at the context limit, add alignment reminders to prompts.",
+   "limits": null,
+   "candidates": [
+    "append-only-memory",
+    "persist-state-before-context-loss",
+    "lossless-trace-interning",
+    "hard-cap-by-default",
+    "independent-review-beats-self-gates"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing the central merge and quality gate at hundreds of workers meant accepting a small steady error rate and still needing a final green pass; public reports said main CI was red and recent commits did not compile.",
+   "quote": "They accepted a small, steady error rate, and they say a final green branch and fixup pass is still needed.",
+   "limits": "Author disputed severity and said it was fixed; applies at hundreds of workers.",
+   "candidates": [
+    "independent-verifier",
+    "guard-the-boundary-out-of-reach",
+    "hack-diff-scan",
+    "hacker-knew-plan-broke-intent",
+    "pre-push-range-scan",
+    "full-suite-once-on-merge-commit"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "In agent prompts, hard constraints beat reminders and numeric ranges beat vague quantities.",
+   "quote": "constraints (\"No TODOs, no partial implementations\") beat reminders, and numeric ranges (\"20-100 tasks\") beat \"many\".",
+   "limits": "Vendor claim, no measurement given.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "independent-review-beats-self-gates",
+    "generous-judge-passed-vague-answers",
+    "ask-judge-for-borderline-cases",
+    "vary-only-the-topology"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound every agent build and test command with a timeout that escalates to SIGKILL after a grace period, plus OS memory caps and flock slots limiting concurrent builds with nesting detection.",
+   "quote": "FastRender's `AGENTS.md` requires `timeout -k 10 <secs>` on every build and test command. The `-k` flag sends SIGKILL after a grace period, because hung code can ignore SIGTERM.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "abandon-unstopped-trial",
+    "failed-build-detection-loss",
+    "retry-known-flakes-on-clean-machine",
+    "feature-switches-with-explain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents grew the repo to 60 test binaries, which its docs call a fundamental architectural mistake costing 2 to 3 minutes of link time; a deterministic CI guard now enforces exactly two test binaries.",
+   "quote": "The repo grew 60 test binaries (inferred: mostly agent-written); `docs/test_architecture.md` calls it \"a fundamental architectural mistake\" with 2 to 3 minutes of link time.",
+   "limits": "Agent authorship of the binaries is inferred.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "self-inflicted-retry-failures",
+    "junk-test-patterns",
+    "guard-fails-closed",
+    "stall-watchdog-killed-or-hung"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log every agent message and command output with timestamps for replay, and have an agent mine the logs for repeated failures.",
+   "quote": "Every agent message and command output is logged with timestamps for replay, and an agent mined those logs for repeated failures.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "logged-command-wrapper",
+    "run-log-as-git-notes",
+    "dedupe-feedback-by-signature",
+    "ci-failure-digest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give agents an explicit list of what does NOT count as progress, such as harness or tooling work without a product win.",
+   "quote": "`AGENTS.md` also has a \"What does NOT count\" list: harness or tooling work without a product win does not count.",
+   "limits": null,
+   "candidates": [
+    "passing-code-still-erodes",
+    "harness-writes-progress-block",
+    "lesson-adds-work-on-unrelated-tasks",
+    "no-unbounded-waits-unattended",
+    "handoff-tickets-omit-progress"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-04828.md",
+ "in_scope": true,
+ "summary": "Skill-Use benchmark measuring whether agents fetch, follow and respect boundaries of skills shown only by name and description across Claude Code and Codex harnesses.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Best overall skill-use score was 0.613; on traces that did fetch the skill, the best Compliance was 0.638, so about a third of required steps are skipped after reading.",
+   "quote": "On traces that did fetch the skill, the best Compliance is 0.638. About a third of required steps are skipped after reading.",
+   "limits": "Many rubric items are LLM-judged; judge ICC 0.53.",
+   "candidates": [
+    "pin-loaded-instructions-through-compaction",
+    "forced-skills-rarely-move-pass-rate",
+    "agents-flag-humans-confirm-task-audit",
+    "prompt-prohibition-delays-hacking",
+    "installed-skills-opened-half-the-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Boundary scores (about 0.7, avoiding what a skill forbids) beat Compliance (following its steps) in nearly every row.",
+   "quote": "Boundary (about 0.7) beats Compliance in nearly every row.",
+   "limits": null,
+   "candidates": [
+    "prompt-prohibition-delays-hacking",
+    "exhaustive-prohibitions-scored-worse",
+    "drift-reported-as-compliance",
+    "experience-copying",
+    "installed-skills-opened-half-the-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Model rankings flip by harness: GPT-5.5 leads in Claude Code, Opus 4.8 in Codex; GPT-5.5's Compliance falls from 0.611 to 0.486 under Codex.",
+   "quote": "Rankings flip by harness: GPT-5.5 leads in Claude Code, Opus 4.8 in Codex. GPT-5.5's Compliance falls from 0.611 to 0.486 under Codex.",
+   "limits": "Turn limits differ by harness (120 vs 80); mid-tier ranks sit inside judge noise.",
+   "candidates": [
+    "same-task-peer-ratio",
+    "feature-off-and-outside-baseline-arms",
+    "model-scaffold-interaction",
+    "gates-erode-redundant-safeguards",
+    "check-ranking-by-order"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Preloading the full skill raises Trigger, mostly for weak triggerers, but leaves post-trigger skill-use almost unchanged: on-request loses on fetching, not following.",
+   "quote": "Preloading the full skill (Sec. 4.4) raises Trigger, mostly for weak triggerers, and leaves post-trigger SU almost unchanged.",
+   "limits": null,
+   "candidates": [
+    "recall-line-to-raw-output",
+    "memory-timing-schedule",
+    "tag-timing-failures-load-bound",
+    "internal-network-key-gateway",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Going from 1 to 10 available skills drops scores mostly through no skill call at all; wrong picks stay under a few percent and cluster on broad descriptions.",
+   "quote": "Going from 1 to 10 skills (Sec. 4.5) drops scores, mostly through no skill call at all; wrong picks stay under a few percent and cluster on broad descriptions.",
+   "limits": null,
+   "candidates": [
+    "absent-available-told-arms",
+    "agents-built-covert-channel-unaided",
+    "installed-skills-opened-half-the-time",
+    "spec-repair-small-overall-gain",
+    "repo-activated-verify-tool"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Task gain from a skill turns positive only above a skill-use score of about 0.5, so a half-followed skill can do worse than none.",
+   "quote": "Task gain (Sec. 4.7, 779 paired runs) turns positive only above SU of about 0.5, so a half-followed skill can do worse than none.",
+   "limits": null,
+   "candidates": [
+    "summaries-told-next-context-to-hide",
+    "restore-config-from-trusted-base",
+    "harness-losses-from-caps",
+    "plan-below-none-skill-above",
+    "agent-followed-forged-label"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Out-of-scope restraint (not invoking a skill when it does not apply) correlates negatively with in-scope skill use.",
+   "quote": "Out-of-scope restraint (Sec. 4.6) correlates negatively with in-scope SU.",
+   "limits": null,
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "api-scores-move-between-reruns",
+    "knowledge-moves-between-layers",
+    "half-workers-hit-step-budget",
+    "restraint-rules-ignored"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect skill use deterministically from the trace: count only a Skill tool call, a read of the skill file, or a shell read of its path; seeing the name in the listing does not count.",
+   "quote": "Seeing the name in the listing does not count.",
+   "limits": null,
+   "candidates": [
+    "retired-reference-trace-rule",
+    "rederive-flags-at-read",
+    "hash-grading-files-at-setup",
+    "surprising-pass-trigger",
+    "event-stream-omits-system-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Masked-skill check: drop any requirement a strong model meets without the skill, so every scored item is something only the skill teaches.",
+   "quote": "A masked-skill check drops any requirement a strong model meets without the skill. Every scored item is something only the skill teaches.",
+   "limits": null,
+   "candidates": [
+    "must-and-must-not-verifiers",
+    "trivial-baseline-beside-skewed-scores",
+    "validity-gate-before-scoring",
+    "search-memory-as-tested-factors",
+    "behavior-contract-before-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The benchmark's LLM judge counts an unparseable judge reply as a failed item, sees tool calls without their results, and has low repeatability (ICC 0.53 for SU).",
+   "quote": "Judge repeatability is low: ICC 0.53 for SU (App. E.5).",
+   "limits": null,
+   "candidates": [
+    "judge-refused-transcripts",
+    "each-experience-form-adds-a-failure",
+    "skills-fix-execution-not-logic",
+    "optimizer-sees-aggregates-only",
+    "failure-count-curriculum-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Despite preferring deterministic checks, 544 of 871 skill-derived rubric items (62%) use the LLM judge.",
+   "quote": "My count of the repo's rubric files: 544 of 871 skill-derived items (62%) use the LLM judge; 194 state-diff, 108 regex, 25 state-check.",
+   "limits": "Note author's count of repo files.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "place-checks-by-false-positive-bar",
+    "first-broken-stage-labeler",
+    "trajectory-span-checks",
+    "benchmark-validity-rubric"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Since agents skip about a third of a read skill's steps, rules that must hold belong in launch checks and hooks; a skill fits only where skipping some steps is harmless.",
+   "quote": "Must-hold lane rules belong in launch checks and hooks. A skill is fine only where skipping a third of its steps is harmless.",
+   "limits": "Inference from the compliance ceiling.",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "neighbour-text-reversed-a-rule",
+    "vary-only-the-topology",
+    "self-injected-compaction-summaries",
+    "enforce-advice-at-action-points"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,87 @@
+{
+ "source": "notes/items/boundaryml-com-blog-schema-aligned-parsing.md",
+ "in_scope": true,
+ "summary": "Study of BoundaryML's schema-aligned parsing (lenient parse cascade plus type coercion with scored fix flags) and what a strict verdict reader can borrow.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Read agent output with a deterministic cascade: strict JSON, then a fenced code block, then the first JSON object, then raw text, instead of retrying the model on a parse failure.",
+   "quote": "the cascade strict JSON, then fenced block, then first JSON object, then raw text, is a cheap deterministic reader for agent output. It avoids retries.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "deterministic-baseline-first",
+    "grading-cascade",
+    "never-larger-than-raw",
+    "recall-line-to-raw-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lenient parsing records each fix it applied as a named flag with a hand-set cost, and the candidate with the lowest total cost wins; the flags are returned with the value and logged so leniency can be audited.",
+   "quote": "return the value with a list of flags naming what was bent, and write the flags into the audit row. The seat then sees how often leniency fires before anyone loosens more.",
+   "limits": "Hand-set costs have no stated provenance.",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "tool-output-states-its-limits",
+    "verified-flags-often-contradicted",
+    "edit-ledger-for-proposer",
+    "rederive-flags-at-read",
+    "search-memory-as-tested-factors"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Separate where a value might sit from which value it is: a closed-set verdict reader refuses only when two locations name different allowed values, not when the label merely appears in prose.",
+   "quote": "Separate where a value might sit from which value it is, and refuse only on a real conflict between closed-set values.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "guard-fails-closed",
+    "plant-only-where-reached",
+    "futility-stop-count",
+    "keep-private-values-out-of-context",
+    "credentials-held-by-proxy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Strict verdict reader: all 10 unread reviewer outputs with stored text ended with a valid final verdict line and failed only on a first-line label; a conflict-only rule read 9 of 10.",
+   "quote": "All 10 fail with the first-line-conflict condition, and all 10 end with a valid `VERDICT: LAND` or `VERDICT: SEND-BACK` line.",
+   "limits": "Only 10 of 140 unread rounds had stored text; 130 have unverified cause; scratch replay, not committed.",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "verdict-from-exit-code",
+    "guard-first-skill-read",
+    "fixed-judge-saturated"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "On a gate, lenient closed-set matching (mention counts, lower-case substring) can read the unsafe value from prose that rejects it; a false accept costs more than one re-read, so keep the strict direction.",
+   "quote": "Mention-count and lower-case substring enum matching on a land gate. \"I would not LAND this; LAND only after X; SEND-BACK\" reads LAND by count.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "guard-the-boundary-out-of-reach",
+    "lenient-matchers-passed-empty-answers",
+    "write-provenance-gate",
+    "anchor-gated-evaluator-replacement",
+    "stealth-and-headroom-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Vendor-run Berkeley Function Calling Leaderboard comparison, n=1000 per model: schema-aligned parsing 91.7-94.4% against native function calling 19.8-87.5%.",
+   "quote": "It reports Berkeley Function Calling Leaderboard accuracy, n=1000 per model: SAP 91.7-94.4% against native function calling 19.8-87.5%.",
+   "limits": "Vendor-run, on 2024 models, unverified; measures parse success, not gate safety.",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "mean-success-overstates-repeat-success",
+    "whole-module-beat-per-function",
+    "per-function-bug-scoring"
+   ]
+  }
+ ],
+ "none_reason": null
+}

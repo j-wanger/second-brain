@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/arxiv-org-abs-1810-05286.md",
+ "in_scope": true,
+ "summary": "Notes on Facebook's predictive test selection paper (ICSE-SEIP 2019): a learned model picks which dependent tests to run per change, measured by sampled full runs.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Predictive test selection: score each (change, dependent test) pair for failure probability with gradient-boosted trees; select tests above a calibrated score cutoff plus the top-N per change.",
+   "quote": "Gradient-boosted trees score each (change, dependent test) pair for failure. Features after ablation (Table I)",
+   "limits": null,
+   "candidates": [
+    "performance-profile-and-improvement-probability",
+    "staged-evaluation",
+    "cross-fit-select-and-score",
+    "rule-based-test-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure what a selection misses by running every dependent test on a sample of changes (about a quarter), off-peak and hidden from developers; only these runs show missed failures.",
+   "quote": "\"Learning test runs\" run all dependent tests on about a quarter of changes, off-peak, hidden from developers. Only these show what selection missed.",
+   "limits": null,
+   "candidates": [
+    "static-test-selection-against-run-all",
+    "fixture-registry-and-narrow-first-run",
+    "reflection-hid-dependencies-from-selection",
+    "editor-only-gate-missed-changes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Historical test failure rate was the strongest feature for predicting test failures (1.37); path-token similarity (0.33) and author count (0.30) hurt the model and were dropped.",
+   "quote": "Historical failure rate was the strongest classification feature (1.37). Path-token similarity (0.33) and author count (0.30) hurt and were dropped.",
+   "limits": "Facebook scale; Facebook released no code.",
+   "candidates": [
+    "lint-feedback-hurt-open-models",
+    "failure-count-curriculum-hurt",
+    "judged-harm-rate-always-zero",
+    "agent-tests-not-weaker-than-human"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Selection at test recall above 0.95, change recall above 0.999 and selection rate below 0.33 cut machine cost twofold; the top two tests alone caught 70% of faulty changes.",
+   "quote": "Test recall above 0.95, change recall above 0.999 and selection rate below 0.33 cut machine cost twofold. The top two tests alone caught 70% of faulty changes (Fig. 7).",
+   "limits": "Acceptable only because a later stabilization stage running all tests caught misses cheaply; a Java replication matched the ranking result but feared overfitting.",
+   "candidates": [
+    "stronger-verifier-over-rejects",
+    "staged-evaluation",
+    "single-harness-changes-shift-outcomes",
+    "variant-guided-tests-cut-resolved"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Flaky failures outnumbered real failures about four to one; a model trained without a flake label looked like 0.9 test recall but really had 0.7.",
+   "quote": "Flakes outnumbered real failures about four to one. Trained without this label, a model looked like 0.9 test recall but really had 0.7.",
+   "limits": "The replication's data had no flaky tests, so the flakiness result is unreplicated.",
+   "candidates": [
+    "precise-flake-classifier-missed-faults",
+    "label-known-and-new-flakes",
+    "label-flake-by-changed-code-coverage",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label a failed test by retrying it up to ten times: failing on every attempt means failed, mixed outcomes mean flaked; label before counting or training.",
+   "quote": "Learning runs retry a failed test up to ten times: all attempts failing means failed, mixed means flaked.",
+   "limits": null,
+   "candidates": [
+    "flaky-tests-also-reveal-faults",
+    "item-subsets-raise-variance",
+    "split-repeats-before-diagnosis",
+    "label-known-and-new-flakes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "How much recall a test selection may give up depends on the cost of a miss: non-conservative selection is acceptable only when a later full-suite stage catches misses cheaply.",
+   "quote": "The paper's 95% test recall was acceptable only because misses were cheap. Here a miss blocks lands, so recall targets must be higher than Facebook's, or misses must stop blocking.",
+   "limits": null,
+   "candidates": [
+    "hindsight-oracle-suite",
+    "stratified-bootstrap-over-runs",
+    "difficulty-from-fixed-panel-miss-rate",
+    "recall-line-to-raw-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retrain the selection model weekly behind a fixed assertion such as selection rate below 0.3 at test recall 0.9; a failed assertion notifies a person instead of deploying.",
+   "quote": "Weekly retrain behind an assertion such as \"selection rate < 0.3 at test recall 0.9\"; a failure notifies a person.",
+   "limits": null,
+   "candidates": [
+    "per-item-catch-statistics",
+    "critic-flips-below-random-on-new-model",
+    "stronger-verifier-over-rejects",
+    "load-proof-by-hash"
+   ]
+  }
+ ],
+ "none_reason": null
+}

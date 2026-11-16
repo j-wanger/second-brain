@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-09290.md",
+ "in_scope": true,
+ "summary": "Paper and code for Alibaba's OpenCodeReview: deterministic dispatch, bounded tools, a delete-only reflection filter and a coverage manifest for agent code review.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Rule-guided dispatch: an ordered glob table, first match wins, maps each changed file to a review checklist, with layered overrides and fixed filters dropping binaries, generated code and over-size diffs.",
+   "quote": "An ordered glob table maps each changed file to a review checklist, first match wins.",
+   "limits": "Shipped code also uses model-driven grouping, so dispatch is not fully deterministic.",
+   "candidates": [
+    "check-edit-boundary-on-real-diff",
+    "one-hypothesis-then-yield",
+    "lint-changed-lines-only",
+    "flag-files-outside-target-paths",
+    "shape-check-after-decode"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace bash with bounded tools: reads cap at 500 lines, search at 100 matches and 10 s, and a capped result tells the model how to narrow.",
+   "quote": "Reads cap at 500 lines; search caps at 100 matches and 10 s, with a note telling the model how to narrow",
+   "limits": null,
+   "candidates": [
+    "log-whether-policy-fired",
+    "cap-output-with-removed-count",
+    "unlogged-firing-left-probe-inconclusive",
+    "open-output-over-multiple-choice",
+    "truncate-old-output-with-rerun-marker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Iterate review rounds feeding confirmed findings forward, and end the loop when a round adds nothing.",
+   "quote": "Confirmed findings feed the next round. A round that adds nothing ends the loop",
+   "limits": null,
+   "candidates": [
+    "one-item-per-loop-back-pressure",
+    "revert-edit-on-suite-drop",
+    "approve-policy-change-by-new-findings",
+    "no-new-fail-to-fail",
+    "fixed-parent-accumulated-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reflection filter: a second call sees only the diff and the comments, can only delete, defaults to approve-all, and is vetoed from removing memory-safety, concurrency and behaviour-change comments.",
+   "quote": "A second call sees only the diff and the comments. It can only delete.",
+   "limits": null,
+   "candidates": [
+    "review-agents-skip-design",
+    "review-tools-union-beats-best",
+    "never-larger-than-raw",
+    "grade-review-by-fix-outcome",
+    "cadence-diff-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Force the verdict through one of two tools with the analysis field before the decision field; replaying recorded sessions showed the field order is load-bearing.",
+   "quote": "A code comment calls this order load-bearing, found by replaying recorded sessions.",
+   "limits": "Unmeasured; described in a code comment.",
+   "candidates": [
+    "verdict-consistency-checks",
+    "answers-code-reads-go-through-typed-tools",
+    "proposal-schema-with-evidence-ids",
+    "flips-to-reverse-margin",
+    "bounded-resume-packet"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The reflection filter fails open: an unparseable reply removes nothing, acceptable for a comment filter but not for a gate.",
+   "quote": "An unparseable reply removes nothing, so it fails open.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "unparseable-output-is-error-not-zero",
+    "prepush-guard-fails-open",
+    "never-larger-than-raw",
+    "open-output-over-multiple-choice"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Coverage manifest: every selected item ends completed, reused, waived or failed; finalize sweeps undecided items into failed and the overall state sets the exit code.",
+   "quote": "Every selected file ends completed, reused, waived or failed. Finalize sweeps undecided items into failed, and the overall state sets the exit code",
+   "limits": null,
+   "candidates": [
+    "ported-search-gain-within-noise",
+    "rerun-and-env-change-states",
+    "spec-and-tests-cover-each-other",
+    "standing-gradeability-sweep",
+    "success-as-observable-conditions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With Claude-4.6-Opus, OpenCodeReview scored 25.1% SEM-F1 against Claude Code's 11.6%, using 385K tokens against 5,664K.",
+   "quote": "With Claude-4.6-Opus, it scored 25.1% SEM-F1 against Claude Code's 11.6%. It used 385K tokens against 5,664K.",
+   "limits": "No ablation isolates any module; dataset likely same-group origin; LLM judge matching; recall lower than Claude Code on all five shared backends; against Codex the token gap is only 1.2x.",
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "anchor-gated-evaluator-replacement",
+    "independent-review-beats-self-gates",
+    "priciest-rarely-on-frontier",
+    "significant-and-meaningful-win"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A checker's narrower information view (diff only) may matter more for independence than using a different model.",
+   "quote": "The paper argues the checker's narrower view matters more than a different model. This is unablated, so it stays a hypothesis.",
+   "limits": "Unablated hypothesis.",
+   "candidates": [
+    "review-lineage-label",
+    "bound-eval-sandbox-by-information",
+    "workspace-held-missing-information",
+    "test-misses-are-information-gaps",
+    "store-produced-and-delivered"
+   ]
+  }
+ ],
+ "none_reason": null
+}

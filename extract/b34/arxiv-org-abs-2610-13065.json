@@ -1,0 +1,202 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-13065.md",
+ "in_scope": true,
+ "summary": "TestSuiteBench paper measuring how well coding agents write full test suites from natural-language specs, scored by validity on a reference program and by requirement-targeted mutant kills.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge an agent-written test suite by how many requirement-targeted mutants it kills, not by whether it passes on the reference; a suite that runs clean need not catch bugs.",
+   "quote": "A suite that runs clean need not catch bugs.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "kill-surviving-wrong-mutants",
+    "judge-eval-by-signal-to-noise",
+    "agentic-mutants-spread-models",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Best mutation score was Claude Opus 5 at 55.5% ($10.56 per instance), GPT 6 Astra 50.1%; four models scored below 40% while validity stayed 88-96%.",
+   "quote": "Best mutation score is Claude Opus 5 at 55.5% ($10.56 per instance), then GPT 6 Astra at 50.1%; four models score below 40%, while validity is 88-96%.",
+   "limits": "165 CLI programs in Rust/Go/C++; about 74 mutants per program.",
+   "candidates": [
+    "mutation-reads-the-population",
+    "population-evidence-beat-parent-only",
+    "measure-checker-on-a-panel",
+    "generated-suites-weak-on-real-code",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Weak agent suites are smaller than the reference, miss input combinations, or check output shape instead of content; longer specs score lower.",
+   "quote": "Weak suites are smaller (Sol about 5x below the reference), miss input combinations, or check output shape instead of content. Longer specs score lower.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "priciest-rarely-on-frontier",
+    "enforce-advice-at-action-points",
+    "rules-as-checks-beat-missable-prose",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Giving the agent the reference executable raised test validity (94.4% to 98.4%) but not strength (37.7% to 38.1%).",
+   "quote": "Giving the agent the reference executable raised validity (94.4% to 98.4%) but not strength (37.7% to 38.1%).",
+   "limits": null,
+   "candidates": [
+    "build-on-what-the-workspace-holds",
+    "induce-routines-from-successes",
+    "own-prior-tests-raise-retry",
+    "measure-checker-on-a-panel",
+    "alignment-judging-harder-than-clarity"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Intent richness dominates test strength: replacing the rich spec with developer docs cut mutation score from 25.5% to 4.0%.",
+   "quote": "Developer docs instead of the rich spec cut strength from 25.5% to 4.0%.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "names-carry-intent",
+    "selective-repair",
+    "redundant-test-deletion-lost-coverage",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pooling three models' test suites added only 4.5 points of mutation score; a second test designer adds little.",
+   "quote": "Pooling three models' suites added 4.5 points.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "depth-mutation-score",
+    "generated-suites-weak-on-real-code",
+    "mutation-score-also-size-confounded",
+    "passing-llm-assertions-weak-kill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reasoning effort improves test-suite strength roughly log-linearly with cost (Sol 31.3% at low, 46.5% at xhigh).",
+   "quote": "Reasoning effort helps roughly log-linearly with cost (Sol 31.3% low, 46.5% xhigh).",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "cost-beside-accuracy",
+    "effort-change-flipped-by-model",
+    "escape-success-log-linear-in-tokens",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect flaky tests by running the reference three times with one run starved to a quarter of CPU to widen race windows; drop any test whose result changes.",
+   "quote": "`_run_ground_truth` gives the second trial a quarter of the CPU quota, to widen race windows so tests that \"pass three identical trials by luck\" get caught.",
+   "limits": "Whether a CPU throttle reproduces other platforms' timing is unverified.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "drop-tasks-unstable-over-reruns",
+    "small-gaps-need-intervals",
+    "throttling-exposes-hidden-flakes",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count a mutant kill only from tests that pass on the reference implementation; tests failing on the reference never count as kills.",
+   "quote": "Tests failing on the reference never count as kills.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "one-mutant-killed-needs-failing-count",
+    "measure-checker-on-a-panel",
+    "pass-rate-overstates-test-adequacy",
+    "kill-surviving-wrong-mutants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify a suite run three ways: no per-test evidence is infrastructure, tests crashing in their own code past an 80% share means regenerate, otherwise a real result.",
+   "quote": "No per-test evidence (dead container) is \"infrastructure\". Tests crashing in their own code past an 80% share means \"regenerate\". The rest is a real result.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "scope-mutants-to-pure-logic",
+    "grader-surfaces-uncertainty",
+    "tri-state-gate-result",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check LLM failure verdicts mechanically: the classifier must quote the failing assertion and observed output found in the traceback, and spec-contradiction verdicts must quote the spec; mismatches are demoted and re-judged.",
+   "quote": "The classifier must quote the failing assertion and observed output, and these must occur in the traceback.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "fold-then-fuzzy-quote-check",
+    "quote-near-cited-line",
+    "derived-knowledge-checkable-against-origin",
+    "summary-claim-attribution-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reject a whole batch of LLM classifications when 10 or more records, and over 20%, broke inside the classifier.",
+   "quote": "A batch is rejected when 10 or more records, and over 20%, broke inside the classifier.",
+   "limits": null,
+   "candidates": [
+    "judge-eval-by-signal-to-noise",
+    "batch-invariant-kernels",
+    "self-correction-needs-external-signal",
+    "independent-verifier",
+    "self-review-recovered-none"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a hang watchdog that kills a test's child process tree after a timeout, so a hang fails one test instead of consuming the whole budget.",
+   "quote": "Kills a test's child process tree after a timeout, so a hang fails one test, not the whole budget.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "multi-source-liveness",
+    "kill-the-tree-while-the-child-lives",
+    "check-the-scoring-instrument",
+    "exit-cuts-piped-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build requirement-targeted mutants that each break one spec section's rule; most are killed by exactly one reference test.",
+   "quote": "Each mutant breaks one section's rule; 73% are killed by exactly one reference test.",
+   "limits": "Each mutant costs an agent call.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "llm-mutants-realistic-but-less-valid",
+    "planted-ground-truth",
+    "planted-bug-needs-spec-test",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Selecting mutants because a test kills them rewards mutants that hard-code test literals, unless the mutant writer is told to mutate the logic.",
+   "quote": "A.5 shows this rewards mutants that hard-code test literals unless the writer is told to \"mutate the logic\".",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "scope-mutants-to-pure-logic",
+    "deterministic-baseline-first",
+    "kill-gated-test-admission",
+    "kill-surviving-wrong-mutants"
+   ]
+  }
+ ]
+}

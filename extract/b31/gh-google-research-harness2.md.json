@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/gh-google-research-harness2.md",
+ "in_scope": true,
+ "summary": "Code study of Google Research's Harness2, which improves an agent harness on an unseen task without a grader by proposing, probing and composing edits from contrasts between rollouts.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Improve a harness without ground truth by running the task several times and having a model reason over behavioral contrasts between rollouts, then compose candidate edits into one harness.",
+   "quote": "Their answer is to run the task several times and let a model reason over behavioral contrasts between rollouts",
+   "limits": "No ground-truth score at improvement time; selection is by a model.",
+   "candidates": [
+    "shift-ground-truth-and-retest",
+    "verified-edits-did-not-compose",
+    "generated-task-solvable-gate",
+    "candidate-set-is-the-bottleneck",
+    "checkable-conditions-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the proposer full untruncated trajectories on disk rather than in the prompt, and require every proposed change to cite the specific trajectory moment behind it.",
+   "quote": "cite the specific trajectory moment behind every change; one you cannot trace to a moment is speculation.",
+   "limits": null,
+   "candidates": [
+    "proposer-cites-discarded-attempts",
+    "refuse-over-cap-not-truncate",
+    "computed-diagnostics-to-proposer",
+    "tee-before-parse",
+    "proposer-sees-last-rejection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split harness proposals on two axes, procedure (tools, steps, completion) and domain knowledge, so mutations do not all land in one family.",
+   "quote": "k on the \"INV\" dimension (how the agent works: tools, procedure, completion) and k on \"DOM\" (what a practitioner knows)",
+   "limits": null,
+   "candidates": [
+    "code-index-tools-raised-resolve",
+    "mutate-task-parameters",
+    "computed-diagnostics-to-proposer",
+    "distinct-outcome-words",
+    "prompt-compression-gain-model-specific"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fix each failure type with the cheapest harness component: bounded fallback for tool errors, a script for repeated mechanical work, an on-demand skill for narrow procedure, short prose otherwise; add a hard guard only after prose was repeatedly ignored.",
+   "quote": "A guard (\"loop lever\") is allowed only after repeated evidence that prose was ignored.",
+   "limits": "Unmeasured design rule.",
+   "candidates": [
+    "short-loaded-prose-held",
+    "harness-component-gains-not-additive",
+    "agent-facing-tool-output",
+    "event-driven-capped-reminders",
+    "weak-model-ignored-loaded-prose"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate each harness edit: an edit off the allowed surface or producing an empty or invalid tree gets one retry with the error appended, then falls back to the current harness.",
+   "quote": "Edits off the allowed surface, empty trees or invalid trees get one retry with the error text appended. A second failure falls back to the current harness.",
+   "limits": null,
+   "candidates": [
+    "freeze-the-evolvable-surface",
+    "net-change-from-two-tree-counts",
+    "fault-versus-bad-answer",
+    "population-block",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Composer evidence rules: a defect in 1 of k base rollouts is noise, one candidate rollout is weak evidence, agreement among candidates is not independent proof, and an edit tied to an empty rollout is unsafe.",
+   "quote": "a defect in 1 of k base rollouts is noise, one candidate rollout is weak evidence, agreement among candidates is not independent proof, and any edit linked to an empty rollout is unsafe",
+   "limits": null,
+   "candidates": [
+    "escalate-tool-cut-runaway-and-unsafe",
+    "candidate-set-is-the-bottleneck",
+    "curator-gains-by-benchmark",
+    "unsafe-acts-follow-blocking-evidence",
+    "incomplete-candidate-blocks-batch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store a learned lesson only as cue, lesson, evidence and confidence, with an explicit no-entry exit; drop entries missing cue, lesson or evidence.",
+   "quote": "Entries without cue, lesson and evidence are dropped.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "prune-by-chance-still-hidden",
+    "stage-copy-out-from-manifest",
+    "shadow-then-rollback",
+    "report-tiers-not-ranks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before a model sees any context directory or agent-written harness, scan filenames and content for grader output markers and answer-key globs; on a hit, fix the read path rather than widen the list.",
+   "quote": "Every context directory and every agent-written harness is scanned by filename and content for grader output markers and benchmark-declared answer-key globs before a model sees it.",
+   "limits": null,
+   "candidates": [
+    "context-string-with-each-hit",
+    "strip-comments-from-planted-bugs",
+    "freeze-the-evolvable-surface",
+    "deny-list-sandbox-leaked-answer",
+    "harness-marker-audit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Recursive harness improvement reported gains up to 11.5 points on WorkBuddy, 4.5 on JobBench and 11.8 pp on LAB.",
+   "quote": "Reported gains (up to 11.5 points WorkBuddy, 4.5 JobBench, 11.8 pp LAB) come from the README, unverified against the paper here, and are judged by LLM rubrics on those benchmarks.",
+   "limits": "From the README, unverified against the paper, judged by LLM rubrics.",
+   "candidates": [
+    "harness-and-policy-gains-compound",
+    "hill-climbed-skill-beat-gepa-claim",
+    "self-improvement-gains-fade-up-the-ladder",
+    "min-cost-gate-promoted-fewer",
+    "rescore-earlier-tasks-after-evolving"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Recursively tuning a harness to one task overfits that task by design; choosing the final harness with a model selector replaces a grader with a judge.",
+   "quote": "It tunes a harness to one task. We want genes that generalize across modules; per-task recursion overfits by design (the authors partly admit this with the 1/k noise rule).",
+   "limits": "Note's judgment, unmeasured.",
+   "candidates": [
+    "harness-tuning-fails-to-transfer",
+    "word-match-on-prose-disagrees",
+    "waste-varies-by-task-and-harness",
+    "leakage-denylist-before-critic",
+    "oracle-best-of-n-inflates"
+   ]
+  }
+ ],
+ "none_reason": null
+}

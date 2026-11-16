@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/gh-gastownhall-gastown.md",
+ "in_scope": true,
+ "summary": "Repo study of Gas Town, a Go system that runs 20-30 coding-agent sessions with work state kept outside each agent so restarted or compacted agents stay on task.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Keep each worker's assignment in an external tracker, not in its context, so a restarted, compacted or crashed session can always recover what it was doing.",
+   "quote": "The hook is the assignment, so a fresh session can always recover it.",
+   "limits": null,
+   "candidates": [
+    "log-compaction-per-run",
+    "absent-everything-control",
+    "small-always-loaded-layer",
+    "spend-before-the-run",
+    "null-and-tamper-agent-floor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Send different start context by startup source: full role context on a fresh start, but after compaction or resume only a two-line recovery note plus the one exit instruction workers most often forget.",
+   "quote": "On compact or resume, `runPrimeCompactResume` prints a two-line recovery note plus the one instruction workers forget most (\"run `gt done`\"), not the full context.",
+   "limits": "Unmeasured design; the note infers short runs may never compact.",
+   "candidates": [
+    "compaction-launders-forged-user-lines",
+    "content-keeps-its-trust-tier",
+    "summaries-told-next-context-to-hide",
+    "memory-timing-schedule",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log the exact rendered start context each agent received to telemetry, so operators can see and check what every agent began with.",
+   "quote": "`telemetry.RecordPrimeContext` sends the exact rendered start context to OTel, so operators can see what each agent began with.",
+   "limits": null,
+   "candidates": [
+    "message-ledger-before-delivery",
+    "context-injection-failure-fails-run",
+    "harness-scoped-child-agent",
+    "private-config-for-agent-cli",
+    "tee-before-parse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell a restarted worker that already has assigned work to announce in one line and start without asking, to prevent the failure where it announces itself and waits forever.",
+   "quote": "names the failure it prevents: a restarted agent announces itself and waits forever.",
+   "limits": "Note warns suppressing questions suits only fully specified tasks and could hide spec gaps (inferred).",
+   "candidates": [
+    "build-on-what-the-workspace-holds",
+    "lesson-adds-work-on-unrelated-tasks",
+    "tell-agent-checks-run-automatically",
+    "nonce-on-judge-markers",
+    "tests-pass-gate-runs-suite"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A completion guard refuses to close work when the lookup failed with a database error, rather than treating the error as an empty result: an error is not empty.",
+   "quote": "It refuses to close beads when the hook query hit a database error rather than an empty hook (GH#2638).",
+   "limits": null,
+   "candidates": [
+    "event-driven-capped-reminders",
+    "target-named-failure-classes",
+    "ran-flag-and-vacuity-guard",
+    "score-file-via-exit-trap",
+    "conflicting-status-to-error-bucket"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Batch merge queue: stack merge requests, run gates on the stack tip, retry once for flaky tests, then bisect to isolate the failing request.",
+   "quote": "it stacks merge requests, runs gates on the stack tip, retries once for flaky tests, then bisects to isolate the failing request",
+   "limits": null,
+   "candidates": [
+    "label-known-and-new-flakes",
+    "full-suite-once-on-merge-commit",
+    "history-filters-dropped-runs",
+    "rerun-failures-on-same-code",
+    "distinct-outcome-words"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Workers self-report liveness (working, idle, stuck) and the supervisor reads that state instead of guessing from timers; an issue is auto-skipped after 3 worker failures.",
+   "quote": "The witness reads that state rather than guessing from timers (`docs/concepts/heartbeats.md`).",
+   "limits": null,
+   "candidates": [
+    "multi-source-liveness",
+    "prepush-reads-head-not-pushed-refs",
+    "silent-handoff-reads-as-nothing-found",
+    "half-workers-hit-step-budget",
+    "tests-pass-gate-runs-suite"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Keeping liveness in three separate heartbeat stores produced a false stuck alert between stores, recorded in the project's own heartbeat doc.",
+   "quote": "Their own heartbeat doc records a false stuck alert between stores.",
+   "limits": "Single observed incident; no rate given.",
+   "candidates": [
+    "hash-bound-doc",
+    "run-health-rates-beside-resolve",
+    "fork-state-per-stage",
+    "count-loaded-tokens-apart",
+    "triage-doc-lines-after-enforcing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decide whether an agent role can drop to a cheaper model with a 94-case eval of simulated shell output expecting a JSON action, including no-hint cases that separate instruction-following from reasoning.",
+   "quote": "Class A cases give no hint in the role text, and the authors use them to decide whether a patrol role can drop from Opus to Sonnet or Haiku.",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "condense-command-output",
+    "bound-eval-sandbox-by-information",
+    "export-regular-files-with-manifest",
+    "compaction-launders-forged-user-lines"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Directory scope enforced by prompt warnings plus a pre-tool hook is behavioral enforcement, weaker than a container isolation boundary.",
+   "quote": "They use prompt warnings plus a PreToolUse hook. Our container isolation is the stronger boundary already.",
+   "limits": "Note's judgment, unmeasured.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "fixed-boundary-over-approvals",
+    "harness-marker-audit",
+    "harness-scoped-child-agent",
+    "guard-first-skill-read"
+   ]
+  }
+ ],
+ "none_reason": null
+}

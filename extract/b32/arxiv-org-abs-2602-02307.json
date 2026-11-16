@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-02307.md",
+ "in_scope": true,
+ "summary": "Notes on 'Understanding and Detecting Flaky Builds in GitHub Actions' (2026): rerun-based flaky labels over 4.9M builds, failure categories, and an ML detector.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Label flaky CI jobs for free from rerun attempts: a job is flaky if it both fails and succeeds across attempts of one run; exclude cancelled and skipped outcomes.",
+   "quote": "A job is flaky if it both fails and succeeds across attempts of one run; a build is flaky if any job is.",
+   "limits": "Cancellations excluded, so says nothing about hung or cancelled jobs.",
+   "candidates": [
+    "self-inflicted-retry-failures",
+    "status-word-hides-cause",
+    "retry-counts-only-if-rerun-ran",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 52,610 real reruns in GitHub Actions, 67.7% were flaky; rerun builds waited 19 hours on average against 0.3 hours.",
+   "quote": "Of the 52,610 real reruns, 67.7% were flaky. Rerun builds waited 19 hours on average, against 0.3 hours.",
+   "limits": "Java projects only; paper has internal count errors.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "self-inflicted-retry-failures",
+    "rerun-kind-not-count",
+    "failure-history-mostly-flakes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Flaky build categories: flaky tests 65%, network 15.8%, dependency resolution 6.3%, external environment 4.7%, then a tail under 1.2% each; the usual fix was a rerun.",
+   "quote": "flaky tests 65%, network 15.8%, dependency resolution 6.3%, external environment 4.7%, then a tail under 1.2% each. The usual fix was a rerun.",
+   "limits": "Java only.",
+   "candidates": [
+    "pass-streak-accepts-flake-fix",
+    "throttling-exposes-hidden-flakes",
+    "rerun-failures-on-same-code",
+    "wrong-fix-failed-the-streak"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Normalize each log's final failure message into a regex by wildcarding variable tokens (paths, versions, timestamps), and keep a table of known flaky patterns for lookup.",
+   "quote": "Each log's final failure message becomes a regex by wildcarding variable tokens (paths, versions, timestamps).",
+   "limits": null,
+   "candidates": [
+    "normalize-per-task-deviation",
+    "mechanical-repeat-detection",
+    "trim-check-output-to-errors",
+    "first-match-regex-misclassified-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rerunning failed jobs up to 10 times, 99% of flaky jobs passed within five reruns.",
+   "quote": "CI-Rerunner reran failed jobs up to 10 times for labels; 99% of flaky jobs passed within five.",
+   "limits": null,
+   "candidates": [
+    "failure-history-mostly-flakes",
+    "self-inflicted-retry-failures",
+    "rerun-failures-on-same-code",
+    "benchmark-graders-faulty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A flaky-build detector reached F1 0.803 against 0.667 for a TF-IDF baseline on 10 projects; log-neighbour similarity alone reached 0.727; committer trust ranked first by mutual information.",
+   "quote": "On 10 projects, SVM reaches F1 0.803 against 0.667 for a TF-IDF baseline. Log neighbours alone reach 0.727. Committer trust ranks first by mutual information.",
+   "limits": "10 Java projects; project counts and build totals disagree in the paper; no public code.",
+   "candidates": [
+    "high-information-items-rank-better",
+    "rerun-kind-not-count",
+    "throttling-exposes-hidden-flakes",
+    "runtime-evidence-beat-transcript-detector"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Silent rerun-until-green hides failure causes and adds hours of waiting; keep a ledger of reruns per test so repeated flakes drive a class fix.",
+   "quote": "Silent rerun-until-green. Reruns hide causes and add hours of waiting; a ledger counts them.",
+   "limits": null,
+   "candidates": [
+    "record-which-rerun-turned-green",
+    "retry-only-on-the-cause",
+    "failure-history-mostly-flakes",
+    "guarded-failed-part-rerun"
+   ]
+  }
+ ],
+ "none_reason": null
+}

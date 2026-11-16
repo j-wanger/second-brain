@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-letta-ai-letta-code.md",
+ "in_scope": true,
+ "summary": "Repo study of Letta Code, a TypeScript coding agent whose memory and skills are a git-tracked Markdown tree it rewrites by reflection.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Validate an agent-edited memory tree deterministically (required index per folder, max depth, per-file and total character caps, read-only files compared byte for byte) inside a git pre-commit hook.",
+   "quote": "The same function is embedded in a git pre-commit hook, so a bad memory edit cannot commit.",
+   "limits": "Checks size and shape only, not whether a lesson is ephemeral.",
+   "candidates": [
+    "deterministic-memory-validator",
+    "read-only-overlays-on-writable-mounts",
+    "temp-index-tree-snapshot",
+    "freeze-the-evolvable-surface",
+    "index-tree-unchanged-check"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Run memory reflection on a schedule: off, every 25 steps since the last successful reflection, or on a compaction event.",
+   "quote": "The trigger is `off`, `step-count` (default 25 steps since the last successful reflection, `src/cli/helpers/memory-reminder.ts`) or `compaction-event`.",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "write-provenance-gate",
+    "memory-on-retry",
+    "persist-state-before-context-loss",
+    "capture-now-organize-later"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reflection policy: rank learnings as corrections, then preferences, facts, contradictions, procedures; skip ephemeral detail, make dates absolute, at most one skill change per run, commit nothing if nothing survives.",
+   "quote": "It skips ephemeral detail, converts dates to absolute, makes at most one skill change per run, and commits nothing if nothing survives.",
+   "limits": "Prose-only policy; no deterministic check that a lesson is not ephemeral.",
+   "candidates": [
+    "propagate-invalidation",
+    "long-policy-compliance-low",
+    "contrastive-pair-reflection",
+    "shadow-then-rollback",
+    "outcomes-are-hindsight-for-proposer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run reflection in its own git worktree and branch with explicit finalize states; only a clean merge or no-change result consumes the transcript, and dirty work is discarded and retryable.",
+   "quote": "Only `merged`/`no_changes` consume the transcript.",
+   "limits": null,
+   "candidates": [
+    "fresh-clone-for-agent-replay",
+    "untracked-file-changed-merge-result",
+    "verdict-from-exit-code",
+    "scrub-history-abort-if-dirty",
+    "pin-every-input-to-a-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap reflection input at about 16k tokens and the memory snapshot at 40k chars, with a truncation notice telling the agent to read files directly.",
+   "quote": "caps reflection startup at about 16k tokens (4 chars/token estimate) and the parent memory snapshot at 40k chars, with a truncation notice telling the agent to read files directly.",
+   "limits": null,
+   "candidates": [
+    "obvious-fix-recovers-most-loop-gain",
+    "capped-workspace-map",
+    "reviewer-without-secrets",
+    "token-shares-mislead-on-dollars",
+    "procedure-masked-truncation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Search harness add-ons by generating N candidates with diversity hints, each reading prior attempts' reports from disk, scored by deterministic assertions including negative controls; ties go to the earliest index.",
+   "quote": "Candidates are scored on deterministic assertions (mod loads, injects message, rewrites tool args, required/forbidden trace markers, negative controls).",
+   "limits": "Selection is greedy.",
+   "candidates": [
+    "junk-test-patterns",
+    "harness-component-gains-not-additive",
+    "computed-diagnostics-to-proposer",
+    "many-comparisons-inflate-the-best",
+    "multi-agent-gain-ends-at-capability"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Memory reflection is judged only by human pairwise preference between two reflections, never by task success with versus without memory (the case to avoid).",
+   "quote": "I found no eval of task success with versus without memory, only a human preference arena between two reflections.",
+   "limits": null,
+   "candidates": [
+    "judge-both-orders",
+    "self-correction-needs-external-signal",
+    "compaction-costs-success-and-tokens",
+    "bounded-recent-memory",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Self-editing context carries a large upkeep cost in code for git edge cases, credentials and locks.",
+   "quote": "The scale (thousands of lines on git edge cases, Windows credentials, locks) shows that self-editing context costs a lot of upkeep.",
+   "limits": "Note's judgment, unmeasured.",
+   "candidates": [
+    "context-cut-at-trigger",
+    "self-edited-scaffold-reported-gain",
+    "self-edit-removed-grader-markers",
+    "keep-private-values-out-of-context",
+    "filters-carry-inline-tests"
+   ]
+  }
+ ],
+ "none_reason": null
+}

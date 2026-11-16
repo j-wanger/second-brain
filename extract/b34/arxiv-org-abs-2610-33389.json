@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-33389.md",
+ "in_scope": true,
+ "summary": "OneCodeReviewBench paper: a dataset of typed-decision cases (Boolean, choice, score) for comparing decision APIs as filters in code review and search, with mechanical abstaining checkers.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Asking for a typed answer (probability, selected option, score level) gave valid outputs from all ten systems on all 1,968 cases.",
+   "quote": "All ten systems returned a valid typed answer for all 1,968 cases (Sec. IV-A).",
+   "limits": "Fixtures are median 27 lines; repository transfer untested.",
+   "candidates": [
+    "induce-routines-from-successes",
+    "distilled-record-gain-within-noise",
+    "tool-output-states-its-limits",
+    "grade-by-world-evidence",
+    "verifier-follows-tool-text"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A typed answer interface removes parse failures but does not fix judgment; output validity is not correctness.",
+   "quote": "Believing a typed verdict fixes judgment: it fixes parsing only.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "unparseable-output-is-error-not-zero",
+    "tool-output-states-its-limits",
+    "answers-code-reads-go-through-typed-tools",
+    "open-output-over-multiple-choice"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 24 deliberately easy controls, Von and Kev-0.8B got only 4 of 8 Boolean items right while every output was well formed.",
+   "quote": "On 24 deliberately easy controls (Sec. IV-B), Von and Kev-0.8B got only 4 of 8 Boolean items right while every output was well formed.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "lint-feedback-hurt-open-models",
+    "deterministic-baseline-first",
+    "deterministic-memory-validator",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Shuffling the order of choice criteria changed 49-52% of Von's answers, though the easy choice controls stayed correct under each shuffle.",
+   "quote": "Shuffling the order of Choice criteria changed 49-52% of Von's answers, yet the eight easy Choice controls stayed correct under each shuffle.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "ordered-sign-test-ladder",
+    "check-ranking-by-order",
+    "weights-change-only-printed-score",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give mechanical checkers a declared profile and explicit abstention: raise Unsupported on anything outside it (rebinding, dynamic access, wildcard imports) instead of guessing.",
+   "quote": "an AST counter raises `Unsupported` on anything outside its declared profile",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "context-imports-silently-dropped",
+    "abstain-when-unsupported",
+    "guard-fails-closed",
+    "derive-from-raw-not-prior-summaries"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An abstaining AST counter matched 15 of 16 references and abstained on one; an import resolver answered 40 of 120 eligible cases, all correct, where the best models scored 43-57% on that subset.",
+   "quote": "A Python import resolver answered 40 of 120 eligible cases, all correct. The best models scored 43-57% Choice on that same 40-case subset (Table VI).",
+   "limits": "References are mostly unreviewed synthetic labels.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "diff-references-for-spec-gaps",
+    "raw-value-summary-key",
+    "cost-beside-accuracy",
+    "verbatim-rag-matches-memory-systems"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run known-answer controls (a clean change that must pass, a planted bug that must block) whenever the reviewer model or launcher changes, to catch broken adapters.",
+   "quote": "Two known-answer fixtures, a clean diff that must LAND and a planted bug that must BLOCK, run only when the roster changes a reviewer model or launcher.",
+   "limits": "Applied suggestion by the note, inferred from the paper's easy controls.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "known-answer-controls-for-oracle",
+    "check-the-scoring-instrument",
+    "invariants-and-controls-disjoint",
+    "nop-oracle-controls-found-nothing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reviewing one wrongly graded case exposed a missing rule shared by a whole template family (16 and 20 inputs); audit the family, not the case.",
+   "quote": "reviewing one wrong case exposed a missing rule shared by a whole template family (16 and 20 inputs).",
+   "limits": null,
+   "candidates": [
+    "gates-erode-redundant-safeguards",
+    "neighbour-text-reversed-a-rule",
+    "grader-surfaces-uncertainty",
+    "not-applicable-outside-denominator",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Key eval results by input hash: a repaired case gets a new version and input hash, and old predictions are never reused for it.",
+   "quote": "Repaired inputs get a new version and input hash, and old predictions are not reused for them.",
+   "limits": null,
+   "candidates": [
+    "propagate-invalidation",
+    "stop-reuse-at-first-input-mismatch",
+    "record-harness-version",
+    "pin-result-to-item-version",
+    "score-cache-keyed-by-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep reference answers in a separate file from the case inputs, joined by an id, so systems under test never see the answer key.",
+   "quote": "References sit in a separate file (`data/references.jsonl`) joined by `eval_id`.",
+   "limits": "Authors call this an established technique.",
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "bound-eval-sandbox-by-information",
+    "private-config-for-agent-cli",
+    "check-the-scoring-instrument",
+    "answer-key-errors-cap-the-score"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-03434.md",
+ "in_scope": true,
+ "summary": "Short applied paper (CLEO) growing a minimal agent harness bottom-up with a supervisor that proposes one change at a time, gated on score and justification, compared against large harnesses.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Grow a harness from near-empty: a supervisor proposes one change at a time (tool, guardrail, memory policy, loop tweak), kept only if it beats the old pass rate by a margin and passes a leanness review.",
+   "quote": "a frontier supervisor model proposes one change at a time: a tool, guardrail, memory policy or loop tweak. The change is kept only if both gates pass:",
+   "limits": "Epsilon never stated; justification gate is an LLM judgment; no code released.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "sequential-defect-sample",
+    "rescore-earlier-tasks-after-evolving",
+    "record-harness-version",
+    "one-gate-zeroed-the-harness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 240 held-out questions with the same model: Claude Code SDK 85.0%, 76 s, about 512k lines; bare pi 80.8%, 126 s, about 75k lines; CLEO 83.8%, 114 s, about 3k lines.",
+   "quote": "Claude Code SDK bare 85.0%, 76 s, about 512k lines (the authors could not verify that count). Bare pi 80.8%, 126 s, about 75k lines.",
+   "limits": "512k line count unverified; lean buys audit cost, not speed or accuracy; not reproducible.",
+   "candidates": [
+    "raw-value-summary-key",
+    "summaries-lost-behavior-signal",
+    "holdout-matches-the-claim",
+    "in-domain-winner-loses-out-of-domain",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pi given CLEO's prompts matched CLEO at 83.8%: prompts carried the accuracy and cutting code to 3k lines gained nothing.",
+   "quote": "Pi with CLEO's prompts matched CLEO exactly. Prompts carried the accuracy; cutting code to 3k lines gained nothing.",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "memory-helps-only-with-headroom",
+    "independent-verifier",
+    "enforce-advice-at-action-points",
+    "independent-review-beats-self-gates"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A top-down loop starting from a full harness, encouraged to remove things, matched accuracy but barely shrank the harness.",
+   "quote": "a loop starting from pi, allowed and encouraged to remove things, matched the accuracy but \"barely shrank the harness.\"",
+   "limits": "One sentence, no numbers.",
+   "candidates": [
+    "open-output-over-multiple-choice",
+    "cost-beside-accuracy",
+    "step-accuracy-not-loop-success",
+    "self-correction-needs-external-signal",
+    "self-editor-blind-to-regressions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Flip the burden of proof when pruning harness rules: start each line out and re-admit it only with a recorded failure or a counted guard firing.",
+   "quote": "Flip the burden of proof. Start each line at \"out\", and re-admit it only with a recorded failure or a counted guard firing.",
+   "limits": "Inferred application by the note.",
+   "candidates": [
+    "checks-judged-by-action",
+    "per-check-run-log",
+    "limits-outside-the-agent",
+    "guard-fails-closed",
+    "uncapped-stop-guard-looped"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cite() helper added because the judge penalized missing evidence was reverted because the agent rarely called it; it passed on theory and failed on use.",
+   "quote": "a `cite()` helper, proposed because the judge penalized missing evidence, was reverted because the agent rarely called it.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "judge-excused-retry-loops",
+    "grader-surfaces-uncertainty",
+    "label-known-and-new-flakes",
+    "build-on-what-the-workspace-holds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add a use gate beside the outcome gate: a guard, hook or rule that never fires over N runs, by deterministic transcript firing counts, becomes a removal candidate.",
+   "quote": "a guard, hook or rule line that never fires over N lanes becomes a removal candidate. Transcript firing counts are deterministic.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "score-each-demand",
+    "rule-deletion-passed-sampled-gate",
+    "bound-eval-sandbox-by-information",
+    "lint-task-image-for-test-leaks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reject a harness variant whose on-request feature the agent never invoked, using a deterministic trace check before the significance test; an unused feature cannot have caused a gain.",
+   "quote": "an \"on request\" gene the agent never requested cannot have caused a score gain. Reject such variants with a deterministic trace check, before the sign test.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "surprising-pass-trigger",
+    "ablation-ladder",
+    "feature-switches-with-explain",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per iteration evaluate on 44 questions, 32 fixed plus 12 drawn fresh, and keep a 240-question held-out set that never reaches the optimization loop.",
+   "quote": "Eval set per iteration: 44 questions, 32 fixed plus 12 drawn fresh each time.",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "in-domain-winner-loses-out-of-domain",
+    "measure-checker-on-a-panel",
+    "anchor-gated-evaluator-replacement",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Greedy hill-climbing on a small eval with no repeats admits noise: on 44 questions one answer moves the pass rate about 2.3 points, and without a significance test noise gets kept.",
+   "quote": "Greedy hill-climbing on 44 questions with no repeats: one answer moves the pass rate about 2.3 points. With epsilon unstated and no significance test, noise can be admitted.",
+   "limits": null,
+   "candidates": [
+    "regularize-search-moves",
+    "search-from-an-archive",
+    "weighted-parents-and-bandit-beat-greedy",
+    "small-gaps-need-intervals",
+    "archive-beats-greedy-search"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When the change proposer and the scorer share a model family, proposals drift toward the scorer's taste rather than real gains.",
+   "quote": "`cite()` came from chasing the judge's taste. Inferred: a same-family proposer and scorer drift toward the scorer.",
+   "limits": "Inferred by the note from one example.",
+   "candidates": [
+    "planted-ground-truth",
+    "test-only-bug-generation-drifts",
+    "answers-code-reads-go-through-typed-tools",
+    "proposal-schema-with-evidence-ids",
+    "mutation-reads-the-population"
+   ]
+  }
+ ]
+}

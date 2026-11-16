@@ -1,0 +1,79 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-17717.md",
+ "in_scope": true,
+ "summary": "An experience paper scoring eight code-debloating tools against hand-built ground-truth debloated C programs, with failure classes tests miss.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A passing test suite is weak evidence that removing code was safe: tests miss guards, error handling, locks and environment-dependent code, and get weaker as the suite itself shrinks.",
+   "quote": "\"the suite still passes\" is weak evidence that a cut was safe, and weaker while diets shrink the suite. Tests miss guards, error handling, locks and environment-dependent code.",
+   "limits": "Inferred application by the note author; paper measures C debloating tools only.",
+   "candidates": [
+    "test-pruning-collateral",
+    "changed-lines-mostly-unrun",
+    "tag-misses-by-construct"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Against hand-built ground truth, test-driven delta-debugging debloaters removed on average 71% (Blade) and 73% (Chisel) of lines that should stay, peaking at 94%; coverage-based Cov removed 55%.",
+   "quote": "test-driven delta-debugging tools removed on average 71% (Blade) and 73% (Chisel) of lines that should stay; the peak is 94% (Blade on sed). Coverage-based Cov removed 55%.",
+   "limits": "11 C programs, ground truth by the authors, no released artifact; single-line C deletion tools, not LLM feature cuts.",
+   "candidates": [
+    "test-pruning-collateral",
+    "removable-lines-in-passing-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Static IR debloaters removed 0-6% of needed functions but kept 66-85% of unneeded ones; adding static heuristics around coverage (CovA) cut false removal to 29% but kept 57% of bloat.",
+   "quote": "CovA, which adds static heuristics around coverage, removed 29% but kept 57% of the bloat. Static IR tools removed 0-6% of needed functions but kept 66-85% of unneeded ones",
+   "limits": "11 C programs; IR tools scored by function, source tools by line.",
+   "candidates": [
+    "reflection-hid-dependencies-from-selection",
+    "selector-blind-to-resource-files"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Debloaters dropped environment-only error handlers, mutex calls and initialisation; environment-dependent error paths cannot be fixed by writing more tests. One intermediate build, run under tests, deleted the container's /bin.",
+   "quote": "Blade cut rm's skip of \".\" and \"..\", and running the tests on that intermediate build deleted the container's /bin. Tools also dropped environment-only error handlers, mutex calls and variable initialisation.",
+   "limits": "Seven failure classes from 11 C programs.",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "tag-misses-by-construct"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score a removal tool against a hand-built ground truth with False Removal (needed code removed) and False Retention (unneeded code kept), not proxies like tests pass or size shrank.",
+   "quote": "Metrics (3.1): False Removal (needed code removed), False Retention (unneeded code kept), and F1.",
+   "limits": "Ground truth took two annotators (kappa average 0.93); costly to build.",
+   "candidates": [
+    "selective-repair",
+    "hand-audit-automatic-matcher"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Remove a feature at its entry point (flag parse branch, command registration), then delete only what became unreachable.",
+   "quote": "The high-agreement manual method removes a feature's entry first, then deletes what became unreachable.",
+   "limits": null,
+   "candidates": [
+    "dead-surface-delta",
+    "prune-set-for-removal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use coverage only to propose removal candidates, and let a static dependency graph plus a safety list veto; growing retention outward from coverage carries coverage's blind spots forward.",
+   "quote": "Coverage proposes candidates; the static graph and a safety list veto. CovA shows that growing static retention around coverage carries coverage's blind spots forward.",
+   "limits": "Proposed by the note author; untested.",
+   "candidates": [
+    "safety-mutant-list",
+    "prune-set-for-removal",
+    "selective-repair"
+   ]
+  }
+ ]
+}

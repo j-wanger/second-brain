@@ -1,0 +1,96 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-06125.md",
+ "in_scope": true,
+ "summary": "TEBench, a benchmark asking coding agents to find breaking, stale and missing tests after a code-only commit, with results across seven agent setups.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Seven agent-model setups identifying which tests a code change affects all reached F1 45.7 to 49.4; model and framework barely mattered.",
+   "quote": "All seven agent setups reach identification F1 45.7 to 49.4. Model and framework barely matter.",
+   "limits": "314 tasks from 10 Java projects; README numbers have copy errors.",
+   "candidates": [
+    "harness-input-dwarfs-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents left about one breaking test in three untouched (recall 65.8 to 71.0): one ran the nearby test class, saw green, and found far failures only when it later ran the full suite.",
+   "quote": "Breaking recall for agents is 65.8 to 71.0. About one breaking test in three goes untouched.",
+   "limits": "Java tests reached by import only.",
+   "candidates": [
+    "tests-pass-gate-runs-suite",
+    "verify-at-stop-before-pr",
+    "refine-to-green-overfits"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents found stale tests (still passing, no longer checking the change) poorly: F1 33 to 37 for every setup, because no test fails to prompt a look.",
+   "quote": "Stale F1 is 33 to 37 for every setup. No test fails, so agents do not look.",
+   "limits": null,
+   "candidates": [
+    "discoverable-trap-measured-nothing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A one-hop static baseline (test imports a changed class and calls a changed symbol) got 73.8 recall on breaking tests at 2.0 precision, missing about a quarter.",
+   "quote": "The one-hop static baseline gets 73.8 recall on Breaking at 2.0 precision overall. Static reach alone misses about a quarter of breaking tests.",
+   "limits": "Baseline code not found in the repo.",
+   "candidates": [
+    "reflection-hid-dependencies-from-selection",
+    "selector-blind-to-resource-files"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On tasks needing one test edit, agents edited about 3.6 test methods (precision 13.6).",
+   "quote": "On tasks needing one test edit, agents edited about 3.6 test methods (precision 13.6).",
+   "limits": null,
+   "candidates": [
+    "dont-edit-tests-prompt-ignored"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent stop rule of 'tests pass and coverage is fine' can never find a stale test; agents need a signal other than failure to look.",
+   "quote": "A stop rule of \"tests pass and coverage is fine\" (their prompt). It can never find a stale test.",
+   "limits": "Unmeasured inference from the stale-test result.",
+   "candidates": [
+    "refine-to-green-overfits",
+    "tests-pass-gate-runs-suite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure a test selector's recall by replaying past changes: apply only the non-test diff to the base, run the full suite, and check the selector picked every failing file.",
+   "quote": "Replay: for a past lane, apply only its non-test diff to the base and run the full suite. Then check that the selector picked every failing file.",
+   "limits": "Proposed, not run; adapted from the benchmark's V-0.5 construction.",
+   "candidates": [
+    "selector-blind-to-resource-files",
+    "diff-coverage"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Token similarity to the developer's test measures style, not whether a test catches bugs; planted bugs measure test quality directly.",
+   "quote": "It rewards matching style, not catching bugs; planted bugs measure the real thing.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "witness-test-per-planted-bug",
+    "keep-only-observable-planted-bugs"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Benchmark isolation by prompt: the worktree shares the object store holding the answer commit, and the released prompt lacks the line telling agents not to read past HEAD.",
+   "quote": "The worktree shares the object store holding the answer commit. Sec. 3.2 says agents were told not to read past HEAD; the released prompt lacks that line (grep).",
+   "limits": null,
+   "candidates": [
+    "fresh-clone-for-agent-replay",
+    "git-log-found-future-fix",
+    "isolation-closed-answer-access"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/blog-aspect-build-bazel-can-write-to-the-source-folder.md",
+ "in_scope": true,
+ "summary": "Aspect blog post arguing Bazel can commit generated files to the source tree via a write command plus per-file diff tests, as packaged by bazel-lib's write_source_files.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Default to not committing generated files; commit one only when some reader can see nothing but the source tree (editor plugin, golden files, docs beside sources, VCS web view).",
+   "quote": "He commits a generated file only when some reader can see nothing but the source tree",
+   "limits": null,
+   "candidates": [
+    "note-what-the-record-lacks",
+    "bind-check-to-hash",
+    "untracked-file-changed-merge-result",
+    "pin-every-input-to-a-commit",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split generated-file handling into one write command and a check that never writes: one byte diff test per committed file whose failure names the file and the exact command to fix it.",
+   "quote": "The default failure names the file and the exact command.",
+   "limits": "Byte equality breaks on line endings and formatter rewrites.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "tag-timing-failures-load-bound",
+    "keep-loaded-context-small",
+    "condense-command-output",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A failing check's message should name the file and the one command that fixes it, so the agent gets an action, not a diagnosis.",
+   "quote": "Each failure line should name the file and the one command that fixes it. The resume-once prompt then hands the builder an action, not a diagnosis.",
+   "limits": "Applied suggestion by the note.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "check-the-scoring-instrument",
+    "render-structured-only-message",
+    "enforce-advice-at-action-points",
+    "three-outcome-tool-guardrail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Chain per-file updaters under one umbrella update command so one run rewrites every generated file, and name the umbrella first in stale messages.",
+   "quote": "`additional_update_targets` chains updaters into a tree, so one run rewrites everything.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "generated-test-filter-chain",
+    "check-the-scoring-instrument",
+    "backend-conformance-suite",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report a missing committed generated file as a test failure, not an analysis-time error, because an early failure would also block the update command that creates it.",
+   "quote": "It is not an analysis-time failure, because that would also block the update command",
+   "limits": null,
+   "candidates": [
+    "tests-own-their-data",
+    "keep-private-values-out-of-context",
+    "local-pattern-provider",
+    "measure-checker-on-a-panel",
+    "report-unfiltered-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A watcher or hook that regenerates files on change must ignore its own outputs, or it loops forever.",
+   "quote": "A hook that regenerates on change must ignore its own outputs, or it loops, as bazel-lib found.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "regenerate-numbers-and-byte-compare",
+    "limits-outside-the-agent",
+    "guard-fails-closed",
+    "uncapped-stop-guard-looped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Exclude byte-checked generated outputs from formatters and linters, or they collide with the diff check.",
+   "quote": "The macro's docs warn that formatters and linters must skip these outputs, or they collide with the check.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "check-edit-boundary-on-real-diff",
+    "measure-checker-on-a-panel",
+    "diff-references-for-spec-gaps",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Committed generated files mean working against a stale copy until tests run and learning late on CI; a clearer message shortens the fix but does not remove merge conflicts.",
+   "quote": "Until tests run, you may work against a stale file, then learn on CI that it needs updating and fix code after the update.",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents",
+    "coordination-talk-fixes-where-not-what",
+    "derived-knowledge-checkable-against-origin",
+    "committed-copies-drifted",
+    "bound-eval-sandbox-by-information"
+   ]
+  }
+ ]
+}

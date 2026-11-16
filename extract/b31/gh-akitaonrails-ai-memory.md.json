@@ -1,0 +1,131 @@
+{
+ "source": "notes/items/gh-akitaonrails-ai-memory.md",
+ "in_scope": true,
+ "summary": "ai-memory, a large Rust product that shares agent memory and session handoffs across harnesses, machines and teams via a git-backed markdown wiki.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Automatically claiming a handoff at session start let an unrelated session silently consume another agent's baton, and cancel could not undo it; the authors switched to offering the handoff id and requiring an explicit accept.",
+   "quote": "auto-claim at session start let an unrelated Codex session silently consume a Claude Code baton, and cancel could not undo it.",
+   "limits": "A production report from one project; no counts.",
+   "candidates": [
+    "memory-timing-schedule",
+    "small-always-loaded-layer",
+    "handoff-checks-for-any-agent",
+    "silent-handoff-reads-as-nothing-found",
+    "drop-stale-before-exposure",
+    "judge-direction-bias"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hand off between sessions as a typed, length-bounded record (summary, open questions, next steps, files touched) rather than prose.",
+   "quote": "summary, open_questions, next_steps, files_touched, cwd, shared flag.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "answers-code-reads-go-through-typed-tools",
+    "stop-gate-fires-on-questions",
+    "summary-claim-attribution-check",
+    "agreement-held-by-next-actions",
+    "compaction-launders-forged-user-lines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A handoff is claimed once by a guarded state flip; a newer automatic handoff expires older ones, manual beats automatic, and a baton whose source session is still live is not taken.",
+   "quote": "A baton whose source session is still live (10-minute quiet period) is not taken.",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents",
+    "persist-state-before-context-loss",
+    "laundered-approval-ran-curl-sh",
+    "hook-install-doctor",
+    "guarded-process-tree-kill",
+    "reread-before-injecting"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "If a session never ended, the next session start renders a read-only snapshot from its last 64 observations, capped at 6,000 characters.",
+   "quote": "the next SessionStart renders a read-only snapshot from its last 64 observations, capped at 6,000 characters.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "crash-read-as-failure",
+    "outcomes-are-hindsight-for-proposer",
+    "staged-activation-with-repair-base",
+    "crashes-never-forgiven-by-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pack the session-start brief into a byte budget: give every page a 256-byte excerpt first, deepen with leftover bytes to 500-byte excerpts then whole bodies, and list pages that do not fit by path.",
+   "quote": "Every page first gets a 256-byte extractive excerpt, then leftover bytes deepen pages to 500-byte excerpts, then whole bodies. Pages that do not fit are listed by path.",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "keep-loaded-context-small",
+    "coverage-from-the-trace",
+    "list-checks-not-reviewed",
+    "refuse-unnamed-test-removals",
+    "random-literals-in-planted-items"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Place all injected memory inside an explicit untrusted-data fence, so current instructions and checkout state stay authoritative.",
+   "quote": "All injected memory sits inside an explicit \"untrusted data\" fence; current instructions and checkout state stay authoritative.",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "agent-writable-state-is-attack-surface",
+    "restore-config-from-trusted-base",
+    "lethal-trifecta",
+    "write-provenance-gate",
+    "trifecta-exploits-in-the-wild"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A git-backed markdown wiki is the source of truth, and the SQLite store is a rebuildable index over it.",
+   "quote": "Source of truth is a git-backed markdown wiki; SQLite is a rebuildable index",
+   "limits": null,
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "raw-value-summary-key",
+    "end-state-equals-goal-state",
+    "temp-index-tree-snapshot",
+    "soft-isolation-leaked-source",
+    "index-gain-split-by-file-count"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Session summaries and memory aging (decay, compaction, dedup, contradiction flags) are rule-based with zero LLM calls, and nothing is hard-deleted.",
+   "quote": "Aging: per-tier decay, access-weighted retention, extractive compaction, dedup, contradiction flags, all zero-LLM; nothing hard-deleted.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "append-only-memory",
+    "llm-survivors-one-fifth-equivalent",
+    "agentic-mutants-spread-models",
+    "blocker-monitor-ticket-template"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The memory evals measure retrieval, consolidation fidelity and abstention, but none measures whether a coding agent does better work with memory than without.",
+   "quote": "None measures whether a coding agent does better work with memory than without.",
+   "limits": "Inferred from the eval list.",
+   "candidates": [
+    "separate-retrieval-from-use",
+    "evaluate-memory-over-time",
+    "measure-forward-transfer",
+    "plan-as-retrieval-query",
+    "memory-timing-schedule",
+    "corroborated-success-as-reference"
+   ]
+  }
+ ]
+}

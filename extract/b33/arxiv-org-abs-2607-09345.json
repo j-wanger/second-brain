@@ -1,0 +1,87 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-09345.md",
+ "in_scope": true,
+ "summary": "A paper showing code-based flaky-test detectors' high scores come from benchmark shortcuts and evaluation protocol, and proposing labels from execution evidence across CI runs.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Fixing fold leakage and using project-disjoint splits dropped published flaky detectors' weighted F1 from 0.95 to 0.88 to 0.80, equal to an always-flaky constant.",
+   "quote": "Fixing a model reused across folds dropped weighted F1 from 0.95 to 0.88. Project-disjoint splits dropped it to 0.80, equal to an always-flaky constant.",
+   "limits": null,
+   "candidates": [
+    "all-flaky-model-scored-high-f1",
+    "flake-classifiers-overfit-project-vocabulary"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 54,468 tests from 57 projects, project-disjoint flaky-class F1 was 0.035 and 0.070 against a 0.054 constant, while random 10-fold CV on the same data gave 0.746.",
+   "quote": "Project-disjoint flaky-class F1 was 0.035 and 0.070, against a 0.054 constant. Random 10-fold CV on the same data gave 0.746.",
+   "limits": "On FlakeBench, where causes are visible in code, the same models reached 0.98.",
+   "candidates": [
+    "flake-classifiers-overfit-project-vocabulary",
+    "topic-disjoint-split"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Random splits inflate scores when items from one unit cross folds; hold out whole units and report every score against a constant baseline.",
+   "quote": "Random splits inflate scores when items from one unit cross folds.",
+   "limits": null,
+   "candidates": [
+    "topic-disjoint-split",
+    "cross-fit-select-and-score",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLMs (GPT-4o, GPT-OSS, Qwen3-Coder) judged flakiness from code only slightly better than chance.",
+   "quote": "GPT-4o, GPT-OSS and Qwen3-Coder judged flakiness from code only slightly better than chance.",
+   "limits": "Cited from another study, not the authors' own result.",
+   "candidates": [
+    "llm-flake-classification-near-chance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label a test flaky from execution evidence: group results by test, commit and job context; a failure plus a pass in one group is flaky; three or more passes and no failure is observed stable.",
+   "quote": "A failure plus a pass in one group gives `flaky_positive`. Three or more passes and no failure give `observed_stable_pass`.",
+   "limits": "86 flaky tests across 26 repos; one annotator found a cause for 42%, 58% unknown.",
+   "candidates": [
+    "label-known-and-new-flakes",
+    "rerun-failures-on-same-code",
+    "failure-history-mostly-flakes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In-run retry flags and cross-run same-commit comparison found disjoint flaky sets: for Cypress 70 and 79 candidates with no overlap; Playwright overlapped on 18 of 189.",
+   "quote": "For Cypress, the runner's own retry flags found 70 candidates and the cross-run same-commit rule found 79. None overlapped. Playwright overlapped on 18 of 189.",
+   "limits": "From the artifact README, not the paper body.",
+   "candidates": [
+    "in-run-retry-flake-definition-misses"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Call a test non-flaky only after enough consistent reruns, set from 1-(1-p)^n: 500 reruns catch a 1% flake 99.3% of the time.",
+   "quote": "A test counts as non-flaky after 500 consistent reruns (1-(1-p)^n: p = 1% is caught 99.3% of the time).",
+   "limits": null,
+   "candidates": [
+    "pass-streak-accepts-flake-fix",
+    "rerun-kind-not-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Let the latest attempt decide the verdict but keep earlier failing attempts, and passing retries' fail-and-pass pairs, as flake evidence.",
+   "quote": "\"Latest attempt wins\" can stay as the verdict, but keep the earlier failing attempt as flake evidence",
+   "limits": "Proposed by the note author.",
+   "candidates": [
+    "record-which-rerun-turned-green",
+    "record-first-failure-before-retry"
+   ]
+  }
+ ]
+}

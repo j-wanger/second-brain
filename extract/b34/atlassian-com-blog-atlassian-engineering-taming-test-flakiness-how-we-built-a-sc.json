@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md",
+ "in_scope": true,
+ "summary": "Atlassian engineering post on Flakinator, a tool detecting flaky tests by in-build retry and history scoring, with quarantine and ownership, plus the simpler shipped Bitbucket product.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Atlassian reports flakes caused up to 21% of Jira frontend master failures, costing 150,000 developer hours a year.",
+   "quote": "The post says flakes caused up to 21% of Jira frontend master failures, costing 150,000 developer hours a year (vendor figures, no method).",
+   "limits": "Vendor figures, no method.",
+   "candidates": [
+    "small-shards-localize-failures",
+    "count-only-failures-the-change-caused",
+    "grader-surfaces-uncertainty",
+    "breaks-repeat-flakes-do-not",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When an unknown test fails, rerun it in the same build up to a per-test-type count, stop at the first pass/fail change, and log it as a new flake.",
+   "quote": "If not, it reruns the test in the same build, up to a count set per test type. It stops at the first pass/fail change and logs the new flake.",
+   "limits": "81% detection claimed on some products, no method.",
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "rerun-failures-on-same-code",
+    "retry-only-on-the-cause",
+    "rerun-kind-not-count",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A test that fails and then passes on the same commit and environment is a flake by definition; no probabilistic score is needed at low volume.",
+   "quote": "A file that fails, then passes on the same commit and leg, is a flake by definition. No score is needed.",
+   "limits": "Bayesian scoring needs volume; at a few flakes a week it is not worth it.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "tag-timing-failures-load-bound",
+    "check-the-scoring-instrument",
+    "in-run-retry-flake-definition-misses",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Quarantine a flagged test out of the blocking pipeline but keep running it elsewhere, and reintroduce it after it stays healthy for a configured period.",
+   "quote": "If a test remains healthy for a configured period, we remove it from quarantine and reintroduce it.",
+   "limits": "Period not given; the shipped Bitbucket product documents no automatic exit.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "probation-for-new-checks",
+    "bind-check-to-hash",
+    "abandon-unstopped-trial",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Bitbucket flaky detection scores tests 0 to 100 by recency-weighted pass/fail flips, flagging above 80 with at least 10 runs; quarantine is only metadata the build must turn into a skip.",
+   "quote": "Its score runs 0 to 100, counts pass/fail flips and weights recent flips more. By default a test is flagged above 80 with at least 10 runs.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "rerun-failures-on-same-code",
+    "small-gaps-need-intervals",
+    "flaky-tests-are-common",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Quarantine that skips and never reruns rots; silently passing on retry without a record lets flakes pile up.",
+   "quote": "Quarantine that skips and never reruns. Bitbucket's documented quarantine is that, and such lists rot.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "record-first-failure-before-retry",
+    "grader-surfaces-uncertainty",
+    "rerun-failures-on-same-code",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each quarantine entry an expiry date in config; on expiry the test rejoins the blocking set, so the tool holds the agreement instead of memory.",
+   "quote": "give each entry an expiry date in the config, beside a known-bug line. On expiry the file rejoins the blocking pack with no health tracking.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "probation-for-new-checks",
+    "freeze-memory-before-scoring",
+    "benchmark-contamination",
+    "post-cutoff-and-leak-filter"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag a test whose duration sits near its per-file timeout as a timing-flake candidate.",
+   "quote": "A file whose seconds sit near the per-file timeout is a timing-flake candidate (inferred",
+   "limits": "Inferred by the note.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "tag-timing-failures-load-bound",
+    "flag-unseen-failure-lines",
+    "checks-judged-by-action",
+    "per-check-run-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In agent-generated test evaluation, disqualify a generated test that flips when rerun against a correct implementation, so discordant cells are not noise.",
+   "quote": "a generated test that flips when rerun against a correct implementation should be disqualified.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "count-per-task-when-seeds-share-noise",
+    "self-vs-self-noise-floor",
+    "passing-code-still-erodes",
+    "delete-setup-statement-probe"
+   ]
+  }
+ ]
+}

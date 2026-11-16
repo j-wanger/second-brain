@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/arxiv-org-abs-2504-16777.md",
+ "in_scope": true,
+ "summary": "Notes on 'Systemic Flakiness' (EASE 2025): flaky test failures co-occur in groups with shared causes, found by clustering failing-run sets.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Clustering 810 flaky tests by co-failing runs found 45 groups in 10 of 22 projects; 606 of 810 flaky tests (75%) sit in a group, mean 13.5 tests per group.",
+   "quote": "45 groups in 10 of 22 projects. 606 of 810 flaky tests (75%) sit in a group; mean 13.5 tests and 2.9 test classes per group.",
+   "limits": "Pooled over tests: 12 of 22 projects had no group, and three projects supply 402 of the 606 grouped tests; Java only, one dataset.",
+   "candidates": [
+    "group-failures-by-first-line",
+    "rerun-kind-not-count",
+    "throttling-exposes-hidden-flakes",
+    "mutant-strategy-groups"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Flaky failures co-occur and share one cause, so group co-failing tests and plan one class fix rather than fixing or quarantining them one at a time; retry-to-green hides the shared cause.",
+   "quote": "The authors ask whether flaky failures co-occur and share one cause, so one fix clears many.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "crashes-never-forgiven-by-retry",
+    "retry-known-flakes-on-clean-machine",
+    "four-field-experience-record"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The chosen clustering cut was 0.00 or 0.01 in 7 of 10 projects: most systemic-flaky groups are tests with identical failing runs, so exact grouping suffices.",
+   "quote": "The chosen cut was 0.00 or 0.01 in 7 of the 10 projects. Most groups are tests with identical failing runs.",
+   "limits": null,
+   "candidates": [
+    "throttling-exposes-hidden-flakes",
+    "rerun-failures-on-same-code",
+    "coverage-flake-labels-accurate",
+    "rerun-kind-not-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Group flaky tests by representing each as the set of run IDs where it failed, then group by Jaccard distance (or exact match) of those sets.",
+   "quote": "each flaky test becomes the set of run IDs where it failed. Pairwise Jaccard distance between those sets.",
+   "limits": null,
+   "candidates": [
+    "delete-and-resume-shift-test",
+    "ordered-sign-test-ladder",
+    "collected-equals-executed",
+    "staged-evaluation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Causes over 45 flaky groups: networking 25, outside dependency 14, filesystem pollution 5, timeout 4, unknown 2, clock 1; repairs: look before you leap 20, unknown 14, mocking 7.",
+   "quote": "Over 45 groups: networking 25, outside dependency 14, filesystem pollution 5, timeout 4, unknown 2, clock 1.",
+   "limits": "Java only, one dataset, causes judged by outsiders.",
+   "candidates": [
+    "tests-pass-gate-runs-suite",
+    "llm-flake-classification-near-chance",
+    "gate-in-worktree-before-cleanup",
+    "state-the-score-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Predicting co-failing flaky pairs from static similarity features reached mean R² 0.74 and MCC 0.74, but per project 0.36 to 0.98.",
+   "quote": "Extra trees: mean R² 0.74 and MCC 0.74, per project 0.36 to 0.98.",
+   "limits": "Cross validation runs over test pairs, so a test sits on both sides of the split; scores probably optimistic.",
+   "candidates": [
+    "llm-flake-classification-near-chance",
+    "precise-flake-classifier-missed-faults",
+    "adaptive-attacks-break-defenses",
+    "all-flaky-model-scored-high-f1"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a CI run has two or more failing tests, report them together on one line with each one's cause field and the run's wall time against baseline, so one known-bug entry and one class fix are filed.",
+   "quote": "When a CI leg has two or more failing files, print one line listing them together.",
+   "limits": null,
+   "candidates": [
+    "four-field-experience-record",
+    "prune-by-chance-still-hidden",
+    "retry-only-on-the-cause",
+    "known-failures-with-retire-when"
+   ]
+  }
+ ],
+ "none_reason": null
+}

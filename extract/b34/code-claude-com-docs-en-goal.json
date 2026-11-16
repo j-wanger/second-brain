@@ -1,0 +1,88 @@
+{
+ "source": "notes/items/code-claude-com-docs-en-goal.md",
+ "in_scope": true,
+ "summary": "Study of Claude Code's /goal command: a session-scoped prompt Stop hook where a fresh small model judges a completion condition after each turn.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Decide task completion with a fresh model rather than the one doing the work, and hold the done condition outside the conversation so it survives resume and compaction.",
+   "quote": "completion is \"decided by a fresh model rather than the one doing the work\". It also holds the condition outside the conversation, so it survives resume.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "persist-state-before-context-loss",
+    "handoff-tickets-omit-progress",
+    "record-marks-own-completion",
+    "record-and-replay-model-calls"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A completion evaluator that calls no tools judges only what the transcript shows, so it can accept an agent's claim such as \"all tests pass\"; users must name the proof in the condition.",
+   "quote": "The evaluator calls no tools. It judges only what the transcript shows, so the docs tell users to name the proof in the condition",
+   "limits": "Acceptance of printed claims is inferred from the docs, not tested.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "independent-verifier",
+    "record-marks-own-completion",
+    "keep-private-values-out-of-context",
+    "event-driven-capped-reminders",
+    "ci-failure-digest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the done condition is not met, feed the evaluator's reason back as the agent's next instruction; return a structured verdict {ok, reason, impossible} with an impossible exit.",
+   "quote": "The model returns JSON `{ok, reason, impossible}`. Not met: the reason becomes the next instruction. Met or impossible: the goal clears with an achieved or failed entry.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "answers-code-reads-go-through-typed-tools",
+    "bounded-correction-rounds",
+    "check-crash-goes-to-operator",
+    "probe-backed-critic",
+    "structured-validation-feedback"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A turn limit written as text and judged by a model is not a bound; a hard bound needs a counter, and a cap that resets on every tool call never fires for an agent rerunning tests.",
+   "quote": "\"Stop after 20 turns\" is enforced by the evaluator's reading, not a counter. A done gate needs its own round counter. The eight-block cap resets on every tool call",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "guard-the-boundary-out-of-reach",
+    "obvious-fix-recovers-most-loop-gain",
+    "event-driven-capped-reminders",
+    "turn-limit-wrap-up-then-abort",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Defer completion evaluation while background work runs, with check-in turns after 30 minutes that double to 1 h then 2 h, at most three between user prompts.",
+   "quote": "After 30 minutes of waiting, a check-in turn asks Claude to read task output, keep waiting, or fix stuck tasks. Intervals double to 1 h, then 2 h. At most three idle check-ins run between user prompts.",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "stall-watchdog-killed-or-hung",
+    "summary-claim-attribution-check",
+    "event-driven-capped-reminders",
+    "independent-review-beats-self-gates"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A completion gate fits a task with an end state; a standing priority has no done state, so a done evaluator on it would spin or clear on a guess.",
+   "quote": "A goal is a stop condition, and a standing priority has no done state. The evaluator would spin or clear on a guess.",
+   "limits": "Note author's inference.",
+   "candidates": [
+    "record-marks-own-completion",
+    "event-driven-capped-reminders",
+    "standing-gradeability-sweep",
+    "flag-tests-failing-on-guessed-names"
+   ]
+  }
+ ],
+ "none_reason": null
+}

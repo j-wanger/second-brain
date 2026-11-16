@@ -1,0 +1,189 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-09802.md",
+ "in_scope": true,
+ "summary": "Paper measuring what one stale line in AGENTS.md/CLAUDE.md costs coding agents in behaviour when task pass rates stay equal, across stale, corrected and removed arms.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Pass rates hide the cost of stale instruction files; measure agent behaviour (dead-path tool calls, tokens) not only task success.",
+   "quote": "They argue that pass rates hide the cost, so they measure behaviour.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "token-shares-mislead-on-dollars",
+    "keep-loaded-context-small",
+    "count-loaded-tokens-apart",
+    "token-cuts-raised-billed-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stale instruction lines drove dead-path use in 78/80 (Command) and 55/80 (Procedure) runs, and 0 when corrected.",
+   "quote": "Dead-path use was 78/80 (Command) and 55/80 (Procedure) when stale, and 0 when corrected.",
+   "limits": "Haiku 5.5 and Sonnet 5.5 in Claude Code; 732 runs over 22 bugs.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "replay-from-flagged-step",
+    "fixed-boundary-over-approvals",
+    "split-elevated-setup-from-runner",
+    "evaluate-memory-over-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing the stale line instead of correcting it left 1/80 and 20/80 dead-path use; agents guessed the old folder from the layout.",
+   "quote": "Removal left 1/80 and 20/80; agents guessed the old folder from the layout.",
+   "limits": null,
+   "candidates": [
+    "drop-stale-before-exposure",
+    "abstain-when-unsupported",
+    "evaluate-memory-over-time",
+    "stale-use-probe",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fix rates were equal in every arm (stale, corrected, removed).",
+   "quote": "Fix rates were equal in every arm.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "length-matched-placebo-text",
+    "select-changes-with-the-deployed-agent",
+    "substitute-evaluators-pick-worse-repairs",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The only effort cost was Sonnet on the Command case: 7.8 vs 5.8 tool calls.",
+   "quote": "The only effort cost was Sonnet on Command: 7.8 vs 5.8 calls. The paper calls it exploratory.",
+   "limits": "Exploratory; one model, one case.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "no-effort-not-cheapest",
+    "check-the-scoring-instrument",
+    "grade-by-world-evidence",
+    "requested-model-ignored"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The stale test command ran zero tests in 40/40 Sonnet runs, and a pipe through tail hid the exit code.",
+   "quote": "The stale command ran zero tests in 40/40 Sonnet runs. A pipe through `tail` hid the exit code.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "run-log-as-git-notes",
+    "logged-command-wrapper",
+    "check-the-scoring-instrument",
+    "exit-cuts-piped-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count a verify step only when output shows 'N passed' and no 'no tests ran'; the stop check should judge its own exit code and test count rather than trust the agent's shell.",
+   "quote": "A verify step counts only with \"N passed\" and no \"no tests ran\".",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "record-marks-own-completion",
+    "check-the-scoring-instrument",
+    "refuse-pass-without-run-evidence",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents recovered from stale lines in 130/133 encounters, median two calls, but only 21 reports named the mismatch and no run edited the instruction file.",
+   "quote": "Agents recovered in 130/133 encounters, median two calls. Only 21 reports named the mismatch. No run edited the file.",
+   "limits": null,
+   "candidates": [
+    "passing-code-still-erodes",
+    "open-process-patches-larger",
+    "measure-checker-on-a-panel",
+    "overfit-patches-less-covered",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Rule text rots unseen because agents work around stale lines without repairing or reporting them; a tool acting at the moment does not rot that way.",
+   "quote": "Text rots unseen; a tool acting at the moment does not.",
+   "limits": null,
+   "candidates": [
+    "drop-stale-before-exposure",
+    "enforce-advice-at-action-points",
+    "check-the-scoring-instrument",
+    "dry-run-rule-over-history",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing the correct test command cost the most tokens: 352k, versus 278k stale and 303k corrected; cut unused text but keep correct pointers on the agent's path.",
+   "quote": "Removing the correct test command cost the most tokens on Command: 352k, vs 278k stale and 303k corrected.",
+   "limits": "One model, one case.",
+   "candidates": [
+    "no-weighted-composite-score",
+    "policy-ablation-differs-by-domain",
+    "regularize-search-moves",
+    "holdout-matches-the-claim",
+    "unregularized-search-overfit-evolve-set"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The study's own trajectory classifiers failed silently: a dropped detector check changed 19 runs, and a missed usage-limit regex labelled 480 failed attempts as agent errors.",
+   "quote": "The usage-limit regex also missed, so 480 failed attempts were labelled agent errors.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "keep-loaded-context-small",
+    "trim-check-output-to-errors",
+    "independent-verifier",
+    "model-sabotaged-hack-classifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate any trajectory classifier against hand-labelled runs before trusting its counts.",
+   "quote": "Check any trajectory classifier against hand-labelled runs first (A5).",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "hand-audit-automatic-matcher",
+    "dry-run-rule-over-history",
+    "enforce-advice-at-action-points",
+    "handoff-checks-for-any-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Scanning backticked path tokens against git history to find stale lines is noisy: 1121 of 2870 tokens never existed, and reviewers confirmed only 19 of 43 once-existing paths.",
+   "quote": "1121 of 2870 tokens never existed, and two reviewers confirmed only 19 of 43 once-existing paths.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "validate-copy-out-paths",
+    "bound-eval-sandbox-by-information",
+    "trajectory-scans-missed-cheating",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A stale procedure line that names no missing file cannot be caught by a path checker; correct it in the same change that moves the procedure.",
+   "quote": "A path checker cannot catch it, because the line names no missing file.",
+   "limits": null,
+   "candidates": [
+    "score-each-demand",
+    "checker-blind-to-unencoded-demands",
+    "measure-checker-on-a-panel",
+    "two-by-two-checker-grid",
+    "bind-check-to-hash"
+   ]
+  }
+ ]
+}

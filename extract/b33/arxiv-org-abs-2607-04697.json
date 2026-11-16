@@ -1,0 +1,66 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-04697.md",
+ "in_scope": true,
+ "summary": "A paper measuring how often concurrent AI-agent pull requests overlap and textually conflict, plus the note author's re-analysis and a same-method replay on a multi-agent repo.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Of 33,596 agent pull requests, 79.4% overlapped another; replayed pairs conflicted textually 19.8% same-agent (119/601) and 41.7% cross-agent (48/115).",
+   "quote": "Results: 79.4% of pull requests overlap another at zero padding. Cross-agent pairs are 0.5% of overlapping pairs. Textual conflict rate: 19.8% same-agent (119/601), 41.7% cross-agent (48/115).",
+   "limits": "Replay merges two heads without the base tip, so main drift may count as inter-PR conflict (inferred); one pair per repo.",
+   "candidates": [
+    "pairwise-outcome-conflict-rate",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The headline that 84.4% of conflicted files are source is driven by one repo: two pairs held 1,140 of 1,646 files; without them source is 66% of 506, and 34% of conflicting pairs touched no source.",
+   "quote": "By pair, 56 of 167 conflicting pairs (34%) touched no source file. Their files were package.json, lockfiles, CHANGELOG, README, CI config and agent instruction files.",
+   "limits": "Note author's re-analysis of the replication data.",
+   "candidates": [
+    "interquartile-mean-aggregate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one repo with parallel agent lanes, committed generated docs and shared ledgers caused most merge conflicts: 73 of 90 conflicted merges touched two generated files, 18 of 90 touched any code or test file.",
+   "quote": "73 of 90 touched `docs/code-map.md` or `docs/requirements-tree.md`.",
+   "limits": "One repository; textual conflicts only.",
+   "candidates": [
+    "single-writer-agents",
+    "note-what-the-record-lacks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure pairwise merge conflicts deterministically by replaying git merge-tree --write-tree on two heads: exit 0 clean, exit 1 conflict, parse conflicted paths and types.",
+   "quote": "`git merge-tree --write-tree A B`. Exit 0 is clean, exit 1 is a conflict; conflicted paths and `CONFLICT (type)` lines are parsed.",
+   "limits": null,
+   "candidates": [
+    "verdict-from-exit-code",
+    "pairwise-outcome-conflict-rate"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A clean textual merge is not evidence of a safe merge; build and semantic conflicts are unmeasured, so CI on the merge result stays the guard.",
+   "quote": "Do not treat a clean textual merge as safe. Build and semantic conflicts are not measured.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "full-suite-once-on-merge-commit",
+    "coordination-talk-fixes-where-not-what"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not use a union merge driver on a ledger with IDs: two parallel writers can claim the same row ID and a union merge hides it.",
+   "quote": "Inferred: do not use git's union merge driver on REQUIREMENTS.md. Two lanes can claim the same row ID, and a union merge would hide that.",
+   "limits": "Inferred, unmeasured.",
+   "candidates": [
+    "single-writer-agents",
+    "untracked-file-changed-merge-result"
+   ]
+  }
+ ]
+}

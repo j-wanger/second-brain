@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-01129.md",
+ "in_scope": true,
+ "summary": "Notes on Atlassian's RovoDev Code Reviewer (ICSE-SEIP 2026): a zero-shot LLM PR reviewer with a learned actionability filter, evaluated online by code resolution rate.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Code resolution rate: a review comment counts as resolved when the commented lines change in the next commit, a deterministic outcome label from git with no judge.",
+   "quote": "A comment counts as resolved when the commented lines change in the next commit.",
+   "limits": "Any edit to a commented line counts, even unrelated; report as touched, not fixed.",
+   "candidates": [
+    "code-survival-label",
+    "net-change-from-two-tree-counts",
+    "review-lineage-label",
+    "verdict-from-exit-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Online, LLM review comments had a 38.7% code resolution rate against 44.45% for human comments.",
+   "quote": "RovoDev scored 38.7% against 44.45% for human comments.",
+   "limits": "38.7% is a 7-day rolling value from 10 to 15 July 2025, not a year average; dates in the paper disagree.",
+   "candidates": [
+    "review-agents-skip-design",
+    "comment-leak-hid-equivalence",
+    "review-tools-union-beats-best",
+    "grade-review-by-fix-outcome"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "PRs with LLM review comments had 31% lower median cycle time (14.35 h vs 20.73 h) and 35.6% fewer human comments.",
+   "quote": "PRs with RovoDev comments had a 31% lower median cycle time (14.35 h vs 20.73 h) and 35.6% fewer human comments.",
+   "limits": "Compares PRs that got comments with those that did not; time series has no control; correlation only.",
+   "candidates": [
+    "review-tools-union-beats-best",
+    "review-agents-skip-design",
+    "comment-leak-hid-equivalence",
+    "overfit-patches-less-covered"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In review-prompt ablations, removing written review guidelines cost 5 points of location match, while persona, chain-of-thought, PR text and Jira text each moved results only 1 to 3 points.",
+   "quote": "removing the review guidelines cost 5 points of location match. Persona, chain-of-thought, PR text and Jira text each moved results only 1 to 3 points.",
+   "limits": "Weak ablation (4% human alignment); internal 2,068-change set scored with an LLM similarity judge.",
+   "candidates": [
+    "file-selection-outweighed-the-fix",
+    "answer-prompt-beat-memory-system",
+    "policy-ablation-differs-by-domain",
+    "guards-ablation-voting-backtracking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A ModernBERT actionability filter trained on about 50,000 past comments labelled by whether they led to a code change added 15 to 20 points; the LLM factual-check judge had minimal effect and was expensive.",
+   "quote": "The ModernBERT filter added 15 to 20 points. The LLM factual judge had minimal effect, and the authors call it expensive.",
+   "limits": "Filter needs tens of thousands of labelled outcomes.",
+   "candidates": [
+    "passing-llm-assertions-weak-kill",
+    "comment-leak-hid-equivalence",
+    "embedding-filter-beat-judge-add",
+    "trained-verifier-below-pass-at-k"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make an LLM judge return binary True or False per item rather than a score, to avoid choosing a threshold.",
+   "quote": "gpt-4o-mini as a judge returns True or False per comment. Binary, to avoid choosing a threshold.",
+   "limits": null,
+   "candidates": [
+    "binary-score-search-random",
+    "hack-judge-too-few-positives",
+    "ask-judge-for-borderline-cases",
+    "metric-returns-feedback"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure whether reviewer findings are acted on, split by severity and reviewer model; a finding class with near-zero resolution can stop being written.",
+   "quote": "Splitting the rate by MUST, SHOULD and NOTE, and by reviewer model, tells us whether NOTE and SHOULD output is ever acted on.",
+   "limits": "Inferred.",
+   "candidates": [
+    "checks-judged-by-action",
+    "one-finding-schema",
+    "pin-one-metric-definition",
+    "approve-policy-change-by-new-findings"
+   ]
+  }
+ ],
+ "none_reason": null
+}

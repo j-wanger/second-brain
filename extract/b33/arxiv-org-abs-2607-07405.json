@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-07405.md",
+ "in_scope": true,
+ "summary": "A workshop paper showing thin deterministic pre-write policy gates recover silent policy-violation failures in tau2-bench airline agents, with per-gate audits and negative controls.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On tau2-bench airline with gpt-4o-mini, 78% of failures were silent policy violations: tools executed forbidden but well-formed writes, the agent reported success, and the final state was wrong.",
+   "quote": "On tau2-bench airline with gpt-4o-mini, 78% of failures were this silent kind.",
+   "limits": "One domain, one budget model.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "drift-reported-as-compliance"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deterministic pre-write gates raised task success 29.6% to 42.0% (+12.4pp, P=0.0012), replicated at +12.3pp; pass^5 went 8.0% to 26.0%; gpt-5.2 went 61.2% to 71.6%.",
+   "quote": "success rose 29.6% to 42.0% (+12.4pp, P=0.0012); a disjoint 15-seed replication gave +12.3pp.",
+   "limits": "Gates written from the policy and scored on the same 50 tasks; gpt-5.2 result n=5, unreplicated; workshop paper.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One gate of five carried the lift (right on 161 of 161 fires); another was right on 2 of 42, and removing any of the other four raised success, so a bundle score hid harmful members.",
+   "quote": "`cancellation_eligibility` was right on 161 of 161 fires and is the only gate whose removal lowered success. `baggage_allowance` was right on 2 of 42.",
+   "limits": "Unit of the +3 to +6 removal gains unstated.",
+   "candidates": [
+    "gates-erode-redundant-safeguards",
+    "harness-component-gains-not-additive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Where tools already refuse bad calls (retail), gates scored -4.7pp, mostly from a gate bug blocking corrected retries; on BFCL the gate never fired.",
+   "quote": "on retail, where tools already refuse bad calls, gates scored -4.7pp, mostly from a gate encoding bug that blocked corrected retries. On BFCL the gate never fired.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A prompt addendum teaching recovery from gate rejections lost 2.8pp (McNemar p=0.43); one agent looped against the rejection.",
+   "quote": "a prompt addendum teaching recovery from rejections lost 2.8pp (McNemar p=0.43, `results/phase7_recheck_analysis.md`). On task #39 the agent looped against the rejection.",
+   "limits": "Not significant; not in the paper, from the repo.",
+   "candidates": [
+    "buggy-code-warning-did-not-help",
+    "structured-validation-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run pure, read-only, model-free gates in order before each write; the first rejection returns an error tool message naming the reason instead of executing the write.",
+   "quote": "Gates are pure Python, read-only, and make no model calls. `run_gates` runs them in order and the first rejection wins.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "three-outcome-tool-guardrail",
+    "retrieval-gate-named-rejections"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stateful must-read-before-write gate refuses a write to a record not read this session, and its message names the read to call.",
+   "quote": "it refuses a write to a record not read this session, and its message names the read to call.",
+   "limits": null,
+   "candidates": [
+    "reread-before-injecting",
+    "gate-writes-by-expected-lifespan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report each guard's fire count and precision separately rather than a bundle score; guards that never fire or whose fires are overridden are removal candidates.",
+   "quote": "Reporting a bundle hides harmful members. Report per guard.",
+   "limits": null,
+   "candidates": [
+    "report-rare-class-miss-rate",
+    "gates-erode-redundant-safeguards"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Admit a rule into a deterministic gate only when the action is structured, the tool would accept it silently, the rule is decidable from state, the outcome is checked later, and the failure has happened.",
+   "quote": "The action is structured, the tool would accept it silently, the rule is decidable from repo state, the outcome is checked later, and the failure has actually happened.",
+   "limits": "Adapted by the note author from section 2.3.",
+   "candidates": [
+    "test-admission-gate",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strip gate-rejected calls from the trace before the grader replays the run, so a gated run is not graded on an ungated replay.",
+   "quote": "A second patch removes rejected calls before the grader replays the run.",
+   "limits": null,
+   "candidates": [
+    "hide-later-calls-when-scoring"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "These gates fail open: a gate that throws is treated as allow and the error recorded, suiting a task-success goal rather than a safety boundary.",
+   "quote": "A gate that throws is treated as allow, and the error is recorded in `GateStats`.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "tri-state-gate-result"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/alignment-openai-com-scaling-code-verification.md",
+ "in_scope": true,
+ "summary": "OpenAI Alignment blog post on the Codex code reviewer, tuned for precision, with its rubric, deployment numbers and review code.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A human-facing code reviewer should trade recall for precision, because ignored comments protect nothing.",
+   "quote": "so they traded recall for precision: ignored comments protect nothing.",
+   "limits": null,
+   "candidates": [
+    "comment-leak-hid-equivalence",
+    "grade-review-by-fix-outcome",
+    "secret-scanners-mostly-false-alarms",
+    "review-tools-union-beats-best",
+    "self-editor-blind-to-regressions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Giving the reviewer repo access and code execution, versus diff-only review, caught more critical issues with fewer false alarms; reviewer training improved it further.",
+   "quote": "Giving GPT-5 repo access and code execution caught more critical issues with fewer false alarms.",
+   "limits": "Figure numbers are in images only, unverified.",
+   "candidates": [
+    "place-checks-by-false-positive-bar",
+    "review-lineage-label",
+    "topic-word-scanner-false-alarms",
+    "preview-mass-change-diffs",
+    "weakened-tests-hide-planted-bug"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge each review comment by expected value: P(correct) x saved cost, minus human checking cost, minus P(incorrect) x false-alarm cost; style comments can be negative.",
+   "quote": "P(correct) x saved cost, minus human checking cost, minus P(incorrect) x false-alarm cost.",
+   "limits": null,
+   "candidates": [
+    "comment-leak-hid-equivalence",
+    "flagged-patches-mostly-uncertain",
+    "place-checks-by-false-positive-bar",
+    "strip-comments-from-planted-bugs",
+    "comment-tests-overfit-human-fix"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Training-time verifiers can be over-sensitive while a human-facing reviewer needs high precision; using one verifier for both settings risks failure in both.",
+   "quote": "Using a single verifier for both settings risks failure in both.",
+   "limits": null,
+   "candidates": [
+    "must-and-must-not-verifiers",
+    "first-attempt-and-twin-runs",
+    "verifier-follows-tool-text",
+    "verify-at-stop-before-pr",
+    "reviewer-without-secrets"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A small fraction of the generator's tokens spent on review recovers a large share of known high-severity issues; more budget mostly improves calibration; recall drops faster on model-written code.",
+   "quote": "a small fraction of the generator's tokens already recovers a large share of known high-severity issues, and more budget mostly improves calibration. Recall drops faster on model-written code.",
+   "limits": "Test set holds only human-found issues, so new findings go unscored; figure values unverified.",
+   "candidates": [
+    "grade-review-by-fix-outcome",
+    "extra-verify-stage-mostly-recalibrates",
+    "blind-retries-of-stalled-agent",
+    "keep-loaded-context-small",
+    "failing-runs-spend-more"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In deployment the reviewer commented on 36% of Codex-generated PRs; 46% of those led to a code change (53% on human PRs), over 100k external PRs a day.",
+   "quote": "comments on 36% of Codex-generated PRs; 46% of those lead to a code change (53% on human PRs); over 100k external PRs a day (October 2025).",
+   "limits": null,
+   "candidates": [
+    "obsolete-tests-outlive-their-code",
+    "agent-tests-miss-own-changes",
+    "generated-statements-leaked-fix",
+    "review-tools-union-beats-best",
+    "difficulty-band-reward"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A review rubric flags only discrete bugs introduced by the change that the author would fix, naming provably affected code, and prefers outputting no findings over marginal ones.",
+   "quote": "If there is no finding that a person would definitely love to see and fix, prefer outputting no findings.",
+   "limits": null,
+   "candidates": [
+    "verdict-consistency-checks",
+    "grade-review-by-fix-outcome",
+    "finding-fingerprint-tuple",
+    "checks-judged-by-action",
+    "retired-reference-trace-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the reviewer return a strict schema with a verdict enum and findings carrying confidence, priority and a code location that should overlap the diff, instead of parsing free text.",
+   "quote": "the Claude Code plugin passes a strict schema with",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "verdict-consistency-checks",
+    "cadence-diff-reviewer",
+    "edit-before-create",
+    "label-known-and-new-flakes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Falling back to an empty verdict when review output cannot be parsed is safe only if a human reads it; unattended, unparsed output must count as unread.",
+   "quote": "Codex core's fallback (unparsed text becomes an empty verdict) is safe only because a human reads it.",
+   "limits": null,
+   "candidates": [
+    "audit-loop-exits-from-ledger",
+    "verdict-consistency-checks",
+    "condense-command-output",
+    "verdict-from-exit-code",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Evaluating a reviewer only against known (human-found or planted) issues leaves real new findings unscored.",
+   "quote": "The test set holds only human-found issues, so new findings go unscored.",
+   "limits": null,
+   "candidates": [
+    "survivor-effect-at-check-time",
+    "grade-review-by-fix-outcome",
+    "planted-ground-truth",
+    "reproducers-trigger-bug-half-the-time",
+    "approve-policy-change-by-new-findings"
+   ]
+  }
+ ],
+ "none_reason": null
+}

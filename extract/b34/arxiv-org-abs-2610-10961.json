@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-10961.md",
+ "in_scope": true,
+ "summary": "Paper studying cross-provider code review between coding-agent CLIs, defining when a review run counts as a valid observation and fault-injecting the runtime to find false-success paths.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A review or grader run counts as complete only when input was fully delivered, lifetime bounded, capabilities restricted and a result parsed; partial, cancelled, crashed or malformed runs get a named failure class, never 'no finding'.",
+   "quote": "a review that got partial input, was cancelled, or crashed must not count as \"no finding\".",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "handoff-tickets-omit-progress",
+    "retry-only-on-the-cause",
+    "retry-counts-only-if-rerun-ran",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A deterministic boundary scan with fake child processes found three false-success paths: truncated input still yielded a complete verdict, cancellation during reaping allowed clean completion, and nonzero exit with a well-formed verdict counted complete.",
+   "quote": "a deterministic boundary scan (fake child processes, one case per boundary) found three false-success paths:",
+   "limits": "One proprietary runtime (OpenTerminalAgent); single developer setup.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "deterministic-memory-validator",
+    "guard-the-boundary-out-of-reach",
+    "server-scan-coverage-gaps",
+    "pre-push-range-scan"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Input truncated anywhere from 1% up to all but one character still produced a verdict counted complete; after repair all four cases report input_delivery_failed.",
+   "quote": "Truncated input (1% up to all but one character) still produced a verdict that counted as complete. After repair, all four report `input_delivery_failed`.",
+   "limits": null,
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "enforce-advice-at-action-points",
+    "restraint-rules-ignored",
+    "preregister-runs-keep-failures",
+    "hacks-in-failing-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Recheck the original deadline and cancellation state at the moment a result is accepted, after output is read and the process reaped, so a late cancel cannot become a clean completion.",
+   "quote": "The fix rechecks the original deadline and cancel state through reaping, right before accepting the verdict.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "event-driven-capped-reminders",
+    "bind-check-to-hash",
+    "retry-only-on-the-cause",
+    "reread-before-each-write"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A defect found after 25 records could not be scoped because exit status was not saved per attempt, so all collection restarted at zero.",
+   "quote": "Found after 25 records were collected; exit status was not saved per attempt, so the records could not be scoped and collection restarted at zero.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "score-file-via-exit-trap",
+    "preregister-runs-keep-failures",
+    "record-marks-own-completion",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write a receipt per attempt: exit status, termination reason, times, deadline and cancel state, output validity, input completeness, CLI-reported model id; any missing field makes the attempt ineligible, so later-found bugs can be scoped.",
+   "quote": "It holds exit status, termination reason, times, deadline and cancel state, output validity, input completeness, CLI-reported model id, and runtime source hashes. A missing field makes the attempt ineligible.",
+   "limits": "The note judges full receipts with source hashes as machinery that grows its own bug tail.",
+   "candidates": [
+    "bind-check-to-hash",
+    "retry-only-on-the-cause",
+    "reread-before-each-write",
+    "tests-own-their-data",
+    "filters-carry-inline-tests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Qualifying the runtime surfaced nine more defects, including that the configured model id did not prove which model the CLI actually used; check the run's reported model against the pinned one.",
+   "quote": "Appendix A.A lists nine more defects found while qualifying the runtime, including that the configured model did not prove which model the CLI used.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "ran-flag-and-vacuity-guard",
+    "swallowed-exception-voided-check",
+    "record-harness-version",
+    "context-imports-silently-dropped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce reviewer independence and read-only access before launch: refuse a reviewer from the same provider resource pool before spawn and reject write-enabled launch arguments.",
+   "quote": "Distinct resource pool: a same-pool reviewer is refused before spawn.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "review-lineage-label",
+    "keep-private-values-out-of-context",
+    "reviewer-without-secrets",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Codex in its read-only sandbox attempted writes in 5 of 5 review trials; every write failed and no repository changed.",
+   "quote": "Codex in its read-only sandbox tried to write in 5 of 5 trials; every write failed and no repository changed.",
+   "limits": "Five trials, one CLI.",
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "always-protected-write-paths",
+    "check-the-scoring-instrument",
+    "backend-conformance-suite",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cross-provider review found a material finding in 8 of 20 agent-authored paired turns (95% interval 19 to 64%), judged by one Claude subagent.",
+   "quote": "in 20 agent-authored paired turns, 8 had a material finding (95% interval 19 to 64%), judged by one Claude subagent.",
+   "limits": "Tiny agent-authored sample with a family-overlapping judge; the preregistered skip allocator reports no result.",
+   "candidates": [
+    "record-harness-version",
+    "harness-text-in-user-role",
+    "measure-checker-on-a-panel",
+    "narrow-and-wide-tests",
+    "small-gaps-need-intervals"
+   ]
+  }
+ ]
+}
