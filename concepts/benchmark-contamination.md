@@ -24,3 +24,4 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-16 b18: recall-leak-survives-prompt (evidence+) attached from Shortcutting the Fix; statement unchanged
 - 2026-11-16 b18: leak-inflation-model-specific (evidence+) attached from SWE-Bench Pro Verified; statement unchanged
 - 2026-11-16 b18: private-or-post-cutoff-tasks (technique) attached from Harness or Model?; statement unchanged
+- 2026-11-16 f-b18: leak-inflation-model-specific detached (verifier b18: sandbox answer leaks, not memorised answers); statement unchanged

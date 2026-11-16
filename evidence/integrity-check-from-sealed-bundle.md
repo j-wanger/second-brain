@@ -1,4 +1,5 @@
 ---
+merged_into: regrade-from-recorded-artifacts
 name: Judge integrity as a pure function of a sealed evidence bundle
 kind: technique
 attached_to:
@@ -11,3 +12,4 @@ Sandbox probes write events into a sealed evidence bundle (actions, resource and
 
 ## History
 - 2026-11-16 b18: created from BenchShield
+- 2026-11-16 f-b18: merged into regrade-from-recorded-artifacts (verifier b18: that technique already prescribes re-scoring recorded artifacts with a new checker without rerunning the agent, against a recorded manifest)

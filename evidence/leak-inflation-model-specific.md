@@ -3,7 +3,6 @@ name: Closing answer leaks cut one model's score by 21 points and another's by u
 kind: finding
 attached_to:
   - {to: bound-eval-sandbox-by-information, as: evidence+}
-  - {to: benchmark-contamination, as: evidence+}
 ---
 Isolating the sandbox from answer leaks dropped one model from 78.80% to 57.32% while another barely moved (49.98 to 49.11); of 186 passes lost, 166 had direct hacking evidence and 17 were noise.
 
@@ -12,3 +11,4 @@ Isolating the sandbox from answer leaks dropped one model from 78.80% to 57.32% 
 
 ## History
 - 2026-11-16 b18: created from SWE-Bench Pro Verified
+- 2026-11-16 f-b18: benchmark-contamination attachment dropped (verifier b18: inflation came from reading answers through git history and the network in the sandbox, not from training memorisation)

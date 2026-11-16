@@ -7,7 +7,8 @@ attached_to:
 Grade each task with several code verifiers over the final state of files and mock services, each tagged expected output or incorrect behavior that must not happen (often exact counts); strict pass needs every one.
 
 ## Sources
-- notes/items/arxiv-org-abs-2607-25398.md: 824 verifiers, 3 to 27 per task, 72% expected output and 28% incorrect behavior; the reward file holds the mean per-criterion score while the paper ranks on strict pass; two must-not verifiers pass when their input is missing (the case to avoid)
+- notes/items/arxiv-org-abs-2607-25398.md: 824 verifiers, 3 to 27 per task, 72% expected output and 28% incorrect behavior; the reward file holds the mean per-criterion score while the paper ranks on strict pass
 
 ## History
 - 2026-11-16 b18: created from HANDBOOK.md
+- 2026-11-16 f-b18: HANDBOOK.md fail-open must-not detail moved to guard-fails-closed Implementations (verifier b18)

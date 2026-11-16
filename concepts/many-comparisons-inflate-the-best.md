@@ -21,3 +21,4 @@ When several variants are compared in one round, chance wins add up across them,
 - 2026-11-16 b11: cross-fit-select-and-score (technique) attached from Repairs for Whom; statement unchanged
 - 2026-11-16 b18: refined with Engineering Reliable Coding Agents; statement unchanged
 - 2026-11-16 b18: refined with VibeMemBench; statement unchanged
+- 2026-11-16 f-b18: holm-across-round-comparisons (technique) attached from codeprobe, DreamBench-SWE and Token Reduction Is Not Cost Reduction (verifier b18: missed item); statement unchanged

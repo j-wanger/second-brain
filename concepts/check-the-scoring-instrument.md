@@ -68,3 +68,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 f-b17: other Implementations glosses shortened for room (some detail cut); statement unchanged
 - 2026-11-16 b19: refined with the reproducible offline eval paper (counted line; two glosses shortened for room, content kept); staged-tool-state-replay and generated-task-solvable-gate attached; statement unchanged
 - 2026-11-16 b19: refined with the judge input-assurance paper (counted line); renderer-dropped-tool-calls and render-structured-only-message attached; statement unchanged
+- 2026-11-16 f-b18: integrity-check-from-sealed-bundle (technique) merged into regrade-from-recorded-artifacts (verifier b18: near-duplicate node); statement unchanged

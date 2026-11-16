@@ -54,3 +54,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-16 f-b14: five counted-tail glosses shortened to stay under the body cap after the R2E-Gym entry was added; content kept; statement unchanged
 - 2026-11-16 b16: refined with Large Language Monkeys (counted line); statement unchanged
 - 2026-11-16 b16: scaffold-leaked-benchmark-examples (evidence+) attached from the Holistic Agent Leaderboard; statement unchanged
+- 2026-11-16 f-b18: memory-scoped-per-repo-and-cut (technique) attached from VibeMemBench (verifier b18 missed item); statement unchanged
