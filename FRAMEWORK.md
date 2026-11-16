@@ -82,7 +82,7 @@ Provisional: a concept has at most one parent, so the hierarchy is a tree Jake c
 |---|---|
 | Project | Jake's own work |
 | Experiment | Something to try |
-| State | Jake's read and sign-off state per concept |
+| State | Jake's read and sign-off state per concept. Stored in the Concept Atlas page's database (collection `state`, one document per concept slug: state, the exact statement agreed, time). Agreed holds only while the current statement equals the agreed one. |
 
 | Edge | Connects | Comes from |
 |---|---|---|
