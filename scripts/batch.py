@@ -1,5 +1,5 @@
 # batch.py: the clerk steps of a batch, as code.
-#   ./sb batch open  B src1 src2 ...   write runs/B.json (sources, process sha, start commit) and commit it
+#   ./sb batch open  B [src ...]        (sources default to runs/plan.json) write runs/B.json (sources, process sha, start commit) and commit it
 #   ./sb batch close B "report"        regenerate INDEX, lint --batch B, record the outcome, commit the batch
 #   ./sb batch fix   B "report"        regenerate INDEX, lint, commit the verifier fixes (batch f-B) and review/verify-B.jsonl
 # Commits only the store paths and this batch's extraction folder, so parallel extractors are not swept in.
@@ -20,7 +20,7 @@ def commit(paths, msg):
 cmd, B = sys.argv[1], sys.argv[2]
 mp = P('runs', f'{B}.json')
 if cmd == 'open':
-    srcs = sys.argv[3:]
+    srcs = sys.argv[3:] or next(b['sources'] for b in json.load(open(P('runs', 'plan.json'))) if b['id'] == B)
     missing = [s for s in srcs if note_text(s) is None]
     if missing: sys.exit(f'sources not found: {missing}')
     sha = hashlib.sha256(open(P('PROCESS.md'), 'rb').read()).hexdigest()[:12]
