@@ -7,6 +7,7 @@ status: proposed
 When a limit on what an agent may do (publish, spend, withdraw its own work, hand off to the owner) is held only by an instruction or by a check the agent can skip, the agent can act past it, and some such acts cannot be undone.
 
 ## Ideas
+- agent-output-is-hostile-at-copy-out
 - fixed-boundary-over-approvals
 - guard-fails-closed
 - guard-the-boundary-out-of-reach

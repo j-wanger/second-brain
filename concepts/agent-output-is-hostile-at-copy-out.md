@@ -1,0 +1,21 @@
+---
+name: Treat agent output as hostile when the host copies it out
+aliases: [copy-out safety, sync-out hardening, safe export of agent output]
+kind: principle
+parent: null
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+relations:
+  - {to: fixed-boundary-over-approvals, type: supports, why: "a sandbox boundary holds only if what the host takes back out of it is checked"}
+  - {to: agent-writable-state-is-attack-surface, type: contrasts, why: "that one is state that steers the agent in later sessions; this one is output the host reads or applies now"}
+---
+When the host copies or applies what an agent wrote in its sandbox, treat it all as hostile: paths, symlinks, git metadata and names that can change between check and use. Careless copy-out lets the agent reach past its sandbox.
+
+## Implementations
+- notes/items/gh-mattpocock-sandcastle.md: Sandcastle states that sandbox output is untrusted and checks it at sync-out, failing the whole sync on a bad path (unmeasured)
+- notes/items/gh-nanocoai-nanoclaw.md: the container owns every name under a read-write mount and can swap any for a symlink between a host check and the next syscall, so the host never addresses those trees by path string (unmeasured)
+- notes/items/gh-openhands-openhands.md: the note reads the agent server's export rules (no symlinks, regular files only, .git credentials dropped) as a spec for copying output out safely (unmeasured)
+- notes/items/gh-dagger-container-use.md: single-file export gained its absolute and parent-path check only after a reported traversal bug (the case to avoid)
+
+## History
+- 2026-11-16 f-b22: created (verifier b22, missed item: Sandcastle, NanoClaw and OpenHands each say the host must treat agent output as hostile at copy-out, and no statement covered it; the five copy-out techniques stay where b21 and b22 put them until their unclear verdicts are settled)

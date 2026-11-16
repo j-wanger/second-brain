@@ -53,3 +53,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b22: refined with Symphony (counted line); statement unchanged
 - 2026-11-16 b23: wait-only-on-accepted-delete (technique) attached from CPython os_helper; statement unchanged
 - 2026-11-16 b23: refined with CPython os_helper (counted line); GitHub Actions line shortened for room, content kept; statement unchanged
+- 2026-11-16 f-b22: guarded-rerun-green-rate-rise (evidence+) detached (verifier b22, log 2780: a per-attempt green rate rises with reruns themselves, so it does not bear on retrying by cause); statement unchanged

@@ -16,6 +16,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - notes/items/gh-nicobailon-pi-subagents.md: the acceptance-report parser canonicalizes synonyms and snake_case, which makes "the report was valid" fuzzy; the note keeps its own checker strict (the case to avoid)
 - bound: notes/items/gh-tintinweb-pi-subagents.md: structured output is a tool whose input schema is the caller's, but the platform cannot force the call, so it relies on validation errors and one retry prompt
 - notes/items/gh-tintinweb-pi-subagents.md: workflow children with no schema get only a text block saying no person reads it, return only the answer (the case to avoid; unmeasured)
+- notes/items/gh-mattpocock-sandcastle.md: answers come as the last tagged block in stdout, validated strictly against a schema with no tolerant parsing, and a failure carries the session id for a resume (the text route, hardened; unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -29,3 +30,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 f-b15: the no-schema answer-only text block split out of the tintinweb bound into its own case-to-avoid line (verifier b15: a text instruction is the route the idea warns against, not a condition where typed tools fail); statement unchanged
 - 2026-11-16 b22: strict-parse-error-carries-session (technique) attached from Sandcastle; statement unchanged
 - 2026-11-16 b23: proposal-schema-with-evidence-ids (technique) attached from RSI-Flow; statement unchanged
+- 2026-11-16 f-b22: strict-parse-error-carries-session (technique) detached and replaced by an Implementations line marking it the text route hardened by strict validation (verifier b22, log 2712); statement unchanged
