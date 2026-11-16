@@ -21,6 +21,9 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - notes/items/arxiv-org-abs-2603-13428.md: passing patches misplaced a check, deleted an API, or degraded a typed field and duplicated 35 lines (hand-picked)
 - notes/items/arxiv-org-abs-2603-13428.md: check duplicated helpers by code (duplicate-block counts, new exports against the interface), not tests (unmeasured)
 - +5 more like these: notes/items/gh-mrzoyo-deslop-gpt.md (unmeasured); notes/items/arxiv-org-abs-2608-03392.md (fixes pile up as rules; measure structural cost, unmeasured); notes/items/arxiv-org-abs-2603-27745.md (dual functional and structural oracle); notes/items/gh-scanaislop-aislop.md (scanner for agent leftovers); notes/items/gitnation-com-contents-dead-code-shouldnt-exist-how-we-removed-28k-lines-of-code.md (dead-code CI gate, unmeasured)
+- +4 more like these: notes/items/gh-mrzoyo-deslop-gpt.md (unmeasured); notes/items/arxiv-org-abs-2608-03392.md (fixes pile up as rules; measure structural cost, unmeasured); notes/items/arxiv-org-abs-2603-27745.md (dual functional and structural oracle); notes/items/gh-scanaislop-aislop.md (scanner for agent leftovers)
+- notes/items/ona-com-stories-knip-automation.md: scheduled agents remove dead code, said to waste agent tokens and add context noise (unmeasured)
+- notes/items/uber-com-us-en-blog-ai-code-cleanup.md: dead code is said to make agent sessions longer and dearer (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -43,3 +46,5 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-16 b38: refined with aislop (counted line); statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
 - 2026-11-16 b39: reachability-cleanup-removed-28k-lines (evidence+), rerun-dead-code-scan-until-clean and drop-test-entries-from-reachability (technique) attached from the Sentry dead-code talk; refined (counted line); statement unchanged
+- 2026-11-16 b40: refined with Ona's Knip automation post (overflow line); statement unchanged
+- 2026-11-16 b40: refined with Uber's AutoClean post (overflow line); statement unchanged

@@ -55,3 +55,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
 - 2026-11-16 b41: refined with ADAS; statement unchanged
 - 2026-11-16 b41: refined with the silent CI failures study (counted line); statement unchanged
+- 2026-11-16 b40: time-ordered-splits (technique) attached from Google's speculative testing paper; statement unchanged

@@ -26,6 +26,8 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/matklad-github-io-2022-03-26-self-modifying-code-html.md: a derived file no change commits needs no freshness check; generating it on read keeps it current by construction (inferred, unmeasured)
 - bound: notes/items/nx-dev-docs-concepts-sync-generators.md: commit a derived file when a foreign tool reads it from disk; generate on read only when your own tools read it
 - notes/items/alatas-dev-blog-ai-agents-made-my-personal-github-repo-need-a-merge-queue-html.md: with up-to-date branches required, each merge moves main and forces a rebase and CI re-run on every other approved PR; the cost is handoff latency (unmeasured)
+- notes/items/tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck.md: agents make writing changes cheap, not landing them; queue entries, retries and breakage add up (vendor synthesis, unmeasured)
+- notes/items/tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck.md: cut shared generated files every lane rewrites, so lanes touching disjoint files invalidate each other less (unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -42,3 +44,5 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 b39: refined with matklad's self-modifying code post; statement unchanged
 - 2026-11-16 b39: bounded with the Nx sync generators docs; sync-check-after-every-edit-slow (evidence+) attached; statement unchanged
 - 2026-11-16 b41: refined with the spool merge-queue post; merge-queue-kept-throughput (evidence+), green-on-main-keeps-queue-head and test-rebased-head-in-runner (techniques) attached; statement unchanged
+- 2026-11-16 b40: content-addressed-record-ids (technique) attached from Radicle's protocol guide; statement unchanged
+- 2026-11-16 b40: refined with Tian Pan's merge-queue post (two overflow lines); refused-lands-mostly-races (evidence+) and parallel-queues-for-independent-changes (technique) attached; statement unchanged

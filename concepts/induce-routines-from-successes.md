@@ -52,3 +52,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
 - 2026-11-16 f-b32: 2607-10113 counted-entry gloss gets back 'curated or' and 'write-time abstraction beats read-time summarization' (verifier b32, log 4207: the b32 refine dropped another source's separate claim for room); statement unchanged
 - 2026-11-16 f-b32: verifier-logs-raised-skill-gain attached as evidence- (verifier b32, log 4206: failure-informed skills beat success-pattern skills by 6.7 points); the Letta bound line it duplicated removed; statement unchanged
+- 2026-11-16 b40: distilled-lessons-below-no-memory (evidence-) and experiential-memory-beat-raw-on-tau2 (evidence+) attached from Memory Tax; statement unchanged

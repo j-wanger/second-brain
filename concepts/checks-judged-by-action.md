@@ -59,3 +59,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b39: prose-regex-linter-false-positive-tax (evidence+) attached from ctxlint; statement unchanged
 - 2026-11-16 b39: reasoned-suppressions-unfired-rules (technique) attached from ctxlint; statement unchanged
 - 2026-11-16 b41: refined with the ContextCov paper; statement unchanged
+- 2026-11-16 b40: in-source-suppression-raised-pass-rate (evidence+) attached from Slack's flaky-test post; statement unchanged

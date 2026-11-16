@@ -19,7 +19,7 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: Flakinator moves a flagged test out of the blocking pipeline but keeps running it elsewhere, and reintroduces it after a configured healthy period (vendor claim; period not given)
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: Bitbucket's shipped quarantine is only metadata the build must turn into a skip, with no documented automatic exit; such lists rot (the case to avoid)
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: give each quarantine entry an expiry date in config, so on expiry the test rejoins the blocking set without anyone remembering (unmeasured)
-- +5 more like these: notes/items/docs-openclaw-ai-help-testing-writing-tests.md (test-line grants with no exit; avoid, inferred); notes/items/factory-ai-using-linters-to-direct-agents.md (rules never retired; avoid); notes/items/gh-python-cpython-blob-main-tools-build-compute-changes-py.md (entries name their source failure; proposed); notes/items/gh-rwx-research-captain.md (quarantined tests still run); notes/items/gh-mizchi-mutator.md (stale accepted mutants reported, unmeasured)
+- +6 more like these: notes/items/docs-openclaw-ai-help-testing-writing-tests.md (test-line grants with no exit; avoid, inferred); notes/items/factory-ai-using-linters-to-direct-agents.md (rules never retired; avoid); notes/items/gh-python-cpython-blob-main-tools-build-compute-changes-py.md (entries name their source failure; proposed); notes/items/gh-rwx-research-captain.md (quarantined tests still run); notes/items/gh-mizchi-mutator.md (stale accepted mutants reported, unmeasured); notes/items/slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression.md
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)
@@ -47,3 +47,4 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
 - 2026-11-16 b39: dead-entries-in-reasoned-exemption-list (evidence+) attached from ctxlint; statement unchanged
 - 2026-11-16 b39: run-alone-did-not-cure-flake (evidence+) attached from GitHub's flaky-builds post; statement unchanged
+- 2026-11-16 b40: refined with Slack's flaky-test post (counted line, bare path for room: suppress in source through a ticket-linked commit, give each quarantine an expiry); rate-filter-hid-test-state-changes and re-enabling-suppressed-tests-hard (evidence+) attached; statement unchanged

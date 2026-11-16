@@ -27,3 +27,4 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - 2026-11-16 s2: hub review v2 applied (signed off): hub memory-recall-misses
 - 2026-11-16 b30: library-transition-operators (technique) attached from the skill-library lifecycle survey; statement unchanged
 - 2026-11-16 b31: refined with Basic Memory; statement unchanged
+- 2026-11-16 b40: write-back-queries-and-evidence (technique) attached from Memory Tax; statement unchanged

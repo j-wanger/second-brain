@@ -8,6 +8,8 @@ On one repo, a context-file warning that the full suite takes 20 minutes cut an 
 
 ## Sources
 - notes/items/arxiv-org-abs-2607-27250.md: Table 2; the author flags it as exploratory
+- notes/items/addyosmani-com-blog-audit-your-agent-files.md: the post's summary of the same ablation, 288 runs, correctness flat within about 10 to 15 points; exploratory (n=4, p=0.25)
 
 ## History
 - 2026-11-16 b30: created from the two-agent context-file ablation
+- 2026-11-16 b40: Sources line from Osmani's agent-file audit post

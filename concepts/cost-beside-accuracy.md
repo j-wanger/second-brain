@@ -72,3 +72,6 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b36: outcome-classed-from-repo-state (technique) attached from gh-aw; statement unchanged
 - 2026-11-16 b38: selection-caught-all-saved-little (evidence+) attached from siftwise; statement unchanged
 - 2026-11-16 b38: reorder-before-deselect (technique) attached from pytest-testmon; statement unchanged
+- 2026-11-16 b40: transition-prediction-recall-vs-random (evidence+) and selector-recall-against-random-same-size (technique) attached from Google's speculative testing paper; statement unchanged
+- 2026-11-16 b40: read-set-selection-ran-few-tests (evidence+) attached from Stripe's selective test execution post; statement unchanged
+- 2026-11-16 b40: equalize-retrieval-scope (technique) attached from Memory Tax; statement unchanged

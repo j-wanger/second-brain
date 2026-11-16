@@ -65,3 +65,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b38: loop-guard-by-commit-title (technique) attached from protobuf's post-merge regeneration script; statement unchanged
 - 2026-11-16 b39: refined with the KiroCrew post (counted line); statement unchanged
 - 2026-11-16 b41: refined with AgentSpec; statement unchanged
+- 2026-11-16 b40: retry-budget-then-escalate (technique) attached from Tian Pan's merge-queue post; statement unchanged

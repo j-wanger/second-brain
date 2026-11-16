@@ -49,3 +49,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
 - 2026-11-16 b39: self-rewriting-generation-test and regenerate-to-temp-and-compare (technique) attached from matklad's self-modifying code post; statement unchanged
 - 2026-11-16 b39: bounded with the Nx sync generators docs; dry-run-overlay-drift-check (technique) attached; statement unchanged
+- 2026-11-16 b40: summary-plus-link-trailer (technique) attached from public-inbox; statement unchanged

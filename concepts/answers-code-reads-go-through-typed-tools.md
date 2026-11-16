@@ -59,3 +59,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b39: verifier-runs-gave-no-verdict and strict-schema-cut-finder-recall (evidence-) and verdict-read-path-recorded (technique) attached from the Kodus recall post; statement unchanged
 - 2026-11-16 b39: refined with the pi post; validate-tool-args-return-errors (technique) attached; statement unchanged
 - 2026-11-16 b39: refined with the Node.js test runner docs; statement unchanged
+- 2026-11-16 b40: typed-versioned-record-names (technique) attached from Radicle's protocol guide; statement unchanged

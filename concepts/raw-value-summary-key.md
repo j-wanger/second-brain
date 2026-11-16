@@ -15,6 +15,7 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - notes/items/arxiv-org-abs-2410-10813.md: LongMemEval keys built from raw text plus extracted user facts beat facts alone; summary values lost accuracy
 - notes/items/arxiv-org-abs-2604-25850.md: the harness optimizer reads a benchmark overview and per-task reports distilled from traces, with raw and cleaned traces kept for drill-down (unmeasured)
 - notes/items/gh-kunchenguid-backpass.md: transcripts are distilled by code (turns verbatim, one line per tool call, outputs truncated, secrets redacted) and the raw path is appended as an escape hatch; 96-99% reduction claimed, unverified
+- notes/items/arxiv-org-abs-2610-34073.md: proposed fix: keep a recovery path, retrieving from raw history alongside memory and reranking jointly (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval, partial overlap with derived-knowledge-checkable-against-origin
@@ -28,3 +29,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-16 b18: verbatim-memory-matched-typed-pipeline (evidence+) attached from DreamBench-SWE; statement unchanged
 - 2026-11-16 b30: each-fixed-context-policy-fails (evidence+) attached from Context Language Models; statement unchanged
 - 2026-11-16 b31: refined with backpass; statement unchanged
+- 2026-11-16 b40: refined with Memory Tax; raw-rag-beat-memory-systems, memory-construction-lost-facts, memory-needs-more-retrieval-rounds and distilled-lessons-below-no-memory (evidence+) and experiential-memory-beat-raw-on-tau2 (evidence-) attached; statement unchanged (signed off; scoping it is left to the owner)

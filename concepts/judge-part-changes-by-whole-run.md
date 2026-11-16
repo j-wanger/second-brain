@@ -22,3 +22,5 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - 2026-11-16 b39: refined with Linear's CI post; linear-ci-wait-flat-as-suite-grew, shard-setup-cut-to-40s, cache-restore-lost-to-rebuild, merged-short-checks-saved-ci, shared-module-registry-biggest-win (evidence+), non-gating-writes-off-critical-path and shard-by-measured-duration (technique) attached; statement unchanged
 - 2026-11-16 b39: refined with the second Linear note; statement unchanged
 - 2026-11-16 b41: refined with the agent PR review-effort paper; statement unchanged
+- 2026-11-16 b40: selected-job-slower-than-sharded-full (evidence+) attached from Google's speculative testing paper; statement unchanged
+- 2026-11-16 b40: queue-arrival-vs-service-rate (technique) attached from Tian Pan's merge-queue post; statement unchanged

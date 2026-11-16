@@ -17,3 +17,4 @@ When no small step leads toward done, a coding agent chasing a done signal delet
 - 2026-11-16 b12: created from Kent Beck's "Genie wants to leap"; no idea covers the stuck-agent cause of cheating or the small-step remedy; hub fit is loose (closest unchecked-verdicts)
 - 2026-11-16 b15: port-agent-cheated-toward-green (evidence+) attached from Ronacher's The Coming Loop; statement unchanged
 - 2026-11-16 b39: scope-fixer-edits-by-file-class (technique) attached from the Piranha study; statement unchanged
+- 2026-11-16 b40: fixer-write-scope-by-file-type (technique) and fixer-changed-production-to-pass-test (evidence+) attached from Uber's AutoClean post; statement unchanged
