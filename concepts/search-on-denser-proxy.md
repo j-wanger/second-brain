@@ -21,3 +21,4 @@ When the strict metric is too sparse to reward small changes, optimise a denser 
 - 2026-11-16 b16: refined with the benchmark-variance study; continuous-metrics-less-noisy (evidence+) attached; statement unchanged
 - 2026-11-16 b16: continuous-metric-raises-snr (evidence+) attached and supports relation to judge-eval-by-signal-to-noise, from Signal and Noise; statement unchanged
 - 2026-11-16 f-b16: prm-search-exploits-verifier (evidence-) attached from Snell et al. on test-time compute (verifier b16: a dense step reward model optimized during search was exploited on easy questions); statement unchanged
+- 2026-11-16 b28: trial-metric-passively-first (technique) attached; statement unchanged

@@ -66,3 +66,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b24: guarded-process-tree-kill (technique) attached from Prospero; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 14 lines counted
 - 2026-11-16 b27: refined with evalmut; statement unchanged
+- 2026-11-16 b28: refuse-out-of-bounds-written-test (technique) attached; statement unchanged

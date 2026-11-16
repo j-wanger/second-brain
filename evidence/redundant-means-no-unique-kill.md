@@ -8,8 +8,12 @@ Call a test redundant only when removing it loses no coverage and no killed muta
 
 ## Sources
 - notes/items/2025-msrconf-org-details-msr-2025-technical-papers-24-understanding-test-deletio.md: Section III-D definition with JaCoCo coverage and PIT mutation score
+- notes/items/gh-se2p-pynguin.md: Pynguin _select_minimal_assertions: greedy set cover over a kill map, prune assertions others cover, drop kill-nothing ones
+- notes/items/gh-se2p-pynguin.md: count tests whose kill set sits inside the union of the others' as a redundancy measure (proposed, not run)
 
 ## History
 - 2026-11-16 b11: created from Understanding Test Deletion
 - 2026-11-16 b11: Sources line from the coverage-effectiveness study
 - 2026-11-16 f-b11: coverage-effectiveness study Sources line removed (verifier b11: the paper does not define test redundancy, and the coverage-selects/kills-judge point is already on measure-checker-on-a-panel)
+- 2026-11-16 b28: Sources line added, from Pynguin
+- 2026-11-16 b28: Sources line added, second line from Pynguin (redundancy count)

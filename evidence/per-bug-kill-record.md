@@ -10,7 +10,9 @@ For each planted bug, record a stable id, a status (Killed, Survived and others)
 ## Sources
 - notes/items/gh-stryker-mutator-mutation-testing-elements.md: the shared mutation-testing report schema; the per-planted-bug use is the note author's proposal, and stable test ids across runs are unverified
 - notes/items/gh-vitest-dev-vitest.md: Vitest's JSON reporter gives per-test assertionResults (title, status, failure messages), from which a mutant-by-test kill matrix follows directly
+- notes/items/gh-stryker-mutator-stryker-js.md: StrykerJS JSON reporter, schema 3.8.4: status set plus killedBy and coveredBy
 
 ## History
 - 2026-11-16 b10: created from the mutation-testing-elements schema
 - 2026-11-16 b24: gained a Sources line from Vitest
+- 2026-11-16 b28: Sources line added, from StrykerJS

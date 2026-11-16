@@ -11,9 +11,11 @@ Before the agent starts, clean untracked files, delete hidden tests, remove ever
 - notes/items/gh-facebookresearch-swe-sweep.md: SWE-sweep deletes every .git, makes a one-commit baseline and runs the agent phase with no network
 - notes/items/openai-com-index-separating-signal-from-noise-coding-evaluations.md: the same paper's guards (single-commit repo, hidden tests removed, hooks disabled), read directly by a second note
 - notes/items/arxiv-org-abs-2512-18552.md: Self-Play SWE-RL deletes .git and commits fresh so the solver cannot read the fix
+- notes/items/gh-microsoft-debug-gym.md: debug-gym removes only the git remote; a TODO asks whether to drop .git, so history stays (the case to avoid)
 
 ## History
 - 2026-11-16 b18: created from SWE-Bench Pro Verified
 - 2026-11-16 b21: Sources line from SWE-sweep; statement unchanged
 - 2026-11-16 b25: Sources line from OpenAI's SWE-bench Pro audit note
 - 2026-11-16 b26: Sources line from Self-Play SWE-RL; statement unchanged
+- 2026-11-16 b28: Sources line added, from debug-gym

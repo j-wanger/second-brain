@@ -444,3 +444,8 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - specificity-from-kill-matrix: tag each planted bug with the one requirement it violates, keep it only if a reference test kills it (preferably only that test), and flag dominant tests
 - contract-filter-on-generated-inputs: add a contract guard on each module's public interface so designed tests asserting on out-of-contract inputs are flagged
 - report-unfiltered-pass: report a designer's unfiltered pass on both correct implementations apart from its kill count, and print caught k of n with the split
+- judge-eval-by-signal-to-noise: run the anchor context K times on the training split and drop mutants caught 0/K or K/K before sign tests; measure first how many sit outside the band
+- practice-on-self-made-tasks: keep a reflective-mutation lesson only if rerunning the agent on the same training module with it catches the missed mutants on 3 of 3 reruns, then test transfer via the sign test on other modules
+- answers-code-reads-go-through-typed-tools: give track T an add_test tool or post-check that refuses a test reaching past the public interface at creation, with a fixed message
+- planted-ground-truth: have an agent add a small feature to each module and keep diffs that fail the shared tests, as an audit split checking that a gene winning on mutants also wins on regressions
+- independent-verifier: generate planted bugs with a model lineage different from the test designer's, and drop any bug equal to a Stryker operator mutant on the same span

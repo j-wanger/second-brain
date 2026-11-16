@@ -15,6 +15,7 @@ Before scoring, check each grading environment: the gold patch passes and the ba
 - notes/items/gh-swe-bench-swe-bench.md: --gold and --no-patch runs through the same grading path
 - notes/items/gh-zlab-princeton-sweeper-bench.md: workflows must fail on the buggy commit and pass on the reference; verifier 0.2% false pass, 99.8% reference pass
 - notes/items/gh-cooperbench-cooperbench.md: check_gradeable.py, through the real grading path
+- notes/items/gh-gair-nlp-openswe.md: polarity only
 
 ## History
 - 2026-11-16 b18: created from Harness or Model?
@@ -26,3 +27,4 @@ Before scoring, check each grading environment: the gold patch passes and the ba
 - 2026-11-16 b24: gained a Sources line from SWEeper-Bench
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 0 lines counted; four Sources lines shortened
 - 2026-11-16 b27: Sources line from the CooperBench repo; one earlier gloss tightened to fit the body cap
+- 2026-11-16 b28: Sources line added, from OpenSWE

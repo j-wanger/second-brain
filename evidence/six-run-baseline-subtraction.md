@@ -8,6 +8,10 @@ Per instance, run the candidate tests, the reference tests and the bare existing
 
 ## Sources
 - notes/items/arxiv-org-abs-2406-12952.md: SWT-Bench src/run_evaluation.py run_instance; the bare suite gives a baseline to subtract
+- notes/items/gh-logic-star-ai-swt-bench.md: repo run_evaluation.py; base_pre/base_post is the control
+- notes/items/gh-logic-star-ai-swt-bench.md: missing or errored-after tests are an unmatched bucket
 
 ## History
 - 2026-11-16 b25: created from SWT-Bench
+- 2026-11-16 b28: Sources line added, from the SWT-Bench repo
+- 2026-11-16 b28: Sources line added, second line from the SWT-Bench repo (unmatched bucket)

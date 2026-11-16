@@ -28,3 +28,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-16 b21: paired-replay-every-pair-wins (technique) attached from dsh-soul; statement unchanged
 - 2026-11-16 b23: refined with Gear; statement unchanged
 - 2026-11-16 b25: few-shot-method-split-by-model (evidence+) attached from TDD-Bench Verified; statement unchanged
+- 2026-11-16 b28: shadow-runs-on-live-sample (technique) attached; statement unchanged

@@ -21,6 +21,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - notes/items/gh-ethz-spylab-agentdojo.md: environments are data files with placeholders filled per attack; every user task is crossed with every injection task (unmeasured)
 - notes/items/gh-harbor-framework-terminal-bench-2.md: a setup script plants the defect, such as a commit left on a detached HEAD, and the verifier compares file hashes against the planted versions (unmeasured)
 - +5 more like these: notes/items/arxiv-org-abs-2404-09952.md (equivalent plants are uncatchable, unmeasured); notes/items/arxiv-org-abs-2504-21798.md (many bugs per environment); notes/items/arxiv-org-abs-2512-18552.md; notes/items/arxiv-org-abs-2510-19898.md; notes/items/gh-facebookresearch-testgeneval.md (no equivalence filter; avoid)
+- +7 more like these: notes/items/arxiv-org-abs-2404-09952.md (equivalent plants are uncatchable, unmeasured); notes/items/arxiv-org-abs-2504-21798.md (many bugs per environment); notes/items/arxiv-org-abs-2512-18552.md; notes/items/arxiv-org-abs-2510-19898.md; notes/items/gh-gair-nlp-openswe.md; notes/items/gh-microsoft-debug-gym.md (feature-work audit split); notes/items/gh-stryker-mutator-stryker-js.md
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -54,3 +55,10 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-16 b27: plant-in-test-reached-functions, bug-preserving-difficulty-transforms (technique), injected-bugs-pass-as-historical (evidence+) and a Sources line on deterministic-mutant-acceptance from WitnessGym; statement unchanged
 - 2026-11-16 b27: planted-defects-cite-real-failures (technique) attached from evalmut; statement unchanged
 - 2026-11-16 b27: refined with the TestGenEval repo (counted line, the case to avoid); statement unchanged
+- 2026-11-16 b28: refined with OpenSWE (counted line); statement unchanged
+- 2026-11-16 b28: most-synthesized-environments-dropped (evidence+) attached; statement unchanged
+- 2026-11-16 b28: refined with debug-gym (counted line); statement unchanged
+- 2026-11-16 b28: dedupe-bugs-by-behaviour (technique) attached; statement unchanged
+- 2026-11-16 b28: refined with StrykerJS (counted line); statement unchanged
+- 2026-11-16 b28: plants-disjoint-from-tool-mutants (technique) attached; statement unchanged
+- 2026-11-16 b28: mirror-past-fixes-as-bugs (technique) attached; statement unchanged

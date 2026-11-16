@@ -8,6 +8,8 @@ Before running, check that the agent's working directory equals its workspace, t
 
 ## Sources
 - notes/items/gh-openai-symphony.md: SPEC 9.5, workspace.ex and path_safety.ex; the spec itself says path checks are not isolation
+- notes/items/gh-microsoft-debug-gym.md: debug-gym workspace.py refuses any path outside /testbed by commonpath
 
 ## History
 - 2026-11-16 b22: created from Symphony
+- 2026-11-16 b28: Sources line added, from debug-gym

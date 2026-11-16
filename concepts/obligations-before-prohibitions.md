@@ -18,6 +18,7 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - notes/items/arxiv-org-abs-2602-23866.md: SWE-rebench V2's grade report splits fail-to-pass tests gained from pass-to-pass tests broken (unmeasured)
 - notes/items/gh-vitest-dev-vitest.md: a grading runner fails any test with zero assertions (expect.requireAssertions) and any run that found no tests (passWithNoTests false), since a default that passes empty runs is a quiet false pass (unmeasured)
 - notes/items/arxiv-org-abs-2610-10619.md: run every generated test against an empty or stub implementation; one that passes there checks nothing and counts as vacuous (the note's application, unmeasured)
+- notes/items/gh-saphan-ai-proven.md: a reviewer that reports only proven findings trades recall for precision; precision-only reporting hides the recall loss, so keep a recall measure beside it (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from the always-on agents survey
@@ -32,3 +33,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-16 b24: refined with Vitest; statement unchanged
 - 2026-11-16 b26: do-nothing-agent-scored-38 (evidence+) and require-actions-for-pass (technique) attached from the ABC checklist paper; statement unchanged
 - 2026-11-16 b27: refined with TestJack; statement unchanged
+- 2026-11-16 b28: refined with Proven; statement unchanged

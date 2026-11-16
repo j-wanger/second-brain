@@ -59,3 +59,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b24: refined with Red-Teaming the Grader (counted line); sandbox-runtime gloss shortened for room; statement unchanged
 - 2026-11-16 b25: refined with SWE-Mutation (counted line, the case to avoid; four glosses shortened for room); statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 17 lines counted; glosses shortened, no source dropped
+- 2026-11-16 b28: unknown-property-throws (technique) attached; statement unchanged

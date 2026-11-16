@@ -107,3 +107,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b27: refined with EvalPlus (counted line; one gloss shortened for room); statement unchanged
 - 2026-11-16 b27: drop-items-reference-tests-miss (technique) attached from the TestGenEval repo; statement unchanged
 - 2026-11-16 b27: refined with the TestGenEval repo (counted line, the case to avoid; one gloss shortened for room); statement unchanged
+- 2026-11-16 b28: catch-needs-assertion-failure (technique) attached; statement unchanged
+- 2026-11-16 b28: report-patch-applicability-apart (technique) attached; statement unchanged
+- 2026-11-16 b28: dedupe-assertions-by-ast (technique) attached; statement unchanged
+- 2026-11-16 b28: paper-pareto-code-scalar (evidence+) attached; statement unchanged

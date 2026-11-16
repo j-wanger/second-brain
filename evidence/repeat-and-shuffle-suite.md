@@ -13,3 +13,8 @@ Run the suite twice on the reference and compare results to check it is determin
 ## History
 - 2026-11-16 b10: created from Test Desiderata
 - 2026-11-16 b27: Sources line from Veritas
+- notes/items/gh-se2p-pynguin.md: Pynguin reruns generated tests shuffled, optionally in a fresh subprocess, and deletes any assertion failing on the unchanged module
+
+## History
+- 2026-11-16 b10: created from Test Desiderata
+- 2026-11-16 b28: Sources line added, from Pynguin

@@ -13,3 +13,8 @@ Grade only the log between start and end markers. Refuse a pass when a marker sh
 ## History
 - 2026-11-16 b23: created from the SWE-bench harness
 - 2026-11-16 b27: Sources line from the CooperBench repo
+- notes/items/gh-gair-nlp-openswe.md: OpenSWE takes the exit code from a required stdout marker; a missing marker gives -1 and fails the check; the note adds a test count above zero
+
+## History
+- 2026-11-16 b23: created from the SWE-bench harness
+- 2026-11-16 b28: Sources line added, from OpenSWE
