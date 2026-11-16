@@ -153,7 +153,9 @@ def head(path):
     return r.stdout if r.returncode == 0 else None
 old_log = head('log.jsonl')
 if old_log is not None and not open(P('log.jsonl')).read().startswith(old_log): err('log.jsonl', 'existing lines were changed or removed (append only)')
+changed = set(subprocess.run(['git', 'diff', '--name-only', 'HEAD', '--', 'concepts', 'evidence'], cwd=ROOT, capture_output=True, text=True).stdout.split())
 for d in list(C.values()) + list(V.values()):
+    if d.path not in changed: continue  # unchanged since HEAD: nothing to compare
     o = head(d.path)
     if o is None: continue
     oh = [l for l in o.split('## History')[-1].split('\n') if l.startswith('- ')] if '## History' in o else []
