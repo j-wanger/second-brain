@@ -18,6 +18,7 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - notes/items/arxiv-org-abs-2608-07645.md: Mendel Godel Machine diagnoses from comparisons, the same agent across tasks and other agents on the same task, instead of one failed task; selection is inherited unchanged
 - notes/items/arxiv-org-abs-2608-07645.md: feed the reflection step paired success and failure transcripts from discordant cells already computed for selection; keep it only if more proposals survive selection (unmeasured)
 - notes/items/gh-cmpnd-ai-skilled-proposer.md: a journal of each proposal with parent, new text, change summary and word delta; the newest 12 entries go into every later proposal prompt (unmeasured)
+- notes/items/gh-letta-ai-letta-code.md: a mod-learning loop generates N candidates with diversity hints, each reading prior attempts' reports from disk, scored by deterministic assertions with negative controls; selection greedy, ties to the earliest (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from PCE as a child of search-from-an-archive; it adds what the proposer reads, not how parents are drawn
@@ -28,3 +29,4 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - 2026-11-16 b26: refined with the Mendel Godel Machine; statement unchanged; comparative-diagnosis-beat-single-failure (evidence+) and two techniques attached
 - 2026-11-16 b27: refined with skilled-proposer; statement unchanged
 - 2026-11-16 b29: overlaps relation to evolve-the-mutation-instructions; lineage-of-elites-to-mutator (technique) and mutator-ignored-fitness-numbers (evidence-) attached from Promptbreeder; statement unchanged
+- 2026-11-16 b31: refined with Letta Code; statement unchanged

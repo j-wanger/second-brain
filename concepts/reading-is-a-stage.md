@@ -26,3 +26,4 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 - 2026-11-16 b30: inline-text-cut-file-reads (evidence+) attached from the LSP-versus-grep study; statement unchanged
 - 2026-11-16 b30: delivered-memory-rarely-acted-on (evidence+) attached from MemUse; statement unchanged
 - 2026-11-16 b30: unopened-distractor-check (technique) attached from LangChain's Evaluating Skills; statement unchanged
+- 2026-11-16 b31: distractor-skill-cost-points (evidence+) attached from the SkillsBench repo; statement unchanged

@@ -8,6 +8,8 @@ A playbook grown by merged deltas raised an app benchmark average from 42.4 to 5
 
 ## Sources
 - notes/items/arxiv-org-abs-2510-04618.md: ACE Tables 1, 2 and 4; without the reflector and multi-epoch training it scored 55.1 (Table 3); the released code only adds bullets, so gains likely come from accumulation (inferred)
+- notes/items/gh-ace-agent-ace.md: ACE repo README restates the latency and rollout cuts; AppWorld code not in the repo, unchecked
 
 ## History
 - 2026-11-16 b29: created from ACE
+- 2026-11-16 b31: Sources line from the ACE repo; statement unchanged

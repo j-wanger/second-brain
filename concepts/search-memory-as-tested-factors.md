@@ -17,6 +17,7 @@ When a search over programs or prompts keeps memory of past candidates, store na
 - notes/items/gh-maximerobeyns-self-improving-coding-agent.md: a change log where each proposed feature starts pending and the next iteration marks it worked or not from benchmark data, read by the next proposer (unmeasured)
 - notes/items/gh-sakanaai-shinkaevolve.md: every 10 evaluated programs a model pass writes global insights and up to 5 recommendations into later mutation prompts, the free-text form (unmeasured)
 - notes/items/gh-cmpnd-ai-skilled-proposer.md: every 5 journal entries a model distils free-text lessons over an accept signal inferred from later parent choice, which random parent sampling mislabels (the case to avoid, unmeasured)
+- notes/items/gh-ace-agent-ace.md: lessons kept as one-line items with stable IDs, so a run can say which it used and an ablation can drop one (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from ExpEvolve; no idea held what a search should remember about its candidates (search-from-an-archive covers parent choice, induce-routines-from-successes covers lessons from successes without a score test)
@@ -24,3 +25,4 @@ When a search over programs or prompts keeps memory of past candidates, store na
 - 2026-11-16 f-b21: stall-slot-for-untried-component (technique) attached, moved from search-from-an-archive (verifier b21); statement unchanged
 - 2026-11-16 b23: refined with the ShinkaEvolve repo; statement unchanged
 - 2026-11-16 b27: refined with skilled-proposer; statement unchanged
+- 2026-11-16 b31: refined with the ACE repo; statement unchanged

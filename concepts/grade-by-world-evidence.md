@@ -78,3 +78,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b27: refined with WitnessGym (counted line; three glosses shortened for room); statement unchanged
 - 2026-11-16 b27: audit-file-tree-after-run (technique) attached from WitnessGym; statement unchanged
 - 2026-11-16 b30: process-up-accuracy-down (evidence+) and trace-behaviour-features (technique) attached from Same Context, Different Agents; statement unchanged
+- 2026-11-16 b31: measure-the-diff-not-the-description (technique) attached from backpass; statement unchanged

@@ -18,7 +18,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/engineering-atspotify-com-2025-12-feedback-loops-background-coding-agents-part-3.md: an unwatched background agent gets only verify, a no-push git tool and allowlisted Bash, since more tools add unpredictability (unmeasured)
 - notes/items/gh-tintinweb-pi-subagents.md: a child's prompt starts with the parent's system prompt verbatim so the cached prefix is reused, cut before the parent's skills so none arrive twice (unmeasured)
 - notes/items/gh-tintinweb-pi-subagents.md: a per-agent memory file is injected only up to its first 200 lines (unmeasured)
-- +5 more like these: notes/items/gh-balanov-uncut.md (four-sentence system prompt); notes/items/gh-microsoft-debug-gym.md (per-block cap); notes/items/arxiv-org-abs-2510-00615.md (outcome-tuned compression); notes/items/gh-trailofbits-skills-tree-main-plugins-mutation-testing.md (per-route skill references); notes/items/arxiv-org-abs-2610-11007.md (under dilution, appending every useful rule loses value without limit; theory)
+- +6 more like these: notes/items/gh-balanov-uncut.md (four-sentence system prompt); notes/items/gh-microsoft-debug-gym.md (per-block cap); notes/items/arxiv-org-abs-2510-00615.md (outcome-tuned compression); notes/items/gh-trailofbits-skills-tree-main-plugins-mutation-testing.md (per-route skill references); notes/items/arxiv-org-abs-2610-11007.md (under dilution, appending every useful rule loses value without limit; theory); notes/items/gh-ace-agent-ace.md (prompt-only budget; avoid)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -66,3 +66,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b30: fixed-context-tricks-vary-by-repo (evidence+) and prune-unused-tools-with-reaudit (technique) attached from TokenEconomizer; statement unchanged
 - 2026-11-16 b30: always-on-memory-restated (evidence+) attached from MemUse; statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 b31: ranked-capped-search-output (technique) attached from Entire's agentic-search post; statement unchanged
+- 2026-11-16 b31: refined with the ACE repo (counted line); statement unchanged
+- 2026-11-16 b31: reminder-catalog-by-run-mode (technique) attached from the Letta repo; statement unchanged
+- 2026-11-16 b31: frozen-capped-memory-snapshot (technique) attached from Hermes Agent; statement unchanged
+- 2026-11-16 b31: per-file-context-budgets (technique) attached from OpenClaw; statement unchanged

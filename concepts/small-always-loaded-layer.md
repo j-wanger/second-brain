@@ -20,7 +20,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - bound: notes/items/arxiv-org-abs-2610-11647.md: a similar co-installed skill cut use of the intended one by 19.9 points; a same-name personal skill hid the project one (-35.0); the first skill read decided the run
 - notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code replaced pre-retrieval from a vector index with Grep so the model builds its own context; skills are files that point to files
 - notes/items/gh-earendil-works-pi.md: pi puts only each skill's name and description in the prompt; the body is read when the model decides it applies (unmeasured)
-- +5 more like these: notes/items/blog-langchain-com-evaluating-skills.md (a skill helps only if opened); notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md (files read with grep instead of injected context; needs clean docs); notes/items/gh-agentskills-agentskills.md (name and description in context, body on activation, unmeasured); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md (three load levels, unmeasured); notes/items/arxiv-org-abs-2610-37332.md (catalogs common to five agents; adoption, not effect)
+- +8 more like these: notes/items/blog-langchain-com-evaluating-skills.md (a skill helps only if opened); notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md (files read with grep instead of injected context; needs clean docs); notes/items/gh-agentskills-agentskills.md (name and description in context, body on activation, unmeasured); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md (three load levels, unmeasured); notes/items/arxiv-org-abs-2610-37332.md (catalogs common to five agents; adoption, not effect); notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-anthropics-skills.md; notes/items/gh-letta-ai-letta.md
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -46,3 +46,9 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b30: flat-skill-retrieval-degrades-with-size (evidence+) attached from the skill-library lifecycle survey; statement unchanged
 - 2026-11-16 b30: stub-plus-fetch (technique), on-demand-blocks-cut-input (evidence+), on-demand-no-gain-short-skill and eager-load-instruction-added-input (evidence-) attached from Skill Blocks; statement unchanged
 - 2026-11-16 b30: refined with LangChain's Evaluating Skills (counted line; agentskills gloss shortened for room); skills-uninvoked-despite-prompt and must-invoke-wording-anchored (evidence-), similar-skills-misselected-at-twenty (evidence+) and skill-trigger-table-in-loaded-file (technique) attached; statement unchanged
+- 2026-11-16 b31: refined with the Claude Code memory docs (counted line); statement unchanged
+- 2026-11-16 b31: tiered-byte-budget-brief (technique) attached from ai-memory; statement unchanged
+- 2026-11-16 b31: refined with anthropics/skills (counted line: three load levels, under-triggering noted); statement unchanged
+- 2026-11-16 b31: status-query-start-brief (technique) attached from Basic Memory; statement unchanged
+- 2026-11-16 b31: loaded-by-relevance-share (technique) attached from backpass; statement unchanged
+- 2026-11-16 b31: refined with the Letta repo (counted line: core files pasted in full, deferred folders shown only as index path lines); statement unchanged

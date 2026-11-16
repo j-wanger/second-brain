@@ -116,3 +116,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b30: token-log-near-zero (evidence+) attached from the LSP-versus-grep study; statement unchanged
 - 2026-11-16 f-b25: mutation-cap-adds-uncertainty detached and marked dropped (verifier b25, log 3185): a disclosed, quantified cap is not a silent instrument failure; its numbers kept on state-the-score-rule; statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 b31: contamination-evidence-tiers (technique) attached from the SkillsBench repo; statement unchanged

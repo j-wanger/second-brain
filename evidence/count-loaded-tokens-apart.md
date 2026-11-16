@@ -8,6 +8,8 @@ Measure the agent's doc tokens with a fixed estimate (characters / 4), reporting
 
 ## Sources
 - notes/items/gh-clirimajeti-codemyrules.md: a measure script in one tool
+- notes/items/gh-letta-ai-letta.md: letta-code estimates 4 bytes per token for core-memory size checks and a startup warning; the note adds: log real provider tokens beside it
 
 ## History
 - 2026-11-16 b14: created from codemyrules
+- 2026-11-16 b31: Sources line from the Letta repo; statement unchanged

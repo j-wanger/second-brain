@@ -14,9 +14,15 @@ A stored memory is valid for a query only if it is current, true and applies to 
 ## Implementations
 - notes/items/arxiv-org-abs-2605-20926.md: MemConflict plants dynamic (true update), static (false later claim) and conditional (value per condition) conflicts, and scores whether systems notice them
 - notes/items/arxiv-org-abs-2606-30306.md: always-on survey's skill shadowing: a stored procedure that once worked is reused after the goal changed, without re-testing (applicability lost)
+- notes/items/docs-claude-com-en-docs-claude-code-memory.md: instruction files from several levels are concatenated without resolving conflicts, so the agent may pick one arbitrarily; an audit command looks for stale or contradictory instructions (unmeasured)
+- notes/items/docs-github-com-en-copilot-concepts-agents-copilot-memory.md: seeded wrong memories were corrected by citation checks and votes, reported only qualitatively on a simulated pool
+- notes/items/gh-openclaw-openclaw.md: user directives are dated and marked active or superseded, superseded in place rather than appending a contradiction (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemConflict as the general case of drop-stale-before-exposure, which covers only true updates
 - 2026-11-15 b3: refined with the always-on agents survey; statement unchanged; the applies-to-the-condition test holds for stored procedures too
 - 2026-11-16 s2: hub review v2 applied (signed off): hub stale-or-conflicting-facts
 - 2026-11-16 b18: retrieval-gate-named-rejections (technique) attached from DreamBench-SWE; statement unchanged
+- 2026-11-16 b31: refined with the Claude Code memory docs; statement unchanged
+- 2026-11-16 b31: refined with the Copilot Memory docs; statement unchanged
+- 2026-11-16 b31: refined with OpenClaw; statement unchanged
