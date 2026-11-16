@@ -154,8 +154,7 @@ AG = agreed()
 for s, a in AG.items():
     if a.get('state') != 'agreed' or s not in C: continue
     if C[s].statement != a.get('statement'):
-        ok = any(x.get('concept') == s and x.get('statement_before') == a['statement'] and x.get('statement_after') == C[s].statement for x in L)
-        (warn if ok else err)(C[s].path, 'agreed statement reworded' + (' (logged; Jake sign-off resets to Read)' if ok else ' WITHOUT a log line carrying statement_before/statement_after'))
+        err(C[s].path, 'signed-off statement changed: restore the signed text exactly and file the new wording with ./sb propose (the owner accepts or rejects it)')
         for c, d in C.items():
             if d.live and d.fm.get('parent') == s and AG.get(c, {}).get('state') == 'agreed':
                 warn(d.path, f'agreed under the old text of its parent {s}; check it still only adds to the parent')
@@ -190,7 +189,7 @@ if '--agent' in args:
     for l in filter(None, st):
         path = l[3:].split(' -> ')[-1]
         if path.startswith(('review/verify-', 'extract/')): continue  # written by a verifier or extractors running alongside
-        if not re.match(r'(concepts/|evidence/|hubs/proposed/|consumption/projects/[\w-]+/applies\.md$|log\.jsonl$)', path): err(path, 'outside the paths an ingest agent may write')
+        if not re.match(r'(concepts/|evidence/|hubs/proposed/|consumption/projects/[\w-]+/applies\.md$|log\.jsonl$|review/rewording-proposals\.jsonl$)', path): err(path, 'outside the paths an ingest agent may write')
 
 for w in W: print('WARN ', w)
 for e in E: print('ERROR', e)

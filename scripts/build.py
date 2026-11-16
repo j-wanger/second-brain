@@ -1,7 +1,7 @@
 # build.py: turns the store into graph data for the consumption-layer viewer.
 # Output: site/graph.json, and site/index.html with the data inlined (from site/template.html).
 # Communities: Louvain (one level, repeated until stable), deterministic order. Centrality: PageRank.
-import json, re, glob, os, sys, collections, math
+import json, re, glob, os, sys, collections, math, subprocess
 sys.path.insert(0, os.path.dirname(__file__)); from store import *
 # Inputs: the store (concepts/, evidence/, hubs/), review/intents.jsonl (intent review of the first 78 items),
 #         ~/na-na-research/coverage.jsonl (source titles and URLs).
@@ -129,7 +129,27 @@ for c in sorted(set(remap.values())):
     clusters.append({'id': c, 'size': len([i for i in mem if nodes[i]['type'] != 'source']), 'center': center, 'hubs': [h for h, _ in hubs.most_common(3) if h],
                      'hubNodes': [i for i in mem if nodes[i]['type'] == 'hub']})
 
-data = {'built': __import__('datetime').date.today().isoformat(), 'nodes': list(nodes.values()), 'edges': edges,
+# rewording proposals for signed-off ideas (agents never edit signed text; the owner accepts or rejects here)
+props = [json.loads(l) for l in open(P('review', 'rewording-proposals.jsonl')) if l.strip()] if os.path.exists(P('review', 'rewording-proposals.jsonl')) else []
+props = [p for p in props if p['concept'] in C and C[p['concept']].statement == p['before']]  # applied or stale ones drop out
+# counter-evidence that arrived after the owner signed: suggest a re-read (evidence- files created after the sign-off time)
+AG = agreed()
+created = {}
+cur = None
+for l in subprocess.run(['git', 'log', '--diff-filter=A', '--name-only', '--format=@%cI', '--', 'evidence'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n'):
+    if l.startswith('@'): cur = l[1:]
+    elif l.strip().startswith('evidence/') and l.strip() not in created: created[l.strip()] = cur
+from datetime import datetime
+def ts(s):
+    try: return datetime.fromisoformat(s.replace('Z', '+00:00'))
+    except Exception: return None
+for s, d in V.items():
+    for a in d.fm.get('attached_to') or []:
+        if a.get('as') != 'evidence-' or AG.get(a.get('to'), {}).get('state') != 'agreed': continue
+        t_ev, t_sig = ts(created.get(f'evidence/{s}.md') or ''), ts(AG[a['to']].get('at') or '')
+        n = nodes.get('c:' + a['to'])
+        if n is not None and t_ev and t_sig and t_ev > t_sig: n.setdefault('reread', []).append(s)
+data = {'built': __import__('datetime').date.today().isoformat(), 'nodes': list(nodes.values()), 'edges': edges, 'proposals': props,
         'clusters': clusters, 'hubs': [{'slug': s, 'problem': d.statement, 'ideas': [i for i, c in C.items() if primary_hub(c) == s]} for s, d in sorted(H.items())],
         'dropped': [f"{d.fm.get('name')} ({s}): {d.fm.get('dropped_why')}" for s, d in load('concepts')[0].items() if d.fm.get('status') == 'dropped']}
 os.makedirs(P('site'), exist_ok=True)

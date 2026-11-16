@@ -172,9 +172,13 @@ document.getElementById('built').textContent = 'built ' + DATA.built;
 // ---------- state (consumption layer) ----------
 let STATE = {}; let db = null; let canWrite = false; let stateNote = 'Connecting to your sign-off store…';
 const skey = n => n.sk || n.slug;
+let DEC = {};
+const pendingProps = slug => (DATA.proposals || []).filter(p => (!slug || p.concept === slug) && !DEC[p.id]);
 const stateOf = n => {
   const s = STATE[skey(n)];
   if (!s) return { k: n.signed ? 'agreed' : 'proposed' };
+  if (s.state === 'agreed' && s.statement !== n.statement && (DATA.proposals || []).some(p => p.concept === n.slug && DEC[p.id] && DEC[p.id].decision === 'accepted' && p.after === s.statement && p.before === n.statement))
+    return { k: 'agreed', s, applying: true };
   if (s.state === 'agreed' && s.statement !== n.statement) return { k: 'reworded', s };
   return { k: s.state, s };
 };
@@ -194,6 +198,7 @@ async function setState(n, k) {
     const user = await window.claude?.use?.('user');
     canWrite = !!(user && user.isOwner && user.isOwner());
     if (!db) { clearTimeout(timer); stateNote = 'Sign-off store not available in this view. Marks will not be saved.'; renderSheet(); return; }
+    db.collection('proposals').onSnapshot(snap => { DEC = {}; snap.docs.forEach(d => { DEC[d.id] = d.data(); }); renderAll(); }, () => {});
     db.collection('state').onSnapshot(snap => {
       clearTimeout(timer); STATE = {};
       snap.docs.forEach(d => { STATE[d.id] = d.data(); });
@@ -375,19 +380,39 @@ function wordDiff(a, b) {
 }
 // Reading queue: everything that carries sign-off and is not agreed. Reworded first, then unread, then read;
 // hubs before their ideas, then by hub, then most central first.
-const QORD = { reworded: 0, proposed: 1, read: 2 };
+const QORD = { proposal: -1, reworded: 0, proposed: 1, read: 2 };
+const qkey = n => n.slug && pendingProps(n.slug).length ? 'proposal' : stateOf(n).k;
 function queue() {
-  return nodes.filter(n => (n.type === 'idea' || n.type === 'hub') && stateOf(n).k !== 'agreed')
-    .sort((a, b) => QORD[stateOf(a).k] - QORD[stateOf(b).k] || (hubIdx.get(hubOf(a)) ?? 99) - (hubIdx.get(hubOf(b)) ?? 99) || (a.type === 'hub' ? -1 : 0) - (b.type === 'hub' ? -1 : 0) || b.pr - a.pr);
+  return nodes.filter(n => (n.type === 'idea' || n.type === 'hub') && (stateOf(n).k !== 'agreed' || (n.slug && pendingProps(n.slug).length)))
+    .sort((a, b) => QORD[qkey(a)] - QORD[qkey(b)] || (hubIdx.get(hubOf(a)) ?? 99) - (hubIdx.get(hubOf(b)) ?? 99) || (a.type === 'hub' ? -1 : 0) - (b.type === 'hub' ? -1 : 0) || b.pr - a.pr);
 }
 function nextToRead() {
   const q = queue(); if (!q.length) return;
   const i = q.findIndex(n => n.id === selected);
   select(q[(i + 1) % q.length].id);
 }
+async function decide(p, decision) {
+  const doc = { decision, at: new Date().toISOString(), after: p.after };
+  DEC[p.id] = doc;
+  if (decision === 'accepted') STATE[p.concept] = { state: 'agreed', statement: p.after, at: doc.at };
+  renderAll();
+  if (!db) return;
+  try {
+    await db.collection('proposals').doc(p.id).set(doc);
+    if (decision === 'accepted') await db.collection('state').doc(p.concept).set(STATE[p.concept]);
+  } catch (e) { delete DEC[p.id]; stateNote = 'Could not save: ' + (e.message || e.code); renderAll(); }
+}
+function proposalBox(n) {
+  const ps = n.slug ? pendingProps(n.slug) : []; if (!ps.length) return '';
+  const dis = (db && !canWrite) ? 'disabled' : '';
+  return ps.map(p => `<div class="state"><span class="lab"><b>Proposed rewording</b> (${esc(p.batch)}): ${esc(p.why)}</span>
+    <div class="diff">${wordDiff(p.before, p.after)}</div>
+    ${(p.evidence || []).length ? `<span class="lab">Evidence: ${p.evidence.map(e => link('c:' + e)).join(', ')}</span>` : ''}
+    <button class="primary" data-acc="${esc(p.id)}" ${dis}>Accept new wording</button><button data-rej="${esc(p.id)}" ${dis}>Keep signed wording</button></div>`).join('');
+}
 function stateBox(n) {
   const st = stateOf(n); const dis = (db && !canWrite) ? 'disabled' : '';
-  const lab = { proposed: 'Proposed. You have not read this yet.', read: 'Read. Not yet agreed.', agreed: 'Agreed. You signed off on this wording.', reworded: 'Reworded since you agreed. Back to Read until you agree again.' }[st.k];
+  const lab = st.applying ? 'Agreed: you accepted a new wording; the store applies it at the next round.' : { proposed: 'Proposed. You have not read this yet.', read: 'Read. Not yet agreed.', agreed: 'Agreed. You signed off on this wording.', reworded: 'Reworded since you agreed. Back to Read until you agree again.' }[st.k];
   return `<div class="state"><span class="lab">${lab}</span>
     ${st.k === 'proposed' ? `<button data-st="read" ${dis}>Mark read</button>` : ''}
     ${st.k !== 'agreed' ? `<button class="primary" data-st="agreed" ${dis}>Agree</button>` : ''}
@@ -436,10 +461,12 @@ function renderSheet() {
     const cls = n.type === 'idea' ? (n.cls === 'metric' ? 'evaluation idea' : 'idea') : n.type;
     h = `<div class="chips"><span class="chip">${esc(cls)}</span>${n.new ? `<span class="chip">new in ${esc(n.new)}</span>` : ''}
         ${n.intent && n.intent !== 'kept' ? `<span class="chip warn">intent ${esc(n.intent)}</span>` : ''}${n.framing ? '<span class="chip warn">source framing</span>' : ''}${(n.verify || []).some(v => v.verdict === 'wrong') ? '<span class="chip warn">verifier: wrong</span>' : (n.verify || []).some(v => v.verdict === 'unclear') ? '<span class="chip warn">verifier: unclear</span>' : ''}
-        ${(() => { const s = stateOf(n).k; return s === 'proposed' ? '' : `<span class="chip ${s === 'agreed' ? 'agreed' : 'read'}">${s}</span>`; })()}</div>
+        ${(() => { const s = stateOf(n).k; return s === 'proposed' ? '' : `<span class="chip ${s === 'agreed' ? 'agreed' : 'read'}">${s}</span>`; })()}${n.slug && pendingProps(n.slug).length ? '<span class="chip warn">rewording proposed</span>' : ''}${(n.reread || []).length && stateOf(n).k === 'agreed' ? '<span class="chip warn">re-read suggested</span>' : ''}</div>
       <h2>${esc(n.label)}</h2><p class="statement">${esc(n.statement)}</p>
       ${n.problem ? `<p class="problem">${esc(n.problem)}</p>` : ''}
+      ${proposalBox(n)}
       ${stateBox(n)}
+      ${(n.reread || []).length && stateOf(n).k === 'agreed' ? `<h3>Counter-evidence since you signed (${n.reread.length})</h3><ul>${n.reread.map(e => `<li>− ${link('c:' + e)}</li>`).join('')}</ul>` : ''}
       ${n.type === 'idea' ? `<h3>Where it sits</h3><ul>
         <li>Hub: ${link('hub:' + n.hub)}${n.hub2 ? ', also ' + link('hub:' + n.hub2) : ''}</li>
         ${n.parent ? `<li>Special case of ${link('c:' + n.parent)}</li>` : ''}
@@ -467,6 +494,8 @@ function overview() {
     <p class="statement">${DATA.hubs.length} problem hubs, ${ideas.length} ideas, ${nodes.filter(n => n.type === 'evidence' || n.type === 'technique').length} evidence and technique notes, from ${nodes.filter(n => n.type === 'source').length} sources.</p>
     <p class="empty">Pick a hub or cluster on the left to zoom to it. Click any node to read it and sign off. Diamonds are problems; circles are ideas, sized by how central they are.</p>
     ${q.length ? `<h3>To read (${q.length})</h3><p><button class="next" data-next>Start reading →</button></p><ul>${q.map(n => `<li>${n.type === 'hub' ? 'Hub: ' : ''}${link(n.id)} <span class="empty">(${stateOf(n).k === 'proposed' ? 'unread' : stateOf(n).k})</span></li>`).join('')}</ul>` : '<p class="empty">Everything that carries sign-off is agreed.</p>'}
+    ${pendingProps().length ? `<h3>Proposed rewordings of signed ideas (${pendingProps().length})</h3><ul>${pendingProps().map(p => `<li>${link('c:' + p.concept)}</li>`).join('')}</ul>` : ''}
+    ${(() => { const rr = ideas.filter(n => (n.reread || []).length && stateOf(n).k === 'agreed').sort((a, b) => b.reread.length - a.reread.length); return rr.length ? `<details><summary>Counter-evidence since you signed: ${rr.length} ideas</summary><ul>${rr.map(n => `<li>${link(n.id)} <span class="empty">(${n.reread.length})</span></li>`).join('')}</ul></details>` : ''; })()}
     ${reworded.length ? `<h3>Reworded since you agreed (${reworded.length})</h3><ul>${reworded.map(n => `<li>${link(n.id)}</li>`).join('')}</ul>` : ''}
     ${freshHtml}
     ${DATA.dropped.length ? `<h3>Dropped in the hub pass</h3><ul>${DATA.dropped.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}`;
@@ -476,11 +505,13 @@ function bindSheet(el) {
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = (ev) => { ev.preventDefault(); const id = b.dataset.go; const n = nodeById.get(id); if (n && !visible(n)) { if (n.type === 'source') { showSrc = true; document.getElementById('showSrc').checked = true; } else { showAtt = true; document.getElementById('showAtt').checked = true; } draw(); } select(id); });
   el.querySelectorAll('[data-st]').forEach(b => b.onclick = () => setState(nodeById.get(selected), b.dataset.st));
   el.querySelectorAll('[data-next]').forEach(b => b.onclick = nextToRead);
+  el.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => decide((DATA.proposals || []).find(p => p.id === b.dataset.acc), 'accepted'));
+  el.querySelectorAll('[data-rej]').forEach(b => b.onclick = () => decide((DATA.proposals || []).find(p => p.id === b.dataset.rej), 'rejected'));
 }
 function renderProgress() {
   const items = nodes.filter(n => n.type === 'idea' || n.type === 'hub'); const c = { proposed: 0, read: 0, agreed: 0, reworded: 0 };
   items.forEach(n => c[stateOf(n).k]++);
-  const left = c.proposed + c.read + c.reworded;
+  const left = c.proposed + c.read + c.reworded + new Set(pendingProps().map(p => p.concept)).size;
   const pg = document.getElementById('progress');
   pg.innerHTML = `<span><b>${c.agreed}</b> agreed</span>${left ? `<button class="next" id="nextRead" title="Next item to read (shortcut: n)"><b>${left}</b> to read →</button>` : '<span><b>0</b> to read</span>'}`;
   const nb = document.getElementById('nextRead'); if (nb) nb.onclick = nextToRead;

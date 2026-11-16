@@ -10,7 +10,7 @@ relations:
   - {to: planted-ground-truth, type: supports, why: "planted items are one way to fix labels before any system runs"}
   - {to: check-the-scoring-instrument, type: supports, why: "a label set built from one system is an instrument that favours it"}
 ---
-Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared.
+Labels drawn from one compared system's output favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2104-08663.md: BEIR measures the unlabelled share of each retriever's top 10 (Hole@10) and relabels one dataset to show the bias
@@ -38,3 +38,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-16 b31: refined with Entire's agentic-search post (counted line); statement unchanged
 - 2026-11-16 b32: run-all-on-a-sample-of-changes (technique) attached from Predictive Test Selection; statement unchanged
 - 2026-11-16 b36: refined with AACR-Bench (counted line); one older gloss shortened for room, wording only; statement unchanged
+- 2026-11-16 s3: restored the signed-off text; the b25 rewording (made by a lane that did not know of the sign-off) is filed as proposal label-independent-of-compared-systems@b25 for the owner

@@ -3,10 +3,10 @@
 #   ./sb batch close B "report"        regenerate INDEX, lint --batch B, record the outcome, commit the batch
 #   ./sb batch fix   B "report"        regenerate INDEX, lint, commit the verifier fixes (batch f-B) and review/verify-B.jsonl
 # Commits only the store paths and this batch's extraction folder, so parallel extractors are not swept in.
-import sys, os, json, subprocess, hashlib
+import sys, os, json, subprocess, hashlib, glob
 sys.path.insert(0, os.path.dirname(__file__)); from store import *
 TRAILER = '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0132anUgQYP28SY4EPmxDRH5'
-STORE = ['concepts', 'evidence', 'hubs', 'consumption/projects', 'log.jsonl', 'INDEX.md']  # never consumption/agreed.json: only the orchestrator pulls sign-offs
+STORE = ['concepts', 'evidence', 'hubs', 'consumption/projects', 'log.jsonl', 'INDEX.md', 'review/rewording-proposals.jsonl']  # never consumption/agreed.json: only the orchestrator pulls sign-offs
 def sh(*a, check=True):
     r = subprocess.run(a, cwd=ROOT, capture_output=True, text=True)
     if check and r.returncode: sys.exit(f'{" ".join(a)} failed: {r.stdout}{r.stderr}')
@@ -56,6 +56,47 @@ elif cmd == 'commit':
     lint = sb('lint')
     h = commit(STORE + ['review'], ' '.join(sys.argv[2:])[:1500] or 'store commit')
     print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': errs(lint)})); sys.exit(0 if lint.returncode == 0 else 1)
+elif cmd == 'pull':  # ./sb batch pull DIR: DIR holds the Atlas database export (state/*.json, proposals/*.json)
+    d = B; ag, dec = {}, {}
+    for f in sorted(glob.glob(os.path.join(d, 'state', '*.json'))):
+        j = json.load(open(f)); j = j.get('data', j)
+        if j.get('state'): ag[os.path.basename(f)[:-5]] = {k: j.get(k) for k in ('at', 'state', 'statement')}
+    for f in sorted(glob.glob(os.path.join(d, 'proposals', '*.json'))):
+        j = json.load(open(f)); j = j.get('data', j); dec[os.path.basename(f)[:-5]] = j
+    if not ag: print(json.dumps({'ok': False, 'why': 'no state documents found'})); sys.exit(1)
+    json.dump(ag, open(P('consumption', 'agreed.json'), 'w'), indent=1, ensure_ascii=False); open(P('consumption', 'agreed.json'), 'a').write('\n')
+    json.dump(dec, open(P('review', 'proposal-decisions.json'), 'w'), indent=1, ensure_ascii=False)
+    # apply proposals the owner accepted: the signed text is now the proposal's wording
+    applied, hubs_signed = [], []
+    pf = P('review', 'rewording-proposals.jsonl')
+    props = [json.loads(l) for l in open(pf) if l.strip()] if os.path.exists(pf) else []
+    for pr in props:
+        dd = dec.get(pr['id'].replace('@', '__')) or dec.get(pr['id'])
+        a = ag.get(pr['concept'])
+        if not dd or dd.get('decision') != 'accepted' or not a or a.get('statement') != pr['after']: continue
+        cf = P('concepts', pr['concept'] + '.md')
+        if not os.path.exists(cf): continue
+        txt = open(cf).read(); head, body = txt.split('---', 2)[1], txt.split('---', 2)[2]
+        cur = body.strip().split('\n## ')[0].strip()
+        if cur == pr['after']: continue
+        if cur != pr['before']: continue
+        body = body.replace(cur, pr['after'], 1).rstrip('\n') + f"\n- 2026-11-16 p: owner accepted proposal {pr['id']}; statement replaced\n"
+        open(cf, 'w').write('---' + head + '---' + body)
+        with open(P('log.jsonl'), 'a') as fh: fh.write(json.dumps({'batch': 'p', 'source': None, 'concept': pr['concept'], 'action': 'refine', 'why': f"owner accepted rewording proposal {pr['id']} in the Atlas", 'statement_before': pr['before'], 'statement_after': pr['after'], 'store_gap': None}, ensure_ascii=False) + '\n')
+        applied.append(pr['id'])
+    for k, a in ag.items():
+        if k.startswith('hub:') and a.get('state') == 'agreed' and os.path.exists(P('hubs', k[4:] + '.md')):
+            hf = P('hubs', k[4:] + '.md'); ht = open(hf).read()
+            if 'status: proposed' in ht:
+                open(hf, 'w').write(ht.replace('status: proposed', 'status: agreed', 1).rstrip('\n') + '\n- 2026-11-16 p: signed off in the Atlas\n'); hubs_signed.append(k)
+    sb('index'); lint = sb('lint')
+    sh('git', 'add', '--', 'consumption/agreed.json', 'review/proposal-decisions.json', *STORE)
+    h = 'nothing to commit'
+    if sh('git', 'diff', '--cached', '--quiet', check=False).returncode:
+        sh('git', 'commit', '-q', '-m', f'p: sign-offs pulled ({sum(1 for a in ag.values() if a["state"] == "agreed")} agreed); proposals applied: {", ".join(applied) or "none"}' + TRAILER)
+        h = sh('git', 'rev-parse', '--short', 'HEAD').stdout.strip()
+    print(json.dumps({'ok': lint.returncode == 0, 'agreed': sum(1 for a in ag.values() if a['state'] == 'agreed'), 'applied': applied, 'hubs_signed': hubs_signed, 'commit': h, 'lint': errs(lint)}))
+    sys.exit(0 if lint.returncode == 0 else 1)
 elif cmd == 'vcount':  # verifier counts computed from the file, not from the verifier's own report
     vf = P('review', f'verify-{B}.jsonl')
     if not os.path.exists(vf): print(json.dumps({'batch': B, 'missing': True})); sys.exit(0)
@@ -95,7 +136,7 @@ elif cmd == 'merge':
             if l.strip(): st, f = l.split('\t', 1)[0], l.split('\t')[-1]; touched.setdefault(f, []).append(f'{n}:{st[0]}')
     overlap = {f: v for f, v in touched.items() if len(v) > 1}
     import re as _re
-    ALLOWED = _re.compile(r'^(concepts/|evidence/|hubs/|consumption/projects/[\w-]+/applies\.md$|log\.jsonl$|INDEX\.md$|runs/[\w-]+\.json$)')
+    ALLOWED = _re.compile(r'^(concepts/|evidence/|hubs/|consumption/projects/[\w-]+/applies\.md$|log\.jsonl$|INDEX\.md$|runs/[\w-]+\.json$|review/rewording-proposals\.jsonl$)')
     for n in list(names):
         mb = sh('git', 'merge-base', 'HEAD', f'lane-{n}').stdout.strip()
         bad = [f for f in sh('git', 'diff', '--name-only', mb, f'lane-{n}').stdout.split() if not ALLOWED.match(f) or (f.startswith('runs/') and f != f'runs/{n}.json')]

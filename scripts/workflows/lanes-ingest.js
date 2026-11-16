@@ -13,6 +13,7 @@ export const meta = {
 // v2 (audit s3): gates read exit codes, not agent prose; lanes are closed by main's tools; verifier counts come from
 // the verify files (./sb batch vcount); fix and merge-repair commits are verified like batches; each round's
 // diagnoses are written to review/rounds.jsonl; a token budget guard; a dead verifier stops the run.
+// v3: each round starts by pulling the owner's sign-offs and proposal decisions from the Atlas; accepted proposals are applied by code.
 
 const ROOT = '/Users/jwang/second-brain'
 const LANES_DIR = '/Users/jwang/second-brain-lanes'
@@ -66,6 +67,12 @@ for (let r = 0; r < rounds.length; r++) {
   if (budget.total && budget.remaining() < 1500000) { out.stopReason = `token budget nearly spent before round ${r + 1}`; break }
   const R = rounds[r]
   R.forEach(startExtract); (rounds[r + 1] || []).forEach(startExtract)
+  // owner sign-offs and proposal decisions, pulled from the Atlas before any lane is cut (audit s3 gap 3)
+  const PULL = `${ROOT}/../second-brain-pull/${R[0].id}`
+  const pulled = await agent(
+    `Read-only database export, then one command. 1) ToolSearch with query "select:ArtifactData". 2) ArtifactData action "list", url "https://claude.ai/artifact/Mhf82dqFWad7Sg9HgoZ6aX", collection "state", query {"limit": 1000}, out_dir "${PULL}". 3) The same with collection "proposals" (it may be empty). Never write to the database. 4) Run: cd ${ROOT} && ${PY} pull ${PULL} ; echo "exit=$?". Return ok=true only if both lists succeeded and the command printed exit=0; output = the command's raw output verbatim.`,
+    { label: `pull sign-offs ${R[0].id}`, phase: 'Clerk', schema: CLERK, effort: 'low' })
+  if (!pulled || !pulled.ok) log(`sign-off pull before ${R[0].id} failed; lanes use the last pulled sign-offs: ${pulled ? pulled.output.slice(-300) : 'agent failed'}`)
   const fixName = pending.length ? 'fix-' + R[0].id : null
   const mk = await clerk(ROOT, [...R.map(b => `${PY} lane ${b.id} ${b.id}`), ...(fixName ? [`${PY} lane ${fixName}`] : [])], `lanes ${R[0].id}..`)
   if (!mk || !mk.ok) { out.stopReason = `could not create lanes for round ${r + 1}: ${mk ? mk.output.slice(-500) : 'clerk failed'}`; break }
