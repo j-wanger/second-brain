@@ -17,6 +17,7 @@ The outside check should return the failing case and why it failed, not only a p
 - notes/items/arxiv-org-abs-2507-19457.md: GEPA's metric returns text with each score (compiler errors, failed constraints, which hop missed the evidence) as the main input to reflection
 - notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: an open-source harness resets the conversation to the kickoff message when its turn-end checks fail, apparently discarding the failure text (the case to avoid; inferred from code)
 - notes/items/gh-gepa-ai-gepa.md: GEPA's reflection model gets each example's inputs, outputs and feedback, betting that full traces teach more per rollout than a scalar reward (unmeasured)
+- notes/items/nodejs-org-api-child-process-html-spawning-bat-and-cmd-files-on-windows.md: a failure report names the spawn error code; a bare "exited 1" hid the cause (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -29,3 +30,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b8: refined with GEPA; statement unchanged
 - 2026-11-16 b11: check-wording-caused-complaints attached; statement unchanged
 - 2026-11-16 b11: trim-check-output-to-errors (technique) attached; statement unchanged
+- 2026-11-16 f-b10: refined with the Node batch-file spawning note (verifier b10 missed item); statement unchanged

@@ -167,7 +167,7 @@ When a model call does work that code, or idle time before the question, could d
 - deterministic-baseline-first: Where code can do a step, use code rather than model judgment. Build the rule-based version first and add a model call only if it beats that baseline; where both run, cheap code checks gate the paid model step. [evidence: 8]
   - answers-code-reads-go-through-typed-tools: When code consumes an agent's answer (a verdict, a question with options), take it through a tool call with typed fields instead of parsing a text format. Text formats drift: extra sentences, dropped options, abandoned structure. [evidence: 3]
 - precompute-before-the-question: When the context is known before the question, spend idle time turning it into a digest of likely-needed inferences, steered by example questions. The later answer is cheaper.
-- spend-before-the-run: Decide a run's budget or model before launch, from task signals, rather than stopping it midway on a predicted failure. A cold restart discards the exploration done and gets only the leftover budget. [evidence: 3]
+- spend-before-the-run: Do not stop a live run on a predicted failure to cold-restart it; within a hard cap, let it continue or recover with its state kept. A cold restart discards the exploration done and gets only the leftover budget. [evidence: 3]
 - also relevant: retry-only-on-the-cause
 
 Evidence items (findings, techniques) are not listed here: search them with ./sb find.
