@@ -1,5 +1,6 @@
 ---
 name: With two definitions in force, neither reproduced the reported number
+status: dropped
 kind: finding
 attached_to:
   - {to: check-the-scoring-instrument, as: evidence+}
@@ -11,3 +12,4 @@ A reported net-lines-removed figure of 24,810 had two written definitions; recou
 
 ## History
 - 2026-11-16 b11: created from the scc study
+- 2026-11-16 f-b11: dropped (verifier b11: the figure is a project measure recounted by the note author, not a finding from scc); project content moved to consumption, general step kept as technique pin-one-metric-definition

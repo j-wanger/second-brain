@@ -110,7 +110,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 
 - search-from-an-archive: When an agent searches over its own harness or prompts, keep varied variants in an archive and draw parents from it, weighting good and little-explored ones, rather than only improving the current best. Whether it beats greedy search is disputed. [evidence: 12]
 - search-on-denser-proxy: When the strict metric is too sparse to reward small changes, optimise a denser one during search and score the strict one only at the end. [evidence: 2]
-- select-changes-with-the-deployed-agent: A change's value, such as a repair or prompt edit, belongs to the agent that will run it: model, prompt, history handling and decoding. Choose changes by that agent's own runs, not a stronger model, replay or judge. [evidence: 4]
+- select-changes-with-the-deployed-agent: A change's value, such as a repair or prompt edit, belongs to the agent that will run it: model, prompt, history handling and decoding. Choose changes by that agent's own runs, not a stronger model, replay or judge. [evidence: 5]
 - also relevant: ablation-ladder, keep-detectors-out-of-the-objective, many-comparisons-inflate-the-best
 
 ## stale-or-conflicting-facts

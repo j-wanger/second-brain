@@ -16,9 +16,9 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 ## Implementations
 - notes/items/arxiv-org-abs-2607-03691.md: 35 releases of one coding-agent harness run with the model fixed and self-hosted, so no silent provider updates
 - notes/items/arxiv-org-abs-2610-38610.md: each recorded repair score names its executor (model id, harness version, decoding settings), so scores go stale when the model behind a pinned name changes (unmeasured)
-- notes/items/gh-actions-runner-images-issues-14326.md: record which environment state (such as antivirus scanning on or off) each timing ran under, since setup choices can hide the realistic condition (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
 - 2026-11-16 b11: refined with Repairs for Whom; overlaps relation to select-changes-with-the-deployed-agent; statement unchanged
 - 2026-11-16 b11: refined with runner-images issue 14326; statement unchanged
+- 2026-11-16 f-b11: runner-images issue 14326 line removed (verifier b11: antivirus state on a machine is not the agent harness or model); statement unchanged

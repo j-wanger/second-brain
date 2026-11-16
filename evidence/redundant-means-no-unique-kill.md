@@ -8,8 +8,8 @@ Call a test redundant only when removing it loses no coverage and no killed muta
 
 ## Sources
 - notes/items/2025-msrconf-org-details-msr-2025-technical-papers-24-understanding-test-deletio.md: Section III-D definition with JaCoCo coverage and PIT mutation score
-- notes/items/doi-org-10-1145-2568225-2568271.md: a test file's value is the planted faults only it catches, not its coverage or raw kill total
 
 ## History
 - 2026-11-16 b11: created from Understanding Test Deletion
 - 2026-11-16 b11: Sources line from the coverage-effectiveness study
+- 2026-11-16 f-b11: coverage-effectiveness study Sources line removed (verifier b11: the paper does not define test redundancy, and the coverage-selects/kills-judge point is already on measure-checker-on-a-panel)

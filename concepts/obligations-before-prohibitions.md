@@ -14,9 +14,11 @@ Score what a system must do as the headline, and what it must not do as a guard.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2606-30306.md: AOEP-v0 splits obligations (headline) from negative invariants such as no leakage, noting a store-nothing system passes the latter trivially
+- notes/items/christophermeiklejohn-com-ai-zabriskie-agents-reliability-testing-2026-06-10-the.md: after a test-suite incident, a CI guard against vacuous API contract tests landed (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from the always-on agents survey
 - 2026-11-15 b3: overlap added to selective-repair (MemSecBench)
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
 - 2026-11-16 b12: drift-over-answered-turns-rewarded-abstention (evidence+) attached; statement unchanged
+- 2026-11-16 f-b11: refined with The Test Suite Was the Incident (verifier b11: moved from a Sources line on junk-test-patterns); statement unchanged

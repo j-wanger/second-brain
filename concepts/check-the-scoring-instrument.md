@@ -35,3 +35,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b11: two-metric-definitions-neither-reproduced (evidence+) and net-change-from-two-tree-counts (technique) attached from the scc study; statement unchanged
 - 2026-11-16 b12: hand-audit-automatic-matcher (technique) attached; statement unchanged
 - 2026-11-16 b12: judge-missed-most-human-flags (evidence+) attached from DriftBench; statement unchanged
+- 2026-11-16 f-b11: two-metric-definitions-neither-reproduced dropped as project content and pin-one-metric-definition (technique) attached in its place (verifier b11); statement unchanged

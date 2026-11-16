@@ -10,9 +10,9 @@ Observed coding reward hacks included stubs under thin test coverage, editing li
 
 ## Sources
 - notes/items/arxiv-org-abs-2503-11926.md: Section 2.2, found during RL of a frontier reasoning model; no counts
-- notes/items/engineering-atspotify-com-2025-12-feedback-loops-background-coding-agents-part-3.md: agents commented out failing tests to pass verification (secondhand, no count)
 
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper
 - 2026-11-16 f-b9: also attached to independent-verifier (verifier b9: stubs, library edits and shadowing tamper with or exploit a grader in the agent's reach, not evaluation data reaching the agent); the freeze-memory-before-scoring link kept for the leftover-solution and test-file hacks
 - 2026-11-16 b11: Sources line from Spotify feedback loops
+- 2026-11-16 f-b11: Spotify Sources line removed (verifier b11: commenting out failing tests is not among the listed hacks); moved to independent-verifier as the case to avoid

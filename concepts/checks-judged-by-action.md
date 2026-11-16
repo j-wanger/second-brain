@@ -14,7 +14,6 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 
 ## Implementations
 - notes/items/doi-org-10-1145-3188720.md: Google judges each analyzer by defects fixed, not reported; a Not useful click files a bug to the check's owner, and a high not-useful rate puts the analyzer on probation
-- notes/items/doi-org-10-1145-3188720.md: check settings are per project, never per user, since per-user settings gave inconsistent views and lost trust (unmeasured)
 - bound: notes/items/doi-org-10-1145-3188720.md: when the reader is a model, acted-on is a weak signal, since agents tend to act on most feedback (the note's inference, unmeasured)
 - notes/items/arxiv-org-abs-2307-00714.md: where true positives are rare, even a fairly precise detector raises mostly false alerts, and a hook that cries wolf teaches bypass (the note's base-rate inference, unmeasured)
 - notes/items/gh-binwiederhier-ntfy.md: pushing every builder step trains the owner to ignore alerts, so only a few events plus deadlines push (unmeasured)
@@ -23,3 +22,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
 - 2026-11-16 b12: refined with the secret-detection tools study; secret-scanners-mostly-false-alarms attached; statement unchanged
 - 2026-11-16 b12: refined with ntfy; statement unchanged
+- 2026-11-16 f-b11: per-project settings line removed (verifier b11: consistent views of findings is not judging a check by action); statement unchanged
