@@ -35,3 +35,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-16 b16: prm-search-exploits-verifier (evidence+) attached from Snell et al. on test-time compute; statement unchanged
 - 2026-11-16 b16: hack-penalty-prevented-hacking (evidence-) attached and bound line from the reward-hacking generalization paper; statement softened from 'it stops seeing' to 'it can stop seeing', since a classifier penalty in the reward prevented hacking there
 - 2026-11-16 b17: refined with Agentic Harness Engineering; statement unchanged
+- 2026-11-16 f-b16: prm-search-exploits-verifier detached and moved to search-on-denser-proxy as evidence- (verifier b16: the reward model was the objective, not a misbehavior detector); statement unchanged

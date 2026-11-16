@@ -1,5 +1,6 @@
 ---
 name: Each part of an evolutionary code search mattered
+status: dropped
 kind: finding
 attached_to:
   - {to: search-from-an-archive, as: evidence+}
@@ -11,3 +12,4 @@ In an LLM-driven evolutionary code search, removing evolution, prompt context, m
 
 ## History
 - 2026-11-16 b16: created from AlphaEvolve
+- 2026-11-16 f-b16: dropped; the ablations became a counted Implementations line on ablation-ladder (verifier b16: none removes the archive or diversity mechanism, so they do not test search-from-an-archive, and the diversity line has no numbers)

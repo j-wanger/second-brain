@@ -34,3 +34,5 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 b9: refined with The Attacker Moves Second; statement unchanged
 - 2026-11-16 b16: refined with AlphaEvolve; evolve-ablations-each-hurt (evidence+) attached; statement unchanged
 - 2026-11-16 b16: refined with ShinkaEvolve; evolve techniques and weighted-parents-and-bandit-beat-greedy (evidence+) attached; statement unchanged
+- 2026-11-16 f-b16: evolve-ablations-each-hurt detached and dropped (verifier b16: no ablation removes the archive); statement unchanged
+- 2026-11-16 f-b16: bandit-picks-proposer-model detached and dropped (verifier b16: a proposer-model bandit is not keeping variants in an archive and drawing parents from it); statement unchanged

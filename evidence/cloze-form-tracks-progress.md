@@ -1,5 +1,6 @@
 ---
 name: Letter-choice scoring hid progress the open form showed
+status: dropped
 kind: finding
 attached_to:
   - {to: open-output-over-multiple-choice, as: evidence+}
@@ -11,3 +12,4 @@ On small models, letter-choice MMLU had monotonicity 0.09 over training, while t
 
 ## History
 - 2026-11-16 b16: created from the benchmark-variance study
+- 2026-11-16 f-b16: dropped (verifier b16: cloze scoring still ranks the offered options by likelihood, so it is not open output, and the finding is that letter format hid progress on weak models, not that choices hint at answers); no idea in the store covers answer-format sensitivity of a metric

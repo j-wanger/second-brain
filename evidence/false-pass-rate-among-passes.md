@@ -1,4 +1,5 @@
 ---
+merged_into: overfitting-rate
 name: Compute a self-check's false-pass rate among its passes
 kind: technique
 attached_to:
@@ -11,3 +12,4 @@ Measure a self-check by the share of its passes that fail the hidden tests, with
 
 ## History
 - 2026-11-16 b16: created from the program-repair agent trajectory study
+- 2026-11-16 f-b16: merged into overfitting-rate (verifier b16: overfitting-rate already states this denominator, passes of the self-generated test that fail gold or regression tests over all such passes)

@@ -1,5 +1,6 @@
 ---
 name: A bandit picks the proposer model each generation
+status: dropped
 kind: technique
 attached_to:
   - {to: search-from-an-archive, as: technique}
@@ -11,3 +12,4 @@ A UCB1 bandit picks the proposer model for each generation, rewarded by exp(max(
 
 ## History
 - 2026-11-16 b16: created from ShinkaEvolve
+- 2026-11-16 f-b16: dropped (verifier b16: choosing which proposer model to call does not carry out search-from-an-archive's statement; no idea in the store covers choosing among proposer models)

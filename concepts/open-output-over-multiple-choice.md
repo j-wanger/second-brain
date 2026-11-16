@@ -17,3 +17,4 @@ Score the agent on the kind of output it gives in real use, not on picking among
 - 2026-11-15 b2: created from PERMA
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
 - 2026-11-16 b16: cloze-form-tracks-progress (evidence+) attached from the benchmark-variance study; statement unchanged
+- 2026-11-16 f-b16: cloze-form-tracks-progress detached and dropped (verifier b16: cloze still scores the offered options, and the finding is about format hiding progress, not choices hinting at answers); statement unchanged

@@ -70,3 +70,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 f-b15: refined with GitHub's Copilot validation changelog (counted line), moved from handoff-checks-for-any-agent (verifier b15: requester-cannot-approve is the maker not judging its own work); statement unchanged
 - 2026-11-16 f-b15: judge-labels-split-and-revalidated merged into audit-judge-against-humans, already attached here (verifier b15); statement unchanged
 - 2026-11-16 f-b15: 2609-09133 gloss shortened for room, content kept; statement unchanged
+- 2026-11-16 f-b16: false-pass-rate-among-passes merged into overfitting-rate, which carries its source now (verifier b16: duplicate technique); statement unchanged

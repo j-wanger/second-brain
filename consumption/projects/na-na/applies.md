@@ -261,3 +261,4 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - alignment-judging-harder-than-clarity: T reviews the 72 planted mutants once for fairness: a mutant that changes a detail the intent does not state is unfair to an agent that sees intent and interface only.
 - hand-check-low-success-tasks: when a planted bug is never caught by any variant, first check whether it is out of spec, not hard.
 - evaluator-agent-read-not-ran: candidate B gene 'tester role boundary' at start: the tester does not edit the builder's code, writes its own tests and does not argue for the builder.
+- judge-eval-by-signal-to-noise: rank bugs by signal-to-noise on the training split only; filtering promotion or audit bugs by it overfits the selection (from Signal and Noise, inferred).
