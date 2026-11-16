@@ -13,3 +13,8 @@ Every stop check returns pass when the host's stop-hook-active flag is set, so a
 ## History
 - 2026-11-16 b14: created from claudekit
 - 2026-11-16 b35: Sources line added from the Evil Martians agent-hooks post
+- notes/items/gh-mictx-spec-harness.md: hooks/claude_stop_guard.py, 30-second timeout, blocks only on unfinished tasks or an open decision; read, not run
+
+## History
+- 2026-11-16 b14: created from claudekit
+- 2026-11-16 b37: Sources line from spec-harness

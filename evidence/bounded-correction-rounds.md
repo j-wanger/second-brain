@@ -8,6 +8,8 @@ When a model's structured output fails a check, send the errors back to the same
 
 ## Sources
 - notes/items/gh-openqodex-openqodex.md: correction rounds in one pre-push reviewer; read, not run
+- notes/items/gh-kkkkhazix-agent-autoloop.md: worker/worker.ts conclude, REPAIRS = 2; resumes the session with "rewrite only your last message", the reader naming the exact problem; after two fails it keeps the first-line outcome and notifies
 
 ## History
 - 2026-11-16 b14: created from OpenQodex
+- 2026-11-16 b37: Sources line from agent-autoloop

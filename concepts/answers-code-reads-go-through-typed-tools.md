@@ -19,6 +19,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - notes/items/arxiv-org-abs-2608-09290.md: the filter must call one of two tools, analysis field first; the order is called load-bearing (unmeasured)
 - notes/items/gh-alibaba-aacr-bench.md: the channel with more findings wins over parsed stdout, rewarding the noisier one (the case to avoid)
 - +5 more like these: notes/items/arxiv-org-abs-2610-33389.md; notes/items/boundaryml-com-blog-schema-aligned-parsing.md (refuse only when two locations name different allowed values); notes/items/alignment-openai-com-scaling-code-verification.md (strict schema in a plugin only); notes/items/gh-tintinweb-pi-subagents.md (schema-less children get a text-only plea; avoid, unmeasured); notes/items/gh-alibaba-open-code-review.md (two exclusive verdict tools)
+- +7 more like these: notes/items/gh-omnara-ai-omnara.md; notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-kbwo-ccmanager.md (unmeasured); notes/items/arxiv-org-abs-2610-33389.md; notes/items/boundaryml-com-blog-schema-aligned-parsing.md (refuse only when two locations name different allowed values); notes/items/alignment-openai-com-scaling-code-verification.md (strict verdict schema in a plugin; core parses free text); notes/items/gh-tintinweb-pi-subagents.md (schema-less children get a text-only plea; avoid, unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -46,3 +47,6 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b36: refined with AACR-Bench; bind-run-ids-outside-tool-args and one-report-call-per-finding (technique) attached; two older glosses shortened for room, wording only; statement unchanged
 - 2026-11-16 b36: refined with the ocr repo (counted line); decision-first-schema-locked-choice (evidence+) attached; statement unchanged
 - 2026-11-16 b36: verdict-parser-grew-per-format (evidence+) and verdict-record-rules (technique) attached from gh-aw; statement unchanged
+- 2026-11-16 b37: refined with ccmanager (counted line); screen-scrape-state-detector-churned (evidence+) attached; statement unchanged
+- 2026-11-16 b37: refined with code-review-gate-skill (counted line); empty-findings-list-is-pass already holds the related technique; statement unchanged
+- 2026-11-16 b37: refined with Omnara (counted line); fixed-index-approval-form (technique) attached; statement unchanged

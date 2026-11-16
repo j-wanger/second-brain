@@ -484,3 +484,9 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - measure-checker-on-a-panel: the junk-test-pattern list is a ready rubric for track T test quality beyond mutant kills; an expected value computed by the subject and a negative control passing for an unrelated reason can be checked mechanically.
 - check-new-tests-for-flakiness: run each candidate's tests twice against the correct implementations so flaky agent-written tests do not count as kills in track T.
 - memory-timing-schedule: "files that historically co-change with the one being edited", shown after the first edit, is a possible builder gene for a later track on a real repo with history.
+- check-the-scoring-instrument: before trusting a gene search, rerun the champion with one gene inverted or deleted; if the score does not move the task set cannot see that gene
+- reflect-only-on-fixable-failures: masked failure signatures could group builder failures so reflective mutation reads clusters, not raw logs (inferred)
+- verify-record-bound-to-tree-fingerprint: stamp each graded run with a fingerprint of the output tree so no grade lands on stale output
+- deletion-grader-calibration-panel: track H can calibrate each grader on insufficient and destructive outputs, not only golden ones
+- canary-isolation-calibration: a cheap isolation probe for gene arms; the no-skill version is the absent level, and under-half-opened runs show an on-request gene was never seen
+- small-always-loaded-layer: a compact memory catalog with lexical search and read on request maps to the on-request exposure gene; pin skills to exact revisions per run for track H

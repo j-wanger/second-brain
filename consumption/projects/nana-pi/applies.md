@@ -190,3 +190,43 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - answers-code-reads-go-through-typed-tools: review-round.mjs parses a VERDICT line with lookalike folding; a single report tool with lane and round bound by the launcher would replace it, keeping the grammar as a recorded fallback
 - coverage-manifest-sweeps-undecided: one pure function mapping a diff to the tests that must run, with each test recorded and ending passed, failed with a class, or not run, would show a skipped repo-wide test as a gap
 - guard-fails-closed: nana-waking.mjs swallows every error and exits 0 by design, so a broken guard looks like a quiet one; replay saved real Stop and PreToolUse payloads once to confirm each expected block fires
+- cost-beside-accuracy: the reviewer runs at xhigh because the roster name never matches the medium entry; a raw-review benchmark found xhigh bought no significant score at 1.7x cost, so try low or default and count blocking findings later rounds dropped
+- answers-code-reads-go-through-typed-tools: an unreadable verdict loses the review round; one follow-up call asking only for the verdict line, with strict acceptance, would recover it
+- retry-only-on-the-cause: group the runner's "temp folder not removed" lines by error code, wait for a held worktree's process to end before one delete, and never raise maxRetries to outlast a live holder; a Node 24 bump silently zeroes rmSync retryDelay
+- scaffolding-expires-with-the-model: when a lean cut drops a ruling because behaviour holds without it, keep any deterministic check behind it as a tripwire for the next model release
+- small-gaps-need-intervals: a failing CI test counts as noisy only with flip history and one passing attempt now; two recent failures make it red
+- answers-code-reads-go-through-typed-tools: keep a per-lane state (running, needs owner, idle, done) from signals already held (watchdog stall, exit, verdict file, CI result) and fire one hook on the "needs owner" transition; ask the reviewer verdict through --json-schema, pinned by a recorded real output
+- block-message-names-next-action: give each nana-gate danger reason one of five intents with a fixed next-action footer instead of one shared Recovery sentence; measure blind retries after a block
+- review-round-stop-rules: add a fixed finding sort order and a hard cap on fix commits that triggers stop-and-ask to the review standard
+- guard-the-boundary-out-of-reach: nana-gate misses git checkout -- <file>, git restore <file> and other discard forms, and blocks --force-with-lease; add forms only after journal evidence
+- bounded-correction-rounds: an unread reviewer verdict could resume the reviewer session once with "rewrite only your final line" instead of spending the round; whether pi resumes headlessly is unverified
+- empty-findings-list-is-pass: a JSON findings array where empty means LAND would replace the verdict line grammar
+- named-guard-deletions: 20-30 named guard deletions for nana-land, pi-worker and review-round, used to delete tests that catch none
+- merge-recheck-head-and-ci-run-floor: key the CI wait on head SHA plus a run id floor so it never reads a stale or cancelled run
+- answers-code-reads-go-through-typed-tools: the review ledger holds 140 unread verdicts in 1,549 rounds; the 4 readable November failures had a valid final VERDICT line and were refused by readVerdict's first-line conflict rule on an agreeing prose mention; ignore prose once the final line parses (about 10 lines)
+- verdict-consistency-checks: reject a LAND that lists an open MUST (needs MUSTs in structured form)
+- masked-failure-reason-signature: key each flake by file plus a masked first error line, one issue per key with repeats as comments; persist the first error line, which records now drop; test first on the 18 reds that passed on rerun
+- stated-flake-and-failing-criteria: a 50% flaky file fails both runs a quarter of the time, so report "known flaky file, red twice" rather than a break; 3 consecutive failures touching the commit is a cheap break rule for main legs
+- advisory-selection-before-promotion: give builders a selected test list run beside full CI and log misses; map and ledger tests read repo files as data, so a selector must record run-time file reads, not only imports
+- one-gate-two-callers: one named gate that CI and the builder both invoke removes drift between seat checks and CI
+- declared-skip-not-early-return: three win32 early-return tests in nana-setup record a pass on Windows without running; switch them to skip:
+- status-marker-on-settled-event: a per-lane marker written by a small pi extension on agent_start and agent_settled answers what needs the owner with no daemon; no agent_settled hook exists today
+- record-first-failure-before-retry: the flake report must read every attempt keyed by commit, leg and file; same key with different exits is a flake
+- block-stop-once-by-host-flag: a precedent for fast checks when a Claude Code builder stops and resume once; a pi builder needs the launcher form
+- size-budget-tests-ratchet-down: a copy of test_budget.py would ratchet the seat guide and rulings bytes downward; a "never" sentence names its enforcing script or goes
+- checker-sees-intent-not-code: a req: row born from its own test is not an independent owner; a row citing only its own test is a deletion candidate; group 2,209 checks on 565 multi-check rows by branch and result and delete dominated ones
+- negative-change-budget: a diet lane adds no tests and no lines; a row whose check count drops to zero without retirement fails
+- edit-ladder-before-adding-a-line: a ready gate for new rulings; rulings that restate what pi-worker or nana-land already refuse are cut candidates
+- skill-growth-triggers-diet: a seat loads about 35 KB of rule text per session (AGENTS.md 12.3 KB) with no size budget; a check failing at 10% over a recorded baseline is a few dozen lines
+- closed-verdict-grammar-with-malformed-state: verdict in a delimited block, first line from a closed word set, findings in one line pattern, "malformed" as its own state naming the bad line; diff against review-shape first
+- neutralize-forged-result-lines: prefix any child line that looks like a verdict or result line
+- post-compaction-state-reinjection: no PostCompact hook exists; a short hook could print the OBJECTIVE priority line and open lanes after compaction
+- quick-suite-always-slow-tiers-by-path: keep CI as the backstop and give builders a short fixed always-run list (map, ledger, path-joining, Windows-sensitive tests)
+- fix-the-class-at-a-shared-point: 229 of 295 test files call recursive removal and at least five commits fixed the busy-folder class case by case; the runner's one retrying removal covers in-test removals under os.tmpdir(), so delete them file by file as flakes are recorded
+- cleanup-failure-lists-leftovers: copy Node's "Files blocking" listing into the runner's temp-removal failure line so each flake record names the holder
+- answers-code-reads-go-through-typed-tools: a submit_verdict tool with an enum, the tip SHA and findings would fail inside the reviewer session where it can retry; passes only if it deletes readVerdict's folding
+- interrupted-tool-call-outcome-unknown: a cut-off CI wait or builder run is recorded as unknown, and the next step reads the true state (gh run view) instead of re-waiting or relaunching blind
+- test-tier-list-check: tag Windows-only, map, ledger and path-building tests explicitly; one check fails when the tag list and files disagree
+- cumulative-coverage-floor-diet: one diet pass on about 5,000 tests with per-file NODE_V8_COVERAGE, greedy cumulative deletion and a floor file, keeping every test tied to a real past failure
+- versioned-status-envelope: a reviewer verdict as a versioned JSON envelope with a verdict enum, parsed by schema, unknown version fails closed
+- ci-cancel-only-off-main-with-timeouts: cancel-in-progress on main pushes cancels the earlier main run after two quick lands; group main runs by commit or cancel only on pull requests

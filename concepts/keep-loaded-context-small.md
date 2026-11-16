@@ -78,3 +78,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b32: skill-compression-cut-input (evidence+) attached from SkillReducer; statement unchanged
 - 2026-11-16 b36: refined with pi-subagents-lite (counted line); empty-tool-description-rejected (evidence-) attached; two older glosses shortened for room, wording only; statement unchanged
 - 2026-11-16 b36: refined with the AGENTS.md curator issue (counted line); instruction-file-edit-rules (technique) attached; statement unchanged
+- 2026-11-16 b37: skill-growth-triggers-diet and scripts-summarize-logs-for-agent (techniques) attached from skill-diet; statement unchanged

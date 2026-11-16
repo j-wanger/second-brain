@@ -1,0 +1,13 @@
+---
+name: Put each fact on the lowest level that reaches the agent in time
+kind: technique
+attached_to:
+  - {to: small-always-loaded-layer, as: technique}
+---
+Place each fact on the lowest level that still reaches the agent in time: the skill description (every session), the skill body (on use), references (on a named case), tool help, then tool replies, errors and checkers.
+
+## Sources
+- notes/items/gh-nicobailon-skill-diet.md: skills/skill-diet/SKILL.md; unmeasured
+
+## History
+- 2026-11-16 b37: created from skill-diet
