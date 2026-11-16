@@ -78,3 +78,6 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b22: one counted-line gloss shortened for room, content kept; statement unchanged
 - 2026-11-16 b22: keep-newest-unless-clearly-worse (technique) attached from SICA; statement unchanged
 - 2026-11-16 b22: refined with lgtm-agent-eval-harness (counted line); statement unchanged
+- 2026-11-16 b25: batch-variance-drives-temperature-zero-drift (evidence+) attached and a Sources line on self-vs-self-noise-floor, from Thinking Machines' nondeterminism post; statement unchanged
+- 2026-11-16 b25: vary-noise-sources-across-repeats placed as child; data-sampling-largest-noise-source, split-noise-is-binomial, single-run-comparison-error-rates (evidence+), significant-and-meaningful-win (technique) attached and a Sources line on power-before-running, from Accounting for Variance in ML Benchmarks; statement unchanged
+- 2026-11-16 b25: Sources line on api-scores-move-between-reruns from LLMorpheus; statement unchanged

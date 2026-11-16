@@ -1,0 +1,18 @@
+---
+name: Repeats that share a fixed noise source stop helping
+aliases: [correlated repeats, estimator variance floor, randomize more sources]
+kind: principle
+parent: small-gaps-need-intervals
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: judge-eval-by-signal-to-noise, type: supports, why: "lowering the floor on a repeated estimate lowers the rerun noise that ratio divides by"}
+---
+Applied to repeats: holding a noise source fixed across runs, such as one data split, one seed or one cached baseline run, correlates them, so their average stops improving with more runs. Vary every source you can across repeats.
+
+## Implementations
+- notes/items/arxiv-org-abs-2103-03098.md: Bouthillier et al., Eq. 7: a fixed source gives estimator variance a floor of rho times the per-run variance; randomizing more sources lowers rho
+- notes/items/arxiv-org-abs-2103-03098.md: re-run the baseline each round beside the variants instead of reusing its cached results (the note's inference, unmeasured)
+
+## History
+- 2026-11-16 b25: created from Accounting for Variance in ML Benchmarks as a child of small-gaps-need-intervals (adds: repeats help only when the noise sources vary across them); cheap-estimator-near-full and fresh-seed-per-pair attached

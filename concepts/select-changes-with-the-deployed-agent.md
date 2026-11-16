@@ -25,3 +25,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-16 b18: refined with Engineering Reliable Coding Agents; statement unchanged
 - 2026-11-16 f-b19: prompt-compression-gain-model-specific detached (verifier b19: each model family ran its own optimization, so the source never applies one change to several models); statement unchanged
 - 2026-11-16 b21: paired-replay-every-pair-wins (technique) attached from dsh-soul; statement unchanged
+- 2026-11-16 b25: few-shot-method-split-by-model (evidence+) attached from TDD-Bench Verified; statement unchanged

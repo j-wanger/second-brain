@@ -19,10 +19,10 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md: reasoning effort changes cost 2-4x and outcome direction by model, so pin it beside the model in the run record and treat any change as a new baseline (unmeasured)
 - notes/items/arxiv-org-abs-2410-03492.md: record provider route, exact model string, sampling settings, date and repeat count with each run, and freeze sampling settings per run series (unmeasured)
 - notes/items/arxiv-org-abs-2505-20411.md: SWE-rebench runs every model in one minimal scaffold with one system prompt and fixed settings, so scores compare models, not scaffolds (unmeasured)
-- notes/items/arxiv-org-abs-2608-13867.md: many "model" failures come from harness, retrieval, state or verifier; pins model, decoding, prompts, task revision, tools, harness and evaluator, three repeats minimum (unmeasured)
-- notes/items/arxiv-org-abs-2610-22791.md: a harness fallback that submits the sandbox git diff fixes agent mistakes outside the agent and inflates its score (note's judgment; the case to avoid)
+- notes/items/arxiv-org-abs-2608-13867.md: many "model" failures come from harness, retrieval, state or verifier; pins every component, three repeats minimum (unmeasured)
+- notes/items/arxiv-org-abs-2610-22791.md: a harness fallback submitting the sandbox git diff fixes agent mistakes outside the agent, inflating its score (the case to avoid)
 - notes/items/arxiv-org-abs-2610-34491.md: effort shifts strategy as well as cost, so it is pinned per run (inferred)
-- +4 more like these: notes/items/arxiv-org-abs-2610-37332.md (release is setup); notes/items/gh-human-agent-society-reef.md (rollback-able releases); notes/items/gh-metr-inspect-agents.md; notes/items/gh-openai-symphony.md
+- +6 more like these: notes/items/arxiv-org-abs-2404-09952.md (freeze a generated grading set, unmeasured); notes/items/thinkingmachines-ai-blog-defeating-nondeterminism-in-llm-inference.md (snapshot id and request time); notes/items/arxiv-org-abs-2610-37332.md; notes/items/gh-human-agent-society-reef.md; notes/items/gh-metr-inspect-agents.md; notes/items/gh-openai-symphony.md
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -57,3 +57,6 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b22: prompts-immutable-by-name (technique) attached and refined (counted line) from METR inspect-agents; statement unchanged
 - 2026-11-16 b22: context-imports-silently-dropped (evidence+) attached from a personal chat-agent repo; statement unchanged
 - 2026-11-16 b22: refined with Symphony (counted line); statement unchanged
+- 2026-11-16 b25: exact-model-input-per-step (technique) attached from SWE-agent trajectories; statement unchanged
+- 2026-11-16 b25: refined with Thinking Machines' nondeterminism post (counted line; one gloss shortened for room); statement unchanged
+- 2026-11-16 b25: refined with LLMorpheus (counted line; three glosses shortened for room); record-and-replay-model-calls (technique) attached; statement unchanged

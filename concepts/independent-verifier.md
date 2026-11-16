@@ -82,3 +82,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b22: refined with the METR Task Standard (counted line); statement unchanged
 - 2026-11-16 b22: runner-ignores-workspace-config (technique) attached from lgtm-agent-eval-harness; statement unchanged
 - 2026-11-16 b22: refined with OpenHands (counted line); statement unchanged
+- 2026-11-16 b25: Sources line on agent-auditors-undercount-broken-tasks from OpenAI's SWE-bench Pro audit note; statement unchanged
+- 2026-11-16 b25: golden-tests-beat-self-written (evidence+) attached from SWE-Mutation; statement unchanged
+- 2026-11-16 b25: independent-tests-filter-fixes (evidence+) attached from SWT-Bench; statement unchanged
+- 2026-11-16 b25: comment-leak-hid-equivalence (evidence+) attached from ACH; statement unchanged

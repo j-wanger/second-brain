@@ -19,6 +19,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/gh-binwiederhier-ntfy.md: pushing every builder step trains the owner to ignore alerts, so only a few events plus deadlines push (unmeasured)
 - notes/items/gh-reviewdog-reviewdog.md: linters on legacy code flood untouched lines and get ignored or switched off; reporting only the findings the current change introduced keeps them adoptable (unmeasured)
 - notes/items/gh-nodejs-reliability.md: a printed green-rate line passes only if a rule acts on it, such as a file with two rerun passes taking the next fix slot (the note's reading, unmeasured)
+- notes/items/arxiv-org-abs-2102-11378.md: Google's mutation testing surfaces only mutants a reviewer would act on, since noisy findings make developers opt out
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -30,3 +31,5 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b14: refined with reviewdog; statement unchanged
 - 2026-11-16 b14: diff-filter-scope, fail-level-on-reported-findings, finding-fingerprint-tuple and one-finding-schema (techniques) attached from reviewdog; statement unchanged
 - 2026-11-16 b22: unenforced-target-never-met and auto-report-issues-unread (evidence+) attached and refined from Node.js reliability reports; statement unchanged
+- 2026-11-16 b25: refined with Practical Mutation Testing at Scale; unproductive-mutants-majority, arid-rules-raised-productivity, mutants-per-change-cut, mutant-productivity-by-operator and context-selection-raised-fix-rate (evidence+), arid-node-suppression, diff-scoped-covered-mutants and finding-feedback-links (technique) attached; statement unchanged
+- 2026-11-16 b25: acceptance-varies-by-team (evidence-) attached from ACH; statement unchanged (it prescribes a rule; the limit is that the acted-on rate also reflects the reader)

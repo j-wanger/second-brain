@@ -21,6 +21,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - refine-to-green-overfits
 - review-checks-correctness-not-need
 - self-correction-needs-external-signal
+- union-of-checkers-catches-more
 
 ## Also relevant
 - check-the-scoring-instrument

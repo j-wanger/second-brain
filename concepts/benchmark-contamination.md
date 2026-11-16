@@ -15,6 +15,7 @@ A public benchmark's score can reflect answers the model memorised in training r
 - notes/items/gh-commit-0-commit0.md: rebuilding famous libraries from their own tests risks memorization, and the paper's 10-gram overlap check is weak (the note's judgment, unmeasured)
 - notes/items/arxiv-org-abs-2505-20411.md: SWE-rebench keeps mining fresh tasks and marks a model's result on tasks created before its release date as possibly contaminated (unmeasured)
 - notes/items/gh-facebookresearch-swe-sweep.md: bugs from public history guarded only by a prompt rule and deleting .git, with no recall detection; hidden tests and gold fixes ship in the public task folders (unmeasured; the case to avoid)
+- notes/items/arxiv-org-abs-2406-12952.md: SWT-Bench reuses SWE-bench issues, most of which predate model training cutoffs (unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from the SWE-bench Verified retirement writeup (verifier b9: the b9 resolver's store_gap said no idea covered pretraining contamination, so the outcome is new); models-reproduce-gold-patches (evidence+) and contamination-auditor-agent (technique) moved here from freeze-memory-before-scoring; post-cutoff-and-leak-filter (technique) also attached
@@ -28,3 +29,4 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-16 f-b18: leak-inflation-model-specific detached (verifier b18: sandbox answer leaks, not memorised answers); statement unchanged
 - 2026-11-16 b20: Sources line on models-reproduce-gold-patches from Epoch AI's SWE-bench Verified review; statement unchanged
 - 2026-11-16 b21: refined with SWE-sweep; statement unchanged
+- 2026-11-16 b25: refined with SWT-Bench; statement unchanged

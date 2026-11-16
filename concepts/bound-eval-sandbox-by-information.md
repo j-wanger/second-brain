@@ -40,3 +40,5 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b22: refined with SICA (counted line); statement unchanged
 - 2026-11-16 b22: refined with the METR Task Standard (counted line); SICA gloss shortened for room; statement unchanged
 - 2026-11-16 b22: refined with the Codex sandbox crates (counted line); statement unchanged
+- 2026-11-16 b25: isolation-rerun-diff (technique) attached and Sources lines on rebuild-repo-as-one-commit and leak-inflation-model-specific, from OpenAI's SWE-bench Pro audit note; statement unchanged
+- 2026-11-16 b25: strip-comments-from-planted-bugs (technique) attached from ACH; statement unchanged

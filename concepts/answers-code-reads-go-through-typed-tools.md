@@ -28,3 +28,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b15: bounded with tintinweb/pi-subagents; statement unchanged
 - 2026-11-16 f-b15: the no-schema answer-only text block split out of the tintinweb bound into its own case-to-avoid line (verifier b15: a text instruction is the route the idea warns against, not a condition where typed tools fail); statement unchanged
 - 2026-11-16 b22: strict-parse-error-carries-session (technique) attached from Sandcastle; statement unchanged
+- 2026-11-16 b25: edit-format-raised-patch-apply (evidence+) attached from SWT-Bench; statement unchanged
