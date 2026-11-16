@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/gh-sakanaai-shinkaevolve.md",
+ "in_scope": true,
+ "summary": "Study of ShinkaEvolve, Sakana AI's sample-efficient LLM code evolution with novelty-weighted parent sampling, pre-evaluation duplicate rejection, a bandit over mutation models and a meta scratchpad.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Weight archive parents by sigmoid of median/MAD-normalized score times 1/(1+children count), favouring good and under-explored parents scale-free.",
+   "quote": "sigmoid(lambda * (score - median) / MAD) * 1/(1 + children_count)",
+   "limits": null,
+   "candidates": [
+    "novelty-decayed-parent-weight",
+    "search-from-an-archive",
+    "weighted-parents-and-bandit-beat-greedy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reject near-duplicate proposals before paying for evaluation: embed the code, compare cosine similarity to programs on the island (threshold 0.99), optionally ask an LLM judge, redraw up to 3 times, reject on error.",
+   "quote": "The point is to skip paying for an evaluation of a near-duplicate.",
+   "limits": "Note's author prefers an exact genotype hash for discrete variants.",
+   "candidates": [
+    "novelty-rejection-before-evaluation",
+    "count-repeat-proposals-by-hash",
+    "embedding-filter-beat-judge-add"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Choose the mutation LLM with an asymmetric UCB bandit: reward is the child score minus the max of baseline and parent score, floored at zero, so only improvements count.",
+   "quote": "Reward is the child score minus max(baseline, parent score), floored at zero (\"asymmetric\": only improvements count).",
+   "limits": null,
+   "candidates": [
+    "weighted-parents-and-bandit-beat-greedy",
+    "novelty-decayed-parent-weight",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The paper abstract claims a new best circle-packing result with 150 samples, against AlphaEvolve-style evolution needing thousands.",
+   "quote": "The paper abstract claims a new circle-packing best result with 150 samples.",
+   "limits": "Abstract claim; not rerun by the note's author.",
+   "candidates": [
+    "frugal-search-beat-baselines-per-dollar",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Meta scratchpad: every 10 evaluated programs an LLM pass summarizes recent programs into global insights and up to 5 recommendations fed into later mutation prompts.",
+   "quote": "Every 10 evaluated programs (`meta_rec_interval`), a three-step LLM pass summarizes recent programs. It writes global insights and up to 5 recommendations, which are fed into later prompts.",
+   "limits": null,
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "mutation-reads-the-population",
+    "search-memory-as-tested-factors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evolve the mutator's own system prompt with diff and full-rewrite operators in a small separate archive (size 10).",
+   "quote": "The mutation system prompt is itself evolved with diff and full operators and kept in a small archive (size 10).",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "build-on-the-surviving-parent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Mutation prompts carry archive samples plus top-k programs as inspirations, with diff, full-rewrite and crossover mutation types.",
+   "quote": "The prompt carries archive samples plus top-k programs as context.",
+   "limits": null,
+   "candidates": [
+    "mutation-reads-the-population",
+    "search-from-an-archive",
+    "population-evidence-beat-parent-only"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Population split into islands (2 by default) with an archive of 40 and migration every 10 generations.",
+   "quote": "There are 2 islands by default and an archive of 40, with migration every 10 generations.",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When attributing an effect to evolved context, keep the mutator model pinned: rotating mutator models confounds the evolved change's effect with the model's.",
+   "quote": "Rotating mutator models would confound gene effects with model effects.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "one-change-per-variant",
+    "record-harness-version",
+    "select-changes-with-the-deployed-agent"
+   ]
+  }
+ ],
+ "none_reason": null
+}

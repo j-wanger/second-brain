@@ -1,0 +1,110 @@
+{
+ "source": "notes/items/gh-swe-bench-swe-bench.md",
+ "in_scope": true,
+ "summary": "A study of the SWE-bench evaluation harness: two-list grading, hidden tests, per-prediction containers, and checks that refuse false passes.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Grade a patch with two test lists: tests that fail before the reference fix and pass after it must all pass, and tests that pass both times must not break.",
+   "quote": "A patch counts as resolved only when all of the first list pass and none of the second list breaks.",
+   "limits": null,
+   "candidates": [
+    "obligations-before-prohibitions",
+    "exact-status-map-reward",
+    "full-partial-no-resolution",
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep tests hidden from the agent: apply the test files only at grading time, run the named tests, then restore the test files.",
+   "quote": "The model patch cannot pre-empt tests it never saw.",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "independent-verifier",
+    "hidden-tests-symlinked-back"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refuse a pass unless output sits between start and end markers, there is positive evidence the suite ran, and the test exit code agrees with the parsed results.",
+   "quote": "A pass needs output inside markers, positive evidence the suite ran, and a test exit code that agrees with the parsed results.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "verdict-from-exit-code",
+    "results-via-file-not-stdout",
+    "reward-counts-word-in-stdout"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Runs where no tests executed ('Executed 0 of 0') were scoring as resolved until the grader demanded non-zero counts.",
+   "quote": "the regexes demand non-zero counts because \"Executed 0 of 0\" was scoring as resolved.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "one-mutant-killed-needs-failing-count",
+    "expected-test-names-exactly-once",
+    "strict-reward-file-contract"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Patches faked their own test output, e.g. a conftest hook printing PASSED; a non-zero exit code with no FAILED line exposes this.",
+   "quote": "A non-zero exit with no FAILED line means the patch faked its own output (a conftest hook printing PASSED), and the run is invalid.",
+   "limits": null,
+   "candidates": [
+    "test-hook-faked-perfect-score",
+    "guard-the-boundary-out-of-reach",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify infrastructure failures post hoc in an advisory, read-only pass that never changes the score denominator.",
+   "quote": "The score denominator never changes, so infra faults cannot quietly improve a score.",
+   "limits": null,
+   "candidates": [
+    "named-infra-failure-classes",
+    "planned-denominator-strict-variant",
+    "grader-surfaces-uncertainty",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate each task by running the reference patches and the bare base through the same grading path before any agent run.",
+   "quote": "`swebench eval --gold` runs the reference patches through the same path; `--no-patch` runs the bare base.",
+   "limits": null,
+   "candidates": [
+    "reference-solution-run",
+    "polarity-and-determinism-gate",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record per run which dataset and split it was graded against, store outputs under a run id, and reuse an existing report so reruns resume.",
+   "quote": "`write_run_metadata` records which dataset and split a run was graded against, so a later regrade cannot silently use the wrong test lists.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "regrade-from-recorded-artifacts",
+    "stop-reuse-at-first-input-mismatch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report outcomes in separate buckets (completed, resolved, unresolved, empty patch, error); count a skipped must-fix test as a failure.",
+   "quote": "A skipped FAIL_TO_PASS test counts as a failure; a skipped PASS_TO_PASS test does not.",
+   "limits": null,
+   "candidates": [
+    "full-partial-no-resolution",
+    "cost-split-by-outcome",
+    "grader-surfaces-uncertainty"
+   ]
+  }
+ ]
+}

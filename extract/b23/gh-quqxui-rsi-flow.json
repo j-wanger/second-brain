@@ -1,0 +1,106 @@
+{
+ "source": "notes/items/gh-quqxui-rsi-flow.md",
+ "in_scope": true,
+ "summary": "Study of RSI-Flow, a propose/compare/deploy/rollback loop over a pi agent's prompt and workflow artifacts with deterministic diagnosis, capped proposer context and hash-verified deployment.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Count failure recurrence by distinct (source, task) rather than repeated runs, and tag each task-version as repeated failure, single failure, mixed outcomes or inconclusive; recurrence does not prove a shared cause.",
+   "quote": "It counts recurrence by distinct (source, task_id), not by repeated runs.",
+   "limits": null,
+   "candidates": [
+    "split-repeats-before-diagnosis",
+    "error-analysis-before-evaluators",
+    "report-repeat-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build the proposer's context under a byte cap in a fixed order (one current failure, latest experiment, diagnosis); if the latest rejected experiment does not fit, error rather than let the proposer repeat it.",
+   "quote": "If the cap cannot fit the latest rejected experiment, it errors rather than silently letting the proposer repeat a rejected change.",
+   "limits": null,
+   "candidates": [
+    "refuse-over-cap-not-truncate",
+    "verbal-reflection-on-failure",
+    "mutation-reads-the-population",
+    "count-repeat-proposals-by-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Proposals are structured: a hypothesis, changes limited to allowed keys, and evidence IDs that must come from this round's experience; a no_change action with a reason is legal.",
+   "quote": "evidence_ids that must come from this round's experience. A `no_change` action with a reason is legal.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "freeze-memory-before-scoring",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each validation task a durable receipt (task hash, version, phase) so a crash resumes without rerunning scored cells.",
+   "quote": "Each task gets a durable receipt with task hash, version and phase, so a crash resumes without rerunning scored cells.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "regrade-from-recorded-artifacts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deploy an evolved artifact only with load proof: the executor confirms the loaded version by hash (the effective system prompt's sha256), roll back to the prior hash on failure, refuse to overwrite a hand-edited target.",
+   "quote": "Deploy: write the artifact, ask the executor to confirm the loaded version by hash, and roll back to the known prior hash on failure. It refuses to overwrite a target edited by hand.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "bind-check-to-hash",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Validating a candidate only on the tasks that originally failed is selection on the dependent variable: it cannot show regressions on the original successes.",
+   "quote": "the Terminal-Bench round reran only the original failure subset. The code itself records \"57 original successes not rerun\" and \"no full89 candidate or regression conclusion\"",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "drop-flaky-items-from-selection-split",
+    "rescore-earlier-tasks-after-evolving"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The evolved agent runs in a session with no extensions, skills, prompt templates or context files, so only the evolved artifact varies.",
+   "quote": "builds a pi SDK session with no extensions, skills, prompt templates or context files.",
+   "limits": null,
+   "candidates": [
+    "absent-everything-control",
+    "record-harness-version",
+    "one-change-per-variant"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The proposer runs in a read-only sandbox with tools disabled and an output schema.",
+   "quote": "The proposer used is Codex CLI in a read-only sandbox with tools disabled and an output schema",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "harness-scoped-child-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Acceptance by summed per-task success-rate gain over a threshold, a regression cap and an optional token-ratio cost cap, with no significance test.",
+   "quote": "accept when the sum of per-task success-rate gains on \"acceptance\" tasks reaches `min_improvement` and new regressions stay within `max_new_regressions`.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "mean-gate-passed-one-task-gain",
+    "small-gaps-need-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

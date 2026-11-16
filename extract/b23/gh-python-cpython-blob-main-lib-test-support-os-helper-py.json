@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/gh-python-cpython-blob-main-lib-test-support-os-helper-py.md",
+ "in_scope": true,
+ "summary": "Study of CPython's test helper _waitfor for Windows pending deletes and regrtest's handling of re-runs and leftover temp files, as precedent for handling flaky test cleanup.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Wait only for a delete that succeeded to become visible (poll with doubling backoff, about 1 s); let a refused delete fail at once, separating slow release from a live handle holder.",
+   "quote": "CPython waits only on a delete that succeeded and lets a refused delete fail.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "self-inflicted-retry-failures"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep retry budgets short: a long retry budget hides a live holder instead of surfacing it.",
+   "quote": "Long retry budgets. They hide live holders. CPython caps at about 1 s.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "self-inflicted-retry-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Windows test cleanup failed often because indexers, antivirus and change watchers held handles, leaving deleted files pending; in 2012 the Win64 buildbot was nearly always failing.",
+   "quote": "In 2012 the Win64 buildbot was \"nearly always in a state of failure\". Indexers, antivirus and change watchers held handles.",
+   "limits": "Only measurement of the fix: the author said one iteration usually sufficed on his machine.",
+   "candidates": [
+    "label-known-and-new-flakes",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record a test that failed then passed on re-run as a distinct state, with a strict switch that turns it into a failure with its own exit code.",
+   "quote": "turns \"failed, then passed on re-run\" into a failure with its own exit code. Without it, a green re-run passes.",
+   "limits": null,
+   "candidates": [
+    "distinct-outcome-words",
+    "preregister-runs-keep-failures",
+    "label-known-and-new-flakes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each test worker its own temp dir and report leftovers after exit as an environment-changed state, separate from test failure unless a strict flag is set.",
+   "quote": "Leftovers mark the test ENV_CHANGED, not failed, unless `--fail-env-changed` is set.",
+   "limits": null,
+   "candidates": [
+    "fork-state-per-stage",
+    "grader-surfaces-uncertainty",
+    "distinct-outcome-words"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A guard that only logs on timeout lets a stuck state surface later as a confusing failure; fail loudly at the point of the problem.",
+   "quote": "CPython's timeout only logs, so a stuck delete surfaces later as a confusing failure.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "guard-fails-closed",
+    "tri-state-gate-result",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put a flaky-cleanup fix in one shared helper that tests import, and print code, path and time waited on final failure, instead of copying the retry policy per call site.",
+   "quote": "Make the cleanup fix one shared helper that tests import, as CPython does.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label a flake's cause from its failure line (EBUSY, EPERM or ENOTEMPTY from rm or rmdir marks a cleanup flake), giving the flake report a cause column.",
+   "quote": "Tag a flake as cleanup class when its failure line shows EBUSY, EPERM or ENOTEMPTY from rm or rmdir.",
+   "limits": "Inferred by the note's author.",
+   "candidates": [
+    "label-flake-by-changed-code-coverage",
+    "label-known-and-new-flakes",
+    "retry-only-on-the-cause"
+   ]
+  }
+ ],
+ "none_reason": null
+}

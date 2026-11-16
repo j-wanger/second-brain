@@ -1,0 +1,102 @@
+{
+ "source": "notes/items/gh-simple-agent-lab-rsihub.md",
+ "in_scope": true,
+ "summary": "A study of RSIHub, a framework that runs several agent self-improvement methods on one loop with a framework-owned frozen evaluator, diff-checked mutation boundaries and hashed evaluation contracts.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "To compare self-improvement methods, run them on one loop with one evaluator the framework owns, so only the method differs; evaluation is never a pluggable operator.",
+   "quote": "puts them on one loop with one framework-owned evaluator, so the only thing that differs between methods is the method.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "guard-the-boundary-out-of-reach",
+    "record-harness-version",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce a mutation boundary by glob-matching the real git diff of the candidate against include and exclude lists (evaluator and archive always excluded); a violation is recorded as rejected with no score.",
+   "quote": "The driver checks the real git diff of the child worktree, not what the mutator claims",
+   "limits": null,
+   "candidates": [
+    "freeze-the-evolvable-surface",
+    "flag-files-outside-target-paths",
+    "guard-the-boundary-out-of-reach",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build an evaluation contract hash from the baseline commit only: evaluator tree hash, config digest, split manifest, dataset digests, runtime, model, retries, seeds, concurrency. A candidate editing its own evaluator copy cannot change its scoring.",
+   "quote": "The contract id is a canonical hash of all of it.",
+   "limits": null,
+   "candidates": [
+    "bind-frozen-harness-to-hashes",
+    "record-harness-version",
+    "bind-check-to-hash",
+    "hash-grading-files-at-setup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Assign tasks to train, gate and sealed splits by sorting on a hash of (seed, name), check disjointness, and score the sealed split only at genesis and once at the end, tagged as excluded from mutation feedback.",
+   "quote": "Both rows are tagged \"excluded from mutate feedback\".",
+   "limits": null,
+   "candidates": [
+    "topic-disjoint-split",
+    "cross-fit-select-and-score",
+    "holdout-fixed-before-training",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare child to parent only when both were scored on the same task-set hash; otherwise reject the comparison.",
+   "quote": "otherwise it rejects with \"parent has no score for same task hash\".",
+   "limits": null,
+   "candidates": [
+    "paired-difference-comparison",
+    "stop-reuse-at-first-input-mismatch",
+    "regrade-matched-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Type every evaluation outcome (complete, candidate invalid, infrastructure failed, timeout, cancelled, missing) so infrastructure failures never count as candidate failures.",
+   "quote": "Infra failures are kept apart from candidate failures, and only some timeouts are score-eligible.",
+   "limits": null,
+   "candidates": [
+    "named-infra-failure-classes",
+    "grader-surfaces-uncertainty",
+    "tri-state-gate-result",
+    "charge-harness-errors-to-harness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The same seed agent got different train scores under different methods (70.0% vs 58.0% vs 66.0% on MiniSWE), suggesting large run-to-run noise; headline gains from single runs are weak evidence.",
+   "quote": "Seed train scores differ across methods for the same seed agent (70.0% vs 58.0% vs 66.0% on MiniSWE), which suggests large run-to-run noise.",
+   "limits": "Noise interpretation inferred from README; apparently single runs; full-benchmark score includes train tasks",
+   "candidates": [
+    "ten-run-spread-coding-agent",
+    "small-gaps-need-intervals",
+    "few-run-rankings-flipped",
+    "seed-spread-on-coding-agent-runs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A gate that accepts any non-decreasing score on a small gate split admits noise as improvement.",
+   "quote": "A non-decreasing score check on a small gate split admits noise.",
+   "limits": "Note author's judgement, not measured",
+   "candidates": [
+    "best-of-archive-climbs-on-noise",
+    "small-gaps-need-intervals",
+    "power-before-running",
+    "many-comparisons-inflate-the-best"
+   ]
+  }
+ ]
+}

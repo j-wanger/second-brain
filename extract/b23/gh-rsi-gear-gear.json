@@ -1,0 +1,97 @@
+{
+ "source": "notes/items/gh-rsi-gear-gear.md",
+ "in_scope": true,
+ "summary": "Study of Gear, a framework where a strong meta agent evolves a cheaper task agent's harness via staged evaluation, Pareto parent selection, writable-roots mutation policy and modification-use evidence.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Staged evaluation: score candidates on a small local scope (about 8% of tasks, mostly parent failures plus one passing control), advance two to a 40% bridge scope, the best to all tasks, gated on no regression versus parent.",
+   "quote": "That scope is about 8% of tasks, mostly the parent's failures plus one passing control. Up to two candidates go on to a \"bridge\" scope of 40%, and the best one goes to all tasks (\"global\").",
+   "limits": "Ties advance; no significance test.",
+   "candidates": [
+    "staged-evaluation",
+    "search-on-denser-proxy",
+    "build-on-the-surviving-parent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For each changed resource, scan the trajectory for an exact read or injection of its content and mark it observed, attempted-failure, not-observed or unknown; this proves exposure, not cause.",
+   "quote": "for each changed resource, it scans the trajectory for an exact read or skill injection of that content.",
+   "limits": "Proves exposure, not cause.",
+   "candidates": [
+    "separate-retrieval-from-use",
+    "absent-available-told-arms",
+    "coverage-from-the-trace"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Declare the writable roots of a harness candidate, reject settings that load packages, extensions or skills from outside it, and digest the policy into the candidate's identity.",
+   "quote": "`check()` rejects settings that point at external packages, extensions or skills, because those would escape the frozen candidate.",
+   "limits": null,
+   "candidates": [
+    "harness-scoped-child-agent",
+    "freeze-the-evolvable-surface",
+    "agent-writable-state-is-attack-surface",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write search policies as pure functions of a view and a keyed deterministic RNG that return state plus operations, so the search resumes and is testable without model calls.",
+   "quote": "Each policy is a pure function of a view and a keyed deterministic RNG (`random.py`); it returns JSON state plus operations the runtime executes.",
+   "limits": null,
+   "candidates": [
+    "replay-fidelity-check",
+    "record-harness-version",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Parent selection by a per-task Pareto frontier: a candidate is kept if it is uniquely best on some task.",
+   "quote": "A candidate is kept if it is the unique best on some task.",
+   "limits": null,
+   "candidates": [
+    "pareto-parent-selection",
+    "search-from-an-archive",
+    "pareto-selection-little-difference"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A candidate with any missing cell is marked incomplete and blocks the batch from advancing, instead of being ranked on partial scores.",
+   "quote": "A candidate with any missing cell is marked incomplete and blocks the batch from advancing.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "infra-deaths-scored-as-zero",
+    "outcome-blind-exclusion-ledger"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A strong meta agent reads failed trajectories and proposes harness edits; a cheaper task agent runs each candidate.",
+   "quote": "A strong Meta agent reads failed trajectories and proposes harness edits; a cheaper task agent runs each candidate.",
+   "limits": null,
+   "candidates": [
+    "strong-plans-cheap-implements",
+    "strong-model-writes-frozen-harness",
+    "select-changes-with-the-deployed-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The README claims harness evolution gains of +8 to +13 points for a task model on AutomationBench and Terminal-Bench 2.1, without training the model.",
+   "quote": "The README claims +8 to +13 points for GPT 5.6 Luna on AutomationBench and Terminal-Bench 2.1. These numbers are unverified",
+   "limits": "Unverified; paper not published; not rerun; one repetition by default and no noise model.",
+   "candidates": [
+    "evolved-harness-gain-one-seed",
+    "harness-gains-transfer-across-models",
+    "small-gaps-need-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

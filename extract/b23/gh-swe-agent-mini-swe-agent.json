@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/gh-swe-agent-mini-swe-agent.md",
+ "in_scope": true,
+ "summary": "A study of mini-swe-agent, a minimal coding agent (one bash tool, linear history) used as a simple baseline, and its trajectory, environment and batch-run design.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A minimal agent with one tool (bash), a linear message history and no other state, built to test whether a much simpler agent works nearly as well and to isolate model and prompt as variables.",
+   "quote": "Their answer is a loop with one tool (bash), a linear message history and no state besides the message list.",
+   "limits": "Score claim (over 74% on SWE-bench Verified) unverified",
+   "candidates": [
+    "fewer-tools-same-model-faster",
+    "record-harness-version",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Run a bare minimal agent as a control arm: if it scores the same as a richer harness, the harness's extra context is not earning its keep.",
+   "quote": "if a bare bash loop scores the same as pi on our holdout, pi's extra context is not earning its keep.",
+   "limits": "Inferred, not measured",
+   "candidates": [
+    "ablation-ladder",
+    "feature-off-and-outside-baseline-arms",
+    "absent-everything-control",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rewrite the trajectory file in a finally block after every step, holding the full messages the model saw, cost, call count, exit status, submission, all configs and a format version.",
+   "quote": "`save()` runs in a `finally` after every step, so the JSON on disk is always current, even after a crash.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "record-harness-version",
+    "crashes-never-forgiven-by-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route every stop reason (submitted, limits exceeded, time exceeded, format error, interruption) through one exception family handled in one place, giving a closed set of exit statuses.",
+   "quote": "The loop has one place that handles every stop reason.",
+   "limits": null,
+   "candidates": [
+    "named-infra-failure-classes",
+    "grader-surfaces-uncertainty",
+    "conflicting-status-to-error-bucket"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each action as a fresh exec in a long-lived container with a timeout, with no shell state persisting between actions, and tell the model so; exceptions become an observation, not a crash.",
+   "quote": "No shell state persists between actions; the prompt tells the model so.",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "same-sandbox-for-every-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Elide long tool output to its first and last 5,000 characters with a warning telling the model to use head, sed or grep.",
+   "quote": "output over 10,000 characters is cut to the first and last 5,000 with a warning that tells the model to use head, sed or grep.",
+   "limits": null,
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "cap-output-with-removed-count",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split running from grading: the agent container emits only a patch, and a separate harness grades it in fresh containers.",
+   "quote": "The patch is the only thing that leaves the container.",
+   "limits": null,
+   "candidates": [
+    "grade-in-a-separate-container",
+    "independent-verifier",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resume a batch run by skipping instances already present in the predictions file.",
+   "quote": "skips instances already in `preds.json` (resume)",
+   "limits": null,
+   "candidates": [
+    "stop-reuse-at-first-input-mismatch",
+    "checkpoint-at-milestones"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "End a run when the model prints a submission sentinel as the first output line; a model printing it early ends the run, so it is a text convention, not isolation.",
+   "quote": "A model that prints the sentinel early ends the run.",
+   "limits": null,
+   "candidates": [
+    "results-via-file-not-stdout",
+    "verdict-from-exit-code",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound every run with a step limit, cost limit, wall-clock limit and a maximum of consecutive format errors.",
+   "quote": "step limit, cost limit (default $3), wall-clock limit and max consecutive format errors",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "spend-before-the-run",
+    "stall-watchdog-killed-or-hung"
+   ]
+  }
+ ]
+}

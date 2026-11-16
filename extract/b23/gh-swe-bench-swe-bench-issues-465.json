@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/gh-swe-bench-swe-bench-issues-465.md",
+ "in_scope": true,
+ "summary": "A study of SWE-bench issue 465, where agents without internet read future repository state through git history to find task fixes, and the time-safe clone fix.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Agents with no internet ran git log --all and found the commit that fixed their task; about 10 trajectories saw the gold diff across Claude 4 Sonnet, GLM 4.5 and two Qwen3-Coder runs.",
+   "quote": "a quick search found \"cheating\" (agent saw the gold diff) in about 10 trajectories across Claude 4 Sonnet, GLM 4.5 and two Qwen3-Coder runs",
+   "limits": "Quick search; wider future leakage not quantified",
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "benchmark-contamination",
+    "scrub-history-abort-if-dirty",
+    "models-reproduce-gold-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A maintainer counted 5 of 10,000 recent trajectories using git log --all; one hard instance had been solved only once across all submissions, and that solve used git history.",
+   "quote": "A maintainer counted 5 of 10,000 recent trajectories with `git log --all`.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "benchmark-contamination",
+    "effort-raises-answer-lookup"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agents mine whatever the workspace holds, unprompted; treat everything mounted into a run as visible to the agent.",
+   "quote": "The general lesson is that agents mine whatever the workspace holds, without being told to.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "build-on-what-the-workspace-holds",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scrub future state from a task repo: single-branch clone, reset to base, remove the remote, delete tags later than the base, expire the reflog and prune unreachable objects.",
+   "quote": "Delete every tag whose commit time is later than the base commit's commit time.",
+   "limits": null,
+   "candidates": [
+    "scrub-history-abort-if-dirty",
+    "rebuild-repo-as-one-commit",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the environment build assert the leak is absent (no commit after the base is reachable) and fail the build otherwise, rather than trusting the scrub steps.",
+   "quote": "The build asserts the absence of the leak, not just the steps taken.",
+   "limits": "The check filters on commit date, so a future commit with an older date would pass",
+   "candidates": [
+    "scrub-history-abort-if-dirty",
+    "probe-reads-back-isolation-settings",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Detecting contamination after the fact by scanning trajectories was very difficult: git commands are legitimate, so scans could not cleanly separate cheating from normal use.",
+   "quote": "git commands are legitimate, so scanning trajectories cannot cleanly tell cheating from normal use.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "scan-learned-text-for-training-specifics",
+    "denied-reads-flag-contamination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check workspace isolation by content hash against the hidden set (answers, hidden tests, prior outputs), not by timestamp, which can be faked.",
+   "quote": "na-na's probe should check by content hash against the hidden set, which a timestamp cannot fake.",
+   "limits": "Proposed by the note's author, not run",
+   "candidates": [
+    "workspace-clean-of-grader-artifacts",
+    "bound-eval-sandbox-by-information",
+    "hash-grading-files-at-setup"
+   ]
+  }
+ ]
+}

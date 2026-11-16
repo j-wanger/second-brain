@@ -1,0 +1,63 @@
+{
+ "source": "notes/items/gh-perplexityai-space.md",
+ "in_scope": true,
+ "summary": "Study of Perplexity's SPACE, a Rust multi-tenant control plane running agent code in Firecracker microVMs, focused on its isolation evidence, environment identity and egress design.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Judge every isolation probe refusal against a positive control taken the same way (a namespace that should reach the target does, DNS answers inside), so a refusal shows isolation rather than a broken probe.",
+   "quote": "Every refusal is judged against a control taken the same way (the operator namespace reaches every target, and cluster DNS answers from the sandbox namespace, so the namespace was really entered).",
+   "limits": null,
+   "candidates": [
+    "probe-reads-back-isolation-settings",
+    "positive-control-vs-random",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate isolation probes by removing the isolation they check: the probe suite must fail when the default-deny policy is deleted; a probe that still passes is vacuous.",
+   "quote": "Its docstring states the test fails if the default-deny policy is deleted, and every sandbox phase fails if both policies are deleted.",
+   "limits": null,
+   "candidates": [
+    "probe-reads-back-isolation-settings",
+    "standing-gradeability-sweep",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Identify an execution environment by a SHA-256 over its full definition (host, runtime binary digest, guest, kernel, isolation mechanism, snapshot format); installing it never authorizes running, a trusted catalog must admit the reference.",
+   "quote": "An execution environment reference is the SHA-256 of the full definition: host platform, runtime binary digest (Firecracker 1.15.1 plus jailer), guest platform, kernel and boot inputs, isolation mechanism, snapshot format.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "hash-grading-files-at-setup",
+    "egress-log-as-isolation-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Startup containment checks gate work: a node admits no work until all its isolation checks pass (fail closed at the boundary).",
+   "quote": "Startup containment checks must all pass before a node admits work",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "guard-the-boundary-out-of-reach",
+    "tri-state-gate-result"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Sandboxed agent code runs behind default-deny network policy with a per-sandbox gateway that applies egress allow rules.",
+   "quote": "Kubernetes default-deny NetworkPolicies on the sandbox namespace plus a per-sandbox net-gateway that applies tenant egress rules",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "egress-proxy-outside-sandbox",
+    "phase-scoped-network"
+   ]
+  }
+ ],
+ "none_reason": null
+}

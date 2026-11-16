@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/gh-skillberry-ai-cap-evolve.md",
+ "in_scope": true,
+ "summary": "A study of cap-evolve, a tool that optimizes agent prompts, tools and skills from failed eval traces, whose core and findings focus on whether accepted edits are noise.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Paired gate: accept a candidate only when the mean per-task delta on the validation split exceeds k times its standard error; refuse to gate on train, and floor the SE so cross-task spread cannot understate trial noise.",
+   "quote": "default `paired` mode accepts only when mean per-task delta > k times the SE of that delta, on val only (`TrainGateError` otherwise).",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "self-vs-self-noise-floor",
+    "paired-difference-comparison",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the gate a third verdict, indecisive, when coverage is low, and print the smallest resolvable effect (2 SE) before the observed delta, so a null is not read as a loss.",
+   "quote": "It returns `indecisive` (not counted as a rejection) when coverage is low, reports `resolvable_effect_size = 2*SE` before the delta",
+   "limits": null,
+   "candidates": [
+    "underpowered-is-no-verdict",
+    "tri-state-gate-result",
+    "grader-surfaces-uncertainty",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record by name which tasks a candidate broke and which it fixed, not only the net change.",
+   "quote": "records which tasks the candidate `broke` and `fixed`.",
+   "limits": null,
+   "candidates": [
+    "count-net-not-apparent-gain",
+    "ablation-ladder",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write seeded splits once and make the sealed test readable exactly once in code, raising on a second read.",
+   "quote": "`consume_test()` raises on a second read, so the test number is produced exactly once.",
+   "limits": null,
+   "candidates": [
+    "holdout-fixed-before-training",
+    "many-comparisons-inflate-the-best",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Zero score deltas on tasks a candidate's diff cannot reach to cut variance; under-inclusion biases toward false accepts, so broad edits are declared unlocalizable.",
+   "quote": "The docstring warns that under-inclusion pushes toward false accepts, so broad edits are declared unlocalizable.",
+   "limits": "Authors warn it raises false-accept risk",
+   "candidates": [
+    "power-before-running",
+    "small-gaps-need-intervals",
+    "stronger-verifier-over-rejects"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each editable target declares its allowed edit space; for an MCP tool only exposure (add or remove) and description edits are allowed, not schema or handler.",
+   "quote": "For `mcp-tool` the only lever on exposure is add/remove from the exposed set plus description edits; schema and handler are off limits.",
+   "limits": null,
+   "candidates": [
+    "freeze-the-evolvable-surface",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parse free-text stop conditions once into predicates and report ambiguous clauses instead of guessing.",
+   "quote": "free-text stop conditions (\"stop after $40\") are parsed once into predicates; ambiguous clauses are reported, not guessed.",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Identical arms of an agent eval differed by about the binomial standard error even at temperature 0 (tau2 airline, gpt-oss-120b).",
+   "quote": "identical arms differ by about binomial SE",
+   "limits": "One benchmark, one model",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "temperature-zero-kept-run-spread",
+    "ten-run-spread-coding-agent",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Eval noise rose with total in-flight requests: per-task movement 0.250 at concurrency 25 vs 0.100 at concurrency 8.",
+   "quote": "noise rises with total in-flight requests (concurrency 25 vs 8: per-task movement 0.250 vs 0.100)",
+   "limits": "One benchmark, one model",
+   "candidates": [
+    "judge-eval-by-signal-to-noise",
+    "small-gaps-need-intervals",
+    "reproduce-flake-under-load"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An apparent +0.087 improvement decayed to 0.000 when re-measured over four seed blocks.",
+   "quote": "a \"+0.087 win\" decayed to 0.000 over four seed blocks",
+   "limits": "One benchmark, one model",
+   "candidates": [
+    "best-of-archive-climbs-on-noise",
+    "count-net-not-apparent-gain",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ten individually verified per-task gains, merged into one change, scored -0.062: verified edits do not compose.",
+   "quote": "ten individually verified per-task gains merged to -0.062",
+   "limits": "One benchmark, one model",
+   "candidates": [
+    "one-change-per-variant",
+    "evolution-erased-earlier-gains",
+    "ablation-ladder",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Attributing a change to a single task needed about n=40 trials.",
+   "quote": "per-task attribution needs about n=40 trials",
+   "limits": "One benchmark, one model",
+   "candidates": [
+    "power-before-running",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reported held-out gains: SkillsBench sealed test 0.556 to 0.667, tau2 airline held-out 30.0 to 47.5; several other headline rows are fit metrics without holdout.",
+   "quote": "SkillsBench sealed test 0.556 to 0.667; tau2 airline held-out 30.0 to 47.5. Several other headline rows are fit metrics without holdout, and the authors say so.",
+   "limits": "Other headline rows lack holdout",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "validation-overstates-held-out-gain",
+    "benchmarks-without-holdout"
+   ]
+  }
+ ]
+}

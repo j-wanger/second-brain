@@ -1,0 +1,115 @@
+{
+ "source": "notes/items/gh-stanfordnlp-dspy.md",
+ "in_scope": true,
+ "summary": "A study of DSPy's prompt optimizers (GEPA, MIPROv2, SIMBA, ReAnchor): how they search instructions and demos against a metric on small labelled sets without overfitting.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Separate data roles in reflective prompt optimization: the train set feeds reflection, the validation set only scores candidates; with no validation set, warn that the run overfits; keep validation small but representative.",
+   "quote": "The trainset feeds reflection; the valset only tracks Pareto scores per instance",
+   "limits": null,
+   "candidates": [
+    "validation-overstates-held-out-gain",
+    "cross-fit-select-and-score",
+    "freeze-memory-before-scoring",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep per-instance validation scores for every candidate, plus its parents, and select on a Pareto frontier over instances rather than on the mean.",
+   "quote": "The result object keeps every candidate, its parents (lineage) and per-instance val subscores",
+   "limits": null,
+   "candidates": [
+    "pareto-parent-selection",
+    "search-from-an-archive",
+    "pareto-selection-little-difference"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Let the metric return a score plus textual feedback per component, and build the reflection dataset from traces, preferring failed ones and truncating long tool results.",
+   "quote": "It prefers a failed trace instance when one exists. Long tool results are cut to 500 characters",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "verbal-reflection-on-failure",
+    "reflect-only-on-fixable-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require the optimization budget to be set explicitly in exactly one unit (auto level, full evals or metric calls), asserted at start.",
+   "quote": "Budget: exactly one of `auto`, `max_full_evals` or `max_metric_calls` must be set (asserted).",
+   "limits": null,
+   "candidates": [
+    "spend-before-the-run",
+    "optimizer-cost-is-evaluation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Contrastive reflection: on high-variance examples, compare a better and a worse trajectory on the same input and derive a rule; skip when the good run is not clearly good or the bad run not clearly bad.",
+   "quote": "The rule comes from `OfferFeedback`, which contrasts the better trajectory against the worse one.",
+   "limits": null,
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "reflect-only-on-fixable-failures",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap the length of proposed instructions with a separate compression step, so reflective mutation does not grow prompts by accretion.",
+   "quote": "A separate `CompressInstruction` enforces a length cap.",
+   "limits": "Accretion risk inferred by the note's author",
+   "candidates": [
+    "bloated-candidates-regressed",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a fitted setting only if it beats the original and the gain holds across a 5-fold check on training data; otherwise restore the original.",
+   "quote": "It keeps a fitted setting only if it beats the original and the gain holds across a 5-fold check on the training set",
+   "limits": null,
+   "candidates": [
+    "cross-fit-select-and-score",
+    "many-comparisons-inflate-the-best",
+    "restore-config-from-trusted-base"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A reflection prompt that asks the optimizer to fold domain-specific facts from examples into instructions risks memorising the training items into the prompt.",
+   "quote": "The `ProposeInstruction` instruction to bake \"domain specific factual information\" into the prompt.",
+   "limits": "Inferred risk, not measured",
+   "candidates": [
+    "optimizer-copies-training-answers",
+    "scan-learned-text-for-training-specifics",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Merging separately optimized components assumes they combine independently; that assumption is unmeasured.",
+   "quote": "It assumes components combine independently.",
+   "limits": "Note author's judgement",
+   "candidates": [
+    "one-change-per-variant",
+    "interaction-contrast",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Bayesian search (TPE) over instruction and demo combinations on minibatches, with periodic full validation and an 80% train split fallback when no validation set is given.",
+   "quote": "Optuna TPE (Bayesian search) picks instruction × demo combinations.",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "routing-description-train-split"
+   ]
+  }
+ ]
+}

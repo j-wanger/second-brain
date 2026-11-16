@@ -1,0 +1,119 @@
+{
+ "source": "notes/items/gh-proteus-evolve-proteus.md",
+ "in_scope": true,
+ "summary": "Study of Proteus, a Python framework that splits agent self-evolution experiments into swappable method, harness, candidate and evaluator parts, with a selection-view eligibility contract and staged activation.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Split a self-improvement experiment into independently swappable parts (method, harness, candidate, evaluator) so methods can be compared while holding the other parts fixed.",
+   "quote": "Proteus splits an experiment into four parts you can swap independently: method (how to improve), harness (how the agent runs, including pi), candidate (what changes: prompts, playbook, memory or source) and evaluator (who grades and who may see the grade).",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "one-change-per-variant",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The selector sees only a view built from one named, selection-eligible, non-test evaluation whose rows share one protocol hash; candidates with partial cohorts or missing scores are excluded with a written reason, never imputed.",
+   "quote": "A candidate is excluded, with a written reason, when it is invalid, unevaluated, has only part of the cohort, or has a missing score (\"no imputation\").",
+   "limits": null,
+   "candidates": [
+    "outcome-blind-exclusion-ledger",
+    "infra-deaths-scored-as-zero",
+    "preregister-runs-keep-failures",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record a reason for every eligible candidate's selection decision, and store the RNG state before and after, so search decisions are replayable.",
+   "quote": "A policy must give a reason for every eligible candidate. Every decision is stored with its RNG state before and after.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The candidate archive never deletes candidates.",
+   "quote": "The archive never deletes candidates.",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "pareto-parent-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Staged activation for self-editing harnesses: run from the last accepted snapshot read-only, edits go to a separate candidate, a model-free viability gate runs before evaluators; on failure roll back but keep the failed candidate as repair base with a repair notice.",
+   "quote": "A model-free viability gate runs before the evaluators. A failed candidate is committed as history and kept as the base for repair. The harness is rolled back, and the next episode gets a repair notice.",
+   "limits": null,
+   "candidates": [
+    "self-editor-blind-to-regressions",
+    "gates-erode-redundant-safeguards",
+    "freeze-accepted-stages",
+    "build-on-the-surviving-parent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Hiding evaluation scores from the agent does not keep them held out: if the outer loop selects on hidden scores, the hidden set becomes a selection set.",
+   "quote": "The outer loop can select on scores the agent never sees, so the hidden set becomes a selection set.",
+   "limits": null,
+   "candidates": [
+    "steer-on-visible-score-on-hidden",
+    "holdout-matches-the-claim",
+    "cross-fit-select-and-score",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Crystallization check: plant one removable perturbation without telling the agent, later remove it from the evolved state and run a probe episode to see whether the behaviour persists and moved as the perturbation pointed.",
+   "quote": "Crystallization removes the perturbation from an evolved state and runs a probe episode.",
+   "limits": null,
+   "candidates": [
+    "delete-and-resume-shift-test",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Accepting a candidate whose mean ties or beats the best so far, with no statistical test or task pairing, drifts on noise when tasks are few and agents noisy.",
+   "quote": "With few tasks and noisy agents, accepting ties and comparing means drifts on noise.",
+   "limits": "Unmeasured judgment by the note's author.",
+   "candidates": [
+    "best-of-archive-climbs-on-noise",
+    "mean-gate-passed-one-task-gain",
+    "small-gaps-need-intervals",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare studies only when controlled conditions match except for declared variation, pairing seeds by replicate; repeated seeds alone are not evidence of significance.",
+   "quote": "Controlled conditions must match except for declared variation. Seeds are paired by replicate.",
+   "limits": null,
+   "candidates": [
+    "seed-spread-on-coding-agent-runs",
+    "sign-flip-over-items",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Recorded self-evolution results: GEPA on AIME went from 23 to 24 of 30 on the private set; ACE online went from 141 to 163 of 200; Native Pi was only an integration check.",
+   "quote": "All are single-seed. GEPA on AIME went from 23 to 24 of 30 on the private set. ACE online went from 141 to 163 of 200.",
+   "limits": "All single-seed; no significance test; Native Pi had no quality measure.",
+   "candidates": [
+    "evolved-prompts-mixed-per-benchmark",
+    "evolved-skill-claimed-gains",
+    "small-gaps-need-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

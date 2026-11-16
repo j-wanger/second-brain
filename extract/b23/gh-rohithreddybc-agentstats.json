@@ -1,0 +1,110 @@
+{
+ "source": "notes/items/gh-rohithreddybc-agentstats.md",
+ "in_scope": true,
+ "summary": "Study of agentstats, a small Python library quantifying rerun noise, runs needed per gap, paired task-level tests and ranking stability for agent benchmarks.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Measure run disagreement: per system-task cell with k successes in R runs, the chance two runs differ is 2k(R-k)/(R(R-1)); its mean D splits score variation into run noise versus real differences.",
+   "quote": "the unbiased chance two runs differ is `2k(R-k)/(R(R-1))`. D is its mean over cells and equals 2 times the pooled run variance s_e.",
+   "limits": null,
+   "candidates": [
+    "run-agreement-under-nine-in-ten",
+    "report-repeat-success",
+    "small-gaps-need-intervals",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute runs needed per task for a target gap from run variance (z = 2.80 for alpha 0.05, 80% power); with tasks treated as a sample, report not determinable when more tasks, not runs, are needed.",
+   "quote": "it reports \"not determinable\" when no number of runs is enough, meaning more tasks are needed instead.",
+   "limits": null,
+   "candidates": [
+    "runs-needed-for-small-gains",
+    "power-before-running",
+    "power-by-simulation",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "State the estimand with each claim: better on this fixed task set (only runs random) or better on tasks like these (tasks also a sample).",
+   "quote": "Two estimands, stated in every docstring: `fixed_tasks` (this task set; only runs random) and `task_population` (tasks are a sample too).",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "small-gaps-need-intervals",
+    "stratified-bootstrap-over-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare two agents with the task, not the attempt, as the unit: paired task-cluster bootstrap for the interval and a task-level sign-flip permutation test, exact by enumeration at 15 tasks or fewer.",
+   "quote": "a paired task-cluster bootstrap for the interval, and a task-level sign-flip permutation test on per-task mean differences, exact by enumeration when there are 15 tasks or fewer.",
+   "limits": null,
+   "candidates": [
+    "sign-flip-over-items",
+    "exact-sign-flip-no-worse-test",
+    "paired-difference-comparison",
+    "clustered-standard-errors"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not judge a result by its observed effect against the minimum detectable effect (post-hoc power fallacy); keep the MDE as a design property only.",
+   "quote": "they removed MDE-based verdicts because judging a result by its observed effect against the MDE is the post-hoc power fallacy.",
+   "limits": null,
+   "candidates": [
+    "underpowered-is-no-verdict",
+    "power-before-running",
+    "claimed-wins-below-detectable-effect"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The common bootstrap-versus-full-data ranking stability metric is biased upward: identical systems score Kendall tau of about 0.5, not 0.",
+   "quote": "They document that the common \"bootstrap vs full-data ranking\" metric is biased upward: identical systems score tau of about 0.5, not 0.",
+   "limits": "Accompanying paper unpublished; claims unverified.",
+   "candidates": [
+    "check-ranking-by-order",
+    "decision-accuracy-pair-order",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check ranking stability by splitting each cell's runs into two disjoint halves, ranking on each, and comparing (Kendall tau, chance top-1 same, flip matrix).",
+   "quote": "`rerun_agreement` splits each cell's runs into two disjoint halves, ranks on each, and compares them",
+   "limits": null,
+   "candidates": [
+    "decision-accuracy-pair-order",
+    "flips-to-reverse-margin",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A/A check of a selection rule: run the champion against a copy of itself through the full selection path to measure the false-promotion rate.",
+   "quote": "Score the champion against a copy of itself through the full sign-test path. The false-promotion rate is then measured, not assumed.",
+   "limits": "Proposed by the note's author, not run.",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "many-comparisons-inflate-the-best",
+    "placebo-arm"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Outcomes within one run are correlated (one test suite catches many bugs at once), so treating each as an independent cell makes a sign test look more significant than it is.",
+   "quote": "If na-na treats each planted bug as an independent discordant cell, the exact sign test will look more significant than it is.",
+   "limits": "Inferred by the note's author.",
+   "candidates": [
+    "clustered-standard-errors",
+    "sign-flip-over-items",
+    "small-gaps-need-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

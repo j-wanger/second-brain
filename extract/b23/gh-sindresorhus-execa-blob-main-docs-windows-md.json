@@ -1,0 +1,60 @@
+{
+ "source": "notes/items/gh-sindresorhus-execa-blob-main-docs-windows-md.md",
+ "in_scope": true,
+ "summary": "A study of execa's Windows docs and process-tree termination code: how to kill a child's whole process tree safely across Unix and Windows.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Kill a child's whole process tree while the direct child is still alive: on Windows run a tree kill first and kill the direct child only if it fails, since killing the child first orphans descendants.",
+   "quote": "It runs taskkill first and kills the direct child only if taskkill fails, because killing the child first orphans descendants before taskkill can list them.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "stall-watchdog-killed-or-hung",
+    "multi-source-liveness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Never run a tree kill by pid after the child has exited: the pid can be reused at once and the kill would end an unrelated process tree.",
+   "quote": "Node closes the handle at exit, Windows can reuse the pid at once, and `/T` would end an unrelated tree.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "multi-source-liveness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resolve the kill utility by absolute system path rather than PATH search, and fall back to a direct kill when the system root is unknown.",
+   "quote": "The taskkill path is absolute: `SystemRoot` or `windir` plus `System32\\taskkill.exe`, accepted only as a drive-absolute root. No PATH search.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Process-tree cleanup is best effort: exit hooks do not run when the parent is killed outright, shell layers leave the real command running, and descendants can escape a process group; bound the tree another way, such as a container.",
+   "quote": "`signal-exit` kills the child when the parent exits, but not when the parent is killed outright.",
+   "limits": "Container bound is inferred by the note's author",
+   "candidates": [
+    "limits-outside-the-agent",
+    "nested-vm-sandbox",
+    "gate-in-worktree-before-cleanup",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Windows there are no real signals: SIGTERM and SIGKILL both end the child at once, no handler runs, and delayed force-kill escalation does nothing.",
+   "quote": "Windows has no real signals. `SIGTERM` and `SIGKILL` both end the child at once, no handler runs, and `forceKillAfterDelay` does nothing.",
+   "limits": "Documentation statement, platform-specific",
+   "candidates": [
+    "limits-outside-the-agent",
+    "stall-watchdog-killed-or-hung"
+   ]
+  }
+ ]
+}

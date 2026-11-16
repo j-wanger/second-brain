@@ -1,0 +1,84 @@
+{
+ "source": "notes/items/gh-pi-pod-pipod.md",
+ "in_scope": true,
+ "summary": "Study of pipod, a self-hosted multi-tenant service running pi agent sessions in crun sandboxes, focused on its weak isolation, egress allowlist, workspace seeding and validated copy-out.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Copy agent output out of a sandbox as a validated manifest: reject path escapes, duplicates and entries whose ancestor is not a directory, cap entries and bytes, stage with exclusive create, write links last, rename only into absent targets.",
+   "quote": "It also rejects any entry whose ancestor is not a directory, which blocks writing through a planted symlink.",
+   "limits": null,
+   "candidates": [
+    "grade-in-a-separate-container",
+    "always-protected-write-paths",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Seed the sandbox workspace by cloning the exact committed HEAD, leaving local changes out; fall back to a capped tarball that skips special files and escaping symlinks.",
+   "quote": "The first choice is to clone origin at the user's exact committed HEAD; local changes are deliberately left out.",
+   "limits": null,
+   "candidates": [
+    "capped-workspace-map",
+    "deny-list-sandbox-leaked-answer",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Default-deny egress per sandbox: an empty allowlist with policy drop plus DNS, private ranges and IPv6 dropped, and each credential mapped to only the hosts it needs.",
+   "quote": "The default egress mode is an empty allowlist with policy drop, plus DNS and a keepalive host.",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "egress-proxy-outside-sandbox",
+    "fixed-boundary-over-approvals",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Drive the agent through an RPC mode on plain pipes, not a terminal, since terminal semantics corrupt JSON; keep a bounded event journal, write the exit code to a file and a busy marker.",
+   "quote": "uses the PTY only to carry base64-framed lines, because terminal semantics corrupt JSON",
+   "limits": null,
+   "candidates": [
+    "results-via-file-not-stdout",
+    "tee-before-parse",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The sandbox's own docs say its boundary is weak (container root in the host user namespace, no user namespace) and to treat confinement as a bug, not a guarantee.",
+   "quote": "records that pods run as container root in the host user namespace, so \"a container escape is host root\". It says to treat confinement as a bug, not a guarantee.",
+   "limits": "Docs-only; several docs say the profile is not production-qualified.",
+   "candidates": [
+    "misconfigured-containers-escaped",
+    "refuse-run-on-escape-surfaces",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Usage records are signed with a separate key, and the tool states the limit of that evidence: it is not attestation.",
+   "quote": "signs usage records with a second key, separate from the bearer token. The authors state its limit: it is not attestation.",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Image integrity is re-checked at boot by re-hashing layers, with no flag to bypass readiness.",
+   "quote": "At boot it re-hashes layers and compares every file's type, mode and owner. No readiness-bypass flag exists",
+   "limits": null,
+   "candidates": [
+    "visible-bypass",
+    "guard-the-boundary-out-of-reach",
+    "guard-fails-closed"
+   ]
+  }
+ ],
+ "none_reason": null
+}

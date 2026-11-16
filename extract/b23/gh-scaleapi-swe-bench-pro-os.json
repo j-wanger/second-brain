@@ -1,0 +1,110 @@
+{
+ "source": "notes/items/gh-scaleapi-swe-bench-pro-os.md",
+ "in_scope": true,
+ "summary": "A study of SWE-bench Pro and its V2 release, a coding benchmark built around contamination resistance and grading integrity (diff-only re-grade, verifier hygiene, sandbox probes).",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A coding benchmark resists contamination by keeping held-out and private commercial splits unreleased and only publishing a public split.",
+   "quote": "three splits: public (11 repos), held-out (12 repos), and commercial (18 private startup repos). Only the public split is released.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "holdout-matches-the-claim",
+    "benchmark-canary-and-gated-posting"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-grade from the agent's diff only: discard the agent's sandbox, apply the captured patch to a pristine image and run the unchanged verifier, defeating shimmed binaries, edited dependencies and planted hooks.",
+   "quote": "the agent's sandbox is thrown away. Only `model.patch` (the git diff) is applied to a pristine image, and the unchanged verifier runs there.",
+   "limits": null,
+   "candidates": [
+    "grade-in-a-separate-container",
+    "independent-verifier",
+    "guard-the-boundary-out-of-reach",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before applying hidden tests, the verifier restores all test-code paths to the base commit, deletes untracked and agent-created test files, and reverts agent edits to fixtures, mocks and snapshots.",
+   "quote": "before applying the hidden test patch, it restores every test-code path (by directory and filename rules) to HEAD.",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "rebuild-repo-as-one-commit",
+    "workspace-clean-of-grader-artifacts",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Always write the score file through an exit trap, so a crashed verifier scores 0 rather than leaving a missing result.",
+   "quote": "An EXIT trap always writes the reward file, so a crash scores 0 rather than nothing.",
+   "limits": null,
+   "candidates": [
+    "results-via-file-not-stdout",
+    "guard-fails-closed",
+    "check-the-scoring-instrument",
+    "unparseable-output-is-error-not-zero"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Capture the agent's patch in a finally block (including untracked files) and wrap the agent in an in-sandbox timeout shorter than the budget, so a stalled run still yields partial work to grade.",
+   "quote": "Codex is wrapped in an in-sandbox `timeout` (budget minus 60 s), so a stalled stream still yields a partial patch.",
+   "limits": null,
+   "candidates": [
+    "full-partial-no-resolution",
+    "stall-watchdog-killed-or-hung",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Turn any task into a probe whose 'solution' reports what the sandbox can reach and see: network access, future commits, reflog, stash, hooks, hidden tests and solution directories.",
+   "quote": "`make_probe_task.py` turns any task into a probe whose \"solution\" reports the sandbox.",
+   "limits": null,
+   "candidates": [
+    "probe-reads-back-isolation-settings",
+    "bound-eval-sandbox-by-information",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Release gate per task: the gold patch must resolve every task and the empty patch none; retries are listed by task ID and every file is pinned by hash.",
+   "quote": "the gold patch resolves 642/642 and the empty patch resolves 0/642.",
+   "limits": null,
+   "candidates": [
+    "polarity-and-determinism-gate",
+    "reference-solution-run",
+    "check-the-scoring-instrument",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rewrite task statements so every graded assertion traces to a sentence in the text, then have a second engineer implement each blind and grade that attempt with the hidden tests.",
+   "quote": "529 problem statements were rewritten so every graded assertion traces back to a sentence in the text.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "grade-review-by-fix-outcome",
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A hard subset chosen by which models fail it overstates the gap on those models; do not pick test items by what the candidate being judged misses.",
+   "quote": "A subset picked that way overstates gaps on those models (inferred selection bias).",
+   "limits": "Inferred by the note's author, not measured",
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "holdout-matches-the-claim",
+    "mixed-outcome-subset-inflates-selection"
+   ]
+  }
+ ]
+}
