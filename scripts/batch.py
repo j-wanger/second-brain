@@ -20,7 +20,8 @@ def sha(path):
     f = os.path.join(HERE, '..', path)
     return hashlib.sha256(open(f, 'rb').read()).hexdigest()[:12] if os.path.exists(f) else None
 def commit(paths, msg):
-    sh('git', 'add', '-A', '--', *[p for p in paths if os.path.exists(P(p)) or p in STORE])
+    tracked = set(sh('git', 'ls-files', '--', *paths).stdout.split())
+    sh('git', 'add', '-A', '--', *[p for p in paths if os.path.exists(P(p)) or any(f == p or f.startswith(p + '/') for f in tracked)])
     if sh('git', 'diff', '--cached', '--quiet', check=False).returncode == 0: return 'nothing to commit'
     sh('git', 'commit', '-q', '-m', msg + TRAILER)
     return sh('git', 'rev-parse', '--short', 'HEAD').stdout.strip()
