@@ -17,6 +17,7 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - notes/items/arxiv-org-abs-2505-15055.md: PSN-IRT judges each item by fitted difficulty, discriminability, guessing and feasibility, and ranks with the most informative items
 - bound: notes/items/arxiv-org-abs-2505-15055.md: with tens of examinees, a four-parameter-per-item fit is badly underdetermined; simple per-item statistics are the usable form (unmeasured)
 - notes/items/gh-gair-nlp-openswe.md: items every compared variant passes or every variant fails give no discordant cells; keep the band where variants can differ (inferred)
+- notes/items/gh-anthropics-skills.md: skill-creator's analyzer flags assertions that pass in both arms as non-discriminating, and flags high-variance evals (unmeasured)
 
 ## History
 - 2026-11-16 b16: created from Signal and Noise, as a child of small-gaps-need-intervals: it adds that the ratio of spread to noise, not noise alone, decides whether an eval can rank
@@ -27,3 +28,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-16 b26: refined with PSN-IRT; fit-item-response-model (technique), high-information-items-rank-better and discriminability-only-items-flat (evidence+) attached; statement unchanged
 - 2026-11-16 b28: refined with OpenSWE; statement unchanged
 - 2026-11-16 f-b26: PSN-IRT bound line removed (verifier b26, log 3246): the limit is on the four-parameter fitting technique, not on the idea; moved to a Sources line on fit-item-response-model; statement unchanged
+- 2026-11-16 b31: refined with anthropics/skills; statement unchanged

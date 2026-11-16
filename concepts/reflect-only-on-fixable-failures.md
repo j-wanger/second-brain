@@ -17,6 +17,8 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - notes/items/arxiv-org-abs-2610-37651.md: GEPA-Curator has a model label each task from its history (mastered, prompt-sensitive, operationally impossible, flaky, evaluator-broken, infrastructure failure, uncertain) and builds the reflection minibatch from the rest
 - bound: notes/items/arxiv-org-abs-2610-37651.md: filtering must touch only the reflection input; skipping selection or evaluation cells would bias which variants are kept (the note's inference)
 - notes/items/gh-icyaaaww-dsh-soul.md: an ordered regex table routes each correction to one harness component; its own comments show it misroutes some complaints (the case to avoid)
+- notes/items/gh-kunchenguid-backpass.md: mistakes caused by the brief or harness are counted apart and never written into project memory (unmeasured)
+- notes/items/gh-nousresearch-hermes-agent.md: the memory reviewer never saves environment failures, negative claims about tools, transient errors or untested failed attempts dressed as a workflow; rules from incident reports, unmeasured
 
 ## History
 - 2026-11-16 b19: created from GEPA-Curator as a child of verbal-reflection-on-failure; it adds which failures reflection should see
@@ -26,3 +28,5 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - 2026-11-16 b22: exclude-environment-faults-from-comparisons (technique) attached from Inspect Scout; statement unchanged
 - 2026-11-16 b22: broken-environment-judge-inputs (technique) attached from METR inspect-agents; statement unchanged
 - 2026-11-16 b27: child localize-the-edit-site created from SkillMorph; statement unchanged
+- 2026-11-16 b31: refined with backpass; statement unchanged
+- 2026-11-16 b31: refined with Hermes Agent; statement unchanged

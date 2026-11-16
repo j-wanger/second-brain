@@ -20,7 +20,7 @@ Labels drawn from one compared system's output can favour that system: what only
 - notes/items/aclanthology-org-2026-findings-acl-1976.md: a difficulty filter that keeps bugs evading one model's suites tunes difficulty to that model; filter with a different model or keep filtered items out of the audit split (unmeasured)
 - notes/items/arxiv-org-abs-2504-21798.md, notes/items/gh-swe-bench-swe-smith.md: bugs kept only when the existing suite catches them are bugs that suite finds, so they say nothing of hardness for another tester (the note's reading, unmeasured)
 - notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md: ReviewBench labels each system's unmatched findings afterwards, so augmented recall's denominator depends on the system: a diagnostic, not a ranking (unmeasured)
-- +2 more like these: notes/items/arxiv-org-abs-2609-35841.md (planter from the tester's lineage, unmeasured); notes/items/gh-scaleapi-swe-bench-pro-os.md (hard subset from model failures; avoid, unmeasured)
+- +3 more like these: notes/items/arxiv-org-abs-2609-35841.md (planter from the tester's lineage, unmeasured); notes/items/gh-scaleapi-swe-bench-pro-os.md (hard subset from model failures; avoid, unmeasured); notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md (replay label from baseline reads; avoid)
 
 ## History
 - 2026-11-16 b10: created from BEIR; no idea covered labels pooled from a compared system
@@ -35,3 +35,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-16 b28: refined with the SWE-smith repo (added to the SWE-smith paper line, same reading); statement unchanged
 - 2026-11-16 b29: refined with ReviewBench; two glosses shortened for room; statement unchanged; gold-set-mostly-from-two-producers and leave-producer-out-scoring attached
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 b31: refined with Entire's agentic-search post (counted line); statement unchanged

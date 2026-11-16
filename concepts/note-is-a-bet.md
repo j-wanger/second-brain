@@ -19,6 +19,7 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - notes/items/arxiv-org-abs-2607-10113.md: survey patterns: focused skill libraries beat comprehensive ones, even subsets; prune and merge are load-bearing at moderate size, monotonic growth the common failure (graded B/C, second-hand)
 - notes/items/arxiv-org-abs-2608-03392.md: more retained experience is not necessarily better; pruning sometimes beats accumulation, and items with small or negative removal contribution go up for retirement (survey, second-hand)
 - bound: notes/items/arxiv-org-abs-2610-11007.md: transcripts show compliance and harm of loaded rules but never their gain, and deleting the most-ignored rule is blind to value; retire by measured gain (theory)
+- +3 more like these: notes/items/gh-kunchenguid-backpass.md (outcome unchecked; avoid); notes/items/gh-letta-ai-letta-code.md (avoid); notes/items/gh-nousresearch-hermes-agent.md
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -37,3 +38,8 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-16 b30: bounded with the always-loaded context curation paper; explore-then-commit-edits (technique) attached; statement unchanged
 - 2026-11-16 b30: fact-lifecycle-gate (technique) attached from TokenEconomizer; statement unchanged
 - 2026-11-16 b30: few-memory-cards-did-most-harm (evidence+) attached from MemUse; statement unchanged
+- 2026-11-16 b31: validated-use-renews-memory (technique) and cited-memory-raised-merge-rate (evidence+) attached from the Copilot Memory docs; statement unchanged
+- 2026-11-16 b31: refined with backpass (counted line); harm-not-noncompliance-retires-rule (technique) attached; statement unchanged
+- 2026-11-16 b31: refined with Letta Code (counted line); statement unchanged
+- 2026-11-16 b31: refined with Hermes Agent (counted line: no eval of whether the learning loop improves outcomes, the case to avoid); statement unchanged
+- 2026-11-16 b31: retire-unused-skills-by-age (technique) attached from Hermes Agent; statement unchanged

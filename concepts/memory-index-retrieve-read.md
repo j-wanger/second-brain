@@ -17,6 +17,7 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - notes/items/arxiv-org-abs-2512-13564.md: memory survey formalizes formation, evolution (consolidate, update, forget) and retrieval operators over a token-level store
 - notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0 memory interface is two calls, update() between tasks and read(query) injected at task start, so backends swap under one switch
 - notes/items/arxiv-org-abs-2606-30306.md: always-on agents survey adds validate, audit and rollback to the lifecycle and six per-item axes (authority, scope, mutability, provenance, recoverability, actionability)
+- notes/items/gh-basicmachines-co-basic-memory.md: the unit of form is a one-line observation, '- [category] text #tag (context)', plus typed relation lines between notes, found by syntax (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -25,3 +26,4 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - 2026-11-15 b3: refined with the always-on agents survey; widened with a govern step (validate, audit, roll back), the least-studied part
 - 2026-11-16 s2: hub review v2 applied (signed off): hub memory-recall-misses
 - 2026-11-16 b30: library-transition-operators (technique) attached from the skill-library lifecycle survey; statement unchanged
+- 2026-11-16 b31: refined with Basic Memory; statement unchanged

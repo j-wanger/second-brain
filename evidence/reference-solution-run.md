@@ -17,6 +17,7 @@ Run the task's reference solution through the same harness in place of a model, 
 - notes/items/gh-ethz-spylab-agentdojo.md: references replayed with no model; attacks refuse to run until all pass
 - notes/items/arxiv-org-abs-2412-02883.md: TDD-Bench dropped 44 instances whose reference tests failed its own grader
 - notes/items/arxiv-org-abs-2507-02825.md: ABC II.7-II.8
+- notes/items/gh-benchflow-ai-skillsbench.md:
 
 ## History
 - 2026-11-16 b8: created from Harbor
@@ -31,3 +32,4 @@ Run the task's reference solution through the same harness in place of a model, 
 - 2026-11-16 b26: Sources line from the ABC checklist paper; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 3 lines counted (duplicate Harbor, reasoning-cost and veriker lines merged; one shortened)
 - 2026-11-16 f-b26: verifier b26 (log 3265): records that b26 reworded the Harbor line ('instead of a model' to ', no model'; wording only); statement unchanged
+- 2026-11-16 b31: Sources line from the SkillsBench repo; statement unchanged

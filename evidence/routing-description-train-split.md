@@ -8,6 +8,8 @@ Tune the one-line description that decides loading on about 20 labelled queries 
 
 ## Sources
 - notes/items/gh-agentskills-agentskills.md: Agent Skills eval guidance; no measured results reported
+- notes/items/gh-anthropics-skills.md: skill-creator: a trigger counts when the first tool call loads the skill; the improver sees train failures with test scores stripped; up to 5 iterations
 
 ## History
 - 2026-11-16 b10: created from the Agent Skills spec
+- 2026-11-16 b31: Sources line from anthropics/skills; statement unchanged

@@ -11,9 +11,11 @@ List the paths an evolver may and may not edit in a policy file, pin model and l
 - notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md: the AHE repo makes the harness a git-tracked folder of files (prompt, tools, middleware, skills, memory) and lets the editor write only there
 - notes/items/gh-human-agent-society-reef.md: the harness is text files at fixed part paths; an edit is a patch per path, and a file at a path no part takes is refused
 - notes/items/gh-tianyucodings-jevharness.md: JevHarness tells the proposer not to change the model, task contract or evaluator, and validate_spec rejects any proposal changing the model or schema version, logging each rejection with its reason
+- notes/items/gh-google-research-harness2.md: off-surface edits refused
 
 ## History
 - 2026-11-16 b20: created from the continual harness-evolution paper
 - 2026-11-16 b21: Sources line from the AHE repo; statement unchanged
 - 2026-11-16 b21: Sources line from Reef; statement unchanged
 - 2026-11-16 b24: gained a Sources line from JevHarness
+- 2026-11-16 b31: Sources line from the Harness2 repo; statement unchanged

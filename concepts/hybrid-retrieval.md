@@ -15,6 +15,7 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - bound: notes/items/jxnl-co-writing-2025-09-11-why-grep-beat-embeddings-in-our-swe-bench-agent-lesso.md: Augment's SWE-bench agent had no search tool, only grep and find through bash; on small repos a persistent agent finds the file anyway, so a better retriever need not raise the end score (claimed; embeddings said to pay on large codebases and prose; no retrieval numbers)
 - bound: notes/items/forum-cursor-com-t-what-do-you-think-about-cursor-removing-the-codebase-indexing.md: Cursor staff turned down embedding search for grep because models search well with grep; the agent covers concept queries by searching several terms in parallel, listing directories and reading files (vendor claim, no figures; reverses its own 2025 result)
 - notes/items/gh-tobi-qmd.md: qmd fuses keyword and vector results with RRF (k=60) and reranks the top 30 with a small model (unmeasured beyond the author's fixture)
+- notes/items/gh-kayba-ai-agentic-context-engine.md: learned rules retrieved by fusing BM25 and embedding ranks with reciprocal rank fusion (k=60) plus a keyword-overlap bonus (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -24,3 +25,4 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-16 b8: refined with qmd; statement unchanged; hybrid-stack-latency attached as a cost limit
 - 2026-11-16 b30: agentic-hybrid-skill-search (evidence+) attached from the skills-in-the-wild benchmark; statement unchanged
 - 2026-11-16 b30: lsp-gain-tracks-grep-false-positives and grep-beat-lsp-on-renames (evidence+) attached from the LSP-versus-grep study; statement unchanged
+- 2026-11-16 b31: refined with the Agentic Context Engine repo; statement unchanged

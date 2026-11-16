@@ -20,7 +20,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/gh-reviewdog-reviewdog.md: linters on legacy code flood untouched lines and get ignored or switched off; reporting only the findings the current change introduced keeps them adoptable (unmeasured)
 - notes/items/arxiv-org-abs-2102-11378.md: Google's mutation testing surfaces only mutants a reviewer would act on, since noisy findings make developers opt out
 - notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md: ReviewBench's online precision for a code reviewer is the addressed rate, the share of comments the author acted on
-- +2 more like these: notes/items/gh-nodejs-reliability.md (a green-rate line needs a rule acting on it, unmeasured); notes/items/gh-neu-se-llmorpheus.md (trivial logging mutants nobody acts on; avoid)
+- +3 more like these: notes/items/gh-nodejs-reliability.md (a green-rate line needs a rule acting on it, unmeasured); notes/items/gh-neu-se-llmorpheus.md (trivial logging mutants nobody acts on; avoid); notes/items/docs-github-com-en-copilot-concepts-agents-copilot-memory.md (lookup tool, unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -38,3 +38,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b28: skip-trivial-code-from-mutation (technique) attached; statement unchanged
 - 2026-11-16 b29: refined with ReviewBench; statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 b31: refined with the Copilot Memory docs (counted line); statement unchanged

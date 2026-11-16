@@ -28,3 +28,4 @@ Recording and organizing are separate jobs done at separate times. Capture cheap
 - 2026-11-16 b14: refined with Pydantic AI; statement unchanged
 - 2026-11-16 b20: refined with ECC; statement unchanged
 - 2026-11-16 b21: free-observation-then-cluster (technique) attached from dsh-soul; statement unchanged
+- 2026-11-16 b31: forked-review-agent (technique) attached from Hermes Agent; statement unchanged

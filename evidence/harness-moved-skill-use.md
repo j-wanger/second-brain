@@ -8,6 +8,10 @@ With skills and tasks fixed, the harness the agent ran in changed skill use by u
 
 ## Sources
 - notes/items/arxiv-org-abs-2602-12670.md: SkillsBench, cited in the note without a table reference
+- notes/items/gh-benchflow-ai-skillsbench.md: repo figures README: with Codex CLI curated skills scored about equal to no skill, attributed to the harness; placeholder figure data
+- conflicts with: curated-skills-raised-every-setup
 
 ## History
 - 2026-11-16 b29: created from SkillsBench
+- 2026-11-16 b31: Sources line from the SkillsBench repo; statement unchanged
+- 2026-11-16 b31: conflicts-with line added: the SkillsBench repo reports one harness with no gain from curated skills, against every setup gaining in the paper tables

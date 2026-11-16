@@ -8,6 +8,8 @@ Editing the harness per task from run contrasts, with no verifier, gained +11.5 
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-14224.md: Tables 1-3; three runs, no significance tests; rubric and LLM-judged benchmarks; editor model stronger than executor
+- notes/items/gh-google-research-harness2.md: README restates the gains, LLM-rubric judged, unverified against the paper
 
 ## History
 - 2026-11-16 b30: created from Harness^2
+- 2026-11-16 b31: Sources line from the Harness2 repo; statement unchanged

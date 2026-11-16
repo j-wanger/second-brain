@@ -8,6 +8,8 @@ Admit a candidate rule to the always-loaded file only after k sightings within a
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-11007.md: Theorem 1; needs independent sightings with known rates
+- notes/items/gh-kunchenguid-backpass.md: any add, rewrite or removal needs quotes from 2 or more distinct sessions, counted by code; gap sightings count once per session and expire after 90 days
 
 ## History
 - 2026-11-16 b30: created from the always-loaded context curation paper
+- 2026-11-16 b31: Sources line from backpass; statement unchanged
