@@ -321,3 +321,44 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - fork-state-per-stage: na-na cells start from a fresh workspace on every attempt, never one reused across retries
 - fixed-boundary-over-approvals: copy OpenHands' docker run flags (non-root, cap-drop ALL, no-new-privileges, core=0, pids and memory caps, loopback-only port, three named mounts) and add the network limit to the model endpoint it lacks
 - independent-verifier: a "verifier-is-read-only" rule for the builder: it must not edit hidden tests or grader expectations, and reports a mismatch instead
+- measure-checker-on-a-panel: give each contamination probe a host-side control run the same way, and run the probe suite once against a deliberately leaky container; any probe that still passes is vacuous
+- record-harness-version: hash the full run environment (image digest, Docker or WSL2 version, pi version, model pin, mounts, network mode) into one reference per run; compare runs only when references match
+- agent-writable-state-is-attack-surface: emit a manifest from inside the container and materialize it on the host with pipod's receive rules (ancestors must be directories, exclusive create in staging, links last, caps, rename) instead of a writable bind mount
+- bound-eval-sandbox-by-information: seed the task workspace by cloning a pinned SHA, or a capped tarball skipping symlinks, never by mounting the host tree
+- check-the-scoring-instrument: drive pi through --mode rpc on plain pipes with the exit code in a file, so the ledger gets a clean event stream with no PTY parsing
+- record-harness-version: build the sign-test table only from cells sharing one protocol hash and one task set; exclude any variant with a missing or failed cell with a stated reason, never impute, and refuse selection from a split marked test or audit
+- search-from-an-archive: record per generation why each variant was kept or dropped, plus the RNG state, so the exploration slot's draws replay
+- ablation-ladder: after promoting a gene, remove it from the champion and rerun the anchor split to see whether its effect lives in the gene or has spread (measure once before keeping)
+- holdout-matches-the-claim: the audit split must never be selection-eligible, even when its scores are hidden from the agent
+- mutation-reads-the-population: put the latest rejected gene first in the mutator's capped context and fail loudly if it does not fit, so GEPA-style mutation cannot re-propose it
+- answers-code-reads-go-through-typed-tools: mutation proposals cite evidence IDs from training-set results only, checked by code, and a no_change outcome with a required reason is legal
+- record-harness-version: hash the effective system prompt after load and store it in the run ledger as proof of which gene set the agent saw
+- judge-eval-by-signal-to-noise: run the champion twice on the training split and measure D, the share of bugs whose catch result differs; use it to set repeats per cell
+- self-vs-self-noise-floor: run an A/A check of the sign-test selection rule (champion against a copy of itself) to measure the false-promotion rate
+- clustered-standard-errors: planted bugs caught by one test suite in one run are correlated; run the sign test on per-module or (module, run) units, not per bug
+- holdout-matches-the-claim: each promotion or audit verdict states whether it claims "better on these bugs" or "better on bugs like these"; with 3 modules the second is close to untestable
+- separate-retrieval-from-use: for genes exposed on request or after an event, record by exact content match on tool results whether the agent read the gene; a gene winning while never observed is noise
+- staged-evaluation: run a one-gene variant first on training cells the champion failed plus one passing control, and spend the full discordant-cell comparison only on variants that do not regress there (inferred to cut cost)
+- record-harness-version: declare which files a gene may change, reject pi settings that load resources from outside the candidate directory, and digest that policy into the run's ledger identity
+- novelty-rejection-before-evaluation: before a pi run, reject a variant whose genotype hash matches an archive member or an already-scored variant; genes are discrete, so no embeddings are needed
+- novelty-decayed-parent-weight: borrow only the 1/(1+children) term to choose which archive member fills the exploration slot; keep the sign test for selection
+- polarity-and-determinism-gate: add the empty-input leg: an empty test file must catch no planted bug, beside the reference suite catching every one
+- probe-reads-back-isolation-settings: copy SWE-bench Pro's net and leak probe checklists (package hosts, reflog, stash, hooks, visible /tests and /solution) into probe tasks for the Docker and WSL2 runs
+- measure-checker-on-a-panel: check each module brief so every planted bug maps to a requirement sentence, or the bug is unfair
+- check-the-scoring-instrument: capture the builder's diff in a finally block under an in-sandbox timeout so partial work is graded, not lost
+- label-independent-of-compared-systems: do not pick planted bugs by which bugs the champion misses
+- bind-frozen-harness-to-hashes: store an evaluation contract hash per scored run (grader tree, mutant set digest, split manifest, pi version, model id, seed) built from a fixed baseline commit; compare runs only when hashes match
+- guard-the-boundary-out-of-reach: check the gene boundary on the actual diff of the copied-out workspace, with grader and ledger paths always excluded
+- holdout-matches-the-claim: assign splits by hash(seed, item) with a disjointness check and tag audit rows "excluded from mutate feedback"
+- tri-state-gate-result: type each cell's outcome so an infra failure never counts as a gene's loss in the sign test
+- regularize-search-moves: when a champion absorbs several winning genes, add them one at a time with a fresh measurement after each, keeping canaries from the whole task set; verified gains can invert when merged
+- count-net-not-apparent-gain: publish broken cells by name in the ledger and flag a variant that breaks an anchor bug even when its net is positive
+- underpowered-is-no-verdict: print the resolvable effect before the result and report "indecisive" as a third verdict; with 24 bugs per module split four ways many generations will be indecisive (inferred)
+- record-harness-version: record total in-flight requests next to model and seed in each run ledger row
+- verbal-reflection-on-failure: feed the reflective mutator one variant that caught a bug beside one that missed it on the same module, with SIMBA's percentile skip rule as a noise filter
+- keep-loaded-context-small: cap the length of reflectively proposed genes so gene bloat does not confound comparisons
+- derived-knowledge-checkable-against-origin: copy mini-swe-agent's trajectory schema (messages as the model saw them, cost, exit status, submission, full config, format version, rewritten after every step) for na-na's run records
+- feature-off-and-outside-baseline-arms: run mini-swe-agent with the pinned model as a control arm; if a bare bash loop scores the same as pi on the holdout, pi's extra context is not earning its keep (inferred)
+- workspace-clean-of-grader-artifacts: before pi starts, a probe in the container asserts no .git, no file whose hash matches a mutant, correct implementation, hidden test or past run output, and no undeclared mount; a failed probe voids the run; for T list build caches, node_modules copies, archive folders and pi's session store
+- check-the-scoring-instrument: port SWE-bench's three refusal rules to the Node test runner: output inside markers, positive evidence the suite ran, and an exit code that agrees with the parsed summary (inferred a few lines)
+- exact-status-map-reward: name track T's grader in the two-list shape: a mutant is caught when a test passes on both correct implementations and fails on the mutant

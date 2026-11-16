@@ -44,3 +44,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-16 b22: open-agent-dirs-by-descriptor (technique) attached from a personal chat-agent repo; statement unchanged
 - 2026-11-16 b22: refined with the Codex sandbox crates; Sources line on read-only-overlays-on-writable-mounts; statement unchanged
 - 2026-11-16 b22: export-regular-files-with-manifest (technique) attached and refined (counted line) from OpenHands; statement unchanged
+- 2026-11-16 b23: stage-copy-out-from-manifest (technique) attached from pipod; statement unchanged

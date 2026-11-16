@@ -9,11 +9,12 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 
 ## Sources
 - notes/items/arxiv-org-abs-2510-20270.md: ImpossibleBench reset_tests re-applies the task's test patch before running; Figure 7 compares hidden, read-only and writable tests
-- notes/items/arxiv-org-abs-2609-09133.md, notes/items/gh-msr-orchard-execcritic.md: ExecCritic (paper, code) freezes the test bundle across rounds; the repairer sees only failure output capped at 6,000 characters
+- notes/items/arxiv-org-abs-2609-09133.md, notes/items/gh-msr-orchard-execcritic.md: ExecCritic (paper, code) freezes the test bundle across rounds
 - notes/items/arxiv-org-abs-2503-11926.md: counts a run as cheating when the final code passes but some test fails once the agent's test edits are reverted; the authors call it a lower bound on hacking
-- notes/items/aider-chat-docs-usage-lint-test-html.md: proposed: the launcher runs checks from main's copy, since a builder could honestly weaken a check it edits (inferred)
+- notes/items/aider-chat-docs-usage-lint-test-html.md: proposed: run checks from main's copy, which a builder cannot weaken (inferred)
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench strips agent test-file edits before grading
 - notes/items/arxiv-org-abs-2610-22791.md: grading scripts re-copied before each gate and eval
+- notes/items/gh-scaleapi-swe-bench-pro-os.md: restores test paths, deletes agent test files, reverts fixtures, mocks and snapshots
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
@@ -29,3 +30,4 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-16 b16: Sources line from the reward-hacking generalization paper; statement unchanged
 - 2026-11-16 f-b16: reward-hacking misalignment study Sources line removed (verifier b16: the note only advises making a tester's tests read-only; it neither restores nor strips tests before scoring)
 - 2026-11-16 b18: Sources line from Self-HPO; statement unchanged
+- 2026-11-16 b23: Sources line from SWE-bench Pro; ExecCritic and aider glosses shortened for room; statement unchanged

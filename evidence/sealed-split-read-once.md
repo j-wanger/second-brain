@@ -1,0 +1,15 @@
+---
+name: Assign splits by hash and score the sealed split only at start and end
+kind: technique
+attached_to:
+  - {to: holdout-matches-the-claim, as: technique}
+---
+Assign train, gate and sealed splits once, by a seeded hash; check disjointness. Score the sealed split only at the start and once at the end, enforced in code where possible, and keep it out of mutation feedback.
+
+## Sources
+- notes/items/gh-simple-agent-lab-rsihub.md: RSIHub's splits.py and its genesis and final anchor rows; unmeasured
+- notes/items/gh-skillberry-ai-cap-evolve.md: seeded splits written once to splits.json; consume_test() raises on a second read, so the test number is produced once
+
+## History
+- 2026-11-16 b23: created from RSIHub
+- 2026-11-16 b23: Sources line from cap-evolve; own-batch statement adjusted to name enforcement in code

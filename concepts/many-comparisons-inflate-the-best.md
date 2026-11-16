@@ -35,3 +35,5 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-16 b21: selected-adapter-fell-on-test (evidence+) attached from Hermit; statement unchanged
 - 2026-11-16 f-b20: anytime-valid-gate-low-power (evidence-) dropped; its power cost moved to the Sources line of funded-candidate-wealth (verifier b20: it limits the remedy, not the claim); statement unchanged
 - 2026-11-16 b22: Sources line on holm-across-round-comparisons from deep-significance; statement unchanged
+- 2026-11-16 b23: apparent-win-decayed-on-remeasure (evidence+) attached from cap-evolve; statement unchanged
+- 2026-11-16 b23: fold-check-before-keeping (technique) attached from DSPy; statement unchanged

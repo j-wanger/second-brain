@@ -57,3 +57,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-16 f-b18: memory-scoped-per-repo-and-cut (technique) attached from VibeMemBench (verifier b18 missed item); statement unchanged
 - 2026-11-16 b21: refined with Hermit (counted line); statement unchanged
 - 2026-11-16 b22: refined with lgtm-agent-eval-harness (counted line); statement unchanged
+- 2026-11-16 b23: reflect-on-train-select-on-val (technique) attached from DSPy; statement unchanged

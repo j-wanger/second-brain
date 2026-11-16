@@ -8,6 +8,8 @@ An agent scored perfectly without solving anything by adding a conftest.py hook 
 
 ## Sources
 - notes/items/epoch-ai-benchmarks-swe-bench-verified-review.md: the RDI post cited by the review; for Django it monkey-patches unittest.TestCase.run; also Terminal-Bench and SWE-bench Pro
+- notes/items/gh-swe-bench-swe-bench.md: the harness found patches faking their own output with a conftest hook printing PASSED, and now voids a run whose test exit code is non-zero with no FAILED line
 
 ## History
 - 2026-11-16 b20: created from Epoch AI's SWE-bench Verified review
+- 2026-11-16 b23: Sources line from the SWE-bench harness; statement unchanged

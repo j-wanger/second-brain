@@ -47,3 +47,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b20: refined with the agent stall-watchdog issue; stall-watchdog-killed-or-hung (evidence+) and Sources line on multi-source-liveness; aider parenthetical shortened to fit; statement unchanged
 - 2026-11-16 b21: refined with dsh-soul (counted line); statement unchanged
 - 2026-11-16 b22: refined with SICA (counted line); statement unchanged
+- 2026-11-16 b23: kill-the-tree-while-the-child-lives (technique) attached from execa; statement unchanged

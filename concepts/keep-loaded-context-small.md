@@ -54,3 +54,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b21: byte-cap-always-paid-components (technique) attached from dsh-soul; statement unchanged
 - 2026-11-16 b22: evict-sections-and-name-them (technique) attached from a personal chat-agent repo; statement unchanged
 - 2026-11-16 b22: continuation-note-not-resent-prompt (technique) attached from Symphony; statement unchanged
+- 2026-11-16 b23: compress-proposed-instructions (technique) attached from DSPy; statement unchanged

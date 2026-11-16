@@ -18,9 +18,10 @@ An agent that can read private data, reads content an attacker can influence, an
 - bound: notes/items/simonwillison-net-2025-jun-16-the-lethal-trifecta.md: it covers data theft only; an injected agent with write access can delete files or poison tests without sending anything out
 - bound: notes/items/gh-earendil-works-pi.md: an agent that needs network for its model provider keeps an outbound channel, so a container alone cannot prove generated code stayed offline
 - notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: agents run in a pre-warmed box with no production data and no open internet, so they run with full permissions and no prompts (unmeasured)
-- notes/items/blog-gitguardian-com-the-nx-s1ngularity-attack-inside-the-credential-leak.md: in the Nx supply-chain attack, a postinstall script started the agent CLIs on PATH with permission checks off and had them search the home directory for secrets; any code run during a build is attacker-controlled, so the agent container holds no host credentials, only one scoped key (unmeasured)
+- notes/items/blog-gitguardian-com-the-nx-s1ngularity-attack-inside-the-credential-leak.md: in the Nx attack, a postinstall script ran the agent CLIs with checks off to search home for secrets; build code is attacker-controlled, so the agent container holds only one scoped key (unmeasured)
 - notes/items/blog-gitguardian-com-the-nx-s1ngularity-attack-inside-the-credential-leak.md: scanning commands for credential-looking text would not have caught it; the harmful act was a normal-looking file search driven by natural language (unmeasured)
 - notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md: a third-party skill is attacker-influenced content that carries code and instructions that can exfiltrate data, so it is not imported into isolated runs (unmeasured)
+- notes/items/gh-pi-pod-pipod.md: empty egress allowlist with policy drop; each credential mapped only to its hosts (unmeasured)
 
 ## History
 - 2026-11-16 b6: created from Willison's lethal trifecta post, partial overlap with agent-writable-state-is-attack-surface; no hub's problem fits (closest agent-changes-what-steers-it); proposal untrusted-input-steers-the-agent
@@ -36,3 +37,4 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-16 f-b20: antfu/dev-container Sources line removed from egress-proxy-outside-sandbox and strip-hidden-instruction-channels dropped (verifier b20, logs 2448 and 2459: the proxy does not match the technique, and a known-channel filter removes no leg); statement unchanged
 - 2026-11-16 b22: Sources line on phase-scoped-network from the METR Task Standard; statement unchanged
 - 2026-11-16 b22: bind-egress-to-binary (technique) attached from OpenShell; statement unchanged
+- 2026-11-16 b23: refined with pipod; Nx line shortened for room, content kept; statement unchanged

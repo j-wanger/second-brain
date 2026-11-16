@@ -10,7 +10,9 @@ Keep a benchmark's tasks out of training data by posting them behind a password 
 - notes/items/openai-com-index-why-we-no-longer-evaluate-swe-bench-verified.md: OpenAI's stated lesson
 - conflicts with: models-reproduce-gold-patches
 - notes/items/gh-harbor-framework-terminal-bench-2.md: a canary GUID in every Dockerfile, test and solution file
+- notes/items/gh-scaleapi-swe-bench-pro-os.md: SWE-bench Pro publishes only a public split and keeps held-out and private commercial splits unreleased
 
 ## History
 - 2026-11-16 b10: created from OpenAI's SWE-bench posts
 - 2026-11-16 b21: Sources line from Terminal-Bench 2.0; statement unchanged
+- 2026-11-16 b23: Sources line from SWE-bench Pro; statement unchanged

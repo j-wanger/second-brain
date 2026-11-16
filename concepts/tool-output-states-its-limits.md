@@ -17,9 +17,11 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - notes/items/arxiv-org-abs-2610-32110.md: a verifier is only as good as the text it is given; adding one does not fix misleading tool output (the paper's claim, from the fixed-answer test)
 - notes/items/arxiv-org-abs-2610-36114.md: agent frameworks truncate tool output silently by position: one keeps the first 500 characters, another removes the middle over 20k (unmeasured survey; the case to avoid)
 - notes/items/gh-antfu-dev-container.md: a blocked request returns a stable code, a reason, a fix and whether the fix is host-side, so the agent knows what it cannot fix itself (unmeasured)
+- notes/items/gh-swe-agent-mini-swe-agent.md: output over 10,000 characters is cut to its first and last 5,000 with a warning telling the model to use head, sed or grep, and the prompt says no shell state persists between actions (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
 - 2026-11-16 b19: refined with the tool-output delivery-loss paper; statement unchanged
 - 2026-11-16 b20: refined with antfu/dev-container; statement unchanged
 - 2026-11-16 f-b19: disclosed-formatter-cut-overclaims also attached as evidence- and derived-value-loses-estimate-label changed to evidence- (verifier b19: disclosure did not carry to provenance, derived values or tagged IDs); statement unchanged
+- 2026-11-16 b23: refined with mini-swe-agent; statement unchanged

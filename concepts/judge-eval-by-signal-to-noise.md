@@ -18,3 +18,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 ## History
 - 2026-11-16 b16: created from Signal and Noise, as a child of small-gaps-need-intervals: it adds that the ratio of spread to noise, not noise alone, decides whether an eval can rank
 - 2026-11-16 b20: refined with the signal-and-noise repo; drop-flaky-items-from-selection-split (technique) attached and Sources lines on decision-accuracy-pair-order and continuous-metric-raises-snr; statement unchanged
+- 2026-11-16 b23: run-disagreement-rate and split-half-rank-agreement (technique) attached from agentstats; statement unchanged

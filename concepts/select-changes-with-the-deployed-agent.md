@@ -17,6 +17,7 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - notes/items/arxiv-org-abs-2610-38610.md: output of a log-reading proposer or judge is only a candidate, verified by running it with the deployed agent (unmeasured)
 - bound: notes/items/arxiv-org-abs-2610-38610.md: 7-8B open models in text games with single-step repairs; whether frontier coding agents show the same reversals is untested
 - notes/items/arxiv-org-abs-2608-13867.md: do not lower temperature to cut evaluation variance: it changes the system being measured (unmeasured)
+- notes/items/gh-rsi-gear-gear.md: a strong meta agent proposes harness edits from failed trajectories, and each candidate is scored by runs of the cheaper task agent it is for (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Repairs for Whom; partial overlap with record-harness-version
@@ -25,3 +26,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-16 b18: refined with Engineering Reliable Coding Agents; statement unchanged
 - 2026-11-16 f-b19: prompt-compression-gain-model-specific detached (verifier b19: each model family ran its own optimization, so the source never applies one change to several models); statement unchanged
 - 2026-11-16 b21: paired-replay-every-pair-wins (technique) attached from dsh-soul; statement unchanged
+- 2026-11-16 b23: refined with Gear; statement unchanged

@@ -54,3 +54,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b20: refined with OpenEvolve; statement unchanged
 - 2026-11-16 b20: refined with sandbox-runtime; statement unchanged
 - 2026-11-16 b21: refined with Hermit (counted line); statement unchanged
+- 2026-11-16 b23: metric-returns-feedback (technique) attached from DSPy; statement unchanged

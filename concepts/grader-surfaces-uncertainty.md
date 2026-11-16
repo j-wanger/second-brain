@@ -58,3 +58,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b22: flag-passes-that-hit-stubs (technique) attached from jsdom; statement unchanged
 - 2026-11-16 b22: Sources line on unparseable-output-is-error-not-zero and refined (counted line; one gloss shortened for room) from the METR Task Standard; statement unchanged
 - 2026-11-16 b22: Sources line on tri-state-gate-result from lgtm-agent-eval-harness; statement unchanged
+- 2026-11-16 b23: rerun-and-env-change-states (technique) attached from CPython regrtest; statement unchanged

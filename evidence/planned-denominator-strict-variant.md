@@ -9,6 +9,8 @@ The denominator is all planned instances, so a missing answer scores zero. Infra
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-36584.md: Req2Test-Bench score.py and docs/metrics.md
+- notes/items/gh-swe-bench-swe-bench.md: an advisory, read-only infra classifier labels logs post hoc and never changes the score denominator
 
 ## History
 - 2026-11-16 b9: created from Req2Test-Bench
+- 2026-11-16 b23: Sources line from the SWE-bench harness; statement unchanged
