@@ -40,3 +40,31 @@ elif cmd == 'fix':
     sb('index'); lint = sb('lint')
     h = commit(STORE + [f'review/verify-{B}.jsonl'], f'f-{B}: verifier {B} fixes\n\n' + ' '.join(sys.argv[3:])[:1500])
     print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': [l for l in lint.stdout.split('\n') if l.startswith('ERROR')][:20] + lint.stdout.strip().split('\n')[-1:]}))
+# --- parallel lanes (git worktrees under ../second-brain-lanes/<name>, branch lane-<name>)
+#   ./sb batch lane NAME [B]      create the worktree from main HEAD; with B, also preregister B inside it
+#   ./sb batch merge NAME ...     merge lane branches into main (union merge for store text), commit extracts
+#                                 and verifier files, regenerate INDEX, lint; remove merged worktrees
+elif cmd == 'lane':
+    name = B; wt = os.path.join(os.path.dirname(ROOT), 'second-brain-lanes', name)
+    if os.path.exists(wt): sh('git', 'worktree', 'remove', '--force', wt, check=False)
+    sh('git', 'worktree', 'prune'); os.makedirs(os.path.dirname(wt), exist_ok=True)
+    sh('git', 'worktree', 'add', '-q', '-B', f'lane-{name}', wt, 'HEAD')
+    out = {'worktree': wt, 'base': sh('git', 'rev-parse', '--short', 'HEAD').stdout.strip()}
+    if len(sys.argv) > 3:
+        r = subprocess.run(['./sb', 'batch', 'open', sys.argv[3]], cwd=wt, capture_output=True, text=True)
+        out['open'] = (r.stdout + r.stderr).strip(); out['ok'] = r.returncode == 0
+    print(json.dumps(out))
+elif cmd == 'merge':
+    names = sys.argv[2:]; merged, failed = [], []
+    for n in names:
+        r = sh('git', 'merge', '--no-ff', '-q', '-m', f'merge lane {n}' + TRAILER, f'lane-{n}', check=False)
+        if r.returncode: sh('git', 'merge', '--abort', check=False); failed.append({'lane': n, 'why': (r.stdout + r.stderr)[-600:]})
+        else: merged.append(n)
+    sb('index'); lint = sb('lint')
+    extra = [f'extract/{n}' for n in merged] + ['review']
+    h = commit(STORE + extra, 'round: merged ' + ', '.join(merged) + '; INDEX regenerated')
+    for n in merged:
+        wt = os.path.join(os.path.dirname(ROOT), 'second-brain-lanes', n)
+        sh('git', 'worktree', 'remove', '--force', wt, check=False); sh('git', 'branch', '-D', f'lane-{n}', check=False)
+    print(json.dumps({'merged': merged, 'failed': failed, 'commit': h, 'lint_ok': lint.returncode == 0,
+                      'lint': [l for l in lint.stdout.split('\n') if l.startswith('ERROR')][:30] + lint.stdout.strip().split('\n')[-1:]}))
