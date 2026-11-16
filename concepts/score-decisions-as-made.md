@@ -19,3 +19,4 @@ When a system decides as a stream goes by, grade each decision as it stood at th
 - 2026-11-16 b11: hindsight-oracle-suite attached; statement unchanged
 - 2026-11-16 b13: evidence-sufficiency-step-marker (technique) attached from ImpasseBench; statement unchanged
 - 2026-11-16 b22: hide-later-calls-when-scoring (technique) attached from METR inspect-agents; statement unchanged
+- 2026-11-16 b38: replay-with-runs-before-cutoff (technique) attached from siftwise; statement unchanged

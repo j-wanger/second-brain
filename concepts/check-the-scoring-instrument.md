@@ -123,3 +123,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 f-b27: '(text-parsed grading; avoid)' restored on the arxiv-org-abs-2412-02883 counted entry (verifier b27, log 3552); the b27 trim had dropped the case-to-avoid mark; statement unchanged
 - 2026-11-16 f-b29: grader-port-changed-the-bar (evidence+) attached, moved from record-harness-version (verifier b29, log 3734); statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 b38: selector-recall-excludes-fallbacks (technique) attached from siftwise; statement unchanged
+- 2026-11-16 b38: resolve-temp-root-once (technique) attached from pytest's temp-dir code; statement unchanged
+- 2026-11-16 b38: path-compare-changed-collected-tests (evidence+), text-then-nofollow-identity and test-asserts-its-own-precondition (techniques) attached from pytest issue 11895; statement unchanged
+- 2026-11-16 b38: listed-paths-must-exist (technique) attached from CPython's CI change router; statement unchanged
+- 2026-11-16 b38: tracer-change-broke-per-test-attribution (evidence+) attached from pytest-testmon; statement unchanged

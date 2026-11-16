@@ -42,3 +42,5 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b34: Implementations line from OneCodeReviewBench; statement unchanged
 - 2026-11-16 b34: Implementations line from the schema-aligned parsing study; the list passed 8 lines, so the OneCodeReviewBench line joined the overflow count; statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 b38: regex-severity-parser-broke-twice (evidence+) attached from shepherd-pr; statement unchanged
+- 2026-11-16 b38: evidence or technique attached from mu (see b38 log); statement unchanged

@@ -59,3 +59,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 f-b28: open-swe counted entry marked the case to avoid and stray ')' removed (verifier b28, log 3588): its eval history ban is held by prompt only; statement unchanged
 - 2026-11-16 f-b28: three counted-entry glosses shortened for room (wording only); statement unchanged
 - 2026-11-16 f-b30: arxiv-org-abs-2607-24882 counted entry added, moved from split-task-payload-by-side (verifier b30, log 3846); SpecBench line shortened for room (wording only); statement unchanged
+- 2026-11-16 b38: shell-grammar-guard-arms-race (evidence+) attached from Andon; statement unchanged

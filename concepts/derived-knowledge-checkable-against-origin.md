@@ -43,3 +43,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 b31: memory-citations-checked-before-use (technique) attached from the Copilot Memory docs; statement unchanged
 - 2026-11-16 b31: refined with ai-memory (counted line); statement unchanged
 - 2026-11-16 b31: refined with Basic Memory (counted line; one older gloss shortened for room, wording only); statement unchanged
+- 2026-11-16 b38: dangling-marker-fails-build (technique) attached from StrictDoc; statement unchanged

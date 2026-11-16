@@ -46,3 +46,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b34: Implementations lines from the Bugbot post (per-rule acceptance rate; counts beside the rate), counted in the overflow; statement unchanged
 - 2026-11-16 f-b28: skip-trivial-code-from-mutation merged into arid-node-suppression, already a technique here (verifier b28, log 3675); statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 b38: label-sampled-hits-fix-fp-classes (technique) attached from aislop; statement unchanged

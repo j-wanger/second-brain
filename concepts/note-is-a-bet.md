@@ -16,10 +16,10 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - notes/items/arxiv-org-abs-2605-12978.md: memory-collapse study: utility rises, peaks, then falls as lessons accumulate; pruning whole entries beat append-only (64.0 vs 50.0)
 - notes/items/gh-coldteadotai-abide.md: Abide lists rules checked 20 or more times that never fired, and switches off rules that never decide or fire on 60% of hunks
 - notes/items/arxiv-org-abs-2608-14036.md: a skill should stay only if paired runs show it beats its absence, since each adds its own misapplication mode (unmeasured)
-- notes/items/arxiv-org-abs-2607-10113.md: survey patterns: focused skill libraries beat comprehensive ones, even subsets; prune and merge are load-bearing at moderate size, monotonic growth the common failure (graded B/C, second-hand)
-- notes/items/arxiv-org-abs-2608-03392.md: more retained experience is not necessarily better; pruning sometimes beats accumulation, and items with small or negative removal contribution go up for retirement (survey, second-hand)
+- notes/items/arxiv-org-abs-2607-10113.md: survey: focused skill libraries beat comprehensive ones, even subsets; prune and merge are load-bearing at moderate size, monotonic growth the common failure (second-hand)
+- notes/items/arxiv-org-abs-2608-03392.md: more retained experience is not necessarily better; pruning sometimes beats accumulation, and items with small or negative removal contribution go up for retirement (survey)
 - bound: notes/items/arxiv-org-abs-2610-11007.md: transcripts show compliance and harm of loaded rules but never their gain, and deleting the most-ignored rule is blind to value; retire by measured gain (theory)
-- +3 more like these: notes/items/gh-kunchenguid-backpass.md (outcome unchecked; avoid); notes/items/gh-letta-ai-letta-code.md (avoid); notes/items/gh-nousresearch-hermes-agent.md
+- +4 more like these: notes/items/gh-kunchenguid-backpass.md (outcome unchecked; avoid); notes/items/gh-letta-ai-letta-code.md (avoid); notes/items/gh-nousresearch-hermes-agent.md; notes/items/gh-qybaihe-mu.md (unfollowed lessons retire)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -44,3 +44,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-16 b31: refined with Hermes Agent (counted line: no eval of whether the learning loop improves outcomes, the case to avoid); statement unchanged
 - 2026-11-16 b31: retire-unused-skills-by-age (technique) attached from Hermes Agent; statement unchanged
 - 2026-11-16 b32: few-tests-ever-catch-breaks (evidence+) attached from the Google SWE book ch. 23; statement unchanged
+- 2026-11-16 b38: refined with mu (counted line); statement unchanged

@@ -9,6 +9,8 @@ A read-only pass marks every test: retain (names contract and bug), fix a vacuou
 
 ## Sources
 - notes/items/gh-openclaw-openclaw-tree-main-agents-skills-test-audit.md: the test-audit campaign ledger; one trial ledgered 329 declarations as 296 retain, 26 consolidate, 7 delete, so the method does not push deletion counts
+- notes/items/gh-openclaw-openclaw-blob-main-test-test-audit-ledger-md.md: five recorded fields per deletion candidate and the R/F/C/D campaign marks, read at current main
 
 ## History
 - 2026-11-16 b8: created from the test-audit skill
+- 2026-11-16 b38: Sources line from the test-audit ledger

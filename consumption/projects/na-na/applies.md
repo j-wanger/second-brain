@@ -479,3 +479,8 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - ablation-ladder: reject a context variant whose on-request gene the agent never opened, by a trace check before the sign test
 - cost-beside-accuracy: a gene's cost can hide behind a pass score; log tool calls beside bugs caught for stale, at-start and absent gene states
 - build-on-what-the-workspace-holds: a 'harness source on request' context gene lets the agent read its harness's code when unsure how it behaves
+- byte-ledger-without-payload: keep raw pi session JSONL out of git with a hash pointer and ledger per-run record type, count and bytes; a growth cap would catch a retry loop
+- verify-on-stop-veto: test turn.completion as a one-gene variant with no judge: files edited and nothing run after the last edit sends one nudge
+- planted-ground-truth: hidden fallbacks and silent recovery are planted-bug classes for tracks T and B; they pass tests while hiding failure
+- split-survivors-by-reach: in track T, per-test coverage could separate 'never reached the planted bug' from 'reached it but did not assert' (untested)
+- per-change-fragments-compiled-once: each run writes one ledger file named by run id and the report compiles them, so parallel runs never contend (inferred)

@@ -17,7 +17,7 @@ When a full record already exists, such as git history, rebuild views from it an
 - notes/items/gh-itsallcode-openfasttrace.md: OpenFastTrace computes the requirement trace from committed specs and code tags in CI, keeps it as a run artifact and commits nothing derived (unmeasured)
 - notes/items/git-scm-com-docs-git-merge-tree.md: a per-file merge driver sees three versions of one file, never the merged sources, so it cannot rebuild a generated file such as a code map; stop committing generated files and regenerate them instead
 - notes/items/gh-orchestratorinc-agent-orchestrator.md: only facts are stored (activity state, PR, check and comment rows); display status is computed from them on every read with a fixed precedence and never stored (unmeasured)
-- +6 more like these: notes/items/go-dev-wiki-watchflakes.md (stateless; rereads dashboards); notes/items/gh-openai-symphony.md (state rebuilt on restart); notes/items/gh-tencent-skillhone.md (decision records, unmeasured); notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/code-claude-com-docs-en-remote-control.md (owner status line built from tool output, unmeasured); notes/items/blog-aspect-build-bazel-can-write-to-the-source-folder.md (committed derived copies go stale)
+- +7 more like these: notes/items/go-dev-wiki-watchflakes.md (stateless; rereads dashboards); notes/items/gh-openai-symphony.md (state rebuilt on restart); notes/items/gh-tencent-skillhone.md (decision records, unmeasured); notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/code-claude-com-docs-en-remote-control.md (owner status line built from tool output, unmeasured); notes/items/blog-aspect-build-bazel-can-write-to-the-source-folder.md (committed derived copies go stale); notes/items/gh-strictdoc-project-strictdoc.md (trace views generated into an ignored folder)
 
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
@@ -37,3 +37,5 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-16 b33: overlaps relation to parallel-tasks-collide-in-shared-files added; generated-files-drove-lane-conflicts attached; statement unchanged
 - 2026-11-16 b34: Implementations lines from the Bazel source-folder post (commit a generated file only when a reader sees only the source tree; the post admits a committed copy goes stale until tests run), counted in the overflow; statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 b38: refined with StrictDoc (counted line); check-builds-cleanly-not-matches-copy and diff-view-from-two-builds (techniques) attached; statement unchanged
+- 2026-11-16 b38: draft-generated-output-in-ci-summary (technique) attached from the towncrier study; statement unchanged

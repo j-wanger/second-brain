@@ -46,3 +46,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-16 b22: bucket-items-by-transition (technique) attached and refined (counted line) from SkillOpt; statement unchanged
 - 2026-11-16 b24: ordered-sign-test-ladder (technique) attached from Prospero; statement unchanged
 - 2026-11-16 b30: refined with Agent Retrieval Bench (counted line); pooled-controls-inflate-abstention (evidence+) attached; statement unchanged
+- 2026-11-16 b38: gate-on-new-finding-set (technique) attached from aislop; statement unchanged

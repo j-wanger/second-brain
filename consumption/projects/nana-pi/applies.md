@@ -167,3 +167,27 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - passing-code-still-erodes: a deterministic CI ratchet so the test file or case count cannot rise without a named exception
 - limits-outside-the-agent: check whether timed child calls outside pi-watchdog escalate to SIGKILL; a hung child can ignore Node's default SIGTERM
 - refuse-unnamed-test-removals: a land check that every deleted test file appears in the brief's named removal list stops cut lanes deleting a safety test (from the earlier repeated-failures ruling).
+- bound-durable-records: docs/reviews holds 35.6 MB of 54.4 MB tracked bytes (65%), 1,162 raw .log files; keep a bounded excerpt plus CI run pointer instead
+- mutate-owner-confirm-red: when a test diet removes a test on a safety line, the brief requires a small fault patch plus the keeper test name; the reviewer applies it, sees the keeper fail, reverts
+- shadow-full-suite-for-selector: for each main failure, check whether the landed lane's recorded selection held that test; label caught or missed with a fixed cause; report recall over selective lane runs only
+- triage-red-test-by-ordered-rules: three labels for a red CI leg (passed before on this commit and leg = flaky, red on main's last run = pre-existing, else unknown) so builders stop spending rounds on red main
+- wait-ends-when-head-moves: ci-wait.mjs checks the PR head only before its poll loop; re-read the head each poll and refuse with moved before any rerun (inferred cause of CI waits cancelling each other; validate on one real episode first)
+- tool-output-names-next-action: add a next= field to the waiter's and the land's output, and split act-now exits from broken or timed-out (both return 1 today)
+- dry-run-rule-over-history: replay each candidate fast check over the lost Windows rounds and a sample of clean tips, count catches and false flags, and promote on a numeric bar, not time
+- deny-piped-test-without-pipefail: nana-pack's extensions have no pipefail rule; count `cmd | tail` test calls in past builder transcripts first
+- measure-checker-on-a-panel: once nothing committed is compared against, confirm map:check still fails on a planted bad header or import (inferred risk)
+- resolve-temp-root-once: scripts/test.mjs builds TMPDIR from an unresolved os.tmpdir() and 38 test lines wrap a temp folder in realpathSync.native; resolve once before mkdtemp, after one Windows leg confirms it expands 8.3 names
+- test-asserts-its-own-precondition: a test kept to pin the RUNNER~1 failure should fail on the Windows leg when no short spelling was exercised; checkout-spelling.test.mjs prints SKIP there today
+- router-set-its-own-allowed-skips: nana-land reads run conclusions, not job conclusions, so a skipped windows-selected job likely passes with no reason recorded (inferred); print selection.module reasons in lane-selection
+- exceptions-retire-by-check: if replayed lost rounds cluster on paths, add a short Windows-wide path list where each entry names the lost round it came from
+- strict-parse-typed-error-fallback: review-shape.mjs finds the verdict by regex; use a closed choice with an escape option parsed from one JSON object, with "not LAND" as the logged fallback
+- per-guard-fire-and-precision: give each guard (turn-end, launch, question) an off/shadow/active switch and one ledger line per firing; cut guards that never change an outcome
+- exit-code-precedence-over-parsed-results: write the rule for scripts/test.mjs and the reviewer verdict line: nonzero with zero parsed failures stays red; missing or unparseable is a failure
+- collected-equals-executed: compare the tests that should run with those that reported; nana-pi's lost rounds were selection gaps, not flakes (inferred)
+- lint-changed-lines-only: a pack extension on pi's turn-end event records touched files per session, scans only those at stop, blocks once with a loop guard, and compares new-finding sets; rules come from the lost-round replay
+- check-builds-cleanly-not-matches-copy: render docs/code-map.md and docs/requirements-tree.md into an ignored folder and change both --check modes to 'builds cleanly'; since 2026-11-01, 217 commits touched the map and 149 the tree; 39 tracked files outside docs/ name the map
+- exemption-needs-reason-and-a-hit: an ignore or layerExempt entry that matches nothing should fail, since without a committed map the config is the only record
+- guard-fails-closed: 106 of 151 pack test files spawn child processes the import graph does not see, so impact selection cannot stand in for the Windows suite
+- coverage-selection-with-safety-rules: join runtime-measure.mjs coverage with the static selection: select a test file when any file it executed changed; new and last-failed files run, a Node or lockfile change runs all; ship reorder-only first; keep the full suite in CI
+- merge-replay-conflicts-by-file: since November 1, 67 of 118 merges conflicted; removing the generated map and tree from lanes would clear 29; re-run the merge-tree replay two weeks after the change
+- fragments-clear-appends-not-edits: REQUIREMENTS.md had 11 conflicting merges; a per-lane file of new rows folded in by nana-land's computed merge clears appends, not row edits

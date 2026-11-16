@@ -1,0 +1,19 @@
+---
+name: A durable run record writes pointers and bounded excerpts, not copies
+aliases: [bounded session log, pointer over snapshot, excerpt plus pointer]
+kind: principle
+parent: null
+hubs:
+  - {hub: context-budget, role: primary}
+relations:
+  - {to: derived-knowledge-checkable-against-origin, type: borrows_from, why: "a superseding record points back to the earlier one instead of restating it"}
+  - {to: limits-outside-the-agent, type: supports, why: "a size or growth bound on what a run writes is one limit held outside the agent"}
+---
+A durable record of agent runs, such as a session log, stores pointers to what it supersedes and bounded excerpts of tool output, never repeated snapshots or raw output. Otherwise it grows without limit; compression cuts disk, not writes.
+
+## Implementations
+- notes/items/gh-openai-codex-issues-24948.md: a coding-agent session log copied the retained history into every compaction record and kept raw tool output, reaching hundreds of MB to tens of GB per file (the case to avoid)
+- notes/items/gh-openai-codex-issues-24948.md: compression as the fix cuts disk, not writes, and needed locks, materialization and dual-file recovery (unmeasured)
+
+## History
+- 2026-11-16 b38: created from the Codex session-log growth issue; no idea covered how big a durable agent record may grow
