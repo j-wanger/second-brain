@@ -24,3 +24,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-16 b27: requirement-coverage-patch-audit (technique) attached from TestJack; statement unchanged
 - 2026-11-16 b27: clause-bound-mutants (technique) attached from SessionFarmer; statement unchanged
 - 2026-11-16 b30: per-rule-compliance-falls-with-load (evidence+) attached from the always-loaded context curation paper; statement unchanged
+- 2026-11-16 f-b27: patch-spec-only-where-at-fault (technique) attached from TestSuiteBench (verifier b27, missed item); statement unchanged

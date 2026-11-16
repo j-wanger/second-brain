@@ -120,3 +120,4 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - measure-checker-on-a-panel: a standing safety-mutant list (guard line, replacement, test that must fail) run by test-reduction lanes before review, starting from the two recorded guard-test cuts
 - measure-checker-on-a-panel: one-off statement-removal pass on the safety-line tests the test diets keep; a safety test still passing with its guarded call removed is a false pin
 - measure-checker-on-a-panel: a kept test claiming to pin a recorded failure runs once against the reverted fix and must fail with that failure's message; one planted leak per leak-hook pattern, rejected with its pattern name
+- refuse-unnamed-test-removals: a land check that every deleted test file appears in the brief's named removal list stops cut lanes deleting a safety test (from the earlier repeated-failures ruling).

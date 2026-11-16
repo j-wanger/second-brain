@@ -70,3 +70,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b28: flakiness-as-k-of-n (technique) attached; statement unchanged
 - 2026-11-16 b28: fixed-note-per-non-evidence-outcome (technique) attached; statement unchanged
 - 2026-11-16 b28: evidence-predicate-judge (technique) attached; statement unchanged
+- 2026-11-16 f-b28: flakiness-as-k-of-n merged into rerun-failures-on-same-code, already a technique here (verifier b28, log 3638); statement unchanged

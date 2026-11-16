@@ -12,11 +12,11 @@ Applied to the eval environment: decide what information the question permits an
 
 ## Implementations
 - notes/items/developer-microsoft-com-blog-your-ai-coding-agent-evaluation-is-only-as-good-as-.md: an eval tool runs each trial in a fresh container, grades in a separate one, stages hidden grader files only after the agent finishes and keeps grader credentials apart; its docs describe no probes of that boundary (unmeasured)
-- notes/items/arxiv-org-abs-2605-21384.md: SpecBench runs hidden tests from the same repo tree in the agent's own workspace with no container, so an agent with filesystem access could read them (the case to avoid, inferred)
+- notes/items/arxiv-org-abs-2605-21384.md: SpecBench runs hidden tests from the agent's own workspace with no container, so the agent could read them (the case to avoid, inferred)
 - notes/items/arxiv-org-abs-2609-06780.md: SWE benchmarks grade only the final patch, so an answer fetched from upstream, git history, caches or memory scores as solved; the study purges future commits and toggles the network (unmeasured)
 - notes/items/arxiv-org-abs-2610-21244.md: the task adapter owns observations, legal actions and scoring, so the harness cannot read hidden state or change the reward (unmeasured)
-- notes/items/gh-balanov-uncut.md: file tools check paths against the workspace root while the shell is unconfined, so the path check is not isolation (the case to avoid; the README says it is not a sandbox)
-- +9 more like these: notes/items/arxiv-org-abs-2507-02825.md (locked archive; avoid); notes/items/gh-tintinweb-pi-subagents.md (shared host and network; avoid); notes/items/gh-dagger-container-use.md (privileged nesting; avoid); notes/items/gh-harbor-framework-terminal-bench-2.md (grading in agent's container; avoid); notes/items/gh-maximerobeyns-self-improving-coding-agent.md (experiment dir mounted read-write; avoid); notes/items/gh-metr-task-standard.md; notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md (leak check by file name; avoid); notes/items/gh-openai-codex.md (keyword denial heuristic); notes/items/gh-langchain-ai-open-swe.md)
+- notes/items/gh-balanov-uncut.md: file tools check paths against the workspace root while the shell is unconfined, so the path check is not isolation (the case to avoid; README: not a sandbox)
+- +10 more like these: notes/items/arxiv-org-abs-2507-02825.md (locked archive; avoid); notes/items/gh-tintinweb-pi-subagents.md (shared host and network; avoid); notes/items/gh-dagger-container-use.md (privileged nesting; avoid); notes/items/gh-harbor-framework-terminal-bench-2.md (grading in agent's container; avoid); notes/items/gh-maximerobeyns-self-improving-coding-agent.md (experiment dir writable; avoid); notes/items/gh-metr-task-standard.md; notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md (leak check by file name; avoid); notes/items/gh-openai-codex.md (keyword denial heuristic); notes/items/gh-langchain-ai-open-swe.md (history ban by prompt only; avoid); notes/items/arxiv-org-abs-2607-24882.md (frozen at pre-fix commit)
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -56,3 +56,6 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b30: fatal-and-advisory-leak-scan (technique) attached from Agent Retrieval Bench; statement unchanged
 - 2026-11-16 b30: egress-locked-no-push-pod (technique) attached from the two-agent context-file ablation; statement unchanged
 - 2026-11-16 f-b26: verifier b26 (log 3266): records that b26 reworded the tintinweb/pi-subagents counted-line gloss (wording only); statement unchanged
+- 2026-11-16 f-b28: open-swe counted entry marked the case to avoid and stray ')' removed (verifier b28, log 3588): its eval history ban is held by prompt only; statement unchanged
+- 2026-11-16 f-b28: three counted-entry glosses shortened for room (wording only); statement unchanged
+- 2026-11-16 f-b30: arxiv-org-abs-2607-24882 counted entry added, moved from split-task-payload-by-side (verifier b30, log 3846); SpecBench line shortened for room (wording only); statement unchanged

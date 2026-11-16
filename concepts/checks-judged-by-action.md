@@ -38,3 +38,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b28: skip-trivial-code-from-mutation (technique) attached; statement unchanged
 - 2026-11-16 b29: refined with ReviewBench; statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 f-b28: skip-trivial-code-from-mutation merged into arid-node-suppression, already a technique here (verifier b28, log 3675); statement unchanged

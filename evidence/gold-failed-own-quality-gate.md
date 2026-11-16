@@ -1,5 +1,6 @@
 ---
 name: A tenth of reference patches failed their own quality gate
+status: dropped
 kind: finding
 attached_to:
   - {to: check-the-scoring-instrument, as: evidence+}
@@ -11,3 +12,4 @@ attached_to:
 
 ## History
 - 2026-11-16 b27: created from SessionFarmer
+- 2026-11-16 f-b27: marked dropped (verifier b27, log 3496): the gate is an LLM rubric of clarity, design and repository fit, so failing it does not show the reference or scoring code was faulty; no idea's statement is tested by it

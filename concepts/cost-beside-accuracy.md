@@ -55,3 +55,5 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b30: cache-credited-input (technique) attached from Skill Blocks; statement unchanged
 - 2026-11-16 b30: orchestration-sign-by-model-habit and budget-match-closed-little-gap (evidence+) attached from Same Context, Different Agents; statement unchanged
 - 2026-11-16 b30: failed-runs-overspend (evidence+) attached from TokenEconomizer; statement unchanged
+- 2026-11-16 f-b27: sample-one-trial-replay-witness detached and moved to measure-checker-on-a-panel (verifier b27, log 3444); statement unchanged
+- 2026-11-16 f-b30: failed-runs-overspend merged into failing-runs-spend-more, already evidence+ here (verifier b30, log 3926); statement unchanged

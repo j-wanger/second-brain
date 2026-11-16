@@ -112,3 +112,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 f-b26: verifier b26 (log 3247): records that the b26 refine also reworded the doi-10-1145-3213846 and Treeherder counted-line glosses (wording only); statement unchanged
 - 2026-11-16 f-b26: discriminating-tester-lifts-selection (evidence+) attached from CURE, moved from independent-verifier (verifier b26, log 3250); statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 f-b27: sample-one-trial-replay-witness (technique) attached, moved from cost-beside-accuracy (verifier b27, log 3444); statement unchanged

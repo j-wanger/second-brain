@@ -13,13 +13,13 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 ## Implementations
 - notes/items/arxiv-org-abs-2410-21136.md: classifies LLM-written assertions on correct and mutated Java code, with method only, docstring added, or the whole class shown
 - notes/items/arxiv-org-abs-2412-14137.md: test generators that drop or repair failing tests and infer intent from code kept tests that lock bugs in; the authors recommend generating from requirements
-- notes/items/gh-championswimmer-pi-subagent-manager.md: the root prompt says to use fresh agents with a self-contained task, without the current thread's conclusions, for adversarial review, and forks for continuation (unmeasured)
+- notes/items/gh-championswimmer-pi-subagent-manager.md: fresh agents with a self-contained task, without the thread's conclusions, for adversarial review (unmeasured)
 - notes/items/gh-webpro-nl-knip.md: a production-mode reachability run finds code reached only by tests, proposed as a check that a test writer stayed on the public interface (inferred, not run)
 - notes/items/arxiv-org-abs-2606-26294.md: a reviewer wrote its acceptance checklist from the task statement alone before seeing the patch, yet still accepted nearly every patch; one search run
 - notes/items/arxiv-org-abs-2402-09171.md: TestGen-LLM discards generated tests failing on current code, lacking an oracle to tell a bug from a wrong assertion (unmeasured)
 - notes/items/arxiv-org-abs-2410-00752.md: TestGenEval keeps only generated tests passing alone on the real code, which also rewards many weak tests and misses order-dependent ones (the case to avoid)
 - notes/items/arxiv-org-abs-2501-12862.md: ACH uses the current code as oracle, so by its authors' account it cannot find existing bugs (unmeasured)
-- +1 more like these: notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md (unmeasured)
+- +2 more like these: notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md (unmeasured); notes/items/gh-se2p-pynguin.md (mutant diffs reveal the code; inferred)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -37,3 +37,6 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b27: prompt-only-witness-reviewer (technique) attached from TestJack; statement unchanged
 - 2026-11-16 b27: spec-first-then-mutants-verifier (technique) and spec-phase-found-most-faults (evidence+) attached from the independent verifier study; statement unchanged
 - 2026-11-16 b27: refined with the Trail of Bits mutation testing post (counted line; one gloss shortened for room); statement unchanged
+- 2026-11-16 f-b27: code-shown-lowered-detection detached and marked dropped (verifier b27, log 3420): duplicate of spec-guided-oracle-gain-capped without its confound; statement unchanged
+- 2026-11-16 f-b28: Pynguin counted line added, moved from docstring-stub-for-test-designer (verifier b28, log 3662): mutant diffs reveal the code to a code-blind tester; statement unchanged
+- 2026-11-16 f-b28: pi-subagent-manager line shortened for room (dropped the forks-for-continuation clause, not about the checker); statement unchanged
