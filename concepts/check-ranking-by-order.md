@@ -16,3 +16,4 @@ A configured ranking weight can change the score a search prints without changin
 
 ## History
 - 2026-11-16 f-b8: created from qmd (verifier b8: the weights finding had no idea to attach to); weights-change-only-printed-score attached
+- 2026-11-16 b24: grader-fixes-kept-the-ranking (evidence+) attached from Red-Teaming the Grader; statement unchanged

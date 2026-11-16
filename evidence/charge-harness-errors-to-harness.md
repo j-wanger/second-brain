@@ -8,12 +8,13 @@ attached_to:
 Record termination, grade and side effects as separate fields. A harness error counts against the harness, while model and infrastructure errors are excluded with their counts published.
 
 ## Sources
-- notes/items/gh-garrytan-g-harness-evals.md: the program's trial contract, with a frozen manifest and agent and grader in separate containers
-- notes/items/arxiv-org-abs-2510-11977.md: the note tags agent-failed versus environment-failed before any change is credited or blamed, since about 40% of failures were environment barriers
+- notes/items/gh-garrytan-g-harness-evals.md: trial contract: frozen manifest, agent and grader in separate containers
+- notes/items/arxiv-org-abs-2510-11977.md: agent-failed versus environment-failed is tagged before credit or blame; about 40% of failures were environment barriers
 - notes/items/arxiv-org-abs-2609-11987.md: each run appends a ledger row with end reason and grade "ungraded" until a separate offline oracle fills it
 - notes/items/arxiv-org-abs-2610-04433.md: record why each trial ended (pass, model stop, output cut, overflow, step cap, wall clock, infra) and hold caps equal across arms
 - notes/items/gh-huangshengzebluesky-dsh-harness-evolution.md: an infrastructure-error episode makes its rows invalid, not zero
-- notes/items/gh-human-agent-society-reef.md: paired comparison drops any pair where either run failed for environment reasons; the note adds that dropped pairs should be counted and reported
+- notes/items/gh-human-agent-society-reef.md: pairs where either run failed for environment reasons are dropped; the note adds they should be counted
+- notes/items/neurips-cc-virtual-2026-168270.md: proposed after an audit: outcome, conditions, delegated work and termination cause as separate fields
 
 ## History
 - 2026-11-16 b9: created from g-harness-evals
@@ -22,3 +23,4 @@ Record termination, grade and side effects as separate fields. A harness error c
 - 2026-11-16 b18: Sources line from What Does a Harness Buy?; statement unchanged
 - 2026-11-16 b21: Sources line from DSH harness evolution; statement unchanged
 - 2026-11-16 b21: Sources line from Reef; statement unchanged
+- 2026-11-16 b24: gained a Sources line from the fresh-flags audit; three glosses shortened for room, content kept

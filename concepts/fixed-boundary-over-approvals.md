@@ -27,6 +27,13 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/gh-anthropics-sandbox-runtime.md: one process tree under OS limits, writes and network denied by default, domains allowlisted through local proxies
 - bound: notes/items/gh-anthropics-sandbox-runtime.md: an allowlisted host like github.com still allows exfiltration, and nesting in a container needs a weaker mode
 - +7 more like these: notes/items/gh-antfu-dev-container.md (broker-only egress); notes/items/gh-berriai-litellm.md (host mounts, open network; avoid); notes/items/gh-dagger-container-use.md (prompt-rule confinement; avoid); notes/items/gh-mattpocock-sandcastle.md (filesystem only, network open); notes/items/gh-metr-task-standard.md; notes/items/gh-nvidia-openshell.md; notes/items/gh-openai-codex.md
+- notes/items/anthropic-com-engineering-claude-code-sandboxing.md: without network limits a hijacked agent sends out SSH keys; without filesystem limits it rewrites its sandbox config or startup files and escapes the network limit (unmeasured)
+- notes/items/anthropic-com-engineering-claude-code-sandboxing.md: for unattended runs no one can approve a new domain, so the allowlist is fixed and fails closed (inferred)
+- bound: notes/items/gh-antfu-dev-container.md: a proxy cage with open egress by default stops token leaks, not data leaks; DNS still resolves outside names; a proxy-ignoring tool fails silently, read as an agent failure (documented limits)
+- notes/items/gh-anthropics-claude-code-action.md: a CI agent gets a tool allowlist with no shell for output; side effects go through narrow servers that update one comment by id or post inline comments (unmeasured)
+- notes/items/gh-anthropics-sandbox-runtime.md: one process tree under OS limits, writes and network denied by default, domains allowlisted through local proxies
+- bound: notes/items/gh-anthropics-sandbox-runtime.md: an allowlisted host such as github.com still allows exfiltration, and nesting in a container needs a weaker mode
+- +9 more like these: notes/items/gh-antfu-dev-container.md (broker-only egress); notes/items/gh-berriai-litellm.md (host mounts, open network; avoid); notes/items/gh-dagger-container-use.md (prompt-rule confinement, avoid); notes/items/gh-mattpocock-sandcastle.md; notes/items/gh-metr-task-standard.md; notes/items/gh-nvidia-openshell.md; notes/items/gh-openai-codex.md; notes/items/gh-trailofbits-claude-code-devcontainer.md (agent-removable firewall; avoid); notes/items/gh-trailofbits-coop.md (VM as blast radius)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -44,3 +51,5 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 b23: refined with SPACE (counted line); two glosses shortened for room, content kept; statement unchanged
 - 2026-11-16 f-b22: Sandcastle counted-line entry glossed as lacking the network limit (verifier b22, log 2713); statement unchanged
 - 2026-11-16 f-b22: other Implementations glosses tightened to fit the body cap after the verifier b22 marks; no source dropped; statement unchanged
+- 2026-11-16 b24: refined with Trail of Bits' devcontainer (counted line); two glosses shortened for room, content kept; statement unchanged
+- 2026-11-16 b24: refined with coop (counted line); three glosses shortened for room, content kept; statement unchanged

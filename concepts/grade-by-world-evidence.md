@@ -72,3 +72,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b22: Sources line on probe-reads-back-isolation-settings from OpenHands; statement unchanged
 - 2026-11-16 f-b22: Sandcastle counted-line entry marked avoid (verifier b22, log 2706: a self-declared done marker is the case to avoid); statement unchanged
 - 2026-11-16 f-b22: other Implementations glosses tightened to fit the body cap after the verifier b22 marks; no source dropped; statement unchanged
+- 2026-11-16 b24: model-call-bridge-logs-every-call (technique) attached from Inspect AI; statement unchanged
+- 2026-11-16 b24: logged-command-wrapper (technique) attached from SWEeper-Bench; statement unchanged

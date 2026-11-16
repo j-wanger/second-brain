@@ -45,3 +45,6 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 f-b22: lgtm-agent-eval-harness counted-line entry added, marked avoid, moved from freeze-memory-before-scoring (verifier b22, log 2770); statement unchanged
 - 2026-11-16 f-b22: Codex denial-heuristic entry removed and kept as a limit in the Sources line of denied-reads-flag-contamination (verifier b22, log 2801); statement unchanged
 - 2026-11-16 f-b22: other Implementations glosses tightened to fit the body cap after the verifier b22 marks; no source dropped; statement unchanged
+- 2026-11-16 b24: git-log-found-future-fix (evidence+) attached from SWE-Gym; statement unchanged
+- 2026-11-16 b24: repair-in-detached-clone (technique) attached from SkillHone; statement unchanged
+- 2026-11-16 b24: split-task-payload-by-side (technique) attached from SWEeper-Bench; statement unchanged

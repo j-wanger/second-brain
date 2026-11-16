@@ -113,3 +113,7 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - retry-only-on-the-cause: one shared cleanup helper that waits only on a delete that succeeded, lets a refused delete (a live holder) fail, and prints code, path and time waited; replaces the three copies of the 5 x 100 ms policy
 - grader-surfaces-uncertainty: report a failed post-test file removal as a separate cleanup state instead of FAIL, so it stays visible without reading as an assertion failure (owner's call)
 - limits-outside-the-agent: pass the child or an exited flag to the shared tree-kill helper so it never runs taskkill on a reused pid (FEAT-006, FEAT-030), and build the taskkill path from SystemRoot if the off-PATH check flakes again
+- take-launches-out-of-timed-window: for timing-bound flaky files (test-locked R-627), remove the Node launches from the 1200 ms window or assert the event; time 20 node -e 0 launches per CI leg and print the floor beside flake reports
+- selector-blind-to-resource-files: WATCH_GLOBS is the hand-listed resource-file list; label each lost lane round as missing code edge, missing watch entry, Windows-only cause or flake
+- failure-history-mostly-flakes: record per file the fail-then-pass at one commit instead of choosing tests by failure history
+- hand-notes-hold-what-rarely-changes: the selector rebuilds from source, so dropping the per-lane code-map commit cannot make selection stale; list the 16 files that read the committed map first

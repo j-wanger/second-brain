@@ -64,3 +64,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b23: check-edit-boundary-on-real-diff (technique) attached from RSIHub; statement unchanged
 - 2026-11-16 f-b22: lgtm-agent-eval-harness counted-line entry marked as the case to avoid (verifier b22, log 2769); statement unchanged
 - 2026-11-16 f-b22: other Implementations glosses tightened to fit the body cap after the verifier b22 marks; no source dropped; statement unchanged
+- 2026-11-16 b24: guarded-process-tree-kill (technique) attached from Prospero; statement unchanged

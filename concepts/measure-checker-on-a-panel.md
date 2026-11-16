@@ -65,3 +65,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b22: one-mistake-wrong-solutions (technique) attached from lgtm-agent-eval-harness; statement unchanged
 - 2026-11-16 b23: isolation-probe-controls (technique) attached from SPACE; statement unchanged
 - 2026-11-16 b23: blind-reimplementation-check (technique) attached from SWE-bench Pro; statement unchanged
+- 2026-11-16 b24: scope-mutants-to-pure-logic (technique) attached from coop; statement unchanged
+- 2026-11-16 b24: reference-ladder-ordering (technique) attached from hone; statement unchanged
+- 2026-11-16 b24: mutated-references-exposed-false-passes (evidence+) attached from Red-Teaming the Grader; statement unchanged

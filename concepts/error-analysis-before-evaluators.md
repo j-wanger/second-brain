@@ -35,3 +35,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-16 f-b15: the two-reviewers code-versus-judge rule removed from the Arize line and moved to deterministic-baseline-first (verifier b15: that idea is its home); statement unchanged
 - 2026-11-16 b17: refined with CodeTracer; statement unchanged
 - 2026-11-16 b22: group-failures-by-first-line (technique) attached from Node.js reliability reports; statement unchanged
+- 2026-11-16 b24: ask-judge-for-borderline-cases and model-clustering-rounds (techniques) attached from Docent; statement unchanged

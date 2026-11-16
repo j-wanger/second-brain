@@ -59,3 +59,5 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-16 b22: refined with lgtm-agent-eval-harness (counted line); statement unchanged
 - 2026-11-16 b23: reflect-on-train-select-on-val (technique) attached from DSPy; statement unchanged
 - 2026-11-16 f-b22: lgtm-agent-eval-harness entry moved to bound-eval-sandbox-by-information, marked avoid (verifier b22, log 2770); statement unchanged
+- 2026-11-16 b24: optimizer-sees-aggregates-only (technique) attached from SkillHone; statement unchanged
+- 2026-11-16 b24: outcomes-are-hindsight-for-proposer (technique) attached from JevHarness; statement unchanged

@@ -84,3 +84,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b23: zero-unreachable-task-deltas (technique), identical-arms-differ-at-temp-zero and per-task-attribution-needs-forty-trials (evidence+) attached from cap-evolve; statement unchanged
 - 2026-11-16 f-b22: Langfuse counted-line entry marked as the case to avoid (verifier b22, log 2704); statement unchanged
 - 2026-11-16 f-b22: other Implementations glosses tightened to fit the body cap after the verifier b22 marks; no source dropped; statement unchanged
+- 2026-11-16 b24: failure-history-mostly-flakes (evidence+) attached from Test Impact Analysis; statement unchanged

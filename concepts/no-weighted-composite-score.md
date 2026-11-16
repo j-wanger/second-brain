@@ -44,3 +44,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-16 b20: evolved-prompts-mixed-per-benchmark (evidence+) attached from OpenEvolve; statement unchanged
 - 2026-11-16 b21: refined with SWE-sweep (counted line); statement unchanged
 - 2026-11-16 b22: bucket-items-by-transition (technique) attached and refined (counted line) from SkillOpt; statement unchanged
+- 2026-11-16 b24: ordered-sign-test-ladder (technique) attached from Prospero; statement unchanged

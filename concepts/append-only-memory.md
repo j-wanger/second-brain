@@ -21,6 +21,7 @@ New facts are added and linked to related old ones; old entries are marked inval
 - notes/items/gh-pydantic-pydantic-ai.md: message history is append-only: changed instructions are appended as delta parts, never re-rendered, which keeps the prompt cache intact (unmeasured)
 - notes/items/gh-balanov-uncut.md: the session is append-only versioned JSONL with fsync after each append; a partial or invalid line refuses to load rather than being skipped (unmeasured)
 - notes/items/gh-langfuse-langfuse.md: trace and score tables are append-only: a change is a new row with a later timestamp and a delete is a tombstone row (unmeasured)
+- +1 more like these: notes/items/gh-ukgovernmentbeis-inspect-ai.md (score edits kept as history with author and reason; invalid runs marked, never deleted)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -34,3 +35,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-16 b18: forced-consolidation-scored-lower (evidence+) attached from DreamBench-SWE; statement unchanged
 - 2026-11-16 b20: refined with UNCUT; statement unchanged
 - 2026-11-16 b22: refined with Langfuse; statement unchanged
+- 2026-11-16 b24: refined with Inspect AI (counted line); statement unchanged

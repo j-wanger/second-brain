@@ -16,6 +16,7 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - bound: notes/items/arxiv-org-abs-2605-14678.md: pi-Bench gives a targeted question the same credit as finding the need unasked, hiding the cost of asking
 - notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0 tasks that need a clarifying question; agents mostly act without asking
 - notes/items/gh-nicobailon-pi-subagents.md: a blocked child agent calls a supervisor tool with reason need_decision and waits for the parent's reply instead of guessing (unmeasured)
+- notes/items/gh-transluceai-docent.md: Docent's rubric-refinement agent asks the user clarifying questions one at a time and reads the user's labels before each minimal revision (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with abstain-when-unsupported
@@ -27,3 +28,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-16 b9: weak-primary-cannot-escalate (evidence-) attached from Cognition's multi-agent posts; statement unchanged
 - 2026-11-16 b14: refined with pi-subagents; statement unchanged
 - 2026-11-16 b20: no-pass-without-deciding-fact (evidence+) attached from ECC; statement unchanged
+- 2026-11-16 b24: refined with Docent; statement unchanged

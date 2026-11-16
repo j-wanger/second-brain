@@ -48,3 +48,5 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b21: refined with dsh-soul (counted line); statement unchanged
 - 2026-11-16 b22: refined with SICA (counted line); statement unchanged
 - 2026-11-16 b23: kill-the-tree-while-the-child-lives (technique) attached from execa; statement unchanged
+- 2026-11-16 b24: zero-shot-agent-loops-often (evidence+) attached from SWE-Gym; statement unchanged
+- 2026-11-16 b24: no-unbounded-waits-unattended (technique) attached from Prospero; statement unchanged

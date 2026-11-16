@@ -60,3 +60,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b22: refined with Langfuse (counted line); statement unchanged
 - 2026-11-16 b22: one counted-line gloss shortened for room, content kept; statement unchanged
 - 2026-11-16 b22: refined with METR inspect-agents (counted line); statement unchanged
+- 2026-11-16 b24: run-health-rates-beside-resolve (technique) attached from SWE-Gym; statement unchanged

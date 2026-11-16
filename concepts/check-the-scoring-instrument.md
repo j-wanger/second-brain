@@ -91,3 +91,6 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b23: closed-exit-status-set (technique) attached from mini-swe-agent; statement unchanged
 - 2026-11-16 b23: refuse-pass-without-run-evidence (technique) and zero-tests-scored-resolved (evidence+) attached from the SWE-bench harness; statement unchanged
 - 2026-11-16 f-b22: SkillOpt counted-line entry marked avoid (verifier b22, log 2760: a wording bonus is the case to avoid); statement unchanged
+- 2026-11-16 b24: backend-conformance-suite (technique) attached from Inspect AI; statement unchanged
+- 2026-11-16 b24: child-trace-left-out-of-count (evidence+) attached from the fresh-flags audit; statement unchanged
+- 2026-11-16 b24: declared-field-ignored-by-scorer (evidence+) attached from Red-Teaming the Grader; statement unchanged

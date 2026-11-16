@@ -16,10 +16,10 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - notes/items/arxiv-org-abs-2607-03691.md: the harness-evolution study scores each release on tokens, turns and tool calls beside resolve rate; a search-tool rewrite kept resolve rate flat while raising tokens 52%
 - notes/items/arxiv-org-abs-2610-36952.md: a reasoning-cost study reports thinking tokens (median per run, mean over five runs) beside paired accuracy for code generation and bug fixing
 - notes/items/arxiv-org-abs-2606-29914.md: MemDelta records each memory arm's write-path cost (ingest time, calls, dollars) beside accuracy and uses matched instances for costly arms
-- notes/items/anthropic-com-engineering-building-effective-agents.md: voting, running the same task several times and combining outputs, may raise a catch rate by volume alone, so it is scored on efficiency too (inferred)
+- notes/items/anthropic-com-engineering-building-effective-agents.md: voting may raise a catch rate by volume alone, so it is scored on efficiency too (inferred)
 - notes/items/arxiv-org-abs-2607-12161.md: judges compression tools only by paired end-to-end billed cost at equal success; ratio framings inverted verdicts on small subsets
 - notes/items/konghq-com-blog-engineering-how-we-used-agentic-ai-to-fix-kong-gateways-flakiest.md: reports 12 of 15 flaky tests fixed beside 4 to 5 hours and 100k to 200k tokens each, but no dollar cost or baseline (self-report)
-- +5 more like these: notes/items/arxiv-org-abs-2610-03675.md (score per dollar); notes/items/arxiv-org-abs-2610-36114.md (extra work first); notes/items/arxiv-org-abs-2611-07238.md (waste apart from bill); notes/items/gh-maximerobeyns-self-improving-coding-agent.md; notes/items/gh-openai-symphony.md
+- +6 more like these: notes/items/arxiv-org-abs-2610-03675.md (score per dollar); notes/items/arxiv-org-abs-2610-36114.md (extra work first); notes/items/arxiv-org-abs-2611-07238.md (waste apart from bill); notes/items/gh-maximerobeyns-self-improving-coding-agent.md; notes/items/gh-openai-symphony.md; notes/items/martinfowler-com-articles-rise-test-impact-analysis-html.md (given hardware, run all tests rather than select; unmeasured)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -48,3 +48,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b21: efficiency-win-needs-both-pass (technique) attached from dsh-soul; statement unchanged
 - 2026-11-16 b22: refined with SICA (counted line); statement unchanged
 - 2026-11-16 b22: refined with Symphony (counted line); statement unchanged
+- 2026-11-16 b24: refined with Test Impact Analysis (counted line); voting gloss shortened for room, content kept; statement unchanged

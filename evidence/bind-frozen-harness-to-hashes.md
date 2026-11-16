@@ -13,3 +13,8 @@ Hash the runtime source files, evaluator source and task-contract tree, bind the
 ## History
 - 2026-11-16 b18: created from System1-Arena
 - 2026-11-16 b23: Sources line from RSIHub; statement unchanged
+- notes/items/gh-tencent-skillhone.md: SkillHone pins the eval repo commit and the sha256 of each split file at campaign start and aborts if any changed; the evaluator runs outside the optimizer
+
+## History
+- 2026-11-16 b18: created from System1-Arena
+- 2026-11-16 b24: gained a Sources line from SkillHone
