@@ -1,0 +1,95 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-18057.md",
+ "in_scope": true,
+ "summary": "Field study of diff coverage in 4,882 agent-opened Java and Python pull requests from five coding agents.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A passing test suite says nothing about a change if no test executes the changed lines; measure diff coverage, the share of a change's added executable lines that any test runs.",
+   "quote": "\"Tests pass\" says nothing if no test runs the changed lines. They measure diff coverage, the share of a PR's added executable lines that any test executes.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "lint-changed-lines-only",
+    "pass-rate-overstates-test-adequacy",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents changed tests in 49.6% of PRs that change code under test. Existing tests covered 61.5% of changed lines in Java and 27.0% in Python; in 64.8% of Python PRs no changed line ran.",
+   "quote": "Existing tests cover 61.5% of changed lines in Java and 27.0% in Python. In 64.8% of Python PRs, no changed line runs at all.",
+   "limits": "No per-agent breakdown; Java repos are small, so Java numbers have a sampling bias; only 44 of 69 repos built, so the Python-Java gap mixes repo selection and build success.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "independent-verifier",
+    "pass-rate-overstates-test-adequacy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent-written tests raised diff coverage +15.6 pp (Java) and +9.6 pp (Python), but only in 35.9% and 22.5% of PRs; in 74.8% of non-improving Python PRs the added tests did not execute the agent's own changed lines.",
+   "quote": "In 74.8% of non-improving Python PRs, the agent added tests that do not execute the agent's own changed lines.",
+   "limits": "No per-agent breakdown; Java sampling bias; coverage measured only on merged PRs from repos that built.",
+   "candidates": [
+    "independent-verifier",
+    "measure-checker-on-a-panel",
+    "self-audit-claims-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Error handling is what agent PRs leave untested most: missed rates for Try-Catch were 86.0% (Java) and 81.0% (Python); for Throw 67.5% and 82.3%.",
+   "quote": "Error handling is missed most: Try-Catch 86.0% in Java and 81.0% in Python; Throw 67.5% and 82.3%.",
+   "limits": "No per-agent breakdown; Java sampling bias.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate what an agent's own tests add: reverse-apply the test-only part of the patch, rerun the suite, and take the coverage difference.",
+   "quote": "Isolating the agent's tests: the test-only patch is reverse-applied (`git apply -R`) and the suite is rerun. The coverage difference is what the agent's tests added",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag each untested changed line with its deepest enclosing construct (assignment, if, try-catch, throw), so misses read as a pattern rather than as separate facts.",
+   "quote": "Construct tagging: each missed line gets the tag of its deepest enclosing srcML node (Assignment, If, Try-Catch, Throw)",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "flag-unseen-failure-lines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Coverage feedback loop: after the agent's first test run, show it a deterministic list of its added lines that no test executed (recommended by the authors, untested).",
+   "quote": "This is the paper's recommended \"coverage feedback loop,\" untested by the authors.",
+   "limits": "Untested by the authors.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "enforce-advice-at-action-points",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not use code coverage as fitness or reward: coverage is not bug detection, and optimising it invites tests that execute lines without asserting anything (unmeasured).",
+   "quote": "Coverage is not bug detection. Our mutant-kill score is the stronger signal, and coverage invites tests that execute lines without asserting anything.",
+   "limits": "Note's own reasoning, not measured.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "measure-checker-on-a-panel",
+    "obligations-before-prohibitions",
+    "search-on-denser-proxy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

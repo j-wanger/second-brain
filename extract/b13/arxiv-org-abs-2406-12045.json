@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/arxiv-org-abs-2406-12045.md",
+ "in_scope": true,
+ "summary": "tau-bench paper on tool-agent-user benchmarks, introducing pass^k to measure consistency over repeated trials with deterministic end-state grading.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A single mean success rate hides whether an agent solves the same task every time; run each task repeatedly and report the chance that all k trials succeed beside the mean.",
+   "quote": "Agent benchmarks reported one success rate per model. That hides whether an agent solves the same task every time.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "run-agreement-under-nine-in-ten",
+    "single-run-cells-flip-both-ways",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "pass^k: run each task n times, count c successes, estimate C(c,k)/C(n,k) per task and average over tasks; pass^1 equals mean reward.",
+   "quote": "The unbiased per-task estimate is C(c,k)/C(n,k), averaged over tasks. It is the chance that all k fresh trials succeed.",
+   "limits": "With small n and k close to n, per-cell pass^k is 0 or 1 and very noisy (note's inference).",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "run-agreement-under-nine-in-ten"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "gpt-4o function calling scored about 61% pass^1 on retail but under 25% pass^8: average success overstates repeatable success.",
+   "quote": "gpt-4o function calling scores about 61% pass^1 on retail but under 25% pass^8.",
+   "limits": "One benchmark (tau-bench retail), one model shown.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "run-agreement-under-nine-in-ten"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade deterministically by end state: reward 1 only if the final database equals the annotated goal database and every required output string appears; no LLM judge.",
+   "quote": "reward is 1 only if the final database equals the annotated goal database and every required output string appears in the agent's replies.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "score-final-state",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before blaming the agent for low repeat success, run each task many times and hand-check tasks with zero or low success for ambiguous instructions; rewrite them so only one end state is correct.",
+   "quote": "Tasks with zero or low success were checked by hand for ambiguous instructions and rewritten so that only one end state is correct.",
+   "limits": null,
+   "candidates": [
+    "audit-reliably-failed-tasks",
+    "validity-gate-before-scoring",
+    "measure-checker-on-a-panel",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing the domain policy from the system prompt cost gpt-4o 22.4 points on airline but only 4.4 on retail; a context element can matter a lot in one domain and little in another.",
+   "quote": "airline drops 22.4 points for gpt-4o, retail only 4.4. So the policy text mattered only where rules were not common sense.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "ablation-ladder",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store the trial count n per task cell rather than taking it from the global trial setting; a crashed trial otherwise biases that task's pass^k low.",
+   "quote": "If one trial of one task crashes, that task's n is wrong and its pass^k is biased low. Store n per cell.",
+   "limits": "Found by reading the released code (run.py), not reported in the paper.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "preregister-runs-keep-failures",
+    "infra-deaths-scored-as-zero"
+   ]
+  }
+ ],
+ "none_reason": null
+}

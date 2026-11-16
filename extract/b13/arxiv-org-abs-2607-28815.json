@@ -1,0 +1,113 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-28815.md",
+ "in_scope": true,
+ "summary": "ECLoop paper: an execution layer outside a coding agent that holds edits and submits until grounded evidence conditions are met.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Gate a coding agent's commitment actions (edit, submit) outside the agent on checkable evidence conditions, while the agent still chooses what to do; reads run freely.",
+   "quote": "The authors want a layer outside the agent that decides whether an edit or submit may run, while the agent still chooses what to do.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "guard-the-boundary-out-of-reach",
+    "limits-outside-the-agent",
+    "stop-hook-gate-with-release"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Evidence gating raised SWE-bench Verified (500 tasks) from 56.2 to 68.0 and 75.8 to 80.6 in mini-swe-agent, and 40.4 to 50.8 and 74.8 to 79.8 in Codex CLI.",
+   "quote": "mini-swe-agent: GPT-5-mini 56.2 to 68.0; MiniMax-M2.5 75.8 to 80.6. Codex CLI: 40.4 to 50.8; 74.8 to 79.8.",
+   "limits": "One run per configuration (McNemar p<0.001); possible benchmark contamination; gains shrink for the stronger model; not peer reviewed; no code.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Newly solved against newly broken tasks were 68/9, 33/9, 68/16 and 35/10; the regressions came from fallback releases after three holds.",
+   "quote": "Newly solved against newly broken: 68/9, 33/9, 68/16, 35/10. Regressions came from fallback releases after three holds.",
+   "limits": "No sweep of the hold budget.",
+   "candidates": [
+    "stop-hook-gate-with-release",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-Refine, the model reviewing its own patch, lowered Pass@1 by 1.4 and 1.8 points, while the outside gate raised it.",
+   "quote": "Self-Refine (the model reviews its own patch) lowered Pass@1 by 1.4 and 1.8 points.",
+   "limits": "One run per configuration.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "independent-verifier",
+    "judges-favor-own-output"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Evidence gating also cut tokens by 1.4 to 12.1%, most for the weakest baseline.",
+   "quote": "Tokens fell 1.4 to 12.1%, most for the weakest baseline.",
+   "limits": "One run per configuration.",
+   "candidates": [
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation on 100 tasks: full 68, no gate 58, no state update 59, no guidance 63, baseline 47; replacing the per-condition list with a prose summary scored 58, below no guidance.",
+   "quote": "Ablation, 100 tasks (Table 4): full 68, no gate 58, no state update 59, no guidance 63, baseline 47. A prose summary instead of the per-condition list scored 58, below no guidance.",
+   "limits": "100-task ablation, one run; no ablation compares the LLM-compiled conditions with a fixed list.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "rules-as-checks-beat-missable-prose",
+    "ablation-ladder",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show the agent its unmet conditions every step as one line per condition, not as a prose summary.",
+   "quote": "The unmet set is rendered into context every step, one item per condition.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "note-per-item-before-answer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound the holds (three per target), then let the action run as an audited fallback that records the unmet conditions as unmet.",
+   "quote": "Budget: three holds per target. Then an \"audited fallback\" lets it run, with unmet conditions recorded as unmet.",
+   "limits": "All regressions came from these fallbacks; budget not swept.",
+   "candidates": [
+    "stop-hook-gate-with-release",
+    "limits-outside-the-agent",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Let an LLM propose per-task conditions but keep only those that ground to a checkable event pattern; satisfaction is then a fixed rule over tool events, with no LLM call.",
+   "quote": "A condition that cannot become a checkable event pattern is dropped, so the LLM cannot add a check the system cannot evaluate.",
+   "limits": "No ablation against a fixed condition list; event parser over shell output unverifiable without code.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Codex CLI integration used the host's hooks to add the gate, with no change to model or tools.",
+   "quote": "Codex CLI integration used Codex's hooks, with no change to model or tools (Sec 4.2).",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "stop-hook-gate-with-release"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,83 @@
+{
+ "source": "notes/items/geminicli-com-docs-hooks-reference.md",
+ "in_scope": true,
+ "summary": "Gemini CLI AfterAgent hook docs and code, read for its deny-and-retry loop and a bug where the host's retry flag was never set.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "An after-agent hook checks the agent's final answer outside the model and can deny it with a reason that becomes the next prompt, forcing a retry.",
+   "quote": "AfterAgent lets a script check the agent's final answer and send it back for another try. The check lives outside the model.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "stop-hook-gate-with-release",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The host never set the stop_hook_active flag on retries, so hooks that relied on it to stop after one retry looped, up to a hidden cap of about 100 nested retries per prompt; fixed by a 10-line PR.",
+   "quote": "the client never set `stop_hook_active` on retries. Hooks that used the flag to stop after one retry looped. The 10-line fix threads the flag through.",
+   "limits": "One tool; observed bug, not a measured rate.",
+   "candidates": [
+    "limits-outside-the-agent",
+    "stop-hook-gate-with-release",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A deny-and-retry checker keeps its own retry count in its own durable record, never a flag set by the host or the child; the cap is small and visible in the result.",
+   "quote": "The launcher keeps its own resume count in its own memory or result record, never a flag the child or host sets.",
+   "limits": "Derived from one bug.",
+   "candidates": [
+    "limits-outside-the-agent",
+    "stop-hook-gate-with-release",
+    "hard-cap-by-default"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the code, a crashing hook (non-zero exit other than 1) becomes a deny, so its error text becomes the model's next prompt; a timed-out hook is dropped and the turn allowed (fails open).",
+   "quote": "Any other non-zero exit with plain text becomes a deny.",
+   "limits": "Inferred from code reading, not run.",
+   "candidates": [
+    "guard-fails-closed",
+    "charge-harness-errors-to-harness",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A check's crash, timeout or unknown exit is a harness error routed to the operator, never passed to the agent as a correction; only a real check failure sends work back.",
+   "quote": "A check crash, timeout or unknown exit is a launcher error that goes to the seat and never reaches the builder as a prompt.",
+   "limits": "Note author's rule, derived from the code reading.",
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "preregister-runs-keep-failures",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The official example hook denies whenever a marker is missing and never reads the retry flag, so a model that cannot satisfy the check loops to the hidden cap.",
+   "quote": "the official example denies whenever \"Summary:\" is missing and never reads `stop_hook_active`. A model that cannot satisfy the check loops to the hidden cap.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "stop-hook-gate-with-release"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Another agent runtime offers a hook that can request one more model turn, and its docs warn that an unconditional continuation can loop, leaving the cap to the extension.",
+   "quote": "Guard continuation conditions because an unconditional continuation can loop.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "stop-hook-gate-with-release"
+   ]
+  }
+ ],
+ "none_reason": null
+}

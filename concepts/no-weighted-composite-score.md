@@ -31,3 +31,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-16 b11: aggregate-hides-opposite-type-effects attached (MemDelta); statement unchanged
 - 2026-11-16 b11: refined with the scc study; statement unchanged
 - 2026-11-16 b12: refined with the persistent constraint compliance audit; saturated-check-carried-no-variance attached; statement unchanged
+- 2026-11-16 b13: policy-ablation-differs-by-domain (tau-bench) and multi-agent-effect-ranges-by-task (agent-scaling study) attached; statement unchanged

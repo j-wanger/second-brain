@@ -27,3 +27,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 b12: agreement-held-by-next-actions (technique) attached from DriftBench; statement unchanged
 - 2026-11-16 b12: constraint-store-matters-for-carry-over (evidence+) attached; statement unchanged
 - 2026-11-16 b12: refined with the instruction-survival compaction study; four findings attached; statement unchanged
+- 2026-11-16 b13: handoff-tickets-omit-progress (evidence+) and harness-writes-progress-block (technique) attached from ImpasseBench; statement unchanged

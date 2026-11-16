@@ -22,3 +22,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b11: refined with Repairs for Whom; overlaps relation to select-changes-with-the-deployed-agent; statement unchanged
 - 2026-11-16 b11: refined with runner-images issue 14326; statement unchanged
 - 2026-11-16 f-b11: runner-images issue 14326 line removed (verifier b11: antivirus state on a machine is not the agent harness or model); statement unchanged
+- 2026-11-16 b13: pin-the-verifier (technique) attached; statement unchanged

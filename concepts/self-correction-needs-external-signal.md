@@ -30,3 +30,7 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unchecked-verdicts, also repeated-mistakes
 - 2026-11-16 b11: hidden-outcome-labels-hurt-distillation attached (agent-skills study); statement unchanged
 - 2026-11-16 b12: refined with Building effective agents; statement unchanged
+- 2026-11-16 b13: output-vote-filter, revert-edit-on-suite-drop (techniques), model-tests-rarely-failing-and-correct (evidence-), guards-ablation-voting-backtracking and generated-tests-lift-debugging (evidence+) attached from UTGen/UTDebug; statement unchanged
+- 2026-11-16 b13: child refine-to-green-overfits created (SWE-bench test-overfitting study); statement unchanged
+- 2026-11-16 b13: self-refine-lowered-pass (evidence+) attached from ECLoop; statement unchanged
+- 2026-11-16 b13: training-on-blind-rejects-collapsed (evidence-) attached; statement unchanged

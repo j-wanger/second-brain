@@ -1,0 +1,13 @@
+---
+name: Flag changed files outside the declared target paths
+kind: technique
+attached_to:
+  - {to: passing-code-still-erodes, as: technique}
+---
+Before any removal search, flag changed files outside the paths the task declares; this catches leftover scratch scripts and config changes at no test cost.
+
+## Sources
+- notes/items/arxiv-org-abs-2607-18161.md: proposed by the note's author, unmeasured; on SWE-Bench, 49.6% of removed lines were scratch reproduction scripts and 35.8% build or config files, while source files lost only 20.4% of their changed lines
+
+## History
+- 2026-11-16 b13: created from TRIM

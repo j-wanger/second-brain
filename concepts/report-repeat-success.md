@@ -1,0 +1,17 @@
+---
+name: Report whether an agent solves the same task every time
+aliases: [pass^k, consistency over trials, repeat success]
+kind: principle
+parent: null
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: small-gaps-need-intervals, type: overlaps, why: "shared: both need repeated runs of each task; differs: there repeats measure noise in a comparison, here repeat success on one task is the quantity reported"}
+---
+A mean success rate hides whether an agent solves the same task every time. Run each task several times and report the chance that all k tries succeed beside the mean.
+
+## Implementations
+- notes/items/arxiv-org-abs-2406-12045.md: tau-bench grades end state deterministically so only model sampling varies, and reports pass^k for k from 1 to the trial count
+
+## History
+- 2026-11-16 b13: created from tau-bench (partial overlap with small-gaps-need-intervals)

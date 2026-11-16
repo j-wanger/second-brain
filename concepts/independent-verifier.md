@@ -17,7 +17,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/arxiv-org-abs-2609-09133.md: ExecCritic: when one agent writes both patch and tests they share its misreading, so a separate tester that never sees the fix writes the tests
 - notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness proposer never runs benchmarks; the outer loop validates, smoke-tests and scores each candidate
 - notes/items/gh-clirimajeti-agent-rules-bench.md: the grader applies each diff to a clean pinned checkout without the arm's docs
-- +8 more like these: notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md (tests outside the builder's write reach, inferred); notes/items/engineering-atspotify-com-2025-12-feedback-loops-background-coding-agents-part-3.md (separate validation runtime; commented-out failing tests, the case to avoid); notes/items/gh-earendil-works-pi.md (root-only judges, unmeasured); notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md (human review of every PR, unmeasured); notes/items/gh-harbor-framework-harbor.md (grading in the agent's container, the case to avoid); notes/items/gh-intel-dokimi.md (judge cannot be the answerer); notes/items/gh-dagoste-squadra.md (cross-client review in code, unmeasured); notes/items/gh-kensuh-open-agent-harness.md (cross-family review)
+- +9 more like these: notes/items/arxiv-org-abs-2609-01345.md; notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md (tests outside the builder's write reach, inferred); notes/items/engineering-atspotify-com-2025-12-feedback-loops-background-coding-agents-part-3.md (separate validation runtime; commented-out failing tests, the case to avoid); notes/items/gh-earendil-works-pi.md (root-only judges, unmeasured); notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md (every PR human-reviewed, unmeasured); notes/items/gh-harbor-framework-harbor.md (grading in the agent's container, the case to avoid); notes/items/gh-intel-dokimi.md (judge cannot be the answerer); notes/items/gh-dagoste-squadra.md (cross-client review in code, unmeasured); notes/items/gh-kensuh-open-agent-harness.md (cross-family review)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -53,3 +53,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b12: anomaly-only-global-approver (technique) attached; statement unchanged
 - 2026-11-16 b12: refined with Kent Beck's post; statement unchanged
 - 2026-11-16 f-b11: Spotify entry notes agents commenting out failing tests as the case to avoid (verifier b11: moved from a Sources line on observed-coding-reward-hacks); three tail glosses shortened to stay under the body cap; statement unchanged
+- 2026-11-16 b13: generated-test-passes-overfit-patches (evidence+) attached; statement unchanged
+- 2026-11-16 b13: agent-tests-miss-own-changes (evidence+) attached; statement unchanged
+- 2026-11-16 b13: refined with the cheap-verifier cascade paper (counted line); blind-spot-grows-with-maker, gate-reading-flat-while-error-rose and verifier-ensemble-synthetic attached; statement unchanged
+- 2026-11-16 b13: delivery-verifier-blocked-spread-hacks (evidence+) and hack-diff-scan (technique) attached; statement unchanged

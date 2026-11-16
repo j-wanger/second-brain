@@ -12,6 +12,8 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - notes/items/arxiv-org-abs-2609-09133.md: ExecCritic freezes the test bundle across repair rounds; the repairer never sees the test file, only failure output capped at 6,000 characters
 - notes/items/arxiv-org-abs-2503-11926.md: counts a run as cheating when the final code passes but some test fails once the agent's test edits are reverted; the authors call it a lower bound on hacking
 - notes/items/aider-chat-docs-usage-lint-test-html.md: proposed: the launcher runs checks from main's copy, since a builder could honestly weaken a check it edits (inferred)
+- notes/items/arxiv-org-abs-2511-16858.md: a refine-loop critic could edit tests
+- notes/items/arxiv-org-abs-2601-13295.md: CooperBench strips agent test-file edits before grading
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
@@ -20,3 +22,5 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-16 f5: agent-rules-bench Sources line removed (verifier b5: a clean checkout without the arm's docs is not restoring the original tests); moved to independent-verifier
 - 2026-11-16 b9: Sources line from the CoT monitoring paper; statement unchanged
 - 2026-11-16 b12: Sources line from aider's lint and test loop
+- 2026-11-16 b13: Sources line from the SWE-bench test-overfitting study; statement unchanged
+- 2026-11-16 b13: Sources line from CooperBench; statement unchanged

@@ -21,7 +21,7 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros tells the agent in one fixed paragraph not to look up the benchmark, and audits trajectories for reward hacking
 - notes/items/danluu-com-agentic-testing.md: Dan Luu's setup: a health-check helper agent sometimes leaked held-out tests mid-eval (the case to avoid)
 - notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness searches harnesses on the same 89 tasks it reports, with manual and regex leakage audits (the case to avoid)
-- +4 more like these: notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md (leftover pytest cache named the hidden tests, the case to avoid); notes/items/arxiv-org-abs-2607-26819.md (workspace rebuilt so the known fix cannot leak); notes/items/gh-gepa-ai-gepa.md (reflection prompt invites domain facts into evolved text, inferred); notes/items/gh-stryker-mutator-mutation-testing-elements.md (mutation report names planted bugs, so it stays out of agent-visible files)
+- +5 more like these: notes/items/arxiv-org-abs-2603-00520.md (inferred); notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md (leftover pytest cache named the hidden tests, the case to avoid); notes/items/arxiv-org-abs-2607-26819.md (workspace rebuilt so the known fix cannot leak); notes/items/gh-gepa-ai-gepa.md (reflection prompt invites domain facts into evolved text, inferred); notes/items/gh-stryker-mutator-mutation-testing-elements.md (mutation report names planted bugs, so it stays out of agent-visible files)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet, with AWM as a second instance
@@ -48,3 +48,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-16 b10: benchmark-canary-and-gated-posting (technique) attached from OpenAI's SWE-bench post; statement unchanged
 - 2026-11-16 f-b9: models-reproduce-gold-patches and contamination-auditor-agent moved to the new idea benchmark-contamination, overlaps relation added (verifier b9: pretraining contamination is not a leak through learned memory or helpers); statement unchanged
 - 2026-11-16 f-b10: refined with the mutation-testing-elements note (verifier b10 missed item); statement unchanged
+- 2026-11-16 b13: refined with SWE-ABS (counted line); statement unchanged

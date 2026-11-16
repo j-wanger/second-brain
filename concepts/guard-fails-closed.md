@@ -30,3 +30,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b12: scanner-misses-from-silent-skips (evidence+) attached; statement unchanged
 - 2026-11-16 b12: refined with DriftBench; statement unchanged
 - 2026-11-16 b12: refined with DeFlaker; statement unchanged
+- 2026-11-16 b13: critic-hook-fails-open (evidence+) attached; statement unchanged
+- 2026-11-16 b13: hook-crash-denies-timeout-allows (evidence+) attached; statement unchanged

@@ -18,3 +18,4 @@ Do not stop a live run on a predicted failure to cold-restart it; within a hard 
 ## History
 - 2026-11-16 b10: created from the continue-or-restart paper; wasted-model-calls is the closest hub
 - 2026-11-16 f-b10: statement narrowed to the measured half (continuation beat kill-and-restart in 216 of 224 configurations); pre-launch routing from task signals moved to an unmeasured Implementations line (verifier b10: its figure was lost)
+- 2026-11-16 b13: one-restoration-tripled-recovery (evidence+) attached from ImpasseBench; statement unchanged

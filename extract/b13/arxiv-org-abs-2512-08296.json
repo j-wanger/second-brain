@@ -1,0 +1,122 @@
+{
+ "source": "notes/items/arxiv-org-abs-2512-08296.md",
+ "in_scope": true,
+ "summary": "Controlled study of single- versus multi-agent topologies across six agentic benchmarks, finding a capability ceiling, error amplification without checking, and task-dependent gains.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Adding agents helps only while the single agent is weak; past a capability level extra agents cost more than they add, so try multi-agent machinery only on tasks where a single agent often fails.",
+   "quote": "Capability ceiling: once the single agent scores above about 45%, extra agents give negative returns.",
+   "limits": "Regression R2 only 0.37-0.41; most effects lose significance under cluster-robust inference with 6 benchmark clusters; do not copy the 45% threshold.",
+   "candidates": [
+    "single-writer-agents",
+    "cost-beside-accuracy",
+    "weak-tester-hurts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Once the single agent scored above about 45%, extra agents gave negative returns; this predictor survived cluster-robust and Holm correction (Tables 14-15).",
+   "quote": "once the single agent scores above about 45%, extra agents give negative returns. This predictor survives cluster-robust and Holm correction (Tables 14-15).",
+   "limits": "260 configurations, six benchmarks, three model families; weak overall regression fit.",
+   "candidates": [
+    "single-writer-agents",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Parallel agents whose outputs are combined without any check amplify errors; a single checkpoint that sees all outputs before they combine cuts them.",
+   "quote": "Error amplification: Independent 17.2x, Centralized 4.4x (Section 4.4). Centralized cut \"context omission\" errors by 66.8% and logical contradictions by 36.4%; Independent changed neither.",
+   "limits": "In code the orchestrator has no explicit verify step; the effect comes from one model reading everything at the end (note's inference). Error categories labelled by LLM or BERTScore judges.",
+   "candidates": [
+    "single-writer-agents",
+    "independent-verifier",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Error amplification was 17.2x for independent agents and 4.4x for centralized; centralized cut context-omission errors by 66.8% and logical contradictions by 36.4%, independent changed neither.",
+   "quote": "Error amplification: Independent 17.2x, Centralized 4.4x (Section 4.4). Centralized cut \"context omission\" errors by 66.8% and logical contradictions by 36.4%; Independent changed neither.",
+   "limits": "Error categories come from LLM or BERTScore judges.",
+   "candidates": [
+    "single-writer-agents",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Multi-agent effects ranged from +80.8% on decomposable finance tasks to -70% on sequential planning (PlanCraft).",
+   "quote": "Range: +80.8% on decomposable finance, -70% on sequential planning (PlanCraft).",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mixed-strength teams did not beat a strong model alone: a centralized team with a weak orchestrator or weak workers lost 1 to 20 points.",
+   "quote": "Mixed-strength teams did not beat a strong model alone. A centralized team with a weak orchestrator or weak workers lost 1 to 20 points (Table 12).",
+   "limits": null,
+   "candidates": [
+    "weak-tester-hurts",
+    "weak-primary-cannot-escalate",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-bench Verified (n = 20) the single agent matched or beat every multi-agent variant for strong models (75 vs 70; 70 vs 55); multi-agent helped only a weak model (5 vs 35).",
+   "quote": "for strong models the single agent is at or above every multi-agent variant (Claude Sonnet 4.5: 75 single vs 70 centralized; Gemini 2.5 Pro: 70 vs 55). Multi-agent helped only weak models (GPT-5 nano: 5 vs 35).",
+   "limits": "n = 20; confidence intervals about plus or minus 20 points, so single cells prove little.",
+   "candidates": [
+    "single-writer-agents",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tool-heavy tasks paid more coordination overhead; this survived Holm but not cluster-robust inference (p 0.205).",
+   "quote": "Tool-heavy tasks pay more coordination overhead. This survives Holm but not cluster-robust inference (p 0.205).",
+   "limits": "Not significant under cluster-robust inference.",
+   "candidates": [
+    "single-writer-agents",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The paper claims matched compute (about 4,800 tokens per trial) but also reports 1.6 to 6.2 times the tokens for multi-agent setups, and repo configs differ from the appendix.",
+   "quote": "The paper says compute was matched (about 4,800 tokens per trial). It also reports 1.6 to 6.2 times the tokens for multi-agent setups.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A mixed-effects regression picked the best architecture in 87% of held-out configurations, with cross-validated R2 = 0.373 (0.413 with a task-grounded capability index).",
+   "quote": "Cross-validated R2 = 0.373 (0.413 with a task-grounded capability index). Picks the best architecture in 87% of held-out configurations.",
+   "limits": "R2 is weak; most effects lose significance under cluster-robust inference.",
+   "candidates": [
+    "spend-before-the-run",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To compare architectures, hold prompts, tools and the iteration cap fixed and change only the topology; log per-architecture overhead (messages, tokens) relative to single agent.",
+   "quote": "their way of holding prompts, tools and the iteration cap fixed while changing only the topology is the control we need",
+   "limits": "Prompts were not tuned per architecture, so results are a floor for such designs.",
+   "candidates": [
+    "ablation-ladder",
+    "record-harness-version",
+    "cost-beside-accuracy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

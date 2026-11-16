@@ -20,7 +20,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - bound: notes/items/gh-gradle-test-retry-gradle-plugin.md: each extra retry round raises the chance a real intermittent bug passes, so more than one re-run is avoided (unmeasured)
 - notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md: no automatic retry; a person reads each failure before retrying, and flakes are filed as issues by class and fixed, never quarantined (unmeasured)
 - notes/items/nodejs-org-api-child-process-html-spawning-bat-and-cmd-files-on-windows.md: file a deterministic launch failure (spawn ENOENT, EINVAL) as a defect, not a flake (unmeasured)
-- +5 more like these: notes/items/gh-gradle-test-retry-gradle-plugin.md (unlogged no-retry decisions, the case to avoid); notes/items/aider-chat-docs-usage-lint-test-html.md (exit code as the only signal); notes/items/cs-cornell-edu-legunsen-pubs-belletal18deflaker-pdf.md (failed reruns prove nothing); notes/items/nodejs-org-api-process-html-a-note-on-process-io.md (check output size before calling a timeout); notes/items/gh-actions-runner-images-blob-main-images-windows-scripts-build-configure-window.md (fix a file-lock flake's cause, inferred)
+- +6 more like these: notes/items/arxiv-org-abs-2603-03800.md (rubric splits external from agent-caused infrastructure failures, unmeasured); notes/items/gh-gradle-test-retry-gradle-plugin.md (unlogged no-retry decisions, the case to avoid); notes/items/aider-chat-docs-usage-lint-test-html.md (exit code as the only signal); notes/items/cs-cornell-edu-legunsen-pubs-belletal18deflaker-pdf.md (failed reruns prove nothing); notes/items/nodejs-org-api-process-html-a-note-on-process-io.md (check output size before calling a timeout); notes/items/gh-actions-runner-images-blob-main-images-windows-scripts-build-configure-window.md (fix a file-lock flake's cause, inferred)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -36,3 +36,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b11: refined with the runner-images Defender script; statement unchanged
 - 2026-11-16 b12: refined with DeFlaker; rerun-kind-not-count and coverage-flake-labels-accurate (evidence+), label-flake-by-changed-code-coverage and record-which-rerun-turned-green (techniques) attached; statement unchanged
 - 2026-11-16 b12: refined with aider's lint and test loop; statement unchanged
+- 2026-11-16 b13: refined with the rubric-supervised critic paper; statement unchanged (counted line)

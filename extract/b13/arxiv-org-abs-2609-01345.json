@@ -1,0 +1,102 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-01345.md",
+ "in_scope": true,
+ "summary": "Paper measuring the blind-spot rate of LLM verifiers in cost-saving model cascades against an exact oracle.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Measure a cheap verifier by its blind-spot rate: of the answers an oracle marks wrong, the share the verifier accepts; the oracle only measures and never routes or trains.",
+   "quote": "Of the student's wrong answers, beta is the share the verifier accepts.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "measure-checker-on-a-panel",
+    "audit-judge-against-humans"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a fixed gpt-4o-mini verifier, the blind-spot rate rose with the checked model's size: 0.12 at 0.5B, 0.27 at 1.5B, 0.36 at 3B, 0.52 at 7B, 0.55 at 14B, 0.45 at 32B.",
+   "quote": "beta rises with student size: 0.12 at 0.5B, 0.27 at 1.5B, 0.36 at 3B, 0.52 at 7B, 0.55 at 14B, 0.45 at 32B",
+   "limits": "Single seed; 200 to 300 problems per condition, so beta rests on about 60 to 120 wrong answers; math tasks only; peaks at 14B, not 32B.",
+   "candidates": [
+    "independent-verifier",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A stronger verifier (gpt-4.1) cut beta from 0.42 to 0.05 on hard MATH but rejected 46% of answers against a 39% true error rate, buying recall by over-rejecting and removing the cost saving.",
+   "quote": "But gpt-4.1 rejects 46% of answers against a 39% true error rate. So it buys recall by over-rejecting, and the cost saving goes away.",
+   "limits": "Single seed; small samples; math tasks.",
+   "candidates": [
+    "independent-verifier",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Verifier-estimated error stayed near 3% while true delivered error rose up to 32%; a gate's own pass rate hides the errors it cannot see.",
+   "quote": "The verifier-estimated error stays near 3% while true delivered error moves up to 32% (7B student, GSM8K).",
+   "limits": "Single seed; small samples; math tasks.",
+   "candidates": [
+    "independent-verifier",
+    "check-the-scoring-instrument",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fine-tuning the cheap model on the verifier's rejections made small students worse, up to collapse, with every teacher tried.",
+   "quote": "Fine-tuning on rejects made the small students worse, up to collapse, with every teacher they tried.",
+   "limits": "Single seed; small samples; math tasks.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A loop that learns from a verifier's rejections only removes errors the verifier detects; the delivered error floor (about initial wrong mass times blind-spot rate) stays while every in-loop metric improves.",
+   "quote": "The delivered error floor is about q0 times beta0, the initial accepted-and-wrong mass. Every in-loop metric improves while this floor stays put.",
+   "limits": "Theory; empirical support from math tasks only.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "keep-detectors-out-of-the-objective",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In synthetic study only, an ensemble of verifiers with independent blind regions, rejecting on any dissent, cut the floor a lot at k times the cost; random oracle audits were cheap but weak.",
+   "quote": "An ensemble of verifiers with independent blind regions, rejecting on any dissent, cut the floor a lot at k times the cost. Random oracle audits were cheap but weak",
+   "limits": "Synthetic only.",
+   "candidates": [
+    "independent-verifier",
+    "label-independent-of-compared-systems"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin the verifier (same model, prompt, temperature and seed, cached by output hash) so any change across rounds comes from the checked model.",
+   "quote": "Same model, prompt, temperature and seed, cached by output hash. Any change across rounds then comes from the student.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Report a checker's false-reject rate beside its false-accept rate; recall bought by over-rejecting costs extra loops and runs (unmeasured beyond the gpt-4.1 case).",
+   "quote": "Do not buy recall with a stronger judge without counting the false rejects.",
+   "limits": "Note author's recommendation.",
+   "candidates": [
+    "independent-verifier",
+    "measure-checker-on-a-panel",
+    "cost-beside-accuracy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

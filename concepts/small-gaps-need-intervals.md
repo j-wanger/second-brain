@@ -7,6 +7,7 @@ hubs:
   - {hub: misleading-scores, role: primary}
 relations:
   - {to: no-weighted-composite-score, type: supports, why: "per-class scores shrink each sample, so spread matters more"}
+  - {to: report-repeat-success, type: overlaps, why: "shared: both need repeated runs of each task; differs: here repeats measure noise in a comparison, there repeat success on one task is the quantity reported"}
 ---
 Run repeats or compute intervals and report the spread with each score. On a few hundred items, gaps of a few points are often noise, and a ranking without spread cannot tell.
 
@@ -40,3 +41,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b10: evidence attached from the reasoning-cost study; statement unchanged
 - 2026-11-16 b12: temperature-zero-answers-flip (evidence+) attached; statement unchanged
 - 2026-11-16 b12: child zero-count-bounds-the-rate created; statement unchanged
+- 2026-11-16 b13: overlaps relation to report-repeat-success added (tau-bench); statement unchanged

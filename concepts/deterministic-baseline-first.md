@@ -36,3 +36,6 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b12: refined with the Remote Control docs; statement unchanged
 - 2026-11-16 b12: tell-agent-checks-run-automatically (technique) attached; statement unchanged
 - 2026-11-16 b12: refined with Building effective agents; the earendil line folded into the counted tail; statement unchanged
+- 2026-11-16 b13: survival-filter-beat-learned-critic (evidence+) attached; statement unchanged
+- 2026-11-16 b13: agent-self-trim-weakest (evidence+) attached from TRIM; statement unchanged
+- 2026-11-16 b13: checkable-conditions-only (technique) attached from ECLoop; statement unchanged

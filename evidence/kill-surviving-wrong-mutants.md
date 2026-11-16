@@ -1,0 +1,13 @@
+---
+name: Generate plausible wrong patches and kill the survivors
+kind: technique
+attached_to:
+  - {to: measure-checker-on-a-panel, as: technique}
+---
+An agent writes a subtly wrong patch that still passes the tests. A surviving wrong mutant gets a new test that kills it and that the reference passes; an equivalent mutant that fails a test gets that test loosened.
+
+## Sources
+- notes/items/arxiv-org-abs-2603-00520.md: SWE-ABS Stage II, two mutants per instance, up to three tries per killing test; ablation: initial tests strengthened 190 of 500 instances, coverage added 8, mutation 53; about $2.50 and 18.5 minutes per instance
+
+## History
+- 2026-11-16 b13: created from SWE-ABS

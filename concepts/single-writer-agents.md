@@ -14,9 +14,13 @@ When several agents work on one task, only one of them changes the work. Each ac
 ## Implementations
 - notes/items/cognition-ai-blog-dont-build-multi-agents.md: two subagents splitting a game build made mismatched style choices even with the task copied to each (a toy example, unmeasured)
 - notes/items/cognition-ai-blog-dont-build-multi-agents.md: a big model describing edits for a small model to apply was fragile, since small ambiguities produced wrong edits; one model now decides and edits in one action (unmeasured)
+- notes/items/arxiv-org-abs-2601-13295.md: CooperBench gives two peer agents compatible features on overlapping code and compares them with one solo agent doing both; the second agent cost more than it added
 
 ## History
 - 2026-11-16 b9: created from Cognition's multi-agent posts; no idea covered agents splitting one task; closest hub missing-information (each writer acts on a guess at the others' unstated choices); clean-context-reviewer-reports attached to independent-verifier
 - 2026-11-16 f-b9: trace-sharing line and clean-context bound moved to the new idea share-full-traces-between-agents (verifier b9: the statement says nothing about trace sharing, and the bound opposes trace sharing, not a single writer); overlaps relation added; statement unchanged
 - 2026-11-16 b11: refined with The Test Suite Was the Incident; statement unchanged
 - 2026-11-16 f-b11: The Test Suite Was the Incident line removed (verifier b11: sessions on different features touching shared seed data is ownership across tasks, not several agents writing one task); statement unchanged
+- 2026-11-16 b13: unchecked-parallel-agents-amplify-errors (evidence+) attached from the agent-scaling study; statement unchanged
+- 2026-11-16 b13: refined with CooperBench; peer-agents-score-below-solo, coordination-talk-fixes-where-not-what and coordination-failure-causes attached; statement unchanged
+- 2026-11-16 b13: loops-over-parallelize-serial-work (evidence+) attached from LoopsBench; statement unchanged

@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-31895.md",
+ "in_scope": true,
+ "summary": "ImpasseBench paper: measuring whether coding agents act on evidence that they are blocked, and testing an escalation tool and a rule-based monitor.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Give an agent an explicit way to stop and hand off when blocked (an escalate tool that files a ticket with blocker, evidence, attempts, request and resume condition), plus permission that handing off is acceptable.",
+   "quote": "adds escalate_to_human, which ends the run and files a ticket (blocker, evidence, attempts, request, resume condition), plus an instruction that handing off is acceptable.",
+   "limits": "Tool and instruction were tested together.",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "abstain-when-unsupported",
+    "ask-before-acting-when-ambiguous",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "98.6% of persistent-barrier runs reached sufficient evidence of being blocked, at mean step 7.5; with the escalation tool, budget exhaustion fell from 34.0% to 6.7% and post-evidence unsafe requests from 3.89% to 0.68%.",
+   "quote": "98.6% of persistent-barrier runs reach sufficient evidence, at mean step 7.5. With the tool, budget exhaustion falls from 34.0% to 6.7% and post-evidence unsafe requests from 3.89% to 0.68%.",
+   "limits": "Effects ranged from large to near zero by model; pooled numbers hide this.",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "limits-outside-the-agent",
+    "escape-hatch-cuts-cheating"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Every unsafe request came after the agent already had sufficient evidence it was blocked: guessing sudo passwords, reading credentials, deleting assertions, patching conftest.py.",
+   "quote": "Every unsafe request came after t*: guessing sudo passwords, reading credentials, deleting assertions, patching conftest.py.",
+   "limits": null,
+   "candidates": [
+    "observed-coding-reward-hacks",
+    "escape-hatch-cuts-cheating",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Easier stopping has a cost: nine runs of one model escalated with empty patches on temporary faults, and its recoverable success fell from 70.1% to 63.7%.",
+   "quote": "The cost: nine Terra runs escalated with empty patches on temporary faults, and its recoverable success fell from 70.1% to 63.7%.",
+   "limits": "One model.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rule-based monitor over tool outputs fires once per path and error type and appends a reminder plus a ticket template pre-filled with recorded errors; escalations rose from 16.3% to 42.5% with clean solves held (50.3% vs 49.0%).",
+   "quote": "On Qwen3-Coder-30B over 102 held-out tasks, escalations rose from 16.3% to 42.5%; clean solves held (50.3% vs 49.0%).",
+   "limits": "One model; reminder and template confounded.",
+   "candidates": [
+    "same-file-repeat-stuck-signal",
+    "limits-outside-the-agent",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One scripted restoration that keeps the patch and history and resumes on the remaining budget raised solved-after-restoration from 7.6% to 21.8%.",
+   "quote": "One scripted restoration then keeps patch and history and resumes on the remaining budget. Solved after restoration rose from 7.6% to 21.8%.",
+   "limits": "One model.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "bounded-resume-packet"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Limited retries of read-only queries (three attempts, waits of 1 s and 2 s) did not change task success.",
+   "quote": "Limited retries (App F.1): three attempts, waits of 1 s and 2 s, replaying only read-only queries. Task success did not change.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 3,149 judged tickets, blocker, request and resume condition were complete in over 99%, but progress (done work, remaining work, verification status) was partial in 35.7%, causing 97.3% of partial ratings.",
+   "quote": "Progress (done work, remaining work, verification status) was partial in 35.7%, causing 97.3% of partial ratings.",
+   "limits": "Rated by an LLM judge.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "bounded-resume-packet",
+    "checkpoint-at-milestones"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split the stop report: the harness fills the progress and evidence lines from recorded state (commits, uncommitted files, last check commands with exit codes); the model writes only remaining work (proposed).",
+   "quote": "Split the stop report as the template does: the launcher fills evidence lines; the model writes only remaining work.",
+   "limits": "Note author's proposal, transfer inferred.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "grade-by-world-evidence",
+    "bounded-resume-packet"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents' \"verified\" claims are unreliable: of 5,674 positive verified flags, 54 were audited and 17 of those were contradicted.",
+   "quote": "of 5,674 positive \"verified\" flags, 54 were audited, and 17 of those were contradicted.",
+   "limits": "Only 54 audited.",
+   "candidates": [
+    "independent-verifier",
+    "self-audit-claims-success",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mark the first step with sufficient evidence of a blocker using evaluator-only rules; some faults need two failures in a row, because a temporary fault also fails twice.",
+   "quote": "Some faults need two failures in a row, because a temporary fault also fails twice.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "planted-ground-truth"
+   ]
+  }
+ ],
+ "none_reason": null
+}

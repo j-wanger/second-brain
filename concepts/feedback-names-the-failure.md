@@ -19,6 +19,7 @@ The outside check should return the failing case and why it failed, not only a p
 - notes/items/gh-gepa-ai-gepa.md: GEPA's reflection model gets each example's inputs, outputs and feedback, betting that full traces teach more per rollout than a scalar reward (unmeasured)
 - notes/items/nodejs-org-api-child-process-html-spawning-bat-and-cmd-files-on-windows.md: a failure report names the spawn error code; a bare "exited 1" hid the cause (unmeasured)
 - notes/items/aider-chat-docs-usage-lint-test-html.md: aider lints edited files after each edit, runs tests only on lint-clean code and resends the failure output to the model, within one budget of 3 reflections
+- notes/items/arxiv-org-abs-2601-13295.md: send feedback between agents as a checkable artifact (failing test name, command, output), not prose, since unverifiable claims and broken commitments hurt coordination (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -34,3 +35,7 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 f-b10: refined with the Node batch-file spawning note (verifier b10 missed item); statement unchanged
 - 2026-11-16 b12: flake-record-keeps-messages (technique) attached; statement unchanged
 - 2026-11-16 b12: refined with aider's lint and test loop; retry-with-test-output-gain attached; statement unchanged
+- 2026-11-16 b13: refined with CooperBench; statement unchanged
+- 2026-11-16 b13: uncovered-lines-feedback (technique) attached; statement unchanged
+- 2026-11-16 b13: gate-beat-guidance-and-prose (evidence+) and unmet-list-every-step (technique) attached from ECLoop; statement unchanged
+- 2026-11-16 b13: feedback-rounds-spread-hacks (evidence-) attached; statement unchanged

@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-00267.md",
+ "in_scope": true,
+ "summary": "LoopsBench paper and code: coding-agent benchmark that keeps passed units' tests active to count regressions across the agent's loop.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Score the loop, not only the final patch: once a unit passes, keep its tests active so later work that breaks it shows up as a regression event.",
+   "quote": "Once a unit passes, its tests stay active, so later work that breaks it shows up as a regression event.",
+   "limits": null,
+   "candidates": [
+    "score-final-state",
+    "count-feedback-rounds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 112 tasks the best setup resolved 25.0%, every loop tested showed regressions, and agents wrote few tests; Claude Code wrote 28 tests per task against 7.11% regression, Codex 4.83%.",
+   "quote": "Headline: the best setup resolves 25.0% of tasks. Every loop tested shows regressions. Agents write few tests of their own.",
+   "limits": "Regression count has no re-run, so flaky tests inflate it (inferred from code); loop comparison mixes models and is non-causal per the authors; the benefit of showing regressions to the agent is unmeasured.",
+   "candidates": [
+    "score-final-state",
+    "independent-verifier",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect regressions as a pass-set diff: newly failed = tests that passed at the previous snapshot minus those passing now, rerunning the whole suite each time.",
+   "quote": "Regression detection is a pass-set diff. `newly_failed = prev_passed - passed_now`, written to `observation_history.jsonl`.",
+   "limits": "No re-run before counting; a flapping test counts twice.",
+   "candidates": [
+    "score-final-state",
+    "retry-counts-only-if-rerun-ran"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep infrastructure errors apart from test results: an infra failure updates neither progress nor regression state and the next observation retries.",
+   "quote": "A dependency-gateway failure updates neither progress nor regression state, and the next observation retries (`run_once`).",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "charge-harness-errors-to-harness",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parser guard: a test id reported with two statuses goes to an error bucket rather than being scored.",
+   "quote": "Parser guard: one test id reported with two statuses goes to the error bucket.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Three-trial test admission: the full reference solution must pass, the empty workspace must fail, and the ancestors-only partial solution must still fail at least one test.",
+   "quote": "The full reference solution must pass, the empty workspace must fail, and the ancestors-only solution must still fail one test.",
+   "limits": "The released repo runs only the reference once; the three-trial check is in the unreleased pipeline.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "four-cell-test-outcomes",
+    "reference-solution-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When building a change-dependency graph, drop hot monoliths, generated artifacts and lockfiles: a file most changes touch carries no dependency signal and creates false ordering.",
+   "quote": "A denylist drops \"hot monoliths, generated artifacts, and lockfiles\": a file most PRs touch adds no edges.",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Closed-source agent loops over-parallelized (width ratio 1.08 to 1.14), mostly by splitting requirements that were serial.",
+   "quote": "closed-source loops over-parallelized (width ratio 1.08 to 1.14), mostly splitting serial requirements.",
+   "limits": "Loop comparison mixes models; non-causal.",
+   "candidates": [
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Continuing a loop on the agent's self-reported completion (non-empty patch files) lets \"done\" drift from what the tests show (unmeasured).",
+   "quote": "Continuing on self-reported completion (non-empty patch files) lets \"done\" drift from the tests.",
+   "limits": "Note's own reasoning, not measured.",
+   "candidates": [
+    "independent-verifier",
+    "grade-by-world-evidence"
+   ]
+  }
+ ],
+ "none_reason": null
+}

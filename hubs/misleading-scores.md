@@ -22,6 +22,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - open-output-over-multiple-choice
 - passing-code-still-erodes
 - preregister-runs-keep-failures
+- report-repeat-success
 - score-decisions-as-made
 - score-each-demand
 - score-final-state

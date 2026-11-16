@@ -17,6 +17,7 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - notes/items/arxiv-org-abs-2607-26819.md: RepoComplianceBench runs a mechanical pass first, then an LLM judge with per-rule rubrics whose answers cite trajectory evidence and fail closed
 - notes/items/gh-umputun-revmux.md: revmux overwrites finding ids and sources in code; synthesis must cite merged ids, and an unknown or double-claimed id is a hard error (unmeasured)
 - notes/items/neurips-cc-virtual-2026-172912.md: check results fed into a judge prompt may anchor it on green, so they are stated as fixed facts and the judge is pointed at what checks cannot read (untested inference)
+- notes/items/arxiv-org-abs-2603-03800.md: a model labels 24 trace features through a forced tool call with an evidence quote per feature; no code check of the quotes is described
 
 ## History
 - 2026-11-15 b3: created from TellOnce as a child of derived-knowledge-checkable-against-origin
@@ -26,3 +27,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-16 b7: refined with RepoComplianceBench; statement unchanged
 - 2026-11-16 b8: refined with revmux; statement unchanged
 - 2026-11-16 b12: refined with the persistent constraint compliance audit; statement unchanged
+- 2026-11-16 b13: refined with the rubric-supervised critic paper; statement unchanged

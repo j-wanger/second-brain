@@ -28,3 +28,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b11: token-shares-mislead-on-dollars attached from Tokenomics; statement unchanged
 - 2026-11-16 b11: static-test-selection-against-run-all attached; statement unchanged
 - 2026-11-16 b12: refined with Building effective agents; statement unchanged
+- 2026-11-16 b13: matched-compute-claim-unverified (evidence+) attached; statement unchanged

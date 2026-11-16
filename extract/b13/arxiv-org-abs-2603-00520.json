@@ -1,0 +1,121 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-00520.md",
+ "in_scope": true,
+ "summary": "SWE-ABS paper on strengthening test-based coding benchmarks with coverage and mutation stages, showing many passing agent patches are wrong.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Test-based benchmarks check that one patch passes, not that wrong patches fail; strengthen tests until plausible wrong patches fail while correct alternative fixes still pass.",
+   "quote": "They check that one patch passes, not that wrong patches fail.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "pass-rate-overstates-test-adequacy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 11,041 passing patches from the top 30 agents, 2,184 (19.78%) failed strengthened tests; the top score dropped from 78.80% to 62.20%.",
+   "quote": "of 11,041 passing patches from the top 30 agents, 2,184 (19.78%) fail the strengthened tests. The top score drops from 78.80% to 62.20%.",
+   "limits": "Final numbers reported after manual fixes to 53 instances.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "post-cutoff-passes-mostly-wrong",
+    "swe-bench-passes-leak-or-weak"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SWE-Bench Pro is harder yet its tests are just as weak (16.46 point average drop on a 150-instance subset): task difficulty and test strength are separate properties.",
+   "quote": "SWE-Bench Pro is harder, yet its tests are just as weak (16.46 point average drop on a 150-instance subset). Task difficulty and test strength are separate properties.",
+   "limits": "150-instance subset.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "pass-rate-overstates-test-adequacy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mutation strengthening: an agent writes a subtly wrong patch that still passes the tests; a surviving wrong mutant gets a new killing test the gold patch passes; an equivalent mutant that fails a test gets that test loosened.",
+   "quote": "A wrong mutant that passes the tests is a false positive. The generator writes a test that kills it and that the gold patch passes, with up to three tries.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "second-implementation-differs-on-purpose",
+    "per-bug-kill-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decoupling: find tests tied to reference-patch details such as exact error messages and loosen them, keeping only tests the reference passes, so valid alternatives are not rejected.",
+   "quote": "A \"decoupling\" prompt finds tests tied to gold-patch details, such as exact error messages, and loosens them. Only tests the gold patch passes are kept.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "reference-only-test-score-overstates",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: initial LLM tests strengthened 190 of 500 instances, coverage augmentation added 8 (to 198), mutation added 53 (to 251).",
+   "quote": "Initial LLM tests strengthen 190 of 500 instances. Coverage augmentation adds 8 (to 198). Mutation adds 53 (to 251).",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Manual review found 53 of 500 instances (10.6%) whose generated tests were overfitted and rejected valid fixes; they were hand-corrected.",
+   "quote": "Manual review found 53 of 500 instances with overfitted tests that rejected valid fixes (10.6%), and those were hand-corrected.",
+   "limits": "The method is not fully automatic.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "reference-only-test-score-overstates"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM judge rating mutants (three runs, majority vote, parse errors dropped) agreed 98% with 100 hand-labelled mutants.",
+   "quote": "On 100 hand-labelled mutants it agreed 98% (A.4).",
+   "limits": "100 samples.",
+   "candidates": [
+    "audit-judge-against-humans",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 100 newly rejected agent patches, 47% had logic errors and 35% were incomplete fixes; type, boundary and off-by-one errors were 14%.",
+   "quote": "Of 100 newly rejected agent patches, 47% had logic errors and 35% were incomplete fixes. Type, boundary and off-by-one errors were 14%.",
+   "limits": "100 patches.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "observed-coding-reward-hacks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Strengthening cost about $2.50 and 18.5 minutes per instance, $1,250 for 500.",
+   "quote": "Cost was about $2.50 and 18.5 minutes per instance, $1,250 for 500 (A.8).",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The mutant generator sees the reference, so keep the test-strengthening model and its outputs out of every evaluated agent's context to avoid leakage.",
+   "quote": "If a holdout-strengthening model also builds candidates for the benchmark, it leaks. Keep the strengthening model and its outputs out of every builder's context.",
+   "limits": "Note author's inference.",
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "bound-eval-sandbox-by-information"
+   ]
+  }
+ ],
+ "none_reason": null
+}

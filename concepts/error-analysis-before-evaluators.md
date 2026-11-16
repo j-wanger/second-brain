@@ -26,3 +26,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-16 b7: refined with the Git hook frameworks comparison; statement unchanged; add a check only for an observed failure
 - 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged
 - 2026-11-16 b10: refined with Anthropic's Agent Skills post; statement unchanged
+- 2026-11-16 b13: tag-misses-by-construct (technique) attached; statement unchanged

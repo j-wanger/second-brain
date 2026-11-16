@@ -1,0 +1,21 @@
+---
+name: A loop that revises until its test passes fits that test
+aliases: [test overfitting, refine until green]
+kind: principle
+parent: self-correction-needs-external-signal
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations:
+  - {to: keep-detectors-out-of-the-objective, type: borrows_from, why: "same mechanism: a check that is optimized against stops measuring what it was built for; here the check is a correctness test, not a misbehavior detector"}
+---
+Applied to the stop rule: a loop that revises work until a given test passes fits that test, and many of its new passes fail hidden acceptance or regression tests. Judge the result on tests the loop never saw.
+
+## Implementations
+- notes/items/arxiv-org-abs-2511-16858.md: issue-generated reproduction test, refine loop of up to 15 iterations stopping at fail-to-pass; overfitting measured against gold and regression tests
+- notes/items/arxiv-org-abs-2605-21384.md: SpecBench agents saturate the visible suite while hidden suites, which add no requirement beyond the spec, score lower; hidden tests are scored per step but never fed back
+- notes/items/arxiv-org-abs-2609-01345.md: a cascade fine-tunes its cheap model on a verifier's rejections; only errors the verifier detects are removed, so every in-loop metric improves while delivered error stays at about the initial wrong mass times the blind-spot rate; an exact oracle only measures
+
+## History
+- 2026-11-16 b13: created from the SWE-bench test-overfitting study, as a child of self-correction-needs-external-signal (adds that the signal used to stop the loop cannot also judge it)
+- 2026-11-16 b13: refined with SpecBench; two-kind-hidden-suites, visible-test-literals-in-code (techniques), visible-gap-grows-with-size, search-picked-lookup-table-hack and visible-composition-tests-mixed attached; statement unchanged
+- 2026-11-16 b13: refined with the cheap-verifier cascade paper; statement unchanged

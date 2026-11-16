@@ -1,0 +1,144 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-03800.md",
+ "in_scope": true,
+ "summary": "OpenHands paper and SDK on a rubric-supervised trace critic trained from sparse real-world outcomes (PR merge, code survival), used for best-of-K, stopping and data selection.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Critics trained only on benchmark data scored AUC 0.45 to 0.48 on real outcomes, and their Best@8 selection was 12.3 points below random.",
+   "quote": "Benchmark-only critics score AUC 0.45 to 0.48 on real outcomes, and Best@8 12.3 points below random (§4.2).",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "independent-verifier",
+    "trained-monitor-chance-within-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Best real-world critic AUC was 0.69 with the code-survival label against 0.58 with the PR-merge label.",
+   "quote": "Best real-world AUC is 0.69 with the survival label, against 0.58 with merge.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Code survival as an outcome label: the share of a segment's added lines still present in the final merged diff, computed from git alone.",
+   "quote": "Survival is the share of a segment's added lines still in the final merged diff.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "deterministic-baseline-first",
+    "note-is-a-bet"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Best@8 was 73.8 against 57.9 random, but only on the 148 of 500 instances with mixed outcomes; across all 500 the gain is about 4.7 points.",
+   "quote": "Best@8 is 73.8 against 57.9 random, but only on the 148 of 500 instances with mixed outcomes. Across all 500 the gain is about 4.7 points",
+   "limits": "The 4.7-point overall figure is the note's inference.",
+   "candidates": [
+    "oracle-best-of-n-inflates",
+    "filtered-resolution-halves",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Early stopping reported +17.7 at 1.35 attempts but gave +12.9 even to a critic that loses to random at Best@8, so the metric flatters.",
+   "quote": "Early stopping reports +17.7 at 1.35 attempts, but gives +12.9 even to the critic that loses to random at Best@8, so it flatters (inferred).",
+   "limits": "Inference by the note author.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "random-retrieval-arm",
+    "placebo-arm"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A success-only critic beat random on Sonnet 4.5 and fell below random on Opus 4.5, so learned thresholds may not survive a backbone change.",
+   "quote": "A success-only critic beat random on Sonnet 4.5 and fell below it on Opus 4.5 (Table 3).",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For selecting fine-tuning data, critic selection solved 239 of 500 against 233 base, while the plain survival=1 filter solved 252: the deterministic label beat the learned critic.",
+   "quote": "critic selection solved 239 of 500 against 233 base. The plain survival=1 filter solved 252 (Table 4). The deterministic label beat the learned critic.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In real data, process features barely predicted outcomes (insufficient testing −0.01, loop behavior +0.06), while on benchmarks the same features cost 15 to 21 points.",
+   "quote": "In real data process features barely predict outcomes (Table 7): insufficient testing −0.01, loop behavior +0.06. On benchmarks the same features cost 15 to 21 points.",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "grade-by-world-evidence",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label each trace feature through a forced tool call that requires an evidence quote per feature.",
+   "quote": "o3 labels every segment through a forced tool call with an evidence quote per feature",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tie outcomes to work segments only on strong evidence (such as git's commit-creation output) and leave ambiguous cases unlabeled.",
+   "quote": "Commits are tied to segments only on strong evidence, such as git's commit-creation output; ambiguous cases stay unlabeled.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "label-independent-of-compared-systems"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Stop hook in a shipped SDK: at the agent's finish call a critic scores the trace; below threshold, the agent gets a follow-up naming failing issues and resumes, capped by a persisted counter at 3 per user turn.",
+   "quote": "If the score is below 0.6, or any agent issue is at or above 0.75, the agent gets a follow-up prompt listing issue names and probabilities, then resumes. A persisted counter caps this at 3 per user turn.",
+   "limits": "Not evaluated in the paper; default off.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "feedback-names-the-failure",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The SDK's critic hook catches every exception, logs it and lets the agent finish, so a down checker silently disables the check (fail-open).",
+   "quote": "critic_mixin.py catches every exception, logs it and lets the agent finish, so a down checker silently disables the check.",
+   "limits": "Observed from code reading.",
+   "candidates": [
+    "guard-fails-closed",
+    "prepush-guard-fails-open"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rubric separates infrastructure failures caused externally from those caused by the agent.",
+   "quote": "their rubric separates external from agent-caused infrastructure failures",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "charge-harness-errors-to-harness",
+    "named-infra-failure-classes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

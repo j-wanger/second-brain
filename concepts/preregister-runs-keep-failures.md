@@ -40,3 +40,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 b9: planned-denominator-strict-variant (technique) attached from Req2Test-Bench; statement unchanged
 - 2026-11-16 b10: refined with the eval-sandbox post; surprising-pass-trigger (technique) attached; statement unchanged
 - 2026-11-16 b11: refined with Repairs for Whom; statement unchanged
+- 2026-11-16 b13: mixed-outcome-subset-inflates-selection (evidence+) attached; statement unchanged

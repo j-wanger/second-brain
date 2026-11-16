@@ -1,0 +1,106 @@
+{
+ "source": "notes/items/arxiv-org-abs-2511-16858.md",
+ "in_scope": true,
+ "summary": "Short empirical study measuring how often SWE-bench patches that pass issue-generated tests fail hidden acceptance or regression tests, and whether refining against those tests makes it worse.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Iterating a patch against a generated test until it goes green produces overfitting: the patch satisfies that test but fails hidden acceptance tests. Checking with the tester helps; looping to tester-green is the harm.",
+   "quote": "Do not let a refine loop stop at \"tester green\". That is exactly the stopping rule that produced 63.6% overfit refinements.",
+   "limits": "The 'harm is from iterating, not checking' reading is the note author's inference.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "weak-tester-hurts",
+    "measure-checker-on-a-panel",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Overfitting rate: patches that pass the generated test but fail gold or regression tests, divided by patches that pass the generated test.",
+   "quote": "overfitting rate = patches that pass the generated test but fail gold or regression tests, divided by patches that pass the generated test.",
+   "limits": null,
+   "candidates": [
+    "pass-rate-overstates-test-adequacy",
+    "four-cell-test-outcomes",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without refinement, 50 of 229 Claude patches (21.8%) and 58 of 176 GPT-4o patches (33.0%) that passed the generated test were overfit.",
+   "quote": "Claude 50 of 229 overfit (21.8%). GPT-4o 58 of 176 (33.0%).",
+   "limits": "449 Python instances (TDD-Bench Verified), two older models, one test generator by the same authors.",
+   "candidates": [
+    "pass-rate-overstates-test-adequacy",
+    "swe-bench-passes-leak-or-weak",
+    "post-cutoff-passes-mostly-wrong"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Refinement turned 22 of 220 failing Claude instances green; 14 of those 22 (63.6%) still failed gold. Overall overfitting rose to 25.5%; apparent gain 8, net gain +5 of 449, since 2 resolved instances became unresolved.",
+   "quote": "14 of those 22 still fail gold (63.6%). Overall overfitting rose to 25.5%. Apparent gain was 8; real net gain was +5",
+   "limits": "22 instances per cell; no intervals reported.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "single-run-cells-flip-both-ways",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Showing the refiner only a pass/fail flag instead of the test did not fix overfitting: it stayed at 57-72%, and resolves dropped a little.",
+   "quote": "showing only a pass/fail flag did not fix it. Overfitting stayed at 57-72%, and resolves dropped a little.",
+   "limits": "Samples are 14-22 per cell, so rates are noisy.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Refining against the real acceptance tests raised Claude resolves only from 229 to 243; 5.8% (Claude) and 11.3% (GPT-4o) of gold-passing patches then broke regression tests, so holdouts need existing-behaviour tests too.",
+   "quote": "refining against the real acceptance tests raised Claude resolves only 229 to 243 (about 3%). 5.8% (Claude) and 11.3% (GPT-4o) of gold-passing patches then broke regression tests.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "holdout-matches-the-claim",
+    "pass-rate-overstates-test-adequacy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Allowed to edit either code or test, models mostly edited the code (Claude 18 of 22). Overfitted patches had lower coverage by the test (median under 0.8 vs 1.0); coverage as an early warning is untested.",
+   "quote": "models mostly edit the code, not the test (Claude 18 of 22). Overfitted patches had lower patch coverage by the test (median under 0.8 vs 1.0 for good patches).",
+   "limits": "The coverage warning is suggested by the authors but untested.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "dont-edit-tests-prompt-ignored"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count net gain, not apparent gain: score each item resolved or not with and without the change and count flips in both directions, since regressions are real.",
+   "quote": "count net gain, not apparent gain. Score each cell as resolved or not, both with and without the tester gene, and count flips in both directions.",
+   "limits": null,
+   "candidates": [
+    "single-run-cells-flip-both-ways",
+    "discordant-items-test",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the tester's tests read-only to the agent being tested, since a critic allowed to edit tests can move the target.",
+   "quote": "the tester's tests are a moving target if the builder can edit them. The paper's critic could edit tests. Ours should not: keep the tester's tests read-only to the builder.",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "dont-edit-tests-prompt-ignored",
+    "checker-sees-intent-not-code"
+   ]
+  }
+ ],
+ "none_reason": null
+}

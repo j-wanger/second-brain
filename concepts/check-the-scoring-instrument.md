@@ -16,6 +16,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/arxiv-org-abs-2611-04399.md: Silent Instrument Errors audits HAL and tau2-bench archives and finds ungraded runs scored as failures, doubled cost, grader actions in agent records, and a name check that fell to a default path
 - notes/items/gh-gradle-test-retry-gradle-plugin.md: grade each test-designer suite on correct implementations; if most tests fail there, blame the harness, not the agent (inferred, not tried)
 - notes/items/agents-md.md: one agent tool drops instruction files past a combined 32 KiB cap without notice, so an arm's context can silently become absent; check payload size against each tool's cap (documented, unmeasured)
+- notes/items/arxiv-org-abs-2601-13295.md: CooperBench's grader later dropped a union-merge fallback that "rewards lucky non-overlap", so published numbers and the current grader differ (from code comments, unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -36,3 +37,6 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b12: hand-audit-automatic-matcher (technique) attached; statement unchanged
 - 2026-11-16 b12: judge-missed-most-human-flags (evidence+) attached from DriftBench; statement unchanged
 - 2026-11-16 f-b11: two-metric-definitions-neither-reproduced dropped as project content and pin-one-metric-definition (technique) attached in its place (verifier b11); statement unchanged
+- 2026-11-16 b13: refined with CooperBench; released-items-ungradeable and standing-gradeability-sweep attached; store-trial-count-per-cell attached from tau-bench; statement unchanged
+- 2026-11-16 b13: early-stop-metric-credits-useless-critic (evidence+) attached; statement unchanged
+- 2026-11-16 b13: confirmed-hack-rule (technique) attached; statement unchanged

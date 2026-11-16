@@ -1,0 +1,95 @@
+{
+ "source": "notes/items/arxiv-org-abs-2502-01619.md",
+ "in_scope": true,
+ "summary": "UTGen/UTDebug paper on generating unit tests for automated debugging, measuring the trade-off between bug-exposing inputs and correct expected outputs and guarding feedback with voting and backtracking.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Model-written tests used as feedback need two properties scored together: the input exposes the bug and the expected output is right. A wrong expected value sends the debugger to 'fix' correct code.",
+   "quote": "\"Attack rate\" means the input exposes the bug. \"Output accuracy\" means the expected value is right. A test with a wrong expected value sends the debugger to \"fix\" correct code.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "checker-sees-intent-not-code",
+    "weak-tester-hurts",
+    "joint-success-on-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Qwen2.5 7B: random tests reached 26% attack and 57% output accuracy; tests prompted to fail reached 40% attack but only 41% output accuracy. Asking for a failing test worsens expected-output prediction.",
+   "quote": "random tests reach 26% attack and 57% output accuracy. Tests prompted to fail reach 40% attack but only 41% output accuracy.",
+   "limits": "Hardest split, one 7B model, single-function Python benchmarks.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "checker-sees-intent-not-code",
+    "oracle-follows-buggy-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Even after training, about 41% of expected outputs were wrong on the hard split for the 32B model; frontier models alone write tests that are both failing and correct only about a third of the time.",
+   "quote": "Frontier models alone write tests that are both failing and correct only about a third of the time.",
+   "limits": "The 41% figure is the note author's arithmetic from Table 1.",
+   "candidates": [
+    "weak-tester-hurts",
+    "measure-checker-on-a-panel",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Output voting: predict each test's expected output 8 times at temperature 0.8 and keep the test only if the top answer passes a vote threshold (more than 50%).",
+   "quote": "For each test input the model predicts the output 8 times at temperature 0.8. The test is kept only if the top answer reaches a vote threshold (paper: more than 50%).",
+   "limits": "Multiplies tester cost by about 8.",
+   "candidates": [
+    "weak-tester-hurts",
+    "test-admission-gate",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validation and backtracking: after each debugger edit, run all generated tests and revert the edit if the pass rate on the whole set falls; stop when all pass, with a round cap.",
+   "quote": "After its edit, the code runs against all generated tests (n=3). The edit is reverted if the pass rate on the whole set falls.",
+   "limits": "Without a round cap the loop can cycle on a test with a wrong expected value (note's inference); they use 3 rounds.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "weak-tester-hurts",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation (Qwen2.5 7B, MBPP+Fix, 3 rounds): removing voting cost 11.4 points with UTGen tests and 4.0 with random tests; removing backtracking cost 3.2 and 2.2. Without validation models overfit to the feedback test.",
+   "quote": "removing voting costs 11.4 points for UTGen and 4.0 for random tests. Removing backtracking costs 3.2 and 2.2.",
+   "limits": "Small single-function Python problems; transfer to larger code unverified.",
+   "candidates": [
+    "ablation-ladder",
+    "weak-tester-hurts",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "GPT-4o as debugger scored 59.7 with UTGen tests, 45.9 with prompted tests and 34.7 with no tests.",
+   "quote": "GPT-4o as debugger scores 59.7 with UTGen tests, 45.9 with prompted tests, 34.7 with no tests (Table 5).",
+   "limits": "HumanEval/MBPP single-function problems; debugger sees the function.",
+   "candidates": [
+    "weak-tester-hurts",
+    "self-correction-needs-external-signal",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The paper says an edit is accepted only if the pass rate rises, but the code reverts only on a strict drop, so ties are kept.",
+   "quote": "the paper says an edit is accepted only if the pass rate rises, but the code reverts only on a strict drop, so ties are kept (from reading the code).",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument"
+   ]
+  }
+ ],
+ "none_reason": null
+}

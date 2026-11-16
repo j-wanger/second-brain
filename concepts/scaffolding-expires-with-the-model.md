@@ -33,3 +33,5 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 b11: memory-strategy-ranking-flips-by-model attached (MemDelta); statement unchanged
 - 2026-11-16 b12: refined and bounded with Vercel's tool-removal post; fewer-tools-same-model-faster attached; statement unchanged
 - 2026-11-16 b12: bounded with the zero-numerators paper; statement unchanged
+- 2026-11-16 b13: multi-agent-gain-ends-at-capability and multi-agent-helped-only-weak-model (evidence+) attached from the agent-scaling study; statement unchanged
+- 2026-11-16 b13: critic-flips-below-random-on-new-model (evidence+) attached; statement unchanged

@@ -43,3 +43,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b11: verify-at-stop-before-pr (technique) attached; statement unchanged
 - 2026-11-16 b12: layer-scanners-with-disjoint-coverage (technique) attached; statement unchanged
 - 2026-11-16 b12: refined with the Remote Control docs; statement unchanged
+- 2026-11-16 b13: unsafe-acts-follow-blocking-evidence (evidence+) attached from ImpasseBench; statement unchanged

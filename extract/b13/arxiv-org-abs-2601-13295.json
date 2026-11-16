@@ -1,0 +1,121 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-13295.md",
+ "in_scope": true,
+ "summary": "CooperBench paper and code measuring whether two coding agents can coordinate on overlapping features in one repo, against a solo agent doing both.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Splitting one piece of work between peer agents that change the same code costs more than it adds; compare any multi-agent setup with a single agent doing all the work at the same total budget.",
+   "quote": "The real claim is that a second agent costs more than it adds today.",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents",
+    "cost-beside-accuracy",
+    "same-writer-full-input-control"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Leading models scored about 25% in cooperative mode, about half their solo rate (abstract: 30% lower); the gap was largest at middle difficulty.",
+   "quote": "leading models score about 25% in Coop, about half their Solo rate; the abstract averages it as 30% lower. The gap is largest at middle difficulty.",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With 2, 3 and 4 agents, success fell from 68.6% to 46.5% to 30.0%.",
+   "quote": "With 2, 3 and 4 agents, success falls from 68.6% to 46.5% to 30.0% (46 tasks only).",
+   "limits": "46 tasks only.",
+   "candidates": [
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing the inter-agent message tool made no significant difference to success, though it cut merge conflicts; messages took up to 20% of steps.",
+   "quote": "Removing the message tool makes no significant difference to success, though it cuts merge conflicts. Messages take up to 20% of steps.",
+   "limits": null,
+   "candidates": [
+    "share-full-traces-between-agents",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents that posted a plan in the first turn had fewer conflicts (29.4% vs 51.5%), and file paths and line numbers helped; this fixed where agents worked but not what they built.",
+   "quote": "a plan in the first turn (conflict rate 29.4% vs 51.5%), more line numbers and file paths, fewer questions. That fixes \"where\" (spatial) but not \"what\" (semantic)",
+   "limits": "Correlational, not an ablation.",
+   "candidates": [
+    "single-writer-agents",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Coordination failures: work overlap 33.2%, divergent architecture 29.7%, repetition 14.7%, unanswered questions 8.7%, unverifiable claims 4.3%, broken commitments 3.7%; causes from 50 traces: wrong partner model 42%, broken commitment 32%, communication 26%.",
+   "quote": "Causes from 50 hand-read traces: wrong model of the partner 42%, broken commitment 32%, communication 26%.",
+   "limits": "Symptom counts from a GPT-5 judge; causes from only 50 hand-read traces.",
+   "candidates": [
+    "single-writer-agents",
+    "share-full-traces-between-agents",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After publication, 24 of 199 features failed 'tests fail on base, pass on gold'; one passed 6/6 on an untouched tree, scoring for any submission; 19 more failed once a sibling's gold was present.",
+   "quote": "after publication, 24 of 199 features failed \"tests fail on base, pass on gold\". One feature passed 6/6 on an untouched tree, so it scored for any submission.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "validity-gate-before-scoring",
+    "test-admission-gate",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gradeability sweep as a standing check: every item's tests must fail on the base or planted-bug state and pass on each correct implementation, run through the grader's own runner, one sandbox per item.",
+   "quote": "Every planted bug must fail the reference test suite, and every correct implementation must pass it. Run it through the same runner the grader uses, one sandbox per item.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "validity-gate-before-scoring",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strip test files from the agent's patch before grading so an agent cannot alter the grader's tests.",
+   "quote": "Test files are stripped from agent patches before grading (`_filter_test_files`).",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Grader dropped a union-merge fallback on purpose because it rewards lucky non-overlap rather than real coordination, so published numbers and the current grader differ.",
+   "quote": "A comment says union \"rewards lucky non-overlap rather than real coordination\". So the published numbers and today's grader differ",
+   "limits": "Inferred from code comments, not re-run.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Feedback between agents should be a checkable artifact (failing test name, command, output), not prose, since unverifiable claims and broken commitments hurt coordination.",
+   "quote": "B gene, \"tester feedback form\": prose vs a checkable artifact (failing test name, command, output).",
+   "limits": "Note author's inference from the failure taxonomy; untested.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "grade-by-world-evidence"
+   ]
+  }
+ ],
+ "none_reason": null
+}

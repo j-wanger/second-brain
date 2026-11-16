@@ -1,0 +1,69 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-18161.md",
+ "in_scope": true,
+ "summary": "TRIM paper: removing test-passing but unnecessary lines (CodeSlop) from coding-agent patches by searching over the agent's edit trajectory.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent patches that pass tests carry lines left from failed attempts; define such slop behaviourally as lines that can be deleted while the patch still passes its tests, and measure it.",
+   "quote": "The authors define \"CodeSlop\" by behaviour: lines that can be deleted while the patch still passes its tests",
+   "limits": null,
+   "candidates": [
+    "single-harness-changes-shift-outcomes",
+    "cost-beside-accuracy",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Automated removal search cut 17.9-32.9% of changed lines across four agent scaffolds while the oracle pass rate moved only -1.13 to +0.94 points; SWE-Bench-Verified held 327 of 330.",
+   "quote": "Full search removed 17.9-32.9% of changed lines across four scaffolds: CrashFixer, SWE-agent, OpenHands and mini-SWE-agent.",
+   "limits": "Kernel correctness was judged by an LLM judge, weaker than SWE-Bench hidden tests; removal is only as safe as the tests used to validate it.",
+   "candidates": []
+  },
+  {
+   "kind": "finding",
+   "text": "Trajectory-guided minimisation removed as much slop as hunk-level Delta Debugging (32.9% vs 31.5%, p=0.50) with half the validations (2.6k vs 5.2k; at most 16 per bug vs 43).",
+   "quote": "Slop removed was statistically equal to a hunk-level Delta Debugging baseline (32.9% vs 31.5%, p=0.50). TRIM used half the validations: 2.6k vs 5.2k overall, and at most 16 per bug vs 43.",
+   "limits": "The trajectory approach only pays off when each validation is expensive (about 30 minutes for kernel fixes).",
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Minimise a patch hierarchically: remove whole repair attempts, then per-file groups, then single edits, one at a time in reverse order; keep a removal only if the tests still pass and the patch shrinks.",
+   "quote": "Each phase removes one unit at a time in reverse order and reruns the agent's own tests. A removal stays only if tests pass and the patch shrinks.",
+   "limits": "Validating against the agent's own tests can delete real behaviour; hidden oracle tests scored the result.",
+   "candidates": []
+  },
+  {
+   "kind": "finding",
+   "text": "Asking the agent to trim its own patch was the weakest method: it removed 2-13%, and 3.8-44.9% of attempts reintroduced the bug, touched wrong files or grew the patch.",
+   "quote": "Weakest baseline: 2-13% removed, and 3.8-44.9% of attempts reintroduced the bug, hit wrong files or grew the patch (Table III).",
+   "limits": null,
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "independent-verifier",
+    "self-audit-claims-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-Bench, 49.6% of removed lines were leftover scratch reproduction scripts and 35.8% build or config files; source files lost only 20.4% of their changed lines and tests 18.6%.",
+   "quote": "On SWE-Bench, 49.6% of removed lines were leftover scratch reproduction scripts and 35.8% were build or config files (Table IVb).",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Cheap first filter for patch slop: flag changed files outside the declared target paths, catching scratch scripts and config at zero validation cost (proposed, unmeasured).",
+   "quote": "A copy-out rule that flags changed files outside the declared target paths would catch most of that slop at zero validation cost.",
+   "limits": "Inferred by the note author, not measured.",
+   "candidates": [
+    "declared-precheck-list",
+    "enforce-advice-at-action-points",
+    "grade-in-a-separate-container"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -46,3 +46,6 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 b11: refined with MemDelta (one factor per comparison); random-retrieval-arm attached; statement unchanged
 - 2026-11-16 b12: rule-and-inverse-grid (technique) attached; statement unchanged
 - 2026-11-16 b12: refined with the persistent constraint compliance audit; statement unchanged
+- 2026-11-16 b13: count-net-not-apparent-gain (technique) attached; statement unchanged
+- 2026-11-16 b13: vary-only-the-topology (technique) attached; statement unchanged
+- 2026-11-16 b13: reverse-apply-agent-tests (technique) attached; statement unchanged

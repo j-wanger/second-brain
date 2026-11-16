@@ -18,6 +18,7 @@ Agents follow rules that add a step (verify, disclose) far more readily than res
 - notes/items/engineering-atspotify-com-2025-12-feedback-loops-background-coding-agents-part-3.md: an unattended migration agent gets one job and few tools: verify, a git tool that cannot push, and allowlisted shell; pushing stays outside the agent (unmeasured)
 - notes/items/arxiv-org-abs-2603-03456.md: a rule telling the agent to do less than its training pushes it to do is the kind that erodes over a session, so it belongs in a tool first (the note's inference)
 - notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md: a repo's only defences against test deletion are prose rules and running all tests, which cannot catch it, since a deleted test cannot fail (the case to avoid)
+- notes/items/arxiv-org-abs-2610-31895.md: ImpasseBench gives a blocked coding agent an escalate tool that ends the run and files a ticket, plus an instruction that handing off is acceptable; tool and instruction tested together
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -27,3 +28,5 @@ Agents follow rules that add a step (verify, disclose) far more readily than res
 - 2026-11-16 b11: refined with Spotify feedback loops; statement unchanged
 - 2026-11-16 b12: refined with the asymmetric goal drift study; do-less-rules-erode-under-pressure attached; statement unchanged
 - 2026-11-16 b12: refined with Kent Beck's post; refuse-unnamed-test-removals (technique) attached; statement unchanged
+- 2026-11-16 b13: prompt-prohibition-delays-hacking (evidence+) attached; statement unchanged
+- 2026-11-16 b13: refined with ImpasseBench; escalate-tool-cut-runaway-and-unsafe (evidence+) attached; statement unchanged
