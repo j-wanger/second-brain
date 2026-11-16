@@ -24,6 +24,11 @@ for d in list(C.values()) + list(V.values()) + list(H.values()):
     dup = sorted({k for k in keys if keys.count(k) > 1})
     if dup: err(d.path, f'duplicate frontmatter keys {dup} (two lanes wrote this file; merge them into one item)')
     if re.search(r'^(<<<<<<<|>>>>>>>|=======$)', d.text, re.M): err(d.path, 'merge conflict markers')
+    for l in d.overflow:
+        if len(l.split()) > 30 and not l.startswith('- +'): err(d.path, f'line past the counted ones is {len(l.split())} words (cap 30): {l[:60]}')
+    for sec in ('Implementations', 'Sources'):
+        ls = d.lines(sec)
+        if len(ls) != len(set(ls)): err(d.path, f'duplicate lines under {sec} (merge them)')
 
 # --- concepts (ideas)
 def words(s): return len(s.split())
@@ -38,7 +43,7 @@ for s, d in C.items():
     if words(d.statement) > 40: (warn if signed else err)(f, f'statement {words(d.statement)} words (cap 40)' + (' but signed off as is' if signed else '; cut words, keep the vocabulary'))
     if len(re.findall(r'[.!?](\s|$)', d.statement)) > 2: (warn if signed else err)(f, 'statement has more than 2 sentences' + (' but signed off as is' if signed else ''))
     if re.search(PERSON_WORDS, d.statement, re.I): err(f, 'statement uses "we/our/us"; state it for anyone')
-    if d.body_words > 250: err(f, f'body {d.body_words} words excluding History (cap 250); keep the 8 most distinct Implementations lines and count the rest')
+    if d.body_words > 250: err(f, f'body {d.body_words} words excluding History (cap 250; Implementations lines past the first 8 are not counted); shorten your own new text, never rewrite other sources\' lines')
     p = fm.get('parent')
     if p:
         if p not in live: err(f, f'parent "{p}" is not a live concept')
@@ -76,7 +81,7 @@ for s, d in V.items():
         if a.get('to') not in live: err(f, f'attached to "{a.get("to")}" which is not a live concept')
         if a.get('as') not in ATTACH_AS: err(f, f'attached as "{a.get("as")}" not in {sorted(ATTACH_AS)}')
     if words(d.statement) > 40: err(f, f'statement {words(d.statement)} words (cap 40)')
-    if d.body_words > 150: err(f, f'body {d.body_words} words excluding History (cap 150)')
+    if d.body_words > 150: err(f, f'body {d.body_words} words excluding History (cap 150; Sources lines past the first 6 are not counted)')
     if not d.sources(): err(f, 'no source line')
     if re.search(PROJECT_WORDS, d.text): err(f, 'project or person name in brain layer')
     if s in live: err(f, f'slug "{s}" exists both as concept and evidence')

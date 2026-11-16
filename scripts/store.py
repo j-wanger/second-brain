@@ -1,6 +1,6 @@
 # store.py: one parser for the store, used by every tool (lint, index, find, measure, build).
 import os, re, json, glob, yaml
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get('SB_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOTES = os.path.expanduser('~/na-na-research')
 P = lambda *a: os.path.join(ROOT, *a)
 REL_TYPES = {'supports', 'contrasts', 'borrows_from', 'overlaps', 'bounds'}
@@ -21,7 +21,10 @@ class Doc:
         self.sections = {}
         for s in ('\n' + body).split('\n## ')[1:]:
             head, _, rest = s.partition('\n'); self.sections[head.strip()] = [l for l in rest.split('\n') if l.startswith('- ')]
-        self.body_words = len(body.split('## History')[0].split())
+        # Lines past the first 8 Implementations / 6 Sources are kept verbatim but not counted:
+        # the Atlas shows the first ones and a count, so the cap never forces rewriting other sources' lines.
+        self.overflow = self.lines('Implementations')[8:] + self.lines('Sources')[6:]
+        self.body_words = len(body.split('## History')[0].split()) - sum(len(l.split()) for l in self.overflow)
     @property
     def live(self): return not self.fm.get('status') in ('dropped',) and not self.fm.get('merged_into')
     def lines(self, sec): return self.sections.get(sec, [])
