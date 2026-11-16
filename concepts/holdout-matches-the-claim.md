@@ -16,6 +16,7 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - notes/items/arxiv-org-abs-2611-02797.md: SelfImprove-Bench scores self-improving harnesses on a ladder: replay of earlier training tasks, unseen tasks at the same difficulty, harder ones, another game in the same capability group, a game from another group
 - notes/items/arxiv-org-abs-2611-03219.md: a harness evolver picks the winner by pass rate on the same tasks it evolved on, with no held-out split, and reports 94-100% (the case to avoid)
 - notes/items/gh-jennyzzt-dgm.md: the self-improvement diagnoser reads private test patches and results from the same task pools that score children, so selection partly fits the eval set (the case to avoid)
+- +3 more like these: notes/items/gh-proteus-evolve-proteus.md (hidden scores still used for selection; avoid); notes/items/gh-rohithreddybc-agentstats.md (each claim names its estimand); notes/items/gh-skillberry-ai-cap-evolve.md (fit rows without holdout flagged by the authors)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
@@ -32,3 +33,7 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-16 b21: freeze-experiment-then-seal (technique) attached from DSH harness evolution; statement unchanged
 - 2026-11-16 b21: split-enforced-by-the-run-tool (technique) attached from Hermit; statement unchanged
 - 2026-11-16 b21: refined with the DGM repo; statement unchanged
+- 2026-11-16 b23: refined with Proteus; statement unchanged
+- 2026-11-16 b23: refined with agentstats; statement unchanged
+- 2026-11-16 b23: sealed-split-read-once (technique) attached from RSIHub; statement unchanged
+- 2026-11-16 b23: refined with cap-evolve; the Proteus, agentstats and cap-evolve lines (all b23) folded into one counted line for room, content kept; statement unchanged

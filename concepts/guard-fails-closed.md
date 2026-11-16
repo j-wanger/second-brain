@@ -51,3 +51,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b22: validate-copy-out-paths and context-injection-failure-fails-run (technique) attached from Sandcastle; refined with Sandcastle (counted line); statement unchanged
 - 2026-11-16 b22: refined with METR inspect-agents (counted line); statement unchanged
 - 2026-11-16 b22: Sources line on context-injection-failure-fails-run (widened) and refined (counted line) from Symphony; statement unchanged
+- 2026-11-16 b23: incomplete-candidate-blocks-batch (technique) attached from Gear; statement unchanged
+- 2026-11-16 b23: score-file-via-exit-trap (technique) attached from SWE-bench Pro; statement unchanged

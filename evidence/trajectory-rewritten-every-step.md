@@ -1,0 +1,13 @@
+---
+name: Rewrite the full run record after every step
+kind: technique
+attached_to:
+  - {to: derived-knowledge-checkable-against-origin, as: technique}
+---
+In a finally block after every step, rewrite one trajectory file holding exactly the messages the model saw, cost, call count, exit status, submission, every config and a format version, so the record is current even after a crash.
+
+## Sources
+- notes/items/gh-swe-agent-mini-swe-agent.md: mini-swe-agent's save() in agents/default.py; unmeasured
+
+## History
+- 2026-11-16 b23: created from mini-swe-agent

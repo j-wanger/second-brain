@@ -1,0 +1,13 @@
+---
+name: Check a mutation's edit boundary on the real diff
+kind: technique
+attached_to:
+  - {to: guard-the-boundary-out-of-reach, as: technique}
+---
+Glob-match every path in the candidate's actual git diff, not the mutator's claim, against include and exclude lists that always exclude the evaluator and the archive. A violation is recorded as a rejected candidate with no score.
+
+## Sources
+- notes/items/gh-simple-agent-lab-rsihub.md: RSIHub's surface.py (35 lines) and the driver's child commit checks; unmeasured
+
+## History
+- 2026-11-16 b23: created from RSIHub

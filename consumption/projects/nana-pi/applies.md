@@ -110,3 +110,6 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - retry-only-on-the-cause: copy the resume guard: before a rerun green counts as a flake, check whether the failing test file is in the landed change; if it is, call it suspect and keep main red
 - preregister-runs-keep-failures: count first-attempt green legs (run_attempt) so the flake rate stays visible once reruns stop blocking lands; count one failure per commit, not per leg
 - checks-judged-by-action: a green-rate threshold needs a bound action, such as a file with two rerun passes taking the next fix slot; no daily issue, and no two-change threshold at a few lanes a day
+- retry-only-on-the-cause: one shared cleanup helper that waits only on a delete that succeeded, lets a refused delete (a live holder) fail, and prints code, path and time waited; replaces the three copies of the 5 x 100 ms policy
+- grader-surfaces-uncertainty: report a failed post-test file removal as a separate cleanup state instead of FAIL, so it stays visible without reading as an assertion failure (owner's call)
+- limits-outside-the-agent: pass the child or an exited flag to the shared tree-kill helper so it never runs taskkill on a reused pid (FEAT-006, FEAT-030), and build the taskkill path from SystemRoot if the off-PATH check flakes again

@@ -85,3 +85,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b22: Sources line on polarity-and-determinism-gate from lgtm-agent-eval-harness; statement unchanged
 - 2026-11-16 b22: first-match-regex-misclassified-failure (evidence+) attached from Node.js reliability reports; statement unchanged
 - 2026-11-16 f-b21: SWE-sweep base-test rule added to the counted line, moved from drop-tasks-unstable-over-reruns (verifier b21: same topic, not that technique); statement unchanged
+- 2026-11-16 b23: agent-rpc-over-pipes (technique) attached from pipod; statement unchanged
+- 2026-11-16 b23: bootstrap-rank-stability-biased (evidence+) attached from agentstats; statement unchanged
+- 2026-11-16 b23: capture-diff-in-finally (technique) attached from SWE-bench Pro; statement unchanged
+- 2026-11-16 b23: closed-exit-status-set (technique) attached from mini-swe-agent; statement unchanged
+- 2026-11-16 b23: refuse-pass-without-run-evidence (technique) and zero-tests-scored-resolved (evidence+) attached from the SWE-bench harness; statement unchanged

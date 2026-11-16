@@ -18,6 +18,7 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - bound: notes/items/gh-jennyzzt-dgm.md: letting the agent rewrite its whole harness drives both cost and objective hacking; a bounded edit space keeps runs comparable and cheap (unmeasured)
 - notes/items/gh-microsoft-skillopt.md: a cap on edits per step (default 4, decaying to 2) works like a learning rate; surplus edits are ranked and the top ones kept (unmeasured)
 - notes/items/gh-microsoft-skillopt.md: the gate accepts any strictly higher mean on a small selection split, with no significance test (the note's judgement; the case to avoid)
+- +4 more like these, each the note's judgement and the case to avoid: notes/items/gh-proteus-evolve-proteus.md (ties accepted, no test or pairing); notes/items/gh-quqxui-rsi-flow.md (summed gain over a threshold, no test); notes/items/gh-simple-agent-lab-rsihub.md (non-decreasing gate on a small split, no test); notes/items/gh-stanfordnlp-dspy.md (merges separately optimized components, assuming they combine independently)
 
 ## History
 - 2026-11-16 b21: created from RRSI; no idea held constraining a search's moves to keep out-of-distribution gains; hub self-improvement-stalls (noise reported as a gain)
@@ -28,3 +29,8 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-16 b21: refined with the DGM repo; statement unchanged
 - 2026-11-16 b22: refined with SkillOpt (two lines); statement unchanged
 - 2026-11-16 f-b21: DGM line made a bound (verifier b21: the source argues for bounding what may be edited, against keeping the edit space open); statement unchanged
+- 2026-11-16 b23: refined with Proteus; statement unchanged
+- 2026-11-16 b23: refined with RSI-Flow; statement unchanged
+- 2026-11-16 b23: refined with RSIHub; the Proteus, RSI-Flow and RSIHub lines (all b23) folded into one counted line for room, content kept; statement unchanged
+- 2026-11-16 b23: paired-se-gate-on-validation (technique) and verified-edits-did-not-compose (evidence+) attached from cap-evolve; statement unchanged
+- 2026-11-16 b23: refined with DSPy (counted line); statement unchanged

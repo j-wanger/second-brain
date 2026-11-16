@@ -39,3 +39,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 b21: refined with the AHE repo (counted line); statement unchanged
 - 2026-11-16 b21: hash-check-copied-grader-code (technique) attached from SWE-sweep; statement unchanged
 - 2026-11-16 b22: refined with Langfuse (counted line); statement unchanged
+- 2026-11-16 b23: trajectory-rewritten-every-step (technique) attached from mini-swe-agent; statement unchanged

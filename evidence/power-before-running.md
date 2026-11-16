@@ -11,8 +11,10 @@ From one pilot run with many repeats, split variance into spread across items an
 - notes/items/arxiv-org-abs-2411-00640.md: Adding Error Bars to Evals, Sections 3 and 5; repeats 1 to 10 at n=198 cut the detectable gap from 13.2% to 7.5%; lowering temperature is not a substitute
 - notes/items/anthropic-com-research-statistical-approach-to-model-evals.md: the post's summary: a 3-point gap at 80% power needs about 969 questions; K=4 repeats halve the variance with a two-thirds ceiling; never pool all repeats as independent answers
 - notes/items/arxiv-org-abs-2608-13867.md: Ch 1.2: state the smallest decision-changing effect, take variance from a pilot, solve for task and run counts; if the design cannot resolve the effect, give no verdict
+- notes/items/gh-rohithreddybc-agentstats.md: runs_needed; MDE as a design property only, never a post-hoc verdict
 
 ## History
 - 2026-11-16 b4: created from Adding Error Bars to Evals
 - 2026-11-16 b15: Sources line from Anthropic's statistical-evals post
 - 2026-11-16 b18: Sources line from Engineering Reliable Coding Agents; statement unchanged
+- 2026-11-16 b23: Sources line from agentstats; statement unchanged

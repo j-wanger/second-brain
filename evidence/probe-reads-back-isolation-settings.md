@@ -13,6 +13,7 @@ Keep every isolation setting of a run, such as network off or read-only mounts, 
 - notes/items/gh-nvidia-openshell.md: checks and hashes its own fence per launch; by its own comment a binding, not proof of enforcement
 - notes/items/gh-openai-codex.md: a sandbox's threat list run as recorded per-run probes; proposed
 - notes/items/gh-openhands-openhands.md: after launch, reads the port binding back and stops the container unless it is loopback
+- notes/items/gh-scaleapi-swe-bench-pro-os.md: probe tasks print network reach, reflog, stash, hooks and hidden-test visibility
 
 ## History
 - 2026-11-16 b11: created from runner-images issue 14326
@@ -21,3 +22,4 @@ Keep every isolation setting of a run, such as network off or read-only mounts, 
 - 2026-11-16 b22: Sources line from OpenShell
 - 2026-11-16 b22: Sources line from the Codex sandbox crates
 - 2026-11-16 b22: Sources line from OpenHands; the OpenShell and Codex lines shortened for room
+- 2026-11-16 b23: Sources line from SWE-bench Pro; statement unchanged
