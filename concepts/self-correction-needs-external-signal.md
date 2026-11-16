@@ -22,6 +22,7 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - notes/items/arxiv-org-abs-2606-04329.md: MPBench false-precedent class: a saved 'we always do X' from a wrong run poisons later runs with no attacker, the honest version of an ungated write
 - notes/items/anthropic-com-engineering-building-effective-agents.md: use an evaluator-optimizer loop only when feedback demonstrably improves output and the evaluator can give meaningful feedback (unmeasured)
 - +5 more like these: notes/items/arxiv-org-abs-2608-03392.md (signal conversion amplifies errors); notes/items/arxiv-org-abs-2604-04323.md (refinement adds no new knowledge, unmeasured); notes/items/gh-carlrannaberg-claudekit.md (self-review and open-todos gates rest on a generic prompt or the agent's own report, the case to avoid); notes/items/gh-msr-orchard-execcritic.md (hidden test offered via a CHECK action that never ends repair; the builder may submit anyway, unmeasured); notes/items/gh-kayba-ai-agentic-context-engine.md (avoid)
+- +7 more like these: notes/items/arxiv-org-abs-2608-03392.md (signal conversion amplifies errors); notes/items/arxiv-org-abs-2604-04323.md (refinement adds no new knowledge, unmeasured); notes/items/gh-carlrannaberg-claudekit.md (self-review and open-todos gates rest on a generic prompt or the agent's own report, the case to avoid); notes/items/gh-msr-orchard-execcritic.md (hidden test offered via a CHECK action that never ends repair; the builder may submit anyway, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion; widened with AWM from revising to learning across runs (bad labels corrupt stored lessons); further evidence from Dynamic Cheatsheet, the memory-management study (cleanest: four agents) and SWE-Bench-CL (weak)
@@ -44,3 +45,6 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-16 b30: refined with the self-evolving coding agents survey (counted line); statement unchanged
 - 2026-11-16 b30: verifier-free-harness-edits-gained (evidence-) and harness-library-ablation (evidence+) attached from Harness^2; statement unchanged
 - 2026-11-16 b31: refined with the Agentic Context Engine repo (counted line); statement unchanged
+- 2026-11-16 b34: Implementations line from the Ramp background agent post (counted in the overflow); statement unchanged
+- 2026-11-16 b34: Implementations line from the test impact analysis post (counted in the overflow); statement unchanged
+- 2026-11-16 b34: Implementations line from the second copy of the test impact analysis post (counted in the overflow); statement unchanged

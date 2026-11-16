@@ -8,6 +8,10 @@ Before computing mutation score, exclude generated tests that fail on the refere
 
 ## Sources
 - notes/items/gh-eth-sri-testsuitebench.md: paper section 3 scoring
+- notes/items/arxiv-org-abs-2610-13065.md: section 2.6; the second reference trial runs at a quarter of the CPU quota to widen race windows; reference-failing tests never count as kills
+- notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: the note applies it to generated tests: disqualify one that flips when rerun against a correct implementation, or sign-test discordance may be noise
 
 ## History
 - 2026-11-16 b27: created from TestSuiteBench
+- 2026-11-16 b34: Sources line from the TestSuiteBench paper
+- 2026-11-16 b34: Sources line from the Atlassian flakiness post

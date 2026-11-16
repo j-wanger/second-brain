@@ -8,6 +8,8 @@ Weak agent-written suites were smaller than reference suites (one about 5x small
 
 ## Sources
 - notes/items/gh-eth-sri-testsuitebench.md: paper A.6 examples: one file tested where the spec says many; a completion test that checks only length
+- notes/items/arxiv-org-abs-2610-13065.md: section 3; also notes longer specs score lower
 
 ## History
 - 2026-11-16 b27: created from TestSuiteBench
+- 2026-11-16 b34: Sources line from the TestSuiteBench paper

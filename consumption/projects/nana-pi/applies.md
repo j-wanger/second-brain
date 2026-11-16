@@ -136,3 +136,33 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - parallel-tasks-collide-in-shared-files: stop committing docs/code-map.md and docs/requirements-tree.md (73 of 90 conflicted merges touched them); keep the union merge driver off REQUIREMENTS.md, where two lanes can claim one row ID
 - selective-repair: cut lanes get a named removal list in the brief (paths and symbols that must be gone, tests that may be deleted) checked at build end, replacing the prose seat rule (named-removal-list-checked-at-end)
 - enforce-advice-at-action-points: sort each ruling and rule bullet into the five enforcement bins once; the needs-an-unwritten-check bin, ranked by recorded failures, is the candidate list for check-in-the-tool lanes (rule-enforcement-audit-bins)
+- grader-surfaces-uncertainty: review-run.mjs swallows stdin pipe errors, so a reviewer that read part of the brief can still have its verdict recorded; fail the attempt on any stdin error
+- preregister-runs-keep-failures: release() records nothing for a stalled, timed-out or nonzero-exit review attempt; append one ledger line per attempt with exit, failure class, bytes sent and reported model
+- measure-checker-on-a-panel: before cutting tests by count, plant one mutant per req: row in one module and cut only files that kill nothing unique; validity says nothing about strength
+- grader-surfaces-uncertainty: a cancelled or hung CI wait leaves no per-test evidence; report it as infrastructure, retry, never red or green
+- answers-code-reads-go-through-typed-tools: readVerdict parses free text with two regex grammars and a homoglyph table; a submit_verdict tool with an enum argument (pi.registerTool) or --json-schema for Claude leaves one failure: no verdict submitted
+- grader-surfaces-uncertainty: a test selector mapping changed files to tests through static imports abstains to the full suite on dynamic imports, built paths or repo-wide reads
+- scaffolding-expires-with-the-model: when tagging rulings and guide bullets keep or cut, start each line out and re-admit it only with a recorded failure or a counted guard firing
+- checks-judged-by-action: count per guard, hook and rule line how often it fires across lane transcripts; one that never fires over N lanes is a removal candidate
+- attribute-by-run-boundary: for each journal, ledger or state file nana-pi writes, name the later run that reads it and what it decides; no reader means cut
+- guard-the-boundary-out-of-reach: rulings and the seat guide are static text each session loads, so the seat can lose them under compaction; an agreement later lanes depend on belongs in nana-land, launch checks or CI
+- attribute-by-run-boundary: add origin, control gap and fix fields to each red-main fix and known-bug line, recorded at fix time
+- drop-stale-before-exposure: the nana-standards.md line 'regenerate and commit the map with the change' must be rewritten by the lane that changes the procedure, not deleted; a path checker cannot see it
+- grade-by-world-evidence: pi-worker should run the stop check itself and judge its own exit code and test count, since a builder's '| tail' masks the exit code
+- rerun-failures-on-same-code: compare the per-leg, per-attempt suite records CI already uploads and print files that flipped on one commit, so the main CI check says 'flake in X' instead of 'red main'
+- exceptions-retire-by-check: if a flake cannot be fixed within a day, quarantine it with an expiry date in config beside its known-bug line
+- note-what-the-record-lacks: for the code map and requirements tree, ask which reader can see only the committed copy; the land tool regenerates both on merge, so with no such reader neither should be committed
+- feedback-names-the-failure: the requirements-tree check prints only 'differs from rendered outline'; add the fixing command (npm run req:tree) to that line
+- answers-code-reads-go-through-typed-tools: all 10 unread review rounds with stored text ended with a valid final VERDICT line and failed only on a first-line label; a conflict-only rule over {LAND, SEND-BACK} read 9 of 10; 130 of 140 unread rounds have no stored text
+- guard-fails-closed: never use mention-count or lower-case substring matching on the land gate; 'I would not LAND this; LAND only after X; SEND-BACK' reads LAND by count
+- enforce-advice-at-action-points: a builder-only tool_call hook could refuse git commit until a stamp shows the brief's named checks passed on the current tree hash, replacing the preamble rule rather than sitting beside it
+- guard-fails-closed: if lanes ever select tests from CI records, changed tests always run and a stale store widens selection, never narrows it
+- rule-based-test-selection: when a test outside a change costs a lane a round, move that file into the always-run land pack and cite the incident, instead of building a history service
+- grader-surfaces-uncertainty: nana-ci-wait should report 'unavailable', never 'passed', when it cannot read a run, and name any pushed tip with no terminal run
+- feedback-names-the-failure: a builder done gate in pi-worker runs the brief's named checks at stop, feeds the failing output back as the next instruction via pi --session, offers an impossible exit with a reason, and caps rounds with its own counter
+- passing-code-still-erodes: pair a net-lines-removed target with a behaviour check: record kept commands' output on fixed inputs at base and diff at tip
+- passing-code-still-erodes: ratchet safety-marked tests per file from base to tip in test diets; fail on a drop the brief does not name
+- checks-judged-by-action: sort every reviewer finding in the round-numbered records three ways (changed code before land, became a known-bug line, dropped) with a deterministic link, not a model judge; MUST fixes measure obedience, so weigh voluntary SHOULD/NOTE uptake
+- small-always-loaded-layer: after compaction, give the seat a pointer to its full transcript and the rulings file to grep
+- passing-code-still-erodes: a deterministic CI ratchet so the test file or case count cannot rise without a named exception
+- limits-outside-the-agent: check whether timed child calls outside pi-watchdog escalate to SIGKILL; a hung child can ignore Node's default SIGTERM

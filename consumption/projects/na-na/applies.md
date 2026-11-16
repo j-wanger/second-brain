@@ -475,3 +475,7 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - small-always-loaded-layer: log per gene whether an on-request gene was opened; a gene never read is dead weight
 - freeze-memory-before-scoring: a deterministic lint rejecting proposed genes that carry filenames, magic numbers or expected outputs; the mutation proposer never sees anchor, promotion or audit bugs
 - check-the-scoring-instrument: in H, assert from trajectory and mount evidence that the absent arm had no gene file mounted or read
+- grader-surfaces-uncertainty: track H grades count only on full input, exit 0, a parsed result and a reported model matching the pinned one, with a receipt per attempt
+- ablation-ladder: reject a context variant whose on-request gene the agent never opened, by a trace check before the sign test
+- cost-beside-accuracy: a gene's cost can hide behind a pass score; log tool calls beside bugs caught for stale, at-start and absent gene states
+- build-on-what-the-workspace-holds: a 'harness source on request' context gene lets the agent read its harness's code when unsure how it behaves

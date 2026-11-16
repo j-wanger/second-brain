@@ -19,6 +19,7 @@ When a full record already exists, such as git history, rebuild views from it an
 - notes/items/code-claude-com-docs-en-remote-control.md: a status line for the owner is built from tool output (run records, verdict files, VCS state), not the agent's memory, since session-launched workers are invisible to the phone view (unmeasured)
 - notes/items/gh-orchestratorinc-agent-orchestrator.md: only facts are stored (activity state, PR, check and comment rows); display status is computed from them on every read with a fixed precedence and never stored (unmeasured)
 - +4 more like these: notes/items/go-dev-wiki-watchflakes.md (stateless; rereads dashboards); notes/items/gh-openai-symphony.md (state rebuilt from tracker and files on restart); notes/items/gh-tencent-skillhone.md (decision records, unmeasured); notes/items/docs-claude-com-en-docs-claude-code-memory.md
+- +5 more like these: notes/items/go-dev-wiki-watchflakes.md (stateless; rereads dashboards); notes/items/gh-openai-symphony.md (state rebuilt from tracker and files on restart); notes/items/gh-tencent-skillhone.md (decision records, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
@@ -36,3 +37,4 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-16 b24: refined with SkillHone (counted line); symphony and remote-control glosses shortened for room, content kept; statement unchanged
 - 2026-11-16 b31: refined with the Claude Code memory docs (counted line); statement unchanged
 - 2026-11-16 b33: overlaps relation to parallel-tasks-collide-in-shared-files added; generated-files-drove-lane-conflicts attached; statement unchanged
+- 2026-11-16 b34: Implementations lines from the Bazel source-folder post (commit a generated file only when a reader sees only the source tree; the post admits a committed copy goes stale until tests run), counted in the overflow; statement unchanged

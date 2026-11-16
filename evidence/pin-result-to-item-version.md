@@ -8,6 +8,8 @@ Version each test item: an edit closes the current row and writes a new one. Eac
 
 ## Sources
 - notes/items/gh-langfuse-langfuse.md: Langfuse dataset items carry validFrom and validTo; experiment rows store the item version and expected output; unmeasured
+- notes/items/arxiv-org-abs-2610-33389.md: Sec. IV-D; a repaired input gets a new version and input hash, old predictions are not reused for it
 
 ## History
 - 2026-11-16 b22: created from Langfuse
+- 2026-11-16 b34: Sources line from OneCodeReviewBench

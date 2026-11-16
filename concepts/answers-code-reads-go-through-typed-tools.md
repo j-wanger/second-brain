@@ -19,6 +19,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - notes/items/gh-mattpocock-sandcastle.md: answers come as the last tagged block in stdout, validated strictly against a schema with no tolerant parsing, and a failure carries the session id for a resume (the text route, hardened; unmeasured)
 - notes/items/alignment-openai-com-scaling-code-verification.md: a reviewer plugin passes a strict verdict schema; the core still parses free text
 - notes/items/arxiv-org-abs-2608-09290.md: the filter must call one of two tools, analysis field first; the order is called load-bearing (unmeasured)
+- +2 more like these: notes/items/arxiv-org-abs-2610-33389.md; notes/items/boundaryml-com-blog-schema-aligned-parsing.md (refuse only when two locations name different allowed values)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -40,3 +41,5 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b32: refined with OpenAI's code-verification post; statement unchanged
 - 2026-11-16 b32: json-mode-skipped-reasoning, schema-in-prompt-cut-math-scores and parse-failures-not-the-format-gap (evidence-), json-fine-on-classification and structured-output-rerun-equal-or-better (evidence+), answer-in-prose-then-convert (technique) attached from "Let Me Speak Freely?"; statement unchanged
 - 2026-11-16 b33: refined with OpenCodeReview (revmux gloss shortened for room); statement unchanged
+- 2026-11-16 b34: Implementations line from OneCodeReviewBench; statement unchanged
+- 2026-11-16 b34: Implementations line from the schema-aligned parsing study; the list passed 8 lines, so the OneCodeReviewBench line joined the overflow count; statement unchanged

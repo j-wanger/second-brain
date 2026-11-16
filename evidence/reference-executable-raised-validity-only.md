@@ -8,6 +8,8 @@ Giving the test-writing agent the reference executable raised validity from 94.4
 
 ## Sources
 - notes/items/gh-eth-sri-testsuitebench.md: Table 4; CLI programs; transfer elsewhere unverified
+- notes/items/arxiv-org-abs-2610-13065.md: Table 4 ablation
 
 ## History
 - 2026-11-16 b27: created from TestSuiteBench
+- 2026-11-16 b34: Sources line from the TestSuiteBench paper

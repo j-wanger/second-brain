@@ -16,6 +16,7 @@ Knowledge moves up layers as it proves useful, and detail moves back down when i
 - notes/items/arxiv-org-abs-2508-00031.md: GCC keeps a roadmap, milestone summaries and a full step log on disk; the agent reads back at the resolution it needs (latest summary by default, log on request)
 - notes/items/arxiv-org-abs-2512-13564.md: memory survey names multi-turn state folding as in-window working memory; GCC beat a folding baseline by 2 to 6 points, suggesting folding without a link back loses detail
 - notes/items/gh-openclaw-openclaw.md: daily notes are indexed for search, not injected, except today's and yesterday's; a scheduled sweep promotes items to curated memory only when score, recall count and query diversity thresholds pass, untrusted candidates excluded (thresholds unmeasured)
+- notes/items/claude-com-blog-agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-a.md: an append-only lessons file is read at the start of every on-call investigation, and repeated patterns are promoted into a skill (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -28,3 +29,4 @@ Knowledge moves up layers as it proves useful, and detail moves back down when i
 - 2026-11-16 b14: retire-doc-lines-by-failure-log (technique) attached from codemyrules; statement unchanged
 - 2026-11-16 b14: recall-line-to-raw-output (technique) attached from rtk; statement unchanged
 - 2026-11-16 b31: refined with OpenClaw; statement unchanged
+- 2026-11-16 b34: Implementations line from the test impact analysis post; statement unchanged

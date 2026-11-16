@@ -22,6 +22,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md: ReviewBench's online precision for a code reviewer is the addressed rate, the share of comments the author acted on
 - +3 more like these: notes/items/gh-nodejs-reliability.md (a green-rate line needs a rule acting on it, unmeasured); notes/items/gh-neu-se-llmorpheus.md (trivial logging mutants nobody acts on; avoid); notes/items/docs-github-com-en-copilot-concepts-agents-copilot-memory.md (lookup tool, unmeasured)
 - +5 more like these: notes/items/arxiv-org-abs-2501-15134.md; notes/items/alignment-openai-com-scaling-code-verification.md (precision over recall; unmeasured); notes/items/abseil-io-resources-swe-book-html-ch23-html.md (a flaky failure is a spurious page); notes/items/gh-nodejs-reliability.md (a green-rate line needs a rule acting on it, unmeasured); notes/items/gh-neu-se-llmorpheus.md (trivial mutants nobody acts on; avoid)
+- +4 more like these: notes/items/gh-nodejs-reliability.md (a green-rate line needs a rule acting on it, unmeasured); notes/items/gh-neu-se-llmorpheus.md (trivial logging mutants nobody acts on; avoid)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -45,3 +46,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b32: failure-history-best-predictor (evidence+) attached from Predictive Test Selection; statement unchanged
 - 2026-11-16 b32: refined with BitsAI-CR (counted line); review-filter-traded-recall and pruning-ignored-rules-raised-action (evidence+), outdated-rate-from-version-control and rule-blocker-and-comment-dedupe (technique) attached; statement unchanged
 - 2026-11-16 b32: llm-review-resolution-below-human and actionability-filter-beat-llm-judge (evidence+) attached from RovoDev Code Reviewer; statement unchanged
+- 2026-11-16 b34: Implementations lines from the Bugbot post (per-rule acceptance rate; counts beside the rate), counted in the overflow; statement unchanged

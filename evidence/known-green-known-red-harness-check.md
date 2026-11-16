@@ -8,6 +8,8 @@ Before any model runs, score the harness on one control that must pass in full a
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-28667.md: the study's pre-run validation; the note proposes the same for flake records
+- notes/items/arxiv-org-abs-2611-06946.md: E1 calibration on known-correct patches and unfixed baselines; per run it also asserts the same input hash, model, effort and baseline tree, and never regrades a turn that already saw feedback
 
 ## History
 - 2026-11-16 b27: created from the independent verifier study
+- 2026-11-16 b34: Sources line from the software-factory boundary study

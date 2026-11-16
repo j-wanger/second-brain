@@ -15,9 +15,11 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - notes/items/gh-oven-sh-bun-blob-main-test-flaky-tests-txt.md: hand-kept flake counts drifted into three formats with nothing checking them; compute counts from CI records instead (the case to avoid)
 - notes/items/martinfowler-com-articles-rise-test-impact-analysis-html.md: a generated test map stays out of developers' commits: only one CI job may write it, or it is rebuilt on each build; the committed map's author says its format will not scale
 - notes/items/arxiv-org-abs-2609-00006.md: tests that pin inventory (counts, exact strings, lists) decay fast while tests pinning structure endure, which could order test deletions (inferred analogy, unmeasured)
+- bound: notes/items/arxiv-org-abs-2611-09802.md: a stale procedure line names no missing file, so no path check against the record catches it; correct it in the change that moves the procedure (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from matklad's ARCHITECTURE.md as a child of note-what-the-record-lacks; adds rate of change as the test for what a hand note may hold
 - 2026-11-16 b8: refined with Bun's flaky-tests list; statement unchanged
 - 2026-11-16 b24: refined with Test Impact Analysis; statement unchanged
 - 2026-11-16 b33: refined with the Harness Engineering source study; inventory-claims-decayed-structure-held attached; statement unchanged
+- 2026-11-16 b34: bound line from the stale instruction files study; statement unchanged
