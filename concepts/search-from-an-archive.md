@@ -15,13 +15,13 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 
 ## Implementations
 - notes/items/arxiv-org-abs-2505-22954.md, notes/items/gh-jennyzzt-dgm.md: Darwin Godel Machine keeps every agent that compiles as a chain of patches and samples parents by score times a bonus decaying per child
-- notes/items/arxiv-org-abs-2507-19457.md: GEPA keeps every candidate that leads on some validation instance, prunes dominated ones, and samples parents by how many instances each leads; merging two descendants of a shared ancestor added about 2%
+- notes/items/arxiv-org-abs-2507-19457.md: GEPA keeps every candidate leading on some validation instance, prunes dominated ones, samples parents by instances led; merging two descendants of a shared ancestor added about 2%
 - notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness keeps every candidate's code, scores and traces with no selection rule; the proposer picks (unmeasured)
 - bound: notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: a ported archive loop's gain was mostly one obvious fix and partly selection noise
 - notes/items/arxiv-org-abs-2510-09023.md: an attack search keeps a MAP-Elites grid binned by length and diversity, one elite per cell, and a mutator sees eight sampled past candidates with scores
-- notes/items/arxiv-org-abs-2506-13131.md: AlphaEvolve keeps programs in a MAP-Elites grid mixed with islands, has a cheap model propose in volume and a stronger one rarely, and co-evolves its prompts scored by the same evaluator
-- notes/items/arxiv-org-abs-2509-19349.md: ShinkaEvolve keeps an island archive, samples parents by weight and, when no correct program exists, repairs an incorrect one; it reached circle packing in fewer than 150 evaluations
-- +5 more like these: notes/items/arxiv-org-abs-2603-02766.md; notes/items/gh-algorithmicsuperintelligence-openevolve.md (island grids, unmeasured); notes/items/gh-human-agent-society-reef.md (archive committed per step); notes/items/gh-microsoft-skillopt.md (no archive); notes/items/gh-proteus-evolve-proteus.md (never deletes)
+- notes/items/arxiv-org-abs-2506-13131.md: AlphaEvolve keeps programs in a MAP-Elites grid mixed with islands; a cheap model proposes in volume, a stronger one rarely; prompts co-evolve under the same evaluator
+- notes/items/arxiv-org-abs-2509-19349.md: ShinkaEvolve keeps an island archive, samples parents by weight and, when no correct program exists, repairs an incorrect one, reaching circle packing in fewer than 150 evaluations
+- +5 more like these: notes/items/arxiv-org-abs-2603-02766.md (top-3 by one score; code default picks only the best; avoid); notes/items/gh-algorithmicsuperintelligence-openevolve.md (island grids, unmeasured); notes/items/gh-human-agent-society-reef.md (archive committed per step); notes/items/gh-microsoft-skillopt.md (no archive); notes/items/gh-proteus-evolve-proteus.md (never deletes)
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine; no hub's problem fits (closest store-fills-with-the-wrong-things); proposal self-improvement-stalls
@@ -54,3 +54,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 b23: asymmetric-bandit-over-mutators (technique) attached from the ShinkaEvolve repo; statement unchanged
 - 2026-11-16 b26: refined with EvoSkill; statement unchanged; evolved-skills-raised-qa-scores (evidence+) attached
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 5 lines counted
+- 2026-11-16 f-b26: EvoSkill counted-line entry qualified as the case to avoid (verifier b26, logs 3289-3290): its frontier is a top-3 list by one score and its code default selects only the best; evolved-skills-raised-qa-scores and union-of-cells-covers-more-bugs detached (logs 3295, 3341); GEPA, AlphaEvolve and ShinkaEvolve lines reworded for room, content kept; statement unchanged

@@ -9,7 +9,9 @@ Score each item resolved or not both with and without the change and count flips
 ## Sources
 - notes/items/arxiv-org-abs-2511-16858.md: refinement's apparent gain of 8 was a net gain of +5, since 2 resolved instances became unresolved
 - notes/items/gh-skillberry-ai-cap-evolve.md: the gate records by name which tasks a candidate broke and which it fixed
+- notes/items/gh-quqxui-rsi-flow.md: a round reran only the original failures, so 57 original successes went unscored and no regression conclusion was possible (the case to avoid)
 
 ## History
 - 2026-11-16 b13: created from the SWE-bench test-overfitting study
 - 2026-11-16 b23: Sources line from cap-evolve; statement unchanged
+- 2026-11-16 f-b23: Sources line from RSI-Flow as the case to avoid, moved from rescore-earlier-tasks-after-evolving (verifier b23, log 2861); statement unchanged

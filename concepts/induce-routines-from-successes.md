@@ -40,3 +40,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 b16: refined with ShinkaEvolve; statement unchanged
 - 2026-11-16 b18: distilled-record-gain-within-noise (evidence+) and four-field-experience-record (technique) attached from VibeMemBench; statement unchanged
 - 2026-11-16 b19: overlaps relation to search-memory-as-tested-factors added (ExpEvolve); statement unchanged
+- 2026-11-16 f-b26: evolved-skills-raised-qa-scores (evidence+) attached from EvoSkill, moved from search-from-an-archive (verifier b26, log 3295); statement unchanged

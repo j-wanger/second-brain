@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:
+  - {to: time-bound-measures-the-platform, type: overlaps, why: "shared: a failing test should name the change that broke it, not its surroundings; differs: here the confound is shared seed data, there the platform's launch cost inside a timed window"}
   - {to: fork-state-per-stage, type: overlaps, why: "shared: isolate state so one failure cannot spoil another measurement; differs: this keeps each test off shared mutable data, not stages on snapshot copies"}
   - {to: build-on-what-the-workspace-holds, type: contrasts, why: "that idea reuses declared project fixtures; this one warns against a shared mutable world that other changes alter"}
 ---
@@ -18,3 +19,4 @@ A test that depends on a relationship creates the data it asserts on, and change
 - 2026-11-16 b11: created from The Test Suite Was the Incident; partial overlap with fork-state-per-stage
 - 2026-11-16 b14: filters-carry-inline-tests (technique) attached from rtk; statement unchanged
 - 2026-11-16 b24: take-launches-out-of-timed-window (technique) attached from Szorc's Surprisingly Slow; statement unchanged
+- 2026-11-16 f-b24: take-launches-out-of-timed-window (technique) detached and moved to the new idea time-bound-measures-the-platform (verifier b24, logs 3045-3046); overlaps relation added; statement unchanged

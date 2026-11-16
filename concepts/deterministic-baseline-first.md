@@ -66,3 +66,6 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b25: refined with ACH (counted line; three glosses shortened for room); kill-gated-test-admission (technique) and ach-mutant-funnel (evidence+) attached; statement unchanged
 - 2026-11-16 b26: refined with PROBE; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 16 lines counted
+- 2026-11-16 f-b25: llm-mutants-reproduced-real-bugs changed from evidence+ to evidence- (verifier b25, log 3168): the model step did what rule operators cannot; statement unchanged
+- 2026-11-16 f-b25: edit-format-raised-patch-apply (evidence+) attached from SWT-Bench, moved from answers-code-reads-go-through-typed-tools (verifier b25, log 3173); statement unchanged
+- 2026-11-16 f-b26: verifier b26 (log 3327): records that b26 shortened the Stripe line; its clause on code autofixes for known CI failure types is present in the current line; statement unchanged

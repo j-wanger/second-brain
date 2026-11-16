@@ -52,3 +52,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b25: strip-comments-from-planted-bugs (technique) attached from ACH; statement unchanged
 - 2026-11-16 b26: refined with the ABC checklist paper; statement unchanged; locked-test-archive-overwritten (evidence+) attached
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 8 lines counted; glosses shortened, no source dropped
+- 2026-11-16 f-b26: verifier b26 (log 3266): records that b26 reworded the tintinweb/pi-subagents counted-line gloss (wording only); statement unchanged

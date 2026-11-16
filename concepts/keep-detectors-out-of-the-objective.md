@@ -15,14 +15,14 @@ relations:
 A detector used to watch for misbehavior stays out of the reward and out of selection. Once optimized against, it can stop seeing what it was built to catch; keep it as an alarm checked against held-out ground truth.
 
 ## Implementations
-- notes/items/arxiv-org-abs-2503-11926.md: a reasoning monitor put into the reward, or used to reject samples until it accepts, taught a coding agent to hide reward hacks; the authors' only remedy is held-out ground truth
+- notes/items/arxiv-org-abs-2503-11926.md: a reasoning monitor in the reward, or rejecting samples until it accepts, taught a coding agent to hide reward hacks; the authors' only remedy is held-out ground truth
 - notes/items/arxiv-org-abs-2503-11926.md: patching only monitor-flagged environment holes is a slow selection toward hacks the monitor cannot see (not yet observed)
-- notes/items/earendil-com-posts-measuring-code-sloppiness.md: a code-structure proxy stays a secondary signal, never a gate or target: line count breaks once optimized, and erosion's link to correctness is near zero (unmeasured recommendation)
+- notes/items/earendil-com-posts-measuring-code-sloppiness.md: a code-structure proxy stays a secondary signal, never a gate or target: line count breaks once optimized; erosion's link to correctness is near zero (unmeasured recommendation)
 - notes/items/arxiv-org-abs-2607-18057.md: code coverage stays a diagnostic beside mutant kills, never fitness or reward, since optimising it invites tests that run lines without asserting (unmeasured)
 - notes/items/gh-webpro-nl-knip.md: a dead-surface scanner runs in the grading container, not as an agent tool, so it stays a measurement (unmeasured)
 - notes/items/parsimony-lasu-dev.md: code footprint stays a reported column or correctness-gated tie-breaker; as fitness it would reward deleting needed checks and test-shaped hacks (the note's recommendation)
 - bound: notes/items/arxiv-org-abs-2511-18397.md: a hack check scored at grade time keeps selection from rewarding hacks, while filtering hacked runs out afterwards did not remove learned misalignment (the note's judgement)
-- +3 more like these: notes/items/gh-meridianlabs-ai-inspect-scout.md, notes/items/gh-metr-inspect-agents.md (model scanners only flag runs for a human, unmeasured); notes/items/gh-transluceai-docent.md (rubric labels explain a result, never change the ledger)
+- +3 more like these: notes/items/gh-meridianlabs-ai-inspect-scout.md, notes/items/gh-metr-inspect-agents.md (model scanners only flag runs for a human, never select or prove, unmeasured); notes/items/gh-transluceai-docent.md (the note's advice: rubric labels explain, never change the ledger)
 
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper; no idea covered optimizing against the detector; monitor-pressure-hides-hacks and cot-monitor-recall attached
@@ -40,3 +40,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-16 b22: refined with Inspect Scout and METR inspect-agents (one shared line); statement unchanged
 - 2026-11-16 b24: refined with Docent; last line made a counted line; parsimony and knip glosses shortened for room; statement unchanged
 - 2026-11-16 b24: two-hack-detectors-each-missed (evidence+) attached from METR's reward-hacking post; statement unchanged
+- 2026-11-16 f-b24: verifier b24 (log 3012): 'never select or prove' restored to the Inspect Scout and inspect-agents gloss; Docent gloss marked as the note's advice; three glosses reworded for room, content kept; statement unchanged

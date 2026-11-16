@@ -98,3 +98,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b25: refined with TDD-Bench Verified (counted line; two glosses shortened for room); Sources line on reference-solution-run; statement unchanged
 - 2026-11-16 b26: refined with the ABC checklist paper; statement unchanged; five findings attached
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 11 lines counted; glosses shortened, no source dropped
+- 2026-11-16 f-b25: mutation-cap-adds-uncertainty detached and marked dropped (verifier b25, log 3185): a disclosed, quantified cap is not a silent instrument failure; its numbers kept on state-the-score-rule; statement unchanged

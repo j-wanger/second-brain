@@ -58,3 +58,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b25: refined with TestGen-LLM's qodo-cover reimplementation (counted line; two glosses shortened for room); statement unchanged
 - 2026-11-16 b26: refined with Anchored Self-Play; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 7 lines counted
+- 2026-11-16 f-b26: verifier b26 (log 3365): records that b26 reworded the claudekit counted-line gloss (wording only); statement unchanged

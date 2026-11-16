@@ -1,5 +1,6 @@
 ---
 name: Tests an agent wrote while building a project were not weaker than human tests
+status: dropped
 kind: finding
 attached_to:
   - {to: independent-verifier, as: evidence-}
@@ -11,3 +12,4 @@ Tests Claude wrote while building a project caught 96.6% of historical reverts, 
 
 ## History
 - 2026-11-16 b26: created from the Claude-authored tests study
+- 2026-11-16 f-b26: marked dropped (verifier b26, log 3374): human project tests are also written by the code's authors, so the comparison is maker against maker and cannot limit independent-verifier; no other idea's statement is tested by it

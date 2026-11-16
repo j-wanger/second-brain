@@ -2,7 +2,7 @@
 name: Take process launches out of a test's timed window
 kind: technique
 attached_to:
-  - {to: tests-own-their-data, as: technique}
+  - {to: time-bound-measures-the-platform, as: technique}
 ---
 When a test bounds wall-clock time around process launches, it measures the operating system, not the code. Measure the platform's launch floor and print it beside flake reports; assert the event instead of elapsed time, or call in-process.
 
@@ -11,3 +11,4 @@ When a test bounds wall-clock time around process launches, it measures the oper
 
 ## History
 - 2026-11-16 b24: created from Szorc's Surprisingly Slow
+- 2026-11-16 f-b24: moved from tests-own-their-data, which is about shared seed data, to the new idea time-bound-measures-the-platform (verifier b24, logs 3045-3046); statement unchanged

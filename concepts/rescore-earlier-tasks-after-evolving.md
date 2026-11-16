@@ -13,8 +13,8 @@ Applied to an agent improved over a sequence of task types: re-score every earli
 
 ## Implementations
 - notes/items/arxiv-org-abs-2611-03219.md: evolve a harness on dataset A, then on dataset B for 5 more rounds, re-scoring A at the start and after rounds 3 and 5; forgetting is the relative drop on A
-- notes/items/gh-quqxui-rsi-flow.md: a Terminal-Bench round reran only the original failures, so 57 original successes went unscored and no regression conclusion was possible (the case to avoid; the code records it)
 
 ## History
 - 2026-11-16 b20: created from the continual harness-evolution paper; score-final-state covers turns within one run, not a harness evolved across task types
 - 2026-11-16 b23: refined with RSI-Flow; statement unchanged
+- 2026-11-16 f-b23: verifier b23 (log 2861): RSI-Flow line removed; it reran only one benchmark's failures, uncounted regressions within one task set, not forgetting across task types; moved to count-net-not-apparent-gain; statement unchanged
