@@ -17,6 +17,9 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - notes/items/gh-jsdom-jsdom.md: a conformance suite's ledger gives each expected non-pass a reason, and a test that passes while marked fail is reported as an error, so the ledger cannot go stale silently
 - notes/items/gh-nodejs-reliability.md: a flaky test unfixed for a month gets a FLAKY entry in a status file, so its failure reports as TODO and the build passes; 25 entries, no retirement check described (the case to avoid)
 - notes/items/gh-mizchi-mutator.md: mutator records accepted equivalent mutants with a reason in a committed file and reports entries gone stale (unmeasured)
+- notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: Flakinator moves a flagged test out of the blocking pipeline but keeps running it elsewhere, and reintroduces it after a configured healthy period (vendor claim; period not given)
+- notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: Bitbucket's shipped quarantine is only metadata the build must turn into a skip, with no documented automatic exit; such lists rot (the case to avoid)
+- notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: give each quarantine entry an expiry date in config, so on expiry the test rejoins the blocking set without anyone remembering (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)
@@ -29,3 +32,6 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 b22: refined with Node.js reliability reports; statement unchanged
 - 2026-11-16 b28: refined with mutator; statement unchanged
 - 2026-11-16 b28: hand-kept-flake-list-grows (evidence+) attached; statement unchanged
+- 2026-11-16 b34: Implementations line from the Atlassian flakiness post; statement unchanged
+- 2026-11-16 b34: second Implementations line from the same post; statement unchanged
+- 2026-11-16 b34: third Implementations line from the same post; statement unchanged

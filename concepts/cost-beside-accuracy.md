@@ -19,7 +19,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - notes/items/anthropic-com-engineering-building-effective-agents.md: voting may raise a catch rate by volume alone, so it is scored on efficiency too (inferred)
 - notes/items/arxiv-org-abs-2607-12161.md: judges compression tools only by paired end-to-end billed cost at equal success; ratio framings inverted verdicts on small subsets
 - notes/items/konghq-com-blog-engineering-how-we-used-agentic-ai-to-fix-kong-gateways-flakiest.md: reports 12 of 15 flaky tests fixed beside 4 to 5 hours and 100k to 200k tokens each, but no dollar cost or baseline (self-report)
-- +6 more like these: notes/items/arxiv-org-abs-2610-03675.md (score per dollar); notes/items/arxiv-org-abs-2610-36114.md (extra work first); notes/items/arxiv-org-abs-2611-07238.md (waste apart from bill); notes/items/gh-maximerobeyns-self-improving-coding-agent.md; notes/items/gh-openai-symphony.md; notes/items/martinfowler-com-articles-rise-test-impact-analysis-html.md (given hardware, run all tests rather than select; unmeasured)
+- +7 more like these: notes/items/arxiv-org-abs-2610-03675.md (score per dollar); notes/items/arxiv-org-abs-2610-36114.md (extra work first); notes/items/arxiv-org-abs-2611-07238.md (waste apart from bill); notes/items/gh-maximerobeyns-self-improving-coding-agent.md; notes/items/gh-openai-symphony.md; notes/items/martinfowler-com-articles-rise-test-impact-analysis-html.md (given hardware, run all tests rather than select; unmeasured)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -55,3 +55,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b30: cache-credited-input (technique) attached from Skill Blocks; statement unchanged
 - 2026-11-16 b30: orchestration-sign-by-model-habit and budget-match-closed-little-gap (evidence+) attached from Same Context, Different Agents; statement unchanged
 - 2026-11-16 b30: failed-runs-overspend (evidence+) attached from TokenEconomizer; statement unchanged
+- 2026-11-16 b34: Implementations line from the stale instruction files study (counted in the overflow); statement unchanged

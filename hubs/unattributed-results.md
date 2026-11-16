@@ -8,6 +8,7 @@ When a system with several parts scores higher or fails, you cannot tell which p
 
 ## Ideas
 - ablation-ladder
+- attribute-by-run-boundary
 - fork-state-per-stage
 - label-first-unrecoverable-step
 - record-harness-version

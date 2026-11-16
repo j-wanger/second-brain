@@ -18,6 +18,7 @@ Record where each memory entry came from. Accept writes only from trusted source
 - notes/items/arxiv-org-abs-2606-04329.md: MPBench proposes scoped write policies, provenance on every write, source-aware retrieval and compaction filters that split trusted from untrusted text
 - notes/items/arxiv-org-abs-2606-30306.md: AOEP-v0 event log carries a provenance tier and permission epoch per operation; the survey names provenance preservation an invariant
 - notes/items/arxiv-org-abs-2607-10113.md: admission is the selection step of a skill library; store why each skill was admitted, or the library becomes append-only memory (unmeasured)
+- notes/items/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-we-scaled.md: mined claims carry a provenance tag and count, such as "(seen 2x, unverified)", before a repeating pattern is promoted into a skill (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MPBench
@@ -28,3 +29,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-16 f-b14: trust-tier-channels detached and moved to the new idea content-keeps-its-trust-tier (verifier b14); overlaps relation added; statement unchanged
 - 2026-11-16 b28: promote-memory-by-distinct-people (technique) attached; statement unchanged
 - 2026-11-16 b30: refined with the skill-library lifecycle survey; statement unchanged
+- 2026-11-16 b34: Implementations line from the on-call kit; statement unchanged

@@ -14,6 +14,7 @@ When what an agent needs already sits in its workspace, such as project fixtures
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-36584.md: Req2Test-Bench: one prompt paragraph to set up every precondition through the project's fixtures, helpers and entry points; and the agent's own passing tests for smaller prerequisite requirements handed to a retry
+- notes/items/builders-ramp-com-post-why-we-built-our-background-agent.md: the agent reads its own harness's source to learn how it behaves rather than guess (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from Req2Test-Bench; no existing idea prescribes using information already in reach (abstain-when-unsupported covers information never given); fixture-grounded-setup, workspace-held-missing-information and own-prior-tests-raise-retry attached
@@ -24,3 +25,4 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - 2026-11-16 b24: one-line-made-agents-use-the-browser (evidence+) attached from SWEeper-Bench; statement unchanged
 - 2026-11-16 b26: evidence attached from NITR; statement unchanged
 - 2026-11-16 b30: answers-without-looking-wrong (evidence+) attached from Same Context, Different Agents; statement unchanged
+- 2026-11-16 b34: Implementations line from the Ramp background agent post; statement unchanged

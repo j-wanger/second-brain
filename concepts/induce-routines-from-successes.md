@@ -22,7 +22,7 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - bound: notes/items/arxiv-org-abs-2606-04329.md: MPBench: experience-to-procedure is a write channel; a planted step in a trace becomes a reusable skill with no validation
 - bound: notes/items/arxiv-org-abs-2608-08311.md: Ouroboros pattern register turns recurring failures into error class, root cause and structural fix; its CL-Bench result shows stale lessons and wrong-domain retrieval
 - notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md: the model writes its own successes and mistakes back into the skill; inside scored runs this leaks evaluation results into context (unmeasured)
-- +4 more like these: notes/items/gh-rtk-ai-rtk.md (mines session logs for fail-then-succeed command pairs into a corrections rule file, unmeasured); notes/items/arxiv-org-abs-2509-19349.md (periodic summaries of results become prompt recommendations, unmeasured); notes/items/gh-sentient-agi-evoskill.md (skill folders, not a tuned prompt); notes/items/arxiv-org-abs-2607-10113.md (curated or verified skills beat unverified self-generated ones; write-time abstraction beats read-time summarization; graded survey patterns, second-hand)
+- +5 more like these: notes/items/gh-rtk-ai-rtk.md (mines session logs for fail-then-succeed command pairs into a corrections rule file, unmeasured); notes/items/arxiv-org-abs-2509-19349.md (periodic summaries of results become prompt recommendations, unmeasured); notes/items/gh-sentient-agi-evoskill.md (skill folders, not a tuned prompt); notes/items/arxiv-org-abs-2607-10113.md (curated or verified skills beat unverified self-generated ones; write-time abstraction beats read-time summarization; graded survey patterns, second-hand)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with capture-now-organize-later
@@ -45,3 +45,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 b30: refuse-incomplete-lessons (technique) and harness-library-ablation (evidence+) attached from Harness^2; statement unchanged
 - 2026-11-16 f-b26: evolved-skills-raised-qa-scores (evidence+) attached from EvoSkill, moved from search-from-an-archive (verifier b26, log 3295); statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 b34: Implementations line from the CodeScene refactoring case (counted in the overflow); statement unchanged

@@ -9,6 +9,8 @@ Retry failing test files; a file that fails then passes is reported as a known f
 
 ## Sources
 - notes/items/gh-oven-sh-bun-blob-main-test-flaky-tests-txt.md: Bun's CI runner and the history of its strict mode, reverted because unlisted flakes failed builds on main and pull requests; one project
+- notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: an unknown failing test is rerun in the same build up to a count set per test type, stopping at the first flip, and logged as a new flake; 81% detection claimed without method
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list
+- 2026-11-16 b34: Sources line from the Atlassian flakiness post
