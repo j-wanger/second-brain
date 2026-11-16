@@ -1,0 +1,63 @@
+{
+ "source": "notes/items/stryker-mutator-io-blog-announcing-stryker-js-5-brave-new-dimension.md",
+ "in_scope": true,
+ "summary": "A study of StrykerJS 5's per-test view (Killing/Covering/NotCovering) and the caveats that make those states noisy for deciding which tests to delete.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Mutation-testing tool marks each test Killing if it killed any mutant, else Covering if it covered one, else NotCovering, built from each mutant's killedBy and coveredBy lists; it computes no uniqueness or overlap.",
+   "quote": "any killed mutant gives Killing; else any covered mutant gives Covering; else NotCovering.",
+   "limits": null,
+   "candidates": [
+    "tests-that-kill-nothing",
+    "redundant-means-no-unique-kill"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Stopping at the first failing test records one killer per mutant, so kill attribution depends on test order and overlapping tests look useless; run every test against every mutant and record all failing test ids.",
+   "quote": "Stryker stops at the first failing test, so a mutant records one killer.",
+   "limits": "Turning bail off has a run-time cost; Jest reports only the first failure unless it is set.",
+   "candidates": [
+    "tests-that-kill-nothing",
+    "per-bug-kill-record",
+    "specificity-from-kill-matrix",
+    "one-mutant-killed-needs-failing-count"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Per-test coverage states are noisy: load-time code has no per-test coverage, timeout and error kills credit no test, and equivalent mutants exist, so Covering or NotCovering is not a reason to delete a test.",
+   "quote": "Do not treat Covering or NotCovering as \"delete this\". Bail, static code, timeouts and equivalent mutants each put useful tests in those states.",
+   "limits": "The timeout/error credit gap is inferred from code; the post does not say it.",
+   "candidates": [
+    "tests-that-kill-nothing",
+    "redundant-test-deletion-lost-coverage",
+    "redundant-means-no-unique-kill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before attributing kills, require every test to pass on the unmutated code; a test failing on correct code would otherwise \"kill\" every mutant.",
+   "quote": "refuses to start when any test fails on the unmutated code.",
+   "limits": null,
+   "candidates": [
+    "test-admission-gate",
+    "standing-gradeability-sweep",
+    "one-mutant-killed-needs-failing-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "From a full mutant-by-test fail matrix, count unique kills per test; a test with zero unique kills can be removed alone without losing a mutant, but removing two at once needs a recheck.",
+   "quote": "A test with zero unique kills can go alone without losing a bug; removing two at once needs a recheck.",
+   "limits": "Unique kills say nothing about value outside the bug set; a test may still pin a safety line.",
+   "candidates": [
+    "redundant-means-no-unique-kill",
+    "specificity-from-kill-matrix",
+    "per-bug-kill-record"
+   ]
+  }
+ ],
+ "none_reason": null
+}

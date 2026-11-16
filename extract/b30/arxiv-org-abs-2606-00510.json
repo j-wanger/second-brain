@@ -1,0 +1,81 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-00510.md",
+ "in_scope": true,
+ "summary": "Paper showing plausible skill calls often hurt agents and training selective skill invocation with step- and episode-level preference learning on Qwen3.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 513 paired runs with skills off and on, skills helped 13.5%, hurt 8.4% and changed nothing in 78.2%.",
+   "quote": "513 paired runs, same case with skills off and on. Skills helped 13.5%, hurt 8.4%, changed nothing 78.2%.",
+   "limits": null,
+   "candidates": [
+    "forced-skills-rarely-move-pass-rate",
+    "single-run-cells-flip-both-ways"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On ALFWorld with Qwen3-8B, no skills scored 78.9%, skills on request 75.8% at 2.55 calls per episode, and all skill bodies in context at start 71.9%.",
+   "quote": "No skills: 78.9% success.",
+   "limits": "One model (8B) on one benchmark.",
+   "candidates": [
+    "memory-timing-schedule",
+    "absent-available-told-arms",
+    "explicit-context-per-arm",
+    "request-capture-exposure-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompting for selectivity failed: a call-only-when-necessary prompt cut calls to 1.41 but scored 71.9%, and an explicit skip skill was never called (calls stayed 2.34).",
+   "quote": "A \"call only when necessary\" prompt: 71.9% at 1.41 calls.",
+   "limits": "Evidence from an 8B model after RL; frontier models may differ (unverified).",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "workflow-prompt-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Trained selective invocation reached 86.7% at 0.44 calls on ALFWorld, but on BFCL success rose 18.5% to 24.2% while calls rose 0.73 to 1.01, so call count alone is a misleading target.",
+   "quote": "On BFCL, calls per episode rose from 0.73 to 1.01 while success rose from 18.5% to 24.2%.",
+   "limits": "The 2.55 to 0.44 drop holds for one model on one benchmark.",
+   "candidates": [
+    "installed-skills-opened-half-the-time",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build invoke-vs-skip preference pairs by replaying the environment to a shared prefix and rolling out several invoke and skip continuations; drop skip branches that call the skill anyway as contaminated.",
+   "quote": "A skip branch that calls a skill anyway is marked contaminated and dropped.",
+   "limits": null,
+   "candidates": [
+    "replay-from-flagged-step",
+    "absent-available-told-arms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate optional tool or skill use by reporting success split by runs where it was called versus skipped, rather than call counts.",
+   "quote": "Report success split by called and not called (the paper's SR@Invoke and SR@Skip). Call counts alone mislead, as BFCL shows.",
+   "limits": null,
+   "candidates": [
+    "installed-skills-opened-half-the-time",
+    "separate-retrieval-from-use",
+    "absent-available-told-arms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A tool-boundary precondition error did not stop misuse: the agent repeated the call after receiving the error text.",
+   "quote": "But in App. H.4 the agent repeated the call after that error. The error text alone did not stop it.",
+   "limits": "Single example from the appendix.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "tool-call-fingerprint-loop-detector"
+   ]
+  }
+ ],
+ "none_reason": null
+}

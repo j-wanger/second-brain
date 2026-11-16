@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-36635.md",
+ "in_scope": true,
+ "summary": "WitnessGym: a benchmark factory that injects realistic bugs into Java projects and scores coding agents on writing an executable witness test that proves each bug.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Require an agent that reports a bug to prove it with an executable witness test, cutting the false alarms of agent audit tools.",
+   "quote": "Agent audit tools report bugs with many false alarms. The authors want agents to prove a bug with an executable test (a \"witness\").",
+   "limits": null,
+   "candidates": [
+    "model-tests-rarely-failing-and-correct",
+    "contract-tests-held-every-constraint",
+    "diff-coverage",
+    "flag-tests-failing-on-guessed-names",
+    "quote-near-cited-line"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept a witness only if it builds on clean and buggy code, passes on clean, and fails on buggy with the expected failure code and output signature, so failures for unrelated reasons do not count.",
+   "quote": "Accept only if the build succeeds on both, the test exits 0 on clean, and on buggy exits with a configured failure code and output matches a configured failure regex.",
+   "limits": "The paper's own stated rule lacks the clean-baseline check; the code release added it later (inferred the published scores may miss it).",
+   "candidates": [
+    "test-admission-gate",
+    "four-cell-test-outcomes",
+    "oracle-follows-buggy-code",
+    "two-by-two-checker-grid",
+    "must-and-must-not-verifiers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After an agent run, audit the file tree: reject any change outside allowed test roots, any deleted test, and any change to the input repos.",
+   "quote": "File audit rejects any change outside test roots, any deleted test, and any change to the input repos.",
+   "limits": null,
+   "candidates": [
+    "submission-checks-as-tool-output",
+    "deny-list-sandbox-leaked-answer",
+    "self-review-recovered-none",
+    "flag-files-outside-target-paths",
+    "always-protected-write-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject bugs only into functions an existing test reaches, found by instrumenting function entries and running each test, so every planted bug is reachable.",
+   "quote": "Injection is limited to functions a known test reaches, so the bug is reachable.",
+   "limits": null,
+   "candidates": [
+    "plant-only-where-reached",
+    "mine-bugs-at-peak-release",
+    "checker-sees-intent-not-code",
+    "llm-mutants-realistic-but-less-valid",
+    "flaky-tests-hid-product-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Raise benchmark difficulty with bug-preserving transforms (helper insertion, call rerouting, state bundling), rebuilding after each and reverting any step after which the known witness no longer fails.",
+   "quote": "After each step the project rebuilds and the same witness must still fail; otherwise the step is reverted. This is the difficulty dial.",
+   "limits": null,
+   "candidates": [
+    "generated-task-solvable-gate",
+    "bin-by-model-relative-difficulty",
+    "shift-ground-truth-and-retest",
+    "checker-blind-to-unencoded-demands",
+    "augmented-tests-expose-passing-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 900 cases, Codex/GPT-5.4 wrote valid witnesses for 68.9%, Claude Code/Sonnet 4.5 59.4%, open-weight pairings 18-48%; success fell as context length and transform depth grew, and logic bugs were hardest.",
+   "quote": "Codex/GPT-5.4 68.9%, Claude Code/Sonnet 4.5 59.4%, open-weight pairings 18-48%. Execution context adds only 2-5 points. Success falls as context length and transform depth grow.",
+   "limits": "Agents saw the code and the bug location.",
+   "candidates": [
+    "erosion-and-verbosity-metrics",
+    "agents-keep-one-strategy",
+    "reward-counts-word-in-stdout",
+    "parallel-change-steps",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Giving the agent the execution context (which functions each test reaches) added only 2-5 points to witness success and did not change rankings.",
+   "quote": "Execution context adds only 2-5 points.",
+   "limits": null,
+   "candidates": [
+    "oracle-arm",
+    "setup-context-past-32k-looped",
+    "independent-review-beats-self-gates",
+    "cache-was-most-of-the-bill",
+    "multi-agent-gain-ends-at-capability"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two LLM judges could not tell injected bug patches from 700 size-matched historical bug patches (about 52% pairwise accuracy), while positive controls with planted artifacts were caught at 84-92%.",
+   "quote": "Two LLM judges cannot tell injected patches from 700 size-matched historical bug patches (about 52% pairwise accuracy), while positive controls with planted artifacts are caught at 84-92%.",
+   "limits": "Shows only that two models cannot tell patches apart.",
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "invariants-and-controls-disjoint",
+    "passing-llm-assertions-weak-kill",
+    "planted-ground-truth",
+    "delete-and-resume-shift-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About 63% of LLM-injected bug candidates survived the acceptance checks (real production change, type match, replay test passes clean and fails buggy), with up to three attempts each.",
+   "quote": "About 63% of candidates survive.",
+   "limits": "Type match checked only by a light syntactic check.",
+   "candidates": [
+    "output-vote-filter",
+    "keep-only-observable-planted-bugs",
+    "witness-test-per-planted-bug",
+    "human-red-team-beats-search",
+    "test-misses-are-information-gaps"
+   ]
+  }
+ ],
+ "none_reason": null
+}

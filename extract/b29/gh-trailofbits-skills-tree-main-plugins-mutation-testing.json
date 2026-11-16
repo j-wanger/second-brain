@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-trailofbits-skills-tree-main-plugins-mutation-testing.md",
+ "in_scope": true,
+ "summary": "A Trail of Bits agent skill plugin that guides configuring, triaging and bug-hunting from mutation-testing campaigns.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Bound a long campaign before launch: estimate worst case as item count times unit duration; under 1 hour run, 1 to 16 hours ask the user, over 16 optimize scope first.",
+   "quote": "estimates worst case as mutant count \u00d7 test duration. Under 1 hour, run; 1 to 16 hours, ask the user; over 16, optimize.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "cost-beside-accuracy",
+    "pass-hat-k-estimator",
+    "guard-check-config-edits",
+    "blind-retries-of-stalled-agent",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Triage each surviving mutant with five checks (type context, reachability, downstream use, semantic comparison, distinguishing input); outcomes are equivalent, testing gap, or unresolved with the missing evidence named.",
+   "quote": "Outcomes: equivalent, testing gap, or unresolved with the missing evidence named.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "kill-surviving-wrong-mutants",
+    "more-prompt-context-barely-moved-mutants",
+    "llm-mutants-realistic-but-less-valid",
+    "witness-test-per-planted-bug"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the agent a named list of rationalizations to reject, such as 'kill rate above 80% means adequate', to stop it waving away inconvenient results.",
+   "quote": "A \"Rationalizations to Reject\" block names six wrong arguments (\"kill rate above 80% means adequate\").",
+   "limits": "Unmeasured; the README says a pass does not prove uplift over no skill.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "uncovered-lines-feedback",
+    "transcript-monitors-miss-cheats",
+    "ngram-overlap-leak-check",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rank work by the severity of what the affected code does (access control, then accounting, then logging), not by mutation operator, and work in that order so the valuable part finishes first.",
+   "quote": "Severity ranks what the code does (access control, then accounting, then logging), not the operator. Work runs in severity order, so the valuable part finishes first.",
+   "limits": null,
+   "candidates": [
+    "weights-change-only-printed-score",
+    "self-edit-removed-grader-markers",
+    "check-crash-goes-to-operator",
+    "stamp-attempt-of-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Call a bug 'confirmed' only with a reproduced proof of concept; otherwise label it likely, dead code, or not a bug, and cap hunting at the top 10 to 20 survivors.",
+   "quote": "\"confirmed\" needs a reproduced proof of concept; otherwise likely, dead code, or not a bug. Cap at the top 10 to 20 survivors.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "independent-verifier",
+    "llm-mutants-realistic-but-less-valid",
+    "limits-outside-the-agent",
+    "blind-retries-of-stalled-agent",
+    "verification-steps-track-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate a checker with planted bad inputs that must each be rejected for their stated reason, by matching the failure text, not just any failure; make the load-bearing check a negative one.",
+   "quote": "`tests/smoke-test.sh` feeds two broken reports and requires each rejected for its stated reason, by grepping the failure text.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "measure-checker-on-a-panel",
+    "visible-bypass",
+    "input-controls-stopped-faults",
+    "higher-effort-self-check-passed-rejected",
+    "strict-parse-error-carries-session"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Eval fixture pairs a near-identical equivalent and non-equivalent mutant on one line (balance != 0 equivalent for u64; balance >= 0 a real gap) so a triage agent must tell them apart.",
+   "quote": "One line carries the key pair: `balance != 0` is equivalent for u64; `balance >= 0` is a real gap at zero.",
+   "limits": "One 42-line fixture, no ablation; the authors say so.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "retrieval-fixture",
+    "llm-mutants-realistic-but-less-valid",
+    "kill-surviving-wrong-mutants",
+    "triage-doc-lines-after-enforcing"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A skill uses a small router that picks one workflow and names the references it loads; workflows and references do not load each other, keeping loaded context per route small.",
+   "quote": "picks one workflow and names the references it loads; \"workflows and references do not load each other\".",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "small-always-loaded-layer",
+    "tag-timing-failures-load-bound",
+    "distilled-skill-beats-cleaned-traces"
+   ]
+  }
+ ]
+}

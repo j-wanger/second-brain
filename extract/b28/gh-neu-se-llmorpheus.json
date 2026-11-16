@@ -1,0 +1,106 @@
+{
+ "source": "notes/items/gh-neu-se-llmorpheus.md",
+ "in_scope": true,
+ "summary": "A study of LLMorpheus, a research tool where an LLM proposes mutants for deterministically chosen JS/TS code slots, run through a modified StrykerJS.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Generate mutants with an LLM but let code pick where: parse the file, list fixed AST slots (conditions, callees, arguments), replace each with a placeholder, ask for three buggy alternatives, keep only parse-valid ones.",
+   "quote": "The LLM never chooses where to mutate. It only chooses what to put in a given hole.",
+   "limits": null,
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "planted-ground-truth",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Fixed mutation operators cannot simulate many real bugs; LLM-proposed mutants are claimed to resemble real bugs operator-based tools cannot produce.",
+   "quote": "The paper abstract says LLMorpheus produces mutants that resemble existing bugs StrykerJS cannot produce.",
+   "limits": "Only the abstract was read; per-subject numbers unverified.",
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The tool filters LLM mutants only for identity, a denylist and parse validity; it has no equivalent-mutant filter and no check against what operator-based tools already produce.",
+   "quote": "There is no check against what Stryker's own operators would produce, and no equivalent-mutant filter. I grepped `src/` and found no \"stryker\" or \"equivalent\".",
+   "limits": "Code reading only; nothing run.",
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "keep-only-observable-planted-bugs",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The tool's own recorded mutant sample is weak: it holds trivial logging mutants such as console.log to console.error.",
+   "quote": "Its sample is weak: it holds `console.log` to `console.error` and a log string to `''`.",
+   "limits": "One test fixture; not a measured rate.",
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "more-prompt-context-barely-moved-mutants",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Temperature 0 plus a hashed request cache and replay do not make LLM runs fully reproducible; the README admits runs still vary.",
+   "quote": "`CachingModel.ts` hashes each request to a cache file. `ReplayModel.ts` replays recorded completions, and the README admits runs still vary.",
+   "limits": null,
+   "candidates": [
+    "temperature-zero-answers-flip",
+    "pin-the-verifier",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record provenance per generated bug (prompt id, completion id, slot reason) so each planted bug is traceable and auditable.",
+   "quote": "Each mutant records its prompt id, completion id and slot reason. That matches our need for traceable, auditable planted bugs.",
+   "limits": null,
+   "candidates": [
+    "per-bug-kill-record",
+    "witness-test-per-planted-bug",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Parse validity is not semantic difference: a planted bug must be confirmed to change behaviour on some input, or surviving equivalent mutants poison the evaluation splits.",
+   "quote": "Parse validity is not semantic difference. Our two independent correct implementations plus hidden tests must still confirm that each planted bug changes behavior on some input.",
+   "limits": null,
+   "candidates": [
+    "keep-only-observable-planted-bugs",
+    "witness-test-per-planted-bug",
+    "planted-ground-truth",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Substring denylists on generated code reject valid code by accident; filter generated code with AST checks instead.",
+   "quote": "Substring bans such as `let` or `default` reject valid code by accident (inferred from the code). We should use AST checks instead.",
+   "limits": "Inferred from code, not measured.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "generated-tests-reject-valid-fixes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "If the same model family writes the bugs and the tests, the tester may share its blind spots; generate planted bugs with a different model lineage.",
+   "quote": "Inferred: if the same model family writes the bugs and the tests, the tester may share its blind spots.",
+   "limits": "Inferred, untested.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "independent-verifier",
+    "weak-tester-hurts"
+   ]
+  }
+ ],
+ "none_reason": null
+}

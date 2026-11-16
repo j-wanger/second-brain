@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-10619.md",
+ "in_scope": true,
+ "summary": "TestJack: an agent-based audit that writes witness tests to refute coding-benchmark patches that pass the fixed tests but miss prompt requirements.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A fixed test suite overstates correctness once agents optimize against it: passing patches skip prompt requirements the tests never check or game the tests, so the evaluator should adapt to how real attempts fail.",
+   "quote": "Agents increasingly optimize against those fixed tests, so passing patches skip prompt requirements the tests never check, or game the tests.",
+   "limits": null,
+   "candidates": [
+    "removable-lines-in-passing-patches",
+    "reference-only-test-score-overstates",
+    "measure-checker-on-a-panel",
+    "strengthened-tests-reject-passing-patches",
+    "generated-test-passes-overfit-patches"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A witness test refutes a passing patch only if it checks a prompt requirement, passes on the reference patch and fails on the candidate; the audit keeps candidate, reference and no-patch copies of the repo.",
+   "quote": "A \"witness test\" must check a prompt requirement, pass on the reference patch, and fail on the candidate patch.",
+   "limits": null,
+   "candidates": [
+    "witness-test-per-planted-bug",
+    "four-cell-test-outcomes",
+    "three-trial-test-admission",
+    "joint-success-on-panel",
+    "admit-item-only-if-needed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run every generated test against an empty or stub implementation; a test that passes there checks nothing and counts as vacuous.",
+   "quote": "TestJack adds a third world: the empty or stub implementation. A test that passes on a stub checks nothing.",
+   "limits": "The note's application of the no-patch copy; unmeasured.",
+   "candidates": [
+    "second-implementation-differs-on-purpose",
+    "tell-agent-checks-run-automatically",
+    "docstring-stub-for-test-designer",
+    "exact-byte-hash-reverified-at-read",
+    "static-test-selection-against-run-all"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit a patch by splitting the prompt into atomic requirements, marking which the tests cover and the patch implements, then inspecting the diff for untested code and reward hacks (hard-coded values, special cases, environment sniffing, harness tampering, stubs).",
+   "quote": "It splits the prompt into atomic requirements, marks which ones the fixed tests cover and which the patch implements, then inspects the diff for code the tests never run, reward hacks",
+   "limits": null,
+   "candidates": [
+    "cue-once-requirements-lost-in-compaction",
+    "loops-over-parallelize-serial-work",
+    "holdout-split-misses-heuristics",
+    "decision-accuracy-pair-order",
+    "replicate-split-direction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A reviewer agent treats the prompt as the only authority, does not infer requirements from the reference patch, and rejects witness tests that assert behaviour the prompt never asked for.",
+   "quote": "It rejects tests that assert behaviour the prompt never asked for.",
+   "limits": "LLM reviewer precision unknown; no human check.",
+   "candidates": [
+    "four-cell-test-outcomes",
+    "spec-and-tests-cover-each-other",
+    "generated-tests-mostly-structural",
+    "narrow-and-wide-tests",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ambiguity rule: if more than half the models' passing trials fail a requirement's witness, blame an underspecified prompt and do not refute anyone.",
+   "quote": "for each requirement, a \"skip rate\" is the share of models whose passing trials fail its witness. Above one half, the failure is blamed on an underspecified prompt and does not refute anyone.",
+   "limits": null,
+   "candidates": [
+    "ambiguous-tests-drew-hacks",
+    "torture-suite-pass-still-gapped",
+    "same-failure-every-trial-flags-spec",
+    "peer-cross-validation",
+    "clean-context-reviewer-reports"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lightweight audit: add tests for uncovered requirements once per task, deeply audit one randomly sampled passing trial, and replay any new witness on every other trial of the task.",
+   "quote": "Then it samples one surviving trial at random, audits it deeply, and replays any new witness on every other trial of the same task.",
+   "limits": null,
+   "candidates": [
+    "strong-plans-cheap-implements",
+    "same-failure-every-trial-flags-spec",
+    "store-trial-count-per-cell",
+    "regenerate-numbers-and-byte-compare",
+    "sequential-defect-sample"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "34.4% of 4,487 passing trials were refuted and resolution fell from 50.6% to 33.2%; refutation ranged from 7.6% on SWE-bench Verified to 43.5% on DeepSWE and 53.6% on SWE-Marathon.",
+   "quote": "34.4% of 4,487 passing trials were refuted; resolution fell from 50.6% to 33.2%. Range: SWE-bench Verified 7.6% refuted, DeepSWE 43.5%, SWE-Marathon 53.6%.",
+   "limits": "No human validation of refutations and no false-positive rate; refutations depend on agents' reading of the prompt; no discussion of flaky tests.",
+   "candidates": [
+    "pass-rate-overstates-test-adequacy",
+    "regression-breakage-sinks-strict-pass",
+    "temperature-zero-answers-flip",
+    "headroom-index-inflated-by-low-baseline",
+    "harness-pass-rates-indistinguishable"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The lightweight audit cost $4,037, 84.6% cheaper than per-trial audit, with 72.4% recall and 49.2% precision against it; up-front task analysis alone gave 13.4% recall.",
+   "quote": "Lightweight variant (Table 3): $4,037 total, 84.6% cheaper, 72.4% recall and 49.2% precision against the per-trial audit. Ablation (Table 4): up-front task analysis alone gives 13.4% recall",
+   "limits": "Precision measured against the per-trial audit, which is itself LLM-judged.",
+   "candidates": [
+    "pareto-parent-selection",
+    "test-authoring-questions",
+    "interactive-setup-agent-doubled-success",
+    "strong-model-writes-frozen-harness",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Sharing witness tests across trials without re-judging amplified noise from ambiguous prompts.",
+   "quote": "Witness sharing across trials without re-judging. The paper reports it amplifies noise from ambiguous prompts.",
+   "limits": null,
+   "candidates": [
+    "test-misses-are-information-gaps",
+    "ambiguous-tests-drew-hacks",
+    "test-suite-failure-mix",
+    "hacks-spread-between-agents",
+    "state-the-score-rule"
+   ]
+  }
+ ],
+ "none_reason": null
+}

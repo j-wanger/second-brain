@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/gh-eth-sri-testsuitebench.md",
+ "in_scope": true,
+ "summary": "TestSuiteBench (ETH SRI): a benchmark scoring agent-written test suites from specs by mutation score on 165 CLI programs.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Agents writing test suites from specs reached at best 55.5% mutation score (96% validity), others 50.1% or under 40%, while the same agents build implementations passing 86-93% of reference tests.",
+   "quote": "Best: Claude Opus 5 at 55.5% mutation score, 96% validity; GPT 6 Astra 50.1%; others under 40%. The same agents build implementations that pass 86-93% of reference tests.",
+   "limits": "165 compiled CLI tools; not run by the note.",
+   "candidates": [
+    "pass-rate-overstates-test-adequacy",
+    "measure-checker-on-a-panel",
+    "checks-cluster-on-easy-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Giving the test-writing agent the reference executable raised validity (94.4% to 98.4%) but not mutation score (37.7% to 38.1%).",
+   "quote": "giving the agent the reference executable raised validity (94.4% to 98.4%) but not mutation score (37.7% to 38.1%).",
+   "limits": "CLI programs; transfer elsewhere unverified.",
+   "candidates": [
+    "own-prior-tests-raise-retry",
+    "checker-sees-intent-not-code",
+    "hidden-code-moves-pass-not-adequacy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Weak agent test suites are smaller than reference suites, miss input combinations, and check output shape instead of content.",
+   "quote": "Weak suites are smaller (Sol about 5x smaller than reference) and miss input combinations",
+   "limits": null,
+   "candidates": [
+    "test-misses-are-information-gaps",
+    "junk-test-patterns",
+    "assert-weakest-guaranteed-property",
+    "compare-test-writers-at-matched-size"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM failure classifier must copy the failing assert and observed output verbatim and quote the spec (at least 12 characters) for a contradiction; over 20% breakage rejects the batch.",
+   "quote": "The classifier must copy the failing assert and the observed output verbatim, and a contradiction must quote the spec verbatim (`MIN_VERIFIABLE_QUOTE = 12` characters). Over 20% classifier breakage rejects the batch.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "fold-then-fuzzy-quote-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write each mutant to violate one assigned rule as narrowly as possible, mutating the logic a re-implementer could plausibly get wrong, never detecting test names or post-processing correct output.",
+   "quote": "violate the assigned rule as narrowly as possible so only the target test fails; no detecting the test name or fixture strings",
+   "limits": null,
+   "candidates": [
+    "one-mistake-wrong-solutions",
+    "second-implementation-differs-on-purpose",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select mutant candidates empirically by running the reference suite: keep those killed by their target test, ideally only it; 73% were killed by exactly one reference test.",
+   "quote": "rank by a tuple: valid build, target test kills it, kill set is exactly {target test}, fewest collateral kills, new target test. Result: 73% are killed by exactly one reference test.",
+   "limits": null,
+   "candidates": [
+    "specificity-from-kill-matrix",
+    "tests-that-kill-nothing",
+    "one-mutant-killed-needs-failing-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag any reference test that kills over 50% of mutants as dominant.",
+   "quote": "Flags any test that kills over 50% of mutants.",
+   "limits": null,
+   "candidates": [
+    "specificity-from-kill-matrix",
+    "depth-mutation-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before computing mutation score, exclude generated tests that fail on the reference and drop tests whose outcome changes across 3 reference runs.",
+   "quote": "Tests that fail on the reference are excluded before computing mutation score. Suites run 3 times on the reference; tests that change outcome are dropped as flaky.",
+   "limits": null,
+   "candidates": [
+    "drop-tasks-unstable-over-reruns",
+    "test-admission-gate",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate tests failing on the reference, tests crashing in their own code, and an evaluation that never ran (abort).",
+   "quote": "Separates tests failing on the reference, tests crashing in their own code",
+   "limits": null,
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "grader-surfaces-uncertainty",
+    "unparseable-output-is-error-not-zero"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-14943.md",
+ "in_scope": true,
+ "summary": "Paper comparing four ways to load an agent skill (full pre-load, tool-fetched blocks, reference files, hybrid stub plus fetch) with cache-aware token accounting.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Cost skill-loading options with caching credited: effective input = new input + d x cache reads; raw input tokens overstate the cost of a pre-loaded skill sitting in a cached prefix.",
+   "quote": "in multi-turn runs a fully pre-loaded skill sits in a cached prefix, so counting raw input tokens overstates its cost.",
+   "limits": "d = 0.1 is a sensitivity setting, not a real price; cache writes reported separately, not priced.",
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "compaction-costs-success-and-tokens",
+    "log-tokens-not-dollars",
+    "loading-probe-tokens",
+    "pin-loaded-instructions-through-compaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep content parity across loading variants: author the skill once with block markers, render it per exposure mode, so variants differ only in when content is exposed, not in content.",
+   "quote": "Rendering all blocks reproduces the monolithic skill, which is how content parity is kept.",
+   "limits": null,
+   "candidates": [
+    "pin-loaded-instructions-through-compaction",
+    "misconfigured-containers-escaped",
+    "routing-description-train-split",
+    "small-always-loaded-layer",
+    "one-change-per-variant"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hybrid exposure: keep a short stub for every skill block always in context and fetch the full block only when the stub is not enough.",
+   "quote": "a short stub for every block stays in context. The full block is fetched only when the stub is not enough.",
+   "limits": null,
+   "candidates": [
+    "short-loaded-prose-held",
+    "memory-timing-schedule",
+    "recall-line-to-raw-output",
+    "request-capture-exposure-check",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hybrid stub-plus-fetch cut raw input 27% on SearchQA and 40% on SpreadsheetBench; tool-fetched blocks cut effective input 63% and 73% on ScienceWorld and SynthProc, hybrid 53% and 67%.",
+   "quote": "Hybrid cut raw input 27% on SearchQA and 40% on SpreadsheetBench.",
+   "limits": "One run per arm, no repeated seeds; one endpoint with an unknown system prompt; block boundaries chosen by hand; missed or wrong loads not measured; latency not measured.",
+   "candidates": [
+    "recall-line-to-raw-output",
+    "docstring-stub-for-test-designer",
+    "derive-from-raw-not-prior-summaries",
+    "exact-byte-hash-reverified-at-read",
+    "byte-savings-not-dollar-savings"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a short skill needed every turn (ALFWorld), on-demand loading gave small or no savings, and the reference-file arm added 24% input.",
+   "quote": "On ALFWorld, with a short skill needed every turn, gains were small or nil; Reference added 24%.",
+   "limits": "One run per arm, no repeated seeds; one endpoint with an unknown system prompt; block boundaries chosen by hand; missed or wrong loads not measured; latency not measured.",
+   "candidates": [
+    "pin-loaded-instructions-through-compaction",
+    "skill-layout-gap-within-noise",
+    "memory-timing-schedule",
+    "continuation-note-not-resent-prompt",
+    "rule-placement-compliance"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An aggressive 'load before answering' instruction made the agent fetch 2.05 blocks per query and added 48% input instead of saving.",
+   "quote": "made 2.05 fetches per query and *added* 48% input.",
+   "limits": "One run per arm, no repeated seeds; one endpoint with an unknown system prompt; block boundaries chosen by hand; missed or wrong loads not measured; latency not measured.",
+   "candidates": [
+    "note-per-item-before-answer",
+    "fix-backlog-before-blocking",
+    "network-off-agents-switched-channel",
+    "reranker-gain-at-300x-latency",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No outcome difference between loading modes was detected (all Holm p = 1.0); the author says this is not proof of equivalence.",
+   "quote": "No outcome difference was detected (all Holm p = 1.0). The author says this is not proof of equivalence.",
+   "limits": "One run per arm, no repeated seeds; one endpoint with an unknown system prompt; block boundaries chosen by hand; missed or wrong loads not measured; latency not measured. Small n per benchmark (ALFWorld n=42, SynthProc n=40).",
+   "candidates": [
+    "state-the-score-rule",
+    "restart-gain-is-between-task",
+    "many-loaded-conventions-prose-near-rules",
+    "request-capture-exposure-check",
+    "instruction-stacks-change-between-releases"
+   ]
+  }
+ ],
+ "none_reason": null
+}

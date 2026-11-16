@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/blog-langchain-com-evaluating-skills.md",
+ "in_scope": true,
+ "summary": "LangChain post and benchmark repo on evaluating library skills for Claude Code, finding that skills often go uninvoked and fixing it with an always-loaded pointer table.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A skill helps only if the agent opens it; agents often do not, so score invocation and content separately.",
+   "quote": "The real problem was that a skill only helps if the agent opens it. Claude Code often did not.",
+   "limits": null,
+   "candidates": [
+    "repo-activated-verify-tool",
+    "small-always-loaded-layer",
+    "no-weighted-composite-score",
+    "verify-at-stop-before-pr",
+    "skill-layout-gap-within-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Task completion was 82% with skills and 9% without; on one task the agent never invoked the relevant skill, and a prompt to use skills raised invocation only to 70%.",
+   "quote": "82% task completion with skills and 9% without. On one task, Claude Code never invoked the relevant skill. A prompt telling it to use skills raised invocation only to 70%.",
+   "limits": "The post gives no task count, run count or spread.",
+   "candidates": [
+    "rival-skill-diverts-use",
+    "tutorial-skills-cost-without-gain",
+    "score-each-demand",
+    "forced-skills-rarely-move-pass-rate",
+    "absent-available-told-arms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With about 20 similar skills the agent sometimes picked the wrong one; with 12 it picked correctly.",
+   "quote": "With about 20 similar skills it sometimes picked the wrong one; at 12 it picked correctly.",
+   "limits": "The post gives no task count, run count or spread. Single observations.",
+   "candidates": [
+    "multi-agent-gain-ends-at-capability",
+    "similar-distractors-hurt-picking",
+    "agents-seldom-run-right-regressions",
+    "kill-surviving-wrong-mutants",
+    "rival-skill-diverts-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Wording changes inside 300-500 line skills had little effect.",
+   "quote": "Wording changes in 300-500 line skills had little effect.",
+   "limits": "The post gives no task count, run count or spread.",
+   "candidates": [
+    "forced-skills-rarely-move-pass-rate",
+    "frontier-solves-nest",
+    "dont-hack-prompts-reduce-not-stop",
+    "discordant-items-test",
+    "augmented-tests-expose-passing-patches"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put a one-line-per-skill trigger table in the always-loaded instruction file pointing to each skill; the post says this made invocation consistent.",
+   "quote": "The fix: a pointer in CLAUDE.md, which always loads.",
+   "limits": "No number given for the improvement.",
+   "candidates": [
+    "alignment-judging-harder-than-clarity",
+    "triage-doc-lines-after-enforcing",
+    "small-always-loaded-layer",
+    "many-loaded-conventions-prose-near-rules",
+    "weak-model-ignored-loaded-prose"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect skill invocation from the transcript: a Skill tool call or any file read under that skill's folder.",
+   "quote": "A skill counts as invoked on a `Skill` tool call, or on any `Read` under `.claude/skills/<name>/`.",
+   "limits": "Counts any read under the folder, including script reads; matching only the instruction file is stricter.",
+   "candidates": [
+    "nonce-on-judge-markers",
+    "staged-tool-state-replay",
+    "command-regex-then-model-confirm",
+    "watched-honeypot-folder",
+    "blind-retries-of-stalled-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add irrelevant distractor skills and check they stay unopened, a false-load check.",
+   "quote": "Distractor skills (`skills/noise/`: api_docs, react_components and others) test that irrelevant skills stay unopened",
+   "limits": null,
+   "candidates": [
+    "distractor-probe",
+    "trust-gate-project-skills",
+    "place-checks-by-false-positive-bar",
+    "holdout-fixed-before-training",
+    "tag-timing-failures-load-bound"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build skills from sections listed in a manifest so a treatment can drop or override one section, making one-section A/B tests cheap.",
+   "quote": "a treatment can drop or override one section. That makes one-section A/B tests cheap.",
+   "limits": null,
+   "candidates": [
+    "export-regular-files-with-manifest",
+    "label-known-and-new-flakes",
+    "trust-gate-project-skills",
+    "failed-build-detection-loss",
+    "post-cutoff-and-leak-filter"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cross always-loaded instruction-file content with skill content as treatment arms (none, 'check skills' only, guidance in the file, guidance moved out of the skill).",
+   "quote": "The `LCC_CLAUDE_*` set crosses CLAUDE.md content with skill content.",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "rules-as-checks-beat-missable-prose",
+    "plan-below-none-skill-above",
+    "loading-probe-tokens",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Another team (Vercel) saw 56% of skills never invoked, and loud 'MUST invoke' wording made agents anchor on docs and skip project files.",
+   "quote": "There, \"MUST invoke\" made agents anchor on docs and skip project files.",
+   "limits": "Second-hand report cited by the note; Vercel's 56% figure appears in the note.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "orphan-scan-before-removal",
+    "trust-gate-project-skills",
+    "second-label-missed-by-readers",
+    "guard-the-boundary-out-of-reach"
+   ]
+  }
+ ],
+ "none_reason": null
+}

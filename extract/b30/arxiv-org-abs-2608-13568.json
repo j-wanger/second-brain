@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-13568.md",
+ "in_scope": true,
+ "summary": "Single-author preliminary study measuring whether language-server navigation beats grep for coding agents on success and tokens-to-success.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Given grep and LSP freely on localization, Opus used the LSP 0 times; a prompt forcing semantic tools first dropped success from 100% to 89%.",
+   "quote": "On localization, Opus with both tools free used the LSP 0 times. Forcing semantic-first dropped success from 100% to 89%.",
+   "limits": "6 tasks, 2-3 rollouts, no significance tests; 89% is one failed rollout in nine.",
+   "candidates": [
+    "absent-available-told-arms",
+    "restraint-needs-a-missing-permission",
+    "code-index-tools-raised-resolve"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate tool availability from tool instruction with arms: tool A only, tool B only, both with free choice, and both plus a prompt to prefer one, to split habit from capability.",
+   "quote": "C against A shows whether the agent uses a free tool. D against C separates habit from capability.",
+   "limits": null,
+   "candidates": [
+    "absent-available-told-arms",
+    "replicate-split-direction",
+    "one-change-per-variant"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On reference-finding, LSP raised precision to 1.00 but recall stayed about 0.66 in every arm: the agent's own thoroughness, not the tool, set the ceiling.",
+   "quote": "The LSP raised precision to 1.00, but recall stayed at about 0.66 in every arm, so the agent's own thoroughness sets the ceiling.",
+   "limits": "Small N, no significance tests.",
+   "candidates": [
+    "retrieval-diagnostics-diverge-from-success",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LSP benefit tracks grep's false-positive rate on the target name, not the language (slope about -0.49).",
+   "quote": "The LSP's benefit tracks grep's false-positive rate on the target name, not the language (slope about -0.49).",
+   "limits": "Small N.",
+   "candidates": [
+    "place-checks-by-false-positive-bar",
+    "semantic-search-gain-on-large-repos"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On renames grep scored 1.00 pass@1 versus 0.67 for location-only LSP and 0.83 for inline-text LSP; both LSP arms missed a comment that semantic references exclude.",
+   "quote": "On renames, grep scored 1.00 pass@1. Location-only LSP scored 0.67 and inline-text LSP 0.83.",
+   "limits": "Small N.",
+   "candidates": [
+    "semantic-search-gain-on-large-repos",
+    "code-index-tools-raised-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Returning surrounding source lines with each tool hit instead of bare locations cut file reads from 15.2 to 3.2 per episode.",
+   "quote": "the location-only to inline-text change cut file reads from 15.2 to 3.2 per episode.",
+   "limits": "Small N; token figures in the study are unreliable.",
+   "candidates": [
+    "context-string-with-each-hit",
+    "agent-facing-tool-output",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report tokens-to-success: tokens averaged over verified successful rollouts only, always beside the success rate.",
+   "quote": "The metric is tokens-to-success: tokens spent, averaged over verified rollouts only, always reported next to the success rate.",
+   "limits": null,
+   "candidates": [
+    "cost-split-by-outcome",
+    "cost-beside-accuracy",
+    "efficiency-win-needs-both-pass"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Language-server tools can silently return incomplete results: jedi returned about a third of cross-file references, and a cold pyright query returned 1 result until every file was opened.",
+   "quote": "jedi returned about a third of cross-file references. A cold pyright query at a definition returned 1 result until every file was opened (`warmup_references`).",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "check-ranking-by-order"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The study's token logging was broken: input tokens were almost unrecorded (72 rows, mean tokens_in 7.6, max 14), so its cost deltas are unusable though success directions stand.",
+   "quote": "The localization file has 72 rows with a mean `tokens_in` of 7.6 and a maximum of 14.",
+   "limits": "Inferred cause: a proxy or cache made input tokens read near zero.",
+   "candidates": [
+    "cost-instrument-errors",
+    "check-the-scoring-instrument",
+    "log-tokens-not-dollars"
+   ]
+  }
+ ],
+ "none_reason": null
+}

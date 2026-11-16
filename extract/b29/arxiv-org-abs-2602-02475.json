@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-02475.md",
+ "in_scope": true,
+ "summary": "Study of AgentRx (Microsoft), which localizes the first unrecoverable step and root-cause category of a failed agent trajectory using synthesized constraints plus an LLM judge.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Diagnose a failed agent run by naming the earliest step it never recovers from, not the first error, plus one root-cause label from a fixed taxonomy.",
+   "quote": "given a failed run, name the first unrecoverable step and one root-cause label.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "replay-from-flagged-step",
+    "regex-trajectory-symbols",
+    "evidence-sufficiency-step-marker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guarded constraints over a normalized trajectory: a guard selects the step, role or tool; the assertion is a Python predicate or an LLM-checked rubric; output is a step-indexed violation log for the judge.",
+   "quote": "Each constraint has a guard (which step, role or tool it applies to) and an assertion.",
+   "limits": "Generated Python is exec'd in-process with a builtins allowlist, not a sandbox.",
+   "candidates": [
+    "regex-trajectory-symbols",
+    "two-by-two-checker-grid",
+    "must-and-must-not-verifiers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the judge a fixed taxonomy of 9 failure categories with yes/no checklist questions per category.",
+   "quote": "an LLM gets the trajectory, the violation log and a \"taxonomy checklist\" (yes/no questions per category, Appendix A).",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "judge-per-dimension-with-insufficient-label"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a gpt-5 judge over 3 runs, constraint evidence raised tau-bench step accuracy 29.9% to 42.7% and category accuracy 30.8% to 47%; on short Flash traces only 80.2% to 82.5%; Magentic-One stayed near 33-36%.",
+   "quote": "tau-bench step accuracy goes from 29.9% (judge only) to 42.7%, and category accuracy from 30.8% to 47%. On Flash (median 3 steps) the gain is small: 80.2% to 82.5%.",
+   "limits": "\"75% improvement\" headline is against a modified Who&When prompt, not their own judge-only baseline.",
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "shortcut-judges-weakest-on-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Diagnosis cost $0.05 per trajectory judge-only vs $0.18 one-shot AgentRx, with 81% of that spent on constraint generation.",
+   "quote": "judge-only $0.05 per trajectory, one-shot AgentRx $0.18. 81% of that is constraint generation.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Noisy violations misdirect the judge, real but downstream violations pull the label to a later symptom, and without evidence judges dump failures into \"plan adherence\".",
+   "quote": "noisy violations misdirect the judge, and real but downstream violations pull the label to a later symptom.",
+   "limits": null,
+   "candidates": [
+    "judge-per-dimension-with-insufficient-label",
+    "agent-followed-forged-label",
+    "evidence-sufficiency-step-marker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Humans spend about 20-24 minutes per failed trajectory finding where it became unrecoverable; the 170-trajectory benchmark has human labels with kappa 0.89.",
+   "quote": "Humans spend about 20-24 minutes per failed trajectory finding where an agent run became unrecoverable.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators"
+   ]
+  }
+ ],
+ "none_reason": null
+}

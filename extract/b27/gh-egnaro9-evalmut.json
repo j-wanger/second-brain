@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/gh-egnaro9-evalmut.md",
+ "in_scope": true,
+ "summary": "evalmut: a small repo that mutation-tests deterministic eval graders for blind and brittle spots.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Test a grader by injecting known defects into an output it already passes (it should now fail) and meaning-preserving edits (it should still pass).",
+   "quote": "The tool injects a known defect into an output the grader already passes, reruns the grader, and reports a hole when a wrong output still passes.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "invariants-and-controls-disjoint",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A mutation operator declines when it cannot prove its mutant is wrong (or still right) for the case, so the report never accuses a check falsely.",
+   "quote": "Returning None means \"I cannot prove this mutant is wrong (or still right) for this case\".",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify grader mutation outcomes: defect passed is a blind spot, equivalent failed is a brittle spot, grader crash is an error excluded from the score.",
+   "quote": "DEFECT plus pass is MISSED (blind spot). EQUIVALENT plus fail is FLAGGED (brittle spot). Grader crash is ERROR, a hole but excluded from the score.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "unparseable-output-is-error-not-zero",
+    "charge-harness-errors-to-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Diff two runs keyed on (case, operator) and separate fixed from no-longer-tested and removed; fail on disappearances, since a score can rise because the question shrank.",
+   "quote": "A score can rise because the question shrank, and this refuses to call that progress.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "outcome-blind-exclusion-ledger",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Negative control: run a deliberately broken scorer through the same path; if it discriminates clean from defective, or is missing, publish nothing.",
+   "quote": "a deliberately broken scorer runs through the same path. It must fail to discriminate clean from defective.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "nop-oracle-controls-found-nothing",
+    "known-answer-controls-for-oracle",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Confirm the baseline is green before mutating, and report a red baseline by name.",
+   "quote": "confirms the baseline is green first and reports a red baseline by name.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "grader-surfaces-uncertainty",
+    "tests-pass-gate-runs-suite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Witness that the grader's real decision line was invoked, by attributing each call by caller frame; this proves the scoring path ran, not that it judged well.",
+   "quote": "This proves the scoring path ran, not that it judged well.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "exposure-proof-before-adoption"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "If a graded agent can write the file or channel the grader reads its verdict from, every verdict becomes unfalsifiable.",
+   "quote": "A graded agent that can write the file the grader reads makes every verdict unfalsifiable.",
+   "limits": null,
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "grader-owns-the-tests",
+    "results-via-file-not-stdout",
+    "self-edit-removed-grader-markers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every mutation operator must cite a real failure it reproduces, enforced by a test, so the defect set reflects real failure shapes.",
+   "quote": "Each operator must cite a real failure, enforced by a test.",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "mine-bugs-at-peak-release",
+    "witness-test-per-planted-bug"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ported promptfoo assertions scored 45.5% (5 of 11 applied, 79 n/a) under grader mutation, with negation blindness in contains checks.",
+   "quote": "ports of promptfoo assertions scored 45.5% (5 of 11 applied, 79 n/a), with negation blindness in `contains`.",
+   "limits": "Ports by the author, not promptfoo itself; one-author repo, 4 stars.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "junk-test-patterns"
+   ]
+  }
+ ]
+}

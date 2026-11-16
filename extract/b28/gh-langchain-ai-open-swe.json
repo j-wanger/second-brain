@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/gh-langchain-ai-open-swe.md",
+ "in_scope": true,
+ "summary": "Study of langchain-ai/open-swe, now a single Deep Agents loop run as builder, reviewer and scout in cloud sandboxes, with deterministic reviewer tool validators, shadow reviews and a memory curator.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A reviewer's add-finding tool rejects at creation time any finding anchored outside the PR diff, or with bad severity, confidence or empty title, with a fixed message telling it not to retry.",
+   "quote": "`tools/add_finding.py` rejects a finding whose lines are outside the PR diff (\"Do not re-anchor or retry\"), rejects bad severity, confidence or empty titles.",
+   "limits": null,
+   "candidates": [
+    "one-component-edit-gate",
+    "fail-loud-on-truncated-reply",
+    "one-finding-schema",
+    "quote-near-cited-line",
+    "fault-versus-bad-answer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The publish tool must be called once with an explicit ranking of every open finding id, and returns the missing ids if the ranking is incomplete.",
+   "quote": "`publish_review` must be called once, alone, with an explicit ranking of every open finding id; it returns `expected_finding_ids` or `unresolvable_findings` if the ranking is incomplete.",
+   "limits": null,
+   "candidates": [
+    "completeness-query-before-work",
+    "missing-verdict-pauses-not-rejects",
+    "shadow-then-rollback",
+    "quote-bound-judgment",
+    "coverage-from-the-trace"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make a reviewer read-only by construction: no commit or push tools, and a middleware that parses shell commands, including nested bash -c, to block PR creation outside the dedicated tool.",
+   "quote": "Reviewer tools have no commit or push; `middleware/pr_creation_guard.py` parses shell commands (with nested `bash -c` up to depth 3) to block PR creation outside the `open_pull_request` tool.",
+   "limits": null,
+   "candidates": [
+    "feature-off-and-outside-baseline-arms",
+    "reviewer-without-secrets",
+    "email-push-block-tip-only",
+    "coverage-from-the-trace",
+    "cap-output-with-removed-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score a reviewer only on the findings it would surface, and in eval mode forbid reading historical PR comments as a contamination guard.",
+   "quote": "`score_mode = \"surfaced_findings\"` scores only what would be posted, not every draft finding. Eval mode bans reading historical PR comments (`prompts/reviewer/eval.md`), a contamination guard.",
+   "limits": null,
+   "candidates": [
+    "grade-review-by-fix-outcome",
+    "required-findings-only-reach-worker",
+    "one-scoring-mode-per-task",
+    "surface-permission-denials",
+    "orchestration-realm-blocks-nondeterminism"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shadow runs: a second reviewer on another model sees the same prompt and context on sampled live work, never posts, and stores what it would have posted for offline comparison.",
+   "quote": "runs a second reviewer on another model over a sample of live PRs with the same prompt and context, never posts, and stores what it would have posted for offline comparison.",
+   "limits": null,
+   "candidates": [
+    "replay-recorded-attempts",
+    "persist-state-before-context-loss",
+    "temperature-zero-answers-flip",
+    "shadow-then-rollback",
+    "cadence-diff-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory promotion: lessons are saved as personal; a daily curator promotes to shared only by counting distinct people, keeps any disputed preference personal, checks facts against repo, CI or merged PR, and never sees the source thread.",
+   "quote": "Rules: count distinct people, any dissent keeps a preference personal, facts must be checked against the repo, CI or a merged PR, write lines fresh, and \"a wake where you change nothing is a normal wake\".",
+   "limits": "the curator is an LLM judge",
+   "candidates": [
+    "promote-loosely-select-at-the-end",
+    "drop-stale-before-exposure",
+    "carry-facts-into-candidate",
+    "deterministic-memory-validator",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A deliberately thin reviewer prompt (\"How you review is up to you\") plus rich data blocks: diff, guidelines, style prompt, scoped AGENTS.md, prior threads as untrusted data.",
+   "quote": "`prompts/reviewer/main.md.jinja` says \"How you review is up to you.\"",
+   "limits": "unmeasured",
+   "candidates": [
+    "tag-claims-untrusted-facts-harness",
+    "clean-context-reviewer-reports",
+    "share-full-traces-between-agents",
+    "restore-config-from-trusted-base",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A CI babysitter reruns only flaky jobs backed by evidence.",
+   "quote": "`baby_sit.py`, which reruns only evidence-backed flaky jobs",
+   "limits": "unmeasured",
+   "candidates": [
+    "rerun-kind-not-count",
+    "rerun-failures-on-same-code",
+    "pass-streak-accepts-flake-fix",
+    "probe-backed-critic",
+    "tests-pass-gate-runs-suite"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "When a review run dies, a settle step closes the hung check as neutral.",
+   "quote": "`settle_review_check.py` closes a hung check as neutral when a run dies.",
+   "limits": "unmeasured",
+   "candidates": [
+    "off-machine-dead-mans-switch",
+    "stall-watchdog-killed-or-hung",
+    "neutral-eval-workspace-path",
+    "pin-result-to-item-version",
+    "vendor-harness-no-measurable-gain"
+   ]
+  }
+ ],
+ "none_reason": null
+}

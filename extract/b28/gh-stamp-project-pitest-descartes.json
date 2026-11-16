@@ -1,0 +1,81 @@
+{
+ "source": "notes/items/gh-stamp-project-pitest-descartes.md",
+ "in_scope": true,
+ "summary": "A study of Descartes, an extreme-mutation PIT engine that finds pseudo-tested Java methods by replacing whole method bodies.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A method is pseudo-tested when tests run it but never check it: deleting its whole body leaves every test passing. Finding such methods is a cheap, coarse floor check on a suite.",
+   "quote": "Such a method is \"pseudo-tested\": you can delete its whole body and every test still passes.",
+   "limits": "Coarse; \"not a replacement\" for classic mutation testing; \"tested\" is a very low bar.",
+   "candidates": [
+    "tests-that-kill-nothing",
+    "measure-checker-on-a-panel",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Extreme mutation: replace each method's whole body with a single type-checked return (void, null, empty, constants, first argument, this), one mutant per method and applicable operator.",
+   "quote": "each one throws away the whole method body and writes a single return.",
+   "limits": null,
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "tests-that-kill-nothing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Extreme mutation makes far fewer mutants and runs much faster than PIT's default engine, but its results are coarse and not a replacement.",
+   "quote": "Their own comparison page says Descartes makes far fewer mutants and runs much faster than PIT's default engine, but its results are coarse and \"not a replacement\".",
+   "limits": "Authors' own comparison; no numbers given in the note.",
+   "candidates": [
+    "depth-mutation-score",
+    "llm-mutants-realistic-but-less-valid"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skip methods that are already trivial (constant returns, getters, setters, pure delegation, hashCode, toString, short methods) so the report stays actionable.",
+   "quote": "methods that are already trivial are skipped by bytecode pattern: empty void, returns null/this/a parameter/a constant, simple getters and setters, pure delegation",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "pure-function-selection-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Roll mutant results up per method into tested, pseudo-tested, partially-tested, not-covered or error, and keep the covering test names per method.",
+   "quote": "all mutants killed is `tested`; none killed is `pseudo-tested`; mixed is `partially-tested`; no covering test is `not-covered`",
+   "limits": null,
+   "candidates": [
+    "specificity-from-kill-matrix",
+    "per-bug-kill-record",
+    "tests-that-kill-nothing"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Count a mutant kill only when an assertion fails, not on any thrown error; a stub that throws on misuse can look like a kill and inflate results.",
+   "quote": "Inferred: count a kill only when an assertion fails, not on any thrown error, or results will be inflated.",
+   "limits": "Inferred.",
+   "candidates": [
+    "one-mutant-killed-needs-failing-count",
+    "tri-state-gate-result",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Before promoting a cheap metric into an optimisation target, run it passively on existing runs and promote only if it varies between candidates and correlates with the main score.",
+   "quote": "run it first as a passive metric on existing runs, and only promote it to a gene if pseudo-tested counts vary between candidates and correlate with planted-bug kills.",
+   "limits": null,
+   "candidates": [
+    "search-on-denser-proxy",
+    "keep-detectors-out-of-the-objective"
+   ]
+  }
+ ],
+ "none_reason": null
+}

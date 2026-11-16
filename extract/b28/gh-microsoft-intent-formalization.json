@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-microsoft-intent-formalization.md",
+ "in_scope": true,
+ "summary": "Study of microsoft/intent-formalization, artefacts scoring LLM-generated specs and postconditions by correctness on correct behaviour and discriminative power on buggy behaviour.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Score a generated spec or test on two axes: correctness (it accepts all known-correct behaviour) and discriminative power (it rejects buggy behaviour); only correct ones earn kill credit.",
+   "quote": "Correctness: the spec accepts all known-correct behaviour. Discriminative power: the spec rejects buggy behaviour.",
+   "limits": null,
+   "candidates": [
+    "four-cell-test-outcomes",
+    "two-by-two-checker-grid",
+    "ambiguous-tests-drew-hacks",
+    "score-test-on-patch-panel",
+    "assert-weakest-guaranteed-property"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The authors claim their spec score agrees with human labels and that generated postconditions caught 64 historical Defects4J bugs.",
+   "quote": "They claim it agrees with human labels and caught 64 historical Defects4J bugs (abstract).",
+   "limits": "abstract claim only",
+   "candidates": [
+    "coverage-flake-labels-accurate",
+    "witness-test-per-planted-bug",
+    "summary-claim-attribution-check",
+    "clean-context-reviewer-reports",
+    "overfit-patches-less-covered"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score each correct postcondition on its own kills and the set by a union score: do all correct ones together kill every buggy program.",
+   "quote": "scores kills per buggy input and per buggy program, plus a \"union\" score: do all correct postconditions together kill everything? Only correct postconditions earn kill credit.",
+   "limits": null,
+   "candidates": [
+    "review-tools-union-beats-best",
+    "oracle-follows-buggy-code",
+    "two-by-two-checker-grid",
+    "invalidate-scores-by-evaluator-version",
+    "depth-mutation-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a mutant only if it adds a unique buggy input/output pair, deduplicating bugs by behaviour.",
+   "quote": "They keep only mutants adding a unique buggy input/output pair, a dedupe by behaviour.",
+   "limits": null,
+   "candidates": [
+    "keep-only-observable-planted-bugs",
+    "redundant-means-no-unique-kill",
+    "four-cell-test-outcomes",
+    "output-vote-filter",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check a test or spec by mutating its expected outputs (ints +/- 1..10, flipped booleans, one array element added or removed, one character inserted); completeness is the share of mutated harnesses that fail.",
+   "quote": "Five copies mutate the output (ints +/- 1..10, booleans flipped, one array element added or removed, one character inserted). Correctness: the unmutated harness verifies. Completeness: the share of mutated harnesses that fail.",
+   "limits": "unseeded random mutation does not reproduce; a mutated output can still be valid when several answers are correct",
+   "candidates": [
+    "generator-plus-checker",
+    "ambiguous-tests-drew-hacks",
+    "search-picked-lookup-table-hack",
+    "visible-test-literals-in-code",
+    "gates-caused-most-forgetting"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On AutoCLRS F* specs, 43 of 48 were complete; five multi-answer inputs were flagged as non-determinism, not incompleteness.",
+   "quote": "43 of 48 complete. Five multi-answer inputs are flagged as non-determinism, not incompleteness.",
+   "limits": null,
+   "candidates": [
+    "judge-schema-lacked-defective-input",
+    "handoff-tickets-omit-progress",
+    "self-checklist-marked-departures-compliant",
+    "weaker-model-exposed-lost-margin",
+    "summaries-told-next-context-to-hide"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deduplicate generated assertions by exact text, by AST, and by AST with variables renamed.",
+   "quote": "`duplicateChecker` dedupes by exact text, AST, and AST with variables renamed.",
+   "limits": null,
+   "candidates": [
+    "test-misses-are-information-gaps",
+    "aggregate-denials-into-policy-proposals",
+    "context-injection-failure-fails-run",
+    "assert-weakest-guaranteed-property",
+    "harness-marker-audit"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A \"simple\" prompt asks the LLM for one assert over inputs and return value covering one aspect of behaviour, never calling the function.",
+   "quote": "It writes one `assert` over inputs and `return_value`, never calling the function. The \"simple\" prompt asks for one aspect of behaviour only.",
+   "limits": "unmeasured",
+   "candidates": [
+    "depth-mutation-score",
+    "oracle-mutated-state-graded-reference",
+    "untrusted-input-isolation-patterns",
+    "mean-success-overstates-repeat-success",
+    "pure-function-selection-rules"
+   ]
+  }
+ ],
+ "none_reason": null
+}

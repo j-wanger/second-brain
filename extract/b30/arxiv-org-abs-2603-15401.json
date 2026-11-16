@@ -1,0 +1,93 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-15401.md",
+ "in_scope": true,
+ "summary": "Paper benchmarking whether public agent skills help coding agents via paired with/without-skill runs across 98 skills and 4 agent-model setups.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 98 public skills in 3,920 paired runs, 92 of 98 had no significant effect; pooled pass ratio moved 76.59% to 76.93%.",
+   "quote": "92 of 98 skills had no significant effect. The pooled pass ratio moved from 76.59% to 76.93% (+0.34 points).",
+   "limits": "Each arm ran once; with n=10 requirements \"Ineffective\" means not detected, not zero; requirements and tests were LLM-written from the skill and unaudited.",
+   "candidates": [
+    "forced-skills-rarely-move-pass-rate",
+    "single-run-cells-flip-both-ways"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "69% of paired runs gave identical results with and without the skill.",
+   "quote": "69% of pairs give identical results with and without the skill.",
+   "limits": "One run per arm.",
+   "candidates": [
+    "forced-skills-rarely-move-pass-rate",
+    "single-run-cells-flip-both-ways"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Helpful skills supply a step the agent would otherwise skip: with one skill all 40 assisted runs used the expected library versus 20 of 40 unassisted (+17.7 points).",
+   "quote": "Helpful skills supply a step the agent would skip. With viper-configuration, all 40 assisted runs use the expected library, against 20 of 40 unassisted (+17.7 points).",
+   "limits": null,
+   "candidates": [
+    "forced-skills-rarely-move-pass-rate",
+    "skills-fix-execution-not-logic"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harmful skills anchor the agent on their own templates, e.g. a template path overriding the task's path; in 39 of 118 large losses the deliverable was missing or misplaced only in the skill run.",
+   "quote": "Harmful skills anchor the agent on their own templates. A template path overrode the task's explicit path. In 39 of 118 large losses, the deliverable was missing or misplaced only in the skill run.",
+   "limits": null,
+   "candidates": [
+    "forced-skills-rarely-move-pass-rate",
+    "plan-below-none-skill-above"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Skill effects do not transfer across harnesses: with the same model, 40 of 98 skills flip sign between Codex and Claude Code harnesses.",
+   "quote": "Effects do not carry across setups. With the same model, 40 of 98 skills flip sign between the Codex and Claude Code harnesses.",
+   "limits": null,
+   "candidates": [
+    "forced-skills-rarely-move-pass-rate",
+    "record-harness-version",
+    "select-changes-with-the-deployed-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify each failed run before scoring: harness trouble (dead start, unreachable API, rate limit, lost container) means re-run, not a zero; check only the log head so agent text cannot trigger it.",
+   "quote": "A run that dies from harness trouble is re-run, never scored as 0.",
+   "limits": "A timeout counts as a failure by policy.",
+   "candidates": [
+    "named-infra-failure-classes",
+    "retry-only-on-the-cause",
+    "charge-harness-errors-to-harness",
+    "exclude-environment-faults-from-comparisons"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An audit of skill-benchmark runs found 63 fake zero scores caused by failed slash commands, i.e. harness errors scored as agent failures.",
+   "quote": "An audit found 63 fake zeros from failed slash commands.",
+   "limits": null,
+   "candidates": [
+    "infra-deaths-scored-as-zero",
+    "check-the-scoring-instrument",
+    "charge-harness-errors-to-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test one skill by holding model, harness, repo and task fixed, flipping only the skill's presence in a fresh container, and classifying via an exact sign-flip test over per-requirement paired deltas.",
+   "quote": "They hold the model, harness, repo and task fixed and flip only the skill's presence.",
+   "limits": "Only one exposure timing tested (fully loaded at start); each arm ran once.",
+   "candidates": [
+    "exact-sign-flip-no-worse-test",
+    "sign-flip-over-items",
+    "one-change-per-variant"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-microsoft-debug-gym.md",
+ "in_scope": true,
+ "summary": "Study of microsoft/debug-gym, a Gymnasium-style interactive debugging environment for LLM agents, with hidden-test grading, tamper reset, oracle task checks and the BugPilot synthetic-bug write-up.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Before grading, check protected test files out fresh, apply the hidden tests, run, then check them out again, so the agent never sees official tests and its edits to them cannot affect the grade.",
+   "quote": "So the agent never sees the official tests, and its own edits to those files cannot survive into grading.",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "hidden-tests-symlinked-back",
+    "grade-in-a-separate-container",
+    "protected-regions-in-evolved-text",
+    "regression-gate-on-base-passes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score the number of fail-to-pass tests now passing, but zero if any pass-to-pass test broke; a missing fail-to-pass test counts as an error, not a pass.",
+   "quote": "score = number of fail-to-pass tests now passing, but zero if any pass-to-pass test broke. A missing fail-to-pass test counts as an error, not a silent pass.",
+   "limits": null,
+   "candidates": [
+    "pass-set-diff",
+    "tri-state-gate-result",
+    "execution-validated-task",
+    "tests-pass-gate-runs-suite",
+    "retry-counts-only-if-rerun-ran"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate every task before scoring models: an oracle agent asserts the task is unresolved, applies the gold patch, and confirms it resolves.",
+   "quote": "runs eval and asserts the task is unresolved, applies the gold patch, submits, and the run shows it resolves.",
+   "limits": null,
+   "candidates": [
+    "polarity-and-determinism-gate",
+    "regression-gate-on-base-passes",
+    "grader-owns-the-tests",
+    "models-reproduce-gold-patches",
+    "gold-refinement-breaks-regressions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Confine the agent's workspace by normalizing every path and refusing reads or writes outside the task root.",
+   "quote": "normalizes every path and refuses reads or writes outside `/testbed` with `os.path.commonpath`.",
+   "limits": null,
+   "candidates": [
+    "workspace-path-invariants",
+    "mount-allowlist-outside-agent-reach",
+    "refuse-symlinked-mount-roots",
+    "neutral-eval-workspace-path",
+    "deny-list-sandbox-leaked-answer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Close leak routes by removing the git remote so the agent cannot fetch the fix commit.",
+   "quote": "SWE-bench and R2E-Gym envs run `git remote remove origin` so the agent cannot fetch the fix commit.",
+   "limits": "git history is still present",
+   "candidates": [
+    "per-commit-walk-not-net-diff",
+    "note-what-the-record-lacks",
+    "tag-timing-failures-load-bound",
+    "guard-the-boundary-out-of-reach",
+    "run-log-as-git-notes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "BugPilot: bugs from an agent adding a feature (kept when existing tests fail) were larger, and Claude Sonnet 4 solved 25% fewer of them than SWE-smith bugs; bugs from an agent told to break tests were less useful for training.",
+   "quote": "They report these bugs are larger (more files and lines), and Claude Sonnet 4 solves 25% fewer than SWE-smith bugs.",
+   "limits": "authors' claims, numbers unchecked; realism rests on LLM summaries and clustering",
+   "candidates": [
+    "cheap-samples-beat-one-strong",
+    "more-hidden-tests-fewer-spurious-passes",
+    "check-wording-caused-complaints",
+    "llm-mutants-realistic-but-less-valid",
+    "test-feedback-raised-pass-at-high-cost"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Unintentional regressions from feature work look more like real bugs and are harder than intentionally planted bugs, so they test whether a score on planted bugs generalizes.",
+   "quote": "FeatAdd says unintentional regressions from feature work look more like real bugs and are harder.",
+   "limits": "authors' claim, not checked",
+   "candidates": [
+    "planted-ground-truth",
+    "passing-llm-assertions-weak-kill",
+    "keep-only-observable-planted-bugs",
+    "review-checks-correctness-not-need",
+    "witness-test-per-planted-bug"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap any prompt block to a share of the context window with a template filter.",
+   "quote": "The prompt is a Jinja template with a `trim_message` filter that caps any block to a share of the context window.",
+   "limits": null,
+   "candidates": [
+    "context-injection-failure-fails-run",
+    "shuffle-arms-from-fresh-state",
+    "share-full-traces-between-agents",
+    "filters-carry-inline-tests",
+    "harness-scoped-child-agent"
+   ]
+  }
+ ],
+ "none_reason": null
+}

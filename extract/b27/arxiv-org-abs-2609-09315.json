@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-09315.md",
+ "in_scope": true,
+ "summary": "Paper testing whether statement coverage, branch coverage and mutation score predict detection of real bugs in LLM-generated code, with a spec-guided oracle side experiment.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "LLM-generated tests trigger 25-78% of LLM-introduced faults but detect only 0-10%: inputs often expose the bug while assertions miss it.",
+   "quote": "Generated tests trigger 25-78% of faults, but they detect only 0-10% (Table III, for example HumanEval 0.316 trigger and 0.032 detect).",
+   "limits": "Hard faults only (difficulty filter), small Python functions with thin specs, some deliberately underspecified.",
+   "candidates": [
+    "test-misses-are-information-gaps",
+    "stuck-agent-deleted-tests",
+    "overfitting-rate",
+    "four-cell-test-outcomes",
+    "flag-tests-failing-on-guessed-names"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Statement coverage, branch coverage and mutation score barely differ in predicting detection of LLM bugs, and under a fixed test budget barely beat random test selection.",
+   "quote": "The three criteria differ very little. The effect sizes sit near 0.5 (Table V).",
+   "limits": "Faults filtered to difficulty of at least 0.75, hardest one per task; small Python benchmarks.",
+   "candidates": [
+    "passing-llm-assertions-weak-kill",
+    "redundant-test-deletion-lost-coverage",
+    "redundant-means-no-unique-kill",
+    "weak-tester-hurts",
+    "test-pruning-collateral"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score each test against each fault twice: did its inputs make outputs differ from the reference (trigger), and did an assertion fail (detect). Triggered-but-undetected means oracle failure; never triggered means input failure.",
+   "quote": "A test triggers a fault when its inputs make the faulty program's output differ from the reference program's output. A test detects a fault when its assertion also fails.",
+   "limits": null,
+   "candidates": [
+    "memory-on-retry",
+    "untrusted-input-isolation-patterns",
+    "differential-oracle-against-reference",
+    "torture-suite-pass-still-gapped",
+    "render-failure-as-got-expected"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Spec-guided oracle: keep the inputs of tests that trigger a fault and have an LLM write only the assertion from the natural-language task description, with the code left out of the prompt.",
+   "quote": "They ask an LLM to write only the assertion, from the natural-language task description, with the faulty code left out of the prompt.",
+   "limits": "The oracle writer was given only inputs known to trigger a fault, so results are an upper bound.",
+   "candidates": [
+    "hidden-body-placeholders",
+    "four-field-experience-record",
+    "passing-llm-assertions-weak-kill",
+    "checker-sees-intent-not-code",
+    "two-by-two-checker-grid"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Spec-guided oracles raised detection by about 6.6 points on average; best case 1% to 28.6%, with a ceiling near 30%, and only in mutation-selected suites.",
+   "quote": "Spec-guided oracles raise detection by about 6.6 points on average. The best case goes from 1% to 28.6%, and the ceiling is about 30% (Table VI). The gain appears only in mutation-selected suites.",
+   "limits": "Gain only in mutation-selected suites; oracle writer was given fault-triggering inputs; small Python tasks.",
+   "candidates": [
+    "four-field-experience-record",
+    "checker-sees-intent-not-code",
+    "reproducers-trigger-bug-half-the-time",
+    "model-tests-rarely-failing-and-correct",
+    "four-cell-test-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Bug detection by generated tests was low whether or not the test writer saw the code, and lower when the code was shown.",
+   "quote": "Detection is low in both, and lower when the code is shown.",
+   "limits": "Ceiling stayed near 30% even with code hidden.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "flag-only-feedback-still-overfits",
+    "hidden-body-placeholders",
+    "zero-feedback-and-seed-reset-controls",
+    "same-writer-full-input-control"
+   ]
+  }
+ ],
+ "none_reason": null
+}

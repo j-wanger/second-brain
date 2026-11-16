@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/gh-illuin-tech-daedalus.md",
+ "in_scope": true,
+ "summary": "Study of DAEDALUS, which builds an agent's operational memory from self-generated tasks without training tasks or an oracle, keeping a heuristic only if it turns failures into successes.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An agent can bootstrap operational memory (tool names, call order, answer format) in a new environment from tasks it generates itself, with no labeled training tasks or oracle grader.",
+   "quote": "The authors wanted a memory bank built with neither: no training tasks and no oracle. The target is operational knowledge: tool names, call order, answer format.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "generation-unit-size-matters",
+    "answer-prompt-beat-memory-system",
+    "nop-oracle-controls-found-nothing",
+    "oracle-invariants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Failure-driven lesson loop: after each failure an extractor rewrites one heuristic from the failed trajectory and the solver retries; successes never change it; stop at 3 consecutive successes or 8 failures.",
+   "quote": "After each failure an extractor rewrites one bullet-list heuristic from the failed trajectory, and the solver retries with it in context. Successes never change the heuristic.",
+   "limits": null,
+   "candidates": [
+    "named-infra-failure-classes",
+    "futility-stop-count",
+    "retry-flag-never-set",
+    "shadow-then-rollback",
+    "feedback-raises-gaming"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bank a lesson only when the task was solved after at least one failure; tasks solved with no failure (too easy) or never solved (too hard) yield nothing and are refined up to 5 times.",
+   "quote": "solved after at least one failure means \"banked\" (the heuristic turned it around). Solved with no failure means \"too easy\" and yields nothing.",
+   "limits": null,
+   "candidates": [
+    "prompt-cuts-reverse-on-hard-tasks",
+    "same-task-peer-ratio",
+    "lesson-adds-work-on-unrelated-tasks",
+    "trained-monitor-chance-within-task",
+    "weak-primary-cannot-escalate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "DAEDALUS reported up to +15.9 points mean success and up to 2.2x pass^5 over no memory on AppWorld, tau2-bench and AutomationBench, competitive with methods using training tasks.",
+   "quote": "up to +15.9 points mean success and up to 2.2x pass^5 over no memory on AppWorld, tau2-bench and AutomationBench. Competitive with methods using training tasks.",
+   "limits": "from the abstract; tables unchecked",
+   "candidates": [
+    "pass-hat-k-estimator",
+    "compaction-costs-success-and-tokens",
+    "report-repeat-success",
+    "mean-success-overstates-repeat-success",
+    "context-files-add-cost-not-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: solver traces are the key input to good heuristics.",
+   "quote": "The ablation says solver traces are the key input to good heuristics.",
+   "limits": "tables unchecked",
+   "candidates": [
+    "interface-hints-for-hidden-tests",
+    "rule-in-the-cache-key",
+    "raw-value-summary-key",
+    "stop-reuse-at-first-input-mismatch",
+    "split-repeats-before-diagnosis"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Consolidate all accepted notes in one LLM call into atomic, concrete, deduplicated heuristics that keep exact tool and parameter names.",
+   "quote": "one LLM call merges all accepted notes into atomic, concrete, deduplicated heuristics, keeping exact tool and parameter names.",
+   "limits": null,
+   "candidates": [
+    "deletion-ledger",
+    "hack-judge-names-cheats",
+    "root-file-with-open-triggers",
+    "names-carry-intent",
+    "tee-before-parse"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The memory bank is injected whole at task start; BM25, dense, random and every-turn retrieval are only compared alternatives.",
+   "quote": "the method injects the whole bank at task start. BM25, dense, random and every-turn retrieval exist only as compared alternatives.",
+   "limits": "comparison result not read",
+   "candidates": [
+    "in-domain-winner-loses-out-of-domain",
+    "memory-timing-schedule",
+    "plan-as-retrieval-query",
+    "reranker-gain-at-300x-latency",
+    "bm25-beat-most-neural-zero-shot"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A lesson accepted because it fixed one task can overfit that task; check that it transfers to other tasks rather than trusting a consolidation step to strip task detail.",
+   "quote": "Ns successes on the same task can bank a lesson that only fits that task. They rely on an LLM consolidation step to strip task detail.",
+   "limits": null,
+   "candidates": [
+    "fixed-reproduce-step-overfit-less",
+    "benchmark-contamination",
+    "proposers-relaxed-checks",
+    "encountered-loaded-consulted-recurred",
+    "reference-only-test-score-overstates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Novelty filter for generated tasks: IDF-weighted bigram cosine of the predicted tool-call path against already banked paths, with no model call.",
+   "quote": "IDF-weighted bigram cosine over the task's predicted tool-call path against already banked paths. No model call; off by default.",
+   "limits": "off by default",
+   "candidates": [
+    "novelty-rejection-before-evaluation",
+    "embedding-filter-beat-judge-add",
+    "finding-fingerprint-tuple",
+    "bin-by-model-relative-difficulty",
+    "paths-as-policy-parameters"
+   ]
+  }
+ ],
+ "none_reason": null
+}

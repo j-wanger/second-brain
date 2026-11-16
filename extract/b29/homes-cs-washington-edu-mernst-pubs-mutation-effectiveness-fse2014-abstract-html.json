@@ -1,0 +1,87 @@
+{
+ "source": "notes/items/homes-cs-washington-edu-mernst-pubs-mutation-effectiveness-fse2014-abstract-html.md",
+ "in_scope": true,
+ "summary": "Just et al., FSE 2014: an empirical study of whether mutant detection tracks real-fault detection, using 357 real Java faults with coverage controlled.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Of 357 real Java faults, 73% were coupled to at least one mutant; 10% needed a stronger or new operator; 17% fit no mutant (algorithm rewrites, invariants, overflow, specific literals).",
+   "quote": "73% of real faults are coupled to at least one mutant.",
+   "limits": "Large Java programs and tool-made suites; may not transfer to other languages or LLM-written tests (note's inference).",
+   "candidates": [
+    "planted-ground-truth",
+    "measure-checker-on-a-panel",
+    "reduced-suites-miss-real-failures",
+    "coverage-weak-once-size-fixed",
+    "target-named-failure-classes",
+    "llm-mutants-realistic-but-less-valid"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With coverage held fixed, a fault-exposing test killed only about 2 extra mutants on average, and 40% of such tests killed no extra mutant.",
+   "quote": "With coverage held fixed, a fault-exposing test kills only about 2 extra mutants on average. 40% of those tests kill no extra mutant at all.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "reduced-suites-miss-real-failures",
+    "coverage-weak-once-size-fixed",
+    "kill-surviving-wrong-mutants",
+    "redundant-means-no-unique-kill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mutation score correlated with real-fault detection more strongly than statement coverage in 4 of 5 programs; the effect stayed large with coverage controlled, except on Closure.",
+   "quote": "Mutation score correlates with real-fault detection more strongly than statement coverage does, in 4 of 5 programs (Time was the exception, p > 0.2). The effect stays large with coverage controlled, except on Closure.",
+   "limits": "Time was the exception (p > 0.2); Closure lost the effect under coverage control.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "planted-ground-truth",
+    "mutation-score-also-size-confounded",
+    "coverage-weak-once-size-fixed",
+    "erosion-barely-predicts-outcomes",
+    "precise-flake-classifier-missed-faults"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Conditional operator replacement, relational operator replacement and statement deletion were the mutation operators most often coupled to real faults.",
+   "quote": "Conditional operator replacement, relational operator replacement and statement deletion are the operators most often coupled to real faults.",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "mutation-score-also-size-confounded",
+    "llm-mutants-realistic-but-less-valid",
+    "redundant-test-deletion-lost-coverage",
+    "precise-flake-classifier-missed-faults"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Control for coverage when judging test quality: compare paired suites that differ by exactly one test, the one exposing the fault, and count pairs with no coverage gain.",
+   "quote": "T_pass and T_fail differ by exactly one test, the one that exposes the fault. Of 480 pairs, 258 had no coverage gain, a natural coverage control.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "reduced-suites-miss-real-failures",
+    "alignment-judging-harder-than-clarity",
+    "coverage-weak-once-size-fixed",
+    "test-suite-failure-mix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a real-fault set by mining bug-fix commits, keeping those that compile, reproduce with a test and isolate to a pure fix, and reconstructing the faulty version by inverting the fix.",
+   "quote": "The faulty version V1 is the fixed version V2 with the inverse fix diff applied.",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "harnesses-ship-weekly",
+    "wrong-fix-failed-the-streak",
+    "post-cutoff-and-leak-filter",
+    "exclude-environment-faults-from-comparisons"
+   ]
+  }
+ ]
+}

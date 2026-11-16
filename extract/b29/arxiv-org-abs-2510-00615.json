@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/arxiv-org-abs-2510-00615.md",
+ "in_scope": true,
+ "summary": "Study of ACON (Microsoft), which optimizes a natural-language context-compression instruction for long-horizon agents from contrastive failures, then distills it.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "For API models that cannot be fine-tuned, optimize the context-compression instruction in natural language using task outcomes as the signal.",
+   "quote": "So the authors optimize the compression *instruction* in natural language, using task outcomes as the signal",
+   "limits": "Their selection scores candidates on the same small set the feedback came from: overfitting by construction.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "verbal-reflection-on-failure",
+    "single-harness-changes-shift-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Contrastive feedback: keep tasks where the uncompressed run succeeded and the compressed run failed, and have an analyzer diff both trajectories to say what was lost.",
+   "quote": "Keep the tasks where the uncompressed run succeeded and the compressed run failed (the \"contrastive\" set",
+   "limits": "The measured contrastive gain is 51.2 vs 50.6, likely noise.",
+   "candidates": [
+    "agent-fixed-versus-task-fixed",
+    "split-repeats-before-diagnosis",
+    "raw-traces-beat-summaries-for-optimizer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before rewriting the prompt, have the analyzer return fixed JSON fields: missing facts, distorted facts, lost state variables, issue categories, remediation advice.",
+   "quote": "returns JSON: missing facts, distorted facts, lost state variables, issue categories, remediation advice",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "cluster-every-failure-before-proposing",
+    "edit-manifest-scored-by-sets"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After fixing failures, analyze successful runs for which context the next step actually used, and rewrite the instruction for shorter output.",
+   "quote": "on tasks that *succeeded* with compression, an analyzer sees one compressor input/output plus only the next session, and lists what was kept, what could be removed, and why",
+   "limits": null,
+   "candidates": [
+    "induce-routines-from-successes",
+    "stated-rules-recover-most-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One utility step plus one compression step only: an extra utility round after the compression step lowered accuracy.",
+   "quote": "Appendix C, Table 14: an extra UT round after CO lowered accuracy.",
+   "limits": null,
+   "candidates": [
+    "extra-verify-stage-mostly-recalibrates",
+    "unregularized-search-overfit-evolve-set"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Optimized compression cut peak tokens 26-54% with accuracy near the no-compression upper bound for gpt-4.1; small agents gained up to 46%; optimization cost under $2 per benchmark.",
+   "quote": "peak tokens down 26-54%, accuracy near the no-compression upper bound for gpt-4.1; small agents gain up to 46%.",
+   "limits": null,
+   "candidates": [
+    "compression-lengthened-the-run",
+    "token-cuts-raised-billed-cost",
+    "lost-context-shows-as-extra-work"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "o3 with contrastive feedback scored 51.2 vs 50.6 without it on one benchmark.",
+   "quote": "Table 3: o3 with contrastive feedback 51.2 vs. 50.6 without it.",
+   "limits": "No variance reported; likely noise per the note.",
+   "candidates": [
+    "agent-fixed-versus-task-fixed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compress history when it exceeds a token threshold (4096, keeping the last 1 turn) and compress long tool outputs separately (threshold 1024).",
+   "quote": "a history compressor that fires when history exceeds a token threshold (4096 chosen by ablation, keeps the last 1 turn",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "compression-lengthened-the-run",
+    "memory-trades-accuracy-for-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Distill the optimized compressor into a small model with LoRA SFT on its outputs to cut compression cost.",
+   "quote": "Distillation: LoRA SFT of Qwen-class models on the optimized compressor's outputs",
+   "limits": null,
+   "candidates": []
+  }
+ ],
+ "none_reason": null
+}

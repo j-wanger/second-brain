@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-28667.md",
+ "in_scope": true,
+ "summary": "Pre-registered study of whether an independent verifier agent finds more seeded faults than a builder agent's own tests.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A verifier is independent only if it shares none of the builder's conversation, rationale or artifacts, the builder's loop cannot start, configure or stop it, and it is not rewarded for green.",
+   "quote": "Technical: the verifier shares none of the builder's conversation, rationale or artifacts. Managerial: the builder's loop does not start, configure or stop it. Incentive: it is not rewarded for green.",
+   "limits": null,
+   "candidates": [
+    "verifier-ensemble-synthetic",
+    "unchecked-parallel-agents-amplify-errors",
+    "independent-verifier",
+    "token-shares-mislead-on-dollars",
+    "independent-review-beats-self-gates"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A verifier should verify, not repair: one that fixes code inherits the builder's incentives.",
+   "quote": "\"Verify, do not repair\" (P4): a verifier that fixes code \"inherits the builder's incentives.\"",
+   "limits": "Design principle, unmeasured.",
+   "candidates": [
+    "pin-the-verifier",
+    "review-checks-correctness-not-need",
+    "turn-level-opportunity-verifier",
+    "place-checks-by-false-positive-bar",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-phase verifier: first, from spec and class name only, list guarantees, open questions and a guarantee per test; second, read the code and target surviving mutants.",
+   "quote": "Phase A sees only the spec and the class name. It lists guarantees, writes `OPEN QUESTIONS:`, and gives each test a guarantee docstring",
+   "limits": null,
+   "candidates": [
+    "assert-weakest-guaranteed-property",
+    "checker-sees-intent-not-code",
+    "untrusted-input-isolation-patterns",
+    "hack-diff-scan",
+    "fixture-registry-and-narrow-first-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Return failing checks to the builder as guarantee, observed behaviour and falsifying input, never as test code; cap at 3 rounds of 5 items and let the builder reject an item in one sentence.",
+   "quote": "failing tests go back as \"Guarantee / Observed / falsifying input\", never as test code. At most 3 rounds of 5 items. The builder may reject one in a sentence.",
+   "limits": "The builder was always correct in the study, so the loop's value is unmeasured.",
+   "candidates": [
+    "hidden-tests-symlinked-back",
+    "flaky-tests-also-reveal-faults",
+    "fault-tests-lack-flake-history",
+    "lint-changed-lines-only",
+    "throttling-exposes-hidden-flakes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An independent verifier caught 95.4% of 46 seeded faults versus 85.1% for the builder's own tests; 11 faults favoured the verifier, 1 the builder, 34 tied (p = 0.006).",
+   "quote": "Independent verifier versus builder's own tests: 95.4% versus 85.1%. Eleven faults favoured the verifier, one the builder, 34 tied (p = 0.006).",
+   "limits": "Three Python services, 46 seeded faults, one builder model; measured written tests, not code review.",
+   "candidates": [
+    "delivery-verifier-blocked-spread-hacks",
+    "checker-sees-intent-not-code",
+    "flaky-tests-hid-product-bugs",
+    "independent-verifier",
+    "separate-verifier-env-closed-most"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A verifier from another provider scored 85.1%, worse than a same-model verifier (13 to 0, p = 0.0005); provider and capability are confounded and it wrote 4.4 times fewer tests on a prompt tuned for the other model.",
+   "quote": "Other-provider verifier: 85.1%, worse than same-model (13 to 0, p = 0.0005). The paper says provider and capability are confounded.",
+   "limits": "One confounded pair; prompt tuned for the builder's model.",
+   "candidates": [
+    "prompt-compression-gain-model-specific",
+    "escape-hatch-cuts-cheating",
+    "diagnosis-beats-random-requests",
+    "model-scaffold-interaction",
+    "executors-disagree-on-best-repair"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The gain came from context independence: the observed failure was incomplete self-evidence, while shared misreading and gamed tests did not appear.",
+   "quote": "The observed failure was incomplete self-evidence. Shared misreading and gamed tests did not appear.",
+   "limits": "From one builder model.",
+   "candidates": [
+    "interactive-judge-resisted-padding",
+    "self-written-lessons-rarely-change-behavior",
+    "rl-attacker-games-rater",
+    "target-named-failure-classes",
+    "swe-bench-passes-leak-or-weak"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The spec-only phase found 27 fault-runs the code-reading mutation phase missed; the mutation phase alone found 7.",
+   "quote": "Phase A alone found 27 fault-runs Phase B missed; Phase B alone found 7.",
+   "limits": "Small services near ceiling.",
+   "candidates": [
+    "test-authoring-questions",
+    "hybrid-retrieval",
+    "assert-weakest-guaranteed-property",
+    "checker-sees-intent-not-code",
+    "raw-spec-in-context-lowered-pass"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A harness defect failed every parametrized test, causing 282 of 323 'invalid' tests; the raw gate on LLM-written tests blocked a correct program in 14 of 15 units, 8 after rescoring, 2 with valid tests only.",
+   "quote": "A harness defect failed every parametrized test. It caused 282 of 323 \"invalid\" tests and was found after the runs. The raw gate blocked a correct program in 14 of 15 units; rescored, 8; valid tests only, 2.",
+   "limits": null,
+   "candidates": [
+    "model-tests-rarely-failing-and-correct",
+    "passing-llm-assertions-weak-kill",
+    "plateau-masks-shared-factors",
+    "novelty-rejection-before-evaluation",
+    "generators-discard-bug-finding-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before any model run, validate the scoring harness on a known-green and a known-red control (hidden suite scored 46/46, visible suite 0/46).",
+   "quote": "as they scored the hidden suite (46/46) and the visible suite (0/46) before any model.",
+   "limits": null,
+   "candidates": [
+    "invariants-and-controls-disjoint",
+    "replicate-split-direction",
+    "junk-test-patterns",
+    "audit-judge-against-humans",
+    "nop-oracle-controls-found-nothing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score per fault with an exact sign test, ties dropped, Holm-corrected; tests failing on the reference count as false oracles.",
+   "quote": "a test failing on the reference is a false oracle. The unit is the fault: exact sign test, ties dropped, Holm-corrected",
+   "limits": null,
+   "candidates": [
+    "discordant-items-test",
+    "sign-flip-over-items",
+    "exact-sign-flip-no-worse-test",
+    "compare-test-writers-at-matched-size",
+    "self-vs-self-noise-floor"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A perfect sign-test result needs at least 6 informative faults for p = 0.031, and only 12 of 46 seeded faults were informative.",
+   "quote": "a perfect result needs at least 6 informative faults for p = 0.031, and only 12 of 46 were informative.",
+   "limits": null,
+   "candidates": [
+    "claimed-wins-below-detectable-effect",
+    "runs-needed-for-small-gains",
+    "factor-guided-search-results",
+    "power-before-running",
+    "outcome-clarification-gain"
+   ]
+  }
+ ],
+ "none_reason": null
+}

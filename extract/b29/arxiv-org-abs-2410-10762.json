@@ -1,0 +1,94 @@
+{
+ "source": "notes/items/arxiv-org-abs-2410-10762.md",
+ "in_scope": true,
+ "summary": "Study of AFlow, a search over LLM workflows written as Python code with single small edits to a selected parent, plus its code-vs-paper gaps.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Search over agent workflows expressed as code, making each candidate a small edit to a good parent and scoring every step on a fixed validation set with an exact-match or test grader.",
+   "quote": "Each new workflow is a small edit to a good parent, and every step is scored on a fixed validation set with an exact-match or test-based grader.",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "build-on-the-surviving-parent",
+    "regularize-search-moves"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Limit each candidate to one change: the optimizer prompt says only one detail may be modified and allows at most 5 changed lines.",
+   "quote": "The prompt says \"Only one detail point can be modified at a time\" and allows at most 5 changed lines.",
+   "limits": null,
+   "candidates": [
+    "one-change-per-variant",
+    "annealed-edit-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parent selection: take top-k rounds by mean score, always add round 1, then sample with a mix of uniform and softmax over scores as an exploration slot.",
+   "quote": "It then samples with a weighted rule: λ·uniform + (1−λ)·softmax(α·score·100).",
+   "limits": "α and λ differ between code and the paper's two stated pairs.",
+   "candidates": [
+    "weighted-parents-and-bandit-beat-greedy",
+    "archive-beats-greedy-search",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put three randomly sampled failure logs of the parent into the optimizer prompt with its code, score and past experience.",
+   "quote": "three randomly sampled logs of its failures, and the parent's \"experience\".",
+   "limits": null,
+   "candidates": [
+    "raw-failures-catch-up-with-clusters",
+    "raw-traces-beat-summaries-for-optimizer",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a per-parent record of tried edits with score before and after, and reject a child whose edit repeats an earlier one.",
+   "quote": "The code rejects a candidate whose modification text exactly matches an earlier child of the same parent.",
+   "limits": "Plain string equality lets paraphrased edits through; the rendered experience prohibits every tried edit and never says which worked.",
+   "candidates": [
+    "edit-ledger-for-proposer",
+    "prompt-ban-did-not-stop-duplicates",
+    "search-memory-as-tested-factors",
+    "fixed-parent-accumulated-feedback"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a GPT-4o-mini executor and Claude-3.5-sonnet optimizer over 20 rounds, AFlow averaged 80.3 over six benchmarks vs 76.0 for the best manual baseline and 67.2 for ADAS.",
+   "quote": "AFlow averages 80.3 over six benchmarks. The best manual baseline averages 76.0 and ADAS averages 67.2.",
+   "limits": "Child kept when the mean of 5 runs beats the parent; no significance test, 20% validation split.",
+   "candidates": [
+    "search-from-an-archive",
+    "selected-adapter-fell-on-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without operators AFlow still reached 93.1 on GSM8K, so prebuilt operators added only a small gain.",
+   "quote": "Without operators, AFlow still reaches 93.1 on GSM8K, so operators add only a small gain.",
+   "limits": null,
+   "candidates": [
+    "stated-rules-recover-most-gain",
+    "vary-only-the-topology"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Workflows found with one executor model scored lower on another, so searched workflows are model-specific.",
+   "quote": "Workflows found with one executor score lower on another, so they are model-specific.",
+   "limits": null,
+   "candidates": [
+    "harness-gains-transfer-across-models",
+    "prompt-compression-gain-model-specific",
+    "scaffolding-expires-with-the-model"
+   ]
+  }
+ ],
+ "none_reason": null
+}

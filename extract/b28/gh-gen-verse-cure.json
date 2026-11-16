@@ -1,0 +1,73 @@
+{
+ "source": "notes/items/gh-gen-verse-cure.md",
+ "in_scope": true,
+ "summary": "Study of CURE, which co-trains one LLM as coder and unit tester with RL, rewarding tests by how well they separate correct from wrong code.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Score each generated test against correct and wrong implementations: positive if all correct ones pass, scaled by the share of wrong ones it fails; negative otherwise, scaled by the share of wrong ones that pass it.",
+   "quote": "Sign: a generated test gets +1 when all correct codes pass it, and -1 otherwise.",
+   "limits": null,
+   "candidates": [
+    "witness-test-per-planted-bug",
+    "audit-reliably-failed-tasks",
+    "measure-checker-on-a-panel",
+    "steer-on-visible-score-on-hidden",
+    "revert-edit-on-suite-drop"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Picking the candidate that passes the most generated tests finds correct code as test count grows only if the tests' net discrimination mu is positive; otherwise more tests do not help.",
+   "quote": "Ranking codes by summed test passes picks correct code with probability near 1 as the test count m grows, iff mu > 0. The bound is roughly 1 - exp(-mu^2 m / 8).",
+   "limits": "theoretical result; the note does not check it empirically",
+   "candidates": [
+    "four-cell-test-outcomes",
+    "refined-passes-mostly-overfit",
+    "positive-control-vs-random",
+    "checker-sees-intent-not-code",
+    "witness-test-per-planted-bug"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "CURE reported +37.8% unit-test accuracy, +5.3% one-shot code and +9.0% best-of-N at 16x16 on 7B/14B models.",
+   "quote": "+37.8% unit-test accuracy, +5.3% one-shot code, +9.0% BoN at 16x16 on 7B/14B models. Table 3 notes the BoN numbers come from a single run.",
+   "limits": "BoN numbers come from a single run",
+   "candidates": [
+    "executors-disagree-on-best-repair",
+    "joint-cost-search-cuts-cost",
+    "code-survival-label",
+    "llm-flake-classification-near-chance",
+    "longer-trace-not-better"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Training with the per-test reward lowered the rate a wrong code passes a correct test from 42.2% to 36.5% and a wrong code passes a wrong test from 14.7% to 9.1%.",
+   "quote": "The ablation in Section 4.2.6 shows their reward lowering p_01 from 42.2% to 36.5% and p_00 from 14.7% to 9.1%.",
+   "limits": null,
+   "candidates": [
+    "raw-pass-rose-clean-collapsed",
+    "cost-per-correct-result",
+    "two-by-two-checker-grid",
+    "review-checks-correctness-not-need",
+    "kill-surviving-wrong-mutants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Best-of-N selection: among parallel code samples, pick the one passing the most model-written tests, then grade it on hidden tests.",
+   "quote": "pick the code that passes the most generated tests, then grade it on the hidden tests.",
+   "limits": "helps only when the tester's mu is positive",
+   "candidates": [
+    "execution-first-best-of-n",
+    "grade-review-by-fix-outcome",
+    "match-compute-to-difficulty",
+    "hidden-tests-symlinked-back",
+    "pass-rate-overstates-test-adequacy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

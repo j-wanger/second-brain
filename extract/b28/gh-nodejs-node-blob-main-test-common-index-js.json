@@ -1,0 +1,93 @@
+{
+ "source": "notes/items/gh-nodejs-node-blob-main-test-common-index-js.md",
+ "in_scope": true,
+ "summary": "A study of Node core's test helper platformTimeout(), platform flags and flaky-test handling in its test runner.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "One shared helper knows the machine's slowness: tests write a base timeout and the helper scales it per platform, instead of literal timeouts in each test.",
+   "quote": "The authors wanted one place that knows the machine's slowness, so a test writes a base value and a shared helper stretches it.",
+   "limits": "Multipliers carry comments, not measurements.",
+   "candidates": [
+    "tag-timing-failures-load-bound",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prefer waiting on events and checking exact call counts at exit over timers in tests; timers are a source of flakiness, and a runner timeout catches hangs.",
+   "quote": "\"Avoid timers unless the test is specifically testing timers... they are a source of flakiness.\" `platformTimeout` is the fallback. `mustCall` checks call counts at exit, so tests wait on events and the runner timeout catches hangs.",
+   "limits": null,
+   "candidates": [
+    "tag-timing-failures-load-bound",
+    "rerun-failures-on-same-code",
+    "flakiness-entropy-and-flip-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An unenforced test convention stayed partial: with no lint rule, platformTimeout appears in about 202 test files while setTimeout appears in about 512 files in test/parallel alone.",
+   "quote": "GitHub code search finds `platformTimeout` in about 202 test files and `setTimeout` in about 512 files in test/parallel alone (approximate).",
+   "limits": "Approximate code-search counts.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "guard-the-boundary-out-of-reach",
+    "triage-doc-lines-after-enforcing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make flakiness a rate: rerun a failing test N times and report \"failed k out of N+1\", giving a fix a before-and-after number.",
+   "quote": "`--measure-flakiness N` reruns any failing test N times and prints \"failed k out of N+1\".",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flakiness-entropy-and-flip-rate",
+    "in-run-retry-flake-definition-misses",
+    "retry-known-flakes-on-clean-machine"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hand-kept flaky-test status lists grow and stay: Node's list holds 23 PASS,FLAKY and 54 SKIP entries, linked to issues as old as about five years.",
+   "quote": "Node's FLAKY lines link issues as old as #36929 (about five years, inferred from the number), so the list grows and stays.",
+   "limits": "Age inferred from issue number.",
+   "candidates": [
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Retrying a flaky test many times until it passes (up to 99 retries) hides real races; do not retry quietly to green.",
+   "quote": "A hundred tries hides real races and breaks run 5's rule against retrying quietly to green.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "in-run-retry-flake-definition-misses",
+    "crashes-never-forgiven-by-retry",
+    "flaky-tests-hid-product-bugs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Scaling timeouts helps only hang guards; a test that waits a fixed time to prove nothing happened gets slower and still races, so fix it with event waits.",
+   "quote": "Scaling helps only hang guards. A test that waits X ms to prove nothing happened gets slower and still races. Fix those with events.",
+   "limits": null,
+   "candidates": [
+    "tag-timing-failures-load-bound",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put a shared test-helper object behind a Proxy that throws on any unknown property, so a misspelled flag fails loudly instead of reading undefined.",
+   "quote": "The exported object sits behind a Proxy that throws on any unknown property, so a typo fails loudly.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "context-imports-silently-dropped"
+   ]
+  }
+ ],
+ "none_reason": null
+}

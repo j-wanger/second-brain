@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-27250.md",
+ "in_scope": true,
+ "summary": "Single-author ablation of AGENTS.md delivery strategies (none, always-on, selective) for Claude Code and Codex on real repo PR tasks graded by hidden tests.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Delivering a repo's AGENTS.md left pass rates flat: Claude 53.3, 55.6, 55.6 percent and Codex 58.8, 56.9, 52.9 percent across none, always-on and selective.",
+   "quote": "Results (section 4): pass rates are flat. Claude scored 53.3, 55.6 and 55.6 percent. Codex scored 58.8, 56.9 and 52.9 percent.",
+   "limits": "15-17 tasks, minimum detectable effect over 30 points; context was generic style guidance; task-specific context untested.",
+   "candidates": [
+    "context-files-add-cost-not-success",
+    "more-prompt-context-barely-moved-mutants",
+    "small-always-loaded-layer",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With most tasks at 0 or 1 under every strategy, the minimum detectable effect exceeded 30 points; 10 points would need about 120 tasks, and more repeats barely help.",
+   "quote": "The minimum detectable effect is over 30 points, and 10 points would need about 120 tasks. More repeats barely help.",
+   "limits": null,
+   "candidates": [
+    "claimed-wins-below-detectable-effect",
+    "underpowered-is-no-verdict",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cost warning in AGENTS.md (full suite takes 20 minutes) changed process without changing pass rate: blind full-suite runs fell 3.67 to 2.44 to 1.67 and wall time about 24 percent.",
+   "quote": "Claude's blind full-suite runs fell from 3.67 to 2.44 to 1.67, and wall time fell about 24 percent.",
+   "limits": "Author flags this as exploratory; one repo.",
+   "candidates": [
+    "context-files-add-cost-not-success",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Near-miss failures were about implementation skill (pattern choice, exact wiring), not missing facts; in a 36-cell probe the real AGENTS.md never flipped a near-miss to a pass.",
+   "quote": "A 36-cell probe found the real AGENTS.md never flipped a near-miss to a pass.",
+   "limits": null,
+   "candidates": [
+    "skills-fix-execution-not-logic",
+    "context-files-add-cost-not-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Turn counts are not portable across agents: a turn-based effort classifier dropped all Codex tasks because Codex emits one turn event per session; tool calls were portable.",
+   "quote": "an effort classifier that split on turns dropped all Codex tasks, because Codex emits one turn event per session. Tool calls were the portable metric.",
+   "limits": null,
+   "candidates": [
+    "tokens-track-turns",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A comparison of context delivery channels must hold content fixed; changing content along with the channel confounds the result.",
+   "quote": "For two of three repos the wiki was a larger auto-generated corpus, so `selective` mixes channel and content.",
+   "limits": null,
+   "candidates": [
+    "explicit-context-per-arm",
+    "one-change-per-variant",
+    "absent-available-told-arms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade with hidden gold tests applied after the run: restore test files to base, apply the gold test-only patch, run only those tests, pass only if all pass.",
+   "quote": "restore the gold test files to base, apply the gold test-only patch with `git apply`, run pytest on those files. Pass only if all gold tests pass.",
+   "limits": null,
+   "candidates": [
+    "execution-validated-task",
+    "regression-gate-on-base-passes",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Screen tasks per agent for a borderline difficulty band, since tasks at floor or ceiling under every arm carry no signal and borderline difficulty is agent-specific.",
+   "quote": "Most tasks sit at 0 or 1 under every strategy.",
+   "limits": "Spearman 0.75 between agents' difficulty.",
+   "candidates": [
+    "trap-strength-precheck",
+    "drop-flaky-items-from-selection-split",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate coding-agent runs: egress-locked pod, blackholed GitHub DNS, scrubbed remotes, PATH shims denying git push, and future history pruned.",
+   "quote": "an egress-locked pod with GitHub DNS blackholed, scrubbed remotes, PATH shims for `git` and `gh` that deny push, and future history pruned.",
+   "limits": null,
+   "candidates": [
+    "scrub-history-abort-if-dirty",
+    "guard-the-boundary-out-of-reach",
+    "bound-eval-sandbox-by-information"
+   ]
+  }
+ ],
+ "none_reason": null
+}

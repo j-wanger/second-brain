@@ -1,0 +1,87 @@
+{
+ "source": "notes/items/gh-trailofbits-necessist.md",
+ "in_scope": true,
+ "summary": "A repo and workshop paper for Necessist, a tool that removes non-assertion statements from tests one at a time and reports tests that still pass.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Grade each test, not the suite: remove one setup statement or call at a time and rerun; a test that still passes may not check what its author meant.",
+   "quote": "If a test still passes with a setup statement or call removed, it may not check what its author meant.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "obligations-before-prohibitions",
+    "regrade-flip-count",
+    "flake-by-rate-test-against-baseline",
+    "selective-repair",
+    "abandon-unstopped-trial"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When mutating a test to judge it, never remove its assertions: removing a check can only make the test pass, so it carries no signal. Remove what the checks should depend on.",
+   "quote": "Removing a check can only make a test pass, so it carries no signal (paper section II-A). It removes the statements the checks should depend on.",
+   "limits": null,
+   "candidates": [
+    "obligations-before-prohibitions",
+    "review-checks-correctness-not-need",
+    "hide-later-calls-when-scoring",
+    "feedback-names-the-failure",
+    "passing-llm-assertions-weak-kill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before removals, run the unmodified test file and skip it if it fails; then record each removal as passed, failed, timed-out or nonbuildable, printing only passes.",
+   "quote": "It first runs the unmodified file and skips it if that fails. Then it removes one candidate at a time and records passed, failed, timed-out or nonbuildable.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "three-trial-test-admission",
+    "label-known-and-new-flakes",
+    "test-admission-gate",
+    "regression-gate-on-base-passes",
+    "classify-deleted-test-on-parent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build once per file: wrap every candidate statement in a guard keyed to an environment variable, then select each removal by setting the variable, so source files are not rewritten per run.",
+   "quote": "It wraps every candidate as `if (process.env.NECESSIST_REMOVAL != \"<span id>\") { ... }`, builds once, and selects each removal by environment variable, falling back to per-candidate text edits.",
+   "limits": null,
+   "candidates": [
+    "turn-limit-wrap-up-then-abort",
+    "flag-files-outside-target-paths",
+    "absent-everything-control",
+    "minimise-patch-by-removal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 200 Go standard library test files (400 runs), candidates and runtime grew linearly (4,280 candidates in a 6,250-line file; longest file 2.8 hours); three past bugs were rediscovered.",
+   "quote": "400 runs on 200 Go standard library test files from test-fix commits. Candidates and runtime grow linearly (4,280 candidates in a 6,250-line file; longest file 2.8 hours). Three past bugs are rediscovered",
+   "limits": "No precision figure is given. False positives: setup that weakens a test (shuffle before sort), helpers that do the checking, and table-driven loops.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "recurring-class-scan-replayed",
+    "diff-coverage",
+    "escape-success-log-linear-in-tokens",
+    "bloated-candidates-regressed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Triage tool output with a bar: a 'finding' needs a stated contract, location and mechanism, evidence tying cause to behaviour, and rejected benign explanations; anything less is a 'lead'.",
+   "quote": "A \"finding\" needs a stated contract, the location and mechanism, evidence tying the removal to the behaviour, and rejected benign explanations; anything less is a \"lead\".",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "quote-bound-judgment",
+    "own-unchecked-output-compounds",
+    "test-authoring-questions",
+    "generators-discard-bug-finding-tests",
+    "behavior-contract-before-test"
+   ]
+  }
+ ]
+}

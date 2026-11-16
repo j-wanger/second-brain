@@ -1,0 +1,95 @@
+{
+ "source": "notes/items/gh-se2p-pynguin.md",
+ "in_scope": true,
+ "summary": "A study of Pynguin, a search-based Python unit-test generator that adds LLM steps gated by deterministic checks.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Generate regression assertions from observed values, then rerun tests in shuffled order in a fresh subprocess and delete any assertion that fails on the unchanged module, removing flaky assertions.",
+   "quote": "It then reruns the tests in shuffled order, in a fresh subprocess if configured. Any assertion that fails on the unchanged module is deleted.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "three-trial-test-admission",
+    "shuffle-arms-from-fresh-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Minimise assertions by mutation kills: build a kill map from assertions to mutants, greedy set cover, prune assertions others already cover, and drop assertions that kill nothing.",
+   "quote": "`_select_minimal_assertions` does a greedy set cover, then prunes any kept assertion whose kills the others already cover. Assertions that kill nothing are dropped.",
+   "limits": null,
+   "candidates": [
+    "redundant-means-no-unique-kill",
+    "tests-that-kill-nothing",
+    "passing-llm-assertions-weak-kill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Call an LLM only when a deterministic search stalls (default 25 iterations or 30 seconds without coverage gain), doubling the stall limit after each intervention as backoff, with a separate cap.",
+   "quote": "Defaults are `max_plateau_len=25` and `stall_detection_window_seconds=30` (`configuration.py`). Past the limit it asks the LLM for tests on uncovered goals. Each intervention doubles the iteration limit, as a backoff.",
+   "limits": null,
+   "candidates": [
+    "cheap-model-until-stall",
+    "deterministic-baseline-first",
+    "match-compute-to-difficulty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strengthen tests with LLM rewrites fed surviving mutants, up to 3 passes of 10 survivors, keeping a rewrite only if it parses and coverage does not drop, and removing added assertions that kill no extra mutant.",
+   "quote": "It keeps the rewrite only if the rewrite parses and branch coverage does not drop (`coverage_checker.check_coverage_preservation`, tolerance 0).",
+   "limits": "Code reading only; no agent-level evidence.",
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "passing-llm-assertions-weak-kill",
+    "feedback-names-the-failure",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "LLM steps placed around a deterministic test search (seeding, stall intervention, refinement) with deterministic guards on their output.",
+   "quote": "The research question has moved from \"can search cover Python\" to \"where does an LLM help a deterministic test search, and how do you keep its output honest\".",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure test-suite redundancy deterministically: count tests whose kill set is a subset of the union of the other tests' kill sets.",
+   "quote": "Count the tests whose kill set is a subset of the union of the other tests' kill sets.",
+   "limits": "Proposed adaptation, not run.",
+   "candidates": [
+    "redundant-means-no-unique-kill",
+    "tests-that-kill-nothing",
+    "specificity-from-kill-matrix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep an archive with the best test per coverage goal; a test covering the goal with fewer statements replaces the old one.",
+   "quote": "`archive.py` keeps the best test case for each coverage goal. A test that covers a goal more cheaply (fewer statements) replaces the old one",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "archive-beats-greedy-search"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Feeding surviving mutants to a tester that must stay blind to the code leaks the code, since mutant diffs reveal it.",
+   "quote": "T is blind to the code by design, and mutant diffs reveal the code. That would break the track's premise and could leak toward the hidden bugs.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "freeze-memory-before-scoring",
+    "bound-eval-sandbox-by-information"
+   ]
+  }
+ ],
+ "none_reason": null
+}

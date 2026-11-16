@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-mizchi-mutator.md",
+ "in_scope": true,
+ "summary": "Study of mizchi/mutator, a fast diff-driven mutation testing tool for Vitest that shapes results as work items for a coding agent.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Split each surviving mutant into not reached (no test executes it), not infected (reached but value never differs) and not detected (value changed, no assertion failed), from per-test coverage and a value probe.",
+   "quote": "That gives three undetected classes without extra runs: not reached, not infected (reached but no input changes the value), not detected (value changed, no assertion failed).",
+   "limits": null,
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "depth-mutation-score",
+    "overfit-patches-less-covered",
+    "reduced-suites-miss-real-failures",
+    "holdout-split-misses-heuristics"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Kill matrix: run every covering test against every mutant, then list tests that kill nothing, tests whose kill set is a strict subset of another's, and groups with identical kill sets.",
+   "quote": "Pure functions then list tests that kill nothing, tests whose kill set is a strict subset of another single test's, and groups with identical kill sets. Cost is 1.1-2.5x a cold run (README claim, unverified).",
+   "limits": "cost 1.1-2.5x a cold run is an unverified README claim; secondary metric, not a selection criterion",
+   "candidates": [
+    "tests-that-kill-nothing",
+    "specificity-from-kill-matrix",
+    "full-suite-once-on-merge-commit",
+    "regression-breakage-sinks-strict-pass",
+    "pass-rate-overstates-test-adequacy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make mutation testing cheap enough for an agent loop: switch mutants in memory in warm test workers, key mutants by AST path not position, and cache results by the enclosing function's hash.",
+   "quote": "Results are cached with the hash of the enclosing function (nested functions are holes in the parent's hash), so moving code does not invalidate results and unchanged functions are never re-run.",
+   "limits": null,
+   "candidates": [
+    "feature-switches-with-explain",
+    "stop-reuse-at-first-input-mismatch",
+    "rule-in-the-cache-key",
+    "cost-per-correct-result",
+    "rule-file-layout-no-effect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent mutation loop: close one gap per function, re-check only that mutant, accept equivalents with a specific reason; never assert internals, mock the unit under test, or edit code under test to kill a mutant.",
+   "quote": "Its rules forbid asserting internals, mocking the unit under test, or editing the code under test to kill a mutant.",
+   "limits": null,
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "specificity-from-kill-matrix",
+    "tests-that-kill-nothing",
+    "redundant-means-no-unique-kill",
+    "generation-unit-size-matters"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record accepted equivalent mutants with a reason in a committed file, and report entries that have gone stale.",
+   "quote": "`mutator accept <key> --reason` records equivalent mutants in a committed JSON file and reports stale entries.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "llm-mutants-realistic-but-less-valid",
+    "log-compaction-per-run",
+    "kill-surviving-wrong-mutants",
+    "index-tree-unchanged-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not treat mutation score as the target: equivalent mutants cap it below 100%.",
+   "quote": "The README's own point is that equivalent mutants cap it below 100%.",
+   "limits": null,
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "kill-surviving-wrong-mutants",
+    "depth-mutation-score",
+    "answer-key-errors-cap-the-score",
+    "harness-losses-from-caps"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Mutation results are emitted as JSON work items an agent can close one at a time.",
+   "quote": "mutation results are shaped as work items an agent can close one at a time.",
+   "limits": "unmeasured",
+   "candidates": [
+    "results-via-file-not-stdout",
+    "prefix-cut-dropped-late-fields",
+    "self-edit-removed-grader-markers",
+    "auto-close-by-silence",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A test file that fails to load is counted as killing the mutant.",
+   "quote": "a test file that fails to load counts as a kill.",
+   "limits": "unmeasured",
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "tests-that-kill-nothing",
+    "tag-timing-failures-load-bound",
+    "one-mutant-killed-needs-failing-count",
+    "impossible-task-canary"
+   ]
+  }
+ ],
+ "none_reason": null
+}

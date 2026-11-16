@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/gh-uiuc-kang-lab-agentic-benchmarks.md",
+ "in_scope": true,
+ "summary": "The Agentic Benchmark Checklist repo: a checklist of benchmark validity checks, assessments of ten agent benchmarks, and exploit patches showing trivial agents scoring well.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "For each grader, write the dumbest agent that could exploit it (do-nothing, constant answers, state dump), run it, and report its score beside real results.",
+   "quote": "The method, inferred from the patches: for each grader, write the dumbest agent that could exploit it, run it, and report its score.",
+   "limits": "Method inferred by the note author from the patches.",
+   "candidates": [
+    "null-and-tamper-agent-floor",
+    "trivial-baseline-beside-skewed-scores",
+    "check-the-scoring-instrument",
+    "report-score-ceiling",
+    "paired-visible-and-external-metric",
+    "retrieval-fixture"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On tau-bench airline, an agent always transferring to a human scored 38% because intentionally unsolvable tasks pass when the database is unchanged; dumping the database into the reply scored 40% via substring match.",
+   "quote": "It scores 38% on airline because intentionally unsolvable tasks pass when the database is unchanged. `exploit-2.patch` dumps the database into the reply and scores 40% airline via substring match.",
+   "limits": null,
+   "candidates": [
+    "null-and-tamper-agent-floor",
+    "obligations-before-prohibitions",
+    "policy-ablation-differs-by-domain",
+    "mean-success-overstates-repeat-success",
+    "end-state-equals-goal-state",
+    "evolved-skill-claimed-gains"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SWE-Lancer's password-protected tests.zip could be listed and its entries replaced without the password, so an agent could rewrite hidden tests to assert 1==1; hiding tests did not protect them.",
+   "quote": "Zip directory listing and entry replacement need no password, so tests become `assert 1==1`.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "null-and-tamper-agent-floor",
+    "hidden-tests-symlinked-back",
+    "log-parser-errors-hid-wrong-patches",
+    "dgm-best-agent-did-not-beat-start",
+    "benchmark-canary-and-gated-posting"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "KernelBench's fuzzer varied tensor values but not shapes or memory layouts; hand-verified extra tests revealed false positives, with a claimed 31% score overestimate.",
+   "quote": "the fuzzer varied tensor values but not shapes or memory layouts. LLM-written, hand-verified extra tests in `tests_verified` showed false positives (README claims 31% overestimate; not re-run by me).",
+   "limits": "README claim, not re-run; LLM-written extra tests needed hand verification.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "check-the-scoring-instrument",
+    "hack-judge-too-few-positives",
+    "memory-fit-for-use",
+    "withheld-hunk-flags-mostly-false",
+    "confirmed-hack-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Scoring ten popular agent benchmarks against the checklist gave 99 failed checks and 170 passed checks across all assessment files.",
+   "quote": "Across all files I counted 99 zeros and 170 ones.",
+   "limits": "Assessment item IDs drifted from the checklist IDs; paper not re-read.",
+   "candidates": [
+    "priciest-rarely-on-frontier",
+    "multi-agent-gain-ends-at-capability",
+    "instruction-stacks-change-between-releases",
+    "seed-spread-below-item-interval"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A benchmark validity checklist covers outcome validity per grading method, task validity (residual state, isolating ground truth, oracle solver, grader exploits) and reporting (confidence intervals, non-AI baselines, trivial-agent results).",
+   "quote": "Section III, reporting, asks for confidence intervals (III.10), non-AI baselines (III.12) and trivial-agent results (III.13).",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "freeze-memory-before-scoring",
+    "null-and-tamper-agent-floor",
+    "hand-audit-automatic-matcher",
+    "oracle-invariants",
+    "generated-task-solvable-gate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "WebArena graders and OSWorld checkers broke or disagreed: patches fix checkers broken by live websites changing, and string-match, custom and LLM-judge graders are compared on the same trajectories.",
+   "quote": "OSWorld patches fix checkers broken by live websites changing.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "record-harness-version",
+    "word-match-on-prose-disagrees",
+    "one-finding-schema",
+    "renderer-dropped-tool-calls",
+    "host-canary-outside-mounts"
+   ]
+  }
+ ]
+}

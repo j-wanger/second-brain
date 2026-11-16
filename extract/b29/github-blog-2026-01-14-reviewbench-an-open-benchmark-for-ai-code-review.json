@@ -1,0 +1,136 @@
+{
+ "source": "notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md",
+ "in_scope": true,
+ "summary": "GitHub's ReviewBench post and repo: an offline benchmark for AI code review built from an LLM-labeled gold set of findings on public PRs.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In one ensemble experiment, offline scores predicted the online direction: recall +13.6%, addressed rate +8%, cost -8%, critical comments +262% online against +227% predicted; comment volume rose 61%.",
+   "quote": "Offline predicted the online direction, with recall +13.6%, addressed rate +8%, cost -8% and critical comments +262% online against +227% predicted. Comment volume also rose 61%.",
+   "limits": "One experiment only; a consistent pattern across experiments is not shown; reviewer fatigue from volume is not priced.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "stronger-verifier-over-rejects",
+    "spec-clarity-judges-low-recall",
+    "verifier-ensemble-synthetic",
+    "required-findings-only-reach-worker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 2,623 gold true-positive findings, 45.2% came from the benchmark owner's own reviewer and 46.0% from one model; human comments gave 1.5% and Semgrep 0.3%.",
+   "quote": "of 2,623 gold TPs, 45.2% come from `ccr`, GitHub's own reviewer. Another 46.0% come from one model, claude-sonnet-4.6. Human review comments give 1.5% and Semgrep 0.3%.",
+   "limits": null,
+   "candidates": [
+    "label-independent-of-compared-systems",
+    "grade-review-by-fix-outcome",
+    "required-findings-only-reach-worker",
+    "checks-judged-by-action",
+    "audit-judge-against-humans"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When gold labels come from several producers, also score with each producer left out, so a system cannot be favoured by labels it or its kin produced.",
+   "quote": "The doc says so and ships `--exclude-producer` for leave-producer-out scoring (docs/JUDGING.md).",
+   "limits": null,
+   "candidates": [
+    "label-independent-of-compared-systems",
+    "hidden-requirement-status",
+    "anchor-gated-evaluator-replacement",
+    "pooled-labels-favour-lexical",
+    "score-decisions-as-made"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A precision metric computed only over outputs that matched a gold item ignores unmatched output, so a system can raise its volume without penalty; report volume and cost beside it.",
+   "quote": "Its denominator is only the candidates that matched a gold entry, so unmatched findings cost nothing.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "obligations-before-prohibitions",
+    "cost-split-by-outcome",
+    "report-score-ceiling",
+    "report-rare-class-miss-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Match a candidate finding to a gold finding only within the same file, by the rule 'fixing one would fix or substantially address the other', ignoring suggested fixes.",
+   "quote": "The match rule is \"fixing one would fix or substantially address the other\", and the prompt ignores suggested fixes.",
+   "limits": null,
+   "candidates": [
+    "one-finding-schema",
+    "finding-fingerprint-tuple",
+    "cut-instead-question-on-fixes",
+    "swe-bench-passes-leak-or-weak"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For precision, each candidate claims at most one unclaimed gold finding in order, so duplicate findings cannot farm credit; any match counts toward recall.",
+   "quote": "For precision, each candidate claims at most one unclaimed gold finding in order, so duplicates cannot farm credit.",
+   "limits": null,
+   "candidates": [
+    "secret-scanners-mostly-false-alarms",
+    "first-attempt-and-twin-runs",
+    "logs-showed-shortcuts-scores-hid",
+    "spec-clarity-judges-low-recall"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A metric whose denominator depends on the agent being scored, such as augmented recall, is a diagnostic, not a ranking.",
+   "quote": "Section 7.2 notes that augmented recall's denominator depends on the agent, so it is a diagnostic, not a ranking.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "memory-strategy-ranking-flips-by-model",
+    "not-applicable-outside-denominator",
+    "flips-to-reverse-margin",
+    "infra-deaths-scored-as-zero"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A fixed model classifier labeled findings TP/FP, severity and category, with human spot validation claiming 96.6% agreement.",
+   "quote": "labeled TP/FP, severity and category by a fixed Claude classifier, with human spot validation (96.6% agreement claimed, unverified by me).",
+   "limits": "Claimed, not verified by the note author.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "fail-level-on-reported-findings",
+    "grade-review-by-fix-outcome",
+    "comment-tests-overfit-human-fix",
+    "fixed-judge-saturated"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Final score is the mean of three runs with per-run components kept so variance can be audited.",
+   "quote": "Final score: the mean of three runs, with the components kept so variance can be audited (7.7).",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "report-repeat-success",
+    "seed-spread-on-coding-agent-runs",
+    "audited-fallback-after-holds",
+    "saturated-check-carried-no-variance",
+    "must-and-must-not-verifiers"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Addressed rate, the share of review comments the author acted on, serves as the online precision measure for a code reviewer.",
+   "quote": "\"Addressed rate\" (the share of comments the author acted on) is the online precision measure.",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "grade-review-by-fix-outcome",
+    "first-attempt-and-twin-runs",
+    "review-lineage-label",
+    "report-rare-class-miss-rate"
+   ]
+  }
+ ]
+}

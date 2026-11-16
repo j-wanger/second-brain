@@ -1,0 +1,90 @@
+{
+ "source": "notes/items/gh-evalplus-evalplus.md",
+ "in_scope": true,
+ "summary": "EvalPlus: augments HumanEval and MBPP with many generated tests to expose wrong code that passes the original few tests.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Benchmarks with a handful of tests per task let wrong solutions pass; augmented suites (about 80x and 35x more tests) lower pass@k, reportedly by up to roughly 19-29 percent.",
+   "quote": "HumanEval and MBPP ship with a handful of tests per task, so wrong solutions pass.",
+   "limits": "The 19-29 percent figure is from memory of the abstract, not rechecked.",
+   "candidates": [
+    "augmented-tests-expose-passing-patches",
+    "measure-checker-on-a-panel",
+    "strengthened-tests-reject-passing-patches"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate test inputs by asking an LLM for complex or corner-case seeds, then multiply them with type-aware mutation over values.",
+   "quote": "This is AFL-style fuzzing over values, not over code.",
+   "limits": "Seed selection is random with no feedback loop.",
+   "candidates": [
+    "generator-plus-checker",
+    "output-vote-filter"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter generated inputs with contracts on the reference: keep an input only if the contract-checked reference runs without failing, so tests do not use inputs the spec never allowed.",
+   "quote": "A generated input is kept only if the contract-checked reference runs without failing",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Differential oracle: expected outputs from running the ground truth, floats compared with tolerance, time limits scaled to the reference's runtime (default 4x).",
+   "quote": "Time limits scale with the reference's own runtime (`gt_time_limit_factor`, default 4x).",
+   "limits": null,
+   "candidates": [
+    "differential-oracle-against-reference",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reduce a large test suite by greedy set cover over branches, mutants killed and real wrong samples caught, checked leave-one-model-out.",
+   "quote": "A leave-one-model-out variant (`exclude_model`) checks that the reduced suite still catches the held-out model's bugs.",
+   "limits": null,
+   "candidates": [
+    "redundant-means-no-unique-kill",
+    "reduced-suites-miss-real-failures",
+    "depth-mutation-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The reduced (mini) suite runs 23+ percent faster with almost the same effectiveness.",
+   "quote": "docs/execution.md says the mini suite runs 23+ percent faster with almost the same effectiveness.",
+   "limits": "Project's own docs claim.",
+   "candidates": [
+    "reduced-suites-miss-real-failures",
+    "redundant-means-no-unique-kill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The benchmark's ground-truth oracle was wrong in places and needed many versioned correction rounds.",
+   "quote": "The oracle itself needed many correction rounds.",
+   "limits": null,
+   "candidates": [
+    "benchmark-graders-faulty",
+    "check-the-scoring-instrument",
+    "report-score-ceiling"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Widely published code benchmarks are likely contaminated for current models.",
+   "quote": "They are widely published, so contamination is likely for any 2026 model (inferred).",
+   "limits": "Inferred, not measured.",
+   "candidates": [
+    "benchmark-contamination",
+    "models-reproduce-gold-patches"
+   ]
+  }
+ ]
+}

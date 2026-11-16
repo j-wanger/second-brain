@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-22732.md",
+ "in_scope": true,
+ "summary": "Paper (TokenEconomizer) on an external controller that learns per-repo which context, tools and turn budget a coding agent gets, to cut token cost over a task stream.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Profiling 60 SWE-Bench tasks: fixed context tricks helped in some repos and hurt in others; 12-28% of tool-call bytes recurred within a repo; 3 of 23 loaded tool schemas took 98% of calls.",
+   "quote": "fixed tricks (RTK, Serena, Aider RepoMap) help in some repos and hurt in others; 12-28% of tool-call bytes recur within a repo; 3 of 23 loaded tool schemas take 98% of calls",
+   "limits": "60 SWE-Bench tasks.",
+   "candidates": [
+    "encountered-loaded-consulted-recurred",
+    "context-files-add-cost-not-success",
+    "free-observation-then-cluster",
+    "harness-scoped-child-agent",
+    "workflow-prompt-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Failed runs were 17% of tasks but 32% of spend.",
+   "quote": "failed runs are 17% of tasks but 32% of spend.",
+   "limits": "60 SWE-Bench tasks.",
+   "candidates": [
+    "failing-runs-spend-more",
+    "trajectory-length-sign-flips",
+    "distilled-skill-beats-cleaned-traces",
+    "final-report-claims-compliance",
+    "judge-excused-retry-loops"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Learn per repository which context to add and remove from the agent's own traces, with a controller outside the agent using only levers the CLI already exposes.",
+   "quote": "So the real problem is: learn per-repo which context to add and remove, from the agent's own traces.",
+   "limits": null,
+   "candidates": [
+    "context-imports-silently-dropped",
+    "judge-per-dimension-with-insufficient-label",
+    "skip-perfect-parents",
+    "context-files-add-cost-not-success",
+    "memory-scoped-per-repo-and-cut"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Propose environment facts with no model call from evidence shapes: a failing command form followed by a working one, refused hosts, empty VCS probes, test-label repairs, missing env values.",
+   "quote": "proposes facts with no model call from five evidence shapes: failing form then working form, refused hosts, empty VCS probes, test-label repairs, missing env values.",
+   "limits": null,
+   "candidates": [
+    "agent-followed-forged-label",
+    "env-barriers-in-failures",
+    "exclude-environment-faults-from-comparisons",
+    "checkable-conditions-only",
+    "deletion-ledger"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fact lifecycle gate: activate after 3 confirmations on sessions editing different files; retire when a decayed score with contradictions weighted 5 drops below 0; inject only while its waste still fires.",
+   "quote": "a fact becomes ACTIVE after 3 confirmations on sessions that edited different files (K_PROMOTE=3), retires when a decayed score (GAMMA=0.8, contradictions weighted LAMBDA=5) drops below 0",
+   "limits": null,
+   "candidates": [
+    "judge-excused-retry-loops",
+    "repo-activated-verify-tool",
+    "drop-stale-before-exposure",
+    "score-decisions-as-made",
+    "evaluate-memory-over-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lint injected facts and refuse any that reads as completion or verification advice, so learned context describes the environment and never tells the agent it is done.",
+   "quote": "a lint (`envfacts.py`, `lint_ok`) refuses any fact that reads as completion or verification advice.",
+   "limits": null,
+   "candidates": [
+    "independent-review-beats-self-gates",
+    "pre-action-checklist",
+    "lint-task-image-for-test-leaks",
+    "context-injection-failure-fails-run",
+    "guard-check-config-edits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prune unused tools: protect core shell/file tools, drop others after 3 tasks unused, and restore the full catalog every 5 tasks for re-audit.",
+   "quote": "Core shell/file tools are protected. Others are dropped after 3 tasks unused or by an LLM judge, and the full catalog is restored every 5 tasks for re-audit.",
+   "limits": null,
+   "candidates": [
+    "editor-only-gate-missed-changes",
+    "mutate-owner-confirm-red",
+    "hash-check-copied-grader-code",
+    "feature-off-and-outside-baseline-arms",
+    "formatter-audit-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Failure-loop guard: turn budget of 1.25x the p90 turn count of successful past tasks, a rule gate on repeated failure signatures, then one redirect and a stop on the second stuck verdict.",
+   "quote": "The budget is 1.25x the p90 turn count of successful past tasks.",
+   "limits": "The stuck verdict is from an LLM judge after the rule gate; its cost is not reported.",
+   "candidates": [
+    "same-file-repeat-stuck-signal",
+    "stop-on-repeated-failure-signature",
+    "tool-call-fingerprint-loop-detector",
+    "failing-runs-spend-more",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 277 SWE-Bench tasks and 5 agent-model settings, cost fell 18.4-30.9% with Pass@1 within about 1 point (up in 4 of 5).",
+   "quote": "cost down 18.4-30.9%, Pass@1 within about 1 point (up in 4 of 5).",
+   "limits": "No seeds, variance or significance tests in the excerpt read; the controller's own proposer/judge token cost is not reported.",
+   "candidates": [
+    "within-task-quality-and-cost-variation",
+    "trajectory-length-sign-flips",
+    "priciest-rarely-on-frontier",
+    "seed-spread-on-coding-agent-runs",
+    "escalate-tool-cut-runaway-and-unsafe"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: micro-skills alone cut cost 11.8/14.3% with Pass@1 slightly up (77.3 vs 74.7); tool pruning alone 13.2/17.7%; loop guard alone 7.1/5.4%.",
+   "quote": "micro-skills alone -11.8/-14.3% cost with Pass@1 slightly up (77.3 vs 74.7 on Sonnet 5); pruning alone -13.2/-17.7%; loop guard alone -7.1/-5.4%.",
+   "limits": "No seeds, variance or significance tests in the excerpt read; the controller's own proposer/judge token cost is not reported.",
+   "candidates": [
+    "item-subsets-raise-variance",
+    "tutorial-skills-cost-without-gain",
+    "pointer-left-for-enforced-rule",
+    "workflow-prompt-hurt",
+    "margin-aware-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Learned-context savings were negative for the first few tasks in a repo and turned positive around task 6.",
+   "quote": "Savings are negative for the first few tasks and turn positive around task 6.",
+   "limits": "Needs a stream of tasks in one repository.",
+   "candidates": [
+    "compression-lengthened-the-run",
+    "repeat-runs-forty-effective-tasks",
+    "stratified-bootstrap-over-runs",
+    "exact-sign-flip-no-worse-test",
+    "context-files-add-cost-not-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Blocking answer-key hosts at the network layer held, while a pre-exec hook was ignored by one agent (Codex).",
+   "quote": "confirms network-layer isolation is the one that held (Codex ignored its hook).",
+   "limits": null,
+   "candidates": [
+    "guard-first-skill-read",
+    "rival-skill-diverts-use",
+    "bind-egress-to-binary",
+    "blocker-monitor-ticket-template",
+    "rule-placement-compliance"
+   ]
+  }
+ ],
+ "none_reason": null
+}

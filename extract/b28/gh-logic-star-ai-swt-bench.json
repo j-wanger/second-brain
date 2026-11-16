@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-logic-star-ai-swt-bench.md",
+ "in_scope": true,
+ "summary": "Study of SWT-Bench, a benchmark grading agent-written bug-reproducing tests by fail-to-pass transitions against real gold fixes, with base control runs and coverage of the fix lines.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run the original suite without added tests on buggy and fixed code as a control, and credit the agent only for fail-to-pass tests beyond those the base suite already flips.",
+   "quote": "the original suite with no added tests on buggy and fixed code (`base_pre`, `base_post`). The base pair is the control: it records which existing tests already flip when the fix lands.",
+   "limits": null,
+   "candidates": [
+    "test-admission-gate",
+    "four-cell-test-outcomes",
+    "checker-sees-intent-not-code",
+    "tests-pass-gate-runs-suite",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hard veto: an instance resolves only if no added test fails on the fixed code (F->F) or flips pass-to-fail; one test failing on correct code voids all credit.",
+   "quote": "a single added test that fails on the correct code (F->F) fails the whole instance. That is a false-failure check against one reference fix.",
+   "limits": "checks against only one correct fix",
+   "candidates": [
+    "flag-only-feedback-still-overfits",
+    "execution-validated-task",
+    "checker-sees-intent-not-code",
+    "tri-state-gate-result",
+    "not-applicable-outside-denominator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Partial-credit diagnostic: trace line coverage restricted to lines the gold fix changes and report the share the agent's tests execute beyond the base suite, i.e. whether tests reached the bug site.",
+   "quote": "It reports what fraction of those lines the model's tests execute beyond the base suite. This is a secondary, partial-credit signal: did the tests even reach the bug site?",
+   "limits": null,
+   "candidates": [
+    "diff-coverage",
+    "agent-tests-miss-own-changes",
+    "raw-trace-arm-beside-distilled",
+    "reverse-apply-agent-tests",
+    "answer-key-errors-cap-the-score"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Counting a test that is absent or crashes before the fix as failing credits an import error as reproducing the bug; require a real assertion failure or log crash-kills separately.",
+   "quote": "A test that is absent before counts as failing, so a test that cannot even import on buggy code still counts as F->P.",
+   "limits": null,
+   "candidates": [
+    "crashes-never-forgiven-by-retry",
+    "check-crash-goes-to-operator",
+    "deletion-ledger",
+    "error-analysis-before-evaluators",
+    "hook-crash-denies-timeout-allows"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify tests that are missing or error after a change as their own unmatched bucket, not silently as pass or fail.",
+   "quote": "Each test is classed by its status before and after the fix: F->P, P->P, F->F, P->F, and \"unmatched\" (missing or errored after).",
+   "limits": null,
+   "candidates": [
+    "tests-pass-gate-runs-suite",
+    "grader-surfaces-uncertainty",
+    "conflicting-status-to-error-bucket",
+    "defaulting-judge-passed-baselines",
+    "bucket-items-by-transition"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Even gold test patches include 11-18% pass-to-pass tests, which do not discriminate the bug.",
+   "quote": "the gold tests show P->P of 11-18%, i.e. even good test patches carry tests that do not discriminate.",
+   "limits": null,
+   "candidates": [
+    "overfitting-rate",
+    "generated-test-passes-overfit-patches",
+    "overfit-patches-less-covered",
+    "gold-refinement-breaks-regressions",
+    "benchmark-graders-faulty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents such as SWE-Agent beat zero-shot prompting at writing bug-reproducing tests.",
+   "quote": "agents such as SWE-Agent beat zero-shot prompting",
+   "limits": "no numbers given in the note",
+   "candidates": [
+    "contamination-auditor-agent",
+    "flag-tests-failing-on-guessed-names",
+    "null-and-tamper-agent-floor",
+    "bm25-beat-most-neural-zero-shot",
+    "dgm-best-agent-did-not-beat-start"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Apply malformed model diffs fuzzily by edit distance on context lines and report patch applicability as its own metric.",
+   "quote": "the harness applies them fuzzily (edit distance on context lines) inside the container. Applicability (did the patch apply at all) is its own reported metric.",
+   "limits": "note says it hides malformed output and is hard to audit",
+   "candidates": [
+    "reverse-apply-agent-tests",
+    "net-change-from-two-tree-counts",
+    "self-edit-removed-grader-markers",
+    "search-replace-blocks-code-builds-diff",
+    "lint-changed-lines-only"
+   ]
+  }
+ ],
+ "none_reason": null
+}

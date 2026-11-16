@@ -1,0 +1,101 @@
+{
+ "source": "notes/items/gh-swe-bench-swe-smith.md",
+ "in_scope": true,
+ "summary": "A study of SWE-smith, which synthesizes bugs in many repos and keeps those existing tests catch, to make agent training tasks.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Build one environment per repo, then synthesize many bugs in it, keeping a bug only if it breaks at least one existing test.",
+   "quote": "It builds one environment per repo, then makes many bugs in that repo. It keeps a bug only if it breaks at least one existing test.",
+   "limits": null,
+   "candidates": [
+    "keep-only-observable-planted-bugs",
+    "execution-validated-task",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SWE-smith produced 52k task instances across 250+ repo images, and a 32B model trained on them reached 40.2% on SWE-bench Verified.",
+   "quote": "The README claims 52k task instances across 250+ repo images, and a 32B model trained on them reaching 40.2% on SWE-bench Verified.",
+   "limits": "README claim; training result not checked.",
+   "candidates": [
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make natural bugs by blanking a function body to its stub and asking a model to reimplement it from the signature and file at temperature 0; whatever wrong code comes back is the bug.",
+   "quote": "This blanks a function body to its stub, then asks a model to re-implement it from the signature and the rest of the file at temperature 0. Whatever wrong code comes back becomes the bug.",
+   "limits": null,
+   "candidates": [
+    "docstring-stub-for-test-designer",
+    "llm-mutants-realistic-but-less-valid",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reintroduce a real past bug by having an LLM reverse a historical PR's diff against current code.",
+   "quote": "An LLM reverses a real historical PR's diff against today's code, which reintroduces a real past bug.",
+   "limits": null,
+   "candidates": [
+    "mine-bugs-at-peak-release",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate a bug by running the suite on clean and bugged code and sorting tests into FAIL_TO_PASS, PASS_TO_PASS, FAIL_TO_FAIL, PASS_TO_FAIL; valid with 1+ FAIL_TO_PASS and 1+ PASS_TO_PASS; timeouts kept as own statuses.",
+   "quote": "a task counts as valid with 1+ FAIL_TO_PASS and 1+ PASS_TO_PASS. Timeouts and missing logs are recorded as their own statuses, not silently dropped.",
+   "limits": null,
+   "candidates": [
+    "four-cell-test-outcomes",
+    "grader-surfaces-uncertainty",
+    "joint-success-on-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each procedural bug modifier declares applicability conditions and a complexity floor, uses a seeded RNG, and carries a one-line human explanation of the bug.",
+   "quote": "Each modifier declares `conditions` (tags such as HAS_BINARY_OP or HAS_LOOP) and a complexity floor (`min_complexity = 3`). It uses a seeded RNG (`seed=24`)",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "witness-test-per-planted-bug"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Merge several already-validated bugs in the same file or module into one harder task, as a difficulty knob.",
+   "quote": "`bug_gen/combine/same_file.py` and `same_module.py` merge several already-validated bugs into one harder task.",
+   "limits": null,
+   "candidates": [
+    "match-compute-to-difficulty",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Validating planted bugs by whether existing tests catch them biases the pool toward easy bugs and drops the test gaps an evaluation of test writers most needs.",
+   "quote": "Its validity rule selects for bugs the existing tests already catch. For grading a test designer, that biases the pool toward easy bugs and drops the gaps we most want to measure.",
+   "limits": null,
+   "candidates": [
+    "label-independent-of-compared-systems",
+    "keep-only-observable-planted-bugs",
+    "generators-discard-bug-finding-tests"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Discarding bugs that break no test merges equivalent mutants with real test gaps; tell them apart, for example by checking for an observable behaviour difference.",
+   "quote": "It treats a bug that breaks no test as discarded. That merges equivalent mutants with real test gaps.",
+   "limits": "Suggested approach inferred.",
+   "candidates": [
+    "keep-only-observable-planted-bugs",
+    "llm-mutants-realistic-but-less-valid"
+   ]
+  }
+ ],
+ "none_reason": null
+}

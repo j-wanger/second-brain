@@ -1,0 +1,126 @@
+{
+ "source": "notes/items/preview-aclanthology-org-ingest-acl-2026-findings-acl-1976.md",
+ "in_scope": true,
+ "summary": "SWE-Mutation (ACL Findings 2026): an agentic pipeline that generates harder mutants on SWE-bench Verified to judge LLM-written test suites.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Agent-generated mutants dropped average test-suite detection from 71.04% (rule-based) to 39.81%; the best model's generated tests killed 63.70%.",
+   "quote": "agentic mutants drop average detection from 71.04% (rule-based, cosmic-ray) to 39.81% (Table 5). The best model, Claude Sonnet 4.5, kills 63.70% on test generation.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "random-policy-difficulty-check",
+    "llm-mutants-realistic-but-less-valid",
+    "depth-mutation-score",
+    "pass-rate-overstates-test-adequacy",
+    "prompt-ban-did-not-stop-duplicates"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Restricting mutation to files the golden fix touched, mapped via fail-to-pass test traces, made mutants trigger the target tests 69% of the time versus 15% without.",
+   "quote": "with Locate, mutants trigger the target tests 69% of the time, versus 15% without.",
+   "limits": null,
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "regression-gate-on-base-passes",
+    "depth-mutation-score",
+    "four-field-experience-record"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Swapping the mutant-generating model changed detection by under 1.5 points with every confidence interval covering zero, and model rankings held (Spearman 0.96 and 0.93).",
+   "quote": "Detection changed by under 1.5 points, with every confidence interval covering zero, and model rankings held (Spearman 0.96 and 0.93).",
+   "limits": "Shows rankings are stable, not that absolute difficulty is unbiased.",
+   "candidates": [
+    "label-independent-of-compared-systems",
+    "distilled-record-gain-within-noise",
+    "more-prompt-context-barely-moved-mutants",
+    "clt-interval-undercovers",
+    "tests-that-kill-nothing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept a generated mutant only if it stays in the touched files, applies and compiles, and fails at least one golden fail-to-pass test; return failures to the agent with feedback, up to 2-3 retries.",
+   "quote": "a mutant must stay inside the touched files, apply and compile, and fail at least one golden Fail-to-Pass test. Failures go back to the agent with feedback, up to a retry limit of 2-3.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "three-trial-test-admission",
+    "collected-equals-executed",
+    "test-admission-gate",
+    "four-cell-test-outcomes",
+    "retry-leak-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-play selection: the model writes 10 suites at temperature 0.8; keep mutants that evade more than 3 suites and select the top 50% by survival count.",
+   "quote": "Mutants that evade more than 3 suites are kept, and the top 50% by survival count are selected.",
+   "limits": "Couples the bug set to the model under test (note's caution).",
+   "candidates": [
+    "random-policy-difficulty-check",
+    "output-vote-filter",
+    "survival-filter-beat-learned-critic",
+    "reduced-suites-miss-real-failures",
+    "select-changes-with-the-deployed-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "In the self-play code, an empty suite, failed patch apply or any exception counted as 'evaded', with no check the suite passes on golden code, so selection fails open toward 'hard'.",
+   "quote": "an empty suite, a failed patch apply or any exception all count as \"evaded\".",
+   "limits": "Inferred from reading the function, not exhaustive.",
+   "candidates": [
+    "guard-fails-closed",
+    "grader-surfaces-uncertainty",
+    "critic-hook-fails-open",
+    "polarity-and-determinism-gate",
+    "three-trial-test-admission",
+    "reverse-apply-agent-tests"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An eval item every compared system passes, or none does, cannot discriminate between them; flag and drop such items before spending runs on them.",
+   "quote": "A planted bug killed by every variant, or by none, yields no discordant cells for the sign test.",
+   "limits": "The note's adaptation, not measured in the paper.",
+   "candidates": [
+    "judge-eval-by-signal-to-noise",
+    "random-policy-difficulty-check",
+    "surprising-pass-trigger",
+    "effective-size-per-comparison",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate mutants from a five-group fault taxonomy: API contract violations, boundary and conditional logic, type and data shape, stateful logic and call sequences, test-expectation alignment.",
+   "quote": "The groups are API contract violations, boundary and conditional logic, type and data shape, stateful logic and call sequences, and test-expectation alignment.",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "test-authoring-questions",
+    "power-by-simulation",
+    "log-whether-policy-fired",
+    "junk-test-patterns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score an added test suite by relative detection rate: the share of mutants it kills that the existing suite missed.",
+   "quote": "Relative Detection Rate (micro-averaged share of mutants killed that the existing suite missed).",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "diff-coverage",
+    "depth-mutation-score",
+    "reduced-suites-miss-real-failures",
+    "coverage-weak-once-size-fixed"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/gh-stryker-mutator-stryker-js.md",
+ "in_scope": true,
+ "summary": "A study of StrykerJS, a JS/TS mutation-testing tool, its mutators, run plan, timeouts and report statuses.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Mutation testing: coverage says a line ran, not that a test would notice it being wrong, so plant small faults and report how many the suite kills.",
+   "quote": "Code coverage says a line ran, not that a test would notice it being wrong. Stryker plants small syntactic faults (mutants) and reports how many the test suite kills.",
+   "limits": null,
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "diff-coverage",
+    "coverage-weak-once-size-fixed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mutant switching: put all mutants in one instrumented copy where a global picks the active mutant, so the build happens once.",
+   "quote": "All mutants go into one instrumented copy of the code.",
+   "limits": null,
+   "candidates": [
+    "kill-surviving-wrong-mutants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a dry run to collect per-test coverage; mark uncovered mutants NoCoverage without running them and run only covering tests otherwise.",
+   "quote": "marks uncovered mutants `NoCoverage` without running them, runs only covering tests otherwise",
+   "limits": null,
+   "candidates": [
+    "tests-that-kill-nothing",
+    "collected-equals-executed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap each mutant run at timeoutFactor times the baseline time plus a constant (defaults 1.5 and 5000 ms) and record timeouts as their own status.",
+   "quote": "Per mutant: `timeoutFactor * netTime + timeoutMS + overhead`, defaults 1.5 and 5000 ms",
+   "limits": null,
+   "candidates": [
+    "tag-timing-failures-load-bound",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report each mutant with a distinct status (Killed, Survived, NoCoverage, Timeout, CompileError, RuntimeError, Ignored), so a test that throws at load is not counted as a kill.",
+   "quote": "status (Killed, Survived, NoCoverage, Timeout, CompileError, RuntimeError, Ignored), killedBy and coveredBy test ids.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "per-bug-kill-record",
+    "one-mutant-killed-needs-failing-count"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not use a public mutation score as fitness: models have read the operator tables, so tests can be tuned to the known operators and the score rewards what was chosen not to be measured.",
+   "quote": "The models have read these operator tables. Tests can be tuned to the known operators, which is why the planted bugs sit outside them.",
+   "limits": "Inferred; unmeasured.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "benchmark-contamination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check planted bugs are disjoint from a tool's operator mutants deterministically: list every mutant with location and replacement and reject a bug whose normalized diff equals one.",
+   "quote": "A planted bug fails the check if its normalized AST diff equals any listed mutant.",
+   "limits": "Not run; inferred from instrumenter API.",
+   "candidates": [
+    "keep-only-observable-planted-bugs",
+    "witness-test-per-planted-bug",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not show grader output or its vocabulary to the agent being graded; it leaks the grader's shape into its context.",
+   "quote": "Do not show Stryker output or mutator names to the T agent.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "bound-eval-sandbox-by-information",
+    "keep-detectors-out-of-the-objective"
+   ]
+  }
+ ],
+ "none_reason": null
+}

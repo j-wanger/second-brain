@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-36774.md",
+ "in_scope": true,
+ "summary": "Paper from the GEPA authors on batching reflective prompt-optimization proposals in parallel for wall-clock speed and less validation overfitting.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Batch reflective optimization: each step samples P parents from the frontier and N mini-batches per parent, runs P x N reflection calls concurrently, screens each child, then fully validates accepted children in parallel.",
+   "quote": "one step samples P parents from the Pareto frontier. It draws N mini-batches per parent and makes P x N reflection calls concurrently.",
+   "limits": null,
+   "candidates": [
+    "computed-diagnostics-to-proposer",
+    "resampling-matches-evolution",
+    "count-repeat-proposals-by-hash",
+    "population-block-shifted-proposals",
+    "retained-proposals-task-specific"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Full validation is the bottleneck: on LiveBench-Math, 2x2 batching cut iterations from 219 to 45, but validation triggers rose from 17% to 53% of iterations, so speedup was only 1.9x (7.7 to 4.1 hours).",
+   "quote": "On LiveBench-Math, 2x2 cut iterations from 219 to 45. Validation triggers rose from 17% to 53% of iterations, so the real speedup was only 1.9x (7.7 to 4.1 hours).",
+   "limits": "Width beyond the worker count buys little.",
+   "candidates": [
+    "timed-out-runs-still-passed",
+    "validation-overstates-held-out-gain",
+    "same-sandbox-for-every-harness",
+    "pareto-search-raised-quality-cut-cost",
+    "structured-validation-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Size batch width with a runtime model: a step triggers full validation with probability q_k = 1 - (1 - a)^k, and validation latency grows once k validation sets exceed the worker pool.",
+   "quote": "With acceptance rate a and width k, a step triggers full validation with probability q_k = 1 - (1 - a)^k.",
+   "limits": null,
+   "candidates": [
+    "step-accuracy-not-loop-success",
+    "cost-instrument-errors",
+    "loops-over-parallelize-serial-work",
+    "green-steps-or-the-agent-cheats",
+    "rule-gated-fitness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With fixed metric budgets, best test scores rose from 68.9 to 72.1 on LiveBench-Math and 49.0 to 60.0 on HoVer, and wall clock dropped about 3-4x at width 16.",
+   "quote": "Best test scores were 68.9 to 72.1 on LiveBench-Math (2x2, 168 test problems) and 49.0 to 60.0 on HoVer (8x1, 200 test claims). Wall clock dropped about 3-4x at width 16.",
+   "limits": "Apparently one run per setting, no seeds or error bars; best setting picked per task after a sweep.",
+   "candidates": [
+    "retained-proposals-task-specific",
+    "bloated-candidates-regressed",
+    "validation-overstates-held-out-gain",
+    "scalar-feedback-hurts-transfer",
+    "headroom-check-before-power-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Single mutation scored higher on validation but lower on test on LiveBench-Math: its validation-to-test gap was 9 points against 2 for 2x4, consistent with more adaptive rounds overfitting the validation set.",
+   "quote": "single mutation scored higher on validation but lower on test on LiveBench-Math. Its validation-to-test gap was 9 points against 2 for 2x4.",
+   "limits": "Single run, no error bars.",
+   "candidates": [
+    "test-defenses-against-adaptive-attackers",
+    "drop-flaky-items-from-selection-split",
+    "candidate-set-is-the-bottleneck",
+    "validation-overstates-held-out-gain",
+    "best-of-archive-climbs-on-noise"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Count adaptive selection rounds against a held-out split as a budget: decide once per batch rather than per candidate, and keep a final audit split untouched until the end.",
+   "quote": "Decide promotions once per generation, over the whole batch, and record how many promotion decisions each split has absorbed. The audit split stays untouched until the end.",
+   "limits": "Note's inference; small splits raise the risk.",
+   "candidates": [
+    "anchor-gated-evaluator-replacement",
+    "holdout-matches-the-claim",
+    "candidate-set-is-the-bottleneck",
+    "regularized-search-gains-in-and-out",
+    "validation-overstates-held-out-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deduplicate identical candidate texts before costly full validation, and log each unselected proposal as rejected with its reason (failed acceptance, dropped by selection, duplicate).",
+   "quote": "It dedupes identical child texts before the costly full validation. It logs each unselected proposal as rejected, with the reason (failed acceptance, dropped by selection, or duplicate).",
+   "limits": null,
+   "candidates": [
+    "aggregate-denials-into-policy-proposals",
+    "holdout-fixed-before-training",
+    "grow-suite-with-discordant-tasks",
+    "search-memory-as-tested-factors",
+    "promotion-ledger-no-free-restarts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "GEPA's default acceptance is a strict improvement in summed mini-batch score, which the note judges noisy on small mini-batches compared with a sign test over discordant items.",
+   "quote": "Default acceptance in `src/gepa/strategies/acceptance.py` is a strict improvement in the summed mini-batch score.",
+   "limits": "Noise claim is the note's judgment, unmeasured.",
+   "candidates": [
+    "clean-small-beats-noisy-large",
+    "skip-perfect-parents",
+    "staged-evaluation",
+    "interquartile-mean-aggregate",
+    "api-scores-move-between-reruns"
+   ]
+  }
+ ],
+ "none_reason": null
+}

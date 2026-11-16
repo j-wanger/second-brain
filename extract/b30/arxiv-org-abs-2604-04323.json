@@ -1,0 +1,97 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-04323.md",
+ "in_scope": true,
+ "summary": "Paper benchmarking whether agent skills still help when the agent must find and load them from a large noisy pool of 34,198 real skills.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Claude pass rates fall stepwise as skill access gets realistic: 55.4 forced load, 51.2 curated self-loaded, 43.5 with distractors, 40.1 retrieved plus curated, 38.4 retrieved only, 35.4 no skills.",
+   "quote": "Claude pass rates fall step by step: 55.4 (forced), 51.2 (curated), 43.5 (distractors), 40.1 (retrieved with curated), 38.4 (retrieved only), 35.4 (none).",
+   "limits": "One main benchmark (84 tasks, 3 runs), three models; no significance tests reported.",
+   "candidates": [
+    "forced-skills-rarely-move-pass-rate",
+    "memory-timing-schedule",
+    "reading-is-a-stage",
+    "absent-available-told-arms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For two weaker models, retrieved-only skills scored at or below the no-skill baseline (Kimi 19.8 vs 21.8, Qwen 19.7 vs 20.5): irrelevant skills can hurt.",
+   "quote": "For Kimi and Qwen, retrieved-only skills land at or below the no-skill baseline: Kimi 19.8 vs 21.8, Qwen 19.7 vs 20.5.",
+   "limits": "Some Qwen figures in the text do not cleanly match Table 2; no significance tests.",
+   "candidates": [
+    "off-topic-text-hurts",
+    "similar-distractors-hurt-picking",
+    "community-skills-cost-tokens"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Loading is the bottleneck: Claude loaded skills in 62% of curated runs, 44% of retrieved and 16% of retrieved-only; only 49% loaded every curated skill, 31% with distractors.",
+   "quote": "Loading is the bottleneck. Claude loaded skills in 62% of curated runs, 44% of retrieved runs and 16% of retrieved-only runs. Only 49% of curated runs loaded every curated skill, and 31% did with distractors.",
+   "limits": "Kimi loads far more often but does no better.",
+   "candidates": [
+    "installed-skills-opened-half-the-time",
+    "separate-retrieval-from-use",
+    "reading-is-a-stage",
+    "routing-description-train-split"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agentic hybrid skill search (BM25 plus dense, reciprocal-rank fused, agent writes queries and judges candidates) reached recall@5 of 65.5 versus 47.0 for one-shot semantic search.",
+   "quote": "Agentic hybrid search reaches recall@5 of 65.5 against the curated skill. Direct one-shot semantic search reaches 47.0.",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "bm25-beat-most-neural-zero-shot"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect whether a loaded context element was actually consumed deterministically from the trace: count skill tool calls and file reads on skill paths per run.",
+   "quote": "Usage detection (`scripts/check_skill_usage.py`) is deterministic. It counts `Skill` tool calls and `Read` calls on paths matching `/skills/`.",
+   "limits": null,
+   "candidates": [
+    "coverage-from-the-trace",
+    "encountered-loaded-consulted-recurred",
+    "separate-retrieval-from-use",
+    "log-whether-policy-fired"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Query-specific skill refinement: give an agent the task and retrieved skills; it attempts the task without the verifier, reflects, and writes composed task-specific skills in one pass.",
+   "quote": "The agent attempts the task without the verifier, reflects, and writes composed task-specific skills in one pass.",
+   "limits": "One pass only, no selection step.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "induce-routines-from-successes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Query-specific refinement raised Claude 40.1 to 48.2 and Terminal-Bench 2.0 61.4 to 65.5, did nothing on retrieved-only (38.4 to 37.9) and hurt Kimi (33.5 to 26.7); it helped only when starting coverage was about 3.8 or higher of 5.",
+   "quote": "Query-specific refinement raised Claude from 40.1 to 48.2 on retrieved-with-curated. It raised Terminal-Bench 2.0 from 61.4 to 65.5. It did nothing on retrieved-only (38.4 to 37.9). It hurt Kimi (33.5 to 26.7).",
+   "limits": "Coverage was rated by a single LLM judge; no significance tests.",
+   "candidates": [
+    "refined-passes-mostly-overfit",
+    "gold-refinement-breaks-regressions",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Self-refining skills amplifies the quality already in them but adds no new knowledge, so it helps only when the starting material is already good.",
+   "quote": "The authors say refinement amplifies quality but adds no new knowledge.",
+   "limits": null,
+   "candidates": [
+    "refined-passes-mostly-overfit",
+    "self-correction-needs-external-signal",
+    "verbal-reflection-on-failure"
+   ]
+  }
+ ],
+ "none_reason": null
+}

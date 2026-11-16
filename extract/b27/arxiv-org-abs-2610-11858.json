@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-11858.md",
+ "in_scope": true,
+ "summary": "SkillMorph: evolving agent skills by localizing faulty actions in run trajectories with spectrum-based fault localization before revising the skill.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "LLM skill refinement that rewrites a skill from failure feedback without evidence of which part caused which behaviour fixes one task and breaks others.",
+   "quote": "these revisions are not tied to evidence about *which part* of the skill caused *which behaviour*. So revisions fix one task and break others.",
+   "limits": null,
+   "candidates": [
+    "retained-proposals-task-specific",
+    "self-improvement-gains-fade-up-the-ladder",
+    "fixed-parent-accumulated-feedback",
+    "dropped-context-tied-skeletons",
+    "transfer-one-directional"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Localize suspicious agent actions with spectrum-based fault localization: actions as statements, runs as tests, scored by Ochiai so actions both common in failures and specific to them rank high, routine actions low.",
+   "quote": "This is spectrum-based fault localization with actions in place of program statements and runs in place of tests.",
+   "limits": "Used an LLM plus clustering to normalize trajectories into action labels.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "failing-runs-spend-more",
+    "repeat-runs-rarely-same-actions",
+    "success-flat-after-40-iterations",
+    "specificity-from-kill-matrix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In successful runs, count an action that introduced an error state later recovered as failure coverage, so recovered mistakes are not exonerated.",
+   "quote": "did this action introduce an error state that was later recovered? If yes, that occurrence counts as failure coverage. This stops recovered mistakes from being exonerated.",
+   "limits": "LLM-judged error windows.",
+   "candidates": [
+    "free-observation-then-cluster",
+    "save-then-apply-copy-out",
+    "ladder-gain-partly-second-attempt",
+    "mass-action-tripwire",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before revising a skill, walk skill to artifact to line range for each suspicious action, output an edit site with evidence, then write and score one proposal per site and merge into one patch.",
+   "quote": "An agent walks skill → artifact → line range for each suspicious action and outputs an edit site with evidence and rationale.",
+   "limits": null,
+   "candidates": [
+    "completeness-query-before-work",
+    "fact-forcing-gate-unconfirmed",
+    "dont-edit-tests-prompt-ignored",
+    "cost-instrument-errors",
+    "guard-check-config-edits"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-Skills-Bench, skill evolution raised pass^3 from 67.96% to 88.37%, 3.47 points above the best baseline, regressing 9 tasks against the baseline's 36; CannBot pass^3 rose from 7/15 to 14/15.",
+   "quote": "SWE pass^3 rose from 67.96% to 88.37%. The best baseline, CAP-Evolve, was 3.47 points lower on pass^3. SkillMorph regressed 9 tasks; CAP-Evolve regressed 36.",
+   "limits": "No public code; same model runs the agent and the evolution; CannBot has n=15.",
+   "candidates": [
+    "population-evidence-fewer-tokens",
+    "off-topic-text-hurts",
+    "population-evidence-beat-parent-only",
+    "cluster-every-failure-before-proposing",
+    "edit-manifest-scored-by-sets"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: single-run evidence cost 5.31 pass@3 points, dropping edit-site localization cost 6.12 pass^3 points, and history weighting had the smallest effect.",
+   "quote": "Single-run evidence cost 5.31 pass@3 points on SWE.",
+   "limits": "Ablation absolute values did not render; only stated deltas.",
+   "candidates": [
+    "hand-check-low-success-tasks",
+    "report-repeat-success",
+    "drop-tasks-unstable-over-reruns",
+    "single-run-gate-ended-worse",
+    "pass-hat-k-estimator"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The first evolution loop gave 85-88% of the total gain; intermediate loops sometimes declined, and top-k suspicious actions saturated around k=10.",
+   "quote": "The first loop gave 85-88% of the total gain. Intermediate loops sometimes declined.",
+   "limits": null,
+   "candidates": [
+    "self-improvement-gains-fade-up-the-ladder",
+    "keep-newest-unless-clearly-worse",
+    "anchored-evaluators-beat-fixed",
+    "rescore-earlier-tasks-after-evolving",
+    "transfer-one-directional"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Instructions such as 'test thoroughly' fail when they lack applicability conditions, execution order and completion criteria.",
+   "quote": "test-thoroughly instructions fail when they lack applicability conditions, execution order and completion criteria.",
+   "limits": "Authors' lessons learned; unmeasured.",
+   "candidates": [
+    "independent-review-beats-self-gates",
+    "trust-gate-project-skills",
+    "reverse-apply-agent-tests",
+    "event-driven-capped-reminders",
+    "verification-steps-track-success"
+   ]
+  }
+ ],
+ "none_reason": null
+}

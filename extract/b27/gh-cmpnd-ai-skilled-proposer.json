@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/gh-cmpnd-ai-skilled-proposer.md",
+ "in_scope": true,
+ "summary": "skilled-proposer: a GEPA reflection-prompt replacement meant to reduce prompt overfitting, with a length cap and a proposal journal.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A prompt optimizer's reflection step that copies specifics (entities, numbers, answers) from training traces into the prompt overfits: it scores well on training and worse on unseen inputs.",
+   "quote": "this copies entities, numbers and answers from training examples into the prompt, so the prompt scores well on training and worse on unseen inputs.",
+   "limits": "Repo commits no benchmark results; the claim is unverified.",
+   "candidates": [
+    "optimizer-copies-training-answers",
+    "holdout-matches-the-claim",
+    "scan-learned-text-for-training-specifics"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Proposer meta-prompt: infer the task, diagnose each failure into the general rule that would have prevented it, and write a few high-leverage rules; no specific entities or answers from examples.",
+   "quote": "every sentence must be equally useful on unseen inputs; specific entities, quantities, dates and answers belong to the examples.",
+   "limits": "Prompt text only; nothing enforces it.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "build-on-the-surviving-parent",
+    "optimizer-copies-training-answers"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Anti-overfitting asked for in prompt text is not enforced; a deterministic check should reject proposals containing identifiers or literals from the training set.",
+   "quote": "There is no deterministic check that a proposal leaks training literals. So \"less overfitting\" is a claim about the prompt, not an enforced property.",
+   "limits": "The leak check is the note's suggestion, not in the repo.",
+   "candidates": [
+    "scan-learned-text-for-training-specifics",
+    "ngram-overlap-leak-check",
+    "deterministic-baseline-first",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap proposed instruction length: state the cap in the prompt, then one model compression pass, then hard truncation to the word cap (default 1000 words).",
+   "quote": "prompt constraint, then one LM compression pass (`CompressInstruction`), then hard truncation to the word cap. Default cap 1000 words.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "refuse-over-cap-not-truncate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log each proposal with parent, new text, a short change summary and word delta, and feed the newest 12 entries into each later proposal prompt.",
+   "quote": "The newest 12 entries go into each later proposal prompt.",
+   "limits": null,
+   "candidates": [
+    "mutation-reads-the-population",
+    "search-memory-as-tested-factors",
+    "one-change-per-variant"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every 5 closed journal entries, the reflection model distils the journal into lessons, dropping contradicted ones and naming no specific examples; a failed distillation keeps prior lessons.",
+   "quote": "every 5 closed entries the reflection model condenses the journal into lessons, told to drop contradicted lessons and to name no specific examples or numbers.",
+   "limits": "Note: an unchecked LM summary over noisy accept signals; risks confident folklore; no evidence it helps.",
+   "candidates": [
+    "induce-routines-from-successes",
+    "search-memory-as-tested-factors",
+    "self-written-lessons-rarely-change-behavior"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Inferring a proposal was accepted because it was later chosen as a parent mislabels outcomes, since stochastic parent sampling can pick weak parents; record the actual evaluation result.",
+   "quote": "Pareto or epsilon-greedy sampling can pick a weak parent, so it mislabels outcomes.",
+   "limits": null,
+   "candidates": [
+    "search-memory-as-tested-factors",
+    "search-from-an-archive",
+    "pareto-parent-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate a proposed code change deterministically: it must parse and define the required entry point, otherwise keep the parent.",
+   "quote": "the proposal must parse and define a class with `forward`, else the parent is kept.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "build-on-the-surviving-parent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Compaction of long agent histories to a token budget that never cuts feedback.",
+   "quote": "cuts long agent histories to a token budget; feedback is never cut.",
+   "limits": "Experimental; unmeasured.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "compaction-costs-success-and-tokens"
+   ]
+  }
+ ]
+}

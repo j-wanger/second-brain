@@ -1,0 +1,108 @@
+{
+ "source": "notes/items/arxiv-org-abs-2510-04618.md",
+ "in_scope": true,
+ "summary": "Study of ACE, which grows an itemized playbook context by deterministic delta merges to avoid context collapse, with code-vs-paper gaps.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Letting an LLM rewrite the whole accumulated context causes brevity bias and context collapse; grow an itemized playbook by small deltas that code merges instead.",
+   "quote": "The real goal is a context that grows as an itemized playbook and is never fully rewritten by a model.",
+   "limits": "Released code is append-only; an unbounded playbook will eventually crowd the prompt.",
+   "candidates": [
+    "append-only-memory",
+    "deterministic-memory-validator",
+    "reflect-only-on-fixable-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A full-rewrite context on AppWorld collapsed from 18,282 tokens at 66.7% accuracy to 122 tokens at 57.1%, below the 63.7% no-context baseline.",
+   "quote": "Their AppWorld case went from 18,282 tokens at 66.7% accuracy to 122 tokens at 57.1%, below the 63.7% no-context baseline",
+   "limits": null,
+   "candidates": [
+    "append-only-memory",
+    "stated-rules-recover-most-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A curator model emits a small JSON list of delta operations, and deterministic code merges them into the playbook with fresh bullet IDs.",
+   "quote": "Merging deltas is deterministic code, not a model: `apply_curator_operations` in `playbook_utils.py` appends new bullets to their section with a fresh ID.",
+   "limits": null,
+   "candidates": [
+    "search-replace-blocks-code-builds-diff",
+    "deterministic-memory-validator",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The agent lists the playbook bullet IDs it used, and a reflector tags each helpful, harmful or neutral to update per-bullet counters.",
+   "quote": "The Generator answers and lists the bullet IDs it used.",
+   "limits": "Self-report; a weak usage signal (inferred).",
+   "candidates": [
+    "installed-skills-opened-half-the-time",
+    "forced-skills-rarely-move-pass-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Offline AppWorld average rose 42.4 to 59.4 vs GEPA 46.4; finance 69.1 to 81.9 vs GEPA 72.5; about 82% less latency and 75% fewer rollouts than GEPA.",
+   "quote": "AppWorld average 42.4 to 59.4 offline, versus GEPA 46.4 (Table 1). Finance average 69.1 to 81.9 versus GEPA 72.5 (Table 2).",
+   "limits": null,
+   "candidates": [
+    "curator-gains-by-benchmark",
+    "evolved-skill-claimed-gains"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: without the reflector and multi-epoch training AppWorld scored 55.1 vs 59.4 for the full method.",
+   "quote": "Ablation: without the Reflector and multi-epoch, 55.1; full, 59.4 (Table 3).",
+   "limits": null,
+   "candidates": [
+    "curator-gains-by-benchmark"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without ground-truth labels the finance gains mostly vanished (FiNER +0.4 offline, -3.4 online) because noisy feedback polluted the context.",
+   "quote": "Without ground-truth labels, finance gains mostly vanish: FiNER +0.4 offline and -3.4 online, because noisy feedback pollutes the context",
+   "limits": null,
+   "candidates": [
+    "shift-ground-truth-and-retest",
+    "hidden-outcome-labels-hurt-distillation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The authors say concise instructions win on HotPotQA and Game of 24.",
+   "quote": "The authors also say concise instructions win on HotPotQA and Game of 24",
+   "limits": null,
+   "candidates": [
+    "match-compute-to-difficulty",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The released code implements only ADD; update, merge and delete are TODOs and the helpful/harmful counters never prune, so reported gains likely come from accumulating specific bullets.",
+   "quote": "the public curator only implements ADD. UPDATE, MERGE, CREATE_META and DELETE are commented-out TODOs",
+   "limits": "Attribution of gains to accumulation is inferred.",
+   "candidates": [
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reject or flag a mutated prompt that is much shorter than its parent or drops named specifics, using a deterministic length and token-overlap check.",
+   "quote": "reject or flag it if it is much shorter than its parent or drops named specifics. This is a deterministic length and token-overlap check.",
+   "limits": null,
+   "candidates": [
+    "scan-learned-text-for-training-specifics",
+    "deterministic-memory-validator"
+   ]
+  }
+ ],
+ "none_reason": null
+}

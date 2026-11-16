@@ -1,0 +1,153 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-02440.md",
+ "in_scope": true,
+ "summary": "SessionFarmer (ByteDance paper): turning wild coding-agent session logs into executable SWE tasks with clause-bound mutants and gated test construction.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Building a task statement from the full multi-session episode covers more requirements than using only the first message or the first session.",
+   "quote": "Full-episode context covers more requirements than the first message or the first session.",
+   "limits": "No numbers given in the note; one paper, no public code.",
+   "candidates": [
+    "share-full-traces-between-agents",
+    "cue-once-requirements-lost-in-compaction",
+    "label-independent-of-compared-systems"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write mutants of the reference solution that each break exactly one requirement clause, and require each to be killed by a test bound to that clause, giving a traceable test-to-requirement score.",
+   "quote": "The Task Author writes up to 5 mutants of the gold patch, each breaking exactly one clause, and records a contract-level trigger and wrong behavior.",
+   "limits": null,
+   "candidates": [
+    "one-mistake-wrong-solutions",
+    "measure-checker-on-a-panel",
+    "score-each-demand",
+    "depth-mutation-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The test writer never sees the mutants; when one escapes, it is told only the requirement clause, the trigger and the expected failure, never the mutant's diff.",
+   "quote": "When a mutant escapes, the Test Author sees only the clause, the trigger and the expected failure, never the diff.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "checker-sees-intent-not-code",
+    "kill-surviving-wrong-mutants",
+    "behavior-contract-before-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent-written first test suites missed 271 of 1,307 clause-bound mutants (20.7%).",
+   "quote": "First suites missed 271 of 1,307 mutants (20.7%).",
+   "limits": "LLM-built pipeline; one paper, code not public.",
+   "candidates": [
+    "pass-rate-overstates-test-adequacy",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate a generated test suite: it must pass the reference in 3 fresh runs with identical outcomes, fail on the base, and kill each mutant in the scenario bound to its clause.",
+   "quote": "The gate requires that the suite passes gold in 3 fresh runs with identical outcomes, fails on base, and kills each mutant in a scenario bound to that mutant's clause.",
+   "limits": null,
+   "candidates": [
+    "polarity-and-determinism-gate",
+    "three-trial-test-admission",
+    "test-admission-gate",
+    "four-cell-test-outcomes",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check LLM-proposed facts deterministically against the source: drop any proposed tool name that does not appear verbatim in the session transcript.",
+   "quote": "A deterministic check drops any tool name not found verbatim in the transcript.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "quote-bound-judgment",
+    "visible-test-literals-in-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate a built eval environment offline with network off, on fresh copies of both the base and the final tree.",
+   "quote": "It must pass offline validation with network off, on fresh base and final trees.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "polarity-and-determinism-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM judge confirms a link only if it cites the transcript events that caused it, and needs 3 agreeing votes from at most 6 draws.",
+   "quote": "An LLM judge confirms a session only if it cites transcript events that drove the diff, with 3 agreeing votes from at most 6 draws.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "runtime-evidence-beat-transcript-detector"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use the reference solution only to confirm what was done when writing the task statement, so the statement does not leak the implementation; each requirement cites conversation event IDs.",
+   "quote": "The gold patch is used only to confirm what was done, to avoid leaking implementation.",
+   "limits": null,
+   "candidates": [
+    "generated-statements-leaked-fix",
+    "freeze-memory-before-scoring",
+    "quote-bound-judgment",
+    "retired-reference-trace-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harness choice moved Pass@1 by up to 8.4 points for one model, and many task-configuration pairs gave mixed verdicts across 3 runs.",
+   "quote": "Harness choice moves Pass@1 by up to 8.4 points for one model. Many task-configuration pairs give mixed verdicts across 3 runs.",
+   "limits": "242 tasks from 61 repos; one company's pipeline.",
+   "candidates": [
+    "record-harness-version",
+    "small-gaps-need-intervals",
+    "report-repeat-success",
+    "seed-spread-on-coding-agent-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Refining tests against a blind solver's patch cut the false-negative rate by 32-34 points but raised the false-positive rate by 16-18 points.",
+   "quote": "Refinement cut the false-negative rate by 32-34 points but raised the false-positive rate by 16-18 points.",
+   "limits": "Correctness labels came from another LLM (gpt-6-astra), not humans.",
+   "candidates": [
+    "refine-to-green-overfits",
+    "gold-refinement-breaks-regressions",
+    "stronger-verifier-over-rejects",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "11% of tasks were dropped because the reference (gold) patch itself failed a quality gate.",
+   "quote": "The gold patch must pass its own quality gate, and 11% of tasks failed it and were dropped.",
+   "limits": "Quality gate is LLM-judged rubrics.",
+   "candidates": [
+    "benchmark-graders-faulty",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Building each task cost a mean of 18.2M input tokens and 1.77 active worker hours; verification gates took 69% of the tokens.",
+   "quote": "Each task took a mean of 18.2M input tokens (89.5% cache reads), 0.17M output tokens and 1.77 active worker hours. Verification gates took 69% of the tokens.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "independent-review-beats-self-gates",
+    "token-shares-mislead-on-dollars"
+   ]
+  }
+ ]
+}

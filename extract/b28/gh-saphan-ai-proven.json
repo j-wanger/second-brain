@@ -1,0 +1,142 @@
+{
+ "source": "notes/items/gh-saphan-ai-proven.md",
+ "in_scope": true,
+ "summary": "A study of Proven, a pull-request reviewer for agent-written code that reports only findings proven by a test or other evidence.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "No evidence, no finding: a reviewer reports a problem only with a test that fails on the change and passes on the base, bound query rows, or a tool result present only on the change.",
+   "quote": "So the rule is \"no evidence, no finding\": a reported problem needs a test that fails on the change and passes on the base",
+   "limits": "Trades recall for precision; the trade is unmeasured.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "quote-bound-judgment",
+    "four-cell-test-outcomes",
+    "regression-gate-on-base-passes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A green suite proved nothing in the motivating case: an agent wrote a guard plus 16 tests, a reviewer removed the guard, and all 16 still passed.",
+   "quote": "an agent wrote a guard plus 16 tests; a reviewer removed the guard and all 16 still passed.",
+   "limits": "Single anecdote.",
+   "candidates": [
+    "torture-suite-pass-still-gapped",
+    "obligations-before-prohibitions",
+    "measure-checker-on-a-panel",
+    "agent-tests-miss-own-changes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The model returns only a test file's path, content and name; the harness builds the test command itself, and any answer carrying a command is refused whole.",
+   "quote": "the model returns only `{path, content, name}` as JSON. An answer that carries a `command` is refused whole. Proven builds the `go test` argv itself.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "guard-the-boundary-out-of-reach",
+    "validate-copy-out-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the proving test once on the base and once on the change in a container with no network or secrets, and give every non-evidence outcome a fixed note such as \"could not run\".",
+   "quote": "The test runs once on the base checkout and once on the change, in a container with no network and no secret",
+   "limits": null,
+   "candidates": [
+    "four-cell-test-outcomes",
+    "grader-surfaces-uncertainty",
+    "tool-output-states-its-limits",
+    "hardened-container-flags"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard written tests deterministically: must be a test file inside the repo, must not overwrite a non-test file, must match a test-name pattern, and stay under a byte cap.",
+   "quote": "the file must be a Go test file inside the repo, must not overwrite a non-test file, must match a test-name pattern, and must stay under a byte cap.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "refuse-unnamed-test-removals",
+    "validate-copy-out-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A skeptic from a different model family makes one refutation attempt, proposing only a test name or query template, and its own refuted flag is ignored.",
+   "quote": "a different model family makes one refutation attempt. It only proposes a refuting test name or a query template plus values, never SQL or a command. Its own `refuted` flag is ignored.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "differential-oracle-against-reference"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A judge with no model applies one evidence predicate: refutation evidence beats finding evidence, a refuter that could not run leaves the finding unresolved, and no evidence drops it.",
+   "quote": "Refutation evidence beats finding evidence. If the refuting instrument could not run, the finding is kept but marked unresolved. No evidence means dropped, not softened.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "quote-bound-judgment",
+    "deterministic-baseline-first",
+    "tri-state-gate-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-check a proposed fix by re-running the proving test on the patched change plus the tests of every package the patch touched.",
+   "quote": "a proposed patch is re-checked by re-running the proving test on the patched change, plus `go test` on every package the patch touched",
+   "limits": null,
+   "candidates": [
+    "regression-gate-on-base-passes",
+    "witness-test-per-planted-bug",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 240 independent reviews during build week, reviewers found 201 blocking problems in work agents had called finished.",
+   "quote": "240 independent reviews, 201 blocking problems in work agents called finished",
+   "limits": "Build-week fleet stats; no recall or precision number for the product itself.",
+   "candidates": [
+    "independent-verifier",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Precision-only reporting (only proven findings) hides recall loss; keep a recall measure beside it.",
+   "quote": "Precision-only reporting hides recall loss.",
+   "limits": null,
+   "candidates": [
+    "obligations-before-prohibitions",
+    "trivial-baseline-beside-skewed-scores",
+    "report-rare-class-miss-rate"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not let a judge decide by matching tokens or denial words in data; a badly shaped row can refute a true finding.",
+   "quote": "The `QueryContradicts` rule matches tokens and denial words like \"clean\" or \"false\" in cells. They call it a heuristic; a badly shaped row can refute a true finding.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "word-match-on-prose-disagrees",
+    "exact-match-overstates-fabrication",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A signed evidence pack lets verdicts be re-derived offline, but it checks the record, not the run.",
+   "quote": "signed, and `proven verify` re-derives each verdict offline; a forgery bench mutates pack values. It checks the record, not the run (their own limit).",
+   "limits": "Their own stated limit: record, not run.",
+   "candidates": [
+    "bind-check-to-hash",
+    "quote-bound-judgment",
+    "verdict-consistency-checks"
+   ]
+  }
+ ],
+ "none_reason": null
+}

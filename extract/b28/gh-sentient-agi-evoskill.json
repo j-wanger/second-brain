@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/gh-sentient-agi-evoskill.md",
+ "in_scope": true,
+ "summary": "A study of EvoSkill, a loop that evolves reusable agent skill folders from failure traces, with its tech report's claimed gains.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Evolved skills raised OfficeQA from 60.6% to 67.9% and SealQA from 26.6% to 38.7% with Claude Code on Opus 4.5, plus +5.3% zero-shot on BrowseComp from a SealQA skill.",
+   "quote": "The report claims OfficeQA 60.6% to 67.9% and SealQA 26.6% to 38.7% with Claude Code on Opus 4.5, plus +5.3% zero-shot on BrowseComp from a SealQA skill.",
+   "limits": "Single-run preprint numbers; no variance or significance reporting seen; unreplicated.",
+   "candidates": [
+    "hill-climbed-skill-beat-gepa-claim",
+    "harness-gains-transfer-across-models",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Have a self-improvement search output reusable skill folders rather than a tuned prompt, because tuned prompts are tied to one model and task and skills may transfer.",
+   "quote": "The authors want the search to output reusable skill folders instead of a tuned prompt, so the gains transfer.",
+   "limits": null,
+   "candidates": [
+    "induce-routines-from-successes",
+    "harness-gains-transfer-across-models",
+    "transfer-one-directional"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A proposer reads failure traces, answers, ground truth, existing skills and feedback history; must choose create or edit, cite related past iterations, avoid overlap, and explain how it differs from discarded proposals.",
+   "quote": "It must choose `create` or `edit` and cite related past iterations. The prompt bans new skills that overlap existing ones and asks it to explain how it differs from earlier discarded proposals.",
+   "limits": null,
+   "candidates": [
+    "mutation-reads-the-population",
+    "edit-ledger-for-proposer",
+    "search-memory-as-tested-factors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep an append-only feedback history of each proposal, justification, outcome, score and delta versus parent as cross-iteration memory for the proposer.",
+   "quote": "An append-only markdown file at `.evoskill/feedback_history.md`: proposal, justification, outcome (improved / kept / discarded), score and delta versus parent, active skills.",
+   "limits": null,
+   "candidates": [
+    "edit-ledger-for-proposer",
+    "fixed-parent-accumulated-feedback",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On proposer context overflow or timeout, retry at fixed truncation levels 0 to 2, then with only the single shortest failure.",
+   "quote": "When the proposer hits a context limit or timeout, it retries at truncation levels 0 to 2 (fewer trace characters, fewer feedback lines, fewer failures), then with only the single shortest failure.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sample training failures round-robin across categories rather than taking the first few, so the proposer does not overfit to one failure kind.",
+   "quote": "run the base agent on a small training batch, round-robin over categories (`samples_per_category=2`, `categories_per_batch=3` in `src/loop/config.py`)",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "raw-failures-catch-up-with-clusters"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Accepting a child that beats the worst frontier member by any margin, on one run, on a validation set reused every iteration, is selection on noise and slowly overfits validation.",
+   "quote": "With small validation sets (default 12% split) this is selection on noise and slowly overfits to validation.",
+   "limits": null,
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "best-of-archive-climbs-on-noise",
+    "small-gaps-need-intervals",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The paper describes a Pareto frontier, but the code ranks candidates on one scalar into a top-3; reported claims exceeded the implementation.",
+   "quote": "Despite the paper's \"Pareto frontier\" wording, the code ranks on one scalar, not a Pareto set.",
+   "limits": "Code reading only.",
+   "candidates": [
+    "pareto-parent-selection",
+    "promote-loosely-select-at-the-end"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Mutate one thing per step: large or joint edits break attribution between a change and its effect.",
+   "quote": "Large edits break attribution. na-na's one-gene variant keeps cause and effect readable.",
+   "limits": null,
+   "candidates": [
+    "regularize-search-moves",
+    "one-change-per-variant",
+    "ablation-ladder"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md",
+ "in_scope": true,
+ "summary": "Trail of Bits post and mewt tool on mutation testing for agent-era test audits, read with its code and skill.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Line coverage shows code was executed, not that tests verify its behaviour; mutation testing measures verification.",
+   "quote": "The post argues that line coverage measures execution, not verification.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "coverage-weak-once-size-fixed",
+    "depth-mutation-score"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent writing tests to kill surviving mutants can lock an existing bug in as correct behaviour; new tests should come from a recorded failure or a requirement, never from current output.",
+   "quote": "They warn that an agent writing tests for surviving mutants can lock an existing bug in as correct behaviour.",
+   "limits": "The post's proposed halt-and-ask fix is unbuilt; the shipped skill has no stop-and-ask step.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "kill-surviving-wrong-mutants",
+    "test-authoring-questions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run mutants by severity; if the strongest mutant on a line (replace with throw) survives, assume no test runs that line and skip the weaker mutants there.",
+   "quote": "If a throw mutant survives on a line, mewt assumes no test runs it and records lower mutants there as Skipped.",
+   "limits": null,
+   "candidates": [
+    "depth-mutation-score",
+    "state-the-score-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a resumable mutation ledger keyed by file hash with one outcome per mutant; resume skips tested mutants, retests timeouts, and restarts a changed file.",
+   "quote": "One SQLite file holds targets keyed by file hash, mutants, and one outcome per mutant",
+   "limits": null,
+   "candidates": [
+    "stop-reuse-at-first-input-mismatch",
+    "bind-check-to-hash",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a baseline of the test suite first and set the per-mutant timeout from it (default twice the baseline).",
+   "quote": "A baseline run comes first; the default timeout is twice the baseline",
+   "limits": null,
+   "candidates": [
+    "tests-pass-gate-runs-suite",
+    "polarity-and-determinism-gate",
+    "repeat-and-shuffle-suite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pair an LLM grader with a script that pins the one load-bearing claim graders tend to read past.",
+   "quote": "The skill's eval (`evals/weak-suite-analysis`) pairs an LLM grader with a script, `tests/validate_report.py`. The script pins the one claim graders read past",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "deterministic-baseline-first",
+    "quote-near-cited-line"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A change that deletes test files is accepted only if every deleted test appears in an explicit, approved removal list.",
+   "quote": "every deleted test file must appear in the brief's named removal list.",
+   "limits": "Note's own proposal, not from the post.",
+   "candidates": [
+    "refuse-unnamed-test-removals",
+    "green-steps-or-the-agent-cheats",
+    "orphan-scan-before-removal"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Mutation campaigns are slow and edit files in place, so their tool's docs advise against running them on every push in CI.",
+   "quote": "mewt's docs say campaigns do not suit per-push CI.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first"
+   ]
+  }
+ ]
+}

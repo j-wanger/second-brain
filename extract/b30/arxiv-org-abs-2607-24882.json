@@ -1,0 +1,96 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-24882.md",
+ "in_scope": true,
+ "summary": "Paper building a leakage-checked benchmark for the repository file-retrieval step of coding agents, with no-gold control strata and a seed-context pilot.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Easy controls must be reported separately from real cases; pooling them can inflate a calibration or abstention claim.",
+   "quote": "The paper's conclusion is that easy controls inflate a calibration claim and must not be pooled with the real cases.",
+   "limits": null,
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "pooled-auc-measures-difficulty",
+    "known-answer-controls-for-oracle",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pooling counterfactual wrong-repo controls made lexical abstention look like a gain (0.461 to 0.496), but on natural cases alone every ranker got worse (lexical 0.499 to 0.294).",
+   "quote": "mixing in the counterfactual controls makes lexical abstention look like a gain (0.461 to 0.496). Lexical abstains on all 32 wrong-repo controls but on only 34% of natural cases.",
+   "limits": null,
+   "candidates": [
+    "pooled-labels-favour-lexical",
+    "pooled-auc-measures-difficulty",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic leakage scan per benchmark sample: fatal flags (exact gold path, diff marker, fix commit hash, generated review text) versus non-fatal advisory flags (basename, stem, symbol, test name).",
+   "quote": "It is a deterministic string scan per sample. Fatal flags are exact gold path, raw diff marker, fix commit hash, and generated review text.",
+   "limits": null,
+   "candidates": [
+    "leakage-denylist-before-critic",
+    "place-checks-by-false-positive-bar",
+    "benchmark-contamination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Freeze each benchmark sample at the pre-fix base commit so the fixed code is absent from the corpus.",
+   "quote": "Each sample is frozen at the pre-fix base commit, so the fixed code is not in the corpus.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "pin-every-input-to-a-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Vary only the initial context seed across arms (none, random non-gold, retrieval methods, oracle gold) under fixed tool, read-token and output budgets to measure what context contributes.",
+   "quote": "Only the initial context seed varies across arms: none, random non-gold, lexical, embedding, RRF, and oracle gold.",
+   "limits": null,
+   "candidates": [
+    "oracle-arm",
+    "random-retrieval-arm",
+    "length-matched-placebo-text",
+    "absent-everything-control"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a seed-context pilot, random non-gold context added 0.02 File F1, retrieval seeds about 0.075 with fewer reads, and oracle gold 0.31.",
+   "quote": "Random context alone adds 0.02 File F1. Retrieval seeds add about 0.075 with fewer reads. Oracle adds 0.31.",
+   "limits": "One run per cell; authors say the result is descriptive only.",
+   "candidates": [
+    "random-retrieval-arm",
+    "oracle-arm",
+    "length-matched-placebo-text",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Logged coding agents never touched any gold file on 27-35% of retrieval samples.",
+   "quote": "Logged agents never touched any gold file on 27-35% of samples.",
+   "limits": null,
+   "candidates": [
+    "separate-retrieval-from-use",
+    "reading-is-a-stage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Score-threshold abstention fails on natural no-answer cases: lexical abstained on all 32 wrong-repo controls but only 34% of natural cases.",
+   "quote": "Lexical abstains on all 32 wrong-repo controls but on only 34% of natural cases.",
+   "limits": null,
+   "candidates": [
+    "abstain-when-unsupported",
+    "pooled-auc-measures-difficulty"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,177 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-01718.md",
+ "in_scope": true,
+ "summary": "Paper (MemUse) evaluating coding-agent memory at its point of use, separating irrelevant, ignored, and acted-on memory from recorded runs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When memory shows no outcome gain, separate why: the memory was irrelevant, relevant but ignored, or helped in some steps and hurt in others; outcome comparison alone cannot tell.",
+   "quote": "The authors want to tell apart three causes: the memory was irrelevant, it was relevant but ignored, or it helped in some steps and hurt in others.",
+   "limits": null,
+   "candidates": [
+    "entry-propagation-recovery",
+    "distractor-probe",
+    "mixed-outcome-subset-inflates-selection",
+    "reading-is-a-stage",
+    "stop-gate-fires-on-questions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record what the model actually received at the model-API boundary, with a placement proof per memory entry; drop episodes failing proof checks before judging.",
+   "quote": "A pass-through recorder at the model-API boundary logs what the model actually received, including text a harness inserts but never saves.",
+   "limits": null,
+   "candidates": [
+    "test-authoring-questions",
+    "event-stream-omits-system-prompt",
+    "write-provenance-gate",
+    "requested-model-ignored",
+    "memory-helps-only-with-headroom"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge each delivered memory entry against its prior context with that delivery removed, merging identical repeats still visible into one span judged once.",
+   "quote": "Each delivered entry is judged against its prior context: the consuming input with that delivery removed.",
+   "limits": null,
+   "candidates": [
+    "prune-by-chance-still-hidden",
+    "delivery-verifier-blocked-spread-hacks",
+    "judge-missed-identical-repeat",
+    "retention-over-lifespan",
+    "recall-leak-survives-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count memory as acted on only when memory-specific content appears in an executed action; generic advice like 'run the tests' does not count.",
+   "quote": "\"Acted on\" needs memory-specific content in an executed action. Generic advice like \"run the tests\" does not count without a specific link.",
+   "limits": null,
+   "candidates": [
+    "collected-equals-executed",
+    "pre-action-checklist",
+    "enforce-advice-at-action-points",
+    "hash-tree-per-action",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Code checks that a model judge fully read every step it cites and the whole prior context before claiming novelty or use; incomplete evidence stays 'undetermined'.",
+   "quote": "Code checks that the judge fully read every step it cites, and the whole prior context before it claims novelty or use. Search excerpts give no coverage.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "judge-per-dimension-with-insufficient-label",
+    "novelty-rejection-before-evaluation",
+    "embedding-filter-beat-judge-add",
+    "mutation-reads-the-population"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic 'used' proxy: check whether a specific identifier from delivered memory (file, function, flag) appears in a later executed tool call.",
+   "quote": "Did a specific identifier from the delivered memory (a file, function, or flag) appear in a later executed tool call?",
+   "limits": "Covers only part of 'acted on'; proposed by the note, not tested.",
+   "candidates": [
+    "hash-tree-per-action",
+    "store-produced-and-delivered",
+    "canary-marker-rule",
+    "flag-tokens-at-zero-cost",
+    "tool-call-fingerprint-loop-detector"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Three memory systems left resolve rates within 0.4 pp of no memory, inside the baseline's own run-to-run spread (71.8-75.0%).",
+   "quote": "Resolve rates sit within 0.4 pp of no memory, inside the baseline's own run-to-run spread (71.8-75.0%).",
+   "limits": "One agent, one judge, one benchmark, no released code; the judge was given the gold patch.",
+   "candidates": [
+    "evidence-gate-raised-resolve",
+    "ten-run-spread-coding-agent",
+    "neighbour-systems-indistinguishable",
+    "judge-eval-by-signal-to-noise",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "71.5-98.6% of delivered memory entries were irrelevant; 51-80% of relevant entries were never used; the agent acted on only 0.4-4.1% of entries.",
+   "quote": "71.5-98.6% of delivered entries were irrelevant. 51-80% of relevant entries were never used, and about half of those were novel. The agent acted on only 0.4-4.1% of entries.",
+   "limits": "One agent, one judge, one benchmark, no released code; the judge was given the gold patch.",
+   "candidates": [
+    "evaluate-memory-over-time",
+    "reading-is-a-stage",
+    "wrong-fix-failed-the-streak",
+    "memory-timing-schedule",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When the agent acted on memory, benefit outweighed harm (421 beneficial, 16 harmful of 714), but 23.2% of episodes with beneficial use still failed.",
+   "quote": "421 beneficial to 16 harmful of 714 acted-on entries. But 23.2% of episodes with beneficial use still failed.",
+   "limits": "One agent, one judge, one benchmark, no released code; the judge was given the gold patch. Some benefit came from benchmark leakage.",
+   "candidates": [
+    "judged-harm-rate-always-zero",
+    "neighbour-text-reversed-a-rule",
+    "act-marker-split",
+    "memory-systems-hurt-by-volume",
+    "silent-instrument-errors"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Full cards, task recall at start and full skills gave most benefit at small token share; always-on blocks were repeated (88% restated) and raised cost 293%.",
+   "quote": "Always-on blocks were repeated: TencentDB restated 88% of deliveries, and its cost rose 293%.",
+   "limits": "One agent, one judge, one benchmark, no released code; the judge was given the gold patch.",
+   "candidates": [
+    "token-cuts-raised-billed-cost",
+    "secret-scanners-mostly-false-alarms",
+    "agents-cannot-predict-own-cost",
+    "tutorial-skills-cost-without-gain",
+    "cache-was-most-of-the-bill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Most outcome flips against the no-memory baseline (64 of 71 gains) had no acted-on memory entry, so they were run noise.",
+   "quote": "Most outcome flips against the baseline had no acted-on entry at all (64 of 71 gains). That is run noise, not memory.",
+   "limits": "One agent, one judge, one benchmark, no released code; the judge was given the gold patch.",
+   "candidates": [
+    "act-marker-split",
+    "entry-propagation-recovery",
+    "seed-flips-shared-across-arms",
+    "throttling-exposes-hidden-flakes",
+    "anchored-evaluators-beat-fixed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two memory cards caused 7 of one system's 10 harmful uses, and some cards leaked benchmark fixes.",
+   "quote": "Two MemGovern cards caused 7 of its 10 harmful uses. Some cards also leaked benchmark fixes (A.6.7).",
+   "limits": "One agent, one judge, one benchmark, no released code; the judge was given the gold patch.",
+   "candidates": [
+    "judged-harm-rate-always-zero",
+    "evidence-sufficiency-step-marker",
+    "generated-statements-leaked-fix",
+    "filtered-resolution-halves",
+    "swe-bench-passes-leak-or-weak"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The point-of-use LLM judge cost 77,329 calls, about 5 per span, 31.5 hours for 15,271 judged spans.",
+   "quote": "Judge cost: 77,329 calls, about 5 per span, 31.5 hours for 15,271 judged spans.",
+   "limits": null,
+   "candidates": [
+    "silent-instrument-errors",
+    "delete-and-resume-shift-test",
+    "retention-over-lifespan",
+    "trajectory-span-checks",
+    "judge-excused-retry-loops"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-35841.md",
+ "in_scope": true,
+ "summary": "Paper on test-aware LLM mutant generation: giving the model the existing tests so it writes mutants that pass them but fail a larger oracle suite.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Test-aware mutant generation: give the model the statement, reference code and existing tests, and ask for one same-signature mutant that passes those tests but fails a larger hidden oracle suite.",
+   "quote": "from statement, canonical code and base tests, write one same-signature mutant that passes base and fails the oracle.",
+   "limits": "Single-function Python puzzles (HumanEval, MBPP).",
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "depth-mutation-score",
+    "passing-llm-assertions-weak-kill",
+    "generation-unit-size-matters",
+    "test-authoring-questions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Test-aware prompting yielded 87.8% (HumanEval) and 79.1% (MBPP) valid surviving faults, versus 12.2% and 23.0% test-blind and 4.4% and 5.7% for mutmut; most gain was rejected mutants becoming successes.",
+   "quote": "with agent1-ta, Gemini 3.1 Pro gets 144/164 SUCCESS on HumanEval (87.8%) and 299/378 on MBPP (79.1%). The test-blind variant gets 12.2% and 23.0%, and mutmut 4.4% and 5.7%.",
+   "limits": "Single-function Python puzzles; one model highlighted.",
+   "candidates": [
+    "prompt-ban-did-not-stop-duplicates",
+    "llm-mutants-realistic-but-less-valid",
+    "kill-surviving-wrong-mutants",
+    "mutation-score-also-size-confounded",
+    "passing-llm-assertions-weak-kill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Showing the tests raises mutant yield but not subtlety: median oracle kill rates stay about 10-30% for test-aware and test-blind, and LLM mutants are not clearly subtler than mutmut.",
+   "quote": "subtlety does not improve. Median oracle kill rates are about 10-30% for both ta and tb, and LLMs are not clearly subtler than mutmut. Test-awareness raises yield, not hardness.",
+   "limits": null,
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "prompt-ban-did-not-stop-duplicates",
+    "blocker-monitor-ticket-template",
+    "deterministic-baseline-first",
+    "passing-llm-assertions-weak-kill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade generated mutants differentially with no assertions: compare outputs with the reference on base and oracle inputs and label INVALID, REJECTED, SUCCESS or UNDETECTED; subtlety is the share of oracle inputs that kill it.",
+   "quote": "Four classes: INVALID (crash/timeout), REJECTED (base differs), SUCCESS (only oracle differs), UNDETECTED (none differ). Subtlety = fraction of oracle inputs that kill it.",
+   "limits": "A mutant that throws on any oracle input is counted INVALID, undercounting crash bugs.",
+   "candidates": [
+    "differential-oracle-against-reference",
+    "checker-sees-intent-not-code",
+    "admit-item-only-if-needed",
+    "oracle-invariants",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 65 mutants no oracle test caught, a manual check found 49 real bugs the oracle missed, 9 equivalent and 7 from an ambiguous spec; 3 of the equivalent broke only on spec-forbidden inputs.",
+   "quote": "Manual check of 65 UNDETECTED mutants (Table 5, one rater): 49 are real bugs the oracle missed, 9 are equivalent, and 7 come from an ambiguous spec.",
+   "limits": "One rater.",
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "reduced-suites-miss-real-failures",
+    "witness-test-per-planted-bug",
+    "kill-surviving-wrong-mutants",
+    "keep-only-observable-planted-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For test-aware mutant generation, a free-form prompt beat a forced template, and the model mattered more than prompt wording; test-aware was cheaper per verified fault.",
+   "quote": "Free-form beats the template. Model matters more than wording. Test-aware is cheaper per verified fault.",
+   "limits": null,
+   "candidates": [
+    "long-prompt-worth-less-on-stronger-model",
+    "generation-unit-size-matters",
+    "paraphrase-fixed-task-prompts",
+    "generated-tests-mostly-structural",
+    "check-wording-caused-complaints"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not feed a hidden oracle's verdict back to the generator of planted bugs; iterative 'undetected, try again' feedback fits the bugs to the held-out inputs.",
+   "quote": "Do not use the iterative loop's UNDETECTED feedback. It leaks the hidden oracle's verdict to the planter.",
+   "limits": "Note's recommendation, unmeasured.",
+   "candidates": [
+    "optimizer-copies-training-answers",
+    "scalar-feedback-hurts-transfer",
+    "validation-overstates-held-out-gain",
+    "ngram-overlap-leak-check",
+    "zero-feedback-and-seed-reset-controls"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A bug planter and test designer from the same model lineage may share blind spots, so plant with another lineage.",
+   "quote": "Same-lineage planter and test designer may share blind spots (inferred); plant with another lineage.",
+   "limits": "Inferred by the note, unmeasured.",
+   "candidates": [
+    "installed-skills-opened-half-the-time",
+    "token-shares-mislead-on-dollars",
+    "checkers-shared-one-direction-blind-spot",
+    "verifier-ensemble-synthetic",
+    "independent-verifier"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,82 @@
+{
+ "source": "notes/items/arxiv-org-abs-2502-02533.md",
+ "in_scope": true,
+ "summary": "Study of MASS (Google/Cambridge), which optimizes prompts per block before a pruned topology search, and finds prompts give most of the gain.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Optimize each agent's prompts locally before searching multi-agent topology; prompt quality explains more gain than topology, which helps only on top of optimized prompts.",
+   "quote": "The paper states its principle as \"optimize agents locally before scaling their topology.\"",
+   "limits": "Short QA and code tasks on 2024-era models; no evidence for long agentic coding sessions.",
+   "candidates": [
+    "vary-only-the-topology",
+    "multi-agent-effect-ranges-by-task",
+    "multi-agent-helped-only-weak-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Gemini 1.5 Pro, 8-task stage ablation: base 63.5, single-agent prompts 67.4, block prompts 74.6, topology 77.6, workflow prompts 78.4; prompts gave about 11 points and topology about 3.",
+   "quote": "Stage ablation: base 63.5, then single-agent prompt optimization 67.4, then block prompts 74.6, then topology 77.6, then workflow prompts 78.4.",
+   "limits": "Selection on 50 to 60 items with 3 repeats, no significance tests; short QA tasks.",
+   "candidates": [
+    "vary-only-the-topology",
+    "evolved-prompts-mixed-per-benchmark",
+    "stated-rules-recover-most-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "8-task average on Gemini 1.5 Pro: CoT 65.3, self-consistency 68.2, debate 70.3, ADAS 69.7, MASS 78.8.",
+   "quote": "CoT 65.3, self-consistency 68.2, debate 70.3, ADAS 69.7, MASS 78.8.",
+   "limits": "No significance tests; same model as optimizer and evaluator.",
+   "candidates": [
+    "vary-only-the-topology",
+    "multi-agent-effect-ranges-by-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prune topology search by block influence (optimized block score over optimized base-agent score), turned into keep probabilities by softmax at temperature 0.05, then sample topologies under an agent budget.",
+   "quote": "Each block's \"influence\" is its optimized score divided by the optimized base agent's score. A softmax with temperature 0.05 turns influence into keep probabilities.",
+   "limits": "Authors report removing pruning or the prompt warm-up hurts topology search (their ablation).",
+   "candidates": [
+    "prune-set-for-removal",
+    "vary-only-the-topology"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After picking a topology, run one more joint prompt optimization over all its agents so each prompt fits its neighbours.",
+   "quote": "The winning topology gets one more joint MIPRO pass over all its agents, so each prompt fits its neighbours.",
+   "limits": null,
+   "candidates": [
+    "vary-only-the-topology",
+    "harness-component-gains-not-additive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Only a few topologies helped; on HotpotQA only debate gave a meaningful gain, about 3%.",
+   "quote": "Only a few topologies help. On HotpotQA only debate gave a meaningful gain, about 3%.",
+   "limits": null,
+   "candidates": [
+    "multi-agent-effect-ranges-by-task",
+    "multi-agent-helped-only-weak-model",
+    "vary-only-the-topology"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On MATH, prompt-optimized single agents beat self-consistency, refine and debate per token; the scaling methods saturate earlier.",
+   "quote": "On MATH, prompt-optimized single agents beat self-consistency, refine and debate per token. The scaling methods saturate earlier.",
+   "limits": null,
+   "candidates": [
+    "self-refine-lowered-pass",
+    "frugal-search-beat-baselines-per-dollar",
+    "match-compute-to-difficulty"
+   ]
+  }
+ ],
+ "none_reason": null
+}

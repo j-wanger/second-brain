@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/gh-gair-nlp-openswe.md",
+ "in_scope": true,
+ "summary": "Study of OpenSWE/daVinci-Env, a pipeline that synthesises executable SWE agent training environments from GitHub PRs with dual validation and difficulty curation.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Synthesised agent tasks fail in three ways: misalignment (patch and test do not match the issue), triviality (the issue gives away the fix), and unsolvable setup; each needs its own filter.",
+   "quote": "The paper names three failure modes: misalignment (the patch and test do not match the issue), triviality (the issue gives away the fix) and unsolvable setup.",
+   "limits": null,
+   "candidates": [
+    "drop-tasks-unstable-over-reruns",
+    "test-admission-gate",
+    "agent-fixed-versus-task-fixed",
+    "swe-bench-passes-leak-or-weak",
+    "pair-only-identical-setups"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dual validation of a task: run the eval with the test patch only (must exit non-zero) and with test plus gold patch (must exit 0); accept the sample only if both hold.",
+   "quote": "The sample is accepted only if testOnly exits non-zero and testWithFix exits 0.",
+   "limits": null,
+   "candidates": [
+    "polarity-and-determinism-gate",
+    "unparseable-output-is-error-not-zero",
+    "one-mutant-killed-needs-failing-count",
+    "context-injection-failure-fails-run",
+    "split-enforced-by-the-run-tool"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grader parses a required exit-code marker from runner output; a missing marker counts as failure, never pass. Also require test count above zero so an empty test file cannot pass.",
+   "quote": "If the marker is missing, the result is -1 and the check fails.",
+   "limits": "test-count rule is the note's proposal, not in OpenSWE",
+   "candidates": [
+    "verdict-from-exit-code",
+    "expected-test-names-exactly-once",
+    "results-via-file-not-stdout",
+    "one-mutant-killed-needs-failing-count",
+    "unparseable-output-is-error-not-zero"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Difficulty curation: run a model several times per task and keep only tasks solved in some but not all attempts (1 or 2 of 4), dropping 0/4 and 4/4 tasks.",
+   "quote": "GLM-4.7 ran each instance four times. They kept trajectories from instances solved in 1 or 2 of the 4 attempts.",
+   "limits": "The band filter is not in the repo; that it removes misaligned and trivial tasks is the note's inference.",
+   "candidates": [
+    "report-repeat-success",
+    "effort-regressions-were-rerun-noise",
+    "pass-hat-k-estimator",
+    "joint-cuts-missed-by-single-ablation",
+    "hand-check-low-success-tasks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Items every compared variant passes or every variant fails carry no signal for comparing variants; spend the item budget on the band where variants can differ.",
+   "quote": "Mutants caught 0/K or K/K give almost no discordant cells, so our exact sign test learns nothing from them.",
+   "limits": "inferred by the note, not measured",
+   "candidates": [
+    "compare-test-writers-at-matched-size",
+    "item-subsets-raise-variance",
+    "hash-sampling-repeats-subsets",
+    "witness-test-per-planted-bug",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Calibrate a difficulty filter once with a fixed anchor, not the current best candidate; otherwise the filter moves as the champion improves and selection chases its own filter.",
+   "quote": "The band would then move as the champion improves, and selection would chase its own filter. Calibrate once, with the anchor context, on training data only.",
+   "limits": null,
+   "candidates": [
+    "drop-flaky-items-from-selection-split",
+    "promote-loosely-select-at-the-end",
+    "positive-control-vs-random",
+    "search-from-an-archive",
+    "match-compute-to-difficulty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Drop training trajectories that used a known shortcut action (running git pull to fetch the fix) as reward hacking.",
+   "quote": "They dropped trajectories that ran `git pull`, a reward-hacking route,.",
+   "limits": null,
+   "candidates": [
+    "hack-penalty-prevented-hacking",
+    "monitor-pressure-hides-hacks",
+    "hack-judge-names-cheats",
+    "prompt-prohibition-delays-hacking",
+    "hacking-rises-with-difficulty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM legitimacy check reads logs of passing runs, looking for hardcoded exit codes and other shortcuts; a sample must pass both it and the rule-based validation.",
+   "quote": "an LLM reads logs from passing runs too, looking for hardcoded exit codes and other shortcuts. A sample must pass both.",
+   "limits": "The note judges it covers for weak scripts; deterministic markers do the same job.",
+   "candidates": [
+    "efficiency-win-needs-both-pass",
+    "verdict-from-exit-code",
+    "monitor-release-gate",
+    "spec-and-tests-cover-each-other",
+    "logs-showed-shortcuts-scores-hid"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "From about 572k PRs the pipeline built 45,320 Docker environments and kept about 9,000 to 10,000 for training: most synthesised environments are filtered out.",
+   "quote": "From about 572k PRs they built 45,320 Docker environments and kept about 9,000 to 10,000 for training.",
+   "limits": null,
+   "candidates": [
+    "shared-seed-world-failed-many-prs",
+    "hack-penalty-prevented-hacking",
+    "changed-lines-mostly-unrun",
+    "not-useful-loop-kept-rate-low",
+    "clean-context-reviewer-reports"
+   ]
+  }
+ ],
+ "none_reason": null
+}

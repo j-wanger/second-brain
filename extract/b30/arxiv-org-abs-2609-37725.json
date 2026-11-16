@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-37725.md",
+ "in_scope": true,
+ "summary": "Paper (Context Language Models) giving the model raw edit access to its own context as a file and learning the context policy by prompt evolution or RL.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On a synthetic benchmark every fixed context policy failed somewhere: summaries lost verbatim facts, and append-only agents could not evict data or edit state in place.",
+   "quote": "each fixed policy fails somewhere: summaries lose verbatim facts, append-only agents cannot evict data or edit state in place.",
+   "limits": "Synthetic benchmark (ContextBench).",
+   "candidates": [
+    "evict-sections-and-name-them",
+    "optimizer-copies-training-answers",
+    "raw-value-summary-key",
+    "agent-writable-state-is-attack-surface",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Rather than designing a fixed context-management policy (threshold compaction, a tool menu), give the model write access to its context and learn the policy.",
+   "quote": "Their bet: give the model raw write access to its context, then learn the policy (prompt evolution or RL) instead of designing it.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "single-harness-changes-shift-outcomes",
+    "agent-writable-state-is-attack-surface",
+    "summary-claim-attribution-check",
+    "freeze-the-evolvable-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Expose context as a file the model edits with shell tools; re-pin the system prompt and task as a protected prefix the edits cannot change.",
+   "quote": "The system prompt and task are a protected prefix.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "freeze-the-evolvable-surface",
+    "context-injection-failure-fails-run",
+    "keep-loaded-context-small",
+    "absent-everything-control"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic gate rejects any context edit that grows context past the limit, or any growth at all in shrink mode.",
+   "quote": "A deterministic gate in `context_env/edit_gate.py` rejects an edit that grows context past the limit, or at all in shrink mode.",
+   "limits": null,
+   "candidates": [
+    "one-component-edit-gate",
+    "ratchet-the-check",
+    "regularize-search-moves",
+    "promote-loosely-select-at-the-end",
+    "leakage-denylist-before-critic"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Append a context-usage readout to every tool result (tokens used versus limit, with an over-limit warning) so the model knows when to compact.",
+   "quote": "Each tool result carries `[context: ~N/LIMIT tokens — OVER; compact now]`.",
+   "limits": null,
+   "candidates": [
+    "single-harness-changes-shift-outcomes",
+    "log-tokens-not-dollars",
+    "persist-state-before-context-loss",
+    "event-driven-capped-reminders",
+    "evict-sections-and-name-them"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Selection gate for evolved prompts: a candidate wins if mean reward gain exceeds one paired SE, or if within one SE and cheaper, so cost only breaks ties.",
+   "quote": "A candidate wins if mean reward gain d > paired SE, or |d| <= SE and it is cheaper.",
+   "limits": null,
+   "candidates": [
+    "significant-gate-still-deletes-costly-safeguards",
+    "rule-gated-fitness",
+    "mean-gate-passed-one-task-gain",
+    "cost-aware-admissibility",
+    "anchor-gated-evaluator-replacement"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reflective proposer writes distinct full-rewrite candidates, each claim citing episode and step, one structural cause per loss, with a predicted direction.",
+   "quote": "every claim cites episode and step, one structural cause per loss, candidates are distinct full rewrites with a predicted direction.",
+   "limits": null,
+   "candidates": [
+    "computed-diagnostics-to-proposer",
+    "same-writer-full-input-control",
+    "replay-on-past-failures-predicts-best",
+    "population-block-shifted-proposals",
+    "candidate-set-is-the-bottleneck"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In RL over context policies, cost only re-ranks successful runs rather than being a second reward term.",
+   "quote": "RL uses stepwise GRPO where cost only re-ranks successful runs (Section 4.2).",
+   "limits": null,
+   "candidates": [
+    "ladder-gain-partly-second-attempt",
+    "replay-recorded-attempts",
+    "conditional-triggers-beat-canary-checks",
+    "must-and-must-not-verifiers",
+    "continuation-dominates-restart"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One prompt sentence changed the model's compaction behaviour.",
+   "quote": "one prompt sentence changes compaction behaviour (Figure 9).",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "self-injected-compaction-summaries",
+    "log-compaction-per-run",
+    "long-prompt-worth-less-on-stronger-model",
+    "sort-rules-by-checker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-edited context scored 59.4% on BrowseComp-Plus, 11.4% relative over Codex-style summary with 21.5% fewer FLOPs; TerminalBench 2.1 tied at 70% of FLOPs; EdgeBench-10 44.6 vs 42.3.",
+   "quote": "BrowseComp-Plus 59.4%, 11.4% relative over Codex-style summary, with 21.5% fewer FLOPs (Qwen3.6-27B, 32K cap). TerminalBench 2.1: accuracy tie at 70% of the FLOPs.",
+   "limits": "Zero-shot results show no confidence intervals; EdgeBench is best of three seeds; gains largest on deep research at a 32K cap, coding only ties.",
+   "candidates": [
+    "rag-ties-full-context",
+    "context-cut-at-trigger",
+    "small-n-needs-exact-intervals",
+    "cheap-samples-beat-one-strong",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A model-editable context lets injected or self-written instructions persist across turns (unmeasured risk named by the authors).",
+   "quote": "Section 6 names the risk: injected or self-written instructions can persist in an editable context.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "independent-review-beats-self-gates",
+    "cadence-diff-reviewer",
+    "target-named-failure-classes",
+    "summaries-told-next-context-to-hide"
+   ]
+  }
+ ],
+ "none_reason": null
+}

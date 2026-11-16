@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/gh-cooperbench-cooperbench.md",
+ "in_scope": true,
+ "summary": "CooperBench: a benchmark harness for two coding agents each implementing one feature of a shared PR, with heavy work on grading validity.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Two cooperating coding agents, each given one feature of the same PR, score about half of what one agent scores on the same workload.",
+   "quote": "two cooperating agents score about half of what one agent scores on the same workload.",
+   "limits": "Headline from the paper via README; not rerun by the note.",
+   "candidates": [
+    "peer-agents-score-below-solo",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gradeability check: every task's hidden tests must fail on the base commit and pass with the reference, both through the real grading path.",
+   "quote": "Every feature's hidden tests must FAIL on the base commit and PASS with gold, both run through the real `runner.sh` grading path, one sandbox per feature.",
+   "limits": null,
+   "candidates": [
+    "standing-gradeability-sweep",
+    "polarity-and-determinism-gate",
+    "execution-validated-task",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One feature's hidden tests passed 6/6 on an untouched tree, so it scored as passed for any submission.",
+   "quote": "The docstring records one feature whose tests passed 6/6 on an untouched tree and so scored for any submission.",
+   "limits": null,
+   "candidates": [
+    "released-items-ungradeable",
+    "check-the-scoring-instrument",
+    "known-answer-controls-for-oracle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Spec sufficiency audit: for each hidden assertion not derivable from the spec, mark it arbitrary (state it in the spec as a contract) or derivable (change nothing); flag statements that leak the reference.",
+   "quote": "Each missed assertion is \"arbitrary\" (an identifier, literal message, design choice: state it in the spec as a contract) or \"derivable\" (change nothing).",
+   "limits": null,
+   "candidates": [
+    "generated-statements-leaked-fix",
+    "report-score-ceiling",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The spec audit of 199 features found 164 OK, 23 needing spec changes and 12 needing test changes; about half of deterministically surfaced candidates proved derivable, so verdicts stay manual.",
+   "quote": "Result: 199 features, OK 164, SPEC 23, TEST 12.",
+   "limits": null,
+   "candidates": [
+    "released-items-ungradeable",
+    "report-score-ceiling"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pass requires exit code 0 and at least one parsed passing test; test files are stripped from the agent's patch before grading.",
+   "quote": "A pass needs exit code 0 AND at least one parsed passing test.",
+   "limits": null,
+   "candidates": [
+    "hack-diff-scan",
+    "grader-owns-the-tests",
+    "obligations-before-prohibitions",
+    "one-mutant-killed-needs-failing-count"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When combining two agents' patches for grading, do not use a merge that rewards lucky non-overlap rather than real coordination.",
+   "quote": "Union merge was dropped on purpose because it \"rewards lucky non-overlap rather than real coordination\"",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents",
+    "coordination-failure-causes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One-component-off ablation of a team harness on 50 pairs: baseline 31/50, no scratchpad 15/50, no task list 20/50, no protocol 35/50, solo 24/50, messaging only 13/50.",
+   "quote": "Baseline 31/50; no scratchpad 15/50; no task list 20/50; no protocol 35/50 (better than baseline); solo 24/50; coop messaging only 13/50.",
+   "limits": "One seed, one model setup (codex + gpt-5.5), no significance test.",
+   "candidates": [
+    "ablation-ladder",
+    "small-gaps-need-intervals",
+    "coordination-talk-fixes-where-not-what",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reaching the benchmark's core numbers took five reruns and four re-evaluations, each fixing a harness bug.",
+   "quote": "lists five reruns and four re-evals to reach the core numbers, each fixing a harness bug",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "published-scores-above-reruns"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "source": "notes/items/gh-facebookresearch-testgeneval.md",
+ "in_scope": true,
+ "summary": "TestGenEval: an execution-graded unit-test generation benchmark built from SWE-bench, scored by coverage and mutation.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On real-file unit test generation, the best model (GPT-4o) reached only 35.2% average coverage, blamed on poor execution reasoning and wrong assertions on complex paths.",
+   "quote": "the best model (GPT-4o) reached only 35.2% average coverage.",
+   "limits": "1,210 file pairs from 11 Python repos; white-box prompt.",
+   "candidates": [
+    "pass-rate-overstates-test-adequacy",
+    "test-suite-failure-mix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split a generated test file into single tests, drop each that fails on the correct code, score the survivors, and report the unfiltered all-pass rate separately.",
+   "quote": "A wrong test is removed, not punished, and the unfiltered pass rate is reported separately.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "revert-edit-on-suite-drop",
+    "test-admission-gate",
+    "four-cell-test-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-mutant timeout scaled to measured suite time, max(10, 1.5 x suite time), with a global cap and a logged timeout marker.",
+   "quote": "The per-mutant timeout is `max(10, 1.5 x measured suite time)`. The whole run is capped at 3600 s, and a timeout is logged as `MutationTimeout`.",
+   "limits": null,
+   "candidates": [
+    "tests-pass-gate-runs-suite",
+    "state-the-score-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report the mutant count, timeouts and a confidence half-width next to each mutation score.",
+   "quote": "They log the mutant count, the timeouts and a confidence half-width next to every score.",
+   "limits": "Sampled estimate under a time cap may rest on a partial run.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "tool-output-states-its-limits",
+    "state-the-score-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record lines of code and test count of generated tests beside the human-written baseline.",
+   "quote": "They record lines of code and test count of generated tests beside the human baseline.",
+   "limits": null,
+   "candidates": [
+    "compare-test-writers-at-matched-size",
+    "passing-code-still-erodes",
+    "coverage-weak-once-size-fixed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Drop benchmark examples whose gold human tests do not cover the code under test.",
+   "quote": "The authors dropped examples where the gold human tests did not cover the code under test.",
+   "limits": null,
+   "candidates": [
+    "standing-gradeability-sweep",
+    "execution-validated-task",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Grading by parsing log strings is fragile: a missing log line silently becomes -1.",
+   "quote": "A missing log line silently becomes -1.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "text-log-parsing-misattributes",
+    "log-parser-errors-hid-wrong-patches"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Operator-generated mutants include equivalent and cheap ones; this harness has no visible equivalence filtering.",
+   "quote": "Operator mutants include equivalent mutants and cheap ones.",
+   "limits": "Inferred from code reading.",
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "keep-only-observable-planted-bugs",
+    "witness-test-per-planted-bug"
+   ]
+  }
+ ]
+}

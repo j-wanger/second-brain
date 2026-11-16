@@ -1,0 +1,115 @@
+{
+ "source": "notes/items/arxiv-org-abs-2309-16797.md",
+ "in_scope": true,
+ "summary": "Study of Promptbreeder (DeepMind), which evolves task prompts and the mutation prompts that change them, with operator yields and drift warnings.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A prompt search with one fixed mutation prompt loses diversity and flattens; evolving the mutation instructions alongside the task prompts keeps it improving.",
+   "quote": "Earlier automatic methods (APE, OPRO) used one fixed mutation prompt and lost diversity, so gains flattened after a few rounds.",
+   "limits": "Value relies on 1-2k cheap evaluations; the note infers it does not pay when each evaluation is a full agent run.",
+   "candidates": [
+    "search-from-an-archive",
+    "search-memory-as-tested-factors",
+    "regularize-search-moves"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Binary tournament: draw two units, mutate a copy of the winner, overwrite the loser; fitness is accuracy on a fresh random batch of 100 training questions; population 50, 1-2k evaluations per run.",
+   "quote": "The algorithm draws two units, mutates a copy of the winner, and overwrites the loser. Fitness is accuracy on a fresh random batch of 100 training questions per evaluation.",
+   "limits": "No significance test; accepts noisy wins.",
+   "candidates": [
+    "selected-adapter-fell-on-test",
+    "weighted-parents-and-bandit-beat-greedy",
+    "archive-beats-greedy-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "PaLM 2-L zero-shot: evolved prompts scored 83.9 on GSM8K against OPRO 80.2, and 89 on ETHOS against 80 for a hand prompt; the best GSM8K prompt was just \"SOLUTION\".",
+   "quote": "GSM8K 83.9 against OPRO 80.2; ETHOS 89 against 80 for a hand prompt. The best GSM8K zero-shot prompt was just \"SOLUTION\".",
+   "limits": "Table 1 mixes PaLM 2-L against baselines copied from a text-davinci-003 paper; not like for like.",
+   "candidates": [
+    "evolved-prompts-mixed-per-benchmark",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On GSM8K, the share of mutations giving a fitter child: zero-order hypermutation 42%, lineage 26%, first-order hypermutation 23%, direct 12%, Lamarckian 6.3%.",
+   "quote": "zero-order hypermutation produced a fitter child 42% of the time, lineage 26%, first-order hypermutation 23%, direct 12%, Lamarckian 6.3%.",
+   "limits": "One benchmark (GSM8K, Table 8).",
+   "candidates": [
+    "zero-feedback-and-seed-reset-controls",
+    "parent-inheritance-beat-seed-reset",
+    "build-on-the-surviving-parent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Include a mutation operator that writes a fresh candidate from the problem description alone, not from the parent, as a reset when a lineage drifts.",
+   "quote": "That operator regenerates from the problem description, not from the parent.",
+   "limits": "Suitability for an exploration slot is inferred.",
+   "candidates": [
+    "zero-feedback-and-seed-reset-controls",
+    "parent-inheritance-beat-seed-reset",
+    "build-on-the-surviving-parent",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show the mutator a unit's history of elite prompts in order as a gradient for the next mutation.",
+   "quote": "A lineage variant shows the unit's history of elites in order.",
+   "limits": null,
+   "candidates": [
+    "edit-ledger-for-proposer",
+    "mutation-reads-the-population",
+    "search-memory-as-tested-factors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lamarckian operator: reverse-engineer an instruction from a correct worked-out solution and use it as a new candidate prompt.",
+   "quote": "Lamarckian: reverse-engineer an instruction from a correct working out.",
+   "limits": "Lowest yield in their table; said to matter most when the problem description is vague.",
+   "candidates": [
+    "induce-routines-from-successes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In few-shot runs the evolved contexts dominated and task prompts drifted into nonsense, e.g. an AddSub prompt \"The mutant\", because the score rewarded context, not the prompt.",
+   "quote": "in few-shot runs, \"contexts dominate, and often the task-prompts drift into nonsense\".",
+   "limits": null,
+   "candidates": [
+    "evolved-prompts-mixed-per-benchmark",
+    "more-prompt-context-barely-moved-mutants",
+    "optimizer-copies-training-answers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When raw fitness numbers were shown in the mutation prompt, the LLM did not use them and just copied entries, so scores were hidden.",
+   "quote": "the LLM did not use raw fitness numbers and just copied entries, so they hid the scores.",
+   "limits": null,
+   "candidates": [
+    "binary-score-search-random",
+    "edit-ledger-for-proposer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score each mutation prompt by how often it improves its child, to see which mutator instructions earn their place.",
+   "quote": "They scored each mutation prompt by how often it improved its child (Table 7).",
+   "limits": null,
+   "candidates": [
+    "edit-ledger-for-proposer",
+    "prune-set-for-removal",
+    "placebo-arm"
+   ]
+  }
+ ],
+ "none_reason": null
+}
