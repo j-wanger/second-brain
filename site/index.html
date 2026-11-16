@@ -438,9 +438,10 @@ function renderSheet() {
 function overview() {
   const ideas = nodes.filter(n => n.type === 'idea');
   const unread = ideas.filter(n => stateOf(n).k === 'proposed' && !n.new).sort((a, b) => b.pr - a.pr).slice(0, 8);
-  const fresh = new Map(); nodes.filter(n => n.new).forEach(n => (fresh.get(n.new) || fresh.set(n.new, []).get(n.new)).push(n));
-  const freshHtml = [...fresh.keys()].sort().reverse().map(b => { const xs = fresh.get(b); const ii = xs.filter(n => n.type === 'idea'), ee = xs.filter(n => n.type !== 'idea');
-    return `<h3>New in batch ${esc(b)}: ${ii.length} ideas, ${ee.length} evidence</h3><ul>${ii.map(n => `<li>${link(n.id)} <span class="empty">(${esc((n.hub || '').replace(/-/g, ' '))})</span></li>`).join('')}</ul>${ee.length ? `<details><summary>${ee.length} evidence and technique items</summary><ul>${ee.map(n => `<li>${link(n.id)}</li>`).join('')}</ul></details>` : ''}`; }).join('');
+  const fresh = new Map(); const grp = n => /^f/.test(n.new) ? 'fixes' : n.new;
+  nodes.filter(n => n.new).forEach(n => (fresh.get(grp(n)) || fresh.set(grp(n), []).get(grp(n))).push(n));
+  const freshHtml = [...fresh.keys()].sort((a, b) => (a === 'fixes') - (b === 'fixes') || b.localeCompare(a)).map(b => { const xs = fresh.get(b); const ii = xs.filter(n => n.type === 'idea'), ee = xs.filter(n => n.type !== 'idea');
+    return `<h3>${b === 'fixes' ? 'Added by verifier fixes' : 'New in batch ' + esc(b)}: ${ii.length} ideas, ${ee.length} evidence</h3><ul>${ii.map(n => `<li>${link(n.id)} <span class="empty">(${esc((n.hub || '').replace(/-/g, ' '))})</span></li>`).join('')}</ul>${ee.length ? `<details><summary>${ee.length} evidence and technique items</summary><ul>${ee.map(n => `<li>${link(n.id)}</li>`).join('')}</ul></details>` : ''}`; }).join('');
   const reworded = ideas.filter(n => stateOf(n).k === 'reworded');
   return `<div class="chips"><span class="chip">Overview</span></div><h2>Agentic engineering</h2>
     <p class="statement">${DATA.hubs.length} problem hubs, ${ideas.length} ideas, ${nodes.filter(n => n.type === 'evidence' || n.type === 'technique').length} evidence and technique notes, from ${nodes.filter(n => n.type === 'source').length} sources.</p>
