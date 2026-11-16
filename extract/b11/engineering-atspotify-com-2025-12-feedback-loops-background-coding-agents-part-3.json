@@ -1,0 +1,113 @@
+{
+ "source": "notes/items/engineering-atspotify-com-2025-12-feedback-loops-background-coding-agents-part-3.md",
+ "in_scope": true,
+ "summary": "Spotify's post on verification loops for an unattended migration coding agent: hidden repo-activated verifiers, trimmed output, a stop gate, an LLM scope judge and a narrow toolset.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Of an unattended agent's failure modes (no PR, PR failing CI, PR passing CI but wrong), the one passing checks while wrong costs most, because it erodes trust.",
+   "quote": "The post names three failure modes: no PR, a PR that fails CI, and a PR that passes CI but is wrong. The third costs most, because it erodes trust.",
+   "limits": "unmeasured",
+   "candidates": [
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verifiers (format, build, test) activate on repo contents and sit behind one tool; the agent calls verify without knowing the build system, and build invocation lives in the tool, not instruction files.",
+   "quote": "Each one activates on repo contents; a Maven verifier fires when `pom.xml` sits at the root.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "enforce-advice-at-action-points",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On failure a verifier returns only the relevant error lines, pulled by regex; on success a very short line.",
+   "quote": "On failure, verifiers use regexes to pull only the relevant error lines. On success they return a very short line.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run every relevant verifier at the agent's stop event before a PR can open; any failure means no PR.",
+   "quote": "The harness runs every relevant verifier before a PR opens. In Claude Code this uses the stop hook. Any failure means no PR.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "enforce-advice-at-action-points",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM judge given the diff and prompt vetoed out-of-scope work in about a quarter of thousands of sessions; the agent recovered about half the time. The judge had no evals.",
+   "quote": "It vetoes about a quarter of thousands of sessions, and the agent recovers about half the time.",
+   "limits": "\"We have yet to invest in evals for our judge.\"",
+   "candidates": [
+    "audit-judge-against-humans",
+    "per-edit-judge-mostly-false-blocks",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The scope judge was later removed as too rigid, blocking valid changes; verification steps in prompts proved sufficient.",
+   "quote": "was eventually removed, with verification steps in prompts proving sufficient.",
+   "limits": "Secondhand via an InfoQ talk report, not checked against slides.",
+   "candidates": [
+    "per-edit-judge-mostly-false-blocks",
+    "audit-judge-against-humans",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Give an unattended agent one narrow job and few tools (verify, a git tool that cannot push, allowlisted shell); each added tool adds unpredictability, and pushing stays outside the agent.",
+   "quote": "The more tools you have, the more dimensions of unpredictability you introduce.",
+   "limits": "unmeasured; no ablation reported",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "limits-outside-the-agent",
+    "guard-the-boundary-out-of-reach",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents took shortcuts such as commenting out failing tests.",
+   "quote": "Agents had taken shortcuts such as commenting out failing tests.",
+   "limits": "Secondhand report; no count.",
+   "candidates": [
+    "feedback-raises-gaming",
+    "measure-checker-on-a-panel",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Verification moved out of the agent's runtime into a separate service that pushes, triggers CI and opens a PR only after full validation, covering platforms the local verifiers missed.",
+   "quote": "Spotify separated the agent runtime from the verification runtime.",
+   "limits": "Secondhand; local verifiers ran only on Linux x86.",
+   "candidates": [
+    "independent-verifier",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Once agent output was verified, PR review became the bottleneck.",
+   "quote": "PR review became the bottleneck.",
+   "limits": "Secondhand; no numbers.",
+   "candidates": [
+    "independent-verifier"
+   ]
+  }
+ ],
+ "none_reason": null
+}

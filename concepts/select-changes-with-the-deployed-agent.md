@@ -1,0 +1,21 @@
+---
+name: Pick a change by how the deployed agent does with it
+aliases: [evaluator-executor mismatch, matched selection]
+kind: principle
+parent: null
+hubs:
+  - {hub: self-improvement-stalls, role: primary}
+  - {hub: unchecked-verdicts, role: also}
+relations:
+  - {to: record-harness-version, type: overlaps, why: "shared: a result belongs to one model plus harness; differs: this is about who picks a change, not how results are recorded and compared"}
+  - {to: grade-by-world-evidence, type: supports, why: running the change is the world evidence; a judge reading the log is a report}
+---
+A change's value, such as a repair or prompt edit, belongs to the agent that will run it: model, prompt, history handling and decoding. Choose changes by that agent's own runs, not a stronger model, replay or judge.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-38610.md: matched selection picks single-step repairs for failed runs from the deployed 7-8B agent's own rollouts; greedy replay, a 14B model and a log-reading judge each lose value against it
+- notes/items/arxiv-org-abs-2610-38610.md: output of a log-reading proposer or judge is only a candidate, verified by running it with the deployed agent (unmeasured)
+- bound: notes/items/arxiv-org-abs-2610-38610.md: 7-8B open models in text games with single-step repairs; whether frontier coding agents show the same reversals is untested
+
+## History
+- 2026-11-16 b11: created from Repairs for Whom; partial overlap with record-harness-version

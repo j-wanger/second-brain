@@ -7,13 +7,17 @@ io: {input: "an exception list (known flakes, known failures, skipped tests, rul
 hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
 relations:
+  - {to: checks-judged-by-action, type: overlaps, why: "shared: checked retirement of list entries; differs: that idea retires checks by their measured rate of unacted findings"}
   - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: an aid or exception is removed once the failure it answers stops; differs: this covers any exception list, and the exit is checked by code"}
 ---
 An exception list (known flakes, skipped tests, rules) states for each entry when it retires, and code checks that condition. Entries with no checked exit go stale unseen and keep hiding what they cover.
 
 ## Implementations
 - notes/items/gh-oven-sh-bun-blob-main-test-flaky-tests-txt.md: Bun's skip list header warns an entry removes a whole file and goes stale invisibly; the known-flake list is pruned by a stated rule
+- notes/items/doi-org-10-1145-2950290-2950361.md: a static selector needs a hand-kept list of tests that always run; the studied tool's list carries no reason or exit per entry (the case to avoid)
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)
 - 2026-11-16 b9: probation-for-new-checks (technique) attached from the rustc-dev-guide CI page; statement unchanged
+- 2026-11-16 b11: refined with the static test selection study; statement unchanged
+- 2026-11-16 b11: overlaps relation to checks-judged-by-action added; statement unchanged

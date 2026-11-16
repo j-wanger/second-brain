@@ -30,3 +30,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b9: rule-in-the-cache-key (technique) attached from the Gradle test-retry plugin; statement unchanged
 - 2026-11-16 b9: refined with open-agent-harness; statement unchanged
 - 2026-11-16 b9: refined with the rustc-dev-guide CI page; statement unchanged; full-suite-once-on-merge-commit attached
+- 2026-11-16 b11: untracked-file-changed-merge-result (evidence-) and pin-every-input-to-a-commit (technique) attached from the git merge-tree study; statement unchanged

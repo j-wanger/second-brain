@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations:
+  - {to: checks-judged-by-action, type: supports, why: "this judges whether a placed check gets acted on"}
   - {to: separate-retrieval-from-use, type: supports, why: the gap between having a rule and obeying it is the use half}
   - {to: feedback-names-the-failure, type: supports, why: a failed check returns the broken rule for repair}
 ---
@@ -41,3 +42,6 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 f-b8: Squadra line moved here from guard-the-boundary-out-of-reach (verifier b8: a check at delivery that can send work back); statement unchanged
 - 2026-11-16 b10: recurring-class-scan-replayed (evidence+) attached from the Node batch-file spawning docs; statement unchanged
 - 2026-11-16 f-b9: rustc-dev-guide tail entry regrouped under its own note (verifier b9: the source never says a push hook replaces a scan step; it says a remembered local run or try-job line should be decided by the launching tool); statement unchanged
+- 2026-11-16 b11: off-workflow-findings-unacted, survivor-effect-at-check-time (evidence+), place-checks-by-false-positive-bar and fix-backlog-before-blocking (techniques) attached from the Google static analysis study; supports relation from checks-judged-by-action; statement unchanged
+- 2026-11-16 b11: anti-slop-prompt-shifted-level-not-slope attached; statement unchanged
+- 2026-11-16 b11: scope-judge-vetoed-then-dropped (evidence-) and repo-activated-verify-tool (technique) attached from Spotify; statement unchanged

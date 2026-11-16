@@ -19,7 +19,7 @@ When an agent fails, check first whether it found the needed information and the
 - bound: notes/items/arxiv-org-abs-2605-25535.md: PerMemBench judges a fact retained only if it shows in the top-10 similar entries, so a retrieval miss counts as forgetting (two failures mixed)
 - notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0: oracle preference text barely beats real memory, so most of the gap is applying, not recalling; agents fall back to popular items
 - notes/items/arxiv-org-abs-2607-10608.md: Compliance Trap scores whether the agent followed a memory apart from the damage when it did, telling 'ignored' from 'followed and harmful'
-- +6 more like these: notes/items/arxiv-org-abs-2512-13564.md, notes/items/arxiv-org-abs-2604-14004.md, notes/items/arxiv-org-abs-2607-27080.md (traces of what was read vs adopted; MemSecBench recalled 76.1% vs adopted 53.7%); notes/items/gh-earendil-works-pi.md (pi's JSON event stream and session log record skill reads and injected messages, telling an element present from an element seen (proposed use)); notes/items/gh-agentskills-agentskills.md (log per run whether a skill was read; unmeasured); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md
+- +7 more like these: notes/items/arxiv-org-abs-2512-13564.md, notes/items/arxiv-org-abs-2604-14004.md, notes/items/arxiv-org-abs-2607-27080.md (read vs adopted: 76.1% vs 53.7%); notes/items/gh-earendil-works-pi.md (event log of skill reads (proposed use)); notes/items/gh-agentskills-agentskills.md (log whether a skill was read (unmeasured)); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md; notes/items/arxiv-org-abs-2608-14036.md (paired outcome as the score, opened items as diagnostics (unmeasured))
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -40,3 +40,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-16 b9: workspace-held-missing-information (evidence+) attached from Req2Test-Bench; statement unchanged
 - 2026-11-16 b10: Agent Skills spec: implementation or technique added; statement unchanged
 - 2026-11-16 b10: refined with Anthropic's Agent Skills post; statement unchanged
+- 2026-11-16 b11: refined with the agent-skills study; statement unchanged

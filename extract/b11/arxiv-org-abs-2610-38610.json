@@ -1,0 +1,132 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-38610.md",
+ "in_scope": true,
+ "summary": "A paper measuring decision regret when a substitute evaluator (greedy replay, stronger model, judge) rather than the deployed agent selects repairs for failed agent runs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A candidate repair's value belongs to the executor (weights, prompt, history protocol, decoding), so pick repairs using the deployed agent's own rollouts, not a stronger model, replay or judge.",
+   "quote": "An \"executor\" is model weights plus prompt and history protocol plus decoding plus invalid-action rules, not just a model name.",
+   "limits": "7-8B open models in text games with single-step repairs; frontier coding agents untested.",
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "model-scaffold-interaction",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Substitute evaluators lose value: greedy replay loses 0.08-0.13 (ALFWorld) and 0.06-0.13 (WebShop); 14B rollouts at equal budget lose 0.25 and 0.07; twenty 14B rollouts equal about one or two of the 7B agent's own.",
+   "quote": "Greedy replay of the same model loses 0.08-0.13 in ALFWorld and 0.06-0.13 in WebShop. Selecting with 14B rollouts at equal budget loses 0.25 (ALFWorld) and 0.07 (WebShop).",
+   "limits": "7-8B open models, text games, single-step repairs.",
+   "candidates": [
+    "model-scaffold-interaction",
+    "audit-judge-against-humans",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The best repair position chosen by a 14B model agreed with the 7B agent's choice 32% of the time, against 62% for 7B with itself; each executor ranked first the method using its own rollouts.",
+   "quote": "The best repair position chosen by 14B agrees with 7B's choice 32% of the time, against 62% for 7B with itself. Each executor ranks first the method that uses its own rollouts.",
+   "limits": "Small open models in text games.",
+   "candidates": [
+    "model-scaffold-interaction",
+    "judges-favor-own-output"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A stronger model often succeeds unaided where the weak one needs help, so its measured repair gains are near zero exactly where they matter (saturation); this explains part of the loss, not all.",
+   "quote": "A stronger model often succeeds without help where the weak one needs it, so its gains are near zero exactly where they matter. This explains part of the loss, not all of it.",
+   "limits": null,
+   "candidates": [
+    "model-scaffold-interaction"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Three deployed-agent rollouts per candidate recover most of the loss; an LLM proposing fixes from the log got 0.32 gain against 0.64 for matched selection over a better candidate set, so the candidate set is the bottleneck.",
+   "quote": "Three deployed-agent rollouts per candidate recover most of the loss. When no privileged signal exists, the bottleneck is the candidate set, not verification. An LLM that locates and proposes from the log gets 0.32 gain, against 0.64",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The small deployed model chose repairs far better by running branches than by reading the log (by 0.59 and 0.72).",
+   "quote": "The small deployed model chooses far better by running branches than by reading the log (by 0.59 and 0.72).",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure a repair's net gain against re-running the original action from the same point, since the original action sometimes succeeds on its own.",
+   "quote": "Net gain = success rate with the alternative action minus success rate when re-running the original action from the same point. The re-run baseline matters because the original action sometimes succeeds on its own.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "fork-state-per-stage",
+    "self-vs-self-noise-floor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cross-fit selection and scoring: split ten rollouts per branch into five that select and five that score, repeated over 50 random splits.",
+   "quote": "It is cross-fitted: ten rollouts per branch are split into five that select and five that score, repeated over 50 random splits.",
+   "limits": null,
+   "candidates": [
+    "validation-overstates-held-out-gain",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Positive control: require the reference selector to beat random selection by a margin, else mark the candidate pool uninformative.",
+   "quote": "A positive control requires matched selection to beat random by a margin, or the pool is marked uninformative.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-specify tests in a dated analysis plan with Holm correction and a trajectory bootstrap.",
+   "quote": "Tests were pre-specified in a dated analysis plan (`analysis_plan/`), Holm-corrected, with a 2,000-replicate trajectory bootstrap.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label each recorded score with its executor (model id, harness version, decoding settings) so scores go stale when the model behind a pinned name changes.",
+   "quote": "\"Repair labels should name their executor.\" Each ledger row should record model id, pi version, decoding settings and champion id.",
+   "limits": "Stale-score risk for API models is inferred; paper does not test it.",
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "propagate-invalidation",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Output from a log-reading proposer or judge is a candidate only, never a score; verify by running with the deployed agent.",
+   "quote": "The paper says reading-based proposals are the bottleneck and must be verified by running. Treat proposer output only as candidates, never as scores.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "grade-by-world-evidence",
+    "self-correction-needs-external-signal"
+   ]
+  }
+ ],
+ "none_reason": null
+}

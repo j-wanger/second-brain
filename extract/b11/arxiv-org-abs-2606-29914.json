@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-29914.md",
+ "in_scope": true,
+ "summary": "A single-author paper (MemDelta) giving a controlled-baseline protocol for agent memory evaluation on LongMemEval-S, with one-factor comparisons, a random-retrieval control and cost accounting.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Reported memory-system gains are often confounded by simultaneous changes to model, embedder or retrieval setup; compare designs changing one factor at a time to attribute the gain.",
+   "quote": "Memory papers beat RAG or full context while also changing the model, embedder or retrieval setup. The author wanted to know which part of a gain comes from the memory design.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "memory-index-retrieve-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add a random-retrieval control arm (random chunks of the same budget) so relevance is the only change against the real retriever, separating 'relevant content helped' from 'extra context helped'.",
+   "quote": "S_rand against S4 changes only relevance.",
+   "limits": null,
+   "candidates": [
+    "length-matched-placebo-text",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "GPT-4o-mini on LongMemEval-S: no memory 2.2%, random chunks 3.2%, self-memory 42.0% (n=100), MiniLM RAG 47.2%, full context 49.8% (p=0.34 vs RAG), cloud-embedder RAG 53.4% (p=0.004 vs MiniLM RAG).",
+   "quote": "GPT-4o-mini (Table 3): no memory 2.2%, random chunks 3.2%, self-memory 42.0% (n=100), MiniLM RAG 47.2%, full context 49.8% (p=0.34 against RAG), cloud-embedder RAG 53.4% (p=0.004 against MiniLM RAG).",
+   "limits": "One run per cell; synthetic chat-history recall with high word overlap, not coding work.",
+   "candidates": [
+    "raw-value-summary-key",
+    "memory-trades-accuracy-for-cost",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mem0 matched cloud-embedder verbatim RAG on 88 matched questions (72.7% vs 73.9%, p=1.0) while costing $0.50+ and about 120 minutes of ingest per instance against $0.01 and about 60 seconds.",
+   "quote": "Mem0 against cloud RAG on 88 matched questions (Tables 6, 7): 72.7% against 73.9%, p=1.0. Mem0 cost $0.50+ and about 120 minutes of ingest per instance. Cloud RAG cost $0.01 and about 60 seconds.",
+   "limits": "Mem0 covered 2 of 6 question types; chat recall, not coding.",
+   "candidates": [
+    "raw-value-summary-key",
+    "memory-trades-accuracy-for-cost",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Swapping only the embedder gave +6.2 points overall, but per question type the change ranged from -10.0 to +11.4, so the aggregate hid opposite-sign effects.",
+   "quote": "Embedder swap (Table 5): +6.2 points overall, but per type it ranged from −10.0 to +11.4.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Strategy rankings changed by model: Sonnet scored 44.7% with RAG but 14.0% with full context (63% of full-context answers refusals); Gemini 2.5 Flash went the other way, 56% vs 70%.",
+   "quote": "Sonnet scored 44.7% with RAG and 14.0% with full context. 63% of its full-context answers were refusals. Gemini 2.5 Flash went the other way, 56% against 70%, on only 100 questions with no test reported.",
+   "limits": "Gemini on only 100 questions with no test; the flip rests largely on Sonnet refusals (a behaviour artefact); refusal share miscounted (63% of queries, not errors).",
+   "candidates": [
+    "model-scaffold-interaction",
+    "scaffolding-expires-with-the-model",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record the memory write path's cost (ingest time, calls, dollars) beside accuracy, and use matched instances for costly arms.",
+   "quote": "Recommendations (§5): a named-embedder RAG baseline, a random-retrieval control, two model families, embedder-swap sensitivity, write-path cost, matched instances for costly arms.",
+   "limits": null,
+   "candidates": [
+    "memory-trades-accuracy-for-cost",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count non-task failures such as refusals apart from wrong answers, since they can drive a strategy's score.",
+   "quote": "Count non-task failures apart, the analogue of Sonnet's refusals: watchdog stall kills, Windows path failures, tool errors.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "preregister-runs-keep-failures"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -7,6 +7,7 @@ io: {input: a finished run and its environment, operation: "check external side 
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
+  - {to: select-changes-with-the-deployed-agent, type: supports, why: running a change with the deployed agent is world evidence; a judge reading the log is a report}
   - {to: grader-surfaces-uncertainty, type: supports, why: what the evidence ladder cannot settle is marked unclear}
 ---
 Applied to grading: the agent's words are the maker's report, so judge by resulting state first, by the commands it ran second (a call does not prove its effect), and by its words only as a last resort.
@@ -19,7 +20,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/arxiv-org-abs-2606-30306.md: AOEP-v0 recomputes invariants from a store snapshot rather than trusting the memory system's self-report; deterministic scoring
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench rules that the agent's claims, tool calls and delete calls cannot prove persistence, harm or repair; only backend state and service records can
 - notes/items/arxiv-org-abs-2607-26819.md: agents wrote that all tests pass with no matching test command in the run log, submitting on assertion (the case to avoid)
-- +3 more like these: notes/items/gh-umputun-revmux.md (a prior round reporting an issue is not evidence it is real, unmeasured); notes/items/gh-garrytan-g-harness-evals.md (grading reads world state and event logs, never the reply, in a separate container); notes/items/gh-kensuh-open-agent-harness.md (a canary token proves only file access, and the code says so, unmeasured)
+- +5 more like these: notes/items/gh-actions-runner-images-blob-main-images-windows-scripts-build-configure-window.md and notes/items/gh-actions-runner-images-issues-14326.md (settings never read back, the case to avoid); notes/items/christophermeiklejohn-com-ai-zabriskie-agents-reliability-testing-2026-06-10-the.md (permit gate checked evidence existed, the case to avoid); notes/items/gh-umputun-revmux.md (a prior report is not evidence, unmeasured); notes/items/gh-garrytan-g-harness-evals.md (grades world state, never the reply); notes/items/gh-kensuh-open-agent-harness.md (a canary proves only file access, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -34,3 +35,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b8: refined with revmux; statement unchanged
 - 2026-11-16 b9: refined with g-harness-evals; statement unchanged; revmux line folded into the count
 - 2026-11-16 b9: refined with open-agent-harness; statement unchanged
+- 2026-11-16 b11: running-beats-reading-the-log attached (Repairs for Whom); supports relation added; statement unchanged
+- 2026-11-16 b11: refined with The Test Suite Was the Incident; statement unchanged
+- 2026-11-16 b11: refined with the runner-images Defender script and issue 14326; settings-call-silently-dropped and probe-reads-back-isolation-settings attached; statement unchanged

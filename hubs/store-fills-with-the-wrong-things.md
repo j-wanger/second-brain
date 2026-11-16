@@ -8,6 +8,7 @@ When an agent curates its own memory, the store fills with one-offs and unproven
 
 ## Ideas
 - capture-now-organize-later
+- checks-judged-by-action
 - exceptions-retire-by-check
 - gate-writes-by-expected-lifespan
 - note-is-a-bet

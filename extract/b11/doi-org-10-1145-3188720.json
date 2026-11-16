@@ -1,0 +1,131 @@
+{
+ "source": "notes/items/doi-org-10-1145-3188720.md",
+ "in_scope": true,
+ "summary": "A study of Google's static analysis lessons (CACM 2018, with the ICSE 2015 Tricorder paper): judging checks by whether developers act on findings, placement tiers, and a not-useful feedback loop.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge a check by whether its findings get acted on, not by whether they are technically correct; a tool's worth is defects fixed, not defects reported.",
+   "quote": "The real problem was getting findings acted on. The authors judge a tool by defects fixed, not defects reported.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "measure-checker-on-a-panel",
+    "count-feedback-rounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count an effective false positive as any finding nobody took positive action on: a misunderstood real bug counts, a wrong report fixed anyway does not.",
+   "quote": "Effective false positive (Terminology): a finding developers took no positive action on. A misunderstood real bug counts; a wrong report fixed anyway does not.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Findings off the workflow went unacted: a nightly dashboard went unvisited, and a 2009 Fixit reviewed 3,954 warnings but fixed 640 (16%).",
+   "quote": "A nightly dashboard went unvisited. A 2009 Fixit reviewed 3,954 warnings and fixed 640 (16%).",
+   "limits": "Three FindBugs attempts at one company, 2006-2011.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Place each check by its false-positive bar: blocking checks have zero effective false positives, cover correctness only and give a mechanical fix; advisory review checks give fix guidance and stay under a stated false-positive rate.",
+   "quote": "Compiler errors (Error Prone, Clang): understandable, mechanical fix where possible, zero effective false positives, correctness only. Code-review warnings (Tricorder): fix guidance, under 10% effective false positives.",
+   "limits": "The 10% bar was \"chosen somewhat arbitrarily\" (footnote c).",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "enforce-advice-at-action-points",
+    "deterministic-baseline-first",
+    "sort-rules-by-checker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Developers rated 74% of compile-time issues real problems, against 21% for the same issue types found in checked-in code (survivor effect).",
+   "quote": "Survivor effect: developers rated 74% of compile-time issues \"real problems\", against 21% for the same issue types in checked-in code.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ratchet: before a new check becomes blocking, run it over the whole codebase, generate fixes and land them; only then enable it.",
+   "quote": "Ratchet: before a check becomes an error, the team runs it over the whole codebase, generates fixes and lands them per project. Only then is it enabled.",
+   "limits": null,
+   "candidates": [
+    "dry-run-rule-over-history",
+    "guard-the-boundary-out-of-reach",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every finding offers 'Please fix' and 'Not useful'; Not useful files a bug to the check's owner. Not-useful rate at 10% or more puts a check on probation; above 25% it may be turned off.",
+   "quote": "At 10% or more an analyzer goes on probation; above 25% it may be turned off.",
+   "limits": "Selection bias: 93,000 findings a day drew about 764 clicks, so the rate covers clicked findings only; the 10% bar was chosen, not measured.",
+   "candidates": [
+    "note-is-a-bet",
+    "exceptions-retire-by-check",
+    "measure-checker-on-a-panel",
+    "audit-judge-against-humans"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With the not-useful feedback loop, the platform-wide not-useful rate ran about 5%, under 4% without probationary analyzers; 146 analyzers, 5,000 Please fix and 250 Not useful clicks a day.",
+   "quote": "The platform rate ran about 5%, under 4% without probationary analyzers.",
+   "limits": "Only clicked findings are counted (about 764 clicks from 93,000 findings a day).",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "note-is-a-bet"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For one analyzer, 75% of filed complaints were misreadings of its wording, fixed by changing the message; reword a check's message before removing the check.",
+   "quote": "For one analyzer, 75% of filed bugs were wording misreadings, fixed by changing the message.",
+   "limits": "One analyzer.",
+   "candidates": [
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show findings only on the lines a change touched, while checks still run everywhere.",
+   "quote": "Scope (ICSE): review results show on changed lines by default.",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Check settings are per project, never per user, so everyone sees the same findings; per-user settings had caused inconsistent views and lost trust.",
+   "quote": "Settings are per project, never per user, so everyone sees the same findings.",
+   "limits": "unmeasured",
+   "candidates": []
+  },
+  {
+   "kind": "idea",
+   "text": "An acted-on rate is a weak validity signal when the reader is an LLM, since agent builders tend to act on most feedback, overstating its usefulness.",
+   "quote": "Action is a weak validity signal when the reader is an LLM. Builders tend to act on most feedback, so \"acted on\" may overstate usefulness (inferred).",
+   "limits": "Inferred by the note's author; unmeasured.",
+   "candidates": [
+    "feedback-raises-gaming",
+    "feedback-names-the-failure",
+    "independent-verifier"
+   ]
+  }
+ ],
+ "none_reason": null
+}

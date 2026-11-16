@@ -1,0 +1,67 @@
+{
+ "source": "notes/items/doi-org-10-1145-2950290-2950361.md",
+ "in_scope": true,
+ "summary": "An FSE 2016 study comparing static class- and method-level regression test selection against dynamic selection (Ekstazi) on 985 revisions of 22 Java projects, plus notes on the STARTS tool.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Tests selected: Ekstazi 20.6%, static class level 29.4%, method level 43.8%; class level and Ekstazi took 62.5 to 68.2% of running everything, method level 695%; class level missed tests in 0.2% of revisions, method level 10.6%.",
+   "quote": "Class level missed tests in 0.2% of revisions (2 of 22 projects); method level missed in 10.6% (14 projects).",
+   "limits": "Java bytecode, single-module projects, no data files; 'miss' only means disagreement with Ekstazi.",
+   "candidates": [
+    "rule-based-test-selection",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Every class-level selection miss came from reflection; one test built a class name by string replacement, missing nine tests.",
+   "quote": "every class-level miss came from reflection. One test built a class name by string replacement, missing nine tests.",
+   "limits": null,
+   "candidates": [
+    "rule-based-test-selection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dynamic selection lost to running everything in five projects, all with suites under 5 seconds.",
+   "quote": "Ekstazi lost to running everything in five projects. All five had suites under 5 seconds.",
+   "limits": null,
+   "candidates": [
+    "rule-based-test-selection",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Scoring a selector against another selector measures disagreement, not misses; score selection against the tests that actually failed in a full run and label each miss by cause.",
+   "quote": "The reference is the set of tests that actually failed in the round's full CI run, not another selector.",
+   "limits": "Note author's adaptation; the paper never checks whether a missed test would have failed.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A test with no dependency record always runs (selection fails toward running).",
+   "quote": "A test with no record runs (`RTSUtil.computeAffectedTests`).",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A static selector needs a hand-kept list of tests that always run; keep a reason with every always-run entry.",
+   "quote": "A static selector needs a hand-kept list of tests to always run.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "known-failures-with-retire-when",
+    "rule-based-test-selection"
+   ]
+  }
+ ],
+ "none_reason": null
+}

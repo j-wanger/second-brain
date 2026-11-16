@@ -1,0 +1,90 @@
+{
+ "source": "notes/items/2025-msrconf-org-details-msr-2025-technical-papers-24-understanding-test-deletio.md",
+ "in_scope": true,
+ "summary": "An MSR 2025 paper building a dataset of 24,431 hand-confirmed deleted tests from seven Java projects, studying why tests are deleted and whether a test-suite reduction tool finds redundant ones.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Test deletion is rare (0.47% of commits); 83.2% of deleted tests went with their whole test class and 91.4% were obsolete, 38% of those removed in a later commit than their code (median 1 day, up to 31 days).",
+   "quote": "Deletion is rare: 0.47% of commits. The median commit deletes one or two tests.",
+   "limits": "Organic deletion in seven Java projects; rates not transferable to deliberate diets of agent-written tests.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "orphan-scan-before-removal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of developer-deleted 'redundant' tests, 20% lowered coverage or mutation score; among those, median losses were 7% branch, 5% line and 12% mutation, maxima 25%, 34% and 26%.",
+   "quote": "20% of the \"redundant\" tests lowered coverage or mutation score. Among those, median losses were 7% branch, 5% line and 12% mutation, with maxima of 25%, 34% and 26%.",
+   "limits": "7% of deletions were redundant and 92% of those came from one project.",
+   "candidates": [
+    "test-pruning-collateral",
+    "selective-repair",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not delete a passing test of kept code on judgement or similarity alone; require a measured coverage or mutation delta first, with similarity only proposing candidates.",
+   "quote": "Do not delete a passing test of kept code on judgement or similarity alone. One in five developer-picked \"redundant\" tests carried unique coverage or mutants. Require a measured delta first",
+   "limits": "Note author's inference for its own setting.",
+   "candidates": [
+    "selective-repair",
+    "test-pruning-collateral",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No FAST-R similarity reducer was consistent across projects; the best found 54% of redundant tests overall, mostly in one project, and 0% in another, so it is a candidate filter, not a deletion tool.",
+   "quote": "No FAST-R variant was consistent across projects. The best found 54% of redundant tests overall, mostly in one project, and 0% in another. The authors call it a candidate filter, not a deletion tool.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "selective-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Define a redundant test as one whose removal loses no coverage and no killed mutant (no unique kill).",
+   "quote": "the paper defines a redundant test as one whose removal loses no coverage and no killed mutant. That equals \"no unique kill\"",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "selective-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify a deleted test by running it on the parent commit: obsolete if its called production method was deleted or it no longer compiles, failed if it fails, redundant if it passes.",
+   "quote": "The rest ran in the parent commit: no compile means obsolete, failing means failed, passing means redundant.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "orphan-scan-before-removal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Counting deletions as 'a method vanished' overcounts: renames and moves were 8,440 of 32,871 candidates, many missed by the refactoring detector and found by hand.",
+   "quote": "\"a method vanished\" overcounts deletion. Renames and moves were 8,440 of 32,871 candidates.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag tests whose requirement marker cites a retired requirement with a deterministic trace rule, catching tests left after their code was removed.",
+   "quote": "One trace rule, \"a marker cites a retired row\", would catch the class.",
+   "limits": "Unverified whether flagged tests are truly obsolete.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "propagate-invalidation",
+    "declared-evidence-kinds"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -20,7 +20,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: three frozen pre-registrations, per-task results kept, and a replay script that regenerates every reported number and checks file hashes
 - notes/items/arxiv-org-abs-2010-06595.md: Card et al.: fix the number of runs in advance; topping up runs until a variant crosses significance is invalid, and post-hoc power restates the p-value (unmeasured)
 - notes/items/gh-earendil-works-pi.md: pi's evals runner plans every (case, variant, run) arm before running and alternates order by run number (unmeasured)
-- +5 more like these: notes/items/docs-github-com-en-actions-how-tos-manage-workflow-runs-re-run-workflows-and-job.md (newest-attempt view hides the first failure, the case to avoid); notes/items/arxiv-org-abs-2609-17394.md (pre-register how missing verdicts count); notes/items/gh-controllablemodel-swe-skills-bench.md (newest clean report may pick a lucky rerun); notes/items/gh-harbor-framework-harbor.md (per-run lock pins inputs); notes/items/developer-microsoft-com-blog-your-ai-coding-agent-evaluation-is-only-as-good-as-.md (read full trajectories, blocked calls included; treat surprising passes as hypotheses before counting them)
+- +6 more like these: notes/items/arxiv-org-abs-2610-38610.md (tests pre-specified in a dated analysis plan, Holm-corrected); notes/items/docs-github-com-en-actions-how-tos-manage-workflow-runs-re-run-workflows-and-job.md (newest-attempt view hides the first failure, the case to avoid); notes/items/arxiv-org-abs-2609-17394.md (pre-register how missing verdicts count); notes/items/gh-controllablemodel-swe-skills-bench.md (newest clean report may pick a lucky rerun); notes/items/gh-harbor-framework-harbor.md (per-run lock pins inputs); notes/items/developer-microsoft-com-blog-your-ai-coding-agent-evaluation-is-only-as-good-as-.md (read full trajectories, blocked calls included; treat surprising passes as hypotheses before counting them)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -39,3 +39,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 b9: record-first-failure-before-retry (technique) attached from the Gradle test-retry plugin; statement unchanged
 - 2026-11-16 b9: planned-denominator-strict-variant (technique) attached from Req2Test-Bench; statement unchanged
 - 2026-11-16 b10: refined with the eval-sandbox post; surprising-pass-trigger (technique) attached; statement unchanged
+- 2026-11-16 b11: refined with Repairs for Whom; statement unchanged

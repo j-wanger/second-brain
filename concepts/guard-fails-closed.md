@@ -16,6 +16,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md: chained hooks share stdin; if an earlier hook drains it, the scan sees an empty push and passes (the case to avoid; inferred, untested)
 - notes/items/gh-awslabs-git-secrets.md: git-secrets' scan flag -I skips binary files without reporting them (the case to avoid)
 - notes/items/gh-kensuh-open-agent-harness.md: missing CI is labelled unverified and blocks the land unless a reason is recorded for that exact head (unmeasured)
+- notes/items/doi-org-10-1145-2950290-2950361.md: a static test selector runs any test that has no dependency record, so missing data selects more rather than less
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -23,3 +24,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b9: prepush-reads-head-not-pushed-refs (evidence+) attached from lefthook #1612; statement unchanged
 - 2026-11-16 b9: refined with open-agent-harness; statement unchanged
 - 2026-11-16 f-b9: refined with the git-secrets note (verifier b9 missed item: its silent binary skip is a plain fail-open case); statement unchanged
+- 2026-11-16 b11: refined with the static test selection study; reflection-hid-dependencies-from-selection attached; statement unchanged

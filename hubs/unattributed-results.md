@@ -11,6 +11,7 @@ When a system with several parts scores higher or fails, you cannot tell which p
 - fork-state-per-stage
 - record-harness-version
 - separate-retrieval-from-use
+- tests-own-their-data
 
 ## Also relevant
 - error-analysis-before-evaluators

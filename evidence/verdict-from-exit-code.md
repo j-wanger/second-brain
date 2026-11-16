@@ -8,6 +8,8 @@ Take pass or fail from each check's exit code, and give the reader only the firs
 
 ## Sources
 - notes/items/nodejs-org-api-process-html-a-note-on-process-io.md: proposed for checks run when a builder stops; makes truncation harmless with no script change
+- notes/items/git-scm-com-docs-git-merge-tree.md: the tool's docs say to judge a merge's cleanliness by exit status (0 clean, 1 conflict, other failure), never by scanning the printed tree or file list
 
 ## History
 - 2026-11-16 b10: created from the Node process I/O docs
+- 2026-11-16 b11: Sources line from the git merge-tree study

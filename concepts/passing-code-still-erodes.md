@@ -1,0 +1,18 @@
+---
+name: Passing code can still erode
+aliases: [code sloppiness, verbosity and erosion]
+kind: principle
+parent: null
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: keep-detectors-out-of-the-objective, type: supports, why: "a structure measure stays a secondary signal; optimized directly, such as line count, it breaks"}
+  - {to: deterministic-baseline-first, type: borrows_from, why: "the structure measure is plain code, not a model judge"}
+---
+Agent code can pass its tests while growing verbose and tangled across iterations, so a pass rate hides it. Track structure with a deterministic measure beside the pass rate.
+
+## Implementations
+- notes/items/earendil-com-posts-measuring-code-sloppiness.md: SlopCodeBench scores passing agent checkpoints by verbosity (pattern-rule and clone lines over all lines) and erosion (complexity mass in branchy functions), not by a model judge
+
+## History
+- 2026-11-16 b11: created from Measuring Code Sloppiness

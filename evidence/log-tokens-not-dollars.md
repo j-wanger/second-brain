@@ -10,7 +10,9 @@ Write prompt tokens, completion tokens and model name for every call, and comput
 ## Sources
 - notes/items/arxiv-org-abs-2407-01502.md: logging_utils.py writes per-call token records; Section 4 says to report raw tokens
 - notes/items/arxiv-org-abs-2604-22750.md: sums the provider's usage fields per round (prompt, completion, cache creation, cache read, cached tokens) as a plain usage ledger
+- notes/items/arxiv-org-abs-2601-14470.md: price per call with cache reads, since input tokens are cheap and cacheable while output and reasoning drive dollars; key the ledger by stage so cost per variant is a column
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter
 - 2026-11-16 b9: Sources line from the agent token consumption paper; statement unchanged
+- 2026-11-16 b11: Sources line from Tokenomics

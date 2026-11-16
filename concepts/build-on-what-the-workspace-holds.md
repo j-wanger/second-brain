@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: missing-information, role: primary}
 relations:
+  - {to: tests-own-their-data, type: contrasts, why: "this reuses declared project fixtures; that one warns against a shared mutable world other changes alter"}
   - {to: abstain-when-unsupported, type: contrasts, why: "that idea covers information never given; here the information is present and the agent guesses instead of using it"}
   - {to: separate-retrieval-from-use, type: supports, why: "a miss whose information sat in the workspace is a never-read failure, fixed by pointing the agent there"}
 ---
@@ -16,3 +17,4 @@ When what an agent needs already sits in its workspace, such as project fixtures
 
 ## History
 - 2026-11-16 b9: created from Req2Test-Bench; no existing idea prescribes using information already in reach (abstain-when-unsupported covers information never given); fixture-grounded-setup, workspace-held-missing-information and own-prior-tests-raise-retry attached
+- 2026-11-16 b11: contrasts relation to tests-own-their-data added; statement unchanged

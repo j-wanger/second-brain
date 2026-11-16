@@ -13,6 +13,7 @@ When an agent has failed, been corrected, or solved a similar task before, it re
 - verbal-reflection-on-failure
 
 ## Also relevant
+- checks-judged-by-action
 - restraint-needs-a-missing-permission
 - self-correction-needs-external-signal
 

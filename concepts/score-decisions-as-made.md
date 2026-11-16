@@ -16,3 +16,4 @@ When a system decides as a stream goes by, grade each decision as it stood at th
 ## History
 - 2026-11-15 b3: created from PerMemBench
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
+- 2026-11-16 b11: hindsight-oracle-suite attached; statement unchanged

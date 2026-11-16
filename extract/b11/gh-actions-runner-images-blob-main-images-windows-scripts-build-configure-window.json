@@ -1,0 +1,38 @@
+{
+ "source": "notes/items/gh-actions-runner-images-blob-main-images-windows-scripts-build-configure-window.md",
+ "in_scope": true,
+ "summary": "A study of GitHub's hosted Windows image script that turns Defender off, showing the setting is applied but never read back or pinned by a test.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A build script applies security settings but no test reads the resulting state back, so the configured state is unpinned and silently failed on one image.",
+   "quote": "A grep of `images/` for `Get-MpComputerStatus`, `RealTimeProtection`, `TamperProtect` and `Get-MpPreference` finds nothing. No image test pins the Defender state.",
+   "limits": "unmeasured",
+   "candidates": [
+    "grade-by-world-evidence",
+    "guard-fails-closed",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Settings calls were silently dropped under Tamper Protection: a live check found protection off on two server images but still on for the Windows 11 Arm64 image the same script configured.",
+   "quote": "A user reported that Tamper Protection silently drops these calls.",
+   "limits": "One dated live check (2026-07-03); no regression test.",
+   "candidates": [
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "For flaky file-lock failures, check the system's own causes (unreaped children, open handles) before blaming the environment, and fix the cause rather than add another retry.",
+   "quote": "The fix is to close the handle, not to add another retry.",
+   "limits": "Inferred from Windows file semantics, not verified.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "error-analysis-before-evaluators"
+   ]
+  }
+ ],
+ "none_reason": null
+}

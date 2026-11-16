@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/earendil-com-posts-measuring-code-sloppiness.md",
+ "in_scope": true,
+ "summary": "A post on measuring sloppiness of passing agent code with deterministic metrics (SlopCodeBench erosion and verbosity) instead of LLM judges, with the paper's results.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "An author found LLM code-quality judges gave random-looking scores whose preferences flipped under renaming; a cited study found prompt cues can reorder models.",
+   "quote": "He rejects LLM judges: scores look random and preferences flip under renaming (2604.16790: prompt cues can reorder models).",
+   "limits": "Author's experience plus one cited study; no numbers given.",
+   "candidates": [
+    "audit-judge-against-humans",
+    "independent-verifier",
+    "self-preference-tracks-quality",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Score code that passes tests but bloats or tangles a codebase with a deterministic, non-judge number rather than an LLM judge or human review.",
+   "quote": "The author wants a scalable, non-judge number for code that passes tests but bloats or tangles a codebase.",
+   "limits": "unmeasured",
+   "candidates": [
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Erosion: give each function mass = cyclomatic complexity × √SLOC; erosion is the share of total mass held in functions with CC above 10.",
+   "quote": "Erosion (paper section 2.3, eqs 2-3): each function gets mass = CC × √SLOC. Erosion is the share of total mass held by functions with CC > 10.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verbosity: union the lines flagged by slop pattern rules and by clone detection, divided by lines of code; clones found by normalizing identifiers and literals in blocks with two or more statements and hashing.",
+   "quote": "every tree-sitter function, branch or loop block with two or more body statements is normalized (identifiers and literals replaced) and hashed. Matching hashes form a clone group.",
+   "limits": "Pattern rules are Python-only; for JavaScript verbosity comes from clones only.",
+   "candidates": [
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent checkpoints averaged verbosity 0.44 ± 0.18 and erosion 0.68 ± 0.20, against 0.19 ± 0.11 and 0.34 ± 0.22 for 473 human Python repos.",
+   "quote": "473 human Python repos average verbosity 0.19 ± 0.11 and erosion 0.34 ± 0.22. Agent checkpoints average 0.44 ± 0.18 and 0.68 ± 0.20.",
+   "limits": "Python panel; paper v1 used a 48-repo panel with different human figures (0.15 and 0.33).",
+   "candidates": [
+    "deterministic-baseline-first",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An anti-slop prompt cut initial verbosity by about a third and erosion by up to 62%, but did not slow degradation per checkpoint: a prompt shifted the level, not the slope.",
+   "quote": "An anti-slop prompt cut initial verbosity by about a third and erosion by up to 62%. It did not slow degradation per checkpoint (section 3.4).",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "restraint-needs-a-missing-permission",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Erosion barely correlated with next-checkpoint pass rate (-0.018) and weakly with cost (0.167); plain LOC correlated more strongly with both (-0.212 pass, 0.502 cost).",
+   "quote": "Erosion barely correlates with next-checkpoint pass rate (-0.018). It correlates weakly with next-checkpoint cost (0.167). Plain LOC correlates more strongly with both (-0.212 pass, 0.502 cost).",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "search-on-denser-proxy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not make a code-quality proxy a gate or target: optimizing line count breaks it, and a metric with near-zero link to correctness would gate on style; use it as a secondary signal.",
+   "quote": "Do not make either number a gate or a target. The post says LOC breaks once optimized.",
+   "limits": "Note's recommendation; Goodhart caveat from the post, unmeasured.",
+   "candidates": [
+    "search-on-denser-proxy",
+    "no-weighted-composite-score",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin the metric tool version when comparing runs, because rule changes made scores incomparable across versions.",
+   "quote": "The bench pins `scb-check==0.1.3` in `checkpoint/driver.py` because rule changes made verbosity incomparable across runs.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument"
+   ]
+  }
+ ],
+ "none_reason": null
+}

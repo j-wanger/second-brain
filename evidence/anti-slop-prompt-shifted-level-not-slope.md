@@ -1,0 +1,14 @@
+---
+name: A quality prompt lowered the start, not the decay
+kind: finding
+attached_to:
+  - {to: passing-code-still-erodes, as: evidence+}
+  - {to: enforce-advice-at-action-points, as: evidence+}
+---
+An anti-slop prompt cut initial verbosity by about a third and erosion by up to 62%, but did not slow degradation per checkpoint.
+
+## Sources
+- notes/items/earendil-com-posts-measuring-code-sloppiness.md: SlopCodeBench section 3.4
+
+## History
+- 2026-11-16 b11: created from Measuring Code Sloppiness

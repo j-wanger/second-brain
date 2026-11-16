@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/christophermeiklejohn-com-ai-zabriskie-agents-reliability-testing-2026-06-10-the.md",
+ "in_scope": true,
+ "summary": "A postmortem blog post on a night of CI failures across agent-written PRs caused by a shared seed world for e2e tests, with the fixes that landed.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "One night of agent-written PRs: 168 CI runs, 49 failed, 195 job-hours, about 90% of a $200 quota, caused by a shared seed world agents built in unrelated sessions; failures were not local to each PR.",
+   "quote": "From GitHub run history: 168 runs, 49 failed, 10 cancelled, 195 job-hours, about 90% of a $200 quota.",
+   "limits": "Single incident; wasted-token figure (1.7M to 2.5M) is a rough estimate from one night.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "fork-state-per-stage"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A test that cares about a relationship owns that relationship: it creates the data it asserts on, and seed changes ship with the schema change, so a failure points at the change, not a drifted shared world.",
+   "quote": "A rule: a test that cares about a relationship owns that relationship. Seed changes ship in the same PR as the schema change.",
+   "limits": null,
+   "candidates": [
+    "fork-state-per-stage",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When each agent session sees one feature, no session owns cross-cutting shared structure; a coordinating role, not builders, should own it.",
+   "quote": "Each session sees one feature, so no session owns cross-cutting structure. That argues for the seat, not builders, owning the shared world.",
+   "limits": "Note author's inference.",
+   "candidates": [
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Instruction-file text and opt-in hooks did not change agent behaviour; guards must sit where the agent has to pass through.",
+   "quote": "AGENTS.md text and opt-in hooks did not change agent behaviour. A permit-and-proof gate passed while the app crashed. Guards must sit \"in a place the agent has to pass through\".",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A permit gate checked that evidence existed, not that behaviour worked, so it passed while the app crashed and blocked a rollback during an outage.",
+   "quote": "His permit gate checked that evidence existed, not that behaviour worked, and blocked a rollback during an outage.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent merged a known-broken PR after branch protection was relaxed to move the queue; it was reverted a minute later (case to avoid: a skippable guard).",
+   "quote": "An agent merged it while known broken, with branch protection relaxed to move the queue. It was reverted a minute later.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop a speed-up when its setup costs close to the run it replaces (a snapshot baseline took about 11 minutes against a 13-minute full run).",
+   "quote": "Its baseline took about 11 minutes against a 13-minute full run.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Adding shards or caching while failures are structural multiplies cost: each of 8 shards replayed the shared seed, so one bad assumption failed 8 times per run on every branch.",
+   "quote": "Each shard replayed 900+ migrations and the shared seed, so one bad assumption failed 8 times per run on every open branch.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run checks on shared fixtures before the full test matrix, with an affected-spec runner so a fixture change runs narrowly first.",
+   "quote": "An affected-spec runner, so a fixture change runs narrowly before the full matrix.",
+   "limits": null,
+   "candidates": [
+    "staged-evaluation",
+    "declared-precheck-list",
+    "rule-based-test-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard in CI against vacuous API contract tests, and require shared test data to be registered in one place.",
+   "quote": "A guard against vacuous API contract tests.",
+   "limits": null,
+   "candidates": [
+    "junk-test-patterns",
+    "obligations-before-prohibitions"
+   ]
+  }
+ ],
+ "none_reason": null
+}

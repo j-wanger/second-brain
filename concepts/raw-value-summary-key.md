@@ -19,3 +19,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-15 b2: relation added to note-what-the-record-lacks (partial overlap)
 - 2026-11-15 s1: overlaps turned into parent derived-knowledge-checkable-against-origin; sibling overlap with note-what-the-record-lacks dropped (shared part is the parent); project content moved to consumption layer
 - 2026-11-16 s2: hub review v2 applied (signed off): hub derived-memory-drifts, also memory-recall-misses
+- 2026-11-16 b11: verbatim-rag-matches-memory-systems attached (MemDelta); statement unchanged

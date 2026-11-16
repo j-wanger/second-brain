@@ -33,3 +33,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 s2: hub review v2 applied (signed off): hub repeated-mistakes, also store-fills-with-the-wrong-things; relations to abstract-over-concrete-memory dropped
 - 2026-11-16 b9: own-prior-tests-raise-retry (evidence+) attached from Req2Test-Bench; statement unchanged
 - 2026-11-16 b10: refined with Anthropic's Agent Skills post; statement unchanged
+- 2026-11-16 b11: distilled-skill-beats-cleaned-traces, skills-fix-execution-not-logic, plan-below-none-skill-above attached (agent-skills study); statement unchanged

@@ -1,0 +1,102 @@
+{
+ "source": "notes/items/doi-org-10-1145-3213846-3213875.md",
+ "in_scope": true,
+ "summary": "An ISSTA 2018 paper measuring what reduced test suites miss on real later CI failures, and whether the usual proxy metrics predict that loss.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A reduced checker that keeps its proxy scores (coverage, mutant kills) can still miss many real failures; measure a cut against real later failures, not proxies.",
+   "quote": "Nobody knew what a reduced suite misses in real future builds. The authors measured that on real CI failures, and tested whether the usual metrics predict it.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reduced suites kept 51.9% (coverage) and 61.1% (mutants) of tests and lost only 2.7% of mutant kills or 2.2% of coverage, yet missed a fault in 9.5% to 52.2% of later failed builds.",
+   "quote": "Reduced suites kept 51.9% (coverage) and 61.1% (mutants) of tests. They lost only 2.7% of mutant kills or 2.2% of coverage.",
+   "limits": "32 Java/Maven projects, 321 reduction points, 1,478 failed builds; assumes a passing full suite means a passing cut, ignoring flaky tests.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "test-pruning-collateral",
+    "test-suite-failure-mix"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Coverage-based cuts missed failed builds about twice as often as mutant-based cuts (optimistic FBDL 21-26% versus 10.5-13%).",
+   "quote": "Coverage cuts missed about twice as often as mutant cuts (optimistic FBDL 21-26% versus 10.5-13%).",
+   "limits": "Java/Maven projects; ignores flaky tests.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "test-pruning-collateral"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Four classic reduction algorithms were indistinguishable in missed failures (paired t-test p 0.12-0.99, classification overlap 0.87-0.98).",
+   "quote": "The four algorithms were indistinguishable (paired t-test p 0.12-0.99, classification overlap 0.87-0.98).",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Proxies predicted real failure loss poorly: size reduction R² 0.45 at best, test-requirement loss 0.25; a replay on earlier failures predicted later ones best (R² 0.57, Kendall τb 0.64), still weakly.",
+   "quote": "Prediction (5.2, 5.3): size reduction reached R² 0.45 at best, test-requirement loss 0.25.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify each later failed build as Hit, missed (only removed tests failed) or new-only, and compute the miss share under mappings from optimistic (one fault per build) to pessimistic (one per failure); report the range.",
+   "quote": "Four failure-to-fault mappings run from optimistic (all failures are one fault) to pessimistic (each failure is its own fault).",
+   "limits": "Requires enough failed builds; the paper required over 20 failed builds per project.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "replay-fidelity-check",
+    "dry-run-rule-over-history",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge a cut by replaying it on the first half of later failures and predicting the second half, so the tuning and the judging failures are separate in time.",
+   "quote": "Historical FBDL, a replay on the first half of later failed builds, predicted the second half best (R² 0.57, Kendall τb 0.64), still weakly.",
+   "limits": "Prediction still weak.",
+   "candidates": [
+    "score-decisions-as-made",
+    "measure-checker-on-a-panel",
+    "dry-run-rule-over-history"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Missed-failure rate did not trend with distance from the reduction point, so a cut neither stays safe nor decays on a schedule; re-measure on new failures.",
+   "quote": "FBDL did not trend with distance from the reduction point.",
+   "limits": null,
+   "candidates": [
+    "evaluate-memory-over-time",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In hindsight an oracle suite of only later-failing tests would be about 20% of size and miss nothing, but nobody knows that set in advance.",
+   "quote": "an oracle suite of only later-failing tests would be about 20% of size and miss nothing. Nobody knows that set in advance.",
+   "limits": "Hindsight only; not achievable in advance.",
+   "candidates": [
+    "score-decisions-as-made",
+    "measure-checker-on-a-panel"
+   ]
+  }
+ ],
+ "none_reason": null
+}

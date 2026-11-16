@@ -21,7 +21,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - bound: notes/items/gh-gradle-test-retry-gradle-plugin.md: each extra retry round raises the chance a real intermittent bug passes, so more than one re-run is avoided (unmeasured)
 - notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md: no automatic retry; a person reads each failure before retrying, and flakes are filed as issues by class and fixed, never quarantined (unmeasured)
 - notes/items/nodejs-org-api-child-process-html-spawning-bat-and-cmd-files-on-windows.md: file a deterministic launch failure (spawn ENOENT, EINVAL) as a defect, not a flake (unmeasured)
-- notes/items/nodejs-org-api-process-html-a-note-on-process-io.md: label a timeout "pipe blocked" only after checking the output size it depends on (unmeasured)
+- +2 more like these: notes/items/nodejs-org-api-process-html-a-note-on-process-io.md (check output size before labelling a timeout, unmeasured); notes/items/gh-actions-runner-images-blob-main-images-windows-scripts-build-configure-window.md (fix a file-lock flake's own cause, not another retry, inferred)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -34,3 +34,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b10: overlaps relation to spend-before-the-run (continue-or-restart paper); statement unchanged
 - 2026-11-16 b10: refined with the Node batch-file spawning docs; statement unchanged
 - 2026-11-16 b10: refined with the Node process I/O docs; statement unchanged
+- 2026-11-16 b11: refined with the runner-images Defender script; statement unchanged

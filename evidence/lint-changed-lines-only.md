@@ -10,7 +10,9 @@ Check the rule on every edit and at stop, keeping only findings on lines the age
 ## Sources
 - notes/items/gh-clirimajeti-agent-rules-bench.md: tool_result lints each edited file; a settle hook lints the turn's edits and continues once
 - notes/items/gh-coldteadotai-abide.md: Abide snapshots the tree at turn start, diffs at stop (shell writes included), allows two stop checks per turn and never re-blocks an unchanged diff
+- notes/items/doi-org-10-1145-3188720.md: code-review findings show only on changed lines by default, while compile-time checks still run everywhere
 
 ## History
 - 2026-11-16 b5: created from agent-rules-bench
 - 2026-11-16 b5: Sources line from Abide; statement unchanged
+- 2026-11-16 b11: Sources line from the Google static analysis study

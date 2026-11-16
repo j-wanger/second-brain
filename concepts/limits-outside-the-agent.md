@@ -18,6 +18,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/code-claude-com-docs-en-scheduled-tasks.md: an agent CLI scopes self-scheduled recurring tasks to the session, caps them at 50, expires them after 7 days and adds jitter, to bound forgotten loops and API stampedes (unmeasured)
 - notes/items/docs-github-com-en-actions-how-tos-manage-workflow-runs-re-run-workflows-and-job.md: a re-run cap is enforced by the tool reading the attempt counter, not by asking the agent; otherwise a run can be re-run until green and the first failure leaves no trace (inferred from code, no case observed)
 - notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: the automated fix loop is capped by the blueprint at two CI rounds, then the branch goes to a human (unmeasured)
+- notes/items/arxiv-org-abs-2601-14470.md: cap a checker-to-builder refinement loop's rounds and read its exit signal from the checker's own output (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -29,3 +30,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b7: refined with Stripe's Minions posts; statement unchanged
 - 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also
 - 2026-11-16 b9: failing-runs-spend-more, agents-cannot-predict-own-cost (evidence+) and same-file-repeat-stuck-signal (technique) attached from the agent token consumption paper; statement unchanged
+- 2026-11-16 b11: refined with Tokenomics; statement unchanged

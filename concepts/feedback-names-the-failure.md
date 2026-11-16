@@ -27,3 +27,5 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b7: named-clause-feedback-lifts-compliance attached (RepoComplianceBench); statement unchanged
 - 2026-11-16 b7: refined with Stripe's Minions posts; statement unchanged
 - 2026-11-16 b8: refined with GEPA; statement unchanged
+- 2026-11-16 b11: check-wording-caused-complaints attached; statement unchanged
+- 2026-11-16 b11: trim-check-output-to-errors (technique) attached; statement unchanged

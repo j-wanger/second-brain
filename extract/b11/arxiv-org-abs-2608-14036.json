@@ -1,0 +1,114 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-14036.md",
+ "in_scope": true,
+ "summary": "A paper studying why SKILL.md skills help coding agents, varying the form, outcome labels and pool size of distilled experience and labelling which failures each form fixed or caused.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On paired runs, distilled skill 61.9%, raw (no experience) 59.1%, cleaned workflow memory 55.9%; skill beat workflow memory by 6.06 points (95% CI 0.76 to 11.36) but raw by only about 3.",
+   "quote": "Skill 61.9%, raw 59.1%, workflow memory 55.9%. Skill beats workflow memory by 6.06 points (95% CI 0.76 to 11.36), but beats raw by only about 3 points (5.1).",
+   "limits": "Skills were distilled from runs of the same tasks they were scored on.",
+   "candidates": [
+    "induce-routines-from-successes",
+    "abstract-over-concrete-memory",
+    "raw-traces-beat-summaries-for-optimizer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Skills cut execution-layer failures (setup, format, service) from 37.3% to 23.5% of labels but did not cut logic errors or static verification without runtime.",
+   "quote": "Skills cut setup, format and service failures (execution-layer labels fall from 37.3% raw to 23.5%). They do not cut logic errors or \"static verification without runtime\" (5.2).",
+   "limits": "Labels from one LLM judge on truncated transcripts; human checks did not cover the 1,584 paired judgments.",
+   "candidates": [
+    "induce-routines-from-successes",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Each experience form adds its own failure: guidance misapplied or ignored in 10.0% of skill runs vs 0.8% raw; workflow memory ran out of time in 10.6% vs 1.7% raw.",
+   "quote": "Skills add a new failure: guidance misapplied or ignored in 10.0% of skill runs, against 0.8% raw. Workflow memory instead runs out of time: 10.6% against 1.7% raw (5.3).",
+   "limits": "One LLM judge on truncated transcripts.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "reading-is-a-stage",
+    "tutorial-skills-cost-without-gain"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep a skill or other guidance artifact only if paired runs show it beats its absence, because each adds its own misapplication failure mode.",
+   "quote": "each skill adds its own misapplication mode. A skill should stay only if paired runs show it beats its absence.",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "ablation-ladder",
+    "note-is-a-bet",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a 26-task subset, an instruction-derived short plan scored 47.7%, below raw at 50.0%; a test-first template scored 59.2%; the skill scored 79.2%.",
+   "quote": "On a 26-task subset, an instruction-derived short plan scored 47.7%, below raw at 50.0%. A test-first template scored 59.2%, and the skill scored 79.2% (A.8, Table 12).",
+   "limits": "79.2% is the best mixture on a 26-task subset; skills distilled from the scored tasks.",
+   "candidates": [
+    "induce-routines-from-successes",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Distilling skills with pass/fail outcome labels hidden hurts once failed runs enter the source pool: one Gemini cell dropped from 74.6% to 40.0%.",
+   "quote": "Hiding outcome labels hurts once failed runs enter the pool: one Gemini cell drops from 74.6% to 40.0% (5.4).",
+   "limits": "Single cell quoted.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "induce-routines-from-successes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "As the skill pool grew from 5 to 100, precision of skills the agent opened fell from 29.6% to 3.3% while recall stayed 54 to 74% and success stayed 36 to 39%: retrieval diagnostics moved apart from outcome.",
+   "quote": "In Arm 3, precision of opened skills falls from 29.6% to 3.3% as the pool grows from 5 to 100. Recall stays at 54 to 74%, and success stays at 36 to 39%.",
+   "limits": "No empty-pool arm, so it cannot say whether the pool helped at all.",
+   "candidates": [
+    "separate-retrieval-from-use",
+    "reading-is-a-stage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Similar distractors hurt skill picking far more than pool size: top-1 fell from 70.5% to 53.4% with similar pools versus 96.6% to 93.2% with dissimilar ones.",
+   "quote": "similar distractors hurt picking far more than pool size (Table 4: similar pools 70.5% to 53.4% top-1, dissimilar 96.6% to 93.2%).",
+   "limits": null,
+   "candidates": [
+    "reading-is-a-stage",
+    "long-context-degrades",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score a lookup or skill aid by paired task outcome with and without it on the same tasks; treat 'it searched' and 'it opened the right item' as diagnostics only.",
+   "quote": "score the lookup by paired task outcome with and without it, on the same tasks. \"The agent searched\" and \"it opened the right note\" are diagnostics only",
+   "limits": null,
+   "candidates": [
+    "measure-forward-transfer",
+    "paired-difference-comparison",
+    "separate-retrieval-from-use",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Comparisons of experience form can be confounded with exposure timing (in the task text at start vs on request in the environment); hold timing fixed when comparing forms.",
+   "quote": "the workflow memory sits in the task text at start, while the skill sits in the environment on request (A.1, A.2). So form and timing are confounded.",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "ablation-ladder"
+   ]
+  }
+ ],
+ "none_reason": null
+}

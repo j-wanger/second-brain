@@ -15,6 +15,7 @@ When a full record already exists, such as git history, rebuild views from it an
 - notes/items/docs-github-com-en-code-security-how-tos-secure-your-secrets-prevent-future-leak.md: write the split between guards (credentials server-side, identity and paths local) where the hook is declared, so nobody later adds a duplicate scanner 'for completeness' (unmeasured)
 - notes/items/go-dev-wiki-watchflakes.md: watchflakes keeps no state of its own and rereads the dashboards and issues on every run (unmeasured)
 - notes/items/gh-itsallcode-openfasttrace.md: OpenFastTrace computes the requirement trace from committed specs and code tags in CI, keeps it as a run artifact and commits nothing derived (unmeasured)
+- notes/items/git-scm-com-docs-git-merge-tree.md: a per-file merge driver sees three versions of one file, never the merged sources, so it cannot rebuild a generated file such as a code map; stop committing generated files and regenerate them instead
 
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
@@ -24,3 +25,4 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged; a rejected duplicate recorded where it would be added
 - 2026-11-16 b8: refined with Go's watchflakes; statement unchanged
 - 2026-11-16 b8: refined with OpenFastTrace; statement unchanged
+- 2026-11-16 b11: refined with the git merge-tree study; statement unchanged

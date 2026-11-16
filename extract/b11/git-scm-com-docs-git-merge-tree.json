@@ -1,0 +1,47 @@
+{
+ "source": "notes/items/git-scm-com-docs-git-merge-tree.md",
+ "in_scope": true,
+ "summary": "A study of git merge-tree with source reading and experiments: exit status as the cleanliness signal, and merge results depending on working-tree attribute files.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Read a tool's outcome from its exit status (0 clean, 1 conflict, other failure), never by scanning its printed output.",
+   "quote": "judge cleanliness by exit status, never by scanning the tree or the file list.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A merge computed from commits also depended on uncommitted checkout files: an untracked .gitattributes changed it while an attribute check on the commit saw nothing, so a clean-tracked-files probe misses it.",
+   "quote": "An untracked `sub/.gitattributes`: the driver ran, while `check-attr --source=<parent>` said `unspecified`.",
+   "limits": "Mechanism verified with git 2.50.1 experiments; impact inferred.",
+   "candidates": [
+    "bind-check-to-hash",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin the attribute source to a named commit so the computed merge depends only on commits, not on checkout files.",
+   "quote": "The fix is one argument: `git --attr-source=<main parent> merge-tree …`, raising the git floor from 2.40 to 2.43.",
+   "limits": "Not built; no real failure yet.",
+   "candidates": [
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A per-file merge driver cannot regenerate derived files, since it sees three versions of one file and never the merged sources; stop committing generated files rather than merging them.",
+   "quote": "A driver sees three versions of one file, never the merged sources, so it cannot rebuild a code map.",
+   "limits": null,
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "note-what-the-record-lacks"
+   ]
+  }
+ ],
+ "none_reason": null
+}

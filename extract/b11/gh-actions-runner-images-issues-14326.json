@@ -1,0 +1,59 @@
+{
+ "source": "notes/items/gh-actions-runner-images-issues-14326.md",
+ "in_scope": true,
+ "summary": "A GitHub issue showing Defender settings calls report success while Tamper Protection silently blocks them, confirmed only by a live readback.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A settings call that reports success is not evidence the setting took effect; read the state back.",
+   "quote": "He noted that Tamper Protection, on by default, makes some `Set-MpPreference` calls report success while changing nothing.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "check-the-scoring-instrument",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A live readback found real-time protection off on two server images but on for Windows 11 arm64, where the same script had reported success.",
+   "quote": "windows-11 arm64: Tamper Protection on, real-time protection on.",
+   "limits": "One July 2026 reading; images change weekly.",
+   "candidates": [
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A maintainer promised a test assertion so the state could not regress silently; none landed, so nothing guards the configured state.",
+   "quote": "The maintainer promised \"a test assertion so this can't regress silently\". The shallow clone has none",
+   "limits": "unmeasured",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep every isolation setting (network off, read-only mounts) in a probe that reads the state back, not only in the launch command.",
+   "quote": "This issue supports keeping every isolation setting (network off, read-only mounts) in the probe readback, not only in the launch command.",
+   "limits": "Note's inference.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "guard-fails-closed",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record which environment state (such as antivirus scanning on or off) each timing ran under, since setup choices hide the realistic condition.",
+   "quote": "Folder exclusions speed the suite but hide that condition; record which state each timing ran under.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "check-the-scoring-instrument"
+   ]
+  }
+ ],
+ "none_reason": null
+}

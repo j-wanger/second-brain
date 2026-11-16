@@ -27,3 +27,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-15 s1: placed under independent-verifier (supports relation was really parent-child); statement now says what it adds: the check also gates what is learned; project content moved to consumption layer
 - 2026-11-15 b3: refined with MPBench; statement unchanged; an ungated lesson write is the same failure as a poisoning attack
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unchecked-verdicts, also repeated-mistakes
+- 2026-11-16 b11: hidden-outcome-labels-hurt-distillation attached (agent-skills study); statement unchanged

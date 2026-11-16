@@ -28,3 +28,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b10: repeat-and-shuffle-suite (technique) attached from Test Desiderata; statement unchanged
 - 2026-11-16 b10: refined with the AGENTS.md format note; statement unchanged
 - 2026-11-16 f-b9: cost-per-correct-result detached (verifier b9: a cost denominator is a metric design choice, covered by cost-beside-accuracy); statement unchanged
+- 2026-11-16 b11: positive-control-vs-random (technique) attached from Repairs for Whom; statement unchanged
+- 2026-11-16 b11: vanished-method-overcounts-deletion attached from Understanding Test Deletion; statement unchanged
+- 2026-11-16 b11: done-signal-never-read (evidence+) and audit-loop-exits-from-ledger (technique) attached from Tokenomics; statement unchanged
+- 2026-11-16 b11: pin-metric-tool-version (technique) attached from Measuring Code Sloppiness; statement unchanged
+- 2026-11-16 b11: two-metric-definitions-neither-reproduced (evidence+) and net-change-from-two-tree-counts (technique) attached from the scc study; statement unchanged
