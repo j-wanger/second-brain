@@ -20,7 +20,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - bound: notes/items/gh-kensuh-open-agent-harness.md: with fast-forward-only landing, every move of main forces a rebase and a new review round (unmeasured)
 - notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md: the merge bot refuses to build when the approved commit differs from the head
 - notes/items/arxiv-org-abs-2611-02676.md: a failed build still wrote consistent stale outputs that matched their hash, so a matching hash alone does not authorise use; a failed check must stop later steps
-- +2 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use)
+- +3 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -40,3 +40,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b20: context-cut-at-trigger and approval-names-head-sha (technique) attached from the Claude Code GitHub Action; statement unchanged
 - 2026-11-16 b21: refined with dsh-soul (counted line); statement unchanged
 - 2026-11-16 b21: refined with Hermit (counted line); statement unchanged
+- 2026-11-16 b22: abandon-unstopped-trial (technique) attached and refined (counted line) from lgtm-agent-eval-harness; statement unchanged

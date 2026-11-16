@@ -34,3 +34,5 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-16 b20: Sources line on egress-proxy-outside-sandbox from antfu/dev-container; statement unchanged
 - 2026-11-16 b20: strip-hidden-instruction-channels (technique) attached from the Claude Code GitHub Action; statement unchanged
 - 2026-11-16 f-b20: antfu/dev-container Sources line removed from egress-proxy-outside-sandbox and strip-hidden-instruction-channels dropped (verifier b20, logs 2448 and 2459: the proxy does not match the technique, and a known-channel filter removes no leg); statement unchanged
+- 2026-11-16 b22: Sources line on phase-scoped-network from the METR Task Standard; statement unchanged
+- 2026-11-16 b22: bind-egress-to-binary (technique) attached from OpenShell; statement unchanged

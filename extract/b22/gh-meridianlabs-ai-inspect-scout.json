@@ -1,0 +1,94 @@
+{
+ "source": "notes/items/gh-meridianlabs-ai-inspect-scout.md",
+ "in_scope": true,
+ "summary": "A study of Inspect Scout, a library that runs deterministic and model scanners over agent transcripts to explain eval outcomes.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A pass score does not say why: a pass can come from cheating and a fail from a broken environment, so scan transcripts for those behaviours.",
+   "quote": "Eval scores say whether an agent passed. They do not say why. A pass can come from cheating, and a fail can come from a broken environment.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "error-analysis-before-evaluators",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put a random code of at least 8 characters on every transcript marker shown to a judge and tell it unmarked markers are message text, so the monitored agent cannot forge an end-of-transcript or fake tool error.",
+   "quote": "This stops a monitored agent from forging \"[END TRANSCRIPT]\" or fake tool errors to steer the judge.",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "quote-bound-judgment"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A transcript scanner release fixed an actual forgery of transcript markers by the monitored agent.",
+   "quote": "The 0.6.1 changelog records a fix for exactly that forgery (#726).",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "test-defenses-against-adaptive-attackers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before trusting a model scanner, have humans label transcripts and check each scan result against its label by a named predicate, showing agreement next to the scanner values.",
+   "quote": "This is how a scanner prompt is measured before anyone trusts it.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "audit-judge-against-humans",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A model scanner asks one question with a typed answer and must cite message ids; a deterministic grep scanner returns counts and citations.",
+   "quote": "The judge must cite message ids and end with `ANSWER: ...`, which answer.py parses.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "answers-code-reads-go-through-typed-tools",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An example evaluation-awareness scanner counted topic words as awareness and needed a fix; naive scanners raise false alarms.",
+   "quote": "The eval_awareness example needed a fix because it counted topic words as awareness (#679). Naive scanners raise false alarms",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag runs that failed because of the environment and exclude them from paired comparisons rather than count them as losses; try grep for known errors before a model check.",
+   "quote": "A failed cell caused by a broken container should not count as a loss in the sign test.",
+   "limits": "Proposed, not run",
+   "candidates": [
+    "reflect-only-on-fixable-failures",
+    "charge-harness-errors-to-harness",
+    "named-infra-failure-classes",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A steerable model scanner should only rank runs for a human to inspect, never overrule isolation evidence or stand as proof.",
+   "quote": "A judge that can be steered (the forgery fix shows this is real) should not overrule isolation evidence. Use it only to rank runs for a human to look at.",
+   "limits": null,
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "grade-by-world-evidence",
+    "runtime-evidence-beat-transcript-detector"
+   ]
+  }
+ ],
+ "none_reason": null
+}

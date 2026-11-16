@@ -11,9 +11,11 @@ A test gate returns one of three results: pass, hard fail (an assertion or test 
 - notes/items/arxiv-org-abs-2608-13867.md: Ch 6.4: verdicts are accepted, rejected or indeterminate; indeterminate means a retry, and a pass for one version is never inherited by the next
 - notes/items/gh-bugyal-skeptic.md: full disk, memory kill, blocked network or control error become ERROR; a failed oracle with network-unreachable output is ERROR unless the task is offline, while a passing nop still stands
 - notes/items/gh-cuhk-shenzhen-se-utboost.md: proposed: a test that errors at collection on one implementation is scored apart from one that asserts and fails (inferred; measure first)
+- notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md: infra errors are recorded apart and never count as passes; reruns skip finished trials
 
 ## History
 - 2026-11-16 b14: created from the ExecCritic repo
 - 2026-11-16 b18: Sources line from Engineering Reliable Coding Agents; statement unchanged
 - 2026-11-16 b21: Sources line from skeptic; statement unchanged
 - 2026-11-16 b21: Sources line from the UTBoost repo; statement unchanged
+- 2026-11-16 b22: Sources line from lgtm-agent-eval-harness

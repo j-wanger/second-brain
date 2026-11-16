@@ -1,0 +1,110 @@
+{
+ "source": "notes/items/gh-microsoft-skillopt.md",
+ "in_scope": true,
+ "summary": "Microsoft SkillOpt: a skill-document optimizer run like a training loop (bounded edit steps, strict validation gate, memory of rejected steps), with a transcript-harvesting variant.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Give the optimizer a buffer of past steps: failure patterns with task IDs and, for rejected steps, the exact edits tried and the score drop, so it stops re-proposing losing edits.",
+   "quote": "a per-epoch buffer of past steps: failure patterns with task IDs, and for rejected steps the exact edits tried and the score drop.",
+   "limits": "Benefit of the buffer is not measured in the note.",
+   "candidates": [
+    "search-memory-as-tested-factors",
+    "mutation-reads-the-population"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reflect on failed and successful trajectories in separate minibatches with different prompts, so proposed edits come from both what broke and what worked.",
+   "quote": "Failure and success minibatches are analysed separately with different prompts (prompts/analyst_error.md, analyst_success.md).",
+   "limits": "Inferred benefit only: fewer proposals that break what already works.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "reflect-only-on-fixable-failures",
+    "computed-diagnostics-to-proposer",
+    "induce-routines-from-successes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound each optimization step like a learning rate: cap edits per step (default 4, decaying to 2), rank surplus edits and keep the top ones.",
+   "quote": "if edits exceed the \"learning rate\" (max edits per step, default 4, cosine decay to 2, scheduler.py), an LLM ranks them and keeps the top L.",
+   "limits": null,
+   "candidates": [
+    "one-change-per-variant"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Apply text edits by exact string match and mark protected regions of the document; edits that target a protected region are skipped and reported.",
+   "quote": "Marked regions (`<!-- SLOW_UPDATE_START -->`, `<!-- APPENDIX_START -->`) are protected; step edits that target them are skipped and reported.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "always-protected-write-paths",
+    "freeze-the-evolvable-surface"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Accept a candidate skill only if its selection-split mean score strictly beats the current one, with no significance test; the note judges this would accept noise on small splits.",
+   "quote": "The candidate is accepted only if its selection-split score is strictly greater than the current score.",
+   "limits": "No significance test; the note's concern about noise on small splits is its own judgement, not measured.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "small-n-needs-exact-intervals",
+    "margin-aware-gate",
+    "validation-overstates-held-out-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At epoch boundaries rerun the previous and current skill on the same 20 samples and bucket each item as improved, regressed, persistent-fail or stable-success.",
+   "quote": "a \"slow update\" reruns the previous and current skill on the same 20 samples, buckets items as improved, regressed, persistent-fail or stable-success",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Optional per-task no-regression gate: every validation task must keep or improve its score for an edit to be accepted.",
+   "quote": "It has an optional `gate_no_regression` flag: every validation task must keep or improve its score.",
+   "limits": null,
+   "candidates": [
+    "gates-erode-redundant-safeguards",
+    "no-weighted-composite-score",
+    "margin-aware-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SkillOpt reports best or tied-best in 52 of 52 cells, with GPT-5.5 gains of +23.5 points in direct chat and +24.8 inside Codex; its GEPA baseline trails by 2 to 11 points.",
+   "quote": "best or tied-best in 52 of 52 cells; GPT-5.5 gains of +23.5 points in direct chat and +24.8 inside Codex. Their own GEPA baseline trails by 2 to 11 points per benchmark.",
+   "limits": "From the project page, unverified against the paper; baselines are the authors' own runs.",
+   "candidates": [
+    "evolved-skill-claimed-gains"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A gate that adds a score bonus for emphatic words like MUST and NEVER rewards wording rather than behaviour (the case to avoid).",
+   "quote": "`semantic_density` in gate.py adds a score bonus for words like MUST and NEVER. That rewards wording, not behaviour.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "One current skill hill-climbed with no archive of variants (the case to avoid for archive-based search).",
+   "quote": "One current skill, hill-climbing, no archive.",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "weighted-parents-and-bandit-beat-greedy"
+   ]
+  }
+ ]
+}

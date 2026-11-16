@@ -22,7 +22,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/arxiv-org-abs-2608-13867.md: many "model" failures come from harness, retrieval, state or verifier; pins model, decoding, prompts, task revision, tools, harness and evaluator, three repeats minimum (unmeasured)
 - notes/items/arxiv-org-abs-2610-22791.md: a harness fallback that submits the sandbox git diff fixes agent mistakes outside the agent and inflates its score (note's judgment; the case to avoid)
 - notes/items/arxiv-org-abs-2610-34491.md: effort shifts strategy as well as cost, so it is pinned per run (inferred)
-- +2 more like these: notes/items/arxiv-org-abs-2610-37332.md (release is setup); notes/items/gh-human-agent-society-reef.md (rollback-able releases)
+- +4 more like these: notes/items/arxiv-org-abs-2610-37332.md (release is setup); notes/items/gh-human-agent-society-reef.md (rollback-able releases); notes/items/gh-metr-inspect-agents.md; notes/items/gh-openai-symphony.md
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -52,3 +52,8 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b20: Sources line on log-compaction-per-run from How Compaction Works in Pi; statement unchanged
 - 2026-11-16 f-b19: harness-text-in-user-role (evidence+) attached, moved from content-keeps-its-trust-tier (verifier b19): an observed hidden input beside the census findings; statement unchanged
 - 2026-11-16 b21: refined with Reef (counted line); score-cache-keyed-by-context (technique) attached; statement unchanged
+- 2026-11-16 b22: pin-result-to-item-version (technique) attached from Langfuse; statement unchanged
+- 2026-11-16 b22: self-edited-scaffold-reported-gain (evidence+) attached from SICA; statement unchanged
+- 2026-11-16 b22: prompts-immutable-by-name (technique) attached and refined (counted line) from METR inspect-agents; statement unchanged
+- 2026-11-16 b22: context-imports-silently-dropped (evidence+) attached from a personal chat-agent repo; statement unchanged
+- 2026-11-16 b22: refined with Symphony (counted line); statement unchanged

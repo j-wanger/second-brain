@@ -14,6 +14,8 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 
 ## Implementations
 - notes/items/gh-oven-sh-bun-blob-main-test-flaky-tests-txt.md: Bun's skip list header warns an entry removes a whole file and goes stale invisibly; the known-flake list is pruned by a stated rule
+- notes/items/gh-jsdom-jsdom.md: a conformance suite's ledger gives each expected non-pass a reason, and a test that passes while marked fail is reported as an error, so the ledger cannot go stale silently
+- notes/items/gh-nodejs-reliability.md: a flaky test unfixed for a month gets a FLAKY entry in a status file, so its failure reports as TODO and the build passes; 25 entries, no retirement check described (the case to avoid)
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)
@@ -22,3 +24,5 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 b11: overlaps relation to checks-judged-by-action added; statement unchanged
 - 2026-11-16 f-b11: static test selection study line removed (verifier b11: the source asks only for a reason per always-run entry, and an always-run list hides nothing); statement unchanged
 - 2026-11-16 b20: flaky-tests-also-reveal-faults (evidence+) attached from the Chromium execution-failure flakiness paper; statement unchanged
+- 2026-11-16 b22: refined with jsdom; statement unchanged
+- 2026-11-16 b22: refined with Node.js reliability reports; statement unchanged

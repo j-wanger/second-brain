@@ -1,0 +1,83 @@
+{
+ "source": "notes/items/gh-nanocoai-nanoclaw.md",
+ "in_scope": true,
+ "summary": "NanoClaw: a personal chat agent per container, relying on OS-level isolation (mounts, internal network, credential gateway) and a host-composed context file.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Host and agent exchange work through two single-writer stores per session: the host writes the inbox, the agent writes the outbox, and neither writes the other's.",
+   "quote": "The host writes `inbound.db`. The agent-runner in the container polls it and writes `outbound.db`. The host polls that and delivers. No stdin piping and no shared writer",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mount the workspace read-write but lay read-only mounts over the code and config the agent executes or is steered by.",
+   "quote": "Nested read-only mounts sit on top of it for `container.json`, the composed `CLAUDE.md`, and stamped plugin code.",
+   "limits": null,
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "guard-the-boundary-out-of-reach",
+    "always-protected-write-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the allowlist of extra mounts in a file outside the project that the agent cannot edit, and check paths by realpath against blocked patterns.",
+   "quote": "Extra mounts must sit under roots listed in `~/.config/nanoclaw/mount-allowlist.json`. The agent cannot edit that file.",
+   "limits": "The check covers only the mount root: allowing a home directory mounts every credential below it.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run agents on a network with no internet route, where a gateway is the only hop and injects API keys at request time, so keys never enter the agent container; fail closed if setup fails.",
+   "quote": "it injects API keys at request time, so keys never enter the agent container. The agent runs non-root without NET_ADMIN. It fails closed",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "guard-fails-closed",
+    "lethal-trifecta",
+    "credentials-held-by-proxy",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat agent-writable directories as hostile: the host pins a directory by file descriptor and opens one name at a time without following symlinks, since the agent can swap names between check and use.",
+   "quote": "The container owns every name under a read-write mount and can swap any of them for a symlink between a host check and the next syscall.",
+   "limits": null,
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "bind-check-to-hash",
+    "hidden-tests-symlinked-back"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Context composed through imports silently lost eight of nine sections after a tool update gated those imports; a flat composed file and a test against import lines replaced it.",
+   "quote": "A Claude Code update gated imports outside the project behind an approval a headless container cannot give, and eight of nine sections silently stopped arriving.",
+   "limits": "Single observed incident.",
+   "candidates": [
+    "record-harness-version",
+    "score-each-demand",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compose the agent's context into one flat file per spawn; over a byte cap, evict the largest droppable sections and append a note naming them, never dropping the persona.",
+   "quote": "Over a byte cap, the largest droppable sections are evicted, and a note naming them is appended. Persona is never droppable.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "tool-output-states-its-limits",
+    "refuse-over-cap-not-truncate"
+   ]
+  }
+ ]
+}

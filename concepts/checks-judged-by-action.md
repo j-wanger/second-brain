@@ -18,6 +18,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/arxiv-org-abs-2307-00714.md: where true positives are rare, even a fairly precise detector raises mostly false alerts, and a hook that cries wolf teaches bypass (the note's base-rate inference, unmeasured)
 - notes/items/gh-binwiederhier-ntfy.md: pushing every builder step trains the owner to ignore alerts, so only a few events plus deadlines push (unmeasured)
 - notes/items/gh-reviewdog-reviewdog.md: linters on legacy code flood untouched lines and get ignored or switched off; reporting only the findings the current change introduced keeps them adoptable (unmeasured)
+- notes/items/gh-nodejs-reliability.md: a printed green-rate line passes only if a rule acts on it, such as a file with two rerun passes taking the next fix slot (the note's reading, unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -28,3 +29,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b14: required-findings-only-reach-worker (technique) attached from Agent Orchestrator; statement unchanged
 - 2026-11-16 b14: refined with reviewdog; statement unchanged
 - 2026-11-16 b14: diff-filter-scope, fail-level-on-reported-findings, finding-fingerprint-tuple and one-finding-schema (techniques) attached from reviewdog; statement unchanged
+- 2026-11-16 b22: unenforced-target-never-met and auto-report-issues-unread (evidence+) attached and refined from Node.js reliability reports; statement unchanged

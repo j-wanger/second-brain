@@ -1,0 +1,128 @@
+{
+ "source": "notes/items/gh-openai-symphony.md",
+ "in_scope": true,
+ "summary": "openai/symphony: a spec and Elixir daemon that turns tracker tickets into isolated per-ticket Codex runs, with strict prompt rendering, workspace invariants and lifecycle hooks.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Render the agent's prompt template strictly, so an unknown variable fails the run instead of rendering blank.",
+   "quote": "renders Liquid with `strict_variables` and `strict_filters`, so an unknown variable fails the run instead of rendering blank.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "score-each-demand"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the full prompt on the first turn only; later turns on the same thread get a short fixed continuation note, and the runner re-checks task state after each turn up to a turn cap.",
+   "quote": "Later turns on the same thread get a short fixed \"continuation guidance\" text instead of resending the prompt.",
+   "limits": "Value not measured; the note suggests testing it only if turn-stalling shows.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "persist-state-before-context-loss",
+    "per-turn-reinjection-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before running, check the agent's cwd equals its workspace, the path stays under the root with symlinks resolved per segment, and names are sanitized with a hash suffix.",
+   "quote": "The path must stay under the root after symlinks are resolved segment by segment, with a `workspace_symlink_escape` error.",
+   "limits": "Path checks are not isolation, as the spec itself says.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make setup and pre-run hooks fatal on failure, and only log failures of post-run and cleanup hooks.",
+   "quote": "The first two are fatal on failure; the last two are only logged.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Block, do not retry, a run that needs operator input or approval; detect stalls by a no-activity timeout and back off retries exponentially.",
+   "quote": "Stall detection uses a no-activity timeout. A run that needs operator input or approval is blocked, not retried.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "missing-verdict-pauses-not-rejects"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep no database: after a restart, rebuild orchestrator state from the tracker and the filesystem.",
+   "quote": "There is no database; after a restart, state is rebuilt from the tracker and the filesystem (SPEC 14.3).",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Process rules written only in the prompt (state moves, proof of work, reproduce first) are not quality control: the orchestrator never checks them, so grading must stay outside the agent.",
+   "quote": "Trusting prompt-level process (workpad, state moves, \"proof of work\") as a quality control. The daemon never checks it.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "enforce-advice-at-action-points",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run tool adapters in the host with the host's credential; adapters declare their secret env names and the launcher unsets them in the agent's process.",
+   "quote": "Adapters declare secret env names, and the launcher unsets them in the child.",
+   "limits": "The reference setup itself launches with all env inherited, never-approve and network on.",
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "canary-secrets-in-agent-container"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The reference workflow runs the agent at high trust (inherit all env, never approve, network on), contradicting its own spec's secret guidance (the case to avoid).",
+   "quote": "their own `WORKFLOW.md` launches Codex with `shell_environment_policy.inherit=all`, `approval_policy: never` and network access on. The reference setup runs at high trust.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Account tokens with per-turn increments kept separate from cumulative totals.",
+   "quote": "Token accounting separates per-turn increments from cumulative totals",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "check-the-scoring-instrument",
+    "tokens-track-turns",
+    "cache-convention-double-counted-cost"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Reusing a workspace across retries leaks state between attempts; in an experiment each attempt should start fresh.",
+   "quote": "Reusing workspaces across retries. This suits a product, but in an experiment it leaks state between attempts.",
+   "limits": null,
+   "candidates": [
+    "fork-state-per-stage",
+    "diff-persistent-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep prompt template and runtime config in one repo-owned file, reloaded live; a config error blocks new dispatches while a template error fails only that attempt.",
+   "quote": "A YAML error blocks new dispatches. A template error fails only that attempt (SPEC 5.5).",
+   "limits": null,
+   "candidates": [
+    "record-harness-version"
+   ]
+  }
+ ]
+}

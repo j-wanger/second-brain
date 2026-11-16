@@ -52,3 +52,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b18: lossless-trace-interning (technique) attached from System1-Arena; statement unchanged
 - 2026-11-16 b20: refined with UNCUT (counted); pi-subagents append-mode clause cut to fit the body cap; statement unchanged
 - 2026-11-16 b21: byte-cap-always-paid-components (technique) attached from dsh-soul; statement unchanged
+- 2026-11-16 b22: evict-sections-and-name-them (technique) attached from a personal chat-agent repo; statement unchanged
+- 2026-11-16 b22: continuation-note-not-resent-prompt (technique) attached from Symphony; statement unchanged

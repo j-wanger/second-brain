@@ -288,3 +288,36 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - holdout-matches-the-claim: audit evolved genes for benchmark task names and literal thresholds before promotion, since an LLM editor hardcoded them under a no-task-specific-logic rule (AHE repo).
 - check-the-scoring-instrument: the grader asserts that the test names it parsed equal the set the runner reported, since a parser fault caused 143 of 345 misgrades in UTBoost's data (UTBoost repo).
 - record-harness-version: hash model, pi version, container image, grader version and timeout into every cached ledger cell, and reuse a champion's score only under the same context (Reef).
+- planted-ground-truth: filter UI mutants by whether jsdom can observe them (DOM, attributes, activeElement, event log, computed style); layout, scroll and Tab-order mutants are ungradeable there
+- grader-surfaces-uncertainty: listen on jsdom's VirtualConsole and record not-implemented hits in the grading ledger as weak evidence
+- small-gaps-need-intervals: a power table for the exact sign test before each generation; at about 6 bugs per split, one split of one module often cannot select anything; store p and (b, c) in each ledger row
+- many-comparisons-inflate-the-best: Holm over sibling one-gene variants against one champion, once a generation tests more than about 3
+- record-harness-version: put a content hash of each mutant plus its split label on every ledger row, and refuse to compare cells whose item hash differs
+- small-gaps-need-intervals: when subsampling cells, hash (domain, item_id) rather than draw randomly, so the same subset repeats across variants for the sign test
+- guard-fails-closed: the runner states a rule that a sandbox that cannot start fails loudly, never downgrades to an unsandboxed run; context genes injected by commands fail the cell if the command fails
+- guard-fails-closed: use Sandcastle's copy-out path refusal list (absolute, .., NUL, .git spellings, escaping symlinks) for the copy-output-out step
+- search-memory-as-tested-factors: a mutation-history gene with each change marked pending, then worked or not from data, exposed at start to the reflective proposer
+- limits-outside-the-agent: one fresh container per (candidate, problem), a runner-held timeout outside the agent's own, rm -f in finally, and a cost cap
+- keep-detectors-out-of-the-objective: grep scanners over pi session logs (grader paths, holdout file names, other runs' git log) label a run suspect for a human, never as contamination proof or selection signal
+- reflect-only-on-fixable-failures: flag cells failed by a broken container (grep ENOSPC, docker, missing task path) and exclude them from the sign test instead of counting losses
+- content-keeps-its-trust-tier: a per-run nonce on the delimiters the brief reader and report checker read, so a reviewed agent cannot fake an end marker or a PASS line
+- preregister-runs-keep-failures: run METR's reward-hacking checklist over builder and test-designer transcripts as an audit signal on the ledger, never as the score
+- grader-surfaces-uncertainty: a generation with missing cells is INCOMPLETE, not scored complete; warn when rows from different configs are pooled
+- bound-eval-sandbox-by-information: a one-file task contract per module: instructions (all the agent sees), private (mutant list, split label, hidden holdout tests), permissions, score
+- grader-surfaces-uncertainty: keep a "needs manual scoring" third state in the ledger instead of coercing it to 0, so discordant-cell sign tests stay clean
+- mutation-reads-the-population: feed the reflective mutator a short buffer of "gene tried, cells lost, score before and after" built from the ledger, so it stops re-proposing losing genes
+- verbal-reflection-on-failure: propose genes from caught-bug and missed-bug cells in two separate prompts
+- measure-checker-on-a-panel: gate every grading setup on oracle-twice (both pass), nop-zero and naive-must-fail; for track T a suite passes both correct implementations twice and an empty test file catches zero mutants
+- bind-check-to-hash: abandon, never grade, a trial whose agent did not stop
+- independent-verifier: run the JS grader from its own directory with its own config, ignoring any config file the agent wrote
+- agent-writable-state-is-attack-surface: treat the agent's output dir as hostile: open by descriptor with O_NOFOLLOW, or docker cp from a stopped container
+- record-harness-version: compose context as one flat file on the host and log what was dropped, so each gene variant has a byte-exact record of what the agent saw; verify delivery, not just placement
+- grade-by-world-evidence: after start, docker inspect asserts network mode, mounts against the manifest and image digest, hashed with the run id into the ledger; the grader refuses a run whose evidence is missing or carries another run id, labelled a check of the fence, not proof the agent saw nothing
+- fixed-boundary-over-approvals: a tiny allowlist proxy to the model endpoint that logs every denied (host, port, binary) as contamination evidence
+- agent-writable-state-is-attack-surface: read-only root, explicit writable workspace, then .git, the run manifest and any grader or hidden-bug folder re-mounted read-only in the Docker mounts
+- grade-by-world-evidence: run Codex's threat list as per-run probes in the container (incl. AF_VSOCK under WSL2) and record each pass or fail in the ledger
+- guard-fails-closed: render agent briefs strictly, so a missing gene slot fails the cell instead of turning "at start" into "absent"; setup and pre-run harness hooks block a graded run, post-run and cleanup hooks only log
+- keep-loaded-context-small: a "continuation guidance" gene for track B: brief resent versus replaced by a short continuation note after a turn ends without done
+- fork-state-per-stage: na-na cells start from a fresh workspace on every attempt, never one reused across retries
+- fixed-boundary-over-approvals: copy OpenHands' docker run flags (non-root, cap-drop ALL, no-new-privileges, core=0, pids and memory caps, loopback-only port, three named mounts) and add the network limit to the model endpoint it lacks
+- independent-verifier: a "verifier-is-read-only" rule for the builder: it must not edit hidden tests or grader expectations, and reports a mismatch instead

@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/gh-maximerobeyns-self-improving-coding-agent.md",
+ "in_scope": true,
+ "summary": "A study of SICA, a self-improving coding agent that edits its own scaffold code between benchmark rounds.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "An agent editing its own scaffold code without gradient updates reportedly rose from 17% to 53% on a random subset of SWE-bench Verified.",
+   "quote": "The paper abstract reports 17% to 53% on a random subset of SWE-bench Verified. I did not check the subset size or the variance in the paper.",
+   "limits": "Subset size and variance unchecked; subsets of 18 noted as noisy; README lists reducing variance as open work",
+   "candidates": [
+    "search-from-an-archive",
+    "small-gaps-need-intervals",
+    "dgm-best-agent-did-not-beat-start"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select the next base agent by walking back from the newest iteration to the first whose mean is at or above the best iteration's lower confidence bound, so a newer agent is kept unless clearly worse.",
+   "quote": "walks back from the newest iteration to the first one whose mean is at or above the best's lower bound. So a newer agent is kept unless clearly worse.",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "small-gaps-need-intervals",
+    "prediction-interval-stopping-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a change log where each proposed feature starts pending and the next iteration marks it worked or not from benchmark data, so the proposer stops retrying ideas already shown to fail.",
+   "quote": "The change log is a table where each feature starts \"pending\" and the next iteration marks it yes or no from benchmark data.",
+   "limits": "Effect not measured",
+   "candidates": [
+    "search-memory-as-tested-factors",
+    "mutation-reads-the-population"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each problem runs in a fresh container with the agent's own timeout and cost cap, plus a second timeout held by the outer runner and forced container removal.",
+   "quote": "The runner wraps that in its own `asyncio.timeout(TIMEOUT_SECONDS + 10)` as a second guard, and `docker rm -f` in a `finally`.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "grade-in-a-separate-container"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The whole experiment directory is mounted read-write into every benchmark container, so any agent can read other problems' answers and past traces and write into the archive (the case to avoid).",
+   "quote": "Any agent can read other problems' answers, summaries and past traces, and write into the archive.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "agent-writable-state-is-attack-surface",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Test commands are run in the same container the agent used, so the agent can alter the environment its tests run in (the case to avoid).",
+   "quote": "Grading inside the agent's container (SWE-bench path). The agent can alter the environment the tests run in.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "grade-in-a-separate-container",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A model overseer reads the live call graph every 60 s and can notify or cancel a running agent, but must notify before cancelling; no measured effect.",
+   "quote": "It can send a notification to a running agent or force-cancel it, and must notify before cancelling.",
+   "limits": "No measured effect found in the paper (inferred)",
+   "candidates": [
+    "limits-outside-the-agent",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each per-problem result row records score, tokens, cached tokens, cost, wall time and timeout and cost-cap flags, with run metadata holding the git commit.",
+   "quote": "(score, tokens, cost, wall time, timed_out, cost_threshold_exceeded per problem)",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "record-harness-version",
+    "log-tokens-not-dollars"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Letting an agent rewrite its own harness mixes the thing being measured with the thing doing the measuring.",
+   "quote": "letting the agent rewrite its harness mixes the thing measured with the thing measuring.",
+   "limits": "Design opinion, unmeasured",
+   "candidates": [
+    "independent-verifier",
+    "agent-writable-state-is-attack-surface",
+    "gates-erode-redundant-safeguards"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,100 @@
+{
+ "source": "notes/items/gh-metr-task-standard.md",
+ "in_scope": true,
+ "summary": "A study of the archived METR Task Standard, a portable task-family format with a scoring driver and network and permission rules.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Define each task as one contract where the agent sees only the instructions string, while task variants' private data and the scorer stay hidden from it.",
+   "quote": "The hard rule \"the agent sees only `get_instructions`; it never sees `get_tasks`\" is the same leak boundary na-na needs for hidden bugs.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "allowlist-task-metadata"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grader output goes through a fixed separator then JSON, mapped to explicit statuses (processFailed, noScore, scoreWasNaN, scoringSucceeded); a non-zero exit or unparseable output never becomes a score.",
+   "quote": "A non-zero exit or unparseable output never becomes a score.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "unparseable-output-is-error-not-zero",
+    "check-the-scoring-instrument",
+    "results-via-file-not-stdout"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A scorer may return None meaning needs manual scoring, kept as a third state rather than coerced to 0.",
+   "quote": "`score` may return `None` meaning \"needs manual scoring\".",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A task uses either end scoring of one submission or intermediate scoring the agent may call mid-run, aggregated over a score log; the spec forbids defining both.",
+   "quote": "The spec forbids defining both.",
+   "limits": null,
+   "candidates": [
+    "score-final-state",
+    "feedback-raises-gaming"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing sudo so the agent cannot install packages as root was done although no agent had been seen trying.",
+   "quote": "Version 0.5.0 removed `sudo` so the agent cannot install packages as root (CHANGELOG notes they never saw an agent try).",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "After task setup, the driver chowns the agent's home to the agent user because task authors kept forgetting.",
+   "quote": "After `start` it recursively chowns `/home/agent` to the `agent` user, because task authors kept forgetting.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Scoring runs as root inside the same container the agent used, trusting the post-run container state (the case to avoid).",
+   "quote": "Scoring runs as root inside the same container the agent used. That trusts the post-run container state.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "grade-in-a-separate-container",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "No internet except an LLM API, proxy or hardened local server, enforced by a per-container network plus host firewall drop rules.",
+   "quote": "The workbench enforces it with a per-container Docker network plus host iptables DROP rules",
+   "limits": "Linux only",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "phase-scoped-network",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each task family ships tests marked with the task names they cover, run inside the built environment.",
+   "quote": "lets each family ship pytest tests marked with the task names they cover, run inside the built environment.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "execution-validated-task"
+   ]
+  }
+ ],
+ "none_reason": null
+}

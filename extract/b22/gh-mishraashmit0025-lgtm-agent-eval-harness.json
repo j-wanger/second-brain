@@ -1,0 +1,120 @@
+{
+ "source": "notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md",
+ "in_scope": true,
+ "summary": "A small Terminal-Bench-style eval harness whose focus is task validation and verifier isolation, read for its checks and for holes in its hidden-grader design.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Validate each task before use: run the oracle solution twice (both must pass with the same reward) and a no-op once (must score 0).",
+   "quote": "then the oracle twice (must pass both, same reward) and `nop` once (must score 0).",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "obligations-before-prohibitions",
+    "polarity-and-determinism-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write one plausible but wrong solution per task, each with one realistic mistake, and require the verifier to fail all of them.",
+   "quote": "one plausible but wrong solution per task, each with one realistic mistake; all must fail.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "planted-ground-truth",
+    "measure-checker-on-a-panel",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Copy hidden tests in only after the agent stops, and run the test runner isolated from the workspace so a planted config file is ignored.",
+   "quote": "tests are copied into `private/tests` only after the agent stops.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "guard-the-boundary-out-of-reach",
+    "grader-owns-the-tests",
+    "grade-in-a-separate-container",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record infrastructure errors as a separate outcome that never counts as a pass; reruns skip finished trials.",
+   "quote": "infra errors are recorded separately and never count as passes.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "check-the-scoring-instrument",
+    "charge-harness-errors-to-harness",
+    "tri-state-gate-result",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Abandon, never grade, a trial whose agent is still running after its timeout plus 30 s grace, since its workspace may still be changing.",
+   "quote": "if still alive after timeout plus 30 s grace, the trial is abandoned, not verified",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score with unbiased pass@k and bootstrap confidence intervals that resample tasks, not trials.",
+   "quote": "unbiased pass@k as a running product, bootstrap CI resampling tasks, not trials.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "report-repeat-success",
+    "stratified-bootstrap-over-runs",
+    "pass-hat-k-estimator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verifiers hash the input files the agent must not modify, to detect tampering.",
+   "quote": "Input tamper check: verifiers hash the input files the agent must not modify",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A hidden grading area that exists and is writable during the agent's run is not hidden: the agent can write the reward file or plant config. Create the grading area after the agent stops, in a fresh container.",
+   "quote": "Lesson: \"hidden\" must mean \"not reachable\", and the grading area should be created after the agent stops, in a fresh container.",
+   "limits": "Inferred from reading code, not run.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "independent-verifier",
+    "bound-eval-sandbox-by-information",
+    "grade-in-a-separate-container",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A leak check that compares file names only lets a renamed copy of a test pass; isolation evidence (mounts, manifests) beats name matching.",
+   "quote": "Leak check by filename only: `validate.py` compares file names, so a renamed copy of a test would pass. Isolation evidence (mounts, manifests) beats name matching.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pass the agent's sandbox only an allowlist of environment variables, dropping API keys.",
+   "quote": "an env allowlist (`PASS_ENV`) that drops API keys.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "offline-run-refuses-api-key"
+   ]
+  }
+ ]
+}

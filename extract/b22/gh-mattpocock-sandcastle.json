@@ -1,0 +1,94 @@
+{
+ "source": "notes/items/gh-mattpocock-sandcastle.md",
+ "in_scope": true,
+ "summary": "A study of Sandcastle, a TypeScript library that runs coding agents unattended in sandboxes and syncs their commits back.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "After the agent emits its completion marker, a hanging process is resolved as success so commits are not lost; for grading, a self-declared done must never count as evidence (the case to avoid).",
+   "quote": "For grading, a self-declared \"done\" must never count as evidence; our grade comes from hidden tests in a separate container.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "grade-by-world-evidence",
+    "done-signal-never-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Copy sandbox work out in two phases: first save every artifact to a timestamped patch folder, then apply; on failure keep the folder and print recovery commands.",
+   "quote": "first save every artifact to `.sandcastle/patches/<timestamp>/`, then apply.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "fork-state-per-stage",
+    "recall-line-to-raw-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat sandbox output as untrusted: refuse any patch path that is absolute, has .., a NUL byte, touches .git or creates an escaping symlink; a bad path fails the sync, never skipped.",
+   "quote": "A bad path fails the sync; it is never skipped.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "guard-the-boundary-out-of-reach",
+    "always-protected-write-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-mount git control files (config, hooks, info, worktree pointer) read-only over a writable .git so a sandboxed agent cannot plant a hook the host later runs.",
+   "quote": "so the agent cannot plant a hook the host later runs.",
+   "limits": null,
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "always-protected-write-paths",
+    "worktree-hook-never-runs",
+    "refuse-run-on-escape-surfaces"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A native sandbox provider that cannot start fails loudly and never falls back to running with no sandbox.",
+   "quote": "A native provider that cannot start fails loudly and never falls back to no sandbox (ADR 0024).",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shell expansions in a prompt file run inside the sandbox before the agent starts, and any non-zero exit fails the run, so injected context cannot silently be absent.",
+   "quote": "any non-zero exit fails the run (ADR 0020).",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "unparsed-command-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Take structured output from the last matching tag, validate strictly against a schema with no tolerant parsing, and on failure throw an error carrying the session id so the caller can resume with feedback.",
+   "quote": "No tolerant parsing; failure throws an error that carries the session id so the caller can resume with feedback (ADR 0010).",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "structured-validation-feedback",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Native sandboxes use a deny-default profile with paths passed as parameters, while network stays open and permission prompts are skipped; skipping permissions is acceptable only inside real isolation.",
+   "quote": "is hard-coded in every print command. Acceptable only inside real isolation.",
+   "limits": "Network is open in this version",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "bound-eval-sandbox-by-information"
+   ]
+  }
+ ],
+ "none_reason": null
+}

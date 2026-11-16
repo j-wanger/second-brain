@@ -1,0 +1,79 @@
+{
+ "source": "notes/items/gh-langfuse-langfuse.md",
+ "in_scope": true,
+ "summary": "A study of Langfuse, an LLM observability platform joining traces, versioned test sets and scores.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Version each test item: an edit closes the current row and writes a new one, and each graded run records the item version and expected answer it was graded against, so changed items do not silently change old results.",
+   "quote": "A trace row records which item version and expected answer it was graded against.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "check-the-scoring-instrument",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store high-volume records append-only: a change is a new row with a later timestamp and a delete is a tombstone row, never an in-place update.",
+   "quote": "A change is a new row with a later `event_ts`, and a delete is a row with `is_deleted = 1`",
+   "limits": null,
+   "candidates": [
+    "append-only-memory",
+    "per-check-run-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each test case built from production keeps a pointer to the real trace it came from.",
+   "quote": "Every test case remembers which real run it came from.",
+   "limits": null,
+   "candidates": [
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sample by hashing a domain string plus the target id (SHA-256, 53 bits) rather than a random source, so the same targets are in or out at a given rate and subsets repeat across variants for paired tests.",
+   "quote": "The same target is always in or out of the sample at a given rate.",
+   "limits": null,
+   "candidates": [
+    "paired-difference-comparison",
+    "discordant-items-test",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each model-judge execution is itself traced and linked from input to output score.",
+   "quote": "The judge's run is itself traced.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An experiment comparison view shows means and per-item diffs against a baseline with no significance test, leaving the gap judged by eye (the case to avoid).",
+   "quote": "I found no significance test in the shared or experiment code (grep for p-value, bootstrap, Wilcoxon and sign test found nothing).",
+   "limits": "Inferred from code search",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Code evaluators returning typed scores run beside model judges.",
+   "quote": "Code evaluators beside LLM judges.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,108 @@
+{
+ "source": "notes/items/gh-nodejs-reliability.md",
+ "in_scope": true,
+ "summary": "Node.js core's daily CI green-rate report and flake triage tooling, with the note's own count of two years of reports against the stated target.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 758 daily reports, Node CI never reached its 80% green pull-request run target; the best was 67.53%.",
+   "quote": "I parsed the green-rate row of all 758 reports carrying one (2024-08-30 to 2026-11-10). None reached 80%. The best was 67.53% on 2026-10-30.",
+   "limits": "The 90% daily target is not measured; only pull-request runs are walked.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Monthly green-rate means sat at 10-21% through September 2026, then 40% in October and 47% in November, after a guarded re-run command landed 2026-09-24.",
+   "quote": "Monthly means sat at 10-21% through September 2026, then 40% in October and 47% in November. The resume command landed 2026-09-24; whether it caused the rise is unverified.",
+   "limits": "Whether the re-run command caused the rise is unverified.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "record-which-rerun-turned-green"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Auto-opened daily report issues go unread: of 250 opened in 2026, two have comments, and 1,625 are open.",
+   "quote": "Of 250 issues opened in 2026, two have comments; 1,625 issues are open.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A metric threshold changes nothing unless a rule acts on it: bind each budget to an action, such as a file with two re-run passes taking the next fix slot.",
+   "quote": "A printed green-rate line passes only if a rule acts on it; Node's record shows a number alone changes nothing.",
+   "limits": "Which action to bind is left to the owner.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-run only the failed parts of CI, and refuse when the head no longer matches the approved commit or any failure log names a file the change touched.",
+   "quote": "It refuses when the change's head no longer matches the approved commit. It also refuses when any failure log names a file the change touched",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "superseded-tip-guard",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute green rate as successes over builds minus running and aborted, count UNSTABLE as not green, and count first attempts so re-run greens do not hide flakes.",
+   "quote": "computes SUCCESS / (count − running − aborted) over the builds Jenkins lists. UNSTABLE counts as not green.",
+   "limits": null,
+   "candidates": [
+    "report-repeat-success",
+    "preregister-runs-keep-failures",
+    "rerun-kind-not-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Aggregate failures by normalized first line, counting distinct changes rather than runs, and skip runs with more than 10 failed sub-builds as probable real breaks.",
+   "quote": "It counts distinct pull requests, not runs, so several sub-builds of one change count once.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "count-only-failures-the-change-caused"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "First-match regex classification of failure logs mislabels causes: a harmless rebase message was chosen as the reason for real compile failures.",
+   "quote": "Issue 1711 shows a harmless \"fatal: No rebase in progress\" line chosen as the reason for real compile failures.",
+   "limits": "One reported issue.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "check-the-scoring-instrument",
+    "log-parser-errors-hid-wrong-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Printing only failure groups that hit two or more changes hides one-off failures.",
+   "quote": "Issue 1699 shows it hides one-off Windows failures.",
+   "limits": "One reported issue.",
+   "candidates": [
+    "zero-count-bounds-the-rate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Flaky tests unfixed after a month are marked FLAKY in a status file, so the failure reports as TODO and the build passes (quarantine).",
+   "quote": "After a month unfixed, add `test: PASS,FLAKY` to a `.status` file. Node's `tools/test.py` then reports the failure as TODO and the build passes.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "label-known-and-new-flakes"
+   ]
+  }
+ ]
+}

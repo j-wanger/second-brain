@@ -42,3 +42,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-16 b21: plant-only-where-reached (technique) attached from AgentDojo; statement unchanged
 - 2026-11-16 b21: mine-bugs-at-peak-release (technique) attached from SWE-sweep; statement unchanged
 - 2026-11-16 b21: refined with Terminal-Bench 2.0; statement unchanged
+- 2026-11-16 b22: keep-only-observable-planted-bugs (technique) attached from jsdom; statement unchanged

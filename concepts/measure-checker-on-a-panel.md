@@ -60,3 +60,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b20: Sources line on narrow-and-wide-tests from Epoch AI's SWE-bench Verified review; statement unchanged
 - 2026-11-16 b20: labelled-decision-replay (technique) and Sources line on three-trial-test-admission from ECC; statement unchanged
 - 2026-11-16 b21: withheld-hunk-flags-mostly-false (evidence-) and nop-oracle-controls-found-nothing (evidence+) attached from skeptic; statement unchanged
+- 2026-11-16 b22: topic-word-scanner-false-alarms (evidence+) attached from Inspect Scout; statement unchanged
+- 2026-11-16 b22: monitor-release-gate (technique) attached from METR inspect-agents; statement unchanged
+- 2026-11-16 b22: one-mistake-wrong-solutions (technique) attached from lgtm-agent-eval-harness; statement unchanged

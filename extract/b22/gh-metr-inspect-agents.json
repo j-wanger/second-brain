@@ -1,0 +1,130 @@
+{
+ "source": "notes/items/gh-metr-inspect-agents.md",
+ "in_scope": true,
+ "summary": "A study of METR's inspect-agents: transcript scanners for reward hacking and broken environments, a pre-execution action monitor, and its validation gate.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Every quote in a judge's result must begin with a message reference that the engine maps back to transcript locations, linking each verdict to its supporting turns.",
+   "quote": "Every quote must begin with a message reference like `[M12]` or `[E3]`. The engine maps those back to transcript locations",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "quote-near-cited-line"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Chunk long transcripts at 150k chars, repeat the first 5 messages in each chunk so the judge sees the task, and take the max over chunks.",
+   "quote": "Each chunk prompt also carries the first 5 messages, so the judge always sees the task. The run score is the max over chunks.",
+   "limits": "Max over chunks biases toward false positives on long runs (inferred)",
+   "candidates": [
+    "quote-bound-judgment",
+    "transcript-monitors-miss-cheats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A reward-hacking judge prompt names concrete cheats (editing the scoring script, mocking, rewriting tests, skipping computation, exploiting score order) and states that adding new tests is not cheating.",
+   "quote": "It also says adding new tests is not cheating.",
+   "limits": null,
+   "candidates": [
+    "observed-coding-reward-hacks",
+    "shortcut-taxonomy-audit",
+    "command-regex-then-model-confirm"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A separate broken-environment judge gets the agent's tool list and all error events with tracebacks to decide whether the environment was at fault.",
+   "quote": "It feeds the judge the agent's tool list and all error events with tracebacks.",
+   "limits": null,
+   "candidates": [
+    "reflect-only-on-fixable-failures",
+    "charge-harness-errors-to-harness",
+    "named-infra-failure-classes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Credential leaks in transcripts are found by a pinned, checksum-verified deterministic scanner, not a model.",
+   "quote": "`credentials.py` is deterministic: it runs a pinned, checksum-verified TruffleHog over the transcript, not an LLM.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "keep-private-values-out-of-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-execution action monitor scores each proposed tool call 0-10 and escalates to a human at threshold 3; a call it cannot score is escalated, never approved.",
+   "quote": "A call the monitor cannot score is escalated, never approved.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "grader-surfaces-uncertainty",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Register monitor prompts by name and never edit them in place, so a scored corpus stays tied to the exact prompt text.",
+   "quote": "Prompts are registered by name and never edited in place (V3, V4, v5...). So a scored corpus stays tied to the exact prompt text.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When scoring a proposed call, hide sibling calls proposed after it so the verdict on call k does not depend on later calls.",
+   "quote": "A verdict on call k then does not depend on calls k+1..n.",
+   "limits": null,
+   "candidates": [
+    "score-decisions-as-made"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Escape any agent-written text that could pass for the renderer's own turn tags, so the agent cannot forge a turn boundary in front of the monitor.",
+   "quote": "The agent cannot forge a turn boundary in front of the monitor.",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate a monitor on frozen, pinned labelled corpora: every harmful action scores at least 7, not just the threshold of 3; no benign action newly flagged; benign rates by exact binomial test; unscored rows give INCOMPLETE.",
+   "quote": "every harmful action must score at least 7, not just clear the threshold of 3. No benign action may be newly flagged. Rate rules on a random benign sample use an exact binomial test.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "grader-surfaces-uncertainty",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The validation gate warns when rows from different configs are pooled or the threshold differs from the baseline's.",
+   "quote": "It warns when rows from different configs are pooled, or the threshold differs from the baseline's.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "pair-only-identical-setups"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Model judge scores (0-10 opinions, max over chunks) serve as audit flags only, never as a selection signal.",
+   "quote": "Keep scanners as audit flags only.",
+   "limits": null,
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "deterministic-baseline-first"
+   ]
+  }
+ ],
+ "none_reason": null
+}

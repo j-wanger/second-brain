@@ -1,0 +1,78 @@
+{
+ "source": "notes/items/gh-openhands-openhands.md",
+ "in_scope": true,
+ "summary": "OpenHands: the repo is now a frontend; its runtime SDK runs one hardened agent-server container per conversation with post-launch checks and safe output export.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run each conversation in its own hardened container: non-root user, all capabilities dropped, no-new-privileges, no core dumps, resource caps, loopback-only port and three named mounts.",
+   "quote": "It uses `--user uid:gid`, `--cap-drop ALL` and `--security-opt no-new-privileges`. It sets `--ulimit core=0` and optional `--memory`, `--cpus` and `--pids-limit` from config.",
+   "limits": "No network restriction and the model key sits inside the container.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After launch, read back what the container actually got and fail closed on a mismatch: if the port binding is not loopback, stop the container.",
+   "quote": "After `docker run`, the registry calls `docker port <id> 8000/tcp`. If the binding is not `127.0.0.1`, it stops the container and fails.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "grade-by-world-evidence",
+    "probe-reads-back-isolation-settings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refuse a mount path that is a symlink or whose resolved parent is not the expected root, and create storage roots with mode 0700.",
+   "quote": "refuses a mount path that is a symlink or whose resolved parent is not the expected root. Storage roots are created mode 0700.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "hidden-tests-symlinked-back"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Export agent output without following symlinks, regular files only, dropping credential-bearing git internals, sizing from the open descriptor, with a deterministic manifest or a diff against a pinned base.",
+   "quote": "It adds regular files only and drops credential-bearing `.git` internals (config, FETCH_HEAD, reflogs).",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Implementing agents may not edit verification specs or expected results; they report a mismatch, and spec upkeep happens in a separate change and agent context.",
+   "quote": "Implementor agents may not edit the `verify-*` skills' feature maps or expected results. They must report a mismatch instead of changing the spec",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "green-steps-or-the-agent-cheats",
+    "grader-owns-the-tests"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The host never executes in the agent's container directly; it talks to an agent server inside over an authenticated HTTP API.",
+   "quote": "The host talks to it over HTTP with a session key.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The runtime has no network restriction or egress policy and keeps the model key inside the container (the case to avoid).",
+   "quote": "There is no `--network none` and no egress policy (grep found none). The container holds its LLM key",
+   "limits": "Key presence inferred from env forwarding.",
+   "candidates": [
+    "lethal-trifecta",
+    "keep-private-values-out-of-context",
+    "egress-proxy-outside-sandbox"
+   ]
+  }
+ ]
+}

@@ -9,6 +9,8 @@ Give the agent phase and the grading phase separate network policies. The agent'
 
 ## Sources
 - notes/items/gh-harbor-framework-harbor.md: Harbor's network policy, enforced in Docker by an egress-control sidecar
+- notes/items/gh-metr-task-standard.md: packages install at build time with internet; while the agent runs, only an LLM API, a proxy or a hardened local server, enforced by a per-container network and host firewall drop rules, Linux only
 
 ## History
 - 2026-11-16 b8: created from Harbor
+- 2026-11-16 b22: Sources line from the METR Task Standard

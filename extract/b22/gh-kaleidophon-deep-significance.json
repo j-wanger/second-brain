@@ -1,0 +1,83 @@
+{
+ "source": "notes/items/gh-kaleidophon-deep-significance.md",
+ "in_scope": true,
+ "summary": "A study of deep-significance, a library for comparing score distributions across seeds (ASO, permutation, bootstrap, corrections, power analysis).",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Compare two systems' score distributions across several random seeds with Almost Stochastic Order, which returns an upper confidence bound on the violation ratio; treat eps_min < 0.2 as A better and report the number.",
+   "quote": "The README says to treat `eps_min < 0.2` as \"A is better\" and to report the number.",
+   "limits": "ASO's threshold is a judgment call, not a p-value; suits continuous aggregates, not paired binary outcomes",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "performance-profile-and-improvement-probability",
+    "seed-spread-on-coding-agent-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a power analysis before spending runs: a one-sided exact sign test needs at least 5 discordant items all in one direction to reach p < 0.05 (five of five gives p = 0.031).",
+   "quote": "A one-sided exact sign test needs at least 5 discordant cells, all in one direction, to reach p < 0.05. Five of five gives p = 0.031.",
+   "limits": "Inferred for one project's split sizes; not run",
+   "candidates": [
+    "judge-eval-by-signal-to-noise",
+    "underpowered-is-no-verdict",
+    "power-before-running",
+    "discordant-items-test",
+    "power-by-simulation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When several variants are each tested against one champion, apply Holm step-down (with its running maximum) over their p-values instead of promoting whichever passes p < 0.05.",
+   "quote": "Promoting whichever variant passes p < 0.05 inflates false promotions. Take the idea: Holm step-down over the variants' sign-test p-values, with the running maximum this repo omits.",
+   "limits": "Worth it only once a round tests more than about 3 variants",
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "holm-across-round-comparisons"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store the exact p-value and the discordant counts beside each pass or fail verdict, not only the verdict.",
+   "quote": "Store the exact p-value and the discordant counts (b, c) in each ledger row, beside the pass or fail.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "underpowered-is-no-verdict",
+    "discordant-items-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Derive each resampling iteration's seed from the run seed (seed + offset) so results repeat across job counts and replay.",
+   "quote": "Seeds: every bootstrap iteration gets `seed + offset`, so results repeat across job counts.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For paired binary outcomes on the same items, use the exact sign test (McNemar) on discordant items; a bootstrap that resamples the two systems independently throws away the pairing.",
+   "quote": "Our cells are paired binary outcomes, and the exact sign test (McNemar) is the correct and simpler test for them.",
+   "limits": null,
+   "candidates": [
+    "discordant-items-test",
+    "paired-difference-comparison",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Read in code, a significance library's function named Bonferroni computes a Holm-style form without the running maximum, so adjusted values can be non-monotone, and its power helper's docstring and code disagree about the test.",
+   "quote": "Its docstring and its code disagree about the test.",
+   "limits": "Inferred from reading the code; not run",
+   "candidates": [
+    "check-the-scoring-instrument"
+   ]
+  }
+ ],
+ "none_reason": null
+}

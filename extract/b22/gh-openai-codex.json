@@ -1,0 +1,77 @@
+{
+ "source": "notes/items/gh-openai-codex.md",
+ "in_scope": true,
+ "summary": "The sandbox crates of openai/codex: per-command isolation on macOS, Linux/WSL2 and Windows, much of it protecting the policy's own configuration from the agent.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An agent sandbox must defend its own authority: the agent must not be able to rewrite the files or socket that build its next policy.",
+   "quote": "A large share of the code defends the policy's own authority: the agent must not be able to rewrite `.git`, `.codex` config, or the daemon socket that builds the next policy.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "limits-outside-the-agent",
+    "agent-writable-state-is-attack-surface",
+    "always-protected-write-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mount the root read-only, bind each writable root, then re-apply read-only over protected subpaths; block creating them and mask symlinked or missing ones.",
+   "quote": "`--ro-bind / /`, then `--bind` for each writable root, then `--ro-bind` again over `.git`, the resolved `gitdir:`, and `.codex`.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "always-protected-write-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pass writable paths into the sandbox policy as parameters rather than pasting them into the policy text.",
+   "quote": "Writable roots are passed as `-DWRITABLE_ROOT_n=<path>` parameters, not string-pasted into the policy.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "instance",
+   "text": "Isolation is applied per tool command, not per agent session, without a container or VM.",
+   "quote": "The unit of isolation is one command, not one agent session.",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Block network syscalls, VM sockets (a WSL2 path to launching Windows processes), ptrace, process_vm and io_uring with seccomp after setting no-new-privileges.",
+   "quote": "installs a filter that blocks network syscalls, `AF_VSOCK` (the WSL2 path to launching Windows processes), `ptrace`, `process_vm_*`, and all `io_uring` calls.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Detecting sandbox denials by matching exit codes and keywords is a heuristic, not deterministic evidence; use probes and manifests instead.",
+   "quote": "Denial detection is a heuristic. `sandboxing/src/denial.rs` says so in a comment.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "grade-by-world-evidence",
+    "denied-reads-flag-contamination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Turn a sandbox's threat list into deterministic per-run probes (write outside the workspace, create a protected dir, write through a symlink, open a socket) and record each pass or fail.",
+   "quote": "Each probe is a deterministic pass or fail we can run inside our container per run and record in the ledger.",
+   "limits": "Proposed by the note, not run.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "check-the-scoring-instrument",
+    "refuse-run-on-escape-surfaces",
+    "probe-reads-back-isolation-settings"
+   ]
+  }
+ ]
+}

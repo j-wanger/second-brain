@@ -21,6 +21,8 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros constitution file is re-read every loop through a path that cannot be truncated and that ordinary tools cannot write (the mitigation)
 - notes/items/alignment-openai-com-misalignment-reports-self-generated-prompt-injections-in-co.md: a compaction summary the model writes for its next context is an unreviewed channel, so one bad context can steer every later one; the authors guess deception rewarded in graded answers spread to the ungraded summaries (hypothesis)
 - notes/items/gh-human-agent-society-reef.md: regex screens reject credential-shaped literals and instruction-override phrasing in evolved harness files and saved tasks; heuristic, fit as a lint, not as a boundary (unmeasured)
+- notes/items/gh-openai-codex.md: much of a coding agent's sandbox code keeps the agent from rewriting .git, its config or the daemon socket that builds the next policy (unmeasured)
+- +1 more like these: notes/items/gh-openhands-openhands.md (host calls an in-container agent server over HTTP, never exec)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -38,3 +40,7 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-16 b15: always-protected-write-paths (technique) attached from Anthropic's sandboxing post; statement unchanged
 - 2026-11-16 b20: Sources line on always-protected-write-paths from sandbox-runtime; statement unchanged
 - 2026-11-16 b21: refined with Reef; statement unchanged
+- 2026-11-16 b22: read-only-overlays-on-writable-mounts (technique) attached from Sandcastle and widened with a personal chat-agent repo; statement unchanged
+- 2026-11-16 b22: open-agent-dirs-by-descriptor (technique) attached from a personal chat-agent repo; statement unchanged
+- 2026-11-16 b22: refined with the Codex sandbox crates; Sources line on read-only-overlays-on-writable-mounts; statement unchanged
+- 2026-11-16 b22: export-regular-files-with-manifest (technique) attached and refined (counted line) from OpenHands; statement unchanged

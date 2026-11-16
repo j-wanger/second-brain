@@ -14,6 +14,8 @@ When a search over programs or prompts keeps memory of past candidates, store na
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-29303.md: ExpEvolve keeps factors with a name, a code-pattern description, a type and a value set, labels every archived program per factor, and compiles admitted factors into add, remove or set actions
+- notes/items/gh-maximerobeyns-self-improving-coding-agent.md: a change log where each proposed feature starts pending and the next iteration marks it worked or not from benchmark data, read by the next proposer (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from ExpEvolve; no idea held what a search should remember about its candidates (search-from-an-archive covers parent choice, induce-routines-from-successes covers lessons from successes without a score test)
+- 2026-11-16 b22: refined with SICA; statement unchanged

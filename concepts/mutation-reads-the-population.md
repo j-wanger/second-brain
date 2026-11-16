@@ -12,7 +12,9 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-36660.md: PCE separates the population (every evaluated child) from the archive (possible parents); when three or more members have records for a sampled task, a distill step writes a population block that the parent's diagnosis treats as a hypothesis
+- notes/items/gh-microsoft-skillopt.md: the optimizer gets a buffer of past steps: failure patterns with task IDs and, for rejected steps, the exact edits tried and the score drop (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from PCE as a child of search-from-an-archive; it adds what the proposer reads, not how parents are drawn
 - 2026-11-16 b21: edit-ledger-for-proposer (technique) attached from RRSI; statement unchanged
+- 2026-11-16 b22: refined with SkillOpt; statement unchanged

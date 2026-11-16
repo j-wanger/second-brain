@@ -18,6 +18,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - notes/items/gh-awslabs-git-secrets.md: a guard that commits unsalted digests of short private words leaves them recoverable by hashing every candidate (inferred, the case to avoid)
 - notes/items/gh-binwiederhier-ntfy.md: a free notification topic is readable by anyone who knows its name, so messages carry a name and state only and the topic URL stays out of the repo (unmeasured)
 - notes/items/gh-jennyzzt-dgm.md: provider API keys pass as environment variables into the container where self-modified code runs; a proxy or scoped key would keep them out (the case to avoid)
+- +3 more like these: notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md (env allowlist drops API keys); notes/items/gh-openai-symphony.md (adapters hold the credential and unset secret env for the agent; reference setup inherits all env, network on: avoid); notes/items/gh-openhands-openhands.md (model key inside, open egress; avoid)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -29,3 +30,8 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-16 b20: Sources line on credentials-held-by-proxy from antfu/dev-container; statement unchanged
 - 2026-11-16 b21: private-config-for-agent-cli (technique) attached from LiteLLM; statement unchanged
 - 2026-11-16 b21: refined with the DGM repo; statement unchanged
+- 2026-11-16 b22: refined with lgtm-agent-eval-harness; statement unchanged
+- 2026-11-16 b22: internal-network-key-gateway (technique) attached from a personal chat-agent repo; statement unchanged
+- 2026-11-16 b22: Sources line on credentials-held-by-proxy from OpenShell; statement unchanged
+- 2026-11-16 b22: refined with Symphony (adapters, and its high-trust reference setup as the case to avoid); the lgtm and Symphony lines folded into a counted line for room; statement unchanged
+- 2026-11-16 b22: refined with OpenHands (counted line); statement unchanged

@@ -37,3 +37,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 b15: refined with OpenAI's compaction-summary misalignment reports; statement unchanged
 - 2026-11-16 b20: refined with How Compaction Works in Pi (two lines); Sources line on log-compaction-per-run is under record-harness-version; statement unchanged
 - 2026-11-16 b20: Sources line on harness-writes-progress-block from the agent stall-watchdog issue; statement unchanged
+- 2026-11-16 b22: save-then-apply-copy-out (technique) attached from Sandcastle; statement unchanged
