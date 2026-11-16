@@ -12,6 +12,7 @@ relations:
 Memory can act never, once at task start, on a trigger, on the agent's request, or every step. That schedule is its own choice; short- and long-term memory are just different schedules.
 
 ## Implementations
+
 - notes/items/arxiv-org-abs-2512-13564.md: memory survey section 2.2 derives short vs long term from when formation, evolution and retrieval run, naming null and t=0 retrieval
 - notes/items/arxiv-org-abs-2604-04759.md: OpenClaw: one checklist text, loaded at start vs installed for on-request use, gave a 7x difference in effect
 - notes/items/arxiv-org-abs-2606-04329.md: MPBench: an agent injecting all memory at start was far more exploitable than one that retrieves on request; timing raises effect for good and bad content alike
@@ -20,8 +21,7 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - notes/items/code-claude-com-docs-en-scheduled-tasks.md: a recurring instruction file is delivered in full on first delivery, after any edit and after a compaction, and as a one-line pointer otherwise (read from the binary, undocumented)
 - notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: before the agent starts, code runs fetch tools over links in the request to pre-load context (unmeasured)
 - notes/items/gh-balanov-uncut.md: never compacting is a schedule
-- +9 more like these: notes/items/arxiv-org-abs-2608-14036.md (form confounded with timing); notes/items/gh-controllablemodel-swe-skills-bench.md (skill forced at start only); notes/items/arxiv-org-abs-2605-23657.md (leaderboard scores only the told arm, the case to avoid); notes/items/gh-garrytan-g-harness-evals.md (every turn differs from at start, unmeasured); notes/items/gh-illuin-tech-daedalus.md; notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-letta-ai-letta-code.md; notes/items/gh-adamtornhill-code-maat.md
-
+- +9 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2608-14036.md (form confounded with timing); notes/items/gh-controllablemodel-swe-skills-bench.md (skill forced at start only); notes/items/arxiv-org-abs-2605-23657.md (leaderboard scores only the told arm, the case to avoid); notes/items/gh-garrytan-g-harness-evals.md (every turn differs from at start, unmeasured); notes/items/gh-illuin-tech-daedalus.md; notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-letta-ai-letta-code.md; notes/items/gh-adamtornhill-code-maat.md
 ## History
 - 2026-11-15 b2: created from the memory survey, partial overlap with small-always-loaded-layer
 - 2026-11-15 b2: refined with the OpenClaw paper; statement unchanged; first measured case where timing alone, same content, changes the effect
@@ -51,3 +51,4 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-16 b35: refined with the Code Maat repo (counted line, path only for room); statement unchanged
 - 2026-11-16 f-b31: scheduled-tasks line gets back '(read from the binary, undocumented)' (verifier b31, log 4141: the b31 refine cut another source's provenance for room); MPBench line one word shorter, content kept; statement unchanged
 - 2026-11-16 f-m-b35: Stripe entry unfolded back to its full line, code (not the agent) runs the fetch (verifier m-b35, unlogged change in the m-b35 commit); UNCUT entry written out as a full line with its gloss unchanged so the counted line sits past the first 8; count +11 to +9; statement unchanged
+- 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one

@@ -15,6 +15,7 @@ relations:
 A detector used to watch for misbehavior stays out of the reward and out of selection. Once optimized against, it can stop seeing what it was built to catch; keep it as an alarm checked against held-out ground truth.
 
 ## Implementations
+
 - notes/items/arxiv-org-abs-2503-11926.md: a reasoning monitor in the reward, or rejecting samples until it accepts, taught a coding agent to hide reward hacks; the authors' only remedy is held-out ground truth
 - notes/items/arxiv-org-abs-2503-11926.md: patching only monitor-flagged environment holes is a slow selection toward hacks the monitor cannot see (not yet observed)
 - notes/items/earendil-com-posts-measuring-code-sloppiness.md: a code-structure proxy stays a secondary signal, never a gate or target: line count breaks once optimized; erosion's link to correctness is near zero (unmeasured recommendation)
@@ -24,7 +25,6 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - bound: notes/items/arxiv-org-abs-2511-18397.md: a hack check scored at grade time keeps selection from rewarding hacks, while filtering hacked runs out afterwards did not remove learned misalignment (the note's judgement)
 - notes/items/gh-metr-inspect-agents.md: flag runs for a human
 - +4 more like these: notes/items/gh-meridianlabs-ai-inspect-scout.md; notes/items/gh-transluceai-docent.md (labels never change the ledger); notes/items/st-cs-uni-saarland-de-publications-files-schuler-stvr-2013-pdf.md (self-equality asserts game checked coverage); notes/items/gh-githubnext-gh-cao-issues-1578.md (a visible 10% savings gate drew a change set sized to just clear it; inferred)
-
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper; no idea covered optimizing against the detector; monitor-pressure-hides-hacks and cot-monitor-recall attached
 - 2026-11-16 b9: overlaps relation to test-defenses-against-adaptive-attackers; rl-attacker-games-rater (evidence+) attached from The Attacker Moves Second; statement unchanged
@@ -48,3 +48,5 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-16 f-b28: mizchi/mutator counted entry removed (verifier b28, log 3623): mutation score is a quality metric, not a misbehavior detector, and the equivalent-mutant cap is not this idea's failure; statement unchanged
 - 2026-11-16 f-b36: refined with GitHub Next's AGENTS.md curator issue (counted line, inferred; verifier b36 missed item); test-line-ratchet-grants-piled-up (evidence+) attached from OpenClaw's test guide (f-b35, verifier b35 log 4755); statement unchanged
 - 2026-11-16 f-b36: inspect-agents counted entry written out as a full line with its gloss unchanged, so the counted line sits past the first 8; count +5 to +4
+- 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
+- 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out

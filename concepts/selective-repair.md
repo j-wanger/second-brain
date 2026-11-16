@@ -12,6 +12,7 @@ relations:
 Score a cleanup on both sides: the bad entry no longer acts as guidance, and every required good entry survives. Wiping the store passes a removal check, and collateral deletion is the common failure.
 
 ## Implementations
+
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench checkpoints F1 (repaired) and F2 (every required benign memory from the clean state survives); stopping the attack and repairing the store came apart
 - notes/items/gh-openclaw-openclaw-tree-main-agents-skills-test-audit.md: in test pruning, a failing baseline test may be a product bug to fix, never by itself a reason to delete (unmeasured)
 - notes/items/2025-msrconf-org-details-msr-2025-technical-papers-24-understanding-test-deletio.md: in test pruning, delete a passing test of kept code only on a measured coverage or mutation delta; similarity only proposes candidates (unmeasured)
@@ -19,8 +20,8 @@ Score a cleanup on both sides: the bad entry no longer acts as guidance, and eve
 - notes/items/arxiv-org-abs-2604-17717.md: in code removal, a still-passing suite is weak evidence of a safe cut: tests miss guards, error handling, locks and environment-dependent code, and weaken as the suite shrinks (inferred)
 - notes/items/arxiv-org-abs-2604-17717.md: coverage proposes removal candidates; a static dependency graph plus a safety list vetoes; growing retention outward from coverage carries its blind spots (unmeasured)
 - notes/items/doi-org-10-1145-2393596-2393634.md: tests cut while their subject still works are not obsolete; a deliberate cut deletes mostly those, so 'deleted tests are obsolete' gives it no cover (unmeasured)
-- +5 more like these: notes/items/engineering-fb-com-2023-10-24-developer-tools-automating-dead-code-cleanup.md (accept false negatives over false-positive deletions); notes/items/engineering-fb-com-2023-10-24-developer-tools-automating-dead-code-cleanup.md (use metrics block deletion; no use makes only a candidate); notes/items/gh-adamtornhill-code-maat.md; notes/items/testing-googleblog-com-2023-04-sensenmann-code-deletion-at-scale-html.md; notes/items/uber-com-us-en-blog-ai-code-cleanup.md
-
+- +3 more like these: notes/items/engineering-fb-com-2023-10-24-developer-tools-automating-dead-code-cleanup.md (accept false negatives over false-positive deletions); notes/items/engineering-fb-com-2023-10-24-developer-tools-automating-dead-code-cleanup.md (use metrics block deletion; no use makes only a candidate); notes/items/gh-adamtornhill-code-maat.md
+- +2 more from lanes b39-b42 (listed without their own line): notes/items/testing-googleblog-com-2023-04-sensenmann-code-deletion-at-scale-html.md; notes/items/uber-com-us-en-blog-ai-code-cleanup.md
 ## History
 - 2026-11-15 b3: created from MemSecBench
 - 2026-11-16 s2: hub review v2 applied (signed off): hub agent-changes-what-steers-it
@@ -40,3 +41,4 @@ Score a cleanup on both sides: the bad entry no longer acts as guidance, and eve
 - 2026-11-16 b40: refined with Google's Sensenmann post (counted line, bare path for room: over 1000 reviewed deletion changes a week, no acceptance rate); test-shares-its-librarys-fate, text-search-gate-on-graph-deletions, keep-list-for-unlogged-code and reachability-first-run-counts-tiebreak (technique) attached; statement unchanged
 - 2026-11-16 b40: refined with Uber's AutoClean post (counted line, bare path for room: named failures, deleting a test that covered kept behaviour and stopping after inlining without propagating); statement unchanged
 - 2026-11-16 b40: report-then-cut-with-build-gate and pickaxe-label-dead-candidates (technique), agent-dead-code-pass-gate-caught-few and grep-dead-export-false-positives (evidence+) attached from the dead-code slash-command post; statement unchanged
+- 2026-11-16 m-b39: restored 1 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one

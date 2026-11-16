@@ -12,6 +12,7 @@ relations:
 Hash what was checked before and after the check, and attach the result to that hash. Any write in between voids the result, so a review cannot approve work that changed under it.
 
 ## Implementations
+
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros fingerprints the staged diff before and after review; any write during review aborts the commit
 - bound: notes/items/gh-bretfisher-agent-concurrency.md: reusing a test result because the source tree matches does not prove equal tests when base, config or toolchain differ (unmeasured)
 - notes/items/gh-dagoste-squadra.md: Squadra snapshots the source around the test run, stores the proved tree by sha256, and review and close check it (unmeasured)
@@ -20,13 +21,11 @@ Hash what was checked before and after the check, and attach the result to that 
 - bound: notes/items/gh-kensuh-open-agent-harness.md: with fast-forward-only landing, every move of main forces a rebase and a new review round (unmeasured)
 - notes/items/arxiv-org-abs-2611-02676.md: a failed build still wrote consistent stale outputs that matched their hash, so a matching hash alone does not authorise use; a failed check must stop later steps
 - bound: notes/items/doi-org-10-1145-2771783-2771784.md: one run's record misses paths a nondeterministic test takes in other runs
-- +12 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (bot refuses a changed head); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (approved commit must be the head); notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-strictdoc-project-strictdoc.md (avoid); notes/items/public-inbox-org-readme-html.md (hash of an input kept outside the reviewed tree written into the round record, inferred); notes/items/radicle-xyz-guides-protocol.md (review records revision with verdict); notes/items/vitest-dev-config-experimental.md (file times are no change baseline: clones and copies reset them)
-- +8 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (approved commit must be the head); notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-strictdoc-project-strictdoc.md (avoid)
 - bound: notes/items/gh-giampaolo-psutil.md: a re-check of process identity before acting narrows the race; only a stable handle closes it (unmeasured)
 - notes/items/ichard26-github-io-blog-2025-03-faster-pip-ci-on-windows-d-drive.md: moving temp to the checkout's drive for speed stops exercising cross-drive renames and short path names a suite caught by accident (inferred risk, unmeasured)
 - bound: notes/items/linear-app-blog-ci-bottleneck-reworked.md: reusing a pass keyed by inputs is unsafe when that run executed only a selected subset, unless the key includes the selection (inferred)
 - notes/items/alatas-dev-blog-ai-agents-made-my-personal-github-repo-need-a-merge-queue-html.md: a merge queue posts green only if main, PR head, label and auto-merge still match the test's start; otherwise a newer run owns the result
-
+- +11 more from lanes b39-b42 (listed without their own line): notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (bot refuses a changed head); notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-strictdoc-project-strictdoc.md (avoid); notes/items/public-inbox-org-readme-html.md (hash of an input kept outside the reviewed tree written into the round record, inferred); notes/items/radicle-xyz-guides-protocol.md (review records revision with verdict); notes/items/vitest-dev-config-experimental.md (file times are no change baseline: clones and copies reset them)
 ## History
 - 2026-11-15 b3: created from Ouroboros
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unchecked-verdicts
@@ -70,3 +69,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b40: three-check-tiers-with-revert (technique) attached from Tian Pan's merge-queue post; statement unchanged
 - 2026-11-16 b40: refined with the Vitest experimental config docs (counted line); statement unchanged
 - 2026-11-16 f-m-b35: second rustc-dev-guide lane gloss (bot refuses a changed head) removed so the one refine is listed once (verifier m-b35, log 5368); count +9 to +8; statement unchanged
+- 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 2 lane count line(s) merged into one

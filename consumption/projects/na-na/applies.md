@@ -507,7 +507,7 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - filter-suite-before-mutation-score: run each agent-written suite k times against each correct implementation and drop tests whose outcome flips before scoring, since a flaky test corrupts the score selection depends on
 - cost-breaks-ties-only: record first-call tokens per context variant as a cost column; prefer the lighter variant on a sign-test tie, and rerun the champion to measure the flip rate before trusting small gaps
 - retry-budget-then-escalate: two tries then escalate with evidence suits track B's builder-tester loop
-- fixer-write-scope-by-file-type: write scope as a track B gene: the tester writes only test files, the builder only non-test files; test focused versus single reviewers on planted bugs
+- scope-fixer-edits-by-file-class: write scope as a track B gene: the tester writes only test files, the builder only non-test files; test focused versus single reviewers on planted bugs
 - orphan-scan-before-removal: orphans left after a cut are a cheap deterministic grade for a builder doing removal work (inferred fit for track B)
 - raw-trace-arm-beside-distilled: score every memory gene against absent, raw retrieval over past run logs, and the distilled form; a gene earns its place only if it beats the raw arm
 - benefit-and-tax-per-query: report both discordant-cell counts beside the net in the sign test; tax cells could feed reflective mutation (inferred)

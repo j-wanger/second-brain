@@ -1,4 +1,5 @@
 ---
+merged_into: select-by-recorded-file-reads
 name: Select tests by the files each one opened
 kind: technique
 attached_to:
@@ -13,3 +14,4 @@ Hook file opens per process and its children, one scope per test file; invert th
 ## History
 - 2026-11-16 b40: created from Stripe's selective test execution post
 - 2026-11-16 b40: Sources line from the Vitest experimental config docs
+- 2026-11-16 m-b39: merged into select-by-recorded-file-reads (older slug, same technique created by the b39 lane from the Kodus post and Node.js test docs)

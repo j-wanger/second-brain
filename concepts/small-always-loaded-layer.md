@@ -12,6 +12,7 @@ relations:
 Across sessions, the always-loaded layer holds an index and pointers, not content; the rest is fetched on request, which works only if the agent reliably fetches it.
 
 ## Implementations
+
 - Article: always-loaded memory costs tokens each session; errors spread
 - notes/items/arxiv-org-abs-2310-08560.md: MemGPT keeps external stores reachable only by search; letta-code requires a root MEMORY.md index with char budgets
 - bound: notes/items/arxiv-org-abs-2409-07429.md: AWM workflows exposed as callable actions were rarely used and success fell (3.6 vs 4.8) vs prompt-at-start
@@ -20,12 +21,11 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - bound: notes/items/arxiv-org-abs-2610-11647.md: a similar co-installed skill cut use of the intended one by 19.9 points; a same-name personal skill hid the project one (-35.0); the first skill read decided the run
 - notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code replaced pre-retrieval from a vector index with Grep so the model builds its own context; skills are files that point to files
 - bound: notes/items/gh-alexparamonov-pi-subagents-lite.md: a briefing sent on request only from the interactive UI never reaches headless runs (unmeasured)
-- +11 more like these: notes/items/blog-langchain-com-evaluating-skills.md (a skill helps only if opened); notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md (files read with grep instead of injected context; needs clean docs); notes/items/gh-agentskills-agentskills.md (name and description in context, body on activation, unmeasured); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md (three load levels, unmeasured); notes/items/arxiv-org-abs-2610-37332.md (catalogs common to five agents; adoption, not effect); notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-anthropics-skills.md; notes/items/gh-letta-ai-letta.md; notes/items/gh-githubnext-gh-cao-issues-1578.md (facts always, procedures on request; proposed, untested); notes/items/gh-open-inspect-background-agents.md; notes/items/gh-factory-ai-eslint-plugin.md (code kept grep-able so the agent's own search finds it; the post's top rule category, unmeasured)
 - notes/items/gh-earendil-works-pi.md: pi puts only each skill's name and description in the prompt; the body is read when the model decides it applies (unmeasured)
+- +11 more like these: notes/items/blog-langchain-com-evaluating-skills.md (a skill helps only if opened); notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md (files read with grep instead of injected context; needs clean docs); notes/items/gh-agentskills-agentskills.md (name and description in context, body on activation, unmeasured); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md (three load levels, unmeasured); notes/items/arxiv-org-abs-2610-37332.md (catalogs common to five agents; adoption, not effect); notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-anthropics-skills.md; notes/items/gh-letta-ai-letta.md; notes/items/gh-githubnext-gh-cao-issues-1578.md (facts always, procedures on request; proposed, untested); notes/items/gh-open-inspect-background-agents.md; notes/items/gh-factory-ai-eslint-plugin.md (code kept grep-able so the agent's own search finds it; the post's top rule category, unmeasured)
 - notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: CLI tools with a README read on demand instead of declared tools; later, tool-server tools stay undeclared until searched, and skills show only name and description
 - notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md: retrieval by an agent reading every session summary works for three sessions, not hundreds (the case to avoid, unmeasured)
 - notes/items/addyosmani-com-blog-audit-your-agent-files.md: only skill names and descriptions load, so an unused skill costs confusion more than tokens (unmeasured)
-
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
 - 2026-11-15 b1: refined from MemGPT; added "fetched on request", since MemGPT shows the other half of the idea (lookup instead of preload) and its limit (weak models stop looking)
@@ -66,3 +66,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b40: refined with Osmani's agent-file audit post (overflow line); statement unchanged
 - 2026-11-16 f-b36: Vercel gloss restored to its earlier wording (verifier b36, log 4868); the counted line sits past the first 8, so no room was needed; statement unchanged
 - 2026-11-16 f-b36: refined with Factory's lint post (counted line, unmeasured; verifier b36 missed item): grep-able code lets the agent's on-request search find what is not loaded; statement unchanged
+- 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
+- 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out

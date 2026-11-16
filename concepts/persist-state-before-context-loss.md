@@ -13,6 +13,7 @@ relations:
 Before context is dropped by eviction, compaction or a session end, the agent writes what it must keep to durable storage, so the work can continue from it.
 
 ## Implementations
+
 - bound: notes/items/arxiv-org-abs-2606-04329.md: MPBench: compaction summaries written to memory carry untrusted text unfiltered, and an attacker can push the compaction trigger
 - notes/items/code-claude-com-docs-en-scheduled-tasks.md: a resume drops background tasks and their exit notices can be lost, so a recurring check reconciles state from durable records rather than waiting for notifications (unmeasured)
 - notes/items/cognition-ai-blog-dont-build-multi-agents.md: a fine-tuned compression model condenses history into key details, events and decisions; the vendor calls it hard (unmeasured)
@@ -22,8 +23,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - notes/items/gh-qin-sor-agent-context-lab.md: re-injecting constraints after compaction keeps them by construction (unmeasured)
 - +5 more like these: notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-gastownhall-gastown.md (external tracker); notes/items/anthropic-com-engineering-building-c-compiler.md (fresh session per loop); notes/items/alignment-openai-com-misalignment-reports-self-generated-prompt-injections-in-co.md (auto-compaction fires near the window limit; self-written constraints land in its summary, unmeasured); notes/items/gh-ark0n-codeman.md (clear-and-continue cycles lose agreements; avoid, inferred)
 - notes/items/anthropic-com-engineering-multi-agent-research-system.md: the lead saves its plan to external memory because context truncates past 200k tokens; finished phases are summarized into memory before fresh subagents take over (unmeasured)
-- +6 more like these: notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-gastownhall-gastown.md (external tracker); notes/items/anthropic-com-engineering-building-c-compiler.md (fresh session per loop); notes/items/alignment-openai-com-misalignment-reports-self-generated-prompt-injections-in-co.md (auto-compaction fires near the window limit; self-written constraints land in its summary, unmeasured); notes/items/gh-ark0n-codeman.md (clear-and-continue cycles lose agreements; avoid, inferred); notes/items/arxiv-org-abs-2608-11242.md (goal-shaped summaries drop side rules)
-
+- +1 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2608-11242.md (goal-shaped summaries drop side rules)
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
 - 2026-11-15 b3: bounded with MPBench; statement unchanged; the forced write is also an injection channel
@@ -56,3 +56,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 b39: fresh-session-from-gathered-file (technique) attached from the pi post; statement unchanged
 - 2026-11-16 b41: refined with Anthropic's multi-agent research post; statement unchanged
 - 2026-11-16 b42: refined with the side-constraint compaction paper (counted line); statement unchanged
+- 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one

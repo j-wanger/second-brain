@@ -39,3 +39,5 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-16 b25: refined with SWE-agent trajectories (counted line, the case to avoid; Symphony gloss shortened for room); statement unchanged
 - 2026-11-16 f-b25: SWE-agent trajectories entry removed from the counted line (verifier b25, log 3115): the harness writes the login name into record paths, never into the agent's context; count 4 to 3; statement unchanged
 - 2026-11-16 b40: refined with Seroter's agent-artifact sharing post (counted line); statement unchanged
+- 2026-11-16 m-b39: restored 1 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
+- 2026-11-16 m-b39: b40 lane count line folded into the existing count line (+3 to +4); statement unchanged

@@ -12,6 +12,7 @@ relations:
 Agent code can pass its tests while growing verbose and tangled across iterations, so a pass rate hides it. Track structure with a deterministic measure beside the pass rate.
 
 ## Implementations
+
 - notes/items/earendil-com-posts-measuring-code-sloppiness.md: SlopCodeBench scores passing agent checkpoints by verbosity and erosion, not by a model judge
 - notes/items/arxiv-org-abs-2607-18161.md: TRIM defines slop by behaviour, as lines of a passing patch that can be deleted while it still passes its tests, left over from failed attempts
 - notes/items/gh-sprocketlab-slop-code-bench.md: verbosity as a ratio rewards padding with unflagged lines, so report raw clone lines beside it (unmeasured)
@@ -20,11 +21,10 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - notes/items/parsimony-lasu-dev.md: Parsimony reports code added per fix, recomputed from published benchmark patches, beside the solve rate, since benchmarks do not penalize oversized fixes
 - notes/items/arxiv-org-abs-2603-13428.md: passing patches misplaced a check, deleted an API, or degraded a typed field and duplicated 35 lines (hand-picked)
 - notes/items/arxiv-org-abs-2603-13428.md: check duplicated helpers by code (duplicate-block counts, new exports against the interface), not tests (unmeasured)
-- +5 more like these: notes/items/gh-mrzoyo-deslop-gpt.md (unmeasured); notes/items/arxiv-org-abs-2608-03392.md (fixes pile up as rules; measure structural cost, unmeasured); notes/items/arxiv-org-abs-2603-27745.md (dual functional and structural oracle); notes/items/gh-scanaislop-aislop.md (scanner for agent leftovers); notes/items/gitnation-com-contents-dead-code-shouldnt-exist-how-we-removed-28k-lines-of-code.md (dead-code CI gate, unmeasured)
 - +4 more like these: notes/items/gh-mrzoyo-deslop-gpt.md (unmeasured); notes/items/arxiv-org-abs-2608-03392.md (fixes pile up as rules; measure structural cost, unmeasured); notes/items/arxiv-org-abs-2603-27745.md (dual functional and structural oracle); notes/items/gh-scanaislop-aislop.md (scanner for agent leftovers)
 - notes/items/ona-com-stories-knip-automation.md: scheduled agents remove dead code, said to waste agent tokens and add context noise (unmeasured)
 - notes/items/uber-com-us-en-blog-ai-code-cleanup.md: dead code is said to make agent sessions longer and dearer (unmeasured)
-
+- +1 more from lanes b39-b42 (listed without their own line): notes/items/gitnation-com-contents-dead-code-shouldnt-exist-how-we-removed-28k-lines-of-code.md (dead-code CI gate, unmeasured)
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
 - 2026-11-16 b12: unneeded-tool-passed-every-review (evidence+) and one-off-duplicate-test-scan (technique) attached; statement unchanged
@@ -48,3 +48,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-16 b39: reachability-cleanup-removed-28k-lines (evidence+), rerun-dead-code-scan-until-clean and drop-test-entries-from-reachability (technique) attached from the Sentry dead-code talk; refined (counted line); statement unchanged
 - 2026-11-16 b40: refined with Ona's Knip automation post (overflow line); statement unchanged
 - 2026-11-16 b40: refined with Uber's AutoClean post (overflow line); statement unchanged
+- 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
