@@ -1,0 +1,81 @@
+{
+ "source": "notes/items/gh-dagger-container-use.md",
+ "in_scope": true,
+ "summary": "dagger/container-use study: an MCP server that runs each coding agent in a container with its result on its own git branch and a command log in git notes.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Each parallel coding agent works in its own container with its result on its own git branch in a hidden fork, so the user's checkout is never written and review uses ordinary git (unmeasured).",
+   "quote": "Each agent works in a container, its result lands on its own git branch, and the human reviews with ordinary git",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Copy agent output out of the container by wiping the target, writing your own git pointer so the container never supplies git metadata, committing with hooks disabled, and rejecting absolute and .. paths.",
+   "quote": "exports the container workdir to the worktree with `Wipe: true`, writing a fresh `.git` pointer file itself, so the container never supplies the worktree's git link.",
+   "limits": "Path check added only after a reported traversal bug (issue 337).",
+   "candidates": [
+    "grade-in-a-separate-container",
+    "always-protected-write-paths",
+    "rebuild-repo-as-one-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record each command the agent ran (command, exit code, stdout, stderr) as git notes on the commit it produced, so the run log is keyed to the output it describes.",
+   "quote": "each command as `$ cmd`, exit code, stdout, stderr. On each propagate these are appended as a git note under `refs/notes/container-use` on the commit just made",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "grade-by-world-evidence",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Confinement to the container rests on a prompt rule: the host agent keeps its own shell, so the command log is complete only if the agent obeys (unmeasured).",
+   "quote": "Staying inside the container rests on a prompt rule, not on enforcement.",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "guard-the-boundary-out-of-reach",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Copy-out silently drops .env, build, dist, binaries and files over 10 MB without telling the agent; a grading copy-out should fail loudly or record drops (unmeasured).",
+   "quote": "The skip list drops `.env`, `build`, `dist`, `target`, binaries and anything over 10 MB from commits without telling the agent.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each command runs in a new container derived from the previous state, keeping state even on non-zero exit, so the container ID chain records what ran and lets a later check fork any state.",
+   "quote": "every `Run` starts a new Dagger container from the previous state with one `WithExec`, then stores the new container ID as the state (`apply`). Non-zero exits still keep the state.",
+   "limits": null,
+   "candidates": [
+    "fork-state-per-stage",
+    "checkpoint-at-milestones"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Every run_cmd sets privileged nesting, giving commands access to the engine API from inside the container, a hole if the agent must not reach the grader (unmeasured, inferred).",
+   "quote": "gives the command access to the Dagger engine API from inside the container",
+   "limits": "Inferred from Dagger docs naming; not run.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "bound-eval-sandbox-by-information"
+   ]
+  }
+ ],
+ "none_reason": null
+}

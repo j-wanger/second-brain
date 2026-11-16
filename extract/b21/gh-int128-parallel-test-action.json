@@ -1,0 +1,45 @@
+{
+ "source": "notes/items/gh-int128-parallel-test-action.md",
+ "in_scope": true,
+ "summary": "A GitHub Action that splits CI test files across shards by recorded timings; mostly CI infrastructure with a few general claims about silent test omission.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Balance test shards greedily: sort files longest first by recorded time, give each to the shard with the smallest running total; unknown files get the mean time.",
+   "quote": "A file missing from the reports gets the mean time. Files sort longest first. Each file goes to the shard with the smallest running total.",
+   "limits": "CI infrastructure rather than agent behaviour.",
+   "candidates": [
+    "small-shards-localize-failures",
+    "stable-prefix-first-for-caching",
+    "prepush-guard-fails-open",
+    "diff-coverage"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When tests are split across jobs, compute the assignment once and check every test file lands in a shard; per-job computation can leave a file running nowhere while CI stays green.",
+   "quote": "If one shard falls back to hashing while another uses weights, a test file runs nowhere and CI stays green.",
+   "limits": "Unmeasured design argument.",
+   "candidates": [
+    "small-shards-localize-failures",
+    "keep-detectors-out-of-the-objective",
+    "refine-to-green-overfits",
+    "expected-test-names-exactly-once",
+    "weak-tester-hurts",
+    "prune-by-chance-still-hidden"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A timing parser silently drops nested suites' test cases, and its flat test fixtures miss the bug (case to avoid).",
+   "quote": "The test fixtures are flat, so its tests miss it.",
+   "limits": null,
+   "candidates": [
+    "per-bug-kill-record",
+    "generators-discard-bug-finding-tests",
+    "recorded-fixtures-not-model-calls",
+    "grader-surfaces-uncertainty"
+   ]
+  }
+ ]
+}

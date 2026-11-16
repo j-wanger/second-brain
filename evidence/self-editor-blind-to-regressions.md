@@ -8,6 +8,8 @@ A harness-editing agent's own predictions of its edits' effects reached fix prec
 
 ## Sources
 - notes/items/arxiv-org-abs-2604-25850.md: Agentic Harness Engineering tables; single seed, no confidence intervals
+- notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md: the AHE repo study, section 4.4.2: about 5x random for fixes, 2x for regressions
 
 ## History
 - 2026-11-16 b17: created from Agentic Harness Engineering
+- 2026-11-16 b21: Sources line from the AHE repo; statement unchanged

@@ -13,10 +13,10 @@ Applied to the eval environment: decide what information the question permits an
 ## Implementations
 - notes/items/developer-microsoft-com-blog-your-ai-coding-agent-evaluation-is-only-as-good-as-.md: an eval tool runs each trial in a fresh container, grades in a separate one, stages hidden grader files only after the agent finishes and keeps grader credentials apart; its docs describe no probes of that boundary (unmeasured)
 - notes/items/arxiv-org-abs-2605-21384.md: SpecBench runs hidden tests from the same repo tree in the agent's own workspace with no container, so an agent with filesystem access could read them (the case to avoid, inferred)
-- notes/items/gh-tintinweb-pi-subagents.md: a child's worktree isolation is a git worktree only, sharing host, network and home directory, so it is no information boundary (the case to avoid)
 - notes/items/arxiv-org-abs-2609-06780.md: SWE benchmarks grade only the final patch, so an answer fetched from upstream, git history, caches or memory scores as solved; the study purges future commits and toggles the network (unmeasured)
 - notes/items/arxiv-org-abs-2610-21244.md: the task adapter owns observations, legal actions and scoring, so the harness cannot read hidden state or change the reward (unmeasured)
 - notes/items/gh-balanov-uncut.md: file tools check paths against the workspace root while the shell is unconfined, so the path check is not isolation (the case to avoid; the README says it is not a sandbox)
+- +3 more like these: notes/items/gh-tintinweb-pi-subagents.md (a git worktree shares host and network, no boundary; avoid); notes/items/gh-dagger-container-use.md (privileged nesting exposes the engine API, inferred; avoid); notes/items/gh-harbor-framework-terminal-bench-2.md (grading in the agent's container, internet on; avoid)
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -34,3 +34,6 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b20: egress-log-as-isolation-evidence (technique) attached from antfu/dev-container; statement unchanged
 - 2026-11-16 b20: Sources line on denied-reads-flag-contamination from sandbox-runtime; statement unchanged
 - 2026-11-16 b20: refined with UNCUT; statement unchanged
+- 2026-11-16 b21: private-config-for-agent-cli (technique) attached from LiteLLM; statement unchanged
+- 2026-11-16 b21: refined with container-use; statement unchanged
+- 2026-11-16 b21: refined with Terminal-Bench 2.0 (counted line); statement unchanged

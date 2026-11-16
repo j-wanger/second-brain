@@ -51,3 +51,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b18: preamble-times-steps-sets-bill (evidence+) attached from What Does a Harness Buy?; statement unchanged
 - 2026-11-16 b18: lossless-trace-interning (technique) attached from System1-Arena; statement unchanged
 - 2026-11-16 b20: refined with UNCUT (counted); pi-subagents append-mode clause cut to fit the body cap; statement unchanged
+- 2026-11-16 b21: byte-cap-always-paid-components (technique) attached from dsh-soul; statement unchanged

@@ -16,7 +16,10 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 ## Implementations
 - notes/items/arxiv-org-abs-2610-37651.md: GEPA-Curator has a model label each task from its history (mastered, prompt-sensitive, operationally impossible, flaky, evaluator-broken, infrastructure failure, uncertain) and builds the reflection minibatch from the rest
 - bound: notes/items/arxiv-org-abs-2610-37651.md: filtering must touch only the reflection input; skipping selection or evaluation cells would bias which variants are kept (the note's inference)
+- notes/items/gh-icyaaaww-dsh-soul.md: an ordered regex table routes each correction to one harness component; its own comments show it misroutes some complaints (the case to avoid)
 
 ## History
 - 2026-11-16 b19: created from GEPA-Curator as a child of verbal-reflection-on-failure; it adds which failures reflection should see
 - 2026-11-16 b19: bound added from GEPA-Curator; statement unchanged
+- 2026-11-16 b21: cluster-every-failure-before-proposing (technique) attached from DSH harness evolution; statement unchanged
+- 2026-11-16 b21: refined with dsh-soul; statement unchanged

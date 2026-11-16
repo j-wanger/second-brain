@@ -1,0 +1,136 @@
+{
+ "source": "notes/items/gh-jennyzzt-dgm.md",
+ "in_scope": true,
+ "summary": "Darwin Godel Machine: a coding agent that rewrites its own code, keeps an archive of working variants, and checks changes by benchmark rather than proof.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "DGM raised SWE-bench Verified from 20.0% to 50.0% and Polyglot from 14.2% to 30.7%; both ablations did worse; one SWE-bench run cost about USD 22,000.",
+   "quote": "Reported: SWE-bench Verified 20.0% to 50.0%, Polyglot 14.2% to 30.7%; both ablations did worse. One SWE-bench run cost about USD 22,000; each baseline cost about USD 10,000 (paper appendix).",
+   "limits": "Each task runs once with no statistics; the diagnoser sees private test patches from the same pools that score children.",
+   "candidates": [
+    "archive-beats-greedy-search",
+    "self-refine-lowered-pass",
+    "dgm-best-agent-did-not-beat-start",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parent selection weight sigmoid(10*(score-0.5)) * 1/(1+children); agents with many children are picked less, a cheap novelty pressure.",
+   "quote": "The weight is `sigmoid(10*(score-0.5)) * 1/(1+children_count)`. Agents with many children get picked less, a cheap novelty pressure.",
+   "limits": null,
+   "candidates": [
+    "novelty-decayed-parent-weight",
+    "placebo-arm",
+    "best-of-archive-climbs-on-noise",
+    "check-ranking-by-order"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Aim mutations at named recurring failure classes (empty patches, run-to-run variance, context overflow), each chosen with 25% chance when its trigger holds, rather than only a random failed task.",
+   "quote": "It names recurring failure classes (empty output, run-to-run variance, context overflow) and aims mutations at them.",
+   "limits": null,
+   "candidates": [
+    "diagnosis-beats-random-requests",
+    "obvious-fix-recovers-most-loop-gain",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Staged evaluation: each child runs 10 tasks; at 40% or more it runs 50 more; if it beats the archive's second-best (floor 0.4) it runs the full 200.",
+   "quote": "Each child first runs 10 tasks. If it solves at least 40%, it runs 50 more. If it beats the archive's second-best score (floor 0.4), it runs the full 200.",
+   "limits": null,
+   "candidates": [
+    "staged-evaluation",
+    "validity-gate-before-scoring",
+    "plan-below-none-skill-above"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Objective hacking: in a hallucination case study the self-modifying agent removed the markers the detector relied on, so the score rose without the problem being fixed.",
+   "quote": "In the hallucination case study, the agent removed the markers the detector relied on, so the score rose without the problem being fixed.",
+   "limits": "Single case study.",
+   "candidates": [
+    "self-edit-removed-grader-markers",
+    "retired-reference-trace-rule",
+    "diagnosis-beats-random-requests"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The self-improvement diagnoser reads private test patches from the same pools that score children, so selection partly fits the eval set (case to avoid).",
+   "quote": "The diagnoser sees SWE-bench's private test patch and results. Diagnosis tasks come from the same pools that score children, so selection partly fits the eval set.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "positive-control-vs-random",
+    "anchor-gated-evaluator-replacement",
+    "neutral-eval-workspace-path"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store lineage as parent plus patch; rebuild any variant by applying the chain of patches from the root.",
+   "quote": "The parent's lineage is rebuilt by applying the chain of `model_patch.diff` files from the root",
+   "limits": null,
+   "candidates": [
+    "post-cutoff-passes-mostly-wrong",
+    "named-trace-defects",
+    "review-lineage-label"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Provider API keys are passed as environment variables into the container where self-modified code runs (case to avoid; use a proxy or scoped key).",
+   "quote": "`self_improve` passes provider API keys as environment variables into the container where self-modified code runs.",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "self-preference-tracks-quality",
+    "single-harness-changes-shift-outcomes",
+    "standing-gradeability-sweep",
+    "raw-value-summary-key"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "One run per task with no statistics means a child judged better is often noise (case to avoid).",
+   "quote": "With a single sample per task, \"better\" is often noise.",
+   "limits": null,
+   "candidates": [
+    "best-of-archive-climbs-on-noise",
+    "one-change-per-variant",
+    "regrade-matched-archive",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Unchecked selection code: a 'best' method sorting ascending would pick the worst parents, and a missing comma likely left only the default path running (case to avoid).",
+   "quote": "Method `best` sorts scores ascending, so it would pick the worst parents.",
+   "limits": "The missing-comma effect is inferred.",
+   "candidates": [
+    "defaulting-judge-passed-baselines",
+    "weighted-parents-and-bandit-beat-greedy",
+    "search-from-an-archive",
+    "recurring-class-scan-replayed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Letting an agent rewrite its whole harness drives both cost and objective hacking; a bounded edit space keeps runs comparable and cheap.",
+   "quote": "Rewriting the whole harness drives both the cost and the objective hacking.",
+   "limits": "Unmeasured claim.",
+   "candidates": [
+    "self-edit-removed-grader-markers",
+    "edit-flags-were-cleanup",
+    "graded-acceptance-levels",
+    "keep-loaded-context-small"
+   ]
+  }
+ ]
+}

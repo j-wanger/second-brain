@@ -19,7 +19,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - notes/items/arxiv-org-abs-2411-00640.md, notes/items/anthropic-com-research-statistical-approach-to-model-evals.md: Adding Error Bars to Evals treats questions as a sample and gives standard errors, clustered and paired forms, and sample-size planning
 - notes/items/arxiv-org-abs-2610-34577.md: Rethinking Verification compares 17 designs on small subsets without intervals, while one gain ranged from -1.2 to +19.0 across models (the case to avoid)
 - notes/items/danluu-com-agentic-testing.md: Dan Luu runs about 80 runs per cell and shows 50% bootstrap intervals beside cost
-- +9 more like these: notes/items/gh-algorithmicsuperintelligence-openevolve.md (unseeded model); notes/items/gh-affaan-m-ecc.md (n=2 gain claim, the case to avoid); notes/items/arxiv-org-abs-2505-22954.md, notes/items/arxiv-org-abs-2010-06595.md, notes/items/mill-build-org-blog-4-flaky-tests-html.md (single runs with a fixed noise leeway, the case to avoid); notes/items/arxiv-org-abs-2609-17394.md (a single run per cell is not stable); notes/items/gh-gepa-ai-gepa.md (strict-sum acceptance on 3-5 examples, the case to avoid); notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md (an effort headline from one run per setting, the case to avoid); notes/items/arxiv-org-abs-2108-13264.md (rliable)
+- +9 more like these: notes/items/gh-algorithmicsuperintelligence-openevolve.md (unseeded model); notes/items/gh-affaan-m-ecc.md (n=2 gain claim, the case to avoid); notes/items/arxiv-org-abs-2505-22954.md, notes/items/gh-jennyzzt-dgm.md, notes/items/arxiv-org-abs-2010-06595.md, notes/items/mill-build-org-blog-4-flaky-tests-html.md (single runs with a fixed noise leeway, the case to avoid); notes/items/arxiv-org-abs-2609-17394.md (a single run per cell is not stable); notes/items/gh-gepa-ai-gepa.md (strict-sum acceptance on 3-5 examples, the case to avoid); notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md (an effort headline from one run per setting, the case to avoid); notes/items/arxiv-org-abs-2108-13264.md (rliable)
 - notes/items/arxiv-org-abs-2406-10229.md: ten seeds; their spread is the noise floor
 
 ## History
@@ -71,3 +71,5 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b20: refined with OpenEvolve; statement unchanged
 - 2026-11-16 b20: Sources line on self-vs-self-noise-floor from the signal-and-noise repo; statement unchanged
 - 2026-11-16 f-b19: prompt-compression-gain-model-specific (evidence+) attached, moved from select-changes-with-the-deployed-agent (verifier b19); statement unchanged
+- 2026-11-16 b21: ported-search-gain-within-noise (evidence+) attached from Reef; statement unchanged
+- 2026-11-16 b21: DGM repo study added to the counted DGM entry (one run per task, no statistics); statement unchanged

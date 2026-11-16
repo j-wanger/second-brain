@@ -1,0 +1,134 @@
+{
+ "source": "notes/items/gh-facebookresearch-swe-sweep.md",
+ "in_scope": true,
+ "summary": "SWE-sweep repo study: a benchmark of finding and fixing many real bugs per repo, graded by a separate verifier with three outcomes and a regression gate.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Source benchmark bugs from history: pin a release tag where the most later-fixed bugs were live, and split each later upstream fix into a hidden test patch and a gold patch.",
+   "quote": "Each accepted bug is a later upstream fix split into a hidden `tests/subtasks/<id>/test.patch` and a gold `tests/oracle/<id>.patch`",
+   "limits": "Public history is in training data; no recall detection.",
+   "candidates": [
+    "planted-ground-truth",
+    "benchmark-contamination",
+    "models-reproduce-gold-patches"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Delete every .git, make a fresh one-commit baseline repo, and run the agent phase with no network, so history and the internet cannot leak fixes.",
+   "quote": "The agent image clones the tag, deletes every `.git`, then makes a fresh one-commit repo tagged `baseline` (same Dockerfile). The agent phase is `network_mode = \"no-network\"`",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "rebuild-repo-as-one-commit",
+    "phase-scoped-network"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A collect hook diffs the agent's sandbox against the baseline and hands only that patch to a separate verifier container.",
+   "quote": "runs `git add -A && git diff --cached --binary baseline` in the agent sandbox and hands only that patch to a separate verifier container",
+   "limits": null,
+   "candidates": [
+    "grade-in-a-separate-container",
+    "independent-verifier",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grading reverts any test files the patch touched, then zeroes the task if any test from the stored base-pass list no longer passes (regression gate).",
+   "quote": "reset to baseline, apply the patch, revert any test files the patch touched, build, run the visible suite once. Any test from the stored base-pass list that no longer passes zeroes the task.",
+   "limits": null,
+   "candidates": [
+    "execution-validated-task",
+    "reverse-apply-agent-tests",
+    "pass-set-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Three outcomes: failure to apply or build scores 0, while a grader or environment fault is marked grader_failed and dropped from both sides of the fraction.",
+   "quote": "A grader or environment fault writes `grader_failed = 1`, and `src/swesweep/scoring.py` drops it from both sides of the fraction.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "charge-harness-errors-to-harness",
+    "not-applicable-outside-denominator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use the gold fixes as an environment sentinel: the pristine visible run must pass every base test, and a miss counts as environment drift, not a 0 for every agent.",
+   "quote": "The pristine visible run must pass every base test. A miss there counts as environment drift (`grader_failed`), not a 0 for every agent.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "reference-solution-run",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Exclude flaky tests by review, never retry: base tests are those passing in every recorded pristine run, plus a named ignore list with a reason per test; one run decides each check.",
+   "quote": "Base tests are the ones that passed in every recorded pristine run. A named ignore list with a reason per test removes known environment-dependent ones",
+   "limits": "Works only with large reviewed ignore lists and deterministic suites.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "outcome-blind-exclusion-ledger",
+    "drop-tasks-unstable-over-reruns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep every subtask verdict and every visible test outcome in the result record, so excluding a bug later needs no rerun.",
+   "quote": "`eval.json` keeps every subtask verdict and every visible test outcome, so excluding a bug later needs no rerun.",
+   "limits": null,
+   "candidates": [
+    "regrade-from-recorded-artifacts",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hash the shared grader code copied into every task and fail CI if any copy differs.",
+   "quote": "`tasks/check_shared.py` hashes `tests/shared/` in every task and fails CI if any copy differs.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "committed-copies-drifted"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report the micro-average (resolved bugs over all bugs, regressed tasks as 0) beside the unweighted mean and the score without the regression gate.",
+   "quote": "Micro-average: resolved bugs over all bugs, with regressed tasks counted as 0 (`scoring.py`). It also prints the unweighted mean and the score without the regression gate.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Contamination guard rests on a prompt rule against using training familiarity plus deleting .git, with no detection of recall (unmeasured).",
+   "quote": "The authors rely on a prompt rule (\"your familiarity with this project from training is out of band\") and on deleting `.git`. They have no detection of recall.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Hidden tests and gold fixes ship in the public task folders with only a do-not-train warning, leaked by design (unmeasured).",
+   "quote": "Tests and gold fixes sit in the task folders. They warn \"do not train on it\", but it is leaked by design.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "private-or-post-cutoff-tasks"
+   ]
+  }
+ ],
+ "none_reason": null
+}

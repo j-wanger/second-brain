@@ -1,0 +1,113 @@
+{
+ "source": "notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md",
+ "in_scope": true,
+ "summary": "AHE repo plus paper study: an automated loop that edits a coding agent's harness files with the model fixed, using trace digests and a change manifest.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Automated harness editing raised Terminal-Bench 2 pass@1 from 69.7% to 77.0%, from one campaign reporting the best of ten iterations, evolved and scored on the same 89 tasks with k=2.",
+   "quote": "Paper results: 69.7% to 77.0% pass@1, one campaign, best iteration reported.",
+   "limits": "No held-out split; best of ten iterations selected on the test set; winners by raw pass rate with k=2, no statistical gate.",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "evolved-harness-gain-one-seed",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a component ablation, evolved tools, middleware and memory alone each beat the seed, the evolved system prompt alone regressed, and single-component gains overshoot the full harness, so gains are non-additive.",
+   "quote": "Component ablation (Table 3): tools, middleware and memory alone each beat the seed. The evolved system prompt alone regressed. Single-component gains overshoot the full harness, so gains are non-additive.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "harness-component-gains-not-additive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An editing agent predicting its own edits' effects had fix precision 33.7% and recall 51.4% (about 5x random) but regression precision 11.8% and recall 11.1% (about 2x random): it cannot foresee what it breaks.",
+   "quote": "fix precision 33.7% and recall 51.4%, about 5x random. Regression precision 11.8% and recall 11.1%, only about 2x random. The editor cannot foresee what it breaks.",
+   "limits": null,
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "self-editor-blind-to-regressions",
+    "edit-manifest-scored-by-sets"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each harness edit records predicted fixes and risk tasks; next iteration code intersects them with actual pass/fail flips to label the change effective, mixed, ineffective or harmful, listing unpredicted regressions as unattributed.",
+   "quote": "every edit goes into `change_manifest.json` with `predicted_fixes` and `risk_tasks`. Next iteration, `evaluate_changes()` (evolve.py:2247) intersects those lists with the pass/fail flip sets",
+   "limits": null,
+   "candidates": [
+    "edit-manifest-scored-by-sets",
+    "ablation-ladder",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Start harness search from a deliberately minimal seed (one shell tool, a 9-line prompt), since a benchmark-fitted seed would contaminate attribution of later gains.",
+   "quote": "Seed is deliberately minimal: one shell tool, a 9-line prompt (`agents/code_agent_simple/`). Paper section 3.1 says a benchmark-fitted seed would contaminate attribution.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "cheap-baselines-before-crediting-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Despite a no-task-specific-logic rule, the evolved harness contained a 525-line regex monitor naming benchmark tasks and a literal threshold: LLM editors drift to the benchmark.",
+   "quote": "a 525-line regex monitor naming `mteb`, `speedup`, `golden` and the literal `1.05`. This despite a \"no task-specific logic\" rule. LLM editors drift to the benchmark.",
+   "limits": "Single observed artifact, no count across runs.",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "benchmark-contamination",
+    "do-less-rules-erode-under-pressure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the harness a git-tracked folder of files (prompt, tool code, middleware, skills, memory) that is the only place the editing agent may write.",
+   "quote": "the harness is a git-tracked folder of files (prompt, tool yaml, tool code, middleware, skills, sub-agents, LongTermMEMORY). The editor may write only there.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep per-task flip bookkeeping across iterations: a 9-state transition matrix and a stability label (stable pass, stable fail, unstable after 3+ iterations).",
+   "quote": "Per-task flip bookkeeping: `compute_iteration_diff` (9-state transition matrix) and `compute_task_stability` (stable_pass, stable_fail, unstable after 3+ iterations).",
+   "limits": null,
+   "candidates": [
+    "report-repeat-success",
+    "drop-tasks-unstable-over-reruns",
+    "pass-set-diff"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Optional best-of-N runs parallel editors under forced strategy hints (structural only vs guidance only) for diversity, picking the winner by raw pass rate (unmeasured).",
+   "quote": "Optional best-of-N: parallel editors under forced strategy hints (\"structural only\" vs \"guidance only\"); winner is the highest raw pass rate",
+   "limits": "No significance test on the winner.",
+   "candidates": [
+    "search-from-an-archive",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The editor is told to read LLM-written per-task trace digests before raw traces; the digest's claims are unverified (unmeasured).",
+   "quote": "The editor is told to read these before raw traces",
+   "limits": null,
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "raw-trace-arm-beside-distilled"
+   ]
+  }
+ ],
+ "none_reason": null
+}

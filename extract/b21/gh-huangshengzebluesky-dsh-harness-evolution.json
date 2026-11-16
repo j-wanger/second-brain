@@ -1,0 +1,154 @@
+{
+ "source": "notes/items/gh-huangshengzebluesky-dsh-harness-evolution.md",
+ "in_scope": true,
+ "summary": "Repo where a strong optimizer evolves plugin harnesses around a frozen small model, with a host that enforces frozen experiments, exposure proof and training seals, plus a self-audit of the results.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Adding loop machinery (experience memory, component reuse) did not reliably beat the simpler evolution loops in the authors' own audit.",
+   "quote": "More loop machinery (levels L8 and L9: experience memory, component reuse) did not reliably beat the simpler L4/L5 loops",
+   "limits": "No numbers given in the note for this comparison.",
+   "candidates": [
+    "harness-component-gains-not-additive",
+    "distilled-skill-beats-cleaned-traces",
+    "abstract-over-concrete-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Exposure proof: a harness change can be adopted only if its injected text appears verbatim in a real model request body or the runner logs an execution receipt; a change that never reached the model is void.",
+   "quote": "the plugin's injected text must appear verbatim in a real model request body, or the runner must log an effective execution receipt",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "planned-denominator-strict-variant",
+    "one-mutant-killed-needs-failing-count",
+    "validity-gate-before-scoring",
+    "drop-stale-before-exposure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Snapshot config, task lists, runtime sources and harness API at start; refuse any later change, requiring a new output folder.",
+   "quote": "`freeze_experiment` snapshots config, task lists, runtime sources and the harness API into `experiment.json`. Any later change is refused, so a new output folder is required.",
+   "limits": null,
+   "candidates": [
+    "reviewer-without-secrets",
+    "ratchet-the-check",
+    "refuse-run-on-escape-surfaces"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An infrastructure-error episode makes the rows invalid rather than scoring zero.",
+   "quote": "An infrastructure-error episode makes the rows invalid, not zero.",
+   "limits": null,
+   "candidates": [
+    "infra-deaths-scored-as-zero",
+    "tri-state-gate-result",
+    "planned-denominator-strict-variant",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the test split only after every round has a decision; a seal file locks the best and further decisions are refused.",
+   "quote": "Test runs only after every round has a decision; a `training-seal.json` locks the best, and decisions are refused after the seal.",
+   "limits": null,
+   "candidates": [
+    "static-test-selection-against-run-all",
+    "scan-learned-text-for-training-specifics",
+    "score-decisions-as-made",
+    "lint-feedback-hurt-open-models"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "In self-improvement loops the host, not the optimizer, owns the adoption rules; the optimizer gets only commands and cannot argue a variant in.",
+   "quote": "The optimizer (our reflective mutator) gets commands, and the host enforces the adoption rule. The mutator cannot argue a variant in.",
+   "limits": null,
+   "candidates": [
+    "graded-acceptance-levels",
+    "surprising-pass-trigger",
+    "derive-variant-then-unit-diff",
+    "bound-eval-sandbox-by-information",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plan before code: the optimizer writes failure clusters with hypothesis and trace evidence; the host refuses the plan if any parent training failure is unassigned or code already changed.",
+   "quote": "The host refuses the plan if the plugins already changed, or if any parent training failure is not assigned to a cluster",
+   "limits": "Benefit not measured in isolation (inferred).",
+   "candidates": [
+    "record-first-failure-before-retry",
+    "stale-use-probe",
+    "quote-bound-judgment",
+    "selective-repair",
+    "deletion-ledger",
+    "completeness-query-before-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Recording rules: missing cost stays null, never zero; unmeasured checkpoints are never filled; three trials are not three searches.",
+   "quote": "missing cost stays null and never zero; unmeasured checkpoints never get filled; three trials are not three searches.",
+   "limits": null,
+   "candidates": [
+    "zero-count-bounds-the-rate",
+    "exposure-checkpoints",
+    "capture-now-organize-later",
+    "withhold-headline-on-missing-pair",
+    "restraint-needs-a-missing-permission",
+    "planned-denominator-strict-variant"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a raw mean-gain adoption rule, 18 of 40 rounds were adopted while test scores from v21 to v35 stayed between 68.9% and 70.6%, suggesting most adoptions were noise.",
+   "quote": "In the DBBench v35 curve, 18 of 40 rounds were adopted, and test scores from v21 to v35 sit between 68.9% and 70.6%.",
+   "limits": "Noise reading inferred from the curve file; one benchmark.",
+   "candidates": [
+    "archive-beats-greedy-search",
+    "significance-in-k-of-n-runs",
+    "many-comparisons-inflate-the-best",
+    "placebo-arm"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A leaderboard that picks retrospective highs by test score across different protocols is test-set selection (case to avoid).",
+   "quote": "The leaderboard compares artifacts across different protocols and picks retrospective highs by test score.",
+   "limits": null,
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "best-of-archive-climbs-on-noise",
+    "oracle-best-of-n-inflates",
+    "mixed-outcome-subset-inflates-selection"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "One resumed optimizer conversation makes progress depend on start point and conversation state; the authors name this a bottleneck.",
+   "quote": "They name start-point and conversation dependence as a bottleneck",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "harness-writes-progress-block",
+    "oracle-invariants",
+    "flaky-tests-are-common",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report parent and candidate paired per task as improved, regressed or unchanged rather than only mean scores.",
+   "quote": "pairs parent and candidate per task (`records.py: paired`, improved/regressed/unchanged).",
+   "limits": null,
+   "candidates": [
+    "execution-validated-task",
+    "self-vs-self-noise-floor",
+    "count-per-task-when-seeds-share-noise"
+   ]
+  }
+ ]
+}

@@ -20,9 +20,12 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/gh-anthropics-claude-code-action.md: a CI agent gets a tool allowlist with no shell for output; side effects go through narrow servers that update one comment by id or post inline comments (unmeasured)
 - notes/items/gh-anthropics-sandbox-runtime.md: one process tree under OS limits, writes and network denied by default, domains allowlisted through local proxies
 - bound: notes/items/gh-anthropics-sandbox-runtime.md: an allowlisted host such as github.com still allows exfiltration, and nesting in a container needs a weaker mode
+- +2 more like these: notes/items/gh-berriai-litellm.md (host mounts, open network; avoid); notes/items/gh-dagger-container-use.md (prompt-rule confinement; avoid)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
 - 2026-11-16 b20: bounded with antfu/dev-container; statement unchanged
 - 2026-11-16 b20: refined with the Claude Code GitHub Action; statement unchanged
 - 2026-11-16 b20: refined and bounded with sandbox-runtime; statement unchanged
+- 2026-11-16 b21: refined with LiteLLM; statement unchanged
+- 2026-11-16 b21: refined with container-use (counted line); statement unchanged

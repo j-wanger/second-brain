@@ -1,0 +1,117 @@
+{
+ "source": "notes/items/gh-harbor-framework-terminal-bench-2.md",
+ "in_scope": true,
+ "summary": "Terminal-Bench 2.0 task set: 89 portable task folders (instruction, environment, hidden tests, oracle solution) graded by a scalar reward file.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run every task's reference solution through its grader before agent runs; this checks every task is solvable and every verifier accepts a correct answer.",
+   "quote": "runs all oracles, which checks every task is solvable and every verifier accepts a correct answer.",
+   "limits": null,
+   "candidates": [
+    "reference-solution-run",
+    "admit-item-only-if-needed",
+    "known-answer-controls-for-oracle"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tests live outside the agent's working directory and are (inferred) copied in only after the agent finishes, so the agent cannot read them.",
+   "quote": "The tests live at `/tests`, outside the agent's `/app` working dir.",
+   "limits": "Copy-after-finish is inferred, not confirmed; grading appears to run in the same container the agent used.",
+   "candidates": [
+    "harness-marker-audit",
+    "bound-eval-sandbox-by-information",
+    "grade-in-a-separate-container",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A canary GUID in every Dockerfile, test and solution file flags training-set leakage.",
+   "quote": "A canary GUID in every Dockerfile, test and solution file, to flag training-set leakage.",
+   "limits": null,
+   "candidates": [
+    "benchmark-canary-and-gated-posting",
+    "host-canary-outside-mounts",
+    "review-lineage-label",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Verifiers check behaviour and end state rather than method, e.g. timing bounds plus SIGINT cleanup, or file hashes against planted versions.",
+   "quote": "Tests check behaviour and end state, not method.",
+   "limits": null,
+   "candidates": [
+    "end-state-equals-goal-state",
+    "names-carry-intent",
+    "oracle-mutated-state-graded-reference",
+    "score-decisions-as-made",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grader-to-ledger contract: the verifier writes a structured test report (CTRF JSON) and a scalar 1 or 0 to reward.txt.",
+   "quote": "writes a CTRF JSON to `/logs/verifier/ctrf.json`, and writes `1` or `0` to `/logs/verifier/reward.txt`.",
+   "limits": null,
+   "candidates": [
+    "strict-reward-file-contract",
+    "rule-based-test-selection",
+    "deletion-ledger"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Fix-this-state tasks plant the defect in a setup script, e.g. committing on a detached HEAD so the lost commit is the bug to recover.",
+   "quote": "plants the defect by committing on a detached HEAD and checking out master, so the \"lost\" commit is the bug.",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "bounded-resume-packet",
+    "fixture-grounded-setup",
+    "label-task-defect-class",
+    "fork-state-per-stage"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Task instructions are terse and user-voiced, and the known trap is kept out of the instruction the agent sees (it lives in a human-facing README).",
+   "quote": "TB2 instructions are terse and user-voiced, and the trap stays out of `instruction.md`",
+   "limits": "Value as a varied factor is unmeasured.",
+   "candidates": [
+    "reference-solution-run",
+    "hidden-requirement-status",
+    "lesson-adds-work-on-unrelated-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "All 89 tasks allow internet and 82 of 89 verifiers download uv from the internet at grade time, making grades depend on the network and an upstream script.",
+   "quote": "all 89 set `allow_internet = true`; 82 of 89 verifiers download uv from the internet at grade time.",
+   "limits": "Count of configuration, not a measured grading failure.",
+   "candidates": [
+    "regrade-flip-count",
+    "bound-eval-sandbox-by-information",
+    "grade-in-a-separate-container",
+    "check-the-scoring-instrument",
+    "unparsed-command-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Declare resource and timeout limits in each task's own config, not in the runner (agent timeouts mostly 900 s, up to 12,000 s).",
+   "quote": "Resource and timeout limits declared per task, not in the runner",
+   "limits": null,
+   "candidates": [
+    "fixture-registry-and-narrow-first-run",
+    "declared-precheck-list",
+    "flake-by-rate-test-against-baseline",
+    "spend-before-the-run",
+    "preregister-runs-keep-failures",
+    "fixed-boundary-over-approvals"
+   ]
+  }
+ ]
+}

@@ -12,9 +12,13 @@ Record termination, grade and side effects as separate fields. A harness error c
 - notes/items/arxiv-org-abs-2510-11977.md: the note tags agent-failed versus environment-failed before any change is credited or blamed, since about 40% of failures were environment barriers
 - notes/items/arxiv-org-abs-2609-11987.md: each run appends a ledger row with end reason and grade "ungraded" until a separate offline oracle fills it
 - notes/items/arxiv-org-abs-2610-04433.md: record why each trial ended (pass, model stop, output cut, overflow, step cap, wall clock, infra) and hold caps equal across arms
+- notes/items/gh-huangshengzebluesky-dsh-harness-evolution.md: an infrastructure-error episode makes its rows invalid, not zero
+- notes/items/gh-human-agent-society-reef.md: paired comparison drops any pair where either run failed for environment reasons; the note adds that dropped pairs should be counted and reported
 
 ## History
 - 2026-11-16 b9: created from g-harness-evals
 - 2026-11-16 b16: Sources line from the Holistic Agent Leaderboard; statement unchanged
 - 2026-11-16 b18: Sources line from Harness or Model?; statement unchanged
 - 2026-11-16 b18: Sources line from What Does a Harness Buy?; statement unchanged
+- 2026-11-16 b21: Sources line from DSH harness evolution; statement unchanged
+- 2026-11-16 b21: Sources line from Reef; statement unchanged

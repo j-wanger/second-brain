@@ -15,6 +15,7 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - notes/items/arxiv-org-abs-2610-21244.md: a harness evolution reports a win rate rising from 3/12 to 9/12 on the same 12 games used for selection, which its README admits is not an unseen-game estimate (the case to avoid)
 - notes/items/arxiv-org-abs-2611-02797.md: SelfImprove-Bench scores self-improving harnesses on a ladder: replay of earlier training tasks, unseen tasks at the same difficulty, harder ones, another game in the same capability group, a game from another group
 - notes/items/arxiv-org-abs-2611-03219.md: a harness evolver picks the winner by pass rate on the same tasks it evolved on, with no held-out split, and reports 94-100% (the case to avoid)
+- notes/items/gh-jennyzzt-dgm.md: the self-improvement diagnoser reads private test patches and results from the same task pools that score children, so selection partly fits the eval set (the case to avoid)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
@@ -26,3 +27,8 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-16 b20: refined with the continual harness-evolution paper; paraphrase-fixed-task-prompts (technique) attached; statement unchanged
 - 2026-11-16 b20: shuffled-split-inflated-flake-prediction (evidence+) attached from the Chromium execution-failure flakiness paper; statement unchanged
 - 2026-11-16 f-b19: fresh-tasks-versus-fixed-set (evidence+) dropped (verifier b19: a training-schedule result, mixed, not about the held-out set); statement unchanged
+- 2026-11-16 b21: evolved-harness-named-benchmark-tasks (evidence+) attached from the AHE repo; statement unchanged
+- 2026-11-16 b21: leakage-denylist-before-critic (technique) and unregularized-search-overfit-evolve-set (evidence+) attached from RRSI; statement unchanged
+- 2026-11-16 b21: freeze-experiment-then-seal (technique) attached from DSH harness evolution; statement unchanged
+- 2026-11-16 b21: split-enforced-by-the-run-tool (technique) attached from Hermit; statement unchanged
+- 2026-11-16 b21: refined with the DGM repo; statement unchanged

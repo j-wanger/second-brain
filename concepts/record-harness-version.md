@@ -22,7 +22,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/arxiv-org-abs-2608-13867.md: many "model" failures come from harness, retrieval, state or verifier; pins model, decoding, prompts, task revision, tools, harness and evaluator, three repeats minimum (unmeasured)
 - notes/items/arxiv-org-abs-2610-22791.md: a harness fallback that submits the sandbox git diff fixes agent mistakes outside the agent and inflates its score (note's judgment; the case to avoid)
 - notes/items/arxiv-org-abs-2610-34491.md: effort shifts strategy as well as cost, so it is pinned per run (inferred)
-- +1 more like these: notes/items/arxiv-org-abs-2610-37332.md (release is setup)
+- +2 more like these: notes/items/arxiv-org-abs-2610-37332.md (release is setup); notes/items/gh-human-agent-society-reef.md (rollback-able releases)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -51,3 +51,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b20: waste-varies-by-task-and-harness (evidence+) attached from the token-waste paper; statement unchanged
 - 2026-11-16 b20: Sources line on log-compaction-per-run from How Compaction Works in Pi; statement unchanged
 - 2026-11-16 f-b19: harness-text-in-user-role (evidence+) attached, moved from content-keeps-its-trust-tier (verifier b19): an observed hidden input beside the census findings; statement unchanged
+- 2026-11-16 b21: refined with Reef (counted line); score-cache-keyed-by-context (technique) attached; statement unchanged

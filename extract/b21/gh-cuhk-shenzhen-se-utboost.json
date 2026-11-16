@@ -1,0 +1,83 @@
+{
+ "source": "notes/items/gh-cuhk-shenzhen-se-utboost.md",
+ "in_scope": true,
+ "summary": "UTBoost repo plus ACL 2025 paper study: measuring and fixing SWE-Bench misgrading with augmented tests, intramorphic testing and a fixed log parser.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Augmented tests found 23 of 300 Lite and 26 of 500 Verified tasks with weak tests; of patches passing those tasks, 170 of 599 (Lite) and 92 of 584 (Verified) were wrong.",
+   "quote": "Augmented tests found 23 of 300 Lite tasks and 26 of 500 Verified tasks with weak tests. Of the patches that passed those tasks, 170 of 599 (Lite) and 92 of 584 (Verified) were wrong.",
+   "limits": "Flags confirmed by human review; reported effort about 300 hours, scope of that figure unconfirmed.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "augmented-tests-expose-passing-patches",
+    "strengthened-tests-reject-passing-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fixing SWE-Bench's log parser alone found another 64 (Lite) and 79 (Verified) wrong patches marked passing, 143 of the headline 345, and changed annotations in about 54% of instances.",
+   "quote": "The fixed log parser alone found another 64 (Lite) and 79 (Verified) wrong patches marked as passing. That sums to the headline 345. The parser fix also changed annotations in about 54% of instances in both splits.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "log-parser-errors-hid-wrong-patches",
+    "text-log-parsing-misattributes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Intramorphic testing: run the same tests on the gold-patched and agent-patched repo, parse each to a test-name-to-status map, flag a task as suspicious if the maps differ, with a missing test key its own class.",
+   "quote": "Run the same tests on the gold-patched repo and the agent-patched repo, parse both logs into a test-name to status map, and flag the task as suspicious when the maps differ.",
+   "limits": "A flag is only a suspicion confirmed by humans; with one reference any harmless behaviour difference flags.",
+   "candidates": [
+    "differential-oracle-against-reference",
+    "measure-checker-on-a-panel",
+    "expected-test-names-exactly-once"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The original SWE-Bench log parser missed test names that span lines in the log, among other defects; per-repo regex parsers were rewritten.",
+   "quote": "The original parser missed test names that span lines in the log, among other defects.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "text-log-parsing-misattributes",
+    "log-parser-errors-hid-wrong-patches"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard a grader's parse step: assert the set of test names parsed equals the set the runner reported, so dropped or misnamed tests fail loudly.",
+   "quote": "the grader asserts that the set of test names it parsed equals the set the runner reported",
+   "limits": "Proposed by the note, not tested.",
+   "candidates": [
+    "collected-equals-executed",
+    "expected-test-names-exactly-once",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score a hidden test that errors at collection on one implementation (import, fixture) apart from one that asserts and fails.",
+   "quote": "A test that errors at collection on one implementation (import shape, fixture) should be scored apart from a test that asserts and fails.",
+   "limits": "Inferred value; to measure first.",
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "differential-oracle-against-reference"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Test-generation prompt tells the model to first judge whether the existing tests cover the issue, then add tests without removing any (unmeasured; not ablated).",
+   "quote": "It tells the model to judge whether the original test patch covers the issue, add test functions without removing any, and emit SEARCH/REPLACE edits.",
+   "limits": "No evidence the instruction helps; the paper did not ablate it.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "checker-sees-intent-not-code"
+   ]
+  }
+ ],
+ "none_reason": null
+}

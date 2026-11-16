@@ -31,3 +31,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-16 b12: refined with Building effective agents; statement unchanged
 - 2026-11-16 b15: refined with Kong's flaky-test post; statement unchanged
 - 2026-11-16 b18: fixed-parent-accumulated-feedback (technique) attached from FrugalEvo; statement unchanged
+- 2026-11-16 b21: target-named-failure-classes (technique) attached from the DGM repo; statement unchanged

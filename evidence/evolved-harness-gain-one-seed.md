@@ -8,6 +8,8 @@ With the model fixed, ten rounds of automatic harness evolution raised pass@1 fr
 
 ## Sources
 - notes/items/arxiv-org-abs-2604-25850.md: Agentic Harness Engineering tables 1-3; k=2 rollouts, about 32 hours, no dollar cost
+- notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md: the AHE repo: evolve.py runs ten iterations on all 89 tasks with k=2; evolved and reported on the same tasks, best iteration, no significance test
 
 ## History
 - 2026-11-16 b17: created from Agentic Harness Engineering
+- 2026-11-16 b21: Sources line from the AHE repo; statement unchanged

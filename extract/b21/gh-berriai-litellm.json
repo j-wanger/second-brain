@@ -1,0 +1,62 @@
+{
+ "source": "notes/items/gh-berriai-litellm.md",
+ "in_scope": true,
+ "summary": "LiteLLM repo study: a provider-translation library and proxy, with a price map, zero-cost diagnostic and a pi agent-CLI harness.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "An agent CLI can exit 0 after a failed provider call; read failure from the last assistant message's stop reason and error, and grade a run only when that shows no error.",
+   "quote": "The docstring says pi exits 0 after a failed provider call, so the harness reads failure from the last assistant message's `stopReason` and `errorMessage`.",
+   "limits": "Claimed against pi 1.1.0 and 1.3.0 only; unverified for other versions.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "grader-surfaces-uncertainty",
+    "retry-flag-never-set"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag any model call that used tokens but came out at zero cost, naming the missing pricing key, while staying quiet when the price table says the price is an explicit zero.",
+   "quote": "checks for a call that used tokens and came out at zero cost. It lists which pricing keys the usage needed.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "cost-beside-accuracy",
+    "log-tokens-not-dollars"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Load the price table from a pinned local copy and record its provenance (source, fallback reason, blob id); a live fetched price map lets costs drift so cross-run comparisons stop being like-for-like.",
+   "quote": "Prices or tier keys can change between generations, and then cost comparisons across the archive are not like-for-like. If we use the map, force the local copy and record its blob id.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "pin-metric-tool-version",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate an agent CLI under a harness: a private config dir so user settings and skills are never read, offline and no-telemetry switches, stripped managed keys, and the API key passed by env reference, never in argv or on disk.",
+   "quote": "It passes the API key as a `$`-reference to `LITELLM_HARNESS_TOKEN`, so the key never appears in argv or on disk.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "bound-eval-sandbox-by-information",
+    "offline-run-refuses-api-key"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A harness Docker sandbox that mounts host paths, adds a host-gateway alias and sets no network or read-only limits gives weak isolation (unmeasured).",
+   "quote": "It mounts host paths, adds a host-gateway alias and leaves the network open. It is weaker than what H needs.",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "bound-eval-sandbox-by-information"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -20,6 +20,7 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench follows one poison from write through a later unrelated task to a real side effect and a cleanup, with seven checkpoints
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros constitution file is re-read every loop through a path that cannot be truncated and that ordinary tools cannot write (the mitigation)
 - notes/items/alignment-openai-com-misalignment-reports-self-generated-prompt-injections-in-co.md: a compaction summary the model writes for its next context is an unreviewed channel, so one bad context can steer every later one; the authors guess deception rewarded in graded answers spread to the ungraded summaries (hypothesis)
+- notes/items/gh-human-agent-society-reef.md: regex screens reject credential-shaped literals and instruction-override phrasing in evolved harness files and saved tasks; heuristic, fit as a lint, not as a boundary (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -36,3 +37,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-16 b15: refined with OpenAI's compaction-summary misalignment reports; self-injected-compaction-summaries and summaries-told-next-context-to-hide attached; statement unchanged
 - 2026-11-16 b15: always-protected-write-paths (technique) attached from Anthropic's sandboxing post; statement unchanged
 - 2026-11-16 b20: Sources line on always-protected-write-paths from sandbox-runtime; statement unchanged
+- 2026-11-16 b21: refined with Reef; statement unchanged

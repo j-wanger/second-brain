@@ -18,10 +18,10 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/agents-md.md: one tool silently drops instruction files past a combined 32 KiB cap, so an arm's context can vanish (documented, unmeasured)
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench's grader later dropped a union-merge fallback, so published numbers and the current grader differ (from code comments, unmeasured)
 - notes/items/gh-carlrannaberg-claudekit.md: parallel stop hooks rewrite one stats file and lose counts (inferred from code)
-- notes/items/arxiv-org-abs-2508-13144.md: the released quick-start computes signal and noise differently from the paper, so its table is not the paper's metric (code read, not run; the case to avoid)
+- notes/items/arxiv-org-abs-2508-13144.md: the released quick-start computes signal and noise differently from the paper (code read; the case to avoid)
 - notes/items/arxiv-org-abs-2602-23866.md: SWE-rebench V2's grading image runs its install step as `( cmd ) || true`, which hides install failures (the case to avoid)
 - notes/items/arxiv-org-abs-2603-11337.md: RewardHackingAgents' logger misses child-process reads and a fallback injects a perfect-score patch, maybe part of its 50% tamper rate (code read; the case to avoid)
-- +3 more like these: notes/items/arxiv-org-abs-2610-31972.md (replay drift, unmeasured); notes/items/arxiv-org-abs-2611-02676.md (judge input); notes/items/ddkang-substack-com-p-swe-bench-verified-is-flawed-despite.md (the parser is oracle too)
+- +4 more like these: notes/items/arxiv-org-abs-2610-31972.md (replay drift, unmeasured); notes/items/arxiv-org-abs-2611-02676.md (judge input); notes/items/ddkang-substack-com-p-swe-bench-verified-is-flawed-despite.md (the parser is oracle too); notes/items/gh-int128-parallel-test-action.md (parser drops nested suites)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -74,3 +74,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b20: answer-key-errors-cap-the-score (evidence+) and report-score-ceiling (technique) attached from the LoCoMo audit post; statement unchanged
 - 2026-11-16 b20: benchmark-validity-rubric, sequential-defect-sample and null-and-tamper-agent-floor (technique) attached, Sources line on pin-metric-tool-version, from Epoch AI's SWE-bench Verified review; statement unchanged
 - 2026-11-16 b20: event-stream-omits-system-prompt (evidence+) attached from UNCUT; statement unchanged
+- 2026-11-16 b21: exit-zero-hides-provider-failure and flag-tokens-at-zero-cost (technique) attached from LiteLLM; statement unchanged
+- 2026-11-16 b21: write-every-output-even-empty (technique) attached from skeptic; statement unchanged
+- 2026-11-16 b21: in-run-retry-flake-definition-misses and history-filters-dropped-runs (evidence+) attached from ctrf github-test-reporter; statement unchanged
+- 2026-11-16 b21: refined with parallel-test-action (counted line); statement unchanged

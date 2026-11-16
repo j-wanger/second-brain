@@ -1,0 +1,142 @@
+{
+ "source": "notes/items/gh-google-research-rrsi.md",
+ "in_scope": true,
+ "summary": "Repo and paper for RRSI, a harness-search loop that regularizes how the search moves (edit budget, history, noise band, cost rule, leakage screen) to keep out-of-distribution gains.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Harness search overfits its evolve set; keep the edit space open but regularize how the search moves: few edits per candidate, no redrawing falsified ideas, no accepting gains inside noise, no extra tokens without gain.",
+   "quote": "The authors keep the edit space open and instead regularize how the search moves: fewer edits per candidate, no redrawing of falsified ideas, no accepting gains inside noise, no paying tokens for nothing, and no task-specific code.",
+   "limits": "Individual mechanisms are not ablated; ablation is 4 arms, one domain, apparently single runs.",
+   "candidates": [
+    "few-run-rankings-flipped",
+    "staged-evaluation",
+    "harness-and-policy-gains-compound",
+    "small-gaps-need-intervals",
+    "memory-index-retrieve-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cost-aware admissibility: a gain above the noise band must keep relative token increase at most beta0 + beta1 * gain; inside the band a candidate passes only by saving tokens or adding a new structural component.",
+   "quote": "A gain above delta must satisfy relative token increase <= beta0 + beta1 * gain. Inside the band a candidate passes only on a token saving or a new structural component (w_s=0).",
+   "limits": null,
+   "candidates": [
+    "evolved-harness-gain-one-seed",
+    "per-turn-reinjection-cost",
+    "self-vs-self-noise-floor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Set the acceptance noise band at 2 standard deviations of the null difference, estimated from repeated base evaluations or a within-task bootstrap (or a fixed delta, 0.017 for coding).",
+   "quote": "estimates it as 2 standard deviations of the null difference from repeated base evaluations or a within-task bootstrap.",
+   "limits": "The note judges a fixed band a weaker substitute for an exact sign test on paired binary outcomes.",
+   "candidates": [
+    "small-n-paired-clustered-undercover",
+    "small-gaps-need-intervals",
+    "small-n-needs-exact-intervals",
+    "same-task-peer-ratio",
+    "clt-interval-undercovers",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log each edit with round, component, hypothesis, diff, score and cost deltas, accepted flag; show the proposer the last 40 records with gate failures capped at 4 so aborts do not drown measured evidence.",
+   "quote": "writes one JSONL record per edit: round, component tag, hypothesis, diff, delta score, delta cost, accepted. The proposer sees the last 40 records, with gate failures capped at 4",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "select-changes-with-the-deployed-agent",
+    "per-commit-walk-not-net-diff",
+    "raw-traces-beat-summaries-for-optimizer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prune set: a component whose best recent gain over n rounds is at most 0 is listed and handed to the proposer for removal, making subtraction part of the loop.",
+   "quote": "A component whose best recent gain over `n_prune` rounds is at most 0 goes into a prune list, handed to the proposer with the accepted machinery to remove",
+   "limits": null,
+   "candidates": [
+    "scrub-history-abort-if-dirty",
+    "minimise-patch-by-removal",
+    "harness-component-gains-not-additive",
+    "build-on-what-the-workspace-holds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stall exploration: if the score moved less than the noise band over w rounds, reserve one candidate slot for a component from a fixed vocabulary that was never tried.",
+   "quote": "If score moved less than delta over `w` rounds, one candidate slot is reserved for a component from the fixed vocabulary K that was never tried",
+   "limits": null,
+   "candidates": [
+    "search-memory-as-tested-factors",
+    "forecast-then-admit-budget",
+    "harness-component-gains-not-additive",
+    "cheap-model-until-stall",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Screen each proposed edit with a deterministic denylist (credentials, grader paths such as /tests and reward.txt, every benchmark task name) before any model critic, to block evaluation leakage into the harness.",
+   "quote": "runs a deterministic denylist first: credentials, plus domain patterns for grader paths (`/tests`, `reward.txt`, `/solution`) and every benchmark task name",
+   "limits": "The LLM critic that follows has no reported rejection rate.",
+   "candidates": [
+    "flag-files-outside-target-paths",
+    "grader-owns-the-tests",
+    "lint-task-image-for-test-leaks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Anneal the edit budget per candidate on a cosine schedule from 4 down to 1 over 20 rounds; submissions declaring more edits than the budget are bounced.",
+   "quote": "gives a cosine schedule from `b_max` (4) down to `b_min` (1) over T=20 rounds.",
+   "limits": "Edit count is self-declared; a critic checks for undeclared bundling.",
+   "candidates": [
+    "novelty-rejection-before-evaluation",
+    "dropped-context-tied-skeletons",
+    "per-edit-judge-mostly-false-blocks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a declared component tag only if signals in the diff support it, so a prompt tweak cannot claim to be a new skill to win a reserved exploration slot.",
+   "quote": "A declared tag is kept only if regex signals in the diff support it, so a prompt tweak cannot claim to be a new \"skill\" to win a reserved slot.",
+   "limits": "Note calls regex tagging fragile and domain-tuned.",
+   "candidates": [
+    "tag-claims-untrusted-facts-harness",
+    "tag-misses-by-construct",
+    "harness-component-gains-not-additive",
+    "restraint-needs-a-missing-permission",
+    "fork-state-per-stage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "RRSI raised Terminal-Bench 2.1 from 74.2 to 80.2 and SWE-bench Verified (out of distribution) from 82.0 to 83.8.",
+   "quote": "Terminal-Bench 2.1 74.2 to 80.2, SWE-bench Verified (OOD) 82.0 to 83.8.",
+   "limits": "In the coding instance the evolve set is the whole Terminal-Bench suite with no held-out split, so the in-distribution number is not a generalization test.",
+   "candidates": [
+    "evolved-harness-gain-one-seed",
+    "holdout-matches-the-claim",
+    "harness-component-gains-not-additive",
+    "measure-forward-transfer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Unregularized search reached 92.8 evolve but 40.3 OOD, against 90.5 and 43.6 for RRSI, at 3.80M versus 2.42M tokens per trial.",
+   "quote": "unregularized search reaches 92.8 evolve but 40.3 OOD, against 90.5 and 43.6 for RRSI, at 3.80M versus 2.42M tokens per trial.",
+   "limits": "Workspace domain only; 4 arms, one domain, apparently single runs; mechanisms not ablated individually; text and table disagree on the sign of one effect; evolve gains small (+1.1 on Harvey LAB).",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "in-domain-winner-loses-out-of-domain",
+    "cost-beside-accuracy",
+    "continuation-dominates-restart",
+    "anchor-gated-evaluator-replacement"
+   ]
+  }
+ ]
+}

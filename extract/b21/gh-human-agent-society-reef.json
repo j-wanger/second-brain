@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/gh-human-agent-society-reef.md",
+ "in_scope": true,
+ "summary": "Reef: a service between agent and model that records calls, takes scored feedback, evolves weights or a text harness, and publishes versions with history, a context-keyed score cache and a margin publication rule.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Key cached scores by tree checksum, task, repeat and a hash of evaluation context (model, adapter version, binary, executor, sandbox, scorer, timeout); never reuse a score across contexts and never cache failed runs.",
+   "quote": "That context key hashes model, adapter version, binary, executor and sandbox config, scorer, timeout and a residue flag. A score is never reused across contexts.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "pin-metric-tool-version",
+    "rule-in-the-cache-key",
+    "stop-reuse-at-first-input-mismatch",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In paired candidate-vs-head comparison, drop any pair where either run failed for environment reasons rather than scoring it a loss.",
+   "quote": "drops any pair where either run failed for environment reasons",
+   "limits": "Note adds that dropped cells should be counted and reported.",
+   "candidates": [
+    "conflicting-status-to-error-bucket",
+    "small-n-paired-clustered-undercover",
+    "orchestration-realm-blocks-nondeterminism"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Represent the harness as text files at fixed part paths; an edit is a patch per path, and a file at a path no part takes is refused, so the mutator cannot invent new surfaces.",
+   "quote": "Reef refuses a file at a path no part takes.",
+   "limits": null,
+   "candidates": [
+    "flag-files-outside-target-paths",
+    "always-protected-write-paths",
+    "open-process-patches-larger"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Append-only candidates/runs/decisions logs with parent checksum and content-addressed trees; a torn last line is skipped on read and cut before the next write.",
+   "quote": "A torn last line is skipped on read and cut before the next write.",
+   "limits": null,
+   "candidates": [
+    "computed-diagnostics-to-proposer",
+    "fixed-parent-accumulated-feedback",
+    "pareto-parent-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep two heads: the version that serves and the published tip that parents the next candidate; activation can lag publication for human approval, with compare-and-swap writes.",
+   "quote": "`current` is what serves. `checkpoint` is the published tip and parent of the next candidate. Activation can lag publication for human approval.",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "fixed-boundary-over-approvals",
+    "charge-harness-errors-to-harness",
+    "torture-suite-pass-still-gapped"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Meta-Harness recipe on a Terminal-Bench subset: baseline 20/60, best selected 23/60, two repeats, no significance; upstream measured 24/60 and selected nothing.",
+   "quote": "baseline 20/60, best selected 23/60, with two repeats and no significance stated. Upstream Meta-Harness measured 24/60 and selected nothing.",
+   "limits": "Note's reading (inferred) is that the 3-point gain is within noise.",
+   "candidates": [
+    "evolved-harness-gain-one-seed",
+    "distilled-record-gain-within-noise",
+    "harness-losses-from-caps"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A publish rule of wins minus losses above a margin has no error control and will promote noise on small task sets (case to avoid).",
+   "quote": "It has no error control. On small task sets it will promote noise",
+   "limits": "Unmeasured claim.",
+   "candidates": [
+    "harness-losses-from-caps",
+    "zero-losses-still-unresolved",
+    "act-marker-split",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Regex screens reject credential-shaped literals and instruction-override phrasing in harness files, step records and saved tasks.",
+   "quote": "`secret_shaped` and `directive_shaped` regexes reject credential-shaped literals and instruction-override phrasing in tree files, step records and saved tasks.",
+   "limits": "These are heuristic. They are fine as a lint and not as a boundary.",
+   "candidates": [
+    "canary-secrets-in-agent-container",
+    "drop-stale-before-exposure",
+    "review-lineage-label",
+    "ngram-overlap-leak-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Commit the search archive with each step so a failed step cannot advance the search.",
+   "quote": "The archive is committed with each step, so a failed step cannot advance the search.",
+   "limits": null,
+   "candidates": [
+    "hindsight-oracle-suite",
+    "checksum-caught-replay-mismatch",
+    "archive-beats-greedy-search",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Treat an evolving agent as versioned releases: an ordered, rollback-able history of what the agent became.",
+   "quote": "neither keeps an ordered, rollback-able history of what the agent became",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "check-crash-goes-to-operator",
+    "tokens-track-turns",
+    "install-without-lifecycle-scripts"
+   ]
+  }
+ ]
+}

@@ -38,6 +38,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - label-independent-of-compared-systems
 - measure-checker-on-a-panel
 - record-harness-version
+- regularize-search-moves
 - rescore-earlier-tasks-after-evolving
 
 ## History

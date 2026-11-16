@@ -45,3 +45,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b18: step-accuracy-not-loop-success (evidence+) attached from System1-Arena; statement unchanged
 - 2026-11-16 b19: refined with the tool-output delivery-loss paper (counted line; tail glosses shortened for room); statement unchanged
 - 2026-11-16 b20: refined with How Do AI Agents Waste Your Money; waste-varies-by-task-and-harness and pruned-waste-kept-solve-rate (evidence+) attached; statement unchanged
+- 2026-11-16 b21: efficiency-win-needs-both-pass (technique) attached from dsh-soul; statement unchanged

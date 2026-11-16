@@ -1,0 +1,148 @@
+{
+ "source": "notes/items/gh-infini-ai-lab-hermit.md",
+ "in_scope": true,
+ "summary": "Hermit: a framework that evolves an external context adapter for a frozen agent and runs eight published context-evolution methods on the same data, judge and sandbox.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Meta-Harness picked the best of 12 candidates on 50 training questions (0.72); it scored 0.640 on 172 test questions against 0.576 for the seed: +6.4 points, 95% bootstrap [+1.2, +11.6], 17 won, 6 lost.",
+   "quote": "It scored 0.640 on 172 test questions, against 0.576 for the seed: +6.4 points, 95% bootstrap [+1.2, +11.6], 17 questions won and 6 lost, one pass.",
+   "limits": "One pass; drop from 0.72 on search to 0.640 on test read as winner's curse (inferred).",
+   "candidates": [
+    "distilled-record-gain-within-noise",
+    "many-comparisons-inflate-the-best",
+    "validation-overstates-held-out-gain",
+    "holdout-matches-the-claim",
+    "optimizer-copies-training-answers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For one model, almost all of the evolved adapter's gain came from the answer's form; every candidate changed only the main context file.",
+   "quote": "The main README says that for GPT-5.6-Luna \"almost all of the gain is the answer's form\". Every candidate changed only `ADAPTER.md`.",
+   "limits": null,
+   "candidates": [
+    "evolved-harness-gain-one-seed",
+    "extra-verify-stage-mostly-recalibrates",
+    "exploits-start-mid-run",
+    "search-from-an-archive",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A score rise may come from fixing output form or run errors, not the capability measured; count those failures separately so a format fix cannot pose as a capability gain.",
+   "quote": "We should log the false-failure and \"tests did not run\" counts separately, so a format gene cannot pose as a detection gene.",
+   "limits": "Inferred lesson, unmeasured.",
+   "candidates": [
+    "skills-fix-execution-not-logic",
+    "regression-set-by-confirmation",
+    "collected-equals-executed",
+    "answers-code-reads-go-through-typed-tools",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolation by evidence: name must-be-absent paths (task data, secrets); a relay inside the sandbox checks and reports them missing before the command runs.",
+   "quote": "takes `probe_absent=[task data, HOME_SECRETS]`; a relay (`sandbox_relay.py`) runs inside before the command and reports that those paths are missing.",
+   "limits": null,
+   "candidates": [
+    "private-or-post-cutoff-tasks",
+    "guard-the-boundary-out-of-reach",
+    "frame-attribute-copied",
+    "bound-eval-sandbox-by-information",
+    "probe-backed-critic",
+    "tests-own-their-data"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Commit every variant as a step, including ones failing the gate, marked invalid; the history keeps the failure as evidence instead of hiding it.",
+   "quote": "A failing adapter is committed with an `[invalid ...]` mark, then a repair commit restores the offending files from the parent",
+   "limits": "Note warns repair-by-restore changes what was scored; for scoring, drop the failed variant rather than patch it.",
+   "candidates": [
+    "append-only-memory",
+    "preregister-runs-keep-failures",
+    "rebuild-repo-as-one-commit",
+    "half-pass-earns-flake-mark",
+    "memory-systems-hurt-by-volume"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic shape gate checks metadata and fixed template files against the root by sha256, so the learner cannot edit the rules it is judged by.",
+   "quote": "The learner cannot edit the rules it is judged by.",
+   "limits": null,
+   "candidates": [
+    "hash-grading-files-at-setup",
+    "deterministic-memory-validator",
+    "rules-as-checks-beat-missable-prose",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store each archive candidate with a digest over paths, exec bits and bytes; re-hash before handing back the best and skip any changed one as tampered.",
+   "quote": "Before handing back the best candidate it re-hashes; a changed one is marked `tampered` and skipped.",
+   "limits": null,
+   "candidates": [
+    "grow-suite-with-discordant-tasks",
+    "hash-bound-doc",
+    "command-regex-then-model-confirm",
+    "precompute-before-the-question",
+    "search-memory-as-tested-factors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The learner's run tool refuses any task id outside train and validation; only the separate eval command runs the test split.",
+   "quote": "The `run_agent` tool refuses any task id outside train and val.",
+   "limits": null,
+   "candidates": [
+    "neutral-eval-workspace-path",
+    "harness-marker-audit",
+    "scan-learned-text-for-training-specifics"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the proposer fixed per-task learning material: input, output, full judge return, cost, tokens and trajectory path, plus gate feedback when the last candidate failed.",
+   "quote": "`tasks/<id>.json` (input, output, full judge return, cost, tokens, trajectory path)",
+   "limits": null,
+   "candidates": [
+    "bounded-correction-rounds",
+    "log-tokens-not-dollars",
+    "history-reread-dominates-cost"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Compare harness or context evolution methods fairly by running them on the same data, judge and sandbox under one loop interface.",
+   "quote": "one framework where eight published context-evolution methods (GEPA, SkillOpt, ACE, Meta-Harness, ReHarness, Harness\u00b2, Continual Harness, MWM) run on the same data, judge and sandbox, so they can be compared fairly.",
+   "limits": null,
+   "candidates": [
+    "paired-difference-comparison",
+    "same-sandbox-for-every-harness",
+    "holdout-matches-the-claim",
+    "judge-refused-transcripts",
+    "cost-beside-accuracy",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Streaming protocols that learn on the test questions must not be reported next to held-out results (case to avoid).",
+   "quote": "Their README says so; we must never report such numbers next to held-out ones.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "summaries-lost-behavior-signal",
+    "optimizer-copies-training-answers",
+    "validation-overstates-held-out-gain",
+    "keep-detectors-out-of-the-objective",
+    "holdout-matches-the-claim"
+   ]
+  }
+ ]
+}

@@ -8,6 +8,7 @@ hubs:
   - {hub: self-improvement-stalls, role: also}
 relations:
   - {to: search-from-an-archive, type: bounds, why: "an archive's best is chosen among many variants, so its score carries selection noise"}
+  - {to: regularize-search-moves, type: overlaps, why: "shared: accepting gains inside noise promotes chance wins; differs: that one constrains each step of a search, not only the final pick"}
 ---
 When many variants are compared, in one round, across rounds, or by rechecking each until it looks good, chance wins add up, so the best looks better than it is. A test sized for one comparison does not cover this.
 
@@ -16,6 +17,8 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - notes/items/arxiv-org-abs-2608-13867.md: retrying a flaky verifier until it passes, without counting attempts, is best-of-n selection on noise (unmeasured)
 - notes/items/arxiv-org-abs-2609-23570.md: keeping the memory record with the best uplift on a reference solver inflates that uplift, so transfer is reported on five held-out solvers (unmeasured)
 - notes/items/arxiv-org-abs-2611-03384.md: an agent proposes trading rules at times it picks from past data, drops weak ones and watches good ones until significant; the gate bounds the chance of ever promoting a null rule
+- notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md: optional best-of-N runs parallel editors under forced strategy hints and keeps the highest raw pass rate, with no significance test (the case to avoid)
+- notes/items/gh-huangshengzebluesky-dsh-harness-evolution.md: a leaderboard compares artifacts across protocols and picks retrospective highs by test score, which is test-set selection (labelled, still the case to avoid)
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility, as a child of small-gaps-need-intervals (adds the many-comparisons mechanism); best-of-archive-climbs-on-noise attached
@@ -25,3 +28,8 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-16 f-b18: holm-across-round-comparisons (technique) attached from codeprobe, DreamBench-SWE and Token Reduction Is Not Cost Reduction (verifier b18: missed item); statement unchanged
 - 2026-11-16 b20: refined with PROMOTE; statement widened from one round to across rounds and repeated looks, since the source measures inflation from monitoring and adaptive births; three findings and three techniques attached
 - 2026-11-16 f-b19: greedy-argmax-beat-structured-gate (evidence-) dropped (verifier b19: the gate tested had no many-comparisons correction); statement unchanged
+- 2026-11-16 b21: refined with the AHE repo; statement unchanged
+- 2026-11-16 b21: overlaps relation to regularize-search-moves added; statement unchanged
+- 2026-11-16 b21: refined with DSH harness evolution; statement unchanged
+- 2026-11-16 b21: adoptions-on-flat-test-scores (evidence+) attached from DSH harness evolution; statement unchanged
+- 2026-11-16 b21: selected-adapter-fell-on-test (evidence+) attached from Hermit; statement unchanged

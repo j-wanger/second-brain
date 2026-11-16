@@ -27,3 +27,4 @@ Recording and organizing are separate jobs done at separate times. Capture cheap
 - 2026-11-16 s2: hub review v2 applied (signed off): hub store-fills-with-the-wrong-things
 - 2026-11-16 b14: refined with Pydantic AI; statement unchanged
 - 2026-11-16 b20: refined with ECC; statement unchanged
+- 2026-11-16 b21: free-observation-then-cluster (technique) attached from dsh-soul; statement unchanged

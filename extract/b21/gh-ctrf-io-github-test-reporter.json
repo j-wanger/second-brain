@@ -1,0 +1,88 @@
+{
+ "source": "notes/items/gh-ctrf-io-github-test-reporter.md",
+ "in_scope": true,
+ "summary": "ctrf-io/github-test-reporter study: a GitHub Action that computes flaky and fail rates from test reports stored as workflow artifacts.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Store every attempt of a re-run under its own name; a flake is then same commit, same leg, attempt 1 failed, attempt 2 passed. Keeping only the latest attempt erases the flake and makes a re-run look clean.",
+   "quote": "\"Highest id wins\" erases the flake signal and makes a re-run look like a clean run.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "record-first-failure-before-retry",
+    "flake-record-keeps-messages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record attempts (including retries) separately from results (one final status per test), so flaked-and-recovered is distinct from failed-for-real.",
+   "quote": "The model separates attempts (including retries) from results (one final status per test).",
+   "limits": null,
+   "candidates": [
+    "per-bug-kill-record",
+    "retry-counts-only-if-rerun-ran"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Defining a flaky test only by retries inside one run misses a test that fails in one run and passes in the next (confirmed by issue #253), and finds zero flakes in a suite without in-run retries.",
+   "quote": "Flakiness is detected only inside one run, from the test runner's own retries. A test that fails in one run and passes in the next is not flaky here (issue #253 confirms this).",
+   "limits": null,
+   "candidates": [
+    "flakiness-entropy-and-flip-rate",
+    "regrade-flip-count"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The baseline and current flaky rates used different denominators (total attempts vs another), so the reported delta between them is not meaningful; use one function per measure.",
+   "quote": "Two formulas for one metric. The baseline flaky rate divides by total attempts (line 501); the current rate uses a different denominator (line 454). The delta between them is not meaningful.",
+   "limits": "Found by code reading, not by a measured wrong report.",
+   "candidates": [
+    "pin-one-metric-definition",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Recomputing insights over all stored full reports on every run hit a 4 GB heap failure on about 1,250 tests (issue #302).",
+   "quote": "Recomputing all history each run from full reports. Issue #302 is a 4 GB heap failure on about 1,250 tests.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Keying history by a test name rewritten between store and compare broke the rate reports (issue #152); key by a stable identifier such as a repo-relative path.",
+   "quote": "Keying history by a name that is rewritten between store and compare. Issue #152 (closed) shows `use-suite-name` broke the rate reports.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "text-log-parsing-misattributes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Filtering run history by branch name alone dropped merge-queue runs from the history (issue #255).",
+   "quote": "A branch-name filter alone. Issue #255: merge-queue runs fell out of history.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A history kept only in expiring CI artifacts is a rolling window; a record that must outlive it needs a durable home (unmeasured).",
+   "quote": "An artifact-only flake history is therefore a rolling window. A record that must outlive it needs a durable home",
+   "limits": "Artifact expiry of 90 days taken from GitHub docs, not checked.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "persist-state-before-context-loss"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -9,6 +9,8 @@ A test run fails if the collected test IDs differ from the executed IDs, and ski
 
 ## Sources
 - notes/items/gh-dagoste-squadra.md: Squadra's parallel test runner writes a started-test journal and a receipt per worker
+- notes/items/gh-int128-parallel-test-action.md: a sharding action fails if a working-tree test file is in no shard; per-job shard computation could otherwise leave a file running nowhere while CI stays green (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from Squadra
+- 2026-11-16 b21: Sources line from parallel-test-action; statement unchanged

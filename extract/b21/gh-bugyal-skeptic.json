@@ -1,0 +1,114 @@
+{
+ "source": "notes/items/gh-bugyal-skeptic.md",
+ "in_scope": true,
+ "summary": "skeptic repo study: a deterministic Go tool that audits coding-benchmark tasks with nop, oracle, partial and repeat controls plus lint.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Validate each benchmark task with known-answer controls: a nop that changes nothing must score 0.0 and the oracle reference solution must score 1.0.",
+   "quote": "Controls are inputs whose correct score is known in advance (README \"How the checks work\"). Nop changes nothing and must score 0.0. Oracle applies the reference solution and must score 1.0.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "known-answer-controls-for-oracle",
+    "reference-solution-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Host failures (full disk, memory kill, blocked network, control error) become ERROR, never a verdict; an oracle failing with network-unreachable output is ERROR unless the task is offline, while a passing nop still stands.",
+   "quote": "A full disk, a memory kill or a blocked network becomes ERROR, never a verdict.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "tri-state-gate-result",
+    "charge-harness-errors-to-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For repeat runs, use a fresh container each time and classify each run alone first, so one errored run makes the task ERROR rather than FLAKY; only then compare scores exactly, any difference meaning FLAKY.",
+   "quote": "Each run is classified alone first, so one errored run makes the task ERROR, not FLAKY. Only then are scores compared exactly; any difference is FLAKY.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "small-gaps-need-intervals",
+    "drop-tasks-unstable-over-reruns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Apply the solution first and copy the tests in afterwards, so the solution can never see or edit them.",
+   "quote": "the solution is applied first, then tests are copied in, so the solution can never see or edit them.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "reverse-apply-agent-tests",
+    "grade-in-a-separate-container"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every control always writes stdout, stderr, combined output, exit code and reward, even when empty, because empty output is itself evidence.",
+   "quote": "Every control always writes stdout, stderr, combined output, exit code and reward, even when empty: \"the test printed nothing is itself evidence\".",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "results-via-file-not-stdout"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A task is reported clean only if its oracle actually ran; otherwise it is labelled unproven, not clean.",
+   "quote": "A task is CLEAN only if the oracle actually ran; otherwise it is NO_ORACLE, \"unproven, not clean\".",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "ran-flag-and-vacuity-guard"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A partial control (reference patch with one hunk withheld) on 60 SWE-bench Verified instances gave 11 flags, only 2 real weak tests; most flags were cleanup or behaviour-preserving refactors.",
+   "quote": "on 60 SWE-bench Verified instances, 11 flags, 2 real weak tests (precision 2 of 11). Most flags were cleanup or behaviour-preserving refactors.",
+   "limits": "Author calls it a ceiling: deciding a withheld refactor is equivalent is undecidable in general; coverage instrumentation named as the only real way up.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "edit-flags-were-cleanup",
+    "minimise-patch-by-removal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 55 scored SWE-bench Verified tasks nop and oracle controls found nothing; all real findings came from lint (3 Terminal-Bench tasks ship answers in-image) and the partial control.",
+   "quote": "on 55 scored SWE-bench Verified tasks the nop and oracle controls found nothing. All real findings came from lint (3 Terminal-Bench tasks ship answers in-image) and the partial control.",
+   "limits": "Controls catch wiring mistakes, not weak tests; clean controls are not proof of a good grader.",
+   "candidates": [
+    "known-answer-controls-for-oracle",
+    "lint-task-image-for-test-leaks",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Statically lint each task for solution or test folders inside the Docker build context without a .dockerignore, and for instruction text linking to the fixing PR.",
+   "quote": "finds `solution/` or `tests/` inside the Docker build context without a `.dockerignore`, and instruction text linking to the fixing PR.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "lint-task-image-for-test-leaks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When diffing task results between versions, a regression is a task that gained a failure mode; moves to or from ERROR are reported as could-not-compare, never as regressions.",
+   "quote": "a regression is a task that gained a failure mode; moves to or from ERROR are \"could not compare\", never a regression.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "pass-set-diff"
+   ]
+  }
+ ],
+ "none_reason": null
+}

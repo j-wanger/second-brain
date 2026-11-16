@@ -19,7 +19,7 @@ Report a result per question or task class, not as one combined score. Weights a
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md: grade new-behavior tests and earlier-held regression tests as separate counts, and code quality as its own axis, not folded into one number (unmeasured)
 - notes/items/arxiv-org-abs-2408-03314.md: report a variant's effect per difficulty bin; one that helps only hard items can show no pooled effect and be dropped (inferred)
 - notes/items/arxiv-org-abs-2509-09853.md: SWE-Effi folds cost into an area under a capped curve whose arbitrary cap changes rankings (the case to avoid)
-- +2 more like these: notes/items/testdesiderata-com.md (test properties side by side, unmeasured); notes/items/gh-boyter-scc.md (test and source lines counted apart, unmeasured)
+- +3 more like these: notes/items/testdesiderata-com.md (test properties side by side, unmeasured); notes/items/gh-boyter-scc.md (test and source lines counted apart, unmeasured); notes/items/gh-facebookresearch-swe-sweep.md (micro-average beside unweighted mean and ungated score, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
@@ -42,3 +42,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-16 b16: Implementations list passed 8 lines; testdesiderata and scc lines moved to a counted tail, content kept
 - 2026-11-16 b18: timed-out-runs-still-passed (evidence+) attached from Harness or Model?; statement unchanged
 - 2026-11-16 b20: evolved-prompts-mixed-per-benchmark (evidence+) attached from OpenEvolve; statement unchanged
+- 2026-11-16 b21: refined with SWE-sweep (counted line); statement unchanged

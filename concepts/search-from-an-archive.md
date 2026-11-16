@@ -14,14 +14,14 @@ relations:
 When an agent searches over its own harness or prompts, keep varied variants in an archive and draw parents from it, weighting good and little-explored ones, rather than only improving the current best. Whether it beats greedy search is disputed.
 
 ## Implementations
-- notes/items/arxiv-org-abs-2505-22954.md: Darwin Godel Machine keeps every agent that compiles as a chain of patches and samples parents by score times a bonus that decays with each child
+- notes/items/arxiv-org-abs-2505-22954.md, notes/items/gh-jennyzzt-dgm.md: Darwin Godel Machine keeps every agent that compiles as a chain of patches and samples parents by score times a bonus decaying per child
 - notes/items/arxiv-org-abs-2507-19457.md: GEPA keeps every candidate that leads on some validation instance, prunes dominated ones, and samples parents by how many instances each leads; merging two descendants of a shared ancestor added about 2%
-- notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness keeps every candidate's code, scores and traces on disk with no selection rule; the proposer chooses what to copy (unmeasured)
+- notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness keeps every candidate's code, scores and traces with no selection rule; the proposer picks (unmeasured)
 - bound: notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: a ported archive loop's gain was mostly one obvious fix and partly selection noise
 - notes/items/arxiv-org-abs-2510-09023.md: an attack search keeps a MAP-Elites grid binned by length and diversity, one elite per cell, and a mutator sees eight sampled past candidates with scores
 - notes/items/arxiv-org-abs-2506-13131.md: AlphaEvolve keeps programs in a MAP-Elites grid mixed with islands, has a cheap model propose in volume and a stronger one rarely, and co-evolves its prompts scored by the same evaluator
 - notes/items/arxiv-org-abs-2509-19349.md: ShinkaEvolve keeps an island archive, samples parents by weight and, when no correct program exists, repairs an incorrect one; it reached circle packing in fewer than 150 evaluations
-- +1 more like these: notes/items/gh-algorithmicsuperintelligence-openevolve.md (island grids, unmeasured)
+- +3 more like these: notes/items/gh-algorithmicsuperintelligence-openevolve.md (island grids, unmeasured); notes/items/gh-human-agent-society-reef.md (archive committed per step); notes/items/gh-jennyzzt-dgm.md (selector bugs, avoid)
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine; no hub's problem fits (closest store-fills-with-the-wrong-things); proposal self-improvement-stalls
@@ -42,3 +42,6 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 b20: refined with OpenEvolve; Sources lines on staged-evaluation and novelty-rejection-before-evaluation; statement unchanged
 - 2026-11-16 f-b19: improver-repeated-own-proposals (evidence+) dropped and folded into count-repeat-proposals-by-hash (verifier b19: the source does not tie the repeats to a missing archive); statement unchanged
 - 2026-11-16 f-b19: lineage-versus-feedback factorial counted line moved to the new idea build-on-the-surviving-parent, and parent-inheritance-beat-seed-reset detached to it (verifier b19, logs 2282-2283: the winning arm rewrites the greedy best so far, the foil this idea argues against, and neither arm keeps an archive); contrasts relation added; statement unchanged
+- 2026-11-16 b21: stall-slot-for-untried-component (technique) attached from RRSI; statement unchanged
+- 2026-11-16 b21: refined with Reef (counted line); statement unchanged
+- 2026-11-16 b21: DGM repo study added to the DGM Implementations line (patch-chain lineage) and the counted line (unchecked selection code); statement unchanged

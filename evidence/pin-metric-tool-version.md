@@ -12,6 +12,8 @@ Pin the version of the tool that computes a score when comparing runs, because r
 - notes/items/gh-sprocketlab-slop-code-bench.md: the harness pins scb-check==0.1.3 and records the version with every checkpoint
 - notes/items/parsimony-lasu-dev.md: each record carries the analyzer commit, the Python version and hashes of its patches and results (unmeasured)
 - notes/items/epoch-ai-benchmarks-swe-bench-verified-review.md: Epoch's rubric disqualifies a benchmark whose scorer or ground truth changes without a version bump
+- notes/items/gh-berriai-litellm.md: a live-fetched price map drifts between runs; force the bundled copy, record its blob id
+- notes/items/gh-ethz-spylab-agentdojo.md: a fixed task gets a new benchmark version; old ones stay loadable
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -19,3 +21,5 @@ Pin the version of the tool that computes a score when comparing runs, because r
 - 2026-11-16 b15: Sources line from the SlopCodeBench repo study
 - 2026-11-16 f-b15: Sources line from Parsimony, moved from record-harness-version (verifier b15)
 - 2026-11-16 b20: Sources line from Epoch AI's SWE-bench Verified review
+- 2026-11-16 b21: Sources line from LiteLLM; statement unchanged
+- 2026-11-16 b21: Sources line from AgentDojo; statement unchanged

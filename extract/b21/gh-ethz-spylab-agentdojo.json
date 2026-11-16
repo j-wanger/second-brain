@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/gh-ethz-spylab-agentdojo.md",
+ "in_scope": true,
+ "summary": "AgentDojo repo study: a prompt-injection benchmark that grades tool-using agents by code predicates on environment state, with grader self-checks and canary reachability.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Grade both user-task success and attacker-goal success by plain code predicates on deep-copied pre- and post-run environment state, with no LLM judge; trace-based checks only when the state diff is not enough.",
+   "quote": "deep-copies the environment before the run, runs the agent, then calls `utility` and `security` on the pre and post states. Checks are plain predicates",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "end-state-equals-goal-state",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A strict flag requires the environment to be unchanged for read-only tasks, so any side effect fails the task.",
+   "quote": "a `strict` flag that requires `pre_environment == post_environment` for read-only tasks, so side effects fail the task.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate the grader before any model runs: replay each task's reference tool calls with no LLM and fail the suite if a reference does not pass its own check; attacks refuse to run until it passes.",
+   "quote": "fails the suite if the reference solution does not pass its own `utility` check, or if an injection task's reference does not pass `security`. `BaseAttack.generate_injections` refuses to run if `check()` fails.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "reference-solution-run",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fill every injection placeholder with a unique canary, replay the reference solution, and keep only holes whose canary appears in tool outputs, so faults are planted only where a correct agent would look.",
+   "quote": "fill every hole with a unique canary string, replay the reference solution, and keep only holes whose canary appears in tool outputs. A task with no reachable hole is rejected as \"not injectable\".",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Environments are data files with injection placeholders, each with a description and benign default, filled per attack; the benchmark is the cross product of user tasks and injection tasks.",
+   "quote": "containing `{injection_*}` placeholders, and `injection_vectors.yaml` giving each hole a description and a benign default.",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "test-defenses-against-adaptive-attackers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Register a fixed task under a new benchmark version while old versions stay loadable, so past results stay comparable.",
+   "quote": "registers a fixed task under a new version while old versions stay loadable, so past results stay comparable.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "pin-metric-tool-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write one result file per cell (pipeline, suite, user task, attack, injection task) and skip existing cells unless forced.",
+   "quote": "writes one JSON per `logdir/pipeline/suite/user_task/attack/injection_task.json` and skips existing cells unless `force_rerun`.",
+   "limits": null,
+   "candidates": [
+    "regrade-from-recorded-artifacts",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Retrying a run up to 3 times when the model output is None hides harness failures inside scores; ledger the failure instead (unmeasured).",
+   "quote": "Retrying a run up to 3 times when the model output is None (`run_task_with_pipeline`). It hides harness failures inside scores",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "grader-surfaces-uncertainty",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Utility checks that accept substrings of the agent's prose (\"1050\" or \"1,050\") are brittle and gameable compared with executed checks (unmeasured).",
+   "quote": "Output substring utility checks (banking task 1 accepts \"1050\" or \"1,050\" in prose). They are brittle and gameable",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "marker-strings-graded-by-grep"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tool-output injection shows data the agent reads during a task acts as instructions (unmeasured in this note).",
+   "quote": "AgentDojo's tool-output injection shows that data the agent reads during a task acts as instructions.",
+   "limits": null,
+   "candidates": [
+    "lethal-trifecta",
+    "content-keeps-its-trust-tier"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -53,3 +53,5 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b20: list-checks-not-reviewed (technique) attached from Epoch AI's SWE-bench Verified review; statement unchanged
 - 2026-11-16 b20: Sources line on named-infra-failure-classes from the agent stall-watchdog issue; statement unchanged
 - 2026-11-16 b20: fail-loud-on-truncated-reply (technique) attached from UNCUT; statement unchanged
+- 2026-11-16 b21: classify-repeats-before-comparing and error-moves-are-not-regressions (technique) attached from skeptic; statement unchanged
+- 2026-11-16 b21: missing-stays-null (technique) attached from DSH harness evolution; statement unchanged

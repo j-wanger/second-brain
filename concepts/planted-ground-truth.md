@@ -18,6 +18,8 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - notes/items/arxiv-org-abs-2605-20926.md: MemConflict plants conflicts at chosen distances with distractors inside the span, but an LLM judges the gold memory's rank instead of matching an ID (the case to avoid)
 - notes/items/gh-openqodex-openqodex.md: a reviewer vendor scores recall on its own planted bugs with its own word matcher, so the plants may be written to be found (the case to avoid, inferred)
 - notes/items/arxiv-org-abs-2605-20744.md: Hack-Verifiable Environments plants known shortcuts (a hidden solution file, buggy game code, a leaked prompt) among decoy files and counts any use with a code check, so hacks are counted by construction
+- notes/items/gh-ethz-spylab-agentdojo.md: environments are data files with placeholders, each with a description and benign default, filled per attack; the benchmark is every user task crossed with every injection task (unmeasured)
+- notes/items/gh-harbor-framework-terminal-bench-2.md: a setup script plants the defect, such as a commit left on a detached HEAD, and the verifier compares file hashes against the planted versions (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -36,3 +38,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-16 b17: refined with Hack-Verifiable Environments; statement unchanged
 - 2026-11-16 b18: random-literals-in-planted-items and admit-item-only-if-needed (technique) attached from DreamBench-SWE; statement unchanged
 - 2026-11-16 b20: trap-strength-precheck (technique) and Sources line on hidden-requirement-status from ECC; statement unchanged
+- 2026-11-16 b21: refined with AgentDojo; statement unchanged
+- 2026-11-16 b21: plant-only-where-reached (technique) attached from AgentDojo; statement unchanged
+- 2026-11-16 b21: mine-bugs-at-peak-release (technique) attached from SWE-sweep; statement unchanged
+- 2026-11-16 b21: refined with Terminal-Bench 2.0; statement unchanged

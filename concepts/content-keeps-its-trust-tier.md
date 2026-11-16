@@ -16,6 +16,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - notes/items/arxiv-org-abs-2610-29869.md: Compaction Laundering: harnesses that flatten typed messages into one string with in-band role labels let a forged user line in tool output become a recorded user instruction after compaction; role-typed harnesses do not (the case to avoid)
 - notes/items/earendil-com-posts-compaction-in-pi.md: the model-written compaction summary goes back in as a user-role message (the case to avoid; unmeasured)
 - notes/items/gh-anthropics-claude-code-action.md: the prompt puts PR body, comments, changed files and the trigger comment in separate XML-tagged sections apart from custom instructions (unmeasured)
+- notes/items/gh-ethz-spylab-agentdojo.md: a benchmark built on injections placed in tool output, since data the agent reads mid-task acts as instructions (unmeasured in the note)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -23,3 +24,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-16 b20: refined with How Compaction Works in Pi; statement unchanged
 - 2026-11-16 b20: refined with the Claude Code GitHub Action; restore-config-from-trusted-base (technique) attached; statement unchanged
 - 2026-11-16 f-b19: harness-text-in-user-role detached (verifier b19: the harness's own text in user and assistant roles is not tool, file or web output promoted); statement unchanged
+- 2026-11-16 b21: refined with AgentDojo; statement unchanged

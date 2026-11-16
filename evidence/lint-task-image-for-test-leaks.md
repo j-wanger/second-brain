@@ -8,6 +8,8 @@ Before a task is admitted, deterministic checks require a canary string, a Docke
 
 ## Sources
 - notes/items/arxiv-org-abs-2601-11868.md: Terminal-Bench 2.0 CI checks (B.2); the COPY rule is in Harbor's lint code, not the paper
+- notes/items/gh-bugyal-skeptic.md: static lint flags solution/ or tests/ inside the Docker build context with no .dockerignore, and instruction text linking to the fixing PR
 
 ## History
 - 2026-11-16 b17: created from Terminal-Bench 2.0
+- 2026-11-16 b21: Sources line from skeptic; statement unchanged

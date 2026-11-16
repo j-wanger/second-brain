@@ -8,6 +8,8 @@ Sample only cases where the check can bite, such as tasks whose reference really
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-16067.md: vacuity guards in the oracle audit
+- notes/items/gh-bugyal-skeptic.md: a task is CLEAN only if its oracle actually ran; otherwise NO_ORACLE, unproven, not clean
 
 ## History
 - 2026-11-16 b18: created from When Agent Evaluation Becomes Unreliable
+- 2026-11-16 b21: Sources line from skeptic; statement unchanged
