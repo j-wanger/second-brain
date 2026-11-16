@@ -23,3 +23,4 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - 2026-11-16 b11: overlaps relation to tests-own-their-data added; statement unchanged
 - 2026-11-16 b12: overlaps relation to small-shards-localize-failures added; statement unchanged
 - 2026-11-16 b14: bounded with the ExecCritic repo; statement unchanged
+- 2026-11-16 b15: freezing-stages-beat-final-check (evidence+) attached from veriker admit-only-what-rederives; statement unchanged

@@ -17,6 +17,8 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/arxiv-org-abs-2607-03691.md: 35 releases of one coding-agent harness run with the model fixed and self-hosted, so no silent provider updates
 - notes/items/arxiv-org-abs-2610-38610.md: each recorded repair score names its executor (model id, harness version, decoding settings), so scores go stale when the model behind a pinned name changes (unmeasured)
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md: reasoning effort changes cost 2-4x and outcome direction by model, so pin it beside the model in the run record and treat any change as a new baseline (unmeasured)
+- notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md: when the harness decides a task is done, the human becomes a messenger, so changes to the loop itself are to be kept legible (unmeasured, no mechanism given)
+- notes/items/parsimony-lasu-dev.md: each record carries hashes of its patches and results, the analyzer commit and the Python version; the task population is frozen before scores are viewed (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -26,3 +28,6 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b13: pin-the-verifier (technique) attached; statement unchanged
 - 2026-11-16 b14: refined with the SlopCodeBench post; statement unchanged
 - 2026-11-16 b14: frame-attribute-copied (evidence+) attached from Pydantic AI; statement unchanged
+- 2026-11-16 b15: refined with Ronacher's The Coming Loop; statement unchanged
+- 2026-11-16 b15: refined with Parsimony; statement unchanged
+- 2026-11-16 b15: log-compaction-per-run (technique) attached from OpenAI's compaction-summary misalignment reports; statement unchanged

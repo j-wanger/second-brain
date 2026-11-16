@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/parsimony-lasu-dev.md",
+ "in_scope": true,
+ "summary": "A summary of Parsimony, an open benchmark that scores how much code agents add per fix, computed from published benchmark patches.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Coding benchmarks report solve rate and cost but do not penalize a fix that adds far more code than needed; report a code-footprint number beside correctness.",
+   "quote": "They do not penalize a fix that adds far more code than it needs.",
+   "limits": null,
+   "candidates": [
+    "passing-code-still-erodes",
+    "cost-beside-accuracy",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across benchmark boards with 26+ models, models that write more code also solve more tasks (Spearman 0.33 to 0.60).",
+   "quote": "Models that write more code also solve more tasks (Spearman 0.33 to 0.60 on boards with 26+ models).",
+   "limits": "Correlation only; smaller is not always better.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "erosion-barely-predicts-outcomes",
+    "failing-runs-spend-more"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure patch footprint as net added syntax units: parse before/after (AST, docstrings removed), align units with an exact Myers diff, so formatting, comments and name length cost nothing; each block adds one unit.",
+   "quote": "Punctuation, comments, formatting and name length are free.",
+   "limits": "Falls back to approximation past 500 edits; counts size, not reuse.",
+   "candidates": [
+    "net-change-from-two-tree-counts",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A patch that does not apply or parse is recorded as an error/unknown, never as zero.",
+   "quote": "A patch that does not apply is recorded as an error, never as zero.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "silent-instrument-errors",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decide file status (generated, scope) only from the base commit, so a patch cannot exclude itself from measurement by adding a header.",
+   "quote": "Only the base commit's header decides \"generated\", so a patch cannot hide itself by adding the header.",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "count-only-failures-the-change-caused"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rank models by a same-task ratio: net units on solved tasks divided by peers' mean on the same tasks, counting a task only if at least 3 other models solved it, with 1,000-draw task-bootstrap ranges.",
+   "quote": "A task counts only if at least 3 other models solved it. Ranges come from a 1,000-draw task bootstrap.",
+   "limits": "Built for cross-model task-mix confounding; paired runs on same tasks need only a paired difference.",
+   "candidates": [
+    "paired-difference-comparison",
+    "small-gaps-need-intervals",
+    "normalize-per-task-deviation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adversarial validation on about 22 crafted edits: formatting/comments give 0, a guard clause +14, delegating to a helper −10, but deleting a required validation also −14, and a hardcoded test-input hack costs the same as a general fix.",
+   "quote": "Deleting a required validation also gives −14, a listed limitation. A hardcoded test-input hack costs the same as a general fix.",
+   "limits": "Crafted edits only; listed as metric limitations.",
+   "candidates": [
+    "observed-coding-reward-hacks",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not select on code footprint alone: it rewards deleting needed checks and test-shaped hacks; use it as a reported column or tie-breaker gated on correctness.",
+   "quote": "As a fitness term it would reward deletion and test-shaped hacks. Use it only as a tie-breaker or a reported column, gated on holdout pass.",
+   "limits": "Note's recommendation from the author's data.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "no-weighted-composite-score",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Freeze the task population before any scores are viewed, and record hashes of patches, results and analyzer version with each record.",
+   "quote": "`parsimony/release.py` freezes the task population before scores are viewed.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "cross-fit-select-and-score",
+    "many-comparisons-inflate-the-best"
+   ]
+  }
+ ],
+ "none_reason": null
+}

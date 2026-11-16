@@ -58,3 +58,8 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b14: refined with pi-verified-goal (counted line); Meta-Harness line folded into the count for room, content kept; statement unchanged
 - 2026-11-16 b14: MTL and ExecCritic lines folded into the count for room, content kept; statement unchanged
 - 2026-11-16 b14: refined with OpenQodex (counted line); Reflexion line folded into the count for room, content kept; statement unchanged
+- 2026-11-16 b15: hack-diff-scan gained a Sources line from smixs/code-quality; statement unchanged
+- 2026-11-16 b15: self-review-recovered-none (evidence+) and ratchet-the-check (technique) attached from veriker admit-only-what-rederives; statement unchanged
+- 2026-11-16 b15: hack-diff-scan gained a Sources line from Ronacher's The Coming Loop; statement unchanged
+- 2026-11-16 b15: scope-decided-by-base (technique) attached from Parsimony; statement unchanged
+- 2026-11-16 b15: judge-labels-split-and-revalidated (technique) attached from Arize's agent-evals tutorial; statement unchanged

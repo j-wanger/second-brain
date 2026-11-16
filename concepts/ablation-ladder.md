@@ -51,3 +51,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 b14: refined with pi-subagent-manager (counted line); statement unchanged
 - 2026-11-16 b14: refined with rtk (counted line); AGENTS.md-study line folded into the count for room, content kept; statement unchanged
 - 2026-11-16 b14: pi-subagent-manager tail entry shortened for room, content kept; statement unchanged
+- 2026-11-16 b15: content-free-turn-control (technique) attached from the SWE-agent review_on_submit_m study; statement unchanged

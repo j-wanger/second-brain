@@ -1,0 +1,93 @@
+{
+ "source": "notes/items/2020-icse-conferences-org-details-icse-2020-software-engineering-in-practice-2-m.md",
+ "in_scope": true,
+ "summary": "A summary of Apple's ICSE-SEIP 2020 paper modeling flakiness as a per-test score, with follow-up evidence from Gruber et al.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Where some flakiness never goes away, treat it as a per-test score tracked over time with a confidence, used to rank what to fix and spot trend changes, not a target of zero.",
+   "quote": "The authors make flakiness a score per test, tracked over time with a confidence, used to rank what to fix and to spot trend changes.",
+   "limits": null,
+   "candidates": [
+    "flaky-tests-are-common",
+    "rerun-failures-on-same-code",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score flakiness inside a version (runs with unchanged code, data and config): entropy of the pass rate and flip rate between consecutive runs; combine versions by mean or an exponentially weighted average (decay 0.1).",
+   "quote": "a set of runs where code, data and configuration do not change. All scoring starts inside one version",
+   "limits": "Decay tuned on Apple's data.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "rerun-kind-not-count",
+    "regrade-flip-count"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Apple's flakiness models claimed near-perfect ranking accuracy and \"reduced flakiness by 44% with less than 1% loss in fault detection\"; deployed on two large services, they found two root causes that were fixed.",
+   "quote": "reduced flakiness by 44% with less than 1% loss in fault detection",
+   "limits": "Full text closed; how the 44% was achieved (fixing, excluding or demoting tests) is unverified.",
+   "candidates": [
+    "flaky-tests-are-common",
+    "failed-build-detection-loss",
+    "reduced-suites-miss-real-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 200 labelled industrial tests, flip rate across changing commits scored F1 62.5% unweighted and 68.8% with best decay, while a plain never-five-failures-in-a-row rule scored 67.3%; the threshold moved 21% between folds.",
+   "quote": "Flip rate across changing commits scored F1 62.5% unweighted and 68.8% with the best decay. A plain \"never five failures in a row\" rule scored 67.3%.",
+   "limits": "200 labelled tests from one follow-up study; threshold unstable (21% relative SD between folds).",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "breaks-repeat-flakes-do-not",
+    "all-flaky-model-scored-high-f1"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Count flakes only from reruns at the same commit; flips across consecutive commits also include real regressions and their fixes.",
+   "quote": "Real regressions and their fixes also flip. Gruber's results show this signal alone is no better than a simple rule. Count flakes only from same-commit reruns.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "rerun-kind-not-count",
+    "count-only-failures-the-change-caused"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without same-version reruns each version holds one run, so entropy is always 0; with two attempts entropy and flip rate give the same answer.",
+   "quote": "without same-version reruns, each version holds one run, so entropy is always 0.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rerun an unchanged agent on the same cells and compute per-cell entropy; cells that flip under no change are noise, counted before any significance test.",
+   "quote": "A cell that flips under an unchanged context is grader or agent noise.",
+   "limits": "Inferred and untested.",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "single-run-cells-flip-both-ways",
+    "regrade-flip-count"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not use a fixed flake threshold or use the score to filter failures; rank and show counts instead.",
+   "quote": "Gruber's flip-rate threshold moved 21% between folds. Rank and show counts instead.",
+   "limits": "Note's recommendation.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "checks-judged-by-action"
+   ]
+  }
+ ],
+ "none_reason": null
+}

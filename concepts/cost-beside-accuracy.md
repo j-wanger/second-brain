@@ -17,6 +17,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - notes/items/arxiv-org-abs-2610-36952.md: a reasoning-cost study reports thinking tokens (median per run, mean over five runs) beside paired accuracy for code generation and bug fixing
 - notes/items/arxiv-org-abs-2606-29914.md: MemDelta records each memory arm's write-path cost (ingest time, calls, dollars) beside accuracy and uses matched instances for costly arms
 - notes/items/anthropic-com-engineering-building-effective-agents.md: voting, running the same task several times and combining outputs, may raise a catch rate by volume alone, so it is scored on efficiency too (inferred)
+- notes/items/konghq-com-blog-engineering-how-we-used-agentic-ai-to-fix-kong-gateways-flakiest.md: reports 12 of 15 flaky tests fixed beside 4 to 5 hours and 100k to 200k tokens each, but no dollar cost or baseline (self-report)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -32,3 +33,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b14: test-feedback-raised-pass-at-high-cost (evidence+) attached from Commit0; statement unchanged
 - 2026-11-16 b14: effort-change-flipped-by-model (evidence+) attached from the SlopCodeBench post; statement unchanged
 - 2026-11-16 b14: cheapest-run-passed-more (evidence+) attached from the SlopCodeBench post; statement unchanged
+- 2026-11-16 b15: refined with Kong's flaky-test post; statement unchanged

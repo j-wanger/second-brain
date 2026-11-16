@@ -15,9 +15,11 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - notes/items/arxiv-org-abs-2605-21384.md: SpecBench agents saturate the visible suite while hidden suites, which add no requirement beyond the spec, score lower; hidden tests are scored per step but never fed back
 - notes/items/arxiv-org-abs-2609-01345.md: a cascade fine-tunes its cheap model on a verifier's rejections; only errors the verifier detects are removed, so every in-loop metric improves while delivered error stays at about the initial wrong mass times the blind-spot rate; an exact oracle only measures
 - notes/items/gh-commit-0-commit0.md: the agent's feedback loop runs the same test files the score uses, so the score measures fixing toward visible tests, not correctness (the case to avoid)
+- bound: notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md: harness loops suit output that is disposable or a mechanical translation a test can check (ports, performance search, security scans, research), not lasting code (opinion, unmeasured)
 
 ## History
 - 2026-11-16 b13: created from the SWE-bench test-overfitting study, as a child of self-correction-needs-external-signal (adds that the signal used to stop the loop cannot also judge it)
 - 2026-11-16 b13: refined with SpecBench; two-kind-hidden-suites, visible-test-literals-in-code (techniques), visible-gap-grows-with-size, search-picked-lookup-table-hack and visible-composition-tests-mixed attached; statement unchanged
 - 2026-11-16 b13: refined with the cheap-verifier cascade paper; statement unchanged
 - 2026-11-16 b14: refined with Commit0; statement unchanged
+- 2026-11-16 b15: bounded with Ronacher's The Coming Loop; statement unchanged

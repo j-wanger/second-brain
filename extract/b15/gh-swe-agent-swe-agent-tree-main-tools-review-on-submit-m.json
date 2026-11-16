@@ -1,0 +1,96 @@
+{
+ "source": "notes/items/gh-swe-agent-swe-agent-tree-main-tools-review-on-submit-m.md",
+ "in_scope": true,
+ "summary": "Code study of SWE-agent's review_on_submit_m bundle, which intercepts the agent's submit, gives it one bounded extra turn with its diff and a checklist, then submits.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Intercept the agent's done claim and give it a bounded number of extra turns (one by default, counter reset per attempt) carrying its own diff and a checklist, then let submission pass through.",
+   "quote": "The bundle catches the moment the agent claims it is done and gives it one more turn with its own diff and a short checklist.",
+   "limits": "No ablation of the review stage found in the repo or docs; value unverified.",
+   "candidates": [
+    "probe-backed-critic",
+    "results-via-file-not-stdout",
+    "defaulting-judge-passed-baselines",
+    "one-change-per-variant",
+    "enforce-advice-at-action-points",
+    "feedback-names-the-failure",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Error exits (cost limit, context overflow, timeouts, API errors) autosubmit the diff and skip the review entirely, so the runs most likely to be messy go unreviewed (the case to avoid).",
+   "quote": "On cost limit, context overflow, timeouts, forfeit, API or runtime errors, `attempt_autosubmission_after_error` (`sweagent/agent/agents.py`, line 823) runs the git diff itself and force-reads the patch. No review message is shown.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "guard-fails-closed",
+    "clean-context-reviewer-reports",
+    "named-infra-failure-classes",
+    "guard-the-boundary-out-of-reach",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The checklist asks the model to confirm things a script could test, and the counter advances even if the agent did nothing; running the checks and returning only failures is the deterministic alternative (the case to avoid).",
+   "quote": "SWE-agent asks the model to confirm things a script could test, such as whether test files changed. Its counter advances even if the agent did nothing.",
+   "limits": "Inferred alternative; not measured.",
+   "candidates": [
+    "crashes-never-forgiven-by-retry",
+    "no-weighted-composite-score",
+    "prior-driven-checks-cannot-fail",
+    "self-written-lessons-rarely-change-behavior",
+    "deterministic-baseline-first",
+    "grade-by-world-evidence",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Gate state (the review counter) sits in a file inside the agent's sandbox, so the agent could reset or advance it (the case to avoid).",
+   "quote": "The counter sits in a file inside the sandbox, so the agent could reset or advance it (inferred possible, not observed).",
+   "limits": "Inferred possible, not observed.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "build-on-what-the-workspace-holds",
+    "planted-ground-truth",
+    "no-weighted-composite-score",
+    "guard-the-boundary-out-of-reach",
+    "limits-outside-the-agent",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A stop-time review mixes two effects, an extra turn and the message content; testing it honestly needs a control arm that only asks the agent to submit again.",
+   "quote": "the bundle mixes two effects, one extra turn and the checklist content. An honest test needs a control message that says only \"submit again to confirm\".",
+   "limits": "Proposed design, not run.",
+   "candidates": [
+    "random-retrieval-arm",
+    "lint-changed-lines-only",
+    "length-matched-placebo-text",
+    "count-feedback-rounds",
+    "ablation-ladder",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "README and config comments disagreed with the code on how submission works; the code was checked and won (prose drifts from code).",
+   "quote": "Two doc mismatches, verified in code.",
+   "limits": null,
+   "candidates": [
+    "blank-comments-before-code-regex",
+    "prepush-reads-head-not-pushed-refs",
+    "guard-the-boundary-out-of-reach",
+    "rules-as-checks-beat-missable-prose",
+    "derived-knowledge-checkable-against-origin",
+    "hand-notes-hold-what-rarely-changes",
+    "note-what-the-record-lacks"
+   ]
+  }
+ ],
+ "none_reason": null
+}

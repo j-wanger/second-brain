@@ -9,6 +9,8 @@ Reproduce a flake under load before fixing it (96 copies on 32 cores, or CPU cap
 
 ## Sources
 - notes/items/gh-oven-sh-bun-blob-main-test-flaky-tests-txt.md: Bun's fix lanes; one test reported
+- notes/items/konghq-com-blog-engineering-how-we-used-agentic-ai-to-fix-kong-gateways-flakiest.md: the note recommends measuring the base rate under suite-like parallel load before the fix (inferred); Kong's orchestrator first downloads the test's recent failure logs
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list
+- 2026-11-16 b15: Sources line from Kong's flaky-test post; statement unchanged

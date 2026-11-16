@@ -16,3 +16,4 @@ Applied to a zero count: no events in n independent trials does not mean no risk
 
 ## History
 - 2026-11-16 b12: created from the zero-numerators paper as a child of small-gaps-need-intervals (an interval for the case people read as no risk)
+- 2026-11-16 b15: pass-streak-accepts-flake-fix (technique) and wrong-fix-failed-the-streak (evidence+) attached from Kong's flaky-test post; statement unchanged

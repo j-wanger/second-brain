@@ -1,0 +1,177 @@
+{
+ "source": "notes/items/gh-tintinweb-pi-subagents.md",
+ "in_scope": true,
+ "summary": "Code study of pi-subagents, a pi extension adding Claude-Code-style subagents with explicit control over each child's context, turn limits, gated workflow children and a resumable journal.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Child agents never auto-load project context files; parent context reaches a child only through explicit modes (append parent prompt, or inherited conversation).",
+   "quote": "Children never auto-load AGENTS.md or CLAUDE.md. Parent context reaches a child only through append mode or `inherit_context`.",
+   "limits": null,
+   "candidates": [
+    "fixture-grounded-setup",
+    "small-always-loaded-layer",
+    "explicit-context-per-arm",
+    "trust-gate-project-skills",
+    "keep-loaded-context-small",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When passing a parent conversation to a child, flatten it to user and assistant text plus compaction summaries and drop all tool results.",
+   "quote": "It keeps user and assistant text and compaction summaries, and drops all tool results.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "raw-value-summary-key",
+    "cue-once-requirements-lost-in-compaction",
+    "write-provenance-gate",
+    "raw-traces-beat-summaries-for-optimizer",
+    "share-full-traces-between-agents",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put the parent's system prompt first and verbatim in the child prompt so the provider can reuse the cached prefix, then append child-specific blocks; cut the parent prompt before its skills section to avoid duplicated or unwanted skills.",
+   "quote": "puts the parent's system prompt first, verbatim, so the provider can reuse the cached prefix",
+   "limits": "Append mode also injects a hard-coded rules block into every child, an unmeasured confound.",
+   "candidates": [
+    "staged-evaluation",
+    "optimizer-copies-training-answers",
+    "preregister-runs-keep-failures",
+    "rule-in-the-cache-key",
+    "keep-loaded-context-small",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-agent memory file injected with a cap of the first 200 lines; agents without write tools get it read-only; symlinks refused.",
+   "quote": "Only the first 200 lines are injected. Agents without write tools get it read-only. Symlinks are refused.",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "limits-outside-the-agent",
+    "absent-everything-control",
+    "agent-writable-state-is-attack-surface",
+    "keep-loaded-context-small",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Turn limit held by the runner: at maxTurns it steers the agent once with a wrap-up message, then hard-aborts after 5 grace turns.",
+   "quote": "at `maxTurns` the runner steers once with \"Wrap up immediately\", then hard-aborts after 5 grace turns.",
+   "limits": null,
+   "candidates": [
+    "rule-placement-compliance",
+    "obvious-fix-recovers-most-loop-gain",
+    "score-final-state",
+    "cue-once-requirements-lost-in-compaction",
+    "limits-outside-the-agent",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make orchestration scripts deterministic by running them in a sandboxed realm where clock, randomness and eval throw.",
+   "quote": "`Date.now`, `Math.random` and `eval` throw (`worker-source.ts`).",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "settings-call-silently-dropped",
+    "pin-one-metric-definition",
+    "retired-reference-trace-rule",
+    "record-harness-version",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A gate runs a shell command (e.g. tests) inside the child's worktree just before the worktree is cleaned up, returns the result to the script, and counts a timeout as failure.",
+   "quote": "runs a shell command inside the child's worktree just before cleanup",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "state-the-score-rule",
+    "distilled-skill-beats-cleaned-traces",
+    "retry-only-on-the-cause",
+    "grade-by-world-evidence",
+    "guard-fails-closed",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resume a workflow by reusing cached results keyed by call position plus a hash of each call's inputs, stopping reuse at the first mismatch so a changed upstream result never feeds a cached downstream one.",
+   "quote": "Reuse stops at the first mismatch, so a changed upstream result never feeds a cached downstream one.",
+   "limits": null,
+   "candidates": [
+    "replay-fidelity-check",
+    "bind-check-to-hash",
+    "rule-in-the-cache-key",
+    "lint-changed-lines-only",
+    "propagate-invalidation",
+    "fork-state-per-stage"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Children whose output only code reads get a block telling them no person reads it and to return only the answer; agents read by humans do not get it.",
+   "quote": "Workflow children with no schema get a `<workflow_child>` block: \"no person reads it, return only the answer\".",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "surprising-pass-trigger",
+    "truncate-old-output-with-rerun-marker",
+    "trim-check-output-to-errors",
+    "answers-code-reads-go-through-typed-tools",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Structured output via a tool whose input schema is the caller's schema, but the platform cannot force the call; it relies on validation errors and one retry prompt.",
+   "quote": "Its comment admits pi cannot force the call, because `toolChoice` is not plumbed through `AgentSession`.",
+   "limits": "Not forced; note advises not relying on it for grading.",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "verdict-consistency-checks",
+    "truncate-old-output-with-rerun-marker",
+    "log-tokens-not-dollars"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Worktree 'isolation' is a git worktree only, not a process or filesystem boundary; a child shares host, network and home directory.",
+   "quote": "Worktree isolation (`src/worktree.ts`) is a git worktree, auto-committed to a branch at the end. It is not a process or filesystem boundary.",
+   "limits": null,
+   "candidates": [
+    "phase-scoped-network",
+    "worktree-hook-never-runs",
+    "probe-reads-back-isolation-settings",
+    "preview-mass-change-diffs",
+    "bound-eval-sandbox-by-information",
+    "guard-the-boundary-out-of-reach",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A parent can inject a message into a running child that takes effect after its current tool call, a mechanism for feeding tester or gate output to a live builder.",
+   "quote": "`steer_subagent` injects a user message into a running child, which takes effect after its current tool call.",
+   "limits": "Steer timing not run or verified across versions.",
+   "candidates": [
+    "recurring-class-scan-replayed",
+    "answers-code-reads-go-through-typed-tools",
+    "weak-tester-hurts",
+    "placebo-arm",
+    "enforce-advice-at-action-points",
+    "feedback-names-the-failure",
+    "memory-timing-schedule"
+   ]
+  }
+ ],
+ "none_reason": null
+}

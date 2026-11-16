@@ -14,6 +14,10 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 ## Implementations
 - notes/items/earendil-com-posts-measuring-code-sloppiness.md: SlopCodeBench scores passing agent checkpoints by verbosity (pattern-rule and clone lines over all lines) and erosion (complexity mass in branchy functions), not by a model judge
 - notes/items/arxiv-org-abs-2607-18161.md: TRIM defines slop by behaviour, as lines of a passing patch that can be deleted while it still passes its tests, left over from failed attempts
+- notes/items/gh-sprocketlab-slop-code-bench.md: verbosity as a ratio rewards padding with unflagged lines, so report raw clone lines beside it (unmeasured)
+- bound: notes/items/gh-sprocketlab-slop-code-bench.md: on small modules a function rarely passes complexity 10, so erosion may always read 0 and cannot select; check it varies between variants that tie on the pass rate first (inferred)
+- notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md: behind an outer loop each round adds one more small fallback instead of making the bad state impossible, so code grows less understandable while looking more robust; hands-off runs are said to be worse than supervised work (opinion, unmeasured)
+- notes/items/parsimony-lasu-dev.md: Parsimony reports how much code each agent adds per fix, recomputed from published benchmark patches, beside the solve rate, since benchmarks do not penalize a fix far larger than needed
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -21,3 +25,8 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-16 b13: refined with TRIM; removable-lines-in-passing-patches (evidence+), minimise-patch-by-removal and flag-files-outside-target-paths (techniques) attached; statement unchanged
 - 2026-11-16 b14: pass-and-quality-moved-apart (evidence+) attached from the SlopCodeBench post; statement unchanged
 - 2026-11-16 b14: count-leftover-scratch-lines (technique) attached from the SlopCodeBench post; statement unchanged
+- 2026-11-16 b15: refined with the SlopCodeBench repo study; erosion-rose-in-most-trajectories attached; statement unchanged
+- 2026-11-16 b15: bounded with the SlopCodeBench repo study; statement unchanged
+- 2026-11-16 b15: dead-surface-delta (technique) attached from knip; statement unchanged
+- 2026-11-16 b15: refined with Ronacher's The Coming Loop; statement unchanged
+- 2026-11-16 b15: refined with Parsimony; more-code-solves-more and footprint-misreads-crafted-edits (evidence-) and net-syntax-units (technique) attached; statement unchanged

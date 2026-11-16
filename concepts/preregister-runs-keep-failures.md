@@ -43,3 +43,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 b14: refined with Commit0 (counted line); statement unchanged
 - 2026-11-16 b14: textbook-baselines line folded into the count for room, content kept; statement unchanged
 - 2026-11-16 b14: first-attempt-and-twin-runs (technique) attached from OpenQodex; statement unchanged
+- 2026-11-16 b15: headroom-check-before-power-run (technique) attached from veriker admit-only-what-rederives; statement unchanged

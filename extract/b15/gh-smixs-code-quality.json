@@ -1,0 +1,94 @@
+{
+ "source": "notes/items/gh-smixs-code-quality.md",
+ "in_scope": true,
+ "summary": "Study of smixs/code-quality, a hook-driven checker that flags when a coding agent reaches green tests by weakening them (deleted, skipped or loosened tests), plus a one-mutant proof tool.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Detect test tampering in an agent's diff deterministically: deleted test blocks, added skip/only markers, fewer assertions per hunk, strong-to-weak assertion swaps from a fixed table, new lint suppressions, and edits to the quality baseline.",
+   "quote": "a cheap, deterministic signal when an agent reaches green by weakening the evidence (deleting, skipping or loosening tests, stubbing the module under test, refreshing a baseline, bypassing git hooks)",
+   "limits": "Heuristic regex checks: a rename sharing two title words passes as kept; bypass via wrapper scripts or substitutions is missed by design; not a security boundary.",
+   "candidates": [
+    "weak-tester-hurts",
+    "lint-changed-lines-only",
+    "refuse-unnamed-test-removals",
+    "self-edit-removed-grader-markers",
+    "green-steps-or-the-agent-cheats",
+    "stuck-agent-deleted-tests",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Version 1.3.3 removed every hard block: tamper flags are reported first and the agent decides; the repo gives no reason or measurement for dropping blocks.",
+   "quote": "No hook refuses a commit, a push, a shell command or the end of a turn.",
+   "limits": "Reason for removing blocks not stated; inferred only.",
+   "candidates": [
+    "known-failures-with-retire-when",
+    "email-push-block-tip-only",
+    "hard-cap-by-default",
+    "effective-size-per-comparison",
+    "guard-the-boundary-out-of-reach",
+    "checks-judged-by-action",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "One-mutant proof of a test: first confirm the selected tests pass on the original code, then apply the mutant; count it killed only from a parsed failing-test count, never from a non-zero exit code alone.",
+   "quote": "\"Killed\" needs a parsed count of failing tests, not just a non-zero exit.",
+   "limits": null,
+   "candidates": [
+    "pass-rate-overstates-test-adequacy",
+    "rerun-failures-on-same-code",
+    "verdict-from-exit-code",
+    "specificity-from-kill-matrix",
+    "measure-checker-on-a-panel",
+    "check-the-scoring-instrument",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tamper report delivered right after the event it concerns: appended to the bash tool result, or sent as a hidden next-turn message at stop, instead of placed in the start prompt.",
+   "quote": "on pi, a bash `tool_result` gets the red flag appended to its output.",
+   "limits": "No measurement of whether agents change behaviour after the flag.",
+   "candidates": [
+    "exit-cuts-piped-output",
+    "lint-changed-lines-only",
+    "memory-timing-schedule",
+    "tee-before-parse",
+    "enforce-advice-at-action-points",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep old debt out of the report: snapshot existing findings as a baseline and report only new findings on changed lines.",
+   "quote": "a baseline snapshot keeps existing findings, and only new findings on changed lines are reported.",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "fix-backlog-before-blocking",
+    "flag-unseen-failure-lines",
+    "evaluate-memory-over-time",
+    "checks-judged-by-action",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A hook-bypass detector tokenizes shell commands for --no-verify and hooksPath changes but admits it misses substitutions and wrapper scripts: a skippable, heuristic guard.",
+   "quote": "The code comment admits it does not follow substitutions or wrapper scripts.",
+   "limits": "Fine for honest variation, not for a deliberately adversarial agent (note's judgment).",
+   "candidates": [
+    "hook-install-doctor",
+    "guard-the-boundary-out-of-reach",
+    "local-hook-is-skippable",
+    "visible-bypass",
+    "restraint-needs-a-missing-permission"
+   ]
+  }
+ ],
+ "none_reason": null
+}

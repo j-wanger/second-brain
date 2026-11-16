@@ -24,3 +24,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-16 b9: refined with the git-secrets note; statement unchanged; local-pattern-provider attached
 - 2026-11-16 b12: refined with ntfy; statement unchanged
 - 2026-11-16 b14: reviewer-without-secrets (technique) attached from OpenQodex; statement unchanged
+- 2026-11-16 b15: credentials-held-by-proxy (technique) attached from Anthropic's sandboxing post; statement unchanged

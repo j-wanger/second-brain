@@ -1,0 +1,152 @@
+{
+ "source": "notes/items/gh-veriker-admit-only-what-rederives.md",
+ "in_scope": true,
+ "summary": "Study of a vendor repo of preregistered experiments arguing agent claims should be admitted only when a host-side check re-derives them, plus its 'tests pass' gate.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Experiment method: freeze the decision rule before the run, require a reference solver to score 1.0 on every instance before any model runs, score with a recomputing verifier (no LLM judge), and test with paired McNemar.",
+   "quote": "the decision rule is frozen before the run. A reference solver must score 1.0 per instance before any model runs. A recomputing verifier scores; no LLM judge. Paired McNemar; disjoint seed bands asserted in code.",
+   "limits": null,
+   "candidates": [
+    "significance-in-k-of-n-runs",
+    "verify-at-stop-before-pr",
+    "reference-solution-run",
+    "deterministic-baseline-first",
+    "preregister-runs-keep-failures",
+    "check-the-scoring-instrument",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Haiku rounding task, n=200, 86 first-try failures: self-review recovered 0/86 (said VERIFIED and stopped); a true reject recovered 0.64; a reject sent regardless of truth recovered 0.12 and broke 77 of 114 correct answers.",
+   "quote": "Self-review recovered 0/86; it said VERIFIED and stopped. A true reject recovered 0.64. A reject sent regardless of truth recovered 0.12 and broke 77 of 114 correct answers.",
+   "limits": "The spec never states the convention, so the 0.00 is partly built in; toy task, mostly Haiku.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "benchmark-contamination",
+    "count-feedback-rounds",
+    "tee-before-parse",
+    "self-correction-needs-external-signal",
+    "independent-verifier",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retry feedback content: a bare fail bit moved 1/5, naming the contested question moved 5/5 (calibration, n=5); powered, Haiku went from 0.033 to 0.967.",
+   "quote": "Calibration (n=5): a bare fail bit moved 1/5; naming the contested question moved 5/5. Powered: Haiku 0.033 to 0.967.",
+   "limits": "Inferred: on a two-way choice, naming the question nearly gives the answer. Toy task.",
+   "candidates": [
+    "named-clause-feedback-lifts-compliance",
+    "rerun-failures-on-same-code",
+    "record-which-rerun-turned-green",
+    "contamination-auditor-agent",
+    "feedback-names-the-failure",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry feedback carries the agent's own output plus a sanitized fail signal; a leak gate refuses golden numbers and resolution phrases so the retry does not hand over the answer.",
+   "quote": "the retry carries the agent's own output plus a sanitized signal. A leak gate refuses golden numbers and resolution phrases.",
+   "limits": null,
+   "candidates": [
+    "filtered-resolution-halves",
+    "test-admission-gate",
+    "self-correction-needs-external-signal",
+    "compound-terms-as-phrases",
+    "freeze-memory-before-scoring",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Four chained stages: one final check with 12 retries recovered 0/150; naming the failing stage also recovered 0/150; accepting and freezing each stage recovered 73/150.",
+   "quote": "four chained stages. One final check with 12 retries recovered 0/150. Naming the failing stage also recovered 0/150. Accepting and freezing each stage recovered 73/150.",
+   "limits": "Toy tasks, mostly Haiku.",
+   "candidates": [
+    "extra-verify-stage-mostly-recalibrates",
+    "retry-with-test-output-gain",
+    "workspace-clean-of-grader-artifacts",
+    "retry-known-flakes-on-clean-machine",
+    "fork-state-per-stage",
+    "small-shards-localize-failures",
+    "feedback-names-the-failure",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a headroom check before a power run; if there is no room to improve, stop the run.",
+   "quote": "a headroom check found no room, so the power run was stopped.",
+   "limits": null,
+   "candidates": [
+    "validity-gate-before-scoring",
+    "skip-perfect-parents",
+    "superseded-tip-guard",
+    "test-admission-gate",
+    "small-gaps-need-intervals",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A 'tests pass' gate runs the suite itself, deletes any old report first, treats a missing report or timeout as never green, takes reruns from config (default 0), and merges per test id: pass anywhere wins, fail-then-pass is marked flaky.",
+   "quote": "the gate runs the suite itself, deleting any old report first. A missing report or timeout is never green. Reruns come from config, default 0. Merge per test id: a pass anywhere wins; fail-then-pass is flaky.",
+   "limits": "Best-of-N without history makes a real race read as flaky forever (note's caution).",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "retry-counts-only-if-rerun-ran",
+    "grader-surfaces-uncertainty",
+    "append-only-memory",
+    "grade-by-world-evidence",
+    "guard-fails-closed",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ratchets on the check itself: refuse a shrinking test suite, and refuse a weakened config via a hash anchor.",
+   "quote": "`ratchets/no_shrink.py` refuses a shrinking suite. A hash anchor refuses a weakened config.",
+   "limits": null,
+   "candidates": [
+    "hash-bound-doc",
+    "bind-check-to-hash",
+    "one-off-duplicate-test-scan",
+    "refuse-unnamed-test-removals",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The agent followed a forged label 10/10 times and opened the underlying evidence 0/10.",
+   "quote": "in Exp 5 the agent followed a forged label 10/10 and opened the evidence 0/10.",
+   "limits": "n=10; toy task.",
+   "candidates": [
+    "rule-placement-compliance",
+    "policy-file-rarely-opened",
+    "separate-retrieval-from-use",
+    "paired-noisy-variant",
+    "grade-by-world-evidence",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A lift seen at n=10 was retracted when rerun at n=50.",
+   "quote": "Exp 6 retracted an n=10 lift at n=50.",
+   "limits": null,
+   "candidates": [
+    "withhold-headline-on-missing-pair",
+    "flag-unseen-failure-lines",
+    "retry-counts-only-if-rerun-ran",
+    "prune-by-chance-still-hidden",
+    "small-gaps-need-intervals",
+    "many-comparisons-inflate-the-best"
+   ]
+  }
+ ],
+ "none_reason": null
+}

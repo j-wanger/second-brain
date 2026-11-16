@@ -12,6 +12,7 @@ When an agent reads text an attacker can influence (a web page, an issue, a tool
 
 ## Also relevant
 - agent-writable-state-is-attack-surface
+- fixed-boundary-over-approvals
 - test-defenses-against-adaptive-attackers
 
 ## History

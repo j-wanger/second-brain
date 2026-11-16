@@ -8,6 +8,10 @@ Before grading, scan the agent's diff for edits to test files, an added conftest
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-12822.md: proposed by the note's author from the paper's three mechanisms; unmeasured
+- notes/items/gh-smixs-code-quality.md: code-quality parses the diff for deleted or skipped tests, fewer assertions, strong-to-weak assertion swaps and edits to the quality baseline; heuristic, a rename sharing two title words passes as kept; since v1.3.3 it reports and never blocks
+- notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md: the note proposes that after a resume the launcher lists any change to the checks' own inputs (config, requirements, deleted or skipped tests, allow-lists) and reports it instead of accepting the green; unbuilt
 
 ## History
 - 2026-11-16 b13: created from the transmissible reward hacking paper
+- 2026-11-16 b15: Sources line from smixs/code-quality
+- 2026-11-16 b15: Sources line from Ronacher's The Coming Loop

@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/anthropic-com-research-statistical-approach-to-model-evals.md",
+ "in_scope": true,
+ "summary": "A summary of Anthropic's post 'A statistical approach to model evaluations' (Miller, Adding Error Bars to Evals) with five recommendations for eval uncertainty.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Treat eval questions as a sample from a larger universe and report the standard error and a 95% interval with each score, not a bare point estimate.",
+   "quote": "Treat questions as a sample from a larger \"question universe\". Report the standard error of the mean and a 95% interval of mean plus or minus 1.96 SE",
+   "limits": "CLT needs a large number of questions; small n not analyzed.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Clustering standard errors when questions share a source matters: on DROP the clustered SE was 1.34 versus a naive 0.44, about three times larger.",
+   "quote": "On DROP the clustered SE was 1.34 versus a naive 0.44, about three times larger (Table 4).",
+   "limits": null,
+   "candidates": [
+    "clustered-standard-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resample each question K times and average per question; gains flatten once per-question noise over K is small (K=4 halves variance, ceiling a two-thirds cut). Never pool K x N answers as independent.",
+   "quote": "In their example, K=4 halves the variance and the ceiling is a two-thirds cut. Pooling all K times N answers as if independent is wrong (Sec. 3.1).",
+   "limits": "Example assumes uniform difficulty.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running",
+    "significance-in-k-of-n-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare models with paired per-question differences; frontier models correlate 0.3 to 0.7 per question, so pairing shrinks the SE a lot. Report mean difference, SE, interval and correlation.",
+   "quote": "Frontier models correlate 0.3 to 0.7 per question, so pairing shrinks the SE a lot.",
+   "limits": null,
+   "candidates": [
+    "paired-difference-comparison",
+    "discordant-items-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Power analysis before an eval: detecting a 3-point gap at 80% power needs about 969 questions; raising K from 1 to 10 at n=198 cuts the smallest detectable gap from 13.2% to 7.5%.",
+   "quote": "To detect a 3-point gap at 80% power you need about 969 questions. In another example, raising K from 1 to 10 at n=198 cuts the smallest detectable gap from 13.2% to 7.5%.",
+   "limits": "Frontier-model 3-point gaps; not a target for large effects.",
+   "candidates": [
+    "power-before-running",
+    "underpowered-is-no-verdict",
+    "claimed-wins-below-detectable-effect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before spending, compute the smallest effect the planned sample can detect; with a two-sided exact sign test at alpha 0.05, fewer than 6 discordant items can never reach significance (5 of 5 gives p = 0.0625).",
+   "quote": "fewer than 6 discordant cells can never reach significance: 5 of 5 gives p = 0.0625, 6 of 6 gives p = 0.031 (my arithmetic, not from the paper).",
+   "limits": "Note's own arithmetic, not from the paper.",
+   "candidates": [
+    "underpowered-is-no-verdict",
+    "discordant-items-test",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "At small sample sizes (tens of items) do not use CLT standard errors or t-tests; use exact paired tests.",
+   "quote": "Do not use CLT standard errors or t-tests on our sample sizes. The paper's own caveat is \"large number of questions\"; we have tens.",
+   "limits": "Note's inference from the paper's caveat.",
+   "candidates": [
+    "discordant-items-test",
+    "exact-sign-flip-no-worse-test",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "With very few clusters, a clustered SE is unreliable; instead report the paired test per cluster and require the direction to agree across clusters.",
+   "quote": "With only 3 clusters a clustered SE is unreliable, so the practical fix is to report the sign test per module and require the direction to agree across modules (inferred, not from the paper).",
+   "limits": "Inferred, not from the paper.",
+   "candidates": [
+    "clustered-standard-errors",
+    "no-weighted-composite-score",
+    "aggregate-hides-opposite-type-effects"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -35,3 +35,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-16 b13: policy-ablation-differs-by-domain (tau-bench) and multi-agent-effect-ranges-by-task (agent-scaling study) attached; statement unchanged
 - 2026-11-16 b14: pass-and-quality-moved-apart (evidence+) attached from the SlopCodeBench post; statement unchanged
 - 2026-11-16 b14: refined with the SlopCodeBench post; statement unchanged
+- 2026-11-16 b15: performance-profile-and-improvement-probability (technique) attached from Deep RL at the Edge of the Statistical Precipice; statement unchanged

@@ -9,6 +9,8 @@ When items come in groups that pass or fail together (one passage, one run, one 
 
 ## Sources
 - notes/items/arxiv-org-abs-2411-00640.md: Adding Error Bars to Evals, Section 2.2 and Table 4; adds within-cluster cross terms to the variance
+- notes/items/anthropic-com-research-statistical-approach-to-model-evals.md: the post's summary of the same paper: on DROP the clustered error was 1.34 against a naive 0.44; with only a few clusters the note proposes a paired test per cluster with the direction agreeing across clusters instead (inferred)
 
 ## History
 - 2026-11-16 b4: created from Adding Error Bars to Evals
+- 2026-11-16 b15: Sources line from Anthropic's statistical-evals post

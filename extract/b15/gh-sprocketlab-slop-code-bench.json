@@ -1,0 +1,101 @@
+{
+ "source": "notes/items/gh-sprocketlab-slop-code-bench.md",
+ "in_scope": true,
+ "summary": "Study of SlopCodeBench, a multi-checkpoint benchmark showing agent code quality decays as it extends its own code, and its deterministic scorer scb-check (erosion, verbosity, clones).",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 36 problems, 196 checkpoints and 15 agents, the best agent passed 14.8% of checkpoints; erosion rose in 77% of trajectories and verbosity in 75.5%; agent code was 2.0x more eroded and 2.3x more verbose than 473 human Python repos.",
+   "quote": "Per the arXiv abstract: 36 problems, 196 checkpoints, 15 agents, best agent passed 14.8% of checkpoints. Erosion rose in 77% of trajectories and verbosity in 75.5%.",
+   "limits": "Note read the abstract page only, not the full paper.",
+   "candidates": [
+    "agent-code-more-verbose-and-eroded",
+    "passing-code-still-erodes",
+    "erosion-and-verbosity-metrics",
+    "anti-slop-prompt-shifted-level-not-slope"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Quality guidance in the prompt cut the starting level of erosion/verbosity by up to a third but did not change the rate of decay over checkpoints.",
+   "quote": "Quality guidance in the prompt cut the starting level by up to a third but did not change the rate of decay.",
+   "limits": "From the abstract only; inferred consequence (judge on last step) is the note's.",
+   "candidates": [
+    "anti-slop-prompt-shifted-level-not-slope",
+    "passing-code-still-erodes",
+    "agent-code-more-verbose-and-eroded",
+    "erosion-and-verbosity-metrics",
+    "enforce-advice-at-action-points",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Erosion score: each function's mass is cyclomatic complexity times sqrt(SLOC); erosion is the mass share of functions with CC > 10.",
+   "quote": "each function gets mass = cyclomatic complexity × sqrt(SLOC). Erosion = mass of functions with CC > 10 divided by total mass.",
+   "limits": "Inferred: on small modules a function rarely exceeds CC 10, so the score may read 0 and cannot select.",
+   "candidates": [
+    "erosion-and-verbosity-metrics",
+    "passing-code-still-erodes",
+    "canary-marker-rule",
+    "rl-attacker-games-rater"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Clone detection: hash AST subtrees (functions, ifs, loops with two or more statements) after renaming identifiers in order and replacing literals with type tokens; any hash seen twice is a clone group.",
+   "quote": "Hash each subtree after renaming identifiers to `$VAR1..n` in order and replacing literals with type tokens. Any hash seen twice is a clone group.",
+   "limits": null,
+   "candidates": [
+    "erosion-and-verbosity-metrics",
+    "layer-scanners-with-disjoint-coverage",
+    "one-off-duplicate-test-scan",
+    "judge-both-orders",
+    "passing-code-still-erodes",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin the scorer version and record it with every result, because the scorer's rule set changes between releases and unpinned runs are incomparable.",
+   "quote": "The version is pinned on purpose, with a comment saying the rule set changes between releases and an unpinned run makes verbosity incomparable.",
+   "limits": null,
+   "candidates": [
+    "pin-metric-tool-version",
+    "record-harness-version",
+    "install-without-lifecycle-scripts",
+    "run-agreement-under-nine-in-ten",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A ratio score such as flagged lines over total lines can be improved by padding with unflagged lines; report the raw count beside the ratio.",
+   "quote": "Verbosity as a ratio rewards padding with unflagged lines. Report raw clone SLOC next to it.",
+   "limits": "Unmeasured; the note's judgment.",
+   "candidates": [
+    "erosion-and-verbosity-metrics",
+    "report-repeat-success",
+    "joint-success-on-panel",
+    "no-weighted-composite-score",
+    "trivial-baseline-beside-skewed-scores",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A quality score is worth adding as a selection signal only if it actually varies between variants that tie on the primary metric; a score that never moves cannot select anything.",
+   "quote": "A score that never moves cannot select anything.",
+   "limits": "Inferred, not measured; the note proposes measuring on past outputs first.",
+   "candidates": [
+    "cross-fit-select-and-score",
+    "search-on-denser-proxy",
+    "pareto-parent-selection",
+    "many-comparisons-inflate-the-best",
+    "passing-code-still-erodes",
+    "checks-judged-by-action"
+   ]
+  }
+ ],
+ "none_reason": null
+}

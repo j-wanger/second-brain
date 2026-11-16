@@ -10,7 +10,11 @@ Before trusting a paired test of a variant, run the current system against itsel
 ## Sources
 - notes/items/gh-controllablemodel-swe-skills-bench.md: proposed by the note's author after counting discordant cells in SWE-Skills-Bench, which has no such repeat; not run
 - notes/items/gh-garrytan-g-harness-evals.md: a search loop keeps a change only if it beats a noise floor from re-running the unchanged candidate, counts broken tasks apart from fixed, and re-confirms the top three on fresh tasks
+- notes/items/2020-icse-conferences-org-details-icse-2020-software-engineering-in-practice-2-m.md: proposed by the note: rerun the unchanged champion on the same cells and compute per-cell entropy; cells that flip are noise, counted before the sign test; untested
+- notes/items/arxiv-org-abs-2108-13264.md: proposed by the note: run the current system against itself over 5 repeats; if self-versus-self produces significant wins, the selection rule is selecting noise
 
 ## History
 - 2026-11-16 b8: created from SWE-Skills-Bench
 - 2026-11-16 b9: Sources line from g-harness-evals
+- 2026-11-16 b15: Sources line from Apple's flaky-test ranking paper
+- 2026-11-16 b15: Sources line from Deep RL at the Edge of the Statistical Precipice

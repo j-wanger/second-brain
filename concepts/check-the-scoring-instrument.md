@@ -44,3 +44,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b14: refined with claudekit; statement unchanged
 - 2026-11-16 b14: reward-counts-word-in-stdout (evidence+) attached from R2E-Gym; statement unchanged
 - 2026-11-16 b14: byte-savings-not-dollar-savings (evidence+) attached from rtk; statement unchanged
+- 2026-11-16 b15: one-mutant-killed-needs-failing-count (technique) attached from smixs/code-quality; statement unchanged
+- 2026-11-16 b15: pin-metric-tool-version gained a Sources line from the SlopCodeBench repo study; statement unchanged
+- 2026-11-16 b15: orchestration-realm-blocks-nondeterminism (technique) attached from tintinweb/pi-subagents; statement unchanged
+- 2026-11-16 b15: reference-solution-run gained a Sources line from veriker admit-only-what-rederives; statement unchanged

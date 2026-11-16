@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/anthropic-com-engineering-claude-code-sandboxing.md",
+ "in_scope": true,
+ "summary": "A summary of Anthropic's post on sandboxing a coding agent with filesystem and network isolation, plus its open sandbox-runtime repo.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Replace per-action human approval with a fixed boundary inside which the agent runs freely: frequent approvals make users stop reading, and a boundary contains even a successful prompt injection.",
+   "quote": "Users click \"approve\" so often that they stop reading what they approve. The real goal is to swap per-action human approval for a fixed boundary.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "guard-the-boundary-out-of-reach",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent sandboxes need both filesystem and network isolation: without network limits a hijacked agent exfiltrates keys; without filesystem limits it rewrites its sandbox config or shell startup files to escape.",
+   "quote": "Without network isolation, a hijacked agent can send out SSH keys. Without filesystem isolation, it can rewrite its own sandbox config or shell startup files and so escape the network limit.",
+   "limits": null,
+   "candidates": [
+    "phase-scoped-network",
+    "bound-eval-sandbox-by-information",
+    "guard-the-boundary-out-of-reach",
+    "trifecta-exploits-in-the-wild"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Sandboxing reported 84% fewer permission prompts in internal use.",
+   "quote": "The post reports 84% fewer permission prompts in internal use, with no method given (unverified).",
+   "limits": "No method published; unverified.",
+   "candidates": [
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route all network traffic through a proxy outside the sandbox (via a unix socket) that enforces a domain allowlist and guards against names resolving to private addresses; limits apply to every child process.",
+   "quote": "The network path runs only through a unix domain socket into a proxy outside the sandbox. The proxy enforces a domain allowlist and asks the user about new domains.",
+   "limits": null,
+   "candidates": [
+    "phase-scoped-network",
+    "deny-list-sandbox-leaked-answer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep credentials out of the sandbox: the tool talks to a proxy holding a scoped credential, which checks the operation (e.g. push only to the set branch) and then attaches the real token.",
+   "quote": "The proxy checks the operation, for example a push only to the set branch, then attaches the real token.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "guard-the-boundary-out-of-reach",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Credential sentinel: replace each real secret inside the sandbox with a fake stand-in; the host proxy swaps the real value back only on egress to allowed hosts.",
+   "quote": "swaps each real secret in the sandbox for a `fake_value_<uuid>` stand-in. The host proxy swaps the real value back only on egress to allowed hosts.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "canary-secrets-in-agent-container"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hard-code always-protected write targets (shell rc files, git config and hooks, editor and agent config, agent command folders), lowercasing paths to defeat case tricks, and deny unlink to block rename tricks.",
+   "quote": "Paths are lowercased before comparison to defeat case tricks on macOS.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "trust-gate-project-skills",
+    "worktree-hook-never-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record every denied sandbox action; read denials (e.g. of grader folders) as deterministic contamination evidence for an eval run.",
+   "quote": "A run whose sandbox log shows denied reads of the grader folder or hidden bugs is flagged as contaminated.",
+   "limits": "Note's inference for eval use.",
+   "candidates": [
+    "probe-reads-back-isolation-settings",
+    "benchmark-contamination",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For unattended runs, the network allowlist must be fixed and fail closed; interactive approval of new domains does not apply.",
+   "quote": "Our runs are unattended, so the allowlist must be fixed and fail closed.",
+   "limits": "Note's inference.",
+   "candidates": [
+    "phase-scoped-network",
+    "bound-eval-sandbox-by-information"
+   ]
+  }
+ ],
+ "none_reason": null
+}

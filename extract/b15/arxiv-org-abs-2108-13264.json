@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/arxiv-org-abs-2108-13264.md",
+ "in_scope": true,
+ "summary": "A summary of Agarwal et al. 2021 'Deep RL at the Edge of the Statistical Precipice' and its rliable library for honest comparisons with few runs.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Rerunning Atari 100k methods with 100 runs each showed that rankings from small subsets of runs (papers use 3 to 10) often flipped, and several claimed gains sat inside the noise.",
+   "quote": "They reran Atari 100k methods with 100 runs each. Rankings from small subsets of runs often flipped, and several claimed gains sat inside the noise.",
+   "limits": "Deep RL benchmark; no exact flip rate given in the note.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "claimed-wins-below-detectable-effect",
+    "single-run-cells-flip-both-ways"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When runs are few and costly, report interval estimates rather than point estimates when claiming one method beats another.",
+   "quote": "Report interval estimates, not point estimates.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stratified bootstrap: resample runs with replacement inside each task so every sample keeps all tasks; resampling tasks too answers a different question (sensitivity to task choice).",
+   "quote": "Runs are resampled with replacement inside each task, so every bootstrap sample keeps all tasks.",
+   "limits": "Task bootstrap with very few tasks gives meaningless or useless intervals (note's inference).",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "clustered-standard-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use the interquartile mean (mean of the middle 50% of run-by-task scores) as an aggregate: less noisy than the mean, less wasteful than the median.",
+   "quote": "The interquartile mean (IQM) is the mean of the middle 50% of all run-by-task scores",
+   "limits": "Adds little over a plain rate when scores are binary.",
+   "candidates": [
+    "no-weighted-composite-score",
+    "normalize-per-task-deviation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show whole distributions: performance profiles (fraction of runs above each threshold) and probability of improvement P(X > Y) on a random task, computed per task as Mann-Whitney U / (n_x * n_y), ties 0.5.",
+   "quote": "Probability of improvement is P(X > Y) on a random task, computed per task as a Mann-Whitney U statistic divided by n_x * n_y, then averaged across tasks",
+   "limits": "Assumes unpaired runs; on 0/1 scores mostly ties.",
+   "candidates": [
+    "no-weighted-composite-score",
+    "aggregate-hides-opposite-type-effects"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before trusting paired-test promotions, run the current system against itself over several repeats; if self-versus-self produces significant wins, the selection rule is selecting noise.",
+   "quote": "If self-versus-self already produces \"significant\" wins, the selection rule is selecting noise.",
+   "limits": "Note's inference for its setting.",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "placebo-arm",
+    "single-run-cells-flip-both-ways"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Interval methods such as the bootstrap are for reporting uncertainty, not for selection; for paired binary outcomes an exact paired sign test is the stronger test.",
+   "quote": "The bootstrap is for reporting uncertainty, not for selection.",
+   "limits": "Note's inference.",
+   "candidates": [
+    "discordant-items-test",
+    "paired-difference-comparison"
+   ]
+  }
+ ],
+ "none_reason": null
+}

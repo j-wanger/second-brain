@@ -15,8 +15,10 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - bound: notes/items/cognition-ai-blog-dont-build-multi-agents.md: the same vendor's follow-up reports its reviewer works best with a clean context that reads only the diff, against sharing full traces
 - notes/items/gh-nicobailon-pi-subagents.md: a fork child copies the parent transcript verbatim, reusing the parent's prompt cache; a fresh child gets only its agent prompt and allowed project context (unmeasured; the note warns forking leaks the transcript into a checker)
 - notes/items/gh-openai-openai-agents-python.md: the default handoff filter collapses prior turns into one summary and drops raw tool calls, outputs and reasoning, so exact tool output is lost (the case to avoid; inferred risk)
+- notes/items/gh-tintinweb-pi-subagents.md: children load no context files and get parent context only by an explicit mode; the inherited conversation keeps user and assistant text and compaction summaries but drops all tool results (unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from Cognition's multi-agent posts (verifier b9: trace sharing is a separate claim from single-writer-agents); the trace-sharing Implementations line and the clean-context bound moved here from single-writer-agents
 - 2026-11-16 b14: refined with pi-subagents; statement unchanged
 - 2026-11-16 b14: refined with the OpenAI Agents SDK; statement unchanged
+- 2026-11-16 b15: refined with tintinweb/pi-subagents; statement unchanged

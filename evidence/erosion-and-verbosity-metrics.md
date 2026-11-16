@@ -8,6 +8,8 @@ Erosion: give each function mass = cyclomatic complexity × √SLOC, and take th
 
 ## Sources
 - notes/items/earendil-com-posts-measuring-code-sloppiness.md: SlopCodeBench sections 2.3 and eq 4; clones are blocks of two or more statements, normalized and hashed; pattern rules are Python-only
+- notes/items/gh-sprocketlab-slop-code-bench.md: scb-check code: erosion threshold is one constant (complexity 10); clones hash tree-sitter subtrees of two or more statements after renaming identifiers in order and replacing literals with type tokens; JavaScript verbosity is clone lines only
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
+- 2026-11-16 b15: Sources line from the SlopCodeBench repo study

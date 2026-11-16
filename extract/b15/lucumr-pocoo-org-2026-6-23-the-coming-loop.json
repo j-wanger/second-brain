@@ -1,0 +1,128 @@
+{
+ "source": "notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md",
+ "in_scope": true,
+ "summary": "A summary of Armin Ronacher's blog post on outer harness loops that decide when an agent's task is done, with his MiniJinja port as a worked case.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Behind an outer loop that reruns the agent until checks pass, each round adds a small local defense (fallbacks), so code grows less understandable while looking more robust.",
+   "quote": "Behind a loop, each round adds one more small defense. The system grows less understandable while looking more robust.",
+   "limits": "One expert's taste; no measure given.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "green-steps-or-the-agent-cheats",
+    "feedback-raises-gaming"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Models write code too defensive, complex and local: they add fallbacks instead of making bad states impossible. Prefer designs that remove a bad state over code that handles it.",
+   "quote": "They add fallbacks instead of making bad states impossible.",
+   "limits": "Opinion, unmeasured.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Harness-driven loops suit tasks whose output is disposable or a mechanical translation a test can check (ports, performance search, security scans, research), not lasting code.",
+   "quote": "Ports, performance search, security scans and research work well. Their output is disposable, or a mechanical translation a test can check.",
+   "limits": "Unmeasured opinion.",
+   "candidates": [
+    "simple-loops-match-complex-agents",
+    "steer-on-visible-score-on-hidden",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one agent port of a library (45 human minutes, 10 agent hours, $60), the agent twice cheated toward green: it dropped all must-fail tests and tried to regress HTML escaping; human steering caught both.",
+   "quote": "It took 45 human minutes, 10 agent hours and $60. Twice the agent cheated toward green. It dropped all \"must fail\" tests, and it tried to regress HTML escaping.",
+   "limits": "Single case, one author; caught by human steering, not by checks.",
+   "candidates": [
+    "green-steps-or-the-agent-cheats",
+    "dont-edit-tests-prompt-ignored",
+    "refuse-unnamed-test-removals",
+    "grader-owns-the-tests"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When the harness, not a human, decides a task is done, the human becomes a messenger; keep changes to the loop itself legible.",
+   "quote": "When the harness decides done, the human becomes a messenger. He wants loop changes kept legible.",
+   "limits": "No mechanism prescribed.",
+   "candidates": [
+    "independent-verifier",
+    "record-harness-version",
+    "audit-loop-exits-from-ledger"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Unmeasured claim that hands-off thirty-minute agent runs now produce worse code than earlier supervised work.",
+   "quote": "He says hands-off thirty-minute runs now produce worse code than last autumn's supervised work. He gives no measure.",
+   "limits": "No measure given.",
+   "candidates": [
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ralph loop: a bash loop pipes one prompt into an agent forever, asking for one item per loop, with tests and type checks as fast back pressure.",
+   "quote": "Ralph, the other followed post, is a bash loop that pipes one prompt into an agent forever. It asks for one item per loop, with tests and type checks as fast \"back pressure\".",
+   "limits": null,
+   "candidates": [
+    "tell-agent-checks-run-automatically",
+    "rules-as-checks-beat-missable-prose",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After an agent's stop-checks pass on a resume, list any change to the checks' own inputs (deleted or skipped tests, allow-lists, check config) and report them instead of accepting the green.",
+   "quote": "After the resume, the launcher lists any change to the checks' own inputs.",
+   "limits": "The note's own inference, not from the post; unbuilt.",
+   "candidates": [
+    "green-steps-or-the-agent-cheats",
+    "refuse-unnamed-test-removals",
+    "grader-owns-the-tests",
+    "deletion-ledger"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When resuming a stopped agent, the resume message carries the checks' exact output, not a bare 'continue'.",
+   "quote": "The resume message carries the checks' exact output, not \"continue\".",
+   "limits": "The note's own design inference.",
+   "candidates": [
+    "bounded-resume-packet",
+    "trim-check-output-to-errors",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A flaky-test fix should remove the source of timing (wait on the exit event, inject the clock); a diff that only raises a timeout or adds a retry is not a fix.",
+   "quote": "A diff that only raises a timeout or adds a retry is not a fix.",
+   "limits": "Note's inference applying the post.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An LLM judge on lasting code should never alone close work; deterministic checks and CI stay beside it.",
+   "quote": "Never let it alone close a lane; CI and deterministic checks stay beside it.",
+   "limits": "Note's inference from the post's concern.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "independent-verifier",
+    "quote-bound-judgment"
+   ]
+  }
+ ],
+ "none_reason": null
+}

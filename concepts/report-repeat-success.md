@@ -12,6 +12,8 @@ A mean success rate hides whether an agent solves the same task every time. Run 
 
 ## Implementations
 - notes/items/arxiv-org-abs-2406-12045.md: tau-bench grades end state deterministically so only model sampling varies, and reports pass^k for k from 1 to the trial count
+- notes/items/arize-com-resources-agent-evals-from-traces.md: 75% success per attempt gives pass@10 near 100% but pass^10 near 5.6% if attempts were independent; real failures correlate, so the tutorial calls it intuition, not an estimator
 
 ## History
 - 2026-11-16 b13: created from tau-bench (partial overlap with small-gaps-need-intervals)
+- 2026-11-16 b15: refined with Arize's agent-evals tutorial; statement unchanged

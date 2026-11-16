@@ -20,7 +20,7 @@ The outside check should return the failing case and why it failed, not only a p
 - notes/items/nodejs-org-api-child-process-html-spawning-bat-and-cmd-files-on-windows.md: a failure report names the spawn error code; a bare "exited 1" hid the cause (unmeasured)
 - notes/items/aider-chat-docs-usage-lint-test-html.md: aider lints edited files after each edit, runs tests only on lint-clean code and resends the failure output to the model, within one budget of 3 reflections
 - notes/items/arxiv-org-abs-2601-13295.md: send feedback between agents as a checkable artifact (failing test name, command, output), not prose, since unverifiable claims and broken commitments hurt coordination (unmeasured)
-- +1 more like these: notes/items/gh-carlrannaberg-claudekit.md (named stop checks print name, output and fix, unmeasured)
+- +3 more like these: notes/items/gh-carlrannaberg-claudekit.md (named stop checks print name, output and fix, unmeasured); notes/items/gh-tintinweb-pi-subagents.md (gate output steered into a running child, unmeasured); notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md (resume carries exact check output, inferred)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -46,3 +46,6 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b14: bounded-correction-rounds (technique) attached from OpenQodex; statement unchanged
 - 2026-11-16 b14: ci-failure-digest (technique) attached from Agent Orchestrator; statement unchanged
 - 2026-11-16 b14: structured-validation-feedback (technique) attached from Pydantic AI; statement unchanged
+- 2026-11-16 b15: refined with tintinweb/pi-subagents (counted line); statement unchanged
+- 2026-11-16 b15: naming-the-question-moved-retries (evidence+), retry-leak-gate (technique) and freezing-stages-beat-final-check (evidence-) attached from veriker admit-only-what-rederives; statement unchanged
+- 2026-11-16 b15: refined with Ronacher's The Coming Loop (counted line); statement unchanged

@@ -16,10 +16,10 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - notes/items/arxiv-org-abs-2605-14678.md: pi-Bench runs each model three times and reports standard deviations, mostly under 2 points
 - notes/items/arxiv-org-abs-2607-10608.md: Compliance Trap pairs every memory run with a same-seed no-memory run and reports sign-flip permutation tests and paired bootstrap CIs
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench runs each case-configuration once and calls its backend rates descriptive (the honest version of the gap)
-- notes/items/arxiv-org-abs-2411-00640.md: Adding Error Bars to Evals treats questions as a sample and gives standard errors, clustered and paired forms, and sample-size planning
+- notes/items/arxiv-org-abs-2411-00640.md, notes/items/anthropic-com-research-statistical-approach-to-model-evals.md: Adding Error Bars to Evals treats questions as a sample and gives standard errors, clustered and paired forms, and sample-size planning
 - notes/items/arxiv-org-abs-2610-34577.md: Rethinking Verification compares 17 designs on 31-task and reduced subsets with no visible intervals, while one design's gain ranged from -1.2 to +19.0 across models (the case to avoid)
 - notes/items/danluu-com-agentic-testing.md: Dan Luu runs about 80 runs per cell and shows 50% bootstrap intervals beside cost
-- +6 more like these: notes/items/arxiv-org-abs-2505-22954.md, notes/items/arxiv-org-abs-2010-06595.md, notes/items/mill-build-org-blog-4-flaky-tests-html.md (single runs with a fixed noise leeway, the case to avoid; about 300 runs to show a test is not 1% flaky); notes/items/arxiv-org-abs-2609-17394.md (a single run per cell is not stable); notes/items/gh-gepa-ai-gepa.md (strict-sum acceptance on 3-5 examples, the case to avoid); notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md (an effort headline from one run per setting, the case to avoid)
+- +7 more like these: notes/items/arxiv-org-abs-2505-22954.md, notes/items/arxiv-org-abs-2010-06595.md, notes/items/mill-build-org-blog-4-flaky-tests-html.md (single runs with a fixed noise leeway, the case to avoid; about 300 runs to show a test is not 1% flaky); notes/items/arxiv-org-abs-2609-17394.md (a single run per cell is not stable); notes/items/gh-gepa-ai-gepa.md (strict-sum acceptance on 3-5 examples, the case to avoid); notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md (an effort headline from one run per setting, the case to avoid); notes/items/arxiv-org-abs-2108-13264.md (rliable)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -45,3 +45,9 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b14: effort-change-flipped-by-model (evidence+) attached from the SlopCodeBench post; statement unchanged
 - 2026-11-16 b14: refined with the SlopCodeBench post (counted line); statement unchanged
 - 2026-11-16 b14: first-attempt-and-twin-runs (technique) attached from OpenQodex; statement unchanged
+- 2026-11-16 b15: small-n-lift-retracted (evidence+) attached from veriker admit-only-what-rederives; statement unchanged
+- 2026-11-16 b15: reproduce-flake-under-load gained a Sources line from Kong's flaky-test post; statement unchanged
+- 2026-11-16 b15: same-task-peer-ratio (technique) attached from Parsimony; statement unchanged
+- 2026-11-16 b15: self-vs-self-noise-floor gained a Sources line from Apple's flaky-test ranking paper; statement unchanged
+- 2026-11-16 b15: refined with Anthropic's statistical-evals post (added to the Adding Error Bars line); clustered-standard-errors, power-before-running, paired-difference-comparison and underpowered-is-no-verdict gained Sources lines; statement unchanged
+- 2026-11-16 b15: refined with Deep RL at the Edge of the Statistical Precipice (counted line); few-run-rankings-flipped (evidence+), stratified-bootstrap-over-runs and interquartile-mean-aggregate (techniques) attached; self-vs-self-noise-floor gained a Sources line; statement unchanged

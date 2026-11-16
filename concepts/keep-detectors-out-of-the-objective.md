@@ -19,6 +19,8 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - notes/items/arxiv-org-abs-2503-11926.md: patching only monitor-flagged environment holes is a slow selection toward hacks the monitor cannot see (not yet observed)
 - notes/items/earendil-com-posts-measuring-code-sloppiness.md: a code-structure proxy stays a secondary signal, never a gate or target: line count breaks once optimized, and erosion's link to correctness is near zero (unmeasured recommendation)
 - notes/items/arxiv-org-abs-2607-18057.md: code coverage stays a diagnostic beside mutant kills, never fitness or reward, since optimising it invites tests that run lines without asserting (unmeasured)
+- notes/items/gh-webpro-nl-knip.md: a dead-surface scanner runs in the grading container, not as an agent tool, so it stays a measurement and not a new variable (unmeasured)
+- notes/items/parsimony-lasu-dev.md: code footprint stays a reported column or a tie-breaker gated on correctness, since as a fitness term it would reward deleting needed checks and test-shaped hacks (the note's recommendation)
 
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper; no idea covered optimizing against the detector; monitor-pressure-hides-hacks and cot-monitor-recall attached
@@ -26,3 +28,5 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-16 f-b9: rl-attacker-games-rater detached and moved to search-on-denser-proxy as evidence- (verifier b9: the gamed rater was the objective, not a misbehavior detector); statement unchanged
 - 2026-11-16 b11: refined with Measuring Code Sloppiness; supports relation from passing-code-still-erodes; statement unchanged
 - 2026-11-16 b13: refined with the agentic PR coverage study; statement unchanged
+- 2026-11-16 b15: refined with knip; statement unchanged
+- 2026-11-16 b15: refined with Parsimony; statement unchanged

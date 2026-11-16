@@ -37,3 +37,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-16 b13: training-on-blind-rejects-collapsed (evidence-) attached; statement unchanged
 - 2026-11-16 b14: refined with claudekit (counted line); statement unchanged
 - 2026-11-16 b14: refined with the ExecCritic repo (counted line); statement unchanged
+- 2026-11-16 b15: self-review-recovered-none (evidence+ and evidence-) attached from veriker admit-only-what-rederives; statement unchanged

@@ -46,3 +46,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b14: score-test-on-patch-panel (technique) attached from the ExecCritic repo; statement unchanged
 - 2026-11-16 b14: execution-validated-task (technique) attached from R2E-Gym; statement unchanged
 - 2026-11-16 f-b13: verifier b13: restored the unmeasured marker on the latent-space tail entry, dropped when b13 refines rewrote the counted tail; UTGen kept as a counted entry; statement unchanged
+- 2026-11-16 b15: footprint-misreads-crafted-edits (evidence+) attached from Parsimony; statement unchanged

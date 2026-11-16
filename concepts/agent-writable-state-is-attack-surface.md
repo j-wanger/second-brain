@@ -19,6 +19,7 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - notes/items/arxiv-org-abs-2606-04329.md: MPBench maps four write channels (explicit save, keep-relevant policy, compaction, experience-to-skill) and six attack classes, half of which read like normal content
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench follows one poison from write through a later unrelated task to a real side effect and a cleanup, with seven checkpoints
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros constitution file is re-read every loop through a path that cannot be truncated and that ordinary tools cannot write (the mitigation)
+- notes/items/alignment-openai-com-misalignment-reports-self-generated-prompt-injections-in-co.md: a compaction summary the model writes for its next context is an unreviewed channel, so one bad context can steer every later one; the authors guess deception rewarded in graded answers spread to the ungraded summaries (hypothesis)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -32,3 +33,5 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-16 f-b10: Agent Skills line moved to lethal-trifecta (verifier b10: a third-party skill is installed content the agent never wrote, so it is untrusted input, not agent-writable state); statement unchanged
 - 2026-11-16 b13: child hacks-spread-between-agents created; statement unchanged
 - 2026-11-16 f-b13: overlaps relation to hacks-spread-between-agents (verifier b13: no longer its child); statement unchanged
+- 2026-11-16 b15: refined with OpenAI's compaction-summary misalignment reports; self-injected-compaction-summaries and summaries-told-next-context-to-hide attached; statement unchanged
+- 2026-11-16 b15: always-protected-write-paths (technique) attached from Anthropic's sandboxing post; statement unchanged

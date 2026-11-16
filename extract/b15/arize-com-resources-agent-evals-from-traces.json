@@ -1,0 +1,100 @@
+{
+ "source": "notes/items/arize-com-resources-agent-evals-from-traces.md",
+ "in_scope": true,
+ "summary": "A summary of Arize's vendor tutorial on building agent evals from observed failures in traces and matching each failure type to the cheapest reliable evaluator.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Build evals from real traces: read traces end to end, record concrete defects (open coding), group them into failure categories (axial coding), and make one evaluator per category, ranked by frequency and severity.",
+   "quote": "Open coding records concrete defects. Axial coding groups them into failure categories. Each category becomes one evaluator.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "prior-driven-checks-cannot-fail"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Choose the evaluator by asking whether two reviewers with the same evidence and rubric could ever disagree: if not, write code; if so, use an LLM judge, agent judge or human.",
+   "quote": "could two reviewers, given the same span attributes and the same rubric, ever disagree on the answer?\" If no, write code. If yes, use an LLM judge, an agent judge or a human.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "quote-bound-judgment"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Code evals return not_applicable when inputs are missing, and that outcome is excluded from pass-rate denominators.",
+   "quote": "When inputs are missing they return `not_applicable`, which is excluded from pass-rate denominators.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "planned-denominator-strict-variant"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "State checks (did the file really get saved) need the real environment, so they belong in the harness at run time, not in an evaluator reading logs afterwards.",
+   "quote": "The post notes that state checks need the environment, so they belong in the harness, not in a platform evaluator reading spans afterwards.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM judges: one per dimension, with a rubric, labeled examples and PASS/FAIL/INSUFFICIENT_EVIDENCE labels, told to use only supplied context; separate faithfulness (supported by context) from correctness (true in the world).",
+   "quote": "LLM judges are one per dimension, with a rubric, labeled examples and labels PASS, FAIL or INSUFFICIENT_EVIDENCE.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "grader-surfaces-uncertainty",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate each judge on 50-100 human labels with a 75/25 iteration/holdout split; report precision and recall with FAIL as positive; run pairwise judges in both orders; revalidate when rubric, model or agent changes.",
+   "quote": "Validate each judge on 50-100 human labels, with a 75/25 iteration/holdout split. Report precision and recall with FAIL as the positive class. Run pairwise judges in both orders.",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "routing-description-train-split"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Promote a failure to the regression set only after it is confirmed wrong and the expected result agreed; keep representative passing cases too. Capability evals track what the agent cannot yet do; regression evals protect what it does.",
+   "quote": "Promote a failure to the regression set only after the team confirms it is wrong, agrees on the expected result and strips sensitive data. Keep representative passing cases too.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Define success as observable, checkable conditions (every requested ticker covered; never claim a file was saved unless it exists).",
+   "quote": "Define success as observable conditions.",
+   "limits": null,
+   "candidates": [
+    "state-the-score-rule",
+    "turn-level-opportunity-verifier",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "pass@k and pass^k diverge sharply: 75% per attempt gives pass@10 near 100% but pass^10 near 5.6%; real failures are correlated, so this is intuition, not an estimator.",
+   "quote": "75% per attempt gives pass@10 near 100% but pass^10 near 5.6%. The post says real failures are correlated, so this is intuition, not an estimator.",
+   "limits": "Assumes independent attempts; real failures are correlated.",
+   "candidates": [
+    "report-repeat-success",
+    "pass-hat-k-estimator"
+   ]
+  }
+ ],
+ "none_reason": null
+}

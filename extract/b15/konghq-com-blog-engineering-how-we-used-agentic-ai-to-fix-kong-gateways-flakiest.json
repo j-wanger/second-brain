@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/konghq-com-blog-engineering-how-we-used-agentic-ai-to-fix-kong-gateways-flakiest.md",
+ "in_scope": true,
+ "summary": "Study of Kong's post on an orchestrator/fixer/verifier agent loop that fixed flaky tests, requiring a streak of passing CI reruns before a PR.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Identify-fix-verify loop: a fixer subagent makes one fix and exits; a cheap verifier subagent judges CI reruns for that test; a fix is accepted only after a configured streak of passing reruns, then goes to human review.",
+   "quote": "The orchestrator repeats verifiers until a configured \"rerun streak\" passes, then opens a PR for normal human review.",
+   "limits": "Streak length and attempt cap not given.",
+   "candidates": [
+    "independent-verifier",
+    "audit-loop-exits-from-ledger",
+    "place-checks-by-false-positive-bar",
+    "record-first-failure-before-retry",
+    "grade-by-world-evidence",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On recurrence, start a fresh fixer with the new failure logs plus all earlier fixers' theory summaries, up to a maximum attempt count.",
+   "quote": "on any recurrence, a fresh fixer gets the new logs plus all earlier fixer summaries, up to a maximum attempt count.",
+   "limits": "Attempt cap not given.",
+   "candidates": [
+    "derive-from-raw-not-prior-summaries",
+    "verbal-reflection-on-failure",
+    "flag-unseen-failure-lines",
+    "pass-hat-k-estimator",
+    "retry-only-on-the-cause",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-reported: 15 flakiest tests in about 1.5 weeks; 12 fixed, 3 given up; each took 4 to 5 hours, mostly CI waiting, and 100k to 200k tokens.",
+   "quote": "15 flakiest tests in about 1.5 weeks; 12 fixed, 3 given up. Each took 4 to 5 hours, mostly CI waiting, and 100k to 200k tokens.",
+   "limits": "One team's self-report, with no streak length, recurrence window, dollar cost, or account of the three failures; fixes not in the public repo.",
+   "candidates": [
+    "shared-seed-world-failed-many-prs",
+    "token-shares-mislead-on-dollars",
+    "per-edit-judge-mostly-false-blocks",
+    "harness-releases-raise-tokens-not-resolve",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A first fix addressed a real but irrelevant bug and failed the rerun streak; a second fixer found the actual data race. A single green rerun would have accepted the plausible wrong fix.",
+   "quote": "The first fix found a real but irrelevant `cluster_mutex` bug and failed the streak. A second fixer found a data race in the session plugin.",
+   "limits": "Single case.",
+   "candidates": [
+    "retry-counts-only-if-rerun-ran",
+    "record-which-rerun-turned-green",
+    "hindsight-oracle-suite",
+    "audit-reliably-failed-tasks",
+    "zero-count-bounds-the-rate",
+    "independent-verifier",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Size the pass streak for a flaky-test fix so (1-p)^n is under 5%: 29 clean runs at a 10% failure rate, 59 at 5%, 149 at 2%.",
+   "quote": "Pick n so that (1-p)^n is under 5%. That gives 29 clean runs at a 10% failure rate, 59 at 5%, and 149 at 2% (my arithmetic).",
+   "limits": "Note's own arithmetic, not from the source post.",
+   "candidates": [
+    "reproduce-flake-under-load",
+    "flaky-tests-are-common",
+    "obvious-fix-recovers-most-loop-gain",
+    "rerun-failures-on-same-code",
+    "zero-count-bounds-the-rate",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two flaky tests traced to real product bugs (an unstable sort of duplicate directives, a session data race); neither fix touched test files.",
+   "quote": "Two real product bugs.",
+   "limits": "Tests untouched stated only for the two bug cases, not the other ten.",
+   "candidates": [
+    "one-off-duplicate-test-scan",
+    "label-flake-by-changed-code-coverage",
+    "rerun-failures-on-same-code",
+    "test-misses-are-information-gaps",
+    "retry-only-on-the-cause",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ground the fixer by first downloading the test's recent failure logs, and measure the failure base rate on the same loop before the fix.",
+   "quote": "The orchestrator first downloads that test's recent failure logs, which \"keep the agent grounded\".",
+   "limits": "Base-rate step is the note's recommendation, inferred.",
+   "candidates": [
+    "test-admission-gate",
+    "record-first-failure-before-retry",
+    "pin-one-metric-definition",
+    "retry-only-on-the-cause",
+    "feedback-names-the-failure"
+   ]
+  }
+ ],
+ "none_reason": null
+}

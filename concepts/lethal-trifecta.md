@@ -7,6 +7,7 @@ hubs:
   - {hub: untrusted-input-steers-the-agent, role: primary}
   - {hub: agent-changes-what-steers-it, role: also}
 relations:
+  - {to: fixed-boundary-over-approvals, type: overlaps, why: "shared: an injected agent is contained by cutting its way out; differs: that one holds the cut as a fixed boundary instead of per-action approval"}
   - {to: agent-writable-state-is-attack-surface, type: overlaps, why: "shared: text an attacker influences steers the agent; differs: there it persists in state and acts in later sessions, here it acts in the same session through an outbound channel"}
   - {to: write-provenance-gate, type: supports, why: "both treat untrusted text as unable to command the agent"}
 ---
@@ -29,3 +30,4 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-16 b9: adaptive-attacks-break-defenses and injection-detectors-bypassed (evidence+) attached from The Attacker Moves Second; statement unchanged
 - 2026-11-16 b10: refined with the Nx s1ngularity incident analysis; malware-drove-installed-agent-clis (evidence+) and two techniques attached; statement unchanged
 - 2026-11-16 f-b10: refined with Anthropic's Agent Skills post, moved from agent-writable-state-is-attack-surface (verifier b10); statement unchanged
+- 2026-11-16 b15: egress-proxy-outside-sandbox (technique) attached from Anthropic's sandboxing post; overlaps relation to the new idea fixed-boundary-over-approvals; statement unchanged

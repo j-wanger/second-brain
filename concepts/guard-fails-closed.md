@@ -19,7 +19,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/doi-org-10-1145-2950290-2950361.md: a static test selector runs any test that has no dependency record, so missing data selects more rather than less
 - notes/items/arxiv-org-abs-2604-28031.md: DriftBench's monitor reads an unparseable reply as no violations and cuts the proposal at 3,000 characters (the case to avoid)
 - notes/items/gh-carlrannaberg-claudekit.md: the stop test check prints advice and exits 0 on timeout, so a slow suite never blocks (the case to avoid)
-- +3 more like these: notes/items/gh-clirimajeti-codemyrules.md (a crashed or timed-out linter counts as clean; a HEAD diff misses committed lines, inferred; the case to avoid); notes/items/gh-openqodex-openqodex.md (a push gate abstains on an incomplete review, the case to avoid); notes/items/cs-cornell-edu-legunsen-pubs-belletal18deflaker-pdf.md (the error's cost sets the fail direction, unmeasured)
+- +4 more like these: notes/items/gh-clirimajeti-codemyrules.md (a crashed or timed-out linter counts as clean; a HEAD diff misses committed lines, inferred; the case to avoid); notes/items/gh-openqodex-openqodex.md (push gate abstains on an incomplete review, the case to avoid); notes/items/cs-cornell-edu-legunsen-pubs-belletal18deflaker-pdf.md (the error's cost sets the fail direction, unmeasured); notes/items/gh-swe-agent-swe-agent-tree-main-tools-review-on-submit-m.md (error exits skip review; the case to avoid)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -39,3 +39,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b14: refined with OpenQodex (counted line); statement unchanged
 - 2026-11-16 b14: DeFlaker line folded into the count for room, content kept; statement unchanged
 - 2026-11-16 b14: reread-before-injecting (technique) attached from Agent Orchestrator; statement unchanged
+- 2026-11-16 b15: refined with the SWE-agent review_on_submit_m study (counted line); statement unchanged
+- 2026-11-16 b15: tests-pass-gate-runs-suite (technique) attached from veriker admit-only-what-rederives; statement unchanged

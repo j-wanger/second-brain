@@ -1,0 +1,77 @@
+{
+ "source": "notes/items/gh-webpro-nl-knip.md",
+ "in_scope": true,
+ "summary": "Code study of knip, a whole-project reachability analyzer for JS/TS that finds unused files, exports and dependencies, with an MCP server shaped for agent reading.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Grade an agent's change for dead surface by whole-project reachability from real entry points: new unused files, unused exports, unlisted dependencies and cycles, as a deterministic count beside the tests.",
+   "quote": "Knip answers one whole-project question: starting from the real entry points, what is reachable? Everything else is a finding.",
+   "limits": "Does not catch copy-pasted logic; entry discovery is the hard part; inferred that small modules may show little dead surface.",
+   "candidates": [
+    "orphan-scan-before-removal",
+    "label-known-and-new-flakes",
+    "parallel-change-steps",
+    "fixture-grounded-setup",
+    "passing-code-still-erodes",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score such static findings as a delta against the base, not as raw counts, because false positives from dynamic imports and config-loaded files would punish correct code.",
+   "quote": "False positives come from dynamic imports and config-loaded files; a raw count without a base diff will punish correct code.",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "static-test-selection-against-run-all",
+    "passing-llm-assertions-weak-kill",
+    "memory-fit-for-use",
+    "passing-code-still-erodes",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shape tool output for agents: cap issues per type (50), rewrite docs for a cold reader, and give a short fixed loop with a clear stop rule.",
+   "quote": "Output is capped at 50 issues per type and 50 unused files (`tools.js`).",
+   "limits": null,
+   "candidates": [
+    "obvious-fix-recovers-most-loop-gain",
+    "verdict-from-exit-code",
+    "limits-outside-the-agent",
+    "spend-before-the-run",
+    "keep-loaded-context-small",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Production mode drops test and dev entries, so it finds code reached only by tests; inferred use: flag tests that import internals rather than the public interface.",
+   "quote": "Production mode (`--production`) drops test and dev entries, so it finds code reached only by tests.",
+   "limits": "The test-designer use is inferred.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "validity-gate-before-scoring",
+    "hidden-body-placeholders",
+    "checker-sees-intent-not-code",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Run measurement tools in the grading environment, not as an agent tool, so they stay a measurement rather than a new variable.",
+   "quote": "Run it in the grading container, so it stays a measurement and not a new variable, unless it is the gene under test.",
+   "limits": null,
+   "candidates": [
+    "replay-fidelity-check",
+    "grade-by-world-evidence",
+    "absent-everything-control",
+    "bound-eval-sandbox-by-information",
+    "keep-detectors-out-of-the-objective",
+    "independent-verifier"
+   ]
+  }
+ ],
+ "none_reason": null
+}
