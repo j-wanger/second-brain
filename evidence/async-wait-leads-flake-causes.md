@@ -2,7 +2,7 @@
 name: Waiting on asynchronous work is the leading cause of flaky tests
 kind: finding
 attached_to:
-  - {to: time-bound-measures-the-platform, as: evidence+}
+  - {to: wait-on-the-condition-not-time, as: evidence+}
 ---
 In commit and pull-request studies of flaky tests, async wait led (37% and 78%) and concurrency followed (16% to 26%); Python projects differed, with network 42% and randomness 37%.
 
@@ -13,3 +13,4 @@ In commit and pull-request studies of flaky tests, async wait led (37% and 78%) 
 ## History
 - 2026-11-16 b35: created from the flaky-test survey
 - 2026-11-16 b41: conflicts line added: the JavaScript flaky-test study found concurrency narrowly ahead of async wait
+- 2026-11-16 f-b35: moved from evidence+ on time-bound-measures-the-platform to the new idea wait-on-the-condition-not-time (verifier b35, log 4795): async waits in general do not bear on time bounds around process launches

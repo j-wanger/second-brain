@@ -1,5 +1,6 @@
 ---
 name: A rewritten self-memory scratchpad trailed plain retrieval, within noise
+status: dropped
 kind: finding
 attached_to:
   - {to: append-only-memory, as: evidence+}
@@ -11,3 +12,4 @@ On LongMemEval-S with GPT-4o-mini, one 4,096-token scratchpad the model rewrites
 
 ## History
 - 2026-11-16 b35: created from Agent Memory, Revisited
+- 2026-11-16 f-b35: dropped (verifier b35, log 4726): the same MemDelta result already sits in verbatim-rag-matches-memory-systems, now with a Sources line from this note; as evidence+ for append-only-memory it rested on a gap within noise

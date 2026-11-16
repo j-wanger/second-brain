@@ -19,7 +19,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - notes/items/arxiv-org-abs-2605-20744.md: Hack-Verifiable Environments plants known shortcuts (a hidden solution file, buggy game code, a leaked prompt) among decoy files and counts any use with a code check, so hacks are counted by construction
 - bound: notes/items/alignment-openai-com-scaling-code-verification.md: recall scored only against known issues leaves real new findings unscored
 - bound: notes/items/arxiv-org-abs-2404-09952.md: an equivalent planted bug cannot be caught, so exact scoring fails unless survivors are checked for equivalence
-- +10 more like these: notes/items/arxiv-org-abs-2603-23231.md (preferences planted then refined across sessions); notes/items/gh-harbor-framework-terminal-bench-2.md (setup script plants, verifier hash-checks; unmeasured); notes/items/arxiv-org-abs-2504-21798.md (many bugs per environment); notes/items/arxiv-org-abs-2512-18552.md; notes/items/arxiv-org-abs-2510-19898.md; notes/items/gh-facebookresearch-testgeneval.md (no equivalence filter; avoid); notes/items/gh-gair-nlp-openswe.md; notes/items/gh-stryker-mutator-stryker-js.md; notes/items/gh-ethz-spylab-agentdojo.md (placeholders filled per attack, every user task crossed with every injection, unmeasured); notes/items/gh-scanaislop-aislop.md (hidden fallbacks as planted bugs; unmeasured)
+- +9 more like these: notes/items/arxiv-org-abs-2603-23231.md (preferences planted then refined across sessions); notes/items/gh-harbor-framework-terminal-bench-2.md (setup script plants, verifier hash-checks; unmeasured); notes/items/arxiv-org-abs-2504-21798.md (many bugs per environment); notes/items/arxiv-org-abs-2512-18552.md; notes/items/arxiv-org-abs-2510-19898.md; notes/items/gh-facebookresearch-testgeneval.md (no equivalence filter; avoid); notes/items/gh-gair-nlp-openswe.md; notes/items/gh-stryker-mutator-stryker-js.md; notes/items/gh-ethz-spylab-agentdojo.md (placeholders filled per attack, every user task crossed with every injection, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -66,3 +66,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-16 f-b28: debug-gym counted line removed (verifier b28, log 3608): FeatAdd is already the technique harvest-bugs-from-feature-work, which now carries the debug-gym source; statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
 - 2026-11-16 b38: refined with aislop (counted line); statement unchanged
+- 2026-11-16 f-b38: aislop counted entry removed (verifier b38, log 5259): aislop plants nothing; the suggestion is for a project and stays only as its applies line; statement unchanged

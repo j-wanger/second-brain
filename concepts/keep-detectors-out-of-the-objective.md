@@ -22,7 +22,8 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - notes/items/gh-webpro-nl-knip.md: a dead-surface scanner runs in the grading container, not as an agent tool, so it stays a measurement (unmeasured)
 - notes/items/parsimony-lasu-dev.md: code footprint stays a reported column or correctness-gated tie-breaker; as fitness it would reward deleting needed checks and test-shaped hacks (the note's recommendation)
 - bound: notes/items/arxiv-org-abs-2511-18397.md: a hack check scored at grade time keeps selection from rewarding hacks, while filtering hacked runs out afterwards did not remove learned misalignment (the note's judgement)
-- +4 more like these: notes/items/gh-meridianlabs-ai-inspect-scout.md; notes/items/gh-metr-inspect-agents.md (flag runs for a human); notes/items/gh-transluceai-docent.md (labels never change the ledger); notes/items/st-cs-uni-saarland-de-publications-files-schuler-stvr-2013-pdf.md (self-equality asserts game checked coverage)
+- notes/items/gh-metr-inspect-agents.md: flag runs for a human
+- +4 more like these: notes/items/gh-meridianlabs-ai-inspect-scout.md; notes/items/gh-transluceai-docent.md (labels never change the ledger); notes/items/st-cs-uni-saarland-de-publications-files-schuler-stvr-2013-pdf.md (self-equality asserts game checked coverage); notes/items/gh-githubnext-gh-cao-issues-1578.md (a visible 10% savings gate drew a change set sized to just clear it; inferred)
 
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper; no idea covered optimizing against the detector; monitor-pressure-hides-hacks and cot-monitor-recall attached
@@ -45,3 +46,5 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-16 f-b24: verifier b24 (log 3012): 'never select or prove' restored to the Inspect Scout and inspect-agents gloss; Docent gloss marked as the note's advice; three glosses reworded for room, content kept; statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
 - 2026-11-16 f-b28: mizchi/mutator counted entry removed (verifier b28, log 3623): mutation score is a quality metric, not a misbehavior detector, and the equivalent-mutant cap is not this idea's failure; statement unchanged
+- 2026-11-16 f-b36: refined with GitHub Next's AGENTS.md curator issue (counted line, inferred; verifier b36 missed item); test-line-ratchet-grants-piled-up (evidence+) attached from OpenClaw's test guide (f-b35, verifier b35 log 4755); statement unchanged
+- 2026-11-16 f-b36: inspect-agents counted entry written out as a full line with its gloss unchanged, so the counted line sits past the first 8; count +5 to +4

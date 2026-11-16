@@ -17,3 +17,4 @@ Retry only known flakes, after the suite ends, on a clean machine: an immediate 
 2026-11-16 f-b7: Sources line extended with the note author's same-parallelism rerun case, moved from a bound on retry-only-on-the-cause (verifier b7); statement unchanged
 - 2026-11-16 b38: Sources line from Captain
 - 2026-11-16 b39: Sources line added from Mill's selective-testing post
+- 2026-11-16 f-b38: Captain Sources line removed (verifier b38, log 5250): Captain does none of what the statement says, and the remark is the note author's claim about a project's own failures, now a consumption line

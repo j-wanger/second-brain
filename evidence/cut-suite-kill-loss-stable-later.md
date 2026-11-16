@@ -2,7 +2,7 @@
 name: A cut suite's mutant-kill loss stayed flat over later versions
 kind: finding
 attached_to:
-  - {to: selective-repair, as: evidence+}
+  - {to: measure-checker-on-a-panel, as: evidence+}
 ---
 Reduced at one version and measured on later ones, a cut suite's loss of mutant kills changed by about -3pp to +2pp, worst case 15.76pp. This holds for regenerated mutants, not real failures.
 
@@ -12,3 +12,4 @@ Reduced at one version and measured on later ones, a cut suite's loss of mutant 
 
 ## History
 - 2026-11-16 b35: created from the test-suite reduction trade-offs paper
+- 2026-11-16 f-b35: moved from evidence+ on selective-repair to evidence+ on measure-checker-on-a-panel (verifier b35, log 4778): stable mutant loss says nothing about scoring a cleanup on both sides; it bears on how a cut suite is scored, beside reduced-suites-miss-real-failures, which it conflicts with; the not-real-failures limit stays in the statement

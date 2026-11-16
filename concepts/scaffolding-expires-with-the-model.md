@@ -20,6 +20,10 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - bound: notes/items/doi-org-10-1001-jama-1983-03330370053031.md: zero hits in n chances still allows a rate near 3/n, so a guard against an irreversible event is not removed for catching nothing (unmeasured)
 - +6 more like these: notes/items/gh-jameskomo-config-drift-checker.md (keep the check as tripwire); notes/items/arxiv-org-abs-2603-29919.md (obsolete rules); notes/items/arxiv-org-abs-2607-10113.md (weaker backbones gain more; graded C, suggestive only); notes/items/arxiv-org-abs-2611-03434.md; notes/items/arxiv-org-abs-2605-10039.md (rule-file compliance 12.8 points apart across models); notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md (thinking tools cut per model update)
 - notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: a never-build list aged within a year: the core held, never became load on demand (unmeasured)
+- notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md: d0 cut tools that made thinking choices (plan, join finding, a syntax pre-check the database already did), since each model update meant re-calibrating them; it kept tools that act (unmeasured)
+- notes/items/gh-jameskomo-config-drift-checker.md: keep the check as tripwire
+- notes/items/arxiv-org-abs-2603-29919.md: obsolete rules
+- +3 more like these: notes/items/arxiv-org-abs-2607-10113.md (weaker backbones gain more; graded C, suggestive only); notes/items/arxiv-org-abs-2611-03434.md; notes/items/arxiv-org-abs-2605-10039.md (rule-file compliance 12.8 points apart across models)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -50,3 +54,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
 - 2026-11-16 b39: refined with the pi post; statement unchanged
 - 2026-11-16 b40: system-prompt-cut-no-measurable-loss (evidence+) attached from Osmani's agent-file audit post; statement unchanged
+- 2026-11-16 f-m-b35: Vercel d0 entry unfolded back to its full line (verifier m-b35, log 5390); config-drift-checker and 2603-29919 entries written out as full lines with glosses unchanged so the counted line sits past the first 8; count +6 to +3; statement unchanged

@@ -326,3 +326,4 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - enforce-advice-at-action-points: split rulings three ways: diff-visible rules to the stop check, skipped repairable steps run by the launcher, only irreversible or outward acts behind an action guard
 - ratchet-the-check: after a builder resume, a diff guard should refuse a diff that deletes a test, adds a skip, deletes a req: marker or edits a check script
 - fresh-check-ledger-before-judge: after any builder resume the launcher reruns the fast checks and decides itself; pi-worker has no stop-time checks today
+- retry-only-on-the-cause: blanket retries would hide nana-pi's deterministic failures (unselected tests, Windows-only path bugs, hung CI waits); retry only where the cause is a known flake

@@ -15,6 +15,7 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: silently passing on retry without a record lets flakes pile up (the note's judgement)
 - notes/items/gh-mictx-spec-harness.md: a latest-record-only gate hides flakes (avoid)
 - notes/items/arxiv-org-abs-2003-11772.md: Travis erased the original result on restart, so the authors needed a live crawler to see restarts at all (the case to avoid)
+- notes/items/gh-mictx-spec-harness.md: runs.jsonl appends every verify attempt while the gate reads only the latest record
 
 ## History
 - 2026-11-16 b9: created from the Gradle test-retry plugin
@@ -24,3 +25,4 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - 2026-11-16 b34: Sources line from the Atlassian flakiness post
 - 2026-11-16 b37: Sources line from spec-harness
 - 2026-11-16 b41: Sources line from the Travis CI restarted-builds study
+- 2026-11-16 f-b37: spec-harness Sources line no longer marked the case to avoid (verifier b37, log 5069): appending every attempt while the gate reads the latest is this technique's own form

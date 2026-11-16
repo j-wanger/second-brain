@@ -2,7 +2,7 @@
 name: Overlapping guards resolve to the strongest verdict
 kind: technique
 attached_to:
-  - {to: guard-fails-closed, as: technique}
+  - {to: union-of-checkers-catches-more, as: technique}
 ---
 Evaluate every guard, then pick one verdict by strict priority (halt, deny, block, ask, modify, allow) and join all their reasons.
 
@@ -11,3 +11,4 @@ Evaluate every guard, then pick one verdict by strict priority (halt, deny, bloc
 
 ## History
 - 2026-11-16 b36: created from Cupcake
+- 2026-11-16 f-b36: moved from guard-fails-closed to union-of-checkers-catches-more (verifier b36, log 4934): resolving several working guards' verdicts by priority combines checkers and involves no guard failure
