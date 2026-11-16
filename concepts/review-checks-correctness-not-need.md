@@ -9,10 +9,11 @@ relations:
   - {to: independent-verifier, type: bounds, why: "an independent checker still judges only whether the work is right, not whether it is needed"}
   - {to: passing-code-still-erodes, type: supports, why: "tests and gates that pass make unneeded code look careful"}
 ---
-Reviewers, human or model, check whether code is correct, not whether it should exist, so a wrong premise passes every review and its tests make it look careful. Check the premise at plan time, against the owner's intent.
+Model reviewers and gates check whether code is correct, not whether it should exist, so a wrong premise passes every review and its tests make it look careful. Check the premise at plan time, against the owner's intent.
 
 ## Implementations
 - notes/items/matthiasnehlsen-substack-com-p-13671-lines-deleted.md: four AI reviewers and gates passed every PR of an agent-built tool whose premise was wrong; it was deleted when an upstream change forced a rewrite
 
 ## History
 - 2026-11-16 b12: created from the 13,671-lines-deleted post; no idea says review misses need (independent-verifier covers who checks, not what)
+- 2026-11-16 f-b12: statement scoped to model reviewers and gates (verifier b12: the source shows only AI reviewers and gates missing the premise and calls questioning it the human's job, so 'human or model' was unsupported); plan-time premise check kept

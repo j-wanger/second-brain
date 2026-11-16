@@ -19,7 +19,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
   - guard-the-boundary-out-of-reach: Applied to irreversible actions such as publishing: the check runs before the action and where the actor cannot skip or switch it off. A skippable check is only advisory; a check after the action only reports the damage. [evidence: 16]
     - guard-fails-closed: Applied to a guard's own failures: when it cannot read or compute what to check (an unreadable range, empty input, input over a cap), it blocks instead of passing. A guard that fails open lets exactly the unusual case through. [evidence: 7]
 - limits-outside-the-agent: An agent that can schedule its own next task needs its budget and stop switch held by something it cannot change. Otherwise spend is open-ended. [evidence: 8]
-- restraint-needs-a-missing-permission: Agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text barely moves restraint; hold it with a missing permission or a refusing tool. [evidence: 6]
+- restraint-needs-a-missing-permission: Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text barely moves restraint; hold it with a missing permission or a refusing tool. [evidence: 6]
 
 ## context-budget
 When everything the agent might need competes for a fixed context window, loading too much costs tokens and accuracy, and dropping too much loses state the work needs.
@@ -160,7 +160,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - keep-detectors-out-of-the-objective: A detector used to watch for misbehavior stays out of the reward and out of selection. Once optimized against, it stops seeing what it was built to catch; keep it as an alarm checked against held-out ground truth. [evidence: 2]
 - (derived-knowledge-checkable-against-origin: derived-memory-drifts)
   - quote-bound-judgment: Applied to a model judge: it cites evidence with each claim (verbatim quotes or evidence IDs), code confirms each citation exists and is admissible, and verdicts code can compute (such as ordering) come from code. [evidence: 1]
-- review-checks-correctness-not-need: Reviewers, human or model, check whether code is correct, not whether it should exist, so a wrong premise passes every review and its tests make it look careful. Check the premise at plan time, against the owner's intent. [evidence: 3]
+- review-checks-correctness-not-need: Model reviewers and gates check whether code is correct, not whether it should exist, so a wrong premise passes every review and its tests make it look careful. Check the premise at plan time, against the owner's intent. [evidence: 3]
 - also relevant: check-the-scoring-instrument, feedback-names-the-failure, hacks-spread-between-agents, select-changes-with-the-deployed-agent
 
 ## untrusted-input-steers-the-agent
