@@ -8,6 +8,8 @@ When the proposer call fails on context length, retry with tighter head and tail
 
 ## Sources
 - notes/items/arxiv-org-abs-2603-02766.md: EvoSkill _mutate_with_fallback, 60k/60k characters down to 5k/2k with 2 failures; the note calls it machinery for a problem not yet hit
+- notes/items/gh-sentient-agi-evoskill.md: repo helpers.py; also triggers on timeout
 
 ## History
 - 2026-11-16 b26: created from EvoSkill
+- 2026-11-16 b28: Sources line added, from the EvoSkill repo

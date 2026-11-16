@@ -25,3 +25,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-16 b10: Agent Skills spec: implementation or technique added; statement unchanged
 - 2026-11-16 b14: trust-tier-channels (technique) attached from Pydantic AI; statement unchanged
 - 2026-11-16 f-b14: trust-tier-channels detached and moved to the new idea content-keeps-its-trust-tier (verifier b14); overlaps relation added; statement unchanged
+- 2026-11-16 b28: promote-memory-by-distinct-people (technique) attached; statement unchanged

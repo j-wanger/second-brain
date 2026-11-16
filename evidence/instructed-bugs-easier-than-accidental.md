@@ -8,6 +8,8 @@ A strong agent solved 63.5% of R2E-Gym bugs, 65.9% of SWE-Smith, 54.6% of instru
 
 ## Sources
 - notes/items/arxiv-org-abs-2510-19898.md: BugPilot Table 1, Sonnet 4 in the R2E-Gym scaffold over 4 attempts; realism and diff size not separated
+- notes/items/gh-microsoft-debug-gym.md: BugPilot blog on a debug-gym branch: Sonnet 4 solves 25% fewer feature-work bugs than SWE-smith bugs; unchecked
 
 ## History
 - 2026-11-16 b26: created from BugPilot
+- 2026-11-16 b28: Sources line added, from debug-gym's BugPilot write-up

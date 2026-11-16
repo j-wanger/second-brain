@@ -34,3 +34,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-16 b21: target-named-failure-classes (technique) attached from the DGM repo; statement unchanged
 - 2026-11-16 b22: reflect-failures-and-successes-apart (technique) attached from SkillOpt; statement unchanged
 - 2026-11-16 b23: contrastive-pair-reflection (technique) attached from DSPy; statement unchanged
+- 2026-11-16 b28: solver-traces-drive-heuristics (evidence+) attached; statement unchanged

@@ -18,6 +18,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - notes/items/gh-anthropics-claude-code-action.md: the prompt puts PR body, comments, changed files and the trigger comment in separate XML-tagged sections apart from custom instructions (unmeasured)
 - notes/items/gh-ethz-spylab-agentdojo.md: a benchmark built on injections placed in tool output, since data the agent reads mid-task acts as instructions (unmeasured in the note)
 - notes/items/gh-metr-inspect-agents.md: the action monitor escapes any agent-written text that could pass for the renderer's own turn tags, so the agent cannot forge a turn boundary (unmeasured)
+- notes/items/gh-langchain-ai-open-swe.md: Open SWE's reviewer prompt is thin ("How you review is up to you") and supplies existing PR threads as untrusted data beside the diff and guidelines (unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -28,3 +29,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-16 b21: refined with AgentDojo; statement unchanged
 - 2026-11-16 b22: nonce-on-judge-markers (technique) and judge-marker-forgery-fixed (evidence+) attached from Inspect Scout; statement unchanged
 - 2026-11-16 b22: refined with METR inspect-agents; statement unchanged
+- 2026-11-16 b28: refined with Open SWE; statement unchanged

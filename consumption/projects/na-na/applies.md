@@ -430,3 +430,8 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - holdout-matches-the-claim: harvest track B outputs that run but fail a hidden test into a held-out bug split and report track T catch rate per bug source
 - mutation-reads-the-population: give GEPA-style reflection the champion and variant transcripts on each discordant training cell; run with and without for a few generations and count genes surviving the sign test
 - measure-checker-on-a-panel: score each generated test against each planted mutant and split every non-kill into reached-but-passed and never-reached using Stryker per-test coverage
+- judge-eval-by-signal-to-noise: run the anchor context K times on the training split and drop mutants caught 0/K or K/K before sign tests; measure first how many sit outside the band
+- practice-on-self-made-tasks: keep a reflective-mutation lesson only if rerunning the agent on the same training module with it catches the missed mutants on 3 of 3 reruns, then test transfer via the sign test on other modules
+- answers-code-reads-go-through-typed-tools: give track T an add_test tool or post-check that refuses a test reaching past the public interface at creation, with a fixed message
+- planted-ground-truth: have an agent add a small feature to each module and keep diffs that fail the shared tests, as an audit split checking that a gene winning on mutants also wins on regressions
+- independent-verifier: generate planted bugs with a model lineage different from the test designer's, and drop any bug equal to a Stryker operator mutant on the same span

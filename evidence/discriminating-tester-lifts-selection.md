@@ -9,6 +9,8 @@ Training a tester on how its tests split candidate solutions raised unit-test ac
 ## Sources
 - notes/items/arxiv-org-abs-2506-03136.md: CURE abstract and Sec. 4; 14B LiveBench unit-test accuracy 27.8 to 73.3
 - notes/items/arxiv-org-abs-2506-03136.md: the 4B tester lifted GPT-4o-mini Best-of-N, so the tester transfers to a different coder
+- notes/items/gh-gen-verse-cure.md: repo note; Table 3 says the BoN numbers come from a single run
 
 ## History
 - 2026-11-16 b26: created from CURE
+- 2026-11-16 b28: Sources line added, from the CURE repo

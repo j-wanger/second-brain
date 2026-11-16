@@ -1,0 +1,17 @@
+---
+name: "Find methods the tests run but never check"
+kind: technique
+attached_to:
+  - {to: measure-checker-on-a-panel, as: technique}
+---
+Replace each method's whole body with one type-checked return (empty, null, a constant, the first argument). A method whose covering tests all still pass is pseudo-tested: run but never checked. A coarse floor check, not a quality score.
+
+## Sources
+- notes/items/gh-stamp-project-pitest-descartes.md: Descartes, after Niedermayr et al. 2016; the authors call it not a replacement for classic mutation testing
+- notes/items/gh-stamp-project-pitest-descartes.md: operators/*.java: one mutant per method and applicable operator; canMutate checks the return type
+- notes/items/gh-stamp-project-pitest-descartes.md: MethodClassification.java rolls up per method: tested, pseudo-tested, partially-tested, not-covered, error; covering test names kept
+
+## History
+- 2026-11-16 b28: created, from Descartes
+- 2026-11-16 b28: Sources line added, second line from Descartes (operator set)
+- 2026-11-16 b28: Sources line added, third line from Descartes (per-method roll-up)

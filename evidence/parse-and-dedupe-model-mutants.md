@@ -8,6 +8,10 @@ Parse each model-proposed mutant; drop syntax errors, candidates identical to th
 
 ## Sources
 - notes/items/arxiv-org-abs-2404-09952.md: LLMorpheus MutantGenerator.ts isDuplicate, with @babel/parser
+- notes/items/gh-neu-se-llmorpheus.md: isDuplicate dedupes only among model mutants; no equivalent filter and no check against operator mutants (grep)
+- notes/items/gh-neu-se-llmorpheus.md: its substring denylist (let, default) can reject valid code; filter by syntax tree (inferred)
 
 ## History
 - 2026-11-16 b25: created from LLMorpheus
+- 2026-11-16 b28: Sources line added, from the LLMorpheus repo
+- 2026-11-16 b28: Sources line added, second line from the LLMorpheus repo (substring denylist)

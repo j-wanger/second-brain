@@ -8,6 +8,10 @@ When a test does not catch an injected fault, use branch coverage to tell whethe
 
 ## Sources
 - notes/items/arxiv-org-abs-2608-15188.md: verdict SURVIVED against UNREACHABLE, coverage.py --branch
+- notes/items/gh-logic-star-ai-swt-bench.md: SWT-Bench reports the share of gold-fix lines the tests execute beyond the base suite
+- notes/items/gh-mizchi-mutator.md: mutator adds a value probe: not reached, not infected, not detected
 
 ## History
 - 2026-11-16 b26: created from the Claude-authored tests study
+- 2026-11-16 b28: Sources line added, from the SWT-Bench repo
+- 2026-11-16 b28: Sources line added, from mutator

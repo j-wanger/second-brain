@@ -19,7 +19,7 @@ Labels drawn from one compared system's output can favour that system: what only
 - notes/items/arxiv-org-abs-2603-23448.md: c-CRAB keeps only tests one fixer agent can pass, then scores review tools with that same fixer, biasing the set toward what it can fix (the case to avoid)
 - notes/items/gh-scaleapi-swe-bench-pro-os.md: a hard subset chosen as tasks at least two of five model families fail is said to separate frontier models better; the note infers it overstates gaps on those models (the case to avoid; unmeasured)
 - notes/items/aclanthology-org-2026-findings-acl-1976.md: a difficulty filter that keeps bugs evading one model's suites tunes difficulty to that model; filter with a different model or keep filtered items out of the audit split (unmeasured)
-- notes/items/arxiv-org-abs-2504-21798.md: bugs kept only when the existing suite catches them are bugs that suite finds, so they say nothing of hardness for another tester (the note's reading, unmeasured)
+- notes/items/arxiv-org-abs-2504-21798.md, notes/items/gh-swe-bench-swe-smith.md: bugs kept only when the existing suite catches them are bugs that suite finds, so they say nothing of hardness for another tester (the note's reading, unmeasured)
 
 ## History
 - 2026-11-16 b10: created from BEIR; no idea covered labels pooled from a compared system
@@ -30,3 +30,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-16 b25: refined with SWE-Mutation (filter tuned to one model); mutant-generator-swap-barely-moved (evidence-) attached, so "favour" became "can favour"
 - 2026-11-16 b25: refined with SWE-smith; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 0 lines counted; one gloss shortened, content kept
+- 2026-11-16 b28: refined with the SWE-smith repo (added to the SWE-smith paper line, same reading); statement unchanged

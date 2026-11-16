@@ -98,3 +98,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b25: refined with TDD-Bench Verified (counted line; two glosses shortened for room); Sources line on reference-solution-run; statement unchanged
 - 2026-11-16 b26: refined with the ABC checklist paper; statement unchanged; five findings attached
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 11 lines counted; glosses shortened, no source dropped
+- 2026-11-16 b28: catch-needs-assertion-failure (technique) attached; statement unchanged
+- 2026-11-16 b28: report-patch-applicability-apart (technique) attached; statement unchanged
+- 2026-11-16 b28: dedupe-assertions-by-ast (technique) attached; statement unchanged
+- 2026-11-16 b28: paper-pareto-code-scalar (evidence+) attached; statement unchanged

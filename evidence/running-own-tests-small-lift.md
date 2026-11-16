@@ -8,6 +8,8 @@ On reproducing reported bugs as tests, an agent scored 15.9%, and 18.5% when tol
 
 ## Sources
 - notes/items/arxiv-org-abs-2406-12952.md: SWT-Bench Table 2; one model, 2024; the lift is small and untested for significance
+- notes/items/gh-logic-star-ai-swt-bench.md: repo README table restates agents over zero-shot
 
 ## History
 - 2026-11-16 b25: created from SWT-Bench
+- 2026-11-16 b28: Sources line added, from the SWT-Bench repo

@@ -22,7 +22,7 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - bound: notes/items/arxiv-org-abs-2606-04329.md: MPBench: experience-to-procedure is a write channel; a planted step in a trace becomes a reusable skill with no validation
 - bound: notes/items/arxiv-org-abs-2608-08311.md: Ouroboros pattern register turns recurring failures into error class, root cause and structural fix; its CL-Bench result shows stale lessons and wrong-domain retrieval
 - notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md: the model writes its own successes and mistakes back into the skill; inside scored runs this leaks evaluation results into context (unmeasured)
-- +2 more like these: notes/items/gh-rtk-ai-rtk.md (mines session logs for fail-then-succeed command pairs into a corrections rule file, unmeasured); notes/items/arxiv-org-abs-2509-19349.md (periodic summaries of results become prompt recommendations, unmeasured)
+- +3 more like these: notes/items/gh-rtk-ai-rtk.md (mines session logs for fail-then-succeed command pairs into a corrections rule file, unmeasured); notes/items/arxiv-org-abs-2509-19349.md (periodic summaries of results become prompt recommendations, unmeasured); notes/items/gh-sentient-agi-evoskill.md (skill folders, not a tuned prompt)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with capture-now-organize-later
@@ -40,3 +40,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 b16: refined with ShinkaEvolve; statement unchanged
 - 2026-11-16 b18: distilled-record-gain-within-noise (evidence+) and four-field-experience-record (technique) attached from VibeMemBench; statement unchanged
 - 2026-11-16 b19: overlaps relation to search-memory-as-tested-factors added (ExpEvolve); statement unchanged
+- 2026-11-16 b28: refined with the EvoSkill repo (counted line); statement unchanged

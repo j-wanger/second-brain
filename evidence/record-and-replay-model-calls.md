@@ -8,6 +8,8 @@ Save every prompt and completion of a generation step and support rerunning from
 
 ## Sources
 - notes/items/arxiv-org-abs-2404-09952.md: LLMorpheus --replay, ReplayModel.ts and CachingModel.ts; recorded runs published
+- notes/items/gh-neu-se-llmorpheus.md: each mutant records its prompt id, completion id and slot reason
 
 ## History
 - 2026-11-16 b25: created from LLMorpheus
+- 2026-11-16 b28: Sources line added, from the LLMorpheus repo

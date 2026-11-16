@@ -11,6 +11,7 @@ When an agent has failed, been corrected, or solved a similar task before, it re
 - feedback-names-the-failure
 - freeze-accepted-stages
 - induce-routines-from-successes
+- practice-on-self-made-tasks
 - verbal-reflection-on-failure
 
 ## Also relevant

@@ -77,3 +77,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 f-b22: jsdom counted-line entry marked as the case to avoid (verifier b22, log 2692: a correction held as prompt text is the weak form, not a realization); statement unchanged
 - 2026-11-16 f-b22: Symphony counted-line entry marked avoid (verifier b22, log 2809: prompt-only process rules are the case to avoid); statement unchanged
 - 2026-11-16 f-b22: other Implementations glosses tightened to fit the body cap after the verifier b22 marks; no source dropped; statement unchanged
+- 2026-11-16 b28: unenforced-test-convention-partial (evidence+) attached; statement unchanged

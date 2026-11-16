@@ -8,6 +8,8 @@ When a failure suggests a new skill, the proposer first checks whether an existi
 
 ## Sources
 - notes/items/arxiv-org-abs-2603-02766.md: EvoSkill proposer prompt; unmeasured
+- notes/items/gh-sentient-agi-evoskill.md: repo proposer prompt: choose create or edit, no new skill overlapping existing ones
 
 ## History
 - 2026-11-16 b26: created from EvoSkill
+- 2026-11-16 b28: Sources line added, from the EvoSkill repo
