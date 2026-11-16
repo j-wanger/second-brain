@@ -70,3 +70,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b25: refined with Thinking Machines' nondeterminism post (counted line; one gloss shortened for room); statement unchanged
 - 2026-11-16 b25: refined with LLMorpheus (counted line; three glosses shortened for room); record-and-replay-model-calls (technique) attached; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 11 lines counted; glosses shortened, no source dropped
+- 2026-11-16 b27: harness-moved-pass-rate-8-points (evidence+) attached from SessionFarmer; statement unchanged

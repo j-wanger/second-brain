@@ -430,3 +430,17 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - holdout-matches-the-claim: harvest track B outputs that run but fail a hidden test into a held-out bug split and report track T catch rate per bug source
 - mutation-reads-the-population: give GEPA-style reflection the champion and variant transcripts on each discordant training cell; run with and without for a few generations and count genes surviving the sign test
 - measure-checker-on-a-panel: score each generated test against each planted mutant and split every non-kill into reached-but-passed and never-reached using Stryker per-test coverage
+- split-misses-by-trigger-and-detect: track T grader could record trigger and detect per planted bug, so oracle failures and input failures feed different proposals
+- witness-fails-with-expected-signature: track T grader could require the expected failure signature on the mutant, so a setup crash or timeout is not counted as a catch
+- obligations-before-prohibitions: track T grading could run every designed test against a no-op stub of the module and count passes there as vacuous tests
+- localize-the-edit-site: reflective mutation could receive an action spectrum over discordant cells, with action labels computed from tool calls by code instead of an LLM
+- spec-first-then-mutants-verifier: track T is near this design; candidate genes: guarantees listed first, an open-questions line, a guarantee docstring per test
+- force-each-branch-outcome: track T could run Stryker with only conditional and equality mutators on each reference implementation as a dense second signal beside planted-bug kills, kept only if it ranks variants differently
+- many-comparisons-inflate-the-best: promotion split holds a handful of bugs per module, so decide promotions once per generation and count the decisions each split has absorbed
+- clause-bound-mutants: give each planted bug a clause ID and require the kill in the test tied to that clause, a deterministic traceability score
+- spec-and-tests-cover-each-other: audit each planted bug for being catchable from intent plus interface; mark each missed behaviour arbitrary (state it in the intent) or derivable
+- run-diff-flags-dropped-questions: key each planted-bug cell on (module, bug) and classify transitions as caught, newly missed or no longer tested before the sign test
+- broken-scorer-negative-control: grade one assert-nothing suite each generation; any catch voids the generation
+- specificity-from-kill-matrix: tag each planted bug with the one requirement it violates, keep it only if a reference test kills it (preferably only that test), and flag dominant tests
+- contract-filter-on-generated-inputs: add a contract guard on each module's public interface so designed tests asserting on out-of-contract inputs are flagged
+- report-unfiltered-pass: report a designer's unfiltered pass on both correct implementations apart from its kill count, and print caught k of n with the split

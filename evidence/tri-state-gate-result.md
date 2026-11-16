@@ -7,7 +7,7 @@ attached_to:
 A test gate returns one of three results: pass, hard fail (an assertion or test error), or inconclusive (timeout, collection error, infrastructure), so harness noise never enters the fail counts.
 
 ## Sources
-- notes/items/gh-msr-orchard-execcritic.md: one repo's hidden-test gate; read, not run. named-infra-failure-classes counts timeouts as failures instead
+- notes/items/gh-msr-orchard-execcritic.md: one repo's hidden-test gate; read, not run
 - notes/items/arxiv-org-abs-2608-13867.md: Ch 6.4: accepted, rejected or indeterminate; indeterminate means a retry
 - notes/items/gh-bugyal-skeptic.md: full disk, memory kill, blocked network or control error become ERROR, not a fail
 - notes/items/gh-cuhk-shenzhen-se-utboost.md: proposed: a collection error is scored apart from an assertion failure (inferred; measure first)
@@ -16,6 +16,7 @@ A test gate returns one of three results: pass, hard fail (an assertion or test 
 - notes/items/gh-zlab-princeton-sweeper-bench.md: uncertain is infrastructure only, retried, never a pass
 - notes/items/arxiv-org-abs-2406-12952.md: SWT-Bench: a collection error can count as a catch; proposed
 - notes/items/arxiv-org-abs-2608-15188.md: verdict.py: skips and harness errors get their own verdicts
+- notes/items/gh-eth-sri-testsuitebench.md: generated_suite_quality.py: a never-ran evaluation aborts, apart from failures
 
 ## History
 - 2026-11-16 b14: created from the ExecCritic repo
@@ -28,3 +29,4 @@ A test gate returns one of three results: pass, hard fail (an assertion or test 
 - 2026-11-16 b25: Sources line from SWT-Bench; skeptic line shortened for room
 - 2026-11-16 b26: Sources line from the Claude-authored tests study; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 3 lines counted (duplicate skeptic, UTBoost and lgtm lines merged; four shortened)
+- 2026-11-16 b27: Sources line from TestSuiteBench; one earlier gloss tightened to fit the body cap

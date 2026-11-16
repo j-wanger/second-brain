@@ -10,7 +10,9 @@ Accept a model-generated mutant only if its edits stay in allowed files, the pat
 ## Sources
 - notes/items/aclanthology-org-2026-findings-acl-1976.md: SWE-Mutation Judge, sec 3.1.4; retry limit 3 in the code
 - notes/items/arxiv-org-abs-2605-22175.md: SWE-Mutation framework/mutation.py _apply_candidate
+- notes/items/arxiv-org-abs-2609-36635.md: WitnessGym keeps an injected bug only if the diff is a real production change, a light syntactic check matches its type, and the replay test passes clean and fails buggy; about 63% survive, up to three attempts
 
 ## History
 - 2026-11-16 b25: created from SWE-Mutation
 - 2026-11-16 m-b23: merged mutant-acceptance-judge into this item (same SWE-Mutation acceptance judge, created in parallel by b26 from the arXiv note of the same paper); its Sources line and attachment moved here; statement unchanged
+- 2026-11-16 b27: Sources line from WitnessGym

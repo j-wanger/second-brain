@@ -25,3 +25,4 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - 2026-11-16 b21: refined with dsh-soul; statement unchanged
 - 2026-11-16 b22: exclude-environment-faults-from-comparisons (technique) attached from Inspect Scout; statement unchanged
 - 2026-11-16 b22: broken-environment-judge-inputs (technique) attached from METR inspect-agents; statement unchanged
+- 2026-11-16 b27: child localize-the-edit-site created from SkillMorph; statement unchanged

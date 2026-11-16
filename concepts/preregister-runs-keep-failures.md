@@ -60,3 +60,5 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 b24: refined with JevHarness (counted line); Microsoft eval-blog gloss shortened for room, content kept; statement unchanged
 - 2026-11-16 b25: refined with SWE-agent trajectories (counted line, the case to avoid; two glosses shortened for room); record-marks-own-completion and save-record-in-finally (technique) attached; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 16 lines counted
+- 2026-11-16 b27: dedupe-and-log-rejected-proposals (technique) attached from the batched GEPA paper; statement unchanged
+- 2026-11-16 b27: run-diff-flags-dropped-questions (technique) attached from evalmut; statement unchanged

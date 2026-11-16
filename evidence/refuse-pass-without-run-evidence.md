@@ -8,6 +8,8 @@ Grade only the log between start and end markers. Refuse a pass when a marker sh
 
 ## Sources
 - notes/items/gh-swe-bench-swe-bench.md: SWE-bench's grading.py and record_test_exit_code; each rule closed a false pass seen in practice
+- notes/items/gh-cooperbench-cooperbench.md: CooperBench eval/sandbox.py: a pass needs exit code 0 and at least one parsed passing test; test files are stripped from the agent patch first
 
 ## History
 - 2026-11-16 b23: created from the SWE-bench harness
+- 2026-11-16 b27: Sources line from the CooperBench repo

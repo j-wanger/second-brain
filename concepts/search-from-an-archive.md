@@ -54,3 +54,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 b23: asymmetric-bandit-over-mutators (technique) attached from the ShinkaEvolve repo; statement unchanged
 - 2026-11-16 b26: refined with EvoSkill; statement unchanged; evolved-skills-raised-qa-scores (evidence+) attached
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 5 lines counted
+- 2026-11-16 b27: batched-reflective-proposals (technique) attached from the batched GEPA paper; statement unchanged

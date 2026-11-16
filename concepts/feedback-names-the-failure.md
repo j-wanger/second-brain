@@ -58,3 +58,5 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b25: refined with TestGen-LLM's qodo-cover reimplementation (counted line; two glosses shortened for room); statement unchanged
 - 2026-11-16 b26: refined with Anchored Self-Play; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 7 lines counted
+- 2026-11-16 b27: counterexample-feedback-not-test-code (technique) attached from the independent verifier study; statement unchanged
+- 2026-11-16 b27: escape-feedback-without-the-diff (technique) attached from SessionFarmer; statement unchanged

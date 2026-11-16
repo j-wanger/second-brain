@@ -8,6 +8,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 
 ## Ideas
 - build-on-the-surviving-parent
+- localize-the-edit-site
 - mutation-reads-the-population
 - promote-loosely-select-at-the-end
 - reflect-only-on-fixable-failures
