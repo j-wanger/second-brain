@@ -10,7 +10,9 @@ Every push runs a cheap subset; the full matrix runs once per merge, on the exac
 ## Sources
 - notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md: Rust's PR and auto builds; a serial merge queue caps throughput at about 10 merges a day; skipped checks such as doc links fail late, in the queue
 - notes/items/docs-datadoghq-com-tests-test-impact-analysis-setup-javascript.md: Datadog excludes the default branch from skipping, so main always runs the full suite; commits over 5,000 files run everything
+- notes/items/mill-build-org-blog-3-selective-testing-html.md: heuristic selection before merge only, everything after merge, bisect or revert what slips; pays when skipped time exceeds post-merge break time; Mill's own main runs everything
 
 ## History
 - 2026-11-16 b9: created from the rustc-dev-guide CI page
 - 2026-11-16 b35: Sources line added from the Datadog Test Impact Analysis docs
+- 2026-11-16 b39: Sources line added from Mill's selective-testing post

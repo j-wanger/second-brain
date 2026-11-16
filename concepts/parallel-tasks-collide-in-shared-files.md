@@ -23,6 +23,8 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/gh-twisted-towncrier.md: a changelog every change edited is replaced by one fragment file per change; only the release step writes the compiled file (unmeasured in the tool)
 - notes/items/gh-twisted-towncrier.md: git's union merge on a shared table would keep both versions of an edited row and create duplicate IDs (unmeasured inference)
 - +1 more like these: notes/items/gh-ark0n-codeman.md (shared checkout, worktree per lane sounder; avoid, unmeasured)
+- notes/items/matklad-github-io-2022-03-26-self-modifying-code-html.md: a derived file no change commits needs no freshness check; generating it on read keeps it current by construction (inferred, unmeasured)
+- bound: notes/items/nx-dev-docs-concepts-sync-generators.md: commit a derived file when a foreign tool reads it from disk; generate on read only when your own tools read it
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -35,3 +37,6 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 b36: refined with Codeman; statement unchanged
 - 2026-11-16 b36: refined with Doorstop (three lines); generated-docs-held-most-merge-hunks (evidence+) and render-derived-diff-for-review (technique) attached; statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b39: same-day-removals-left-orphan-chain (evidence+) attached from the Sentry dead-code talk; statement unchanged
+- 2026-11-16 b39: refined with matklad's self-modifying code post; statement unchanged
+- 2026-11-16 b39: bounded with the Nx sync generators docs; sync-check-after-every-edit-slow (evidence+) attached; statement unchanged

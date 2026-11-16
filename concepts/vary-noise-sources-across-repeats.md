@@ -19,3 +19,4 @@ Applied to repeats: holding a noise source fixed across runs, such as one data s
 - 2026-11-16 b25: created from Accounting for Variance in ML Benchmarks as a child of small-gaps-need-intervals (adds: repeats help only when the noise sources vary across them); cheap-estimator-near-full and fresh-seed-per-pair attached
 - 2026-11-16 b32: fixed-per-agent-test-sample (technique) attached from the C compiler post; statement unchanged
 - 2026-11-16 b32: refined with "Let Me Speak Freely?"; wording-moved-scores-more-than-format (evidence+) attached; statement unchanged
+- 2026-11-16 b39: flake-independence-model-overshot (evidence+) attached from the flaky-test cost case study; statement unchanged

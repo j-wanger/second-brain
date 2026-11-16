@@ -22,6 +22,8 @@ Hash what was checked before and after the check, and attach the result to that 
 - bound: notes/items/doi-org-10-1145-2771783-2771784.md: one run's record misses paths a nondeterministic test takes in other runs
 - +9 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (bot refuses a changed head); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (approved commit must be the head); notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-strictdoc-project-strictdoc.md (avoid)
 - bound: notes/items/gh-giampaolo-psutil.md: a re-check of process identity before acting narrows the race; only a stable handle closes it (unmeasured)
+- notes/items/ichard26-github-io-blog-2025-03-faster-pip-ci-on-windows-d-drive.md: moving temp to the checkout's drive for speed stops exercising cross-drive renames and short path names a suite caught by accident (inferred risk, unmeasured)
+- bound: notes/items/linear-app-blog-ci-bottleneck-reworked.md: reusing a pass keyed by inputs is unsafe when that run executed only a selected subset, unless the key includes the selection (inferred)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -53,3 +55,9 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b38: newest-run-per-check-name and wait-ends-when-head-moves (techniques) attached from shepherd-pr; statement unchanged
 - 2026-11-16 b38: refined with StrictDoc (counted line); statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b39: refined with the pip Windows CI post; statement unchanged
+- 2026-11-16 b39: verify-green-claim-at-head-sha and sha-bound-review-markers (technique) attached from the KiroCrew post; statement unchanged
+- 2026-11-16 b39: select-by-recorded-file-reads (technique) attached from the Kodus recall post; statement unchanged
+- 2026-11-16 b39: bounded with Linear's CI post; statement unchanged
+- 2026-11-16 b39: hash-selection-snapshots-break-across-platforms (evidence-) attached from Mill's selective-testing post; statement unchanged
+- 2026-11-16 b39: partial-rerun-never-merge-evidence (technique) attached from the Node.js test runner docs; statement unchanged

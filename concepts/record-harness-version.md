@@ -86,3 +86,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b38: evidence or technique attached from mu (see b38 log); statement unchanged
 - 2026-11-16 f-b31: gregoryszorc counted-entry gloss gets back 'beside timings' (verifier b31, log 4153: the b31 refine cut what the instance records the power state beside); SWE-rebench and 2610-22791 lines reworded shorter, content kept; statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b39: model-swaps-moved-review-f1-little (evidence+) attached from the Kodus recall post; statement unchanged

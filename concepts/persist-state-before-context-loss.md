@@ -51,3 +51,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 b36: refined with Codeman (counted line); statement unchanged
 - 2026-11-16 f-b32: misalignment-reports counted-entry gloss gets back 'auto-compaction fires near the window limit' (verifier b32, log 4245: the b32 trim lost the compaction trigger point); statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b39: fresh-session-from-gathered-file (technique) attached from the pi post; statement unchanged

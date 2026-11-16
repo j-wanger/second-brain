@@ -36,3 +36,4 @@ Score a cleanup on both sides: the bad entry no longer acts as guidance, and eve
 - 2026-11-16 b35: coverage-preserving-cuts-lost-kills, random-cuts-lost-quarter-of-kills and cut-suite-kill-loss-stable-later (evidence+), judge-cut-on-later-failures (technique) attached from the test-suite reduction trade-offs paper; statement unchanged
 - 2026-11-16 b35: refined with Meta's SCARF post (two counted lines; six glosses shortened for room, content kept); dynamic-use-edges-for-dead-code, deletion-reason-feeds-analysis and block-before-delete (technique), reviewed-auto-deletions-still-slipped (evidence+) attached; statement unchanged
 - 2026-11-16 b35: refined with the Code Maat repo (counted line, path only for room); statement unchanged
+- 2026-11-16 b39: static-reachability-missed-dynamic-loads (evidence+) attached from the Sentry dead-code talk; statement unchanged

@@ -495,3 +495,7 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - planted-ground-truth: hidden fallbacks and silent recovery are planted-bug classes for tracks T and B; they pass tests while hiding failure
 - split-survivors-by-reach: in track T, per-test coverage could separate 'never reached the planted bug' from 'reached it but did not assert' (untested)
 - per-change-fragments-compiled-once: each run writes one ledger file named by run id and the report compiles them, so parallel runs never contend (inferred)
+- measure-checker-on-a-panel: the H grader should drop a test that fails then passes on the same correct implementation as flaky, not count it as a false failure or mutant kill; T could add flip rate to the efficiency score (GitHub flaky-builds study).
+- ablation-ladder: an on-request gene is untested while the same content also arrives at start; remove the static copy and log whether the tool was called (Kodus recall post).
+- small-gaps-need-intervals: run champion and variant on the same cell in the same time window so provider error swings do not land on one side of the sign test (pi post).
+- measure-checker-on-a-panel: "every bad change breaks at least one test" supports scoring the test designer on unique catches, not total failing tests (Mill selective-testing post).

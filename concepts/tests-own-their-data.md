@@ -14,9 +14,11 @@ A test that depends on a relationship creates the data it asserts on, and change
 
 ## Implementations
 - notes/items/christophermeiklejohn-com-ai-zabriskie-agents-reliability-testing-2026-06-10-the.md: agent-written PRs failed CI together because every e2e spec shared one global seed world built in unrelated sessions; the fix made each test own the relationships it asserts on
+- notes/items/matklad-github-io-2022-03-26-self-modifying-code-html.md: a test that writes tracked files can flake when suites run in parallel across worktrees on one machine, and on CI the write is lost (inferred, unmeasured)
 
 ## History
 - 2026-11-16 b11: created from The Test Suite Was the Incident; partial overlap with fork-state-per-stage
 - 2026-11-16 b14: filters-carry-inline-tests (technique) attached from rtk; statement unchanged
 - 2026-11-16 b24: take-launches-out-of-timed-window (technique) attached from Szorc's Surprisingly Slow; statement unchanged
 - 2026-11-16 f-b24: take-launches-out-of-timed-window (technique) detached and moved to the new idea time-bound-measures-the-platform (verifier b24, logs 3045-3046); overlaps relation added; statement unchanged
+- 2026-11-16 b39: refined with matklad's self-modifying code post; statement unchanged

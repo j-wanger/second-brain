@@ -15,6 +15,8 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - notes/items/arxiv-org-abs-2406-12952.md: SWT-Bench compares zero-shot, LIBRO and agent test writers on reproducing reported bugs; the top four methods' solved sets only partly overlap
 - notes/items/docs-datadoghq-com-tests-test-impact-analysis-setup-javascript.md: union runtime-coverage edges with static import-graph edges for test selection, catching tests that build paths in pieces or spawn processes (the note's proposal, unmeasured)
 - bound: notes/items/gh-kyy-logs-code-review-gate-skill.md: several fresh probe agents each write their own findings, but all share one model and no comparison with a single reviewer exists, at about four times the cost (unmeasured)
+- notes/items/gh-uber-piranha.md: one agent reviewer per property (no additions, preserves semantics, no intent drift, no leftovers); any failed property drops the diff; claimed to beat one end-to-end reviewer (unmeasured)
+- notes/items/kiro-dev-blog-software-factory-1000-prs.md: two reviewers from different model families each review every PR (unmeasured)
 
 ## History
 - 2026-11-16 b25: created from SWT-Bench; no idea covered combining complementary checkers (review-tools-union-beats-best had been parked on independent-verifier); test-writers-union-beats-best and review-tools-union-beats-best (evidence+) attached
@@ -22,3 +24,6 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-16 f-b26: union-of-cells-covers-more-bugs (evidence+) attached from PBT-Bench, moved from search-from-an-archive (verifier b26, log 3341); statement unchanged
 - 2026-11-16 b35: refined with the Datadog Test Impact Analysis docs; statement unchanged
 - 2026-11-16 b37: bounded with code-review-gate-skill; statement unchanged
+- 2026-11-16 b39: refined with the Piranha study; statement unchanged
+- 2026-11-16 b39: refined with the KiroCrew post; statement unchanged
+- 2026-11-16 b39: merged-finder-passes-doubled-noise (evidence+ and evidence-) and verifier-vote-lost-real-bugs (evidence+) attached from the Kodus recall post; statement unchanged

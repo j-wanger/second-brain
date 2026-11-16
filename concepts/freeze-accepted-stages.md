@@ -19,3 +19,4 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 ## History
 - 2026-11-16 f-b15: created from veriker admit-only-what-rederives (verifier b15: recovering a pipeline by freezing accepted work is a different claim from fork-state-per-stage, which isolates stages to measure them); freezing-stages-beat-final-check moved here as evidence+
 - 2026-11-16 b32: refined with the Google SWE book ch. 23; statement unchanged
+- 2026-11-16 b39: replay-passed-tests-as-noops and partial-rerun-never-merge-evidence (technique) attached from the Node.js test runner docs; statement unchanged

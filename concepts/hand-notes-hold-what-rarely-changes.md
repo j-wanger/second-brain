@@ -17,6 +17,7 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - notes/items/arxiv-org-abs-2609-00006.md: tests that pin inventory (counts, exact strings, lists) decay fast while tests pinning structure endure, which could order test deletions (inferred analogy, unmeasured)
 - bound: notes/items/arxiv-org-abs-2611-09802.md: a stale procedure line names no missing file, so no path check against the record catches it; correct it in the change that moves the procedure (unmeasured)
 - notes/items/docs-gitlab-com-development-changelog.md: a merged commit message cannot be edited, so commit trailers carry only facts never corrected after landing (unmeasured)
+- notes/items/gh-yawlabs-ctxlint.md: ctxlint checks the paths and commands an agent instruction file names against the repo, and judges staleness by checking claims, not file age or commit count (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from matklad's ARCHITECTURE.md as a child of note-what-the-record-lacks; adds rate of change as the test for what a hand note may hold
@@ -26,3 +27,4 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - 2026-11-16 b34: bound line from the stale instruction files study; statement unchanged
 - 2026-11-16 b35: refined with GitLab's changelog docs; statement unchanged
 - 2026-11-16 b36: instruction-file-drifted-after-refactor (evidence+) attached from the AGENTS.md curator issue; statement unchanged
+- 2026-11-16 b39: refined with ctxlint; resolve-named-paths-suggest-renames (technique) attached; statement unchanged

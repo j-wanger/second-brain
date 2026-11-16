@@ -45,3 +45,5 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 b38: refined with Captain (counted line); quarantine-still-runs-and-prints (technique) attached; statement unchanged
 - 2026-11-16 b38: exact-mode-fails-unused-declared-edges and exemption-needs-reason-and-a-hit (techniques) attached from tach; statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b39: dead-entries-in-reasoned-exemption-list (evidence+) attached from ctxlint; statement unchanged
+- 2026-11-16 b39: run-alone-did-not-cure-flake (evidence+) attached from GitHub's flaky-builds post; statement unchanged

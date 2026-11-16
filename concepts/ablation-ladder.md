@@ -88,3 +88,5 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 b38: evidence or technique attached from mu (see b38 log); statement unchanged
 - 2026-11-16 f-b31: AlphaEvolve counted-entry gloss gets back 'magnitudes unchecked' (verifier b31, log 4076: the b31 refine cut another source's caveat for room); statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b39: culprit-priors-cut-cost-not-error (evidence+) attached from the flake-aware culprit finding paper; statement unchanged
+- 2026-11-16 b39: preloaded-graph-left-tool-unused (evidence+) attached from the Kodus recall post; statement unchanged

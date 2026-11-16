@@ -56,3 +56,5 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 f-b32: SWE book ch. 23 counted entry gains its flake-load arithmetic as an unmeasured note, replacing the dropped finding flake-rate-sets-noise-load (verifier b32, logs 4229 and 4233: calculations from assumed rates are not measurements); statement unchanged
 - 2026-11-16 f-b32: OpenAI code-verification counted entry gains 'separate training and human-facing verifiers', moved from a Sources line on place-checks-by-false-positive-bar (verifier b32, log 4238); Google, reviewdog and ReviewBench lines reworded shorter, content kept; statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b39: prose-regex-linter-false-positive-tax (evidence+) attached from ctxlint; statement unchanged
+- 2026-11-16 b39: reasoned-suppressions-unfired-rules (technique) attached from ctxlint; statement unchanged
