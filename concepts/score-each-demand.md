@@ -14,6 +14,7 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 ## Implementations
 - notes/items/arxiv-org-abs-2610-11647.md: co-installed rival skills left task completion unchanged (+1.9) while fidelity on the installed skill's exclusive requirements fell 5.6 points; a near-copy skill led the agent to commit despite a git ban, and both runs passed
 - notes/items/arxiv-org-abs-2610-31972.md: a prompt optimizer's fitness is zero when any mandatory rule is violated, checked deterministically on each candidate's actual compliance rather than on a sampled batch or a text-coverage judge (result in rule-deletion-passed-sampled-gate)
+- notes/items/arxiv-org-abs-2609-04167.md: x
 
 ## History
 - 2026-11-16 b5: created from One Skill Too Many; partial overlap with no-weighted-composite-score
@@ -25,3 +26,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-16 b27: clause-bound-mutants (technique) attached from SessionFarmer; statement unchanged
 - 2026-11-16 b30: per-rule-compliance-falls-with-load (evidence+) attached from the always-loaded context curation paper; statement unchanged
 - 2026-11-16 f-b27: patch-spec-only-where-at-fault (technique) attached from TestSuiteBench (verifier b27, missed item); statement unchanged
+- 2026-11-16 b42: refined with the review-constraint test paper (counted line); statement unchanged

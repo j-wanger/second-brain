@@ -30,6 +30,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - small-gaps-need-intervals
 - small-n-needs-exact-intervals
 - test-defenses-against-adaptive-attackers
+- test-model-output-readers-with-real-shapes
 - trivial-baseline-beside-skewed-scores
 - vary-noise-sources-across-repeats
 - zero-count-bounds-the-rate

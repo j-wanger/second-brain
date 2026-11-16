@@ -15,7 +15,9 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 ## Implementations
 - notes/items/gh-veriker-admit-only-what-rederives.md: the checkpointing arm accepts and freezes each of four chained stages; on resume the failing check's output is passed back (result in freezing-stages-beat-final-check)
 - notes/items/abseil-io-resources-swe-book-html-ch23-html.md: on a broken build, rollback to the last green tree is preferred over fixing forward, and high-confidence culprits are rolled back automatically (unmeasured)
+- notes/items/arxiv-org-abs-2608-24569.md: score a handoff or summary artifact separately from the endpoint, since a safe outcome can hide a damaged record later consumers reuse (unmeasured as a practice)
 
 ## History
 - 2026-11-16 f-b15: created from veriker admit-only-what-rederives (verifier b15: recovering a pipeline by freezing accepted work is a different claim from fork-state-per-stage, which isolates stages to measure them); freezing-stages-beat-final-check moved here as evidence+
 - 2026-11-16 b32: refined with the Google SWE book ch. 23; statement unchanged
+- 2026-11-16 b42: refined with the handoff blocker-erosion paper; statement unchanged

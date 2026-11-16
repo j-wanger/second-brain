@@ -8,7 +8,7 @@ hubs:
   - {hub: unattributed-results, role: primary}
 relations: []
 ---
-Applied to one failed run: label the earliest step the run never recovers from, not the first error, with one root cause from a fixed list. Errors the run recovers from, and later symptoms, are not the cause.
+Applied to one failed run: label the earliest step the run never recovers from, if any, not the first error, with one root cause from a fixed list. Errors the run recovers from, and later symptoms, are not the cause.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2602-02475.md: AgentRx names the first unrecoverable step and one of 9 categories per failed trajectory, on a 170-trajectory benchmark with human labels
@@ -16,3 +16,4 @@ Applied to one failed run: label the earliest step the run never recovers from, 
 
 ## History
 - 2026-11-16 b29: created from AgentRx as a child of error-analysis-before-evaluators (adds: the unrecoverable step, not the first error, per run)
+- 2026-11-16 b42: statement reworded minimally ("if any") after failed-runs-end-looking-fine (evidence-): about 43% of failed runs had no single turning point

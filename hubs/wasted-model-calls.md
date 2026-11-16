@@ -8,7 +8,9 @@ When a model call does work that code, or idle time before the question, could d
 
 ## Ideas
 - answers-code-reads-go-through-typed-tools
+- deliver-before-the-human-acts
 - deterministic-baseline-first
+- gate-only-when-checks-pay
 - match-compute-to-difficulty
 - precompute-before-the-question
 - spend-before-the-run

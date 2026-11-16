@@ -20,6 +20,8 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - notes/items/arxiv-org-abs-2601-11868.md: Terminal-Bench judge agreed 90%, 120 human-labelled traces
 - notes/items/arxiv-org-abs-2507-02825.md: ABC I.c.1
 - notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md: ReviewBench claims 96.6% spot agreement (unverified)
+- notes/items/arxiv-org-abs-2604-20779.md: 100 gold labels: pushback judge 0.74 (four-class) against human kappa 0.83; humans agreed on session success only at ICC 0.50
+- notes/items/arxiv-org-abs-2605-29442.md: human checks: extraction precision 0.93, annotation 0.82, weakest on cause (0.72) and damage (0.64)
 
 ## History
 - 2026-11-15 b3: created from pi-Bench as a child of independent-verifier (it measures the checker); STALE's agreement figure added from the store
@@ -38,3 +40,5 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - 2026-11-16 b29: Sources line from the ReviewBench post (two glosses shortened for room); statement unchanged
 - 2026-11-16 f-b26: verifier b26 (log 3267): 'human' and 'LLM' restored to the evals-skills line, cut unlogged in b26; STALE, TellOnce and MemSecBench lines reworded for room, content kept; statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 b42: source added from SWE-chat
+- 2026-11-16 b42: source added from the coding-agent misalignment study

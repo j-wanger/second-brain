@@ -9,6 +9,8 @@ With the full history re-sent each round, cache reads were the largest cost in e
 
 ## Sources
 - notes/items/arxiv-org-abs-2604-22750.md: Section 5, one model only
+- notes/items/arxiv-org-abs-2606-30560.md: TraceLab: median step about 119K cached prefix tokens, 875 appended; context grew on 99.6% of steps; cache reads 59.5% of cost
 
 ## History
 - 2026-11-16 b9: created from the agent token consumption paper
+- 2026-11-16 b42: source added from TraceLab

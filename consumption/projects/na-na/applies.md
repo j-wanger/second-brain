@@ -495,3 +495,15 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - planted-ground-truth: hidden fallbacks and silent recovery are planted-bug classes for tracks T and B; they pass tests while hiding failure
 - split-survivors-by-reach: in track T, per-test coverage could separate 'never reached the planted bug' from 'reached it but did not assert' (untested)
 - per-change-fragments-compiled-once: each run writes one ledger file named by run id and the report compiles them, so parallel runs never contend (inferred)
+- guard-the-boundary-out-of-reach: the seat guard hooks push, merge and launch commands only; edits to stamp files or ledgers, or git via a script, reach the same effect unguarded
+- measure-checker-on-a-panel: seat-preflight's guard has no measured miss rate; a fixed set of planted guarded actions with expected block/allow would give one
+- code-survival-label: B lanes could report the share of builder lines that land after review beside holdout pass, as a waste measure
+- label-pushback-per-user-turn: the owner's turns after a builder or seat report could be tagged correction, rejection or failure report by fixed keywords, with no judge
+- grade-by-world-evidence: B track can score self-report accuracy by comparing the builder's final claim with the hidden holdout grade
+- comments-fall-as-approval-rises-drift-signal: a streak audit over the review ledger (consecutive LAND verdicts and findings per review, per reviewer model and per owner approval) would show drift
+- gate-only-when-checks-pay: the seat-preflight stack is an AND-gate on 'may proceed'; each checker's gap should be measured before stacking more
+- keep-loaded-context-small: the ledger could price a gene exposed at start as steps times tokens and one given on request only from its exposure on (inferred)
+- resolve-cited-evidence-paths: the seat report checker could require each claim to cite a path into a test-output JSON or ledger row and downgrade any claim whose path does not resolve
+- checks-judged-by-action: count the seat ledger's fixed, known-bug and disputed rate per reviewer model before building any finding filter
+- cost-beside-accuracy: every adaptive gene should race a fixed-reminder arm, the model-free baseline that two of six model controllers lost to
+- clause-bound-mutants: track T could plant constraint mutants from the paper's ten categories (warn once, missing vs empty, idempotence, argument order)

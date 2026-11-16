@@ -15,9 +15,11 @@ An agent that conditions on its own earlier output before anything has checked i
 ## Implementations
 - notes/items/gh-commit-0-commit0.md: the baseline fills stubbed files in import-graph order, so each file is written against the agent's own earlier, untested files (the case to avoid)
 - notes/items/letta-com-blog-skill-learning.md: cites earlier work that leaving earlier errors in context makes an agent worse (no numbers in the note)
+- notes/items/arxiv-org-abs-2609-17930.md: long runs fail mostly because one early mistake goes uncaught and unreversed, not because mistakes are frequent (preliminary preprint)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/own-earlier-code-order-hurt (b14, Commit0), which verifier b14 judged an item no idea covered (b14 store_gap), wrongly attached to build-on-what-the-workspace-holds
 - 2026-11-16 b26: sequential-milestones-score-far-lower (evidence+) attached from SWE-Milestone; statement unchanged, since the drop mixes regression counting with building on wrong code
 - 2026-11-16 b26: evidence attached from NITR; statement unchanged
 - 2026-11-16 b32: refined with Letta's skill-learning post; statement unchanged
+- 2026-11-16 b42: refined with the first-mistake localization preprint; statement unchanged

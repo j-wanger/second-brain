@@ -12,6 +12,7 @@ When the information an agent needs was never given or the request is ambiguous,
 - build-on-what-the-workspace-holds
 - find-ambiguity-by-divergent-readings
 - give-the-located-target
+- handoff-keeps-words-loses-force
 - parallel-tasks-collide-in-shared-files
 - share-full-traces-between-agents
 - single-writer-agents

@@ -1,0 +1,18 @@
+---
+name: "Reviewers of agent pull requests approved more and commented less over time"
+kind: finding
+attached_to:
+  - {to: fixed-boundary-over-approvals, as: evidence+}
+  - {to: review-only-the-anomalies, as: evidence+}
+---
+Per reviewer, approval of agent pull requests rose from 30.1% to 36.8% early versus late (27.9% to 42.4% across deciles); change requests fell from 11.2% to 5.6%, comments per review 22% and words 28%.
+
+## Sources
+- notes/items/arxiv-org-abs-2606-22721.md: 400 reviewers with 10 or more agent reviews; no defect or revert measure, so agents improving is not excluded; paired effect modest (d = 0.25)
+- notes/items/arxiv-org-abs-2606-22721.md: experience, not calendar date, carried the rise (+0.11 against -0.007); PR size flat; approval of human PRs in the same repos fell
+- notes/items/arxiv-org-abs-2606-22721.md: approval change and comment change correlated at rho = -0.556; 52% of reviewers grew more approving, 28% less
+
+## History
+- 2026-11-16 b42: created from the reviewer habituation study
+- 2026-11-16 b42: controls from the same source added
+- 2026-11-16 b42: per-reviewer correlation from the same source added
