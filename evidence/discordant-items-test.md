@@ -11,7 +11,7 @@ For two systems scored on the same items, test only the discordant items (one ri
 - notes/items/arxiv-org-abs-2010-06595.md: Card et al., Section 3.1; the note author's exact sign-test calculation gave power about 0.33 for 24 items, 40% discordant, 75% wins
 - notes/items/arxiv-org-abs-2609-17394.md: the exact McNemar test is a two-sided binomial on discordant cells; it needs at least 6 discordant cells, all one way, to reach p < 0.05, and five of five gives p = 0.0625
 - notes/items/gh-controllablemodel-swe-skills-bench.md: a +0.3 pp mean hid about 300 discordant cells; report discordant counts and an exact sign test
-- notes/items/gh-intel-dokimi.md: dokimi's McNemar exact test on discordant cells needs 6 pairs, returns no p-value rather than no effect when nothing is discordant, and flags pseudo-replication
+- notes/items/gh-intel-dokimi.md: dokimi's McNemar exact test on discordant cells returns no p-value rather than no effect when nothing is discordant, and flags pseudo-replication
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility
@@ -19,3 +19,4 @@ For two systems scored on the same items, test only the discordant items (one ri
 - 2026-11-16 b8: Sources line from SWE-Skills-Bench; statement unchanged
 - 2026-11-16 b8: Sources line from dokimi; statement unchanged
 2026-11-16 f-b7: statement restored to the agreement-rate sentence; the minimum discordant count moved to the 2609.17394 Sources line (verifier b7: the b7 edit dropped source 1's main point)
+- 2026-11-16 f-b8: dokimi Sources line no longer gives a 6-pair minimum (verifier b8: the note ties that minimum to the Wilcoxon track, not McNemar)

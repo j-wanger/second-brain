@@ -7,6 +7,7 @@ status: agreed
 When an agent draws on stored memory, it misses the relevant item, gets it at the wrong moment, or is misled by what it got.
 
 ## Ideas
+- check-ranking-by-order
 - hybrid-retrieval
 - memory-index-retrieve-read
 - memory-timing-schedule

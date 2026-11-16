@@ -44,3 +44,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b9: hidden-body-placeholders (technique) attached from Req2Test-Bench; statement unchanged
 - 2026-11-16 b9: clean-context-reviewer-reports (evidence+) attached from Cognition's multi-agent posts; statement unchanged
 - 2026-11-16 b9: grader-owns-the-tests gained a Sources line (CoT monitoring paper); statement unchanged
+- 2026-11-16 f-b8: extra-verify-stage-mostly-recalibrates (evidence+) attached from revmux (verifier b8 missed item); statement unchanged
