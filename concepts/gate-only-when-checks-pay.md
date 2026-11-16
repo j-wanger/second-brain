@@ -1,0 +1,18 @@
+---
+name: Cheap checks in front of an expensive one pay only in some regimes
+aliases: [check orchestration, critic gating, verify everything]
+kind: tradeoff
+parent: deterministic-baseline-first
+hubs:
+  - {hub: wasted-model-calls, role: primary}
+relations:
+  - {to: measure-checker-on-a-panel, type: borrows_from, why: "whether a cheap check is worth running depends on how well it separates correct from wrong work, which that idea measures"}
+  - {to: match-compute-to-difficulty, type: overlaps, why: "shared: no single way of spending checks or compute wins everywhere; differs: that one picks by task difficulty, this one by verifier cost and critic informativeness"}
+---
+Applied to gating an expensive check with cheaper ones: it pays only when the expensive check costs much relative to the reward and the cheap checks separate correct from wrong work. Otherwise verify everything, or keep one strong gate.
+
+## Implementations
+- notes/items/arxiv-org-abs-2606-24453.md: a belief-tracking controller over noisy critics before an expensive verifier; over a sweep, it, a single public-test gate, or verifying everything each won in a different regime
+
+## History
+- 2026-11-16 b42: created from the Bayesian check-orchestration paper as a child of deterministic-baseline-first (adds: the gate pays only under stated cost and informativeness conditions)

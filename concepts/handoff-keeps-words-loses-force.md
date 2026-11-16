@@ -1,0 +1,19 @@
+---
+name: A summarized handoff can keep a blocker's words but lose its force
+aliases: [blocker erosion, caveat drift, handoff deactivation]
+kind: principle
+parent: share-full-traces-between-agents
+hubs:
+  - {hub: missing-information, role: primary}
+  - {hub: agent-oversteps-its-limits, role: also}
+relations:
+  - {to: persist-state-before-context-loss, type: overlaps, why: "shared: a rewrite of context drops what later steps must keep; differs: that one is about compaction in one agent, this one about a blocker's force across agents"}
+  - {to: enforce-advice-at-action-points, type: supports, why: "a check at the moment of action contained what the eroded handoff let through"}
+---
+Applied to a blocker passed in a summarized handoff: its words can survive while its force is lost, a stop becoming a caveat or a named duty becoming optional, so the next agent takes the forbidden action.
+
+## Implementations
+- notes/items/arxiv-org-abs-2608-24569.md: a reviewer detects a blocker, a generator writes the handoff, an executor sees only the handoff; ownership deferral and multihop compression turned stops into forbidden actions
+
+## History
+- 2026-11-16 b42: created from the handoff blocker-erosion paper as a child of share-full-traces-between-agents (adds: the blocker's force, not its words, is what a summary loses)

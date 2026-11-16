@@ -14,6 +14,9 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - limits-outside-the-agent
 - restraint-needs-a-missing-permission
 
+## Also relevant
+- handoff-keeps-words-loses-force
+
 ## History
 - 2026-11-16 b7: proposed from the Git hook frameworks comparison (hubs/proposed); checked against agent-changes-what-steers-it (state that steers later) and repeated-mistakes (a repeated mistake)
 - 2026-11-16 b7: restraint-needs-a-missing-permission added (RepoComplianceBench)

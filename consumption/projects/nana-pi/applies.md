@@ -316,3 +316,13 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - grep-dead-export-false-positives: a .mjs-only grep flagged 30 test-only exports, 8 false via .ts importers, one the credential gate's pattern list; use the code map, never grep, as deletion authority
 - triage-doc-lines-after-enforcing: the 2026-10-22 ruling restates a refusal brief-precedent.mjs already makes; "one reviewer plus CI" sits in three homes; the decision-2 lane deletes the three lines that require committing the code map
 - drop-stale-before-exposure: project memory still says to launch builders with --stall-secs 1200, which run 5 says to drop; add memory to the rulings audit
+- persist-state-before-context-loss: rules files sit outside the history; the gap is owner agreements made in chat that have not reached a ruling or issue before compaction
+- restraint-needs-a-missing-permission: agreements belong in tools, not text: a restated rule still failed 13 of 100 times where the tool had no gate
+- handoff-keeps-words-loses-force: repeated seat compaction is multihop compression; summaries should lead with the status word for open blockers such as a red main or a review BLOCK
+- joint-success-on-panel: an incident-derived fast check is added only if it fails on the lost round's reviewed tip and passes on the tip that landed
+- three-part-step-error-definition: the lost-round replay can label the earliest state-changing step wrong on the evidence then, with 'no single first mistake' and 'recovered despite a mistake' allowed
+- test-model-output-readers-with-real-shapes: readVerdict in review-round.mjs is branch-dense model-output reading code; test it from one shared corpus of stored reviewer outputs
+- confirm-failure-by-fingerprint: a red main re-run with a different masked failure hash is a second failure, not the same flake; key the flake record on file plus hash
+- enforce-advice-at-action-points: split rulings three ways: diff-visible rules to the stop check, skipped repairable steps run by the launcher, only irreversible or outward acts behind an action guard
+- ratchet-the-check: after a builder resume, a diff guard should refuse a diff that deletes a test, adds a skip, deletes a req: marker or edits a check script
+- fresh-check-ledger-before-judge: after any builder resume the launcher reruns the fast checks and decides itself; pi-worker has no stop-time checks today

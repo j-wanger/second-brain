@@ -17,6 +17,8 @@ A test gate returns one of three results: pass, hard fail (an assertion or test 
 - notes/items/arxiv-org-abs-2406-12952.md: SWT-Bench: a collection error can count as a catch; proposed
 - notes/items/arxiv-org-abs-2608-15188.md: verdict.py: skips and harness errors get their own verdicts
 - notes/items/gh-eth-sri-testsuitebench.md: generated_suite_quality.py: a never-ran evaluation aborts, apart from failures
+- notes/items/arxiv-org-abs-2608-28281.md: infrastructure failures logged apart from task failures; invalid output not retried
+- notes/items/arxiv-org-abs-2610-04921.md: setup failures kept apart from assertion failures; only setup failures are repaired
 
 ## History
 - 2026-11-16 b14: created from the ExecCritic repo
@@ -30,3 +32,5 @@ A test gate returns one of three results: pass, hard fail (an assertion or test 
 - 2026-11-16 b26: Sources line from the Claude-authored tests study; statement unchanged
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 3 lines counted (duplicate skeptic, UTBoost and lgtm lines merged; four shortened)
 - 2026-11-16 b27: Sources line from TestSuiteBench; one earlier gloss tightened to fit the body cap
+- 2026-11-16 b42: source added from the runtime-controller benchmark
+- 2026-11-16 b42: source added from the LLM-dependent harness testing paper

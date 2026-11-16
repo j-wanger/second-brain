@@ -11,6 +11,7 @@ Grade only the log between start and end markers. Refuse a pass when a marker sh
 - notes/items/gh-cooperbench-cooperbench.md: CooperBench eval/sandbox.py: a pass needs exit code 0 and at least one parsed passing test; test files are stripped from the agent patch first
 - notes/items/gh-gair-nlp-openswe.md: OpenSWE takes the exit code from a required stdout marker; a missing marker gives -1 and fails the check; the note adds a test count above zero
 - notes/items/arxiv-org-abs-2611-09802.md: a verify step counts only with "N passed" and no "no tests ran"; the stop check should judge its own exit code and count
+- notes/items/arxiv-org-abs-2609-04167.md: apply failures exit 90/91
 
 ## History
 - 2026-11-16 b23: created from the SWE-bench harness
@@ -18,3 +19,4 @@ Grade only the log between start and end markers. Refuse a pass when a marker sh
 - 2026-11-16 b27: Sources line from the CooperBench repo
 - 2026-11-16 m-b27: repaired merge damage from parallel lanes; duplicated Sources and History blocks joined into one item, every lane's lines kept; statement unchanged
 - 2026-11-16 b34: Sources line from the stale instruction files study
+- 2026-11-16 b42: source added from the review-constraint test paper

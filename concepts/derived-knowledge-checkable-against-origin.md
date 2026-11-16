@@ -19,6 +19,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - notes/items/arxiv-org-abs-2608-20664.md: an append-only raw episode log beside a derived store with provenance, scope and status; maintenance never touches raw evidence (unmeasured; the pipeline did not beat a verbatim store)
 - +7 more like these: notes/items/earendil-com-posts-compaction-in-pi.md (grading reads the raw session file, never the compaction summary, unmeasured); notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md (editor reads unverified LLM trace digests before raw traces, case to avoid); notes/items/gh-langfuse-langfuse.md; notes/items/gh-akitaonrails-ai-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-ark0n-codeman.md (fix in one copy only; avoid); notes/items/gh-rtk-ai-rtk.md (condensed output called complete; avoid, inferred)
 - bound: notes/items/nx-dev-docs-concepts-sync-generators.md: a freshness check on generated files is honest only when the generator is deterministic across machines; otherwise it flaps, as in Nx's Docker-only drift
+- +8 more like these: notes/items/earendil-com-posts-compaction-in-pi.md (grading reads the raw session file, never the compaction summary, unmeasured); notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md (editor reads unverified LLM trace digests before raw traces, case to avoid); notes/items/gh-langfuse-langfuse.md; notes/items/gh-akitaonrails-ai-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-ark0n-codeman.md (fix in one copy only; avoid); notes/items/gh-rtk-ai-rtk.md (condensed output called complete; avoid, inferred); notes/items/arxiv-org-abs-2607-03100.md (judge sees only the recorded trace)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -50,3 +51,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 b39: self-rewriting-generation-test and regenerate-to-temp-and-compare (technique) attached from matklad's self-modifying code post; statement unchanged
 - 2026-11-16 b39: bounded with the Nx sync generators docs; dry-run-overlay-drift-check (technique) attached; statement unchanged
 - 2026-11-16 b40: summary-plus-link-trailer (technique) attached from public-inbox; statement unchanged
+- 2026-11-16 b42: refined with Flow-A11y (counted line); statement unchanged
