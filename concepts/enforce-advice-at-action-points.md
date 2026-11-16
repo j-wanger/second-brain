@@ -57,3 +57,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b14: submission-checks-as-tool-output (technique) attached from the ExecCritic repo; statement unchanged
 - 2026-11-16 b14: cadence-diff-reviewer (technique) attached from pi-subagents; statement unchanged
 - 2026-11-16 b14: three-outcome-tool-guardrail (technique) attached from the OpenAI Agents SDK; statement unchanged
+- 2026-11-16 f-b13: blocker-monitor-ticket-template (technique) attached from ImpasseBench, moved from limits-outside-the-agent (verifier b13); statement unchanged

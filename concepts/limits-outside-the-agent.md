@@ -40,3 +40,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b14: refined with pi-verified-goal (counted line); scheduled-tasks line folded into the count for room, content kept; statement unchanged
 - 2026-11-16 b14: refined with pi-subagents (counted line); Stripe line folded into the count for room, content kept; statement unchanged
 - 2026-11-16 b14: stamp-attempt-of-budget (technique) attached from Pydantic AI; statement unchanged
+- 2026-11-16 f-b13: blocker-monitor-ticket-template detached and moved to enforce-advice-at-action-points (verifier b13); statement unchanged

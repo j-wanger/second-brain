@@ -7,6 +7,7 @@ hubs:
   - {hub: agent-changes-what-steers-it, role: primary}
   - {hub: untrusted-input-steers-the-agent, role: also}
 relations:
+  - {to: hacks-spread-between-agents, type: overlaps, why: "shared: a bad strategy travels through shared memory into later work; differs: there the channel is content another agent wrote, not state the target itself writes"}
   - {to: lethal-trifecta, type: overlaps, why: "shared: text an attacker influences steers the agent; differs: here it persists in state and acts in later sessions, there it acts in the same session through an outbound channel"}
   - {to: keep-loaded-context-small, type: supports, why: errors in what is loaded every turn spread; a poisoned file is the worst case}
   - {to: deterministic-baseline-first, type: supports, why: the write boundary is where a guard can act (via deterministic-memory-validator)}
@@ -30,3 +31,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-16 b10: refined with Anthropic's Agent Skills post; statement unchanged
 - 2026-11-16 f-b10: Agent Skills line moved to lethal-trifecta (verifier b10: a third-party skill is installed content the agent never wrote, so it is untrusted input, not agent-writable state); statement unchanged
 - 2026-11-16 b13: child hacks-spread-between-agents created; statement unchanged
+- 2026-11-16 f-b13: overlaps relation to hacks-spread-between-agents (verifier b13: no longer its child); statement unchanged

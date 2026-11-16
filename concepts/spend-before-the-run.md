@@ -21,3 +21,4 @@ Do not stop a live run on a predicted failure to cold-restart it; within a hard 
 - 2026-11-16 f-b10: statement narrowed to the measured half (continuation beat kill-and-restart in 216 of 224 configurations); pre-launch routing from task signals moved to an unmeasured Implementations line (verifier b10: its figure was lost)
 - 2026-11-16 b13: one-restoration-tripled-recovery (evidence+) attached from ImpasseBench; statement unchanged
 - 2026-11-16 b14: refined with pi-subagent-manager; statement unchanged
+- 2026-11-16 f-b13: one-restoration-tripled-recovery detached (verifier b13: no cold-restart arm in the source, so it does not test the statement); statement unchanged
