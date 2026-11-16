@@ -1,0 +1,24 @@
+---
+name: Add one ingredient at a time to see what helps
+aliases: [ablation ladder]
+kind: process
+io: {input: "a system with several ingredients", operation: "score baseline, then each added piece in turn (instructions only, raw history, curated memory)", output: "the effect of each piece"}
+state: proposed
+hubs:
+  - {hub: agent-evaluation, edge: used_for, part: "attributing a gain to the right component", conditions: null, evidence: "DC: BL vs empty-memory prompt vs full history vs curated; empty-memory prompt alone 10% to 19% on Game of 24", cost: "one run per arm"}
+  - {hub: na-na, edge: applies_to, part: "score a lessons gene as champion, +raw transcripts, +curated at start, +on request; keep the absent arm mandatory per gene", conditions: null, evidence: "proposed", cost: "usual paired runs"}
+relations:
+  - {to: separate-retrieval-from-use, type: supports, why: "both split one result into causes"}
+---
+Score a system as a ladder: baseline, then each ingredient added separately. Part of a reported gain often comes from a better prompt or extra compute, not the feature named.
+
+## Implementations
+- notes/items/arxiv-org-abs-2504-07952.md: Dynamic Cheatsheet compares BL, DC-empty, full history and curated memory
+- notes/items/arxiv-org-abs-2303-11366.md: Reflexion ablation separates tests alone, reflection alone and both
+- notes/items/arxiv-org-abs-2507-05257.md: MemoryAgentBench zero-shot control (under 4% without history vs 48.6% with) and a compute-matched comparison
+- notes/items/arxiv-org-abs-2508-00031.md: GCC adds roadmap, then log plus reads, metadata, branches one rung at a time (one run per row); it also makes more tool calls than baselines, an uncontrolled confound
+
+## History
+- 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
+- 2026-11-15 b1: refined with MemoryAgentBench; statement unchanged, adds compute-matched arms as a rung
+- 2026-11-15 b2: refined with GCC; statement now names extra compute (tool calls) as a second confound beside prompt changes
