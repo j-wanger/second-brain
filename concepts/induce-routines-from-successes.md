@@ -19,6 +19,8 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - notes/items/arxiv-org-abs-2508-06433.md: Memp builds procedures (scripts, trajectories or both) from past runs, retrieved by task similarity; GPT-4o-built memory lifted Qwen2.5-14B
 - bound: notes/items/arxiv-org-abs-2604-14004.md: Memory Transfer Learning distills failed runs too (labelled FAIL); gains held, failure insights not isolated
 - bound: notes/items/arxiv-org-abs-2605-12978.md: memory collapse: lessons from perfect input decayed under streamed updates; mixed families sped it
+- bound: notes/items/arxiv-org-abs-2606-04329.md: MPBench: experience-to-procedure is a write channel; a planted step in a trace becomes a reusable skill with no validation
+- bound: notes/items/arxiv-org-abs-2608-08311.md: Ouroboros pattern register turns recurring failures into error class, root cause and structural fix; its CL-Bench result shows stale lessons and wrong-domain retrieval
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with capture-now-organize-later
@@ -26,3 +28,5 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-15 b2: refined with Memp; statement unchanged; the writer model matters more than the user model
 - 2026-11-15 b2: bounded with Memory Transfer Learning ("only successes" may be too strict); corrected with memory collapse: "raw history does not help" was too strong, now "test against raw"
 - 2026-11-15 s1: overlaps with capture-now-organize-later turned into parent; statement cut to what it adds; project content moved to consumption layer
+- 2026-11-15 b3: bounded with MPBench; statement unchanged; skill creation needs the same write checks as memory
+- 2026-11-15 b3: bounded with Ouroboros; statement unchanged; lessons from failures again, and lessons going stale

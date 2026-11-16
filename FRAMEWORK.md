@@ -133,6 +133,12 @@ Decided (2026-11-15, revised): "Used" is removed. Jake's explicit sign-off is th
 
 Jake does not write notes. Agents write everything. His part is reading and signing off.
 
+Decided (2026-11-15): any rewording of an Agreed concept's statement disqualifies the sign-off; the concept returns to Read and Jake sees the diff. So:
+
+- A concept keeps its vocabulary and structure across refinements. Edits are minimal: change the words that must change, keep the rest.
+- Every statement change is logged with the statement before and after, so it can be diffed.
+- A change too large to diff cleanly is a sign of a different concept, not a refinement.
+
 ## 8. Worked example
 
 Source: "The Components of Agent Memory" (Anthropic, 2026-11-06).
@@ -170,7 +176,7 @@ Experiments suggested by the article:
 2. Closed: "Used" removed.
 3. Provisional (inferred from the revision, not stated by Jake): prior knowledge counts. Jake can agree a concept directly, whatever its origin.
 4. May agents build on concepts that are not yet agreed, marked as provisional?
-5. Does a sign-off lapse when a new implementation changes the concept's statement?
+5. Closed: yes. Rewording disqualifies Agreed (section 7).
 6. Who creates and maintains problem hubs? Hub formation also tests the hierarchy: do problems need a hierarchy too?
 7. How is the graph stored?
 8. Resolved: the na-na research repo is at ~/na-na-research (1,398 item notes, coverage.jsonl). It is the seed corpus.

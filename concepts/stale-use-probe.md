@@ -6,6 +6,8 @@ parent: planted-ground-truth
 hubs:
   - {hub: agent-evaluation, edge: used_for, part: "measuring harm from stale memory, not only recall", conditions: "report stale use as its own count or a gate; folded into a weighted score it can be diluted", evidence: "Memora: the penalty cuts scores 10-43 points and changes rankings; 64% of sampled recommending errors were stale memory", cost: "a must-not-appear check per probe"}
 relations:
+  - {to: obligations-before-prohibitions, type: bounds, why: "a must-not-appear score alone rewards recalling nothing; pair it with recall"}
+  - {to: retention-over-lifespan, type: overlaps, why: "shared: each planted fact has a lifespan; differs: that one checks presence during it, this one checks absence of use after it"}
   - {to: shift-ground-truth-and-retest, type: overlaps, why: "shared: both measure stale memory; differs: that one changes the truth between phases, this one plants old and new facts in one history"}
   - {to: drop-stale-before-exposure, type: supports, why: "measures whether stale facts were kept out"}
   - {to: no-weighted-composite-score, type: supports, why: "stale use needs its own column"}
@@ -18,3 +20,5 @@ The planted items include facts later changed or deleted; each question lists wh
 
 ## History
 - 2026-11-15 b2: created from Memora as a child of planted-ground-truth; MemoryAgentBench's FactConsolidation line moved here from the parent, since it is the same probe
+- 2026-11-15 b3: overlap added to retention-over-lifespan (PerMemBench)
+- 2026-11-15 b3: bound relation added to obligations-before-prohibitions (always-on survey)

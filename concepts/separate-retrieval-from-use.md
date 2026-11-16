@@ -13,10 +13,13 @@ When an agent fails, check first whether it found the needed information and the
 ## Implementations
 - notes/items/arxiv-org-abs-2410-10813.md: LongMemEval scores retrieval recall against labelled evidence sessions, then answer accuracy separately
 - notes/items/arxiv-org-abs-2508-00031.md: GCC context reads are at the agent's discretion, so log whether CONTEXT was called; a run that never reads is a run without the element
-- notes/items/arxiv-org-abs-2512-13564.md: memory survey asks to trace which memory items entered a run and influenced its output
 - notes/items/arxiv-org-abs-2603-23231.md: PERMA: RAG retrieves the closest fragments (best BERT-F1) yet scores worse on tasks than memory systems that build a coherent picture
-- notes/items/arxiv-org-abs-2604-14004.md: Memory Transfer Learning prompt makes the agent state which memory item it uses at each step, making use traceable
 - child: probe-recognize-resist-act (use itself splits into knowing, resisting a false premise, acting)
+- notes/items/arxiv-org-abs-2605-20926.md: MemConflict reports Hit@3 minus accuracy as an evidence-utilization gap and labels each miss a retrieval or a utilization failure
+- bound: notes/items/arxiv-org-abs-2605-25535.md: PerMemBench judges a fact retained only if it shows in the top-10 similar entries, so a retrieval miss counts as forgetting (two failures mixed)
+- notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0: oracle preference text barely beats real memory, so most of the gap is applying, not recalling; agents fall back to popular items
+- notes/items/arxiv-org-abs-2607-10608.md: Compliance Trap scores whether the agent followed a memory apart from the damage when it did, telling 'ignored' from 'followed and harmful'
+- +3 more like these: notes/items/arxiv-org-abs-2512-13564.md, notes/items/arxiv-org-abs-2604-14004.md, notes/items/arxiv-org-abs-2607-27080.md (traces of what was read vs adopted; MemSecBench recalled 76.1% vs adopted 53.7%)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -25,3 +28,9 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-15 b2: refined with PERMA; statement unchanged; retrieval fidelity and task success came apart across systems, not only within one
 - 2026-11-15 b2: refined with Memory Transfer Learning; statement unchanged; agent-declared use as a cheap trace
 - 2026-11-15 s1: project content moved to consumption layer
+- 2026-11-15 b3: refined with MemConflict; statement unchanged; a per-miss label for the two failure kinds
+- 2026-11-15 b3: refined with PerMemBench; statement unchanged; the same split applies to auditing storage versus retrieval
+- 2026-11-15 b3: refined with VitaBench 2.0; statement unchanged; an oracle arm locates the failure in use
+- 2026-11-15 b3: refined with the Compliance Trap; statement unchanged
+- 2026-11-15 b3: refined with MemSecBench; statement unchanged
+- 2026-11-15 b3: implementations compacted to the 8 most distinct; three trace-style entries counted

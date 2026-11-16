@@ -14,6 +14,8 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 ## Implementations
 - child: checkpoint-at-milestones (the agent writes at milestones and reads first on resume)
 - child: memory-pressure-warning (a context-use threshold triggers the write)
+- bound: notes/items/arxiv-org-abs-2606-04329.md: MPBench: compaction summaries written to memory carry untrusted text unfiltered, and an attacker can push the compaction trigger
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
+- 2026-11-15 b3: bounded with MPBench; statement unchanged; the forced write is also an injection channel

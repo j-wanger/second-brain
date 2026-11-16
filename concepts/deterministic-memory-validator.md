@@ -7,6 +7,7 @@ hubs:
   - {hub: agent-security, edge: used_for, part: "guarding writes to the agent's own files", conditions: "a prompt guard cannot separate good from bad writes", evidence: "OpenClaw file-protection result", cost: "low"}
   - {hub: agent-memory, edge: used_for, part: "keeping memory within budget and protected paths", conditions: null, evidence: "letta-code (design, not measured); Mem0 reversal from LLM-judged updates to code dedup (gain unverified)", cost: "low"}
 relations:
+  - {to: write-provenance-gate, type: overlaps, why: "shared: a code check at the write boundary; differs: that one checks the source of the content and also acts at retrieval"}
   - {to: small-always-loaded-layer, type: supports, why: "enforces the budget"}
 ---
 Applied to memory writes: code at the boundary enforces size budgets, depth, read-only files, well-formed updates and duplicates. A malformed update leaves the old memory in place.
@@ -25,3 +26,4 @@ Applied to memory writes: code at the boundary enforces size budgets, depth, rea
 - 2026-11-15 b2: refined with PAHF; statement unchanged; a model-gated, threshold-less merge is a silent corruption path
 - 2026-11-15 b2: OpenClaw: a prompt-level guard blocks good and bad writes alike
 - 2026-11-15 s1: overlaps with deterministic-baseline-first turned into parent; statement cut to what it adds; project content moved to consumption layer
+- 2026-11-15 b3: overlap added to write-provenance-gate (MPBench)

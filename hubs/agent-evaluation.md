@@ -23,3 +23,15 @@ How to measure whether an agent, or one part of its context, actually helps.
 - diff-persistent-state: Diff persistent state before and after a run
 - stale-use-probe: Plant superseded facts and score whether they are used
 - probe-recognize-resist-act: Probe knowing, resisting and acting separately
+- hidden-requirement-status: Score how each hidden requirement surfaced
+- score-final-state: Score the final state, not the best turn
+- audit-judge-against-humans: Check a model grader against independent labels
+- small-gaps-need-intervals: Report run-to-run spread before ranking
+- retention-over-lifespan: Check each fact stays stored for as long as it is needed
+- score-decisions-as-made: Score an online decision on what it knew then
+- oracle-arm: Give the ingredient perfectly to find the ceiling
+- obligations-before-prohibitions: Doing nothing passes every prohibition
+- entry-propagation-recovery: Inject at different steps to see where memory takes hold
+- fork-state-per-stage: Run each later stage on its own copy of a verified state
+- selective-repair: A memory repair must remove the bad and keep the good
+- preregister-runs-keep-failures: Record every attempt before it runs, failures included

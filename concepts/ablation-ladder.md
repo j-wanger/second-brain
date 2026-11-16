@@ -21,6 +21,9 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - child: paired-noisy-variant (the ingredient is noise in the input)
 - notes/items/arxiv-org-abs-2508-00031.md: GCC adds roadmap, then log plus reads, metadata, branches one rung at a time (one run per row); it also makes more tool calls than baselines, an uncontrolled confound
 - notes/items/arxiv-org-abs-2605-12978.md: memory collapse: a raw-rollout rung for each distillation method; it often won
+- child: oracle-arm (the ingredient supplied perfectly, as a ceiling)
+- child: entry-propagation-recovery (the ingredient is the step at which memory is injected)
+- bound: notes/items/arxiv-org-abs-2608-08311.md: Ouroboros never compares an evolved harness with its starting harness under the same model, so self-evolution's share of its scores is unknown (the case to avoid)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -28,3 +31,6 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-15 b2: refined with GCC; statement now names extra compute (tool calls) as a second confound beside prompt changes
 - 2026-11-15 b2: memory collapse adds raw input as a required rung; PERMA children placed
 - 2026-11-15 s1: name widened from "what helps" to "what each does"; distractor-probe and measure-forward-transfer placed as children; project content moved to consumption layer
+- 2026-11-15 b3: oracle-arm placed as child (VitaBench 2.0)
+- 2026-11-15 b3: entry-propagation-recovery placed as child (Compliance Trap)
+- 2026-11-15 b3: refined with Ouroboros; a missing baseline rung

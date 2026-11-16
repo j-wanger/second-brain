@@ -24,7 +24,7 @@ How an agent keeps, finds and corrects what it learned across sessions.
 - append-only-memory: Memory adds and retires entries; it never rewrites them
 - hybrid-retrieval: Combine keyword, semantic and entity search
 - memory-trades-accuracy-for-cost: Retrieved memory trades accuracy for cost
-- experience-copying: Agents copy retrieved past cases, errors included
+- experience-copying: Agents follow what memory tells them, errors included
 - drop-stale-before-exposure: Remove superseded facts before the agent sees them
 - note-what-the-record-lacks: Note only what the primary record cannot show
 - memory-timing-schedule: When memory is used is a design choice of its own
@@ -33,3 +33,10 @@ How an agent keeps, finds and corrects what it learned across sessions.
 - plan-as-retrieval-query: Query memory with the agent's plan, not the task text
 - propagate-invalidation: A change can make dependent facts stale too
 - derive-from-raw-not-prior-summaries: Build each summary from raw records, not earlier summaries
+- memory-fit-for-use: When memories disagree, pick the one fit for the query
+- gate-writes-by-expected-lifespan: Decide at write time whether something is worth storing
+- retention-over-lifespan: Check each fact stays stored for as long as it is needed
+- write-provenance-gate: Tag every memory write with its source and gate on it
+- enforce-advice-at-action-points: Advice must be checked where it applies, not just held in context
+- memory-on-retry: Use memory only after a memory-free attempt fails
+- selective-repair: A memory repair must remove the bad and keep the good

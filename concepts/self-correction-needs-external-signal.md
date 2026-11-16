@@ -18,8 +18,10 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - notes/items/arxiv-org-abs-2505-16067.md: memory-management study; adding every run to memory scored below never adding, strict outcome gate best
 - notes/items/arxiv-org-abs-2507-00014.md: SWE-Bench-CL stores failed attempts unfiltered; memory on par or worse (weak, confounded harness)
 - notes/items/arxiv-org-abs-2508-06433.md: Memp validation update stores only reward-1 runs; reflect lets an LLM rewrite a procedure after failure with no check (the case to avoid)
+- notes/items/arxiv-org-abs-2606-04329.md: MPBench false-precedent class: a saved 'we always do X' from a wrong run poisons later runs with no attacker, the honest version of an ungated write
 
 ## History
 - 2026-11-15 b1: created from Reflexion; widened with AWM from revising to learning across runs (bad labels corrupt stored lessons); further evidence from Dynamic Cheatsheet, the memory-management study (cleanest: four agents) and SWE-Bench-CL (weak)
 - 2026-11-15 b2: refined with Memp; statement unchanged; another reward-gated store, and an unchecked LLM rewrite as the risky alternative
 - 2026-11-15 s1: placed under independent-verifier (supports relation was really parent-child); statement now says what it adds: the check also gates what is learned; project content moved to consumption layer
+- 2026-11-15 b3: refined with MPBench; statement unchanged; an ungated lesson write is the same failure as a poisoning attack

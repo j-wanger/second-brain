@@ -13,9 +13,11 @@ Report a result per question or task class, not as one combined score. Weights a
 - notes/items/arxiv-org-abs-2507-00014.md: SWE-Bench-CL folds accuracy, forgetting, transfer and efficiency into a weighted composite (the case to avoid)
 - notes/items/arxiv-org-abs-2507-05257.md: MemoryAgentBench scores four competencies separately so lookup strength cannot hide update weakness
 - notes/items/arxiv-org-abs-2604-20006.md: Memora FAMA subtracts a stale-use penalty capped at its weight, so one stale probe among nine costs 0.1; the penalty still changed rankings, which a recall-only average hid
+- notes/items/arxiv-org-abs-2605-14678.md: pi-Bench keeps Completeness and Proactivity apart; one model is 61.6 vs 43.1
 
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
 - 2026-11-15 b1: refined with MemoryAgentBench; widened from "no weighted composites" to "score per class", since both are the same harm (aggregation hides effects)
 - 2026-11-15 b2: refined with Memora; statement unchanged; a weighted penalty both reveals and dilutes the harm it measures
 - 2026-11-15 s1: project content moved to consumption layer
+- 2026-11-15 b3: refined with pi-Bench; statement unchanged; two scores of one run that rank models differently

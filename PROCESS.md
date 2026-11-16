@@ -19,7 +19,7 @@ The brain layer (`concepts/`, `hubs/`) holds only generalizable knowledge. No pr
 1. Read the source note in full.
 2. **Extract** the implementations in it and the concepts they realize. Do not filter by relevance. A concept is an idea that could exist in more than one implementation. A product name, a benchmark score or a feature list is not a concept.
 3. **Resolve** each concept against the store. Read candidate concepts in full and compare content, not names. Exactly one outcome per concept:
-   - `refine`: same concept. Add the implementation and source. Rewrite the statement only if the new implementation sharpens, bounds or corrects it, and record why under History.
+   - `refine`: same concept. Add the implementation and source. Change the statement only if the new implementation sharpens, bounds or corrects it. The edit must be minimal: keep the existing vocabulary and sentence structure, change only the words that must change. Log `statement_before` and `statement_after`. If you cannot express the change as a small edit, it is probably a different concept: use `partial` or a child instead.
    - `partial`: real overlap but not the same. Create the new concept and add an `overlaps` relation on both sides that says which part is shared.
    - `new`: nothing in the store matches.
    - Before choosing `new`, check whether an existing concept is the general case and yours a special case. If the special case adds nothing, refine the general one; if it adds a real condition or mechanism, make it a child (`parent:`).
@@ -59,7 +59,7 @@ relations:
 
 ## Log line
 
-`{"batch": "<id>", "source": "<path>", "concept": "<slug or null>", "action": "new|refine|partial|merge|parent|move|none", "candidates_checked": ["<slug>", ...], "why": "<one sentence>", "store_gap": "<what the store lacked to decide, or null>"}`
+`{"batch": "<id>", "source": "<path>", "concept": "<slug or null>", "action": "new|refine|partial|merge|parent|move|none", "candidates_checked": ["<slug>", ...], "why": "<one sentence>", "store_gap": "<what the store lacked to decide, or null>", "statement_before": "<only when the statement changed>", "statement_after": "<only when the statement changed>"}`
 
 Write `action: move` when you move an implementation line from one concept to another (name both in `why`). Write `action: none` for a source that yields no concept in scope. Write `action: hub` (with `concept: null` and the hub slug in `why`) for a hub you create, alias or merge.
 

@@ -7,3 +7,12 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - short-id-aliasing: seat briefs and report-claim checkers that cite records (proposed; under an hour). Edge moved here from na-na in b2: the seat is nana-pi's.
 - small-always-loaded-layer: start-file budget (FRAMEWORK section 8).
 - append-only-memory: any seat lessons store keeps raw records (review findings, failing runs) as the source of truth; add and delete allowed, no LLM rewrite of existing entries (from the memory-collapse study).
+- memory-fit-for-use: deterministic brief/HANDOFF check that flags two lines setting the same named setting to different values (a static conflict) (from MemConflict; inferred, untested).
+- quote-bound-judgment: seat-preflight report checker: every LLM-judged claim carries verbatim quotes that code finds in the cited evidence before the verdict counts (from TellOnce; about half a day).
+- grader-surfaces-uncertainty: four-state verdicts (pass, fail, not_applicable, unknown) for every preflight check; unknown never clears a fail (from TellOnce).
+- audit-judge-against-humans: each new preflight rule gets compliant, violating and not-applicable fixtures and is activated only when it gets all right (from TellOnce; about a day; once there are more than a handful of rules).
+- memory-fit-for-use: skill shadowing: a reused brief or template section that worked earlier may not fit a changed goal; seat-preflight intent check is the counter (from the always-on survey).
+- experience-copying: wrong text in a brief acts like conflicting memory, adopted at step one and rarely recovered; check briefs before launch rather than correct builders later (from the Compliance Trap; supports seat-preflight; inferred, web agents only).
+- selective-repair: any curation, deletion or tombstone pass gets a pinned list of required benign entries that must survive, checked by string or ID (from MemSecBench; one fixture).
+- bind-check-to-hash: extend the seat-preflight stamp on brief bytes to the land step: fingerprint the staged diff before and after review; any write in between voids it (from Ouroboros; about half a day).
+- deterministic-baseline-first: cheap deterministic checks (syntax, hermetic tests, size) run before any paid reviewer; matches the ~$0.75 independent brief check (from Ouroboros).

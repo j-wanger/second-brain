@@ -12,3 +12,5 @@ How an agent does better on its next attempt or next task by learning from its o
 - note-is-a-bet: A note is a bet on future usefulness
 - drop-stale-before-exposure: Remove superseded facts before the agent sees them
 - feedback-names-the-failure: Feedback names what failed, not just a score
+- enforce-advice-at-action-points: Advice must be checked where it applies, not just held in context
+- memory-on-retry: Use memory only after a memory-free attempt fails

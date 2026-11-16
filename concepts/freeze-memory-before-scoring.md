@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: agent-evaluation, edge: used_for, part: "keeping learned memory and prepared context from contaminating scores", conditions: null, evidence: "design argument in AWM, DC and sleep-time notes; not measured", cost: "lose test-time gains"}
 relations:
+  - {to: score-decisions-as-made, type: overlaps, why: "shared: later information must not flatter the score; differs: here it leaks into the agent's context, there into grading its past decisions"}
   - {to: induce-routines-from-successes, type: supports, why: "bounds where lessons may be learned"}
   - {to: precompute-before-the-question, type: supports, why: "bounds what the offline pass may see"}
 ---
@@ -16,9 +17,12 @@ Memory an agent learns must be built on training items and frozen before scoring
 - notes/items/arxiv-org-abs-2409-07429.md: AWM online induction mixes training and evaluation (the case to avoid)
 - notes/items/arxiv-org-abs-2504-13171.md: sleep-time compute prepares context in an offline pass steered by example questions; whatever that pass sees can leak into answers, so its examples must come from training items only
 - notes/items/arxiv-org-abs-2603-23231.md: PERMA's simulated user sees the gold preferences while correcting the agent, so its corrections can leak the answer (the case to avoid)
+- notes/items/arxiv-org-abs-2608-08311.md: Ouroboros tells the agent in one fixed paragraph not to look up the benchmark, and audits trajectories for reward hacking
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet, with AWM as a second instance
 - 2026-11-15 b1: refined with sleep-time compute; widened from "when memory is learned" to "what any context-preparing helper may see", since both are the same leak of test data into context
 - 2026-11-15 b2: refined with PERMA; statement unchanged; a feedback simulator is another helper that must not see more than the agent may
 - 2026-11-15 s1: sleep-time implementation line restated for any system; project content moved to consumption layer
+- 2026-11-15 b3: overlap added to score-decisions-as-made (PerMemBench)
+- 2026-11-15 b3: refined with Ouroboros; statement unchanged; the agent itself must not fetch test answers

@@ -2,7 +2,7 @@
 name: Remove superseded facts before the agent sees them
 aliases: [conflict resolution, selective forgetting]
 kind: principle
-parent: null
+parent: memory-fit-for-use
 hubs:
   - {hub: agent-memory, edge: used_for, part: "facts that later facts override", conditions: null, evidence: "PAHF embodied: pre-action-only memory 35.7 after preferences changed vs 44.8 with no memory; post-action correction 68.3; MemoryAgentBench: every method fails multi-hop conflict resolution (best ~28%); 'prefer newest' prompt rule moved single-hop 36 to 40 but multi-hop to 4; Memora: memory agents' stale-use penalty grows from weekly to quarterly histories (18.2 to 29.5) while plain LLMs' shrinks as old facts leave the window; STALE: implied changes, best model 55.2%, memory frameworks mostly under 10%", cost: "a curation step"}
   - {hub: agent-self-correction, edge: used_for, part: "correcting a stored belief after an action fails", conditions: "needs an after-action correction channel; asking up front stops once notes feel confident", evidence: "PAHF theory: about one error per preference switch with update-on-first-error", cost: "one change-detection step per feedback"}
@@ -25,3 +25,4 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - 2026-11-15 b2: refined with Memora; statement unchanged; harm from unretired facts grows with store age
 - 2026-11-15 b2: refined with STALE; statement now says the failure holds with both facts in view and is worst for implied changes; the prompt-rule clause moved to evidence; propagate-invalidation placed as child
 - 2026-11-15 s1: project content moved to consumption layer
+- 2026-11-15 b3: placed under new parent memory-fit-for-use (MemConflict); this concept is its dynamic case, where the newer fact is the valid one; statement unchanged

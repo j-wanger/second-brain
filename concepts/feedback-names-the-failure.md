@@ -12,7 +12,9 @@ The outside check should return the failing case and why it failed, not a pass r
 
 ## Implementations
 - notes/items/arxiv-org-abs-2602-16173.md: PAHF shopping uses a deterministic rule checker that names the single wrong attribute after each action
+- notes/items/arxiv-org-abs-2606-13174.md: TellOnce returns the failed rule at delivery for a capped repair; repair alone gave 2.1-5.2 points
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
 - 2026-11-15 s1: overlaps turned into parent (it specifies the content of the external signal); project content moved to consumption layer
+- 2026-11-15 b3: refined with TellOnce; statement unchanged
