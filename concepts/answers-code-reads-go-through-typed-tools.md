@@ -11,12 +11,13 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 
 ## Implementations
 - notes/items/claude-com-blog-seeing-like-an-agent.md: a markdown question format failed often; a dedicated question tool with structured fields worked (unmeasured)
-- notes/items/gh-umputun-revmux.md: revmux runs the reviewer with a JSON schema flag and reads only the structured output object; for a model without a schema flag it appends a JSON-only contract and takes the first decodable object (unmeasured)
+- notes/items/gh-umputun-revmux.md: revmux reads only the schema-flag output object; without a flag, a JSON-only contract and the first decodable object (unmeasured)
 - notes/items/gh-jkeskikangas-pi-verified-goal.md: the verdict parser counts a rejection line anywhere, so a prose mention blocks (the case to avoid)
 - notes/items/gh-nicobailon-pi-subagents.md: the acceptance-report parser canonicalizes synonyms and snake_case, which makes "the report was valid" fuzzy; the note keeps its own checker strict (the case to avoid)
 - bound: notes/items/gh-tintinweb-pi-subagents.md: structured output is a tool whose input schema is the caller's, but the platform cannot force the call, so it relies on validation errors and one retry prompt
 - notes/items/gh-tintinweb-pi-subagents.md: workflow children with no schema get only a text block saying no person reads it, return only the answer (the case to avoid; unmeasured)
 - notes/items/gh-mattpocock-sandcastle.md: answers come as the last tagged block in stdout, validated strictly against a schema with no tolerant parsing, and a failure carries the session id for a resume (the text route, hardened; unmeasured)
+- notes/items/arxiv-org-abs-2608-09290.md: the filter must call one of two tools, analysis field first; the order is called load-bearing (unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -35,3 +36,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b28: finding-tool-rejects-out-of-scope (technique) attached; statement unchanged
 - 2026-11-16 b28: harness-builds-the-command (technique) attached; statement unchanged
 - 2026-11-16 f-b25: edit-format-raised-patch-apply detached (verifier b25, log 3173): SWT-Bench compares two text formats, so it does not test typed tool calls; moved to deterministic-baseline-first; statement unchanged
+- 2026-11-16 b33: refined with OpenCodeReview (revmux gloss shortened for room); statement unchanged

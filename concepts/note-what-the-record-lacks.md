@@ -5,7 +5,8 @@ kind: principle
 parent: derived-knowledge-checkable-against-origin
 hubs:
   - {hub: derived-memory-drifts, role: primary}
-relations: []
+relations:
+  - {to: parallel-tasks-collide-in-shared-files, type: overlaps, why: "shared: rebuild derived views, never commit them; differs: that one measures the merge conflicts committed views cause"}
 ---
 When a full record already exists, such as git history, rebuild views from it and write notes only for what it cannot show, such as rejected alternatives.
 
@@ -33,3 +34,4 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-16 b14: refined with Agent Orchestrator; statement unchanged
 - 2026-11-16 b22: refined with Symphony; the list passed 8 lines, so a counted line now holds watchflakes and Symphony; statement unchanged
 - 2026-11-16 b24: refined with SkillHone (counted line); symphony and remote-control glosses shortened for room, content kept; statement unchanged
+- 2026-11-16 b33: overlaps relation to parallel-tasks-collide-in-shared-files added; generated-files-drove-lane-conflicts attached; statement unchanged

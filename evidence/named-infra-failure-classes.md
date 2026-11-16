@@ -15,6 +15,7 @@ Keep one catalog of named harness failure classes (rate limit, lost workspace, m
 - notes/items/gh-anthropics-claude-code-issues-75036.md: stall kills surfaced as user interruptions; name the kill reason
 - notes/items/nullprogram-com-blog-2026-10-31.md: a run whose model never answered is rerun, not failed
 - notes/items/arxiv-org-abs-2603-15401.md: the gate reads only the log's first 300 bytes
+- notes/items/arxiv-org-abs-2606-07682.md: transport errors, refusals and 429s: no label, rerun
 
 ## History
 - 2026-11-16 b8: created from SWE-Skills-Bench
@@ -24,3 +25,4 @@ Keep one catalog of named harness failure classes (rate limit, lost workspace, m
 - 2026-11-16 b20: Sources line from the agent stall-watchdog issue
 - 2026-11-16 b24: gained a Sources line from Prospero; two glosses shortened for room, content kept
 - 2026-11-16 b30: Sources line from the SWE-Skills-Bench paper; three glosses shortened for room (some detail cut); statement unchanged
+- 2026-11-16 b33: Sources line added from SWE-Marathon

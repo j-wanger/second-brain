@@ -120,3 +120,7 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - measure-checker-on-a-panel: a standing safety-mutant list (guard line, replacement, test that must fail) run by test-reduction lanes before review, starting from the two recorded guard-test cuts
 - measure-checker-on-a-panel: one-off statement-removal pass on the safety-line tests the test diets keep; a safety test still passing with its guarded call removed is a false pin
 - measure-checker-on-a-panel: a kept test claiming to pin a recorded failure runs once against the reverted fix and must fail with that failure's message; one planted leak per leak-hook pattern, rejected with its pattern name
+- grade-by-world-evidence: the seat check compares git diff --name-status on existing test files with the test edits the builder report lists (reported-test-edits-against-diff)
+- parallel-tasks-collide-in-shared-files: stop committing docs/code-map.md and docs/requirements-tree.md (73 of 90 conflicted merges touched them); keep the union merge driver off REQUIREMENTS.md, where two lanes can claim one row ID
+- selective-repair: cut lanes get a named removal list in the brief (paths and symbols that must be gone, tests that may be deleted) checked at build end, replacing the prose seat rule (named-removal-list-checked-at-end)
+- enforce-advice-at-action-points: sort each ruling and rule bullet into the five enforcement bins once; the needs-an-unwritten-check bin, ranked by recorded failures, is the candidate list for check-in-the-tool lanes (rule-enforcement-audit-bins)

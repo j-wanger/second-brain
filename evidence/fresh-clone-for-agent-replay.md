@@ -8,6 +8,8 @@ When an agent replays old work, give it a fresh clone at the old base with only 
 
 ## Sources
 - notes/items/developer-microsoft-com-blog-your-ai-coding-agent-evaluation-is-only-as-good-as-.md: inferred by the note author from how worktrees work; not tested
+- notes/items/arxiv-org-abs-2605-06125.md: TEBench's worktrees share the object store holding the answer commit; the released prompt lacks the stated don't-read-past-HEAD line
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post
+- 2026-11-16 b33: Sources line added from TEBench

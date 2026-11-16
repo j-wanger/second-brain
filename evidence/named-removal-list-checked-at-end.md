@@ -1,0 +1,13 @@
+---
+name: "Name what must be gone and check it, and what may be deleted"
+kind: technique
+attached_to:
+  - {to: selective-repair, as: technique}
+---
+For removal work, the task names the exact paths and symbols that must be gone; an end check asserts each is absent and that deleted tests are a subset of an allowed list, catching leftovers and over-deletion.
+
+## Sources
+- notes/items/arxiv-org-abs-2607-28887.md: proposed by the note, untested; renaming defeats a text-absence check
+
+## History
+- 2026-11-16 b33: created from To Add Is Machine, To Delete Is Human

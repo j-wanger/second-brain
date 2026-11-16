@@ -1,0 +1,13 @@
+---
+name: "Audit agent actions from shell shim, event stream and file snapshots"
+kind: technique
+attached_to:
+  - {to: grade-by-world-evidence, as: technique}
+---
+Record what an agent did from three channels: a PATH shim logging risky commands, the agent's event stream for internal Read/Edit/Write calls the shell never sees, and SHA-256 snapshots before and after for a file diff.
+
+## Sources
+- notes/items/arxiv-org-abs-2605-18583.md: PATH shims alone miss internal tool calls
+
+## History
+- 2026-11-16 b33: created from Overeager Coding Agents
