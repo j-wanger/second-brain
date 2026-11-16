@@ -175,3 +175,17 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - test-defenses-against-adaptive-attackers: the reflective-mutation loop is an adaptive attacker on the grader; keep selection on the deterministic oracle, hand-read each promoted champion's tests for grader exploits, keep the audit split out of every channel the mutator sees.
 - run-cost-varies-2x: compare gene cost only on paired cells with repeats, or as a median with spread; never select on cost from one run.
 - same-file-repeat-stuck-signal: count same-file re-reads in pi transcripts as a candidate trigger for the tester-feedback event, only after a real builder run shows the pattern.
+- record-harness-version: record the pi version and model id in every ledger row and refuse to compare cells across pi versions; harness drift otherwise reads as a gene effect.
+- judge-run-monitors-within-task: any na-na signal that predicts run success (stall detector, reviewer flag) is reported within-task across repeated runs of one cell, against per-task base rate and matched random.
+- spend-before-the-run: prefer tester feedback to the builder over a watchdog that kills and restarts stuck builders; keep pi-watchdog a liveness check, not a doom predictor.
+- cost-beside-accuracy: every run row carries input, output and reasoning tokens and wall time next to bugs caught, so a small win at twice the tokens is visible.
+- lethal-trifecta: the agent container holds no host credentials (no gh login, ~/.npmrc, SSH keys, host ~/.pi or $HOME mount), only one scoped model key; the grading container gets none; installs use --ignore-scripts.
+- bound-eval-sandbox-by-information: the na-na task image holds neither correct implementation nor a .git with their history; a canary probe searches the task container for a known string from each implementation; workspace paths carry no split or bug names.
+- separate-retrieval-from-use: log per run whether an on-request gene's SKILL.md was read, and record trigger rate beside the score, so a never-triggered gene is not scored as present.
+- measure-checker-on-a-panel: write each grading run's per-bug result in the mutation report schema (stable bug id, Killed/Survived, killedBy test ids) so champion and variant diff per bug; tests that kill nothing flag redundancy.
+- check-the-scoring-instrument: a grader or copy-out child writes its JSON result to a file or uses exitCode, never prints and calls process.exit; results over 64 KiB vanish on POSIX.
+- checker-sees-intent-not-code: the T designer and any B tester see intent and interface, never the builder's code; a one-time 'implementation visible' control arm measures the effect on planted-bug catches.
+- checker-sees-intent-not-code: a B tester may not drop or rewrite its tests to match the builder's output; failing tests go to the builder as feedback; the grader reports all four outcome cells, especially passes-on-mutant, fails-on-correct.
+- measure-checker-on-a-panel: the second correct implementation differs on purpose in helper names, message text and output order; each never-killed planted bug needs a witness test through the public interface or leaves the denominator.
+- no-weighted-composite-score: report test-quality columns side by side (kill rate, false failures on correct implementations, determinism, isolation, specificity, wall time), never one weighted total.
+- ablation-ladder: run pi with -nc (or a pinned agent dir) and record a manifest of every context file on the path per cell, so a stray ancestor AGENTS.md cannot leak into absent cells.

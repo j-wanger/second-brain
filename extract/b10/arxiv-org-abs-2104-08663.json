@@ -1,0 +1,60 @@
+{
+ "source": "notes/items/arxiv-org-abs-2104-08663.md",
+ "in_scope": true,
+ "summary": "BEIR benchmark: 18 datasets scoring zero-shot retrieval, where BM25 beats most 2021 neural retrievers out of domain, with a label-bias caveat.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Zero-shot over 18 datasets (nDCG@10), BM25 beat 7 of 9 neural methods on average; DPR -47.7%, ANCE -7.4%, TAS-B -2.8%; ColBERT +2.5%; BM25 plus cross-encoder reranker +11%, beating BM25 on 16 of 18.",
+   "quote": "Results (Table 2, nDCG@10): BM25 beats 7 of the 9 neural methods on average.",
+   "limits": "2021 models; later E5 and BGE reportedly beat BM25's BEIR average (unverified); part of BM25's lead comes from label bias.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "hybrid-retrieval",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An in-domain winner can lose out of domain: BM25 lost to MS MARCO-trained models by 7-18 points in-domain but held up out of domain; on Touché-2020 BM25 scored 0.367 and every dense model 0.240 or lower.",
+   "quote": "BM25 lost to MS MARCO-trained models by 7-18 points in-domain but held up out of domain. Touché-2020 is the clearest case: BM25 scored 0.367 and every dense model scored 0.240 or lower.",
+   "limits": "2021 models.",
+   "candidates": [
+    "hybrid-retrieval",
+    "open-output-over-multiple-choice"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cost on 1M docs: BM25 20 ms per query on CPU with a 0.4 GB index; reranker 6,100 ms on CPU; dense models 3 GB; ColBERT 20 GB.",
+   "quote": "BM25 takes 20 ms per query on CPU with a 0.4 GB index. The reranker takes 6,100 ms on CPU. Dense models need 3 GB, and ColBERT needs 20 GB.",
+   "limits": "One dataset (DBPedia).",
+   "candidates": [
+    "deterministic-baseline-first",
+    "memory-trades-accuracy-for-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Relevance labels drawn from a lexical system's top hits favour it: unlabelled top-10 share was 6.4% for BM25 but 30.6% for DPR and 31.8% for TAS-B; after relabelling TREC-COVID, ANCE rose from 0.654 to 0.735 and beat BM25.",
+   "quote": "Hole@10, the share of top-10 hits that nobody labelled, is 6.4% for BM25 but 30.6% for DPR and 31.8% for TAS-B",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Ground-truth labels pooled from one system's output favour that system; label the items a task actually needed, independent of any ranker being compared.",
+   "quote": "label the files a task actually needed. Labels drawn from BM25's own top hits favour BM25.",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "check-the-scoring-instrument",
+    "score-decisions-as-made"
+   ]
+  }
+ ],
+ "none_reason": null
+}

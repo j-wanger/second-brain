@@ -1,0 +1,14 @@
+---
+name: Record each planted bug's result with which tests killed it
+aliases: [mutation report schema, killedBy ledger]
+kind: technique
+attached_to:
+  - {to: measure-checker-on-a-panel, as: technique}
+---
+For each planted bug, record a stable id, a status (Killed, Survived and others) and the ids of the tests that failed on it, so you can see which test caught which bug and diff two suites per bug.
+
+## Sources
+- notes/items/gh-stryker-mutator-mutation-testing-elements.md: the shared mutation-testing report schema; the per-planted-bug use is the note author's proposal, and stable test ids across runs are unverified
+
+## History
+- 2026-11-16 b10: created from the mutation-testing-elements schema

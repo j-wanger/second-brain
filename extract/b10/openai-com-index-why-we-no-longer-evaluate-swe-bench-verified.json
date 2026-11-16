@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/openai-com-index-why-we-no-longer-evaluate-swe-bench-verified.md",
+ "in_scope": true,
+ "summary": "OpenAI post (plus SWE-bench Pro follow-up) auditing benchmark tasks that reject correct fixes and showing training contamination.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Of the 138 SWE-bench Verified tasks o3 did not consistently solve over 64 runs (27.6% of 500), 59.4% had material flaws in tests or problem text: narrow tests 35.5%, wide tests 18.8%, other 5.1%.",
+   "quote": "Findings on those 138 tasks: 59.4% had material flaws in the tests or the problem text.",
+   "limits": "Audit covers only the hard subset; each task reviewed by at least six engineers.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "check-the-scoring-instrument",
+    "impossible-task-canary",
+    "leaderboard-top-cannot-be-ordered"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Find broken tasks by auditing those that consistently fail across many runs; tasks no attempt solves are the likeliest to have unfair tests or be impossible.",
+   "quote": "They took the 138 tasks that o3 did not consistently solve over 64 runs, about 27.6% of the 500.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "measure-checker-on-a-panel",
+    "effective-size-per-comparison"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Models have seen benchmark gold patches: GPT-5.2 solved 31 tasks judged nearly impossible, and all three tested providers' models reproduced gold patches or verbatim task text for some tasks; contamination helps exactly on underspecified tests.",
+   "quote": "All three tested providers' models reproduced gold patches or verbatim task text for some tasks.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "check-the-scoring-instrument",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-bench Pro, investigator agents called 27.4% of tasks broken versus 34.1% for humans, 74% label overlap; agents undercounted low-coverage tests most (4.1% vs 9.4%), so agents can flag tasks but not clear them.",
+   "quote": "Result: agents called 27.4% broken, humans 34.1%.",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "independent-verifier",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A good test verifies the function, ignores unimportant implementation details, and resists shortcut solutions; tests too narrow reject valid fixes, tests too wide check behaviour never asked for.",
+   "quote": "a perfect test verifies the function, ignores unimportant implementation details, and resists shortcut solutions.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To catch narrow tests, make a second correct implementation differ on purpose where narrow tests latch on (helper names, message text, output order); a minimal implementation doing only what the intent states catches wide tests.",
+   "quote": "So the second implementation should differ on purpose in the places narrow tests latch onto: helper names, error message text, order of unordered output, internal call order.",
+   "limits": "Note's inference, not measured.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "joint-success-on-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prevent benchmark contamination with password-protected posting and canary strings, and keep task sets unpublished.",
+   "quote": "Public benchmarks need password-protected posting and canary strings.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit flagged tasks in two independent arms: agents with repo access run tests, while human reviewers form a view from problem, tests and gold patch before seeing the pipeline output.",
+   "quote": "In parallel, five engineers reviewed each flagged task, forming a view from problem, tests and gold patch before seeing the pipeline output.",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "independent-verifier"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,57 @@
+{
+ "source": "notes/items/nodejs-org-api-process-html-a-note-on-process-io.md",
+ "in_scope": true,
+ "summary": "Node docs page on platform-dependent sync/async stdout, with a local probe showing child output cut at the pipe size when the child calls process.exit.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A child writing past the pipe size then calling exit delivered exactly 65,536 bytes, 20 of 20 runs, at 128 KiB to 4 MiB; 16 KiB and 64 KiB arrived whole; setting exitCode delivered everything.",
+   "quote": "N of 128 KiB, about 1 MiB, or 4 MiB: exactly 65,536 bytes arrive, 20 of 20 runs each.",
+   "limits": "Measured on one Mac, Node 22.22.2; Windows not run (inferred from source to lose nothing but block); Linux inferred.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A grader or helper process that prints its result to stdout and exits immediately can silently lose large results every time, so a harness reads truncated or missing output as a plausible verdict.",
+   "quote": "If a grader or copy-out child prints a JSON result and calls `process.exit`, results over 64 KiB vanish on POSIX, every time (measured on macOS; inferred for Linux and WSL2).",
+   "limits": "Linux and WSL2 inferred, not measured.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write a child's result to a file (synchronous everywhere) or set the exit code and let the loop end instead of forcing exit; read child output on close with a bounded drain, not on exit.",
+   "quote": "Rule: results go to a file, or use `exitCode`.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Take the pass/fail verdict from exit codes and give the reader only the first output lines plus a count, so output truncation cannot change the verdict.",
+   "quote": "Rule for the stop-check brief: the verdict comes from exit codes; the builder gets the first lines plus the count. That makes truncation harmless with no script change.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before labelling a timeout with a mechanism such as a blocked pipe, check the evidence the mechanism depends on (the child's output size); size-driven failures repeat rather than flip.",
+   "quote": "Do not label a Windows timeout \"pipe blocked\" without the child's output size. The mechanism depends on size, and size is cheap to check.",
+   "limits": "Inferred, not tested on Windows.",
+   "candidates": [
+    "retry-only-on-the-cause"
+   ]
+  }
+ ],
+ "none_reason": null
+}

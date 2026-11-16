@@ -8,6 +8,7 @@ When test ground truth is decided after the fact or checked at one moment, you c
 
 ## Ideas
 - evaluate-memory-over-time
+- label-independent-of-compared-systems
 - planted-ground-truth
 
 ## Also relevant

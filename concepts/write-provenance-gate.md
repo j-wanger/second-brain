@@ -21,3 +21,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-15 b3: created from MPBench
 - 2026-11-15 b3: refined with the always-on agents survey; statement unchanged
 - 2026-11-16 s2: hub review v2 applied (signed off): hub agent-changes-what-steers-it, also store-fills-with-the-wrong-things
+- 2026-11-16 b10: Agent Skills spec: implementation or technique added; statement unchanged

@@ -7,12 +7,14 @@ status: agreed
 When a single reported score is taken at face value, it overstates the system (leakage, selection, noise, hindsight) or hides the failures that matter.
 
 ## Ideas
+- bound-eval-sandbox-by-information
 - check-the-scoring-instrument
 - cost-beside-accuracy
 - count-feedback-rounds
 - error-analysis-before-evaluators
 - freeze-memory-before-scoring
 - holdout-matches-the-claim
+- judge-run-monitors-within-task
 - many-comparisons-inflate-the-best
 - no-weighted-composite-score
 - obligations-before-prohibitions
@@ -26,7 +28,9 @@ When a single reported score is taken at face value, it overstates the system (l
 
 ## Also relevant
 - grader-surfaces-uncertainty
+- label-independent-of-compared-systems
 - measure-checker-on-a-panel
+- record-harness-version
 
 ## History
 - 2026-11-16 s2: created in hub review v2, signed off

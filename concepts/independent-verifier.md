@@ -45,3 +45,6 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b9: clean-context-reviewer-reports (evidence+) attached from Cognition's multi-agent posts; statement unchanged
 - 2026-11-16 b9: grader-owns-the-tests gained a Sources line (CoT monitoring paper); statement unchanged
 - 2026-11-16 f-b8: extra-verify-stage-mostly-recalibrates (evidence+) attached from revmux (verifier b8 missed item); statement unchanged
+- 2026-11-16 b10: evidence attached from the reasoning-cost study; statement unchanged
+- 2026-11-16 b10: child checker-sees-intent-not-code created; judge-direction-bias (evidence+) attached (LLM-generated oracles paper); statement unchanged
+- 2026-11-16 b10: agent-auditors-undercount-broken-tasks (evidence+) attached from OpenAI's SWE-bench posts; statement unchanged

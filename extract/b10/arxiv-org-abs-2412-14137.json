@@ -1,0 +1,51 @@
+{
+ "source": "notes/items/arxiv-org-abs-2412-14137.md",
+ "in_scope": true,
+ "summary": "Preprint showing that LLM test generators' pipeline choices (drop or repair failing tests, coverage goals) keep tests that validate bugs and discard bug-finding ones.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A test generator that runs tests against the code under test and discards or repairs failing ones makes the code the spec, keeping tests that lock bugs in; generate from requirements and treat failing tests as feedback.",
+   "quote": "Recommendation: generate tests from requirements, not from code; do not auto-discard failing tests; be careful with generated tests while code is still changing.",
+   "limits": "One model, four small Python student problems, preprint.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "independent-verifier",
+    "grader-owns-the-tests",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 287 buggy programs, Copilot found the bug in 194 and validated it in 12 (4.2%); CoverAgent rejected 470 bug-finding tests and validated the bug in 171 (59.6%); CoverUp rejected 400, validated 62, and produced no suite for 196 (68.3%).",
+   "quote": "CoverAgent rejected 470 bug-finding tests during filtering and its kept suites validated the bug in 171 cases (59.6%). CoverUp rejected 400 bug-finding tests, validated the bug in 62 cases, and produced no suite at all for 196 cases (68.3%).",
+   "limits": "One model (GPT-4o), four intro-course Python questions, single preprint version, no public replication link; percentages use mixed bases.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "weak-tester-hurts",
+    "test-suite-failure-mix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each generated test against the buggy original and a reference solution and sort into four cells: finds the bug, bad test, shared correct behaviour, or validates the bug (passes buggy, fails reference).",
+   "quote": "Four cells: OG fail / REF pass = finds the bug; both fail = bad test; both pass = shared correct behaviour; OG pass / REF fail = test validates the bug.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "test-admission-gate",
+    "joint-success-on-panel"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "High-coverage suites missed real bugs (SymPy, Django anecdotes); coverage as a stop condition is named as a harmful design choice.",
+   "quote": "a Django timezone bug (issue 34243) missed by high-coverage suites. These are illustrations, not measured experiments.",
+   "limits": "Anecdotes, not measured.",
+   "candidates": [
+    "measure-checker-on-a-panel"
+   ]
+  }
+ ],
+ "none_reason": null
+}

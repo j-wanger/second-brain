@@ -17,6 +17,8 @@ An agent that can read private data, reads content an attacker can influence, an
 - bound: notes/items/simonwillison-net-2025-jun-16-the-lethal-trifecta.md: it covers data theft only; an injected agent with write access can delete files or poison tests without sending anything out
 - bound: notes/items/gh-earendil-works-pi.md: an agent that needs network for its model provider keeps an outbound channel, so a container alone cannot prove generated code stayed offline
 - notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: agents run in a pre-warmed box with no production data and no open internet, so they run with full permissions and no prompts (unmeasured)
+- notes/items/blog-gitguardian-com-the-nx-s1ngularity-attack-inside-the-credential-leak.md: in the Nx supply-chain attack, a postinstall script started the agent CLIs on PATH with permission checks off and had them search the home directory for secrets; any code run during a build is attacker-controlled, so the agent container holds no host credentials, only one scoped key (unmeasured)
+- notes/items/blog-gitguardian-com-the-nx-s1ngularity-attack-inside-the-credential-leak.md: scanning commands for credential-looking text would not have caught it; the harmful act was a normal-looking file search driven by natural language (unmeasured)
 
 ## History
 - 2026-11-16 b6: created from Willison's lethal trifecta post, partial overlap with agent-writable-state-is-attack-surface; no hub's problem fits (closest agent-changes-what-steers-it); proposal untrusted-input-steers-the-agent
@@ -24,3 +26,4 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-16 b7: bounded with pi; statement unchanged
 - 2026-11-16 b7: refined with Stripe's Minions posts; statement unchanged; two legs removed by the environment
 - 2026-11-16 b9: adaptive-attacks-break-defenses and injection-detectors-bypassed (evidence+) attached from The Attacker Moves Second; statement unchanged
+- 2026-11-16 b10: refined with the Nx s1ngularity incident analysis; malware-drove-installed-agent-clis (evidence+) and two techniques attached; statement unchanged

@@ -1,0 +1,60 @@
+{
+ "source": "notes/items/agents-md.md",
+ "in_scope": true,
+ "summary": "The AGENTS.md instruction-file convention, how tools discover it, and a study of whether context files help.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Context files do not generally improve task success and raise inference cost by over 20%; agents follow the instructions well, but repository overviews do not help.",
+   "quote": "context files \"do not generally improve task success rates\" and raise inference cost by over 20%. Agents follow the instructions well. Repository overviews do not help.",
+   "limits": "Read only the abstract; SWE-bench and AGENTbench (138 issues, 12 Python repos), issue resolution only; human-vs-generated difference from secondary summaries.",
+   "candidates": [
+    "context-files-add-cost-not-success",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Precedence among instruction files (nearest wins, overrides) is only prompt order: all files are injected at start and the model is trusted to weight later text; nothing enforces it.",
+   "quote": "So \"nearest wins\" is a prompt-order convention: all files are injected at session start, and precedence rests on the model weighting later text. Nothing enforces it (inferred from both tools' docs).",
+   "limits": "Inferred from docs.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "guard-the-boundary-out-of-reach",
+    "drop-stale-before-exposure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tools load ancestor and global instruction files without trust, so a stray file contaminates every arm including 'absent' ones; disable discovery or pin the dir and record a manifest of every context file per run.",
+   "quote": "The harness should either run pi with `-nc` and inject genes another way, or pin the agent dir and record a manifest of every context file on the path as isolation evidence.",
+   "limits": null,
+   "candidates": [
+    "absent-everything-control",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A tool silently drops instruction files past its combined size cap (default 32 KiB), so guidance can become absent without notice; check payload size against each tool's cap.",
+   "quote": "Codex drops files past 32 KiB silently. If we ever run a second agent, the gene payload size must be checked against that tool's cap, or a gene silently becomes \"absent\".",
+   "limits": "Documented behaviour, not measured.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "score-each-demand",
+    "absent-everything-control"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An always-loaded instruction file holds what an agent needs that a human README would not (build, test, conventions).",
+   "quote": "one Markdown file, in a predictable place, holding what an agent needs and a human README would not (build, test, conventions).",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "keep-loaded-context-small"
+   ]
+  }
+ ],
+ "none_reason": null
+}

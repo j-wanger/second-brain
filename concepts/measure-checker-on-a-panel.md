@@ -19,7 +19,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/arxiv-org-abs-2410-06992.md: run the grading tests against planted mutants of the reference first; survivors show weak tests and cap what the score means (proposed, unmeasured)
 - notes/items/latent-space-reading-end-swe-bench-verified.md: run each grading test against two or more independent correct implementations; a test failing any of them is narrow and is dropped or fixed (proposed, unmeasured)
 - notes/items/latent-space-reading-end-swe-bench-verified.md: gains above about 80% on one benchmark were argued to depend on guessing details the task never states, so it saturated short of 100% (unmeasured)
-- +2 more like these: notes/items/gh-openclaw-openclaw-tree-main-agents-skills-test-audit.md (tests restating the implementation, gated at writing time); notes/items/firefox-source-docs-mozilla-org-testing-treeherder-try-index-html.md (repeat a failing test against a correct implementation, proposed)
+- +5 more like these: notes/items/gh-openclaw-openclaw-tree-main-agents-skills-test-audit.md (tests restating the implementation, gated when written); notes/items/firefox-source-docs-mozilla-org-testing-treeherder-try-index-html.md (repeat failing test on a correct implementation, proposed); notes/items/arxiv-org-abs-2412-14137.md; notes/items/openai-com-index-why-we-no-longer-evaluate-swe-bench-verified.md; notes/items/testdesiderata-com.md
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -29,3 +29,9 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b9: refined with Req2Test-Bench; statement unchanged; pass-rate-overstates-test-adequacy and hidden-code-moves-pass-not-adequacy attached
 - 2026-11-16 b9: refined with SWE-Bench+; statement unchanged; swe-bench-passes-leak-or-weak, filtered-resolution-halves and post-cutoff-passes-mostly-wrong attached
 - 2026-11-16 b9: refined with the SWE-bench Verified retirement writeup; statement unchanged; openclaw and Treeherder lines folded into the count; narrow-and-wide-tests and audit-reliably-failed-tasks attached
+- 2026-11-16 b10: technique attached from the mutation-testing-elements schema; statement unchanged
+- 2026-11-16 b10: recurring-class-scan-replayed (evidence+) attached from the Node batch-file spawning docs; statement unchanged
+- 2026-11-16 b10: passing-llm-assertions-weak-kill, judge-direction-bias (evidence+) and two-by-two-checker-grid (technique) attached from the LLM-generated oracles paper; statement unchanged
+- 2026-11-16 b10: refined with the test-generator design-choices preprint; four-cell-test-outcomes (technique) attached; statement unchanged
+- 2026-11-16 b10: refined with OpenAI's SWE-bench post (counted line); second-implementation-differs-on-purpose (technique) attached; statement unchanged
+- 2026-11-16 b10: refined with Test Desiderata (counted line); specificity-from-kill-matrix (technique) attached; statement unchanged

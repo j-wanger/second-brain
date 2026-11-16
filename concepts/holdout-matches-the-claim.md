@@ -15,3 +15,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
+- 2026-11-16 b10: in-domain-winner-loses-out-of-domain (evidence+) attached from BEIR; statement unchanged

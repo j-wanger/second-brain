@@ -9,6 +9,9 @@ Probing one public benchmark, an auditor agent got three frontier models to repr
 
 ## Sources
 - notes/items/latent-space-reading-end-swe-bench-verified.md: prompts not published; the weak familiarity supports relative comparison, not zero contamination
+- notes/items/openai-com-index-why-we-no-longer-evaluate-swe-bench-verified.md: OpenAI's own post; all three tested providers' models reproduced gold patches or verbatim task text for some tasks; GPT-5.2 solved 31 tasks judged nearly impossible, citing release notes for an unstated parameter
+- conflicts with: benchmark-canary-and-gated-posting
 
 ## History
 - 2026-11-16 b9: created from the SWE-bench Verified retirement writeup
+- 2026-11-16 b10: Sources line from OpenAI's post; statement unchanged

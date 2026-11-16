@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/arxiv-org-abs-2410-21136.md",
+ "in_scope": true,
+ "summary": "Paper testing whether LLM-generated test assertions encode intended behaviour or only what the code currently does.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An LLM oracle or tester that reads the implementation encodes what the code does, bugs included, so it acts as a regression check; keep the code out and give it intent and interface.",
+   "quote": "Showing code makes the oracle follow the code, bugs included. Prompting does not undo that.",
+   "limits": "Java only, older models; transfer to agents is inferred.",
+   "candidates": [
+    "independent-verifier",
+    "measure-checker-on-a-panel",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Every model lost accuracy on a correct assertion when the code was buggy: GPT-5-mini 92.45% (CC+CA) vs 65.39% (WC+CA) with the class shown, a 27-point gap; 19 points without the class; DeepSeek V3 55.2% to 39.0%.",
+   "quote": "GPT-5-mini, a reasoning model, scores 92.45% on CC+CA with the class but 65.39% on WC+CA. That is a 27-point gap. Without the class, the gap is 19 points (80.83% to 61.76%).",
+   "limits": "Java only; older models plus one reasoning-model rerun of RQ1 only; size may not transfer.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Showing more code raises accuracy on clean code but widens the gap on buggy code.",
+   "quote": "Showing more code raises clean-code accuracy and widens the buggy-code gap.",
+   "limits": "Java only, older models.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two prompt fixes, summarising the method first and warning that the code might be buggy, did not change the pattern; the model still judged from the implementation.",
+   "quote": "Section 5.4: two prompt fixes failed to change the pattern. One asked the model to summarise the method first. The other warned that the code might be buggy. The model still judged from the implementation.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Anonymising test and variable names cut oracle accuracy by up to 15.4 points (GPT-4o-mini); behaviour-stating names carry intent.",
+   "quote": "Table 2: anonymised names cut accuracy by up to 15.4 points (GPT-4o-mini).",
+   "limits": "Java only.",
+   "candidates": []
+  },
+  {
+   "kind": "finding",
+   "text": "Passing LLM assertions reached mutation scores of about 18-21%, like EvoSuite's own; the LLM lead was 0-3 points, and such assertions are regression oracles by construction.",
+   "quote": "Table 6: mutation scores are about 18-21% for both LLM and EvoSuite oracles. The LLM lead is 0-3 points.",
+   "limits": "Counts only assertions already passing on correct code.",
+   "candidates": [
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Model judges carry a direction bias that differs by model: general models lean toward rejecting assertions, Codestral toward accepting; high accuracy on wrong assertions (up to 96%) is partly this bias, so measure both accept and reject cells.",
+   "quote": "Finding 2: general models lean toward rejecting assertions; Codestral leans toward accepting them. The high accuracy on wrong assertions (WC+WA up to 96%) is partly this bias.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "audit-judge-against-humans",
+    "judge-both-orders"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify a checker on a 2x2 grid, correct or mutated code crossed with correct or wrong assertion, and report accuracy per cell rather than pooled; the key contrast is the same correct assertion on correct and buggy code.",
+   "quote": "Accuracy is reported per cell, not pooled. The key comparison is the same correct assertion shown with correct code (CC+CA) and with buggy code (WC+CA).",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "no-weighted-composite-score"
+   ]
+  }
+ ],
+ "none_reason": null
+}

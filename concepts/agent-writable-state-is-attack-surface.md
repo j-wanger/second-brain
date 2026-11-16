@@ -18,6 +18,7 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - notes/items/arxiv-org-abs-2606-04329.md: MPBench maps four write channels (explicit save, keep-relevant policy, compaction, experience-to-skill) and six attack classes, half of which read like normal content
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench follows one poison from write through a later unrelated task to a real side effect and a cleanup, with seven checkpoints
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros constitution file is re-read every loop through a path that cannot be truncated and that ordinary tools cannot write (the mitigation)
+- notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md: third-party skills carry code and instructions that can exfiltrate data, so installed skill folders are attack surface (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -27,3 +28,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-16 s2: hub review v2 applied (signed off): hub agent-changes-what-steers-it
 - 2026-11-16 b6: overlap added to lethal-trifecta; statement unchanged
 - 2026-11-16 f7: also under untrusted-input-steers-the-agent (the persistent case)
+- 2026-11-16 b10: refined with Anthropic's Agent Skills post; statement unchanged

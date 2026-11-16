@@ -20,6 +20,7 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - bound: notes/items/arxiv-org-abs-2605-12978.md: memory collapse: lessons from perfect input decayed under streamed updates; mixed families sped it
 - bound: notes/items/arxiv-org-abs-2606-04329.md: MPBench: experience-to-procedure is a write channel; a planted step in a trace becomes a reusable skill with no validation
 - bound: notes/items/arxiv-org-abs-2608-08311.md: Ouroboros pattern register turns recurring failures into error class, root cause and structural fix; its CL-Bench result shows stale lessons and wrong-domain retrieval
+- notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md: the model writes its own successes and mistakes back into the skill; inside scored runs this leaks evaluation results into context (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with capture-now-organize-later
@@ -31,3 +32,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-15 b3: bounded with Ouroboros; statement unchanged; lessons from failures again, and lessons going stale
 - 2026-11-16 s2: hub review v2 applied (signed off): hub repeated-mistakes, also store-fills-with-the-wrong-things; relations to abstract-over-concrete-memory dropped
 - 2026-11-16 b9: own-prior-tests-raise-retry (evidence+) attached from Req2Test-Bench; statement unchanged
+- 2026-11-16 b10: refined with Anthropic's Agent Skills post; statement unchanged

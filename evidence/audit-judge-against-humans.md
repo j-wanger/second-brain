@@ -14,6 +14,7 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench judge agreed with two annotators on 90.6% and 91.8% of 500 records
 - notes/items/gh-hamelsmu-evals-skills.md: evals-skills validate-evaluator: human labels split train/dev/test, test used once; measures true-positive and true-negative rates, not accuracy, and corrects the aggregate pass rate (Rogan-Gladen) with a bootstrap interval
 - notes/items/arxiv-org-abs-2605-23657.md: human raters gave a model judge's quality verdicts 2.86 of 3 on 100 cases
+- notes/items/openai-com-index-why-we-no-longer-evaluate-swe-bench-verified.md: engineers labelled flagged tasks before seeing pipeline output
 
 ## History
 - 2026-11-15 b3: created from pi-Bench as a child of independent-verifier (it measures the checker); STALE's agreement figure added from the store
@@ -22,3 +23,4 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - 2026-11-16 s2: moved from concepts/ to evidence/ as a technique attached to independent-verifier (hub review v2, signed off); hub links and concept relations dropped
 - 2026-11-16 b4: Sources line from evals-skills; statement unchanged
 - 2026-11-16 b8: Sources line from OpenSkillEval; statement unchanged
+- 2026-11-16 b10: Sources line from OpenAI's SWE-bench Pro audit; statement unchanged

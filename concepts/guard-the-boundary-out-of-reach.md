@@ -38,3 +38,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b9: refined with the git-secrets note; statement unchanged; worktree-hook-never-runs attached
 - 2026-11-16 b9: prepush-reads-head-not-pushed-refs (evidence-) and per-commit-walk-not-net-diff (technique) attached from lefthook #1612; statement unchanged
 - 2026-11-16 f-b8: Squadra line moved to enforce-advice-at-action-points (verifier b8: closing a task in a local registry is not an irreversible action); statement unchanged
+- 2026-11-16 b10: malware-drove-installed-agent-clis (evidence+) attached; statement unchanged

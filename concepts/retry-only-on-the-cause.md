@@ -9,6 +9,7 @@ hubs:
 relations:
   - {to: bind-check-to-hash, type: borrows_from, why: "a failure belongs to the state it was about; a retry after that state moved acts on a void result"}
   - {to: limits-outside-the-agent, type: bounds, why: "a retry budget caps a loop that causes its own failures but does not fix it"}
+  - {to: spend-before-the-run, type: overlaps, why: "shared: a restart can cost more than the failure it answers; differs: that idea is about stopping a live run on a prediction"}
 ---
 An automatic retry classifies the failure from the evidence, not a status word, and check that the world has not moved before retrying. Otherwise retries can cause the failures they answer, and a bigger budget only lengthens the loop.
 
@@ -19,6 +20,8 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - notes/items/gh-gradle-test-retry-gradle-plugin.md: when the failure cap stops retries nothing is logged; every no-retry and every retry that did not count should print its reason (the case to avoid, issue report)
 - bound: notes/items/gh-gradle-test-retry-gradle-plugin.md: each extra retry round raises the chance a real intermittent bug passes, so more than one re-run is avoided (unmeasured)
 - notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md: no automatic retry; a person reads each failure before retrying, and flakes are filed as issues by class and fixed, never quarantined (unmeasured)
+- notes/items/nodejs-org-api-child-process-html-spawning-bat-and-cmd-files-on-windows.md: file a deterministic launch failure (spawn ENOENT, EINVAL) as a defect, not a flake (unmeasured)
+- notes/items/nodejs-org-api-process-html-a-note-on-process-io.md: label a timeout "pipe blocked" only after checking the output size it depends on (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -28,3 +31,6 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b9: half-pass-earns-flake-mark (evidence+) and flag-unseen-failure-lines (technique) attached from the Treeherder Confirm Failure note; statement unchanged
 - 2026-11-16 b9: refined with the Gradle test-retry plugin; statement unchanged; retry-counts-only-if-rerun-ran attached
 - 2026-11-16 b9: refined with the rustc-dev-guide CI page; statement unchanged
+- 2026-11-16 b10: overlaps relation to spend-before-the-run (continue-or-restart paper); statement unchanged
+- 2026-11-16 b10: refined with the Node batch-file spawning docs; statement unchanged
+- 2026-11-16 b10: refined with the Node process I/O docs; statement unchanged

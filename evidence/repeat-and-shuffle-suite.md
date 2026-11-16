@@ -1,0 +1,13 @@
+---
+name: Check a suite's determinism and isolation on the reference
+kind: technique
+attached_to:
+  - {to: check-the-scoring-instrument, as: technique}
+---
+Run the suite twice on the reference and compare results to check it is deterministic; run it once in shuffled order and compare to check its tests are isolated.
+
+## Sources
+- notes/items/testdesiderata-com.md: the note author's proposal for Beck's "deterministic" and "isolated" properties; expected to read 100% on small pure modules (inferred)
+
+## History
+- 2026-11-16 b10: created from Test Desiderata

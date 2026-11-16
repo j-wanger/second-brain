@@ -21,7 +21,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - notes/items/arxiv-org-abs-2605-12978.md: memory collapse: a raw-rollout rung for each distillation method; it often won
 - notes/items/arxiv-org-abs-2602-11988.md: AGENTS.md study scores no file, generated file and developer file, plus a docs-removed arm, on success and cost
 - bound: notes/items/arxiv-org-abs-2608-08311.md: Ouroboros never compares an evolved harness with its starting harness under the same model, so self-evolution's share of its scores is unknown (the case to avoid)
-- +2 more like these: notes/items/arxiv-org-abs-2603-28052.md (Meta-Harness proposer makes one mechanism change per candidate harness and logs a falsifiable hypothesis with the per-task delta (unmeasured)); notes/items/gh-earendil-works-pi.md (mounting the agent's home dir into a run leaks user-scope context into the absent arm; pi's evals copy a minimal agent dir per run (the case to avoid))
+- +3 more like these: notes/items/arxiv-org-abs-2603-28052.md (Meta-Harness proposer makes one mechanism change per candidate harness and logs a falsifiable hypothesis with the per-task delta (unmeasured)); notes/items/gh-earendil-works-pi.md (mounting the agent's home dir into a run leaks user-scope context into the absent arm; pi's evals copy a minimal agent dir per run (the case to avoid)); notes/items/gh-agentskills-agentskills.md (the skills eval guide runs each case with and without the skill, or old against new version, in a clean context and records tokens and duration (unmeasured))
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -41,3 +41,5 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 b7: interleave-arms-in-one-batch attached (textbook-baselines preprint); statement unchanged
 - 2026-11-16 b9: feature-switches-with-explain (technique) and joint-cuts-missed-by-single-ablation (evidence-) attached from g-harness-evals; statement unchanged
 - 2026-11-16 b9: overlaps relation to cost-beside-accuracy added; simple-loops-match-complex-agents (evidence+) attached from AI Agents That Matter; statement unchanged
+- 2026-11-16 b10: evidence attached from the reasoning-cost study; statement unchanged
+- 2026-11-16 b10: Agent Skills spec: implementation or technique added; statement unchanged

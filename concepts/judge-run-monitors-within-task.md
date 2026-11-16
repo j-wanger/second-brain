@@ -1,0 +1,18 @@
+---
+name: Judge a run-success monitor within one task
+aliases: [within-task AUC, pooled AUC measures difficulty]
+kind: principle
+parent: null
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: cost-beside-accuracy, type: supports, why: "both demand a simple baseline: here a per-task base rate and matched random choice"}
+  - {to: spend-before-the-run, type: supports, why: "a monitor that only sees difficulty cannot pick which run to stop"}
+---
+A monitor that predicts whether a run will succeed is judged on runs of the same task, against a per-task base rate and a matched random choice. Pooled across tasks, its score mostly measures task difficulty.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-35971.md: compares pooled and within-task AUC for count, embedding, logistic and fine-tuned monitors on 147,002 recorded coding-agent traces, with cluster bootstrap and permutation controls
+
+## History
+- 2026-11-16 b10: created from the continue-or-restart paper; no idea covered how to score a run-success predictor

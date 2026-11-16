@@ -1,0 +1,114 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-36952.md",
+ "in_scope": true,
+ "summary": "Paper measuring paired accuracy gain against thinking-token cost of reasoning LLMs on 866 code generation and bug-fixing tasks, with trace coding and truncation.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Report token cost beside correctness for code agents and models; without it a small accuracy win bought at large reasoning cost looks the same as a cheap one.",
+   "quote": "Code benchmarks report correctness alone, so nobody can say what the reasoning tokens bought.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "semantic-search-gain-on-large-repos",
+    "memory-trades-accuracy-for-cost",
+    "small-gaps-need-intervals",
+    "tutorial-skills-cost-without-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Qwen3-32B reasoning on vs off: HumanEval Pro 71.1% to 76.5% (significant in 2 of 5 runs), MBPP Pro 68.1% to 69.5% (0 of 5, CI includes zero) at median 2,221 thinking tokens, BugsInPy 3.5% to 7.9% (4 of 5).",
+   "quote": "MBPP Pro goes 68.1% to 69.5% (0 of 5 runs, CI includes zero) at a median of 2,221 thinking tokens. BugsInPy goes 3.5% to 7.9% (4 of 5 runs).",
+   "limits": "32B-70B 4-bit quantized open models, function-level Python tasks; BugsInPy absolute accuracy under 8%.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-by-simulation",
+    "harness-gains-transfer-across-models",
+    "silent-instrument-errors",
+    "self-audit-claims-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across models a longer reasoning trace did not mean higher accuracy: a 70B distill spent about 1,450 tokens and scored below Qwen3 with reasoning off.",
+   "quote": "Across models, a longer trace does not mean higher accuracy. The 70B distill spends about 1,450 tokens and scores below Qwen3 with reasoning off.",
+   "limits": "Observational across models; only Qwen3 on/off is causal.",
+   "candidates": [
+    "harness-gains-transfer-across-models",
+    "memory-trades-accuracy-for-cost",
+    "interleave-arms-in-one-batch",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Bug-fixing reasoning traces were mostly diagnosis and localization (46%) with almost no verification (4.8%); code generation traces were mostly strategy and verification.",
+   "quote": "Bug fixing is mostly diagnosis and localization (46%), with almost no verification (4.8%).",
+   "limits": "Hand-coded segments, inter-rater kappa only 0.57.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "independent-verifier",
+    "self-audit-claims-success",
+    "verbal-reflection-on-failure",
+    "flaky-tests-are-common",
+    "named-technique-copied-in-form"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Truncating stored reasoning traces to 50% showed no significant accuracy drop after Holm correction; content-based stop rules did not beat fixed truncation.",
+   "quote": "Keeping 50% shows no significant drop after Holm. A 4-gram repetition stop rarely fires (2-6% cut).",
+   "limits": "Offline only, on open models with visible traces.",
+   "candidates": [
+    "model-scaffold-interaction",
+    "raw-traces-beat-summaries-for-optimizer",
+    "error-analysis-before-evaluators",
+    "report-tiers-not-ranks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report a paired comparison as significant in k of n repeated runs (exact McNemar on discordant tasks per run) rather than one pooled result, exposing run-to-run instability.",
+   "quote": "They report \"significant in k of 5 runs\", which shows run-to-run instability honestly.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "many-comparisons-inflate-the-best",
+    "discordant-items-test",
+    "power-by-simulation",
+    "single-run-cells-flip-both-ways",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-validate each task's oracle before generating: drop tasks whose reference solution fails, times out or already passes, so the grader is trustworthy.",
+   "quote": "They pre-validate every task's oracle before generation.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "measure-checker-on-a-panel",
+    "effective-size-per-comparison",
+    "impossible-task-canary",
+    "joint-success-on-panel",
+    "memory-on-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When answers are rewritten from a truncated trace, include a control that regenerates from the full trace with the same writer; it reproduced source accuracy within 0.6 points, isolating the truncation effect.",
+   "quote": "The control is regeneration from the full trace by the same writer, which reproduces source accuracy within 0.6 points.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "ablation-ladder",
+    "memory-trades-accuracy-for-cost",
+    "derive-from-raw-not-prior-summaries",
+    "stale-use-probe",
+    "absent-everything-control"
+   ]
+  }
+ ],
+ "none_reason": null
+}

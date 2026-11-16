@@ -1,0 +1,34 @@
+{
+ "source": "notes/items/nodejs-org-api-child-process-html-spawning-bat-and-cmd-files-on-windows.md",
+ "in_scope": true,
+ "summary": "Node.js docs section on Windows refusing to spawn .bat/.cmd files without a shell (CVE-2024-27980), with the note's replay of a diff scan for this launch-defect class.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Classify a deterministic launch failure (spawn ENOENT/EINVAL) as a defect, not a flake; a re-run stays red, so a retry-once rule cannot hide it.",
+   "quote": "a shim failure is deterministic, so a re-run stays red and the rule cannot hide it. Flake records should file spawn ENOENT/EINVAL as a launch defect, not a flake (inferred).",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "retry-known-flakes-on-clean-machine",
+    "deterministic-baseline-first",
+    "memory-on-retry"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 23-line deterministic scan for a recurring failure class, replayed on the parent of each of three past fixes, caught 3 of 3; on the current tree it flagged 9 lines in 491 files, none a live bug.",
+   "quote": "Replayed on the parent of each of the three fixes above, it caught 3 of 3.",
+   "limits": "Three replayed cases; misses commands built at runtime; a file-level version flagged 95 files, nearly all noise.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "measure-checker-on-a-panel",
+    "lint-changed-lines-only",
+    "history-dominates-search-hits",
+    "deterministic-memory-validator",
+    "pre-push-range-scan"
+   ]
+  }
+ ],
+ "none_reason": null
+}

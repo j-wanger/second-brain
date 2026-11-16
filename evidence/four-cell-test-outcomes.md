@@ -1,0 +1,13 @@
+---
+name: Sort each generated test by its result on buggy and reference code
+kind: technique
+attached_to:
+  - {to: measure-checker-on-a-panel, as: technique}
+---
+Run each generated test on the buggy original and on a reference: fails buggy and passes reference finds the bug; both fail is a bad test; both pass is shared behaviour; passes buggy and fails reference validates the bug.
+
+## Sources
+- notes/items/arxiv-org-abs-2412-14137.md: the paper's oracle design; the last cell is hidden by a pure kill count
+
+## History
+- 2026-11-16 b10: created from the test-generator design-choices preprint

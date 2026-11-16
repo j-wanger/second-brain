@@ -9,6 +9,8 @@ Instead of auditing a whole benchmark, take the tasks the model fails reliably a
 
 ## Sources
 - notes/items/latent-space-reading-end-swe-bench-verified.md: 138 failed tasks, each reviewed by at least six more engineers; the note's cheap form sends a planted bug no variant catches to one human look
+- notes/items/openai-com-index-why-we-no-longer-evaluate-swe-bench-verified.md: the 138 tasks o3 did not consistently solve over 64 runs, about 27.6% of the 500
 
 ## History
 - 2026-11-16 b9: created from the SWE-bench Verified retirement writeup
+- 2026-11-16 b10: Sources line from OpenAI's post; statement unchanged

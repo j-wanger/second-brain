@@ -13,7 +13,12 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 ## Implementations
 - notes/items/arxiv-org-abs-2407-01502.md: AI Agents That Matter plots mean dollar cost against accuracy over five runs and keeps the agents no other beats on both
 - notes/items/arxiv-org-abs-2610-36584.md: Req2Test-Bench reports cost per kill-complete test; cost varied about 30-fold while adequacy did not follow it
+- notes/items/arxiv-org-abs-2607-03691.md: the harness-evolution study scores each release on tokens, turns and tool calls beside resolve rate; a search-tool rewrite kept resolve rate flat while raising tokens 52%
+- notes/items/arxiv-org-abs-2610-36952.md: a reasoning-cost study reports thinking tokens (median per run, mean over five runs) beside paired accuracy for code generation and bug fixing
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
 - 2026-11-16 b9: run-cost-varies-2x and failing-runs-spend-more (evidence+) attached from the agent token consumption paper; statement unchanged
+- 2026-11-16 b10: refined with the harness-evolution study; harness-releases-raise-tokens-not-resolve (evidence+) and normalize-per-task-deviation (technique) attached; statement unchanged
+- 2026-11-16 b10: refined with the reasoning-cost study; reasoning-gain-small-at-cost, longer-trace-not-better and half-trace-kept-accuracy (evidence+) attached; statement unchanged
+- 2026-11-16 b10: reranker-gain-at-300x-latency (evidence+) attached from BEIR; statement unchanged

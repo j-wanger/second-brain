@@ -15,6 +15,7 @@ Report a result per question or task class, not as one combined score. Weights a
 - notes/items/arxiv-org-abs-2507-05257.md: MemoryAgentBench scores four competencies separately so lookup strength cannot hide update weakness
 - notes/items/arxiv-org-abs-2604-20006.md: Memora FAMA subtracts a stale-use penalty capped at its weight, so one stale probe among nine costs 0.1; the penalty still changed rankings, which a recall-only average hid
 - notes/items/arxiv-org-abs-2605-14678.md: pi-Bench keeps Completeness and Proactivity apart; one model is 61.6 vs 43.1
+- notes/items/testdesiderata-com.md: Beck's twelve test properties trade off against each other, so they are reported side by side, never as a weighted total (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
@@ -24,3 +25,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-15 b3: refined with pi-Bench; statement unchanged; two scores of one run that rank models differently
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
 - 2026-11-16 b5: overlaps relation to score-each-demand added (One Skill Too Many); statement unchanged
+- 2026-11-16 b10: refined with Test Desiderata; statement unchanged

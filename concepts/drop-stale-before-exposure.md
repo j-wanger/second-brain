@@ -17,6 +17,7 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - notes/items/arxiv-org-abs-2604-20006.md: Memora: memory that keeps old facts without retiring them hurts more as the store grows; 64% of recommending errors were stale memory
 - notes/items/arxiv-org-abs-2605-06527.md: STALE: old entry in the top 3 when new evidence arrives 60.5% of the time, yet 3.3% marked for update; CUPMem adjudicating on write lifts GPT-4o-mini 8.7% to 68.0%
 - notes/items/forum-cursor-com-t-what-do-you-think-about-cursor-removing-the-codebase-indexing.md: a user reports agents grepping about 80 old session handoff files and pulling early decisions that contradict current rules; ignore rules and rule files did not stop it (the case to avoid)
+- notes/items/agents-md.md: tools inject every instruction file on the path at session start; "nearest wins" rests on the model weighting later text, and nothing enforces it (inferred from docs, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from MemoryAgentBench
@@ -27,3 +28,4 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - 2026-11-15 b3: placed under new parent memory-fit-for-use (MemConflict); this concept is its dynamic case, where the newer fact is the valid one; statement unchanged
 - 2026-11-16 s2: hub review v2 applied (signed off): hub stale-or-conflicting-facts
 - 2026-11-16 b7: refined with the Cursor forum thread; statement unchanged; history-dominates-search-hits attached
+- 2026-11-16 b10: refined with the AGENTS.md format note; statement unchanged

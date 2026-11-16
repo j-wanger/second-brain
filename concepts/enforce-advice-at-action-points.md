@@ -39,3 +39,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b9: githooks reference line folded into the count for room; statement unchanged
 - 2026-11-16 b9: refined with the rustc-dev-guide CI page; statement unchanged
 - 2026-11-16 f-b8: Squadra line moved here from guard-the-boundary-out-of-reach (verifier b8: a check at delivery that can send work back); statement unchanged
+- 2026-11-16 b10: recurring-class-scan-replayed (evidence+) attached from the Node batch-file spawning docs; statement unchanged

@@ -8,6 +8,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 
 ## Ideas
 - bind-check-to-hash
+- checker-sees-intent-not-code
 - grade-by-world-evidence
 - grader-surfaces-uncertainty
 - independent-verifier

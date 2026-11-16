@@ -22,3 +22,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 s2: hub review v2 applied (signed off): hub context-budget
 - 2026-11-16 b7: refined with the scheduled-tasks docs; statement unchanged
 - 2026-11-16 b9: refined with Cognition's multi-agent posts; statement unchanged
+- 2026-11-16 b10: Agent Skills spec: implementation or technique added; statement unchanged

@@ -10,6 +10,7 @@ When a model call does work that code, or idle time before the question, could d
 - answers-code-reads-go-through-typed-tools
 - deterministic-baseline-first
 - precompute-before-the-question
+- spend-before-the-run
 
 ## Also relevant
 - retry-only-on-the-cause

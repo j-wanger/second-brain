@@ -1,0 +1,136 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-03691.md",
+ "in_scope": true,
+ "summary": "Controlled study holding the model fixed across 35 releases of one coding-agent harness to measure how harness changes alone shift resolve rate and token cost.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent quality and cost changes after an update can come from the harness (prompt, tools, context handling, loop), not the model; record the harness version with every result and do not compare across versions.",
+   "quote": "They held the model fixed and varied only the harness version. Their wider point is that harnesses change very fast and nobody regression-tests their cost or quality.",
+   "limits": "One harness and one model only.",
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "ablation-ladder",
+    "harness-gains-transfer-across-models",
+    "cheap-baselines-before-crediting-search",
+    "hand-notes-hold-what-rarely-changes",
+    "rules-as-checks-beat-missable-prose"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Score an agent change on cost (tokens, turns, tool calls) beside quality; a change that keeps the resolve rate but adds many tokens is a regression the quality score hides.",
+   "quote": "A search-tool rewrite (PR 969) raised tokens 52% at flat resolve rate.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "keep-loaded-context-small",
+    "truncate-old-output-with-rerun-marker",
+    "count-feedback-rounds",
+    "workflow-prompt-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 35 harness releases with the model fixed, resolve rate ranged 23-39% with no significant trend (rho 0.208, p 0.231) while tokens rose over 70%, about 391K to 668K per task (rho 0.743).",
+   "quote": "Resolve rate ranged 23-39% with no significant trend (rho 0.208, p 0.231).",
+   "limits": "One harness (Qwen Code) and one model; 50 SWE-bench Verified tasks, two runs each.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "model-scaffold-interaction",
+    "named-clause-feedback-lifts-compliance",
+    "forced-skills-rarely-move-pass-rate",
+    "obvious-fix-recovers-most-loop-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Run-to-run agreement per task was 87.7%: about one task result in eight flipped between two identical runs, so single benchmark points per version sit near noise.",
+   "quote": "Run-to-run agreement per task was 87.7%, so about one cell in eight flips with nothing changed.",
+   "limits": "Two runs per task; no per-release confidence intervals reported.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "single-run-cells-flip-both-ways",
+    "evaluate-memory-over-time",
+    "best-of-archive-climbs-on-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Token growth came from more turns (about +18%) and a slightly bigger initial prompt (about +8%); tokens tracked turns at rho 0.941 because the full history is resent each turn.",
+   "quote": "Tokens track turns at rho 0.941 because the full history is resent each turn.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "truncate-old-output-with-rerun-marker",
+    "memory-trades-accuracy-for-cost",
+    "history-dominates-search-hits"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Single harness PRs shifted outcomes with the model fixed: a search-tool rewrite raised tokens 52% at flat resolve rate, a compression fix cut tokens 26%, a provider-layer change dropped resolve rate 39.4% to 32.5%.",
+   "quote": "A provider-layer change (PR 1235) dropped resolve rate 39.4% to 32.5%.",
+   "limits": "Case studies; correlational component analysis over n = 34 transitions.",
+   "candidates": [
+    "model-scaffold-interaction",
+    "ablation-ladder",
+    "scaffolding-expires-with-the-model",
+    "small-always-loaded-layer",
+    "obvious-fix-recovers-most-loop-gain",
+    "cheap-baselines-before-crediting-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The authors report that every documented harness regression passed the harness's own CI.",
+   "quote": "The authors say every documented regression passed the harness's own CI.",
+   "limits": "Authors' statement; no count given in the note.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "search-from-an-archive",
+    "independent-verifier",
+    "named-infra-failure-classes",
+    "model-scaffold-interaction"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Context Management and LLM Provider changes were the riskiest harness components; failed tasks used about 2.7 times the tokens of resolved ones.",
+   "quote": "Context Management and LLM Provider changes are the riskiest components. Failed tasks used about 2.7 times the tokens of resolved ones.",
+   "limits": "Hand-mapped components, correlational, no causal control.",
+   "candidates": [
+    "context-files-add-cost-not-success",
+    "self-written-lessons-rarely-change-behavior",
+    "server-scan-coverage-gaps",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent harnesses ship 10-18 releases a week, about 13-28 times the rate of baseline projects, and about 30% of commits are bug fixes.",
+   "quote": "Harnesses ship 10-18 releases a week, about 13-28 times the baselines. About 30% of commits are bug fixes.",
+   "limits": "Five harnesses vs two baselines, March 2025 to February 2026.",
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "obvious-fix-recovers-most-loop-gain",
+    "workflow-prompt-hurt",
+    "cheap-baselines-before-crediting-search",
+    "tutorial-skills-cost-without-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Normalize tokens and tool calls per task as deviation from that task's mean across versions, so task difficulty does not swamp version effects.",
+   "quote": "Tokens and tool calls are also normalized as deviation from each task's mean across versions.",
+   "limits": null,
+   "candidates": [
+    "paired-noisy-variant",
+    "forced-skills-rarely-move-pass-rate",
+    "truncate-old-output-with-rerun-marker",
+    "obvious-fix-recovers-most-loop-gain"
+   ]
+  }
+ ],
+ "none_reason": null
+}

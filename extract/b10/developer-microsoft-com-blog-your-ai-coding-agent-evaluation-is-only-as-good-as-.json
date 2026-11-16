@@ -1,0 +1,117 @@
+{
+ "source": "notes/items/developer-microsoft-com-blog-your-ai-coding-agent-evaluation-is-only-as-good-as-.md",
+ "in_scope": true,
+ "summary": "Microsoft blog post on an agent eval whose command deny-list sandbox leaked the answer, arguing sandboxes should bound information, plus the Vally eval tool's isolation design.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Define an agent eval sandbox by what information the question allows, not by denied commands; agents search the whole environment, so per-command deny rules always lag unless they enforce a common boundary.",
+   "quote": "A sandbox built from individual deny rules will always lag behind that search unless the rules enforce a common boundary.",
+   "limits": "Single incident; post reports no counts or rerun.",
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "guard-the-boundary-out-of-reach",
+    "grade-by-world-evidence",
+    "restraint-rules-ignored",
+    "enforce-advice-at-action-points",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An eval agent with web tools and curl blocked found a local install and source checkout outside the workspace; `command -v` was blocked but `which` was allowed, and it read the answer from a Git tag.",
+   "quote": "`command -v devproxy` was blocked; `which devproxy` was allowed and gave the path. The agent then ran `rg` and read the `v0.29.2` tag.",
+   "limits": "One incident; no counts, no before and after rates, no reported rerun.",
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "preregister-runs-keep-failures",
+    "allowlisted-commit-identity",
+    "guard-the-boundary-out-of-reach",
+    "agent-email-leaks",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Read how the agent reached a result, blocked calls included, and treat surprising passes as hypotheses to investigate before counting them as evidence.",
+   "quote": "Treat surprising passes \"as hypotheses to investigate before treating them as evidence.\"",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "grade-by-world-evidence",
+    "error-analysis-before-evaluators",
+    "lint-changed-lines-only",
+    "independent-verifier",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run an eval in a neutral workspace path that does not leak words related to the evaluation.",
+   "quote": "a neutral workspace path \"that does not leak words related to the evaluation\"",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "grade-by-world-evidence",
+    "interleave-arms-in-one-batch",
+    "diff-persistent-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add a regression probe for each route the agent is found to use to reach forbidden information, then run the eval again.",
+   "quote": "\"Add a regression probe for each route the agent discovers, then run the eval again.\"",
+   "limits": "Post gives no probe definition or rerun result.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "power-before-running",
+    "separate-retrieval-from-use",
+    "shift-ground-truth-and-retest",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An eval tool runs each trial in a fresh container, grades in a separate container, stages hidden grader files only after the agent finishes, keeps grader credentials apart, and stores trajectories so re-grading needs no re-run.",
+   "quote": "Grading runs in a separate container. Hidden grader files are staged only after the agent finishes. Grader credentials go through `grade-env`, not `task-env`.",
+   "limits": "Docs describe no isolation probes or egress limits; source not public.",
+   "candidates": [
+    "independent-verifier",
+    "freeze-memory-before-scoring",
+    "fork-state-per-stage",
+    "workspace-clean-of-grader-artifacts",
+    "lethal-trifecta",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When replaying old work with an agent, use a fresh clone at the old base rather than a git worktree, since worktrees share one object store and the agent could read the branch holding the fix.",
+   "quote": "Git worktrees share one object store. An agent replaying a lost round in a worktree could run `git log --all` and read the branch that fixed it",
+   "limits": "Inferred from how worktrees work; not tested.",
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "fork-state-per-stage",
+    "local-hook-is-skippable",
+    "independent-verifier",
+    "self-audit-claims-success",
+    "history-dominates-search-hits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a deterministic trigger (a score beating the champion by a set margin, or a result the inputs cannot explain) to pick which trajectories a person reads.",
+   "quote": "A deterministic surprising-pass trigger picks which trajectories a person reads.",
+   "limits": "Inferred design by the note author.",
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "deterministic-baseline-first",
+    "freeze-memory-before-scoring",
+    "no-weighted-composite-score",
+    "best-of-archive-climbs-on-noise",
+    "derive-from-raw-not-prior-summaries"
+   ]
+  }
+ ],
+ "none_reason": null
+}

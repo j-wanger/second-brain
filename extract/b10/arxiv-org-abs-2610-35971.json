@@ -1,0 +1,136 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-35971.md",
+ "in_scope": true,
+ "summary": "Paper on 147,002 recorded coding-agent traces showing early failure monitors mostly measure task difficulty and that continuation beats learned kill-and-restart.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge a monitor that predicts run success within-task (success vs failure on the same task), against a per-task base-rate baseline and matched random; pooled AUC mostly measures task difficulty.",
+   "quote": "A monitor that only knows \"this issue is hard\" scores well when pooled across tasks, yet gives no help choosing which run on one task to kill.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "ablation-ladder",
+    "test-admission-gate",
+    "obvious-fix-recovers-most-loop-gain",
+    "peer-cross-validation"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prefer state-preserving recovery (keep edits and test output) over killing and cold-restarting a run; a cold restart discards the exploration already done and gets only the leftover budget.",
+   "quote": "a cold restart throws away the exploration already done and gets only the leftover budget.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "persist-state-before-context-loss",
+    "feedback-names-the-failure",
+    "probe-backed-critic",
+    "truncate-old-output-with-rerun-marker",
+    "grader-owns-the-tests"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Spend effort before the run, not during it: static task signals rank difficulty, so per-task budget or model routing set at launch beats mid-run stopping.",
+   "quote": "Static task signals rank difficulty well. Per-task budget or model routing set before launch beats mid-run stopping.",
+   "limits": "Note author's reading; the supporting scaffold figure was lost in extraction.",
+   "candidates": [
+    "precompute-before-the-question",
+    "limits-outside-the-agent",
+    "hard-cap-by-default",
+    "staged-evaluation",
+    "grow-suite-with-discordant-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A task-rate oracle reached pooled AUC 0.966 but within-task AUC 0.500 at 5k tokens; issue-text counts gave 0.577 pooled and 0.497 within-task.",
+   "quote": "The task-rate oracle reaches pooled AUC 0.966 and within-task AUC 0.500 at 5k (Fig. 2). Counts give 0.577 pooled and 0.497 within-task.",
+   "limits": "Open-weight models, Python SWE-bench-style tasks.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "agent-email-leaks",
+    "leaderboard-top-cannot-be-ordered",
+    "resampling-matches-evolution",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A LoRA-tuned neural monitor gave within-task AUC 0.50 [0.48, 0.51] at 20k tokens over 32,406 attempts, near 0.50 in easy, medium and hard tiers.",
+   "quote": "The neural monitor gives within-task AUC 0.50 [0.48, 0.51] at 20k over 32,406 attempts.",
+   "limits": "Later-landmark AUC values unverified by the note.",
+   "candidates": [
+    "hard-cap-by-default",
+    "harness-gains-transfer-across-models",
+    "self-inflicted-retry-failures",
+    "checks-cluster-on-easy-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Learned restart beat matched random restart by up to 1.98 points at a 75k cap, almost all between-task (avoiding stopping easy issues); the within-task term was -0.11 to +0.24 points.",
+   "quote": "Learned restart beats random restart by up to 1.98 points at a 75k cap. Almost all of that gain is between-task: it avoids stopping easy issues.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "resampling-matches-evolution",
+    "policy-file-rarely-opened",
+    "restraint-rules-ignored",
+    "diagnosis-beats-random-requests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Plain continuation Pareto-dominated restart policies (higher solve rate at lower mean tokens) in 216 of 224 configurations.",
+   "quote": "It Pareto-dominates in 216 of 224 configurations overall (Table VI).",
+   "limits": "Open-weight models, Python SWE-bench-style tasks, transcript-token cost only, replay of recorded attempts cannot model a restart that sees new context.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "pareto-parent-selection",
+    "archive-beats-greedy-search",
+    "forced-skills-rarely-move-pass-rate",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Successful and failed runs on the same task do separate late in the run and fully by the end, too late to leave budget for a restart.",
+   "quote": "Same-task runs do separate late in the run, and fully by the end (reference-hunk recall). That is too late to leave budget for a restart (V).",
+   "limits": null,
+   "candidates": [
+    "induce-routines-from-successes",
+    "retry-only-on-the-cause",
+    "limits-outside-the-agent",
+    "dense-proxy-during-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate stop policies offline by replaying recorded attempts: at a landmark kill a run and swap in another recorded attempt on that task under a shared token cap, comparing learned, matched-random restart and continuation.",
+   "quote": "At a landmark a policy kills a run and swaps in a random other recorded attempt on that task, under a shared hard token cap.",
+   "limits": "Replay cannot model a restart that sees new context.",
+   "candidates": [
+    "ablation-ladder",
+    "limits-outside-the-agent",
+    "obvious-fix-recovers-most-loop-gain",
+    "hard-cap-by-default",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split a learned-minus-random policy difference exactly into a between-task term and a within-task term to see whether a gain comes from task difficulty or from the attempt.",
+   "quote": "the learned-minus-random difference splits exactly into a between-task term and a within-task term.",
+   "limits": null,
+   "candidates": [
+    "resampling-matches-evolution",
+    "planted-ground-truth",
+    "ablation-ladder",
+    "memory-timing-schedule"
+   ]
+  }
+ ],
+ "none_reason": null
+}

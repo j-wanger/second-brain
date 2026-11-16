@@ -1,0 +1,101 @@
+{
+ "source": "notes/items/gh-agentskills-agentskills.md",
+ "in_scope": true,
+ "summary": "Repo for the open Agent Skills (SKILL.md) specification: progressive-disclosure skill packaging, client implementation guide and skill evaluation guidance.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Skills keep only a one-line routing description (about 50-100 tokens per skill) always in context and load the body (under 5000 tokens recommended) and files only when the model or user activates them.",
+   "quote": "only a one-line routing description is always in context, and the body loads when the model (or the user) decides it is relevant.",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "keep-loaded-context-small",
+    "memory-timing-schedule",
+    "tutorial-skills-cost-without-gain",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Model-driven activation of on-demand context is nondeterministic; log whether it was actually loaded per run, since content that never triggers is indistinguishable from content that is absent.",
+   "quote": "A gene that never triggers is indistinguishable from \"absent\", so the ledger should record trigger rate beside the score, or selection will misattribute effects.",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "separate-retrieval-from-use",
+    "prior-driven-checks-cannot-fail",
+    "encountered-loaded-consulted-recurred"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate a skill by running each case with and without it (or old vs new version) in a clean context, recording tokens and duration; scripts check mechanical assertions, a model the rest.",
+   "quote": "run each case with and without the skill (or old vs new version) in a clean context; record tokens and duration; scripts for mechanical assertions, LLM for the rest.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "deterministic-baseline-first",
+    "small-always-loaded-layer",
+    "abstract-over-concrete-memory",
+    "append-only-memory",
+    "paired-noisy-variant"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tune a routing description on about 20 labelled queries (half should-trigger, half near-miss should-not), 3 runs each, trigger threshold 0.5, fixed 60/40 train/validation split, picking the iteration with best validation rate.",
+   "quote": "about 20 labelled queries (half should-trigger, half near-miss should-not), 3 runs each, trigger rate threshold 0.5, fixed 60/40 train/validation split, choose the iteration with best validation rate",
+   "limits": "Spec guidance; no measured results reported.",
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "small-always-loaded-layer",
+    "obvious-fix-recovers-most-loop-gain",
+    "audit-judge-against-humans",
+    "memory-pressure-warning",
+    "abstract-over-concrete-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Protect activated skill text from compaction and dedupe re-activations.",
+   "quote": "protect activated skill text from compaction; dedupe re-activations.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "agent-writable-state-is-attack-surface",
+    "write-provenance-gate",
+    "prior-driven-checks-cannot-fail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate project-supplied skills on a trust check before loading them.",
+   "quote": "gate project skills on a trust check",
+   "limits": null,
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "write-provenance-gate",
+    "gate-writes-by-expected-lifespan",
+    "named-infra-failure-classes",
+    "deterministic-baseline-first",
+    "validity-gate-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For evaluating context variants, launch the agent with all ambient skills disabled and only the variant's skills passed explicitly, so the evaluated context is exact.",
+   "quote": "Run pi with `--no-skills --skill <gene-dir> ...` so each variant sees only the genes the generation assigns, never the user's or project's skills.",
+   "limits": "Inferred: needs a probe to confirm ancestor skill folders are dropped.",
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "ablation-ladder",
+    "absent-everything-control",
+    "discordant-items-test",
+    "novelty-decayed-parent-weight",
+    "memory-pressure-warning"
+   ]
+  }
+ ],
+ "none_reason": null
+}
