@@ -49,3 +49,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 f-b15: headroom-check-before-power-run moved off this idea to small-gaps-need-intervals (verifier b15); statement unchanged
 - 2026-11-16 f-b15: refined with Parsimony (counted line), moved from record-harness-version (verifier b15: freezing the task population before viewing scores belongs here); statement unchanged
 - 2026-11-16 f-b15: Microsoft trajectories gloss shortened for room; statement unchanged
+- 2026-11-16 f-b17: hacks-in-failing-runs also attached as evidence- (verifier b17: a wins-only shortcut audit misses hacks in failed runs); statement unchanged

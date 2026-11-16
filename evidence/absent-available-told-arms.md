@@ -9,8 +9,8 @@ Run three arms: the item absent, available but unmentioned, and the agent told t
 
 ## Sources
 - notes/items/arxiv-org-abs-2605-23657.md: OpenSkillEval's no-skill, no-force and force-using arms, with read rate checked from trajectories
-- notes/items/arxiv-org-abs-2606-11543.md: SkillJuror runs no skill, flat file and on-demand layout, logging per trial which skill resources were touched and in which third of the run
 
 ## History
 - 2026-11-16 b8: created from OpenSkillEval
 - 2026-11-16 b17: Sources line from SkillJuror; statement unchanged
+- 2026-11-16 f-b17: SkillJuror Sources line removed (verifier b17: its no-skill, flat and on-demand arms compare layouts and have no told-to-use arm); moved to separate-retrieval-from-use as an Implementations line

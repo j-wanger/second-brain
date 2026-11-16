@@ -19,7 +19,6 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md: reasoning effort changes cost 2-4x and outcome direction by model, so pin it beside the model in the run record and treat any change as a new baseline (unmeasured)
 - notes/items/arxiv-org-abs-2410-03492.md: record provider route, exact model string, sampling settings, date and repeat count with each run, and freeze sampling settings per run series (unmeasured)
 - notes/items/arxiv-org-abs-2505-20411.md: SWE-rebench runs every model in one minimal scaffold with one system prompt and fixed settings, so scores compare models, not scaffolds (unmeasured)
-- bound: notes/items/arxiv-org-abs-2601-11868.md: Terminal-Bench 2.0 authors say model choice matters more than scaffold (unmeasured; contrasts model-scaffold-interaction)
 - notes/items/arxiv-org-abs-2608-13867.md: argues many "model" failures come from harness, retrieval, state or verifier, and pins model, decoding, prompts, task revision, tools, harness and evaluator versions, with three repeats minimum (unmeasured)
 - notes/items/arxiv-org-abs-2610-22791.md: a harness fallback that submits the sandbox git diff fixes agent mistakes outside the agent and inflates its score (note's judgment; the case to avoid)
 
@@ -43,3 +42,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b18: harness-losses-from-caps, preamble-times-steps-sets-bill and harness-parts-moved-cost-not-passes (evidence+) attached from What Does a Harness Buy?; statement unchanged
 - 2026-11-16 b18: bind-frozen-harness-to-hashes (technique) attached from System1-Arena; statement unchanged
 - 2026-11-16 b18: refined with Self-HPO; statement unchanged
+- 2026-11-16 f-b17: Terminal-Bench 2.0 bound line removed (verifier b17: an unmeasured claim that the model matters more than the scaffold is not a case where recording the harness version fails); statement unchanged

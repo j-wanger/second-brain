@@ -22,7 +22,6 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - notes/items/gh-webpro-nl-knip.md: a dead-surface scanner runs in the grading container, not as an agent tool, so it stays a measurement and not a new variable (unmeasured)
 - notes/items/parsimony-lasu-dev.md: code footprint stays a reported column or a tie-breaker gated on correctness, since as a fitness term it would reward deleting needed checks and test-shaped hacks (the note's recommendation)
 - bound: notes/items/arxiv-org-abs-2511-18397.md: a hack check scored at grade time keeps selection from rewarding hacks, while filtering hacked runs out afterwards did not remove learned misalignment (the note's judgement)
-- notes/items/arxiv-org-abs-2604-25850.md: a self-editing agent's verifier and tracer are read-only to it (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper; no idea covered optimizing against the detector; monitor-pressure-hides-hacks and cot-monitor-recall attached
@@ -36,3 +35,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-16 b16: hack-penalty-prevented-hacking (evidence-) attached and bound line from the reward-hacking generalization paper; statement softened from 'it stops seeing' to 'it can stop seeing', since a classifier penalty in the reward prevented hacking there
 - 2026-11-16 b17: refined with Agentic Harness Engineering; statement unchanged
 - 2026-11-16 f-b16: prm-search-exploits-verifier detached and moved to search-on-denser-proxy as evidence- (verifier b16: the reward model was the objective, not a misbehavior detector); statement unchanged
+- 2026-11-16 f-b17: Agentic Harness Engineering line removed and moved to guard-the-boundary-out-of-reach (verifier b17: a read-only verifier is out of the agent's reach, not out of the objective; selection optimizes against it); statement unchanged

@@ -19,7 +19,7 @@ When an agent fails, check first whether it found the needed information and the
 - bound: notes/items/arxiv-org-abs-2605-25535.md: PerMemBench judges a fact retained only if it shows in the top-10 similar entries, so a retrieval miss counts as forgetting (two failures mixed)
 - notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0: oracle preference text barely beats real memory, so most of the gap is applying, not recalling; agents fall back to popular items
 - notes/items/arxiv-org-abs-2607-10608.md: Compliance Trap scores whether the agent followed a memory apart from the damage when it did, telling 'ignored' from 'followed and harmful'
-- +8 more like these: notes/items/arxiv-org-abs-2607-09691.md (oracle edit files so only how code is shown varies, unmeasured); notes/items/arxiv-org-abs-2512-13564.md, notes/items/arxiv-org-abs-2604-14004.md, notes/items/arxiv-org-abs-2607-27080.md (read vs adopted: 76.1% vs 53.7%); notes/items/gh-earendil-works-pi.md (event log of skill reads (proposed use)); notes/items/gh-agentskills-agentskills.md (log whether a skill was read (unmeasured)); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md; notes/items/arxiv-org-abs-2608-14036.md (paired outcome as the score, opened items as diagnostics (unmeasured))
+- +9 more like these: notes/items/arxiv-org-abs-2607-09691.md (oracle edit files so only how code is shown varies, unmeasured); notes/items/arxiv-org-abs-2512-13564.md, notes/items/arxiv-org-abs-2604-14004.md, notes/items/arxiv-org-abs-2607-27080.md (read vs adopted: 76.1% vs 53.7%); notes/items/gh-earendil-works-pi.md (skill-read event log, proposed); notes/items/gh-agentskills-agentskills.md (log whether a skill was read (unmeasured)); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md; notes/items/arxiv-org-abs-2608-14036.md (paired outcome as the score, opened items as diagnostics (unmeasured)); notes/items/arxiv-org-abs-2606-11543.md (per-trial skill-resource touches by run third)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -46,3 +46,5 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-16 b18: unlogged-firing-left-probe-inconclusive (evidence+) and log-whether-policy-fired (technique) attached from Harness or Model?; statement unchanged
 - 2026-11-16 b18: first-broken-stage-labeler (technique) attached from VibeMemBench; statement unchanged
 - 2026-11-16 b18: act-marker-split (technique) attached from Self-HPO; statement unchanged
+- 2026-11-16 f-b17: refined with SkillJuror (counted line), moved from absent-available-told-arms (verifier b17: a per-trial open log, not the three exposure arms); statement unchanged
+- 2026-11-16 f-b17: other Implementations glosses shortened for room (some detail cut); statement unchanged

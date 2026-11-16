@@ -1,5 +1,6 @@
 ---
 name: A hacking benchmark's public code could not produce its numbers
+status: dropped
 kind: finding
 attached_to:
   - {to: check-the-scoring-instrument, as: evidence+}
@@ -11,3 +12,4 @@ In one benchmark's public code, a file logger patched file opening in the parent
 
 ## History
 - 2026-11-16 b17: created from RewardHackingAgents
+- 2026-11-16 f-b17: dropped (verifier b17: code read, not run, so an inferred observation, not a finding); kept as a case-to-avoid Implementations line on check-the-scoring-instrument

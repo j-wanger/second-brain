@@ -65,3 +65,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b18: vendor-harness-no-measurable-gain (evidence+) attached from Harness or Model?; statement unchanged
 - 2026-11-16 b18: harness-swap-flips-like-rerun (evidence+) and replicate-split-direction (technique) attached from What Does a Harness Buy?; statement unchanged
 - 2026-11-16 b18: flips-to-reverse-margin (technique) attached from Re-executing Coding-Agent Evaluations; statement unchanged
+- 2026-11-16 f-b17: count-per-task-when-seeds-share-noise (technique) attached from Code Isn't Memory (verifier b17 missed item); statement unchanged
