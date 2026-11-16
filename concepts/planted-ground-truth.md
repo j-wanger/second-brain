@@ -20,8 +20,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - notes/items/arxiv-org-abs-2605-20744.md: Hack-Verifiable Environments plants known shortcuts (a hidden solution file, buggy game code, a leaked prompt) among decoy files and counts any use with a code check, so hacks are counted by construction
 - notes/items/gh-ethz-spylab-agentdojo.md: environments are data files with placeholders filled per attack; every user task is crossed with every injection task (unmeasured)
 - notes/items/gh-harbor-framework-terminal-bench-2.md: a setup script plants the defect, such as a commit left on a detached HEAD, and the verifier compares file hashes against the planted versions (unmeasured)
-- +2 more like these: notes/items/arxiv-org-abs-2404-09952.md (equivalent plants are uncatchable, unmeasured); notes/items/arxiv-org-abs-2504-21798.md (many bugs per environment)
-- +2 more like these: notes/items/arxiv-org-abs-2512-18552.md; notes/items/arxiv-org-abs-2510-19898.md
+- +4 more like these: notes/items/arxiv-org-abs-2404-09952.md (equivalent plants are uncatchable, unmeasured); notes/items/arxiv-org-abs-2504-21798.md (many bugs per environment); notes/items/arxiv-org-abs-2512-18552.md; notes/items/arxiv-org-abs-2510-19898.md
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -50,3 +49,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-16 b25: refined with SWE-smith (counted line; LLMorpheus gloss shortened for room); synthetic-tasks-cheap-at-scale (evidence+), fail-to-pass-validates-synthetic-bug, rewrite-from-signature-bugs, chaos-monkey-bug-prompt, procedural-bug-transforms and combine-validated-bugs (technique) attached; statement unchanged
 - 2026-11-16 b26: refined with BugPilot; statement unchanged; harvest-bugs-from-feature-work and difficulty-from-fixed-panel-miss-rate (technique), instructed-bugs-easier-than-accidental (evidence-) attached
 - 2026-11-16 b26: refined with Self-Play SWE-RL; statement unchanged; five techniques and bug-injection-style-matters (evidence-) attached
+- 2026-11-16 m-b23: trimmed after merging parallel lanes; 4 lines counted (two count lines from parallel lanes joined)

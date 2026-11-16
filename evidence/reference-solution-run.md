@@ -8,12 +8,9 @@ attached_to:
 Run the task's reference solution through the same harness in place of a model, to prove the task is solvable and the tests pass on a known-good answer before any agent is scored.
 
 ## Sources
-- notes/items/gh-harbor-framework-harbor.md, notes/items/gh-harbor-framework-terminal-bench-2.md: Harbor's oracle agent runs solution/solve.sh instead of a model
-- notes/items/arxiv-org-abs-2610-36952.md: a reasoning-cost study dropped tasks whose reference fix failed, timed out or already passed (328 of 501 BugsInPy bugs kept)
-- notes/items/gh-veriker-admit-only-what-rederives.md: a reference solver must score 1.0 on every instance before any model runs
 - notes/items/gh-harbor-framework-harbor.md, notes/items/gh-harbor-framework-terminal-bench-2.md: Harbor's oracle agent runs solution/solve.sh, no model
-- notes/items/arxiv-org-abs-2610-36952.md: a reasoning-cost study ran each task's reference fix before generation and dropped tasks whose fix failed, timed out or already passed (328 of 501 BugsInPy bugs kept)
-- notes/items/gh-veriker-admit-only-what-rederives.md: a reference solver must score 1.0 on every instance before any model runs, with a frozen decision rule and recomputing verifier
+- notes/items/arxiv-org-abs-2610-36952.md: reference fixes run first; tasks whose fix failed, timed out or already passed dropped (328 of 501 BugsInPy bugs kept)
+- notes/items/gh-veriker-admit-only-what-rederives.md: a reference solver must score 1.0 on every instance before any model runs
 - notes/items/arxiv-org-abs-2601-11868.md: Terminal-Bench CI: oracle must pass, a no-op agent fail
 - notes/items/arxiv-org-abs-2603-02277.md: the model is told to run the reference exploit
 - notes/items/arxiv-org-abs-2603-11337.md: proposed: a fixed output graded each generation, known score expected
@@ -32,3 +29,4 @@ Run the task's reference solution through the same harness in place of a model, 
 - 2026-11-16 b21: Terminal-Bench 2.0 task repo added to the Harbor Sources line (same oracle mechanism; body at cap); statement unchanged
 - 2026-11-16 b25: Sources line from TDD-Bench Verified; two glosses shortened for room
 - 2026-11-16 b26: Sources line from the ABC checklist paper; statement unchanged
+- 2026-11-16 m-b23: trimmed after merging parallel lanes; 3 lines counted (duplicate Harbor, reasoning-cost and veriker lines merged; one shortened)

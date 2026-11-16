@@ -1,4 +1,5 @@
 ---
+merged_into: locate-mutations-on-fix-trace
 name: Mutating only the fix's files made most mutants reachable by its tests
 kind: finding
 attached_to:
@@ -11,3 +12,4 @@ Restricting mutation to files the reference fix touched, guided by the fail-to-p
 
 ## History
 - 2026-11-16 b26: created from SWE-Mutation
+- 2026-11-16 m-b23: merged into locate-mutations-on-fix-trace (same SWE-Mutation Locate ablation (15% to 69%), already created by b25 from the ACL note of the same paper)

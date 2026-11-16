@@ -8,6 +8,8 @@ Model-written test suites detected a mean 71.04% of rule-based mutants but 39.81
 
 ## Sources
 - notes/items/aclanthology-org-2026-findings-acl-1976.md: SWE-Mutation Table 5; numbers loose (text 85.40% where the table says 75.43; 2,636 mutants against 3,934 released records)
+- notes/items/arxiv-org-abs-2605-22175.md: SWE-Mutation Table 5 read from the arXiv note: rule-based kills 56-75% with models clustered, agentic 26-64% spread apart
 
 ## History
 - 2026-11-16 b25: created from SWE-Mutation
+- 2026-11-16 m-b23: merged agentic-mutants-spread-test-writers into this item (same SWE-Mutation Table 5 finding, created in parallel by b26 from the arXiv note of the same paper); its Sources line moved here; statement unchanged

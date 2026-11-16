@@ -18,10 +18,9 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - notes/items/arxiv-org-abs-2609-23570.md: keeping the memory record with the best uplift on a reference solver inflates that uplift, so transfer is reported on five held-out solvers (unmeasured)
 - notes/items/arxiv-org-abs-2611-03384.md: an agent proposes trading rules at times it picks from past data, drops weak ones and watches good ones until significant; the gate bounds the chance of ever promoting a null rule
 - notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md: optional best-of-N runs parallel editors under forced strategy hints and keeps the highest raw pass rate, with no significance test (the case to avoid)
-- notes/items/gh-huangshengzebluesky-dsh-harness-evolution.md: a leaderboard compares artifacts across protocols and picks retrospective highs by test score, which is test-set selection (labelled, still the case to avoid)
-- notes/items/arxiv-org-abs-2103-03098.md: many contestants need a multiple-comparison correction, and with hundreds the winner is partly arbitrary (unmeasured)
 - notes/items/arxiv-org-abs-2103-03098.md: a search that adapts to what it is scored on leaks held-out sets resampled each generation, so promotion and audit sets stay fixed (the note's concern, unmeasured)
 - notes/items/arxiv-org-abs-2505-15055.md: choosing evaluation items by statistics from the same runs later scored on them is selection on the outcome and inflates gains; compute item statistics on other runs (unmeasured)
+- +2 more like these: notes/items/arxiv-org-abs-2103-03098.md (hundreds of contestants need a correction); notes/items/gh-huangshengzebluesky-dsh-harness-evolution.md (test-set selection; avoid)
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility, as a child of small-gaps-need-intervals (adds the many-comparisons mechanism); best-of-archive-climbs-on-noise attached
@@ -42,3 +41,4 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-16 b23: fold-check-before-keeping (technique) attached from DSPy; statement unchanged
 - 2026-11-16 b25: refined twice with Accounting for Variance in ML Benchmarks; statement unchanged
 - 2026-11-16 b26: refined with PSN-IRT; statement unchanged
+- 2026-11-16 m-b23: trimmed after merging parallel lanes; 2 lines counted

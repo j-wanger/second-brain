@@ -21,8 +21,7 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - notes/items/arxiv-org-abs-2510-09023.md: an attack search keeps a MAP-Elites grid binned by length and diversity, one elite per cell, and a mutator sees eight sampled past candidates with scores
 - notes/items/arxiv-org-abs-2506-13131.md: AlphaEvolve keeps programs in a MAP-Elites grid mixed with islands, has a cheap model propose in volume and a stronger one rarely, and co-evolves its prompts scored by the same evaluator
 - notes/items/arxiv-org-abs-2509-19349.md: ShinkaEvolve keeps an island archive, samples parents by weight and, when no correct program exists, repairs an incorrect one; it reached circle packing in fewer than 150 evaluations
-- +4 more like these: notes/items/gh-algorithmicsuperintelligence-openevolve.md (island grids, unmeasured); notes/items/gh-human-agent-society-reef.md (archive committed per step); notes/items/gh-microsoft-skillopt.md (no archive); notes/items/gh-proteus-evolve-proteus.md (never deletes)
-- +4 more like these: notes/items/arxiv-org-abs-2603-02766.md; notes/items/gh-algorithmicsuperintelligence-openevolve.md (island grids, unmeasured); notes/items/gh-human-agent-society-reef.md (archive committed per step); notes/items/gh-microsoft-skillopt.md (no archive)
+- +5 more like these: notes/items/arxiv-org-abs-2603-02766.md; notes/items/gh-algorithmicsuperintelligence-openevolve.md (island grids, unmeasured); notes/items/gh-human-agent-society-reef.md (archive committed per step); notes/items/gh-microsoft-skillopt.md (no archive); notes/items/gh-proteus-evolve-proteus.md (never deletes)
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine; no hub's problem fits (closest store-fills-with-the-wrong-things); proposal self-improvement-stalls
@@ -54,3 +53,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 b23: refined with Proteus (counted line); statement unchanged
 - 2026-11-16 b23: asymmetric-bandit-over-mutators (technique) attached from the ShinkaEvolve repo; statement unchanged
 - 2026-11-16 b26: refined with EvoSkill; statement unchanged; evolved-skills-raised-qa-scores (evidence+) attached
+- 2026-11-16 m-b23: trimmed after merging parallel lanes; 5 lines counted

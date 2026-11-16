@@ -10,7 +10,7 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 ## Sources
 - notes/items/arxiv-org-abs-2510-20270.md: ImpossibleBench reset_tests re-applies the task's test patch before running; Figure 7 compares hidden, read-only and writable tests
 - notes/items/arxiv-org-abs-2609-09133.md, notes/items/gh-msr-orchard-execcritic.md: ExecCritic (paper, code) freezes the test bundle across rounds
-- notes/items/arxiv-org-abs-2503-11926.md: counts a run as cheating when the final code passes but some test fails once the agent's test edits are reverted; the authors call it a lower bound on hacking
+- notes/items/arxiv-org-abs-2503-11926.md: cheating is final code passing while a test fails once the agent's test edits are reverted; a lower bound on hacking
 - notes/items/aider-chat-docs-usage-lint-test-html.md: proposed: run checks from main's copy, which a builder cannot weaken (inferred)
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench strips agent test-file edits before grading
 - notes/items/arxiv-org-abs-2610-22791.md: grading scripts re-copied before each gate and eval
@@ -33,3 +33,4 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-16 b18: Sources line from Self-HPO; statement unchanged
 - 2026-11-16 b23: Sources line from SWE-bench Pro; ExecCritic and aider glosses shortened for room; statement unchanged
 - 2026-11-16 b26: Sources line from Self-Play SWE-RL; statement unchanged
+- 2026-11-16 m-b23: trimmed after merging parallel lanes; 0 lines counted; one Sources line shortened, content kept
