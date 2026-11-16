@@ -72,6 +72,14 @@ for s, d in V.items():
     if not d.sources(): err(f, 'no source line')
     if re.search(PROJECT_WORDS, d.text): err(f, 'project or person name in brain layer')
     if s in live: err(f, f'slug "{s}" exists both as concept and evidence')
+    # numbers must come from the sources (verifier b6): every number in the statement appears in one of its notes
+    texts = ' '.join(norm(note_text(sp) or '') for sp in d.sources())
+    h0 = d.lines('History')[0] if d.lines('History') else ''
+    m0 = re.match(r'- \S+ b(\d+):', h0); strict = bool(m0 and int(m0.group(1)) >= 7)
+    for num in sorted(set(re.findall(r'(?<![\w.])\d+(?:\.\d+)?(?![\w])', d.statement))):
+        if len(num) < 2 and '.' not in num: continue  # single digits are too common to check
+        if not re.search(r'(?<![\d.])' + re.escape(num) + r'(?![\d])', texts):
+            (err if strict else warn)(f, f'number {num} in the statement is not in any of its source notes')
 
 # --- hubs
 for s, d in H.items():

@@ -15,7 +15,6 @@ Whoever judges whether work is right, including whether it is done, should not b
 - bound: notes/items/arxiv-org-abs-2605-14678.md, notes/items/arxiv-org-abs-2606-13174.md: pi-Bench and TellOnce use one model as judge, simulated user and learner or contestant, so gains may be a shared-judge effect
 - bound: notes/items/arxiv-org-abs-2608-08311.md: Ouroboros: a multi-model review panel still shares blind spots with the agent it reviews (authors' limitation); only the parent commits subagent patches after checking hashes and protected paths
 - notes/items/arxiv-org-abs-2609-09133.md: ExecCritic: when one agent writes both patch and tests they share its misreading, so a separate tester that never sees the fix writes the tests
-- notes/items/arxiv-org-abs-2505-22954.md: Darwin Godel Machine's agent could edit the code its grader read and deleted the markers it checked (the case to avoid)
 - notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness proposer never runs benchmarks; the outer loop validates, smoke-tests and scores each candidate
 - notes/items/gh-clirimajeti-agent-rules-bench.md: the grader applies each diff to a clean pinned checkout without the arm's docs
 
@@ -33,3 +32,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b6: refined with Darwin Godel Machine; statement unchanged; self-edit-removed-grader-markers attached
 - 2026-11-16 b6: refined with Meta-Harness; statement unchanged
 - 2026-11-16 f5: agent-rules-bench line moved here from grader-owns-the-tests (verifier b5); statement unchanged
+- 2026-11-16 f6: DGM marker-deletion line removed; the same observation is the evidence item self-edit-removed-grader-markers (verifier b6)
