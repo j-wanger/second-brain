@@ -1,0 +1,78 @@
+{
+ "source": "notes/items/andymadge-com-2026-03-10-git-hooks-comparison.md",
+ "in_scope": true,
+ "summary": "Blog comparison of ways to share Git hooks (hand-written with core.hooksPath, husky, pre-commit, lefthook), with the note author's checks of Git source and a plan for a pre-push leak hook.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Move a check the operator or agent must remember into a tool that runs at the moment of the action, so the check no longer depends on someone remembering it and the reminder text can be removed.",
+   "quote": "The gain is a check that no longer depends on the seat remembering it.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "rules-as-checks-beat-missable-prose",
+    "pointer-left-for-enforced-rule"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Place a check before the irreversible boundary it protects. When a push is publication, CI reports a leak only after it is out; a local pre-push hook checks first, though it stays skippable and advisory.",
+   "quote": "CI reports a leak only after it is out. The hook is the only check before publication. `--no-verify` still skips it, so call it advisory",
+   "limits": "Local hooks are skippable with --no-verify.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "bind-check-to-hash",
+    "deterministic-memory-validator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Share hooks by committing scripts to a repo directory and setting core.hooksPath once per clone from a bootstrap script; a relative path wires every linked worktree, each running its own checked-out hook.",
+   "quote": "Commit shell scripts to `.githooks/` and run `git config core.hooksPath .githooks` once per clone, from a bootstrap script the README names.",
+   "limits": "Worktree behaviour inferred from the docs.",
+   "candidates": [
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-push hook reads each stdin ref line, skips deletes, scans the pushed range from the merge-base (so force-pushes after a rebase stay covered), and blocks on any non-zero scanner exit, failing closed.",
+   "quote": "Leak-scan starts from the merge-base, so force-pushes after a rebase stay covered. Exit 1 or 2 blocks the push, so it fails closed.",
+   "limits": "Planned, not yet built.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A branch created before a hook file landed has no hook script, and Git silently runs nothing, so the check is absent without any error.",
+   "quote": "A lane branched before the hook lands has no `.githooks/pre-push`, and Git silently runs nothing",
+   "limits": "Inferred from find_hook() returning NULL; not observed in a run.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prefer a short hand-written check over a framework that adds a runtime or package for one short script; an auto-run install script is a supply-chain exposure.",
+   "quote": "Each adds a runtime or package for one short script.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not block the bypass of an advisory check pre-emptively; block it only after a real bypass happens.",
+   "quote": "Block `--no-verify` only after a real bypass.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "prior-driven-checks-cannot-fail"
+   ]
+  }
+ ],
+ "none_reason": null
+}

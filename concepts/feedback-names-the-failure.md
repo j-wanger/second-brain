@@ -15,6 +15,7 @@ The outside check should return the failing case and why it failed, not only a p
 - notes/items/arxiv-org-abs-2602-16173.md: PAHF shopping uses a deterministic rule checker that names the single wrong attribute after each action
 - notes/items/arxiv-org-abs-2606-13174.md: TellOnce returns the failed rule at delivery for a capped repair; repair alone gave 2.1-5.2 points
 - notes/items/arxiv-org-abs-2507-19457.md: GEPA's metric returns text with each score (compiler errors, failed constraints, which hop missed the evidence) as the main input to reflection
+- notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: an open-source harness resets the conversation to the kickoff message when its turn-end checks fail, apparently discarding the failure text (the case to avoid; inferred from code)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -22,3 +23,5 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-15 b3: refined with TellOnce; statement unchanged
 - 2026-11-16 s2: hub review v2 applied (signed off): hub repeated-mistakes, also unchecked-verdicts; statement replaced by the agreed text
 - 2026-11-16 b6: refined with GEPA; statement unchanged; reflection-beats-rl-rollouts attached to verbal-reflection-on-failure
+- 2026-11-16 b7: named-clause-feedback-lifts-compliance attached (RepoComplianceBench); statement unchanged
+- 2026-11-16 b7: refined with Stripe's Minions posts; statement unchanged

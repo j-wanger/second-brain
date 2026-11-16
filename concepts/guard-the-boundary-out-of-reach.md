@@ -1,0 +1,31 @@
+---
+name: Guard an irreversible action before it, out of the actor's reach
+aliases: [unskippable guard, publication boundary check, advisory vs enforced check]
+kind: principle
+parent: enforce-advice-at-action-points
+hubs:
+  - {hub: agent-changes-what-steers-it, role: primary}
+  - {hub: repeated-mistakes, role: also}
+relations:
+  - {to: limits-outside-the-agent, type: overlaps, why: "shared: the control sits where the agent cannot change it; differs: that one covers budget and stop for self-scheduling agents, this one any guard on an irreversible action"}
+---
+Applied to irreversible actions such as publishing: the check runs before the action and where the actor cannot skip or switch it off. A skippable check is only advisory; a check after the action only reports the damage.
+
+## Implementations
+- notes/items/andymadge-com-2026-03-10-git-hooks-comparison.md: when a push is publication, CI reports a leak only after it is out; a local pre-push hook checks first but --no-verify skips it (unmeasured)
+- bound: notes/items/andymadge-com-2026-03-10-git-hooks-comparison.md: a branch made before the hook landed silently runs no hook (inferred)
+- notes/items/docs-github-com-en-code-security-how-tos-secure-your-secrets-prevent-future-leak.md: push protection scans on the receiving server, so the client's --no-verify cannot skip it (unmeasured)
+- notes/items/docs-github-com-en-code-security-how-tos-secure-your-secrets-prevent-future-leak.md: an agent with browser control could click the bypass, so a blocked push goes to the owner (unmeasured)
+- bound: notes/items/docs-github-com-en-code-security-how-tos-secure-your-secrets-prevent-future-leak.md: a guard that is a repository setting silently disappears if the setting is turned off
+- notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md: one check at push covers every route a commit can take (config override, --author, amend, skipped commit hooks) (unmeasured)
+- notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md: rewriting published commits is irreversible, so it goes to the owner as an ask with a safe default, not done inside a task (unmeasured)
+- notes/items/git-scm-com-docs-githooks.md: install the hook in the shared hooks directory, not a checked-in per-branch hooks path, so a branch cannot disable its own check (unmeasured)
+
+## History
+- 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
+- 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged; server-side enforcement as the positive case
+- 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged; a bypass within the agent's reach
+- 2026-11-16 b7: bounded with GitHub push protection docs; statement unchanged; server-scan-coverage-gaps (evidence-) and visible-bypass attached
+- 2026-11-16 b7: refined with the Aident post; statement unchanged; guard-blind-to-metadata (evidence-) attached
+- 2026-11-16 b7: refined with the Aident post; statement unchanged; an irreversible act goes to the owner
+- 2026-11-16 b7: refined with the githooks reference; statement unchanged; local-hook-is-skippable attached

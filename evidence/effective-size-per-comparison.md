@@ -1,0 +1,14 @@
+---
+name: Count only the items that separate the systems compared
+aliases: [effective sample size, n_eff, degenerate tasks]
+kind: technique
+attached_to:
+  - {to: small-gaps-need-intervals, as: technique}
+---
+For a set of compared systems, drop items every one of them solves or every one fails; the rest is the effective size, a property of benchmark plus comparison set. Dropping them widens the visible spread but adds no power.
+
+## Sources
+- notes/items/arxiv-org-abs-2609-17394.md: Sec. 3.1 and Fig. 4, p0_neff_gate.py; the paired test already ignores those items
+
+## History
+- 2026-11-16 b7: created from the SWE-bench convergence audit

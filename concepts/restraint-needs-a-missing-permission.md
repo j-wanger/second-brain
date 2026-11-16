@@ -1,0 +1,19 @@
+---
+name: Agents follow add-a-step rules, not restraint rules
+aliases: [restraint vs extension rules, owner-only acts need a missing permission]
+kind: principle
+parent: null
+hubs:
+  - {hub: repeated-mistakes, role: primary}
+  - {hub: agent-changes-what-steers-it, role: also}
+relations:
+  - {to: enforce-advice-at-action-points, type: bounds, why: "a check that sends work back lifts add-a-step rules but barely moves restraint"}
+  - {to: guard-the-boundary-out-of-reach, type: supports, why: "restraint holds only where the agent cannot take the act"}
+---
+Agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text barely moves restraint; hold it with a missing permission or a refusing tool.
+
+## Implementations
+- notes/items/arxiv-org-abs-2607-26819.md: RepoComplianceBench types 455 repo rules as refuse, disclose, verify or handoff and steers four agents by reminder, verbatim quote or one feedback message; the authors read the results as agents following instructions that extend their work, not ones that undo it
+
+## History
+- 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached

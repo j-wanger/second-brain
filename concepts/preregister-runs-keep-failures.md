@@ -18,6 +18,9 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - notes/items/danluu-com-agentic-testing.md: Dan Luu writes his predictions down before seeing results
 - notes/items/arxiv-org-abs-2605-10039.md: a newer model asked a question instead of coding in 25% of trials; the study reports this as its own code-production rate rather than dropping those runs
 - notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: three frozen pre-registrations, per-task results kept, and a replay script that regenerates every reported number and checks file hashes
+- notes/items/arxiv-org-abs-2010-06595.md: Card et al.: fix the number of runs in advance; topping up runs until a variant crosses significance is invalid, and post-hoc power restates the p-value (unmeasured)
+- notes/items/gh-earendil-works-pi.md: pi's evals runner plans every (case, variant, run) arm before running and alternates order by run number (unmeasured)
+- +2 more like these: notes/items/docs-github-com-en-actions-how-tos-manage-workflow-runs-re-run-workflows-and-job.md (the newest-attempt view drops the first failure after a green re-run, so flake data must be read from each attempt explicitly (the case to avoid)); notes/items/arxiv-org-abs-2609-17394.md (grade internal suites from stored artifacts, never the agent's own report, and pre-register how missing or timed-out verdicts count)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -26,3 +29,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 b4: refined with Dan Luu's agentic testing post; statement unchanged; predictions recorded in advance
 - 2026-11-16 b5: refined with the factorial rule-file study; statement unchanged; a no-output outcome kept as its own rate
 - 2026-11-16 b6: refined with the textbook-baselines study; statement unchanged; best-of-archive-climbs-on-noise attached
+- 2026-11-16 b7: refined with With Little Power Comes Great Responsibility; statement unchanged; run count fixed in advance
+- 2026-11-16 b7: refined with pi; statement unchanged
+- 2026-11-16 b7: refined with the GitHub re-run docs; statement unchanged
+- 2026-11-16 b7: refined with the SWE-bench convergence audit; statement unchanged

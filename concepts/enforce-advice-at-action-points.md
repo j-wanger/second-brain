@@ -16,6 +16,9 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/arxiv-org-abs-2606-30306.md: ProjectMem (cited in always-on survey): a deterministic gate warns before the agent repeats a failed fix or edits a known-fragile file; no numbers
 - bound: notes/items/arxiv-org-abs-2607-10608.md: a generic 'verify memory before acting' warning cut help and harm about equally; the check must be specific to the advice
 - notes/items/gh-clirimajeti-agent-rules-bench.md: a coding rule becomes a lint check run after each edit and at stop, feeding findings back as the tool result
+- notes/items/andymadge-com-2026-03-10-git-hooks-comparison.md: moving a scan from a remembered rule into a pre-push hook makes the check fire at the push, so the reminder text can go (unmeasured)
+- notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md: a context rule forbidding the account email relies on compliance; the control moves to a deterministic check at the Git boundary (unmeasured)
+- notes/items/git-scm-com-docs-githooks.md: a pre-push hook gets the exact ref updates and can veto the whole push before any object leaves, turning a rule the operator must remember into a check at that moment (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -23,3 +26,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-15 b3: bounded with the Compliance Trap; statement unchanged; a blanket verify instruction is not a check
 - 2026-11-16 s2: hub review v2 applied (signed off): hub repeated-mistakes
 - 2026-11-16 b5: refined with agent-rules-bench; statement unchanged; the check is a linter on each edit and at stop
+- 2026-11-16 b7: refined with the Git hook frameworks comparison; statement unchanged; guard-the-boundary-out-of-reach placed as child
+- 2026-11-16 b7: refined with the Aident post; statement unchanged; allowlisted-commit-identity attached
+- 2026-11-16 b7: restraint-rules-ignored (evidence-), named-clause-feedback-lifts-compliance and policy-file-rarely-opened attached (RepoComplianceBench); statement unchanged
+- 2026-11-16 b7: refined with the githooks reference; statement unchanged

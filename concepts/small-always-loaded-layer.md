@@ -19,6 +19,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - bound: notes/items/arxiv-org-abs-2604-04759.md: OpenClaw agents left an installed safety skill unused despite a matching description
 - bound: notes/items/arxiv-org-abs-2610-11647.md: a similar co-installed skill cut use of the intended one by 19.9 points; a same-name personal skill hid the project one (-35.0); the first skill read decided the run
 - notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code replaced pre-retrieval from a vector index with Grep so the model builds its own context; skills are files that point to files
+- notes/items/gh-earendil-works-pi.md: pi puts only each skill's name and description in the prompt; the body is read when the model decides it applies (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -31,3 +32,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b5: bounded with One Skill Too Many; statement unchanged; on-request fetch also fails when a rival item is fetched instead
 - 2026-11-16 b5: refined with "Seeing like an agent"; statement unchanged
 - 2026-11-16 f4: AWM bound tag moved to the start of its line (lint format check added after verifier b4)
+- 2026-11-16 b7: refined with pi; statement unchanged
+- 2026-11-16 b7: policy-file-rarely-opened attached as evidence- (RepoComplianceBench); statement unchanged

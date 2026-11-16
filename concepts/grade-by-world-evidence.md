@@ -18,6 +18,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0 environment holds the right entity plus plausible distractors; the judge rules on the entity the agent chose, not its prose
 - notes/items/arxiv-org-abs-2606-30306.md: AOEP-v0 recomputes invariants from a store snapshot rather than trusting the memory system's self-report; deterministic scoring
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench rules that the agent's claims, tool calls and delete calls cannot prove persistence, harm or repair; only backend state and service records can
+- notes/items/arxiv-org-abs-2607-26819.md: agents wrote that all tests pass with no matching test command in the run log, submitting on assertion (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -28,3 +29,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-15 b3: refined with the always-on agents survey; statement unchanged; the store snapshot is the world evidence
 - 2026-11-15 b3: refined with MemSecBench; statement now says a command is weaker evidence than resulting state, since a call does not prove its effect
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unchecked-verdicts
+- 2026-11-16 b7: refined with RepoComplianceBench; statement unchanged

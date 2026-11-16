@@ -1,0 +1,102 @@
+{
+ "source": "notes/items/forum-cursor-com-t-what-do-you-think-about-cursor-removing-the-codebase-indexing.md",
+ "in_scope": true,
+ "summary": "Cursor forum thread where staff explain retiring embedding-based semantic code indexing in favour of agent grep, with user-reported fallout and the note author's grep measurements.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Once models search well with grep, a dedicated semantic embedding index for code stops adding meaningful value; the agent covers concept queries by searching several candidate terms in parallel, listing directories and reading files.",
+   "quote": "models \"have gotten really good at using grep / indexed search, so the older dedicated semantic search path was rapidly no longer helping in a meaningful way.\"",
+   "limits": "Vendor staff claim with no figures; evidence given only as 'what we found in testing'. One user saw no change in large refactors.",
+   "candidates": [
+    "hybrid-retrieval",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cursor's November 2025 post reported semantic search gave +12.5% offline accuracy and +2.6% code retention on repos of 1,000 or more files, a result the 2026 cut reverses without new numbers.",
+   "quote": "which reported +12.5% offline accuracy and +2.6% code retention on repos of 1,000 or more files.",
+   "limits": "Repos of 1,000 or more files; later reversed by the same vendor without published figures.",
+   "candidates": [
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent concept search without embeddings: search several candidate terms in parallel, list directories, and read files to refine.",
+   "quote": "searches several candidate terms in parallel, lists directories, and reads files to refine.",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Cursor keeps a local sparse n-gram inverted index anchored to a git commit only for latency, so regex runs on candidate files; plain ripgrep calls took over 15 s on large monorepos.",
+   "quote": "The index exists only for latency: `rg` calls over 15 s on large monorepos.",
+   "limits": "Unmeasured beyond the 15 s latency claim.",
+   "candidates": [
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "User report: old session handoff files left in the agent's search tree were still grepped and supplied early decisions contradicting current rules; ignore rules and rule files did not stop it. 'The failure is wrong files, not too many files.'",
+   "quote": "Agents still Grep handoff/ on ordinary tasks and pull early-project decisions that contradict the current .cursor/rules set.",
+   "limits": "Single user report, no counts.",
+   "candidates": [
+    "drop-stale-before-exposure",
+    "memory-fit-for-use",
+    "propagate-invalidation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a repo where 78% of tracked files were process review records, 74 to 83% of grep-matching files for common terms were those records, so an agent's grep mostly returns history.",
+   "quote": "For common terms, 74 to 83% of matching files are review records",
+   "limits": "Counts matching files, not measured agent behaviour; the author flags hit share is not proven harm.",
+   "candidates": [
+    "drop-stale-before-exposure",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over 14,863 markdown files (about 202 MB), plain rg took 175 to 190 ms per query against 70 to 80 ms for an indexed tool, so latency gives no reason for an index there.",
+   "quote": "Plain `rg` over all of them took 175 to 190 ms per query.",
+   "limits": "One corpus, one machine; ranking quality not measured.",
+   "candidates": [
+    "hybrid-retrieval",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Cut a component first, then collect concrete misses (request IDs where work got worse) to decide whether it must come back; this needs a cheap way to log misses.",
+   "quote": "Cursor cut first and asked for request IDs where work got worse.",
+   "limits": null,
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Before cutting a component, check unofficial uses that rely on it, and keep safety checks on the path that remains: removing a fallback raises the stakes on the remaining path.",
+   "quote": "A cut that removes a fallback raises the stakes on the remaining path, as the Windows report shows.",
+   "limits": "Inferred from user reports (ignore-layer loss, rg at 100% CPU on Windows).",
+   "candidates": [
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two interacting ignore sources produced a regression: with the index on, .cursorignore negations stopped overriding .gitignore; the note concludes to keep one exclusion source.",
+   "quote": "Two interacting ignore sources produced a regression. Keep one exclusion source.",
+   "limits": "User report, no measurement.",
+   "candidates": []
+  }
+ ],
+ "none_reason": null
+}

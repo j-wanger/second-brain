@@ -1,0 +1,39 @@
+{
+ "source": "notes/items/code-claude-com-docs-en-scheduled-tasks.md",
+ "in_scope": true,
+ "summary": "Product docs for an agent CLI's in-session scheduled tasks (cron tools, /loop), plus undocumented delivery behaviour read from the binary.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "An agent's self-scheduled recurring tasks are session-scoped, capped at 50 per session, expire after 7 days and get jitter, to bound forgotten loops and API stampedes (unmeasured).",
+   "quote": "Anthropic wanted in-session polling without a person typing, while bounding forgotten loops and API stampedes. Hence session scope, a 7-day expiry and jitter.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "hard-cap-by-default"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A recurring instruction file is delivered in full on first delivery, after any edit and after a compaction, and as a short reminder pointer otherwise (unmeasured).",
+   "quote": "At fire time it expands to the full file text on first delivery and after any edit. Otherwise it sends a short reminder",
+   "limits": "Undocumented binary behaviour verified only in version 2.1.317; the compaction reset is not a contract and is unprobed.",
+   "candidates": [
+    "memory-timing-schedule",
+    "persist-state-before-context-loss",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A recurring check should reconcile state from durable records rather than wait for notifications, because a session resume drops background tasks and their exit notices can be lost.",
+   "quote": "The checklist should reconcile lanes from records, not wait for notifications. A resume drops background tasks, so a lane tool's exit notice can be lost.",
+   "limits": "Note author's design inference from documented resume behaviour; unmeasured.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "grade-by-world-evidence"
+   ]
+  }
+ ],
+ "none_reason": null
+}

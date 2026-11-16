@@ -1,0 +1,14 @@
+---
+name: Withhold the headline when any paired arm is missing
+aliases: [blocked pairs, missing is not zero]
+kind: technique
+attached_to:
+  - {to: grader-surfaces-uncertainty, as: technique}
+---
+Report pairs only: block a pair if either arm is missing or has more than one score, withhold the headline lift if any pair is blocked, keep missing telemetry unavailable, not zero. Flag no-lift, negative delta, saturation and flakiness.
+
+## Sources
+- notes/items/gh-earendil-works-pi.md: pi evals src/report.ts
+
+## History
+- 2026-11-16 b7: created from pi

@@ -20,7 +20,7 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros tells the agent in one fixed paragraph not to look up the benchmark, and audits trajectories for reward hacking
 - notes/items/danluu-com-agentic-testing.md: Dan Luu's setup: a health-check helper agent sometimes leaked held-out tests mid-eval (the case to avoid)
 - notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness searches harnesses on the same 89 tasks it reports, with manual and regex leakage audits (the case to avoid)
-- notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: a leftover pytest cache in the Darwin Godel Machine harness named the failing hidden tests (the case to avoid)
+- +2 more like these: notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md (a leftover pytest cache in the Darwin Godel Machine harness named the failing hidden tests (the case to avoid)); notes/items/arxiv-org-abs-2607-26819.md (RepoComplianceBench rebuilds each task workspace from the base commit's ancestry so the known fix cannot leak to the agent)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet, with AWM as a second instance
@@ -35,3 +35,5 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-16 b6: refined with Meta-Harness; statement unchanged; searching on the reported set is learning from test labels
 - 2026-11-16 b6: refined with the textbook-baselines study; statement unchanged
 - 2026-11-16 f6: leak line now names the DGM harness (verifier b6); statement unchanged
+- 2026-11-16 b7: refined with RepoComplianceBench; statement unchanged
+- 2026-11-16 b7: workspace-clean-of-grader-artifacts attached (textbook-baselines preprint); statement unchanged

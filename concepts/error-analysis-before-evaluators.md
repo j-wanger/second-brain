@@ -16,7 +16,11 @@ Before building evaluators, read real traces, note the first thing that went wro
 ## Implementations
 - notes/items/gh-hamelsmu-evals-skills.md: evals-skills error-analysis skill: random sample of about 100 full traces, observations not explanations, model grouping only after a human has read 30-50, stop when the last 20 traces add no category; one binary judge per remaining failure mode
 - notes/items/jxnl-co-writing-2025-09-11-why-grep-beat-embeddings-in-our-swe-bench-agent-lesso.md: look at 5-10 examples end to end before any metric; a component metric (embedding quality) need not move the end score
+- notes/items/andymadge-com-2026-03-10-git-hooks-comparison.md: block the hook's bypass flag only after a real bypass, not in advance (unmeasured)
+- notes/items/docs-github-com-en-code-security-how-tos-secure-your-secrets-prevent-future-leak.md: add a local pattern for uncovered key types only if a real leak of that kind happens, not for imagined problems (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from evals-skills; no idea in the store covers choosing what to measure
 - 2026-11-16 b5: refined with the grep-vs-embeddings post; statement unchanged
+- 2026-11-16 b7: refined with the Git hook frameworks comparison; statement unchanged; add a check only for an observed failure
+- 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged

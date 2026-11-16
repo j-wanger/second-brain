@@ -14,9 +14,15 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros free evolution queues its own next cycle; the external spend cap and supervisor-level stop are what bound it
 - notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: every model call goes through a proxy holding per-run and global dollar caps, and agents run in sandboxes
 - notes/items/simonwillison-net-2026-oct-3-default-hard-budget-caps.md: agents that write and run code calling paid APIs unattended need a hard cap that returns errors, not a warning email (unmeasured)
+- notes/items/code-claude-com-docs-en-scheduled-tasks.md: an agent CLI scopes self-scheduled recurring tasks to the session, caps them at 50, expires them after 7 days and adds jitter, to bound forgotten loops and API stampedes (unmeasured)
+- notes/items/docs-github-com-en-actions-how-tos-manage-workflow-runs-re-run-workflows-and-job.md: a re-run cap is enforced by the tool reading the attempt counter, not by asking the agent; otherwise a run can be re-run until green and the first failure leaves no trace (inferred from code, no case observed)
+- notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: the automated fix loop is capped by the blueprint at two CI rounds, then the branch goes to a human (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
 - 2026-11-16 s2: hub review v2 applied (signed off): hub agent-changes-what-steers-it
 - 2026-11-16 b6: refined with the textbook-baselines study; statement unchanged
 - 2026-11-16 b6: refined with Willison's budget-caps post; statement unchanged; hard-cap-by-default attached
+- 2026-11-16 b7: refined with the scheduled-tasks docs; statement unchanged
+- 2026-11-16 b7: refined with the GitHub re-run docs; statement unchanged; a retry cap held by the tool
+- 2026-11-16 b7: refined with Stripe's Minions posts; statement unchanged

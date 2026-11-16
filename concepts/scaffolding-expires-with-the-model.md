@@ -15,8 +15,13 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code injected a todo reminder every 5 turns for forgetful models; later models read it as an order to stick to the list, so todo tools moved to editable tasks and were then removed on newer models behind an escape flag
 
 - notes/items/arxiv-org-abs-2605-10039.md: rule-file compliance was 12.8 points lower on one model than another at the same config
+- notes/items/forum-cursor-com-t-what-do-you-think-about-cursor-removing-the-codebase-indexing.md: Cursor removed semantic search once models used grep well, then asked users for request IDs where work got worse, to decide whether it must come back (unmeasured)
+- bound: notes/items/forum-cursor-com-t-what-do-you-think-about-cursor-removing-the-codebase-indexing.md: the removal also dropped a search-only ignore layer users relied on and left grep as the only path, which ran at 100% CPU on one platform; check unofficial uses and keep safety checks on the remaining path (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
 - 2026-11-16 b6: harness-gains-transfer-across-models (evidence-) and harness-tuning-fails-to-transfer (evidence+) attached; statement unchanged
 - 2026-11-16 f5: measured support added from the factorial rule-file study (miss found by verifier b5)
+- 2026-11-16 b7: refined with the Cursor forum thread; statement unchanged; remove first, then collect concrete misses
+- 2026-11-16 b7: bounded with the Cursor forum thread; statement unchanged
+- 2026-11-16 b7: model-scaffold-interaction attached (SWE-bench convergence audit); statement unchanged

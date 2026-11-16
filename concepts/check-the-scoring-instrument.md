@@ -17,3 +17,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
+- 2026-11-16 b7: regrade-flip-count attached (Li Haoyi's flaky tests post); statement unchanged

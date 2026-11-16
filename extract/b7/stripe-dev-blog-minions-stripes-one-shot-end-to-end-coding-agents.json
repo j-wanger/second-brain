@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md",
+ "in_scope": true,
+ "summary": "Engineering blog on a company's unattended one-shot coding agents that end in a reviewed PR, with blueprints, scoped rules and capped CI rounds.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Runs follow a code-written state machine in which some steps are plain code (lint, push) and others are agent loops with their own tools and prompt (unmeasured).",
+   "quote": "a state machine written in code. Some nodes are plain code",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Rule files are scoped to folders and attach as the agent walks the tree; global rules are rare so the context is not filled with rules up front (unmeasured).",
+   "quote": "since otherwise the agent's whole context window would fill with rules before the agent even starts",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "small-always-loaded-layer",
+    "memory-timing-schedule",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Before the agent starts, code runs fetch tools over links in the request to pre-load context (unmeasured).",
+   "quote": "Before the run, code runs fetch tools over links in the request to pre-load context.",
+   "limits": null,
+   "candidates": [
+    "precompute-before-the-question",
+    "deterministic-baseline-first",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The automated fix loop is capped at two CI rounds, then the branch goes to a human (unmeasured).",
+   "quote": "At most two CI rounds, then the branch goes to its human",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "count-feedback-rounds"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agents run in an isolated pre-warmed box with no production data and no open internet, so they run with full permissions and no prompts (unmeasured).",
+   "quote": "with no production data and no open internet. The blast radius is one box, so the agent runs with full permissions and no prompts.",
+   "limits": null,
+   "candidates": [
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Known CI failure types get code autofixes; other failures go back to the agent once; a fast local lint loop runs before push (unmeasured).",
+   "quote": "Known failure types get automatic fixes; other failures go back to the agent once.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each agent gets a small subset of about 500 available tools (unmeasured).",
+   "quote": "Minions get a small subset of about 500 tools.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Another engineer reviews every agent PR (unmeasured).",
+   "quote": "another engineer reviews every PR.",
+   "limits": "No success rate, revert rate or cost per run is given for 1,300+ merged PRs a week.",
+   "candidates": [
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An open-source harness on check failure resets the conversation to the kickoff message, apparently discarding the failure text (the case to avoid).",
+   "quote": "on failure resets the conversation to the kickoff message.",
+   "limits": "Inferred by the note author from code reading.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "verbal-reflection-on-failure"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,48 @@
+{
+ "source": "notes/items/git-scm-com-docs-githooks.md",
+ "in_scope": true,
+ "summary": "Git reference for hooks, focused on the pre-push stdin contract, probed locally against a scratch remote.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A pre-push hook turns a rule the agent must remember (scan before pushing) into a check that fires at the moment of the push and can veto it (unmeasured).",
+   "quote": "It turns a rule the seat must remember into a check at the moment of the push",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "rules-as-checks-beat-missable-prose"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Install the check where the agent's working copy cannot change it (a shared hooks directory), since a checked-in per-branch hook path lets the branch disable its own check.",
+   "quote": "A lane cannot edit or delete the hook it is pushed under",
+   "limits": "Inferred design; unmeasured.",
+   "candidates": [
+    "limits-outside-the-agent",
+    "agent-writable-state-is-attack-surface",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A hook-based check is advisory: a bypass flag skips it entirely (confirmed by probe), and a fresh clone has no hook until setup runs.",
+   "quote": "`--no-verify` skips it, and a fresh clone has none until setup runs.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin an external tool's contract cheaply before trusting it: probe it in a scratch setup and dump its inputs across the cases you rely on (seven probe cases matched the docs).",
+   "quote": "The probe pattern (scratch bare remote, dump stdin) pins a git contract cheaply before trusting it.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument"
+   ]
+  }
+ ],
+ "none_reason": null
+}

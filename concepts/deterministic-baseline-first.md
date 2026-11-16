@@ -14,6 +14,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/arxiv-org-abs-2604-14004.md: Memory Transfer Learning: plain embedding retrieval (0.630) beat LLM reranking (0.598) and LLM rewriting of memories (0.608)
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros commit gate runs version coherence, syntax and hermetic tests before any paid reviewer is called
 - notes/items/gh-hamelsmu-evals-skills.md: evals-skills: per failure category, fix it directly first, then prefer a code check over an LLM judge
+- notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: Stripe's blueprints are code state machines where linting and pushing are plain code nodes and only implement and fix steps are agent loops; known CI failure types get code autofixes before the agent sees anything (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -24,3 +25,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b4: refined with evals-skills; statement unchanged
 - 2026-11-16 b6: refined with Darwin Godel Machine; statement unchanged; validity-gate-before-scoring attached
 - 2026-11-16 f6: DGM line removed; the same technique is the evidence item validity-gate-before-scoring (verifier b6: one outcome per item)
+- 2026-11-16 b7: refined with Stripe's Minions posts; statement unchanged

@@ -25,3 +25,5 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 b6: bound from the textbook-baselines study; statement unchanged; best-of-archive-climbs-on-noise and obvious-fix-recovers-most-loop-gain attached
 - 2026-11-16 f6: statement no longer asserts that greedy search stalls (disputed by attached evidence; verifier b6); replication result moved to evidence dgm-best-agent-did-not-beat-start
 - 2026-11-16 f7: primary hub moved to self-improvement-stalls (promoted f7); old hub kept as also
+- 2026-11-16 b7: one-change-per-variant and dense-proxy-during-search attached (TestPrism); statement unchanged
+- 2026-11-16 b7: resampling-matches-evolution attached as evidence- (textbook-baselines preprint); statement unchanged

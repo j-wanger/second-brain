@@ -10,9 +10,11 @@ When an agent has failed, been corrected, or solved a similar task before, it re
 - enforce-advice-at-action-points
 - feedback-names-the-failure
 - induce-routines-from-successes
+- restraint-needs-a-missing-permission
 - verbal-reflection-on-failure
 
 ## Also relevant
+- guard-the-boundary-out-of-reach
 - self-correction-needs-external-signal
 
 ## History

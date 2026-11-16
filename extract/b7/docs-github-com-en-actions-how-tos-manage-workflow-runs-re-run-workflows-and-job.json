@@ -1,0 +1,51 @@
+{
+ "source": "notes/items/docs-github-com-en-actions-how-tos-manage-workflow-runs-re-run-workflows-and-job.md",
+ "in_scope": true,
+ "summary": "Official CI docs on re-running failed jobs at the same commit, with attempt numbering, limits and dependent-job behaviour.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Detect a flake deterministically: at the same commit, an item that fails in attempt N's record and passes in attempt N+1's record is a flake; no judge needed.",
+   "quote": "at the same SHA, a file that is FAIL in attempt N's record and PASS in attempt N+1's record is a flake.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Enforce a retry cap in the tool by reading the attempt counter, not by asking the agent; otherwise work can be re-run until green and the first failure leaves no trace.",
+   "quote": "Enforce \"once\" by reading `run_attempt` in the tool, not by asking the seat.",
+   "limits": "Inferred from code reading; no case observed. The platform allows up to 50 re-runs per run.",
+   "candidates": [
+    "limits-outside-the-agent",
+    "enforce-advice-at-action-points",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Read failure data from each attempt explicitly; reporting only the newest attempt erases the first failure after a green re-run.",
+   "quote": "after a green re-run the first failure vanishes from its report.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For a graded run, retry once at identical input and count a pass-after-fail as a flaky cell, not a pass.",
+   "quote": "Retry once at an identical input, and count a pass-after-fail as a flaky cell rather than a pass.",
+   "limits": "Proposed by the note author; unmeasured.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "rerun-failures-on-same-code",
+    "preregister-runs-keep-failures"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,113 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-12289.md",
+ "in_scope": true,
+ "summary": "Paper study of TestPrism (a test-suite metric that checks acceptance of valid alternatives and rejection of invalid candidates) and TestHelix (a multi-agent test-generation harness).",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judging a test suite only by failing on the initial program and passing one reference overrates it; a good suite must also accept other valid solutions and reject invalid ones, or it over-specifies or under-checks.",
+   "quote": "A suite can pass that while over-specifying (rejecting other valid code) or under-checking (accepting wrong code). The authors wanted a measure of whether tests encode the requirement rather than the reference",
+   "limits": null,
+   "candidates": [
+    "test-admission-gate",
+    "generator-plus-checker",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score a generated test suite per task against a hidden panel: initial state, reference, several valid alternatives and several invalid candidates from real agents; pass (JSF) only if it fails initial, accepts every valid and rejects every invalid.",
+   "quote": "per task, 1 only if the suite fails on initial, accepts every valid and rejects every invalid. JSF with the reference-only panel equals RAR, so RAR is an upper bound.",
+   "limits": null,
+   "candidates": [
+    "test-admission-gate",
+    "planted-ground-truth",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 300 tasks from 17 benchmarks, the best configuration reached RAR 59.67% but JSF 28.00%; five of six model families reject invalid code better than they accept valid alternatives.",
+   "quote": "best configuration (Claude Fable 5.1) RAR 59.67%, JSF 28.00%. Five of six model families reject invalid code better than they accept valid alternatives",
+   "limits": "One paper; no released code or panels, not reproducible.",
+   "candidates": [
+    "test-admission-gate",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 50 tasks, a fixed suite's JSF falls from 49.33% with the reference only to 23.33% as valid and invalid candidates are added.",
+   "quote": "on 50 tasks, a fixed suite's JSF falls from 49.33% (reference only) to 23.33% as valid and invalid candidates are added.",
+   "limits": "50 tasks; one paper, no released code.",
+   "candidates": [
+    "test-admission-gate",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 286 annotated test-suite failures, 50.0% were faulty checks, 34.6% coverage gaps and 15.4% test execution errors.",
+   "quote": "of 286 annotated failures, 50.0% faulty checks, 34.6% coverage gaps, 15.4% test execution errors.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Peer cross validation: several isolated agents each write a test plus a repair; each test is run against the other agents' repairs, so tests are checked against more than one builder's code.",
+   "quote": "Peer cross validation runs each test against the other agents' repairs",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "test-admission-gate",
+    "weak-tester-hurts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Same budget cap: three pairs with random pick adds at most 1 point; peer cross validation adds more than 6; five pairs instead of three adds 0.67; evolved strategy adds 4.33-4.67; total 11.67-12.00 JSF over one pair.",
+   "quote": "three pairs with random pick adds at most 1 point; adding peer cross validation adds more than 6; five pairs instead of three adds 0.67; the evolved strategy adds 4.33-4.67.",
+   "limits": "One paper; no released code.",
+   "candidates": [
+    "ablation-ladder",
+    "independent-verifier",
+    "weak-tester-hurts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An independent reviewer without access to repairs must back every blocking finding with a citation to the task text or a repo line, and the host checks the citations; an uncited finding is only a suggestion.",
+   "quote": "an independent reviewer (no access to repairs) must back every blocking finding with a citation to the task text or repo line; the host checks citations (App C.2).",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In an outer self-improvement loop, mutate one field of a fixed strategy schema per proposal (11 fields), with lessons stripped of task IDs.",
+   "quote": "An outer loop (AutoSaddler, reflective evolution) mutates an 11-field strategy schema, one field per proposal (App C.3.1).",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When the strict metric is too sparse to reward small changes, optimise a denser proxy during search and score the strict metric only at the end.",
+   "quote": "they optimised RAR during search because JSF was too sparse to reward small changes, and scored JSF only at the end.",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "staged-evaluation",
+    "no-weighted-composite-score"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -13,6 +13,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - Article: a wrong note was fixed against the transcript
 - notes/items/arxiv-org-abs-2605-12978.md: memory-collapse repo recomputes its 675 published numbers from raw per-task rows in CI
 - notes/items/gh-coldteadotai-abide.md: Abide's compiled rubric quotes each rule's source line and hashes the source files; a changed hash asks for a recompile
+- notes/items/gh-earendil-works-pi.md: pi sessions are append-only JSONL trees; compaction adds a summary entry and the original entries stay in the file (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -21,3 +22,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-15 b3: quote-bound-judgment placed as child (TellOnce)
 - 2026-11-16 s2: hub review v2 applied (signed off): hub derived-memory-drifts
 - 2026-11-16 b5: refined with Abide; statement unchanged; a source hash detects when the derived copy is out of date
+- 2026-11-16 b7: refined with pi; statement unchanged

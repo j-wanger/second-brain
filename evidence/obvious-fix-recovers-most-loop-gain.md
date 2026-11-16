@@ -10,6 +10,8 @@ Most of a self-improvement loop's gain fixed one failure, a too-small output cap
 
 ## Sources
 - notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: the best loop agent still led hand-applied fixes by 1 to 5 points; 4 of 5 one-shot model redesigns also raised the cap; 1 to 9 loops per arm, one author
+- notes/items/doi-org-10-5281-zenodo-23720889.md: preprint Table 3 and §5.1; move L gains +20.9 points; the cap caused empty turns, 28% of runs ending with no solution, so log stop reason and truncation per run before reading effects
 
 ## History
 - 2026-11-16 b6: created from the textbook-baselines study
+- 2026-11-16 b7: Sources line from the textbook-baselines preprint; statement unchanged

@@ -13,8 +13,10 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 ## Implementations
 - notes/items/arxiv-org-abs-2504-19413.md: Mem0 search fuses semantic similarity, BM25 over lemmatised text and an entity-match boost
 - bound: notes/items/jxnl-co-writing-2025-09-11-why-grep-beat-embeddings-in-our-swe-bench-agent-lesso.md: Augment's SWE-bench agent had no search tool, only grep and find through bash; on small repos a persistent agent finds the file anyway, so a better retriever need not raise the end score (claimed; embeddings said to pay on large codebases and prose; no retrieval numbers)
+- bound: notes/items/forum-cursor-com-t-what-do-you-think-about-cursor-removing-the-codebase-indexing.md: Cursor staff turned down embedding search for grep because models search well with grep; the agent covers concept queries by searching several terms in parallel, listing directories and reading files (vendor claim, no figures; reverses its own 2025 result)
 
 ## History
 - 2026-11-15 b1: created from Mem0
 - 2026-11-16 s2: hub review v2 applied (signed off): hub memory-recall-misses
 - 2026-11-16 b5: bounded with the grep-vs-embeddings post; statement unchanged; agent-driven keyword search may make ranking quality matter less on small corpora (unmeasured)
+- 2026-11-16 b7: bounded with the Cursor forum thread on removing semantic indexing; statement unchanged; semantic-search-gain-on-large-repos attached

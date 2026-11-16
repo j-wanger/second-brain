@@ -128,3 +128,25 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - lethal-trifecta: seat-preflight declares per role whether it reads private data, reads untrusted content and can send out, and refuses all three without a named waiver; builder and test-designer containers get egress only to the model endpoint (about half a day). Research agents that read web pages with network and gh access hold all three legs today (inferred).
 - untrusted-input-isolation-patterns: a reviewer or tester reading untrusted output returns a constrained verdict (pass/fail plus cited lines), not free text the seat acts on (inferred).
 - flaky-tests-are-common: run each grading test several times on the correct implementations first; a flaky grader reads as a gene effect (inferred).
+- small-gaps-need-intervals: compute the promotion gate's power and minimum detectable effect for the planted-bug and seed counts actually used, before each generation; one module's share of 24 bugs with one run per bug likely cannot detect a one-gene effect (inferred).
+- underpowered-is-no-verdict: the promotion ledger records "underpowered, no verdict" separately from "rejected"; the seat's "past memories did not help" result needs its own detectable effect before it counts as a negative.
+- many-comparisons-inflate-the-best: several one-gene variants per generation need a correction for the number compared, which the per-variant gate does not have (gap).
+- measure-checker-on-a-panel: track T's per-task pass is joint success: reject every planted bug in the split and accept every correct implementation; a third or fourth correct implementation per module catches over-specified tests (inferred).
+- dense-proxy-during-search: a denser training signal during search, the strict metric only at promotion, matches the anchor/training/promotion split.
+- memory-timing-schedule: each exposure mode maps to one pi mechanism (absent: --no-context-files/--no-skills; at start: before_agent_start sections; on request: a skill; after an event: tool_result middleware or a steer message), so a gene can be one generic extension rendering (content, exposure) (inferred).
+- withhold-headline-on-missing-pair: copy pi's evals protocol shape for track H (identical images but the element, read-only root, fresh dirs per arm, judges unreadable, plan before run, blocked pairs withhold the headline); keep own statistics.
+- separate-retrieval-from-use: build the H ledger from pi --mode json and session JSONL to tell "gene present" from "gene seen".
+- absent-everything-control: all tracks get the all-off pi flags as the clean control arm.
+- retry-only-on-the-cause: any harness retry must classify the failure from evidence and check the state has not moved before retrying (inferred).
+- allowlisted-commit-identity: give each run container a fixed synthetic git identity plus useConfigOnly so run output carries no machine identity (proposed).
+- keep-private-values-out-of-context: one injected line naming an allowed use changed tool behaviour across sessions; a candidate context element for na-na's question (inferred).
+- restraint-needs-a-missing-permission: add the exposure "after a failed check"; expect add-a-step genes to respond and restraint genes not to.
+- rerun-failures-on-same-code: track H retries a graded run once at identical input and counts a pass-after-fail as a flaky cell, not a pass.
+- regrade-flip-count: re-grade the same output once in track H; its flip count is the resample control for grader noise in discordant cells.
+- memory-timing-schedule: genes to test: a rule attached when the agent first touches its folder versus shown at start; pre-hydrating referenced files and issues versus leaving them on request.
+- discordant-items-test: before a generation runs, print the minimum discordant count that could reach significance (6 for a two-sided exact test) beside the promotion split size (about 18 bugs across three modules); if the split cannot pass, do not spend the run.
+- effective-size-per-comparison: log effective size for champion versus variant per split; rising "killed by both" counts mean the bug set is saturating, so plant bugs that break the nesting.
+- report-tiers-not-ranks: when the sign test does not reject, reports say "same tier" rather than crowning a variant that won by one bug.
+- model-scaffold-interaction: re-score an evolved context if the model pin changes rather than carrying it over (inferred).
+- interleave-arms-in-one-batch: run champion and variants in one batch ordered rep, task, agent; never compare arms across batches or hours without a same-batch seed reference.
+- obvious-fix-recovers-most-loop-gain: the runner logs stop reason, truncation and empty turns per run; an "at start" gene may look harmful only because it lengthens reasoning into a cap (inferred).

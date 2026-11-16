@@ -17,3 +17,4 @@ Hash what was checked before and after the check, and attach the result to that 
 ## History
 - 2026-11-15 b3: created from Ouroboros
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unchecked-verdicts
+- 2026-11-16 b7: superseded-tip-guard attached (GitHub Actions concurrency docs); statement unchanged

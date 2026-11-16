@@ -7,6 +7,7 @@ status: agreed
 When an agent reads text an attacker can influence (a web page, an issue, a tool result), that text can steer its next actions, so it leaks private data or takes actions its owner never asked for.
 
 ## Ideas
+- keep-private-values-out-of-context
 - lethal-trifecta
 
 ## Also relevant

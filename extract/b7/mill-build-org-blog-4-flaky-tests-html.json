@@ -1,0 +1,87 @@
+{
+ "source": "notes/items/mill-build-org-blog-4-flaky-tests-html.md",
+ "in_scope": true,
+ "summary": "Practitioner post on managing flaky tests in CI, from systems built at Dropbox and Databricks, with a read of Dropbox Changes source.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Flaky tests can be reduced but never removed, so a team needs a flake policy; blocking merges on any red or screening new tests up front makes things worse.",
+   "quote": "flakes can be reduced but never removed, so a team needs a policy.",
+   "limits": null,
+   "candidates": [
+    "flaky-tests-are-common",
+    "rerun-failures-on-same-code",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Arithmetic: if 1% of 10,000 tests fail 1% of runs, the whole suite is green only 37% of the time.",
+   "quote": "1% of 10,000 tests failing 1% of runs leaves a green suite 37% of the time.",
+   "limits": "Calculation, not a measurement.",
+   "candidates": [
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Proving one test is not 1% flaky takes about 300 runs, and most flakes observed were old, stable tests that turned flaky, so up-front screening is impractical.",
+   "quote": "Proving one test is not 1% flaky takes about 300 runs. Most flakes he saw were old, stable tests that turned flaky.",
+   "limits": "Author's experience at two companies; no sample size given.",
+   "candidates": [
+    "flaky-tests-are-common",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count a flake only as a failure that passes on retry at the same commit of committed code; failures on proposed changes are not a flake signal.",
+   "quote": "Failures on proposed changes are not a flake signal.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry only known flakes, after the suite ends, on a clean machine; one retry turns a 1% flake into 0.01%, while blanket retries slow detection of real breaks.",
+   "quote": "one retry turns a 1% flake into 0.01%. Blanket retries make real breaks slow, so retry only known flakes.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Quarantine only tests that needed two reruns, and keep machine-failure retries as a separate, capped layer outside the flake count.",
+   "quote": "sends only tests needing two reruns to quarantine.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-grade the same output once; the grader's flip count measures grader noise, like a same-commit retry.",
+   "quote": "Re-grading the same output once is a same-commit retry, and its flip count is run 5's resample control.",
+   "limits": "Note author's proposal; unmeasured.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "grader-surfaces-uncertainty",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Failing twice is not proof of a real break when the retry repeats the same contention conditions (unmeasured).",
+   "quote": "The rerun repeats the same shard at four parallel files, so a contention flake can fail twice.",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "rerun-failures-on-same-code"
+   ]
+  }
+ ],
+ "none_reason": null
+}

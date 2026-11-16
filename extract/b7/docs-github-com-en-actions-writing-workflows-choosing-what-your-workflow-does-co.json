@@ -1,0 +1,75 @@
+{
+ "source": "notes/items/docs-github-com-en-actions-writing-workflows-choosing-what-your-workflow-does-co.md",
+ "in_scope": true,
+ "summary": "GitHub Actions docs on concurrency groups, plus the note author's incident analysis of a CI waiter whose reruns of superseded runs cancelled each other.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A retry loop must classify a failure from the source's evidence, not from a status word, and check that the world has not moved before retrying; one status word can hide different causes.",
+   "quote": "A retry loop must classify a failure from the source's evidence, not from a status word, and must check that the world has not moved before retrying.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "bind-check-to-hash",
+    "feedback-names-the-failure",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The job API reports plain 'cancelled' for both supersession by a newer run and runner shortage; only the check-run annotation text differs.",
+   "quote": "The job API reports plain `cancelled` for both supersession and runner shortage. Only the check-run annotation differs",
+   "limits": "Annotation wording is not a documented contract (inferred).",
+   "candidates": [
+    "grade-by-world-evidence",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two waiters that treated any cancellation as capacity and reran it cancelled each other: five attempts were cancelled in four minutes, both spent their rerun budget, and a later genuine capacity cancel found no budget left.",
+   "quote": "Five attempts were cancelled in four minutes and both waiters spent their rerun budget.",
+   "limits": "One incident; the causal link to the waiters is partly inferred from poll timing.",
+   "candidates": [
+    "limits-outside-the-agent",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 19 cancelled CI attempts since 2026-11-01, ten came from group supersession and four of those ten were caused by the waiters' own reruns; nine came from runners not being acquired.",
+   "quote": "Since 2026-11-01, 19 `ci` attempts were cancelled. Ten came from group supersession, all on lane pushes, and four of those ten were caused by the waiters' own reruns.",
+   "limits": "One repo, about nine days.",
+   "candidates": [
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Superseded-tip guard: before any rerun, read the current branch head; if it is no longer the run's commit, stop with 'superseded' and never rerun. One extra read per rerun decision, not per poll.",
+   "quote": "Before any rerun, read the branch head.",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "drop-stale-before-exposure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Raising the retry budget does not fix a retry loop that causes its own failures; it only lengthens the loop.",
+   "quote": "more budget would only lengthen the ping-pong.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Serialize runs that must not overlap and cancel runs a newer push made pointless with one concurrency key; give non-PR events a unique group so they never cancel each other.",
+   "quote": "The fallback pattern `github.head_ref || github.run_id` gives non-PR events a unique group, so they never cancel each other.",
+   "limits": null,
+   "candidates": []
+  }
+ ],
+ "none_reason": null
+}

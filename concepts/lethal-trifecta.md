@@ -15,7 +15,11 @@ An agent that can read private data, reads content an attacker can influence, an
 ## Implementations
 - notes/items/simonwillison-net-2025-jun-16-the-lethal-trifecta.md: Willison's rule, with about fifteen real cases mostly fixed by cutting the outbound channel; a detector catching 95% of attacks is a failing grade (unmeasured)
 - bound: notes/items/simonwillison-net-2025-jun-16-the-lethal-trifecta.md: it covers data theft only; an injected agent with write access can delete files or poison tests without sending anything out
+- bound: notes/items/gh-earendil-works-pi.md: an agent that needs network for its model provider keeps an outbound channel, so a container alone cannot prove generated code stayed offline
+- notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: agents run in a pre-warmed box with no production data and no open internet, so they run with full permissions and no prompts (unmeasured)
 
 ## History
 - 2026-11-16 b6: created from Willison's lethal trifecta post, partial overlap with agent-writable-state-is-attack-surface; no hub's problem fits (closest agent-changes-what-steers-it); proposal untrusted-input-steers-the-agent
 - 2026-11-16 f7: primary hub moved to untrusted-input-steers-the-agent (promoted f7); old hub kept as also
+- 2026-11-16 b7: bounded with pi; statement unchanged
+- 2026-11-16 b7: refined with Stripe's Minions posts; statement unchanged; two legs removed by the environment

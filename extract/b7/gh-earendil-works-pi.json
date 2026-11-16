@@ -1,0 +1,133 @@
+{
+ "source": "notes/items/gh-earendil-works-pi.md",
+ "in_scope": true,
+ "summary": "Repo study of pi, a hackable coding-agent runtime whose context assembly is exposed to plugin hooks, plus its paired A/B evals runner for one context element.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Skills put only name and description in the prompt; the body is read when the model decides it applies.",
+   "quote": "only name and description go in the prompt; the body is read when the model decides it applies.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Sessions are append-only JSONL trees; compaction adds a summary entry while the originals stay in the file.",
+   "quote": "Compaction adds a summary entry; originals stay in the file.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "append-only-memory",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A hook runs before every model call on a copy of the message list, so it can filter or add messages without touching the stored session.",
+   "quote": "runs before every model call on a copy of the message list; can filter or add messages without touching the stored session.",
+   "limits": null,
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Edit structured prompt sections and send only a patch of the changed sections, keeping the cache prefix; replacing the whole prompt causes cache misses and makes variants differ in more than one place.",
+   "quote": "Pi diffs changed sections and appends a patch system message, keeping the cache prefix where the model allows.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject text into a running agent at a chosen moment (mid-run steer, follow-up, next turn), for example from a handler after a tool result, so advice or a tester's verdict arrives when it applies.",
+   "quote": "inject text mid-run, after the run, or at the next prompt.",
+   "limits": "Use for tester feedback is inferred, not tested.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Paired A/B of one context element: two images identical except the element, each arm read-only with fresh dirs, every (case, variant, run) planned before running with order alternated by run number.",
+   "quote": "builds `with_docs` and `without_docs` images that differ only by deleted doc files and a removed prompt section.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "preregister-runs-keep-failures",
+    "oracle-arm"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make judges and fixtures unreadable by the agent: drop the agent to an unprivileged user before prompting and keep grading files root-only.",
+   "quote": "drops to UID 65532 before prompting; judges and fixtures are root-only (`chmod go-rwx`) so the agent cannot read them.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "grader-owns-the-tests",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report pairs only: block a pair if either arm is missing or has more than one score, withhold the headline lift if any pair is blocked, flag no-lift, negative delta, saturation and flakiness, and keep missing telemetry unavailable, not zero.",
+   "quote": "blocks a pair if either arm is missing or has more than one score, withholds headline lift if any pair is blocked, and flags no-lift, negative delta, saturation and flakiness. Missing telemetry stays unavailable, not zero.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "grader-surfaces-uncertainty",
+    "check-the-scoring-instrument",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use runtime flags that disable every context source (extensions, skills, context files, templates, MCP, session) plus a fixed tool list as an absent-everything control arm.",
+   "quote": "plus a fixed `--tools` list gives the \"absent everything\" control.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "oracle-arm"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Plugins running in the agent process share its OS permissions, so isolation belongs to the container; mounting the agent's home dir into a run exposes credentials and other sessions and leaks user context into a control arm.",
+   "quote": "extensions run in the pi process with its OS permissions; their own docs say isolation belongs to the container.",
+   "limits": null,
+   "candidates": [
+    "lethal-trifecta",
+    "agent-writable-state-is-attack-surface",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A container cannot prove generated code stayed offline when the agent needs network for its model provider.",
+   "quote": "their README admits provider traffic needs network, so Docker alone cannot prove generated code stayed offline.",
+   "limits": null,
+   "candidates": [
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use the agent's JSONL event stream and session log as per-run evidence of which context elements were actually read or injected, to tell an element present from an element seen.",
+   "quote": "which we need to tell \"gene present\" from \"gene seen\".",
+   "limits": "Proposed use, not tested.",
+   "candidates": [
+    "separate-retrieval-from-use",
+    "encountered-loaded-consulted-recurred"
+   ]
+  }
+ ],
+ "none_reason": null
+}

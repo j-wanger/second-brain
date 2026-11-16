@@ -1,0 +1,158 @@
+{
+ "source": "notes/items/doi-org-10-5281-zenodo-23720889.md",
+ "in_scope": true,
+ "summary": "Single-author preprint porting a Darwin Gödel Machine self-improvement loop and comparing it with placebo, textbook and one-shot baselines on fresh problems.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Placebo loops whose children are exact copies raise their best selection score from 62.5% to 68-70%, matching the order-statistics prediction of 69%: about 7 points of pure selection noise.",
+   "quote": "Placebo loops raise their best selection score from 62.5% to 68-70%. That matches the order-statistics prediction of 69% (§3)",
+   "limits": "One author, not peer reviewed, one task family, 1-9 loops per arm; textbook moves written after seeing pilot logs.",
+   "candidates": [
+    "best-of-archive-climbs-on-noise",
+    "placebo-arm",
+    "search-from-an-archive",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add a placebo variant, an exact copy of the current best, to each generation and score it like the others; its spread is an empirical noise floor.",
+   "quote": "Add one variant whose context is an exact copy of the champion and score it like the others.",
+   "limits": null,
+   "candidates": [
+    "placebo-arm",
+    "ablation-ladder",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One textbook settings move (16k output cap, answer every tool call, re-prompt after truncation, 40-turn limit) gains +20.9 points, within about 1-5 points of the best loop agent at under half the cost.",
+   "quote": "One move, L (16k output cap, answer every tool call, one re-prompt after truncation, 40-turn limit), gains +20.9 points.",
+   "limits": "One author, not peer reviewed, one task family, 1-9 loops per arm; textbook moves written after seeing pilot logs.",
+   "candidates": [
+    "obvious-fix-recovers-most-loop-gain",
+    "cheap-baselines-before-crediting-search",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Four of five one-shot redesigns by a strong model found the same cap fix with no evaluation feedback; failure logs were not needed.",
+   "quote": "Four of five one-shot Opus redesigns raise the cap with no evaluation feedback.",
+   "limits": "One author, not peer reviewed, one task family, 1-9 loops per arm; textbook moves written after seeing pilot logs.",
+   "candidates": [
+    "cheap-baselines-before-crediting-search",
+    "obvious-fix-recovers-most-loop-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Loops using random generic diagnosis requests trail failure-reading diagnosis loops by 6.6 points, so diagnosis that reads the failure carries real signal.",
+   "quote": "Random-diagnosis loops with a clean list trail DGM loops by 6.6 points (§5.3).",
+   "limits": "One author, not peer reviewed, one task family, 1-9 loops per arm; textbook moves written after seeing pilot logs. Note calls the support modest.",
+   "candidates": [
+    "diagnosis-beats-random-requests",
+    "verbal-reflection-on-failure",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On fresh SWE-bench Verified tasks the loop's released best agent scored below its own initial agent; the initial agent plus three textbook moves beat it by 30 points at a quarter of the cost.",
+   "quote": "The initial agent plus three textbook moves beats it by 30 points at a quarter of the cost (§6.1).",
+   "limits": "One author, not peer reviewed, one task family, 1-9 loops per arm; textbook moves written after seeing pilot logs. Early-ending runs on SWE-bench are unexplained.",
+   "candidates": [
+    "dgm-best-agent-did-not-beat-start",
+    "cheap-baselines-before-crediting-search",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The harness left a test-runner cache in the workspace that names the hidden failing tests, leaking grader information.",
+   "quote": "The DGM harness leaves a pytest cache that names the hidden failing tests (§6.1).",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "grader-owns-the-tests",
+    "diff-persistent-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before launch, check that no grader artifact (caches, added test files) exists in the agent's workspace.",
+   "quote": "Add a check that no grader artifact (caches, added test files) exists in the agent's workspace before launch.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "check-the-scoring-instrument",
+    "grader-owns-the-tests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The same seed agent's morning runs scored about 2.5 points above its evening runs, so arms run at different times are not comparable.",
+   "quote": "The seed's morning runs scored about 2.5 points above its evening runs (§2).",
+   "limits": "One author, not peer reviewed, one task family, 1-9 loops per arm; textbook moves written after seeing pilot logs.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Interleave evaluation jobs ordered repetition, then task, then agent, so time-of-day or provider drift hits all arms alike.",
+   "quote": "Jobs are ordered rep → task → agent so that time-of-day drift hits all agents alike.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The biggest effect was an output-token cap causing empty turns: 28% of runs ended with no solution; log stop reason and truncation per run before reading effects.",
+   "quote": "The biggest effect in the paper was an output-token cap causing empty turns (28% of runs ended with no solution).",
+   "limits": "One author, not peer reviewed, one task family, 1-9 loops per arm; textbook moves written after seeing pilot logs.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "error-analysis-before-evaluators",
+    "obvious-fix-recovers-most-loop-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A harness tuned on one model does not reliably transfer to another model.",
+   "quote": "A harness tuned on one model does not reliably transfer to another (§8, Appendix F).",
+   "limits": "One author, not peer reviewed, one task family, 1-9 loops per arm; textbook moves written after seeing pilot logs.",
+   "candidates": [
+    "harness-tuning-fails-to-transfer",
+    "scaffolding-expires-with-the-model",
+    "harness-gains-transfer-across-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stacked dependent self-edits in one loop could not be removed one at a time, blocking ablation; one-change variants avoid this.",
+   "quote": "Loop 3's edits could not be removed one at a time (§5.4).",
+   "limits": "One author, not peer reviewed, one task family, 1-9 loops per arm; textbook moves written after seeing pilot logs.",
+   "candidates": [
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cited study reports that in test generation, once the oracle is audited, equal-budget resampling beats evolution and a placebo loop comes within about 2 points.",
+   "quote": "once the oracle is audited, equal-budget resampling beats evolution and a placebo loop comes within about 2 points.",
+   "limits": "Cited by this paper, unverified by the note author.",
+   "candidates": [
+    "search-from-an-archive",
+    "archive-beats-greedy-search",
+    "best-of-archive-climbs-on-noise"
+   ]
+  }
+ ],
+ "none_reason": null
+}

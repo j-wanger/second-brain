@@ -1,0 +1,130 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-17394.md",
+ "in_scope": true,
+ "summary": "Paper auditing 254 SWE-bench submissions from published verdicts, showing top entries cannot be ordered and proposing effective size, nesting and paired tests.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Effective sample size for a comparison counts only tasks that not every compared system solves or fails; it belongs to the benchmark plus comparison set, not the benchmark alone.",
+   "quote": "It belongs to the pair (benchmark, comparison set), not to the benchmark alone.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-bench Verified the top ten all solve 285 tasks and all fail 51, leaving 164 of 500 informative.",
+   "quote": "On Verified the top ten all solve 285 tasks and all fail 51, which leaves 164 of 500.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Frontier systems' solves nest: median nesting coefficient 0.935 against a random-allocation baseline of 0.774, so combining systems gains little.",
+   "quote": "The frontier median is 0.935 against a baseline of 0.774.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "pareto-parent-selection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A paired exact McNemar test separates 0 of 29 adjacent top-30 pairs on Verified, but 14 of 23 on the 2,294-task Test split where ability spread is wide.",
+   "quote": "It separates 0 of 29 adjacent top-30 pairs on Verified. On the 2,294-task Test split, where ability spread is wide, it separates 14 of 23.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dropping tasks every system solves or fails widens the visible spread but adds no statistical power.",
+   "quote": "Dropping degenerate tasks widens the visible spread but adds no power, because the paired test already ignores them",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report tiers, not ranks: walk the sorted list and start a new tier when an entry differs from the tier leader at alpha 0.05; non-rejection does not prove equivalence.",
+   "quote": "A walk down the sorted list starts a new tier when the entry differs from the tier leader at alpha 0.05.",
+   "limits": "Gives three tiers, two after Holm correction.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add a new evaluation task only when it is discordant between current candidates and leans one way, not just to add count.",
+   "quote": "A candidate task is worth adding when it is discordant and leans one way, not just when it adds count.",
+   "limits": null,
+   "candidates": [
+    "power-before-running",
+    "staged-evaluation",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The same model under different scaffolds varies by up to 29.8 points, more than the 8.8-point top-30 spread; 6 of 9 difference-in-differences tests stay significant after Holm; evaluate the deployed model-scaffold pair.",
+   "quote": "The same model under different scaffolds varies by up to 29.8 points, more than the 8.8-point top-30 spread.",
+   "limits": "The design is observational, as the authors flag.",
+   "candidates": [
+    "harness-tuning-fails-to-transfer",
+    "scaffolding-expires-with-the-model",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before running, compute the minimum discordant count that could reach significance: a two-sided exact test needs at least 6 discordant cells all one way; 5 of 5 gives p = 0.0625.",
+   "quote": "A two-sided exact test needs at least 6 discordant cells, all pointing one way, to reach p < 0.05. Five out of five gives p = 0.0625.",
+   "limits": null,
+   "candidates": [
+    "power-before-running",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Repeat submissions of the same scaffold and model moved by several instances, so a single run per cell is not stable.",
+   "quote": "Repeat submissions of the same scaffold and model moved by several instances.",
+   "limits": "The paper cannot separate run-to-run variance from system differences.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade from stored artifacts, never the agent's own report, and pre-register how missing or timed-out verdicts count.",
+   "quote": "Grade from stored artifacts, never from the agent's own report. Pre-register how missing verdicts count.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Size an internal evaluation suite for the gap you need to detect, track effective size per candidate set, and re-mine tasks as the suite saturates.",
+   "quote": "Size the suite for the gap you need to detect. Track n_eff for your candidates.",
+   "limits": null,
+   "candidates": [
+    "power-before-running",
+    "small-gaps-need-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

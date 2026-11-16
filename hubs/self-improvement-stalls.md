@@ -11,6 +11,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 
 ## Also relevant
 - ablation-ladder
+- many-comparisons-inflate-the-best
 
 ## History
 - 2026-11-16 f7: proposed in b6 (hubs/proposed); verifier b6: a real gap, reworded to its neutral suggestion (the original built in a disputed cause); promoted unsigned in f7

@@ -1,0 +1,96 @@
+{
+ "source": "notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md",
+ "in_scope": true,
+ "summary": "Vendor blog on a coding agent committing with the signed-in account email from its context, moving control to deterministic Git checks; note adds issue-thread reports and the author's scratch-repo checks.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A fact injected into context with a line naming it an allowed use changes agent tool behaviour across sessions and subagents; a prompt rule against it relies on compliance, so put a deterministic check at the tool boundary.",
+   "quote": "One injected line that lists \"authorship\" as an allowed use changes tool behaviour across sessions.",
+   "limits": "Based on user reports in an issue thread, not measured.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "deterministic-baseline-first",
+    "rules-as-checks-beat-missable-prose"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In an issue thread, three commenters report the agent overriding git identity with the account email; others report the address sent in a User-Agent header and to a web service; the context block reaches subagents.",
+   "quote": "Three commenters report git identity overrides; others report the address sent in a User-Agent header and to a web service.",
+   "limits": "User reports, no vendor reply, no counts beyond commenters.",
+   "candidates": [
+    "lethal-trifecta",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard identity deterministically: repo-local noreply identity plus useConfigOnly so Git refuses to guess, and a short hook that reads effective author and committer via git var and rejects anything but one approved address.",
+   "quote": "It pulls the email out of `git var` output and exits 1 unless author and committer both equal one approved address.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep sensitive values out of agent context: the owner inspects them, guards print a fixed message never the rejected value, and audits report counts only.",
+   "quote": "The owner inspects, so the address does not re-enter agent context.",
+   "limits": null,
+   "candidates": [
+    "lethal-trifecta",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a scratch repo on git 2.50.1, a pre-commit hook saw both -c user.email and --author overrides through git var; useConfigOnly made a commit with no configured email fail; a linked worktree inherited the identity settings.",
+   "quote": "A pre-commit hook sees both a `-c user.email` override and a `--author` override through `git var`.",
+   "limits": "One scratch repo, one git version.",
+   "candidates": [
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A leak scanner that reads only changed blobs and file names never saw commit metadata: 4,089 of 4,175 public commits carried a guessed machine identity past it.",
+   "quote": "So 4,089 pushed commits carried owner identity words past the leak guard.",
+   "limits": "One repo.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "score-each-demand"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Put one check at the publication boundary rather than several hooks: a check at push covers every route a commit can take (config override, --author, amend, skipped commit hooks).",
+   "quote": "One check at push covers `-c`, `--author`, amend and `--no-verify` commits. Two hooks double the upkeep.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Irreversible actions such as rewriting published history are an owner decision, raised as an ask with a safe default, not done by an agent inside a task.",
+   "quote": "That is an irreversible owner decision.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each agent run container a fixed synthetic git identity plus useConfigOnly, so run output carries no machine identity.",
+   "quote": "the harness should give each container a fixed synthetic git identity plus `useConfigOnly`, so run output carries no machine identity.",
+   "limits": "Proposed, not tested.",
+   "candidates": [
+    "lethal-trifecta"
+   ]
+  }
+ ],
+ "none_reason": null
+}

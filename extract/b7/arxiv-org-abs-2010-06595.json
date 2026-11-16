@@ -1,0 +1,94 @@
+{
+ "source": "notes/items/arxiv-org-abs-2010-06595.md",
+ "in_scope": true,
+ "summary": "Paper study (Card et al., EMNLP 2020) on statistical power of model comparisons on fixed test sets, with the note author's own power calculations for a small paired promotion gate.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Before a comparison, check whether the test can detect a gain of the size claimed. Underpowered tests miss real gains, and the wins they do report are inflated (Type-M) or have the wrong sign (Type-S).",
+   "quote": "An underpowered test misses real gains. Worse, the wins it does report are inflated (Type-M error) or have the wrong sign (Type-S error). The fix they push is a power analysis before the experiment, not after.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Leave-one-out estimates suggest only 46% of claimed GLUE wins would have reached significance; for WNLI, MRPC and SST-2, typical claimed gains sit below the minimum detectable effect at 80% power.",
+   "quote": "For WNLI, MRPC and SST-2, typical claimed gains sit below the MDE. Leave-one-out estimates suggest only 46% of claimed GLUE wins would have reached significance.",
+   "limits": "Estimate from leave-one-out over GLUE leaderboard results; NLP classifiers, not agents.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Power by simulation: write a generative process for the data under an assumed effect, sample many datasets, run the exact test, and count the share significant with the right sign; Type-M and Type-S come from the significant runs.",
+   "quote": "Write a generative process for the data under an assumed effect, sample r datasets, run the exact test you will use, and count the share with p <= alpha and the right sign. That share is the power.",
+   "limits": null,
+   "candidates": [
+    "power-before-running",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For two systems on the same items, use McNemar's test on discordant items only; it needs the accuracy gap and the agreement rate. Higher agreement leaves fewer discordant items, so less power for the same gap.",
+   "quote": "for two classifiers on the same items, the test is McNemar's, which uses only the discordant items (one right, one wrong). The generative process needs two numbers: the accuracy gap and the agreement rate.",
+   "limits": null,
+   "candidates": [
+    "paired-difference-comparison",
+    "power-before-running",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fix the number of runs in advance. Post-hoc power from the observed result restates the p-value, and topping up runs until a variant crosses significance is invalid.",
+   "quote": "post-hoc power from the observed result adds nothing beyond the p-value. Peeking and stopping when significant is invalid.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "power-before-running",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Exact one-sided sign test, alpha 0.05: with 5 or fewer discordant cells nothing can be significant; 24 cells, 40% discordant, 75% wins gives power about 0.33 (0.77 at 90% wins); 18 cells about 0.23; 72 cells about 0.83.",
+   "quote": "With 5 or fewer discordant cells, no result can be significant. A gate cannot promote anything with that few.",
+   "limits": "The note author's own calculation, not the paper's; inputs (discordance, win rate) are assumptions.",
+   "candidates": [
+    "power-before-running",
+    "small-gaps-need-intervals",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report the minimum detectable effect beside every promote or reject call, and make 'underpowered, no verdict' a third outcome separate from 'rejected'.",
+   "quote": "Report \"underpowered, no verdict\" as a third outcome, separate from \"rejected\".",
+   "limits": "Proposed by the note author, not tested.",
+   "candidates": [
+    "power-before-running",
+    "grader-surfaces-uncertainty",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Comparing several variants per round adds up chance wins across variants, which a single-comparison power analysis does not address.",
+   "quote": "With several one-gene variants per round, chance wins add up across variants. That needs a separate answer (inferred, not covered in the paper).",
+   "limits": "Inferred by the note author; not covered in the paper.",
+   "candidates": [
+    "power-before-running",
+    "search-from-an-archive",
+    "best-of-archive-climbs-on-noise"
+   ]
+  }
+ ],
+ "none_reason": null
+}

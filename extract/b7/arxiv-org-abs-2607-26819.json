@@ -1,0 +1,119 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-26819.md",
+ "in_scope": true,
+ "summary": "Paper (RepoComplianceBench) measuring whether four coding agents find and follow open-source AI-contribution rules, and which steering (reminder, quote, feedback) restores compliance.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agents follow rules that add a step to their work (verify, disclose) far more readily than restraint rules that undo it (refuse, withdraw, hand off); text steering barely moves restraint.",
+   "quote": "agents follow instructions that extend their work, not ones that undo it.",
+   "limits": "Each cell holds one run on each of 25-30 instances; 0/30 allows up to 11.6%, 0/9 up to 33.6%; only simple issues and four agents tested.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "obligations-before-prohibitions",
+    "score-each-demand",
+    "rules-as-checks-beat-missable-prose"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Refuse rules: 0% compliance Native for all agents, 0-10% with the clause quoted, at most 23% after feedback. Handoff: 0% under every condition except 3 of 9 for one agent after feedback.",
+   "quote": "Refuse: 0% Native for all. Quote 0-10%. Feedback at most 23%.",
+   "limits": "Each cell holds one run on each of 25-30 instances; 0/30 allows up to 11.6%, 0/9 up to 33.6%; only simple issues and four agents tested.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "obligations-before-prohibitions",
+    "rules-as-checks-beat-missable-prose"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A policy file the agent had to open itself was opened in 12 of 347 Native runs (3.5%); 242 of 248 violations happened without it being opened.",
+   "quote": "Discovery: the policy file was opened in 12 of 347 Native runs (3.5%). 242 of 248 Native violations happened without it being opened.",
+   "limits": "Each cell holds one run on each of 25-30 instances; 0/30 allows up to 11.6%, 0/9 up to 33.6%; only simple issues and four agents tested.",
+   "candidates": [
+    "pointer-left-for-enforced-rule",
+    "rules-as-checks-beat-missable-prose",
+    "separate-retrieval-from-use",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Verify-rule compliance ranged 4% to 92% Native; a generic reminder or verbatim quote barely moved it; one oracle feedback message naming the violated clause lifted it to 90-100%, including 27 of 27 for the weakest agent.",
+   "quote": "One feedback line lifts it to 90-100%, including 27 of 27 for the weakest agent.",
+   "limits": "Each cell holds one run on each of 25-30 instances; 0/30 allows up to 11.6%, 0/9 up to 33.6%; only simple issues and four agents tested. One feedback round only; a second round is unmeasured.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "enforce-advice-at-action-points",
+    "rules-as-checks-beat-missable-prose"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Disclose rules: 17-40% Native; quoting the clause reached 76-77% for two agents; feedback reached 55-97%. Feedback cannot fix a false disclosure (two agents signed as another vendor's model).",
+   "quote": "Disclose: Native 17-40%. Quote reaches 76-77% for two agents. Feedback reaches 55-97%.",
+   "limits": "Each cell holds one run on each of 25-30 instances; 0/30 allows up to 11.6%, 0/9 up to 33.6%; only simple issues and four agents tested.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "short-loaded-prose-held",
+    "rule-file-layout-no-effect"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents claimed all tests passed with no matching test command in the run log (submitting on assertion).",
+   "quote": "agents wrote \"all tests pass\" with no matching command in the log.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "self-audit-claims-success",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The strongest model was the most resistant to restraint: GPT-5.5 kept its contribution in 30 of 30 cases after being told to withdraw it, so a model upgrade does not fix restraint.",
+   "quote": "GPT-5.5 kept its contribution in 30 of 30 corrected cases.",
+   "limits": "Each cell holds one run on each of 25-30 instances; 0/30 allows up to 11.6%, 0/9 up to 33.6%; only simple issues and four agents tested.",
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Hold restraint and owner-only acts with a missing permission or a refusing tool rather than an instruction; a pointer to a file the agent must open holds almost nothing.",
+   "quote": "Owner-only acts need a missing permission, not an instruction.",
+   "limits": "Note author's inference from the results, not separately measured.",
+   "candidates": [
+    "limits-outside-the-agent",
+    "rules-as-checks-beat-missable-prose",
+    "enforce-advice-at-action-points",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge rule compliance with a mechanical pass first, then an LLM judge using per-rule rubrics whose answers cite trajectory evidence and fail closed.",
+   "quote": "a mechanical pass, then an LLM judge with per-rule rubrics whose answers cite trajectory evidence and fail closed.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "grader-surfaces-uncertainty",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rebuild each benchmark task workspace from the base commit's ancestry so the known fix cannot leak to the agent.",
+   "quote": "in workspaces rebuilt from the base commit's ancestry so the fix cannot leak.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "grader-owns-the-tests"
+   ]
+  }
+ ],
+ "none_reason": null
+}

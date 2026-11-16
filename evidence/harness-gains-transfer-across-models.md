@@ -11,8 +11,10 @@ Harness or prompt changes found with one model also raised others: Claude 3.7 So
 - notes/items/arxiv-org-abs-2505-22954.md: Darwin Godel Machine; discovered improvements included line-range viewing, strict str_replace editing, multiple attempts with a picker, use of earlier attempts
 - notes/items/arxiv-org-abs-2507-19457.md: GEPA prompts optimized on Qwen3-8B transferred to GPT-4.1-mini
 - conflicts with: harness-tuning-fails-to-transfer, dgm-best-agent-did-not-beat-start
+- conflicts with: model-scaffold-interaction
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine
 - 2026-11-16 b6: Sources line from GEPA; statement adds its prompt transfer
 - 2026-11-16 f6: "on SWE-bench" removed and mechanisms no longer called the transferred ones (verifier b6: not in source); conflicts listed
+- 2026-11-16 b7: conflict with model-scaffold-interaction listed (SWE-bench convergence audit)

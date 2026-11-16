@@ -1,0 +1,18 @@
+---
+name: Picking the best of many comparisons inflates its score
+aliases: [multiple comparisons, selection noise, winner's curse]
+kind: principle
+parent: small-gaps-need-intervals
+hubs:
+  - {hub: misleading-scores, role: primary}
+  - {hub: self-improvement-stalls, role: also}
+relations:
+  - {to: search-from-an-archive, type: bounds, why: "an archive's best is chosen among many variants, so its score carries selection noise"}
+---
+When several variants are compared in one round, chance wins add up across them, so the best one looks better than it is. A test sized for one comparison does not cover this.
+
+## Implementations
+- notes/items/arxiv-org-abs-2010-06595.md: the note author infers that several one-change variants per round add up chance wins, which the paper's single-comparison power analysis does not address (unmeasured)
+
+## History
+- 2026-11-16 b7: created from With Little Power Comes Great Responsibility, as a child of small-gaps-need-intervals (adds the many-comparisons mechanism); best-of-archive-climbs-on-noise attached
