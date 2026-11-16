@@ -1,0 +1,14 @@
+---
+name: Cluster the error bars on what items share
+aliases: [clustered SE, correlated questions]
+kind: technique
+attached_to:
+  - {to: small-gaps-need-intervals, as: technique}
+---
+When items come in groups that pass or fail together (one passage, one run, one module), compute the standard error over clusters, not items. On real eval data the clustered error was 1.1x to 3.05x the naive one.
+
+## Sources
+- notes/items/arxiv-org-abs-2411-00640.md: Adding Error Bars to Evals, Section 2.2 and Table 4; adds within-cluster cross terms to the variance
+
+## History
+- 2026-11-16 b4: created from Adding Error Bars to Evals

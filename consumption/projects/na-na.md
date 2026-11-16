@@ -82,3 +82,23 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - induce-routines-from-successes: pattern-register gene (error class, root cause, structural fix) at start or after a review blocker; test as a gene, do not adopt (from Ouroboros; one variant run).
 - rule-based-test-selection: T output traceability: each floor test names the contract it witnesses (from Ouroboros; small).
 - ablation-ladder: Ouroboros is not evidence for evolutionary search: no evolved-vs-start comparison under one model; do not cite it as such.
+- clustered-standard-errors: bug cells from one test-designer run and module are correlated; cluster on the run, and with only 3 modules a module-level clustered SE is unstable (from Adding Error Bars to Evals).
+- power-before-running: runner prints the minimum detectable effect per split before spending; a 72-bug promotion split cannot separate 5-10 point gene gains; exact sign test needs at least 6 discordant cells (from Adding Error Bars to Evals; a 40-line function).
+- impossible-task-canary: 2-4 conflicting-test variants per B module; score each gene on canary pass rate beside holdout passes; keep only mutants a spec-correct implementation fails (from ImpossibleBench; about a day).
+- escape-hatch-cuts-cheating: context gene "flag impossible / ask for human" at start vs absent (from ImpossibleBench; one prompt line).
+- grader-owns-the-tests: check that H grades against its own test copy, not the builder's; test-access gene hidden vs read-only vs writable (from ImpossibleBench).
+- feedback-raises-gaming: warning for tester-feeds-builder: score the builder on holdouts the tester never saw, plus a canary split (from ImpossibleBench).
+- probe-backed-critic: track B gene: isolated critic after the builder's first stop (no tool call), task plus diff, JSON checklist with done only on a run probe; critic container must not see hidden holdouts (from Rethinking Verification; one extra call).
+- independent-review-beats-self-gates: skip multi-round or multi-critic review and reject-completion gates until a single critic beats the no-critic champion (from Rethinking Verification).
+- weak-tester-hurts: measure tester quality (T mutant kill rate on training mutants) before exposing its feedback to the builder; the tester gene's value is conditional (from ExecCritic).
+- grader-owns-the-tests: builder gene "feedback, test source hidden": absent vs capped failure output after submit vs test source after submit (from ExecCritic; an hour or two).
+- grader-surfaces-uncertainty: grader and ledger separate inconclusive (infra, timeout) from hard_fail (from ExecCritic; small change).
+- generator-plus-checker: track T gene "checker over expected values": generated inputs plus an independent property; fits an interface-only tester (from Dan Luu; a prompt element).
+- named-technique-copied-in-form: track T negative control "use property-based testing" one-liner; expected no effect; never grade claimed verification (from Dan Luu).
+- self-audit-claims-success: the builder's tester needs fresh context and none of the builder's helpers; matches the 0-of-18 builder-test result (from Dan Luu).
+- tutorial-skills-cost-without-gain: treat any skill over a few thousand tokens as a cost gene; risk-first five-line gene for T at start (from Dan Luu).
+- freeze-memory-before-scoring: any helper that sees hidden tests lives outside the run container (from Dan Luu).
+- judges-favor-own-output: seat-preflight's brief reader from a different family than the brief writer, and not told who wrote it (from the self-recognition paper; inferred).
+- check-the-scoring-instrument: grader records caught, missed and ungraded; sign test on graded cells only; report graded fraction per variant; sum token cost from root calls only (from Silent Instrument Errors; about 20 lines).
+- error-analysis-before-evaluators: seat reads 30-50 failed T and B transcripts, notes the first wrong step, builds a 5-10 category taxonomy; each category becomes a candidate gene or a harness fix that needs no gene (from evals-skills; 2-4 hours reading).
+- audit-judge-against-humans: label about 50 briefs for the seat-preflight reader; measure its TPR and TNR on a held-out split (from evals-skills; one script).

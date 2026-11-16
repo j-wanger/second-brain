@@ -14,7 +14,11 @@ Write down every run before it starts and keep each outcome, including skips, ti
 
 ## Implementations
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros writes a run manifest before admission, keeps append-only ledgers of failed attempts, and audits trajectories
+- notes/items/arxiv-org-abs-2609-09133.md: ExecCritic appendix: one declared change per challenger, metrics and budgets frozen before paired trials; no measured trial reported
+- notes/items/danluu-com-agentic-testing.md: Dan Luu writes his predictions down before seeing results
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
+- 2026-11-16 b4: refined with ExecCritic; statement unchanged
+- 2026-11-16 b4: refined with Dan Luu's agentic testing post; statement unchanged; predictions recorded in advance

@@ -14,6 +14,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/arxiv-org-abs-2604-14004.md: Memory Transfer Learning: stored "verify your work" lessons led to shallow self-checks and missed specs (false validation confidence)
 - bound: notes/items/arxiv-org-abs-2605-14678.md, notes/items/arxiv-org-abs-2606-13174.md: pi-Bench and TellOnce use one model as judge, simulated user and learner or contestant, so gains may be a shared-judge effect
 - bound: notes/items/arxiv-org-abs-2608-08311.md: Ouroboros: a multi-model review panel still shares blind spots with the agent it reviews (authors' limitation); only the parent commits subagent patches after checking hashes and protected paths
+- notes/items/arxiv-org-abs-2609-09133.md: ExecCritic: when one agent writes both patch and tests they share its misreading, so a separate tester that never sees the fix writes the tests
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -25,3 +26,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-15 b3: refined with TellOnce; statement unchanged; another circular grading setup
 - 2026-11-15 b3: refined with Ouroboros; statement unchanged; model reviewers of a model share blind spots; pi-Bench and TellOnce shared-judge lines combined
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unchecked-verdicts
+- 2026-11-16 b4: refined with ExecCritic; statement unchanged; weak-tester-hurts and test-admission-gate attached

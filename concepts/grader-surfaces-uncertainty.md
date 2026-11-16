@@ -7,6 +7,7 @@ hubs:
   - {hub: unchecked-verdicts, role: primary}
   - {hub: misleading-scores, role: also}
 relations:
+  - {to: check-the-scoring-instrument, type: overlaps, why: "shared: a broken setup must fail loudly, not fall back; differs: that one covers counting, cost and record-keeping code, not one verdict"}
   - {to: abstain-when-unsupported, type: overlaps, why: "shared: say it is unknown rather than invent an answer; differs: this is the grader, not the agent under test"}
 ---
 When a grader's evidence does not settle a case, it labels it unclear instead of forcing pass or fail. An unknown never cancels an earlier fail, and a broken setup fails loudly instead of silently falling back.
@@ -16,6 +17,9 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/arxiv-org-abs-2604-20006.md: Memora: a wrong import caught by a broad except silently dropped the three-judge vote to one judge (the case to avoid)
 - notes/items/arxiv-org-abs-2606-13174.md: TellOnce checks return pass, fail, not_applicable, unknown or error; unknown never counts as compliance or clears an earlier fail
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros review panel below quorum cannot record a clean pass (the degraded setup refuses rather than falls back)
+- notes/items/arxiv-org-abs-2609-09133.md: ExecCritic: timeouts, collection and infrastructure errors are inconclusive, not evidence against the patch, and add no revision budget
+- notes/items/arxiv-org-abs-2404-13076.md: the self-recognition code drops judge rows whose answer token is unexpected without counting the drops (the case to avoid)
+- notes/items/arxiv-org-abs-2611-04399.md: Silent Instrument Errors: re-grading matched solo mode by one exact agent name, so a related name fell to a default path and scores dropped 59-82 points with no error (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -23,3 +27,6 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-15 b3: refined with TellOnce; statement adds that an unknown never cancels an earlier fail; not_applicable is a further label
 - 2026-11-15 b3: refined with Ouroboros; statement unchanged; the positive case of a degraded grader failing loudly
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unchecked-verdicts, also misleading-scores
+- 2026-11-16 b4: refined with ExecCritic; statement unchanged
+- 2026-11-16 b4: refined with LLM Evaluators Recognize and Favor Their Own Generations; statement unchanged; silent drops of unparseable verdicts
+- 2026-11-16 b4: refined with Silent Instrument Errors; statement unchanged; overlaps relation to check-the-scoring-instrument added

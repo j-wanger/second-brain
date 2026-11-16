@@ -1,0 +1,14 @@
+---
+name: Size the eval before running it
+aliases: [power analysis, minimum detectable effect, choose repeat count]
+kind: technique
+attached_to:
+  - {to: small-gaps-need-intervals, as: technique}
+---
+From one pilot run with many repeats, split variance into spread across items and per-item sampling noise. Pick repeats until noise is small beside item spread, then compute the smallest detectable gap; skip comparisons that cannot reach it.
+
+## Sources
+- notes/items/arxiv-org-abs-2411-00640.md: Adding Error Bars to Evals, Sections 3 and 5; repeats 1 to 10 at n=198 cut the detectable gap from 13.2% to 7.5%; lowering temperature is not a substitute
+
+## History
+- 2026-11-16 b4: created from Adding Error Bars to Evals

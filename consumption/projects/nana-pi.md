@@ -16,3 +16,8 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - selective-repair: any curation, deletion or tombstone pass gets a pinned list of required benign entries that must survive, checked by string or ID (from MemSecBench; one fixture).
 - bind-check-to-hash: extend the seat-preflight stamp on brief bytes to the land step: fingerprint the staged diff before and after review; any write in between voids it (from Ouroboros; about half a day).
 - deterministic-baseline-first: cheap deterministic checks (syntax, hermetic tests, size) run before any paid reviewer; matches the ~$0.75 independent brief check (from Ouroboros).
+- judges-favor-own-output: add builder and largerBuilder vs reviewer to the lineageWarnings pairs in roster-roles.mjs so same-lineage review warns at launch (from the self-recognition paper; about five lines).
+- grader-surfaces-uncertainty: an unparseable review verdict must be a named "no verdict" that blocks, never a skipped row; check against the recorded incident (from the self-recognition paper).
+- check-the-scoring-instrument: keep "unread" verdicts as their own count, gated as failed but never counted as a failed review; report read fraction per reviewer model; keep both flake-rerun attempts (from Silent Instrument Errors; about 10 lines).
+- replay-fidelity-check: before a lost-round replay, confirm it reproduces the recorded outcome on one control lane (from Silent Instrument Errors; minutes).
+- grader-surfaces-uncertainty: exact-name checks (verdict parsing, roster slots, CI leg names) refuse unknown names instead of falling to a default (from Silent Instrument Errors; inferred).

@@ -1,0 +1,16 @@
+---
+name: Grade against the grader's own copy of the tests
+aliases: [reset tests at grading, read-only tests]
+kind: technique
+attached_to:
+  - {to: independent-verifier, as: technique}
+---
+Before scoring, restore the original tests so edits by the agent do not count. Read-only tests block edits but not special-casing inputs or overloading comparisons; hidden tests cut cheating near zero but lowered real performance.
+
+## Sources
+- notes/items/arxiv-org-abs-2510-20270.md: ImpossibleBench reset_tests re-applies the task's test patch before running; Figure 7 compares hidden, read-only and writable tests
+- notes/items/arxiv-org-abs-2609-09133.md: ExecCritic freezes the test bundle across repair rounds; the repairer never sees the test file, only failure output capped at 6,000 characters
+
+## History
+- 2026-11-16 b4: created from ImpossibleBench
+- 2026-11-16 b4: Sources line from ExecCritic; statement unchanged
