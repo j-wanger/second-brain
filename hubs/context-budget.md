@@ -10,6 +10,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - keep-loaded-context-small
 - knowledge-moves-between-layers
 - persist-state-before-context-loss
+- scaffolding-expires-with-the-model
 - small-always-loaded-layer
 
 ## Also relevant

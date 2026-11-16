@@ -10,6 +10,7 @@ When memory holds notes, summaries or rewrites in place of the record they came 
 - append-only-memory
 - derive-from-raw-not-prior-summaries
 - derived-knowledge-checkable-against-origin
+- hand-notes-hold-what-rarely-changes
 - note-what-the-record-lacks
 - raw-value-summary-key
 

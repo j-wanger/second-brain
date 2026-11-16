@@ -14,7 +14,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 ## Implementations
 - Article: always-loaded memory costs tokens each session; errors spread
 - notes/items/arxiv-org-abs-2310-08560.md: MemGPT keeps external stores reachable only by search; letta-code requires a root MEMORY.md index with char budgets
-- notes/items/arxiv-org-abs-2409-07429.md: bound: AWM workflows exposed as callable actions were rarely used and success fell (3.6 vs 4.8) vs prompt-at-start
+- bound: notes/items/arxiv-org-abs-2409-07429.md: AWM workflows exposed as callable actions were rarely used and success fell (3.6 vs 4.8) vs prompt-at-start
 - notes/items/arxiv-org-abs-2508-00031.md: GCC shows only the latest commit (K=1) and serves finer slices on request; it forces a read on resume and before merge
 - bound: notes/items/arxiv-org-abs-2604-04759.md: OpenClaw agents left an installed safety skill unused despite a matching description
 - bound: notes/items/arxiv-org-abs-2610-11647.md: a similar co-installed skill cut use of the intended one by 19.9 points; a same-name personal skill hid the project one (-35.0); the first skill read decided the run
@@ -30,3 +30,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 s2: hub review v2 applied (signed off): hub context-budget; statement replaced by the agreed text
 - 2026-11-16 b5: bounded with One Skill Too Many; statement unchanged; on-request fetch also fails when a rival item is fetched instead
 - 2026-11-16 b5: refined with "Seeing like an agent"; statement unchanged
+- 2026-11-16 f4: AWM bound tag moved to the start of its line (lint format check added after verifier b4)

@@ -6,20 +6,21 @@ L = log(); C, V, H = ideas(), evidence(), hubs(); AG = agreed()
 by = collections.OrderedDict()
 for x in L: by.setdefault(x['batch'], []).append(x)
 print('OBLIGATIONS')
-print('batch  srcs planned  new idea  attach refine partial merge none hub  gaps  new/src   verified ok/wrong/unclear')
+print('batch  srcs planned  new +idea  attach refine partial merge none hub  gaps  new/src   verified ok/wrong/unclear')
 for b, xs in by.items():
     srcs = {x['source'] for x in xs if x.get('source')}
     man = P('runs', f'{b}.json'); planned = len(json.load(open(man))['sources']) if os.path.exists(man) else '-'
     c = collections.Counter(x['action'] for x in xs)
-    newi = sum(1 for x in xs if x['action'] == 'new' and x.get('concept') in C)
+    newi = sum(1 for x in xs if x['action'] in ('new', 'partial') and x.get('concept') in C)
     gaps = sum(1 for x in xs if x.get('store_gap'))
     vf = P('review', f'verify-{b}.jsonl')
-    ver = collections.Counter(json.loads(l)['verdict'] for l in open(vf) if l.strip()) if os.path.exists(vf) else None
-    vs = f"{ver['correct']}/{ver['wrong']}/{ver['unclear']}" if ver else '-'
+    vl = [json.loads(l) for l in open(vf) if l.strip()] if os.path.exists(vf) else None
+    ver = collections.Counter(v['verdict'] for v in vl if v.get('action') != 'missed') if vl else None
+    vs = f"{ver['correct']}/{ver['wrong']}/{ver['unclear']} +{sum(1 for v in vl if v.get('action') == 'missed')} missed" if ver else '-'
     print(f"{b:6} {len(srcs):4} {planned!s:>7} {c['new']:4} {newi:4} {c['attach']:6} {c['refine']:6} {c['partial']:7} {c['merge']:5} {c['none']:4} {c['hub']:3} {gaps:5} {(newi / len(srcs)) if srcs else 0:8.2f}   {vs}")
 vf = sorted(glob.glob(P('review', 'verify-*.jsonl')))
 if vf:
-    print('verifier failures by kind:', dict(collections.Counter(json.loads(l).get('failure') for f in vf for l in open(f) if l.strip() and json.loads(l)['verdict'] == 'wrong')))
+    print('verifier failures by kind:', dict(collections.Counter(json.loads(l).get('failure') for f in vf for l in open(f) if l.strip() and json.loads(l)['verdict'] == 'wrong' and json.loads(l).get('action') != 'missed')))
 re_ag = [s for s, a in AG.items() if a.get('state') == 'agreed' and s in C and C[s].statement != a.get('statement')]
 print(f'signed-off statements reworded since sign-off: {len(re_ag)} {re_ag}')
 no_src = [s for s, d in C.items() if not d.sources()]

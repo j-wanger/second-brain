@@ -78,7 +78,8 @@ text.lbl.center { font-weight: 600; fill: var(--ink); }
 :root { --gov-met: var(--agreed); --gov-partial: var(--read); --gov-gap: var(--warn); }
 .chip.gov-met { color: var(--gov-met); } .chip.gov-partial { color: var(--gov-partial); } .chip.gov-gap { color: var(--gov-gap); }
 .legend .pl { display: none; } body.pm .legend .pl { display: inline-flex; } body.pm .legend span:not(.pl) { display: none; }
-.gov li { margin-bottom: 6px; } .gov .how { display: block; color: var(--ink-2); font-size: 13px; }
+.gov li { margin-bottom: 6px; } .cl.proj { margin-top: 10px; } .cl.proj .nm { font-weight: 650; } .cl.proj .dot { border-radius: 1px; }
+.legend i.psq { border-radius: 1px; transform: none; background: var(--ink-2); } .gov .how { display: block; color: var(--ink-2); font-size: 13px; }
 .state { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; margin: 0 0 18px; }
 .state .lab { font-size: 12.5px; color: var(--ink-2); flex: 1 1 140px; }
 .state button { font: 500 12.5px var(--f-body); padding: 5px 11px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
@@ -137,7 +138,7 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
       <div class="legend">
         <span><i class="sq"></i>Hub (problem)</span><span><i></i>Idea</span><span><i style="width:6px;height:6px"></i>Evidence / technique</span>
         <span><i class="ring"></i>Read</span><span><i class="ok"></i>Agreed</span>
-        <span class="pl"><i class="sq"></i>Project</span><span class="pl"><i style="background:var(--gov-met)"></i>Governs: met</span><span class="pl"><i style="background:var(--gov-partial)"></i>partial</span><span class="pl"><i style="background:var(--gov-gap)"></i>gap</span>
+        <span class="pl"><i class="psq"></i>Project</span><span class="pl">Features and ideas colored by how well the idea is met:</span><span class="pl"><i style="background:var(--gov-met)"></i>Governs: met</span><span class="pl"><i style="background:var(--gov-partial)"></i>partial</span><span class="pl"><i style="background:var(--gov-gap)"></i>gap</span>
       </div>
     </div>
     <aside class="sheet" id="sheet" aria-live="polite"></aside>
@@ -216,7 +217,8 @@ function hubOf(n) {
 }
 function color(n) {
   if (n.type === 'source') return getComputedStyle(document.documentElement).getPropertyValue('--src').trim();
-  if (n.type === 'project' || n.type === 'feature') { const i = projIdx.get(n.type === 'project' ? n.id.slice(2) : n.project); return PAL[(i ?? 0) % PAL.length]; }
+  if (n.type === 'feature') return `var(--gov-${(n.gov || []).length ? worst(n.gov) : 'partial'})`;
+  if (n.type === 'project') return 'var(--ink-2)';
   if (colorBy === 'project' && n.type === 'idea') return `var(--gov-${worst(governs.get(n.id) || [])})`;
   const i = colorBy === 'hub' ? hubIdx.get(hubOf(n)) : n.cluster;
   return i == null || i < 0 ? '#888' : PAL[i % PAL.length];
@@ -249,7 +251,7 @@ const sim = d3.forceSimulation([])
 let edgeSel, nodeSel, lblSel;
 function draw() {
   const vn = nodes.filter(visible); const vs = new Set(vn.map(n => n.id));
-  const vl = links.filter(l => vs.has(l.source.id) && vs.has(l.target.id));
+  const vl = links.filter(l => vs.has(l.source.id) && vs.has(l.target.id) && (colorBy !== 'project' || l.kind === 'part_of' || l.kind.startsWith('gov_')));
   edgeSel = gEdge.selectAll('line').data(vl, l => l.source.id + '>' + l.target.id + l.kind)
     .join('line').attr('stroke', 'var(--edge)').attr('stroke-width', l => l.kind === 'hub' || l.kind === 'part_of' ? 1.3 : l.kind === 'parent' ? 1.6 : l.kind.startsWith('gov_') ? 1.2 : .8)
     .attr('stroke-dasharray', l => l.kind === 'hub2' || l.kind === 'gov_partial' ? '3 3' : l.kind === 'source' ? '1 3' : l.kind === 'gov_gap' ? '1 2' : null);
@@ -330,14 +332,14 @@ function renderRail() {
   const rail = document.getElementById('rail');
   const feats = nodes.filter(n => n.type === 'feature');
   const items = colorBy === 'project'
-    ? nodes.filter(n => n.type === 'project').flatMap(p => [{ key: p.id, color: color(p), name: p.label, sub: p.statement.split('.')[0], n: feats.filter(f => f.project === p.label).length, focus: p.id, members: n => n.id === p.id || n.project === p.label || (governs.get(n.id) || []).some(g => nodeById.get(g.id).project === p.label) },
+    ? nodes.filter(n => n.type === 'project').sort((a, b) => feats.filter(f => f.project === b.label).length - feats.filter(f => f.project === a.label).length).flatMap(p => [{ key: p.id, proj: true, color: color(p), name: p.label, sub: (n => n ? n + ' features' : 'no features recorded yet')(feats.filter(f => f.project === p.label).length), n: feats.filter(f => f.project === p.label).length, focus: p.id, members: n => n.id === p.id || n.project === p.label || (governs.get(n.id) || []).some(g => nodeById.get(g.id).project === p.label) },
         ...feats.filter(f => f.project === p.label).sort((a, b) => RANK[worst(b.gov)] - RANK[worst(a.gov)]).map(f => { const c = { met: 0, partial: 0, gap: 0 }; (f.gov || []).forEach(g => c[g.status]++);
           return { key: f.id, color: `var(--gov-${(f.gov || []).length ? worst(f.gov) : 'partial'})`, name: f.label, sub: (f.gov || []).length ? `${c.met} met · ${c.partial} partial · ${c.gap} gap` : 'governed by no idea', n: (f.gov || []).length, focus: f.id, members: n => n.id === f.id || (f.gov || []).some(g => 'c:' + g.concept === n.id) }; })])
     : colorBy === 'hub'
     ? DATA.hubs.map((h, i) => ({ key: 'h' + i, color: PAL[i % PAL.length], name: h.slug.replace(/-/g, ' '), sub: (nodeById.get('c:' + topIdeaOfHub(h.slug)) || {}).label, n: h.ideas.length, focus: 'hub:' + h.slug, members: n => hubOf(n) === h.slug }))
     : DATA.clusters.map(c => ({ key: 'c' + c.id, color: PAL[c.id % PAL.length], name: nodeById.get(c.center).label, sub: c.hubs.map(h => h.replace(/-/g, ' ')).join(' · '), n: c.size, focus: c.center, members: n => n.cluster === c.id }));
   rail.innerHTML = `<div class="eyebrow">${colorBy === 'hub' ? 'Problem hubs · center idea' : colorBy === 'project' ? 'Projects · features by worst gap' : 'Detected clusters · center'}</div>` + items.map(it =>
-    `<button class="cl${activeCluster === it.key ? ' on' : ''}" data-k="${it.key}"><span class="dot" style="background:${it.color}"></span><span class="nm">${esc(it.name)}<span class="sub">${esc(it.sub || '')}</span></span><span class="n">${it.n}</span></button>`).join('');
+    `<button class="cl${activeCluster === it.key ? ' on' : ''}${it.proj ? ' proj' : ''}" data-k="${it.key}"><span class="dot" style="background:${it.color}"></span><span class="nm">${esc(it.name)}<span class="sub">${esc(it.sub || '')}</span></span><span class="n">${it.n}</span></button>`).join('');
   rail.querySelectorAll('.cl').forEach(b => b.onclick = () => {
     const it = items.find(x => x.key === b.dataset.k); activeCluster = it.key;
     fitTo(nodes.filter(n => visible(n) && it.members(n))); select(it.focus, false);
@@ -400,8 +402,7 @@ function renderSheet() {
   } else if (n.type === 'feature') {
     h = `<div class="chips"><span class="chip">Feature</span><span class="chip">${esc(n.fstatus || '')}</span></div><h2>${esc(n.label)}</h2><p class="statement">${esc(n.statement)}</p>
       <ul><li>Project: ${link('p:' + n.project)}</li></ul>
-      <h3>Governed by</h3><ul class="gov">${(n.gov || []).map(g => `<li><span class="chip gov-${esc(g.status)}">${esc(g.status)}</span> ${link('c:' + g.concept)}<span class="how">${esc(g.how || '')}</span><span class="how">Check: ${esc(g.check || 'none')} ${g.checkKind === 'code' ? '(runs as code)' : g.checkKind === 'claimed' ? '(a claim, not verified by code)' : '(none)'}</span></li>`).join('') || '<li class="empty">No signed-off idea governs this feature.</li>'}</ul>
-      ${(n.gaps || []).length ? `<h3>Gaps</h3><ul>${n.gaps.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
+      <h3>Governed by</h3><ul class="gov">${(n.gov || []).map(g => `<li><span class="chip gov-${esc(g.status)}">${esc(g.status)}</span> ${link('c:' + g.concept)}<span class="how">${esc(g.how || '')}</span><span class="how">${g.checkKind === 'none' ? 'No check yet.' : `Check: ${esc(g.check)} ${g.checkKind === 'code' ? '(runs as code)' : '(a claim, not verified by code)'}`}</span></li>`).join('') || '<li class="empty">No signed-off idea governs this feature.</li>'}</ul>
       ${(n.impl || []).length ? `<h3>Implemented in</h3><ul>${n.impl.map(l => `<li><code>${esc(l)}</code></li>`).join('')}</ul>` : ''}
       ${(n.history || []).length ? `<details><summary>History (${n.history.length})</summary><ul>${n.history.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}`;
   } else if (n.type === 'source') {
@@ -439,7 +440,7 @@ function overview() {
   const unread = ideas.filter(n => stateOf(n).k === 'proposed' && !n.new).sort((a, b) => b.pr - a.pr).slice(0, 8);
   const fresh = new Map(); nodes.filter(n => n.new).forEach(n => (fresh.get(n.new) || fresh.set(n.new, []).get(n.new)).push(n));
   const freshHtml = [...fresh.keys()].sort().reverse().map(b => { const xs = fresh.get(b); const ii = xs.filter(n => n.type === 'idea'), ee = xs.filter(n => n.type !== 'idea');
-    return `<h3>New in batch ${esc(b)}: ${ii.length} ideas, ${ee.length} evidence</h3><ul>${ii.map(n => `<li>${link(n.id)} <span class="empty">(${esc((n.hub || '').replace(/-/g, ' '))})</span></li>`).join('')}${ee.length ? `<li class="empty">Evidence: ${ee.map(n => link(n.id)).join(', ')}</li>` : ''}</ul>`; }).join('');
+    return `<h3>New in batch ${esc(b)}: ${ii.length} ideas, ${ee.length} evidence</h3><ul>${ii.map(n => `<li>${link(n.id)} <span class="empty">(${esc((n.hub || '').replace(/-/g, ' '))})</span></li>`).join('')}</ul>${ee.length ? `<details><summary>${ee.length} evidence and technique items</summary><ul>${ee.map(n => `<li>${link(n.id)}</li>`).join('')}</ul></details>` : ''}`; }).join('');
   const reworded = ideas.filter(n => stateOf(n).k === 'reworded');
   return `<div class="chips"><span class="chip">Overview</span></div><h2>Agentic engineering</h2>
     <p class="statement">${DATA.hubs.length} problem hubs, ${ideas.length} ideas, ${nodes.filter(n => n.type === 'evidence' || n.type === 'technique').length} evidence and technique notes, from ${nodes.filter(n => n.type === 'source').length} sources.</p>

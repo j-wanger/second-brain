@@ -53,6 +53,7 @@ for s, d in C.items():
     if len(impl) > 9 and not any(re.search(r'\+\d+ more', l) for l in impl): warn(f, f'{len(impl)} Implementations lines; keep 8 and count the rest')
     for l in impl:
         if l.startswith('- child:'): err(f, 'child: lines are derived by code; remove them')
+        if 'bound:' in l and not l.startswith('- bound: '): err(f, f'"bound:" must open the line ("- bound: <path>: ..."); an instance of the failure the idea warns against is not a bound, mark it "(the case to avoid)": {l[:70]}')
     if re.search(PROJECT_WORDS, d.text): err(f, f'project or person name in brain layer: "{re.search(PROJECT_WORDS, d.text).group(0)}"; move it to consumption/projects/')
     if not d.lines('History'): err(f, 'no History')
 
@@ -163,6 +164,7 @@ if '--agent' in args:
     st = subprocess.run(['git', 'status', '--porcelain'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n')
     for l in filter(None, st):
         path = l[3:].split(' -> ')[-1]
+        if path.startswith('review/verify-'): continue  # written by a verifier running alongside
         if not re.match(r'(concepts/|evidence/|hubs/proposed/|consumption/projects/[\w-]+/applies\.md$|log\.jsonl$)', path): err(path, 'outside the paths an ingest agent may write')
 
 for w in W: print('WARN ', w)
