@@ -116,3 +116,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b34: Implementations line from the TestSuiteBench paper (counted in the overflow)
 - 2026-11-16 f-b27: sample-one-trial-replay-witness (technique) attached, moved from cost-beside-accuracy (verifier b27, log 3444); statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 b35: new child check-new-tests-for-flakiness placed under it; statement unchanged

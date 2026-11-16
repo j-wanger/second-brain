@@ -20,6 +20,7 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: Flakinator moves a flagged test out of the blocking pipeline but keeps running it elsewhere, and reintroduces it after a configured healthy period (vendor claim; period not given)
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: Bitbucket's shipped quarantine is only metadata the build must turn into a skip, with no documented automatic exit; such lists rot (the case to avoid)
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: give each quarantine entry an expiry date in config, so on expiry the test rejoins the blocking set without anyone remembering (unmeasured)
+- +2 more like these: notes/items/docs-openclaw-ai-help-testing-writing-tests.md (test-line grants with no exit; avoid, inferred); notes/items/factory-ai-using-linters-to-direct-agents.md (rules never retired; avoid)
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)
@@ -36,3 +37,6 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 b34: Implementations line from the Atlassian flakiness post; statement unchanged
 - 2026-11-16 b34: second Implementations line from the same post; statement unchanged
 - 2026-11-16 b34: third Implementations line from the same post; statement unchanged
+- 2026-11-16 b35: refined with OpenClaw's test-writing guide; test-line-ratchet-grants-piled-up (evidence+) attached; statement unchanged
+- 2026-11-16 b35: flaky-builds-shipped-more-crashes and isolation-hides-flakes (evidence+) attached from the flaky-test survey; statement unchanged
+- 2026-11-16 b35: refined with Factory's linters post (counted line); the OpenClaw line moved into the count for room, content kept; statement unchanged

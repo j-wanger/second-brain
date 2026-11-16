@@ -29,3 +29,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-16 b28: refined with OpenSWE; statement unchanged
 - 2026-11-16 f-b26: PSN-IRT bound line removed (verifier b26, log 3246): the limit is on the four-parameter fitting technique, not on the idea; moved to a Sources line on fit-item-response-model; statement unchanged
 - 2026-11-16 b31: refined with anthropics/skills; statement unchanged
+- 2026-11-16 b35: anchored-scorer-cut-variance (evidence+) attached from Factory's linters post; statement unchanged

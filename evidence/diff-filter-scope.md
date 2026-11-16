@@ -9,7 +9,9 @@ Filter findings to the change at a scope: added lines, any hunk line, any line o
 ## Sources
 - notes/items/gh-reviewdog-reviewdog.md: diff filter in one tool; the limit on added-only mode is the note's inference (a renamed function breaking a caller)
 - notes/items/arxiv-org-abs-2501-15134.md: the authors say their function-level review has weak cross-file context, so failures from code outside the change need test selection and CI
+- notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md: a changed-file runner cannot see failing tests outside the change, and a diff filter that drops deleted files hides what deletions break elsewhere
 
 ## History
 - 2026-11-16 b14: created from reviewdog
 - 2026-11-16 b32: Sources line added, from BitsAI-CR
+- 2026-11-16 b35: Sources line added from the Evil Martians agent-hooks post

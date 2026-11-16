@@ -1,0 +1,13 @@
+---
+name: Waiting on asynchronous work is the leading cause of flaky tests
+kind: finding
+attached_to:
+  - {to: time-bound-measures-the-platform, as: evidence+}
+---
+In commit and pull-request studies of flaky tests, async wait led (37% and 78%) and concurrency followed (16% to 26%); Python projects differed, with network 42% and randomness 37%.
+
+## Sources
+- notes/items/doi-org-10-1145-3476105.md: a 2021 survey of 76 papers, Sec. 3.1; mostly Java studies
+
+## History
+- 2026-11-16 b35: created from the flaky-test survey

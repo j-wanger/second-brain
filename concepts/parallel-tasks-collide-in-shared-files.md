@@ -15,6 +15,9 @@ When agents work on separate tasks in one repository at once, their changes ofte
 ## Implementations
 - notes/items/arxiv-org-abs-2607-04697.md: a clean textual merge is not evidence of a safe merge; build and semantic conflicts go unmeasured, so CI on the merge result stays the guard (unmeasured)
 - notes/items/arxiv-org-abs-2607-04697.md: a union merge driver on a ledger with row IDs would hide two parallel writers claiming the same ID (unmeasured inference)
+- notes/items/docs-gitlab-com-development-changelog.md: build a derived file such as a changelog or code map when someone reads it, from its record, and refuse a hand-written copy at the boundary (unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
+- 2026-11-16 b35: refined with GitLab's changelog docs; shared-changelog-conflicts (evidence+) and records-in-ci-data-built-on-read (technique) attached; statement unchanged
+- 2026-11-16 b35: change-coupling-from-log (technique) attached from the Code Maat repo; statement unchanged

@@ -9,6 +9,8 @@ Once a lint rule run in the agent's session holds a convention, triage each doc 
 
 ## Sources
 - notes/items/gh-clirimajeti-codemyrules.md: doc-triage step of one skill; the companion bench supports dropping mechanical text and keeping a pointer
+- notes/items/factory-ai-using-linters-to-direct-agents.md: the instruction file keeps the why, and each guideline names the rule ID that enforces it
 
 ## History
 - 2026-11-16 b14: created from codemyrules
+- 2026-11-16 b35: Sources line added from Factory's linters post

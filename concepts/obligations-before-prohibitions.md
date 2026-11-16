@@ -20,6 +20,7 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - notes/items/arxiv-org-abs-2610-10619.md: run every generated test against an empty or stub implementation; one that passes there checks nothing and counts as vacuous (the note's application, unmeasured)
 - notes/items/gh-saphan-ai-proven.md: a reviewer that reports only proven findings trades recall for precision; precision-only reporting hides the recall loss, so keep a recall measure beside it (unmeasured)
 - notes/items/gh-swe-bench-swe-bench.md: resolved only when every fail-to-pass test (the obligation) passes and no pass-to-pass test (the guard) breaks; a skipped fail-to-pass test fails, a skipped pass-to-pass test does not
+- notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md: a changed-file check that finds no matching files exits 0, a pass that checked nothing; an unstaged-only mode sees nothing once work is committed (the case to avoid)
 
 ## History
 - 2026-11-15 b3: created from the always-on agents survey
@@ -36,3 +37,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-16 b27: refined with TestJack; statement unchanged
 - 2026-11-16 b28: refined with Proven; statement unchanged
 - 2026-11-16 f-b23: refined with SWE-bench's two-list grade, moved from a Sources line on exact-status-map-reward (verifier b23, log 2937); statement unchanged
+- 2026-11-16 b35: refined with the Evil Martians agent-hooks post; statement unchanged

@@ -22,7 +22,7 @@ Before building evaluators, read real traces, note the first thing that went wro
 - notes/items/arize-com-resources-agent-evals-from-traces.md: a vendor tutorial: read traces end to end, open-code defects, group them by axial coding, rank categories by frequency and severity, one evaluator each (unmeasured)
 - notes/items/arxiv-org-abs-2510-11977.md: model rubric analysis of transcripts, spot-checked by hand, only proposes failure classes; deterministic checks then grade them (the note's recommendation, unmeasured)
 - notes/items/arxiv-org-abs-2604-11641.md: CodeTraceBench labels each failed run by tracing back from the failing test to the first wrong decision, typed from a fixed list; 15% double-labelled
-- +1 more like these: notes/items/arxiv-org-abs-2603-27745.md (unmeasured)
+- +2 more like these: notes/items/arxiv-org-abs-2603-27745.md (unmeasured); notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md
 
 ## History
 - 2026-11-16 b4: created from evals-skills; no idea in the store covers choosing what to measure
@@ -41,3 +41,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-16 b29: child label-first-unrecoverable-step created from AgentRx; statement unchanged
 - 2026-11-16 b32: flaky-tests-fail-in-groups (evidence+) and group-tests-by-failing-run-set (technique) attached from Systemic Flakiness; statement unchanged
 - 2026-11-16 b32: flaky-build-categories (evidence+) attached from Flaky Builds in GitHub Actions; statement unchanged
+- 2026-11-16 b35: refined with the Evil Martians agent-hooks post (counted line); statement unchanged

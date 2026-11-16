@@ -64,3 +64,6 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 f-b27: sample-one-trial-replay-witness detached and moved to measure-checker-on-a-panel (verifier b27, log 3444); statement unchanged
 - 2026-11-16 f-b30: failed-runs-overspend merged into failing-runs-spend-more, already evidence+ here (verifier b30, log 3926); statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 b35: reverse-dependency-test-selection (technique) attached from the TAP paper; statement unchanged
+- 2026-11-16 b35: dropping-few-requirements-cut-far-more and reduction-algorithm-barely-matters (evidence+) attached from the test-suite reduction trade-offs paper; statement unchanged
+- 2026-11-16 b35: dynamic-selection-time-vs-run-all (evidence+) attached from the Ekstazi paper; statement unchanged

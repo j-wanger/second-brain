@@ -9,6 +9,8 @@ In one large CI system about 1.5% of test runs were flaky (pass and fail on the 
 
 ## Sources
 - notes/items/testing-googleblog-com-2016-05-flaky-tests-at-google-and-how-we-html.md: Google 2016; a 2017 follow-up found large tests 14% flaky against 0.5% for small; Gao et al. found platform, start state and timing changed coverage by up to 184 lines
+- notes/items/doi-org-10-1109-icse-seip-2017-16.md: Leong et al. 2019, read with the TAP paper: 84% of Google's transitions came from flaky tests, and selection by transition history did worse than expected
 
 ## History
 - 2026-11-16 b6: created from Google's flaky tests post
+- 2026-11-16 b35: Sources line added from the TAP paper

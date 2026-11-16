@@ -16,6 +16,7 @@ The bet is placed before writing: skip material unlikely to be needed again for 
 - notes/items/gh-letta-ai-letta-code.md: the reflection policy ranks corrections, then preferences, facts, contradictions and procedures, skips ephemeral detail, makes dates absolute, allows one skill change per run and commits nothing if nothing survives (prose only, unmeasured)
 - notes/items/gh-letta-ai-letta.md: the reflection subagent keeps durable patterns, resolves contradictions at the source and drops one-off task state (unmeasured)
 - bound: notes/items/gh-nousresearch-hermes-agent.md: the review prompt pushes the model to write something most sessions, biasing memory toward volume (the note's judgment; the case to avoid)
+- notes/items/dikrana-dev-blog-agent-memory-revisited.md: of one person's auto-written memories, only machine-local harness facts earned a slot; the rest had a better home (one rater, unmeasured as a rule)
 
 ## History
 - 2026-11-15 b3: created from PerMemBench as a child of note-is-a-bet (the bet made at write time rather than settled by outcomes)
@@ -24,3 +25,4 @@ The bet is placed before writing: skip material unlikely to be needed again for 
 - 2026-11-16 b31: refined with Letta Code; statement unchanged
 - 2026-11-16 b31: refined with the Letta repo; statement unchanged
 - 2026-11-16 b31: refined with Hermes Agent; statement unchanged
+- 2026-11-16 b35: refined with Agent Memory, Revisited; statement unchanged

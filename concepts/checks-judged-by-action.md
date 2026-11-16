@@ -19,7 +19,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/gh-reviewdog-reviewdog.md: linters on legacy code flood untouched lines and get ignored or switched off; reporting only the findings the current change introduced keeps them adoptable (unmeasured)
 - notes/items/arxiv-org-abs-2102-11378.md: Google's mutation testing surfaces only mutants a reviewer would act on, since noisy findings make developers opt out
 - notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md: ReviewBench's online precision for a code reviewer is the addressed rate, the share of comments the author acted on
-- +8 more like these: notes/items/gh-nodejs-reliability.md (a green-rate line needs a rule acting on it, unmeasured); notes/items/gh-neu-se-llmorpheus.md (trivial mutants nobody acts on; avoid); notes/items/docs-github-com-en-copilot-concepts-agents-copilot-memory.md (lookup tool, unmeasured); notes/items/arxiv-org-abs-2501-15134.md; notes/items/alignment-openai-com-scaling-code-verification.md (precision over recall; unmeasured); notes/items/abseil-io-resources-swe-book-html-ch23-html.md (a flaky failure is a spurious page); notes/items/gh-binwiederhier-ntfy.md (push only a few events, unmeasured); notes/items/cursor-com-blog-building-bugbot.md (per-rule acceptance rate; counts beside it, inferred)
+- +9 more like these: notes/items/gh-nodejs-reliability.md (green-rate line needs an acting rule, unmeasured); notes/items/gh-neu-se-llmorpheus.md (trivial mutants nobody acts on; avoid); notes/items/docs-github-com-en-copilot-concepts-agents-copilot-memory.md (lookup tool, unmeasured); notes/items/arxiv-org-abs-2501-15134.md; notes/items/alignment-openai-com-scaling-code-verification.md (precision over recall; unmeasured); notes/items/abseil-io-resources-swe-book-html-ch23-html.md (a flaky failure is a spurious page); notes/items/gh-binwiederhier-ntfy.md (push only a few events, unmeasured); notes/items/cursor-com-blog-building-bugbot.md (per-rule acceptance rate; counts beside it, inferred); notes/items/doi-org-10-1109-icse-seip-2017-16.md (value is clean transitions)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -46,3 +46,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b34: Implementations lines from the Bugbot post (per-rule acceptance rate; counts beside the rate), counted in the overflow; statement unchanged
 - 2026-11-16 f-b28: skip-trivial-code-from-mutation merged into arid-node-suppression, already a technique here (verifier b28, log 3675); statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 b35: secret-hook-blocks-mostly-false-alarms and subcommand-parser-cut-false-blocks (evidence+), label-each-guard-refusal and check-command-per-subcommand (technique) attached from the PreToolUse secret-hook post; statement unchanged
+- 2026-11-16 b35: severity-by-cost-of-miss (technique) attached from GitLab's changelog docs; statement unchanged
+- 2026-11-16 b35: refined with the TAP paper (counted line); one gloss shortened for room; statement unchanged
+- 2026-11-16 b35: published-flake-table-cut-flakiness (evidence+) attached from Spotify's flaky-test post; statement unchanged

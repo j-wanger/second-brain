@@ -1,0 +1,21 @@
+---
+name: Check a new test for flakiness before it counts
+aliases: [flake check at admission, born-flaky tests]
+kind: process
+parent: measure-checker-on-a-panel
+io: {input: a newly added or changed test, operation: "run it several times, under load, before it joins the suite", output: "the test admitted, or sent back as flaky"}
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations:
+  - {to: time-bound-measures-the-platform, type: supports, why: "timing bounds and async waits are the leading cause of flaky tests"}
+---
+Applied to admitting a new test: run it several times, under load, before it counts as a check. Most flaky tests are flaky from the commit that adds them, so one green run lets them in.
+
+## Implementations
+- notes/items/doi-org-10-1145-3476105.md: if most flaky files were flaky from the change that added them, a stop check can run only new or changed test files a few times under load (the note's inference)
+- notes/items/engineering-atspotify-com-2019-11-test-flakiness-methods-for-identifying-and-dea.md: run each agent-written suite k times against correct implementations; a disagreement marks the test flaky, and a mutant only it kills does not count (inferred)
+- bound: notes/items/engineering-atspotify-com-2019-11-test-flakiness-methods-for-identifying-and-dea.md: running each changed test 50-100 times is too slow without unlimited servers (the slides' judgement)
+
+## History
+- 2026-11-16 b35: created from the flaky-test survey; no idea covered checking a test for flakiness when it is added; child of measure-checker-on-a-panel (adds: the checker's own nondeterminism, checked at admission)
+- 2026-11-16 b35: refined and bounded with Spotify's flaky-test post; statement unchanged

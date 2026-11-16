@@ -8,6 +8,8 @@ Every stop check returns pass when the host's stop-hook-active flag is set, so a
 
 ## Sources
 - notes/items/gh-carlrannaberg-claudekit.md: base hook class in one toolkit; read, not run
+- notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md: when the stop-hook-active flag is set, the wrapper still runs the checks but exits 0 whatever the result, so the agent gets exactly one forced retry
 
 ## History
 - 2026-11-16 b14: created from claudekit
+- 2026-11-16 b35: Sources line added from the Evil Martians agent-hooks post

@@ -38,3 +38,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-16 b29: refined with ACE (counted line and a bound; UNCUT and Langfuse lines moved into the count, no source dropped); statement unchanged; full-rewrite-context-collapsed, playbook-beat-prompt-optimizer (evidence+), delta-ops-merged-by-code and collapse-check-on-rewrite (technique) attached
 - 2026-11-16 b31: refined with the ACE repo (counted line); statement unchanged
 - 2026-11-16 b31: refined with ai-memory (counted line); statement unchanged
+- 2026-11-16 b35: self-memory-scratchpad-below-retrieval (evidence+, within noise) attached from Agent Memory, Revisited; statement unchanged

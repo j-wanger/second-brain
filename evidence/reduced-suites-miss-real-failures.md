@@ -11,6 +11,8 @@ Reduced suites kept 51.9% (coverage) or 61.1% (mutants) of tests and lost only 2
 ## Sources
 - notes/items/doi-org-10-1145-3213846-3213875.md: ISSTA 2018, 32 Java/Maven projects, 321 reduction points, 1,478 failed builds; assumes a passing full suite means a passing cut, ignoring flaky tests
 - notes/items/doi-org-10-1145-3213846-3213875.md: coverage cuts missed about twice as often as mutant cuts (optimistic FBDL 21-26% against 10.5-13%); the four reduction algorithms were indistinguishable (p 0.12-0.99)
+- conflicts with: cut-suite-kill-loss-stable-later
 
 ## History
 - 2026-11-16 b11: created from the test-suite reduction study; evidence- because planted mutants understated the real-fault loss
+- 2026-11-16 b35: conflicts-with line added for cut-suite-kill-loss-stable-later (FSE 2014)
