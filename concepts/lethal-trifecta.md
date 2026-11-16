@@ -1,0 +1,19 @@
+---
+name: An agent with private data, untrusted input and a way out can be made to leak
+aliases: [lethal trifecta, prompt injection exfiltration]
+kind: principle
+parent: null
+hubs:
+  - {hub: agent-changes-what-steers-it, role: primary}
+relations:
+  - {to: agent-writable-state-is-attack-surface, type: overlaps, why: "shared: text an attacker influences steers the agent; differs: there it persists in state and acts in later sessions, here it acts in the same session through an outbound channel"}
+  - {to: write-provenance-gate, type: supports, why: "both treat untrusted text as unable to command the agent"}
+---
+An agent that can read private data, reads content an attacker can influence, and can send data out can be made to leak that data, since models cannot separate instructions from data. Remove one of the three.
+
+## Implementations
+- notes/items/simonwillison-net-2025-jun-16-the-lethal-trifecta.md: Willison's rule, with about fifteen real cases mostly fixed by cutting the outbound channel; a detector catching 95% of attacks is a failing grade (unmeasured)
+- bound: notes/items/simonwillison-net-2025-jun-16-the-lethal-trifecta.md: it covers data theft only; an injected agent with write access can delete files or poison tests without sending anything out
+
+## History
+- 2026-11-16 b6: created from Willison's lethal trifecta post, partial overlap with agent-writable-state-is-attack-surface; no hub's problem fits (closest agent-changes-what-steers-it); proposal untrusted-input-steers-the-agent

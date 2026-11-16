@@ -14,6 +14,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/arxiv-org-abs-2604-14004.md: Memory Transfer Learning: plain embedding retrieval (0.630) beat LLM reranking (0.598) and LLM rewriting of memories (0.608)
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros commit gate runs version coherence, syntax and hermetic tests before any paid reviewer is called
 - notes/items/gh-hamelsmu-evals-skills.md: evals-skills: per failure category, fix it directly first, then prefer a code check over an LLM judge
+- notes/items/arxiv-org-abs-2505-22954.md: Darwin Godel Machine drops malformed children with a code check before the paid benchmark run
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -22,3 +23,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-15 b3: refined with Ouroboros; statement adds ordering: code checks gate the model step
 - 2026-11-16 s2: hub review v2 applied (signed off): hub wasted-model-calls
 - 2026-11-16 b4: refined with evals-skills; statement unchanged
+- 2026-11-16 b6: refined with Darwin Godel Machine; statement unchanged; validity-gate-before-scoring attached

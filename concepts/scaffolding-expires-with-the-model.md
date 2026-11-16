@@ -16,3 +16,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
+- 2026-11-16 b6: harness-gains-transfer-across-models (evidence-) and harness-tuning-fails-to-transfer (evidence+) attached; statement unchanged

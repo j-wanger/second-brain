@@ -17,6 +17,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - notes/items/arxiv-org-abs-2609-09133.md: ExecCritic appendix: one declared change per challenger, metrics and budgets frozen before paired trials; no measured trial reported
 - notes/items/danluu-com-agentic-testing.md: Dan Luu writes his predictions down before seeing results
 - notes/items/arxiv-org-abs-2605-10039.md: a newer model asked a question instead of coding in 25% of trials; the study reports this as its own code-production rate rather than dropping those runs
+- notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: three frozen pre-registrations, per-task results kept, and a replay script that regenerates every reported number and checks file hashes
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -24,3 +25,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 b4: refined with ExecCritic; statement unchanged
 - 2026-11-16 b4: refined with Dan Luu's agentic testing post; statement unchanged; predictions recorded in advance
 - 2026-11-16 b5: refined with the factorial rule-file study; statement unchanged; a no-output outcome kept as its own rate
+- 2026-11-16 b6: refined with the textbook-baselines study; statement unchanged; best-of-archive-climbs-on-noise attached

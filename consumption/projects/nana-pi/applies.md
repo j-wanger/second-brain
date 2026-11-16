@@ -33,3 +33,5 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - scaffolding-expires-with-the-model: give each always-on rule and hook a provenance line (failure fixed, model seen on) and remove one at a time on real lanes, gated per roster slot, with an escape switch.
 - hand-notes-hold-what-rarely-changes: docs/code-map.md (5,025 lines, changed in 905 of 3,816 commits) is the atlas to avoid; render it in memory, keep AGENTS.md Layout coarse with invariants as absences, and check that every named path exists.
 - hybrid-retrieval: give the knowledge lookup trial a plain rg arm over the same roots on 5-10 real seat lookups; if rg ties, nana-knowledge becomes a cut candidate.
+- rerun-failures-on-same-code: rerun only the failed jobs of a red main leg once, record it visibly, and keep a per-file record that flags a file's first flake or a jump in its rate with the lands since it was last clean; rerun-once alone hides an intermittent regression often (inferred).
+- flaky-tests-are-common: flakiness tracks test size; shrink process-spawning and timing tests to in-process calls with an injected clock and spawner (inferred from the size result).

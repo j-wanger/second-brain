@@ -1,0 +1,16 @@
+---
+name: A varied parent pool beat keeping only the latest or best
+aliases: [no-archive ablation]
+kind: finding
+attached_to:
+  - {to: search-from-an-archive, as: evidence+}
+---
+Drawing parents from a varied pool beat greedy choice. An archive reached 50.0% on SWE-bench against 23.0% (latest only) and 39.7% (greedy); Pareto selection gained 12.44% against 6.05% (always-best). No significance tests.
+
+## Sources
+- notes/items/arxiv-org-abs-2505-22954.md: Darwin Godel Machine ablations; Polyglot 38.0% vs 14.0% (no archive) and 30.0% (greedy); three Polyglot runs gave 40.7% mean, SD 2.3
+- notes/items/arxiv-org-abs-2507-19457.md: GEPA aggregate gain over six tasks with Pareto selection vs always-best (+6.05%) and beam search (+5.11%)
+
+## History
+- 2026-11-16 b6: created from Darwin Godel Machine
+- 2026-11-16 b6: Sources line from GEPA; statement widened to carry its numbers

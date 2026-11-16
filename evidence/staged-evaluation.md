@@ -1,0 +1,16 @@
+---
+name: Score candidates on a small set first, the full set only above a bar
+aliases: [staged evaluation, cheap screen before full scoring]
+kind: technique
+attached_to:
+  - {to: search-from-an-archive, as: technique}
+---
+Run each new candidate on a few tasks first; only those above a bar go on to a larger set, and only top-ranked ones to the full benchmark.
+
+## Sources
+- notes/items/arxiv-org-abs-2505-22954.md: Darwin Godel Machine runs about 10 tasks, then 60 above 40%, then 200 only for the archive's top two
+- notes/items/arxiv-org-abs-2507-19457.md: GEPA scores a child on the parent's minibatch and runs the full Pareto set only if it beats the parent there
+
+## History
+- 2026-11-16 b6: created from Darwin Godel Machine
+- 2026-11-16 b6: Sources line from GEPA; statement unchanged

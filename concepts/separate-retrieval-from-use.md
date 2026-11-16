@@ -35,3 +35,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-15 b3: refined with MemSecBench; statement unchanged
 - 2026-11-15 b3: implementations compacted to the 8 most distinct; three trace-style entries counted
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unattributed-results, also ground-truth-unknown
+- 2026-11-16 b6: retrospective-adaptation study; statement unchanged; encountered-loaded-consulted-recurred and self-written-lessons-rarely-change-behavior attached

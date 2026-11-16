@@ -1,0 +1,24 @@
+---
+name: Self-improvement search draws parents from an archive, not only the best
+aliases: [stepping-stone archive, open-ended search, keep more than the champion]
+kind: pattern
+parent: null
+hubs:
+  - {hub: store-fills-with-the-wrong-things, role: primary}
+relations:
+  - {to: note-is-a-bet, type: contrasts, why: "there, low performers are retired; here, lower-scoring variants are kept because a later improvement may build on them"}
+  - {to: self-correction-needs-external-signal, type: borrows_from, why: "the benchmark score that weights parents is the outside check"}
+---
+When an agent searches over its own harness or prompts, keep varied working variants in an archive and draw parents from it, weighting good and little-explored ones, rather than only improving the current best. Greedy search stalls on early strategies.
+
+## Implementations
+- notes/items/arxiv-org-abs-2505-22954.md: Darwin Godel Machine keeps every agent that compiles as a chain of patches and samples parents by score times a bonus that decays with each child
+- notes/items/arxiv-org-abs-2507-19457.md: GEPA keeps every candidate that leads on some validation instance, prunes dominated ones, and samples parents by how many instances each leads; merging two descendants of a shared ancestor added about 2%
+- notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness keeps every candidate's code, scores and traces on disk with no selection rule; the proposer chooses what to copy (unmeasured)
+- bound: notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: a ported archive loop's gain was mostly one obvious fix and partly selection noise; the released best agent did not beat its initial agent on SWE-bench Verified
+
+## History
+- 2026-11-16 b6: created from Darwin Godel Machine; no hub's problem fits (closest store-fills-with-the-wrong-things); proposal self-improvement-stalls
+- 2026-11-16 b6: refined with GEPA; statement unchanged; per-instance Pareto selection as a second archive design
+- 2026-11-16 b6: refined with Meta-Harness; statement unchanged; an archive with parent choice left to the proposer
+- 2026-11-16 b6: bound from the textbook-baselines study; statement unchanged; best-of-archive-climbs-on-noise and obvious-fix-recovers-most-loop-gain attached

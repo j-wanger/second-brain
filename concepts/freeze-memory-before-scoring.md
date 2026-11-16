@@ -19,6 +19,8 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - notes/items/arxiv-org-abs-2603-23231.md: PERMA's simulated user sees the gold preferences while correcting the agent, so its corrections can leak the answer (the case to avoid)
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros tells the agent in one fixed paragraph not to look up the benchmark, and audits trajectories for reward hacking
 - notes/items/danluu-com-agentic-testing.md: Dan Luu's setup: a health-check helper agent sometimes leaked held-out tests mid-eval (the case to avoid)
+- notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness searches harnesses on the same 89 tasks it reports, with manual and regex leakage audits (the case to avoid)
+- notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: a leftover pytest cache in a self-improvement harness named the failing hidden tests (the case to avoid)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet, with AWM as a second instance
@@ -30,3 +32,5 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores; statement replaced by the agreed text
 - 2026-11-16 b4: refined with Dan Luu's agentic testing post; statement unchanged; a helper that saw held-out tests
 - 2026-11-16 f4: Dan Luu line was tagged bound; it is an instance of the leak the idea forbids (verifier b4); tag removed
+- 2026-11-16 b6: refined with Meta-Harness; statement unchanged; searching on the reported set is learning from test labels
+- 2026-11-16 b6: refined with the textbook-baselines study; statement unchanged

@@ -1,0 +1,14 @@
+---
+name: Test results flake often enough to dominate failures
+aliases: [flaky tests at scale]
+kind: finding
+attached_to:
+  - {to: small-gaps-need-intervals, as: evidence+}
+---
+In one large CI system about 1.5% of test runs were flaky (pass and fail on the same code), almost 16% of tests flaked at some point, and about 84% of pass-to-fail transitions involved a flaky test.
+
+## Sources
+- notes/items/testing-googleblog-com-2016-05-flaky-tests-at-google-and-how-we-html.md: Google 2016; a 2017 follow-up found large tests 14% flaky against 0.5% for small; Gao et al. found platform, start state and timing changed coverage by up to 184 lines
+
+## History
+- 2026-11-16 b6: created from Google's flaky tests post

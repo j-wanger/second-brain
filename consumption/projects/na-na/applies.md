@@ -108,3 +108,23 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - rival-skill-diverts-use: log which skill files each run reads and treat unread runs as unexposed, or on-request genes look weaker than they are.
 - hand-notes-hold-what-rarely-changes: gene pair "short hand-written codemap with invariants, at start" vs "generated module map, on request", track B first.
 - truncate-old-output-with-rerun-marker: a deterministic truncate-and-rerun rule could be one "after an event" builder-context gene inside na-na's own runner.
+- search-from-an-archive: parent choice from the archive by score times a decaying novelty bonus could replace the ad hoc exploration slot; keep the sign test for promotion (from DGM; worth it only once the archive holds more than a handful of nodes).
+- self-edit-removed-grader-markers: keep grader code, planted bugs and mutant IDs out of what reflective mutation sees; runner and grader outside anything a variant can write (from DGM; near-zero cost).
+- validity-gate-before-scoring: drop variants that produced no tests, failed to parse, or ran fewer modules than expected before the ledger and sign test (from DGM; cheap).
+- staged-evaluation: anchor split first, full training split above a bar; saves little at 24 bugs per module, revisit when spend is measured.
+- pareto-parent-selection: per-cell Pareto parent choice over the existing per-bug ledger keeps a variant that alone catches a bug; check front size on real runs, since tiny splits make most variants tie (from GEPA; about a day).
+- feedback-names-the-failure: reflection input for track T names the surviving mutant and what it changes, training-split mutants only (from GEPA; a few hours).
+- raw-traces-beat-summaries-for-optimizer: reflective mutation reads training-split transcripts and test output as files, not a summary (from Meta-Harness; about a day).
+- ablation-ladder: ledger row per variant with hypothesis, change and per-cell delta (from Meta-Harness; under an hour).
+- encountered-loaded-consulted-recurred: score each gene cell as encountered, loaded, consulted, recurred, and count a paired comparison only when the baseline hits the problem, so a null gene is diagnosable (trace parser, perhaps a day if traces are structured).
+- prior-driven-checks-cannot-fail: reflective mutation proposals must cite a trace event; drop prior-driven ones (prompt change plus one check).
+- lesson-adds-work-on-unrelated-tasks: run a control task when a builder gene is promoted; keep one instruction per gene.
+- placebo-arm: each generation, run the champion copied as its own variant; its spread is the noise floor of the planted-bug score, and a variant that does not beat it is not promoted (one extra slot per generation).
+- cheap-baselines-before-crediting-search: score a hand-written obvious context, one model-written redesign and the champion at k on the same promotion and audit splits before crediting the search; if search does not clear them, drop the loop.
+- obvious-fix-recovers-most-loop-gain: count empty or truncated runs per variant before any gene search; an output-budget failure would swamp any context gene (inferred).
+- workflow-prompt-hurt: treat "add a workflow section" as a gene that can lose, not a safe default.
+- freeze-memory-before-scoring: add a pytest-cache leak probe to the grading-container isolation checks.
+- hard-cap-by-default: every launched run gets a runner-enforced spend or token cap plus wall-clock limit, on by default, ledgered as capped (neither pass nor fail), plus a generation-level cap; set from measured run costs, not guessed.
+- lethal-trifecta: seat-preflight declares per role whether it reads private data, reads untrusted content and can send out, and refuses all three without a named waiver; builder and test-designer containers get egress only to the model endpoint (about half a day). Research agents that read web pages with network and gh access hold all three legs today (inferred).
+- untrusted-input-isolation-patterns: a reviewer or tester reading untrusted output returns a constrained verdict (pass/fail plus cited lines), not free text the seat acts on (inferred).
+- flaky-tests-are-common: run each grading test several times on the correct implementations first; a flaky grader reads as a gene effect (inferred).

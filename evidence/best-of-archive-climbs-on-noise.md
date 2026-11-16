@@ -1,0 +1,15 @@
+---
+name: The best score in an archive climbs on noise alone
+aliases: [placebo loop result, selection gain vs fresh gain]
+kind: finding
+attached_to:
+  - {to: preregister-runs-keep-failures, as: evidence+}
+  - {to: search-from-an-archive, as: evidence-}
+---
+Loops whose children were exact copies of their parents reported best scores of 68-70% against a seed at 62.5% (plus or minus 2.8). On its selection set, a best-of-archive score carried about seven points of pure noise.
+
+## Sources
+- notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: six placebo loops on LiveCodeBench; selection gain exceeded gain on a fresh set in every self-improvement loop, by about four points on average
+
+## History
+- 2026-11-16 b6: created from the textbook-baselines study

@@ -1,0 +1,14 @@
+---
+name: Pick parents by how many instances each candidate leads
+aliases: [Pareto candidate selection, illumination]
+kind: technique
+attached_to:
+  - {to: search-from-an-archive, as: technique}
+---
+For each validation instance, record which candidates score best on it; prune candidates dominated on every instance; sample a parent in proportion to the number of instances it leads.
+
+## Sources
+- notes/items/arxiv-org-abs-2507-19457.md: GEPA select_program_candidate_from_pareto_front, remove_dominated_programs
+
+## History
+- 2026-11-16 b6: created from GEPA

@@ -14,9 +14,13 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 
 ## Implementations
 - notes/items/arxiv-org-abs-2303-11366.md: Reflexion writes a few sentences of first-person diagnosis after failed tests and puts it in the next retry's context
+- notes/items/arxiv-org-abs-2505-22954.md: Darwin Godel Machine has a model read one failed task's log and the agent's code, write a problem statement, and the agent edits itself to fix it
+- notes/items/arxiv-org-abs-2507-19457.md: GEPA has a reflection model read a few traces with feedback and write a new instruction for one module per iteration
 
 ## History
 - 2026-11-15 b1: created from Reflexion
 - 2026-11-15 s1: project content moved to consumption layer
 - 2026-11-15 b3: overlap added to memory-on-retry (Compliance Trap)
 - 2026-11-16 s2: hub review v2 applied (signed off): hub repeated-mistakes
+- 2026-11-16 b6: refined with Darwin Godel Machine; statement unchanged; a written diagnosis of one failure steers each self-edit
+- 2026-11-16 b6: refined with GEPA; statement unchanged; reflection-beats-rl-rollouts attached
