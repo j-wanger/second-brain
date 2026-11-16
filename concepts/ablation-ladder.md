@@ -17,10 +17,14 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - notes/items/arxiv-org-abs-2507-05257.md: MemoryAgentBench zero-shot control (under 4% without history vs 48.6% with) and a compute-matched comparison
 - child: distractor-probe (the ingredient is one irrelevant item)
 - child: measure-forward-transfer (the ingredient is memory of earlier tasks)
+- child: exposure-checkpoints (the ingredient is time since the evidence)
+- child: paired-noisy-variant (the ingredient is noise in the input)
 - notes/items/arxiv-org-abs-2508-00031.md: GCC adds roadmap, then log plus reads, metadata, branches one rung at a time (one run per row); it also makes more tool calls than baselines, an uncontrolled confound
+- notes/items/arxiv-org-abs-2605-12978.md: memory collapse: a raw-rollout rung for each distillation method; it often won
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
 - 2026-11-15 b1: refined with MemoryAgentBench; statement unchanged, adds compute-matched arms as a rung
 - 2026-11-15 b2: refined with GCC; statement now names extra compute (tool calls) as a second confound beside prompt changes
+- 2026-11-15 b2: memory collapse adds raw input as a required rung; PERMA children placed
 - 2026-11-15 s1: name widened from "what helps" to "what each does"; distractor-probe and measure-forward-transfer placed as children; project content moved to consumption layer

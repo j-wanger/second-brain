@@ -54,14 +54,14 @@ relations:
 ## Consumability rules (hard)
 
 - Statement: at most 40 words. No jargon that an implementation line could carry instead.
-- Body: at most 250 words. When an Implementations list grows long, keep the 8 most distinct entries and count the rest ("+12 more like these").
+- Body: at most 250 words, not counting History. Never compress or delete History lines; they are the provenance of every change. When an Implementations list grows long, keep the 8 most distinct entries and count the rest ("+12 more like these").
 - A concept that only restates another concept with a different product name is not new. Refine instead.
 
 ## Log line
 
-`{"batch": "<id>", "source": "<path>", "concept": "<slug or null>", "action": "new|refine|partial|merge|parent|none", "candidates_checked": ["<slug>", ...], "why": "<one sentence>", "store_gap": "<what the store lacked to decide, or null>"}`
+`{"batch": "<id>", "source": "<path>", "concept": "<slug or null>", "action": "new|refine|partial|merge|parent|move|none", "candidates_checked": ["<slug>", ...], "why": "<one sentence>", "store_gap": "<what the store lacked to decide, or null>"}`
 
-Write `action: none` for a source that yields no concept in scope. Write `action: hub` (with `concept: null` and the hub slug in `why`) for a hub you create, alias or merge.
+Write `action: move` when you move an implementation line from one concept to another (name both in `why`). Write `action: none` for a source that yields no concept in scope. Write `action: hub` (with `concept: null` and the hub slug in `why`) for a hub you create, alias or merge.
 
 ## Do not
 

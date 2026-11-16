@@ -30,3 +30,28 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - small-always-loaded-layer: gene: expose intent or past findings via lookup tool vs at start (proposed, unmeasured).
 - stateless-subagents: keep builders memory-free unless a gene proves otherwise; na-na found past memories did not help builders (result cited in the letta-code note).
 - verbal-reflection-on-failure: builder gene: reflect after a failed test run; test whether modern models still gain over raw test output (proposed in source, unmeasured; one prompt template).
+- exposure-checkpoints: score a memory-like gene at start right before the task vs at start then many unrelated turns, plus the absent arm, to tell a wrong gene from a diluted one (from PERMA; one extra exposure arm per gene).
+- paired-noisy-variant: hand-written messy-brief twin (omitted detail, mid-brief context switch) of planted-bug briefs; sign test isolates brief noise (from PERMA; about a day per module).
+- count-feedback-rounds: tester-gives-builder-feedback: measure feedback rounds the builder needs, with test feedback rather than an LLM simulator (from PERMA).
+- memory-timing-schedule: give every skill-like gene (test-design checklist, mutation guide) a start and an on-request variant and never merge them; check whether pi agents leave on-request skills unused (from the OpenClaw note; one cell per gene per generation).
+- pre-action-checklist: test-designer gene as a short checklist run before each test rather than prose (inferred; untested for coding).
+- grade-by-world-evidence: grader order already deterministic; keep phrase matching out of primary grading (from the OpenClaw note).
+- grader-surfaces-uncertainty: add an UNCLEAR label to the H grader rather than forcing pass/fail (about a day with the diff below).
+- diff-persistent-state: diff persistent files on the copied-out output, outside the agent box, as a contamination signal for H.
+- agent-writable-state-is-attack-surface: label gene risk: read-only knowledge genes cheap; identity genes check for leftover instructions; capability genes stay inside the H container. No anti-poisoning machinery: no attacker in scope.
+- deterministic-memory-validator: any gene letting an agent write its own memory needs owner approval or a code schema at the write boundary, not a prompt guard (OpenClaw Table 5).
+- abstract-over-concrete-memory: gene: distilled insight card, 1-2 no-specifics insights per training run, about 3 at start, varied absent/at start/on request; fits track B (from Memory Transfer Learning; one call per training run).
+- abstract-over-concrete-memory: reflective mutation: phrase proposed genes as task-agnostic habits; a code filter can reject a proposal naming a training module file or identifier.
+- independent-verifier: warning for T: an insight like "write a quick check" may make tests shallower (false validation confidence).
+- plan-as-retrieval-query: skip at na-na's pool size (tens of items); inject a fixed set instead.
+- stale-use-probe: plant one or two superseded facts (old signature, old ruling) in a memory gene with the current one elsewhere; report a separate stale-use column by grep or AST, not a judge; count stale lines in a real memory store first (from Memora; about a day; only if a memory gene stays in the search).
+- grader-surfaces-uncertainty: H grader must fail loudly when its grading setup degrades (Memora's silent judge fallback).
+- propagate-invalidation: a lesson names the files or symbols it depends on plus content hashes; a hash change sets it UNKNOWN; the code map's impact graph spreads dependent invalidation without an LLM (from STALE; about a day if a lesson store exists; only after stale lessons are shown to hurt).
+- drop-stale-before-exposure: gene: lessons at start with STALE ones filtered vs all lessons at start (inferred, untested).
+- abstain-when-unsupported: planted false premise in a builder brief (old path, retired flag, fixed bug): does the builder check or obey? (from STALE; a few hours; measures before it builds).
+- probe-recognize-resist-act: three-probe grading shape for T and H: recognise, resist the false premise, act unprompted.
+- ablation-ladder: every lessons gene gets a raw-past-episodes twin exposed the same way, as its baseline (from the memory-collapse study; one variant's run budget).
+- append-only-memory: GEPA-style reflective mutation is a consolidation loop: append-only gene proposals, no in-place rewrite of a champion's text; the archive of past variants plays the episodic store (inferred risk of improve-then-degrade across generations).
+- derive-from-raw-not-prior-summaries: the mutator sees raw failing cells, not the previous mutator's summary.
+- induce-routines-from-successes: a past-failing-tests gene holds raw examples grouped by module family, not merged general advice; consolidate on request, per family, in one pass.
+- derived-knowledge-checkable-against-origin: recompute every ledger number from raw rows in a test (memory-collapse repo pattern).

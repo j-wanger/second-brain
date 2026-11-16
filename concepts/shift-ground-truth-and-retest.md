@@ -10,6 +10,7 @@ relations:
   - {to: planted-ground-truth, type: overlaps, why: "shared: known answers make scoring exact; differs: this changes the answers between phases to measure staleness"}
   - {to: freeze-memory-before-scoring, type: borrows_from, why: "test phases run with memory frozen"}
   - {to: drop-stale-before-exposure, type: supports, why: "measures the harm stale memory does"}
+  - {to: stale-use-probe, type: overlaps, why: "shared: both measure stale memory; differs: that one plants old and new facts in one history and scores must-not-appear"}
 ---
 To learn whether stored context goes stale and hurts, learn, test with memory frozen, then change the ground truth, learn again and retest. One scored run cannot show this.
 
@@ -18,4 +19,5 @@ To learn whether stored context goes stale and hurts, learn, test with memory fr
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with planted-ground-truth
+- 2026-11-15 b2: overlap added to stale-use-probe
 - 2026-11-15 s1: project content moved to consumption layer

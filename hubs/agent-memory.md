@@ -21,7 +21,7 @@ How an agent keeps, finds and corrects what it learned across sessions.
 - note-per-item-before-answer: Take a note on each retrieved item before answering
 - abstain-when-unsupported: Say it is missing instead of inventing it
 - memory-index-retrieve-read: Memory is index, retrieve, read
-- append-only-memory: Memory only adds; nothing is overwritten
+- append-only-memory: Memory adds and retires entries; it never rewrites them
 - hybrid-retrieval: Combine keyword, semantic and entity search
 - memory-trades-accuracy-for-cost: Retrieved memory trades accuracy for cost
 - experience-copying: Agents copy retrieved past cases, errors included
@@ -29,3 +29,7 @@ How an agent keeps, finds and corrects what it learned across sessions.
 - note-what-the-record-lacks: Note only what the primary record cannot show
 - memory-timing-schedule: When memory is used is a design choice of its own
 - keep-loaded-context-small: Keep what is loaded every turn small
+- agent-writable-state-is-attack-surface: Agent-writable persistent state is an attack surface
+- plan-as-retrieval-query: Query memory with the agent's plan, not the task text
+- propagate-invalidation: A change can make dependent facts stale too
+- derive-from-raw-not-prior-summaries: Build each summary from raw records, not earlier summaries

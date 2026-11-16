@@ -14,3 +14,12 @@ How to measure whether an agent, or one part of its context, actually helps.
 - measure-forward-transfer: Measure whether earlier tasks help later ones
 - no-weighted-composite-score: Score per class, not one combined number
 - shift-ground-truth-and-retest: Change the ground truth, then retest
+- exposure-checkpoints: Ask the same task before, right after, and long after the evidence
+- paired-noisy-variant: Make clean and noisy versions of the same input
+- count-feedback-rounds: Count the feedback rounds an agent needs
+- open-output-over-multiple-choice: Multiple choice hides failures that open answers show
+- grade-by-world-evidence: Grade by evidence in the world, not the agent's words
+- grader-surfaces-uncertainty: A grader says when it cannot judge
+- diff-persistent-state: Diff persistent state before and after a run
+- stale-use-probe: Plant superseded facts and score whether they are used
+- probe-recognize-resist-act: Probe knowing, resisting and acting separately
