@@ -1,5 +1,6 @@
 ---
 name: Small per-test flake rates make most full runs red
+status: dropped
 kind: finding
 attached_to:
   - {to: checks-judged-by-action, as: evidence+}
@@ -11,3 +12,4 @@ At 0.1% flake per test and 10,000 runs a day, a team chases 10 flakes daily. Wit
 
 ## History
 - 2026-11-16 b32: created from the Google SWE book ch. 23
+- 2026-11-16 f-b32: dropped (verifier b32, logs 4229 and 4233): the ch. 11 example and the note's 5,000-case figures are calculations from assumed rates, not measurements; now an unmeasured gloss on the ch. 23 entry in checks-judged-by-action

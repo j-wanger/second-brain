@@ -8,14 +8,15 @@ hubs:
 relations:
   - {to: abstain-when-unsupported, type: supports, why: an unresolved conflict is a case to flag rather than answer confidently}
   - {to: append-only-memory, type: supports, why: keeping all versions lets a later check choose among them}
+  - {to: state-precedence-between-instruction-files, type: overlaps, why: "both choose among stored guidance that disagrees; that idea covers instruction files loaded together, ranked by stated precedence"}
 ---
 A stored memory is valid for a query only if it is current, true and applies to the query's condition. Newest-wins is right only for real updates; a later false claim must not overwrite a fact, and conditional values coexist.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2605-20926.md: MemConflict plants dynamic (true update), static (false later claim) and conditional (value per condition) conflicts, and scores whether systems notice them
 - notes/items/arxiv-org-abs-2606-30306.md: always-on survey's skill shadowing: a stored procedure that once worked is reused after the goal changed, without re-testing (applicability lost)
-- notes/items/docs-claude-com-en-docs-claude-code-memory.md: instruction files from several levels are concatenated without resolving conflicts, so the agent may pick one arbitrarily; an audit command looks for stale or contradictory instructions (unmeasured)
 - notes/items/docs-github-com-en-copilot-concepts-agents-copilot-memory.md: seeded wrong memories were corrected by citation checks and votes, reported only qualitatively on a simulated pool
+- notes/items/gh-basicmachines-co-basic-memory.md: recall is filtered by repository metadata so one checkout never sees another branch's notes, keeping memories to the query's condition (unmeasured)
 - notes/items/gh-openclaw-openclaw.md: user directives are dated and marked active or superseded, superseded in place rather than appending a contradiction (unmeasured)
 
 ## History
@@ -26,3 +27,5 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - 2026-11-16 b31: refined with the Claude Code memory docs; statement unchanged
 - 2026-11-16 b31: refined with the Copilot Memory docs; statement unchanged
 - 2026-11-16 b31: refined with OpenClaw; statement unchanged
+- 2026-11-16 f-b31: Claude Code memory docs line moved to the new partial idea state-precedence-between-instruction-files (verifier b31, log 4039: conflicting instruction files are not this idea's query-fitness test); overlaps relation added; statement unchanged
+- 2026-11-16 f-b31: refined with Basic Memory, moved from a Sources line on retrieval-gate-named-rejections (verifier b31, log 4085: a repo filter applies to the query's condition); statement unchanged

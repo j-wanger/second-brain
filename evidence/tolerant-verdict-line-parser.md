@@ -1,5 +1,6 @@
 ---
 name: Parse a prose verdict tolerantly in code, not with a model
+status: dropped
 kind: technique
 attached_to:
   - {to: deterministic-baseline-first, as: technique}
@@ -11,3 +12,4 @@ Keep reviewer output as free prose ending in one fixed verdict line, and make th
 
 ## History
 - 2026-11-16 b32: created from "Let Me Speak Freely?"
+- 2026-11-16 f-b32: dropped (verifier b32, log 4275): it is the note's fix for one project's verdict parser, cited with that project's own review-ledger counts; it stays only as the project's applies.md line

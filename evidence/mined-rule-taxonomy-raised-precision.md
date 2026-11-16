@@ -1,5 +1,6 @@
 ---
 name: A rule taxonomy mined from past reviews raised reviewer precision
+status: dropped
 kind: finding
 attached_to:
   - {to: induce-routines-from-successes, as: evidence+}
@@ -11,3 +12,4 @@ Training an LLM code reviewer with a taxonomy of 219 rules in about 40 categorie
 
 ## History
 - 2026-11-16 b32: created from BitsAI-CR
+- 2026-11-16 f-b32: dropped (verifier b32, log 4276): a fine-tuning taxonomy mined from human review comments is not an agent organizing its own successful runs into lessons; no idea covers structuring a reviewer's training data by mined rules

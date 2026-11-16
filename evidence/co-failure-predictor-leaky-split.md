@@ -1,5 +1,6 @@
 ---
 name: A co-failure predictor scored well under a split that leaks tests
+status: dropped
 kind: finding
 attached_to:
   - {to: holdout-matches-the-claim, as: evidence+}
@@ -11,3 +12,4 @@ Predicting which flaky tests co-fail from static similarity reached mean R² 0.7
 
 ## History
 - 2026-11-16 b32: created from Systemic Flakiness
+- 2026-11-16 f-b32: dropped (verifier b32, log 4298): the leak's effect on the scores is the note's inference, not a measurement; now a case-to-avoid counted entry on holdout-matches-the-claim

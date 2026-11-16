@@ -1,5 +1,6 @@
 ---
 name: Ask a judge for True or False per item, not a score
+status: dropped
 kind: technique
 attached_to:
   - {to: independent-verifier, as: technique}
@@ -11,3 +12,4 @@ Have the checking model return True or False for each item, such as each review 
 
 ## History
 - 2026-11-16 b32: created from RovoDev Code Reviewer
+- 2026-11-16 f-b32: dropped (verifier b32, log 4305): a binary judge output format does not separate the checker from the maker; no idea covers a judge's output format

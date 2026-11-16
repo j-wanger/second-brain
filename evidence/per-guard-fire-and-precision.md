@@ -3,15 +3,17 @@ name: "Report each guard's fires and precision, not a bundle score"
 kind: technique
 attached_to:
   - {to: checks-judged-by-action, as: technique}
+  - {to: scaffolding-expires-with-the-model, as: technique}
 ---
 Report each guard's fire count and precision separately rather than one score for the bundle; a guard that never fires, or whose fires are later overridden, is a removal candidate.
 
 ## Sources
 - notes/items/arxiv-org-abs-2607-07405.md: the note's lesson from the per-gate audit
 - notes/items/arxiv-org-abs-2608-23550.md: recommendation: log when each rule would have applied; the note adds that a tool-held rule that never fires in a month is a deletion candidate
-- notes/items/arxiv-org-abs-2611-03434.md: a use gate beside the outcome gate: a guard that never fires over N runs is a removal candidate, counted from transcripts (the note's application; unmeasured)
+- notes/items/arxiv-org-abs-2611-03434.md: a use gate beside the outcome gate: a guard that never fires over N runs is a removal candidate, counted from transcripts (the note's application; unmeasured); against it, zero fires in N runs still allows a rate near 3/N, so a guard against an irreversible event is not removed for catching nothing (scaffolding-expires-with-the-model bound)
 
 ## History
 - 2026-11-16 b33: created from Reason Less, Verify More
 - 2026-11-16 b33: Sources line added from When Do Not Is Not Deny
 - 2026-11-16 m-b31: Sources line from CLEO, merged from never-firing-guard-is-removal-candidate (b34 lane duplicate of this b33 technique)
+- 2026-11-16 f-b34: also attached to scaffolding-expires-with-the-model as a technique, with a note against its zero-count bound (verifier b34, log 4515, on the CLEO rule merged in from never-firing-guard-is-removal-candidate: a guard that never fires has no unacted findings, so removal of unused aids is its home)

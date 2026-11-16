@@ -19,7 +19,7 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md: d0 cut tools that made thinking choices (plan, join finding, a syntax pre-check the database already did), since each model update meant re-calibrating them; it kept tools that act (unmeasured)
 - bound: notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md: safety came from the sandbox, not the cut tools; keep the isolation layer (unmeasured)
 - bound: notes/items/doi-org-10-1001-jama-1983-03330370053031.md: zero hits in n chances still allows a rate near 3/n, so a guard against an irreversible event is not removed for catching nothing (unmeasured)
-- +4 more like these: notes/items/arxiv-org-abs-2603-29919.md (obsolete rules); notes/items/arxiv-org-abs-2607-10113.md (weaker backbones gain more); notes/items/arxiv-org-abs-2611-03434.md; notes/items/arxiv-org-abs-2605-10039.md (rule-file compliance 12.8 points apart across models)
+- +4 more like these: notes/items/arxiv-org-abs-2603-29919.md (obsolete rules); notes/items/arxiv-org-abs-2607-10113.md (weaker backbones gain more; graded C, suggestive only); notes/items/arxiv-org-abs-2611-03434.md; notes/items/arxiv-org-abs-2605-10039.md (rule-file compliance 12.8 points apart across models)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -45,3 +45,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 b32: refined with SkillReducer; statement unchanged
 - 2026-11-16 b34: Implementations line from CLEO; the list passed 8 lines, so the skill-library line joined the overflow count; statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 f-b32: 2607-10113 counted entry gets back '(graded C, suggestive only)' (verifier b32, log 4323: moving it into the count dropped its evidence-strength qualifier); statement unchanged

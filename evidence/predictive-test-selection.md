@@ -1,5 +1,6 @@
 ---
 name: Select tests per change with a learned failure score
+status: dropped
 kind: technique
 attached_to:
   - {to: cost-beside-accuracy, as: technique}
@@ -11,3 +12,4 @@ Score each (change, dependent test) pair for failure probability with gradient-b
 
 ## History
 - 2026-11-16 b32: created from Predictive Test Selection
+- 2026-11-16 f-b32: dropped (verifier b32, log 4258): a learned test selector is not a way to report cost beside accuracy; no idea covers selecting checks per change

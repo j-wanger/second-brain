@@ -12,14 +12,14 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 ## Implementations
 - Article: notes framed as predictions
 - notes/items/arxiv-org-abs-2505-16067.md: memory-management study charges each task's outcome to the record it retrieved and deletes low scorers after n uses
-- notes/items/arxiv-org-abs-2508-06433.md: Memp keeps hit and success counts per procedure and deletes any with 3+ hits under 50% success; more retrieved items help, plateau, then hurt
+- notes/items/arxiv-org-abs-2508-06433.md: Memp counts hits and successes per procedure and deletes any with 3+ hits under 50% success; more retrieved items help, plateau, then hurt
 - notes/items/arxiv-org-abs-2605-12978.md: memory-collapse study: utility rises, peaks, then falls as lessons accumulate; pruning whole entries beat append-only (64.0 vs 50.0)
-- notes/items/gh-coldteadotai-abide.md: Abide lists rules checked 20 or more times that never fired, and switches off rules that never decide or fire on 60% of hunks
-- notes/items/arxiv-org-abs-2608-14036.md: a skill should stay only if paired runs show it beats its absence, since each adds its own misapplication mode (unmeasured)
+- notes/items/gh-coldteadotai-abide.md: Abide lists rules checked 20+ times that never fired, and switches off rules that never decide or fire on 60% of hunks
+- notes/items/arxiv-org-abs-2608-14036.md: a skill stays only if paired runs show it beats its absence; each adds its own misapplication mode (unmeasured)
 - notes/items/arxiv-org-abs-2607-10113.md: survey patterns: focused skill libraries beat comprehensive ones, even subsets; prune and merge are load-bearing at moderate size, monotonic growth the common failure (graded B/C, second-hand)
-- notes/items/arxiv-org-abs-2608-03392.md: more retained experience is not necessarily better; pruning sometimes beats accumulation, and items with small or negative removal contribution go up for retirement (survey, second-hand)
-- bound: notes/items/arxiv-org-abs-2610-11007.md: transcripts show compliance and harm of loaded rules but never their gain, and deleting the most-ignored rule is blind to value; retire by measured gain (theory)
-- +3 more like these: notes/items/gh-kunchenguid-backpass.md (outcome unchecked; avoid); notes/items/gh-letta-ai-letta-code.md (avoid); notes/items/gh-nousresearch-hermes-agent.md
+- notes/items/arxiv-org-abs-2608-03392.md: more retained experience is not always better; pruning sometimes beats accumulation; items with small or negative removal contribution become retirement candidates (survey, second-hand)
+- bound: notes/items/arxiv-org-abs-2610-11007.md: transcripts show compliance and harm of loaded rules but never their gain; deleting the most-ignored rule is blind to value; retire by measured gain (theory)
+- +4 more like these: notes/items/gh-kunchenguid-backpass.md (outcome unchecked; avoid); notes/items/gh-letta-ai-letta-code.md (avoid); notes/items/gh-nousresearch-hermes-agent.md; notes/items/arxiv-org-abs-2610-07757.md (almost all observed practice; no outcome measured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -44,3 +44,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-16 b31: refined with Hermes Agent (counted line: no eval of whether the learning loop improves outcomes, the case to avoid); statement unchanged
 - 2026-11-16 b31: retire-unused-skills-by-age (technique) attached from Hermes Agent; statement unchanged
 - 2026-11-16 b32: few-tests-ever-catch-breaks (evidence+) attached from the Google SWE book ch. 23; statement unchanged
+- 2026-11-16 f-b33: refined with RepoNorm (counted line), replacing the dropped finding norm-package-mostly-observed-practice (verifier b33, log 4471: a composition count measures no outcome); 2608-03392, Abide, Memp, 2608-14036 and 2610-11007 lines reworded shorter for room, content kept; statement unchanged

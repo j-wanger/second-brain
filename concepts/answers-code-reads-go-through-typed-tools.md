@@ -17,7 +17,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - bound: notes/items/gh-tintinweb-pi-subagents.md: structured output is a tool whose input schema is the caller's, but the platform cannot force the call, so it relies on validation errors and one retry prompt
 - notes/items/gh-mattpocock-sandcastle.md: answers come as the last tagged block in stdout, validated strictly against a schema with no tolerant parsing, and a failure carries the session id for a resume (the text route, hardened; unmeasured)
 - notes/items/arxiv-org-abs-2608-09290.md: the filter must call one of two tools, analysis field first; the order is called load-bearing (unmeasured)
-- +4 more like these: notes/items/arxiv-org-abs-2610-33389.md; notes/items/boundaryml-com-blog-schema-aligned-parsing.md (refuse only when two locations name different allowed values); notes/items/alignment-openai-com-scaling-code-verification.md (strict verdict schema in a plugin; core parses free text); notes/items/gh-tintinweb-pi-subagents.md (schema-less children get a text-only plea; avoid, unmeasured)
+- +4 more like these: notes/items/arxiv-org-abs-2610-33389.md; notes/items/boundaryml-com-blog-schema-aligned-parsing.md (the text route, hardened: refuse only when two locations name different allowed values); notes/items/alignment-openai-com-scaling-code-verification.md (strict verdict schema in a plugin; core parses free text); notes/items/gh-tintinweb-pi-subagents.md (schema-less children get a text-only plea; avoid, unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -42,3 +42,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b34: Implementations line from OneCodeReviewBench; statement unchanged
 - 2026-11-16 b34: Implementations line from the schema-aligned parsing study; the list passed 8 lines, so the OneCodeReviewBench line joined the overflow count; statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 f-b34: boundaryml counted entry labelled 'the text route, hardened' like the sandcastle line (verifier b34, log 4564: a lenient text-parsing rule is the alternative route, not an unmarked implementation); statement unchanged

@@ -16,13 +16,12 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 ## Implementations
 - notes/items/arxiv-org-abs-2409-07429.md: AWM induces per-site workflow files from judged-successful trajectories, by LM prompt or by rule-based dedupe
 - notes/items/arxiv-org-abs-2508-06433.md: Memp builds procedures (scripts, trajectories or both) from past runs, retrieved by task similarity; GPT-4o-built memory lifted Qwen2.5-14B
-- bound: notes/items/letta-com-blog-skill-learning.md: success-only skills miss the failure modes that feedback-informed skills record (unmeasured)
 - bound: notes/items/arxiv-org-abs-2604-14004.md: Memory Transfer Learning distills failed runs too (labelled FAIL); gains held, failure insights not isolated
 - bound: notes/items/arxiv-org-abs-2605-12978.md: memory collapse: lessons from perfect input decayed under streamed updates; mixed families sped it
 - bound: notes/items/arxiv-org-abs-2606-04329.md: MPBench: experience-to-procedure is a write channel; a planted step in a trace becomes a reusable skill with no validation
 - bound: notes/items/arxiv-org-abs-2608-08311.md: Ouroboros pattern register turns recurring failures into error class, root cause and structural fix; its CL-Bench result shows stale lessons and wrong-domain retrieval
 - notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md: the model writes its own successes and mistakes back into the skill; inside scored runs this leaks evaluation results into context (unmeasured)
-- +7 more like these: notes/items/gh-rtk-ai-rtk.md (fail-then-succeed command pairs mined into rules, unmeasured); notes/items/arxiv-org-abs-2509-19349.md (periodic summaries of results become prompt recommendations, unmeasured); notes/items/gh-sentient-agi-evoskill.md (skill folders, not a tuned prompt); notes/items/arxiv-org-abs-2607-10113.md (verified skills beat unverified self-generated ones; graded survey patterns, second-hand); notes/items/gh-anthropics-skills.md (repeated helper bundled); notes/items/arxiv-org-abs-2504-07952.md (cheatsheet rewritten after each query); notes/items/codescene-com-blog-case-study-refactoring-at-scale-with-agents.md (recipes with failed attempts, unmeasured)
+- +7 more like these: notes/items/gh-rtk-ai-rtk.md (fail-then-succeed command pairs mined into rules, unmeasured); notes/items/arxiv-org-abs-2509-19349.md (periodic summaries of results become prompt recommendations, unmeasured); notes/items/gh-sentient-agi-evoskill.md (skill folders, not a tuned prompt); notes/items/arxiv-org-abs-2607-10113.md (curated or verified skills beat unverified self-generated ones; write-time abstraction beats read-time summarization; graded survey patterns, second-hand); notes/items/gh-anthropics-skills.md (repeated helper bundled); notes/items/arxiv-org-abs-2504-07952.md (cheatsheet rewritten after each query); notes/items/codescene-com-blog-case-study-refactoring-at-scale-with-agents.md (recipes with failed attempts, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with capture-now-organize-later
@@ -51,3 +50,5 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 b32: mined-rule-taxonomy-raised-precision (evidence+) attached from BitsAI-CR; statement unchanged
 - 2026-11-16 b34: Implementations line from the CodeScene refactoring case (counted in the overflow); statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 f-b32: 2607-10113 counted-entry gloss gets back 'curated or' and 'write-time abstraction beats read-time summarization' (verifier b32, log 4207: the b32 refine dropped another source's separate claim for room); statement unchanged
+- 2026-11-16 f-b32: verifier-logs-raised-skill-gain attached as evidence- (verifier b32, log 4206: failure-informed skills beat success-pattern skills by 6.7 points); the Letta bound line it duplicated removed; statement unchanged

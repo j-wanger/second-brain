@@ -10,6 +10,7 @@ When stored facts change or disagree, the agent acts on the old, false or wrong-
 - drop-stale-before-exposure
 - memory-fit-for-use
 - propagate-invalidation
+- state-precedence-between-instruction-files
 
 ## Also relevant
 - abstain-when-unsupported
