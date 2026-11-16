@@ -15,7 +15,7 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 ## Implementations
 - notes/items/gh-google-research-rrsi.md: RRSI drafts two candidates per round in git worktrees, screens them, scores both on the full evolve set and fast-forwards to an admissible winner; the incumbent is always a commit
 - notes/items/gh-human-agent-society-reef.md: a publish rule of wins minus losses above a margin has no error control and will promote noise on small task sets (unmeasured; the case to avoid)
-- notes/items/gh-jennyzzt-dgm.md: letting the agent rewrite its whole harness drives both cost and objective hacking; a bounded edit space keeps runs comparable and cheap (unmeasured)
+- bound: notes/items/gh-jennyzzt-dgm.md: letting the agent rewrite its whole harness drives both cost and objective hacking; a bounded edit space keeps runs comparable and cheap (unmeasured)
 - notes/items/gh-microsoft-skillopt.md: a cap on edits per step (default 4, decaying to 2) works like a learning rate; surplus edits are ranked and the top ones kept (unmeasured)
 - notes/items/gh-microsoft-skillopt.md: the gate accepts any strictly higher mean on a small selection split, with no significance test (the note's judgement; the case to avoid)
 
@@ -27,3 +27,4 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-16 b21: one-component-edit-gate (technique) attached from dsh-soul; statement unchanged
 - 2026-11-16 b21: refined with the DGM repo; statement unchanged
 - 2026-11-16 b22: refined with SkillOpt (two lines); statement unchanged
+- 2026-11-16 f-b21: DGM line made a bound (verifier b21: the source argues for bounding what may be edited, against keeping the edit space open); statement unchanged

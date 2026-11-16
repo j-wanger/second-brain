@@ -35,3 +35,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-16 b22: Sources line on credentials-held-by-proxy from OpenShell; statement unchanged
 - 2026-11-16 b22: refined with Symphony (adapters, and its high-trust reference setup as the case to avoid); the lgtm and Symphony lines folded into a counted line for room; statement unchanged
 - 2026-11-16 b22: refined with OpenHands (counted line); statement unchanged
+- 2026-11-16 f-b21: private-config-for-agent-cli detached (verifier b21: the key stays in the agent's environment, so it is not kept out of context); statement unchanged

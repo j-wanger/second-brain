@@ -16,7 +16,6 @@ When several agents work on one task, only one of them changes the work. Each ac
 - notes/items/cognition-ai-blog-dont-build-multi-agents.md: a big model describing edits for a small model to apply was fragile, since small ambiguities produced wrong edits; one model now decides and edits in one action (unmeasured)
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench gives two peer agents compatible features on overlapping code and compares them with one solo agent doing both; the second agent cost more than it added
 - notes/items/gh-championswimmer-pi-subagent-manager.md: a proposed tester session beside the builder, read-and-run only, whose messages reach the builder mid-run or between turns (unmeasured)
-- notes/items/gh-dagger-container-use.md: each parallel agent writes only its own container and its own branch in a hidden fork; the user's checkout is never written, and merging is the user's review in git (unmeasured)
 - notes/items/gh-nanocoai-nanoclaw.md: host and agent exchange work through two single-writer stores per session: the host writes the inbox, the agent writes the outbox (unmeasured)
 
 ## History
@@ -30,3 +29,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-16 b14: refined with pi-subagent-manager; statement unchanged
 - 2026-11-16 b21: refined with container-use; statement unchanged
 - 2026-11-16 b22: refined with a personal chat-agent repo; statement unchanged
+- 2026-11-16 f-b21: container-use line removed (verifier b21: it isolates parallel writers in separate containers and branches for a human to merge, not one writer per task); statement unchanged

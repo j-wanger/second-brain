@@ -19,3 +19,4 @@ When a search over programs or prompts keeps memory of past candidates, store na
 ## History
 - 2026-11-16 b19: created from ExpEvolve; no idea held what a search should remember about its candidates (search-from-an-archive covers parent choice, induce-routines-from-successes covers lessons from successes without a score test)
 - 2026-11-16 b22: refined with SICA; statement unchanged
+- 2026-11-16 f-b21: stall-slot-for-untried-component (technique) attached, moved from search-from-an-archive (verifier b21); statement unchanged

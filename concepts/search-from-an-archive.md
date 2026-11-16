@@ -21,7 +21,7 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - notes/items/arxiv-org-abs-2510-09023.md: an attack search keeps a MAP-Elites grid binned by length and diversity, one elite per cell, and a mutator sees eight sampled past candidates with scores
 - notes/items/arxiv-org-abs-2506-13131.md: AlphaEvolve keeps programs in a MAP-Elites grid mixed with islands, has a cheap model propose in volume and a stronger one rarely, and co-evolves its prompts scored by the same evaluator
 - notes/items/arxiv-org-abs-2509-19349.md: ShinkaEvolve keeps an island archive, samples parents by weight and, when no correct program exists, repairs an incorrect one; it reached circle packing in fewer than 150 evaluations
-- +4 more like these: notes/items/gh-algorithmicsuperintelligence-openevolve.md (island grids, unmeasured); notes/items/gh-human-agent-society-reef.md (archive committed per step); notes/items/gh-jennyzzt-dgm.md (selector bugs, avoid); notes/items/gh-microsoft-skillopt.md (no archive)
+- +3 more like these: notes/items/gh-algorithmicsuperintelligence-openevolve.md (island grids, unmeasured); notes/items/gh-human-agent-society-reef.md (archive committed per step); notes/items/gh-microsoft-skillopt.md (no archive)
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine; no hub's problem fits (closest store-fills-with-the-wrong-things); proposal self-improvement-stalls
@@ -47,3 +47,5 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 b21: DGM repo study added to the DGM Implementations line (patch-chain lineage) and the counted line (unchecked selection code); statement unchanged
 - 2026-11-16 f-b20: pure-function-selection-rules (technique) attached from OpenEvolve (verifier b20, log 2433: the strategy boundary was logged as a refine but not stored); statement unchanged
 - 2026-11-16 b22: hill-climbed-skill-beat-gepa-claim (evidence-) attached and refined (counted line) from SkillOpt; statement unchanged
+- 2026-11-16 f-b21: stall-slot-for-untried-component moved to search-memory-as-tested-factors (verifier b21: RRSI keeps no archive and draws no parents); statement unchanged
+- 2026-11-16 f-b21: DGM selector-bug entry removed from the counted line (verifier b21: a defect in an unused selector is not an instance of improving only the current best); statement unchanged
