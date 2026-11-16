@@ -61,3 +61,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b18: refined with Engineering Reliable Coding Agents; statement unchanged
 - 2026-11-16 b18: shortcut-judges-weakest-on-recall (evidence+) attached from Shortcutting the Fix; statement unchanged
 - 2026-11-16 b18: runtime-evidence-beat-transcript-detector (evidence+) attached from BenchShield; statement unchanged
+- 2026-11-16 b20: Sources line on probe-reads-back-isolation-settings from sandbox-runtime; statement unchanged

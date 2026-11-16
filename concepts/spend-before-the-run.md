@@ -24,3 +24,4 @@ Do not stop a live run on a predicted failure to cold-restart it; within a hard 
 - 2026-11-16 b14: refined with pi-subagent-manager; statement unchanged
 - 2026-11-16 f-b13: one-restoration-tripled-recovery detached (verifier b13: no cold-restart arm in the source, so it does not test the statement); statement unchanged
 - 2026-11-16 b16: overlaps relation to match-compute-to-difficulty (Snell et al. on test-time compute); statement unchanged
+- 2026-11-16 b20: stall-watchdog-killed-or-hung (evidence+) attached from the agent stall-watchdog issue; statement unchanged

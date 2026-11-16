@@ -13,13 +13,12 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 
 ## Implementations
 - notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md: ggshield's pre-push scan prints a skip message and returns 0 when it cannot get the commit range (the case to avoid)
-- notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md: chained hooks share stdin; if an earlier hook drains it, the scan sees an empty push and passes (the case to avoid; inferred, untested)
 - notes/items/gh-awslabs-git-secrets.md: git-secrets' scan flag -I skips binary files without reporting them (the case to avoid)
 - notes/items/gh-kensuh-open-agent-harness.md: missing CI is labelled unverified and blocks the land unless a reason is recorded for that exact head (unmeasured)
 - notes/items/doi-org-10-1145-2950290-2950361.md: a static test selector runs any test that has no dependency record, so missing data selects more rather than less
 - notes/items/arxiv-org-abs-2604-28031.md: DriftBench's monitor reads an unparseable reply as no violations and cuts the proposal at 3,000 characters (the case to avoid)
 - notes/items/gh-carlrannaberg-claudekit.md: the stop test check prints advice and exits 0 on timeout, so a slow suite never blocks (the case to avoid)
-- +6 more like these: notes/items/gh-clirimajeti-codemyrules.md (crashed linter counts as clean; avoid); notes/items/gh-openqodex-openqodex.md (gate abstains on incomplete review; avoid); notes/items/cs-cornell-edu-legunsen-pubs-belletal18deflaker-pdf.md (error cost sets fail direction, unmeasured); notes/items/gh-swe-agent-swe-agent-tree-main-tools-review-on-submit-m.md (error exits skip review; avoid); notes/items/arxiv-org-abs-2607-25398.md (must-not checks pass on missing input; avoid, inferred); notes/items/arxiv-org-abs-2609-11028.md (grader crash or timeout must fail closed, unmeasured)
+- +10 more like these: notes/items/gh-anthropics-sandbox-runtime.md (invalid settings file is a hard error); notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md (drained stdin passes; avoid, inferred); notes/items/gh-anthropics-claude-code-action.md (unlisted tools denied headless; classifier posts all without a key, avoid); notes/items/gh-clirimajeti-codemyrules.md (crashed linter counts as clean; avoid); notes/items/gh-openqodex-openqodex.md (gate abstains on incomplete review; avoid); notes/items/cs-cornell-edu-legunsen-pubs-belletal18deflaker-pdf.md (error cost sets fail direction, unmeasured); notes/items/gh-swe-agent-swe-agent-tree-main-tools-review-on-submit-m.md (error exits skip review; avoid); notes/items/arxiv-org-abs-2607-25398.md (must-not checks pass on missing input; avoid, inferred); notes/items/arxiv-org-abs-2609-11028.md (grader crash or timeout must fail closed, unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -46,3 +45,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b18: refuse-over-cap-not-truncate (technique) attached from System1-Arena; statement unchanged
 - 2026-11-16 f-b18: counted-line glosses shortened for room (some detail cut); statement unchanged
 - 2026-11-16 f-b18: refined with HANDBOOK.md (counted line, case to avoid) and BenchShield's I5 (counted line) (verifier b18 missed items: both had been folded into technique Sources lines); statement unchanged
+- 2026-11-16 b20: refined with the Claude Code GitHub Action (two instances, counted); ggshield chained-hooks line moved into the counted line to fit the body cap; statement unchanged
+- 2026-11-16 b20: refined with sandbox-runtime; statement unchanged

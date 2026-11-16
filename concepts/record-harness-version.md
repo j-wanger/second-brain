@@ -47,3 +47,6 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 f-b17: Terminal-Bench 2.0 bound line removed (verifier b17: an unmeasured claim that the model matters more than the scaffold is not a case where recording the harness version fails); statement unchanged
 - 2026-11-16 b19: refined with the reasoning-effort economics paper; statement unchanged
 - 2026-11-16 b19: refined with the instruction-stack census (counted line; tail glosses shortened for room, content kept); harness-input-dwarfs-prompt, instruction-stacks-change-between-releases and capture-first-model-request attached; statement unchanged
+- 2026-11-16 b20: one-gate-zeroed-the-harness (evidence+) and transfer-snapshot-fresh-baseline (technique) attached from the continual harness-evolution paper; statement unchanged
+- 2026-11-16 b20: waste-varies-by-task-and-harness (evidence+) attached from the token-waste paper; statement unchanged
+- 2026-11-16 b20: Sources line on log-compaction-per-run from How Compaction Works in Pi; statement unchanged

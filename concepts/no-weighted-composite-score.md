@@ -41,3 +41,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-16 b16: refined with SWE-Effi; statement unchanged
 - 2026-11-16 b16: Implementations list passed 8 lines; testdesiderata and scc lines moved to a counted tail, content kept
 - 2026-11-16 b18: timed-out-runs-still-passed (evidence+) attached from Harness or Model?; statement unchanged
+- 2026-11-16 b20: evolved-prompts-mixed-per-benchmark (evidence+) attached from OpenEvolve; statement unchanged

@@ -19,3 +19,4 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - 2026-11-16 s2: hub review v2 applied (signed off): hub stale-or-conflicting-facts
 - 2026-11-16 b11: obsolete-tests-outlive-their-code (evidence+), classify-deleted-test-on-parent and retired-reference-trace-rule (techniques) attached from Understanding Test Deletion; statement unchanged
 - 2026-11-16 b15: stop-reuse-at-first-input-mismatch (technique) attached from tintinweb/pi-subagents; statement unchanged
+- 2026-11-16 b20: Sources line on stop-reuse-at-first-input-mismatch from OpenEvolve; statement unchanged

@@ -13,8 +13,10 @@ When one label dominates the data, a classifier can score high accuracy or F1 by
 ## Implementations
 - notes/items/arxiv-org-abs-2602-05465.md: a flaky-test study prints all-flaky and random baselines beside each model's score, and reports MCC
 - notes/items/arxiv-org-abs-2505-20411.md: SWE-rebench reports a labeller's test-patch correctness at 67% accuracy with no majority-class baseline; the note calls it near chance on a skewed split (the case to avoid)
+- notes/items/conf-researchr-org-details-ase-2024-ase-2024-industry-showcase-5-the-importance-.md: on 217,503 flaky against 2,320 real failures, reports the miss rate on the rare class beside precision
 
 ## History
 - 2026-11-16 b12: created from the LLM flaky-test classification study; no idea names the trivial predictor on skewed data (cost-beside-accuracy's baselines are budget-matched systems)
 - 2026-11-16 b16: refined with SWE-rebench; statement unchanged
 - 2026-11-16 b18: random-policy-difficulty-check (technique) attached from System1-Arena; statement unchanged
+- 2026-11-16 b20: refined with the Chromium execution-failure flakiness paper; precise-flake-classifier-missed-faults (evidence+) attached; statement unchanged

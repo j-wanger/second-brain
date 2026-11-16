@@ -1,0 +1,95 @@
+{
+ "source": "notes/items/gh-algorithmicsuperintelligence-openevolve.md",
+ "in_scope": true,
+ "summary": "A code read of OpenEvolve, an open AlphaEvolve clone that evolves programs with LLM diffs, MAP-Elites islands and cascade evaluation.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "LLM evolutionary search keeps diversity with per-island MAP-Elites grids, a global elite archive, a 20/70/10 explore/exploit/random parent split, and ring migration of top 10% every 50 generations; unmeasured here.",
+   "quote": "Every 50 island generations the top 10% of each island copy to its two ring neighbours (`migrate_programs`). Migrants never migrate again.",
+   "limits": "Unmeasured; note argues a cell flips on one noisy higher score.",
+   "candidates": [
+    "search-from-an-archive",
+    "weighted-parents-and-bandit-beat-greedy",
+    "best-of-archive-climbs-on-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write selection, archive and eviction rules as pure functions over a frozen snapshot returning a decision; one owner alone mutates state and validates every decision, so rules are swappable and unit-testable.",
+   "quote": "Users replace admit, replace_cell, archive, evict and migrate rules with pure functions over a frozen snapshot. The database alone mutates state and validates every decision.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Cascade evaluation: a cheap first stage with thresholds 0.5, 0.75 and 0.9 gates later stages so bad children are rejected early.",
+   "quote": "`evaluate_stage1` runs first, with thresholds 0.5, 0.75 and 0.9 gating stages 2 and 3, so cheap filters reject bad children early.",
+   "limits": null,
+   "candidates": [
+    "staged-evaluation",
+    "grading-cascade",
+    "strong-signal-skip"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluators return artifacts such as stderr or failure text, which are fed into the next mutation prompt through a security filter.",
+   "quote": "Evaluators may return \"artifacts\" such as stderr or failure text. `prompt/sampler.py` feeds these back into the next prompt",
+   "limits": null,
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "structured-validation-feedback",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Key checkpoints by an evaluation id and a config digest (secrets removed); on resume refuse to merge runs whose config changed.",
+   "quote": "Its checkpoints are atomic and keyed by an `evaluation_id` and a config digest with API keys removed.",
+   "limits": null,
+   "candidates": [
+    "stop-reuse-at-first-input-mismatch",
+    "record-harness-version",
+    "bounded-resume-packet"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Evolved prompts reported +6.4 points overall on GEPA benchmarks, with HoVer down 0.9 points.",
+   "quote": "The README reports +6.4 points overall, with HoVer going down 0.9 points.",
+   "limits": "Whether evolution and reporting used disjoint data is unverified.",
+   "candidates": [
+    "validation-overstates-held-out-gain",
+    "aggregate-hides-opposite-type-effects"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Seeding the sampler does not make an LLM-driven search reproducible: model outputs are not seeded, so a 'fully deterministic' claim fails.",
+   "quote": "Only sampling is seeded (seed 42); LLM outputs are not, so runs are not reproducible.",
+   "limits": "Inferred from the code.",
+   "candidates": [
+    "temperature-zero-answers-flip"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Novelty gate: embedding cosine check against the island, and above 0.99 an LLM judge decides novel or not; off by default.",
+   "quote": "an embedding cosine check against the island. Above the 0.99 threshold, an LLM judge decides NOVEL or NOT_NOVEL",
+   "limits": "Off by default; unmeasured.",
+   "candidates": [
+    "novelty-rejection-before-evaluation",
+    "embedding-filter-beat-judge-add"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Per-island system messages let islands carry different standing instructions, searching two context families in parallel.",
+   "quote": "Per-island system messages are supported, so islands can carry different instructions.",
+   "limits": "Unmeasured.",
+   "candidates": []
+  }
+ ],
+ "none_reason": null
+}

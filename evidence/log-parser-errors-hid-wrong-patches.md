@@ -8,6 +8,8 @@ A benchmark's log parsers misread about 54% of annotated instances, hiding 64 mo
 
 ## Sources
 - notes/items/arxiv-org-abs-2506-09289.md: UTBoost; per-repo regex parsers; the fix keeps a queue of recent log lines and searches backward for the real test name when a match is not one
+- notes/items/ddkang-substack-com-p-swe-bench-verified-is-flawed-despite.md: the post's account; one Django task had 55 PASS_TO_PASS tests misread from docstring lines; the fixed parser is still heuristic
 
 ## History
 - 2026-11-16 b16: created from UTBoost
+- 2026-11-16 b20: Sources line from the UTBoost post

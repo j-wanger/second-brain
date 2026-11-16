@@ -1,0 +1,69 @@
+{
+ "source": "notes/items/gh-antfu-dev-container.md",
+ "in_scope": true,
+ "summary": "A code read of antfu/dev-container, which cages agent containers on an internal network behind a mitmproxy broker that holds secrets and swaps placeholders at egress.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Put agent services only on an internal Docker network; a broker on both networks with IP forwarding off is the only route out, reached via proxy environment variables and a public CA.",
+   "quote": "Agent services join only `caged`. The broker, the relay and the optional tailscale sidecar join both, with `net.ipv4.ip_forward: 0`. So the broker is the only route out.",
+   "limits": null,
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "phase-scoped-network"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The agent sees only random placeholder tokens; the egress proxy swaps in real secrets only for the host each secret is bound to, refusing unknown, stale or misdirected placeholders.",
+   "quote": "It refuses a placeholder in a URL, an unknown or stale placeholder, a placeholder sent to an unbound host, plain HTTP, or a request a method/path rule denies.",
+   "limits": "Stops token leaks, not data leaks; refreshing OAuth logins stay in the cage.",
+   "candidates": [
+    "credentials-held-by-proxy",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Take the target host from the CONNECT target, never the client Host header, and keep the policy decision in a pure module with no proxy import so it is testable with stock tooling.",
+   "quote": "`rules.py:decide` takes host and port from the CONNECT target, not the client's `Host` header.",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log every allowed or blocked request as one JSON line; with an allowlist of only the model host, a log showing zero other hosts is isolation evidence that a run fetched nothing else.",
+   "quote": "Every allowed or blocked request becomes one JSON line (host, method, path without query, status, which secrets were injected).",
+   "limits": null,
+   "candidates": [
+    "phase-scoped-network",
+    "refuse-run-on-escape-surfaces",
+    "denied-reads-flag-contamination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A blocked request returns a stable code, a reason, a fix, and whether the fix is host-side, so the agent knows what it cannot fix itself.",
+   "quote": "A block returns 403 with a stable code, a reason and a fix, plus an `x-dev-container-diagnostic` header. The text says whether the fix is host-side.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "three-outcome-tool-guardrail"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A proxy cage has gaps: default open egress stops token leaks but not data leaks, Docker DNS still resolves outside names, and tools ignoring the proxy fail silently, which reads as a false agent failure.",
+   "quote": "Only clients that honour `HTTPS_PROXY` get out.",
+   "limits": "Stated in the tool's own Limitations section and the note's reading.",
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "lethal-trifecta",
+    "infra-deaths-scored-as-zero"
+   ]
+  }
+ ],
+ "none_reason": null
+}

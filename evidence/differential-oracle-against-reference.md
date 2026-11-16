@@ -9,6 +9,8 @@ Run extra tests on the reference fix and on each patch that already passed, comp
 
 ## Sources
 - notes/items/arxiv-org-abs-2506-09289.md: UTBoost; flags still need human confirmation that the original tests were inadequate
+- notes/items/ddkang-substack-com-p-swe-bench-verified-is-flawed-despite.md: the post; a mismatch in test-name sets is a separate signal that the parser or run lost tests
 
 ## History
 - 2026-11-16 b16: created from UTBoost
+- 2026-11-16 b20: Sources line from the UTBoost post

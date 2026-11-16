@@ -9,6 +9,8 @@ Tests never call a model: record a few real outputs as fixtures and derive stall
 
 ## Sources
 - notes/items/gh-umputun-revmux.md: revmux has four recorded fixtures
+- notes/items/gh-balanov-uncut.md: bench/proof.py runs a loopback scripted fake provider, records the exact JSON of each request and asserts on it (large file round trip, untruncated output, resume, exit paths); transport tests, not model tests
 
 ## History
 - 2026-11-16 b8: created from revmux
+- 2026-11-16 b20: Sources line from UNCUT

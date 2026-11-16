@@ -19,6 +19,7 @@ New facts are added and linked to related old ones; old entries are marked inval
 - notes/items/arxiv-org-abs-2605-12978.md: memory-collapse study: seven frameworks and five backbones rise then fall under repeated LLM consolidation; one-shot consolidation stays at ceiling, so the damage is the rewriting
 - notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0 rewrite backend merges the whole profile in one LLM call per step and trails full context (0.454 vs 0.503), though it beats RAG
 - notes/items/gh-pydantic-pydantic-ai.md: message history is append-only: changed instructions are appended as delta parts, never re-rendered, which keeps the prompt cache intact (unmeasured)
+- notes/items/gh-balanov-uncut.md: the session is append-only versioned JSONL with fsync after each append; a partial or invalid line refuses to load rather than being skipped (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -30,3 +31,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-16 s2: hub review v2 applied (signed off): hub derived-memory-drifts
 - 2026-11-16 b14: refined with Pydantic AI; statement unchanged
 - 2026-11-16 b18: forced-consolidation-scored-lower (evidence+) attached from DreamBench-SWE; statement unchanged
+- 2026-11-16 b20: refined with UNCUT; statement unchanged

@@ -31,3 +31,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-16 b13: refined with the rubric-supervised critic paper; statement unchanged
 - 2026-11-16 b14: quote-near-cited-line (technique) attached from OpenQodex; statement unchanged
 - 2026-11-16 b18: refined with BenchShield; statement unchanged
+- 2026-11-16 b20: fold-then-fuzzy-quote-check (technique) and exact-match-overstates-fabrication (evidence+) attached from the token-waste paper; statement unchanged

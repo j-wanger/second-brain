@@ -17,11 +17,11 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/gh-gradle-test-retry-gradle-plugin.md: grade each test-designer suite on correct implementations; if most fail there, blame the harness (inferred, not tried)
 - notes/items/agents-md.md: one tool silently drops instruction files past a combined 32 KiB cap, so an arm's context can vanish (documented, unmeasured)
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench's grader later dropped a union-merge fallback, so published numbers and the current grader differ (from code comments, unmeasured)
-- notes/items/gh-carlrannaberg-claudekit.md: parallel stop hooks rewrite one stats file and lose counts; a per-process debounce never applies (inferred from code)
+- notes/items/gh-carlrannaberg-claudekit.md: parallel stop hooks rewrite one stats file and lose counts (inferred from code)
 - notes/items/arxiv-org-abs-2508-13144.md: the released quick-start computes signal and noise differently from the paper, so its table is not the paper's metric (code read, not run; the case to avoid)
 - notes/items/arxiv-org-abs-2602-23866.md: SWE-rebench V2's grading image runs its install step as `( cmd ) || true`, which hides install failures (the case to avoid)
 - notes/items/arxiv-org-abs-2603-11337.md: RewardHackingAgents' logger misses child-process reads and a fallback injects a perfect-score patch, maybe part of its 50% tamper rate (code read; the case to avoid)
-- +2 more like these: notes/items/arxiv-org-abs-2610-31972.md (replay drifts with live data, unmeasured); notes/items/arxiv-org-abs-2611-02676.md (judge input)
+- +3 more like these: notes/items/arxiv-org-abs-2610-31972.md (replay drift, unmeasured); notes/items/arxiv-org-abs-2611-02676.md (judge input); notes/items/ddkang-substack-com-p-swe-bench-verified-is-flawed-despite.md (the parser is oracle too)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -69,3 +69,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b19: refined with the reproducible offline eval paper (counted line; two glosses shortened for room, content kept); staged-tool-state-replay and generated-task-solvable-gate attached; statement unchanged
 - 2026-11-16 b19: refined with the judge input-assurance paper (counted line); renderer-dropped-tool-calls and render-structured-only-message attached; statement unchanged
 - 2026-11-16 f-b18: integrity-check-from-sealed-bundle (technique) merged into regrade-from-recorded-artifacts (verifier b18: near-duplicate node); statement unchanged
+- 2026-11-16 b20: judge-excused-retry-loops (evidence+) and delete-and-resume-shift-test (technique) attached from the token-waste paper; statement unchanged
+- 2026-11-16 b20: refined with the UTBoost post; Sources line on log-parser-errors-hid-wrong-patches; statement unchanged
+- 2026-11-16 b20: answer-key-errors-cap-the-score (evidence+) and report-score-ceiling (technique) attached from the LoCoMo audit post; statement unchanged
+- 2026-11-16 b20: benchmark-validity-rubric, sequential-defect-sample and null-and-tamper-agent-floor (technique) attached, Sources line on pin-metric-tool-version, from Epoch AI's SWE-bench Verified review; statement unchanged
+- 2026-11-16 b20: event-stream-omits-system-prompt (evidence+) attached from UNCUT; statement unchanged

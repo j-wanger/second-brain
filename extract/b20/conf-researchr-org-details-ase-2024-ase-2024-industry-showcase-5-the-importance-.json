@@ -1,0 +1,84 @@
+{
+ "source": "notes/items/conf-researchr-org-details-ase-2024-ase-2024-industry-showcase-5-the-importance-.md",
+ "in_scope": true,
+ "summary": "ASE 2024 industry paper on Chromium CI showing that test-level flakiness labels and predictors miss real regressions.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Flakiness belongs to one execution, not to a test: judge each failure by its own rerun at the same commit, and never skip or excuse a test because it is labelled flaky.",
+   "quote": "Most flakiness tools label a whole test flaky and then ignore its failures. The authors measure what that costs in missed regressions. Their answer: flakiness belongs to one execution, not to the test.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "retry-only-on-the-cause",
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 10,000 Chromium builds, 897 of 2,343 fault-revealing tests (38.3%) flaked in other builds, and 1,974 of 2,415 failing builds (81.7%) held a fault-revealing test that had flaked before.",
+   "quote": "897 of 2,343 fault-revealing tests (38.3%) flaked in other builds. Of 2,415 failing builds, 1,974 (81.7%) held a fault-revealing test that had flaked before.",
+   "limits": "One Chromium Linux tester, mostly web tests; 'fault-revealing' means failed every rerun, not a confirmed bug.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "flaky-tests-are-common",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A test-source flakiness classifier had 99.2% precision but called 76.2% of real-fault failures flaky (MCC 0.20); an execution-level model cut the miss rate to 20.3% but MCC stayed 0.25.",
+   "quote": "Precision is 99.2%. But 76.2% of real-fault failures were called flaky, and MCC is 0.20.",
+   "limits": "217,503 flaky failures vs 2,320 real ones; the released execution model sees only test text; one Chromium tester.",
+   "candidates": [
+    "trivial-baseline-beside-skewed-scores",
+    "all-flaky-model-scored-high-f1",
+    "flake-classifiers-overfit-project-vocabulary"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Shuffled splits inflated test-level flakiness prediction: MCC 0.77 shuffled vs 0.52 with a time split.",
+   "quote": "Shuffling inflates results: test-level MCC is 0.77 shuffled, 0.52 time-split (Section 8.1).",
+   "limits": "One dataset.",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "freeze-memory-before-scoring",
+    "cross-fit-select-and-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of flaky tests, 87.9% had a nonzero recent flake rate; of fault-revealing tests, 45.3% did, so fault-revealing tests often lack flake history while flaky ones usually have it.",
+   "quote": "Of flaky tests, 87.9% had a flake rate above zero. Of fault-revealing tests, 45.3% did too.",
+   "limits": "Flake rate over last 35 builds; one Chromium tester.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label each failure by in-build reruns: rerun a failed test up to 5 times; if every rerun fails it is fault-revealing and fails the build, if it passes after a failure it is flaky.",
+   "quote": "A failed test is rerun up to 5 times in the same build. If every rerun fails, the test is \"fault-revealing\" and the build fails. If it passes after a failure, it is \"flaky\" and the build passes.",
+   "limits": "Intermittent regressions can still pass a rerun and be mislabelled.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "retry-only-on-the-cause",
+    "retry-counts-only-if-rerun-ran"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "On skewed data, judge a classifier by its miss rate on the rare class, not by precision: high precision can hide missing most rare cases.",
+   "quote": "Judging a classifier by precision on skewed data. Here 217,503 flaky failures sat against 2,320 real ones. 99% precision hid a 76% miss rate on real faults. Report the miss rate on the rare class.",
+   "limits": null,
+   "candidates": [
+    "trivial-baseline-beside-skewed-scores",
+    "all-flaky-model-scored-high-f1"
+   ]
+  }
+ ],
+ "none_reason": null
+}

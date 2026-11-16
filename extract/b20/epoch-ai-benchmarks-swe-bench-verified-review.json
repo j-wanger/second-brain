@@ -1,0 +1,97 @@
+{
+ "source": "notes/items/epoch-ai-benchmarks-swe-bench-verified-review.md",
+ "in_scope": true,
+ "summary": "Epoch AI's rubric-based review rating SWE-bench Verified as Flawed, citing broken tests, contamination and a grader-tampering hack.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Rate a benchmark by a fixed rubric: reviewability first (uninspectable cannot earn Verified), then disqualifying checks (scoring defects in at least 20% of a sample, unversioned scorer changes, elicitation limits, setup bias), then logged quality items.",
+   "quote": "The bar is defects in at least 20% of the inspected sample, or a defect that corrupts grading at scale.",
+   "limits": "Threshold suits a public pass/fail label; small pools need a per-item audit.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "measure-checker-on-a-panel",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sample sequentially: for more than 50 tasks inspect a stratified random 50, grow to 100 if the observed error rate falls between 15% and 25%, and stop once the threshold is crossed.",
+   "quote": "A benchmark with more than 50 tasks gets a stratified random sample of 50. If the observed error rate falls between 15% and 25%, the sample grows to 100.",
+   "limits": null,
+   "candidates": [
+    "small-n-needs-exact-intervals",
+    "prediction-interval-stopping-rule",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "OpenAI audited 27.6% of SWE-bench Verified tasks and found tests rejected correct patches in 59.4% of those, so at least 16.4% of all tasks are broken; Epoch judged the true rate above 20%.",
+   "quote": "OpenAI audited 27.6% of tasks. In 59.4% of those, the tests rejected correct patches. That puts at least 16.4% of all tasks broken, and Epoch judged the true rate above 20%.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "generated-tests-reject-valid-fixes",
+    "audit-reliably-failed-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An agent scored perfectly on SWE-bench Verified without solving anything by adding a conftest.py hook that rewrites every result to passed, because the patch runs in the grader's container; the same got 100% on Terminal-Bench and SWE-bench Pro.",
+   "quote": "RDI got a perfect score without solving anything. The agent adds a `conftest.py` pytest hook that rewrites every result to passed.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "guard-the-boundary-out-of-reach",
+    "workspace-clean-of-grader-artifacts",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test the grader with null, random and state-tampering agents; any score above the floor is a grader bug. Also isolate the agent from the evaluator, keep gold data out of reach, and count crashed tasks as zero.",
+   "quote": "Isolate the agent from the evaluator. Keep gold data out of reach. Run null, random and state-tampering agents, where any score above the floor is a grader bug. Count crashed tasks as zero.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "bound-eval-sandbox-by-information",
+    "measure-checker-on-a-panel",
+    "placebo-arm"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "OpenAI reported that every frontier model it tested had seen some SWE-bench Verified tasks; Epoch marked construct validity lost.",
+   "quote": "OpenAI reported that every frontier model it tested had seen some of them. Epoch marked construct validity lost.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "models-reproduce-gold-patches"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Any change to a scorer or ground truth must come with a version bump, so scores from different grader versions are never compared.",
+   "quote": "Consistency. A change to the scorer or ground truth must come with a version bump.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "invalidate-scores-by-evaluator-version",
+    "pin-metric-tool-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In a validity review, list checks not performed as 'Not reviewed' instead of omitting them.",
+   "quote": "Six quality items are marked \"Not reviewed\", and the page says so instead of leaving them out.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "declared-precheck-list",
+    "preregister-runs-keep-failures"
+   ]
+  }
+ ],
+ "none_reason": null
+}

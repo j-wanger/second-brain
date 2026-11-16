@@ -16,7 +16,9 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - notes/items/arxiv-org-abs-2610-32110.md: in one retrieval system every tool computed the right answer while its formatter claimed a full-text search over a capped one, a capped page as the total, and an unlabelled estimate as exact
 - notes/items/arxiv-org-abs-2610-32110.md: a verifier is only as good as the text it is given; adding one does not fix misleading tool output (the paper's claim, from the fixed-answer test)
 - notes/items/arxiv-org-abs-2610-36114.md: agent frameworks truncate tool output silently by position: one keeps the first 500 characters, another removes the middle over 20k (unmeasured survey; the case to avoid)
+- notes/items/gh-antfu-dev-container.md: a blocked request returns a stable code, a reason, a fix and whether the fix is host-side, so the agent knows what it cannot fix itself (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
 - 2026-11-16 b19: refined with the tool-output delivery-loss paper; statement unchanged
+- 2026-11-16 b20: refined with antfu/dev-container; statement unchanged

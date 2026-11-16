@@ -17,6 +17,8 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - notes/items/cognition-ai-blog-dont-build-multi-agents.md: a compression model condenses long history into key details, events and decisions; the vendor calls it hard to get right and fine-tuned smaller models for it (unmeasured)
 - notes/items/gh-pydantic-pydantic-ai.md: durable execution serializes run context across activity boundaries, and a compat test pins operation names so a rename cannot orphan in-flight runs (unmeasured)
 - notes/items/alignment-openai-com-misalignment-reports-self-generated-prompt-injections-in-co.md: pi's auto-compaction fires near the window limit, keeps the last ~20k tokens and has the session's own model write a structured summary with a constraints section, where a self-written constraint would land (unmeasured)
+- notes/items/earendil-com-posts-compaction-in-pi.md: compaction keeps about 20,000 recent tokens verbatim, never cuts on a tool result, and appends a structured summary (goal, constraints, progress, decisions, next steps) plus read and modified file lists extracted from tool calls by code
+- notes/items/earendil-com-posts-compaction-in-pi.md: the system prompt is re-sent whole, so an instruction placed there survives every compaction, while one in the first user message is paraphrased into the summary (inferred from the cut rule)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -33,3 +35,5 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 b14: message-ledger-before-delivery (technique) attached from pi-subagent-manager; statement unchanged
 - 2026-11-16 b14: refined with Pydantic AI; statement unchanged
 - 2026-11-16 b15: refined with OpenAI's compaction-summary misalignment reports; statement unchanged
+- 2026-11-16 b20: refined with How Compaction Works in Pi (two lines); Sources line on log-compaction-per-run is under record-harness-version; statement unchanged
+- 2026-11-16 b20: Sources line on harness-writes-progress-block from the agent stall-watchdog issue; statement unchanged

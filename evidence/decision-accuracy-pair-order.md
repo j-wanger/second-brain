@@ -8,6 +8,8 @@ Decision accuracy is the share of system pairs whose order on the cheap setting 
 
 ## Sources
 - notes/items/arxiv-org-abs-2508-13144.md: section 2.1, equation 1, a scaled Kendall's tau
+- notes/items/gh-allenai-signal-and-noise.md: snr/metrics.py decision_acc_fast; the note proposes it for checking whether a training split's ranking matches a promotion split's
 
 ## History
 - 2026-11-16 b16: created from Signal and Noise
+- 2026-11-16 b20: Sources line from the signal-and-noise repo

@@ -1,0 +1,15 @@
+---
+name: A third of fault-revealing tests had flaked in other builds
+aliases: [test-level flaky labels hide regressions]
+kind: finding
+attached_to:
+  - {to: retry-only-on-the-cause, as: evidence+}
+  - {to: exceptions-retire-by-check, as: evidence+}
+---
+In 10,000 builds of one CI tester, 897 of 2,343 fault-revealing tests (38.3%) flaked in other builds, and 1,974 of 2,415 failing builds (81.7%) held a fault-revealing test that had flaked before.
+
+## Sources
+- notes/items/conf-researchr-org-details-ase-2024-ase-2024-industry-showcase-5-the-importance-.md: Section 6.3, Table 6; one Chromium Linux tester, mostly web tests; fault-revealing means failed every rerun, not a confirmed bug
+
+## History
+- 2026-11-16 b20: created from the Chromium execution-failure flakiness paper

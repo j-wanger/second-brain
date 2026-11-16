@@ -16,8 +16,9 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/cognition-ai-blog-dont-build-multi-agents.md: subagents that answer bounded questions and never run in parallel keep investigation out of the main agent's history (unmeasured)
 - notes/items/agents-md.md: AGENTS.md is one always-loaded file holding only what an agent needs that a human README would not (build, test, conventions) (unmeasured)
 - notes/items/engineering-atspotify-com-2025-12-feedback-loops-background-coding-agents-part-3.md: an unwatched background agent gets only verify, a git tool that cannot push and allowlisted Bash, with no code search or dynamic MCP context, since more tools add unpredictability (unmeasured)
-- notes/items/gh-tintinweb-pi-subagents.md: a child's prompt starts with the parent's system prompt verbatim so the cached prefix is reused, cut before the parent's skills so none arrive twice; append mode also adds a fixed rules block to every child (unmeasured)
+- notes/items/gh-tintinweb-pi-subagents.md: a child's prompt starts with the parent's system prompt verbatim so the cached prefix is reused, cut before the parent's skills so none arrive twice (unmeasured)
 - notes/items/gh-tintinweb-pi-subagents.md: a per-agent memory file is injected only up to its first 200 lines, read-only for agents without write tools, symlinks refused (unmeasured)
+- +1 more like these: notes/items/gh-balanov-uncut.md (four-sentence system prompt)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -49,3 +50,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b18: stable-prefix-first-for-caching (technique) attached from FrugalEvo; statement unchanged
 - 2026-11-16 b18: preamble-times-steps-sets-bill (evidence+) attached from What Does a Harness Buy?; statement unchanged
 - 2026-11-16 b18: lossless-trace-interning (technique) attached from System1-Arena; statement unchanged
+- 2026-11-16 b20: refined with UNCUT (counted); pi-subagents append-mode clause cut to fit the body cap; statement unchanged

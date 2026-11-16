@@ -1,0 +1,101 @@
+{
+ "source": "notes/items/gh-anthropics-claude-code-action.md",
+ "in_scope": true,
+ "summary": "A code read of the Claude Code GitHub Action, focused on how it runs a headless agent safely on context from untrusted PR authors and commenters.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Grant an allowlist of tools and run headless with a permission mode where anything unlisted falls to ask, which has no handler and is denied, so writes are fail-closed by construction.",
+   "quote": "Headless runs have no prompt handler, so any tool that falls through to \"ask\" is denied. Writes are therefore fail-closed by construction.",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "harness-scoped-child-agent",
+    "hook-crash-denies-timeout-allows"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route agent side effects through narrow MCP servers (update one tracking comment by id, post inline comments) rather than a shell.",
+   "quote": "Output goes through narrow MCP servers, not a shell",
+   "limits": null,
+   "candidates": [
+    "poka-yoke-tool-arguments",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents probe their own tools: they post test comments and re-send buffered calls with confirmed=true, so the action buffers unconfirmed comments, dedupes them and filters probes after the session.",
+   "quote": "This is a fix for observed model behaviour: agents probe their own tools.",
+   "limits": "Observation from code comments; no count given.",
+   "candidates": [
+    "harness-writes-progress-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before the agent starts, delete and re-check-out config files the PR controls (.claude, .mcp.json, CLAUDE.md, hooks, package config) from the base branch, keeping the PR's versions as inert data for review.",
+   "quote": "The PR's own versions go to `.claude-pr/` as inert data, so a reviewer can still read what the PR changes.",
+   "limits": null,
+   "candidates": [
+    "always-protected-write-paths",
+    "guard-check-config-edits",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cut context at trigger time: drop comments and reviews created or edited after the trigger, and read title and body from the event rather than refetching.",
+   "quote": "Comments and reviews created or edited after the trigger are dropped, which closes the window for editing context after approval.",
+   "limits": null,
+   "candidates": [
+    "trigger-snapshot-is-stale",
+    "review-planned-from-head-sha"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strip hidden-instruction channels from untrusted context: zero-width and bidi characters, image alt text, link titles, alt/title/aria-label/data attributes, HTML entities, and redact secrets.",
+   "quote": "The sanitizer strips zero-width and bidi characters, image alt text, link titles, `alt/title/aria-label/data-*` attributes and HTML entities, and redacts secrets.",
+   "limits": "Note: a regex list chasing known channels, not a general defence.",
+   "candidates": [
+    "injection-detectors-bypassed",
+    "trust-tier-channels",
+    "untrusted-input-isolation-patterns"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Prompt built with XML-tagged sections (PR body, comments, changed files, trigger comment, custom instructions) to separate data from instructions; unmeasured.",
+   "quote": "Tags such as `<formatted_context>`, `<pr_or_issue_body>`, `<comments>`, `<review_comments>`, `<changed_files>`, `<trigger_comment>` and `<custom_instructions>` separate data from instructions.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "tag-claims-untrusted-facts-harness",
+    "untrusted-input-isolation-patterns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require N human approvals on PRs with agent-authored commits, counting an approval only when it names the current head SHA and flagging it stale after a push.",
+   "quote": "It counts `/approve <head-sha>` comments only when the SHA matches the current head, and it re-flags them as stale after a push.",
+   "limits": "Claim that Anthropic runs it internally is unverified.",
+   "candidates": [
+    "review-planned-from-head-sha",
+    "fixed-boundary-over-approvals",
+    "email-push-block-tip-only"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The LLM classifier at the output boundary fails open to posting everything when no key is present; the note prefers keeping the buffer and dropping the neural judge.",
+   "quote": "It is a neural judge, and it fails open to \"post everything\" when no key is present.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "prepush-guard-fails-open",
+    "hook-crash-denies-timeout-allows"
+   ]
+  }
+ ],
+ "none_reason": null
+}

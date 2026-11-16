@@ -1,0 +1,73 @@
+{
+ "source": "notes/items/ddkang-substack-com-p-swe-bench-verified-is-flawed-despite.md",
+ "in_scope": true,
+ "summary": "Post on UTBoost showing SWE-bench grading errors come from both weak hidden tests and a buggy log parser.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "The grader is the whole oracle: the tests, the log parser that turns output into pass or fail, and the comparison rule can each be wrong, and reviewing only the tests misses parser errors.",
+   "quote": "The deeper claim is that the grader is the whole oracle: the tests, the log parser and the rule that compares results. Each of these can be wrong, and expert review of the tests did not catch the parser.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "measure-checker-on-a-panel",
+    "log-parser-errors-hid-wrong-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hidden tests were too weak: 26 of 500 SWE-bench Verified tasks and 23 of 300 Lite tasks pass wrong patches.",
+   "quote": "First, the hidden tests are too weak: 26 of 500 Verified tasks and 23 of 300 Lite tasks pass wrong patches.",
+   "limits": "Python repos only; paper counts do not fully agree (170 vs. 176 on Lite).",
+   "candidates": [
+    "augmented-tests-expose-passing-patches",
+    "strengthened-tests-reject-passing-patches",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A Django log parser recorded docstring lines as test names (55 PASS_TO_PASS tests misread in one task); re-parsing changed labels on 54.2% of Verified tasks and exposed 79 wrong patches that had passed.",
+   "quote": "Re-parsing changed the labels on 54.2% of Verified tasks and exposed 79 wrong patches that had passed.",
+   "limits": "The fixed parser is still heuristic.",
+   "candidates": [
+    "log-parser-errors-hid-wrong-patches",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Augmented tests caught 92 of 584 passing patches as wrong on Verified (15.7%); with the parser fix, 169 wrong patches total, and 24.4% of leaderboard positions changed, at about $1.6 per task and 300 compute hours.",
+   "quote": "Augmented tests caught 92 of 584 passing patches as wrong on Verified (15.7%). With the parser fix the total is 169 wrong patches. 24.4% of Verified leaderboard positions changed.",
+   "limits": "One leaderboard snapshot (2024-12-16), Python repos only.",
+   "candidates": [
+    "augmented-tests-expose-passing-patches",
+    "log-parser-errors-hid-wrong-patches",
+    "strengthened-tests-reject-passing-patches"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Differential oracle: run the gold and the agent patch on augmented tests and compare result maps; flag a different status for the same test, and flag different test-name sets separately as a sign the parser or run lost tests.",
+   "quote": "In one, the result maps hold different test names (`report.keys() != dict_g[...].keys()`). In the other, the same test has a different status. A test-name mismatch is a separate signal: it means the parser or the run lost tests.",
+   "limits": null,
+   "candidates": [
+    "differential-oracle-against-reference",
+    "check-the-scoring-instrument",
+    "conflicting-status-to-error-bucket"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate extra tests with an LLM after localizing the change (top files, then functions, then lines), and have two humans agree on each flagged case before adding a test.",
+   "quote": "Two authors reviewed each flagged case by hand and agreed on it before any test was added. Nothing automated checks the generated tests first.",
+   "limits": "Needed two humans per flag; costly.",
+   "candidates": [
+    "augmented-tests-expose-passing-patches",
+    "generated-tests-mostly-structural",
+    "measure-checker-on-a-panel"
+   ]
+  }
+ ],
+ "none_reason": null
+}

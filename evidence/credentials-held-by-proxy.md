@@ -9,6 +9,8 @@ Real credentials stay out of the sandbox: each secret there is a fake stand-in; 
 
 ## Sources
 - notes/items/anthropic-com-engineering-claude-code-sandboxing.md: the cloud git proxy from the post and the credential-sentinel module in sandbox-runtime; read, not run
+- notes/items/gh-antfu-dev-container.md: random placeholders minted per start; the broker refuses unknown, stale or misdirected placeholders and plain HTTP, and takes the host from the CONNECT target, never the client's Host header; stops token leaks, not data leaks
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post
+- 2026-11-16 b20: Sources line from antfu/dev-container

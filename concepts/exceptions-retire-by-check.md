@@ -21,3 +21,4 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 b11: refined with the static test selection study; statement unchanged
 - 2026-11-16 b11: overlaps relation to checks-judged-by-action added; statement unchanged
 - 2026-11-16 f-b11: static test selection study line removed (verifier b11: the source asks only for a reason per always-run entry, and an always-run list hides nothing); statement unchanged
+- 2026-11-16 b20: flaky-tests-also-reveal-faults (evidence+) attached from the Chromium execution-failure flakiness paper; statement unchanged

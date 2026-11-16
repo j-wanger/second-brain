@@ -1,0 +1,128 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-07238.md",
+ "in_scope": true,
+ "summary": "Paper separating agent token cost from token waste, judging removable output spans and attributing waste to model, task, effort or harness.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Measure token waste (output removable without losing useful work) separately from token cost, and attribute it to model, task, reasoning effort or harness.",
+   "quote": "Separate token cost (the bill) from token waste (output removable without losing useful work), then attribute waste to model, task, reasoning effort or harness.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "record-harness-version",
+    "byte-savings-not-dollar-savings"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About 18% of output tokens were judged waste, mostly detours; waste varied more by task than by model, and with the same model and task one harness produced over four times the reasoning of another.",
+   "quote": "about 18% of output tokens are waste, and detours dominate. Waste varies more by task than by model. With the same model and task, one harness produced over four times the reasoning of another.",
+   "limits": "No judge model named, no human agreement check; default judge is the same model as the validated trajectories, so self-judging bias is possible.",
+   "candidates": [
+    "record-harness-version",
+    "cost-beside-accuracy",
+    "single-harness-changes-shift-outcomes",
+    "provider-and-settings-move-the-mean"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harness bugs such as a wrong Python environment caused retry loops; with the network removed, output rose but judged waste fell because the judge called each retry reasonable, so waste can fall while spend rises.",
+   "quote": "With the network removed, output rose but measured waste fell, because the judge called each retry reasonable.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "self-inflicted-retry-failures",
+    "independent-verifier",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require each judge-cited span to be found in the source, after folding curly quotes or by fuzzy match at ratio 0.90; an unfound quote counts as fabrication and adds nothing.",
+   "quote": "every quote must be found in the source, after folding curly quotes, or by a fuzzy match at ratio 0.90. An unfound quote counts as fabrication and adds nothing.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "quote-near-cited-line"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Exact quote matching showed 2.12% judge fabrication, mostly tidied punctuation; the real rate after folding and fuzzy matching was 0.18%.",
+   "quote": "Exact matching showed 2.12% fabrication, mostly tidied punctuation; the real rate was 0.18%.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "quote-near-cited-line"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Find repeats mechanically: the same call with the same normalized result is a repeat; normalize only IPs, timestamps and UUIDs, drop looser rules that match nothing new; same call with a different result is a recheck left to judgment.",
+   "quote": "the same call with the same normalized result is a repeat, found by comparison. Normalization collapses only IP addresses, timestamps and UUIDs; a looser rule matched zero extra cases and was dropped.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "tool-call-fingerprint-loop-detector",
+    "stop-on-repeated-failure-signature"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The LLM judge missed a byte-identical 706-character repeat, so repeats are now injected mechanically; repeat input cost on one benchmark was 88 times the output side.",
+   "quote": "The judge missed a byte-identical 706-character repeat, so repeats are now injected mechanically. Input cost is response characters times later turns; on one benchmark that was 88 times the output side.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "judge-missed-most-human-flags",
+    "byte-savings-not-dollar-savings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate removable spans by deleting them and resuming: sample the next action 16 times per condition, compare with Jaccard and energy distance via a 2,000-permutation test, using deletion of all reasoning as positive control.",
+   "quote": "For the next action: 16 samples per condition, Jaccard and energy distance, a 2,000-permutation test. Deleting all reasoning is the positive control.",
+   "limits": null,
+   "candidates": [
+    "positive-control-vs-random",
+    "ablation-ladder",
+    "agreement-held-by-next-actions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deleting judged waste shifted next actions in 3.0% of turns vs 25.0% for deleting all reasoning (SWE-bench Verified), 10.5% vs 37.9% (MCP-Atlas); pruning moved solve rates 89.0 to 89.5 and 65.0 to 62.3, versus 73.0 and 56.0.",
+   "quote": "Shifts appeared in 3.0% of turns against 25.0% (SWE-bench Verified), and 10.5% against 37.9% (MCP-Atlas). Online pruning removed 41% and 46% of reasoning; solved rates went 89.0 to 89.5 and 65.0 to 62.3.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "positive-control-vs-random"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-derive a stored derived flag (such as 'verified') from the source at every read rather than trusting the stored value.",
+   "quote": "They re-derive each span's \"verified\" flag from source at every read, because stored derived values disagreed twice.",
+   "limits": "Observed twice; no wider measurement.",
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "note-what-the-record-lacks",
+    "propagate-invalidation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Identical-retry loops were rare: measured rate 0.7% of calls.",
+   "quote": "their measured rate was 0.7% of calls.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "tool-call-fingerprint-loop-detector",
+    "stop-on-repeated-failure-signature"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -19,7 +19,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - notes/items/anthropic-com-engineering-building-effective-agents.md: voting, running the same task several times and combining outputs, may raise a catch rate by volume alone, so it is scored on efficiency too (inferred)
 - notes/items/arxiv-org-abs-2607-12161.md: judges compression tools only by paired end-to-end billed cost at equal success; ratio framings inverted verdicts on small subsets
 - notes/items/konghq-com-blog-engineering-how-we-used-agentic-ai-to-fix-kong-gateways-flakiest.md: reports 12 of 15 flaky tests fixed beside 4 to 5 hours and 100k to 200k tokens each, but no dollar cost or baseline (self-report)
-- +2 more like these: notes/items/arxiv-org-abs-2610-03675.md (score per dollar at a fixed budget); notes/items/arxiv-org-abs-2610-36114.md (extra work first)
+- +3 more like these: notes/items/arxiv-org-abs-2610-03675.md (score per dollar); notes/items/arxiv-org-abs-2610-36114.md (extra work first); notes/items/arxiv-org-abs-2611-07238.md (waste apart from bill)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -44,3 +44,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b18: refined with FrugalEvo; budget-aware-auc (technique) and frugal-search-beat-baselines-per-dollar (evidence+) attached; statement unchanged
 - 2026-11-16 b18: step-accuracy-not-loop-success (evidence+) attached from System1-Arena; statement unchanged
 - 2026-11-16 b19: refined with the tool-output delivery-loss paper (counted line; tail glosses shortened for room); statement unchanged
+- 2026-11-16 b20: refined with How Do AI Agents Waste Your Money; waste-varies-by-task-and-harness and pruned-waste-kept-solve-rate (evidence+) attached; statement unchanged

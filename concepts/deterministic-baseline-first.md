@@ -54,3 +54,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b18: runtime-evidence-beat-transcript-detector (evidence+) attached from BenchShield; statement unchanged
 - 2026-11-16 b18: offline-run-refuses-api-key (technique) attached from When Agent Evaluation Becomes Unreliable; statement unchanged
 - 2026-11-16 b18: strong-model-writes-frozen-harness (technique) attached from System1-Arena; statement unchanged
+- 2026-11-16 b20: mechanical-repeat-detection (technique) and judge-missed-identical-repeat (evidence+) attached from the token-waste paper; statement unchanged
+- 2026-11-16 b20: Sources line on recorded-fixtures-not-model-calls from UNCUT; statement unchanged

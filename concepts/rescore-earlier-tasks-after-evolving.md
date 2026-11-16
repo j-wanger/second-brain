@@ -1,0 +1,18 @@
+---
+name: Re-score earlier task sets after each later round of self-improvement
+aliases: [harness forgetting, retention across evolution stages, continual harness evolution]
+kind: principle
+parent: score-final-state
+hubs:
+  - {hub: self-improvement-stalls, role: primary}
+  - {hub: misleading-scores, role: also}
+relations:
+  - {to: holdout-matches-the-claim, type: overlaps, why: "shared: score beyond the set the latest round tuned on; differs: this re-scores sets tuned on in earlier rounds, not unseen ones"}
+---
+Applied to an agent improved over a sequence of task types: re-score every earlier task set after each later stage. Evolving on a new task can erase earlier gains, most when the task types differ.
+
+## Implementations
+- notes/items/arxiv-org-abs-2611-03219.md: evolve a harness on dataset A, then on dataset B for 5 more rounds, re-scoring A at the start and after rounds 3 and 5; forgetting is the relative drop on A
+
+## History
+- 2026-11-16 b20: created from the continual harness-evolution paper; score-final-state covers turns within one run, not a harness evolved across task types

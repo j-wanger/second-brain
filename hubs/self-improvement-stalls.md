@@ -10,6 +10,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - mutation-reads-the-population
 - promote-loosely-select-at-the-end
 - reflect-only-on-fixable-failures
+- rescore-earlier-tasks-after-evolving
 - search-from-an-archive
 - search-memory-as-tested-factors
 - search-on-denser-proxy

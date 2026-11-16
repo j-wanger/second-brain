@@ -25,3 +25,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-16 b12: refined with ntfy; statement unchanged
 - 2026-11-16 b14: reviewer-without-secrets (technique) attached from OpenQodex; statement unchanged
 - 2026-11-16 b15: credentials-held-by-proxy (technique) attached from Anthropic's sandboxing post; statement unchanged
+- 2026-11-16 b20: Sources line on credentials-held-by-proxy from antfu/dev-container; statement unchanged

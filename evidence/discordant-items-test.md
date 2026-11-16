@@ -8,11 +8,12 @@ attached_to:
 For two systems scored on the same items, test only the discordant items (one right, one wrong) with McNemar's test. Power depends on the accuracy gap and the agreement rate; few discordant items leave little power.
 
 ## Sources
-- notes/items/arxiv-org-abs-2010-06595.md: Card et al. Section 3.1; the note author's sign-test calculation: power about 0.33 for 24 items, 40% discordant, 75% wins
+- notes/items/arxiv-org-abs-2010-06595.md: Card et al. Section 3.1; the note author's sign test: power about 0.33 for 24 items, 40% discordant, 75% wins
 - notes/items/arxiv-org-abs-2609-17394.md: the exact McNemar test is a two-sided binomial on discordant cells; it needs at least 6 discordant cells, all one way, for p < 0.05; five of five gives p = 0.0625
-- notes/items/gh-controllablemodel-swe-skills-bench.md: a +0.3 pp mean hid about 300 discordant cells; report runs per arm, discordant counts and an exact sign test
-- notes/items/arxiv-org-abs-2602-07150.md: report runs per arm and discordant counts, never a single-run delta
-- notes/items/gh-intel-dokimi.md: dokimi's exact McNemar test returns no p-value, not no effect, when nothing is discordant, and flags pseudo-replication
+- notes/items/gh-controllablemodel-swe-skills-bench.md: a +0.3 pp mean hid about 300 discordant cells; report runs per arm, discordant counts, exact sign test
+- notes/items/arxiv-org-abs-2602-07150.md: runs per arm and discordant counts, never a single-run delta
+- notes/items/gh-intel-dokimi.md: dokimi's McNemar returns no p-value, not no effect, when nothing is discordant, and flags pseudo-replication
+- notes/items/gh-affaan-m-ecc.md: paired exact McNemar
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility
@@ -24,3 +25,4 @@ For two systems scored on the same items, test only the discordant items (one ri
 - 2026-11-16 b17: On Randomness in Agentic Evals added to the SWE-Skills-Bench Sources line (body at cap); statement unchanged
 - 2026-11-16 f-b17: On Randomness in Agentic Evals split onto its own Sources line (verifier b17: the +0.3 pp and 300-cell figures are SWE-Skills-Bench's alone); statement unchanged
 - 2026-11-16 f-b17: other Sources glosses shortened for room (some detail cut); statement unchanged
+- 2026-11-16 b20: Sources line from ECC's GateGuard evaluation; four earlier lines tightened to fit the body cap

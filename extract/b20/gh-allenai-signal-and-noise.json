@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/gh-allenai-signal-and-noise.md",
+ "in_scope": true,
+ "summary": "A code read of AllenAI's signal-and-noise repo, which scores benchmarks by signal-to-noise ratio to predict whether small-scale rankings hold at scale.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Benchmark SNR: signal is the largest pairwise gap between candidates' mean scores over their mean; noise is one candidate's score standard deviation over its last checkpoints over their mean.",
+   "quote": "Signal is the largest pairwise gap between the mean scores of different models, divided by their mean. Noise is the standard deviation of one model's scores over its last checkpoints, divided by their mean.",
+   "limits": "Noise is checkpoint jitter of one fixed candidate, not seed variance; a second file defines signal as std of means.",
+   "candidates": [
+    "judge-eval-by-signal-to-noise",
+    "snr-predicts-decision-accuracy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure a noise floor before selecting: repeat a fixed candidate several times; if signal across variants is near that noise, the comparison cannot tell variants apart.",
+   "quote": "If SNR is near 1, the generation cannot tell variants apart, and the sign test will mostly report ties or chance.",
+   "limits": "Proposed transfer to agent runs; LLM run noise likely larger than checkpoint jitter (inferred).",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "judge-eval-by-signal-to-noise",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decision accuracy: for every candidate pair, check whether the small-scale ranking agrees with the target-scale ranking and report the agreement fraction; reusable across data splits.",
+   "quote": "For every pair of candidates, check whether the small-scale ranking agrees with the target-scale ranking. Report the agreement fraction.",
+   "limits": null,
+   "candidates": [
+    "decision-accuracy-pair-order",
+    "snr-predicts-decision-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Averaging the last n checkpoints, using a continuous metric (bits per byte) instead of accuracy, and filtering low-SNR subtasks all raise SNR and, per the README, decision accuracy.",
+   "quote": "All three raise SNR and, per the README, decision accuracy.",
+   "limits": "Paper not re-read; claim taken from README and code.",
+   "candidates": [
+    "continuous-metric-raises-snr",
+    "high-snr-subsets-decide-better",
+    "continuous-metrics-less-noisy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score each item's flip rate across repeat runs of one fixed context and set aside or down-weight the flakiest items from the selection split, leaving the audit split untouched.",
+   "quote": "Measure each bug's flip rate on the champion repeats and down-weight or set aside the flakiest ones from the training split, keeping audit untouched.",
+   "limits": "Proposed transfer; passes only after repeats show items actually flip.",
+   "candidates": [
+    "flakiness-entropy-and-flip-rate",
+    "high-snr-subsets-decide-better",
+    "low-snr-subtasks-hold-label-errors"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About 25 alternative spread measures were compared; the simple max-gap version held up as well as the fancier ones.",
+   "quote": "Inferred from the README: the simple max-gap version held up as well as the fancier ones.",
+   "limits": "Inferred from README, not verified in paper.",
+   "candidates": [
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "With very few candidates, a max-pairwise-gap signal is set by one lucky variant; use it as a warning number, not a selection rule.",
+   "quote": "With one champion and a handful of variants, one lucky variant sets the whole signal. Use it as a warning number, not a selection rule.",
+   "limits": null,
+   "candidates": [
+    "best-of-archive-climbs-on-noise",
+    "judge-eval-by-signal-to-noise"
+   ]
+  }
+ ],
+ "none_reason": null
+}

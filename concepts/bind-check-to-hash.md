@@ -36,3 +36,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b14: index-tree-unchanged-check (technique) attached from pi-subagents; statement unchanged
 - 2026-11-16 b14: review-planned-from-head-sha (technique) attached from Agent Orchestrator; statement unchanged
 - 2026-11-16 b19: refined with the judge input-assurance paper; exact-byte-hash-reverified-at-read, normalised-hash-passed-change and input-controls-stopped-faults attached; statement unchanged
+- 2026-11-16 b20: context-cut-at-trigger and approval-names-head-sha (technique) attached from the Claude Code GitHub Action; statement unchanged

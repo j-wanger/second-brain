@@ -14,6 +14,7 @@ Before trusting a paired test of a variant, run the current system against itsel
 - notes/items/arxiv-org-abs-2602-07150.md: proposed by the note: an A/A run of the champion against an identical copy, counting discordant cells; not measured
 - notes/items/arxiv-org-abs-2108-13264.md: proposed by the note: 5 self-versus-self repeats; significant wins mean the rule selects noise
 - notes/items/arxiv-org-abs-2611-01135.md: same-day base-prompt reruns set a +/-.007 noise band
+- notes/items/gh-allenai-signal-and-noise.md: proposed: k champion repeats as noise term; untested
 
 ## History
 - 2026-11-16 b8: created from SWE-Skills-Bench
@@ -24,3 +25,4 @@ Before trusting a paired test of a variant, run the current system against itsel
 - 2026-11-16 f-b17: On Randomness in Agentic Evals split onto its own Sources line (verifier b17: the per-cell entropy step is the ICSE note's alone); statement unchanged
 - 2026-11-16 f-b17: other Sources glosses shortened for room (some detail cut); statement unchanged
 - 2026-11-16 b19: Sources line added from the prompt-search null-result paper; older Sources lines shortened for room, content kept
+- 2026-11-16 b20: Sources line from the signal-and-noise repo

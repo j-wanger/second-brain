@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/gh-anthropics-sandbox-runtime.md",
+ "in_scope": true,
+ "summary": "A code read of Anthropic's sandbox-runtime (srt), an OS-level filesystem and network sandbox for one process tree, used so agents can run shell commands without per-command prompts.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Wrap the agent's process tree in OS-level limits (Seatbelt, bubblewrap plus seccomp) with writes and network denied by default and a domain allowlist via local proxy, instead of prompting per command.",
+   "quote": "Reads are allowed by default, with deny-then-allow regions. Writes are denied by default and allow-listed. Network is denied by default and domain-allow-listed.",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "egress-proxy-outside-sandbox",
+    "always-protected-write-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A sandbox settings file that is present but invalid is a hard error, never a fallback to defaults.",
+   "quote": "A settings file that is present but invalid is a hard error, never a fallback to defaults",
+   "limits": null,
+   "candidates": [
+    "unparseable-output-is-error-not-zero",
+    "tri-state-gate-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag each kernel deny with an encoded command id and session suffix and stream the deny log, so every violation is attributed to the command that caused it.",
+   "quote": "`startMacOSSandboxLogMonitor` runs `log stream` filtered on that suffix, so every kernel deny line can be attributed to the command that caused it.",
+   "limits": null,
+   "candidates": [
+    "denied-reads-flag-contamination",
+    "deny-list-sandbox-leaked-answer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed deny reasons back to the model as text in a sandbox-violations block, so a blocked agent reads why and what to use instead.",
+   "quote": "becomes text the model reads in a `<sandbox_violations>` block.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "three-outcome-tool-guardrail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Always block writes to shell rc files, git config and hooks, MCP config, agent command and agent definitions, and editor config, even inside allowed write roots.",
+   "quote": "Writes to shell rc files, `.gitconfig`, `.git/hooks`, `.git/config`, `.mcp.json`, `.claude/commands`, `.claude/agents`, `.vscode` and `.idea` are always blocked, even inside allowed write roots",
+   "limits": null,
+   "candidates": [
+    "always-protected-write-paths",
+    "guard-check-config-edits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At start-up, run probe connects as the sandbox account and refuse to start if any probe gets out.",
+   "quote": "`initialize()` runs probe connects as the sandbox account and refuses to start if any gets out",
+   "limits": "Windows path only.",
+   "candidates": [
+    "probe-reads-back-isolation-settings",
+    "refuse-run-on-escape-surfaces"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Domain allowlists still allow exfiltration through allowed hosts such as github.com, and nesting the sandbox inside a container requires a mode that considerably weakens security.",
+   "quote": "Inside a container it needs `enableWeakerNestedSandbox`, which the README says \"considerably weakens security\".",
+   "limits": "Stated by the project's README.",
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "lethal-trifecta",
+    "nested-vm-sandbox"
+   ]
+  }
+ ],
+ "none_reason": null
+}

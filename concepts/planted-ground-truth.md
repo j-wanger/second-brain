@@ -35,3 +35,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-16 b16: witness-test-per-planted-bug (technique) attached from the LLM-versus-rule mutation study; statement unchanged
 - 2026-11-16 b17: refined with Hack-Verifiable Environments; statement unchanged
 - 2026-11-16 b18: random-literals-in-planted-items and admit-item-only-if-needed (technique) attached from DreamBench-SWE; statement unchanged
+- 2026-11-16 b20: trap-strength-precheck (technique) and Sources line on hidden-requirement-status from ECC; statement unchanged

@@ -61,3 +61,6 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 b19: refined with the reproducible offline eval paper (counted line); statement unchanged
 - 2026-11-16 b19: refined with the instruction-stack census (counted line; tail glosses shortened for room, content kept); statement unchanged
 - 2026-11-16 b19: refined with the prompt-search null-result paper (counted line; tail glosses shortened for room); prompt-search-null-on-strong-reasoners (evidence+) attached; statement unchanged
+- 2026-11-16 b20: answer-prompt-beat-memory-system (evidence+) attached from the LoCoMo audit post; statement unchanged
+- 2026-11-16 b20: Sources line on content-free-turn-control from ECC; statement unchanged
+- 2026-11-16 b20: request-capture-exposure-check (technique) attached from UNCUT; statement unchanged

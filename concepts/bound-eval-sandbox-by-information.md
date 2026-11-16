@@ -16,6 +16,7 @@ Applied to the eval environment: decide what information the question permits an
 - notes/items/gh-tintinweb-pi-subagents.md: a child's worktree isolation is a git worktree only, sharing host, network and home directory, so it is no information boundary (the case to avoid)
 - notes/items/arxiv-org-abs-2609-06780.md: SWE benchmarks grade only the final patch, so an answer fetched from upstream, git history, caches or memory scores as solved; the study purges future commits and toggles the network (unmeasured)
 - notes/items/arxiv-org-abs-2610-21244.md: the task adapter owns observations, legal actions and scoring, so the harness cannot read hidden state or change the reward (unmeasured)
+- notes/items/gh-balanov-uncut.md: file tools check paths against the workspace root while the shell is unconfined, so the path check is not isolation (the case to avoid; the README says it is not a sandbox)
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -30,3 +31,6 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b18: integrity-verdict-beside-outcome (technique) and exploits-start-mid-run (evidence+) attached from BenchShield; statement unchanged
 - 2026-11-16 b18: web-access-fetched-fix (evidence+) attached from What Does a Harness Buy?; statement unchanged
 - 2026-11-16 b18: refined with System1-Arena; statement unchanged
+- 2026-11-16 b20: egress-log-as-isolation-evidence (technique) attached from antfu/dev-container; statement unchanged
+- 2026-11-16 b20: Sources line on denied-reads-flag-contamination from sandbox-runtime; statement unchanged
+- 2026-11-16 b20: refined with UNCUT; statement unchanged

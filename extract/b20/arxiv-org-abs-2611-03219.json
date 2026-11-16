@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-03219.md",
+ "in_scope": true,
+ "summary": "Paper testing whether automatically evolved coding-agent harnesses keep their gains on one task type after further evolution on another.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A harness evolved on one task type and then evolved on another can lose its earlier gains; re-score earlier task sets after each later evolution stage to measure retention.",
+   "quote": "Evolve on dataset A, take the best harness, then evolve on dataset B for 5 more rounds. Re-score on A at the start and after rounds 3 and 5.",
+   "limits": "one model, one seed harness, two-stage sequences only",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "search-from-an-archive",
+    "measure-forward-transfer",
+    "retention-over-lifespan",
+    "harness-tuning-fails-to-transfer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Evolving a SWE-bench harness further on SWT-bench dropped its SWE score by 100% under AHE and 98% under Meta-Harness; further evolution on FeatureBench dropped it 29% and 66%. Related task types forget less.",
+   "quote": "SWE then SWT drops SWE by 100% under AHE and 98% under Meta-Harness. SWE then FeatureBench drops it by 29% and 66%. Related task types forget less.",
+   "limits": "Small samples (50 SWE-bench Verified, 50 SWT-bench, 30 FeatureBench), two rollouts at temperature 0, one model (DeepSeek-V4-Flash), one seed harness, two-stage sequences only; generalization to longer sequences asserted, not tested.",
+   "candidates": [
+    "harness-tuning-fails-to-transfer",
+    "in-domain-winner-loses-out-of-domain",
+    "holdout-matches-the-claim",
+    "evolved-harness-gain-one-seed",
+    "retention-over-lifespan"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hand-reading 520 trajectories on pass-to-fail flips: verification conflicts (mostly artifact gates) caused 87.1%, workflow conflicts 8.2%, budget-strategy conflicts 0.6%.",
+   "quote": "Verification conflicts cause 87.1% of flips; most are artifact gates, such as \"reject any change outside test files\". Workflow conflicts cause 8.2%; budget-strategy conflicts cause 0.6%.",
+   "limits": "One team's manual labels with no agreement measure; treat shares as rough.",
+   "candidates": [
+    "single-harness-changes-shift-outcomes",
+    "workflow-prompt-hurt",
+    "independent-review-beats-self-gates",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding one conflict at a time to the best SWE harness: a verification gate took SWE from 96% to 0%; a workflow change took it to 66% and raised time 235%; a budget change kept 96% and raised time 79%.",
+   "quote": "A verification gate took SWE from 96% to 0%. A workflow change took it to 66% and raised time 235%. A budget change kept 96% and raised time 79%.",
+   "limits": "Single seed harness and model; in-sample scores on 50 tasks.",
+   "candidates": [
+    "single-harness-changes-shift-outcomes",
+    "workflow-prompt-hurt",
+    "harness-component-gains-not-additive",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The evolution code picks the winner by pass rate on the same tasks it evolved on, with no held-out split, so headline 94-100% scores are in-sample.",
+   "quote": "The winner is the variant with the highest pass rate on the same tasks it evolved on. Ties go to fewer exceptions. A worse-than-baseline winner only prints a warning. There is no held-out split.",
+   "limits": "Observed from code reading; 100% on 50 in-sample tasks is overfitting by construction.",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "cross-fit-select-and-score",
+    "validation-overstates-held-out-gain",
+    "evolved-harness-gain-one-seed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fix the surface an evolver may edit in code: list allowed and forbidden paths, pin model and limits in a lock file, and put text markers (including an audit hook) in fixed files so the evolver cannot remove the guard.",
+   "quote": "Fixed seed files carry text markers, including an audit hook, so the evolver cannot remove the guard.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "bound-eval-sandbox-by-information",
+    "self-edit-removed-grader-markers",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a fixed task prompt the evolver learned a branch keyed on template phrases; paraphrasing the prompts removed that shortcut.",
+   "quote": "With the original fixed SWT prompt, the evolver learned a branch keyed on template phrases (`_TEST_DELIVERABLE_HINTS`). Paraphrasing the prompts removed that shortcut.",
+   "limits": "Appendix observation, no measured size.",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "optimizer-copies-training-answers",
+    "in-domain-winner-loses-out-of-domain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When transferring an evolved harness to a new task, export only the harness snapshot, drop the source run's scores and history, and start the target run from a fresh baseline.",
+   "quote": "It exports only the harness snapshot and drops the source run's scores and history. The target run then starts with a fresh baseline.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "search-from-an-archive",
+    "invalidate-scores-by-evaluator-version"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -31,3 +31,5 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-16 b10: refined with the Nx s1ngularity incident analysis; malware-drove-installed-agent-clis (evidence+) and two techniques attached; statement unchanged
 - 2026-11-16 f-b10: refined with Anthropic's Agent Skills post, moved from agent-writable-state-is-attack-surface (verifier b10); statement unchanged
 - 2026-11-16 b15: egress-proxy-outside-sandbox (technique) attached from Anthropic's sandboxing post; overlaps relation to the new idea fixed-boundary-over-approvals; statement unchanged
+- 2026-11-16 b20: Sources line on egress-proxy-outside-sandbox from antfu/dev-container; statement unchanged
+- 2026-11-16 b20: strip-hidden-instruction-channels (technique) attached from the Claude Code GitHub Action; statement unchanged

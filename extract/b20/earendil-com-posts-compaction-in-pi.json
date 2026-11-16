@@ -1,0 +1,75 @@
+{
+ "source": "notes/items/earendil-com-posts-compaction-in-pi.md",
+ "in_scope": true,
+ "summary": "Explainer of how the pi coding agent compacts long sessions into a structured summary while keeping recent messages verbatim.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "pi compacts when context nears the window minus a reserve, keeps about 20000 recent tokens verbatim, never cuts on a tool result, and appends a structured summary (goal, constraints, progress, decisions, next steps) plus deterministic file lists.",
+   "quote": "Format: Goal, Constraints & Preferences, Progress (Done / In Progress / Blocked), Key Decisions, Next Steps, Critical Context, then `<read-files>` and `<modified-files>` lists that accumulate across compactions (deterministic, extracted from tool calls).",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "keep-loaded-context-small",
+    "constraints-stored-outside-summary"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "pi's compaction summaries are iterative: the previous summary is passed in to the next summarization, thinking is dropped and tool results are cut to 2000 characters.",
+   "quote": "Thinking blocks are dropped. Tool results are cut to 2000 characters. The previous summary is passed in, so summaries are iterative.",
+   "limits": null,
+   "candidates": [
+    "derive-from-raw-not-prior-summaries",
+    "raw-value-summary-key",
+    "compaction-costs-success-and-tokens"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Where an instruction is placed decides whether it survives compaction: the re-sent system prompt survives verbatim, while content in an early user message is paraphrased into the summary.",
+   "quote": "A gene placed in the system prompt or AGENTS.md survives every compaction verbatim. A gene placed \"at start\" as the first user message gets paraphrased into the summary after the first compaction",
+   "limits": "Inferred from the cut rule and user-role re-injection, not measured.",
+   "candidates": [
+    "pin-loaded-instructions-through-compaction",
+    "cue-once-requirements-lost-in-compaction",
+    "persist-state-before-context-loss",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Compaction is a hidden treatment: pin its settings per run and count compaction events, since a run that compacted differs from one that did not and defaults move silently with the model.",
+   "quote": "A run that compacted is a different treatment than one that did not. Today that difference would hide inside a gene's score.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "log-compaction-per-run",
+    "compaction-loss-hidden-by-success"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A compaction summary is an LLM paraphrase that loses tool output and thinking; grading and evidence must read the raw session record, not the summary.",
+   "quote": "Do not trust the summary as a record. It is an LLM paraphrase that loses tool output past 2000 characters and all thinking. Grading and contamination evidence must read the raw session file, not the summary.",
+   "limits": null,
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "raw-value-summary-key",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "pi re-injects the summary as a user-role message and re-sends the system prompt whole; hooks can cancel compaction or supply a custom summary, and the first request after compaction loses the prompt cache prefix.",
+   "quote": "the summary goes back in as a **user-role** message wrapped in \"The conversation history before this point was compacted into the following summary: <summary>\"",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "content-keeps-its-trust-tier",
+    "self-injected-compaction-summaries"
+   ]
+  }
+ ],
+ "none_reason": null
+}

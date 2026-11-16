@@ -14,6 +14,7 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - notes/items/arxiv-org-abs-2407-01502.md: AI Agents That Matter Table 1 matches in-distribution, out-of-distribution, held-out task and held-out domain sets to four levels of claim
 - notes/items/arxiv-org-abs-2610-21244.md: a harness evolution reports a win rate rising from 3/12 to 9/12 on the same 12 games used for selection, which its README admits is not an unseen-game estimate (the case to avoid)
 - notes/items/arxiv-org-abs-2611-02797.md: SelfImprove-Bench scores self-improving harnesses on a ladder: replay of earlier training tasks, unseen tasks at the same difficulty, harder ones, another game in the same capability group, a game from another group
+- notes/items/arxiv-org-abs-2611-03219.md: a harness evolver picks the winner by pass rate on the same tasks it evolved on, with no held-out split, and reports 94-100% (the case to avoid)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
@@ -22,3 +23,5 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-16 b13: benchmark-signals-fail-on-real-outcomes (evidence+) attached; statement unchanged
 - 2026-11-16 b18: refined with System1-Arena; statement unchanged
 - 2026-11-16 b19: refined with SelfImprove-Bench; ladder findings and holdout-fixed-before-training attached; statement unchanged
+- 2026-11-16 b20: refined with the continual harness-evolution paper; paraphrase-fixed-task-prompts (technique) attached; statement unchanged
+- 2026-11-16 b20: shuffled-split-inflated-flake-prediction (evidence+) attached from the Chromium execution-failure flakiness paper; statement unchanged

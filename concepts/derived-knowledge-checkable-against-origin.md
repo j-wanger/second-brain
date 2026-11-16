@@ -18,6 +18,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - notes/items/gh-rtk-ai-rtk.md: an agent-facing note says condensed output is complete and to bypass it only when empty, contradicting the exit code or garbled, which can hide the symptom a fix needs (inferred; the case to avoid)
 - notes/items/gh-swe-agent-swe-agent-tree-main-tools-review-on-submit-m.md: the README and a config comment contradicted the code on how submit works; the note checked the code, which won (the case to avoid)
 - notes/items/arxiv-org-abs-2608-20664.md: an append-only raw episode log beside a derived store with provenance, scope and status; maintenance never touches raw evidence (unmeasured; the pipeline did not beat a verbatim store)
+- +1 more like these: notes/items/earendil-com-posts-compaction-in-pi.md (grading reads the raw session file, never the compaction summary, unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -33,3 +34,5 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 b15: refined with the SWE-agent review_on_submit_m study; statement unchanged
 - 2026-11-16 b15: unsourced-constraint-diff (technique) attached from OpenAI's compaction-summary misalignment reports; statement unchanged
 - 2026-11-16 b18: refined with DreamBench-SWE; statement unchanged
+- 2026-11-16 b20: rederive-flags-at-read (technique) attached from the token-waste paper; statement unchanged
+- 2026-11-16 b20: refined with How Compaction Works in Pi; statement unchanged

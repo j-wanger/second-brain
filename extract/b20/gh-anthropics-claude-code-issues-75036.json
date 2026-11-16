@@ -1,0 +1,127 @@
+{
+ "source": "notes/items/gh-anthropics-claude-code-issues-75036.md",
+ "in_scope": true,
+ "summary": "A GitHub issue and linked reports on Claude Code's agent stall watchdog, which detects stalls but has no recovery path, plus failures from retries and missing caps.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Of 10 background agents run at once, six died in one short window with a stall-watchdog error while one finished; all six were re-run from scratch because detection had no recovery.",
+   "quote": "Six died in one short window with `Agent stalled: no progress for 600s (stream watchdog did not recover)`. One finished, so the host was fine. All six were re-run from scratch.",
+   "limits": "Reporter observation; closed source, unverified.",
+   "candidates": [
+    "multi-source-liveness",
+    "entry-propagation-recovery"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A workflow runtime retried a stalled agent five times, spending 5.2 h and 1.79M tokens for zero output; blind fixed-count retries turned one stall into six full-cost failures.",
+   "quote": "the Workflow runtime retried a stalled `agent()` five times. The run spent 5.2 h and 1.79M tokens for zero output.",
+   "limits": "Reporter observation, unverified.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "stamp-attempt-of-budget",
+    "self-inflicted-retry-failures"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Judge agent liveness by stream deltas or child-process activity, not committed transcript events, and bound retries by progress between attempts; otherwise long generations or tool calls look dead.",
+   "quote": "Asks: bound retries by progress between attempts; judge liveness by stream deltas or child process activity.",
+   "limits": null,
+   "candidates": [
+    "multi-source-liveness",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An undocumented stall timeout set to 900,000 ms gave zero stalls in 114 agents.",
+   "quote": "900,000 ms gave zero stalls in 114 agents (observational).",
+   "limits": "Observational, one comment.",
+   "candidates": [
+    "multi-source-liveness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stall kills surfaced under wrong labels, such as a user interruption or a blamed endpoint; the kill reason should be named (no progress, busy children, wall-clock ceiling).",
+   "quote": "Some stalls surface as `[Request interrupted by user]`, a false label.",
+   "limits": "Observational.",
+   "candidates": [
+    "named-infra-failure-classes",
+    "text-log-parsing-misattributes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With no stall cap, a stalled call hung 15 to 50 minutes.",
+   "quote": "#68842 is the inverse: no cap, so a stalled call hung 15 to 50 minutes.",
+   "limits": "Reporter observation.",
+   "candidates": [
+    "multi-source-liveness"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent has no clock: it acts only when a message or finished worker gives it a turn, so orchestrators need an external heartbeat; one overnight stall lasted 5 h 31 min and an orchestrator reported verified with no workers.",
+   "quote": "an agent has no clock. It acts only when a message or a finished worker gives it a turn. One overnight stall lasted 5 h 31 min.",
+   "limits": "Reporter observation.",
+   "candidates": [
+    "multi-source-liveness",
+    "harness-writes-progress-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A Stop hook detects a dropped stream and re-issues the turn, capping attempts and telling the agent not to re-run finished Edit or Bash mutations.",
+   "quote": "The reporter's stopgap is a Stop hook that spots the drop and re-issues the turn. It caps attempts and tells the agent not to re-run finished Edit or Bash mutations.",
+   "limits": null,
+   "candidates": [
+    "block-stop-once-by-host-flag",
+    "stop-on-repeated-failure-signature",
+    "uncapped-stop-guard-looped"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not auto-retry work that mutates state, since a retry repeats mutations; retry only read-only work and hand the next attempt a carry brief instead of resuming the session.",
+   "quote": "Lane mode refuses retries, because a retry repeats mutations",
+   "limits": "Note's design rationale, unmeasured.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "bounded-resume-packet",
+    "continuation-dominates-restart"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sample liveness as CPU summed over the whole process tree, not one pid, so detached child work such as a test suite keeps the worker alive.",
+   "quote": "Sum the process tree's CPU, not one pid.",
+   "limits": "Inferred benefit, not tested.",
+   "candidates": [
+    "multi-source-liveness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a stall kill, print the worktree's git status and diff stat so the next brief starts from what the killed worker left.",
+   "quote": "On a stall, pi-worker could print `git status --short` and a diff stat.",
+   "limits": "Proposed, unmeasured.",
+   "candidates": [
+    "bounded-resume-packet",
+    "handoff-tickets-omit-progress"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Avoid per-call timeout knobs that every launch must pass; fix the liveness signal inside the tool instead.",
+   "quote": "Per-call knobs (`stallMs`, `--stall-secs`). Every launch must pass them",
+   "limits": "Design rationale, unmeasured.",
+   "candidates": [
+    "multi-source-liveness"
+   ]
+  }
+ ],
+ "none_reason": null
+}

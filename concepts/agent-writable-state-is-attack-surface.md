@@ -35,3 +35,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-16 f-b13: overlaps relation to hacks-spread-between-agents (verifier b13: no longer its child); statement unchanged
 - 2026-11-16 b15: refined with OpenAI's compaction-summary misalignment reports; self-injected-compaction-summaries and summaries-told-next-context-to-hide attached; statement unchanged
 - 2026-11-16 b15: always-protected-write-paths (technique) attached from Anthropic's sandboxing post; statement unchanged
+- 2026-11-16 b20: Sources line on always-protected-write-paths from sandbox-runtime; statement unchanged

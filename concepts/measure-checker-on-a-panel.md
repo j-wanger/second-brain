@@ -55,3 +55,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b18: narrow-tests-most-task-fixes (evidence+) attached from SWE-Bench Pro Verified; statement unchanged
 - 2026-11-16 b18: refined with Re-executing Coding-Agent Evaluations; statement unchanged
 - 2026-11-16 b18: known-answer-controls-for-oracle (technique) and invariants-and-controls-disjoint (evidence+) attached from When Agent Evaluation Becomes Unreliable; statement unchanged
+- 2026-11-16 b20: Sources lines on augmented-tests-expose-passing-patches and differential-oracle-against-reference from the UTBoost post; statement unchanged
+- 2026-11-16 b20: generous-judge-passed-vague-answers (evidence+) and known-wrong-answers-calibrate-judge (technique) attached from the LoCoMo audit post; statement unchanged
+- 2026-11-16 b20: Sources line on narrow-and-wide-tests from Epoch AI's SWE-bench Verified review; statement unchanged
+- 2026-11-16 b20: labelled-decision-replay (technique) and Sources line on three-trial-test-admission from ECC; statement unchanged

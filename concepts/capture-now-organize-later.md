@@ -17,6 +17,7 @@ Recording and organizing are separate jobs done at separate times. Capture cheap
 - notes/items/arxiv-org-abs-2310-08560.md: letta-code runs a reflection pass on step count or a compaction event
 - notes/items/arxiv-org-abs-2605-12978.md: memory-collapse study: one-shot consolidation of the whole pool kept value; streaming updates lost it
 - notes/items/gh-pydantic-pydantic-ai.md: repo agent docs hold rules mined afterwards from PR review comments, each with a stable ID and a "rule, reason" form (unmeasured)
+- notes/items/gh-affaan-m-ecc.md: hooks watch tool calls and a background model writes per-project instincts with confidence 0.3-0.9, later clustered into skills (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -25,3 +26,4 @@ Recording and organizing are separate jobs done at separate times. Capture cheap
 - 2026-11-15 s1: overlaps with induce-routines-from-successes turned into parent; project content moved to consumption layer
 - 2026-11-16 s2: hub review v2 applied (signed off): hub store-fills-with-the-wrong-things
 - 2026-11-16 b14: refined with Pydantic AI; statement unchanged
+- 2026-11-16 b20: refined with ECC; statement unchanged

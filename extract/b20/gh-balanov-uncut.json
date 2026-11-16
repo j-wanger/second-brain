@@ -1,0 +1,102 @@
+{
+ "source": "notes/items/gh-balanov-uncut.md",
+ "in_scope": true,
+ "summary": "A code read of UNCUT, an 840-line Go headless coding-agent harness that never compacts or truncates and fails loudly on partial answers.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Fail loud on truncation: finish_reason length or max_tokens exits with a distinct code and no partial stdout; other non-stop reasons, empty final messages and step caps also fail; no retries.",
+   "quote": "`finish_reason=length` or `max_tokens` exits 3 with no partial stdout; `content_filter`, any other non-stop reason, an empty final message, or a tool call without id all fail. Step cap exits 4.",
+   "limits": null,
+   "candidates": [
+    "verdict-from-exit-code",
+    "full-partial-no-resolution",
+    "unparseable-output-is-error-not-zero"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Command output is never truncated and tool errors are returned to the model as text rather than crashing; unmeasured.",
+   "quote": "Tool errors become `\"error: ...\"` text sent back to the model, not a crash.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "cap-output-with-removed-count",
+    "truncate-old-output-with-rerun-marker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the session as append-only versioned JSONL with fsync after each append; a partial or invalid line refuses to load rather than being skipped.",
+   "quote": "A partial or invalid line refuses to load rather than being skipped.",
+   "limits": null,
+   "candidates": [
+    "per-check-run-log",
+    "crashes-never-forgiven-by-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test a harness against a loopback scripted fake provider that records the exact JSON of every request and asserts on it (large file round trips, untruncated output, resume, exit paths).",
+   "quote": "It starts a loopback HTTP server that acts as a scripted fake provider, records the exact JSON of every request, and asserts on it.",
+   "limits": "Transport tests, not model tests.",
+   "candidates": [
+    "recorded-fixtures-not-model-calls",
+    "reference-solution-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The JSON event stream omits the system prompt and AGENTS.md text, and tool definitions are in neither the stream nor the session file; only the request body records what the model received.",
+   "quote": "The only complete record of what the model received is the request body, which `proof.py` captures.",
+   "limits": "One harness, read from code.",
+   "candidates": [
+    "requested-model-ignored",
+    "record-harness-version",
+    "coverage-from-the-trace"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put a recording proxy between harness and provider and assert from request bodies that each context element was exposed as declared: absent nowhere, at-start in the first request, after-event only after the trigger.",
+   "quote": "An \"absent\" gene's text must appear in no request. An \"at start\" gene must be in the first request.",
+   "limits": "Proposed; not built; pi base-URL override unverified.",
+   "candidates": [
+    "absent-everything-control",
+    "exposure-checkpoints",
+    "requested-model-ignored"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Sending the full history and never compacting is itself one exposure schedule, not a neutral baseline; long runs will hit the context limit and fail.",
+   "quote": "It is a choice of one exposure schedule, not a neutral baseline. Long runs will hit the context limit and fail with exit errors.",
+   "limits": null,
+   "candidates": [
+    "log-compaction-per-run",
+    "memory-timing-schedule",
+    "absent-everything-control"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A four-sentence baseline system prompt: inspect before editing, run relevant checks, do not claim success without evidence; unmeasured.",
+   "quote": "\"Inspect before editing. Run relevant checks. Do not claim success without evidence.\"",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "success-as-observable-conditions",
+    "tell-agent-checks-run-automatically"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A path check on file tools is not isolation when the shell is unconfined; real isolation still needs a sandbox or container.",
+   "quote": "Paths are checked against the workspace root, but the shell is not confined. The README says plainly it is not a sandbox.",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "deny-list-sandbox-leaked-answer"
+   ]
+  }
+ ],
+ "none_reason": null
+}

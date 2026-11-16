@@ -9,6 +9,8 @@ Scoring with bits-per-byte instead of accuracy or pass@1 raised mean signal-to-n
 
 ## Sources
 - notes/items/arxiv-org-abs-2508-13144.md: Signal and Noise section 5.3; not measured for agents
+- notes/items/gh-allenai-signal-and-noise.md: the README claims checkpoint averaging, a continuous metric and subtask filtering all raise the ratio and decision accuracy; paper not re-read
 
 ## History
 - 2026-11-16 b16: created from Signal and Noise
+- 2026-11-16 b20: Sources line from the signal-and-noise repo

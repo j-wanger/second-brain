@@ -8,6 +8,8 @@ Embed each new candidate's mutable code and compare it by cosine similarity with
 
 ## Sources
 - notes/items/arxiv-org-abs-2509-19349.md: ShinkaEvolve novelty_judge.py; the paper's threshold is 0.95, the repo default 0.99
+- notes/items/gh-algorithmicsuperintelligence-openevolve.md: adapted from ShinkaEvolve, off by default; an LLM judge decides above cosine 0.99
 
 ## History
 - 2026-11-16 b16: created from ShinkaEvolve
+- 2026-11-16 b20: Sources line from OpenEvolve

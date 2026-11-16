@@ -26,3 +26,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-16 b9: test-misses-are-information-gaps and outcome-clarification-gain (evidence+) attached from Req2Test-Bench; statement unchanged
 - 2026-11-16 b9: weak-primary-cannot-escalate (evidence-) attached from Cognition's multi-agent posts; statement unchanged
 - 2026-11-16 b14: refined with pi-subagents; statement unchanged
+- 2026-11-16 b20: no-pass-without-deciding-fact (evidence+) attached from ECC; statement unchanged

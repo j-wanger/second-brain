@@ -9,6 +9,8 @@ Reset an idle timer (2m) on any of stdout, stderr or a growing session file, and
 
 ## Sources
 - notes/items/gh-umputun-revmux.md: revmux's process supervisor; the kills were measured by its authors
+- notes/items/gh-anthropics-claude-code-issues-75036.md: asks to judge liveness by stream deltas or child-process activity and bound retries by progress; proposes summing CPU over the whole process tree, not one pid, in place of per-launch timeout knobs (inferred); a 900,000 ms stall timeout gave zero stalls in 114 agents (observational)
 
 ## History
 - 2026-11-16 b8: created from revmux
+- 2026-11-16 b20: Sources line from the agent stall-watchdog issue
