@@ -1,5 +1,5 @@
 ---
-name: Parallel agent tasks in one repository collide, often in shared bookkeeping files
+name: Parallel agent tasks in one repository collide at merge, in source and in shared bookkeeping files
 aliases: [concurrent agent pull requests, lane merge conflicts]
 kind: pattern
 parent: null
@@ -10,7 +10,7 @@ relations:
   - {to: note-what-the-record-lacks, type: overlaps, why: "shared: derived views such as generated docs are rebuilt, not committed; differs: here the cost of committing them is merge conflicts between parallel changes"}
   - {to: bind-check-to-hash, type: supports, why: "a clean merge is a new state no branch check saw, so the check must run on the merged commit"}
 ---
-When agents work on separate tasks in one repository at once, their changes often conflict at merge, and many conflicts sit in shared bookkeeping (generated docs, ledgers, lockfiles), not source. Keep derived files uncommitted and check the merged result.
+When agents work on separate tasks in one repository at once, their changes often conflict at merge, both in source and in shared bookkeeping files (generated docs, ledgers, lockfiles). Keep derived files uncommitted and check the merged result.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2607-04697.md: a clean textual merge is not evidence of a safe merge; build and semantic conflicts go unmeasured, so CI on the merge result stays the guard (unmeasured)
@@ -39,3 +39,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 b38: refined with protobuf's post-merge regeneration script; post-merge-regeneration-costs (evidence+) attached; statement unchanged
 - 2026-11-16 b38: refined with towncrier; merge-replay-conflicts-by-file and fragments-clear-appends-not-edits (evidence+), per-change-fragments-compiled-once and replay-merges-to-count-conflicts (techniques) attached; statement unchanged
 - 2026-11-16 b38: refined with towncrier; union-merge line from a second source; statement unchanged
+- 2026-11-16 f-b33: statement's second clause made neutral (verifier b33, log 4360): the public data has source as 84.4% of conflicted files (66% without two outlier pairs), and the bookkeeping majority comes from one repository; agent-pr-conflicts-mostly-source attached as evidence-

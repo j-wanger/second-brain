@@ -18,6 +18,7 @@ When several agents work on one task, only one of them changes the work. Each ac
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench gives two peer agents compatible features on overlapping code and compares them with one solo agent doing both; the second agent cost more than it added
 - notes/items/gh-championswimmer-pi-subagent-manager.md: a proposed tester session beside the builder, read-and-run only, whose messages reach the builder mid-run or between turns (unmeasured)
 - bound: notes/items/anthropic-com-engineering-building-c-compiler.md: 16 parallel writers with lock files and standing roles (dedupe, speed, design critique, docs) built a compiler, yet on one shared bug they overwrote each other (unmeasured)
+- bound: notes/items/cursor-com-blog-self-driving-codebases.md: the final design ran hundreds of workers, each changing code in its own repo copy blind to the wider system and handing results to a planner; the central merge gate was cut and a small steady error rate accepted (vendor post, unmeasured)
 
 ## History
 - 2026-11-16 b9: created from Cognition's multi-agent posts; no idea covered agents splitting one task; closest hub missing-information (each writer acts on a guess at the others' unstated choices); clean-context-reviewer-reports attached to independent-verifier
@@ -34,3 +35,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-16 f-b22: NanoClaw line removed (verifier b22, log 2772: a host-agent mailbox is one agent passing messages, not several agents on one task); statement unchanged
 - 2026-11-16 b32: bounded with the C compiler post; claim-task-by-lock-commit (technique) attached; statement unchanged
 - 2026-11-16 b33: overlaps relation to parallel-tasks-collide-in-shared-files added; statement unchanged
+- 2026-11-16 f-b34: bounded with the self-driving codebases post's final design (verifier b34, log 4613 and its missed item: hundreds of parallel workers changing code is a plain limit the batch never recorded); shared-lock-file-stalled-agents detached; statement unchanged

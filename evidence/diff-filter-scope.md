@@ -15,3 +15,4 @@ Filter findings to the change at a scope: added lines, any hunk line, any line o
 - 2026-11-16 b14: created from reviewdog
 - 2026-11-16 b32: Sources line added, from BitsAI-CR
 - 2026-11-16 b35: Sources line added from the Evil Martians agent-hooks post
+- 2026-11-16 f-b32: BitsAI-CR Sources line removed (verifier b32, log 4285): a reviewer's weak cross-file context is an input-context limit, not filtering findings to a diff scope

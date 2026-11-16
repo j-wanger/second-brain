@@ -20,6 +20,7 @@ When a system with several parts scores higher or fails, you cannot tell which p
 
 ## Also relevant
 - error-analysis-before-evaluators
+- memory-can-raise-task-outcomes
 
 ## History
 - 2026-11-16 s2: created in hub review v2, signed off

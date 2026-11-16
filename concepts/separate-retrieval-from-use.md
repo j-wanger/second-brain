@@ -13,13 +13,13 @@ When an agent fails, check first whether it found the needed information and the
 
 ## Implementations
 - notes/items/arxiv-org-abs-2410-10813.md: LongMemEval scores retrieval recall against labelled evidence sessions, then answer accuracy separately
-- notes/items/arxiv-org-abs-2508-00031.md: GCC context reads are at the agent's discretion, so log whether CONTEXT was called; a run that never reads is a run without the element
+- notes/items/arxiv-org-abs-2508-00031.md: GCC context reads are optional, so log whether CONTEXT was called; a run that never reads lacks the element
 - notes/items/arxiv-org-abs-2603-23231.md: PERMA: RAG retrieves the closest fragments (best BERT-F1) yet scores worse on tasks than memory systems that build a coherent picture
-- notes/items/arxiv-org-abs-2605-20926.md: MemConflict reports Hit@3 minus accuracy as an evidence-utilization gap and labels each miss a retrieval or a utilization failure
+- notes/items/arxiv-org-abs-2605-20926.md: MemConflict reports Hit@3 minus accuracy as an evidence-utilization gap and labels each miss retrieval or utilization
 - bound: notes/items/arxiv-org-abs-2605-25535.md: PerMemBench judges a fact retained only if it shows in the top-10 similar entries, so a retrieval miss counts as forgetting (two failures mixed)
 - notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0: oracle preference text barely beats real memory, so most of the gap is applying, not recalling; agents fall back to popular items
-- notes/items/arxiv-org-abs-2607-10608.md: Compliance Trap scores whether the agent followed a memory apart from the damage when it did, telling 'ignored' from 'followed and harmful'
-- +14 more like these: notes/items/arxiv-org-abs-2611-01718.md (use types told apart); notes/items/arxiv-org-abs-2607-10113.md (use is not utility); notes/items/arxiv-org-abs-2512-13564.md, notes/items/arxiv-org-abs-2604-14004.md, notes/items/arxiv-org-abs-2607-27080.md (read vs adopted: 76.1% vs 53.7%); notes/items/gh-earendil-works-pi.md (read event log, proposed); notes/items/gh-agentskills-agentskills.md (skill-read log, unmeasured); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md; notes/items/arxiv-org-abs-2608-14036.md (opened items diagnostic, unmeasured); notes/items/arxiv-org-abs-2606-11543.md (skill touches by run third); notes/items/arxiv-org-abs-2610-36114.md (delivery loss); notes/items/gh-akitaonrails-ai-memory.md (retrieval-only evals; avoid); notes/items/gh-anthropics-skills.md (fetch log); notes/items/arxiv-org-abs-2606-00510.md (SR@Invoke vs SR@Skip)
+- notes/items/arxiv-org-abs-2607-10608.md: Compliance Trap scores following a memory apart from the damage done, telling 'ignored' from 'followed and harmful'
+- +15 more like these: notes/items/arxiv-org-abs-2611-01718.md (irrelevant, ignored or mixed use told apart); notes/items/arxiv-org-abs-2607-10113.md (use is not utility); notes/items/arxiv-org-abs-2512-13564.md, notes/items/arxiv-org-abs-2604-14004.md, notes/items/arxiv-org-abs-2607-27080.md (read vs adopted: 76.1% vs 53.7%); notes/items/gh-earendil-works-pi.md (read event log, proposed); notes/items/gh-agentskills-agentskills.md (log whether a skill was read, unmeasured); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md; notes/items/arxiv-org-abs-2608-14036.md (opened items diagnostic, unmeasured); notes/items/arxiv-org-abs-2606-11543.md (skill touches by run third); notes/items/arxiv-org-abs-2610-36114.md (delivery loss); notes/items/gh-akitaonrails-ai-memory.md (retrieval-only evals; avoid); notes/items/gh-anthropics-skills.md (fetch log); notes/items/arxiv-org-abs-2606-00510.md (SR@Invoke vs SR@Skip); notes/items/gh-basicmachines-co-basic-memory.md (retrieval or answerer miss per failure)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -67,3 +67,5 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-16 f-b30: Skill or Skip counted entry added for the SR@Invoke/SR@Skip split, moved from absent-available-told-arms (verifier b30, log 3828); statement unchanged
 - 2026-11-16 f-b30: three counted-entry glosses shortened for room (wording only); statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 f-b31: agentskills and 2611-01718 counted-entry glosses restored (verifier b31, logs 4071 and 4075: the b31 refines cut another source's claim for room); GCC, Compliance Trap and MemConflict lines reworded shorter, content kept; statement unchanged
+- 2026-11-16 f-b31: refined with Basic Memory (counted line), moved from the dropped technique retrieval-or-answerer-miss (verifier b31, log 4087: an instance moved into evidence for room); statement unchanged

@@ -8,8 +8,8 @@ A check on each tool call returns one of three outcomes: allow; reject, where th
 
 ## Sources
 - notes/items/gh-openai-openai-agents-python.md: tool guardrails in one agent SDK; read, not run
-- notes/items/arxiv-org-abs-2607-07405.md: pure, read-only, model-free gates run in order before each write; the first rejection returns an error tool message naming the gate and reason
 
 ## History
 - 2026-11-16 b14: created from the OpenAI Agents SDK
 - 2026-11-16 b33: Sources line added from Reason Less, Verify More
+- 2026-11-16 f-b33: Reason Less, Verify More Sources line removed (verifier b33, log 4375): its gates return only allow or reject, so it shares the topic, not the three-outcome statement

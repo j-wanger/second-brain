@@ -8,8 +8,8 @@ When a test fails then passes on the same commit, tag it load-bound if its failu
 
 ## Sources
 - notes/items/arxiv-org-abs-2310-12132.md: proposed by the note for a flake ledger (unmeasured)
-- notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: a file whose duration sits near its per-file timeout is a timing-flake candidate (the note's inference)
 
 ## History
 - 2026-11-16 b16: created from the computational-resources flaky-test study
 - 2026-11-16 b34: Sources line from the Atlassian flakiness post
+- 2026-11-16 f-b34: Atlassian Sources line removed (verifier b34, log 4552): run duration near the timeout is a different check from failure text naming a timing bound

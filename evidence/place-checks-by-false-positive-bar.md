@@ -12,10 +12,10 @@ Blocking checks have zero effective false positives, cover correctness only and 
 - notes/items/doi-org-10-1145-3188720.md: compiler errors versus code-review warnings; the 10% review bar was "chosen somewhat arbitrarily"
 - notes/items/aider-chat-docs-usage-lint-test-html.md: aider's automatic fix loop runs only fatal lint codes (parse errors, undefined names); style rules stay out
 - notes/items/arxiv-org-abs-2606-26300.md: the evaluator metric depends on use: filtering needs few false positives, a small candidate pool also few false negatives, RL good ranking and spread (unmeasured)
-- notes/items/alignment-openai-com-scaling-code-verification.md: training-time verifiers may be over-sensitive while a human-facing reviewer needs precision; one verifier for both risks failing both (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from the Google static analysis study
 - 2026-11-16 b12: Sources line from aider's lint and test loop
 - 2026-11-16 b17: Sources line from The Verification Horizon; statement unchanged
 - 2026-11-16 b32: Sources line added, from OpenAI's code-verification post
+- 2026-11-16 f-b32: OpenAI code-verification Sources line removed (verifier b32, log 4238): splitting training-time from human-facing verifiers shares the topic, not the blocking-versus-advisory statement; now an unmeasured gloss on checks-judged-by-action

@@ -13,13 +13,15 @@ relations:
 Applied to checks: count a finding nobody acts on as a false positive, whether or not it is technically right. Track that rate per check, and reword, demote or retire checks whose findings go unacted.
 
 ## Implementations
-- notes/items/doi-org-10-1145-3188720.md: Google judges each analyzer by defects fixed, not reported; a Not useful click files a bug to the check's owner, and a high not-useful rate puts the analyzer on probation
+- notes/items/doi-org-10-1145-3188720.md: Google judges each analyzer by defects fixed, not reported; a Not useful click files a bug to the check's owner, and a high not-useful rate puts it on probation
 - bound: notes/items/doi-org-10-1145-3188720.md: when the reader is a model, acted-on is a weak signal, since agents tend to act on most feedback (the note's inference, unmeasured)
 - notes/items/arxiv-org-abs-2307-00714.md: where true positives are rare, even a fairly precise detector raises mostly false alerts, and a hook that cries wolf teaches bypass (base-rate inference, unmeasured)
-- notes/items/gh-reviewdog-reviewdog.md: linters on legacy code flood untouched lines and get ignored or switched off; reporting only the findings the current change introduced keeps them adoptable (unmeasured)
+- notes/items/gh-reviewdog-reviewdog.md: linters on legacy code flood untouched lines and get ignored or switched off; reporting only findings the current change introduced keeps them adoptable (unmeasured)
 - notes/items/arxiv-org-abs-2102-11378.md: Google's mutation testing surfaces only mutants a reviewer would act on, since noisy findings make developers opt out
 - notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md: ReviewBench's online precision for a code reviewer is the addressed rate, the share of comments the author acted on
 - +9 more like these: notes/items/gh-nodejs-reliability.md (green-rate line needs an acting rule, unmeasured); notes/items/gh-neu-se-llmorpheus.md (trivial mutants nobody acts on; avoid); notes/items/docs-github-com-en-copilot-concepts-agents-copilot-memory.md (lookup tool, unmeasured); notes/items/arxiv-org-abs-2501-15134.md; notes/items/alignment-openai-com-scaling-code-verification.md (precision over recall; unmeasured); notes/items/abseil-io-resources-swe-book-html-ch23-html.md (a flaky failure is a spurious page); notes/items/gh-binwiederhier-ntfy.md (push only a few events, unmeasured); notes/items/cursor-com-blog-building-bugbot.md (per-rule acceptance rate; counts beside it, inferred); notes/items/doi-org-10-1109-icse-seip-2017-16.md (value is clean transitions)
+- notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md: ReviewBench's online reviewer precision is the addressed rate, the share of comments the author acted on
+- +8 more like these: notes/items/gh-nodejs-reliability.md (a green-rate line needs a rule acting on it, unmeasured); notes/items/gh-neu-se-llmorpheus.md (trivial mutants nobody acts on; avoid); notes/items/docs-github-com-en-copilot-concepts-agents-copilot-memory.md (lookup tool, unmeasured); notes/items/arxiv-org-abs-2501-15134.md; notes/items/alignment-openai-com-scaling-code-verification.md (precision over recall; separate training and human-facing verifiers; unmeasured); notes/items/abseil-io-resources-swe-book-html-ch23-html.md (a flaky failure is a spurious page; flake-load arithmetic, unmeasured); notes/items/gh-binwiederhier-ntfy.md (push only a few events, unmeasured); notes/items/cursor-com-blog-building-bugbot.md (per-rule acceptance rate; counts beside it, inferred)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -54,3 +56,5 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b36: guard-holds-mostly-scratch-deletes (evidence+) attached from pi-warden; statement unchanged
 - 2026-11-16 b36: curator-proposals-never-applied and path-check-flags-all-false (evidence+) attached from the AGENTS.md curator issue; statement unchanged
 - 2026-11-16 b38: label-sampled-hits-fix-fp-classes (technique) attached from aislop; statement unchanged
+- 2026-11-16 f-b32: SWE book ch. 23 counted entry gains its flake-load arithmetic as an unmeasured note, replacing the dropped finding flake-rate-sets-noise-load (verifier b32, logs 4229 and 4233: calculations from assumed rates are not measurements); statement unchanged
+- 2026-11-16 f-b32: OpenAI code-verification counted entry gains 'separate training and human-facing verifiers', moved from a Sources line on place-checks-by-false-positive-bar (verifier b32, log 4238); Google, reviewdog and ReviewBench lines reworded shorter, content kept; statement unchanged

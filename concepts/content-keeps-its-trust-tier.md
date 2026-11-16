@@ -20,7 +20,6 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - notes/items/gh-metr-inspect-agents.md: the action monitor escapes any agent-written text that could pass for the renderer's own turn tags, so the agent cannot forge a turn boundary (unmeasured)
 - notes/items/gh-langchain-ai-open-swe.md: Open SWE's reviewer prompt is thin ("How you review is up to you") and supplies existing PR threads as untrusted data beside the diff and guidelines (unmeasured)
 - notes/items/gh-akitaonrails-ai-memory.md: all injected memory sits inside an explicit untrusted-data fence; current instructions and checkout state stay authoritative (unmeasured)
-- +1 more like these: notes/items/gh-openclaw-openclaw.md (fixed file order, a role and override line per file)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -35,3 +34,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-16 b31: refined with ai-memory; statement unchanged
 - 2026-11-16 b31: fence-longer-than-any-run (technique) attached from Basic Memory; statement unchanged
 - 2026-11-16 b31: refined with OpenClaw (counted line); statement unchanged
+- 2026-11-16 f-b31: OpenClaw counted entry removed (verifier b31, log 4165): ranking owner-written bootstrap files against each other is not a trust-tier boundary on untrusted input; moved to state-precedence-between-instruction-files; statement unchanged
