@@ -2,7 +2,7 @@
 type: problem
 name: untrusted input steers the agent
 aliases: []
-status: proposed
+status: agreed
 ---
 When an agent reads text an attacker can influence (a web page, an issue, a tool result), that text can steer its next actions, so it leaks private data or takes actions its owner never asked for.
 
@@ -14,3 +14,4 @@ When an agent reads text an attacker can influence (a web page, an issue, a tool
 
 ## History
 - 2026-11-16 f7: proposed in b6 (hubs/proposed); verifier b6: a real gap, no hub covers an attack within one session; promoted unsigned in f7
+- 2026-11-16 f7: signed off in the Atlas

@@ -1,4 +1,4 @@
-# Verify process (v1, 2026-11-16)
+# Verify process (v2, 2026-11-16)
 
 You are the verifier for one ingest batch. Someone else made the decisions; you judge them. You do not edit the store.
 
@@ -21,6 +21,7 @@ For every log line with action `new`, `refine`, `partial`, `attach` or `merge`, 
   - `placement`: wrong hub or parent.
   - `wording`: a refine changed more than it needed to, or a signed-off statement was reworded without a correction.
   - `layer`: project-specific content in the brain layer.
+  - `extraction`: from b7 on, the extractor (`extract/<B>/`) left out or misstated what the resolver needed, so the resolver never saw it.
 - `unclear`: the evidence does not settle it. Say what would settle it. Never force a verdict.
 
 Also judge every new file in `hubs/proposed/`: `accept` (two or more ideas whose failure no existing hub sentence covers), `reject` (an existing hub covers it; name it), or `unclear`. If the sentence builds in a disputed cause, give neutral wording in `should_be`. Log it as `{"concept": "<proposal slug>", "action": "hub", "verdict": "accept|reject|unclear", ...}`. Accepted hubs are promoted unsigned; the owner signs them off by reading, as with ideas.

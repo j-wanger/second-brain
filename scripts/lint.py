@@ -174,7 +174,7 @@ if '--agent' in args:
     st = subprocess.run(['git', 'status', '--porcelain'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n')
     for l in filter(None, st):
         path = l[3:].split(' -> ')[-1]
-        if path.startswith('review/verify-'): continue  # written by a verifier running alongside
+        if path.startswith(('review/verify-', 'extract/')): continue  # written by a verifier or extractors running alongside
         if not re.match(r'(concepts/|evidence/|hubs/proposed/|consumption/projects/[\w-]+/applies\.md$|log\.jsonl$)', path): err(path, 'outside the paths an ingest agent may write')
 
 for w in W: print('WARN ', w)

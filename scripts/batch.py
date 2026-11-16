@@ -1,0 +1,43 @@
+# batch.py: the clerk steps of a batch, as code.
+#   ./sb batch open  B src1 src2 ...   write runs/B.json (sources, process sha, start commit) and commit it
+#   ./sb batch close B "report"        regenerate INDEX, lint --batch B, record the outcome, commit the batch
+#   ./sb batch fix   B "report"        regenerate INDEX, lint, commit the verifier fixes (batch f-B) and review/verify-B.jsonl
+# Commits only the store paths and this batch's extraction folder, so parallel extractors are not swept in.
+import sys, os, json, subprocess, hashlib
+sys.path.insert(0, os.path.dirname(__file__)); from store import *
+TRAILER = '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0132anUgQYP28SY4EPmxDRH5'
+STORE = ['concepts', 'evidence', 'hubs', 'consumption', 'log.jsonl', 'INDEX.md']
+def sh(*a, check=True):
+    r = subprocess.run(a, cwd=ROOT, capture_output=True, text=True)
+    if check and r.returncode: sys.exit(f'{" ".join(a)} failed: {r.stdout}{r.stderr}')
+    return r
+def sb(*a): return subprocess.run(['./sb', *a], cwd=ROOT, capture_output=True, text=True)
+def commit(paths, msg):
+    sh('git', 'add', '-A', '--', *[p for p in paths if os.path.exists(P(p)) or p in STORE])
+    if sh('git', 'diff', '--cached', '--quiet', check=False).returncode == 0: return 'nothing to commit'
+    sh('git', 'commit', '-q', '-m', msg + TRAILER)
+    return sh('git', 'rev-parse', '--short', 'HEAD').stdout.strip()
+cmd, B = sys.argv[1], sys.argv[2]
+mp = P('runs', f'{B}.json')
+if cmd == 'open':
+    srcs = sys.argv[3:]
+    missing = [s for s in srcs if note_text(s) is None]
+    if missing: sys.exit(f'sources not found: {missing}')
+    sha = hashlib.sha256(open(P('PROCESS.md'), 'rb').read()).hexdigest()[:12]
+    m = {'batch': B, 'created': '2026-11-16', 'process': f'PROCESS.md sha256:{sha}; EXTRACT.md two-stage',
+         'selection': 'remaining coverage.jsonl notes, verdict not skip, ordered by relevance then verdict',
+         'start_commit': sh('git', 'rev-parse', 'HEAD').stdout.strip(), 'sources': srcs}
+    json.dump(m, open(mp, 'w'), indent=1); open(mp, 'a').write('\n')
+    print(B, 'opened at', commit([f'runs/{B}.json'], f'{B}: preregister {len(srcs)} sources'))
+elif cmd == 'close':
+    sb('index'); lint = sb('lint', '--batch', B)
+    m = json.load(open(mp)); errs = lint.stdout.count('\nERROR') + lint.stdout.startswith('ERROR')
+    m['outcome'] = {'status': 'complete' if lint.returncode == 0 else 'lint errors', 'lint_tail': lint.stdout.strip().split('\n')[-1],
+                    'agent_report': ' '.join(sys.argv[3:])[:1500]}
+    json.dump(m, open(mp, 'w'), indent=1); open(mp, 'a').write('\n')
+    h = commit(STORE + [f'runs/{B}.json', f'extract/{B}'], f'{B}: ingest {len(m["sources"])} sources')
+    print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': lint.stdout.strip().split('\n')[-12:]}))
+elif cmd == 'fix':
+    sb('index'); lint = sb('lint')
+    h = commit(STORE + [f'review/verify-{B}.jsonl'], f'f-{B}: verifier {B} fixes\n\n' + ' '.join(sys.argv[3:])[:1500])
+    print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': lint.stdout.strip().split('\n')[-12:]}))
