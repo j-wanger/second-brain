@@ -15,9 +15,11 @@ When the context is known before the question, spend idle time turning it into a
 ## Implementations
 - notes/items/arxiv-org-abs-2504-13171.md: Letta sleep-time agent rewrites a shared 5000-char memory block via rethink_memory before the query
 - notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness's winning harness gathers a sandbox snapshot (cwd, files, languages, tools, package managers) into the first prompt; its README says this saves 2-5 exploration turns (unmeasured)
+- notes/items/gh-tianyucodings-jevharness.md: a strong model reasons once at authoring time and writes a task harness (code plus questions for a small model); at run time only the frozen harness and small model run (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from sleep-time compute, partial overlap with capture-now-organize-later
 - 2026-11-15 s1: project content moved to consumption layer
 - 2026-11-16 s2: hub review v2 applied (signed off): hub wasted-model-calls
 - 2026-11-16 b6: refined with Meta-Harness; statement unchanged; a deterministic digest of a known environment
+- 2026-11-16 b24: refined with JevHarness; statement unchanged

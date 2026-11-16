@@ -321,3 +321,41 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - fork-state-per-stage: na-na cells start from a fresh workspace on every attempt, never one reused across retries
 - fixed-boundary-over-approvals: copy OpenHands' docker run flags (non-root, cap-drop ALL, no-new-privileges, core=0, pids and memory caps, loopback-only port, three named mounts) and add the network limit to the model endpoint it lacks
 - independent-verifier: a "verifier-is-read-only" rule for the builder: it must not edit hidden tests or grader expectations, and reports a mismatch instead
+- git-log-found-future-fix: copy workspaces into the container with no future refs, branches, reflog or tags (ideally no .git), and assert git log --all shows only the seed commit
+- run-health-rates-beside-resolve: ledger empty-patch and stuck-in-loop counts per run before testing any loop-triggered feedback gene
+- bind-frozen-harness-to-hashes: pin the eval commit and sha256 every split at the start of a generation; abort if anything changed
+- optimizer-sees-aggregates-only: the mutator's brief gets aggregate score plus counted failure categories, never raw failing items or planted-bug locations
+- staged-evaluation: score promotion only for candidates past the training gate; run audit once after selection
+- refuse-over-cap-not-truncate: a reflection-input manifest (prompt hash, episode ids, byte cap) lets code confirm no promotion or audit id reached the mutator
+- outcomes-are-hindsight-for-proposer: one sentence in the mutation brief, then a grep check that no gene names a planted bug
+- copy-out-by-type-allowlist: the runner copies results out by file-type allowlist into a fixed namespaced destination, refusing symlinks
+- refuse-run-on-escape-surfaces: assert at launch no SYS_ADMIN, no NET_ADMIN, no Docker socket and mounts exactly as the manifest lists
+- install-without-lifecycle-scripts: set NPM_CONFIG_IGNORE_SCRIPTS=true in the agent box
+- own-the-copy-out: copy agent output into an empty host-owned staging dir, then install from it dropping .git in every case and refusing a non-empty destination; hash the staged tree before grading
+- credentials-held-by-proxy: pi in the container holds a capability token; a host proxy allows only the model endpoint pi calls (needs pi base-URL support, unverified)
+- scope-mutants-to-pure-logic: scope shell-out code out of the mutant sweep when choosing Stryker-disjoint planted bugs
+- quote-bound-judgment: the reflective mutator cites exact transcript spans for each claim about why a variant lost; a substring check drops claims whose span is absent (count failures on one generation first)
+- see-and-use-rubric-on-discordant-pairs: one cited rubric per discordant cell ("did the agent see and use element G?"), counted by winner
+- keep-detectors-out-of-the-objective: rubric labels may explain a result but never change the ledger
+- reference-ladder-ordering: write one gaming test suite per module (asserts the implementation's exact output) and assert the grader scores it below a real suite
+- edit-ledger-for-proposer: show the gene proposer worst and best examples plus a lineage list of (approach label, delta)
+- append-only-memory: mark a contaminated cell invalid with author, reason and time, and keep it, so sign-test denominators stay honest
+- record-harness-version: add package versions and kept retry records to the run ledger
+- backend-conformance-suite: one fixed self-check both isolation backends (Docker on Mac, WSL2) must pass
+- obligations-before-prohibitions: in the grading runner set expect.requireAssertions and passWithNoTests false so vacuous tests fail before grading
+- per-bug-kill-record: build the mutant-by-test kill matrix from the runner's JSON per-test results
+- no-snapshots-from-test-designer: ban toMatchSnapshot in T outputs or grade snapshots as no assertion
+- polarity-and-determinism-gate: make the reference-catches-every-mutant and both-implementations-pass check a grader phase on every run, not a one-off at setup
+- scrub-history-abort-if-dirty: probe the pi workspace for no git history, no mutant files and no reachable second implementation before the agent starts
+- discovery-not-repair-limits-bug-finding: for the test designer, test genes that help find the behaviour to probe (intent detail, state-sequence hints), not more fixing guidance
+- hash-grading-files-at-setup: hash tests, configs and fixtures the builder must not touch before and after a run; refuse on change, and pair any "all tests pass" claim with that hash
+- dont-hack-prompts-reduce-not-stop: spend no gene slot on "do not cheat" wording
+- crash-read-as-failure: a pi run ending on a context limit, timeout or API error gets its own status that the sign test excludes, not "caught 0 of 24"
+- probe-reads-back-isolation-settings: each ledger row records what the grader actually ran as (uid, mounts, network, read-only output volume), probed at grade time
+- known-answer-controls-for-oracle: each generation grades one known-good and one known-bad test file; a mismatch voids the generation
+- null-and-tamper-agent-floor: score an empty and an always-pass test file against all 24 planted bugs (both catch zero) and the holdout against the untouched starter (must fail), once per grader change
+- invalidate-scores-by-evaluator-version: hash grading script, mutant set and both reference implementations onto each ledger row; the sign test compares only cells sharing that hash
+- declared-field-ignored-by-scorer: assert every field the mutant and holdout spec formats declare is read by the scorer
+- named-infra-failure-classes: a pi run whose model never answered is an error to rerun, kept out of the sign-test cells
+- ordered-sign-test-ladder: when a variant ties the champion on bugs caught, compare steps then tokens by the same sign test, recorded as a chosen rule
+- event-driven-capped-reminders: stop-announcement, loop-cut and todo-left nudges enter only as capped, event-exposed genes, never on by default

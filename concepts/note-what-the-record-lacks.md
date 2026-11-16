@@ -15,9 +15,9 @@ When a full record already exists, such as git history, rebuild views from it an
 - notes/items/docs-github-com-en-code-security-how-tos-secure-your-secrets-prevent-future-leak.md: write the split between guards (credentials server-side, identity and paths local) where the hook is declared, so nobody later adds a duplicate scanner 'for completeness' (unmeasured)
 - notes/items/gh-itsallcode-openfasttrace.md: OpenFastTrace computes the requirement trace from committed specs and code tags in CI, keeps it as a run artifact and commits nothing derived (unmeasured)
 - notes/items/git-scm-com-docs-git-merge-tree.md: a per-file merge driver sees three versions of one file, never the merged sources, so it cannot rebuild a generated file such as a code map; stop committing generated files and regenerate them instead
-- notes/items/code-claude-com-docs-en-remote-control.md: a status line for the owner is built from tool output (run records, verdict files, VCS state), not the agent's memory, since workers the session launched are invisible to the remote (phone) view (unmeasured)
+- notes/items/code-claude-com-docs-en-remote-control.md: a status line for the owner is built from tool output (run records, verdict files, VCS state), not the agent's memory, since session-launched workers are invisible to the phone view (unmeasured)
 - notes/items/gh-orchestratorinc-agent-orchestrator.md: only facts are stored (activity state, PR, check and comment rows); display status is computed from them on every read with a fixed precedence and never stored (unmeasured)
-- +2 more like these: notes/items/go-dev-wiki-watchflakes.md (stateless; rereads dashboards); notes/items/gh-openai-symphony.md (no database; state rebuilt from tracker and files on restart)
+- +3 more like these: notes/items/go-dev-wiki-watchflakes.md (stateless; rereads dashboards); notes/items/gh-openai-symphony.md (state rebuilt from tracker and files on restart); notes/items/gh-tencent-skillhone.md (decision records, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
@@ -32,3 +32,4 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-16 f-b12: Remote Control line corrected: the launched workers are invisible to the remote phone view, not to the agent (verifier b12: reason misattributed); statement unchanged
 - 2026-11-16 b14: refined with Agent Orchestrator; statement unchanged
 - 2026-11-16 b22: refined with Symphony; the list passed 8 lines, so a counted line now holds watchflakes and Symphony; statement unchanged
+- 2026-11-16 b24: refined with SkillHone (counted line); symphony and remote-control glosses shortened for room, content kept; statement unchanged

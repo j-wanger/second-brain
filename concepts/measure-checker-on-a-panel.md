@@ -63,3 +63,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b22: topic-word-scanner-false-alarms (evidence+) attached from Inspect Scout; statement unchanged
 - 2026-11-16 b22: monitor-release-gate (technique) attached from METR inspect-agents; statement unchanged
 - 2026-11-16 b22: one-mistake-wrong-solutions (technique) attached from lgtm-agent-eval-harness; statement unchanged
+- 2026-11-16 b24: scope-mutants-to-pure-logic (technique) attached from coop; statement unchanged
+- 2026-11-16 b24: reference-ladder-ordering (technique) attached from hone; statement unchanged
+- 2026-11-16 b24: mutated-references-exposed-false-passes (evidence+) attached from Red-Teaming the Grader; statement unchanged

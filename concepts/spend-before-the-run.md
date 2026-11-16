@@ -16,6 +16,7 @@ Do not stop a live run on a predicted failure to cold-restart it; within a hard 
 - notes/items/arxiv-org-abs-2610-35971.md: plain continuation is compared with learned and matched-random kill-and-restart under a shared token cap; the authors point to state-preserving recovery (keeping edits and test output) as what works (unmeasured)
 - notes/items/arxiv-org-abs-2610-35971.md: set the budget or model before launch from task signals rather than stopping mid-run (unmeasured; the supporting scaffold figure was lost in the note's extraction)
 - notes/items/gh-championswimmer-pi-subagent-manager.md: interrupted child agents come back paused, never auto-restarted, and report-only timeouts wake the parent without killing the child (unmeasured)
+- notes/items/nullprogram-com-blog-2026-10-31.md: when a response breaks after text has streamed, Prospero keeps the partial text and tells the agent to continue (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the continue-or-restart paper; wasted-model-calls is the closest hub
@@ -25,3 +26,4 @@ Do not stop a live run on a predicted failure to cold-restart it; within a hard 
 - 2026-11-16 f-b13: one-restoration-tripled-recovery detached (verifier b13: no cold-restart arm in the source, so it does not test the statement); statement unchanged
 - 2026-11-16 b16: overlaps relation to match-compute-to-difficulty (Snell et al. on test-time compute); statement unchanged
 - 2026-11-16 b20: stall-watchdog-killed-or-hung (evidence+) attached from the agent stall-watchdog issue; statement unchanged
+- 2026-11-16 b24: refined with Prospero; statement unchanged

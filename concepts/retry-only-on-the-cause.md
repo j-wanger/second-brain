@@ -51,3 +51,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b21: refined with AgentDojo; statement unchanged
 - 2026-11-16 b22: guarded-rerun-green-rate-rise and first-match-regex-misclassified-failure (evidence+), guarded-failed-part-rerun (technique) attached from Node.js reliability reports; statement unchanged
 - 2026-11-16 b22: refined with Symphony (counted line); statement unchanged
+- 2026-11-16 b24: pause-on-auth-and-quota-errors (technique) attached from hone; statement unchanged

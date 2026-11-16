@@ -70,3 +70,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b22: Sources line on probe-reads-back-isolation-settings from OpenShell; statement unchanged
 - 2026-11-16 b22: Sources line on probe-reads-back-isolation-settings from the Codex sandbox crates; statement unchanged
 - 2026-11-16 b22: Sources line on probe-reads-back-isolation-settings from OpenHands; statement unchanged
+- 2026-11-16 b24: model-call-bridge-logs-every-call (technique) attached from Inspect AI; statement unchanged
+- 2026-11-16 b24: logged-command-wrapper (technique) attached from SWEeper-Bench; statement unchanged

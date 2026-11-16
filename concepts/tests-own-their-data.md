@@ -17,3 +17,4 @@ A test that depends on a relationship creates the data it asserts on, and change
 ## History
 - 2026-11-16 b11: created from The Test Suite Was the Incident; partial overlap with fork-state-per-stage
 - 2026-11-16 b14: filters-carry-inline-tests (technique) attached from rtk; statement unchanged
+- 2026-11-16 b24: take-launches-out-of-timed-window (technique) attached from Szorc's Surprisingly Slow; statement unchanged

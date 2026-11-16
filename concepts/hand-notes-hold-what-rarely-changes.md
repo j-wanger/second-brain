@@ -13,7 +13,9 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 ## Implementations
 - notes/items/matklad-github-io-2021-02-06-architecture-md-html.md: ARCHITECTURE.md names coarse modules without linking them, calls out invariants such as "the model layer does not depend on the views", and is revisited a few times a year; rust-analyzer's version saw 1 to 5 edits a year
 - notes/items/gh-oven-sh-bun-blob-main-test-flaky-tests-txt.md: hand-kept flake counts drifted into three formats with nothing checking them; compute counts from CI records instead (the case to avoid)
+- notes/items/martinfowler-com-articles-rise-test-impact-analysis-html.md: a generated test map stays out of developers' commits: only one CI job may write it, or it is rebuilt on each build; the committed map's author says its format will not scale
 
 ## History
 - 2026-11-16 b5: created from matklad's ARCHITECTURE.md as a child of note-what-the-record-lacks; adds rate of change as the test for what a hand note may hold
 - 2026-11-16 b8: refined with Bun's flaky-tests list; statement unchanged
+- 2026-11-16 b24: refined with Test Impact Analysis; statement unchanged

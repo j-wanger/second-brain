@@ -78,3 +78,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b22: one counted-line gloss shortened for room, content kept; statement unchanged
 - 2026-11-16 b22: keep-newest-unless-clearly-worse (technique) attached from SICA; statement unchanged
 - 2026-11-16 b22: refined with lgtm-agent-eval-harness (counted line); statement unchanged
+- 2026-11-16 b24: failure-history-mostly-flakes (evidence+) attached from Test Impact Analysis; statement unchanged

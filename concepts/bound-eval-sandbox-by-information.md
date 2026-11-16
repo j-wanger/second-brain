@@ -40,3 +40,6 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b22: refined with SICA (counted line); statement unchanged
 - 2026-11-16 b22: refined with the METR Task Standard (counted line); SICA gloss shortened for room; statement unchanged
 - 2026-11-16 b22: refined with the Codex sandbox crates (counted line); statement unchanged
+- 2026-11-16 b24: git-log-found-future-fix (evidence+) attached from SWE-Gym; statement unchanged
+- 2026-11-16 b24: repair-in-detached-clone (technique) attached from SkillHone; statement unchanged
+- 2026-11-16 b24: split-task-payload-by-side (technique) attached from SWEeper-Bench; statement unchanged

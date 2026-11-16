@@ -51,3 +51,5 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-16 b19: refined with the tool-output delivery-loss paper (counted line; tail glosses shortened for room); delivery-loss findings and store-produced-and-delivered attached; statement unchanged
 - 2026-11-16 f-b18: act-context study counted line removed (verifier b18: oracle edit locations are the oracle-arm technique, now a Sources line there); statement unchanged
 - 2026-11-16 f-b19: procedure-masked-truncation changed from evidence- to evidence+ (verifier b19: an outcome-only check hid a delivery loss); statement unchanged
+- 2026-11-16 b24: see-and-use-rubric-on-discordant-pairs (technique) attached from Docent; statement unchanged
+- 2026-11-16 b24: discovery-not-repair-limits-bug-finding (evidence+) attached from SWEeper-Bench; statement unchanged

@@ -13,6 +13,8 @@ Under a small evaluation budget, have each new candidate rewrite the best one so
 ## Implementations
 - notes/items/arxiv-org-abs-2610-41157.md: a crossed factorial of seed-reset versus parent inheritance times six feedback operators, 8 to 12 evaluations per run; four raw failures with inheritance beat a clustered summary with seed-reset
 - bound: notes/items/arxiv-org-abs-2610-41157.md: five of seven primary tasks hid rules from the seed, which favours accumulation; on public tasks the effect dropped, and task models were single calls, not coding agents
+- notes/items/gh-twaldin-hone.md: hone mutates the incumbent each episode, or the baseline with probability 0.2 (epsilon restart); an invalid candidate gets one repair episode (unmeasured)
 
 ## History
 - 2026-11-16 f-b19: created (verifier b19, log 2282: the lineage-versus-feedback factorial was a refine of search-from-an-archive, but its winning arm is the greedy best-so-far that idea argues against, so no idea held it); counted line and parent-inheritance-beat-seed-reset moved here from search-from-an-archive
+- 2026-11-16 b24: refined with hone; statement unchanged

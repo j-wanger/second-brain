@@ -25,3 +25,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b14: behavior-contract-before-test (technique) attached from the ExecCritic repo; statement unchanged
 - 2026-11-16 b15: refined with knip; statement unchanged
 - 2026-11-16 b17: refined with the Red Queen Gödel Machine; statement unchanged
+- 2026-11-16 b24: no-snapshots-from-test-designer (technique) attached from Vitest; statement unchanged

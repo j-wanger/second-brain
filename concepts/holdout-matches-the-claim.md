@@ -16,6 +16,7 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - notes/items/arxiv-org-abs-2611-02797.md: SelfImprove-Bench scores self-improving harnesses on a ladder: replay of earlier training tasks, unseen tasks at the same difficulty, harder ones, another game in the same capability group, a game from another group
 - notes/items/arxiv-org-abs-2611-03219.md: a harness evolver picks the winner by pass rate on the same tasks it evolved on, with no held-out split, and reports 94-100% (the case to avoid)
 - notes/items/gh-jennyzzt-dgm.md: the self-improvement diagnoser reads private test patches and results from the same task pools that score children, so selection partly fits the eval set (the case to avoid)
+- notes/items/gh-tianyucodings-jevharness.md: JevHarness selects and reports on the same 12-game eval set (3/12 to 9/12 after 5 reflection rounds), so the headline is not an unseen-data estimate; its README says so (the case to avoid)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
@@ -32,3 +33,5 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-16 b21: freeze-experiment-then-seal (technique) attached from DSH harness evolution; statement unchanged
 - 2026-11-16 b21: split-enforced-by-the-run-tool (technique) attached from Hermit; statement unchanged
 - 2026-11-16 b21: refined with the DGM repo; statement unchanged
+- 2026-11-16 b24: refined with JevHarness; statement unchanged
+- 2026-11-16 b24: prompt-lift-shrank-on-unseen-bugs (evidence+) attached from hone; statement unchanged

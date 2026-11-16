@@ -58,3 +58,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b22: mount-allowlist-outside-agent-reach (technique) attached from a personal chat-agent repo; statement unchanged
 - 2026-11-16 b22: workspace-path-invariants (technique) attached from Symphony; statement unchanged
 - 2026-11-16 b22: refuse-symlinked-mount-roots (technique) attached from OpenHands; statement unchanged
+- 2026-11-16 b24: guarded-process-tree-kill (technique) attached from Prospero; statement unchanged

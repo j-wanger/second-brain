@@ -16,6 +16,7 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - notes/items/arxiv-org-abs-2606-30306.md: AOEP-v0 splits obligations (headline) from negative invariants such as no leakage, noting a store-nothing system passes the latter trivially
 - notes/items/christophermeiklejohn-com-ai-zabriskie-agents-reliability-testing-2026-06-10-the.md: after a test-suite incident, a CI guard against vacuous API contract tests landed (unmeasured)
 - notes/items/arxiv-org-abs-2602-23866.md: SWE-rebench V2's grade report splits fail-to-pass tests gained from pass-to-pass tests broken (unmeasured)
+- notes/items/gh-vitest-dev-vitest.md: a grading runner fails any test with zero assertions (expect.requireAssertions) and any run that found no tests (passWithNoTests false), since a default that passes empty runs is a quiet false pass (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from the always-on agents survey
@@ -27,3 +28,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-16 b16: full-partial-no-resolution (technique) attached from SWE-rebench; statement unchanged
 - 2026-11-16 b17: refined with SWE-rebench V2; statement unchanged
 - 2026-11-16 b21: regression-gate-on-base-passes (technique) attached from SWE-sweep; statement unchanged
+- 2026-11-16 b24: refined with Vitest; statement unchanged

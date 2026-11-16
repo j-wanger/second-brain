@@ -47,3 +47,5 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b20: refined with the agent stall-watchdog issue; stall-watchdog-killed-or-hung (evidence+) and Sources line on multi-source-liveness; aider parenthetical shortened to fit; statement unchanged
 - 2026-11-16 b21: refined with dsh-soul (counted line); statement unchanged
 - 2026-11-16 b22: refined with SICA (counted line); statement unchanged
+- 2026-11-16 b24: zero-shot-agent-loops-often (evidence+) attached from SWE-Gym; statement unchanged
+- 2026-11-16 b24: no-unbounded-waits-unattended (technique) attached from Prospero; statement unchanged

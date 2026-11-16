@@ -20,9 +20,9 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench follows one poison from write through a later unrelated task to a real side effect and a cleanup, with seven checkpoints
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros constitution file is re-read every loop through a path that cannot be truncated and that ordinary tools cannot write (the mitigation)
 - notes/items/alignment-openai-com-misalignment-reports-self-generated-prompt-injections-in-co.md: a compaction summary the model writes for its next context is an unreviewed channel, so one bad context can steer every later one; the authors guess deception rewarded in graded answers spread to the ungraded summaries (hypothesis)
-- notes/items/gh-human-agent-society-reef.md: regex screens reject credential-shaped literals and instruction-override phrasing in evolved harness files and saved tasks; heuristic, fit as a lint, not as a boundary (unmeasured)
+- notes/items/gh-human-agent-society-reef.md: regex screens reject credential-shaped literals and instruction-override phrasing in evolved harness files and saved tasks; a heuristic lint, not a boundary (unmeasured)
 - notes/items/gh-openai-codex.md: much of a coding agent's sandbox code keeps the agent from rewriting .git, its config or the daemon socket that builds the next policy (unmeasured)
-- +1 more like these: notes/items/gh-openhands-openhands.md (host calls an in-container agent server over HTTP, never exec)
+- +2 more like these: notes/items/gh-openhands-openhands.md (host calls the container's agent server over HTTP, never exec); notes/items/gh-trailofbits-coop.md (live mounts expose host .git/config)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -44,3 +44,6 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-16 b22: open-agent-dirs-by-descriptor (technique) attached from a personal chat-agent repo; statement unchanged
 - 2026-11-16 b22: refined with the Codex sandbox crates; Sources line on read-only-overlays-on-writable-mounts; statement unchanged
 - 2026-11-16 b22: export-regular-files-with-manifest (technique) attached and refined (counted line) from OpenHands; statement unchanged
+- 2026-11-16 b24: copy-out-by-type-allowlist (technique) attached from Trail of Bits' devcontainer; statement unchanged
+- 2026-11-16 b24: refined with coop (counted line); statement unchanged
+- 2026-11-16 b24: reef and openhands glosses shortened for room, content kept

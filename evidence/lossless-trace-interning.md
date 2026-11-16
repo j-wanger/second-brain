@@ -8,6 +8,8 @@ Encode traces as a lossless JSON graph that interns repeated containers and long
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-21244.md: trace_codec.py pack_json, strings of 80+ chars; savings unmeasured
+- notes/items/gh-tianyucodings-jevharness.md: JevHarness repo, auto_jev/trace_codec.py; unpack_json reverses it
 
 ## History
 - 2026-11-16 b18: created from System1-Arena
+- 2026-11-16 b24: gained a Sources line from the JevHarness repo

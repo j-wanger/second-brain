@@ -21,3 +21,4 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - 2026-11-16 b14: own-earlier-code-order-hurt (evidence+) attached from Commit0, supporting the verified qualifier; statement unchanged
 - 2026-11-16 f-b14: own-earlier-code-order-hurt detached and moved to the new idea own-unchecked-output-compounds (verifier b14); supports relation added from there; statement unchanged
 - 2026-11-16 b20: discoverable-trap-measured-nothing (evidence-) attached from ECC; statement unchanged
+- 2026-11-16 b24: one-line-made-agents-use-the-browser (evidence+) attached from SWEeper-Bench; statement unchanged

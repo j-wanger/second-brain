@@ -85,3 +85,6 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b22: Sources line on polarity-and-determinism-gate from lgtm-agent-eval-harness; statement unchanged
 - 2026-11-16 b22: first-match-regex-misclassified-failure (evidence+) attached from Node.js reliability reports; statement unchanged
 - 2026-11-16 f-b21: SWE-sweep base-test rule added to the counted line, moved from drop-tasks-unstable-over-reruns (verifier b21: same topic, not that technique); statement unchanged
+- 2026-11-16 b24: backend-conformance-suite (technique) attached from Inspect AI; statement unchanged
+- 2026-11-16 b24: child-trace-left-out-of-count (evidence+) attached from the fresh-flags audit; statement unchanged
+- 2026-11-16 b24: declared-field-ignored-by-scorer (evidence+) attached from Red-Teaming the Grader; statement unchanged
