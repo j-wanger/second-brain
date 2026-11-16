@@ -15,9 +15,16 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 ## Implementations
 - notes/items/docs-github-com-en-actions-writing-workflows-choosing-what-your-workflow-does-co.md: a CI waiter called any cancelled run with no failed jobs a capacity cancel and re-ran it; reruns of superseded runs cancelled newer runs in the same concurrency group (the case to avoid)
 - bound: notes/items/go-dev-wiki-watchflakes.md: one rerun can hide a real intermittent break; a race failing half the time passes its rerun half the time (inferred arithmetic, unmeasured)
+- notes/items/gh-gradle-test-retry-gradle-plugin.md: the README says retry alone is not a fix; it must go with tracking and fixing flakes, or flakes vanish into quiet retry-to-green (unmeasured)
+- notes/items/gh-gradle-test-retry-gradle-plugin.md: when the failure cap stops retries nothing is logged; every no-retry and every retry that did not count should print its reason (the case to avoid, issue report)
+- bound: notes/items/gh-gradle-test-retry-gradle-plugin.md: each extra retry round raises the chance a real intermittent bug passes, so more than one re-run is avoided (unmeasured)
+- notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md: no automatic retry; a person reads each failure before retrying, and flakes are filed as issues by class and fixed, never quarantined (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
 - 2026-11-16 b7: bounded with Li Haoyi's flaky tests post; statement unchanged; retry-known-flakes-on-clean-machine attached
 - 2026-11-16 b8: refined with Go's watchflakes; statement unchanged; bound on single reruns
 2026-11-16 f-b7: flaky tests bound line removed (verifier b7: a same-conditions retry failing twice agrees with the idea and duplicated retry-known-flakes-on-clean-machine); moved there as a Sources note; statement unchanged
+- 2026-11-16 b9: half-pass-earns-flake-mark (evidence+) and flag-unseen-failure-lines (technique) attached from the Treeherder Confirm Failure note; statement unchanged
+- 2026-11-16 b9: refined with the Gradle test-retry plugin; statement unchanged; retry-counts-only-if-rerun-ran attached
+- 2026-11-16 b9: refined with the rustc-dev-guide CI page; statement unchanged

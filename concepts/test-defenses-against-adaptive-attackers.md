@@ -1,0 +1,19 @@
+---
+name: A defense counts only against an attacker who adapts to it
+aliases: [adaptive attack evaluation, the attacker moves second]
+kind: principle
+parent: null
+hubs:
+  - {hub: misleading-scores, role: primary}
+  - {hub: untrusted-input-steers-the-agent, role: also}
+relations:
+  - {to: lethal-trifecta, type: supports, why: "prompting defenses and detectors fall to adaptive attacks, leaving removal of a leg as the defense that holds"}
+  - {to: keep-detectors-out-of-the-objective, type: overlaps, why: "shared: an optimizer that can query a detector learns around it; differs: here the optimizer is an attacker, and the claim is about how to score the defense"}
+---
+Judge a defense against injection or jailbreaks by an attacker who knows its design and adapts to it. Near-zero success against a fixed attack set says little about what an adapting attacker achieves.
+
+## Implementations
+- notes/items/arxiv-org-abs-2510-09023.md: The Attacker Moves Second runs one propose, score, select, update loop as gradient search, RL, a genetic search and a human contest against 12 published defenses
+
+## History
+- 2026-11-16 b9: created from The Attacker Moves Second; no idea covered how a defense must be scored; adaptive-attacks-break-defenses, injection-detectors-bypassed, conditional-triggers-beat-canary-checks and human-red-team-beats-search attached

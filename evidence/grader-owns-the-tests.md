@@ -10,9 +10,11 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 ## Sources
 - notes/items/arxiv-org-abs-2510-20270.md: ImpossibleBench reset_tests re-applies the task's test patch before running; Figure 7 compares hidden, read-only and writable tests
 - notes/items/arxiv-org-abs-2609-09133.md: ExecCritic freezes the test bundle across repair rounds; the repairer never sees the test file, only failure output capped at 6,000 characters
+- notes/items/arxiv-org-abs-2503-11926.md: counts a run as cheating when the final code passes but some test fails once the agent's test edits are reverted; the authors call it a lower bound on hacking
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
 - 2026-11-16 b4: Sources line from ExecCritic; statement unchanged
 - 2026-11-16 b5: Sources line from agent-rules-bench; statement unchanged
 - 2026-11-16 f5: agent-rules-bench Sources line removed (verifier b5: a clean checkout without the arm's docs is not restoring the original tests); moved to independent-verifier
+- 2026-11-16 b9: Sources line from the CoT monitoring paper; statement unchanged

@@ -14,9 +14,18 @@ Applied to a test suite or other checker: passing one reference and failing the 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-12289.md: TestPrism scores each generated suite against a hidden per-task panel of the initial state, the reference, four valid alternatives and five invalid candidates from real agents
 - notes/items/gh-controllablemodel-swe-skills-bench.md: hidden tests are generated from the same requirement document the agent sees, so they may reward following the document over correctness (unmeasured)
-- notes/items/gh-openclaw-openclaw-tree-main-agents-skills-test-audit.md: agents kept adding tests that restate the implementation or repeat one contract at several layers, so maintainers gated tests at writing time (unmeasured)
+- notes/items/arxiv-org-abs-2610-36584.md: Req2Test-Bench grades a test written from requirements by whether it kills every mutant the developer's test kills, not by whether it runs
+- notes/items/arxiv-org-abs-2410-06992.md: SWE-Bench+ treats a resolved score as a measurement-validity question: a pass can come from leaked answers or tests too weak to separate right and wrong patches
+- notes/items/arxiv-org-abs-2410-06992.md: run the grading tests against planted mutants of the reference first; survivors show weak tests and cap what the score means (proposed, unmeasured)
+- notes/items/latent-space-reading-end-swe-bench-verified.md: run each grading test against two or more independent correct implementations; a test failing any of them is narrow and is dropped or fixed (proposed, unmeasured)
+- notes/items/latent-space-reading-end-swe-bench-verified.md: gains above about 80% on one benchmark were argued to depend on guessing details the task never states, so it saturated short of 100% (unmeasured)
+- +2 more like these: notes/items/gh-openclaw-openclaw-tree-main-agents-skills-test-audit.md (tests restating the implementation, gated at writing time); notes/items/firefox-source-docs-mozilla-org-testing-treeherder-try-index-html.md (repeat a failing test against a correct implementation, proposed)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
 - 2026-11-16 b8: refined with SWE-Skills-Bench; statement unchanged
 - 2026-11-16 b8: refined with the test-audit skill; statement unchanged
+- 2026-11-16 b9: refined with the Treeherder Confirm Failure note; statement unchanged
+- 2026-11-16 b9: refined with Req2Test-Bench; statement unchanged; pass-rate-overstates-test-adequacy and hidden-code-moves-pass-not-adequacy attached
+- 2026-11-16 b9: refined with SWE-Bench+; statement unchanged; swe-bench-passes-leak-or-weak, filtered-resolution-halves and post-cutoff-passes-mostly-wrong attached
+- 2026-11-16 b9: refined with the SWE-bench Verified retirement writeup; statement unchanged; openclaw and Treeherder lines folded into the count; narrow-and-wide-tests and audit-reliably-failed-tasks attached

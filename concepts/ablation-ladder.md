@@ -9,6 +9,7 @@ hubs:
   - {hub: self-improvement-stalls, role: also}
 relations:
   - {to: separate-retrieval-from-use, type: supports, why: both split one result into causes}
+  - {to: cost-beside-accuracy, type: overlaps, why: "shared: extra compute can pass for a feature's gain; differs: that idea keeps cost as a reported axis of every comparison"}
 ---
 Score a system as a ladder: baseline, then each ingredient added separately. Part of a reported gain often comes from a better prompt or extra compute, not the feature named.
 
@@ -38,3 +39,5 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 b7: one-change-per-variant attached (TestPrism); statement unchanged
 - 2026-11-16 b7: refined with pi; statement unchanged; absent-everything-control attached; Meta-Harness line folded into the count
 - 2026-11-16 b7: interleave-arms-in-one-batch attached (textbook-baselines preprint); statement unchanged
+- 2026-11-16 b9: feature-switches-with-explain (technique) and joint-cuts-missed-by-single-ablation (evidence-) attached from g-harness-evals; statement unchanged
+- 2026-11-16 b9: overlaps relation to cost-beside-accuracy added; simple-loops-match-complex-agents (evidence+) attached from AI Agents That Matter; statement unchanged

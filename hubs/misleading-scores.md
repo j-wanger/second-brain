@@ -8,9 +8,11 @@ When a single reported score is taken at face value, it overstates the system (l
 
 ## Ideas
 - check-the-scoring-instrument
+- cost-beside-accuracy
 - count-feedback-rounds
 - error-analysis-before-evaluators
 - freeze-memory-before-scoring
+- holdout-matches-the-claim
 - many-comparisons-inflate-the-best
 - no-weighted-composite-score
 - obligations-before-prohibitions
@@ -20,6 +22,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - score-each-demand
 - score-final-state
 - small-gaps-need-intervals
+- test-defenses-against-adaptive-attackers
 
 ## Also relevant
 - grader-surfaces-uncertainty

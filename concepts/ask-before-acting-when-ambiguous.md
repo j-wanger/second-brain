@@ -22,3 +22,5 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-15 b3: refined with pi-Bench; statement adds that the question targets a specific unknown, since generic questions surface nothing
 - 2026-11-15 b3: refined with VitaBench 2.0; statement unchanged; agents skip the question by default
 - 2026-11-16 s2: hub review v2 applied (signed off): hub missing-information
+- 2026-11-16 b9: test-misses-are-information-gaps and outcome-clarification-gain (evidence+) attached from Req2Test-Bench; statement unchanged
+- 2026-11-16 b9: weak-primary-cannot-escalate (evidence-) attached from Cognition's multi-agent posts; statement unchanged

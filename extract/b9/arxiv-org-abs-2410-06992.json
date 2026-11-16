@@ -1,0 +1,90 @@
+{
+ "source": "notes/items/arxiv-org-abs-2410-06992.md",
+ "in_scope": true,
+ "summary": "Paper (SWE-Bench+) auditing SWE-bench passes: many come from solution leakage in the issue or weak tests, and a post-cutoff rebuilt set shows far lower real resolution.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A benchmark pass is not proof of a fix: it can come from the answer being in the input or from tests too weak to separate right from wrong patches. Check both before trusting a pass rate.",
+   "quote": "A pass can come from the answer being in the input (solution leakage), or from tests too weak to tell a right patch from a wrong one.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "freeze-memory-before-scoring",
+    "preregister-runs-keep-failures",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 251 SWE-Agent+GPT-4 passes, 32.67% were solution leaks and 31.08% fell into weak-test patterns (incorrect, wrong-file, incomplete fixes); 30.27% were valid alternative fixes.",
+   "quote": "Suspicious: solution leak 82 (32.67%), incorrect fix 32 (12.75%), different files or functions changed 9 (3.59%), incomplete fix 37 (14.74%).",
+   "limits": "Human comparison to the gold patch; one agent studied in depth; the paper's headline numbers conflict with each other.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "freeze-memory-before-scoring",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About 33% solution leak also in Lite and Verified (curation targeted weak tests, not leakage); filtering suspicious passes cut resolution from 18% to 9.33% (Lite) and 22.4% to 10.0% (Verified).",
+   "quote": "the same audit on Lite and Verified found about 33% solution leak in both. Verified's human curation targeted weak tests and vague issues, not leakage. Resolution fell from 18% to 9.33% on Lite and from 22.4% to 10.0% on Verified.",
+   "limits": "Human patch judgment; late-2024 models; inconsistent numbers in the paper.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On post-cutoff SWE-Bench+, about 67.72% of passing patches were still judged not correct, mostly changing the wrong file or function yet passing.",
+   "quote": "on SWE-Bench+, about 67.72% of passing patches were still judged not truly correct. Most of those changed the wrong file or function and still passed.",
+   "limits": "Judged by humans against the gold patch; valid alternative fixes depend on reviewer judgment.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Effectiveness-aware cost: report total spend divided by correct fixes, not by attempts.",
+   "quote": "\"effectiveness-aware cost\" means total spend divided by correct fixes, not by attempts.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reduce contamination by keeping only tasks dated after the models' training cutoffs and manually removing tasks whose text contains the fix.",
+   "quote": "It keeps only issues dated 2023-11-01 to 2024-08-22, after the studied models' cutoffs, and a manual pass removes issues whose text holds the fix.",
+   "limits": "The note argues a post-cutoff date is not proof of no contamination (inferred).",
+   "candidates": [
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check grading-test strength before trusting a pass rate: run the tests against planted mutants of a reference; surviving mutants show weak tests and cap what the score can mean.",
+   "quote": "run the holdout tests against the planted mutants of the reference module before using them. Mutants that survive mean the holdout tests are weak",
+   "limits": "Proposed in the note, not measured.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic leakage check: compute token or n-gram overlap between any context text and held-out answers, and reject text above a threshold.",
+   "quote": "compute token or n-gram overlap between its text and the held-out mutant diffs and descriptions (promotion and audit splits). Reject the gene above a threshold.",
+   "limits": "Proposed in the note, not measured.",
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "write-provenance-gate"
+   ]
+  }
+ ],
+ "none_reason": null
+}

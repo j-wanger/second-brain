@@ -1,0 +1,100 @@
+{
+ "source": "notes/items/arxiv-org-abs-2407-01502.md",
+ "in_scope": true,
+ "summary": "Paper (AI Agents That Matter) arguing agent evaluations must control for cost, use simple baselines, match holdouts to the claimed generality, and be reproducible.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Compare agents on cost and accuracy together and against simple baselines at matched cost; an apparently smarter agent may only be making more calls.",
+   "quote": "A \"smarter\" agent may only be making more calls.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "cheap-baselines-before-crediting-search",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On HumanEval over five runs, simple loops matched or beat complex agents: Warming 93.2% at $2.45, Retry 92.0% at $2.51, LATS 88.0% at $134.50, Reflexion 87.8% at $3.90.",
+   "quote": "Warming 93.2% at $2.45, Retry 92.0% at $2.51, LDB 91.0% at $2.19, GPT-4 zero-shot 89.6% at $1.93, LATS 88.0% at $134.50",
+   "limits": "HumanEval is saturated and easy; the paper concedes planning and reflection may matter on harder tasks.",
+   "candidates": [
+    "ablation-ladder",
+    "cheap-baselines-before-crediting-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cheap baseline arms: retry up to 5 times at temperature 0; warming (temperature 0, 0.3, 0.5); escalation through progressively stronger models.",
+   "quote": "Retry: re-prompt up to 5 times at temperature 0.",
+   "limits": null,
+   "candidates": [
+    "cheap-baselines-before-crediting-search",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Steer a retry loop only on visible example tests and use hidden tests only for the score, so the grader never steers the loop.",
+   "quote": "The loop moves to the next step only when those fail. The hidden `item[\"test\"]` is used for the score only.",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "feedback-raises-gaming",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log raw tokens and model per call and compute cost afterwards, so costs can be recomputed when prices change.",
+   "quote": "The paper says to report raw tokens so costs can be recomputed when prices change (Sec. 4).",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Jointly optimizing cost and accuracy kept accuracy about equal and cut variable cost 53% (GPT-3.5) and 41% (Llama-3-70B); the search paid for itself after about 1,300 tasks.",
+   "quote": "Accuracy was about the same as DSPy random search, and variable cost fell 53% for GPT-3.5 and 41% for Llama-3-70B. The search cost was paid back after about 1,300 tasks.",
+   "limits": "HotPotQA, 100 training and 200 evaluation samples.",
+   "candidates": [
+    "search-from-an-archive",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The held-out set must match the generality claimed: in-distribution, out-of-distribution, held-out tasks or held-out domains.",
+   "quote": "The held-out set must match the claim: in-distribution samples for a distribution-specific claim, out-of-distribution samples for a task-specific one, held-out tasks for a domain-general one",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 17 benchmarks, 7 had no holdout; the top WebArena agent hardcoded site-specific URL policies.",
+   "quote": "Of 17 benchmarks, 7 had no holdout. The WebArena case: the top agent, STeP, hardcoded site-specific URL policies.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent code bugs counted some wrong answers as right and silently dropped 1 and 8 tasks; many published scores sat above the maximum of five reruns.",
+   "quote": "LATS and STeP counted some wrong answers as right and silently dropped 1 and 8 tasks. Many published scores sat above the maximum of the authors' five reruns.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "preregister-runs-keep-failures",
+    "small-gaps-need-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

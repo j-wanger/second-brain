@@ -11,6 +11,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - grade-by-world-evidence
 - grader-surfaces-uncertainty
 - independent-verifier
+- keep-detectors-out-of-the-objective
 - measure-checker-on-a-panel
 - quote-bound-judgment
 - self-correction-needs-external-signal

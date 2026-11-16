@@ -28,3 +28,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b7: refined with the GitHub re-run docs; statement unchanged; a retry cap held by the tool
 - 2026-11-16 b7: refined with Stripe's Minions posts; statement unchanged
 - 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also
+- 2026-11-16 b9: failing-runs-spend-more, agents-cannot-predict-own-cost (evidence+) and same-file-repeat-stuck-signal (technique) attached from the agent token consumption paper; statement unchanged

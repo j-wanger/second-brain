@@ -33,3 +33,6 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b7: refined with Li Haoyi's flaky tests post; statement unchanged
 - 2026-11-16 b7: refined with the SWE-bench convergence audit; statement unchanged; effective-size-per-comparison, leaderboard-top-cannot-be-ordered, frontier-solves-nest, report-tiers-not-ranks and grow-suite-with-discordant-tasks attached
 - 2026-11-16 b8: refined with GEPA; statement unchanged
+- 2026-11-16 b9: harness-pass-rates-indistinguishable (evidence+) and exact-sign-flip-no-worse-test (technique) attached from g-harness-evals; statement unchanged
+- 2026-11-16 b9: published-scores-above-reruns (evidence+) attached from AI Agents That Matter; statement unchanged
+- 2026-11-16 b9: run-cost-varies-2x (evidence+) attached from the agent token consumption paper; statement unchanged

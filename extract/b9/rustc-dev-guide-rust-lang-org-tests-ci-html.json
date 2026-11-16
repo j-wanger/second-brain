@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md",
+ "in_scope": true,
+ "summary": "Rust's CI design: cheap Linux subset on every push, full matrix once on the exact merge commit, enforced in code, with human-read retries and flakes filed by class.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Run a cheap subset of checks on every push and the full expensive matrix once, on the exact commit that becomes main, so main stays green without paying the full cost per push.",
+   "quote": "Every push runs a cheap Linux subset. The full matrix runs once per merge, on the exact commit that becomes `main`.",
+   "limits": "A serial merge queue caps throughput at about 10 merges a day.",
+   "candidates": [
+    "validity-gate-before-scoring",
+    "cheap-baselines-before-crediting-search",
+    "staged-evaluation",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Code enforces that every per-push check is also a blocking merge check, because a check run only per push could merge red and turn later work red.",
+   "quote": "a PR-only check could merge red and turn every later PR red.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "deterministic-baseline-first",
+    "rules-as-checks-beat-missable-prose",
+    "canary-marker-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The guide lists 5 PR jobs while the code has 11, so the docs have drifted from the code.",
+   "quote": "The guide still lists 5 PR jobs, so the docs have drifted from the code.",
+   "limits": null,
+   "candidates": [
+    "test-admission-gate",
+    "hash-bound-doc",
+    "write-provenance-gate",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A new check of unknown flakiness starts as optional and non-blocking, then becomes blocking.",
+   "quote": "A job of unknown flakiness starts as `optional-` and does not block.",
+   "limits": "Optional as a permanent home for flaky jobs becomes quarantine.",
+   "candidates": [
+    "cheap-baselines-before-crediting-search",
+    "staged-evaluation",
+    "bind-check-to-hash",
+    "validity-gate-before-scoring"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "No automatic retry: a person reads each failure before retrying, and flakes are filed as issues by class and fixed, never quarantined.",
+   "quote": "bors has no automatic retry. A person reads the failure and posts `@bors retry`.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common",
+    "assert-weakest-guaranteed-property",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "bors refuses to build when the approved commit differs from the head.",
+   "quote": "bors refuses to build when the approved commit differs from the head",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "hash-bound-doc",
+    "deterministic-memory-validator",
+    "assert-weakest-guaranteed-property"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Checks skipped early fail late, and a rule held only in text (remember to run it locally) does not hold; the launching tool, not the agent, should decide which extra checks run.",
+   "quote": "A `try-job:` line an agent must remember. The launching tool should decide.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "rules-as-checks-beat-missable-prose",
+    "deterministic-baseline-first",
+    "silent-instrument-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate the CI matrix from one declarative file at run time and key caches by a hash of their inputs, rather than committing derived state.",
+   "quote": "Rust generates its matrix at run time and keys caches by a hash of their inputs.",
+   "limits": "Analogy, not cost evidence.",
+   "candidates": [
+    "hash-bound-doc",
+    "derived-knowledge-checkable-against-origin",
+    "generator-plus-checker",
+    "propagate-invalidation"
+   ]
+  }
+ ],
+ "none_reason": null
+}

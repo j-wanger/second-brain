@@ -1,0 +1,79 @@
+{
+ "source": "notes/items/cognition-ai-blog-dont-build-multi-agents.md",
+ "in_scope": true,
+ "summary": "Cognition vendor posts (2025 and 2026 follow-up) arguing against parallel multi-agent writers: share full context, keep writes single-threaded, extra agents add intelligence not actions.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Every action carries implicit decisions; agents splitting one task in parallel make conflicting unstated choices. Share full context and traces between agents, not only the task message.",
+   "quote": "Share context, and share full agent traces, not just individual messages.",
+   "limits": "Vendor opinion with one toy example; the 2026 follow-up reports reviewers work best with clean context.",
+   "candidates": [
+    "stateless-subagents",
+    "keep-loaded-context-small",
+    "raw-traces-beat-summaries-for-optimizer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep writes single-threaded: one agent acts, and additional agents contribute intelligence (review, answers, map-reduce results) rather than actions.",
+   "quote": "writes stay single-threaded and the additional agents contribute intelligence rather than actions.",
+   "limits": "Vendor opinion; context transfer named as still unsolved.",
+   "candidates": [
+    "independent-verifier",
+    "untrusted-input-isolation-patterns"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A clean-context reviewer that reads only the diff and reasons backward without the spec caught about 2 bugs per PR, about 58% severe.",
+   "quote": "The reviewer starts with a clean context, reads only the diff, and must \"reason backward from the implementation without the spec.\" Reported: about 2 bugs caught per PR, about 58% severe",
+   "limits": "Vendor numbers, self-reported, unverified.",
+   "candidates": [
+    "independent-verifier",
+    "independent-review-beats-self-gates"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Escalating hard sub-problems from a primary to a stronger model failed when the primary was too weak to know when to escalate or what to ask.",
+   "quote": "Their own failed experiment: SWE-1.5 as primary was too weak to know when to escalate or what to ask.",
+   "limits": "Vendor-reported single experiment.",
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Subagents that answer bounded questions without running in parallel keep investigation out of the main agent's history.",
+   "quote": "Their value is keeping investigation out of the main history.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "stateless-subagents"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Splitting decide-the-edit and apply-the-edit across a big and small model was fragile; small ambiguities produced wrong edits, so one model now decides and edits in one action.",
+   "quote": "It was fragile because small ambiguities produced wrong edits. By 2025 one model decided and edited in one action.",
+   "limits": null,
+   "candidates": [
+    "stateless-subagents"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A compression model condensing long history into key details, events and decisions extends a linear agent, but is hard to get right and needed fine-tuning.",
+   "quote": "A linear agent plus a compression model that condenses history into key details, events and decisions. He says it is hard to get right; Cognition fine-tuned smaller models for it.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "keep-loaded-context-small",
+    "derive-from-raw-not-prior-summaries"
+   ]
+  }
+ ],
+ "none_reason": null
+}

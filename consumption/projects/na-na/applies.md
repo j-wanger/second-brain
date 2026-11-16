@@ -155,3 +155,23 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - scan-learned-text-for-training-specifics: a string check rejects a reflected gene holding mutant IDs, line numbers, literals or expected values before it enters the archive.
 - absent-available-told-arms: na-na records "opened" per cell so an on-request gene that was never requested counts as unexposed, not useless.
 - loading-probe-tokens: before scoring an "at start" gene, prove pi loaded it with head and tail tokens, so truncation does not score as "gene does nothing".
+- measure-checker-on-a-panel: the false-failure check could repeat a failing test 3 to 5 times against a correct implementation and score "failed once, passed on repeat" as a test-design defect.
+- memory-timing-schedule: add "every turn" as a fifth gene timing beside absent, at start, on request and after an event.
+- ablation-ladder: before adopting a lean set, run a combined-cut check; one-gene variants missed a joint loss in a harness study.
+- self-vs-self-noise-floor: take a noise floor from re-running the champion, count broken and fixed apart, and re-check the winner on a fresh draw.
+- build-on-what-the-workspace-holds: track T genes to test separately: "fixture-grounded setup" (build every precondition through existing fixtures and helpers, at start) and "own prior passing tests on request".
+- ask-before-acting-when-ambiguous: track T gene "outcome-explicit intent": the intent text names the expected observable outcome per behavior; competes with fixture-grounded setup for the same failure mode.
+- measure-checker-on-a-panel: grade track T by kill-complete against the planted-bug set beside raw kill count; copy the bookkeeping (missing answer is zero, infra drops disclosed, nondeterministic mutants removed, strict variant reported).
+- measure-checker-on-a-panel: run track B's holdout tests against the 24 planted mutants per module before using them; survivors mark weak holdout tests and cap what a builder score means.
+- ngram-overlap-leak-check: before a gene enters a generation, reject it if its text overlaps held-out mutant diffs and descriptions above a threshold.
+- cost-per-correct-result: report spend per verified catch or fix, not per run.
+- single-writer-agents: in track B the tester never edits product code; one writer per file set. Tester context (spec only, spec plus diff, plus builder decision log, full trace) is a testable gene, since the vendor's two posts point opposite ways.
+- measure-checker-on-a-panel: run each B holdout test against two or more independent correct implementations and drop narrow ones; tag tests and planted bugs with the intent sentence they rely on to find wide ones.
+- audit-reliably-failed-tasks: a planted bug that no variant catches across several generations goes to one human look (equivalent mutant, or outside the intent).
+- cost-beside-accuracy: log tokens in and out and the model per pi call; among variants the sign test cannot tell apart, keep the cheaper one; run a "sample the champion twice" baseline arm each generation.
+- holdout-matches-the-claim: three modules support only a distribution-specific claim; a claim that a gene helps test design in general needs a held-out module, ideally a held-out language.
+- keep-detectors-out-of-the-objective: genes are selected only on the planted-bug score; isolation evidence, cheat checks and any LLM judge are reported beside it, never vetoed into it, and reflective mutation sees the score breakdown, not audit output.
+- grader-owns-the-tests: grade the builder's code with its own test edits reverted, using the hidden holdout tests; flag runs where the visible suite passes only with the builder's test changes.
+- test-defenses-against-adaptive-attackers: the reflective-mutation loop is an adaptive attacker on the grader; keep selection on the deterministic oracle, hand-read each promoted champion's tests for grader exploits, keep the audit split out of every channel the mutator sees.
+- run-cost-varies-2x: compare gene cost only on paired cells with repeats, or as a median with spread; never select on cost from one run.
+- same-file-repeat-stuck-signal: count same-file re-reads in pi transcripts as a candidate trigger for the tester-feedback event, only after a real builder run shows the pattern.

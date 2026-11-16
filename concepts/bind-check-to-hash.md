@@ -15,6 +15,10 @@ Hash what was checked before and after the check, and attach the result to that 
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros fingerprints the staged diff before and after review; any write during review aborts the commit
 - bound: notes/items/gh-bretfisher-agent-concurrency.md: reusing a test result because the source tree matches does not prove equal tests when base, config or toolchain differ (unmeasured)
 - notes/items/gh-dagoste-squadra.md: Squadra's prove snapshots the source before and after the test run, stores the proved tree by sha256, and review and close check against it (unmeasured)
+- notes/items/gh-evilmartians-lefthook-issues-1612.md: pre-push tools pick files from HEAD or the working tree, not the object ids git is pushing, so a clean checkout passes a bad branch push (the case to avoid)
+- notes/items/gh-kensuh-open-agent-harness.md: landing requires review to approve exactly HEAD and reads CI at exact HEAD; missing CI blocks unless a reason is recorded for that head
+- bound: notes/items/gh-kensuh-open-agent-harness.md: with fast-forward-only landing, every move of main forces a rebase and a new review round (unmeasured)
+- notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md: the merge bot refuses to build when the approved commit differs from the head
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -22,3 +26,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b7: superseded-tip-guard attached (GitHub Actions concurrency docs); statement unchanged
 - 2026-11-16 b8: bounded with agent-concurrency; statement unchanged
 - 2026-11-16 b8: refined with Squadra; statement unchanged
+- 2026-11-16 b9: refined with lefthook #1612; statement unchanged
+- 2026-11-16 b9: rule-in-the-cache-key (technique) attached from the Gradle test-retry plugin; statement unchanged
+- 2026-11-16 b9: refined with open-agent-harness; statement unchanged
+- 2026-11-16 b9: refined with the rustc-dev-guide CI page; statement unchanged; full-suite-once-on-merge-commit attached

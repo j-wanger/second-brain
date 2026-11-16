@@ -23,3 +23,4 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-16 f7: primary hub moved to untrusted-input-steers-the-agent (promoted f7); old hub kept as also
 - 2026-11-16 b7: bounded with pi; statement unchanged
 - 2026-11-16 b7: refined with Stripe's Minions posts; statement unchanged; two legs removed by the environment
+- 2026-11-16 b9: adaptive-attacks-break-defenses and injection-detectors-bypassed (evidence+) attached from The Attacker Moves Second; statement unchanged

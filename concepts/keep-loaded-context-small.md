@@ -13,6 +13,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros fixed self-review context overflow with a bounded review pack ranked by import-graph centrality (unmeasured)
 - notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code moved self-knowledge from a docs link that pulled in large chunks to a subagent that searches in its own context and returns only the answer
 - notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: Stripe scopes rule files to folders so they attach as the agent walks the tree, keeps global rules rare, and gives each agent a small subset of about 500 tools (unmeasured)
+- notes/items/cognition-ai-blog-dont-build-multi-agents.md: subagents that answer bounded questions and never run in parallel keep investigation out of the main agent's history (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -20,3 +21,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 s2: hub review v2 applied (signed off): hub context-budget; relations to memory-trades-accuracy-for-cost dropped
 - 2026-11-16 b5: refined with "Seeing like an agent"; statement unchanged; a subagent keeps lookup bulk out of the main context
 - 2026-11-16 b7: refined with Stripe's Minions posts; statement unchanged
+- 2026-11-16 b9: per-turn-reinjection-cost (evidence+) and prompt-cuts-reverse-on-hard-tasks (evidence-) attached from g-harness-evals; statement unchanged
+- 2026-11-16 b9: refined with Cognition's multi-agent posts; statement unchanged
+- 2026-11-16 b9: history-reread-dominates-cost (evidence+) attached from the agent token consumption paper; statement unchanged

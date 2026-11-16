@@ -1,0 +1,73 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-22750.md",
+ "in_scope": true,
+ "summary": "Paper measuring token consumption of a coding agent on SWE-bench Verified across eight models: run-to-run cost variance, cost versus accuracy, and failed self-prediction of cost.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across four identical runs per task, max/min cost averaged about 2x; the 'up to 30x' is the extreme tail; expensive tasks vary most.",
+   "quote": "per task, the max/min cost ratio over four runs is about 2x on average. The \"up to 30x\" in the abstract is the extreme tail, not the typical case.",
+   "limits": "One harness (OpenHands) on one benchmark.",
+   "candidates": [
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ranking a task's runs by cost, accuracy rose from the cheapest to the second cheapest then flattened; expensive runs showed many more repeated views and edits of the same file.",
+   "quote": "Accuracy rises from the cheapest to the second cheapest, then flattens. Expensive runs show many more repeated views and edits of the same file (Figure 4).",
+   "limits": "One harness, one benchmark; how repeated-file counts were labelled is unverified in released code.",
+   "candidates": [
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Token efficiency is a model trait, holding on tasks all models solve and all fail; models spend more on tasks they fail because they do not stop.",
+   "quote": "Efficiency is a model trait. Models also spend more on tasks they fail, because they do not stop.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "hard-cap-by-default"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With full history re-sent each round, cache reads were the largest cost in every phase despite the discount; per-round spikes came from actions adding new content (file views, test output).",
+   "quote": "cache reads are the largest cost in every phase, even at their discount. Per-round spikes come from actions that add new content: file views, test output, summaries.",
+   "limits": "Phase analysis for one model (Sonnet 4.5) only.",
+   "candidates": [
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents asked to predict their own token cost did poorly: Pearson correlation peaked at 0.39, every model underestimated, and some spent more on the estimate than on the task.",
+   "quote": "Pearson correlation peaks at 0.39. Every model underestimates, input tokens most. Some models spend more than the task itself on the estimate.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-round usage ledger: sum the provider's usage fields per round (prompt, completion, cache creation, cache read, cached tokens).",
+   "quote": "sum the provider usage fields per round: prompt, completion, cache creation, cache read, and cached tokens. It is a plain per-round usage ledger.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count repeated views or edits of the same file as a cheap deterministic signal that a run is stuck.",
+   "quote": "repeated views or edits of the same file are a cheap, deterministic sign of a stuck run.",
+   "limits": "Proposed in the note as a candidate, not proven.",
+   "candidates": [
+    "limits-outside-the-agent",
+    "deterministic-baseline-first"
+   ]
+  }
+ ],
+ "none_reason": null
+}

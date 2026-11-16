@@ -1,0 +1,14 @@
+---
+name: Run the full suite once, on the exact commit that lands
+aliases: [cheap per-push subset, auto build on the merge commit]
+kind: technique
+attached_to:
+  - {to: bind-check-to-hash, as: technique}
+---
+Every push runs a cheap subset; the full matrix runs once per merge, on the exact merge commit that becomes main. Code checks that every per-push job is also a blocking merge job, so nothing merges red.
+
+## Sources
+- notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md: Rust's PR and auto builds; a serial merge queue caps throughput at about 10 merges a day; skipped checks such as doc links fail late, in the queue
+
+## History
+- 2026-11-16 b9: created from the rustc-dev-guide CI page

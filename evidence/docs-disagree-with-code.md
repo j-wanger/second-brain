@@ -5,12 +5,16 @@ kind: finding
 attached_to:
   - {to: derived-knowledge-checkable-against-origin, as: evidence+}
 ---
-Read against code, tools' docs were wrong: one wiki on its window (60 vs 45 days), broken-commit rule and routing, repeated by a summary; a scanner's docs say pushes over 50 commits go unscanned; it scans the newest 50.
+Read against code, tools' docs were wrong: a wiki on its window (60 vs 45 days) and routing; a scanner scans the newest 50 commits where its docs say none; a rerun action runs 5 times, not 10.
 
 ## Sources
 - notes/items/go-dev-wiki-watchflakes.md: Go's watchflakes wiki against cmd/watchflakes
 - notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md: ggshield's integration docs say pushes over 50 commits are not scanned; the code keeps and scans the newest 50
+- notes/items/firefox-source-docs-mozilla-org-testing-treeherder-try-index-html.md: Firefox docs say Confirm Failure runs a test 10 times; the code passes --repeat=4 for one test (5 runs) and --repeat=2 for a directory (3 runs)
+- notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md: the CI guide lists 5 PR jobs; the job file has 11
 
 ## History
 - 2026-11-16 b8: created from Go's watchflakes
 - 2026-11-16 b8: Sources line from the ggshield pre-push reference; statement widened to cover both tools (same batch)
+- 2026-11-16 b9: Sources line from the Treeherder Confirm Failure note; statement widened to a third tool (broken-commit rule dropped for room; still in the Go Sources line)
+- 2026-11-16 b9: Sources line from the rustc-dev-guide CI page; statement unchanged

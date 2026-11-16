@@ -14,7 +14,11 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 
 ## Implementations
 - notes/items/arxiv-org-abs-2611-04399.md: Silent Instrument Errors audits HAL and tau2-bench archives and finds ungraded runs scored as failures, doubled cost, grader actions in agent records, and a name check that fell to a default path
+- notes/items/gh-gradle-test-retry-gradle-plugin.md: grade each test-designer suite on correct implementations; if most tests fail there, blame the harness, not the agent (inferred, not tried)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
 - 2026-11-16 b7: regrade-flip-count attached (Li Haoyi's flaky tests post); statement unchanged
+- 2026-11-16 b9: refined with the Gradle test-retry plugin; statement unchanged
+- 2026-11-16 b9: cost-per-correct-result (technique) attached from SWE-Bench+; statement unchanged
+- 2026-11-16 b9: published-scores-above-reruns (evidence+) attached from AI Agents That Matter; statement unchanged

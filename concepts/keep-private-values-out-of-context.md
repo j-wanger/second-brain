@@ -13,6 +13,11 @@ A private value in an agent's context can surface in its tool calls, such as com
 
 ## Implementations
 - notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md: a coding agent's context carried the signed-in account email with "authorship" named as an allowed use; users report commits made with it and the address sent in a request header (the case to avoid)
+- notes/items/docs-github-com-en-account-and-profile-how-tos-email-preferences-blocking-comman.md: a leak hook prints counts only, never the matched email or name, so the check does not leak into its own output (unmeasured)
+- notes/items/gh-awslabs-git-secrets.md: a scanner prints matched lines to stderr, putting the secret into agent transcripts and CI logs (the case to avoid)
+- notes/items/gh-awslabs-git-secrets.md: a guard that commits unsalted digests of short private words leaves them recoverable by hashing every candidate (inferred, the case to avoid)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
+- 2026-11-16 b9: refined with the GitHub email push-block note; statement unchanged
+- 2026-11-16 b9: refined with the git-secrets note; statement unchanged; local-pattern-provider attached

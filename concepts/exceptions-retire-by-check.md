@@ -16,3 +16,4 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)
+- 2026-11-16 b9: probation-for-new-checks (technique) attached from the rustc-dev-guide CI page; statement unchanged

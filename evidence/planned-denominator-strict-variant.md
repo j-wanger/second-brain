@@ -1,0 +1,14 @@
+---
+name: Score over all planned instances, with a strict variant beside
+aliases: [missing answer scores zero]
+kind: technique
+attached_to:
+  - {to: preregister-runs-keep-failures, as: technique}
+---
+The denominator is all planned instances, so a missing answer scores zero. Infrastructure drops leave the denominator but are disclosed, a strict variant counting them as misses is reported beside, and nondeterministic mutants are removed before scoring.
+
+## Sources
+- notes/items/arxiv-org-abs-2610-36584.md: Req2Test-Bench score.py and docs/metrics.md
+
+## History
+- 2026-11-16 b9: created from Req2Test-Bench

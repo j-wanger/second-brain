@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/gh-evilmartians-lefthook-issues-1612.md",
+ "in_scope": true,
+ "summary": "Lefthook issue 1612 (and prek bugs): pre-push hooks pick files from HEAD or the working tree instead of the refs git actually pushes.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A pre-push check must judge exactly what is being pushed (the refs and object ids git passes), not HEAD or the working tree; otherwise unchecked content ships.",
+   "quote": "Do not use HEAD or the working tree to pick content (lefthook #1612, prek #2850).",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "abstract-over-concrete-memory",
+    "persist-state-before-context-loss",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A self-contained repro fails four cases on lefthook 2.2.2: pushing a non-checked-out branch skips every job and the push goes through; delete-only pushes skip every job.",
+   "quote": "A self-contained repro fails four cases on 2.2.2. Pushing a branch that is not checked out skips every `run` job, and the push goes through.",
+   "limits": "One reporter's repro; issue open with no comments.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "validity-gate-before-scoring",
+    "selective-repair",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An empty file list makes the tool silently skip the job, so the check passes by doing nothing.",
+   "quote": "silently skip a `run` job whose push-file list is empty.",
+   "limits": null,
+   "candidates": [
+    "obligations-before-prohibitions",
+    "score-each-demand",
+    "check-the-scoring-instrument",
+    "named-technique-copied-in-form"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For a leak check, walk every commit in the pushed range rather than a net diff: a secret added and removed inside the range still ships in history.",
+   "quote": "A `remote..local` diff misses a secret added and then removed inside the range, which still ships in history. Keep the per-commit walk.",
+   "limits": null,
+   "candidates": [
+    "diff-persistent-state",
+    "bind-check-to-hash",
+    "lint-changed-lines-only",
+    "harness-gains-transfer-across-models"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hook reads every stdin ref line, skips deletes, scans new refs from remote main and updates from remote oid; any hit, skip or error exits nonzero (fail closed).",
+   "quote": "Any hit, skip or error exits nonzero.",
+   "limits": null,
+   "candidates": [
+    "test-admission-gate",
+    "power-before-running",
+    "hash-bound-doc",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Running the check when git pushes, not when the operator remembers, lets the written rule and its test be cut.",
+   "quote": "The check then runs when git pushes, not when the seat remembers.",
+   "limits": "git push --no-verify skips it and API pushes never run it.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "rules-as-checks-beat-missable-prose",
+    "deterministic-baseline-first",
+    "silent-instrument-errors"
+   ]
+  }
+ ],
+ "none_reason": null
+}

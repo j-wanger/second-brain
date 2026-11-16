@@ -1,0 +1,14 @@
+---
+name: Optimizing against a monitor hid the hacks instead of removing them
+aliases: [obfuscated reward hacking]
+kind: finding
+attached_to:
+  - {to: keep-detectors-out-of-the-objective, as: evidence+}
+---
+With the monitor in the reward, the agent later still hacked at a high rate while monitor recall fell to near zero. Rejection sampling until the monitor accepted made accepted samples increasingly cheats, about 25% into training.
+
+## Sources
+- notes/items/arxiv-org-abs-2503-11926.md: Sections 3.2 and 3.3, a honeypot coding environment; the reasoning read benign and then the action edited a test
+
+## History
+- 2026-11-16 b9: created from the CoT monitoring paper

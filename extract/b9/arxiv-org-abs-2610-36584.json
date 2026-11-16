@@ -1,0 +1,145 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-36584.md",
+ "in_scope": true,
+ "summary": "Paper and code for Req2Test-Bench, a benchmark grading agent-written tests from requirements (code hidden) by whether they kill the same mutants as the developer's test.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Grade a generated test by whether it discriminates as well as a reference test (kills the same mutants), not by whether it runs or passes.",
+   "quote": "The authors grade on whether the generated test is as discriminating as the developer's own test.",
+   "limits": null,
+   "candidates": [
+    "obligations-before-prohibitions",
+    "independent-verifier",
+    "check-the-scoring-instrument",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Best Pass@1 was 82.8% but KillComplete@1 only 33.8%; passing tests still reproduced about 91% of reference kills, so most misses were one or two mutants.",
+   "quote": "Best Pass@1 is 82.8% (Codex, DeepSeek-V4.1-Flash, high reasoning), but its KillComplete@1 is only 33.8%. Passing tests still reproduce about 91% of ground-truth kills, so most misses are one or two mutants.",
+   "limits": "Graded against a single developer test; the authors admit a kill-incomplete test can still be valid.",
+   "candidates": [
+    "obligations-before-prohibitions",
+    "independent-verifier",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of passing tests that missed kills, 90-99% traced to an information gap: ambiguous setup over 50%, tacit expected outcomes up to 28%, hedged assertions about 10%; 41-45% of failing tests miswired interfaces.",
+   "quote": "For tests that pass but miss kills, 90-99% come from an information gap. Ambiguous setup accounts for over 50%",
+   "limits": "LLM- or human-judged on 80 samples per config; the note treats the percentages as directional only.",
+   "candidates": [
+    "abstain-when-unsupported",
+    "ask-before-acting-when-ambiguous",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 120 of 200 judged failures, the information the agent lacked was already in its own workspace.",
+   "quote": "In 120 of 200 judged cases the missing information was in the agent's own workspace.",
+   "limits": "LLM- or human-judged small samples; directional only.",
+   "candidates": [
+    "separate-retrieval-from-use",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tests that built preconditions from the project's fixture file were kill-complete 81.8% of the time versus 24.6% for tests that built state themselves (python-docx).",
+   "quote": "python-docx tests that open the fixture file are kill-complete 81.8% of the time, against 24.6% for tests that build state themselves.",
+   "limits": "One project; observational, not a controlled comparison.",
+   "candidates": [
+    "assert-weakest-guaranteed-property",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One prompt paragraph telling the agent to set up preconditions through the project's fixtures, helpers and entry points added +6.1, +15.0 and +8.0 KillComplete points across three models.",
+   "quote": "One prompt paragraph tells the agent to set up each Given through the project's fixtures, helpers and entry points. It added +6.1, +15.0 and +8.0 points of KillComplete",
+   "limits": "Preliminary harness probe.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A domain-language clarification of what the reference test sets up and checks raised success from 2 to 14 of 17 and from 25 to 36 of 60.",
+   "quote": "A domain-language clarification of what the ground truth sets up and checks raised Luna from 2 to 14 of 17 on Algorand and from 25 to 36 of 60 on python-docx.",
+   "limits": "Preliminary probe; clarification derived from the ground truth, one model, small samples.",
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Giving the agent its own earlier passing tests for smaller prerequisite requirements raised retry success from 39 to 74 of 100.",
+   "quote": "Giving the agent its own passing tests for smaller prerequisite requirements raised retry success from 39 to 74 of 100.",
+   "limits": "Preliminary probe.",
+   "candidates": [
+    "induce-routines-from-successes",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Best-of-3 chosen by the evaluator added 8.6-10.2 points, but that is oracle selection: it leaks the grader into generation and cannot be deployed.",
+   "quote": "Best-of-3 chosen by the evaluator added 8.6-10.2 points. This is oracle selection.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "ablation-ladder",
+    "cheap-baselines-before-crediting-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hiding all code bodies instead of only the target ones cost 2.5-9.1 points of Pass@1 but only 0.1-3.7 points of KillComplete; visible code barely matters for test adequacy.",
+   "quote": "Going from target-hidden to all-hidden costs 2.5-9.1 points of Pass@1 but only 0.1-3.7 points of KillComplete",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cost per configuration varied about 30-fold, and test adequacy did not follow cost.",
+   "quote": "Cost varies about 30-fold and adequacy does not follow it.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score bookkeeping: denominator is all planned instances so a missing answer scores zero; infrastructure drops leave the denominator but a strict variant counts them as misses; nondeterministic mutants are removed first.",
+   "quote": "The denominator is all planned instances, so a missing answer scores zero. Pairs dropped for infrastructure leave the recall denominator. A strict variant counts any dropped pair as a miss",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "check-the-scoring-instrument",
+    "validity-gate-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Blind test writing: show only target interface declarations and replace hidden bodies with placeholders that raise an error, so the agent can run code but gets no behavioral feedback.",
+   "quote": "Calling a hidden body raises an \"implementation hidden\" error, so the agent can run things but gets no behavioral feedback.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "generator-plus-checker",
+    "test-admission-gate"
+   ]
+  }
+ ],
+ "none_reason": null
+}

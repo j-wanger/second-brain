@@ -1,0 +1,14 @@
+---
+name: A new check of unknown flakiness starts non-blocking, with an exit
+aliases: [optional- prefix, check probation]
+kind: technique
+attached_to:
+  - {to: exceptions-retire-by-check, as: technique}
+---
+A new check of unknown flakiness starts as optional and does not block; code requires the optional marker on every non-blocking job. Without a set exit to blocking, optional becomes a permanent quarantine.
+
+## Sources
+- notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md: Rust's optional- jobs, validated in code; the exit after a set number of runs is the note author's proposal (unmeasured)
+
+## History
+- 2026-11-16 b9: created from the rustc-dev-guide CI page

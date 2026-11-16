@@ -1,0 +1,18 @@
+---
+name: Point the agent at what its workspace already holds
+aliases: [fixture-grounded setup, reuse project assets, own prior work as context]
+kind: principle
+parent: null
+hubs:
+  - {hub: missing-information, role: primary}
+relations:
+  - {to: abstain-when-unsupported, type: contrasts, why: "that idea covers information never given; here the information is present and the agent guesses instead of using it"}
+  - {to: separate-retrieval-from-use, type: supports, why: "a miss whose information sat in the workspace is a never-read failure, fixed by pointing the agent there"}
+---
+When what an agent needs already sits in its workspace, such as project fixtures, helpers or its own earlier verified work, tell it to build on those. Left alone, it often guesses and constructs its own state instead.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-36584.md: Req2Test-Bench: one prompt paragraph to set up every precondition through the project's fixtures, helpers and entry points; and the agent's own passing tests for smaller prerequisite requirements handed to a retry
+
+## History
+- 2026-11-16 b9: created from Req2Test-Bench; no existing idea prescribes using information already in reach (abstain-when-unsupported covers information never given); fixture-grounded-setup, workspace-held-missing-information and own-prior-tests-raise-retry attached

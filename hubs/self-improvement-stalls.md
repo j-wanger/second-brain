@@ -12,6 +12,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 
 ## Also relevant
 - ablation-ladder
+- keep-detectors-out-of-the-objective
 - many-comparisons-inflate-the-best
 
 ## History

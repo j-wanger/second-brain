@@ -38,3 +38,8 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-16 b7: refined with RepoComplianceBench; statement unchanged
 - 2026-11-16 b7: workspace-clean-of-grader-artifacts attached (textbook-baselines preprint); statement unchanged
 - 2026-11-16 b8: refined with GEPA; statement unchanged
+- 2026-11-16 b9: oracle-best-of-n-inflates (evidence+) attached from Req2Test-Bench; statement unchanged
+- 2026-11-16 b9: swe-bench-passes-leak-or-weak, filtered-resolution-halves (evidence+), post-cutoff-and-leak-filter and ngram-overlap-leak-check (technique) attached from SWE-Bench+; statement unchanged
+- 2026-11-16 b9: models-reproduce-gold-patches (evidence+) and contamination-auditor-agent (technique) attached from the SWE-bench Verified retirement writeup; statement unchanged
+- 2026-11-16 b9: steer-on-visible-score-on-hidden (technique) attached from AI Agents That Matter; statement unchanged
+- 2026-11-16 b9: observed-coding-reward-hacks (evidence+) attached from the CoT monitoring paper; statement unchanged

@@ -17,6 +17,7 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - notes/items/arxiv-org-abs-2507-19457.md: GEPA keeps every candidate that leads on some validation instance, prunes dominated ones, and samples parents by how many instances each leads; merging two descendants of a shared ancestor added about 2%
 - notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness keeps every candidate's code, scores and traces on disk with no selection rule; the proposer chooses what to copy (unmeasured)
 - bound: notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: a ported archive loop's gain was mostly one obvious fix and partly selection noise
+- notes/items/arxiv-org-abs-2510-09023.md: an attack search keeps a MAP-Elites grid binned by length and diversity, one elite per cell, and a mutator sees eight sampled past candidates with scores
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine; no hub's problem fits (closest store-fills-with-the-wrong-things); proposal self-improvement-stalls
@@ -28,3 +29,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 b7: one-change-per-variant and dense-proxy-during-search attached (TestPrism); statement unchanged
 - 2026-11-16 b7: resampling-matches-evolution attached as evidence- (textbook-baselines preprint); statement unchanged
 2026-11-16 f-b7: dense-proxy-during-search detached; it is now the idea search-on-denser-proxy (verifier b7); statement unchanged
+- 2026-11-16 b9: refined with The Attacker Moves Second; statement unchanged

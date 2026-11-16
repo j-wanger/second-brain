@@ -21,7 +21,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/arxiv-org-abs-2609-09133.md: ExecCritic: timeouts, collection and infrastructure errors are inconclusive, not evidence against the patch, and add no revision budget
 - notes/items/arxiv-org-abs-2404-13076.md: the self-recognition code drops judge rows whose answer token is unexpected without counting the drops (the case to avoid)
 - notes/items/arxiv-org-abs-2611-04399.md: Silent Instrument Errors: re-grading matched solo mode by one exact agent name, so a related name fell to a default path and scores dropped 59-82 points with no error (the case to avoid)
-- +2 more like these: notes/items/gh-clirimajeti-agent-rules-bench.md, notes/items/mill-build-org-blog-4-flaky-tests-html.md (a linter crash is a report note, not a pass; a flaky failure gets a policy, not a blocked merge; 1% of 10,000 tests flaking 1% of runs leaves the suite green 37% of the time, a calculation)
+- +3 more like these: notes/items/gh-clirimajeti-agent-rules-bench.md, notes/items/mill-build-org-blog-4-flaky-tests-html.md, notes/items/firefox-source-docs-mozilla-org-testing-treeherder-try-index-html.md (a green rerun marks the red, never replaces it; a linter crash is a report note, not a pass; a flaky failure gets a policy, not a blocked merge; 1% of 10,000 tests flaking 1% of runs leaves the suite green 37% of the time, a calculation)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -38,3 +38,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b7: refined with Li Haoyi's flaky tests post; statement unchanged
 - 2026-11-16 b8: overlaps relation to guard-fails-closed (ggshield pre-push reference); statement unchanged
 2026-11-16 f-b7: 37% green-suite calculation added to the flaky tests line (verifier b7: the b7 log claimed it but the file lacked it); statement unchanged
+- 2026-11-16 b9: refined with the Treeherder Confirm Failure note; statement unchanged; a passing rerun marks the red, never replaces it

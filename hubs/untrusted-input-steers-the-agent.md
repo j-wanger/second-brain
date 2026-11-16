@@ -12,6 +12,7 @@ When an agent reads text an attacker can influence (a web page, an issue, a tool
 
 ## Also relevant
 - agent-writable-state-is-attack-surface
+- test-defenses-against-adaptive-attackers
 
 ## History
 - 2026-11-16 f7: proposed in b6 (hubs/proposed); verifier b6: a real gap, no hub covers an attack within one session; promoted unsigned in f7

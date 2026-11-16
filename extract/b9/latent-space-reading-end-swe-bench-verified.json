@@ -1,0 +1,79 @@
+{
+ "source": "notes/items/latent-space-reading-end-swe-bench-verified.md",
+ "in_scope": true,
+ "summary": "Writeup of OpenAI's retirement of SWE-bench Verified: saturation below 100%, defective narrow/wide tests found by auditing failed tasks, and contamination found by an auditor agent.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A benchmark can saturate well short of 100%: once remaining tasks need details the task never states, further gains measure guessing or memory, not skill.",
+   "quote": "The speakers argue that gains above about 80% depend on guessing details the task never states. A benchmark can saturate well short of a perfect score.",
+   "limits": "Argued by the speakers, not measured.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "check-the-scoring-instrument",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Targeted fairness review: audit only the tasks the model fails reliably, comparing plausible correct implementations against what the tests expect.",
+   "quote": "They took the problems o3 failed to solve reliably, 138 of them. At least six more engineers reviewed each one. A reviewer compared plausible correct implementations against what the tests expected.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Audited failed tasks had defective tests of two kinds: narrow tests checking unspecified implementation details (49) and wide tests requiring unrequested features (26); reportedly at least 59.4% reject correct code.",
+   "quote": "The episode page gives 49 narrow and 26 wide, and calls the rest unsolvable.",
+   "limits": "Hand-picked failed subset; counts conflict across sources; the 59.4% figure is unverified.",
+   "candidates": [
+    "assert-weakest-guaranteed-property",
+    "check-the-scoring-instrument",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An auditor agent got frontier models to reproduce gold patches and sometimes task IDs on Verified; canary strings did not help because source repos carry none; SWE-bench Pro showed only weak familiarity.",
+   "quote": "On Verified, it got GPT-5.2, Claude Opus 4.5 and Gemini Flash to reproduce gold patches, and sometimes task IDs.",
+   "limits": "Prompts not published; the Pro result supports relative comparison, not zero contamination.",
+   "candidates": [
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Contamination auditor: give an agent the task description, gold patch and task ID and have it question the target model open-endedly to surface familiarity.",
+   "quote": "The agent receives the task description, the gold patch and the task ID. It then asks the target model open-ended questions to bring out familiarity.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each grading test against two or more independent correct implementations; a test failing any of them is narrow and is dropped or fixed.",
+   "quote": "Run each hidden holdout test against two or more independent correct implementations before it grades a builder. A test that fails any of them is \"narrow\" and is dropped or fixed.",
+   "limits": "Proposed in the note, not measured.",
+   "candidates": [
+    "assert-weakest-guaranteed-property",
+    "check-the-scoring-instrument",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Graders should accept any reasonable design choice rather than one implementation's details.",
+   "quote": "graders that accept any reasonable design choice, judging whether a maintainer would merge the change",
+   "limits": "Listed as a future direction, not measured.",
+   "candidates": [
+    "assert-weakest-guaranteed-property",
+    "open-output-over-multiple-choice"
+   ]
+  }
+ ],
+ "none_reason": null
+}

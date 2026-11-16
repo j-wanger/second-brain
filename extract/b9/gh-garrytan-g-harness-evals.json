@@ -1,0 +1,152 @@
+{
+ "source": "notes/items/gh-garrytan-g-harness-evals.md",
+ "in_scope": true,
+ "summary": "g-harness-evals: compares agent harnesses with the model held fixed on 20 workplace tasks, with world-state grading, paired statistics, switchable features and rule-placement findings.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Grading reads world state and event logs, never the agent's reply; agent and grader run in separate containers.",
+   "quote": "Grading reads world state and event logs, never the reply.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "lethal-trifecta",
+    "fork-state-per-stage",
+    "grader-owns-the-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record termination, grade and side effects as separate fields; harness errors count against the harness, model and infra errors are excluded with counts published.",
+   "quote": "a harness error counts against the harness, while model and infra errors are excluded with counts published.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "grader-surfaces-uncertainty",
+    "persist-state-before-context-loss",
+    "silent-instrument-errors"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A task-clustered bootstrap bound falsely passed no-worse-than claims on few tasks; a margin-shifted exact sign-flip test over task clusters replaced it.",
+   "quote": "adopted because the bootstrap bound falsely passed on few tasks",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "cheap-baselines-before-crediting-search",
+    "induce-routines-from-successes",
+    "reflection-beats-rl-rollouts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build the harness as a bare loop where each extra feature is a named switch, with an explain command that prints the exact first request and diffs two switch sets; hash code, prompts and switches.",
+   "quote": "a bare loop where each of 11 extra features is a named switch. `explain` prints the exact first request and diffs two switch sets.",
+   "limits": null,
+   "candidates": [
+    "cheap-baselines-before-crediting-search",
+    "ablation-ladder",
+    "limits-outside-the-agent",
+    "harness-gains-transfer-across-models"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In a harness search loop, keep a change only if it beats a noise floor from re-running the unchanged candidate; count broken tasks apart from fixed; re-confirm the top three on fresh tasks; report baselines.",
+   "quote": "keep a change only if it beats a noise floor from re-running the unchanged candidate; count broken tasks apart from fixed ones; re-confirm the top three on fresh tasks",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "placebo-arm",
+    "staged-evaluation",
+    "rule-based-test-selection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harness pass rates could not be told apart; Opus intervals were 13 to 18 points wide, and two identical cells set a noise floor of 7.5 points.",
+   "quote": "Pass rates could not be told apart; Opus intervals were 13 to 18 points wide.",
+   "limits": "20 non-coding workplace tasks.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "paired-difference-comparison",
+    "count-feedback-rounds",
+    "best-of-archive-climbs-on-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A lean harness paid 0.31 to 0.66 times the field's cost per success but broke on approval relay, 2 of 15 against 15 of 15; one-switch-at-a-time ablation missed this joint effect of nine cuts.",
+   "quote": "It broke on approval relay, 2 of 15 against 15 of 15. One-switch-at-a-time ablation missed this joint effect of nine cuts",
+   "limits": "Tasks are not coding.",
+   "candidates": [
+    "ablation-ladder",
+    "hybrid-retrieval",
+    "no-weighted-composite-score",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A rule in a per-turn hook or system prompt was followed in 30 of 30 turns; a rule given once fell to 2 to 4 of 10 later turns; an unmentioned skill was opened 0 times in 30.",
+   "quote": "a rule in a per-turn hook or system prompt was followed in 30 of 30 turns. A rule given once fell to 2 to 4 of 10 later turns.",
+   "limits": null,
+   "candidates": [
+    "rule-file-layout-no-effect",
+    "lint-changed-lines-only",
+    "canary-marker-rule",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Re-injecting must-follow practice every turn cost 10% to 55% more per turn.",
+   "quote": "It cost them 10% to 55% more per turn.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "scaffolding-expires-with-the-model",
+    "per-edit-judge-mostly-false-blocks",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt cuts that looked free on easy tasks took Claude Code from 60% to 0% on harder ones.",
+   "quote": "Prompt cuts that looked free on easy tasks took Claude Code from 60% to 0% on harder ones",
+   "limits": null,
+   "candidates": [
+    "distractor-probe",
+    "checks-cluster-on-easy-code",
+    "hard-cap-by-default",
+    "canary-marker-rule"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Memory exposure timing should include every turn as its own schedule: every-turn behaves differently from at-start over a long session.",
+   "quote": "\"Every turn\" behaves differently from \"at start\" over a long session; add it as a fifth timing.",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "lint-changed-lines-only",
+    "keep-loaded-context-small",
+    "memory-on-retry"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Evidence limits: tasks are not coding, one comparison's network was not held fixed, and a Sonnet run had 13 of 16 tasks at ceiling.",
+   "quote": "A Sonnet run had 13 of 16 tasks at ceiling.",
+   "limits": "Funding ties disclosed by authors.",
+   "candidates": [
+    "staged-evaluation",
+    "fork-state-per-stage",
+    "validity-gate-before-scoring",
+    "lethal-trifecta"
+   ]
+  }
+ ],
+ "none_reason": null
+}

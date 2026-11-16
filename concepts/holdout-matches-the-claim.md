@@ -1,0 +1,17 @@
+---
+name: The held-out set is as general as the claim
+aliases: [holdout by generality, no-holdout benchmark]
+kind: principle
+parent: null
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: freeze-memory-before-scoring, type: supports, why: "both keep what the agent was tuned on away from what it is scored on; this one sets how far away the scored set must be"}
+---
+Score an agent on held-out data as general as the claim made for it: unseen samples for one distribution, unseen tasks for a domain, unseen domains for a general claim. Without that, hardcoding the benchmark can score well.
+
+## Implementations
+- notes/items/arxiv-org-abs-2407-01502.md: AI Agents That Matter Table 1 matches in-distribution, out-of-distribution, held-out task and held-out domain sets to four levels of claim
+
+## History
+- 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached

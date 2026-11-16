@@ -35,3 +35,6 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 b7: refined with the SWE-bench convergence audit; statement unchanged
 - 2026-11-16 b8: refined with SWE-Skills-Bench; statement unchanged
 - 2026-11-16 b8: refined with Harbor; statement unchanged
+- 2026-11-16 b9: charge-harness-errors-to-harness (technique) attached from g-harness-evals; statement unchanged
+- 2026-11-16 b9: record-first-failure-before-retry (technique) attached from the Gradle test-retry plugin; statement unchanged
+- 2026-11-16 b9: planned-denominator-strict-variant (technique) attached from Req2Test-Bench; statement unchanged

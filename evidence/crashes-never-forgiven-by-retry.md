@@ -5,10 +5,12 @@ kind: technique
 attached_to:
   - {to: retry-only-on-the-cause, as: technique}
 ---
-Classify some failures as never forgiven: segfaults, aborts, kills, sanitizer and crash reports stay failures even if a retry passes. Only other failures may be relabelled flaky.
+Classify some failures as never forgiven: segfaults, aborts, kills, sanitizer and crash reports stay failures even if a retry passes, and deterministic checks are never retried. Only other failures may be relabelled flaky.
 
 ## Sources
 - notes/items/gh-oven-sh-bun-blob-main-test-flaky-tests-txt.md: Bun's isAlwaysFailure: "If it happens in CI, it will happen to our users."
+- notes/items/gh-gradle-test-retry-gradle-plugin.md: a failure in a test excluded from retry keeps the task red; proposed: a fixed check (install check, README check) gets no re-run, since it cannot be flaky without a bug
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list
+- 2026-11-16 b9: Sources line from the Gradle test-retry plugin; statement widened to deterministic checks excluded from retry

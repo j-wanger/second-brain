@@ -8,6 +8,8 @@ A generated test asserts the weakest observable property the issue guarantees, a
 
 ## Sources
 - notes/items/arxiv-org-abs-2609-09133.md: ExecCritic test-writing prompt
+- notes/items/latent-space-reading-end-swe-bench-verified.md: listed as a direction for later benchmarks: graders that accept any reasonable design choice, judging whether a maintainer would merge the change (unmeasured)
 
 ## History
 - 2026-11-16 f4: added from a miss found by verifier b4
+- 2026-11-16 b9: Sources line from the SWE-bench Verified retirement writeup; statement unchanged

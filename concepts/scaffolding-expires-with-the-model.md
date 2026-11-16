@@ -27,3 +27,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 b7: bounded with the Cursor forum thread; statement unchanged
 - 2026-11-16 b7: model-scaffold-interaction attached (SWE-bench convergence audit); statement unchanged
 - 2026-11-16 b8: overlaps relation to exceptions-retire-by-check (Bun's flaky-tests list); statement unchanged
+- 2026-11-16 b9: prompt-cuts-reverse-on-hard-tasks (evidence-) attached from g-harness-evals; statement unchanged

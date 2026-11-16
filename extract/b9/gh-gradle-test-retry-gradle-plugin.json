@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/gh-gradle-test-retry-gradle-plugin.md",
+ "in_scope": true,
+ "summary": "Gradle test-retry plugin: knobs, stop rules and fail-closed checks behind retrying failed tests without hiding flakes.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Retry is not a fix for flaky tests; it must go with tracking and fixing flakes, or flakes vanish into quiet retry-to-green.",
+   "quote": "The README says retry alone is not a fix; it must go with tracking and fixing flakes.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common",
+    "count-feedback-rounds",
+    "hidden-requirement-status"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A retry never erases the first failure: every failure still goes to the reports and only the verdict changes; record the flake before re-running.",
+   "quote": "every failure still goes to Gradle's reports, so a retry never erases round one.",
+   "limits": null,
+   "candidates": [
+    "memory-on-retry",
+    "verbal-reflection-on-failure",
+    "preregister-runs-keep-failures",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail closed on retry: a test that failed and was then skipped counts as failed, and one that failed but did not run again makes the task throw.",
+   "quote": "a test that failed and was then skipped on retry counts as failed by default.",
+   "limits": "Issues #386, #263 and #208 report false errors when data-driven test names change between runs.",
+   "candidates": [
+    "memory-on-retry",
+    "verbal-reflection-on-failure",
+    "test-admission-gate",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry only checks that can be flaky; a failure in a test excluded from retry keeps the task red, so a deterministic check is never retried.",
+   "quote": "a red from a fixed check (install check, code map, README check) gets no re-run; such a check cannot be flaky without a bug.",
+   "limits": null,
+   "candidates": [
+    "flaky-tests-are-common",
+    "rerun-failures-on-same-code",
+    "deterministic-baseline-first",
+    "memory-on-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store 'green after re-run' apart from 'green', so a pass made under a lenient rule never satisfies a stricter one later (the plugin makes failOnPassedAfterRetry a cache input).",
+   "quote": "Issue #113 gives the reason: a pass cached under the lenient rule must not satisfy the strict one.",
+   "limits": null,
+   "candidates": [
+    "memory-on-retry",
+    "grader-surfaces-uncertainty",
+    "verbal-reflection-on-failure",
+    "paired-noisy-variant"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When maxFailures stops retries nothing is logged (issue #481); every no-retry and every retry that did not count should print its reason.",
+   "quote": "when maxFailures stops retries, nothing is logged (issue #481).",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "verbal-reflection-on-failure",
+    "lint-changed-lines-only",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Each extra retry round raises the chance a real intermittent bug passes, so cap re-runs at one.",
+   "quote": "each extra round raises the chance a real intermittent bug passes.",
+   "limits": null,
+   "candidates": [
+    "feedback-raises-gaming",
+    "error-analysis-before-evaluators",
+    "clustered-standard-errors",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap retries by failure count: if most tests fail on a correct implementation, blame the harness, not the agent.",
+   "quote": "if most tests fail on a correct implementation, blame the harness, not the agent.",
+   "limits": "Inferred, not tried.",
+   "candidates": [
+    "raw-traces-beat-summaries-for-optimizer",
+    "self-written-lessons-rarely-change-behavior",
+    "self-correction-needs-external-signal",
+    "search-from-an-archive"
+   ]
+  }
+ ],
+ "none_reason": null
+}

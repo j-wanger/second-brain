@@ -34,3 +34,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 f4: AWM bound tag moved to the start of its line (lint format check added after verifier b4)
 - 2026-11-16 b7: refined with pi; statement unchanged
 - 2026-11-16 b7: policy-file-rarely-opened attached as evidence- (RepoComplianceBench); statement unchanged
+- 2026-11-16 b9: rule-placement-compliance (evidence-) attached from g-harness-evals; statement unchanged

@@ -37,3 +37,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unattributed-results, also ground-truth-unknown
 - 2026-11-16 b6: retrospective-adaptation study; statement unchanged; encountered-loaded-consulted-recurred and self-written-lessons-rarely-change-behavior attached
 - 2026-11-16 b7: refined with pi; statement unchanged
+- 2026-11-16 b9: workspace-held-missing-information (evidence+) attached from Req2Test-Bench; statement unchanged

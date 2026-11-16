@@ -20,3 +20,4 @@ Agents follow rules that add a step (verify, disclose) far more readily than res
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
 - 2026-11-16 b8: refined with GEPA; statement unchanged
 - 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary repeated-mistakes kept as also; former also agent-changes-what-steers-it dropped (at most one also)
+- 2026-11-16 b9: dont-edit-tests-prompt-ignored (evidence+) attached from the CoT monitoring paper; statement unchanged

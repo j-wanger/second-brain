@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/firefox-source-docs-mozilla-org-testing-treeherder-try-index-html.md",
+ "in_scope": true,
+ "summary": "Mozilla Treeherder's Confirm Failure action and intermittent 'mitten' mark for flaky CI failures, traced into code.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A green rerun should add a mark to the red result, not replace it; the mark is a debt to fix in source, and it is revoked when the test fails again.",
+   "quote": "A green rerun should add a mark to the red, not replace it.",
+   "limits": "Without a per-file count and a fix lane, the mark becomes quiet retry-to-green.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common",
+    "feedback-names-the-failure",
+    "propagate-invalidation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Firefox try pushes see 3 to 10% of jobs fail, mostly intermittent, and Mozilla admits a regression is sometimes assumed intermittent.",
+   "quote": "Firefox try pushes see 3 to 10% of jobs fail, mostly intermittent.",
+   "limits": "\"Sometimes a regression occurs but the failure is assumed intermittent.\"",
+   "candidates": [
+    "open-output-over-multiple-choice",
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rerun only the failing test (Confirm Failure) rather than the whole task: a whole-task retrigger is a weaker signal because other tests disturb state, and it takes 15 to 90 minutes.",
+   "quote": "A retrigger reruns the whole task. The page calls it a weaker signal: other tests disturb state, and it takes 15 to 90 minutes against CF's few.",
+   "limits": "Unmeasured claim in the docs.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "feedback-raises-gaming",
+    "induce-routines-from-successes",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Docs say Confirm Failure runs a test 10 times; the code runs 5 for a single test and 3 for a directory, so docs and code disagree.",
+   "quote": "The docs and the code disagree.",
+   "limits": null,
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "judge-both-orders",
+    "quote-bound-judgment",
+    "self-written-lessons-rarely-change-behavior"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag a failure line not seen in the last 21 days as NEW; it finds nearly all regressions but also many flakes.",
+   "quote": "It finds nearly all regressions and many flakes.",
+   "limits": "Also flags many flakes.",
+   "candidates": [
+    "escape-hatch-cuts-cheating",
+    "scaffolding-expires-with-the-model",
+    "fork-state-per-stage",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 50% pass threshold with one rerun lets one pass in two earn the intermittent mark, so a real race can pass as a flake; a job-level mark can count a rerun that never ran the failing test.",
+   "quote": "With two runs, one pass in two earns the mark. A race a lane introduces could pass as a flake, as Mozilla concedes.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common",
+    "replay-fidelity-check",
+    "memory-on-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To check a test designer's suite, repeat a failing test several times against a correct implementation; failed once and passed on repeat marks a test-design defect.",
+   "quote": "\"Failed once, passed on repeat\" is a test-design defect T could score.",
+   "limits": "Proposed, not tried.",
+   "candidates": [
+    "flaky-tests-are-common",
+    "grader-owns-the-tests",
+    "rerun-failures-on-same-code",
+    "score-decisions-as-made"
+   ]
+  }
+ ],
+ "none_reason": null
+}

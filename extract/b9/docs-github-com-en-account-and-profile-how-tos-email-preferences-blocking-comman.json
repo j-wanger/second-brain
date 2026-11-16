@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/docs-github-com-en-account-and-profile-how-tos-email-preferences-blocking-comman.md",
+ "in_scope": true,
+ "summary": "Study of GitHub's push block for private emails and of a content-only leak scanner that misses commit metadata (author, committer, message).",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A leak check that scans only file content misses metadata channels such as author and committer email, names and commit messages; those ship publicly too and need their own pass.",
+   "quote": "For na-na: content scanners miss metadata channels.",
+   "limits": null,
+   "candidates": [
+    "lethal-trifecta",
+    "rules-as-checks-beat-missable-prose",
+    "prior-driven-checks-cannot-fail",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one public repo, 4,081 of 4,167 commits carried git's guessed login-at-hostname address; the content-only leak scanner never read author, committer, name or message, so it could not see this.",
+   "quote": "4,081 of 4,167 commits on `origin/main` carry git's guessed address, login at the machine hostname, as author and committer.",
+   "limits": "Counts from one repo; whether all 79 message hits are real leaks is unverified.",
+   "candidates": [
+    "replay-fidelity-check",
+    "dgm-best-agent-did-not-beat-start",
+    "small-always-loaded-layer",
+    "checkpoint-at-milestones"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A server-side push block reads only the tip commit's author against registered private addresses, so older commits, committer fields and unregistered guessed addresses all pass.",
+   "quote": "Three blind spots follow. Only the tip commit is read, so older commits in the same push pass. Only the author field is named; committer, names and message trailers are not mentioned.",
+   "limits": "Inferred from the docs page; no error text is given and behaviour was not tested directly.",
+   "candidates": [
+    "audit-judge-against-humans",
+    "rules-as-checks-beat-missable-prose",
+    "enforce-advice-at-action-points",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop new leaks at the source before adding a check: set a noreply user.email and user.useConfigOnly=true so git never guesses an address; otherwise a new metadata check blocks every push.",
+   "quote": "This must come first: today's commits still carry the guessed address, so a metadata check would block every push.",
+   "limits": null,
+   "candidates": [
+    "gate-writes-by-expected-lifespan",
+    "test-admission-gate",
+    "write-provenance-gate",
+    "hard-cap-by-default"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A leak hook prints counts only, never the matched email or name, so the check does not itself leak into logs.",
+   "quote": "Do not print the matched email or name in hook output; keep counts only.",
+   "limits": null,
+   "candidates": [
+    "generator-plus-checker",
+    "validity-gate-before-scoring",
+    "lethal-trifecta",
+    "assert-weakest-guaranteed-property"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scan only the pushed range, never all history, or old already-public commits block every push.",
+   "quote": "Scan the pushed range only, never all history, or the old commits block every push.",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "append-only-memory",
+    "sort-rules-by-checker",
+    "memory-trades-accuracy-for-cost"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -14,7 +14,10 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 ## Implementations
 - notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md: ggshield's pre-push scan prints a skip message and returns 0 when it cannot get the commit range (the case to avoid)
 - notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md: chained hooks share stdin; if an earlier hook drains it, the scan sees an empty push and passes (the case to avoid; inferred, untested)
+- notes/items/gh-kensuh-open-agent-harness.md: missing CI is labelled unverified and blocks the land unless a reason is recorded for that exact head (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
 - 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also
+- 2026-11-16 b9: prepush-reads-head-not-pushed-refs (evidence+) attached from lefthook #1612; statement unchanged
+- 2026-11-16 b9: refined with open-agent-harness; statement unchanged

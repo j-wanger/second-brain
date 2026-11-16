@@ -14,9 +14,11 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 ## Implementations
 - bound: notes/items/arxiv-org-abs-2606-04329.md: MPBench: compaction summaries written to memory carry untrusted text unfiltered, and an attacker can push the compaction trigger
 - notes/items/code-claude-com-docs-en-scheduled-tasks.md: a resume drops background tasks and their exit notices can be lost, so a recurring check reconciles state from durable records rather than waiting for notifications (unmeasured)
+- notes/items/cognition-ai-blog-dont-build-multi-agents.md: a compression model condenses long history into key details, events and decisions; the vendor calls it hard to get right and fine-tuned smaller models for it (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
 - 2026-11-15 b3: bounded with MPBench; statement unchanged; the forced write is also an injection channel
 - 2026-11-16 s2: hub review v2 applied (signed off): hub context-budget
 - 2026-11-16 b7: refined with the scheduled-tasks docs; statement unchanged
+- 2026-11-16 b9: refined with Cognition's multi-agent posts; statement unchanged
