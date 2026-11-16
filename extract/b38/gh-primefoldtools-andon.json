@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/gh-primefoldtools-andon.md",
+ "in_scope": true,
+ "summary": "A study of Andon, a Lean-style defect loop for agents built around a Claude Code Stop hook that checks done-claims for evidence.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Evidence the agent writes itself does not verify a done-claim: a same-session log entry sharing one token with the claim passes even when fabricated, as the tool's README admits.",
+   "quote": "The agent writes that entry, so a fabricated on-topic line passes; the README says so.",
+   "limits": null,
+   "candidates": [
+    "record-marks-own-completion",
+    "independent-review-beats-self-gates",
+    "timed-out-runs-still-passed",
+    "matched-compute-claim-unverified"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For verifying an agent's claim, the channel matters, not the content: accept harness-recorded evidence (a test run in the transcript or CI at the tip SHA), never the agent's own line.",
+   "quote": "Andon's lesson: the channel matters, not the content.",
+   "limits": null,
+   "candidates": [
+    "tag-claims-untrusted-facts-harness",
+    "harness-writes-progress-block",
+    "probe-backed-critic",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A Stop hook detects done-claims in the final message and requires a passing allowlisted test run in the harness transcript with no edit after it.",
+   "quote": "Opt-in `tool` mode instead needs a passing allowlisted test run in the harness transcript, in a fixed grammar, with no edit after it.",
+   "limits": null,
+   "candidates": [
+    "reissue-dropped-turn-capped",
+    "uncapped-stop-guard-looped",
+    "stop-hook-gate-with-release",
+    "revert-edit-on-suite-drop"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replaying guards over recorded tool calls before shipping: a pipe guard over 39,038 Bash calls would refuse 1,658; the strict tool-mode grammar credited only 8 of 1,303 honest test calls.",
+   "quote": "Before shipping, the author replayed it over 39,038 recorded Bash calls: 1,658 would-be refusals. A second replay found the tool-mode grammar credits 8 of 1,303 honest test calls.",
+   "limits": "The replay script is unpublished.",
+   "candidates": [
+    "replay-fidelity-check",
+    "replay-reproduced-hashes",
+    "dry-run-rule-over-history",
+    "funded-candidate-wealth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before switching on a check, replay it over recorded history, count catches and false flags, and promote from warn to block on a numeric bar rather than elapsed time.",
+   "quote": "Replay each candidate fast check over the lost Windows rounds and a sample of clean tips; count catches and false flags before switching it on. Promote on a numeric bar",
+   "limits": null,
+   "candidates": [
+    "store-produced-and-delivered",
+    "funded-candidate-wealth",
+    "replay-fidelity-check",
+    "reviewer-has-no-write-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A time-based warn-to-block promotion rule promoted nothing: of 20 controls, 11 were experimental, 9 test, 0 stable.",
+   "quote": "Of the ledger's 20 controls, 11 are experimental, 9 test, 0 stable (promoted to block).",
+   "limits": null,
+   "candidates": [
+    "act-only-after-promotion",
+    "rerun-and-env-change-states",
+    "trust-tier-channels",
+    "agent-rpc-over-pipes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Parsing shell in a guard is an arms race: each cross-model review round found 14 to 24 new wrong inputs, and the strict grammar credits under 1% of honest runs.",
+   "quote": "Cross-model review rounds found 14 to 24 new wrong inputs each (`CHANGELOG.md`), and the strict grammar credits under 1% of honest runs.",
+   "limits": null,
+   "candidates": [
+    "reviewer-has-no-write-tools",
+    "condense-command-output",
+    "text-log-parsing-misattributes",
+    "uncapped-stop-guard-looped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deny a test command piped without pipefail or followed by `||`, since the pipe hides the test's exit status.",
+   "quote": "It denies a test command piped without `pipefail`, or followed by `||`.",
+   "limits": "Off by default.",
+   "candidates": [
+    "exit-cuts-piped-output",
+    "harness-writes-progress-block",
+    "trajectory-rewritten-every-step",
+    "enforce-no-network-by-principal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a defect ledger where each entry has a verdict (confirmed, needs validation, rejected, with evidence location) and a control (id, status, review-by date); retire entries, never delete.",
+   "quote": "Each entry has Verdict (confirmed / needs_validation / rejected, with where the evidence is) and Control (id, status, `review_by`, `modified`).",
+   "limits": null,
+   "candidates": [
+    "verdict-carries-its-counts",
+    "procedure-masked-truncation",
+    "deletion-ledger",
+    "defaulting-judge-passed-baselines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin a matcher with a literal labelled corpus and a test asserting a detector change only adds detections.",
+   "quote": "about 70 labelled sentences as literal lists; the test asserts a detector change only adds detections.",
+   "limits": null,
+   "candidates": [
+    "single-harness-changes-shift-outcomes",
+    "vanished-method-overcounts-deletion",
+    "agents-seldom-run-right-regressions",
+    "test-authoring-questions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mutation-check each guard: a mutant counts as killed only when a named test fails; a skip counts as a survivor.",
+   "quote": "one mutation per guard; a kill needs a named failing test, and a skip is a survivor.",
+   "limits": null,
+   "candidates": [
+    "per-bug-kill-record",
+    "catch-needs-assertion-failure",
+    "inverse-mutation-check",
+    "survivor-triage-allows-unresolved"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Configured is not running: three hooks lacked the execute bit, and 72 launch failures went unread while tests run through `python3` stayed green; test the exact command the harness runs.",
+   "quote": "three hooks lacked the execute bit; 72 launch failures went unread while tests, run through `python3`, stayed green.",
+   "limits": null,
+   "candidates": [
+    "probe-reads-back-isolation-settings",
+    "exact-status-map-reward",
+    "feature-switches-with-explain",
+    "refine-to-green-overfits"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A check whose two sides can become the same thing passes vacuously; confirm it still fails on a planted bad input.",
+   "quote": "a check whose two sides can become the same thing passes vacuously.",
+   "limits": null,
+   "candidates": [
+    "selective-repair",
+    "polarity-and-determinism-gate",
+    "contract-filter-on-generated-inputs",
+    "more-hidden-tests-fewer-spurious-passes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

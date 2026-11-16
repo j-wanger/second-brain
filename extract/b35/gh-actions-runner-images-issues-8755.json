@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-actions-runner-images-issues-8755.md",
+ "in_scope": true,
+ "summary": "Note on a GitHub Actions issue where the Windows runner C: drive is far slower than D:, with linked timings and workarounds.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On hosted Windows runners, unpacking Go from C: to C: took about 3 min, C: to D: about 5 s, and D: to D: 3 s.",
+   "quote": "unpacking Go C: to C: took about 3 min; C: to D: about 5 s; D: to D: 3 s.",
+   "limits": "One maintainer timing, June 2023.",
+   "candidates": [
+    "batch-invariant-kernels",
+    "run-cost-varies-2x",
+    "reranker-gain-at-300x-latency",
+    "token-shares-mislead-on-dollars",
+    "almost-stochastic-order"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One 10 s diskspd sample with 64 KiB blocks: windows-2022 C: 219 I/O per s and 13.7 MiB/s versus D: 7,044 and 440, about 32 times faster.",
+   "quote": "windows-2022 C: 219 I/O per s and 13.7 MiB/s; D: 7,044 and 440, about 32 times faster.",
+   "limits": "One 10 s sample.",
+   "candidates": [
+    "exit-cuts-piped-output",
+    "seccomp-closes-side-channels",
+    "unregularized-search-overfit-evolve-set",
+    "delete-and-resume-shift-test",
+    "influence-pruned-topology-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing the fast D: drive slowed rubygems' Windows job from 1h10 to 1h25; curl reported some installs 50% slower; a workspace on C: ran 40-50% slower with delays of 8-10 seconds every 30 seconds.",
+   "quote": "rubygems' Windows job went from 1h10 to 1h25 when D: was removed. curl reported some installs 50% slower.",
+   "limits": null,
+   "candidates": [
+    "deny-list-sandbox-leaked-answer",
+    "laundered-approval-ran-curl-sh",
+    "trigger-snapshot-is-stale",
+    "git-log-found-future-fix",
+    "half-pass-earns-flake-mark"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Derive CI paths from runner-provided variables, never a hard-coded drive or location; the platform layout moves, and a derived path followed it while a literal would have broken.",
+   "quote": "Derive the path; never hard-code a letter.",
+   "limits": null,
+   "candidates": [
+    "derive-variant-then-unit-diff",
+    "paths-as-policy-parameters",
+    "broken-scorer-negative-control",
+    "rule-file-layout-no-effect",
+    "validate-copy-out-paths"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The disk gap is not antivirus: the image disables real-time scanning and excludes both drives.",
+   "quote": "The gap is the disk, not antivirus.",
+   "limits": null,
+   "candidates": [
+    "settings-call-silently-dropped",
+    "critic-hook-fails-open",
+    "retry-known-flakes-on-clean-machine",
+    "nop-oracle-controls-found-nothing",
+    "script-pins-claim-graders-miss"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Multi-second disk stalls on CI hosts are a plausible cause of timing flakes in spawn and timeout tests.",
+   "quote": "multi-second C: stalls are a plausible cause of Windows timing flakes in spawn and timeout tests",
+   "limits": "Inferred, unmeasured.",
+   "candidates": [
+    "retry-known-flakes-on-clean-machine",
+    "wait-on-events-not-timers",
+    "second-label-missed-by-readers",
+    "retry-only-on-the-cause",
+    "full-suite-fails-plausible-patches"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An environment change can silently turn a test into a SKIP when it guards on a platform feature; check for its SKIP lines after the change.",
+   "quote": "If not, a bug class that broke a lane on 2026-10-22 becomes a SKIP line.",
+   "limits": "Unverified whether the feature is missing.",
+   "candidates": [
+    "environment-reference-hash",
+    "test-admission-gate",
+    "lint-changed-lines-only",
+    "finding-fingerprint-tuple",
+    "delete-setup-statement-probe"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure a CI environment change with a same-job A/B rather than one sample, since job walls vary widely between runs.",
+   "quote": "Measure with one same-job A/B",
+   "limits": null,
+   "candidates": [
+    "contrastive-pair-reflection",
+    "paired-with-without-aid-arms",
+    "group-failures-by-first-line",
+    "shadow-runs-on-live-sample",
+    "api-scores-move-between-reruns"
+   ]
+  }
+ ],
+ "none_reason": null
+}

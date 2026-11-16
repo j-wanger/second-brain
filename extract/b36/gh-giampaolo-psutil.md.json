@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/gh-giampaolo-psutil.md",
+ "in_scope": true,
+ "summary": "Study of psutil's PID-reuse guard, which identifies a process by (pid, create_time) and checks it before signalling.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Identify a process by (pid, start time) captured once, and re-check that identity only before acting on it (signals, setters), not on reads.",
+   "quote": "`_raise_if_pid_reused` (lines 658-691) runs before `send_signal`, `terminate`, `kill`, `suspend`, `resume`, the setters",
+   "limits": null,
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "guarded-process-tree-kill",
+    "refuse-run-on-escape-surfaces",
+    "probe-served-model-backend",
+    "allowlisted-commit-identity"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing the per-item reuse check from process iteration made it about 20x faster.",
+   "quote": "gh-2396 removed the per-item check from `process_iter`, which made it about 20x faster.",
+   "limits": null,
+   "candidates": [
+    "allowlisted-commit-identity",
+    "probe-served-model-backend",
+    "stable-prefix-first-for-caching",
+    "anti-slop-prompt-shifted-level-not-slope",
+    "guard-blind-to-metadata"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On platforms where clock steps made live processes look reused, maintainers disabled the check rather than tune a tolerance.",
+   "quote": "NTP clock steps there made live processes look reused (gh-2888), so the maintainers disabled the check rather than tune a tolerance.",
+   "limits": null,
+   "candidates": [
+    "time-bound-measures-the-platform",
+    "take-launches-out-of-timed-window",
+    "timed-out-runs-still-passed",
+    "same-run-reference-baseline",
+    "retry-known-flakes-on-clean-machine"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a monotonic start time (ticks since boot) for process identity so wall-clock changes do not affect it.",
+   "quote": "ctime is `/proc/<pid>/stat` starttime in jiffies since boot, so it ignores wall-clock changes",
+   "limits": null,
+   "candidates": [
+    "bind-egress-to-binary",
+    "take-launches-out-of-timed-window",
+    "time-bound-measures-the-platform",
+    "harness-scoped-child-agent",
+    "cost-warning-changed-process"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Treating an unknown identity (unreadable start time) as reuse caused false 'PID reused' errors; the compare was made three-way: same, different, unknown.",
+   "quote": "Unknown is not proof of reuse (gh-2895 fixed false \"PID reused\" errors).",
+   "limits": null,
+   "candidates": [
+    "statement-removal-rediscovered-test-bugs",
+    "regenerate-numbers-and-byte-compare",
+    "conflicting-status-to-error-bucket",
+    "ran-flag-and-vacuity-guard",
+    "exact-power-table-before-runs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Each guard should name its policy for the unknown case; for a kill, fail closed (send no signal) since a wrong kill costs more than a stale lock. psutil fails open.",
+   "quote": "It trades a stale lock for a wrong kill, and the second costs more for us.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "grader-surfaces-uncertainty",
+    "suite-passed-with-guard-removed",
+    "unparsed-command-fails-closed",
+    "step-accuracy-not-loop-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test an identity guard by forging the stored identity on a real child process, not by waiting for real PID reuse.",
+   "quote": "psutil pins its guard with forged identity, not real reuse.",
+   "limits": null,
+   "candidates": [
+    "allowlisted-commit-identity",
+    "visible-bypass",
+    "context-cut-at-trigger",
+    "guard-blind-to-metadata",
+    "safety-mutant-list"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A check-then-act identity check narrows a race but does not close it; only acting through a stable handle (pidfd) closes it.",
+   "quote": "It narrows the race. Only pidfd signalling closes it on Linux",
+   "limits": "Node pidfd claim is inferred.",
+   "candidates": [
+    "wrong-fix-failed-the-streak",
+    "open-agent-dirs-by-descriptor",
+    "see-and-use-rubric-on-discordant-pairs",
+    "tests-pass-gate-runs-suite",
+    "mass-action-tripwire"
+   ]
+  }
+ ]
+}

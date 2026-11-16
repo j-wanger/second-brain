@@ -1,0 +1,163 @@
+{
+ "source": "notes/items/gh-mictx-spec-harness.md",
+ "in_scope": true,
+ "summary": "An agent skill with task packages, verify commands, tree-fingerprinted run evidence and git/stop hooks, now cutting its own weight.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Each verify run records command, exit and a fingerprint of the working tree; the gate accepts a task only if its latest record has exit 0 with the same command and current fingerprint.",
+   "quote": "The gate reads only the latest record per task and needs exit 0 with the same command and fingerprint.",
+   "limits": null,
+   "candidates": [
+    "bind-frozen-harness-to-hashes",
+    "probe-backed-critic",
+    "evaluator-agent-read-not-ran",
+    "finding-fingerprint-tuple",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Recompute the tree fingerprint after the verify runs and void the whole batch if a verify changed the tree.",
+   "quote": "if a verify changed the tree, the whole batch is written as exit -1.",
+   "limits": null,
+   "candidates": [
+    "exposure-proof-before-adoption",
+    "workspace-path-invariants",
+    "collected-equals-executed",
+    "index-tree-unchanged-check",
+    "labelled-decision-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect flakes by keying run records on command and tree identity and keeping every attempt: same key with different exits is a flake.",
+   "quote": "Same key with different exits is a flake, no judgment needed.",
+   "limits": "Inferred proposal; the harness itself reads only the latest record, which hides flakes.",
+   "candidates": [
+    "verdict-from-exit-code",
+    "mechanical-repeat-detection",
+    "denied-reads-flag-contamination",
+    "reward-counts-word-in-stdout",
+    "model-audit-of-passing-logs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The pre-push hook has the checker's absolute path written in at install time, so repository content cannot swap the checker.",
+   "quote": "`hooks/pre-push` has the checker's absolute path written in at install, so repo content cannot swap it.",
+   "limits": null,
+   "candidates": [
+    "hook-install-doctor",
+    "freeze-the-evolvable-surface",
+    "guard-blind-to-metadata",
+    "allowlist-task-metadata",
+    "orchestration-realm-blocks-nondeterminism"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check a pushed revision through a temporary git index rather than a worktree.",
+   "quote": "the checker reads the pushed revision through a temporary index",
+   "limits": null,
+   "candidates": [
+    "temp-index-tree-snapshot",
+    "worktree-hook-never-runs",
+    "index-tree-unchanged-check",
+    "allowlisted-commit-identity",
+    "audit-tasks-by-defect-class"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stop hook runs the checker with a fixed timeout, blocks only on unfinished tasks or an open decision, and allows the stop when already re-entered, so it enforces once per turn.",
+   "quote": "It blocks only for unfinished tasks or an open decision. When `stop_hook_active` is true it allows the stop, so it enforces once per turn.",
+   "limits": null,
+   "candidates": [
+    "rule-placement-compliance",
+    "lint-changed-lines-only",
+    "stop-hook-gate-with-release",
+    "block-stop-once-by-host-flag",
+    "reissue-dropped-turn-capped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A failed correction round with no new information forces a new strategy; a second such round escalates to the owner.",
+   "quote": "a failed round with no new information forces a new strategy; a second goes to the owner.",
+   "limits": "The note says the no-new-information judgment rests on the model's own claim.",
+   "candidates": [
+    "weak-primary-cannot-escalate",
+    "tool-call-fingerprint-loop-detector",
+    "comment-tests-overfit-human-fix",
+    "feedback-rounds-spread-hacks",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Admit a guard only if a real failure happened, the harm is irreversible, no later gate catches it, and its cost is below expected loss; place one check per invariant just before the irreversible step.",
+   "quote": "admits a guard only if a real failure happened, the harm is irreversible, no later gate catches it, and cost is below expected loss.",
+   "limits": null,
+   "candidates": [
+    "tests-pass-gate-runs-suite",
+    "guard-the-boundary-out-of-reach",
+    "judge-drifts-to-later-symptoms",
+    "test-admission-gate",
+    "gates-erode-redundant-safeguards"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A rule saying 'never' must name the script that enforces it, or be removed.",
+   "quote": "a \"never\" sentence names its enforcing script, or goes.",
+   "limits": null,
+   "candidates": [
+    "triage-doc-lines-after-enforcing",
+    "one-mistake-wrong-solutions",
+    "hack-judge-names-cheats",
+    "settings-call-silently-dropped",
+    "canary-marker-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget tests cap the size of always-read instruction files (6 KB skill file, 2 KB stage pages, 64 KB references); ceilings only move down.",
+   "quote": "`tests/test_budget.py` caps SKILL.md at 6 KB, stage pages at 2 KB, references at 64 KB and per-module lines; ceilings only move down.",
+   "limits": null,
+   "candidates": [
+    "repo-activated-verify-tool",
+    "lenses-stand-down-for-scanners",
+    "deterministic-memory-validator",
+    "gates-caused-most-forgetting",
+    "export-regular-files-with-manifest"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A harness cut its reference text from 228 KB to about 62 KB and removed more than a dozen modules, holding the size with budget tests.",
+   "quote": "References shrank from 228 KB to about 62 KB, more than a dozen modules went, and budget tests now hold the size.",
+   "limits": "No measurement of effect on agent behavior.",
+   "candidates": [
+    "harness-input-dwarfs-prompt",
+    "event-stream-omits-system-prompt",
+    "context-edit-growth-gate",
+    "ratchet-the-check",
+    "instructed-bugs-easier-than-accidental"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Verification evidence that the agent writes into a file it can edit is weak; independent CI on the tip is stronger.",
+   "quote": "Evidence the agent writes into a file it can edit.",
+   "limits": null,
+   "candidates": [
+    "grader-verdict-tripwire",
+    "procedure-masked-truncation",
+    "own-unchecked-output-compounds",
+    "learn-the-context-policy",
+    "refuse-out-of-bounds-written-test"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/gh-pytest-dev-pytest-blob-main-src-pytest-pathlib-py.md",
+ "in_scope": true,
+ "summary": "A study of pytest's temp-dir management: resolved root, numbered sessions, lock-aware garbage-rename cleanup that never fails a run.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Resolve the temp root once, at the boundary, before creating anything, so every consumer receives one canonical spelling.",
+   "quote": "`tmpdir.py` `getbasetemp` resolves `tempfile.gettempdir()` with `Path.resolve()` once, before creating anything.",
+   "limits": null,
+   "candidates": [
+    "bind-egress-to-binary",
+    "check-edit-boundary-on-real-diff",
+    "switch-mutants-in-one-build",
+    "expected-test-names-exactly-once"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refuse a per-user temp folder that is a symlink or owned by another uid, and strip group and other permission bits.",
+   "quote": "Pytest refuses that folder if it is a symlink or owned by another uid, and strips group and other bits.",
+   "limits": null,
+   "candidates": [
+    "refuse-symlinked-mount-roots",
+    "validate-copy-out-paths",
+    "stage-copy-out-from-manifest",
+    "own-the-copy-out"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Delete a shared folder safely: take an exclusive lock inside it, rename it to a garbage name in the same parent, remove it, and sweep leftover garbage folders at the next session end.",
+   "quote": "It renames the folder to `garbage-<uuid4>` in the same parent, then runs `rm_rf`.",
+   "limits": "Inferred edge: the lock moves with the rename, so a half-failed delete can wait out the 3-day timeout.",
+   "candidates": [
+    "mine-bugs-at-peak-release",
+    "rebuild-repo-as-one-commit",
+    "fork-state-per-stage",
+    "strict-reward-file-contract"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the newest N numbered run folders, lock each with a PID file, treat locks older than a timeout (3 days, by filesystem mtime) as stale, and sweep the rest.",
+   "quote": "At session end, `cleanup_numbered_dir` tries numbered folders older than the newest `keep` (default 3), then every `garbage-*` left by earlier failed deletes.",
+   "limits": null,
+   "candidates": [
+    "flag-unseen-failure-lines",
+    "wait-on-events-not-timers",
+    "rules-with-owner-only-exit-never-retire",
+    "mutant-timeout-from-baseline"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Swallowing cleanup errors is safe only when a leftover costs just disk; where a busy folder can signal a real leak (child processes outliving the test), name the cause rather than hide it.",
+   "quote": "Pytest can afford it because a leftover folder costs only disk. nana-pi's one recorded EBUSY was a real defect that swallowing would have hidden.",
+   "limits": null,
+   "candidates": [
+    "retry-leak-gate",
+    "low-snr-subtasks-hold-label-errors",
+    "guarded-process-tree-kill",
+    "edit-flags-were-cleanup"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The one recorded busy-folder CI failure was a real leak: child processes outlived the test file; awaiting them fixed it.",
+   "quote": "It was a real leak: child processes outlived the file, and the lane-checks-win lane fixed it by awaiting them.",
+   "limits": "One case.",
+   "candidates": [
+    "gate-in-worktree-before-cleanup",
+    "few-memory-cards-did-most-harm",
+    "seccomp-closes-side-channels",
+    "temp-index-tree-snapshot"
+   ]
+  }
+ ],
+ "none_reason": null
+}

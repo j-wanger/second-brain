@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/engineering-atspotify-com-2019-11-test-flakiness-methods-for-identifying-and-dea.md",
+ "in_scope": true,
+ "summary": "Note on Spotify's 2019 post and slides on detecting and reducing flaky tests.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Show a grid of tests by CI runs: scattered failures indicate flakiness, while a solid failed column indicates infrastructure trouble, so outages are not counted against individual tests.",
+   "quote": "a grid with tests as rows and CI runs as columns. Scattered failures mean flakiness. A solid failed column means infrastructure trouble.",
+   "limits": null,
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "infra-deaths-scored-as-zero",
+    "group-failures-by-first-line",
+    "rerun-failures-on-same-code",
+    "rule-and-inverse-grid"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Publishing a per-test table with pass and flaky rates, and doing nothing else, cut flakiness from 6% to 4% in two months.",
+   "quote": "The post says publishing it \"and doing nothing else\" cut flakiness from 6% to 4% in two months.",
+   "limits": "No denominator or control; one anecdote.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "all-flaky-model-scored-high-f1",
+    "precise-flake-classifier-missed-faults",
+    "require-actions-for-pass",
+    "flakiness-entropy-and-flip-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Running each changed test 50-100 times is too slow without unlimited servers; per-commit records are fast but test a moving target.",
+   "quote": "Run each changed test 50-100 times and take failures over runs. The slide says this is too slow without unlimited servers.",
+   "limits": null,
+   "candidates": [
+    "transfer-snapshot-fresh-baseline",
+    "audited-fallback-after-holds",
+    "hand-notes-hold-what-rarely-changes",
+    "run-only-covering-tests-per-mutant",
+    "full-suite-fails-plausible-patches"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Confirm a flaky-test fix before merge by running the tests repeatedly on the change and reporting the result.",
+   "quote": "an engineer invokes it on a PR, the tests run repeatedly, and a report confirms the fix before merge.",
+   "limits": null,
+   "candidates": [
+    "history-filters-dropped-runs",
+    "rerun-failures-on-same-code",
+    "kill-gated-test-admission",
+    "reproduce-flake-under-load",
+    "flakiness-as-k-of-n"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Automatic retry of known-flaky tests hides real regressions inside those tests.",
+   "quote": "Master Guardian's automatic retry hides real regressions inside flaky files.",
+   "limits": null,
+   "candidates": [
+    "retry-known-flakes-on-clean-machine",
+    "label-known-and-new-flakes",
+    "retry-only-on-the-cause",
+    "edit-manifest-scored-by-sets",
+    "in-run-retry-flake-definition-misses"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fix flaky timing by polling a ready-state predicate instead of asserting after a fixed time; reset shared global state between tests; keep few end-to-end tests.",
+   "quote": "assertions timed before the app settles, so poll a ready-state predicate; shared global state, so reset it between tests",
+   "limits": null,
+   "candidates": [
+    "agents-found-many-containment-leaks",
+    "wait-on-events-not-timers",
+    "flaky-tests-are-common",
+    "evaluator-agent-read-not-ran",
+    "tests-own-their-data"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To verify a flake fix by clean reruns: 59 runs give 95% confidence at a 5% failure rate and 14 at 20%; a 1-in-100 flake is too costly to verify.",
+   "quote": "59 runs for 95% confidence at a 5% failure rate and 14 at 20%. A 1-in-100 flake is too costly to verify",
+   "limits": "The note's own arithmetic, not the post's.",
+   "candidates": [
+    "pass-streak-accepts-flake-fix",
+    "flake-by-rate-test-against-baseline",
+    "reproduce-flake-under-load",
+    "breaks-repeat-flakes-do-not",
+    "record-first-failure-before-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log a run that fails across many files, or before tests run, once as infrastructure, so an outage does not add false flake counts to innocent tests.",
+   "quote": "a leg failing across many files, or before tests run, is logged once as infrastructure. Otherwise an outage puts false counts on innocent files",
+   "limits": "Inferred; threshold is a tunable.",
+   "candidates": [
+    "label-known-and-new-flakes",
+    "polarity-and-determinism-gate",
+    "fixed-note-per-non-evidence-outcome",
+    "holm-across-round-comparisons",
+    "charge-harness-errors-to-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each agent-written test suite k times against correct implementations; a disagreement marks a test flaky, and a mutant only it kills does not count.",
+   "quote": "run each agent-written suite k times against both correct implementations. A disagreement marks the test flaky, and a mutant it alone kills does not count",
+   "limits": "Inferred.",
+   "candidates": [
+    "in-run-retry-flake-definition-misses",
+    "one-mutant-killed-needs-failing-count",
+    "suite-gate-gold-base-bound-mutants",
+    "measure-checker-on-a-panel",
+    "reduced-suites-miss-real-failures"
+   ]
+  }
+ ],
+ "none_reason": null
+}

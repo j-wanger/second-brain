@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/docs-datadoghq-com-tests-test-impact-analysis-setup-javascript.md",
+ "in_scope": true,
+ "summary": "Product docs and client code for Datadog Test Impact Analysis, which skips tests whose covered files are unchanged since a passing run.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Skip a test only when a passing run exists at a commit where its covered files and a list of tracked files are identical to now; tracked-file changes force the full suite.",
+   "quote": "a test may be skipped only when a passing run exists at a commit where its covered files and a list of \"tracked files\" were identical to now.",
+   "limits": null,
+   "candidates": [
+    "diff-coverage",
+    "untracked-file-changed-merge-result",
+    "lenses-stand-down-for-scanners",
+    "success-as-observable-conditions",
+    "pass-set-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select tests by observed per-test coverage rather than the import graph, and record mocked modules as dependencies since they never execute.",
+   "quote": "Jest also records mocked files as dependencies, because a mocked module never executes.",
+   "limits": null,
+   "candidates": [
+    "observed-coding-reward-hacks",
+    "agent-tests-miss-own-changes",
+    "run-only-covering-tests-per-mutant",
+    "split-survivors-by-reach",
+    "flake-record-keeps-messages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Key any 'already passed' evidence by OS, architecture and runtime version; a pass in one environment is not evidence for another.",
+   "quote": "A pass on one OS is not evidence for another.",
+   "limits": null,
+   "candidates": [
+    "private-config-for-agent-cli",
+    "facts-from-evidence-shapes",
+    "differential-oracle-against-reference",
+    "loops-regress-passed-units",
+    "cluster-every-failure-before-proposing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a selection marker or impact cannot be parsed, run the test instead of skipping it.",
+   "quote": "A malformed `@datadog` block means run, with a warning.",
+   "limits": null,
+   "candidates": [
+    "refuse-pass-without-run-evidence",
+    "exact-status-map-reward",
+    "expected-test-names-exactly-once",
+    "marker-strings-graded-by-grep",
+    "reward-counts-word-in-stdout"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Coverage-based test selection misses dependencies that leave no coverage edge: dependency upgrades, compiler options, outside services, data files and text reads; such tests must always run.",
+   "quote": "Stated limits: dependency upgrades, compiler options, outside services and data files may go undetected.",
+   "limits": null,
+   "candidates": [
+    "selector-blind-to-resource-files",
+    "reflection-hid-dependencies-from-selection",
+    "static-test-selection-against-run-all",
+    "label-flake-by-changed-code-coverage",
+    "must-and-must-not-verifiers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Always run the full suite on the default branch, and on commits over a size cap, so selection errors are caught there.",
+   "quote": "The default branch is excluded, so main always runs the full suite.",
+   "limits": null,
+   "candidates": [
+    "state-the-score-rule",
+    "hindsight-oracle-suite",
+    "instruction-length-cap",
+    "refuse-over-cap-not-truncate",
+    "grow-suite-with-discordant-tasks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A per-file 'unskippable' marker defaults silently to skippable when absent, unlike a central membership table that fails on an unclassified file.",
+   "quote": "Datadog's per-file marker silently defaults to skippable.",
+   "limits": null,
+   "candidates": [
+    "context-injection-failure-fails-run",
+    "catch-needs-assertion-failure",
+    "collected-equals-executed",
+    "context-imports-silently-dropped",
+    "absent-everything-control"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Union measured runtime coverage edges with static import-graph edges for test selection, catching tests that build paths or spawn processes the graph misses.",
+   "quote": "Taking the union of measured edges and graph edges would catch tests that build paths in pieces and spawn a bin, a class the graph misses.",
+   "limits": "proposed, not measured as misses",
+   "candidates": [
+    "static-test-selection-against-run-all",
+    "reflection-hid-dependencies-from-selection",
+    "criteria-barely-beat-random-on-llm-bugs",
+    "catch-needs-assertion-failure",
+    "review-tools-union-beats-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before building a selector change, replay recorded lost rounds and count how many misses it would have caught; if none, do not build it.",
+   "quote": "Replay the last lanes that lost a round to a test outside the change, and count how many misses the runtime map would have selected.",
+   "limits": null,
+   "candidates": [
+    "count-feedback-rounds",
+    "audit-loop-exits-from-ledger",
+    "recurring-class-scan-replayed",
+    "replay-fidelity-check",
+    "cut-instead-question-on-fixes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter sharded tests after the shard is chosen, since separate jobs may get different skip answers and filtering first would make shards disagree.",
+   "quote": "filtering first would make shards disagree.",
+   "limits": null,
+   "candidates": [
+    "small-shards-localize-failures",
+    "finding-fingerprint-tuple",
+    "executors-disagree-on-best-repair",
+    "continuation-note-not-resent-prompt",
+    "kill-the-tree-while-the-child-lives"
+   ]
+  }
+ ],
+ "none_reason": null
+}

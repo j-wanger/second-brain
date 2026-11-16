@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/gh-capeofgoodcode-prepush-ci.md",
+ "in_scope": true,
+ "summary": "prepush-ci, git hooks that let agent sessions run the full check locally before push and signal CI via a commit trailer to skip hosted CI.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Cache a check pass keyed by tree hash plus a hash of the check command, preflight, env list, upstream ref and tool-version output, so toolchain drift misses the cache; never cache the preflight.",
+   "quote": "the key is the tree hash plus a sha256 of check command, preflight, env list, up-to-date ref and the preflight's stdout (tool versions).",
+   "limits": null,
+   "candidates": [
+    "score-cache-keyed-by-context",
+    "verdict-from-exit-code",
+    "stop-reuse-at-first-input-mismatch",
+    "run-log-as-git-notes",
+    "private-config-for-agent-cli"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "CI gate prints exactly one line verified=true|false and always exits 0; later jobs run unless the line is literally true, and reasons are escaped so they cannot inject a second line.",
+   "quote": "Later jobs run unless the line is literally true",
+   "limits": null,
+   "candidates": [
+    "hack-judge-too-few-positives",
+    "memory-fit-for-use",
+    "gate-reading-flat-while-error-rose",
+    "guard-fails-closed",
+    "hack-diff-scan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-push enforcement refuses cheap, certain cases first (mode off, tip not HEAD, dirty worktree), then runs preflight, then the check.",
+   "quote": "refuses cheap, certain cases first",
+   "limits": null,
+   "candidates": [
+    "local-hook-is-skippable",
+    "prepush-reads-head-not-pushed-refs",
+    "superseded-tip-guard",
+    "allowlisted-commit-identity",
+    "approval-names-head-sha"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A commit trailer saying the check ran is an honor marker: a trust model for cost, not security, bypassable with --no-verify (the case to avoid as evidence).",
+   "quote": "a trust model for cost, not a security mechanism",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "review-lineage-label",
+    "refuse-pass-without-run-evidence",
+    "grade-by-world-evidence",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "One required aggregator CI job fails when any needed job was skipped, cancelled or failed; cancel-in-progress only for PRs and no trigger that can cancel a running check.",
+   "quote": "fails when any needed job was skipped, cancelled or failed.",
+   "limits": null,
+   "candidates": [
+    "retry-counts-only-if-rerun-ran",
+    "shared-seed-world-failed-many-prs",
+    "self-inflicted-retry-failures",
+    "status-word-hides-cause",
+    "prepush-reads-head-not-pushed-refs"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The agreement 'full check before push' lives in the hook that acts at that moment, not in text the agent must remember.",
+   "quote": "lives in the hook that acts at that moment, not in text the agent must remember.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "known-green-known-red-harness-check",
+    "hook-crash-denies-timeout-allows",
+    "guard-the-boundary-out-of-reach",
+    "hook-install-doctor"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An agent's session VM ran the check faster than hosted CI, 2:07 vs 5:48.",
+   "quote": "The session VM is free and was faster (2:07 vs 5:48, per issue #1; unverified).",
+   "limits": "Unverified, single report in an issue.",
+   "candidates": [
+    "extreme-mutation-cheap-but-coarse",
+    "laundered-approval-ran-curl-sh",
+    "verbatim-memory-matched-typed-pipeline",
+    "ran-flag-and-vacuity-guard",
+    "bounded-correction-rounds"
+   ]
+  }
+ ],
+ "none_reason": null
+}

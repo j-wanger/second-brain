@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/gh-alibaba-aacr-bench.md",
+ "in_scope": true,
+ "summary": "AACR-Bench, a repository-level LLM code review benchmark whose ground truth is mostly model-written, with a headless reviewer harness and coverage-based scoring.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In the benchmark's ground truth, 1,114 of 1,506 kept comments (74%) came from LLMs of the families being scored and only 392 from humans, so self-preference bias is likely.",
+   "quote": "Of those comments, 1,114 (74%) came from models",
+   "limits": "Bias is inferred; the paper does not discuss it. Note counted 196 PRs vs README's 200.",
+   "candidates": [
+    "self-review-recovered-none",
+    "shift-ground-truth-and-retest",
+    "label-free-playbook-gains-vanished",
+    "checker-blind-to-unencoded-demands",
+    "judge-both-orders"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Claude Code agent review: recall 10.1%, precision 39.9%, F1 16.1; GPT-5.2 with embedding retrieval: recall 47.2%, precision 6.7%. Agents write far fewer comments and get higher precision.",
+   "quote": "Claude Code agent: recall 10.1%, precision 39.9%, F1 16.1. GPT-5.2 with embedding retrieval: recall 47.2%, precision 6.7%. Agents write far fewer comments and get higher precision.",
+   "limits": "One benchmark; ground truth incomplete so precision reads low; no human agreement reported for the matching judge.",
+   "candidates": [
+    "review-ensemble-gain-raised-volume",
+    "retrieval-diagnostics-diverge-from-success",
+    "comment-leak-hid-equivalence",
+    "retrieval-fixture",
+    "grade-review-by-fix-outcome"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Repository-level context did not help code review uniformly; in many languages more context lowered F1, and 360 reference comments were found by no model.",
+   "quote": "Repo-level context did not help uniformly, and in many languages context lowered F1",
+   "limits": "One benchmark; treat as a prior only.",
+   "candidates": [
+    "generated-tests-mostly-structural",
+    "review-ensemble-gain-raised-volume",
+    "anti-slop-prompt-shifted-level-not-slope",
+    "review-tools-union-beats-best",
+    "synthetic-tasks-cheap-at-scale"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bind a run's instance id through the launcher's environment, not as a tool argument, because the model hallucinated id values and scattered findings into wrong files.",
+   "quote": "The launcher binds it through an env var because \"the model hallucinated values... scattering findings into wrong files\"",
+   "limits": null,
+   "candidates": [
+    "trajectory-span-checks",
+    "kill-surviving-wrong-mutants",
+    "observed-coding-reward-hacks",
+    "facts-from-evidence-shapes",
+    "bind-frozen-harness-to-hashes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Collect reviewer findings via a single allowed report tool called once per finding that appends atomically to a per-run file, with stdout parsing as a recorded fallback channel.",
+   "quote": "The tool takes file, line, summary and failure_scenario, then appends atomically to",
+   "limits": null,
+   "candidates": [
+    "blocker-monitor-ticket-template",
+    "answers-code-reads-go-through-typed-tools",
+    "finding-tool-rejects-out-of-scope",
+    "lint-changed-lines-only",
+    "condense-command-output"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Fallback rule 'the channel with more findings wins' between tool output and parsed stdout rewards whichever channel is noisier (the case to avoid).",
+   "quote": "rewards whichever channel is noisier.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "reward-counts-word-in-stdout",
+    "refuse-pass-without-run-evidence",
+    "one-finding-schema",
+    "verdict-consistency-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score a reviewer by one-to-many coverage: a judge maps each comment to the reference issues it covers, and for precision a comment counts only if it covers a reference no earlier comment covered; no hard line-distance gate.",
+   "quote": "For precision, a comment counts only if it covers a reference no earlier comment covered.",
+   "limits": null,
+   "candidates": [
+    "diff-coverage",
+    "diff-scoped-covered-mutants",
+    "first-attempt-and-twin-runs",
+    "review-ensemble-gain-raised-volume",
+    "server-scan-coverage-gaps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM reviewers routinely anchor the right issue to a neighboring line, so a hard line-distance match gate undercounts correct findings.",
+   "quote": "LLM reviewers routinely anchor the right issue to a neighboring line",
+   "limits": null,
+   "candidates": [
+    "first-match-regex-misclassified-failure",
+    "first-attempt-and-twin-runs",
+    "extra-verify-stage-mostly-recalibrates",
+    "flagged-patches-mostly-uncertain",
+    "model-tests-rarely-failing-and-correct"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Evaluation harness turns failures into silent zeroes: unparseable output scored as 'found nothing', judge exceptions return empty, a missing judge key switches to a mock judge (the case to avoid).",
+   "quote": "All three hide failures inside low recall.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "silent-handoff-reads-as-nothing-found",
+    "reflect-only-on-fixable-failures",
+    "nop-oracle-controls-found-nothing",
+    "grader-surfaces-uncertainty"
+   ]
+  }
+ ],
+ "none_reason": null
+}

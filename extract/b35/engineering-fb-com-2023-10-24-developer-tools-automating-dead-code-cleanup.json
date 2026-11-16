@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/engineering-fb-com-2023-10-24-developer-tools-automating-dead-code-cleanup.md",
+ "in_scope": true,
+ "summary": "Note on Meta's SCARF system that finds and deletes dead code daily via an augmented dependency graph and reviewable changes.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Find dead code by augmenting a static symbol graph with edges for dynamic use (production logs, routes, script invocations, job names) and marking nodes unreachable from live roots.",
+   "quote": "SCARF adds edges for dynamic use: production endpoint logs, script invocations, template hooks and URL routes, and job dispatch names.",
+   "limits": null,
+   "candidates": [
+    "dead-surface-delta",
+    "memory-fit-for-use",
+    "half-pass-earns-flake-mark",
+    "model-call-bridge-logs-every-call",
+    "tag-timing-failures-load-bound"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Switching from roots with no inbound edges to whole-graph unreachability analysis, which also finds dead cycles, removed nearly 50% more dead code in one large codebase, at the cost of slower cycles.",
+   "quote": "The switch removed \"nearly 50%\" more dead code in one large codebase, at the cost of slower cycles.",
+   "limits": "One codebase; slower cycles.",
+   "candidates": [
+    "dead-surface-delta",
+    "orphan-scan-before-removal",
+    "append-only-memory",
+    "semantic-search-gain-on-large-repos",
+    "fix-backlog-before-blocking"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An automated deletion check should be asymmetric: accept false negatives to avoid false positives, the worse error, for example with a text-search fallback that keeps anything named as a string.",
+   "quote": "The post says it \"can cause false negatives, but avoids false positives\", the worse error.",
+   "limits": null,
+   "candidates": [
+    "single-run-comparison-error-rates",
+    "solver-refinement-trades-error-types",
+    "search-memory-as-tested-factors",
+    "place-checks-by-false-positive-bar",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each automated deletion carries a human-readable reason; false positives caught in review feed back into the analysis and usually reveal a new source of dynamic use.",
+   "quote": "False positives caught in review feed back into the analysis and usually reveal a new source of dynamic use.",
+   "limits": null,
+   "candidates": [
+    "place-checks-by-false-positive-bar",
+    "invalidate-scores-by-evaluator-version",
+    "human-red-team-beats-search",
+    "memory-fit-for-use",
+    "one-packet-many-lenses"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Automated reviewed dead-code deletion removed over 100M lines in over 370k changes in five years, but some wrong deletions reached production.",
+   "quote": "Some wrong deletions reached production.",
+   "limits": null,
+   "candidates": [
+    "human-red-team-beats-search",
+    "gates-erode-redundant-safeguards",
+    "agent-self-trim-weakest",
+    "self-edit-removed-grader-markers",
+    "published-scores-above-reruns"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "If usage metrics exist for an asset it is in use and blocked from automated deletion; no use makes a deletion candidate, not a deletion.",
+   "quote": "If metrics can be found for an asset, it is in use and should be blocked from automated deletion.",
+   "limits": null,
+   "candidates": [
+    "rule-deletion-passed-sampled-gate",
+    "unneeded-tool-passed-every-review",
+    "human-red-team-beats-search",
+    "redundant-test-deletion-lost-coverage",
+    "decision-accuracy-pair-order"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Delete code before data: removing data before its writers creates new data to clean.",
+   "quote": "Code goes before data, because deleting data before its writers creates new data to clean.",
+   "limits": null,
+   "candidates": [
+    "tests-own-their-data",
+    "restore-config-from-trusted-base",
+    "save-record-in-finally",
+    "dry-run-rule-over-history",
+    "selective-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Remove data in stages: notify, block access as a dry run, then delete.",
+   "quote": "Part 3: notify, block access as a dry run, then delete.",
+   "limits": null,
+   "candidates": [
+    "dry-run-rule-over-history",
+    "lethal-trifecta",
+    "distinct-outcome-words",
+    "save-record-in-finally",
+    "delete-and-resume-shift-test"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure real use by parsing actual invocations, not text mentions; a name repeated in rule text inflates mention counts without use.",
+   "quote": "Count real invocations by parsing shell tool calls, not text mentions.",
+   "limits": null,
+   "candidates": [
+    "text-log-parsing-misattributes",
+    "mention-scorer-inflated-arm",
+    "answers-code-reads-go-through-typed-tools",
+    "open-agent-dirs-by-descriptor",
+    "no-skill-arm-had-skills"
+   ]
+  }
+ ],
+ "none_reason": null
+}

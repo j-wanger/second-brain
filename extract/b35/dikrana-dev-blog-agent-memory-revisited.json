@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/dikrana-dev-blog-agent-memory-revisited.md",
+ "in_scope": true,
+ "summary": "A blog post re-checking 13 earlier claims about agent memory against later studies and auditing 51 Claude Code auto-written memories, with the cited studies checked.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Re-checking 13 earlier claims about memory, skills and context files: six held, five weakened, two failed; cost claims survived, outcome claims did not.",
+   "quote": "Six hold, five weaken, two fail; cost claims survived, outcome claims did not.",
+   "limits": "one author re-checking his own posts",
+   "candidates": [
+    "multi-agent-gain-ends-at-capability",
+    "context-files-add-cost-not-success",
+    "per-step-compaction-loops",
+    "tutorial-skills-cost-without-gain",
+    "measure-forward-transfer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A memory result measured on another task, such as chat-recall benchmarks, does not transfer; check the benchmark's task is your reader's task before citing its number.",
+   "quote": "both failures borrowed a number measured on another task, such as Mem0 on LoCoMo chat recall.",
+   "limits": null,
+   "candidates": [
+    "measure-forward-transfer",
+    "no-weighted-composite-score",
+    "pareto-search-raised-quality-cut-cost",
+    "surprising-pass-trigger",
+    "verifier-free-harness-edits-gained"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 51 auto-written memory files over six months, 22 were status snapshots, 11 doc gaps, 10 machine-local harness facts, 6 constraints for CLAUDE.md, 2 empty; none was a fact with no better home.",
+   "quote": "22 status snapshots, 11 doc gaps, 10 machine-local harness facts, 6 constraints for CLAUDE.md, 2 empty.",
+   "limits": "one rater, one person's files, 10 repos",
+   "candidates": [
+    "drop-stale-before-exposure",
+    "retention-over-lifespan",
+    "evaluate-memory-over-time",
+    "server-scan-coverage-gaps",
+    "workflow-search-beat-manual"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Claude Code auto memory caps only the index file; topic files are unbudgeted and never swept, so the store only grows.",
+   "quote": "Topic files are unbudgeted and never swept, so the store only grows.",
+   "limits": null,
+   "candidates": [
+    "copy-out-by-type-allowlist",
+    "index-gain-split-by-file-count",
+    "small-always-loaded-layer",
+    "derived-knowledge-checkable-against-origin",
+    "note-what-the-record-lacks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep memory writes on, read the queue periodically, classify each entry as harness gap, doc gap, constraint or noise, fix it at its source, then delete the memory.",
+   "quote": "classify each entry as harness gap, doc gap, constraint or noise, fix it at the source, delete the memory.",
+   "limits": null,
+   "candidates": [
+    "write-provenance-gate",
+    "triage-doc-lines-after-enforcing",
+    "checkpoint-at-milestones",
+    "selective-repair",
+    "deterministic-memory-validator"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure the acceptance rate of anything an agent proposes about itself; without explicit confirm or reject events, silence reads as acceptance and rejections leave no trace.",
+   "quote": "Measure the acceptance rate of anything the agent proposes about itself.",
+   "limits": null,
+   "candidates": [
+    "auto-close-by-silence",
+    "silent-handoff-reads-as-nothing-found",
+    "exclude-incidental-lines-from-kill-rate",
+    "zero-count-bounds-the-rate",
+    "acceptance-varies-by-team"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "MemDelta: agent self-memory (one rewritten 4,096-token scratchpad) scored 42% against basic retrieval 47% on LongMemEval-S with GPT-4o-mini.",
+   "quote": "The 42% arm is n=100 with a 95% CI of 32 to 52. The 47.2% arm is n=500.",
+   "limits": "unmatched arms (100 vs 500), CI covers 47, chat-recall benchmark not coding work",
+   "candidates": [
+    "verbatim-rag-matches-memory-systems",
+    "rag-ties-full-context",
+    "answer-prompt-beat-memory-system",
+    "memory-strategy-ranking-flips-by-model",
+    "collapse-check-on-rewrite"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A team default-rejects bot-proposed skill changes and accepts less than 20% after a human reads the diff; transcript search reportedly gave zero benefit on SWE tasks.",
+   "quote": "His team default-rejects bot-proposed skill changes and accepts \"less than 20%\" after a human reads the diff.",
+   "limits": "no task counts or method disclosed",
+   "candidates": [
+    "zero-unreachable-task-deltas",
+    "human-red-team-beats-search",
+    "scan-learned-text-for-training-specifics",
+    "self-edited-scaffold-reported-gain",
+    "gates-caused-most-forgetting"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Commit messages, PR bodies and committed docs serve as durable process memory because they are short, reviewed and attached to code.",
+   "quote": "the post credits commit messages, PR bodies and committed docs because they are short, reviewed and attached to code.",
+   "limits": null,
+   "candidates": [
+    "obsolete-tests-outlive-their-code",
+    "repair-in-detached-clone",
+    "raw-value-summary-key",
+    "flake-record-keeps-messages",
+    "allowlisted-commit-identity"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents recovered correct implementations from git history in a planted-bug setup, so history was sealed; fixtures must not carry history holding the clean version.",
+   "quote": "sealed git history after agents recovered correct implementations from it.",
+   "limits": "cited second-hand; the note author did not check it",
+   "candidates": [
+    "witness-test-per-planted-bug",
+    "bug-injection-style-matters",
+    "git-log-found-future-fix",
+    "audit-reliably-failed-tasks",
+    "git-history-leaked-task-fixes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Machine-local harness facts are the one class of auto-written memory that earns a slot; other entries have a better home.",
+   "quote": "The post finds them the one class that earns a memory slot.",
+   "limits": "one person's files",
+   "candidates": [
+    "retention-over-lifespan",
+    "two-task-reflection",
+    "anomaly-only-global-approver",
+    "evaluate-memory-over-time",
+    "network-off-agents-switched-channel"
+   ]
+  }
+ ],
+ "none_reason": null
+}

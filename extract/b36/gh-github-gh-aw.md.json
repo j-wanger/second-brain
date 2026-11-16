@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/gh-github-gh-aw.md",
+ "in_scope": true,
+ "summary": "Study of GitHub Agentic Workflows, which compiles Markdown agent workflows into sandboxed Actions with read-only agents and scoped write jobs.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Run unattended agents read-only in a sandbox; every write goes through a separate scoped job that applies validated requests.",
+   "quote": "The agent job is read-only and sandboxed, and every write goes through a separate, scoped job.",
+   "limits": null,
+   "candidates": [
+    "model-call-bridge-logs-every-call",
+    "split-elevated-setup-from-runner",
+    "prepush-reads-head-not-pushed-refs",
+    "always-protected-write-paths",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent writes are tool calls that append JSON lines; a collector checks each against per-type schemas and count limits before scoped jobs apply them, with a staged preview mode.",
+   "quote": "A collector checks each line against per-type schemas and count limits (`collect_ndjson_output.cjs`). Scoped jobs then apply the writes.",
+   "limits": null,
+   "candidates": [
+    "every-item-answered-check",
+    "generator-plus-checker",
+    "answers-code-reads-go-through-typed-tools",
+    "structured-validation-feedback",
+    "diagnosis-beats-random-requests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Parsing a judge model's free-text verdict across engines and formats grew a parser to 730 lines, one branch per format.",
+   "quote": "The parser is 730 lines (`parse_threat_detection_results.cjs`).",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "grader-mutation-outcome-classes",
+    "verdict-consistency-checks",
+    "tee-before-parse",
+    "text-log-parsing-misattributes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Take a model verdict as a structured record (schema-bound file or tool call); drop identical duplicates, error on conflicting verdicts, and require real booleans.",
+   "quote": "It drops identical duplicates, errors on conflicting verdicts and requires real booleans. A schema-bound result file is read first when present.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "text-log-parsing-misattributes",
+    "tee-before-parse",
+    "render-structured-only-message",
+    "renderer-dropped-tool-calls"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An LLM threat-detection gate defaults to warn mode, so a parse failure or detected threat does not block: the gate fails open.",
+   "quote": "The default is warn mode, so a parse failure or a threat does not block.",
+   "limits": null,
+   "candidates": [
+    "label-flake-by-changed-code-coverage",
+    "context-edit-growth-gate",
+    "open-output-over-multiple-choice",
+    "predicates-on-pre-and-post-state",
+    "suite-gate-gold-base-bound-mutants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select local tests by coverage from the last green main run, mapping changed files to the tests that covered them, then sample under a 30-second budget; CI still runs everything.",
+   "quote": "It then samples tests under a 30-second budget using per-test times from CI. CI still runs everything.",
+   "limits": null,
+   "candidates": [
+    "selector-blind-to-resource-files",
+    "rule-based-test-selection",
+    "label-flake-by-changed-code-coverage",
+    "diff-coverage",
+    "unique-kills-add-no-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A cheap check over pre-fetched evidence files decides whether the agent runs at all.",
+   "quote": "`skip-if-decision` (a cheap check over pre-fetched evidence files decides whether the agent runs)",
+   "limits": null,
+   "candidates": [
+    "decision-accuracy-pair-order",
+    "zero-feedback-and-seed-reset-controls",
+    "strong-model-writes-frozen-harness",
+    "one-off-duplicate-test-scan",
+    "agent-red-team-containment"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prompt-variant experiments carry a hypothesis, guardrail metrics, a minimum sample count and a Mann-Whitney test.",
+   "quote": "`experiments` (prompt variants with a hypothesis, guardrail metrics, minimum samples and a Mann-Whitney test)",
+   "limits": null,
+   "candidates": [
+    "prompt-lift-shrank-on-unseen-bugs",
+    "untracked-file-changed-merge-result",
+    "stats-code-misnames-its-test",
+    "continuous-metrics-less-noisy",
+    "tuned-single-agent-beat-scaling-per-token"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Class each agent write later from repository state as accepted, rejected, pending or unknown, never from self-report; measure cost per accepted outcome.",
+   "quote": "Each write is later classed from repository state as accepted, rejected, pending or unknown, never from self-report. Efficiency is AI credits per accepted outcome.",
+   "limits": null,
+   "candidates": [
+    "distinct-outcome-words",
+    "joint-success-on-panel",
+    "matched-frozen-agent-baseline",
+    "cost-split-by-outcome",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cancel in-progress runs only for pull-request events and queue the rest.",
+   "quote": "cancels in-progress runs only for pull_request events and queues the rest.",
+   "limits": null,
+   "candidates": [
+    "distinct-outcome-words",
+    "reread-before-each-write",
+    "verify-at-stop-before-pr",
+    "unenforced-target-never-met",
+    "mirror-past-fixes-as-bugs"
+   ]
+  }
+ ]
+}

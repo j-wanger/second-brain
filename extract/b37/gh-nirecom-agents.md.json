@@ -1,0 +1,163 @@
+{
+ "source": "notes/items/gh-nirecom-agents.md",
+ "in_scope": true,
+ "summary": "A large hook-enforced Claude Code harness with a step state machine, cross-vendor review loop and test selection.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A per-session step state machine with a hook that blocks git commit until every required step (plan, tests, code, review, docs, approval) is settled.",
+   "quote": "`hooks/workflow-gate.js` blocks `git commit` until every required step is settled.",
+   "limits": null,
+   "candidates": [
+    "uncapped-stop-guard-looped",
+    "stop-hook-gate-with-release",
+    "local-hook-is-skippable",
+    "incomplete-candidate-blocks-batch",
+    "known-failures-with-retire-when"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A second vendor's model reviews the first agent's plans and code.",
+   "quote": "Codex reviews Claude's plans and code",
+   "limits": "On a malformed reviewer answer it falls back to a same-family reviewer.",
+   "candidates": [
+    "shadow-runs-on-live-sample",
+    "independent-verifier",
+    "single-writer-agents",
+    "review-checks-correctness-not-need",
+    "history-dominates-search-hits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Review verdict grammar: a delimited block whose first non-blank line is one word from a closed set, each concern in one fixed line pattern, and anything else classed as malformed.",
+   "quote": "The first non-blank line must be exactly `APPROVED` or `NEEDS_REVISION`.",
+   "limits": null,
+   "candidates": [
+    "unparsed-command-fails-closed",
+    "report-patch-applicability-apart",
+    "oracle-invariants",
+    "cross-family-skeptic-proposes-only",
+    "defaulting-judge-passed-baselines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decide review outcome from severity counts: no high or medium approves; at the round cap of 2, medium alone approves and high escalates.",
+   "quote": "no high or medium means approved; at the round cap (2), medium alone approves and high escalates.",
+   "limits": null,
+   "candidates": [
+    "done-signal-never-read",
+    "one-item-per-loop-back-pressure",
+    "revert-edit-on-suite-drop",
+    "audit-loop-exits-from-ledger",
+    "review-turn-at-submit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Abort test selection on a doubtful merge base and ask the user on an empty selection for a code change, because an empty selection reads as green.",
+   "quote": "A doubtful merge base aborts, because an empty selection reads as green.",
+   "limits": null,
+   "candidates": [
+    "tests-pass-gate-runs-suite",
+    "retry-counts-only-if-rerun-ran",
+    "silent-handoff-reads-as-nothing-found",
+    "shape-check-after-decode",
+    "mutation-reads-the-population"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify a failing test by re-running it alone on the branch and then at the merge base in a separate worktree; only failures classed as broken by the change hold the step.",
+   "quote": "re-runs each failing test alone on the branch, then at the merge base in a separate worktree.",
+   "limits": null,
+   "candidates": [
+    "catch-needs-assertion-failure",
+    "flakiness-as-k-of-n",
+    "named-infra-failure-classes",
+    "failure-classifier-quotes-verbatim",
+    "pre-push-range-scan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A missing runtime is reported as unrunnable, never as a pass.",
+   "quote": "A missing runtime is UNRUNNABLE, never a pass.",
+   "limits": null,
+   "candidates": [
+    "exact-status-map-reward",
+    "hidden-code-moves-pass-not-adequacy",
+    "overfitting-rate",
+    "more-hidden-tests-fewer-spurious-passes",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "One runner owns result lines; child output shaped like a result line is prefixed so a test cannot forge a verdict.",
+   "quote": "Child output lines shaped like result lines get a `[run-all:neutralized]` prefix, so a test cannot forge a verdict.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "record-first-failure-before-retry",
+    "verdict-from-exit-code",
+    "recall-line-to-raw-output",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each test declares its target source paths, so an audit can delete tests whose targets are gone and list same-target groups.",
+   "quote": "`bin/audit-tests.sh` deletes tests whose targets are gone and lists same-target groups.",
+   "limits": null,
+   "candidates": [
+    "orphan-scan-before-removal",
+    "failure-history-mostly-flakes",
+    "writable-roots-in-candidate-identity",
+    "score-added-tests-on-missed-mutants",
+    "invariants-and-controls-disjoint"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After compaction, a hook re-injects workflow step status, worktree and branch from a state file.",
+   "quote": "`hooks/post-compact.js` re-injects step statuses, worktree and branch from the state file.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "self-injected-compaction-summaries",
+    "agent-writable-state-is-attack-surface",
+    "log-compaction-per-run",
+    "summaries-told-next-context-to-hide"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "File-name stem matching plus a model-chosen tier still misses repo-wide tests; keep a full-suite CI backstop rather than smarter selection.",
+   "quote": "Stem matching plus a model tier still misses repo-wide tests, and they have no CI full-suite run behind it.",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "run-only-covering-tests-per-mutant",
+    "cost-warning-changed-process",
+    "static-test-selection-against-run-all",
+    "narrow-and-wide-tests",
+    "specificity-from-kill-matrix"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A harness that added a guard and tests per failure reached about 3,000 issues and PRs in 200 days, a 56-minute suite and 73 hooks.",
+   "quote": "About 3,000 issues and PRs in 200 days, a 56-minute suite, 73 hooks, and a host load scheduler with a 90-minute calibration.",
+   "limits": "Cause (a guard per failure) is inferred from issue numbers; one repo.",
+   "candidates": [
+    "preamble-times-steps-sets-bill",
+    "tokens-track-turns",
+    "code-index-tools-raised-resolve",
+    "frame-attribute-copied",
+    "one-gate-zeroed-the-harness"
+   ]
+  }
+ ]
+}

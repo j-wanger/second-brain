@@ -1,0 +1,128 @@
+{
+ "source": "notes/items/gh-kenryu42-cc-safety-net.md",
+ "in_scope": true,
+ "summary": "CC Safety Net, a large pre-tool-call guard for about fifteen agent CLIs that blocks destructive commands and secret reads, with its review and test practices.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A pre-tool-call command guard whose standard mode targets accidental destructive commands, not crafted bypasses, with stricter modes failing closed on anything unparseable.",
+   "quote": "Their threat model matches nana's: standard mode stops accidents, not crafted bypasses. Strict and paranoid modes fail closed on anything they cannot read",
+   "limits": null,
+   "candidates": [
+    "guard-first-skill-read",
+    "blocker-monitor-ticket-template",
+    "reviewer-has-no-write-tools",
+    "hook-install-doctor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the guard as fixed ordered stages and turn any exception in a stage into a deny (fail closed).",
+   "quote": "An exception in any stage becomes a deny (`failedClosedEvaluation`).",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "hook-crash-denies-timeout-allows",
+    "unparsed-command-fails-closed",
+    "guard-first-skill-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap command-analysis work with a budget; over the cap, deny and tell the agent to simplify or split the command.",
+   "quote": "Going over a cap denies with \"simplify or split it\".",
+   "limits": null,
+   "candidates": [
+    "no-unbounded-waits-unattended",
+    "deny-list-sandbox-leaked-answer",
+    "always-protected-write-paths",
+    "denied-reads-flag-contamination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Match long command-line options by unique prefix so abbreviations like --har count as --hard.",
+   "quote": "Long options match by unique prefix, so `--har` counts as `--hard`.",
+   "limits": null,
+   "candidates": [
+    "visible-bypass",
+    "hook-install-doctor",
+    "escape-hatch-cuts-cheating",
+    "suite-passed-with-guard-removed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each block message carries a rule id, a reason naming the safer form, and one of five intents mapped to a fixed next-action footer.",
+   "quote": "Each deny carries a rule id, a reason naming the safer form, and one of five intents.",
+   "limits": "Fewer blind retries after a block is inferred and unmeasured.",
+   "candidates": [
+    "rerun-original-action-baseline",
+    "lint-out-done-advice",
+    "render-structured-only-message",
+    "exact-model-input-per-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fold scattered test literals into one verdict table (6,983 rows, a verdict per place and mode) replayed in batches, keeping coverage with fewer test files.",
+   "quote": "`tests/fixtures/gate/harvested-verdicts.jsonl` holds 6,983 command literals harvested from the old test suite.",
+   "limits": null,
+   "candidates": [
+    "exact-power-table-before-runs",
+    "running-own-tests-small-lift",
+    "generated-tests-mostly-structural",
+    "failure-history-mostly-flakes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run tests randomized and repeated (--randomize --rerun-each 3) in CI to surface flakes, and fix the flake rather than re-running CI to green.",
+   "quote": "CI runs the e2e subset with `--randomize --rerun-each 3` to catch flaky tests",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "wrong-fix-failed-the-streak",
+    "retry-known-flakes-on-clean-machine",
+    "pass-streak-accepts-flake-fix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Review stop rules: continue rounds only while they produce must-fix work; a mechanism failing twice gets a blanket refusal; five fix commits after first review means stop and ask.",
+   "quote": "Rounds continue only while they produce must-fix work. The same mechanism failing twice gets a blanket refusal, never another refinement. Five fix commits after the first review means stop and ask.",
+   "limits": null,
+   "candidates": [
+    "done-signal-never-read",
+    "limits-outside-the-agent",
+    "revert-edit-on-suite-drop",
+    "uncapped-stop-guard-looped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sort review findings in a fixed order: out-of-scope, never-residual, match to an existing residual family, realistic provenance, evidence-invalid.",
+   "quote": "The order is out-of-scope, then never-residual, then a match to an existing residual family, then realistic provenance, then evidence-invalid.",
+   "limits": null,
+   "candidates": [
+    "grade-review-by-fix-outcome",
+    "gold-set-mostly-from-two-producers",
+    "survivor-triage-allows-unresolved",
+    "verdict-consistency-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a residual-risk register of accepted bypass families, each decided once, so reviews do not reopen them.",
+   "quote": "`docs/residual-risk.md` records 15 bypass families, each decided once.",
+   "limits": null,
+   "candidates": [
+    "freeze-accepted-stages",
+    "cache-convention-double-counted-cost",
+    "run-only-covering-tests-per-mutant",
+    "skill-wording-little-effect"
+   ]
+  }
+ ],
+ "none_reason": null
+}

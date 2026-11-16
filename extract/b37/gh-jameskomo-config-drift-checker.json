@@ -1,0 +1,140 @@
+{
+ "source": "notes/items/gh-jameskomo-config-drift-checker.md",
+ "in_scope": true,
+ "summary": "config-drift-checker, a plugin and GitHub Action that tests agent instruction files (CLAUDE.md, skills, hooks) with evals, mutation testing and no-plugin ablation.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent instruction files change behaviour and the tools and model aliases under them move often, so they need regression tests in CI like code.",
+   "quote": "Agent instructions change behaviour, but nothing tests them, and Claude Code and model aliases move often.",
+   "limits": null,
+   "candidates": [
+    "skill-trigger-table-in-loaded-file",
+    "absent-everything-control",
+    "generated-test-passes-overfit-patches",
+    "repo-activated-verify-tool"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Many instruction rules steer nothing because the model already behaves that way; drop such rule text but keep its deterministic check as a tripwire for the next model release.",
+   "quote": "The advice is to drop the rule text but keep its grader as a tripwire for the next model release.",
+   "limits": null,
+   "candidates": [
+    "gate-model-test-rewrite-by-code",
+    "batch-invariant-kernels",
+    "random-policy-difficulty-check",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Extract rules deterministically: every bullet of three or more words in an instruction file, outside code fences, is a rule with a slug id, and test cases claim rule ids.",
+   "quote": "treats every bullet of three or more words in CLAUDE.md or a SKILL.md, outside code fences, as a rule with a slug id.",
+   "limits": null,
+   "candidates": [
+    "sort-rules-by-checker",
+    "instruction-stacks-change-between-releases",
+    "collected-equals-executed",
+    "skill-trigger-table-in-loaded-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mutation-test instructions with text operators (delete-rule, invert-rule, delete-section, blur-trigger, drop-skill, disable-hook); a mutant is killed when a claiming case regresses against a reference run.",
+   "quote": "Six text operators make temp copies of the setup: delete-rule, invert-rule (word swap of must/never/always/do not), delete-section, blur-trigger, drop-skill and disable-hook.",
+   "limits": null,
+   "candidates": [
+    "evolve-the-mutation-instructions",
+    "per-bug-kill-record",
+    "state-the-score-rule",
+    "triage-doc-lines-after-enforcing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a no-plugin ablation arm: a missed rule is a model default when every related grader passes every run without the instructions loaded.",
+   "quote": "A missed rule is flagged as a model default when every related grader passes every no-plugin run",
+   "limits": "Graders are tied to rules by shared words, a heuristic the authors warn about.",
+   "candidates": [
+    "flip-only-the-skill",
+    "model-call-on-search-stall",
+    "cheap-model-until-stall",
+    "code-picks-sites-model-fills"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An instruction mutation run caught 7 of 19 sabotages for $4.59, and 7 of the 12 misses were flagged as model defaults.",
+   "quote": "the re-run caught 7 of 19 sabotages for $4.59, and 7 of the 12 misses were flagged as model defaults",
+   "limits": "Every model-default verdict rests on 1 of 1 no-plugin runs; the guide calls a single miss a lead, not a verdict.",
+   "candidates": [
+    "evolve-the-mutation-instructions",
+    "yield-per-mutation-instruction",
+    "per-item-catch-statistics",
+    "extreme-mutation-cheap-but-coarse"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Selecting tests by declared coverage misses tests: the mutation tool records mutants caught only by a case that does not claim the rule.",
+   "quote": "`mutate.mjs` notes when a mutant was \"caught only by a case that does not claim it\".",
+   "limits": "No count given.",
+   "candidates": [
+    "test-suite-failure-mix",
+    "criteria-barely-beat-random-on-llm-bugs",
+    "test-pruning-collateral",
+    "static-test-selection-against-run-all"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify a score drop as noise only if it is within the history noise band, some current run still reaches baseline, and the drop did not persist across the last two runs; otherwise red.",
+   "quote": "A drop inside the history noise band is \"noisy\" only if some current run still reaches the baseline score and the drop did not persist across the last two runs.",
+   "limits": null,
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "label-flake-by-changed-code-coverage",
+    "all-flaky-model-scored-high-f1",
+    "history-labels-with-temporary-skips"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score an eval run that ended on an API error as null (ungraded), not as 0 or a fail.",
+   "quote": "Runs that ended on an API error score null, not 0 (`ungraded`).",
+   "limits": null,
+   "candidates": [
+    "classify-repeats-before-comparing",
+    "six-run-baseline-subtraction",
+    "null-and-tamper-agent-floor",
+    "unparseable-output-is-error-not-zero"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "From the git diff, list changed rules and select only the eval cases that claim them.",
+   "quote": "`tools/pr-impact.mjs` reads base and head from git, lists changed rules, and prints the minimal case selection as a `--case` glob.",
+   "limits": "The same repo's data shows declared-coverage selection misses tests.",
+   "candidates": [
+    "throttling-exposes-hidden-flakes",
+    "lenses-stand-down-for-scanners",
+    "restraint-rules-ignored",
+    "zero-tests-scored-resolved"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Before trusting a search over context variants, delete or invert one element and confirm the score moves; if not, the task set cannot see it and a null result means nothing.",
+   "quote": "If the score does not move, the task set cannot see that gene, so a \"no effect\" result means nothing.",
+   "limits": "Inferred proposal; not tested.",
+   "candidates": [
+    "broken-scorer-negative-control",
+    "replicate-split-direction",
+    "rejected-for-the-stated-reason",
+    "grader-fixes-kept-the-ranking"
+   ]
+  }
+ ],
+ "none_reason": null
+}

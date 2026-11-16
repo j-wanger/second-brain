@@ -1,0 +1,152 @@
+{
+ "source": "notes/items/gh-openai-codex-issues-24948.md",
+ "in_scope": true,
+ "summary": "A study of a Codex bug report where append-only agent session logs grew to hundreds of MB to tens of GB, with mechanisms and a contrast to pi's pointer-based compaction.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "An append-only session record that copies full history into every compaction record and keeps raw tool output unbounded grew one file to 732 MB: 337.8 MB in 684 compaction records, 230.8 MB in raw tool output.",
+   "quote": "The reporter found one rollout JSONL of 732 MB with 170,415 records: 337.8 MB in 684 `compacted` records and 230.8 MB in raw `function_call_output`.",
+   "limits": null,
+   "candidates": [
+    "tokens-track-turns",
+    "no-snapshots-from-test-designer",
+    "log-compaction-per-run",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Failed compaction retries with no limit produced one 59.6 GB session file: about 788 retries, each appending a 72.75 MB snapshot, with no useful output.",
+   "quote": "One 59.6 GB file came from about 788 failed compaction retries, each appending a 72.75 MB snapshot.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "per-step-compaction-loops",
+    "retry-known-flakes-on-clean-machine",
+    "compaction-costs-success-and-tokens"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Repeated inline images re-stored per snapshot made 10.66 GiB of one 11.36 GiB session file, about 213x their unique size; subagent fan-out produced 135 GB in two days.",
+   "quote": "One 11.36 GiB file was 10.66 GiB of repeated inline images, about 213x their unique size. One 59.6 GB file came from about 788 failed compaction retries",
+   "limits": null,
+   "candidates": [
+    "required-findings-only-reach-worker",
+    "settings-call-silently-dropped",
+    "filters-carry-inline-tests",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store a compaction as a summary plus a pointer to the first kept entry, not a copy of the retained history; a failed recovery compaction schedules no internal retry.",
+   "quote": "A `CompactionEntry` stores a summary and a `firstKeptEntryId` pointer, not a copy. A failed recovery compaction \"schedules no internal retry\".",
+   "limits": null,
+   "candidates": [
+    "constraints-stored-outside-summary",
+    "log-compaction-per-run",
+    "pointer-left-for-enforced-rule",
+    "agreement-held-by-next-actions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With pointer-based compaction, 3,233 local pi session files totalled 1.79 GB (median 331 KB, p95 1.4 MB, largest 55.2 MB); in the largest, tool results were 96% of bytes and compaction entries under 0.1 MB.",
+   "quote": "Measured here: 3,233 pi session files, 1.79 GB, median 331 KB, p95 1.4 MB, largest 55.2 MB. In the largest, tool results are 96% of bytes; compaction entries are under 0.1 MB.",
+   "limits": "One user's local sessions; one harness.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "summary-claim-attribution-check",
+    "content-keeps-its-trust-tier",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap persisted tool and MCP output in a durable record at 64 KiB, keeping head and tail with a truncation marker in the middle.",
+   "quote": "The clone caps that second copy and MCP results at 64 KiB, head and tail (`PERSISTED_COMMAND_OUTPUT_MAX_BYTES`; `truncate_middle_with_marker`",
+   "limits": null,
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "loading-probe-tokens",
+    "cap-output-with-removed-count",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compressing bloated session logs helps little by default: zstd gave 1.64x on a 725 MiB file but 14.37x with a 32 MiB long window, because repeats sit far apart; compression cuts disk, not writes.",
+   "quote": "A contributor measured default zstd at 1.64x on a 725 MiB file and 14.37x with a 32 MiB long window, because repeats sit far apart.",
+   "limits": "One file; the long-window mode is not in the code.",
+   "candidates": [
+    "logs-showed-shortcuts-scores-hid",
+    "git-log-found-future-fix",
+    "verification-steps-track-success",
+    "log-grep-grader-overestimated"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Treat compression as no fix for an unbounded durable record: it cuts disk but not writes, and needed locks, materialization and recovery machinery; bound what is written instead.",
+   "quote": "Compression as the fix. It cuts disk, not writes, and it needed locks, materialization and dual-file recovery.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "hash-tree-per-action",
+    "run-log-as-git-notes",
+    "compressed-output-broke-exact-edits"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A per-run size or growth cap that stops and marks the run catches a runaway retry loop that otherwise burns disk and tokens unattended with no output.",
+   "quote": "A per-run size or growth cap that stops and marks the run would catch a retry loop; the 788-cycle case shows an unattended agent can burn disk and tokens with no output.",
+   "limits": "Proposal; not tested.",
+   "candidates": [
+    "obvious-fix-recovers-most-loop-gain",
+    "fail-loud-on-truncated-reply",
+    "one-item-per-loop-back-pressure",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A committed process record keeps a bounded head-and-tail excerpt plus a pointer (CI run id, artifact path), never raw tool or CI output; keep the excerpt because CI logs expire.",
+   "quote": "a committed record holds a bounded head-and-tail excerpt plus a pointer (CI run id, artifact path), never raw tool or CI output.",
+   "limits": null,
+   "candidates": [
+    "recall-line-to-raw-output",
+    "run-tree-index-locates-first-error",
+    "expected-test-names-exactly-once",
+    "never-larger-than-raw"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ledger a per-run aggregate of record type, count and bytes with no payload, so size growth can be diagnosed without storing or leaking content.",
+   "quote": "Ledger a per-run aggregate of record type, count and bytes, with no payload, as the reporters did.",
+   "limits": null,
+   "candidates": [
+    "exact-byte-hash-reverified-at-read",
+    "run-only-covering-tests-per-mutant",
+    "optimizer-sees-aggregates-only",
+    "aggregate-denials-into-policy-proposals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Readers that load whole session files hit 17 GB RSS on bloated logs; a record reader should read the tail.",
+   "quote": "Codex readers loading whole files hit 17 GB RSS. Any record reader we keep should read the tail.",
+   "limits": null,
+   "candidates": [
+    "marker-strings-graded-by-grep",
+    "dedupe-feedback-by-signature",
+    "ci-failure-digest",
+    "loading-probe-tokens"
+   ]
+  }
+ ],
+ "none_reason": null
+}

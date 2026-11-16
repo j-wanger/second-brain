@@ -1,0 +1,163 @@
+{
+ "source": "notes/items/gh-open-inspect-background-agents.md",
+ "in_scope": true,
+ "summary": "A self-hosted background coding agent platform with server-enforced child sessions and a measured coverage-based test diet.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Enforce child-session limits on the server (spawn depth 2, 5 concurrent, 15 total per parent); a child gets the repository but none of the parent's conversation.",
+   "quote": "spawn depth 2, by default 5 concurrent children and 15 in total per parent. A child gets the repository but none of the parent's conversation.",
+   "limits": null,
+   "candidates": [
+    "phase-scoped-network",
+    "harness-scoped-child-agent",
+    "stateless-subagents",
+    "forced-semantic-tool-hurt",
+    "grep-beat-lsp-on-renames"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cancel cascades to active descendants, treats 'already finished' as success, and reports any descendant it could not stop.",
+   "quote": "It treats 409 (\"already finished\") as success and returns 502 naming any descendant it could not stop.",
+   "limits": null,
+   "candidates": [
+    "reread-before-each-write",
+    "self-inflicted-retry-failures",
+    "distinct-outcome-words",
+    "promotion-ledger-no-free-restarts",
+    "polarity-and-determinism-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put usage rules in the tool description where the action happens, such as 'do not poll repeatedly'.",
+   "quote": "says \"do not poll repeatedly\"",
+   "limits": null,
+   "candidates": [
+    "rules-with-owner-only-exit-never-retire",
+    "rerun-original-action-baseline",
+    "skill-trigger-table-in-loaded-file",
+    "harness-input-dwarfs-prompt",
+    "nonce-on-judge-markers"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Gating a tool on trigger words in the user's prompt depends on the model reading a phrase; a flag is deterministic.",
+   "quote": "`spawn-child` runs only when the user's prompt literally asks for \"child sessions\".",
+   "limits": null,
+   "candidates": [
+    "one-component-edit-gate",
+    "context-edit-growth-gate",
+    "surprising-pass-trigger",
+    "grading-cascade",
+    "topic-word-scanner-false-alarms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Return tool status as a versioned JSON envelope validated by a schema; reject an unknown version.",
+   "quote": "The web UI checks it with `safeParse`, and a test rejects `version: 2`.",
+   "limits": null,
+   "candidates": [
+    "refuse-promotion-without-noise-estimate",
+    "verdict-consistency-checks",
+    "writable-roots-in-candidate-identity",
+    "record-and-replay-model-calls",
+    "unknown-property-throws"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write liveness checks as pure functions with an injected clock (heartbeat every 30 s, stale after 90 s), applied idempotently by an alarm.",
+   "quote": "The sandbox sends a heartbeat every 30 s, so `evaluateHeartbeatHealth` calls it stale after 90 s.",
+   "limits": null,
+   "candidates": [
+    "pure-function-selection-rules",
+    "review-planned-from-head-sha",
+    "snapshot-around-side-call",
+    "invariants-and-controls-disjoint",
+    "blind-retries-of-stalled-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A coverage-guided test diet removed 3,414 cases and 278 files, cutting suites from 14,587 to 11,173 cases (23.4%) within a 3-point per-metric coverage drop budget.",
+   "quote": "That cut the measured suites from 14,587 to 11,173 cases, 23.4%.",
+   "limits": "Coverage overlap is not assertion equivalence; a security review restored three checks.",
+   "candidates": [
+    "test-pruning-collateral",
+    "diff-coverage",
+    "test-suite-failure-mix",
+    "reverse-apply-agent-tests",
+    "run-only-covering-tests-per-mutant"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Coverage-based test deletion loses assertions: coverage overlap is not assertion equivalence, and a security review restored three cut checks.",
+   "quote": "They admit \"coverage overlap is not assertion equivalence\"; a security review restored three checks.",
+   "limits": null,
+   "candidates": [
+    "redundant-means-no-unique-kill",
+    "test-pruning-collateral",
+    "gate-model-test-rewrite-by-code",
+    "selective-repair",
+    "controller-parts-each-cut-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge test deletions cumulatively, store raw coverage counters with derived floors, and have the checker fail closed on missing counts.",
+   "quote": "Deletions were judged cumulatively, not one at a time.",
+   "limits": null,
+   "candidates": [
+    "unparsed-command-fails-closed",
+    "rule-deletion-passed-sampled-gate",
+    "redundant-test-deletion-lost-coverage",
+    "critic-hook-fails-open",
+    "budget-aware-auc"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Path-filtered CI runs a suite when an unknown or failed diff occurs.",
+   "quote": "An unknown or failed diff runs the suite.",
+   "limits": "Hand-kept input lists have no test checking them and drift.",
+   "candidates": [
+    "one-finding-schema",
+    "diff-coverage",
+    "diff-filter-scope",
+    "run-only-agent-added-tests",
+    "check-edit-boundary-on-real-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A memory entry the agent writes stays proposed until a human approves it.",
+   "quote": "A write by the agent stays \"proposed\" until a human approves it.",
+   "limits": null,
+   "candidates": [
+    "memory-pressure-warning",
+    "harness-writes-progress-block",
+    "no-snapshots-from-test-designer",
+    "anomaly-only-global-approver",
+    "deterministic-memory-validator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show the agent a compact memory catalog and offer lexical search plus read on request.",
+   "quote": "shows the agent a compact catalog and offers lexical search plus read on request.",
+   "limits": null,
+   "candidates": [
+    "fewer-compact-skills-gained-most",
+    "knowledge-moves-between-layers",
+    "memory-timing-schedule",
+    "blocker-monitor-ticket-template",
+    "small-always-loaded-layer"
+   ]
+  }
+ ]
+}

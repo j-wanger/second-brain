@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/gh-pramodbasavarajmenasi-siftwise.md",
+ "in_scope": true,
+ "summary": "A study of siftwise, an alpha tool for test selection and CI failure triage under agent-driven PR volume, with shadow-mode recall measurement.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A test selector returns the full suite, with a reason, on any doubt: unknown or empty diff, a root build or CI file, no history, a changed file mapping to no test, a test with no runner.",
+   "quote": "It returns the full suite, with a reason, on any doubt: unknown or empty diff, a root build or CI file, no history, a changed file mapping to no known test, or a test with no runner.",
+   "limits": null,
+   "candidates": [
+    "known-green-known-red-harness-check",
+    "diff-coverage",
+    "specificity-from-kill-matrix",
+    "revert-edit-on-suite-drop"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fail open for advice, fail closed for gates: an unreachable advisory service makes selection run everything, while the one gate blocks when verdicts are unavailable.",
+   "quote": "An unreachable server makes `select` run everything. The one gate, opt-in `fail-on`, fails closed when verdicts are unavailable.",
+   "limits": null,
+   "candidates": [
+    "stop-hook-gate-with-release",
+    "gates-caused-most-forgetting",
+    "guard-fails-closed",
+    "unparsed-command-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Triage a red test by ordered rules: passed on the same commit and variant means flaky; failing at main's last run for that variant means pre-existing; linked to the change means regression; else unknown, low confidence.",
+   "quote": "A pass on the same commit and variant means flaky. Failing at the last main run for that variant means pre-existing. Linked to the change means new regression.",
+   "limits": null,
+   "candidates": [
+    "crashes-never-forgiven-by-retry",
+    "edit-before-create",
+    "test-authoring-questions",
+    "flip-only-the-skill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Take a PR's known-flaky list from its base commit, so a PR cannot excuse its own failures as flaky.",
+   "quote": "A PR's `known_flaky` list comes from its base commit, so a PR cannot excuse its own failures.",
+   "limits": null,
+   "candidates": [
+    "count-only-failures-the-change-caused",
+    "scope-decided-by-base",
+    "exceptions-retire-by-check",
+    "known-failures-with-retire-when"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate triage and selection only with runs before a cut-off (no peeking at later outcomes).",
+   "quote": "Triage, shadow and replay evals use only runs before the cut-off.",
+   "limits": null,
+   "candidates": [
+    "private-or-post-cutoff-tasks",
+    "leakage-denylist-before-critic",
+    "freeze-memory-before-scoring",
+    "probe-served-model-backend"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shadow mode: on sampled runs execute the full suite while recording what selection would have run; label each miss with a fixed cause and suggest, never apply, a rule fix.",
+   "quote": "On a sampled run the full suite runs while the server stores what selection would have run.",
+   "limits": null,
+   "candidates": [
+    "shadow-runs-on-live-sample",
+    "hindsight-oracle-suite",
+    "dry-run-rule-over-history",
+    "shadow-then-rollback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report a selector's recall over selective runs only, because fallback full-suite runs catch everything and inflate it.",
+   "quote": "Recall is always reported for selective runs alone, because fallbacks catch everything.",
+   "limits": null,
+   "candidates": [
+    "recall-precision-for-patches",
+    "raw-pass-rose-clean-collapsed",
+    "retrieval-fixture",
+    "audited-fallback-after-holds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On rdflib, the selector caught 2,049 of 2,050 failures but skipped only 0.6 to 10% of test time; savings follow package boundaries.",
+   "quote": "On rdflib, 2,049 of 2,050 failures caught, but only 0.6 to 10% of test time skipped. Savings follow package boundaries.",
+   "limits": "Author's own numbers; tool is a month old with five stars.",
+   "candidates": [
+    "pareto-selection-little-difference",
+    "efficiency-win-needs-both-pass",
+    "criteria-barely-beat-random-on-llm-bugs",
+    "static-test-selection-against-run-all"
+   ]
+  }
+ ],
+ "none_reason": null
+}

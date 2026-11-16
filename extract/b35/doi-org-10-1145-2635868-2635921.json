@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/doi-org-10-1145-2635868-2635921.md",
+ "in_scope": true,
+ "summary": "FSE 2014 paper measuring test-suite reduction by statement coverage versus killed mutants, inadequate reduction, and loss on later versions across 18 Java projects.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Reduction preserving statement coverage cut a median 62.9% of tests and lost a median 3.5% of killed mutants, at most 20.5%.",
+   "quote": "SAR cut a median 62.9% of tests and lost a median 3.5% of killed mutants, at most 20.5%.",
+   "limits": "18 Java projects, PIT, equivalent mutants left in",
+   "candidates": [
+    "reduced-suites-miss-real-failures",
+    "mutants-per-change-cut",
+    "specificity-from-kill-matrix",
+    "fault-exposing-test-few-extra-kills",
+    "redundant-test-deletion-lost-coverage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reduction preserving killed mutants cut 51.0% with no mutant loss and a median 2.1% statement loss; preserving both cut 48.3% with no loss.",
+   "quote": "MAR cut 51.0% with no mutant loss and lost a median 2.1% of statements. SMAR cut 48.3% with no loss in either.",
+   "limits": "18 Java projects",
+   "candidates": [
+    "mutants-per-change-cut",
+    "specificity-from-kill-matrix",
+    "replay-on-past-failures-predicts-best",
+    "reduced-suites-miss-real-failures",
+    "fault-exposing-test-few-extra-kills"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Random subsets of the same sizes lost a median 21.5-27.5% of mutant kills, up to 55.7%.",
+   "quote": "Random baseline subsets of those sizes lost a median 21.5-27.5% of kills, up to 55.7%.",
+   "limits": null,
+   "candidates": [
+    "compare-test-writers-at-matched-size",
+    "reduced-suites-miss-real-failures",
+    "frontier-solves-nest",
+    "coverage-weak-once-size-fixed",
+    "criteria-barely-beat-random-on-llm-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dropping requirements on purpose: at equal mutant loss, mutant-based inadequate reduction cut 73.2% vs 62.9%; keeping 95% of requirements raised the median cut by 17.14pp, keeping 50% by 34.25pp.",
+   "quote": "Keeping 95% of requirements raised the median cut by 17.14pp; keeping 50% raised it by 34.25pp.",
+   "limits": null,
+   "candidates": [
+    "replay-on-past-failures-predicts-best",
+    "token-cuts-raised-billed-cost",
+    "reduced-suites-miss-real-failures",
+    "compaction-loss-hidden-by-success",
+    "independent-tests-filter-fixes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over later versions, mutant-kill loss of a reduced suite stayed within about -3pp to +2pp, worst case 15.76pp; but a follow-up found mutant-adequate cuts missed 10-52% of real failed builds.",
+   "quote": "the ISSTA 2018 follow-up (already in notes) found mutant-adequate cuts missed 10-52% of real failed builds.",
+   "limits": "stability holds for regenerated mutants, not real failures",
+   "candidates": [
+    "reduced-suites-miss-real-failures",
+    "failed-build-detection-loss",
+    "hindsight-oracle-suite",
+    "joint-cuts-missed-by-single-ablation",
+    "specificity-from-kill-matrix"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Choice of reduction algorithm (greedy variants, ILP) changed reduced suite size by at most 5.26pp, so no optimizer is needed.",
+   "quote": "GE, GRE, HGS and ILP changed size by at most 5.26pp.",
+   "limits": null,
+   "candidates": [
+    "set-cover-suite-reduction",
+    "reduced-suites-miss-real-failures",
+    "real-faults-mostly-coupled-to-mutants",
+    "minimise-patch-by-removal",
+    "replay-on-past-failures-predicts-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before cutting tests, keep a short list of hand-written mutants, one per safety guard; a cut lands only if the kept tests still kill every one.",
+   "quote": "Keep a short list of hand-written safety mutants, one per guard",
+   "limits": "proposed; Java/PIT results transfer unverified",
+   "candidates": [
+    "safety-mutant-list",
+    "guard-first-skill-read",
+    "freeze-safety-text",
+    "kill-surviving-wrong-mutants",
+    "gate-model-test-rewrite-by-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge a test-suite reduction on later commits with real failures, checking each red run against the deleted tests.",
+   "quote": "Judge on later commits with real failures.",
+   "limits": null,
+   "candidates": [
+    "reduced-suites-miss-real-failures",
+    "replay-on-past-failures-predicts-best",
+    "obsolete-tests-outlive-their-code",
+    "isolation-probe-controls",
+    "judge-drifts-to-later-symptoms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use greedy mutant-adequate subset size over suite size as a deterministic redundancy score for a test suite.",
+   "quote": "greedy MAR size over suite size, on the planted-bug kill matrix, is a deterministic redundancy score",
+   "limits": "proposed, untried",
+   "candidates": [
+    "repeat-and-shuffle-suite",
+    "redundant-means-no-unique-kill",
+    "set-cover-suite-reduction",
+    "specificity-from-kill-matrix",
+    "tests-that-kill-nothing"
+   ]
+  }
+ ],
+ "none_reason": null
+}

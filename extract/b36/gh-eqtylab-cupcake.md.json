@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/gh-eqtylab-cupcake.md",
+ "in_scope": true,
+ "summary": "Study of Cupcake, an OPA/Rego policy engine that enforces coding-agent rules in the hook path instead of context files.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Move agent rules out of context files into code in the hook path, so a rule costs no tokens and holds every time; the claimed performance gain is unmeasured.",
+   "quote": "The authors move those rules into code in the hook path, so a rule costs no tokens and holds every time.",
+   "limits": "The repo holds no rule-following benchmark; the README's performance claim is unverified.",
+   "candidates": [
+    "enforce-no-network-by-principal",
+    "learn-the-context-policy",
+    "enforce-advice-at-action-points",
+    "stop-on-repeated-failure-signature",
+    "critic-hook-fails-open"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A hook guard decided deny, then a strict re-parse of the input failed on a new mode value; it exited 1 with empty output, the harness ran the tool, and the guard was dead in that whole mode unnoticed.",
+   "quote": "The process exits 1 with empty stdout. Claude Code treats exit 1 as a non-blocking error, so the tool runs. The guard was dead in one whole mode, and nothing showed it.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "critic-hook-fails-open",
+    "mass-action-tripwire",
+    "catch-needs-assertion-failure",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In an enforcing hook, read harness input leniently, emit the verdict strictly, and fail closed (block exit code) on error.",
+   "quote": "Read input leniently, emit the verdict strictly, and fail closed (exit 2) on an enforcing hook.",
+   "limits": null,
+   "candidates": [
+    "unparsed-command-fails-closed",
+    "guard-fails-closed",
+    "pre-push-range-scan",
+    "hook-crash-denies-timeout-allows",
+    "critic-hook-fails-open"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replay saved real hook payloads through the guard's decision function and confirm each expected block fires, to catch a guard that is silently dead.",
+   "quote": "replay saved real Stop and PreToolUse payloads through `wakingDecision` once and confirm each expected block fires.",
+   "limits": "Proposed by the note author, not run.",
+   "candidates": [
+    "uncapped-stop-guard-looped",
+    "replay-reproduced-hashes",
+    "replay-fidelity-check",
+    "suite-passed-with-guard-removed",
+    "record-and-replay-model-calls"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When guards overlap, evaluate all of them and pick one verdict by strict priority (Halt > Deny > Block > Ask > Modify > Allow), joining all reasons.",
+   "quote": "Synthesis picks one verdict by strict priority, Halt > Deny > Block > Ask > Modify > Allow, and joins all reasons",
+   "limits": null,
+   "candidates": [
+    "random-policy-difficulty-check",
+    "framework-instruction-enough-for-strong-model",
+    "severity-ordered-mutant-skip",
+    "combine-validated-bugs",
+    "open-output-over-multiple-choice"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route policies by an Event:Tool key so unmatched events are allowed at once; routing only skips work, and each policy still checks event and tool itself.",
+   "quote": "The engine builds a map from `Event:Tool` keys to policies; an event with no match is allowed at once",
+   "limits": "Routing only skips work; every policy must still check the event and tool itself.",
+   "candidates": [
+    "checkable-conditions-only",
+    "wait-on-events-not-timers",
+    "statement-cites-events-not-fix",
+    "broken-environment-judge-inputs",
+    "model-call-bridge-logs-every-call"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A Stop or PostToolUse hook that returns block plus a reason feeds the reason back and makes the agent continue working.",
+   "quote": "A Stop or PostToolUse \"block\" plus a reason sends feedback that makes the agent continue",
+   "limits": null,
+   "candidates": [
+    "block-stop-once-by-host-flag",
+    "stop-hook-gate-with-release",
+    "network-block-held-hook-ignored",
+    "lint-changed-lines-only",
+    "stop-on-repeated-failure-signature"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag each rule with the tool that enforces it, or 'text', to show which rules are held by tools; only those survive the agent forgetting after compaction.",
+   "quote": "A one-word tag per ruling naming its enforcer, or \"text\", would show which agreements live in tools; only those hold when the seat forgets after compaction.",
+   "limits": "Proposal; the count of enforced rules is inferred and uncounted.",
+   "candidates": [
+    "freeze-safety-text",
+    "formatter-contract-checker",
+    "tag-timing-failures-load-bound",
+    "sort-rules-by-checker",
+    "derived-value-loses-estimate-label"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rules declare the facts they need (signals such as git branch); only matched rules' signals are computed, as commands with a timeout.",
+   "quote": "Signals: rules declare facts they need, such as the git branch. The executor runs only matched rules' signals",
+   "limits": null,
+   "candidates": [
+    "writable-roots-in-candidate-identity",
+    "each-fixed-context-policy-fails",
+    "computed-diagnostics-to-proposer",
+    "explore-then-commit-edits",
+    "policy-ablation-differs-by-domain"
+   ]
+  }
+ ]
+}

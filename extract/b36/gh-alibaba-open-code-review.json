@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/gh-alibaba-open-code-review.md",
+ "in_scope": true,
+ "summary": "OpenCodeReview (ocr), a Go code-review CLI where code owns file selection, coverage, line resolution and verdict structure while the model owns judgment.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Split work so code owns the steps that must not go wrong (file selection, coverage, line numbers, verdict structure) and the model owns judgment and context lookup.",
+   "quote": "So code owns the steps that must not go wrong, and the model owns judgment and context lookup.",
+   "limits": null,
+   "candidates": [
+    "discriminating-tester-lifts-selection",
+    "context-selection-raised-fix-rate",
+    "quote-bound-judgment",
+    "deterministic-baseline-first",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Claude 4.8 Opus, ocr got 37.8% precision, 11.7% recall and 352K tokens per review versus Claude Code's 15.9%, 12.7% and 2,062K tokens; best F1 in the table 25.1%.",
+   "quote": "On Claude 4.8 Opus, ocr gets 37.8% precision, 11.7% recall and 352K tokens per review. Claude Code on the same model gets 15.9%, 12.7% and 2,062K tokens.",
+   "limits": "Vendor's own benchmark; README table is an image, not reproduced.",
+   "candidates": [
+    "review-ensemble-gain-raised-volume",
+    "spec-clarity-judges-low-recall",
+    "comment-leak-hid-equivalence",
+    "unregularized-search-overfit-evolve-set",
+    "models-detect-ambiguity-poorly"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "One pure selection function gives every changed file a decision and typed reason; preview and real run both call it, after separately computed sets drifted.",
+   "quote": "gives every changed file a decision and a typed reason (binary, secret, user rule, extension, deleted, too large)",
+   "limits": null,
+   "candidates": [
+    "replayable-selection-decisions",
+    "pure-function-selection-rules",
+    "preview-mass-change-diffs",
+    "model-call-on-search-stall",
+    "checkers-shared-one-direction-blind-spot"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A sealed coverage manifest registers the selected set before dispatch; every item must end completed, reused, or failed with one fixed failure class.",
+   "quote": "Every item must end completed, reused, or failed with one fixed class",
+   "limits": null,
+   "candidates": [
+    "sealed-split-read-once",
+    "taxonomy-checklist-for-judge",
+    "fixed-parent-accumulated-feedback",
+    "record-first-failure-before-retry",
+    "item-subsets-raise-variance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Review loop runs up to 2 rounds, stops when a round adds nothing, and drops the plan in round 2 so it does not act as a coverage ceiling.",
+   "quote": "Round 2 drops the plan \"to avoid it acting as a coverage ceiling\"",
+   "limits": null,
+   "candidates": [
+    "done-signal-never-read",
+    "audit-loop-exits-from-ledger",
+    "review-turn-at-submit",
+    "model-clustering-rounds",
+    "one-item-per-loop-back-pressure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the budget is spent, give the agent one last round offering only the output tool and the done tool; only an explicit done call ends the loop.",
+   "quote": "A spent budget gets one last round offering only",
+   "limits": null,
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "tool-call-fingerprint-loop-detector",
+    "done-signal-never-read",
+    "blind-retries-of-stalled-agent",
+    "event-driven-capped-reminders"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reviewers quote the code; deterministic code locates the quote in the diff hunks to compute line numbers, with a small model call as fallback.",
+   "quote": "Reviewers quote code; code finds the lines.",
+   "limits": null,
+   "candidates": [
+    "quote-near-cited-line",
+    "quote-bound-judgment",
+    "cadence-diff-reviewer",
+    "poka-yoke-tool-arguments",
+    "bug-injection-style-matters"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Force a structured verdict with two mutually exclusive tools; put the analysis field before the decision ids; parse text only as fallback, and an unparseable answer keeps every comment.",
+   "quote": "Text parsing is the fallback; an unparseable answer keeps every comment.",
+   "limits": "Fallback default is to keep all comments.",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "every-item-answered-check",
+    "render-structured-only-message",
+    "tee-before-parse",
+    "proposal-schema-with-evidence-ids"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In replayed sessions, with decision ids placed before analysis in the schema, the model could not take back a choice it had made.",
+   "quote": "in replayed sessions, with ids first, the model could not take back a choice it had made.",
+   "limits": "Observed in replays; no counts given.",
+   "candidates": [
+    "proposal-schema-with-evidence-ids",
+    "short-id-aliasing",
+    "replayable-selection-decisions",
+    "one-change-per-variant",
+    "trajectory-scans-missed-cheating"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Track repeated failures of one tool and escalate, added after one finding was resent 6 times; repair broken JSON arguments but refuse when a value looks cut short.",
+   "quote": "added after one finding was resent 6 times",
+   "limits": null,
+   "candidates": [
+    "tool-call-fingerprint-loop-detector",
+    "prefix-cut-dropped-late-fields",
+    "escalate-tool-cut-runaway-and-unsafe",
+    "continuation-note-not-resent-prompt",
+    "poka-yoke-tool-arguments"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Rule documents are selected by file path glob (about 64 documents, first match wins) and loaded for the files under review.",
+   "quote": "maps globs to about 64 rule documents, first match wins",
+   "limits": null,
+   "candidates": [
+    "check-edit-boundary-on-real-diff",
+    "admit-after-two-sightings",
+    "keep-loaded-context-small",
+    "rule-file-layout-no-effect",
+    "reviewer-without-secrets"
+   ]
+  }
+ ],
+ "none_reason": null
+}

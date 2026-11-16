@@ -1,0 +1,128 @@
+{
+ "source": "notes/items/gh-rwx-research-captain.md",
+ "in_scope": true,
+ "summary": "A study of Captain, a CLI that wraps test commands to quarantine flaky tests, run targeted retries and shard by timing.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A red build should mean an actionable failure: flaky and known-broken tests should neither block merges nor vanish from view.",
+   "quote": "The real problem: a red build should mean an actionable failure. Flaky and known-broken tests should neither block merges nor vanish from view.",
+   "limits": null,
+   "candidates": [
+    "full-suite-once-on-merge-commit",
+    "label-known-and-new-flakes",
+    "exploits-start-mid-run",
+    "retry-known-flakes-on-clean-machine"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge test outcomes from the framework's result files parsed into one schema with per-test attempt history, never from stdout.",
+   "quote": "It reads result files, never stdout.",
+   "limits": null,
+   "candidates": [
+    "reward-counts-word-in-stdout",
+    "unparseable-output-is-error-not-zero",
+    "stamp-attempt-of-budget",
+    "multi-source-liveness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Define flaky as a pure function of attempt history: a test with at least one pass and one failure in its attempts.",
+   "quote": "`Flaky()` is true when one test's attempts hold at least one pass and one failure.",
+   "limits": null,
+   "candidates": [
+    "history-labels-with-temporary-skips",
+    "record-first-failure-before-retry",
+    "failure-history-mostly-flakes",
+    "tests-pass-gate-runs-suite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry only failed tests via per-framework command templates, with separate budgets, a failure count or percentage cap, and early stop when red is certain.",
+   "quote": "Retrying stops when failures exceed a count or percentage cap, or early when red is already certain.",
+   "limits": null,
+   "candidates": [
+    "stamp-attempt-of-budget",
+    "retry-flag-never-set",
+    "retry-known-flakes-on-clean-machine",
+    "regressions-cap-long-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After a retry, require every retried test to appear in the retry output; a missing one marks the retry command misconfigured or fails the run.",
+   "quote": "After each retry, every retried test must appear in the retry output",
+   "limits": null,
+   "candidates": [
+    "in-run-retry-flake-definition-misses",
+    "expected-test-names-exactly-once",
+    "deletion-ledger",
+    "condense-command-output"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Compare the set of tests that should run with the set that reported, and treat any gap as an error.",
+   "quote": "compare the set that should run with the set that reported, and treat a gap as an error.",
+   "limits": null,
+   "candidates": [
+    "index-tree-unchanged-check",
+    "classify-repeats-before-comparing",
+    "error-moves-are-not-regressions",
+    "fail-level-on-reported-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Exit-code precedence: a nonzero run with zero parsed failures stays red; a missing or unparseable result is a failure, never a pass.",
+   "quote": "A nonzero run with zero parsed failures stays red. A missing or unparseable result is a failure, never a pass.",
+   "limits": null,
+   "candidates": [
+    "unparseable-output-is-error-not-zero",
+    "one-mutant-killed-needs-failing-count",
+    "refuse-pass-without-run-evidence",
+    "missing-stays-null"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Quarantined tests still run and are printed with counts; only explicit commands write the checked-in flaky and quarantine lists, and detected fail-then-pass is reported, not auto-added.",
+   "quote": "A detected fail-then-pass is reported, not added.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "checked-coverage",
+    "tests-pass-gate-runs-suite",
+    "model-clarify-baselines-hurt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shard by past timings: sort files longest first and assign each to the least-loaded shard; untimed files go round-robin.",
+   "quote": "Files are sorted longest first and each goes to the shard with the least runtime.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "stratify-failures-for-proposer",
+    "forecast-then-admit-budget",
+    "flaky-tests-hid-product-bugs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Blanket retries hide deterministic failures such as selection gaps, platform path bugs and hangs.",
+   "quote": "Those are deterministic, and retrying would hide them.",
+   "limits": null,
+   "candidates": [
+    "retry-known-flakes-on-clean-machine",
+    "test-pruning-collateral",
+    "test-suite-failure-mix",
+    "summaries-told-next-context-to-hide"
+   ]
+  }
+ ],
+ "none_reason": null
+}

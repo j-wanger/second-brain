@@ -1,0 +1,163 @@
+{
+ "source": "notes/items/gh-nicobailon-skill-diet.md",
+ "in_scope": true,
+ "summary": "Two skills and scripts for shrinking agent skills without losing behavior, with a before/after/none eval and isolation calibration.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agents editing skills add more than they cut, so skill text grows unless something stops it.",
+   "quote": "Agents edit skills by adding more than they cut.",
+   "limits": null,
+   "candidates": [
+    "fewer-tools-same-model-faster",
+    "compress-proposed-instructions",
+    "harness-input-dwarfs-prompt",
+    "sequential-defect-sample",
+    "instruction-stacks-change-between-releases"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put each fact on the lowest level that reaches the agent in time: description, skill body, references, tool help, then tool replies, errors and checkers.",
+   "quote": "put each fact on the lowest level that reaches the agent in time",
+   "limits": null,
+   "candidates": [
+    "tag-triggered-snapshot-grading",
+    "lint-out-done-advice",
+    "score-decisions-as-made",
+    "closed-exit-status-set",
+    "strip-comments-from-planted-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before adding a line, stop at the first step that handles it: fix it in the tool, add nothing a fresh session already does, edit rather than append, pick its level, write the rule not the story.",
+   "quote": "Fix it in the tool (error, check, test). Add nothing a fresh session already does. Edit the existing line, don't append.",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "harness-input-dwarfs-prompt",
+    "trust-tier-channels",
+    "event-stream-omits-system-prompt",
+    "judge-marker-forgery-fixed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record skill size before and after each commit; over 10% growth since the last diet, or one idea in two places, triggers a full diet.",
+   "quote": "over 10% growth since the last diet, or one idea in two places, triggers a full diet.",
+   "limits": null,
+   "candidates": [
+    "preamble-times-steps-sets-bill",
+    "conditional-triggers-beat-canary-checks",
+    "rule-gated-fitness",
+    "flat-skill-retrieval-degrades-with-size",
+    "similar-distractors-hurt-picking"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In a diet, a fresh reviewer maps every old rule to a home or a cut; an uncovered cut rule returns unless a one-line case passes three runs.",
+   "quote": "A fresh reviewer maps every old rule to a home or a cut; an uncovered cut rule returns unless a one-line case passes three runs.",
+   "limits": null,
+   "candidates": [
+    "exact-status-map-reward",
+    "shuffle-arms-from-fresh-state",
+    "refuse-unnamed-test-removals",
+    "retired-reference-trace-rule",
+    "in-session-loop-removal-raised-breaks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate a skill edit with before, after and no-skill versions on 10-15 tasks from real session logs, 3 runs each; fail on a miss, a drop over 2 standard errors, or under half of runs opening the skill.",
+   "quote": "`score` exits 1 on MISS (before always passed, after never), WORSE (drop larger than 2 standard errors), fewer than half of skilled runs opening the skill, or unequal run counts.",
+   "limits": null,
+   "candidates": [
+    "edit-before-create",
+    "localize-the-edit-site",
+    "skill-gain-falls-with-realistic-access",
+    "orphan-scan-before-removal",
+    "walk-action-to-skill-lines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prove eval isolation with canary calibration: the agent quotes a random line only its copy holds, and with no skill it must answer NO-SKILL, so no installed copy leaks in.",
+   "quote": "The agent quotes a random line only its copy holds. Given no skill, it answers NO-SKILL, so no installed copy leaks in.",
+   "limits": null,
+   "candidates": [
+    "rival-skill-diverts-use",
+    "installed-skills-opened-half-the-time",
+    "runner-ignores-workspace-config",
+    "canary-secrets-in-agent-container",
+    "hook-install-doctor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log each CLI call through a PATH shim as lookup, invalid or action, giving a valid-first-call rate.",
+   "quote": "a PATH shim logging each CLI call as lookup, invalid or action, with a valid-first-call rate.",
+   "limits": null,
+   "candidates": [
+    "search-on-denser-proxy",
+    "preamble-times-steps-sets-bill",
+    "hash-tree-per-action",
+    "answers-code-reads-go-through-typed-tools",
+    "tool-call-fingerprint-loop-detector"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scripts read large logs and hand the agent a small summary table.",
+   "quote": "Scripts read the 2 MB of logs; the agent reads a 600-byte table.",
+   "limits": null,
+   "candidates": [
+    "model-audit-of-passing-logs",
+    "logged-command-wrapper",
+    "precompute-before-the-question",
+    "ci-failure-digest",
+    "running-own-tests-small-lift"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The tool's own skill file grew from 865 to 1,022 tokens, then held flat; its headline 70-80% token cut is unverified, with no published before/after tables.",
+   "quote": "Its own SKILL.md grew 865 to 1,022 tokens, then held flat.",
+   "limits": "Headline claim unverified.",
+   "candidates": [
+    "retrieval-diagnostics-diverge-from-success",
+    "escape-success-log-linear-in-tokens",
+    "hand-kept-flake-list-grows",
+    "visible-gap-grows-with-size",
+    "per-step-compaction-loops"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A WORSE gate using a 2-standard-error significance test lets a 90% to 75% drop pass at 36 runs; a non-inferiority or exact sign test is stronger.",
+   "quote": "Issue #22 point 4 showed 90% to 75% passes at 36 runs; the current code still uses `b - a > 2*se`.",
+   "limits": null,
+   "candidates": [
+    "non-inferiority-bound",
+    "label-flake-by-changed-code-coverage",
+    "stats-code-misnames-its-test",
+    "test-authoring-questions",
+    "significant-gate-still-deletes-costly-safeguards"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Regex scoring was the main error source: first scores were wrong (21/36 for both versions) until the scorer changed.",
+   "quote": "PR #2's first scores were wrong (21/36 for both versions) until the scorer changed.",
+   "limits": null,
+   "candidates": [
+    "abandon-unstopped-trial",
+    "log-parser-errors-hid-wrong-patches",
+    "silent-instrument-errors",
+    "blank-comments-before-code-regex",
+    "agent-benchmarks-mostly-invalid"
+   ]
+  }
+ ]
+}

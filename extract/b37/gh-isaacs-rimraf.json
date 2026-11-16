@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/gh-isaacs-rimraf.md",
+ "in_scope": true,
+ "summary": "rimraf, a Windows-aware recursive delete library, read for how to handle busy-folder test cleanup flakes, plus Node fs.rm retry behaviour.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Retries absorb only short holds on a file; no delete retry can beat a live process, so the fix is to wait for the holding process to end and then delete once.",
+   "quote": "rimraf's 200 ms budget says what retries are for: a short hold. No delete library can beat a live process.",
+   "limits": null,
+   "candidates": [
+    "four-field-experience-record",
+    "retry-only-on-the-cause",
+    "no-unbounded-waits-unattended",
+    "off-machine-dead-mans-switch"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not raise retry counts to outlast a live process holding a resource; that is a quiet retry to green that hides the flake.",
+   "quote": "Do not raise `maxRetries` to outlast a live process. That is a quiet retry to green",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "retry-known-flakes-on-clean-machine",
+    "crashes-never-forgiven-by-retry",
+    "rule-in-the-cache-key"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not move held folders aside in tests; it turns a held folder into hidden junk and hides the signal needed to fix the test that left a process running.",
+   "quote": "Do not use move-aside in tests. It turns a held folder into hidden junk in the temp folder. That hides the signal decision 1 needs.",
+   "limits": null,
+   "candidates": [
+    "ci-failure-digest",
+    "weakened-tests-hide-planted-bug",
+    "agents-flag-humans-confirm-task-audit",
+    "tests-passed-claim-raised-false-accepts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify cleanup failures by error code: EBUSY after the test exits points at a surviving child, EPERM at a read-only file, ENOTEMPTY at delete-pending entries.",
+   "quote": "EBUSY after the file exits points at a surviving child. EPERM points at a read-only file. ENOTEMPTY points at delete-pending entries.",
+   "limits": null,
+   "candidates": [
+    "crashes-never-forgiven-by-retry",
+    "classify-repeats-before-comparing",
+    "flaky-tests-are-common",
+    "count-only-failures-the-change-caused"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each test file its own temp folder through TMP, TEMP and TMPDIR, and let the runner remove it after the file exits, with retries, reporting failures by file.",
+   "quote": "gives each test file its own TMP, TEMP and TMPDIR. It removes that folder after the file exits, with retries, and reports failures by file.",
+   "limits": null,
+   "candidates": [
+    "edit-flags-were-cleanup",
+    "temp-index-tree-snapshot",
+    "collected-equals-executed",
+    "runner-ignores-workspace-config"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry a busy delete only for transient codes (EBUSY, EMFILE, ENFILE) and only when the error names the exact path being removed, with a short bounded backoff.",
+   "quote": "retries only EBUSY, EMFILE and ENFILE. It retries only when the error names the exact path being removed",
+   "limits": null,
+   "candidates": [
+    "second-implementation-differs-on-purpose",
+    "bounded-recent-memory",
+    "fault-versus-bad-answer",
+    "stamp-attempt-of-budget"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In Node 24 rmSync, retryDelay is passed in the wrong unit, so a 100 ms delay becomes zero and retries run back to back.",
+   "quote": "A 100 ms delay becomes zero, so retries run back to back.",
+   "limits": "Read in source, not run; Windows unit fixed on Node main 2026-08-20, POSIX still truncates; which release carries the fix is unverified.",
+   "candidates": [
+    "record-first-failure-before-retry",
+    "retry-known-flakes-on-clean-machine",
+    "loops-over-parallelize-serial-work",
+    "offline-dependency-closure"
+   ]
+  }
+ ],
+ "none_reason": null
+}

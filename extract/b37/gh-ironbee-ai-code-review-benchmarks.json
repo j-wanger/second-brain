@@ -1,0 +1,176 @@
+{
+ "source": "notes/items/gh-ironbee-ai-code-review-benchmarks.md",
+ "in_scope": true,
+ "summary": "A raw single-call LLM code review benchmark (50 PRs, three passes, cross-family judge panel) with published replies, verdicts and costs.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "For a raw single-call LLM reviewer, raising effort (low, default, xhigh) gave no significant F2 gain (62.1, 61.9, 60.4, one tie group) while precision fell (46, 40, 33) and cost and time rose.",
+   "quote": "Claude Opus 5.5 at low, default and xhigh: F2 62.1, 61.9, 60.4, one tie group. Precision 46, 40, 33.",
+   "limits": "Single raw calls on public PRs possibly in training data, incomplete goldens; a tool-using reviewer may respond to effort differently (inferred).",
+   "candidates": [
+    "effort-regressions-were-rerun-noise",
+    "effort-change-flipped-by-model",
+    "review-ensemble-gain-raised-volume",
+    "priciest-rarely-on-frontier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Higher reviewer effort mostly added speculative 'test gap' findings: they grew from 48 to 155 while their precision dropped from 42% to 20%.",
+   "quote": "Opus \"test gap\" findings grow from 48 to 155 across those levels; their precision drops from 42% to 20%.",
+   "limits": "Same benchmark limits: raw calls, public PRs, incomplete goldens.",
+   "candidates": [
+    "first-attempt-and-twin-runs",
+    "anchored-evaluators-beat-fixed",
+    "no-effort-not-cheapest",
+    "effort-raises-answer-lookup"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A smaller model at low effort matched or beat the larger one as a raw reviewer: Sonnet 5.5 low scored F2 64.4 at $0.14 per PR.",
+   "quote": "Sonnet 5.5 low scores 64.4 at $0.14.",
+   "limits": "Raw single-call reviews on one 50-PR set.",
+   "candidates": [
+    "cheap-samples-beat-one-strong",
+    "significant-gate-still-deletes-costly-safeguards",
+    "adaptive-compute-4x-cheaper",
+    "test-aware-mutant-generation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reviewer model choice matters for critical bugs: one builder model's critical-issue recall as reviewer was 31-53% against another model's 69-81%.",
+   "quote": "Critical-issue recall is 31-53%, against Opus's 69-81%.",
+   "limits": "Raw single-call reviews on one 50-PR set.",
+   "candidates": [
+    "review-ensemble-gain-raised-volume",
+    "comment-leak-hid-equivalence",
+    "pbt-prompt-doubled-bug-recall",
+    "grade-review-by-fix-outcome"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Run-to-run noise is large: identical passes moved one configuration's F2 by a median 2.6 points, at most 7.5, so single-run rankings are unreliable.",
+   "quote": "Identical passes moved one configuration's F2 by a median 2.6 points, at most 7.5.",
+   "limits": null,
+   "candidates": [
+    "edit-site-and-repeat-runs-ablation",
+    "score-cache-keyed-by-context",
+    "evolved-skills-raised-qa-scores",
+    "step-accuracy-not-loop-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Structured-output format failures are rare and a bounded re-ask clears nearly all: 121 of 7,980 reviews (1.5%) needed a re-ask; two stayed unread, both cut at the output cap.",
+   "quote": "121 of 7,980 reviews (1.5%) needed a format re-ask; two stayed unread, both cut at the cap.",
+   "limits": null,
+   "candidates": [
+    "bounded-correction-rounds",
+    "bounded-resume-packet",
+    "report-patch-applicability-apart",
+    "structured-validation-feedback"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM-judge 'false positives' against incomplete goldens are often real: of 48 checked by hand, 16 were real issues.",
+   "quote": "Of 48 panel \"false positives\" checked by hand, 16 were real.",
+   "limits": "Hand check of 48 only.",
+   "candidates": [
+    "solver-refinement-trades-error-types",
+    "confirmed-hack-rule",
+    "hack-judge-too-few-positives",
+    "swe-bench-passes-leak-or-weak"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Key every eval record by prompt hash, parameters and provider pin; re-run a mismatching record rather than mixing it, and resume rather than restart.",
+   "quote": "Each record stores prompt hash, parameters and provider pin; a mismatch is re-run, never mixed.",
+   "limits": null,
+   "candidates": [
+    "stop-reuse-at-first-input-mismatch",
+    "score-cache-keyed-by-context",
+    "pin-the-verifier",
+    "paths-as-policy-parameters"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge with a panel of three models from families other than the model under test, deciding by two-of-three vote.",
+   "quote": "Three judges outside the model's family vote, two of three (`vote.py`).",
+   "limits": "Costly: $280-330 per pass.",
+   "candidates": [
+    "pickers-plateau-below-coverage",
+    "cross-family-skeptic-proposes-only",
+    "judges-favor-own-output",
+    "injected-bugs-pass-as-historical"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parse model JSON with a ladder: whole text, fences stripped, widest brace span, then the last object holding the expected key; salvage each complete item.",
+   "quote": "Parse ladder (`prompt.py`): whole text, fences stripped, widest brace span, then the last object holding `findings`.",
+   "limits": "The note warns lenient 'last JSON object wins' parsing suits scoring but could accept an unintended verdict in a gate.",
+   "candidates": [
+    "unparseable-output-is-error-not-zero",
+    "structured-validation-feedback",
+    "parse-and-dedupe-model-mutants",
+    "condense-command-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check verdict values against an allowed set, never by truthiness; a judge's string \"false\" otherwise counts as a match.",
+   "quote": "Keep acceptance strict; check verdict words against an allowed set, never by truthiness.",
+   "limits": null,
+   "candidates": [
+    "shape-check-after-decode",
+    "cross-family-skeptic-proposes-only",
+    "verdict-consistency-checks",
+    "holm-across-round-comparisons"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a reply truncated at the output cap as empty, not as a partial answer.",
+   "quote": "A reply cut at the output cap counts as empty.",
+   "limits": null,
+   "candidates": [
+    "fail-loud-on-truncated-reply",
+    "loading-probe-tokens",
+    "matched-compute-claim-unverified",
+    "cap-output-with-removed-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a verdict cannot be read, make one follow-up call asking only for the verdict line in the same round, keeping acceptance strict.",
+   "quote": "Add one follow-up call asking only for the verdict line, on the same round.",
+   "limits": "Proposed by the note, not measured.",
+   "candidates": [
+    "cut-instead-question-on-fixes",
+    "code-picks-sites-model-fills",
+    "record-marks-own-completion",
+    "unparseable-output-is-error-not-zero"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After each pipeline pass, count successes against expected outcomes, because a step can fall back silently.",
+   "quote": "They count successes against expected outcomes after each pass, because a step fell back silently.",
+   "limits": null,
+   "candidates": [
+    "assert-served-model",
+    "audited-fallback-after-holds",
+    "visible-test-literals-in-code",
+    "generator-plus-checker"
+   ]
+  }
+ ],
+ "none_reason": null
+}

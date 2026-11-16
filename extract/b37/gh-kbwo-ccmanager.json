@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/gh-kbwo-ccmanager.md",
+ "in_scope": true,
+ "summary": "ccmanager, a manager for many parallel interactive coding-agent sessions that detects busy/waiting/idle by reading the terminal screen, with state hooks and crash restore.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Infer an interactive agent's state by reading the last rendered terminal lines for prompt patterns, and declare idle only after 1.5 s of unchanged screen to avoid false idles.",
+   "quote": "Otherwise idle, but only after 1.5 s of unchanged screen, a workaround for false idles.",
+   "limits": null,
+   "candidates": [
+    "reread-before-injecting",
+    "multi-source-liveness",
+    "persist-state-before-context-loss",
+    "agent-rpc-over-pipes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Screen-reading state detection is brittle: one detector took 21 commits with two revert pairs in seven months, and its test file is 1,171 lines for a 254-line detector.",
+   "quote": "`claude.ts` has 21 commits from 2026-01-03 to 2026-08-10, including two revert pairs (#268/#269 and #277/#279/#281) and the debounce workaround.",
+   "limits": "One repo.",
+   "candidates": [
+    "grader-mutation-outcome-classes",
+    "structured-validation-feedback",
+    "broken-environment-judge-inputs",
+    "blind-retries-of-stalled-agent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Derive agent state from structured signals such as exit codes, events and files rather than scraping the agent's UI.",
+   "quote": "exit codes, events and files are cheaper and stable.",
+   "limits": null,
+   "candidates": [
+    "bounded-resume-packet",
+    "stall-slot-for-untried-component",
+    "generator-plus-checker",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A harness that infers state from streamed output needs a quiet window (debounce) before declaring idle.",
+   "quote": "A harness that infers state from streamed output needs a debounce.",
+   "limits": null,
+   "candidates": [
+    "multi-source-liveness",
+    "no-unbounded-waits-unattended",
+    "precompute-before-the-question",
+    "score-added-tests-on-missed-mutants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fire a configured shell command only on agent state transitions, passing old state, new state and session id in the environment; a failed hook is logged and ignored.",
+   "quote": "It runs the shell command configured for the new state with `CCMANAGER_OLD_STATE`, `CCMANAGER_NEW_STATE`, `CCMANAGER_SESSION_ID` and the branch in the environment.",
+   "limits": null,
+   "candidates": [
+    "reread-before-injecting",
+    "exact-model-input-per-step",
+    "build-on-what-the-workspace-holds",
+    "require-actions-for-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Crash-safe session restore: write the session file atomically (re-read, temp file, rename), record an owner pid, and skip records whose owner is alive or whose worktree is gone.",
+   "quote": "skips records whose owner is still alive (`process.kill(pid, 0)`, with EPERM counted as alive) and records whose worktree is gone.",
+   "limits": null,
+   "candidates": [
+    "mutate-owner-confirm-red",
+    "score-file-via-exit-trap",
+    "merge-lessons-keep-exact-names",
+    "pure-function-selection-rules"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A model judge at a permission boundary can fail open: treating a successful parse as a verdict let an undefined field read as falsy and auto-approve; mocked outputs hid it.",
+   "quote": "The tests mock stdout as a bare `{\"needsPermission\":false}`, so they cannot catch this. A successful parse was treated as a verdict.",
+   "limits": "Inferred from code, not run.",
+   "candidates": [
+    "deterministic-memory-validator",
+    "fixed-boundary-over-approvals",
+    "unparsed-command-fails-closed",
+    "reviewer-has-no-write-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ask for a verdict through a JSON schema, accept only a present enum value, treat anything else as unread, and pin the test with a recorded real CLI output, not a hand-written mock.",
+   "quote": "Accept only a present enum value, and treat anything else as unread. Pin it with one recorded real CLI output, not a hand-written mock",
+   "limits": "Proposed; schema output on long tool-using reviews is untested.",
+   "candidates": [
+    "verdict-consistency-checks",
+    "answers-code-reads-go-through-typed-tools",
+    "proposal-schema-with-evidence-ids",
+    "renderer-dropped-tool-calls"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tests that pin upstream UI strings are costly: each upstream wording change costs a code edit plus a test edit.",
+   "quote": "Each upstream wording change costs a code edit plus a test edit.",
+   "limits": null,
+   "candidates": [
+    "library-as-time-series-eval",
+    "grader-mutation-outcome-classes",
+    "marker-strings-graded-by-grep",
+    "test-defenses-against-adaptive-attackers"
+   ]
+  }
+ ],
+ "none_reason": null
+}

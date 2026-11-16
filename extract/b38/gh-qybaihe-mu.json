@@ -1,0 +1,200 @@
+{
+ "source": "notes/items/gh-qybaihe-mu.md",
+ "in_scope": true,
+ "summary": "A study of mu, a pi fork that routes about 40 small agent decisions to a small judge model with shadow modes, strict parsing and a verdict ledger.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Hand an agent's many small yes/no decisions to a cheap judge model returning probabilities, and log every verdict so a decision point earns the right to act.",
+   "quote": "mu hands each call to a small \"judge\" model that returns probabilities, and logs every verdict so a call can earn the right to act.",
+   "limits": null,
+   "candidates": [
+    "live-proof-for-critical-verdict",
+    "flips-to-reverse-margin",
+    "strong-model-writes-frozen-harness",
+    "per-edit-judge-mostly-false-blocks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each decision point off, shadow (asked and logged, fallback used) and active modes; promote to active only on numbers from real sessions.",
+   "quote": "Three modes per point: off, shadow (asked and logged, fallback used) and active.",
+   "limits": null,
+   "candidates": [
+    "funded-candidate-wealth",
+    "shadow-then-rollback",
+    "fact-lifecycle-gate",
+    "retry-flag-never-set"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Three-zone policy on judge probabilities: at least 0.8 is yes, at most 0.2 is no, the middle is unsure and falls to the default.",
+   "quote": "p >= 0.8 is yes, p <= 0.2 is no, and the middle is \"unsure\", which falls to the default.",
+   "limits": null,
+   "candidates": [
+    "approve-policy-change-by-new-findings",
+    "taxonomy-checklist-for-judge",
+    "bayesian-bootstrap-promotion-gate",
+    "isolation-probe-controls"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every closed-choice question to a judge must include an escape option (none, other, unclear, unknown), enforced at load time.",
+   "quote": "Every choice question must carry an escape option (none, other, unclear, unknown). `defineDecision` throws at load time without one.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "stale-use-probe",
+    "phase-scoped-network",
+    "escape-hatch-cuts-cheating"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parse judge output strictly as one JSON object checked against types and options; any gap is a typed error that yields an explicit, logged fallback.",
+   "quote": "The parser checks each answer against its type and option set and throws `invalid_response` on any gap.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "tee-before-parse",
+    "grader-mutation-outcome-classes",
+    "split-kills-explicit-implicit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cascade judges cheapest first, escalating only uncertain questions; per-judge profiles list untrusted capabilities, which get a neutral answer read as unsure.",
+   "quote": "cheapest judge first, and only uncertain questions go to the next tier.",
+   "limits": null,
+   "candidates": [
+    "grading-cascade",
+    "spec-first-then-mutants-verifier",
+    "tag-claims-untrusted-facts-harness",
+    "interactive-judge-resisted-padding"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store the user's actual answer beside each logged verdict as a calibration label.",
+   "quote": "the user's actual answer is stored beside it as a calibration label.",
+   "limits": null,
+   "candidates": [
+    "verdict-carries-its-counts",
+    "trivial-baseline-beside-skewed-scores",
+    "integrity-verdict-beside-outcome",
+    "compaction-launders-forged-user-lines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Golden files generated from fixed inputs pin prompt wording and policy; a change fails tests until the spec version is bumped, keeping logged results comparable.",
+   "quote": "A wording or policy change fails the test until the spec's version is bumped.",
+   "limits": null,
+   "candidates": [
+    "freeze-the-evolvable-surface",
+    "pin-result-to-item-version",
+    "writable-roots-in-candidate-identity",
+    "pin-metric-tool-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Send a run back when it ends announcing a next step instead of doing it, at most twice.",
+   "quote": "a run ending on \"Let me run the tests next\" is sent back, at most twice",
+   "limits": null,
+   "candidates": [
+    "bounded-correction-rounds",
+    "stop-on-repeated-failure-signature",
+    "trim-by-what-the-next-step-used",
+    "agreement-held-by-next-actions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decide turn completion mostly from harness facts: files edited and whether a command ran after the last edit.",
+   "quote": "harness facts decide most of it: files edited, whether a command ran after the last edit",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "staged-activation-with-repair-base",
+    "per-edit-judge-mostly-false-blocks",
+    "facts-from-evidence-shapes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rule-only test-log folding with lossless back-references cut log size 40% on Jest, 6-9% on Vitest, 19.5% across 71 logs.",
+   "quote": "Their numbers: 40% cut on Jest, 6-9% on Vitest, 19.5% across 71 logs.",
+   "limits": "Authors' numbers; not reproduced.",
+   "candidates": [
+    "knowledge-moves-between-layers",
+    "lossless-trace-interning",
+    "rule-file-layout-no-effect",
+    "text-log-parsing-misattributes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "mu scored 68.2% vs pi 58.7% on Terminal-Bench 2.1 (88 tasks x 3), but control version differs, many non-judge features ship, and no per-point ablation exists.",
+   "quote": "Terminal-Bench 2.1, mu 68.2% against pi 58.7% (+9.5 points, interval +3.8 to +15.2), 88 tasks x 3 attempts.",
+   "limits": "Confounded; no single decision point can be credited. Not reproduced.",
+   "candidates": [
+    "nop-oracle-controls-found-nothing",
+    "distilled-skill-beats-cleaned-traces",
+    "policy-ablation-differs-by-domain",
+    "zero-tests-scored-resolved"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Small judge models compress probabilities and need per-capability trust lists.",
+   "quote": "mu's docs say small judges compress probabilities and need per-capability trust lists.",
+   "limits": "Authors' docs; unmeasured here.",
+   "candidates": [
+    "trust-gate-project-skills",
+    "threshold-triggered-compression",
+    "per-edit-judge-mostly-false-blocks",
+    "critical-tests-fell-across-models"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fail-open is acceptable only when the fallback is the host's normal behaviour; a gate guarding main must fail closed.",
+   "quote": "A land must fail closed.",
+   "limits": null,
+   "candidates": [
+    "near-identical-pair-fixture",
+    "test-authoring-questions",
+    "seed-workspace-from-committed-head",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log each guard firing in shadow mode and cut guards that never change an outcome over a fixed window.",
+   "quote": "Guards that never change an outcome over a set window get cut.",
+   "limits": "Proposed, not built.",
+   "candidates": [
+    "shadow-runs-on-live-sample",
+    "fixed-note-per-non-evidence-outcome",
+    "shadow-then-rollback",
+    "dry-run-rule-over-history"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retire a memory lesson that is often recalled but never followed.",
+   "quote": "retires a lesson often recalled and never followed",
+   "limits": null,
+   "candidates": [
+    "promote-memory-by-distinct-people",
+    "constraints-recalled-yet-broken",
+    "retire-doc-lines-by-failure-log",
+    "note-is-a-bet"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/gh-max-sixty-worktrunk.md",
+ "in_scope": true,
+ "summary": "A Rust CLI that runs several coding agents in parallel git worktrees, studied mainly for its lean CI and test rules.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Run each parallel coding agent in its own git worktree, addressed by branch name.",
+   "quote": "Running 5-10 coding agents at once, each in its own git worktree, addressed by branch name.",
+   "limits": null,
+   "candidates": [
+    "fresh-clone-for-agent-replay",
+    "worktree-hook-never-runs",
+    "temp-index-tree-snapshot",
+    "history-filters-dropped-runs",
+    "gate-in-worktree-before-cleanup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run coverage-based test selection advisory beside the full suite and promote it only after a sustained stretch where it never missed a failure the full suite caught.",
+   "quote": "flip only after a sustained stretch where selection never missed a failure the full suite caught.",
+   "limits": "Named blind spots: non-code inputs read as data, build config, proc macros.",
+   "candidates": [
+    "planned-denominator-strict-variant",
+    "in-run-retry-flake-definition-misses",
+    "fatal-and-advisory-leak-scan",
+    "static-test-selection-against-run-all",
+    "report-rare-class-miss-rate"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Coverage- or import-based test selection misses tests whose inputs are non-code files read as data, build config or macros.",
+   "quote": "The blind spots are named: non-code inputs read as data, build config, proc macros.",
+   "limits": null,
+   "candidates": [
+    "label-flake-by-changed-code-coverage",
+    "static-test-selection-against-run-all",
+    "orphan-scan-before-removal",
+    "holdout-split-misses-heuristics",
+    "selector-blind-to-resource-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "CI and the developer invoke the same named gate, so local checks and CI cannot drift apart.",
+   "quote": "CI runs `wt hook pre-merge --yes insta`, the same named gate a developer runs locally",
+   "limits": null,
+   "candidates": [
+    "regression-gate-on-base-passes",
+    "deny-list-sandbox-leaked-answer",
+    "retrieval-gate-named-rejections",
+    "promote-memory-by-distinct-people",
+    "survivor-triage-allows-unresolved"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A CI consumer acts only on terminal verdicts (success, failure, timeout, startup failure) and ignores cancelled runs, applying verdicts in order per branch.",
+   "quote": "Cancelled runs are ignored because \"most completions are runs a newer commit cancelled\".",
+   "limits": null,
+   "candidates": [
+    "cache-was-most-of-the-bill",
+    "wait-on-events-not-timers",
+    "install-without-lifecycle-scripts",
+    "retry-counts-only-if-rerun-ran",
+    "review-planned-from-head-sha"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skip platform-specific tests with a declared skip or feature flag, never a runtime early return, which records a pass without running anything.",
+   "quote": "Use a feature flag, never a runtime early return, because an early return records a pass without running anything.",
+   "limits": null,
+   "candidates": [
+    "metric-returns-feedback",
+    "run-only-covering-tests-per-mutant",
+    "stats-code-misnames-its-test",
+    "find-pseudo-tested-methods",
+    "deterministic-mutant-acceptance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Do not retry flaky tests; fix the shared cause of flakes.",
+   "quote": "no retries; fix the shared cause of flakes.",
+   "limits": null,
+   "candidates": [
+    "retry-known-flakes-on-clean-machine",
+    "in-run-retry-flake-definition-misses",
+    "flaky-tests-hid-product-bugs",
+    "tests-own-their-data",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Source-scanning test guards panic on unreadable files and return a visited count, so an empty scan cannot pass silently.",
+   "quote": "Source-scan guards panic on unreadable files and return a visited count",
+   "limits": null,
+   "candidates": [
+    "prepush-guard-fails-open",
+    "guard-fails-closed",
+    "obligations-before-prohibitions",
+    "assert-removal-moved-mutation-not-coverage",
+    "recurring-class-scan-replayed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail CI when the test suite leaves files in the working tree.",
+   "quote": "CI fails if tests leave files in the working tree.",
+   "limits": null,
+   "candidates": [
+    "collected-equals-executed",
+    "diff-against-starter-tree",
+    "more-hidden-tests-fewer-spurious-passes",
+    "labelled-decision-replay",
+    "tag-triggered-snapshot-grading"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write one test per belief, at the cheapest boundary that proves it.",
+   "quote": "One test per belief, at the cheapest boundary that proves it.",
+   "limits": null,
+   "candidates": [
+    "store-produced-and-delivered",
+    "test-authoring-questions",
+    "cheapest-run-passed-more",
+    "no-effort-not-cheapest",
+    "best-per-goal-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mark agent status (working/waiting) from the settled event rather than the end event, because the harness may retry or compact after end; a marker list answers what needs attention without a daemon.",
+   "quote": "It uses `agent_settled`, not `agent_end`, because pi may retry or compact after `agent_end`.",
+   "limits": null,
+   "candidates": [
+    "harness-marker-audit",
+    "scope-decided-by-base",
+    "self-written-lessons-rarely-change-behavior",
+    "rule-placement-compliance",
+    "stop-hook-gate-with-release"
+   ]
+  }
+ ]
+}

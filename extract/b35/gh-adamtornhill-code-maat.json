@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/gh-adamtornhill-code-maat.md",
+ "in_scope": true,
+ "summary": "Note on Code Maat, a tool computing change coupling, hotspots and code age from version-control logs, with a reimplementation run on one repo.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Version history shows what a code snapshot cannot: which parts cost most to change and which files are secretly bound together.",
+   "quote": "A snapshot cannot show which parts cost most to change, or which files are secretly bound together; history can.",
+   "limits": null,
+   "candidates": [
+    "diff-persistent-state",
+    "fork-state-per-stage",
+    "guarded-failed-part-rerun",
+    "evaluate-memory-over-time",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Change coupling: each pair of files in a commit gains a shared revision; degree is shared revisions over the mean of the two files' revision counts x 100, dropping commits over 30 files and needing 5 shared revisions and degree 30.",
+   "quote": "Degree = shared revisions / mean of the two files' revision counts x 100. Default filters: drop commits over 30 files, need 5 revisions, 5 shared revisions and degree 30 or more.",
+   "limits": null,
+   "candidates": [
+    "paired-replay-every-pair-wins",
+    "untracked-file-changed-merge-result",
+    "approval-names-head-sha",
+    "pin-every-input-to-a-commit",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Analyse from log text alone: parse git log numstat output into one row per changed file per commit, never opening the repo or running its code.",
+   "quote": "Input is `git log --numstat` text you generate (`parsers/git2.clj`); it never opens the repo or runs its code.",
+   "limits": null,
+   "candidates": [
+    "guard-blind-to-metadata",
+    "run-log-as-git-notes",
+    "split-task-payload-by-side",
+    "tee-before-parse",
+    "reviewer-has-no-write-tools"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A test that keeps changing together with the prose it pins checks wording, not behaviour.",
+   "quote": "Such a test checks wording, not behaviour (inferred).",
+   "limits": "Inferred.",
+   "candidates": [
+    "check-wording-caused-complaints",
+    "per-check-and-union-kill-score",
+    "mutate-task-parameters",
+    "generated-tests-mostly-structural",
+    "hand-notes-hold-what-rarely-changes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check a hand-kept list of files that must not be edited concurrently against a coupling run, which finds co-changing files missing from it.",
+   "quote": "A one-off coupling run could check that hand-kept list (inferred).",
+   "limits": "Inferred.",
+   "candidates": [
+    "guard-first-skill-read",
+    "headroom-check-before-power-run",
+    "hand-notes-hold-what-rarely-changes",
+    "hand-kept-flake-list-grows",
+    "hash-grading-files-at-setup"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "History analysis cannot find cold files: it sees only files in the log and knows nothing of callers, so a cut list needs tracked files minus the log, then a reference check.",
+   "quote": "Code Maat cannot find these: it sees only files in the log and knows nothing of callers.",
+   "limits": null,
+   "candidates": [
+    "untracked-file-changed-merge-result",
+    "declared-evidence-kinds",
+    "history-dominates-search-hits",
+    "classify-leaks-by-channel",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Treat coupling and hotspot metrics as leads; someone reads each pair before anything is cut.",
+   "quote": "Treat the output as leads; the README says metrics \"never lie (except when they do)\". Someone reads each pair before anything is cut.",
+   "limits": null,
+   "candidates": [
+    "reread-before-each-write",
+    "allowlisted-commit-identity",
+    "surprising-pass-trigger",
+    "inline-text-cut-file-reads",
+    "known-failures-with-retire-when"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter source-to-test pairs from coupling output, since code is committed with its test and those pairs top the raw list.",
+   "quote": "Filter source-to-test pairs; builders commit code with its test, so those pairs top the raw list.",
+   "limits": null,
+   "candidates": [
+    "leaderboard-top-cannot-be-ordered",
+    "output-vote-filter",
+    "self-play-difficulty-filter",
+    "never-larger-than-raw",
+    "one-test-pair-coverage-control"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Grouping commits by a time window merges unrelated work when commit rates are high.",
+   "quote": "Skip the time window. nana-pi averages about 80 commits a day, so a one-day window merges unrelated lanes.",
+   "limits": null,
+   "candidates": [
+    "lesson-adds-work-on-unrelated-tasks",
+    "full-suite-once-on-merge-commit",
+    "pin-every-input-to-a-commit",
+    "admit-after-two-sightings",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Show a coding agent the files that historically co-change with the one it is editing, after its first edit.",
+   "quote": "\"files that historically co-change with the one being edited\" is a possible builder gene, shown after the first edit.",
+   "limits": "Unmeasured; needs history.",
+   "candidates": [
+    "repair-tasks-instructions-first",
+    "edit-ledger-for-proposer",
+    "hash-tree-per-action",
+    "observed-coding-reward-hacks",
+    "dont-edit-tests-prompt-ignored"
+   ]
+  }
+ ],
+ "none_reason": null
+}

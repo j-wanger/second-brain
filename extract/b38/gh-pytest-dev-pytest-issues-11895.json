@@ -1,0 +1,106 @@
+{
+ "source": "notes/items/gh-pytest-dev-pytest-issues-11895.md",
+ "in_scope": true,
+ "summary": "A study of pytest issue 11895 and follow-ups: Windows 8.3 short vs long path mismatch and the evolution of a text-then-identity path comparison.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Comparing paths by spelling broke on Windows runners: the 8.3 temp path never equalled the long spelling, so pytest collected 0 tests.",
+   "quote": "The 8.3 spelling never equalled the long spelling, so pytest collected 0 tests.",
+   "limits": "Windows only.",
+   "candidates": [
+    "settings-call-silently-dropped",
+    "benign-runs-drift-only",
+    "seccomp-closes-side-channels",
+    "enforce-no-network-by-principal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare paths by text first and only on mismatch fall back to a no-follow file-identity check (lstat samestat), rewriting neither path.",
+   "quote": "Text compare first, identity second, no rewrite of either path.",
+   "limits": null,
+   "candidates": [
+    "edit-late-validate-more-across-agents",
+    "guard-blind-to-metadata",
+    "audited-fallback-after-holds",
+    "hidden-affordance-cases-unsolved"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A link-following identity check (`samefile`) matched a linked temp folder twice, so tests ran twice, reported within a week of release.",
+   "quote": "That follows symlinks and junctions, so a linked temp folder matched twice and tests ran twice (issue 12039, within a week of release).",
+   "limits": null,
+   "candidates": [
+    "open-agent-dirs-by-descriptor",
+    "refuse-out-of-bounds-written-test",
+    "allowlisted-commit-identity",
+    "export-regular-files-with-manifest"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On volumes reporting file ID 0, identity comparison failed open: passing one test file collected all 961 tests.",
+   "quote": "Passing one test file collected all 961 tests. That is a fail-open.",
+   "limits": "WinFsp/sshfs-win mounts.",
+   "candidates": [
+    "guard-fails-closed",
+    "guard-blind-to-metadata",
+    "context-injection-failure-fails-run",
+    "effective-size-per-comparison",
+    "scope-decided-by-base"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a zero file ID as unknown, never a match: return false when either ID is 0 and leave text comparison in charge.",
+   "quote": "PR 14865 returns False when either file ID is 0 and leaves plain text comparison in charge",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "guard-blind-to-metadata",
+    "allowlisted-commit-identity",
+    "skill-layout-gap-within-noise",
+    "single-run-comparison-error-rates"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Running an identity fallback per non-matching candidate is costly: one repo measured 44,377 lstat calls; collection went from 22.4 s to 11.8 s with a workaround.",
+   "quote": "One repo measured 44,377 calls; collection went from 22.4 s to 11.8 s with a workaround.",
+   "limits": "Issue still open; one repo.",
+   "candidates": [
+    "validity-gate-before-scoring",
+    "run-cost-varies-2x",
+    "audited-fallback-after-holds",
+    "wait-on-events-not-timers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A regression test checks its own precondition and fails on CI (skips locally) when it is unmet, so it cannot quietly stop testing the case it pins.",
+   "quote": "If `mkdtemp()` returns no `~`, it fails on CI and skips locally. The test cannot quietly stop testing the short-path case.",
+   "limits": null,
+   "candidates": [
+    "tests-own-their-data",
+    "swallowed-exception-voided-check",
+    "obligations-before-prohibitions",
+    "context-imports-silently-dropped"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A platform-gated fallback is tested only by that platform's CI leg; other legs never execute it, a blind spot.",
+   "quote": "A win32-only fallback is tested only by the Windows leg. pytest's macOS and Linux runs never execute it.",
+   "limits": null,
+   "candidates": [
+    "flake-record-keeps-messages",
+    "test-admission-gate",
+    "time-bound-measures-the-platform",
+    "rule-deletion-passed-sampled-gate"
+   ]
+  }
+ ],
+ "none_reason": null
+}

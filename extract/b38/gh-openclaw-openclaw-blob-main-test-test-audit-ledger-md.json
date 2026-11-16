@@ -1,0 +1,128 @@
+{
+ "source": "notes/items/gh-openclaw-openclaw-blob-main-test-test-audit-ledger-md.md",
+ "in_scope": true,
+ "summary": "A study of OpenClaw's agent-run test-audit campaign: its ledger, deletion evidence rules, owner-fault proof and test-line ratchet.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Before removing a test, break the production code it guarded, show a retained keeper test goes red, then restore the source byte for byte; this proves the contract keeps a proof.",
+   "quote": "\"Owner fault\": the agent breaks the production code the removed test guarded, shows a retained keeper goes red, then restores the source byte for byte.",
+   "limits": null,
+   "candidates": [
+    "mutate-owner-confirm-red",
+    "classify-deleted-test-on-parent",
+    "checker-sees-intent-not-code",
+    "isolation-probe-controls"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An owner-fault check caught a weak test: a wrong audio-capability rule passed the old mocked test and failed the kept real-registry test.",
+   "quote": "a wrong audio-capability rule passed the old mocked test and failed the kept real-registry test.",
+   "limits": "One PR example.",
+   "candidates": [
+    "set-cover-suite-reduction",
+    "raw-pass-rose-clean-collapsed",
+    "checker-blind-to-unencoded-demands",
+    "holdout-split-misses-heuristics"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag junk tests by pattern: self-comparisons, expected values computed by the subject, mocks supplying the asserted behavior, negative controls passing on an unrelated guard.",
+   "quote": "a list of junk patterns (self-comparisons, expected values computed by the subject, mocks supplying the asserted behavior, negative controls passing on an unrelated guard)",
+   "limits": null,
+   "candidates": [
+    "junk-test-patterns",
+    "must-and-must-not-verifiers",
+    "depth-mutation-score",
+    "behavior-contract-before-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before deleting a test record five fields: the failure it detects, non-test callers, the stronger remaining proof, why it exists, the validation command; missing evidence means no deletion.",
+   "quote": "record five fields per candidate: the failure it detects, non-test callers, the stronger remaining proof, why it exists, and the validation command. Missing evidence means no deletion.",
+   "limits": null,
+   "candidates": [
+    "deletion-ledger",
+    "footprint-misreads-crafted-edits",
+    "edit-flags-were-cleanup",
+    "incomplete-candidate-blocks-batch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After removing tests, run dead-code scans: removed tests orphan helpers and exports that ordinary PR CI misses.",
+   "quote": "After removal, run all dead-code scans, because removed tests orphan helpers and exports that ordinary PR CI misses.",
+   "limits": null,
+   "candidates": [
+    "orphan-scan-before-removal",
+    "one-off-duplicate-test-scan",
+    "delete-setup-statement-probe",
+    "hack-diff-scan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a test-pruning campaign as: baseline at a pinned SHA, lanes by production owner, read-only agents mark each test retain/repair/consolidate/delete naming remaining proof, then independent reviewers hunt contracts that lost their only proof.",
+   "quote": "Read-only agents mark every test R (retain), F (repair), C (consolidate, naming the absorber) or D (delete, naming remaining proof).",
+   "limits": null,
+   "candidates": [
+    "deletion-ledger",
+    "test-pruning-collateral",
+    "model-clarify-baselines-hurt",
+    "selective-repair"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one test-audit campaign, all three baseline failures were real bugs, and independent review found nine contracts that had lost proof.",
+   "quote": "In the Telegram campaign all three baseline failures were real bugs, and review found nine gaps.",
+   "limits": "One campaign.",
+   "candidates": [
+    "test-pruning-collateral",
+    "test-suite-failure-mix",
+    "undetected-mutants-mostly-real",
+    "llm-mutants-reproduced-real-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A test-line ratchet with per-change allocation files did not brake growth: allocation files grew from 1,045 to 2,355 in one week, and PRs reconciled ceiling raises.",
+   "quote": "Allocation files grew from 1,045 to 2,355 in one week, and two PRs \"reconcile approved inherited\" ceiling raises.",
+   "limits": "That the gate became paperwork is the author's inference.",
+   "candidates": [
+    "fix-backlog-before-blocking",
+    "ratchet-the-check",
+    "stop-hook-gate-with-release",
+    "context-edit-growth-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An in-repo prose campaign ledger maintained by agents took 118 commits in 11 days and grew from 53 KB to 93 KB in one week, after an earlier compaction to about 11 KB.",
+   "quote": "It took 118 commits in 11 days and grew from 53 KB to 93 KB in one week, after an earlier compaction to about 11 KB.",
+   "limits": null,
+   "candidates": [
+    "act-only-after-promotion",
+    "repair-in-detached-clone",
+    "harden-grader-against-agent-code",
+    "fault-versus-bad-answer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Proof ceremony was out of scale with the cut: 74 batch lines summed to about -1,170 test lines against about 6.3 million, yet each batch cited three test runs, every scan, a fresh review and dozens of CI checks.",
+   "quote": "My rough parse of 74 batch lines that state a delta sums to about −1,170 test lines (inferred, approximate). The tree holds about 6.3 million test lines.",
+   "limits": "Rough, approximate parse by the note's author.",
+   "candidates": [
+    "one-gate-zeroed-the-harness",
+    "pareto-parent-selection",
+    "independent-review-beats-self-gates",
+    "shadow-then-rollback"
+   ]
+  }
+ ],
+ "none_reason": null
+}

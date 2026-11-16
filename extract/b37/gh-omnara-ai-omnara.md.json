@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/gh-omnara-ai-omnara.md",
+ "in_scope": true,
+ "summary": "An open-source self-hostable managed agent platform built around an event log, fenced leases and crash recovery without repeating side effects.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Store every model response, tool call and result in one transaction with its timeline event; stateless workers claim one agent, run one step, save and release.",
+   "quote": "Postgres saves every model response, tool call and result in one transaction with its timeline event. Workers hold nothing",
+   "limits": null,
+   "candidates": [
+    "trigger-snapshot-is-stale",
+    "score-final-state",
+    "explore-change-run-tree",
+    "note-what-the-record-lacks",
+    "half-workers-hit-step-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Claims hold a renewed lease, and every write checks the claim's lock id, so a worker that lost its lease cannot save anything.",
+   "quote": "So a worker that lost its lease cannot save anything.",
+   "limits": null,
+   "candidates": [
+    "cache-was-most-of-the-bill",
+    "random-literals-in-planted-items",
+    "turns-tokens-did-not-predict-success",
+    "memory-pressure-warning",
+    "checkpoint-at-milestones"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On recovery, close each unfinished tool call as failed with a fixed 'outcome unknown' text and let the model decide whether to check or retry; never rerun silently.",
+   "quote": "each unfinished tool call is closed as failed with one fixed text: \"Tool call was interrupted; its external outcome is unknown.\"",
+   "limits": null,
+   "candidates": [
+    "three-outcome-tool-guardrail",
+    "truncate-old-output-with-rerun-marker",
+    "broken-environment-judge-inputs",
+    "grader-surfaces-uncertainty",
+    "llm-survivors-one-fifth-equivalent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A machine daemon dials out so the machine needs no inbound ports, and results go to a local outbox replayed until acknowledged.",
+   "quote": "Results go into a local SQLite outbox, replayed until acknowledged",
+   "limits": null,
+   "candidates": [
+    "recurring-class-scan-replayed",
+    "checksum-caught-replay-mismatch",
+    "replayable-selection-decisions",
+    "self-improvement-gains-fade-up-the-ladder",
+    "cheap-model-until-stall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Human approvals share one fixed form with Allow and Deny at fixed indexes; the first answer wins, a repeat returns 200 and a different answer 409.",
+   "quote": "The first answer wins: the same answer again returns 200, a different one returns 409",
+   "limits": null,
+   "candidates": [
+    "approval-names-head-sha",
+    "output-vote-filter",
+    "anchor-gated-evaluator-replacement",
+    "grading-cascade",
+    "exploits-start-mid-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rebuild the system prompt from config every call and never summarize it; insert the compaction summary as a labeled user message that cannot override higher instructions.",
+   "quote": "The system prompt is rebuilt from config on every call and never summarized.",
+   "limits": null,
+   "candidates": [
+    "compaction-costs-success-and-tokens",
+    "constraints-stored-outside-summary",
+    "agreement-held-by-next-actions",
+    "persist-state-before-context-loss",
+    "summary-claim-attribution-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a compaction summary prompt with fixed headings: Goal, Instructions, Progress, Relevant Artifacts, Next Steps.",
+   "quote": "The summary prompt has fixed headings: Goal, Instructions, Progress, Relevant Artifacts, Next Steps",
+   "limits": null,
+   "candidates": [
+    "compaction-costs-success-and-tokens",
+    "constraints-stored-outside-summary",
+    "agreement-held-by-next-actions",
+    "summary-claim-attribution-check",
+    "log-compaction-per-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Never parse prose for a decision; have the agent end by calling a typed tool with an enum verdict, so a malformed call fails where it can retry.",
+   "quote": "Omnara never parses prose for a decision.",
+   "limits": "The typed verdict tool is the note author's proposal.",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "tee-before-parse",
+    "text-log-parsing-misattributes",
+    "compound-terms-as-phrases",
+    "summary-claim-attribution-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test end to end with real binaries against fake model HTTP servers that script model replies.",
+   "quote": "`servicee2e` (real binaries against fake model HTTP servers)",
+   "limits": null,
+   "candidates": [
+    "nonce-on-judge-markers",
+    "judge-marker-forgery-fixed",
+    "recorded-fixtures-not-model-calls",
+    "harness-text-in-user-role",
+    "infra-deaths-scored-as-zero"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A cheap build check fails when the declared test-tier list differs from the packages that carry tagged tests.",
+   "quote": "`integration-packages-check` fails when the tier list differs from the packages that carry tagged tests.",
+   "limits": null,
+   "candidates": [
+    "report-tiers-not-ranks",
+    "structured-validation-feedback",
+    "exceptions-retire-by-check",
+    "refuse-out-of-bounds-written-test",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "CI cancels in-progress runs only for pull requests, never for main, and every job has a timeout.",
+   "quote": "CI cancels in-progress runs only for pull requests, never for main.",
+   "limits": null,
+   "candidates": [
+    "distinct-outcome-words",
+    "most-synthesized-environments-dropped",
+    "label-known-and-new-flakes",
+    "changed-lines-mostly-unrun",
+    "reread-before-each-write"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "source": "notes/items/gh-kkkkhazix-agent-autoloop.md",
+ "in_scope": true,
+ "summary": "agent-autoloop, a background loop that runs one agent round per event and pings a person only for decisions, built on a small deterministic event-log kernel.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Background agent loop: an event starts one agent round, the round exits, and a person is pinged only for a decision.",
+   "quote": "an event starts one agent round, the round exits, and a person is pinged only for a decision.",
+   "limits": null,
+   "candidates": [
+    "event-driven-capped-reminders",
+    "prior-driven-checks-cannot-fail",
+    "count-feedback-rounds",
+    "step-accuracy-not-loop-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the orchestration core deterministic: a pure decide function returns facts appended to a SQLite log, and projections rebuild from it.",
+   "quote": "`kernel/decide.ts` is a pure function returning facts; `kernel/store.ts` appends them to a SQLite log, and projections rebuild from it.",
+   "limits": null,
+   "candidates": [
+    "grader-verdict-tripwire",
+    "required-findings-only-reach-worker",
+    "reread-before-injecting",
+    "gate-in-worktree-before-cleanup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Turn an agent question into a card while no process waits; the human answer later resumes the same session.",
+   "quote": "A question becomes a card while no process waits; the answer resumes the same session.",
+   "limits": null,
+   "candidates": [
+    "generated-task-solvable-gate",
+    "answers-code-reads-go-through-typed-tools",
+    "ask-before-acting-when-ambiguous",
+    "contamination-auditor-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Receipt contract: line one of the final message is the outcome, structured requests go in a tagged fenced JSON block, and the reader returns a precise problem string.",
+   "quote": "line one of the final message is the outcome (`FAILED:`, `NOTHING:`, or a summary).",
+   "limits": null,
+   "candidates": [
+    "behavior-contract-before-test",
+    "broken-environment-judge-inputs",
+    "nonce-on-judge-markers",
+    "unprompted-cheats-hidden-in-report"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repair turn: on an unreadable receipt, resume the same session asking it to rewrite only its last message with no tools, at most 2 times, then keep the first-line outcome and notify.",
+   "quote": "an unreadable receipt resumes the same session with \"do not redo work, call no tools, rewrite only your last message\".",
+   "limits": null,
+   "candidates": [
+    "content-free-turn-control",
+    "unprompted-cheats-hidden-in-report",
+    "contrastive-spec-repair",
+    "submission-checks-as-tool-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reviewer returns a JSON findings list; empty means pass, so no verdict word is parsed, and a commit with findings is never re-reviewed.",
+   "quote": "It returns JSON `{\"findings\":[...]}`; empty means pass, so no verdict word is parsed.",
+   "limits": null,
+   "candidates": [
+    "shape-check-after-decode",
+    "verdict-from-exit-code",
+    "first-attempt-and-twin-runs",
+    "verdict-consistency-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show the reviewer a remerge diff that drops clean main merges but keeps conflict resolutions.",
+   "quote": "which drops clean main merges but keeps conflict resolutions.",
+   "limits": null,
+   "candidates": [
+    "untracked-file-changed-merge-result",
+    "pin-every-input-to-a-commit",
+    "invert-fix-real-fault-set",
+    "pre-push-range-scan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before merging, re-check head and main are unchanged; wait on the newest CI run for that head SHA and ignore runs older than a recorded run id.",
+   "quote": "The CI wait takes the newest run for that head SHA and ignores runs older than a recorded id",
+   "limits": null,
+   "candidates": [
+    "approval-names-head-sha",
+    "review-planned-from-head-sha",
+    "wait-on-events-not-timers",
+    "superseded-tip-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tier CI: docs-only changes skip, every code change runs the whole quick suite, slow tiers are gated by path; the scoper has its own tests.",
+   "quote": "Code PRs always run the whole quick suite.",
+   "limits": null,
+   "candidates": [
+    "retry-known-flakes-on-clean-machine",
+    "check-edit-boundary-on-real-diff",
+    "one-component-edit-gate",
+    "declared-precheck-list"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not select fast tests per file with a hand-kept path map; it misses tests outside the change. Use path gating only for slow tiers.",
+   "quote": "Applied per test file, it would recreate today's missed-test failure. Use it only to gate slow tiers.",
+   "limits": null,
+   "candidates": [
+    "static-test-selection-against-run-all",
+    "rule-based-test-selection",
+    "label-flake-by-changed-code-coverage",
+    "orphan-scan-before-removal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard mutation: hand-write edits that each delete one named guard and require a named test subset to catch each; the baseline must pass and syntax errors count as invalid.",
+   "quote": "34 hand-written edits, each deleting one named guard (dedupe, capacity, replay, transaction).",
+   "limits": null,
+   "candidates": [
+    "mutant-timeout-from-baseline",
+    "score-added-tests-on-missed-mutants",
+    "filter-suite-before-mutation-score",
+    "extreme-mutation-cheap-but-coarse"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Per a code comment, guard mutation showed the quick tests catch what the long runs catch.",
+   "quote": "The ci-scope comment says this method showed the quick tests catch what the long runs catch.",
+   "limits": "Claim from a code comment; no numbers given and not rerun by the note.",
+   "candidates": [
+    "estimate-campaign-before-launch",
+    "declared-precheck-list",
+    "second-implementation-differs-on-purpose",
+    "changed-lines-mostly-unrun"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test rules: each test file opens with the failures it guards, one behaviour gets one test, and no test pins numbers such as line counts.",
+   "quote": "each test file opens with the failures it guards. One behaviour gets one test. No test pins numbers such as line counts.",
+   "limits": null,
+   "candidates": [
+    "test-authoring-questions",
+    "half-trace-kept-accuracy",
+    "per-rule-compliance-falls-with-load",
+    "rewrite-invariance-test-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The reviewer gets code only and answers three questions: who else calls the changed function, is there a real-run record, does the same class exist elsewhere.",
+   "quote": "The reviewer gets code only and answers three questions: who else calls the changed function, is there a real-run record, does the same class exist elsewhere.",
+   "limits": null,
+   "candidates": [
+    "taxonomy-checklist-for-judge",
+    "pre-action-checklist",
+    "spec-first-then-mutants-verifier",
+    "recurring-class-scan-replayed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A safety rule kept only in prompt text cannot stop an agent that ignores it; agreements belong in tools.",
+   "quote": "`askFirst` is prompt text only. SECURITY.md says the hub cannot stop an agent that ignores it.",
+   "limits": null,
+   "candidates": [
+    "audit-tasks-by-defect-class",
+    "enforce-no-network-by-principal",
+    "vary-only-the-topology",
+    "lenses-stand-down-for-scanners"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/gh-prime-radiant-inc-shepherd-pr.md",
+ "in_scope": true,
+ "summary": "A study of shepherd-pr, a read-only PR settle detector and skill for shepherding agent PRs through CI and automated review.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Agent PR shepherding failed in recorded ways: hand-rolled polling loops, superseded check runs judged as current, missed in-place review edits, and a green reviewer status read as a clean review.",
+   "quote": "The commit history names the real failures: hand-rolled polling loops, superseded check runs judged as current, missed in-place review edits, and a green reviewer status read as a clean review.",
+   "limits": "Commit-history observation, not counted.",
+   "candidates": [
+    "required-findings-only-reach-worker",
+    "suite-passed-with-guard-removed",
+    "clean-context-reviewer-reports",
+    "superseded-tip-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When judging CI, keep only the newest run per check name (by run id, then start time), so a superseded cancelled run does not count.",
+   "quote": "`latest_entries` keeps only the newest entry per check name, by run id and then start time. A superseded CANCELLED run therefore does not count.",
+   "limits": null,
+   "candidates": [
+    "superseded-tip-guard",
+    "install-without-lifecycle-scripts",
+    "keep-newest-unless-clearly-worse",
+    "cache-was-most-of-the-bill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bind a wait to the head SHA it started on and end it early as `moved` if the PR head changes, so evidence is never judged for a commit the wait did not start on.",
+   "quote": "Terminal outcomes end the wait early with exit 3: `failed` (a current check failed or was cancelled), `moved` (the PR head changed under the wait), `blocked` (changes requested) and `closed`.",
+   "limits": null,
+   "candidates": [
+    "approval-names-head-sha",
+    "review-planned-from-head-sha",
+    "wait-on-events-not-timers",
+    "seed-workspace-from-committed-head"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "End every tool output line with one named next action (wait, fix, approval, enqueue, merge, re-arm, done), so the agent need not remember the protocol.",
+   "quote": "Every output line ends in `next=` with one action: wait, fix, approval, enqueue, merge, re-arm or done (`next_action`).",
+   "limits": null,
+   "candidates": [
+    "bounded-correction-rounds",
+    "agent-output-is-hostile-at-copy-out",
+    "agreement-held-by-next-actions",
+    "harness-marker-audit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Print a state line only when it changes, so a long wait costs the agent a few lines of context.",
+   "quote": "A state line prints only when it changes, so a long wait costs a few lines.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "persist-state-before-context-loss",
+    "cap-output-with-removed-count",
+    "single-harness-changes-shift-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give distinct exit codes to act-now terminal states, success, timeout or operational failure, and usage error.",
+   "quote": "Exit 0 means settled or merged. Exit 1 means timeout or operational failure. Exit 2 means a usage error.",
+   "limits": null,
+   "candidates": [
+    "reward-counts-word-in-stdout",
+    "model-audit-of-passing-logs",
+    "wait-on-events-not-timers",
+    "harness-writes-progress-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A malformed API response is an operational error, never green; unreadable policy is reported as unknown rather than assumed.",
+   "quote": "A malformed response is an operational error, never green.",
+   "limits": null,
+   "candidates": [
+    "dont-hack-prompts-reduce-not-stop",
+    "tri-state-gate-result",
+    "item-subsets-raise-variance",
+    "fit-item-response-model"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A PR-shepherding skill prescribes one push and one wait per round, green is not clean, and a checkpoint at five rounds.",
+   "quote": "`SKILL.md` carries the practice: one push and one wait per round; green is not clean; a checkpoint at five rounds.",
+   "limits": null,
+   "candidates": [
+    "review-turn-at-submit",
+    "bounded-correction-rounds",
+    "audit-loop-exits-from-ledger",
+    "ci-failure-digest"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Regex parsing of a bot reviewer's prose for severity counts was fragile: two of the last ten commits fixed severity counting.",
+   "quote": "Two of the last ten commits fixed severity counting, so the parser is fragile.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "every-item-answered-check",
+    "condense-command-output",
+    "word-match-on-prose-disagrees"
+   ]
+  }
+ ],
+ "none_reason": null
+}

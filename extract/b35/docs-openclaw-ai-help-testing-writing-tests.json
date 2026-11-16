@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/docs-openclaw-ai-help-testing-writing-tests.md",
+ "in_scope": true,
+ "summary": "OpenClaw's test-writing guide and test-audit skill for a large repo where many agents open fix PRs, including its test-line ratchet data.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Prove a caller-visible contract through its production owner with fixed external I/O fixtures and expected values the subject did not produce; a regression must fail on the original defect.",
+   "quote": "Prove a caller-visible contract through its production owner, with fixed external I/O fixtures and expected values the subject did not produce.",
+   "limits": null,
+   "candidates": [
+    "test-authoring-questions",
+    "mutate-owner-confirm-red",
+    "reference-solution-run",
+    "llm-mutants-reproduced-real-bugs",
+    "rule-based-test-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before adding a test, answer what it protects, what regression makes it fail, why existing proof misses it, and whether it needs a test-only hook.",
+   "quote": "what it protects, what regression makes it fail, why existing proof misses it, and whether it needs a test-only hook.",
+   "limits": "prose only, no checker enforces it",
+   "candidates": [
+    "test-authoring-questions",
+    "edit-before-create",
+    "test-hook-faked-perfect-score",
+    "six-run-baseline-subtraction",
+    "admit-item-only-if-needed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A fix adds one regression test at the module that owns the bug, not one per layer the bug crossed.",
+   "quote": "One owner regression covers bug; never replay at every crossed layer.",
+   "limits": null,
+   "candidates": [
+    "test-authoring-questions",
+    "single-harness-changes-shift-outcomes",
+    "clustered-standard-errors",
+    "no-new-fail-to-fail",
+    "combine-validated-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reject junk test patterns: self-comparisons, subject-generated expected values, call-shape assertions, mocks that supply the asserted behaviour, negative controls failing on an unrelated guard.",
+   "quote": "It rejects self-comparisons, subject-generated expected values, call-shape assertions, mocks that supply the asserted behaviour, and negative controls failing on an unrelated guard.",
+   "limits": null,
+   "candidates": [
+    "junk-test-patterns",
+    "difficulty-band-reward",
+    "counterexample-feedback-not-test-code",
+    "rewrite-invariance-test-check",
+    "test-misses-are-information-gaps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Delete a test only with recorded evidence: its callers, the stronger proof that remains, its history and a validation command; no evidence, no deletion; run dead-code checks after.",
+   "quote": "Each deletion candidate records its callers, the stronger proof that remains, its history and a validation command.",
+   "limits": null,
+   "candidates": [
+    "deletion-ledger",
+    "confirmed-needs-reproduction",
+    "split-enforced-by-the-run-tool",
+    "orphan-scan-before-removal",
+    "delete-setup-statement-probe"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a test-pruning campaign, independent reviewers hunting contracts that had lost their only proof found nine real gaps.",
+   "quote": "Their Telegram campaign found nine real gaps.",
+   "limits": "no denominator given",
+   "candidates": [
+    "test-pruning-collateral",
+    "test-aware-variants-find-more-gaps",
+    "reviews-found-blocking-in-finished-work",
+    "extra-verify-stage-mostly-recalibrates",
+    "union-of-checkers-catches-more"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fix flaky tests by injecting clocks instead of sleeps and waiting on produced state, never on an action's return.",
+   "quote": "inject clocks instead of sleeps, and wait on produced state, never action return.",
+   "limits": null,
+   "candidates": [
+    "reread-before-injecting",
+    "tests-pass-gate-runs-suite",
+    "gate-in-worktree-before-cleanup",
+    "untrusted-input-isolation-patterns",
+    "require-actions-for-pass"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A test-line-count ratchet with per-change grants drew 1,045 grants totalling 114,335 lines (median 54) within weeks, and most recent baseline commits were debt reconciliation.",
+   "quote": "By 2026-11-03 there were 1,045 grants totalling 114,335 lines, median 54.",
+   "limits": "exception-route rate inferred from dates",
+   "candidates": [
+    "mutants-per-change-cut",
+    "diff-scoped-covered-mutants",
+    "exclude-incidental-lines-from-kill-rate",
+    "net-change-from-two-tree-counts",
+    "ambiguous-tests-drew-hacks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A count-based limit on test size rewards denser tests, not better ones, and grows an exception route that becomes routine.",
+   "quote": "A count rewards denser tests, not better ones",
+   "limits": "inferred",
+   "candidates": [
+    "context-edit-growth-gate",
+    "compare-test-writers-at-matched-size",
+    "action-spectrum-fault-localization",
+    "closed-exit-status-set",
+    "split-noise-is-binomial"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The test-authoring gate is prose only; the only deterministic enforcement is a line count.",
+   "quote": "The four-question gate is prose only, with no checker.",
+   "limits": null,
+   "candidates": [
+    "test-authoring-questions",
+    "gate-beat-guidance-and-prose",
+    "uncovered-lines-feedback",
+    "one-component-edit-gate",
+    "context-edit-growth-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "If a test removal caused a failure, read the removal's accepted tradeoffs before restoring the test.",
+   "quote": "If a removal caused the red, read its PR's accepted tradeoffs before restoring it.",
+   "limits": null,
+   "candidates": [
+    "staged-activation-with-repair-base",
+    "orphan-scan-before-removal",
+    "test-admission-gate",
+    "small-shards-localize-failures",
+    "message-ledger-before-delivery"
+   ]
+  }
+ ],
+ "none_reason": null
+}

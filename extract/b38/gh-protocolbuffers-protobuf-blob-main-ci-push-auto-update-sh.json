@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/gh-protocolbuffers-protobuf-blob-main-ci-push-auto-update-sh.md",
+ "in_scope": true,
+ "summary": "A study of protobuf's post-merge bot that regenerates checked-in generated files on main, with a commit-title loop guard, and its failure history.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Split generated-file staleness checking by context: pull requests skip it, main regenerates after merge, and a scheduled or manual run enforces it as backstop.",
+   "quote": "So pull requests skip the staleness check, and a bot fixes main after each merge.",
+   "limits": null,
+   "candidates": [
+    "untracked-file-changed-merge-result",
+    "exceptions-retire-by-check",
+    "note-what-the-record-lacks",
+    "pre-push-range-scan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each generated output one binary with check and fix modes, whose check failure prints the exact fix command.",
+   "quote": "One binary both checks and fixes. Check mode prints the exact `--fix` command.",
+   "limits": null,
+   "candidates": [
+    "feature-switches-with-explain",
+    "condense-command-output",
+    "comment-tests-overfit-human-fix",
+    "stop-gate-fires-on-questions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard a self-triggering regeneration workflow against loops by exiting when the HEAD commit title marks it as a bot commit.",
+   "quote": "If it starts with \"Auto-generate files\", the script exits.",
+   "limits": "A human commit with that title would skip regeneration (inferred).",
+   "candidates": [
+    "superseded-tip-guard",
+    "controller-parts-each-cut-cost",
+    "scope-decided-by-base",
+    "fact-lifecycle-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A post-merge regeneration bot adds history noise: 17 of the last 100 main commits were bot commits, each triggering further check runs.",
+   "quote": "17 of the last 100 main commits are bot commits.",
+   "limits": null,
+   "candidates": [
+    "git-log-found-future-fix",
+    "history-reread-dominates-cost",
+    "pre-push-range-scan",
+    "pin-every-input-to-a-commit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A separate regeneration job's toolchain drifts from CI: about half the script's commits are toolchain pins, and a runner image update broke regen on release branches.",
+   "quote": "About half the script's commits are toolchain pins.",
+   "limits": null,
+   "candidates": [
+    "library-as-time-series-eval",
+    "missing-stays-null",
+    "retry-known-flakes-on-clean-machine",
+    "independent-review-beats-self-gates"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A bot commit on main that bypasses status checks lands code no reviewer saw and no CI gated.",
+   "quote": "A bot commit on main that bypasses status checks. It lands code no reviewer saw and no CI gated.",
+   "limits": null,
+   "candidates": [
+    "labelled-decision-replay",
+    "trap-strength-precheck",
+    "visible-bypass",
+    "settings-call-silently-dropped"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Swallowing a failure to retry later (`|| echo`) is a quiet self-heal that hides failures: the job stays green while the target stays stale.",
+   "quote": "The `|| echo` retry-next-job is a quiet self-heal that hides failures.",
+   "limits": null,
+   "candidates": [
+    "collected-equals-executed",
+    "preregister-runs-keep-failures",
+    "status-word-hides-cause",
+    "open-output-over-multiple-choice"
+   ]
+  }
+ ],
+ "none_reason": null
+}

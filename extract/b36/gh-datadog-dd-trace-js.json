@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/gh-datadog-dd-trace-js.md",
+ "in_scope": true,
+ "summary": "DataDog dd-trace-js Test Optimization client: per-suite coverage collection, server-chosen test skipping, and early flake detection for new and edited tests.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "When the skip-list request fails or the reply fails a strict schema check, skip nothing and run every test: fail toward running.",
+   "quote": "A request error leaves the skip list empty",
+   "limits": null,
+   "candidates": [
+    "full-suite-fails-plausible-patches",
+    "verdict-consistency-checks",
+    "exceptions-retire-by-check",
+    "fail-loud-on-truncated-reply",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Early flake detection: tests new to the known-tests list or overlapping changed diff lines are re-run several times (count by duration bucket); a failure in any repeat flags the test flaky before merge.",
+   "quote": "A test that fails in any repeat is flagged flaky before it merges.",
+   "limits": null,
+   "candidates": [
+    "label-known-and-new-flakes",
+    "coverage-flake-labels-accurate",
+    "exceptions-retire-by-check",
+    "flag-unseen-failure-lines",
+    "label-flake-by-changed-code-coverage"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Retrying a failed test until it passes and reporting it as passed-but-flaky hides real failures at a gate; repeat only to detect flakiness and count any red repeat as red.",
+   "quote": "At a land gate this hides real failures.",
+   "limits": null,
+   "candidates": [
+    "precise-flake-classifier-missed-faults",
+    "flake-classifiers-overfit-project-vocabulary",
+    "crashes-never-forgiven-by-retry",
+    "retry-only-on-the-cause",
+    "flakiness-as-k-of-n"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-suite coverage also records modules the suite mocked, since a mocked module never runs and would otherwise look unused.",
+   "quote": "adds files the suite mocked, since a mocked module never runs.",
+   "limits": null,
+   "candidates": [
+    "repeat-and-shuffle-suite",
+    "grow-suite-with-discordant-tasks",
+    "clustered-standard-errors",
+    "full-suite-once-on-merge-commit",
+    "declarative-structural-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test skipping keeps unskippable files always running and runs any candidate that lacks coverage data for the skip decision.",
+   "quote": "A candidate lacking that coverage runs.",
+   "limits": null,
+   "candidates": [
+    "search-memory-as-tested-factors",
+    "diff-coverage",
+    "composer-cites-trajectory-evidence",
+    "coverage-grows-with-samples",
+    "label-flake-by-changed-code-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parallel processes share one fetch: cache the response keyed by a hash of all inputs for 30 minutes, with a heartbeat lock file so others wait.",
+   "quote": "A lock file with a heartbeat lets parallel processes wait for one fetch.",
+   "limits": null,
+   "candidates": [
+    "score-cache-keyed-by-context",
+    "seccomp-closes-side-channels",
+    "stop-reuse-at-first-input-mismatch",
+    "exact-model-input-per-step",
+    "hash-check-copied-grader-code"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Coverage-based test dependency and duplication analysis misses text reads and assertions: coverage shows what ran, not what was asserted, and text reads leave no coverage edge.",
+   "quote": "Text reads (map, ledger, requirements tests) leave no coverage edge.",
+   "limits": "Inferred, not measured.",
+   "candidates": [
+    "junk-test-patterns",
+    "selector-blind-to-resource-files",
+    "reflection-hid-dependencies-from-selection",
+    "label-flake-by-changed-code-coverage",
+    "retry-counts-only-if-rerun-ran"
+   ]
+  }
+ ],
+ "none_reason": null
+}

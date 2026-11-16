@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/gh-mrzoyo-deslop-gpt.md",
+ "in_scope": true,
+ "summary": "A deletion-first agent skill that removes test bloat, verification theater and defensive fallbacks, with an eval corpus and modest results.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Coding agents fix problems by adding near-copy tests, self-checks and fallbacks, until tests and checks justify each other; a policy should remove that layer while keeping every behavior with a real owner.",
+   "quote": "Coding agents fix problems by adding: a near-copy test per correction, a self-check per worry, a fallback per error. Tests and checks end up justifying each other.",
+   "limits": null,
+   "candidates": [
+    "redundant-test-deletion-lost-coverage",
+    "redundant-means-no-unique-kill",
+    "handoff-checks-for-any-agent",
+    "logs-showed-shortcuts-scores-hid",
+    "classify-deleted-test-on-parent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test A dominates test B only when both guard the same owner, branch, result and failure domain and A's oracle is at least as independent; coverage and test count never count as an owner.",
+   "quote": "test A dominates test B only when both guard the same owner, branch, result and failure domain, and A's oracle is at least as independent.",
+   "limits": null,
+   "candidates": [
+    "selective-repair",
+    "rule-deletion-passed-sampled-gate",
+    "edit-flags-were-cleanup",
+    "hash-sampling-repeats-subsets",
+    "deletion-ledger"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the strongest test per failure domain plus one hermetic cross-layer test per delivery path, comparing counts, skips and deselections before and after.",
+   "quote": "Keep the strongest test per failure domain, plus one hermetic cross-layer test per delivery path.",
+   "limits": null,
+   "candidates": [
+    "severity-ordered-mutant-skip",
+    "test-authoring-questions",
+    "framework-instruction-enough-for-strong-model",
+    "record-which-rerun-turned-green",
+    "restraint-rules-ignored"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A test and the code it exercises cannot justify each other; a cluster survives only if its justification chain reaches an outside root such as a requirement, real caller, protocol or boundary.",
+   "quote": "a test and the code it exercises cannot justify each other. A cluster survives only if its chain reaches an outside root",
+   "limits": null,
+   "candidates": [
+    "step-accuracy-not-loop-success",
+    "refuse-pass-without-run-evidence",
+    "flakiness-entropy-and-flip-rate",
+    "history-filters-dropped-runs",
+    "steer-on-visible-score-on-hidden"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge a verifier's independence by asking what the checker knows that the producer did not make, and whether it has separate authority, failure domain and an action on failure.",
+   "quote": "what does the checker know that the producer did not make?",
+   "limits": null,
+   "candidates": [
+    "leave-producer-out-scoring",
+    "review-lineage-label",
+    "independent-verifier-caught-more-seeded-faults",
+    "delivery-verifier-blocked-spread-hacks",
+    "verifier-gain-from-context-not-provider"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Delete only high-confidence cases; medium waits for caller or history evidence; security, persistence and compatibility code stays by default, since a caller not found is missing evidence, not proof.",
+   "quote": "A caller not found is missing evidence, not proof.",
+   "limits": null,
+   "candidates": [
+    "tests-pass-gate-runs-suite",
+    "deletion-ledger",
+    "test-admission-gate",
+    "validity-gate-before-scoring",
+    "gate-in-worktree-before-cleanup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A cleanup change has a negative-change budget: new tests, wrappers and dependencies default to zero.",
+   "quote": "new tests, wrappers and dependencies default to zero.",
+   "limits": null,
+   "candidates": [
+    "promotion-ledger-no-free-restarts",
+    "broken-scorer-negative-control",
+    "approve-policy-change-by-new-findings",
+    "fold-then-fuzzy-quote-check",
+    "one-gate-zeroed-the-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pair each deletion eval case with a nearby preservation counterexample, and calibrate the grader on golden, destructive-mutant, alternate-valid and insufficient outputs.",
+   "quote": "each deletion case has a nearby preservation counterexample. The grader is calibrated on golden, destructive-mutant, alternate-valid and insufficient outputs.",
+   "limits": null,
+   "candidates": [
+    "ambiguous-tests-drew-hacks",
+    "judge-per-dimension-with-insufficient-label",
+    "golden-tests-beat-self-written",
+    "same-failure-every-trial-flags-spec",
+    "file-selection-outweighed-the-fix"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The deletion skill's version 0.3.4 scored 38/48 on micro cases (prior 40/48) and 8/9 on mini repos (prior 6/9).",
+   "quote": "0.3.4 scored 38/48 on micro cases (0.3.3: 40/48) and 8/9 on mini repos (6/9).",
+   "limits": "Small eval sets; results described as modest.",
+   "candidates": [
+    "evolved-skills-raised-qa-scores",
+    "published-scores-above-reruns",
+    "off-topic-text-hurts",
+    "score-each-demand",
+    "optimizer-sees-aggregates-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A smaller model deleted a supported legacy path in 2 of 3 runs on one case, and an early pilot used 63% more tokens.",
+   "quote": "Haiku deleted a supported legacy path in 2 of 3 runs on one case. An early pilot used 63% more tokens.",
+   "limits": "One case; early pilot.",
+   "candidates": [
+    "server-scan-coverage-gaps",
+    "judge-per-dimension-with-insufficient-label",
+    "gate-in-worktree-before-cleanup",
+    "significant-gate-still-deletes-costly-safeguards",
+    "runtime-evidence-beat-transcript-detector"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The only real-repo trial produced two small patches, +24/−71 and +14/−8 lines, mostly fallback removals.",
+   "quote": "The one real-repo trial (`evals/real-world/cluster-gpu-monitor/`) made two small patches, +24/−71 and +14/−8 lines, mostly fallback removals.",
+   "limits": "One real repo of field evidence.",
+   "candidates": [
+    "edit-flags-were-cleanup",
+    "store-trial-count-per-cell",
+    "withheld-hunk-flags-mostly-false",
+    "gate-in-worktree-before-cleanup",
+    "discoverable-trap-measured-nothing"
+   ]
+  }
+ ]
+}

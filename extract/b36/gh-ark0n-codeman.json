@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/gh-ark0n-codeman.md",
+ "in_scope": true,
+ "summary": "Codeman, a self-hosted dashboard that wraps coding-agent CLIs in tmux and derives done/needs-attention signals for phone monitoring.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Split agent status signals by provenance: hook events (stop, blocked) are definitive, while output-heuristic states (idle, working) are flagged as flapping.",
+   "quote": "come from output heuristics and are documented as flapping.",
+   "limits": null,
+   "candidates": [
+    "tag-triggered-snapshot-grading",
+    "stop-on-repeated-failure-signature",
+    "stop-hook-gate-with-release",
+    "uncapped-stop-guard-looped",
+    "network-block-held-hook-ignored"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A bounded wait returns a timeout as a normal result (HTTP 200 with timedOut true, clamped to 600 s) and callers loop short waits.",
+   "quote": "clamped to 600 s, under waiter caps. Callers loop short waits.",
+   "limits": "Waits clamped to 600 s, under waiter caps.",
+   "candidates": [
+    "no-unbounded-waits-unattended",
+    "results-via-file-not-stdout",
+    "wait-on-events-not-timers",
+    "mass-action-tripwire",
+    "off-machine-dead-mans-switch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "One table maps each agent event to an urgency (critical, warning, info); only non-info events are pushed, deduped within 3 s, and an away digest groups events since the last visit.",
+   "quote": "The webhook sends only non-info events by default and dedupes within 3 s.",
+   "limits": null,
+   "candidates": [
+    "zero-count-bounds-the-rate",
+    "fail-level-on-reported-findings",
+    "non-inferiority-bound",
+    "tool-call-fingerprint-loop-detector",
+    "agent-rpc-over-pipes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Worker writes its answer to a token-named file then prints a done marker typed in halves so the prompt's echo never matches; the file holding still across two rounds is the real gate.",
+   "quote": "The file is the real gate: a file that holds still across two rounds counts even when the marker never matches.",
+   "limits": null,
+   "candidates": [
+    "done-signal-never-read",
+    "random-literals-in-planted-items",
+    "retrieval-gate-named-rejections",
+    "grading-cascade",
+    "feature-switches-with-explain"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Grade artifacts, not printed claims: a printed marker proves only that the model printed the token.",
+   "quote": "a marker proves only that the model printed the token",
+   "limits": null,
+   "candidates": [
+    "grade-in-a-separate-container",
+    "marker-strings-graded-by-grep",
+    "random-literals-in-planted-items",
+    "grading-cascade",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Claude Code ignored Enter for 30 to 50 s, so the submit step re-presses Enter while the composer still holds the prompt.",
+   "quote": "because Claude Code ignored Enter for 30 to 50 s (measured 2026-09-19)",
+   "limits": null,
+   "candidates": [
+    "reread-before-injecting",
+    "dont-edit-tests-prompt-ignored",
+    "network-block-held-hook-ignored",
+    "fixed-boundary-over-approvals",
+    "composer-cites-trajectory-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A pass/fail verifier resolved on a marker the shell's own echo already contained, so a check could pass before the command ran; the verifier was mocked in all tests despite about 14,800 tests (the case to avoid).",
+   "quote": "The shell's echo of the typed line already contains",
+   "limits": "Inferred from code; not run.",
+   "candidates": [
+    "byte-savings-not-dollar-savings",
+    "released-items-ungradeable",
+    "grader-surfaces-uncertainty",
+    "weak-tester-hurts",
+    "variant-guided-tests-cut-resolved"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Two copies of one mechanism: a fix landed in one marker-wait copy and not the other (the case to avoid).",
+   "quote": "The fix landed in one marker-wait copy and not the other.",
+   "limits": null,
+   "candidates": [
+    "committed-copies-drifted",
+    "act-marker-split",
+    "agent-output-is-hostile-at-copy-out",
+    "done-signal-never-read",
+    "mutate-expected-outputs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify tests by content (what they import or read), not filename, and ask the test runner what it will collect instead of re-implementing glob matching.",
+   "quote": "finds browser tests by content (they import a driver), not by filename.",
+   "limits": null,
+   "candidates": [
+    "wait-on-events-not-timers",
+    "catch-needs-assertion-failure",
+    "generated-tests-mostly-structural",
+    "crashes-never-forgiven-by-retry",
+    "loading-probe-tokens"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-push runs only a fast static tier (lockfile, lint, typecheck, format; 10 to 40 s), leaving full tests to CI.",
+   "quote": "runs only the static tier before a push (lockfile, lint, typecheck, format; 10 to 40 s)",
+   "limits": null,
+   "candidates": [
+    "tell-agent-checks-run-automatically",
+    "one-item-per-loop-back-pressure",
+    "full-suite-once-on-merge-commit",
+    "lint-changed-lines-only",
+    "lint-task-image-for-test-leaks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Automatic respawn cycles of clearing context and sending 'continue' lose agreements made earlier in the session (the case to avoid).",
+   "quote": "lose agreements, which is our compaction failure.",
+   "limits": "Inferred.",
+   "candidates": [
+    "replay-from-flagged-step",
+    "share-full-traces-between-agents",
+    "own-unchecked-output-compounds",
+    "keep-private-values-out-of-context",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Many agents sharing one checkout rely on rules like 'never git add -A' to compensate; a worktree per lane is sounder (the case to avoid).",
+   "quote": "Many agents share one checkout, and rules compensate",
+   "limits": null,
+   "candidates": [
+    "worktree-hook-never-runs",
+    "restraint-needs-a-missing-permission",
+    "temp-index-tree-snapshot",
+    "many-comparisons-inflate-the-best",
+    "untracked-file-changed-merge-result"
+   ]
+  }
+ ],
+ "none_reason": null
+}

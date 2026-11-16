@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/doi-org-10-1109-icse-seip-2017-16.md",
+ "in_scope": true,
+ "summary": "Google ICSE-SEIP 2017 paper on TAP continuous testing: dependency-based selection, how rarely tests change state, and distance-based skipping, plus the 2019 flakiness follow-up.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In one month at Google (5.5M affected targets), 91.3% of targets never failed, 1.23% ever showed a real breakage or fix after removing flakes, and under 0.5% failed per change.",
+   "quote": "91.3% of targets never failed. After flakes were removed, 1.23% ever showed a real breakage or fix (Table II).",
+   "limits": "one month, one company",
+   "candidates": [
+    "failure-history-mostly-flakes",
+    "throttling-exposes-hidden-flakes",
+    "recheck-fix-on-touched-packages",
+    "rewrite-one-heuristic-per-failure",
+    "funded-candidate-wealth"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A test's value lies in its clean state transitions (pass to fail, fail to pass with a known culprit), not raw failures; count edges after removing flaky tests.",
+   "quote": "A test's value is its \"edge\" outcomes: a PASSED-to-FAILED or FAILED-to-PASSED transition, not a raw fail.",
+   "limits": null,
+   "candidates": [
+    "flaky-tests-are-common",
+    "rerun-kind-not-count",
+    "tests-pass-gate-runs-suite",
+    "retry-known-flakes-on-clean-machine",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Running only targets within dependency distance 10 or 6 of changed files cut about 42% or 55% of compute and missed no breakage in that month.",
+   "quote": "A replay running only targets within distance 10 or 6 cut about 42% or 55% of compute and missed no breakage in that month (Figure 12).",
+   "limits": "one month; distance 10 is a fact about Google's graph and the authors doubt it generalizes",
+   "candidates": [
+    "offline-dependency-closure",
+    "replay-on-past-failures-predicts-best",
+    "failed-build-detection-loss",
+    "static-test-selection-against-run-all",
+    "controller-cut-cost-held-pass"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Often-changed files, some file types and authors, and files touched by three or more authors appear more in breaking changes; the authors call these correlations not fully tested.",
+   "quote": "The authors call these correlations \"not yet fully tested\".",
+   "limits": "correlational only",
+   "candidates": [
+    "agents-never-touch-gold-files",
+    "index-tree-unchanged-check",
+    "flag-files-outside-target-paths",
+    "server-scan-coverage-gaps",
+    "own-earlier-code-order-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At Google 84% of transitions came from flaky tests; selection by transition history did worse than expected, while trigger count and distinct-author count did best.",
+   "quote": "84% of Google's transitions came from flaky tests. Selection by transition history did worse than expected.",
+   "limits": null,
+   "candidates": [
+    "flaky-tests-are-common",
+    "count-only-failures-the-change-caused",
+    "fault-tests-lack-flake-history",
+    "failure-history-mostly-flakes",
+    "failure-count-curriculum-hurt"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Rerunning what failed recently mostly reruns flaky tests; a history-based selection or cut must label flakes first, or it keeps flaky tests and cuts quiet ones.",
+   "quote": "A history-based diet must label flakes first, or it keeps flaky tests and cuts quiet ones.",
+   "limits": null,
+   "candidates": [
+    "failure-history-mostly-flakes",
+    "label-known-and-new-flakes",
+    "rerun-kind-not-count",
+    "history-labels-with-temporary-skips",
+    "second-label-missed-by-readers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate a test selector by replaying it against recorded failures and counting the failures it would have skipped.",
+   "quote": "Replay the selector against recorded failures, as in Figure 12.",
+   "limits": null,
+   "candidates": [
+    "replay-recorded-attempts",
+    "replay-on-past-failures-predicts-best",
+    "severity-ordered-mutant-skip",
+    "replay-reproduced-hashes",
+    "claimed-wins-below-detectable-effect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select affected tests by a reverse-dependency walk from changed files over declared build dependencies.",
+   "quote": "A reverse-dependency walk from changed files gives the AFFECTED test targets.",
+   "limits": null,
+   "candidates": [
+    "dead-surface-delta",
+    "flag-files-outside-target-paths",
+    "throttling-exposes-hidden-flakes",
+    "minimise-patch-by-removal",
+    "reflection-hid-dependencies-from-selection"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Never-failed tests are not worthless: records undercount catches made before results are recorded, so move quiet tests to a rarer run instead of deleting them.",
+   "quote": "Move quiet tests to a rarer pack; delete only with a reason.",
+   "limits": "inferred",
+   "candidates": [
+    "replay-fidelity-check",
+    "diff-persistent-state",
+    "recorded-fixtures-not-model-calls",
+    "error-moves-are-not-regressions",
+    "eager-load-instruction-added-input"
+   ]
+  }
+ ],
+ "none_reason": null
+}

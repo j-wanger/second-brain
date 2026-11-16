@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/gh-gitleaks-gitleaks-issues-2218.md",
+ "in_scope": true,
+ "summary": "Study of gitleaks issue 2218 and sibling gaps: range scans read only added lines, so pre-existing secrets in touched files pass.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A pre-receive range scan that reads only added diff lines passed a push that edited a file already holding a secret.",
+   "quote": "A secret already sat in `config.yml`. A push edited another line of that file, and the scan passed.",
+   "limits": null,
+   "candidates": [
+    "recurring-class-scan-replayed",
+    "label-flake-by-changed-code-coverage",
+    "orphan-scan-before-removal",
+    "exposure-status-per-change",
+    "hack-diff-scan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In a range scan, read each changed file's whole blob at each commit, not only the added lines.",
+   "quote": "It reads each changed file's whole blob at each commit (`git cat-file blob rev:file`).",
+   "limits": null,
+   "candidates": [
+    "diff-filter-scope",
+    "diff-coverage",
+    "minimise-patch-by-removal",
+    "lint-changed-lines-only",
+    "diff-scoped-covered-mutants"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When git log fails on a bad range, the scanner prints 'no leaks found' and exits 0, so a hook passes a scan that never ran.",
+   "quote": "when `git log` fails on a bad range, gitleaks prints \"no leaks found\" and exits 0. A hook built on it passes a scan that never ran.",
+   "limits": null,
+   "candidates": [
+    "clean-context-reviewer-reports",
+    "topic-word-scanner-false-alarms",
+    "raw-pass-rose-clean-collapsed",
+    "conflicting-status-to-error-bucket",
+    "error-moves-are-not-regressions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Merge commits show no diff in git log -p, so a secret added in a conflict resolution is never scanned; the fix diffs against the first parent.",
+   "quote": "`git log -p` prints no diff for merge commits, so a secret added in a conflict resolution is never scanned.",
+   "limits": null,
+   "candidates": [
+    "pre-push-range-scan",
+    "hack-diff-scan",
+    "untracked-file-changed-merge-result",
+    "prepush-guard-fails-open",
+    "pin-every-input-to-a-commit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Using --all in a documented commit-range argument silently widens the scan to other branches.",
+   "quote": "`--all commitA..commitB` means every ref minus commitA's ancestors, so the documented example also scans other branches.",
+   "limits": null,
+   "candidates": [
+    "prepush-guard-fails-open",
+    "pre-push-range-scan",
+    "guard-fails-closed",
+    "per-commit-walk-not-net-diff",
+    "effective-size-per-comparison"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Any check limited to a diff, including a diff-only grader or reviewer, should state that limit where it runs.",
+   "quote": "any check limited to a diff should state its limit where it runs, including a diff-only grader or reviewer (inferred).",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "clean-context-reviewer-reports",
+    "cadence-diff-reviewer",
+    "context-edit-growth-gate",
+    "context-usage-readout",
+    "oracle-invariants"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A whole-file range scan over 10 commits (42 files) took 3.1 s against 4.3 s for a whole-tree scan of 4,694 files, so diff-only scanning would save about one second.",
+   "quote": "the range scan over 10 commits (42 files) took 3.1 s. The whole-tree identity scan over 4,694 tracked files took 4.3 s.",
+   "limits": "One machine, one run; cost attributed to per-file process starts is inferred.",
+   "candidates": [
+    "dropped-context-tied-skeletons",
+    "context-files-add-cost-not-success",
+    "trajectory-scans-missed-cheating",
+    "dead-surface-delta",
+    "spec-repair-small-overall-gain"
+   ]
+  }
+ ]
+}

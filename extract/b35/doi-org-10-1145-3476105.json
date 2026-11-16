@@ -1,0 +1,177 @@
+{
+ "source": "notes/items/doi-org-10-1145-3476105.md",
+ "in_scope": true,
+ "summary": "Note on a 2021 survey of 76 flaky-test papers covering causes, costs, detection and repair.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Async wait is the leading flaky-test cause in commit and pull-request studies (37% and 78%), concurrency next (16% to 26%); Python projects differ: network 42%, randomness 37%.",
+   "quote": "In commit and pull-request studies, async wait leads (37% and 78%). Concurrency follows (16% to 26%).",
+   "limits": "Mostly Java studies; numbers from 2021.",
+   "candidates": [
+    "throttling-exposes-hidden-flakes",
+    "reviewer-has-no-write-tools",
+    "verify-at-stop-before-pr",
+    "full-suite-fails-plausible-patches",
+    "flake-classifiers-overfit-project-vocabulary"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At Microsoft, 0.02% of test runs were flaky yet would have caused 5.7% of failed builds; on Travis, 47% of restarted failing builds passed.",
+   "quote": "At Microsoft, 0.02% of test runs were flaky, yet they would have caused 5.7% of failed builds. On Travis, 47% of restarted failing builds passed.",
+   "limits": null,
+   "candidates": [
+    "failure-history-mostly-flakes",
+    "flaky-tests-also-reveal-faults",
+    "reduced-suites-miss-real-failures",
+    "label-known-and-new-flakes",
+    "wrong-fix-failed-the-streak"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In Firefox, builds shipped with flaky failures had a median of 234 crash reports versus 2 for all-green builds.",
+   "quote": "In Firefox, builds shipped with flaky failures had a median of 234 crash reports; all-green builds had 2.",
+   "limits": "Correlational.",
+   "candidates": [
+    "crashes-never-forgiven-by-retry",
+    "fault-tests-lack-flake-history",
+    "flaky-tests-also-reveal-faults",
+    "first-attempt-green-rate",
+    "precise-flake-classifier-missed-faults"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "88% of flaky tests passed within five consecutive reruns, so one rerun misses some; another study kept finding new flaky tests after 10,000 runs.",
+   "quote": "Lam et al. found 88% of flaky tests passed within five consecutive reruns, so a single rerun misses some. Another study kept finding new flaky tests after 10,000 runs.",
+   "limits": null,
+   "candidates": [
+    "rerun-kind-not-count",
+    "rerun-failures-on-same-code",
+    "pass-streak-accepts-flake-fix",
+    "flakiness-entropy-and-flip-rate",
+    "failure-history-mostly-flakes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Same-process reruns found 23% of flakes; 60% more needed a fresh process and the rest a rebooted machine.",
+   "quote": "Bell et al. found 23% of flakes in a same-process rerun; 60% more needed a fresh process, the rest a rebooted machine.",
+   "limits": null,
+   "candidates": [
+    "rerun-kind-not-count",
+    "retry-known-flakes-on-clean-machine",
+    "off-machine-dead-mans-switch",
+    "failure-history-mostly-flakes",
+    "harden-grader-against-agent-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Isolation hides flakiness: of 107 flaky tests, 57 never flipped when run alone 4,000 times; per-test process isolation cost 618% more time.",
+   "quote": "Of 107 flaky tests, 57 never flipped when run alone 4,000 times.",
+   "limits": null,
+   "candidates": [
+    "time-bound-measures-the-platform",
+    "throttling-exposes-hidden-flakes",
+    "flakiness-as-k-of-n",
+    "all-flaky-model-scored-high-f1",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "DeFlaker, labelling a new failure flaky when the test covers no changed code, found 96% of rerun-confirmed flakes; Shaker's stressed reruns made 26 of 40 known flakes fail in one run.",
+   "quote": "DeFlaker calls a new failure flaky when the test covers no changed code. It found 96% of rerun-confirmed flakes. Shaker reruns under CPU and memory stress, and 26 of 40 known flakes failed in a single stressed run.",
+   "limits": null,
+   "candidates": [
+    "coverage-flake-labels-accurate",
+    "rerun-kind-not-count",
+    "rerun-failures-on-same-code",
+    "label-known-and-new-flakes",
+    "retry-known-flakes-on-clean-machine"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "75% of flaky tests were flaky from the commit that added them.",
+   "quote": "75% of flaky tests were flaky from the commit that added them.",
+   "limits": null,
+   "candidates": [
+    "label-flake-by-changed-code-coverage",
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common",
+    "benchmark-graders-faulty",
+    "failure-history-mostly-flakes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For async-wait flaky tests, 57% to 86% of fixes added a wait on a condition; only 27% changed a sleep, and 60% of those just lengthened it. 74% of order-dependent fixes repaired setup or teardown.",
+   "quote": "For async-wait tests, 57% to 86% of fixes added a wait on a condition. Only 27% changed a sleep, and 60% of those just lengthened it.",
+   "limits": null,
+   "candidates": [
+    "throttling-exposes-hidden-flakes",
+    "coverage-flake-labels-accurate",
+    "invert-fix-real-fault-set",
+    "score-added-tests-on-missed-mutants",
+    "wait-on-events-not-timers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Repeating and isolating tests in a mutation-testing kill run cut unknown-status mutants by 79%, because flaky tests corrupt mutation scores.",
+   "quote": "flaky tests corrupt mutation scores (Sec. 6.1.3). Repeating and isolating tests in the mutant-kill run cut unknown-status mutants by 79%.",
+   "limits": null,
+   "candidates": [
+    "tests-that-kill-nothing",
+    "per-bug-kill-record",
+    "passing-llm-assertions-weak-kill",
+    "reduced-suites-miss-real-failures",
+    "extreme-mutation-cheap-but-coarse"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A pass at the same commit proves a test flaky, but a second failure does not prove a real bug; record flake, red twice, and setup failure as separate outcomes.",
+   "quote": "A pass at the same commit proves a flake. A second failure does not prove a real bug. Record three outcomes: flake, red twice, and setup failure",
+   "limits": null,
+   "candidates": [
+    "retry-known-flakes-on-clean-machine",
+    "wrong-fix-failed-the-streak",
+    "rerun-failures-on-same-code",
+    "harvest-wrong-outputs-as-bugs",
+    "flake-record-keeps-messages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reproduce and verify a flaky-test fix under load, running the test many times beside a CPU hog before and after the fix, not in isolation.",
+   "quote": "The fix lane should reproduce under load, Shaker-style, not alone. Run the file many times beside a CPU hog, before and after the fix.",
+   "limits": "Inferred application.",
+   "candidates": [
+    "reproduce-flake-under-load",
+    "flakiness-as-k-of-n",
+    "verify-grader-fix-four-ways",
+    "throttling-exposes-hidden-flakes",
+    "pass-streak-accepts-flake-fix"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fix timing flakes with condition waits, not longer bounds or more reruns; lengthened sleeps are the least reliable repair, and each run-alone entry is debt to pay down.",
+   "quote": "Lengthened sleeps are the least reliable repair, and more reruns raise cost with no fix.",
+   "limits": null,
+   "candidates": [
+    "selective-repair",
+    "exceptions-retire-by-check",
+    "final-report-claims-compliance",
+    "off-machine-dead-mans-switch",
+    "drop-tasks-unstable-over-reruns"
+   ]
+  }
+ ],
+ "none_reason": null
+}

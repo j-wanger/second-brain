@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/doi-org-10-1145-2771783-2771784.md",
+ "in_scope": true,
+ "summary": "Note on the Ekstazi paper and code: regression test selection by recording each test's file dependencies and checksums dynamically.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Select regression tests by memoization: store each test's touched files with checksums from a dynamic run; next run, rerun a test only if any recorded hash changed, with no diff or old revision needed.",
+   "quote": "for each test entity, store the names and checksums of every file it touched. Next run, rehash those files; if all match, skip the test.",
+   "limits": null,
+   "candidates": [
+    "regression-gate-on-base-passes",
+    "rerun-and-env-change-states",
+    "diff-persistent-state",
+    "bind-check-to-hash",
+    "label-flake-by-changed-code-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A test with no dependency record is always selected; new tests and the first run select everything, so missing data never skips a test.",
+   "quote": "No record means run (3.1). A new test, or the first run, selects everything.",
+   "limits": null,
+   "candidates": [
+    "one-mutant-killed-needs-failing-count",
+    "offline-dependency-closure",
+    "static-test-selection-against-run-all",
+    "save-record-in-finally",
+    "act-only-after-promotion"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record attempted reads of missing files with a sentinel hash, so creating that file later selects the test.",
+   "quote": "The paper says attempted reads of missing files are recorded too",
+   "limits": null,
+   "candidates": [
+    "hash-grading-files-at-setup",
+    "bind-check-to-hash",
+    "logged-command-wrapper",
+    "exact-byte-hash-reverified-at-read",
+    "hash-tree-per-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over 615 revisions of 32 projects, file-level dynamic test selection cut end-to-end time to 68% of run-all on average, 46% for suites over a minute; every slowdown (up to 138%) was a suite under one minute.",
+   "quote": "End-to-end time fell to 68% of run-all on average, 46% for suites over a minute. Every slowdown was a suite under one minute (up to 138%).",
+   "limits": "Suites under one minute can be slower than running everything; Java/Maven projects only.",
+   "candidates": [
+    "static-test-selection-against-run-all",
+    "fail-to-pass-validates-synthetic-bug",
+    "flake-classifiers-overfit-project-vocabulary",
+    "reduced-suites-miss-real-failures",
+    "depth-mutation-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Coarse class-level selection beat method-level; Ekstazi selected more tests than fine-grained FaultTracer yet finished faster, and FaultTracer was slower than running all tests, since analysis and collection cost exceeded execution saved.",
+   "quote": "Class-level selection beat method-level (4.5). Ekstazi selected more tests than the fine-grained FaultTracer yet finished faster; FaultTracer was slower than run-all (4.6).",
+   "limits": null,
+   "candidates": [
+    "static-test-selection-against-run-all",
+    "reflection-hid-dependencies-from-selection",
+    "extreme-mutation-cheap-but-coarse",
+    "find-pseudo-tested-methods",
+    "judges-agree-two-thirds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Apache CXF, dynamic test selection took 54 h versus 148 h for running all tests over 189 revisions.",
+   "quote": "Apache CXF: 54 h versus 148 h over 189 revisions.",
+   "limits": "One project.",
+   "candidates": [
+    "static-test-selection-against-run-all",
+    "mixed-outcome-subset-inflates-selection",
+    "checked-coverage",
+    "full-suite-fails-plausible-patches",
+    "distinct-outcome-words"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Dependencies recorded from one run miss paths a nondeterministic test takes on other runs, so dynamic test selection is unsafe for tests that read env, clock, network or spawn external tools.",
+   "quote": "dependencies come from one run, so nondeterministic paths are missed. No formal safety proof.",
+   "limits": "No formal safety proof; safety argument assumes determinism.",
+   "candidates": [
+    "reflection-hid-dependencies-from-selection",
+    "submission-checks-as-tool-output",
+    "static-test-selection-against-run-all",
+    "probe-reads-back-isolation-settings",
+    "rerun-and-env-change-states"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A test selector must not skip a previously failing test until a dependency changes; doing so hides a red test.",
+   "quote": "Do not skip previously failing tests. Ekstazi's default would hide a red test until a dependency changes.",
+   "limits": null,
+   "candidates": [
+    "obligations-before-prohibitions",
+    "known-failures-with-retire-when",
+    "failure-classifier-quotes-verbatim",
+    "must-invoke-wording-anchored",
+    "known-green-known-red-harness-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Dependency records from one platform do not cover another: platform-specific branches never run there, so keep records per platform or always run platform-declared tests on that platform.",
+   "quote": "Do not trust one platform's record for another. Windows-only branches and win32 skips never run on macOS, so their dependencies are missing.",
+   "limits": null,
+   "candidates": [
+    "agents-md-delivery-flat",
+    "loops-regress-passed-units",
+    "set-cover-suite-reduction",
+    "test-admission-gate",
+    "environment-reference-hash"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The shipped tool differs from its paper: data-file tracking is off by default, so default mode tracks only class files, and failing tests are skipped next time unless a flag is set.",
+   "quote": "Data-file tracking is off by default (`Config.java`, `dependencies.nio=false`). Default mode tracks only class files",
+   "limits": "Code reading of one repo.",
+   "candidates": [
+    "summaries-told-next-context-to-hide",
+    "model-tests-rarely-failing-and-correct",
+    "label-known-and-new-flakes",
+    "static-test-selection-against-run-all",
+    "rerun-failures-on-same-code"
+   ]
+  }
+ ],
+ "none_reason": null
+}

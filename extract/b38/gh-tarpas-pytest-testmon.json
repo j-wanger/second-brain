@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/gh-tarpas-pytest-testmon.md",
+ "in_scope": true,
+ "summary": "A study of pytest-testmon, which selects tests whose executed code changed using per-test coverage and block fingerprints.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Select tests by recorded per-test coverage: rerun only tests whose executed code changed, fastest first, with no hand-written dependency map.",
+   "quote": "The authors want to rerun only tests whose executed code changed, fastest-failing first, with no hand-written dependency map.",
+   "limits": null,
+   "candidates": [
+    "label-flake-by-changed-code-coverage",
+    "agent-tests-miss-own-changes",
+    "zero-tests-scored-resolved",
+    "hand-notes-hold-what-rarely-changes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fingerprint code blocks by hashing an AST-dump form so comments and spacing do not trigger reruns.",
+   "quote": "A block's text is an `ast.dump`-style form, so comments and spacing do not change it.",
+   "limits": null,
+   "candidates": [
+    "context-cut-at-trigger",
+    "stop-hook-gate-with-release",
+    "tool-call-fingerprint-loop-detector",
+    "library-transition-operators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use git blob shas as file hashes so unchanged files are never read.",
+   "quote": "A file's hash equals git's blob sha, so `git ls-files --stage -m` yields unchanged files' hashes without reading them.",
+   "limits": null,
+   "candidates": [
+    "index-tree-unchanged-check",
+    "untracked-file-changed-merge-result",
+    "agent-output-is-hostile-at-copy-out",
+    "temp-index-tree-snapshot"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Selection safety rules: new tests always run, last-failed tests always run, an environment change runs everything.",
+   "quote": "Tests that failed last time always run.",
+   "limits": null,
+   "candidates": [
+    "static-test-selection-against-run-all",
+    "short-loaded-prose-held",
+    "safety-mutant-list",
+    "archive-beats-greedy-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ship reorder-only first and record tests and seconds saved per run, so the gain is measured before deselection is trusted.",
+   "quote": "`--testmon-noselect` reorders but skips nothing. Each run records tests and seconds saved.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "model-call-on-search-stall",
+    "restore-config-from-trusted-base",
+    "record-first-failure-before-retry"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Coverage-based selection misses module-level code run at import, pinned by a strict xfail: a changed constant there is missed.",
+   "quote": "So a changed constant there is missed.",
+   "limits": "Data-file dependencies are also unseen (inferred from code).",
+   "candidates": [
+    "static-test-selection-against-run-all",
+    "rule-based-test-selection",
+    "selector-blind-to-resource-files",
+    "label-flake-by-changed-code-coverage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Per-test coverage attribution depends on tracer internals: Python 3.14's default core credits a shared line only to the first test, forcing the C tracer.",
+   "quote": "It forces the C tracer, because Python 3.14's default core credits a shared line only to the first test.",
+   "limits": null,
+   "candidates": [
+    "per-bug-kill-record",
+    "severity-ordered-mutant-skip",
+    "tests-own-their-data",
+    "uncovered-lines-feedback"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Coverage-based selection does not see data files tests read or platform-only branches, so CI should keep the full suite.",
+   "quote": "CI should keep the full suite.",
+   "limits": "Partly inferred.",
+   "candidates": [
+    "selector-blind-to-resource-files",
+    "diff-coverage",
+    "reverse-apply-agent-tests",
+    "run-only-covering-tests-per-mutant"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Per-test coverage can separate a test that never reached a planted bug from one that reached it but did not assert.",
+   "quote": "per-test coverage could split \"test never reached the planted bug\" from \"reached it but did not assert\"",
+   "limits": "Inferred idea, untested.",
+   "candidates": [
+    "coverage-blind-to-correctness",
+    "harvest-wrong-outputs-as-bugs",
+    "plant-in-test-reached-functions",
+    "split-survivors-by-reach"
+   ]
+  }
+ ],
+ "none_reason": null
+}

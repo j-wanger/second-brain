@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md",
+ "in_scope": true,
+ "summary": "Note on a post that moves AGENTS.md rules into a stop hook running nano-staged checks, plus a read of nano-staged's code.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Rules written in an agent instruction file get forgotten and cost tokens every session; move each into a tool that runs when the agent says it is done and feeds the error back.",
+   "quote": "Rules written in AGENTS.md get forgotten and cost tokens every session. The authors move each rule into a tool that runs when the agent says it is done and sends the error back.",
+   "limits": "No measurement.",
+   "candidates": [
+    "in-session-loop-removal-raised-breaks",
+    "rules-as-checks-beat-missable-prose",
+    "persist-state-before-context-loss",
+    "weak-model-ignored-loaded-prose",
+    "absent-everything-control"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A Claude Code Stop hook runs the checks and exits 2 on failure, which blocks the stop and feeds stderr to the model.",
+   "quote": "Exit 2 blocks the stop and feeds stderr to the model.",
+   "limits": null,
+   "candidates": [
+    "stop-hook-gate-with-release",
+    "uncapped-stop-guard-looped",
+    "reissue-dropped-turn-capped",
+    "fail-loud-on-truncated-reply",
+    "stop-on-repeated-failure-signature"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Break stop-hook loops in unattended runs: when the hook is already active, run the checks but exit 0 whatever the result, giving exactly one forced retry.",
+   "quote": "If `stop_hook_active` is true, it runs nano-staged and exits 0 whatever the result. So the agent gets exactly one forced retry, and a second failure is dropped silently.",
+   "limits": null,
+   "candidates": [
+    "retry-flag-never-set",
+    "reissue-dropped-turn-capped",
+    "block-stop-once-by-host-flag",
+    "clause-bound-mutants",
+    "pre-push-range-scan"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A second failure after the one forced retry should be reported to whoever oversees the run, not dropped with a silent pass.",
+   "quote": "Unlike the post, a second failure should go into the builder's report, not vanish with exit 0.",
+   "limits": null,
+   "candidates": [
+    "turn-budget-from-successes",
+    "memory-on-retry",
+    "rule-in-the-cache-key",
+    "retry-known-flakes-on-clean-machine",
+    "record-first-failure-before-retry"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A changed-file check that finds no matching files exits 0, a pass that checked nothing; file-selection modes such as unstaged-only or diff filters that drop deletions can silently exclude what broke.",
+   "quote": "Builders commit before they report, so the hook would find no files and exit 0. That is a pass that checked nothing.",
+   "limits": null,
+   "candidates": [
+    "diff-coverage",
+    "diff-persistent-state",
+    "compressed-output-broke-exact-edits",
+    "require-actions-for-pass",
+    "untracked-file-changed-merge-result"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Changed-file test selection cannot catch failures from tests outside the change; the post excluded tests because finding related tests was not trustworthy and too slow.",
+   "quote": "The lost rounds came from tests outside the change. A changed-file runner cannot see them, and the post admits this for tests.",
+   "limits": null,
+   "candidates": [
+    "file-selection-outweighed-the-fix",
+    "diff-filter-scope",
+    "strip-gold-tests-from-analysis-copy",
+    "changed-lines-mostly-unrun",
+    "refuse-unnamed-test-removals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Turn a repeated mistake into a lint rule only after the failure has actually happened.",
+   "quote": "\"A repeated mistake becomes a lint rule\" fits the validation-first ruling, because it follows a failure that happened.",
+   "limits": null,
+   "candidates": [
+    "turn-budget-from-successes",
+    "rules-as-checks-beat-missable-prose",
+    "lint-feedback-hurt-open-models",
+    "enforce-advice-at-action-points",
+    "one-mistake-wrong-solutions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A cheap deterministic check at the agent's stop point is the zero-cost baseline any separate tester agent must beat.",
+   "quote": "It is the zero-cost baseline that any separate tester agent must beat.",
+   "limits": "Inferred.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "zero-feedback-and-seed-reset-controls",
+    "cheap-baselines-before-crediting-search",
+    "silent-instrument-errors",
+    "cheap-samples-beat-one-strong"
+   ]
+  }
+ ],
+ "none_reason": null
+}

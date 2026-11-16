@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/gh-luci-luci-go-blob-main-analysis-readme-md.md",
+ "in_scope": true,
+ "summary": "LUCI Analysis, Chromium's service that clusters test failures, links clusters to bugs, ranks them by developer harm and defines test stability criteria.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Cluster failures by a masked reason signature: replace numbers, hex and base64 runs in the error message with a placeholder, apply project masks, and hash.",
+   "quote": "replaces numbers, hex and base64 runs in the error message with `%` using one regex.",
+   "limits": "Inferred risk: masking every digit merges exit 1 with exit 137.",
+   "candidates": [
+    "group-failures-by-first-line",
+    "one-off-duplicate-test-scan",
+    "tri-state-gate-result",
+    "docstring-stub-for-test-designer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Name each derived-data generator with its version; any version change recomputes stored results so stale derived data shows.",
+   "quote": "Each algorithm's name carries its version (reason-v6, testname-v4, rules-v3).",
+   "limits": null,
+   "candidates": [
+    "hook-install-doctor",
+    "invalidate-scores-by-evaluator-version",
+    "propagate-invalidation",
+    "score-cache-keyed-by-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bug activation with hysteresis: activate when any metric crosses its threshold; deactivate only when every metric is under a lower threshold.",
+   "quote": "Any metric over its activation threshold activates. Deactivation needs every metric under a lower threshold, against weekend noise.",
+   "limits": null,
+   "candidates": [
+    "mutate-task-parameters",
+    "root-file-with-open-triggers",
+    "declarative-structural-checks",
+    "on-demand-layout-fanout-tax"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count only failures no existing rule claims when filing new bugs, to prevent duplicates; impact returning after closure marks the closure invalid.",
+   "quote": "New bugs count only failures no rule claims, which prevents duplicates. Impact returning after closure marks the closure invalid.",
+   "limits": null,
+   "candidates": [
+    "auto-close-by-silence",
+    "split-repeats-before-diagnosis",
+    "stop-on-repeated-failure-signature",
+    "dedupe-feedback-by-signature"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test stability criteria: failing means 6 of a sliding 10-run window or 3 consecutive failures; flaky means pass and fail at the same sources, at least 2 such verdicts and 1% over about 100.",
+   "quote": "Failing: 6 of a sliding 10-run window, or 3 consecutive failures touching the commit.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-tests-are-common",
+    "pin-one-metric-definition",
+    "regrade-flip-count"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "One retry poorly detects flakes: a 50% flaky test retried once shows only 25% flaky verdicts, so red twice does not prove a break for a known-flaky test.",
+   "quote": "A comment notes a 50% flaky test retried once shows only 25% flaky verdicts.",
+   "limits": null,
+   "candidates": [
+    "retry-known-flakes-on-clean-machine",
+    "breaks-repeat-flakes-do-not",
+    "record-first-failure-before-retry",
+    "label-known-and-new-flakes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rank failure clusters by harm to developers, such as changes failed, not by raw failure counts.",
+   "quote": "count harm, such as developer changes failed, not raw failures.",
+   "limits": null,
+   "candidates": [
+    "count-only-failures-the-change-caused",
+    "count-form-failures-apart",
+    "group-failures-by-first-line",
+    "collected-equals-executed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Masked failure signatures could group agent builder failures so reflective mutation reads clusters, not raw logs.",
+   "quote": "group builder failures so reflective mutation reads clusters, not raw logs.",
+   "limits": "Inferred; untested.",
+   "candidates": [
+    "reflect-on-train-select-on-val",
+    "reflect-only-on-fixable-failures",
+    "joint-retune-after-structure-change",
+    "validation-overstates-held-out-gain"
+   ]
+  }
+ ],
+ "none_reason": null
+}

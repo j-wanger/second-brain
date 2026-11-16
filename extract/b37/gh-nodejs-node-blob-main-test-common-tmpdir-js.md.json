@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/gh-nodejs-node-blob-main-test-common-tmpdir-js.md",
+ "in_scope": true,
+ "summary": "Node core's test temp-folder helper and its history of fixing Windows EBUSY cleanup failures in one place.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Fix a recurring failure class once in a shared place rather than case by case in each test.",
+   "quote": "The file's 22 commits fix this one class in one place.",
+   "limits": null,
+   "candidates": [
+    "recurring-class-scan-replayed",
+    "target-named-failure-classes",
+    "tag-timing-failures-load-bound",
+    "stratify-failures-for-proposer",
+    "tests-own-their-data"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each test its own scratch folder named by test id, created fresh and removed at exit by the process that created it.",
+   "quote": "Each test gets its own folder name: `.tmp.` plus `TEST_SERIAL_ID` or `TEST_THREAD_ID`.",
+   "limits": null,
+   "candidates": [
+    "rerun-and-env-change-states",
+    "count-leftover-scratch-lines",
+    "redundant-means-no-unique-kill",
+    "distilled-skill-beats-cleaned-traces",
+    "worktree-hook-never-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Change directory out of a temp folder before removing it, because Windows will not remove a live process's working folder.",
+   "quote": "Windows will not remove a live process's working folder.",
+   "limits": null,
+   "candidates": [
+    "workspace-path-invariants",
+    "deletion-ledger",
+    "save-then-apply-copy-out",
+    "planned-denominator-strict-variant",
+    "collected-equals-executed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On cleanup failure, print the folder, list the entries left behind and rethrow so the test fails loudly rather than swallowing the error.",
+   "quote": "On failure it prints the folder, lists the entries left behind, adds an NFS hint, and rethrows. The test fails loudly.",
+   "limits": null,
+   "candidates": [
+    "unknown-property-throws",
+    "gate-in-worktree-before-cleanup",
+    "expected-test-names-exactly-once",
+    "declarative-structural-checks",
+    "raw-failures-catch-up-with-clusters"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Retries cover handle lag after a child exits but not a live working folder or running child, so raising retry counts is not the fix for those causes.",
+   "quote": "Retries cover handle lag after a child exits. They do not cover a live working folder or a running child.",
+   "limits": null,
+   "candidates": [
+    "gate-writes-by-expected-lifespan",
+    "coordination-failure-causes",
+    "diff-persistent-state",
+    "fix-backlog-before-blocking",
+    "finding-fingerprint-tuple"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Node tried shelling out to a platform delete command, then removed it six months later in favour of built-in recursive removal with three retries.",
+   "quote": "Commit edf654d43e removed it six months later in favour of built-in recursive removal with three retries.",
+   "limits": null,
+   "candidates": [
+    "compressed-output-broke-exact-edits",
+    "scope-mutants-to-pure-logic",
+    "feature-off-and-outside-baseline-arms",
+    "most-synthesized-environments-dropped",
+    "anchor-gated-evaluator-replacement"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retry behavior changed with the runtime version: one rewrite divided the Windows delay by 1000 and skipped permission-denied retries until a later fix, so retry settings are not stable across versions.",
+   "quote": "Windows divided the delay by 1000 and did not retry permission_denied.",
+   "limits": "Which release lines carry the fix is unverified; POSIX rounding is inferred from code, not run.",
+   "candidates": [
+    "normalize-per-task-deviation",
+    "restore-config-from-trusted-base",
+    "retry-with-test-output-gain",
+    "agent-rpc-over-pipes",
+    "finding-tool-rejects-out-of-scope"
+   ]
+  }
+ ]
+}

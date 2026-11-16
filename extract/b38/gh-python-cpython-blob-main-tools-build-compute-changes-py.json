@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/gh-python-cpython-blob-main-tools-build-compute-changes-py.md",
+ "in_scope": true,
+ "summary": "A study of CPython's CI change router that skips slow jobs from changed paths, and the silent under-testing bugs it caused.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A required gate that takes its allowed skips from the same router that decides skips turns the router into a silent single point of failure; skip legitimacy must be checked independently.",
+   "quote": "The required check accepted the skip because its allowed skips came from the same router.",
+   "limits": null,
+   "candidates": [
+    "history-labels-with-temporary-skips",
+    "independent-tests-filter-fixes",
+    "test-admission-gate",
+    "rejected-for-the-stated-reason"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In CPython, a new Windows-tests flag was left unset in the untested non-PR fallback, so pushes to main ran no Windows tests for 41 days, and the required check accepted it.",
+   "quote": "Pushes to main ran no Windows tests until PR #131702 (2025-03-25), a gap of 41 days.",
+   "limits": "One repo; the gap sat in the one branch with no test.",
+   "candidates": [
+    "wait-only-on-accepted-delete",
+    "label-known-and-new-flakes",
+    "flag-unseen-failure-lines",
+    "rejected-for-the-stated-reason"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over 17 commits of a CI path router, every bug made CI run less than it should, was found by a person rather than a test, and was flagged by nothing.",
+   "quote": "A person found each of these bugs, not a test. Each one made CI run less than it should, and nothing flagged it:",
+   "limits": "Single repository, 17 commits Feb 2025 to Jul 2026.",
+   "candidates": [
+    "per-function-bug-scoring",
+    "neutral-eval-workspace-path",
+    "orphan-scan-before-removal",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A fork branch named like the target hid the base, the change diff came out empty, and no tests ran; the fix itself broke another branch.",
+   "quote": "The diff came out empty, and no tests ran.",
+   "limits": null,
+   "candidates": [
+    "split-survivors-by-reach",
+    "scope-decided-by-base",
+    "finding-tool-rejects-out-of-scope",
+    "target-named-failure-classes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the expensive check run by default and require a listed reason for each skip; non-PR events set every run flag true.",
+   "quote": "Windows is on by default, and a skip needs a listed reason.",
+   "limits": null,
+   "candidates": [
+    "rejected-for-the-stated-reason",
+    "known-failures-with-retire-when",
+    "validity-gate-before-scoring",
+    "approval-names-head-sha"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Path or glob lists that nobody checks for existence silently match nothing and stay green; a test that every listed path exists catches it.",
+   "quote": "Globs and typos match nothing and stay green. A test that every listed path exists catches this.",
+   "limits": "CPython had that test and later weakened it.",
+   "candidates": [
+    "check-edit-boundary-on-real-diff",
+    "critic-hook-fails-open",
+    "compound-terms-as-phrases",
+    "formatter-audit-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An intermittent test failure that looked like a flake was a data bug: a dead list entry plus per-process set iteration order; it was fixed in source.",
+   "quote": "It looked flaky but was a data bug, fixed in source.",
+   "limits": "One case.",
+   "candidates": [
+    "prune-by-chance-still-hidden",
+    "half-pass-earns-flake-mark",
+    "data-sampling-largest-noise-source",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grow a widening or allow list only from evidence, with each entry naming the failure it came from.",
+   "quote": "Each entry names the lost round it came from. The list grows only from evidence.",
+   "limits": "Proposed, not built.",
+   "candidates": [
+    "known-failures-with-retire-when",
+    "exceptions-retire-by-check",
+    "visible-bypass",
+    "selective-repair"
+   ]
+  }
+ ],
+ "none_reason": null
+}

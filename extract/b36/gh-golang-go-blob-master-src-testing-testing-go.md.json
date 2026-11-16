@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/gh-golang-go-blob-master-src-testing-testing-go.md",
+ "in_scope": true,
+ "summary": "Study of Go's testing.removeAll bounded jittered retry for Windows temp-folder cleanup and its robustio sibling.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Retry cleanup only on retryable errors with growing jittered sleep (start 1 ms, each step 1x to 2x the last), stopping before 2 s and returning the last error.",
+   "quote": "Sleep starts at 1 ms and grows by a random amount in [0, current sleep), so each step is 1x to 2x the last. It stops before a sleep would cross 2 s and returns the last error.",
+   "limits": "The 2 s bound is named arbitraryTimeout: chosen, not measured.",
+   "candidates": [
+    "fault-versus-bad-answer",
+    "bounded-recent-memory",
+    "stamp-attempt-of-budget",
+    "record-first-failure-before-retry",
+    "bounded-resume-packet"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A bounded retry costs nothing on passing runs; only a failing run pays the wait, so the transient hold duration need not be measured.",
+   "quote": "a failing test may take a bit longer to fail, but once the test is fixed the extra latency will go away.",
+   "limits": null,
+   "candidates": [
+    "fault-versus-bad-answer",
+    "retry-with-test-output-gain",
+    "label-known-and-new-flakes",
+    "freeze-accepted-stages",
+    "retry-known-flakes-on-clean-machine"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry exactly the error codes observed, each with a comment citing the issue where it was seen; other platforms never retry.",
+   "quote": "retries exactly two codes, each with a comment citing the issue where it was observed.",
+   "limits": null,
+   "candidates": [
+    "record-first-failure-before-retry",
+    "planted-defects-cite-real-failures",
+    "exposure-status-per-change",
+    "memory-on-retry",
+    "retry-known-flakes-on-clean-machine"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The test framework owns each test's temp folder and one registered cleanup; a failed removal fails the test.",
+   "quote": "the framework owns the folder. One parent per test, numbered children per call, one registered `Cleanup` calling `removeAll` on the parent.",
+   "limits": null,
+   "candidates": [
+    "rerun-and-env-change-states",
+    "edit-flags-were-cleanup",
+    "own-the-copy-out",
+    "temp-index-tree-snapshot",
+    "gate-in-worktree-before-cleanup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decide retryability per call: a read skips retry on not-found, since a missing file may be real.",
+   "quote": "It adds a per-call `mayRetry` (ReadFile skips not-found, since a missing file may be real)",
+   "limits": null,
+   "candidates": [
+    "retry-flag-never-set",
+    "mechanical-repeat-detection",
+    "grader-invocation-witness",
+    "shrink-proposer-input-on-overflow",
+    "cheap-baselines-before-crediting-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retry did not fix a persistent hold: a test's real failure was its own process cwd inside the folder, and no retry window cleared it.",
+   "quote": "its real failure was its own process cwd inside HOME, and no retry window cleared it.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "retry-known-flakes-on-clean-machine",
+    "split-repeats-before-diagnosis",
+    "four-field-experience-record",
+    "retry-leak-gate"
+   ]
+  }
+ ]
+}

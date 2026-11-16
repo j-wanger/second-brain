@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/gh-kyy-logs-code-review-gate-skill.md",
+ "in_scope": true,
+ "summary": "code-review-gate-skill, a review skill whose merge gate is computed from validated JSON findings written by separate probe agents rather than parsed from model prose.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Compute the review gate from structured finding records; never parse it from prose the model retyped.",
+   "quote": "blockers come from JSON records, \"not from prose the model retyped\".",
+   "limits": null,
+   "candidates": [
+    "verdict-consistency-checks",
+    "answers-code-reads-go-through-typed-tools",
+    "gate-beat-guidance-and-prose",
+    "shape-check-after-decode"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Review by several fresh probe agents, each writing only its own JSON file; the authors admit all probes share one model and no comparison against single-agent review exists.",
+   "quote": "The README admits the four probes share one model and that no comparison against a single-agent review exists.",
+   "limits": "Unmeasured; about four times the cost.",
+   "candidates": [
+    "contrastive-feedback-gain-within-noise",
+    "review-ensemble-gain-raised-volume",
+    "bounded-correction-rounds",
+    "wider-evidence-not-extra-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap a finding's severity unless it cites evidence: a high contract-break finding must cite the full signature, declaration file and line, and contract text, else it is medium.",
+   "quote": "A high finding for a contract break must cite the full signature, the declaration's file and line, and the contract text. Without that it is capped at medium.",
+   "limits": null,
+   "candidates": [
+    "finding-tool-rejects-out-of-scope",
+    "quote-bound-judgment",
+    "one-finding-schema",
+    "approve-policy-change-by-new-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep unproven suspicions in a separate list that never counts toward or blocks the gate.",
+   "quote": "A separate `unverified_items` list holds suspicions that never count or gate.",
+   "limits": null,
+   "candidates": [
+    "optimizer-cost-is-evaluation",
+    "single-run-gate-ended-worse",
+    "off-workflow-findings-unacted",
+    "fail-level-on-reported-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate review JSON strictly (no duplicate keys, NaN or unknown fields) and require status to agree with findings: passed with an open high fails, failed with none fails.",
+   "quote": "A probe's status must agree with its own findings: `passed` with an open high fails, and so does `failed` with none.",
+   "limits": null,
+   "candidates": [
+    "verdict-consistency-checks",
+    "more-adaptive-rounds-wider-val-test-gap",
+    "in-session-loop-removal-raised-breaks",
+    "known-green-known-red-harness-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Render report regions from the JSON and fail verification if they were hand-edited.",
+   "quote": "Report regions are rendered from the JSON; `verify-report` fails if they were edited.",
+   "limits": null,
+   "candidates": [
+    "render-failure-as-got-expected",
+    "render-variants-from-one-source",
+    "render-structured-only-message",
+    "split-misses-by-trigger-and-detect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bind a review to a snapshot hash of changed files or base and head; the gate recomputes it and fails as stale-review if the source moved.",
+   "quote": "`gate-pass` recomputes it and exits 3 (`stale-review`) if the source moved.",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "bind-frozen-harness-to-hashes",
+    "fatal-and-advisory-leak-scan",
+    "bind-egress-to-binary"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A single LLM review run does not reproduce: on a frozen skill and diff, the best run on one case did not reproduce, so the protocol asks for 2 hits in 3 runs.",
+   "quote": "`TARGET-STABILITY.json` shows the best run on case x04 did not reproduce on the same frozen skill.",
+   "limits": "One case reported.",
+   "candidates": [
+    "keep-change-trajectory-with-inverses",
+    "repeat-runs-rarely-same-actions",
+    "significance-in-k-of-n-runs",
+    "review-planned-from-head-sha"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one review ledger, 140 of 1,549 verdicts were unread; the readable recent cases all had a valid final verdict line and failed only because a strict conflict rule rejected an agreeing prose mention.",
+   "quote": "So these failures came from the conflict rule, not from bad output.",
+   "limits": "Only 4 of the 5 recent November failures were readable.",
+   "candidates": [
+    "audit-loop-exits-from-ledger",
+    "search-on-denser-proxy",
+    "flips-to-reverse-margin",
+    "grader-verdict-tripwire"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-devmortimer-pi-warden.md",
+ "in_scope": true,
+ "summary": "pi-warden, a guardrail extension that steers agents away from risky calls, with a field usage report and a pre-registered A/B against prose rules.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Field report: 817 holds of 184,249 judged calls over 3,350 sessions; 632 holds (77%) were recursive deletes of scratch, and work on scratch precision did not bring the share down.",
+   "quote": "632 holds (77%) were recursive deletes of scratch.",
+   "limits": "Single tool's field data.",
+   "candidates": [
+    "recall-precision-for-patches",
+    "report-rare-class-miss-rate",
+    "stall-watchdog-killed-or-hung",
+    "handoff-tickets-omit-progress",
+    "history-dominates-search-hits"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pre-registered A/B, 1,920 runs per level: guard enforcement vs prose rules in AGENTS.md was refuted; success +0.00 and −0.13 points, violation ratio 0.86 and 1.83, cost 1.32x and 1.98x.",
+   "quote": "success +0.00 and −0.13 points, violation ratio 0.86 and 1.83, cost 1.32x and 1.98x.",
+   "limits": "On a 10-rule fixture.",
+   "candidates": [
+    "weak-model-ignored-loaded-prose",
+    "short-loaded-prose-held",
+    "many-loaded-conventions-prose-near-rules",
+    "fact-forcing-gate-unconfirmed",
+    "context-files-add-cost-not-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A block reason steers the agent: do not retry unchanged; take a recoverable path, or stop and tell the user what cannot be undone.",
+   "quote": "do not retry unchanged; take a recoverable path, or stop and tell the user what cannot be undone.",
+   "limits": null,
+   "candidates": [
+    "stop-gate-fires-on-questions",
+    "stop-hook-gate-with-release",
+    "lint-changed-lines-only",
+    "enforce-no-network-by-principal",
+    "agent-email-leaks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard exemptions read real state, e.g. check the worktree before a hard reset and only warn when it is clean.",
+   "quote": "Some exemptions read real state.",
+   "limits": null,
+   "candidates": [
+    "gate-in-worktree-before-cleanup",
+    "reread-before-injecting",
+    "shuffle-arms-from-fresh-state",
+    "guard-check-config-edits",
+    "superseded-tip-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic done-check ledger of file changes and check runs: a check is fresh only if it ran after the last change, zero-test runs are caught, and the judge is asked only when no fresh check passed.",
+   "quote": "A check is fresh when it ran after the last change.",
+   "limits": null,
+   "candidates": [
+    "checker-blind-to-unencoded-demands",
+    "normalised-hash-passed-change",
+    "completeness-query-before-work",
+    "ran-flag-and-vacuity-guard",
+    "audit-file-tree-after-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In another agent guard's session logs, about 116 of 160 dangerous-command blocks were recursive rm, mostly of temp or scratch paths, the same noise class.",
+   "quote": "Of 160 \"dangerous command\" blocks, about 116 were recursive",
+   "limits": "One-off scan, not cross-checked; sampled 40 sessions.",
+   "candidates": [
+    "count-leftover-scratch-lines",
+    "waste-varies-by-task-and-harness",
+    "flag-files-outside-target-paths",
+    "stop-hook-gate-with-release",
+    "submission-checks-as-tool-output"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Hooks can be skipped (--no-verify, core.hooksPath), so a leak scan should also run where the pusher cannot skip it, such as CI.",
+   "quote": "keep the scan where the pusher cannot skip it",
+   "limits": "Inferred.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "pre-push-range-scan",
+    "severity-ordered-mutant-skip",
+    "hook-install-doctor",
+    "grader-verdict-tripwire"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The headline '71% of fake done claims became test runs' has no control and mostly predates the change that stopped notes reaching the agent.",
+   "quote": "has no control",
+   "limits": "Uncontrolled claim.",
+   "candidates": [
+    "stop-gate-fires-on-questions",
+    "quit-and-false-success-claims",
+    "withhold-headline-on-missing-pair",
+    "green-steps-or-the-agent-cheats",
+    "fewer-compact-skills-gained-most"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/doi-org-10-1145-2393596-2393634.md",
+ "in_scope": true,
+ "summary": "FSE 2012 paper (Pinto, Sinha, Orso) studying how test suites evolve across releases of six Java libraries: repairs, deletions and additions.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 6 Java libraries and 17,427 test changes, modifications were 29%, deletions 15%, additions 56%; repairs were 1,121 (6.4%), and only 9.9% of repairs touched assertions alone.",
+   "quote": "Modifications were 29%, deletions 15%, additions 56%. Repairs were 1,121 (6.4%), and only 9.9% of repairs touched assertions alone.",
+   "limits": "Java library releases",
+   "candidates": [
+    "covered-outcomes-flip-unnoticed",
+    "implicit-kills-without-asserts",
+    "obsolete-tests-outlive-their-code",
+    "llm-flake-classification-near-chance",
+    "agents-never-touch-gold-files"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Failing tests were deleted (1,594) more often than repaired (1,121); over 92% no longer compiled because the tested API was gone, and all 30 sampled others were obsolete.",
+   "quote": "failing tests were deleted (1,594) more often than repaired (1,121). Over 92% of those no longer compiled, so the tested API was gone.",
+   "limits": "library releases where deletions follow API removal; does not transfer to deliberate test cuts",
+   "candidates": [
+    "obsolete-tests-outlive-their-code",
+    "classify-deleted-test-on-parent",
+    "rule-deletion-passed-sampled-gate",
+    "llm-mutants-realistic-but-less-valid",
+    "run-diff-flags-dropped-questions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "947 deleted tests (37% of deletions) still passed; 75% of them left branch coverage unchanged, while 25% lost coverage, unexplained.",
+   "quote": "Deleted tests that still passed: 947, 37% of deletions. 75% of them left branch coverage unchanged.",
+   "limits": "25% unexplained; some deletions are moves",
+   "candidates": [
+    "redundant-test-deletion-lost-coverage",
+    "score-each-demand",
+    "lost-context-shows-as-extra-work",
+    "unneeded-tool-passed-every-review",
+    "assert-removal-moved-mutation-not-coverage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "56% of added passing tests added no coverage; the authors infer some are the other half of moved tests.",
+   "quote": "56% of added passing tests added no coverage; the authors infer some are the other half of moves.",
+   "limits": "inference by authors",
+   "candidates": [
+    "unique-kills-add-no-coverage",
+    "diff-coverage",
+    "pass-rate-overstates-test-adequacy",
+    "augmented-tests-expose-passing-patches",
+    "benign-runs-drift-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify test-suite changes by cross-running old tests on new code and new tests on old code, sorting by pass, compile failure, runtime exception or assertion failure.",
+   "quote": "for each pair of releases, run old tests on the new code and new tests on the old code.",
+   "limits": null,
+   "candidates": [
+    "split-kills-explicit-implicit",
+    "parallel-change-steps",
+    "execution-validated-task",
+    "catch-needs-assertion-failure",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Matching tests by signature makes a move look like a deletion plus an addition; pair deleted and added tests by clone detection to spot moves, but not as a gate.",
+   "quote": "matches tests by method signature, so a move first lands as a deletion plus an addition.",
+   "limits": "a false pair between similar bodies hides a real deletion",
+   "candidates": [
+    "rule-deletion-passed-sampled-gate",
+    "obsolete-tests-outlive-their-code",
+    "pooled-controls-inflate-abstention",
+    "redundant-test-deletion-lost-coverage",
+    "unneeded-tool-passed-every-review"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Separate tests deleted because their subject is gone from tests deleted while the subject still works; deliberate test cuts are mostly the latter, so 'deleted tests are obsolete' does not apply.",
+   "quote": "A diet deletes on purpose while the code stays, so its deletions are mostly the paper's rare kind.",
+   "limits": null,
+   "candidates": [
+    "obsolete-tests-outlive-their-code",
+    "classify-deleted-test-on-parent",
+    "one-off-duplicate-test-scan",
+    "redundant-test-deletion-lost-coverage",
+    "phase-scoped-network"
+   ]
+  }
+ ],
+ "none_reason": null
+}
