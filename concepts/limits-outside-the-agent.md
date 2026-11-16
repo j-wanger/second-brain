@@ -56,3 +56,6 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b33: refined with the agent failure detection paper (counted line; two tail glosses shortened for room); tool-error-circuit-breaker attached; statement unchanged
 - 2026-11-16 b34: Implementations line from the /goal docs (counted in the overflow); statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 b36: watchdog-from-agent-events (technique) attached from pi-subagents-lite; statement unchanged
+- 2026-11-16 b36: last-round-offers-only-output-and-done and tool-failure-streak-escalation (technique) attached from the ocr repo; statement unchanged
+- 2026-11-16 b36: timeout-as-normal-result (technique) attached from Codeman; statement unchanged

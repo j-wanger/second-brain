@@ -21,3 +21,12 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
 - 2026-11-16 b35: refined with GitLab's changelog docs; shared-changelog-conflicts (evidence+) and records-in-ci-data-built-on-read (technique) attached; statement unchanged
 - 2026-11-16 b35: change-coupling-from-log (technique) attached from the Code Maat repo; statement unchanged
+- notes/items/gh-ark0n-codeman.md: many agents share one checkout and rules such as never staging everything compensate; a worktree per lane is sounder (the note's view; the case to avoid, unmeasured)
+- notes/items/gh-doorstop-dev-doorstop.md: Doorstop renders reports on request, ignores the output in git, and its check validates the item files rather than a committed copy (unmeasured)
+- notes/items/gh-doorstop-dev-doorstop.md: highest-plus-one numbering collides across branches even with one file per item; Doorstop added a number server (the case to avoid)
+- notes/items/gh-doorstop-dev-doorstop.md: order stored in each item spreads ordering conflicts across files, and one reorder touches all of them (the case to avoid)
+
+## History
+- 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
+- 2026-11-16 b36: refined with Codeman; statement unchanged
+- 2026-11-16 b36: refined with Doorstop (three lines); generated-docs-held-most-merge-hunks (evidence+) and render-derived-diff-for-review (technique) attached; statement unchanged

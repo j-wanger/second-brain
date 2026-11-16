@@ -50,3 +50,6 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b35: severity-by-cost-of-miss (technique) attached from GitLab's changelog docs; statement unchanged
 - 2026-11-16 b35: refined with the TAP paper (counted line); one gloss shortened for room; statement unchanged
 - 2026-11-16 b35: published-flake-table-cut-flakiness (evidence+) attached from Spotify's flaky-test post; statement unchanged
+- 2026-11-16 b36: agent-review-precise-pipeline-broad (evidence+) attached from AACR-Bench; statement unchanged
+- 2026-11-16 b36: guard-holds-mostly-scratch-deletes (evidence+) attached from pi-warden; statement unchanged
+- 2026-11-16 b36: curator-proposals-never-applied and path-check-flags-all-false (evidence+) attached from the AGENTS.md curator issue; statement unchanged

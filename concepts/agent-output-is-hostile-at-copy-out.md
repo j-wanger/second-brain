@@ -19,3 +19,4 @@ When the host copies or applies what an agent wrote in its sandbox, treat it all
 
 ## History
 - 2026-11-16 f-b22: created (verifier b22, missed item: Sandcastle, NanoClaw and OpenHands each say the host must treat agent output as hostile at copy-out, and no statement covered it; the five copy-out techniques stay where b21 and b22 put them until their unclear verdicts are settled)
+- 2026-11-16 b36: validated-write-requests (technique) attached from gh-aw; statement unchanged

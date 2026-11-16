@@ -21,6 +21,13 @@ Hash what was checked before and after the check, and attach the result to that 
 - notes/items/arxiv-org-abs-2611-02676.md: a failed build still wrote consistent stale outputs that matched their hash, so a matching hash alone does not authorise use; a failed check must stop later steps
 - bound: notes/items/doi-org-10-1145-2771783-2771784.md: one run's record misses paths a nondeterministic test takes in other runs
 - +6 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed per run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (bot refuses a changed head)
+- notes/items/gh-dagoste-squadra.md: Squadra snapshots the source around the test run and review checks against the proved tree's sha256 (unmeasured)
+- notes/items/gh-evilmartians-lefthook-issues-1612.md: pre-push tools pick files from HEAD or the working tree, not the object ids git is pushing, so a clean checkout passes a bad branch push (the case to avoid)
+- notes/items/gh-kensuh-open-agent-harness.md: landing requires review to approve exactly HEAD and reads CI at exact HEAD; missing CI blocks unless a reason is recorded for that head
+- bound: notes/items/gh-kensuh-open-agent-harness.md: with fast-forward-only landing, every move of main forces a rebase and a new review round (unmeasured)
+- notes/items/arxiv-org-abs-2611-02676.md: a failed build still wrote stale outputs matching their hash, so a matching hash alone does not authorise use
+- bound: notes/items/gh-giampaolo-psutil.md: a re-check of process identity before acting narrows the race; only a stable handle closes it (unmeasured)
+- +7 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (approved commit must be the head)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -46,3 +53,5 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
 - 2026-11-16 b35: reuse-pass-only-at-identical-inputs, key-pass-by-environment and coverage-deps-include-mocks (technique) attached from the Datadog Test Impact Analysis docs; statement unchanged
 - 2026-11-16 b35: record-missing-reads (technique) attached from the Ekstazi paper; bounded with it; rustc-dev-guide line moved into the count and Squadra gloss shortened for room, content kept; statement unchanged
+- 2026-11-16 b36: pass-cache-keyed-by-tree-and-toolchain (technique) attached from prepush-ci; statement unchanged
+- 2026-11-16 b36: bounded with psutil (check-then-act only narrows the race); rustc line moved into the counted line and two glosses shortened for room, wording only; statement unchanged

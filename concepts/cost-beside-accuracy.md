@@ -67,3 +67,6 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b35: reverse-dependency-test-selection (technique) attached from the TAP paper; statement unchanged
 - 2026-11-16 b35: dropping-few-requirements-cut-far-more and reduction-algorithm-barely-matters (evidence+) attached from the test-suite reduction trade-offs paper; statement unchanged
 - 2026-11-16 b35: dynamic-selection-time-vs-run-all (evidence+) attached from the Ekstazi paper; statement unchanged
+- 2026-11-16 b36: harnessed-reviewer-sixth-of-tokens (evidence+) attached from the ocr repo; statement unchanged
+- 2026-11-16 b36: edit-time-guard-no-gain-over-prose (evidence+) attached from pi-warden; statement unchanged
+- 2026-11-16 b36: outcome-classed-from-repo-state (technique) attached from gh-aw; statement unchanged
