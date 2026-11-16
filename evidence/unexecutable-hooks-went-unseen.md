@@ -1,0 +1,13 @@
+---
+name: Hooks that could not launch failed silently while tests stayed green
+kind: finding
+attached_to:
+  - {to: guard-fails-closed, as: evidence+}
+---
+Three hooks lacked the execute bit, and 72 launch failures went unread while their tests, run through python3 rather than the harness's command, stayed green.
+
+## Sources
+- notes/items/gh-primefoldtools-andon.md: incidents/001-configured-is-not-running.md; fix: test the exact command the harness runs
+
+## History
+- 2026-11-16 b38: created from Andon

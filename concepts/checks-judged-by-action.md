@@ -53,3 +53,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b36: agent-review-precise-pipeline-broad (evidence+) attached from AACR-Bench; statement unchanged
 - 2026-11-16 b36: guard-holds-mostly-scratch-deletes (evidence+) attached from pi-warden; statement unchanged
 - 2026-11-16 b36: curator-proposals-never-applied and path-check-flags-all-false (evidence+) attached from the AGENTS.md curator issue; statement unchanged
+- 2026-11-16 b38: label-sampled-hits-fix-fp-classes (technique) attached from aislop; statement unchanged

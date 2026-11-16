@@ -7,6 +7,7 @@ status: agreed
 When everything the agent might need competes for a fixed context window, loading too much costs tokens and accuracy, and dropping too much loses state the work needs.
 
 ## Ideas
+- bound-durable-records
 - generation-unit-size-matters
 - keep-loaded-context-small
 - knowledge-moves-between-layers

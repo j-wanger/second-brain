@@ -490,3 +490,8 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - deletion-grader-calibration-panel: track H can calibrate each grader on insufficient and destructive outputs, not only golden ones
 - canary-isolation-calibration: a cheap isolation probe for gene arms; the no-skill version is the absent level, and under-half-opened runs show an on-request gene was never seen
 - small-always-loaded-layer: a compact memory catalog with lexical search and read on request maps to the on-request exposure gene; pin skills to exact revisions per run for track H
+- byte-ledger-without-payload: keep raw pi session JSONL out of git with a hash pointer and ledger per-run record type, count and bytes; a growth cap would catch a retry loop
+- verify-on-stop-veto: test turn.completion as a one-gene variant with no judge: files edited and nothing run after the last edit sends one nudge
+- planted-ground-truth: hidden fallbacks and silent recovery are planted-bug classes for tracks T and B; they pass tests while hiding failure
+- split-survivors-by-reach: in track T, per-test coverage could separate 'never reached the planted bug' from 'reached it but did not assert' (untested)
+- per-change-fragments-compiled-once: each run writes one ledger file named by run id and the report compiles them, so parallel runs never contend (inferred)

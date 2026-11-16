@@ -18,6 +18,7 @@ When a full record already exists, such as git history, rebuild views from it an
 - notes/items/git-scm-com-docs-git-merge-tree.md: a per-file merge driver sees three versions of one file, never the merged sources, so it cannot rebuild a generated file such as a code map; stop committing generated files and regenerate them instead
 - notes/items/gh-orchestratorinc-agent-orchestrator.md: only facts are stored (activity state, PR, check and comment rows); display status is computed from them on every read with a fixed precedence and never stored (unmeasured)
 - +9 more like these: notes/items/go-dev-wiki-watchflakes.md (stateless; rereads dashboards); notes/items/gh-openai-symphony.md (state rebuilt on restart); notes/items/gh-tencent-skillhone.md (decision records, unmeasured); notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/code-claude-com-docs-en-remote-control.md (owner status line built from tool output, unmeasured); notes/items/blog-aspect-build-bazel-can-write-to-the-source-folder.md (committed derived copies go stale); notes/items/dikrana-dev-blog-agent-memory-revisited.md (rationale in commit and PR text, unmeasured); notes/items/factory-ai-using-linters-to-direct-agents.md (check the invariant, commit no map); notes/items/gh-adamtornhill-code-maat.md
+- +7 more like these: notes/items/go-dev-wiki-watchflakes.md (stateless; rereads dashboards); notes/items/gh-openai-symphony.md (state rebuilt on restart); notes/items/gh-tencent-skillhone.md (decision records, unmeasured); notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/code-claude-com-docs-en-remote-control.md (owner status line built from tool output, unmeasured); notes/items/blog-aspect-build-bazel-can-write-to-the-source-folder.md (committed derived copies go stale); notes/items/gh-strictdoc-project-strictdoc.md (trace views generated into an ignored folder)
 
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
@@ -40,3 +41,5 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-16 b35: refined with Agent Memory, Revisited (counted line); statement unchanged
 - 2026-11-16 b35: refined with Factory's linters post (counted line); statement unchanged
 - 2026-11-16 b35: refined with the Code Maat repo (counted line, path only for room); statement unchanged
+- 2026-11-16 b38: refined with StrictDoc (counted line); check-builds-cleanly-not-matches-copy and diff-view-from-two-builds (techniques) attached; statement unchanged
+- 2026-11-16 b38: draft-generated-output-in-ci-summary (technique) attached from the towncrier study; statement unchanged

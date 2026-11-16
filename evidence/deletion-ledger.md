@@ -14,3 +14,8 @@ A read-only pass marks every test: retain (names contract and bug), fix a vacuou
 ## History
 - 2026-11-16 b8: created from the test-audit skill
 - 2026-11-16 b35: Sources line added from OpenClaw's test-writing guide
+- notes/items/gh-openclaw-openclaw-blob-main-test-test-audit-ledger-md.md: five recorded fields per deletion candidate and the R/F/C/D campaign marks, read at current main
+
+## History
+- 2026-11-16 b8: created from the test-audit skill
+- 2026-11-16 b38: Sources line from the test-audit ledger

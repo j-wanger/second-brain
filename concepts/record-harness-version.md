@@ -83,3 +83,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b32: harness-moved-cost-more-than-success, non-native-harness-often-best and post-hoc-turn-cap-changed-success (evidence+) attached from HarnessTax; statement unchanged
 - 2026-11-16 f-b29: grader-port-changed-the-bar detached and moved to check-the-scoring-instrument (verifier b29, log 3734); statement unchanged
 - 2026-11-16 b37: refined with config-drift-checker (counted line); statement unchanged
+- 2026-11-16 b38: evidence or technique attached from mu (see b38 log); statement unchanged

@@ -11,9 +11,11 @@ Report each guard's fire count and precision separately rather than one score fo
 - notes/items/arxiv-org-abs-2608-23550.md: recommendation: log when each rule would have applied; the note adds that a tool-held rule that never fires in a month is a deletion candidate
 - notes/items/arxiv-org-abs-2611-03434.md: a use gate beside the outcome gate: a guard that never fires over N runs is a removal candidate, counted from transcripts (the note's application; unmeasured)
 - notes/items/dev-to-ji-ai-claude-code-pretooluse-hook-80-of-91-secret-blocks-were-false-alarm.md: a guard with zero real catches in a labelled window is a cut candidate unless its rare catch is costly (the note's lesson; unmeasured)
+- notes/items/gh-qybaihe-mu.md: proposed: an off/shadow/active switch and one ledger line per firing for each guard; cut guards that never change an outcome over a set window
 
 ## History
 - 2026-11-16 b33: created from Reason Less, Verify More
 - 2026-11-16 b33: Sources line added from When Do Not Is Not Deny
 - 2026-11-16 m-b31: Sources line from CLEO, merged from never-firing-guard-is-removal-candidate (b34 lane duplicate of this b33 technique)
 - 2026-11-16 b35: Sources line added from the PreToolUse secret-hook post
+- 2026-11-16 b38: Sources line from mu

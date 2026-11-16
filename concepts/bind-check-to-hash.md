@@ -29,6 +29,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - bound: notes/items/gh-giampaolo-psutil.md: a re-check of process identity before acting narrows the race; only a stable handle closes it (unmeasured)
 - +7 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (approved commit must be the head)
 - +6 more like these: notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-icyaaaww-dsh-soul.md (files hashed per run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run)
+- +6 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed per run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed first); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run); notes/items/gh-strictdoc-project-strictdoc.md (avoid)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -57,3 +58,5 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b36: pass-cache-keyed-by-tree-and-toolchain (technique) attached from prepush-ci; statement unchanged
 - 2026-11-16 b36: bounded with psutil (check-then-act only narrows the race); rustc line moved into the counted line and two glosses shortened for room, wording only; statement unchanged
 - 2026-11-16 b37: refined with code-review-gate-skill (counted line); one counted gloss shortened for room, wording only; statement unchanged
+- 2026-11-16 b38: newest-run-per-check-name and wait-ends-when-head-moves (techniques) attached from shepherd-pr; statement unchanged
+- 2026-11-16 b38: refined with StrictDoc (counted line); statement unchanged

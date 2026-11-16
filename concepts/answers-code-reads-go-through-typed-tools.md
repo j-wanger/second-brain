@@ -50,3 +50,5 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b37: refined with ccmanager (counted line); screen-scrape-state-detector-churned (evidence+) attached; statement unchanged
 - 2026-11-16 b37: refined with code-review-gate-skill (counted line); empty-findings-list-is-pass already holds the related technique; statement unchanged
 - 2026-11-16 b37: refined with Omnara (counted line); fixed-index-approval-form (technique) attached; statement unchanged
+- 2026-11-16 b38: regex-severity-parser-broke-twice (evidence+) attached from shepherd-pr; statement unchanged
+- 2026-11-16 b38: evidence or technique attached from mu (see b38 log); statement unchanged

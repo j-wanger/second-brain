@@ -131,3 +131,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b35: refined with Meta's SCARF post (counted line); two glosses shortened for room, content kept; statement unchanged
 - 2026-11-16 b36: line-gate-undercounted-reviews (evidence+) and coverage-scoring-for-reviewers (technique) attached from AACR-Bench; statement unchanged
 - 2026-11-16 b36: refined with Codeman (counted line); one older gloss shortened for room, wording only; statement unchanged
+- 2026-11-16 b38: selector-recall-excludes-fallbacks (technique) attached from siftwise; statement unchanged
+- 2026-11-16 b38: resolve-temp-root-once (technique) attached from pytest's temp-dir code; statement unchanged
+- 2026-11-16 b38: path-compare-changed-collected-tests (evidence+), text-then-nofollow-identity and test-asserts-its-own-precondition (techniques) attached from pytest issue 11895; statement unchanged
+- 2026-11-16 b38: listed-paths-must-exist (technique) attached from CPython's CI change router; statement unchanged
+- 2026-11-16 b38: tracer-change-broke-per-test-attribution (evidence+) attached from pytest-testmon; statement unchanged

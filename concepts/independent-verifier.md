@@ -118,3 +118,6 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 f-b27: three counted-line glosses shortened for room (wording only); statement unchanged
 - 2026-11-16 f-b30: arxiv-org-abs-2607-10113 counted entry moved to self-correction-needs-external-signal (verifier b30, log 3838): verifier quality deciding what is learned is the child's point; statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 b38: flaky-list-from-base-commit (technique) attached from siftwise; statement unchanged
+- 2026-11-16 b38: router-set-its-own-allowed-skips (evidence+) attached from CPython's CI change router; statement unchanged
+- 2026-11-16 b38: evidence or technique attached from mu (see b38 log); statement unchanged

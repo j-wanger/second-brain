@@ -79,3 +79,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b36: refined with pi-subagents-lite (counted line); empty-tool-description-rejected (evidence-) attached; two older glosses shortened for room, wording only; statement unchanged
 - 2026-11-16 b36: refined with the AGENTS.md curator issue (counted line); instruction-file-edit-rules (technique) attached; statement unchanged
 - 2026-11-16 b37: skill-growth-triggers-diet and scripts-summarize-logs-for-agent (techniques) attached from skill-diet; statement unchanged
+- 2026-11-16 b38: print-state-only-on-change (technique) attached from shepherd-pr; statement unchanged
+- 2026-11-16 b38: evidence or technique attached from mu (see b38 log); statement unchanged
+- 2026-11-16 b38: scoped-hook-scan-capped-feedback (technique) attached from aislop; statement unchanged

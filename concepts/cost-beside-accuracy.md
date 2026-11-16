@@ -70,3 +70,5 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b36: harnessed-reviewer-sixth-of-tokens (evidence+) attached from the ocr repo; statement unchanged
 - 2026-11-16 b36: edit-time-guard-no-gain-over-prose (evidence+) attached from pi-warden; statement unchanged
 - 2026-11-16 b36: outcome-classed-from-repo-state (technique) attached from gh-aw; statement unchanged
+- 2026-11-16 b38: selection-caught-all-saved-little (evidence+) attached from siftwise; statement unchanged
+- 2026-11-16 b38: reorder-before-deselect (technique) attached from pytest-testmon; statement unchanged

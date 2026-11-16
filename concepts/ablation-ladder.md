@@ -85,3 +85,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 b32: refined with SkillReducer (counted line); statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
 - 2026-11-16 b36: refined with pi-warden (counted line); one older gloss shortened for room, wording only; statement unchanged
+- 2026-11-16 b38: evidence or technique attached from mu (see b38 log); statement unchanged

@@ -21,6 +21,7 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: Bitbucket's shipped quarantine is only metadata the build must turn into a skip, with no documented automatic exit; such lists rot (the case to avoid)
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: give each quarantine entry an expiry date in config, so on expiry the test rejoins the blocking set without anyone remembering (unmeasured)
 - +2 more like these: notes/items/docs-openclaw-ai-help-testing-writing-tests.md (test-line grants with no exit; avoid, inferred); notes/items/factory-ai-using-linters-to-direct-agents.md (rules never retired; avoid)
+- +2 more like these: notes/items/gh-python-cpython-blob-main-tools-build-compute-changes-py.md (entries name their source failure; proposed); notes/items/gh-rwx-research-captain.md (quarantined tests still run)
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)
@@ -40,3 +41,8 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 b35: refined with OpenClaw's test-writing guide; test-line-ratchet-grants-piled-up (evidence+) attached; statement unchanged
 - 2026-11-16 b35: flaky-builds-shipped-more-crashes and isolation-hides-flakes (evidence+) attached from the flaky-test survey; statement unchanged
 - 2026-11-16 b35: refined with Factory's linters post (counted line); the OpenClaw line moved into the count for room, content kept; statement unchanged
+- 2026-11-16 b38: allocation-ratchet-grew-not-braked (evidence+) attached from the test-audit ledger; statement unchanged
+- 2026-11-16 b38: time-based-promotion-promoted-nothing (evidence+) and defect-ledger-with-review-by (technique) attached from Andon; statement unchanged
+- 2026-11-16 b38: refined with CPython's CI change router (counted line); statement unchanged
+- 2026-11-16 b38: refined with Captain (counted line); quarantine-still-runs-and-prints (technique) attached; statement unchanged
+- 2026-11-16 b38: exact-mode-fails-unused-declared-edges and exemption-needs-reason-and-a-hit (techniques) attached from tach; statement unchanged
