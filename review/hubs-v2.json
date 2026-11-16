@@ -1,0 +1,693 @@
+{
+ "hubs": [
+  {
+   "slug": "unchecked-verdicts",
+   "problem": "When the agent that did the work, or an unaudited model judge, decides whether it is right, wrong work passes and the loop stops early or learns from it.",
+   "ideas": [
+    "independent-verifier",
+    "grade-by-world-evidence",
+    "self-correction-needs-external-signal",
+    "grader-surfaces-uncertainty",
+    "quote-bound-judgment",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "slug": "repeated-mistakes",
+   "problem": "When an agent has failed, been corrected, or solved a similar task before, it repeats the same mistake or re-derives the same fix.",
+   "ideas": [
+    "verbal-reflection-on-failure",
+    "feedback-names-the-failure",
+    "induce-routines-from-successes",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "slug": "missing-information",
+   "problem": "When the information an agent needs was never given or the request is ambiguous, it acts on an invented or guessed answer instead of saying so or asking.",
+   "ideas": [
+    "abstain-when-unsupported",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "slug": "stale-or-conflicting-facts",
+   "problem": "When stored facts change or disagree, the agent acts on the old, false or wrong-condition one, and facts derived from it stay live.",
+   "ideas": [
+    "memory-fit-for-use",
+    "drop-stale-before-exposure",
+    "propagate-invalidation"
+   ]
+  },
+  {
+   "slug": "derived-memory-drifts",
+   "problem": "When memory holds notes, summaries or rewrites in place of the record they came from, errors compound, detail is lost, and nothing can be checked against the source.",
+   "ideas": [
+    "derived-knowledge-checkable-against-origin",
+    "derive-from-raw-not-prior-summaries",
+    "raw-value-summary-key",
+    "note-what-the-record-lacks",
+    "append-only-memory"
+   ]
+  },
+  {
+   "slug": "store-fills-with-the-wrong-things",
+   "problem": "When an agent curates its own memory, the store fills with one-offs and unproven notes chosen without hindsight, and nothing decides what to retire.",
+   "ideas": [
+    "note-is-a-bet",
+    "gate-writes-by-expected-lifespan",
+    "capture-now-organize-later"
+   ]
+  },
+  {
+   "slug": "memory-recall-misses",
+   "problem": "When an agent draws on stored memory, it misses the relevant item, gets it at the wrong moment, or is misled by what it got.",
+   "ideas": [
+    "memory-index-retrieve-read",
+    "reading-is-a-stage",
+    "hybrid-retrieval",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "slug": "context-budget",
+   "problem": "When everything the agent might need competes for a fixed context window, loading too much costs tokens and accuracy, and dropping too much loses state the work needs.",
+   "ideas": [
+    "keep-loaded-context-small",
+    "small-always-loaded-layer",
+    "persist-state-before-context-loss",
+    "knowledge-moves-between-layers"
+   ]
+  },
+  {
+   "slug": "agent-changes-what-steers-it",
+   "problem": "When an agent can change state that later steers it (memory, files, its own schedule), one bad write or runaway loop keeps acting after the moment that caused it, with nothing outside to stop or undo it.",
+   "ideas": [
+    "agent-writable-state-is-attack-surface",
+    "write-provenance-gate",
+    "selective-repair",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "slug": "wasted-model-calls",
+   "problem": "When a model call does work that code, or idle time before the question, could do, you pay more, wait longer and get less predictable results.",
+   "ideas": [
+    "deterministic-baseline-first",
+    "precompute-before-the-question"
+   ]
+  },
+  {
+   "slug": "unattributed-results",
+   "problem": "When a system with several parts scores higher or fails, you cannot tell which part, stage or confound produced the result.",
+   "ideas": [
+    "ablation-ladder",
+    "separate-retrieval-from-use",
+    "fork-state-per-stage"
+   ]
+  },
+  {
+   "slug": "misleading-scores",
+   "problem": "When a single reported score is taken at face value, it overstates the system (leakage, selection, noise, hindsight) or hides the failures that matter.",
+   "ideas": [
+    "preregister-runs-keep-failures",
+    "freeze-memory-before-scoring",
+    "small-gaps-need-intervals",
+    "score-decisions-as-made",
+    "score-final-state",
+    "no-weighted-composite-score",
+    "obligations-before-prohibitions",
+    "open-output-over-multiple-choice",
+    "count-feedback-rounds"
+   ]
+  },
+  {
+   "slug": "ground-truth-unknown",
+   "problem": "When test ground truth is decided after the fact or checked at one moment, you cannot score exactly whether the agent found, kept and correctly used the right item.",
+   "ideas": [
+    "planted-ground-truth",
+    "evaluate-memory-over-time"
+   ]
+  }
+ ],
+ "ideas": [
+  {
+   "slug": "independent-verifier",
+   "statement": "Whoever judges whether work is right, including whether it is done, should not be the one who made it. Measure the checker by how often it passes wrong work, the costliest error since it stops the loop early.",
+   "primary_hub": "unchecked-verdicts",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "grade-by-world-evidence",
+   "statement": "Applied to grading: the agent's words are the maker's report, so judge by resulting state first, by the commands it ran second (a call does not prove its effect), and by its words only as a last resort.",
+   "primary_hub": "unchecked-verdicts",
+   "secondary_hub": null,
+   "parent": "independent-verifier",
+   "new": false
+  },
+  {
+   "slug": "self-correction-needs-external-signal",
+   "statement": "When an agent revises or learns from its own runs, the outside check (tests, environment result) also picks what it learns from. Without one it gets worse: it cannot tell when to stop, and wrong success labels poison lessons.",
+   "primary_hub": "unchecked-verdicts",
+   "secondary_hub": "repeated-mistakes",
+   "parent": "independent-verifier",
+   "new": false
+  },
+  {
+   "slug": "grader-surfaces-uncertainty",
+   "statement": "When a grader's evidence does not settle a case, it labels it unclear instead of forcing pass or fail. An unknown never cancels an earlier fail, and a broken setup fails loudly instead of silently falling back.",
+   "primary_hub": "unchecked-verdicts",
+   "secondary_hub": "misleading-scores",
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "quote-bound-judgment",
+   "statement": "Applied to a model judge: it cites evidence with each claim (verbatim quotes or evidence IDs), code confirms each citation exists and is admissible, and verdicts code can compute (such as ordering) come from code.",
+   "primary_hub": "unchecked-verdicts",
+   "secondary_hub": null,
+   "parent": "derived-knowledge-checkable-against-origin",
+   "new": false
+  },
+  {
+   "slug": "bind-check-to-hash",
+   "statement": "Hash what was checked before and after the check, and attach the result to that hash. Any write in between voids the result, so a review cannot approve work that changed under it.",
+   "primary_hub": "unchecked-verdicts",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "verbal-reflection-on-failure",
+   "statement": "After a failed attempt, have the agent write a short diagnosis of why it failed and give that, not the raw log alone, to the next attempt. Learning happens in the prompt, not the weights.",
+   "primary_hub": "repeated-mistakes",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "feedback-names-the-failure",
+   "statement": "The outside check should return the failing case and why it failed, not only a pass rate. The agent acts more directly on a named error than on a number.",
+   "primary_hub": "repeated-mistakes",
+   "secondary_hub": "unchecked-verdicts",
+   "parent": "self-correction-needs-external-signal",
+   "new": false
+  },
+  {
+   "slug": "induce-routines-from-successes",
+   "statement": "Organize successful runs into a few reusable lessons (routines with placeholders, or a verified tool) for later tasks. Test them against the raw runs they came from; raw sometimes wins.",
+   "primary_hub": "repeated-mistakes",
+   "secondary_hub": "store-fills-with-the-wrong-things",
+   "parent": "capture-now-organize-later",
+   "new": false
+  },
+  {
+   "slug": "enforce-advice-at-action-points",
+   "statement": "An agent that has a correction in memory or prompt often repeats the mistake. Attach the advice to the moments it applies (before an action, on an artifact, at delivery) as a check that can send work back.",
+   "primary_hub": "repeated-mistakes",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "abstain-when-unsupported",
+   "statement": "When needed information was never given or a premise is false, the agent should say so rather than invent. Knowing a fact changed does not stop agents accepting a question that assumes the old one.",
+   "primary_hub": "missing-information",
+   "secondary_hub": "stale-or-conflicting-facts",
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "ask-before-acting-when-ambiguous",
+   "statement": "Before acting on an ambiguous task, raise the gap as one question aimed at a specific unknown, not a generic one, and store the answer. It helps least once notes exist, because confident notes stop the agent asking.",
+   "primary_hub": "missing-information",
+   "secondary_hub": null,
+   "parent": "abstain-when-unsupported",
+   "new": false
+  },
+  {
+   "slug": "memory-fit-for-use",
+   "statement": "A stored memory is valid for a query only if it is current, true and applies to the query's condition. Newest-wins is right only for real updates; a later false claim must not overwrite a fact, and conditional values coexist.",
+   "primary_hub": "stale-or-conflicting-facts",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "drop-stale-before-exposure",
+   "statement": "Agents do not reliably let a newer fact override an older one, even with both in view, and least when the change is only implied. Stale memory can do worse than none; retire it before exposure.",
+   "primary_hub": "stale-or-conflicting-facts",
+   "secondary_hub": null,
+   "parent": "memory-fit-for-use",
+   "new": false
+  },
+  {
+   "slug": "propagate-invalidation",
+   "statement": "A change or deletion can invalidate what depends on it: an injury changes the commute; a deleted fact survives in summaries built from it. Record dependencies; mark dependents stale, or unknown when nothing replaces them.",
+   "primary_hub": "stale-or-conflicting-facts",
+   "secondary_hub": null,
+   "parent": "drop-stale-before-exposure",
+   "new": false
+  },
+  {
+   "slug": "derived-knowledge-checkable-against-origin",
+   "statement": "Anything derived, such as a note, summary or view, points back to its origin and never replaces it, so it can be checked and corrected later, not only when written.",
+   "primary_hub": "derived-memory-drifts",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "derive-from-raw-not-prior-summaries",
+   "statement": "A writer building new notes reads the raw records, not its own earlier summaries; summarising summaries compounds their errors.",
+   "primary_hub": "derived-memory-drifts",
+   "secondary_hub": null,
+   "parent": "derived-knowledge-checkable-against-origin",
+   "new": false
+  },
+  {
+   "slug": "raw-value-summary-key",
+   "statement": "In retrieval, return the raw text. Summaries and extracted facts lose information, so they serve only as extra keys that lead back to it.",
+   "primary_hub": "derived-memory-drifts",
+   "secondary_hub": "memory-recall-misses",
+   "parent": "derived-knowledge-checkable-against-origin",
+   "new": false
+  },
+  {
+   "slug": "note-what-the-record-lacks",
+   "statement": "When a full record already exists, such as git history, rebuild views from it and write notes only for what it cannot show, such as rejected alternatives.",
+   "primary_hub": "derived-memory-drifts",
+   "secondary_hub": null,
+   "parent": "derived-knowledge-checkable-against-origin",
+   "new": false
+  },
+  {
+   "slug": "append-only-memory",
+   "statement": "New facts are added and linked to related old ones; old entries are marked invalid or removed whole, never edited in place. Repeated model rewriting loses value even when fed perfect input.",
+   "primary_hub": "derived-memory-drifts",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "note-is-a-bet",
+   "statement": "Each note is a prediction that it will be useful later. A few well-chosen notes beat many, and later outcomes settle the bet: retire notes whose use leads to bad results.",
+   "primary_hub": "store-fills-with-the-wrong-things",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "gate-writes-by-expected-lifespan",
+   "statement": "The bet is placed before writing: skip material unlikely to be needed again for this user (a one-off chat) so a fixed budget keeps what their ongoing work needs. A gate that guesses poorly does worse than storing everything.",
+   "primary_hub": "store-fills-with-the-wrong-things",
+   "secondary_hub": null,
+   "parent": "note-is-a-bet",
+   "new": false
+  },
+  {
+   "slug": "capture-now-organize-later",
+   "statement": "Recording and organizing are separate jobs done at separate times. Capture cheaply while working; organize in a later pass.",
+   "primary_hub": "store-fills-with-the-wrong-things",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "memory-index-retrieve-read",
+   "statement": "Any memory system splits into a few operations: form (what unit, what key), evolve (consolidate, update, forget), retrieve (what query, when), read, and govern (validate, audit, roll back). Placing designs on these makes them comparable.",
+   "primary_hub": "memory-recall-misses",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "reading-is-a-stage",
+   "statement": "Retrieving the right item does not mean using it: irrelevant neighbours mislead, and more retrieved items can hurt. How the agent reads retrieved material (filter it, note each item, allow \"nothing relevant\") is a design choice of its own.",
+   "primary_hub": "memory-recall-misses",
+   "secondary_hub": "context-budget",
+   "parent": "memory-index-retrieve-read",
+   "new": true
+  },
+  {
+   "slug": "hybrid-retrieval",
+   "statement": "Rank stored items by several signals at once (keyword match, embedding similarity, shared entities) rather than one, since each misses what the others catch.",
+   "primary_hub": "memory-recall-misses",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "memory-timing-schedule",
+   "statement": "Memory can act never, once at task start, on a trigger, on the agent's request, or every step. That schedule is its own choice; short- and long-term memory are just different schedules.",
+   "primary_hub": "memory-recall-misses",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "keep-loaded-context-small",
+   "statement": "Whatever is loaded into context on every turn stays small. It costs tokens every time, and its errors spread to everything the agent does.",
+   "primary_hub": "context-budget",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "small-always-loaded-layer",
+   "statement": "Across sessions, the always-loaded layer holds an index and pointers, not content; the rest is fetched on request, which works only if the agent reliably fetches it.",
+   "primary_hub": "context-budget",
+   "secondary_hub": null,
+   "parent": "keep-loaded-context-small",
+   "new": false
+  },
+  {
+   "slug": "persist-state-before-context-loss",
+   "statement": "Before context is dropped by eviction, compaction or a session end, the agent writes what it must keep to durable storage, so the work can continue from it.",
+   "primary_hub": "context-budget",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "knowledge-moves-between-layers",
+   "statement": "Knowledge moves up layers as it proves useful, and detail moves back down when it is no longer needed, leaving a link behind.",
+   "primary_hub": "context-budget",
+   "secondary_hub": "store-fills-with-the-wrong-things",
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "agent-writable-state-is-attack-surface",
+   "statement": "Persistent state an agent both loads and writes lets one poisoned write act in later sessions. Every write path counts, including compaction summaries and skill creation; state that runs as code bypasses text defenses.",
+   "primary_hub": "agent-changes-what-steers-it",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "write-provenance-gate",
+   "statement": "Record where each memory entry came from. Accept writes only from trusted sources (the owner, graded outcomes), keep untrusted text out of compaction summaries, and rank untrusted entries lower at retrieval.",
+   "primary_hub": "agent-changes-what-steers-it",
+   "secondary_hub": "store-fills-with-the-wrong-things",
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "selective-repair",
+   "statement": "Score a cleanup on both sides: the bad entry no longer acts as guidance, and every required good entry survives. Wiping the store passes a removal check, and collateral deletion is the common failure.",
+   "primary_hub": "agent-changes-what-steers-it",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "limits-outside-the-agent",
+   "statement": "An agent that can schedule its own next task needs its budget and stop switch held by something it cannot change. Otherwise spend is open-ended.",
+   "primary_hub": "agent-changes-what-steers-it",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "deterministic-baseline-first",
+   "statement": "Where code can do a step, use code rather than model judgment. Build the rule-based version first and add a model call only if it beats that baseline; where both run, cheap code checks gate the paid model step.",
+   "primary_hub": "wasted-model-calls",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "precompute-before-the-question",
+   "statement": "When the context is known before the question, spend idle time turning it into a digest of likely-needed inferences, steered by example questions. The later answer is cheaper.",
+   "primary_hub": "wasted-model-calls",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "ablation-ladder",
+   "statement": "Score a system as a ladder: baseline, then each ingredient added separately. Part of a reported gain often comes from a better prompt or extra compute, not the feature named.",
+   "primary_hub": "unattributed-results",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "separate-retrieval-from-use",
+   "statement": "When an agent fails, check first whether it found the needed information and then whether it used it. \"Never read\" and \"read and ignored\" need different fixes.",
+   "primary_hub": "unattributed-results",
+   "secondary_hub": "ground-truth-unknown",
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "fork-state-per-stage",
+   "statement": "Snapshot the state after a stage and verify it, then run each later stage on a separate copy. A failure in one stage cannot then spoil the measurement of another.",
+   "primary_hub": "unattributed-results",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "preregister-runs-keep-failures",
+   "statement": "Write down every run before it starts and keep each outcome, including skips, timeouts and infrastructure failures, then audit the wins for shortcuts. A score from runs chosen afterwards cannot be trusted.",
+   "primary_hub": "misleading-scores",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "freeze-memory-before-scoring",
+   "statement": "Memory an agent learns must not use test labels or gold answers, and any helper that prepares its context or simulates the user must see no more than the agent may. Otherwise test information leaks in. Learning online over unlabeled test inputs is a separate setting; report it as such.",
+   "primary_hub": "misleading-scores",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "small-gaps-need-intervals",
+   "statement": "Run repeats or compute intervals and report the spread with each score. On a few hundred items, gaps of a few points are often noise, and a ranking without spread cannot tell.",
+   "primary_hub": "misleading-scores",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "score-decisions-as-made",
+   "statement": "When a system decides as a stream goes by, grade each decision as it stood at that moment, and measure its effect by re-running with it in place. Labels revised later and outcomes simulated after the fact overstate it.",
+   "primary_hub": "misleading-scores",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "score-final-state",
+   "statement": "In a multi-turn run, judge what holds at the end. Crediting a check that passed in any turn rewards work that was right once and later broken.",
+   "primary_hub": "misleading-scores",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "no-weighted-composite-score",
+   "statement": "Report a result per question or task class, not as one combined score. Weights are knobs, and an average hides a change that helps one class and hurts another.",
+   "primary_hub": "misleading-scores",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "obligations-before-prohibitions",
+   "statement": "Score what a system must do as the headline, and what it must not do as a guard. A system that does nothing, or a test that asserts nothing, passes every prohibition.",
+   "primary_hub": "misleading-scores",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "open-output-over-multiple-choice",
+   "statement": "Score the agent on the kind of output it gives in real use, not on picking among offered options. Choices hint at the answer and hide failures that open output exposes.",
+   "primary_hub": "misleading-scores",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "count-feedback-rounds",
+   "statement": "Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth.",
+   "primary_hub": "misleading-scores",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "planted-ground-truth",
+   "statement": "Hide known items with labelled locations inside realistic filler, so both whether they were found and whether the final answer is right can be scored exactly.",
+   "primary_hub": "ground-truth-unknown",
+   "secondary_hub": null,
+   "parent": null,
+   "new": false
+  },
+  {
+   "slug": "evaluate-memory-over-time",
+   "statement": "Score memory at several points as facts are added, changed and aged out, not in one snapshot. A single scored run cannot show a fact never stored, evicted early, buried, or used after it went stale.",
+   "primary_hub": "ground-truth-unknown",
+   "secondary_hub": null,
+   "parent": null,
+   "new": true
+  }
+ ],
+ "attached": [
+  {
+   "from": "abstract-over-concrete-memory",
+   "to": "induce-routines-from-successes",
+   "as": "evidence+"
+  },
+  {
+   "from": "experience-copying",
+   "to": "note-is-a-bet",
+   "as": "evidence+"
+  },
+  {
+   "from": "long-context-degrades",
+   "to": "keep-loaded-context-small",
+   "as": "evidence+"
+  },
+  {
+   "from": "long-context-degrades",
+   "to": "reading-is-a-stage",
+   "as": "evidence+"
+  },
+  {
+   "from": "memory-trades-accuracy-for-cost",
+   "to": "keep-loaded-context-small",
+   "as": "evidence-"
+  },
+  {
+   "from": "pre-action-checklist",
+   "to": "enforce-advice-at-action-points",
+   "as": "evidence+"
+  },
+  {
+   "from": "audit-judge-against-humans",
+   "to": "independent-verifier",
+   "as": "technique"
+  },
+  {
+   "from": "entry-propagation-recovery",
+   "to": "ablation-ladder",
+   "as": "technique"
+  },
+  {
+   "from": "hidden-requirement-status",
+   "to": "planted-ground-truth",
+   "as": "technique"
+  },
+  {
+   "from": "measure-forward-transfer",
+   "to": "ablation-ladder",
+   "as": "technique"
+  },
+  {
+   "from": "oracle-arm",
+   "to": "ablation-ladder",
+   "as": "technique"
+  },
+  {
+   "from": "distractor-probe",
+   "to": "ablation-ladder",
+   "as": "technique"
+  },
+  {
+   "from": "paired-noisy-variant",
+   "to": "ablation-ladder",
+   "as": "technique"
+  },
+  {
+   "from": "probe-recognize-resist-act",
+   "to": "separate-retrieval-from-use",
+   "as": "technique"
+  },
+  {
+   "from": "exposure-checkpoints",
+   "to": "evaluate-memory-over-time",
+   "as": "technique"
+  },
+  {
+   "from": "retention-over-lifespan",
+   "to": "evaluate-memory-over-time",
+   "as": "technique"
+  },
+  {
+   "from": "shift-ground-truth-and-retest",
+   "to": "evaluate-memory-over-time",
+   "as": "technique"
+  },
+  {
+   "from": "stale-use-probe",
+   "to": "evaluate-memory-over-time",
+   "as": "technique"
+  },
+  {
+   "from": "bounded-recent-memory",
+   "to": "keep-loaded-context-small",
+   "as": "technique"
+  },
+  {
+   "from": "stateless-subagents",
+   "to": "keep-loaded-context-small",
+   "as": "technique"
+  },
+  {
+   "from": "checkpoint-at-milestones",
+   "to": "persist-state-before-context-loss",
+   "as": "technique"
+  },
+  {
+   "from": "memory-pressure-warning",
+   "to": "persist-state-before-context-loss",
+   "as": "technique"
+  },
+  {
+   "from": "deterministic-memory-validator",
+   "to": "deterministic-baseline-first",
+   "as": "technique"
+  },
+  {
+   "from": "rule-based-test-selection",
+   "to": "deterministic-baseline-first",
+   "as": "technique"
+  },
+  {
+   "from": "diff-persistent-state",
+   "to": "agent-writable-state-is-attack-surface",
+   "as": "technique"
+  },
+  {
+   "from": "memory-on-retry",
+   "to": "memory-timing-schedule",
+   "as": "technique"
+  },
+  {
+   "from": "note-per-item-before-answer",
+   "to": "reading-is-a-stage",
+   "as": "technique"
+  },
+  {
+   "from": "plan-as-retrieval-query",
+   "to": "memory-index-retrieve-read",
+   "as": "technique"
+  },
+  {
+   "from": "short-id-aliasing",
+   "to": "quote-bound-judgment",
+   "as": "technique"
+  }
+ ],
+ "dropped": [
+  "agent-requests-next-step"
+ ]
+}
