@@ -11,8 +11,10 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - notes/items/gh-gradle-test-retry-gradle-plugin.md: Gradle's test-retry plugin; the README says retry alone is not a fix and must go with tracking and fixing flakes (unmeasured)
 - notes/items/gh-ctrf-io-github-test-reporter.md: the reporter keeps only the latest attempt's artifact, so a re-run looks clean (case to avoid); its model keeps attempts apart from final results
 - notes/items/gh-ukgovernmentbeis-inspect-ai.md: each sample record keeps failed attempts in error_retries, not overwritten, with the limit hit and why
+- notes/items/arxiv-org-abs-2607-09345.md: proposed by the note: latest attempt can stay the verdict if the earlier failing attempt is kept as flake evidence
 
 ## History
 - 2026-11-16 b9: created from the Gradle test-retry plugin
 - 2026-11-16 b21: Sources line from ctrf github-test-reporter; statement unchanged
 - 2026-11-16 b24: gained a Sources line from Inspect AI
+- 2026-11-16 b33: Sources line added from the flaky-detection limits paper

@@ -22,6 +22,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/arxiv-org-abs-2404-13076.md: the self-recognition code drops judge rows whose answer token is unexpected without counting the drops (the case to avoid)
 - notes/items/arxiv-org-abs-2611-04399.md: Silent Instrument Errors: re-grading matched solo mode by one exact agent name, so a related name fell to a default path and scores dropped 59-82 points with no error (the case to avoid)
 - +9 more like these: notes/items/alignment-openai-com-scaling-code-verification.md (empty-verdict fallback); notes/items/arxiv-org-abs-2412-02883.md (an import error counts as fail-before; avoid); notes/items/arxiv-org-abs-2603-03800.md; notes/items/gh-clirimajeti-agent-rules-bench.md, notes/items/mill-build-org-blog-4-flaky-tests-html.md, notes/items/firefox-source-docs-mozilla-org-testing-treeherder-try-index-html.md (a green rerun marks the red, never replaces it; a linter crash is a note, not a pass; a flaky failure gets a policy); notes/items/gh-metr-task-standard.md; notes/items/gh-transluceai-docent.md (schema failures silently become None; avoid); notes/items/gh-langchain-ai-open-swe.md (dead review run's check closed neutral)
+- +9 more like these: notes/items/arxiv-org-abs-2412-02883.md (an import error counts as fail-before; avoid); notes/items/arxiv-org-abs-2603-03800.md; notes/items/gh-clirimajeti-agent-rules-bench.md, notes/items/mill-build-org-blog-4-flaky-tests-html.md, notes/items/firefox-source-docs-mozilla-org-testing-treeherder-try-index-html.md (a green rerun marks the red, never replaces it; a linter crash is a note, not a pass; a flaky failure gets a policy, not a blocked merge); notes/items/gh-metr-task-standard.md; notes/items/gh-transluceai-docent.md (silent None; avoid); notes/items/gh-langchain-ai-open-swe.md (dead run closed neutral); notes/items/arxiv-org-abs-2606-07682.md (no verdict: failed run, retried)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -71,3 +72,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b28: fixed-note-per-non-evidence-outcome (technique) attached; statement unchanged
 - 2026-11-16 b28: evidence-predicate-judge (technique) attached; statement unchanged
 - 2026-11-16 b32: refined with OpenAI's code-verification post (counted line); statement unchanged
+- 2026-11-16 b33: refined with SWE-Marathon (counted line; two tail glosses shortened for room); statement unchanged

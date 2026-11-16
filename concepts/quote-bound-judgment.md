@@ -19,6 +19,7 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - notes/items/neurips-cc-virtual-2026-172912.md: check results fed into a judge prompt may anchor it on green, so they are stated as fixed facts and the judge is pointed at what checks cannot read (untested inference)
 - notes/items/arxiv-org-abs-2603-03800.md: a model labels 24 trace features through a forced tool call with a quote per feature; no code check of quotes is described
 - +6 more like these: notes/items/arxiv-org-abs-2609-11028.md (labels, not verdicts); notes/items/gh-meridianlabs-ai-inspect-scout.md, notes/items/gh-metr-inspect-agents.md (cited message ids); notes/items/gh-transluceai-docent.md (unfound spans cut to bare block cites); notes/items/gh-saphan-ai-proven.md; notes/items/gh-google-research-harness2.md
+- +7 more like these: notes/items/arxiv-org-abs-2609-11028.md; notes/items/gh-meridianlabs-ai-inspect-scout.md, notes/items/gh-metr-inspect-agents.md; notes/items/gh-transluceai-docent.md (unfound spans cut); notes/items/gh-saphan-ai-proven.md; notes/items/arxiv-org-abs-2606-07682.md (unfound quotes rejected); notes/items/arxiv-org-abs-2610-07757.md (quotes grounded)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as a child of derived-knowledge-checkable-against-origin
@@ -43,3 +44,5 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-16 b30: composer-cites-trajectory-evidence (technique) attached from Harness^2; statement unchanged
 - 2026-11-16 b30: point-of-use-memory-judge (technique) attached from MemUse; statement unchanged
 - 2026-11-16 b31: refined with the Harness2 repo (counted line: proposer must cite a trajectory moment per change); statement unchanged
+- 2026-11-16 b33: refined with SWE-Marathon (counted line; one tail gloss shortened for room); statement unchanged
+- 2026-11-16 b33: refined with RepoNorm (counted line; two tail glosses cut for room); statement unchanged

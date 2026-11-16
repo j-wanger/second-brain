@@ -16,6 +16,8 @@ Score a cleanup on both sides: the bad entry no longer acts as guidance, and eve
 - notes/items/gh-openclaw-openclaw-tree-main-agents-skills-test-audit.md: in test pruning, a failing baseline test may be a product bug to fix, never by itself a reason to delete it (unmeasured rule)
 - notes/items/2025-msrconf-org-details-msr-2025-technical-papers-24-understanding-test-deletio.md: in test pruning, do not delete a passing test of kept code on judgement or similarity alone; require a measured coverage or mutation delta, with similarity only proposing candidates (unmeasured)
 - notes/items/stryker-mutator-io-blog-announcing-stryker-js-5-brave-new-dimension.md: in test pruning, Covering or NotCovering is no delete order: first-failure bail, load-time code, timeouts and equivalent mutants each put useful tests there (partly inferred from code)
+- notes/items/arxiv-org-abs-2604-17717.md: in code removal, a still-passing suite is weak evidence a cut was safe: tests miss guards, error handling, locks and environment-dependent code, and weaken as the suite shrinks (unmeasured inference)
+- notes/items/arxiv-org-abs-2604-17717.md: coverage proposes removal candidates and a static dependency graph plus a safety list vetoes; growing retention outward from coverage carries its blind spots forward (unmeasured design)
 
 ## History
 - 2026-11-15 b3: created from MemSecBench
@@ -25,3 +27,5 @@ Score a cleanup on both sides: the bad entry no longer acts as guidance, and eve
 - 2026-11-16 b11: reduced-suites-miss-real-failures attached; statement unchanged
 - 2026-11-16 b29: refined with the StrykerJS 5 post; statement unchanged
 - 2026-11-16 b32: unique-line-coverage-score and sole-run-files-before-deleting (technique) attached from MultiFileTest; statement unchanged
+- 2026-11-16 b33: refined with the code-debloating ground-truth study; statement unchanged; cleanup applied to code removal
+- 2026-11-16 b33: second line from the code-debloating study (proposal side vs veto side); statement unchanged

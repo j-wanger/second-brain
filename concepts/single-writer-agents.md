@@ -8,6 +8,7 @@ hubs:
 relations:
   - {to: share-full-traces-between-agents, type: overlaps, why: "both answer conflicting unstated choices between agents on one task; this one keeps a single writer, that one passes the earlier decisions along"}
   - {to: independent-verifier, type: supports, why: "a reviewer that adds findings but never edits is an extra agent contributing intelligence, not actions"}
+  - {to: parallel-tasks-collide-in-shared-files, type: overlaps, why: "shared: parallel writers conflict; differs: that one is separate tasks on one repository, this one several agents on one task"}
 ---
 When several agents work on one task, only one of them changes the work. Each action carries unstated choices, so parallel writers conflict; other agents contribute review, answers or gathered results.
 
@@ -32,3 +33,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-16 f-b21: container-use line removed (verifier b21: it isolates parallel writers in separate containers and branches for a human to merge, not one writer per task); statement unchanged
 - 2026-11-16 f-b22: NanoClaw line removed (verifier b22, log 2772: a host-agent mailbox is one agent passing messages, not several agents on one task); statement unchanged
 - 2026-11-16 b32: bounded with the C compiler post; claim-task-by-lock-commit (technique) attached; statement unchanged
+- 2026-11-16 b33: overlaps relation to parallel-tasks-collide-in-shared-files added; statement unchanged
