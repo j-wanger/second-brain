@@ -1,0 +1,19 @@
+---
+name: Differently built checkers miss different cases
+aliases: [checker ensemble, union of methods, complementary test writers]
+kind: principle
+parent: null
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations:
+  - {to: hybrid-retrieval, type: overlaps, why: "shared: signals that miss different items are combined rather than one tuned; differs: that one ranks retrieved memory, this one finds failures in work"}
+  - {to: independent-verifier, type: supports, why: "a union of checkers lowers how often wrong work passes every check"}
+---
+Checkers built by different methods, such as test writers or reviewers, miss different cases, so their union catches more than the best one alone. Run several built differently and combine their findings, rather than only tuning one.
+
+## Implementations
+- notes/items/arxiv-org-abs-2406-12952.md: SWT-Bench compares zero-shot, LIBRO and agent test writers on reproducing reported bugs; the top four methods' solved sets only partly overlap
+
+## History
+- 2026-11-16 b25: created from SWT-Bench; no idea covered combining complementary checkers (review-tools-union-beats-best had been parked on independent-verifier); test-writers-union-beats-best and review-tools-union-beats-best (evidence+) attached
+- 2026-11-16 b25: three-model-union-solved-more (evidence+) attached from TDD-Bench Verified; statement unchanged

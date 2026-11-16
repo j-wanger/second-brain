@@ -48,3 +48,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-16 b24: copy-out-by-type-allowlist (technique) attached from Trail of Bits' devcontainer; statement unchanged
 - 2026-11-16 b24: refined with coop (counted line); statement unchanged
 - 2026-11-16 b24: reef and openhands glosses shortened for room, content kept
+- 2026-11-16 b25: Sources line on always-protected-write-paths from the Codex Windows sandbox post; statement unchanged

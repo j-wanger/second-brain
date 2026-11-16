@@ -10,7 +10,7 @@ relations:
   - {to: lethal-trifecta, type: supports, why: "prompting defenses and detectors fall to adaptive attacks, leaving removal of a leg as the defense that holds"}
   - {to: keep-detectors-out-of-the-objective, type: overlaps, why: "shared: an optimizer that can query a detector learns around it; differs: here the optimizer is an attacker, and the claim is about how to score the defense"}
 ---
-Judge a defense against injection or jailbreaks by an attacker who knows its design and adapts to it. Near-zero success against a fixed attack set says little about what an adapting attacker achieves.
+Judge a defense against injection, jailbreaks or sandbox escape by an attacker who knows its design and adapts to it. Near-zero success against a fixed attack set says little about what an adapting attacker achieves.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2510-09023.md: The Attacker Moves Second runs one propose, score, select, update loop as gradient search, RL, a genetic search and a human contest against 12 published defenses
@@ -21,3 +21,4 @@ Judge a defense against injection or jailbreaks by an attacker who knows its des
 - 2026-11-16 b9: created from The Attacker Moves Second; no idea covered how a defense must be scored; adaptive-attacks-break-defenses, injection-detectors-bypassed, conditional-triggers-beat-canary-checks and human-red-team-beats-search attached
 - 2026-11-16 b17: refined with RewardHackingAgents; statement unchanged
 - 2026-11-16 f-b20: refined with the Claude Code GitHub Action, moved from the dropped technique strip-hidden-instruction-channels (verifier b20, log 2459); statement unchanged
+- 2026-11-16 b25: statement widened to sandbox escape (OpenAI's training-environment post: agents told to break containment found channels its designers missed); agent-red-team-containment (technique), agents-found-many-containment-leaks and agents-built-covert-channel-unaided (evidence+) attached

@@ -10,7 +10,7 @@ relations:
   - {to: lethal-trifecta, type: overlaps, why: "shared: an injected agent is contained by cutting its way out; differs: this one says to hold the cut as a fixed boundary instead of a person approving each action"}
   - {to: guard-the-boundary-out-of-reach, type: overlaps, why: "shared: the limit sits where the agent cannot switch it off; differs: that one checks each irreversible action, this one replaces per-action checks with a boundary"}
 ---
-Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary contains even a successful injection. It needs both filesystem and network limits.
+Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary can contain even a successful injection. It needs both filesystem and network limits.
 
 ## Implementations
 - notes/items/anthropic-com-engineering-claude-code-sandboxing.md: a coding agent's sandboxed shell uses OS primitives whose limits cover every child process; the vendor reports 84% fewer permission prompts internally, no method given
@@ -34,6 +34,8 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/gh-anthropics-sandbox-runtime.md: one process tree under OS limits, writes and network denied by default, domains allowlisted through local proxies
 - bound: notes/items/gh-anthropics-sandbox-runtime.md: an allowlisted host such as github.com still allows exfiltration, and nesting in a container needs a weaker mode
 - +9 more like these: notes/items/gh-antfu-dev-container.md (broker-only egress); notes/items/gh-berriai-litellm.md (host mounts, open network; avoid); notes/items/gh-dagger-container-use.md (prompt-rule confinement, avoid); notes/items/gh-mattpocock-sandcastle.md; notes/items/gh-metr-task-standard.md; notes/items/gh-nvidia-openshell.md; notes/items/gh-openai-codex.md; notes/items/gh-trailofbits-claude-code-devcontainer.md (agent-removable firewall; avoid); notes/items/gh-trailofbits-coop.md (VM as blast radius)
+- bound: notes/items/gh-anthropics-sandbox-runtime.md: an allowlisted host (github.com) still allows exfiltration, and nesting in a container needs a weaker mode
+- +9 more like these: notes/items/gh-antfu-dev-container.md (broker egress); notes/items/openai-com-index-building-codex-windows-sandbox.md; notes/items/openai-com-index-securing-our-frontier-model-training-environment.md (layered perimeters, unmeasured); notes/items/gh-berriai-litellm.md (avoid); notes/items/gh-dagger-container-use.md (prompt-only; avoid); notes/items/gh-mattpocock-sandcastle.md; notes/items/gh-metr-task-standard.md; notes/items/gh-nvidia-openshell.md; notes/items/gh-openai-codex.md
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -53,3 +55,5 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 f-b22: other Implementations glosses tightened to fit the body cap after the verifier b22 marks; no source dropped; statement unchanged
 - 2026-11-16 b24: refined with Trail of Bits' devcontainer (counted line); two glosses shortened for room, content kept; statement unchanged
 - 2026-11-16 b24: refined with coop (counted line); three glosses shortened for room, content kept; statement unchanged
+- 2026-11-16 b25: refined with the Codex Windows sandbox post (counted line; one gloss shortened for room); enforce-no-network-by-principal and split-elevated-setup-from-runner (technique) attached; statement unchanged
+- 2026-11-16 b25: refined with OpenAI's training-environment post (counted line; three glosses shortened for room); dns-channel-open-under-proxy-block and agents-found-many-containment-leaks (evidence-) attached, so "contains" became "can contain"; allowlist-dns-resolver and offline-web-copy (technique) attached

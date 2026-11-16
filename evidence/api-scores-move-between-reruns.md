@@ -8,6 +8,8 @@ No setting made every API model deterministic; only a local Llama-3 7B with a se
 
 ## Sources
 - notes/items/arxiv-org-abs-2410-03492.md: Blackwell et al., six models, single calls with one-word answers on 100 and 5,760 items; does not transfer to multi-step agents; cloud nondeterminism attributed to distributed execution, untested
+- notes/items/arxiv-org-abs-2404-09952.md: LLMorpheus: mixtral, llama-3.3 and gpt-4o-mini produced different mutants between runs at temperature 0
 
 ## History
 - 2026-11-16 b16: created from the benchmark-nondeterminism study
+- 2026-11-16 b25: Sources line from LLMorpheus

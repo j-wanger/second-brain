@@ -14,14 +14,16 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 
 ## Implementations
 - notes/items/arxiv-org-abs-2611-04399.md: Silent Instrument Errors finds in HAL and tau2-bench archives ungraded runs scored as failures, doubled cost, grader actions in agent records and a name check falling to a default path
-- notes/items/gh-gradle-test-retry-gradle-plugin.md: grade each test-designer suite on correct implementations; if most fail there, blame the harness (inferred, not tried)
-- notes/items/agents-md.md: one tool silently drops instruction files past a combined 32 KiB cap, so an arm's context can vanish (documented, unmeasured)
-- notes/items/arxiv-org-abs-2601-13295.md: CooperBench's grader later dropped a union-merge fallback, so published numbers and the current grader differ (from code comments, unmeasured)
+- notes/items/gh-gradle-test-retry-gradle-plugin.md: grade each test-designer suite on correct implementations; if most fail there, blame the harness (inferred)
+- notes/items/agents-md.md: one tool silently drops instruction files past a combined 32 KiB cap, so an arm's context can vanish (documented)
+- notes/items/arxiv-org-abs-2601-13295.md: CooperBench's grader later dropped a union-merge fallback, so published numbers and the current grader differ (from code comments)
 - notes/items/gh-carlrannaberg-claudekit.md: parallel stop hooks rewrite one stats file and lose counts (inferred from code)
-- notes/items/arxiv-org-abs-2508-13144.md: the released quick-start computes signal and noise differently from the paper (code read; the case to avoid)
+- notes/items/arxiv-org-abs-2508-13144.md: the released quick-start computes signal and noise differently from the paper (the case to avoid)
 - notes/items/arxiv-org-abs-2602-23866.md: SWE-rebench V2's grading image runs its install step as `( cmd ) || true`, which hides install failures (the case to avoid)
 - notes/items/arxiv-org-abs-2603-11337.md: RewardHackingAgents' logger misses child-process reads and a fallback injects a perfect-score patch, maybe part of its 50% tamper rate (code read; the case to avoid)
 - +8 more like these: notes/items/gh-facebookresearch-swe-sweep.md; notes/items/arxiv-org-abs-2610-31972.md (replay drift, unmeasured); notes/items/arxiv-org-abs-2611-02676.md (judge input); notes/items/ddkang-substack-com-p-swe-bench-verified-is-flawed-despite.md (the parser is oracle too); notes/items/gh-int128-parallel-test-action.md (parser drops nested suites); notes/items/gh-langfuse-langfuse.md; notes/items/gh-metr-task-standard.md; notes/items/gh-microsoft-skillopt.md (wording bonus; avoid)
+- notes/items/arxiv-org-abs-2603-11337.md: RewardHackingAgents' logger misses child-process reads and a fallback injects a perfect-score patch, maybe part of its 50% tamper rate (the case to avoid)
+- +10 more like these: notes/items/arxiv-org-abs-2412-02883.md (text-parsed grading; avoid); notes/items/arxiv-org-abs-2410-00752.md (failed runs dropped from the mean; avoid); notes/items/gh-facebookresearch-swe-sweep.md; notes/items/arxiv-org-abs-2610-31972.md (replay drift); notes/items/arxiv-org-abs-2611-02676.md (judge input); notes/items/ddkang-substack-com-p-swe-bench-verified-is-flawed-despite.md (parser is oracle); notes/items/gh-int128-parallel-test-action.md (parser drops nested suites); notes/items/gh-langfuse-langfuse.md; notes/items/gh-metr-task-standard.md; notes/items/gh-microsoft-skillopt.md
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -94,3 +96,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b24: backend-conformance-suite (technique) attached from Inspect AI; statement unchanged
 - 2026-11-16 b24: child-trace-left-out-of-count (evidence+) attached from the fresh-flags audit; statement unchanged
 - 2026-11-16 b24: declared-field-ignored-by-scorer (evidence+) attached from Red-Teaming the Grader; statement unchanged
+- 2026-11-16 b25: refined twice with TestGenEval (one counted line; five glosses shortened for room); mutation-cap-adds-uncertainty (evidence+) attached and a Sources line on state-the-score-rule; statement unchanged
+- 2026-11-16 b25: refined with TDD-Bench Verified (counted line; two glosses shortened for room); Sources line on reference-solution-run; statement unchanged

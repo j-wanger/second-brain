@@ -11,10 +11,11 @@ Before trusting a paired test of a variant, run the current system against itsel
 - notes/items/gh-controllablemodel-swe-skills-bench.md: proposed by the note after counting discordant cells; not run
 - notes/items/gh-garrytan-g-harness-evals.md: a search loop keeps a change only if it beats a noise floor from re-running the unchanged candidate
 - notes/items/2020-icse-conferences-org-details-icse-2020-software-engineering-in-practice-2-m.md: proposed by the note: rerun the champion on the same cells; flipping cells are noise, counted before the sign test; untested
-- notes/items/arxiv-org-abs-2602-07150.md: proposed by the note: an A/A run of the champion against an identical copy, counting discordant cells; not measured
+- notes/items/arxiv-org-abs-2602-07150.md: proposed: an A/A run of the champion; not measured
 - notes/items/arxiv-org-abs-2108-13264.md: proposed by the note: 5 self-versus-self repeats; significant wins mean the rule selects noise
 - notes/items/arxiv-org-abs-2611-01135.md: same-day base-prompt reruns set a +/-.007 noise band
 - notes/items/gh-allenai-signal-and-noise.md: proposed: k champion repeats as noise term; untested
+- notes/items/thinkingmachines-ai-blog-defeating-nondeterminism-in-llm-inference.md: proposed: per-cell flip rate over k unchanged runs
 
 ## History
 - 2026-11-16 b8: created from SWE-Skills-Bench
@@ -26,3 +27,4 @@ Before trusting a paired test of a variant, run the current system against itsel
 - 2026-11-16 f-b17: other Sources glosses shortened for room (some detail cut); statement unchanged
 - 2026-11-16 b19: Sources line added from the prompt-search null-result paper; older Sources lines shortened for room, content kept
 - 2026-11-16 b20: Sources line from the signal-and-noise repo
+- 2026-11-16 b25: Sources line from Thinking Machines' nondeterminism post; one earlier gloss shortened for room

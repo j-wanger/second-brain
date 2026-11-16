@@ -1,0 +1,13 @@
+---
+name: Merge validated bugs into multi-fault tasks
+kind: technique
+attached_to:
+  - {to: planted-ground-truth, as: technique}
+---
+Merge two or more already-validated bug patches in one file or module to make multi-fault tasks at no extra cost.
+
+## Sources
+- notes/items/arxiv-org-abs-2504-21798.md: SWE-smith combine; 96.9% yield; a median of 15 tests broken against 4-7 for single bugs, so easier to catch (the note's inference)
+
+## History
+- 2026-11-16 b25: created from SWE-smith

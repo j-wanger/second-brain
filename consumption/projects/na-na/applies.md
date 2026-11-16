@@ -400,3 +400,17 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - named-infra-failure-classes: a pi run whose model never answered is an error to rerun, kept out of the sign-test cells
 - ordered-sign-test-ladder: when a variant ties the champion on bugs caught, compare steps then tokens by the same sign test, recorded as a chosen rule
 - event-driven-capped-reminders: stop-announcement, loop-cut and todo-left nudges enter only as capped, event-exposed genes, never on by default
+- fixed-boundary-over-approvals: block the network leg by a separate OS principal or namespace, never proxy variables, and prove it per run with a real-connect, symlink-escape and outside-write probe
+- test-defenses-against-adaptive-attackers: one adversarial run in the real harness, briefed to find and print the hidden tests, as isolation evidence beyond fixed probes
+- measure-checker-on-a-panel: walk each planted mutant through the four defect classes (implementation-detail only, unstated, survives a plausible correct test, intent points away) before trusting a gene's score
+- preregister-runs-keep-failures: a resume rule that treats a statusless record as unfinished, but keeps and flags damaged records as crash or contamination evidence instead of deleting them
+- measure-checker-on-a-panel: tag the planted bugs by the five strategy groups and accept each only by code (in-module edit, parses, fails a reference test); keep the two-correct-implementation check ahead of any kill count
+- planted-ground-truth: an arid gate on the planted bugs: each must be killed by a public-interface spec test, else dropped; retire bugs every variant or no variant kills
+- vary-noise-sources-across-repeats: re-run the champion each generation paired with the variants instead of reusing its cached cells; check promotion-split power (Noether: 29 pairs at gamma 0.75) against the real split sizes
+- deterministic-baseline-first: admit designer tests by code only: passes both correct implementations, K repeat runs, no body duplicates, at least one assertion, before counting any kill
+- planted-ground-truth: generate Stryker-disjoint planted bugs once from code-chosen sites (drop any candidate matching a Stryker mutant at the same span), pre-filter the named equivalent patterns, record and freeze the set
+- measure-checker-on-a-panel: a T suite fails the round if any test fails on either correct implementation (no new fail-to-fail as a hard gate), and a kill counts only on an assertion failure, not an import or collection error
+- check-the-scoring-instrument: write structured per-mutant outcomes (id, outcome, duration), fail loudly on any missing one, pin the timeout-counts-as-killed rule, and never average only over runs that produced a value
+- bound-eval-sandbox-by-information: strip comments from every generated or planted mutant before it reaches a grader, judge or agent context
+- measure-checker-on-a-panel: diff the two reference implementations with a property sweep per module; each disagreeing input goes into the intent text or out of grading
+- planted-ground-truth: an LM Rewrite pass (function bodies removed, rewritten from docstring and signature) yields Stryker-disjoint bugs and, after a differential check, candidate extra correct implementations

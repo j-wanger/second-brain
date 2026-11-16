@@ -15,11 +15,12 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - notes/items/arxiv-org-abs-2410-10813.md: LongMemEval hides indirect evidence statements in filler sessions, labelled has_answer and answer_session_ids
 - notes/items/arxiv-org-abs-2604-20006.md: Memora builds ground truth from a simulator that writes the full memory state before and after each session, not from labelling
 - notes/items/arxiv-org-abs-2603-23231.md: PERMA plants preferences as first statements and later refinements across sessions and domains, so a task needs several pieces combined
-- notes/items/arxiv-org-abs-2605-20926.md: MemConflict plants conflicts at chosen distances with distractors inside the span, but an LLM judges the gold memory's rank instead of matching an ID (the case to avoid)
+- notes/items/arxiv-org-abs-2605-20926.md: MemConflict plants conflicts at chosen distances, but an LLM judges the gold memory's rank instead of matching an ID (the case to avoid)
 - notes/items/gh-openqodex-openqodex.md: a reviewer vendor scores recall on its own planted bugs with its own word matcher, so the plants may be written to be found (the case to avoid, inferred)
 - notes/items/arxiv-org-abs-2605-20744.md: Hack-Verifiable Environments plants known shortcuts (a hidden solution file, buggy game code, a leaked prompt) among decoy files and counts any use with a code check, so hacks are counted by construction
-- notes/items/gh-ethz-spylab-agentdojo.md: environments are data files with placeholders, each with a description and benign default, filled per attack; the benchmark is every user task crossed with every injection task (unmeasured)
+- notes/items/gh-ethz-spylab-agentdojo.md: environments are data files with placeholders filled per attack; every user task is crossed with every injection task (unmeasured)
 - notes/items/gh-harbor-framework-terminal-bench-2.md: a setup script plants the defect, such as a commit left on a detached HEAD, and the verifier compares file hashes against the planted versions (unmeasured)
+- +2 more like these: notes/items/arxiv-org-abs-2404-09952.md (equivalent plants are uncatchable, unmeasured); notes/items/arxiv-org-abs-2504-21798.md (many bugs per environment)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -43,3 +44,6 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-16 b21: mine-bugs-at-peak-release (technique) attached from SWE-sweep; statement unchanged
 - 2026-11-16 b21: refined with Terminal-Bench 2.0; statement unchanged
 - 2026-11-16 b22: keep-only-observable-planted-bugs (technique) attached from jsdom; statement unchanged
+- 2026-11-16 b25: planted-bug-needs-spec-test (technique) attached from Practical Mutation Testing at Scale; statement unchanged
+- 2026-11-16 b25: refined with LLMorpheus (counted line; two glosses shortened for room); equivalent-pattern-prefilter (technique) attached; statement unchanged
+- 2026-11-16 b25: refined with SWE-smith (counted line; LLMorpheus gloss shortened for room); synthetic-tasks-cheap-at-scale (evidence+), fail-to-pass-validates-synthetic-bug, rewrite-from-signature-bugs, chaos-monkey-bug-prompt, procedural-bug-transforms and combine-validated-bugs (technique) attached; statement unchanged

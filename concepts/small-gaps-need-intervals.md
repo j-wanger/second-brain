@@ -85,3 +85,6 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 f-b22: Langfuse counted-line entry marked as the case to avoid (verifier b22, log 2704); statement unchanged
 - 2026-11-16 f-b22: other Implementations glosses tightened to fit the body cap after the verifier b22 marks; no source dropped; statement unchanged
 - 2026-11-16 b24: failure-history-mostly-flakes (evidence+) attached from Test Impact Analysis; statement unchanged
+- 2026-11-16 b25: batch-variance-drives-temperature-zero-drift (evidence+) attached and a Sources line on self-vs-self-noise-floor, from Thinking Machines' nondeterminism post; statement unchanged
+- 2026-11-16 b25: vary-noise-sources-across-repeats placed as child; data-sampling-largest-noise-source, split-noise-is-binomial, single-run-comparison-error-rates (evidence+), significant-and-meaningful-win (technique) attached and a Sources line on power-before-running, from Accounting for Variance in ML Benchmarks; statement unchanged
+- 2026-11-16 b25: Sources line on api-scores-move-between-reruns from LLMorpheus; statement unchanged

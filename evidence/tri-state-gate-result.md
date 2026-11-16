@@ -17,6 +17,7 @@ A test gate returns one of three results: pass, hard fail (an assertion or test 
 - notes/items/gh-cuhk-shenzhen-se-utboost.md: proposed: a collection error is scored apart from an assertion failure (inferred; measure first)
 - notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md: infra errors are recorded apart and never count as passes; reruns skip finished trials
 - notes/items/gh-zlab-princeton-sweeper-bench.md: uncertain is infrastructure only, retried, never a pass
+- notes/items/arxiv-org-abs-2406-12952.md: SWT-Bench: a collection error can count as a catch; proposed
 
 ## History
 - 2026-11-16 b14: created from the ExecCritic repo
@@ -26,3 +27,4 @@ A test gate returns one of three results: pass, hard fail (an assertion or test 
 - 2026-11-16 b22: Sources line from lgtm-agent-eval-harness
 - 2026-11-16 b23: Sources line from RSIHub; skeptic gloss shortened for room; statement unchanged
 - 2026-11-16 b24: gained a Sources line from SWEeper-Bench; utboost gloss shortened for room, content kept
+- 2026-11-16 b25: Sources line from SWT-Bench; skeptic line shortened for room

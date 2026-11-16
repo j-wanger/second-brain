@@ -54,3 +54,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-16 b23: exposure-status-per-change (technique) attached from Gear; statement unchanged
 - 2026-11-16 b24: see-and-use-rubric-on-discordant-pairs (technique) attached from Docent; statement unchanged
 - 2026-11-16 b24: discovery-not-repair-limits-bug-finding (evidence+) attached from SWEeper-Bench; statement unchanged
+- 2026-11-16 b25: file-selection-outweighed-the-fix (evidence+) attached from TDD-Bench Verified; statement unchanged

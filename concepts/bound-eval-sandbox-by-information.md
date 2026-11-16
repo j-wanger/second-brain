@@ -48,3 +48,5 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b24: git-log-found-future-fix (evidence+) attached from SWE-Gym; statement unchanged
 - 2026-11-16 b24: repair-in-detached-clone (technique) attached from SkillHone; statement unchanged
 - 2026-11-16 b24: split-task-payload-by-side (technique) attached from SWEeper-Bench; statement unchanged
+- 2026-11-16 b25: isolation-rerun-diff (technique) attached and Sources lines on rebuild-repo-as-one-commit and leak-inflation-model-specific, from OpenAI's SWE-bench Pro audit note; statement unchanged
+- 2026-11-16 b25: strip-comments-from-planted-bugs (technique) attached from ACH; statement unchanged

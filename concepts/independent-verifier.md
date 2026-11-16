@@ -90,3 +90,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b24: refined with hone (counted line); Meta-Harness gloss shortened for room, content kept; statement unchanged
 - 2026-11-16 b24: refined with Inspect AI (counted line); agent-rules-bench and Kent Beck glosses shortened for room, content kept; statement unchanged
 - 2026-11-16 b24: hacks-through-reachable-scorer (evidence+) attached from METR's reward-hacking post; statement unchanged
+- 2026-11-16 b25: Sources line on agent-auditors-undercount-broken-tasks from OpenAI's SWE-bench Pro audit note; statement unchanged
+- 2026-11-16 b25: golden-tests-beat-self-written (evidence+) attached from SWE-Mutation; statement unchanged
+- 2026-11-16 b25: independent-tests-filter-fixes (evidence+) attached from SWT-Bench; statement unchanged
+- 2026-11-16 b25: comment-leak-hid-equivalence (evidence+) attached from ACH; statement unchanged

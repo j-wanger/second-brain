@@ -31,3 +31,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b22: strict-parse-error-carries-session (technique) attached from Sandcastle; statement unchanged
 - 2026-11-16 b23: proposal-schema-with-evidence-ids (technique) attached from RSI-Flow; statement unchanged
 - 2026-11-16 f-b22: strict-parse-error-carries-session (technique) detached and replaced by an Implementations line marking it the text route hardened by strict validation (verifier b22, log 2712); statement unchanged
+- 2026-11-16 b25: edit-format-raised-patch-apply (evidence+) attached from SWT-Bench; statement unchanged

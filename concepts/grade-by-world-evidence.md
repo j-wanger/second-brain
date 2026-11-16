@@ -74,3 +74,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 f-b22: other Implementations glosses tightened to fit the body cap after the verifier b22 marks; no source dropped; statement unchanged
 - 2026-11-16 b24: model-call-bridge-logs-every-call (technique) attached from Inspect AI; statement unchanged
 - 2026-11-16 b24: logged-command-wrapper (technique) attached from SWEeper-Bench; statement unchanged
+- 2026-11-16 b25: probe-isolation-with-real-connect (technique) attached from the Codex Windows sandbox post; Sources line on probe-reads-back-isolation-settings from the same post; statement unchanged

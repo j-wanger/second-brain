@@ -18,9 +18,9 @@ The outside check should return the failing case and why it failed, not only a p
 - notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: an open-source harness resets the conversation to the kickoff message when its turn-end checks fail, apparently discarding the failure text (the case to avoid; inferred from code)
 - notes/items/gh-gepa-ai-gepa.md: GEPA's reflection model gets each example's inputs, outputs and feedback, betting that full traces teach more per rollout than a scalar reward (unmeasured)
 - notes/items/nodejs-org-api-child-process-html-spawning-bat-and-cmd-files-on-windows.md: a failure report names the spawn error code; a bare "exited 1" hid the cause (unmeasured)
-- notes/items/aider-chat-docs-usage-lint-test-html.md: aider lints edited files after each edit, runs tests only on lint-clean code and resends the failure output to the model, within one budget of 3 reflections
+- notes/items/aider-chat-docs-usage-lint-test-html.md: aider lints after each edit, runs tests only on lint-clean code and resends the failure output, within 3 reflections
 - notes/items/arxiv-org-abs-2601-13295.md: send feedback between agents as a checkable artifact (failing test name, command, output), not prose, since unverifiable claims and broken commitments hurt coordination (unmeasured)
-- +5 more like these: notes/items/gh-anthropics-sandbox-runtime.md (deny reasons); notes/items/gh-carlrannaberg-claudekit.md (stop checks print name, output, fix; unmeasured); notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md (resume carries exact check output, inferred); notes/items/gh-algorithmicsuperintelligence-openevolve.md (evaluator stderr, unmeasured); notes/items/gh-infini-ai-lab-hermit.md (full judge return)
+- +6 more like these: notes/items/arxiv-org-abs-2402-09171.md (qodo-cover feeds error messages forward, inferred); notes/items/gh-anthropics-sandbox-runtime.md (deny reasons); notes/items/gh-carlrannaberg-claudekit.md (stop checks print name, output, fix); notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md (resume carries exact check output, inferred); notes/items/gh-algorithmicsuperintelligence-openevolve.md (evaluator stderr, unmeasured); notes/items/gh-infini-ai-lab-hermit.md (full judge return)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -55,3 +55,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b20: refined with sandbox-runtime; statement unchanged
 - 2026-11-16 b21: refined with Hermit (counted line); statement unchanged
 - 2026-11-16 b23: metric-returns-feedback (technique) attached from DSPy; statement unchanged
+- 2026-11-16 b25: refined with TestGen-LLM's qodo-cover reimplementation (counted line; two glosses shortened for room); statement unchanged

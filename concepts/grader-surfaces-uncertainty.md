@@ -22,6 +22,8 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/arxiv-org-abs-2404-13076.md: the self-recognition code drops judge rows whose answer token is unexpected without counting the drops (the case to avoid)
 - notes/items/arxiv-org-abs-2611-04399.md: Silent Instrument Errors: re-grading matched solo mode by one exact agent name; a related name fell to a default path, scores dropping 59-82 points with no error (the case to avoid)
 - +6 more like these: notes/items/arxiv-org-abs-2603-03800.md; notes/items/gh-clirimajeti-agent-rules-bench.md, notes/items/mill-build-org-blog-4-flaky-tests-html.md, notes/items/firefox-source-docs-mozilla-org-testing-treeherder-try-index-html.md (a green rerun marks the red, never replaces it; a linter crash is a note, not a pass; a flaky failure gets a policy, not a blocked merge; 1% of 10,000 tests flaking 1% of runs leaves the suite green 37% of the time, a calculation); notes/items/gh-metr-task-standard.md; notes/items/gh-transluceai-docent.md (schema failures silently become None; avoid)
+- notes/items/arxiv-org-abs-2611-04399.md: Silent Instrument Errors: re-grading matched solo mode by one exact agent name, so a related name fell to a default path and scores dropped 59-82 points with no error (the case to avoid)
+- +6 more like these: notes/items/arxiv-org-abs-2412-02883.md (an import error counts as fail-before; avoid); notes/items/arxiv-org-abs-2603-03800.md; notes/items/gh-clirimajeti-agent-rules-bench.md, notes/items/mill-build-org-blog-4-flaky-tests-html.md, notes/items/firefox-source-docs-mozilla-org-testing-treeherder-try-index-html.md (a green rerun marks the red; a linter crash is a note, not a pass; flaky failures get a policy; 1% of 10,000 tests flaking 1% of runs leaves the suite green 37% of the time); notes/items/gh-metr-task-standard.md
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -61,3 +63,6 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b23: rerun-and-env-change-states (technique) attached from CPython regrtest; statement unchanged
 - 2026-11-16 b24: refined with Docent (counted line); CIK-Bench and Silent Instrument Errors glosses shortened for room; statement unchanged
 - 2026-11-16 b24: crash-read-as-failure (evidence+) attached from the fresh-flags audit; statement unchanged
+- 2026-11-16 b25: Sources line on tri-state-gate-result from SWT-Bench; statement unchanged
+- 2026-11-16 b25: refined with TDD-Bench Verified (counted line; one gloss shortened for room); statement unchanged
+- 2026-11-16 b25: asymmetric-flake-rule (technique) and flagged-patches-mostly-uncertain (evidence+) attached from the PatchDiff study; statement unchanged

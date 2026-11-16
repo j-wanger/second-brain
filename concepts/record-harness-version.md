@@ -24,6 +24,10 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/arxiv-org-abs-2610-34491.md: effort shifts strategy as well as cost, so it is pinned per run (inferred)
 - +5 more like these: notes/items/arxiv-org-abs-2610-37332.md (release is setup); notes/items/gh-human-agent-society-reef.md (rollbacks); notes/items/gh-metr-inspect-agents.md; notes/items/gh-openai-symphony.md; notes/items/gh-proteus-evolve-proteus.md
 - +7 more like these: notes/items/arxiv-org-abs-2610-37332.md (release is setup); notes/items/gh-human-agent-society-reef.md (rollback-able releases); notes/items/gh-metr-inspect-agents.md; notes/items/gh-openai-symphony.md; notes/items/gh-trailofbits-claude-code-devcontainer.md (image digests pinned, agent CLI not); notes/items/gh-ukgovernmentbeis-inspect-ai.md (commit, packages, limits); notes/items/nullprogram-com-blog-2026-10-31.md (count silent harness repairs)
+- notes/items/arxiv-org-abs-2608-13867.md: many "model" failures come from harness, retrieval, state or verifier; pins every component, three repeats minimum (unmeasured)
+- notes/items/arxiv-org-abs-2610-22791.md: a harness fallback submitting the sandbox git diff fixes agent mistakes outside the agent, inflating its score (the case to avoid)
+- notes/items/arxiv-org-abs-2610-34491.md: effort shifts strategy as well as cost, so it is pinned per run (inferred)
+- +6 more like these: notes/items/arxiv-org-abs-2404-09952.md (freeze a generated grading set, unmeasured); notes/items/thinkingmachines-ai-blog-defeating-nondeterminism-in-llm-inference.md (snapshot id and request time); notes/items/arxiv-org-abs-2610-37332.md; notes/items/gh-human-agent-society-reef.md; notes/items/gh-metr-inspect-agents.md; notes/items/gh-openai-symphony.md
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -68,3 +72,6 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b24: refined with Inspect AI (counted line); 2410-03492 gloss shortened for room, content kept; statement unchanged
 - 2026-11-16 b24: harness-moved-one-model-7-points (evidence+) attached from SWEeper-Bench; statement unchanged
 - 2026-11-16 b24: refined with Prospero (counted line); 2607-03691 gloss shortened for room; statement unchanged
+- 2026-11-16 b25: exact-model-input-per-step (technique) attached from SWE-agent trajectories; statement unchanged
+- 2026-11-16 b25: refined with Thinking Machines' nondeterminism post (counted line; one gloss shortened for room); statement unchanged
+- 2026-11-16 b25: refined with LLMorpheus (counted line; three glosses shortened for room); record-and-replay-model-calls (technique) attached; statement unchanged

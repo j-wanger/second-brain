@@ -10,7 +10,7 @@ relations:
   - {to: planted-ground-truth, type: supports, why: "planted items are one way to fix labels before any system runs"}
   - {to: check-the-scoring-instrument, type: supports, why: "a label set built from one system is an instrument that favours it"}
 ---
-Labels drawn from one compared system's output favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared.
+Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2104-08663.md: BEIR measures the unlabelled share of each retriever's top 10 (Hole@10) and relabels one dataset to show the bias
@@ -18,6 +18,8 @@ Labels drawn from one compared system's output favour that system: what only the
 - notes/items/arxiv-org-abs-2307-00714.md: SecretBench mined its candidates with two compared tools' regexes, which the authors admit favours those tools' recall (the case to avoid)
 - notes/items/arxiv-org-abs-2603-23448.md: c-CRAB keeps only tests one fixer agent can pass, then scores review tools with that same fixer, biasing the set toward what it can fix (the case to avoid)
 - notes/items/gh-scaleapi-swe-bench-pro-os.md: a hard subset chosen as tasks at least two of five model families fail is said to separate frontier models better; the note infers it overstates gaps on those models (the case to avoid; unmeasured)
+- notes/items/aclanthology-org-2026-findings-acl-1976.md: a difficulty filter that keeps bugs evading one model's suites tunes difficulty to that model; filter with a different model or keep filtered items out of the audit split (unmeasured)
+- notes/items/arxiv-org-abs-2504-21798.md: bugs kept only when the existing suite catches them are bugs that suite finds, so they say nothing of hardness for another tester (the note's reading, unmeasured)
 
 ## History
 - 2026-11-16 b10: created from BEIR; no idea covered labels pooled from a compared system
@@ -25,3 +27,5 @@ Labels drawn from one compared system's output favour that system: what only the
 - 2026-11-16 b12: refined with the secret-detection tools study; statement unchanged
 - 2026-11-16 b17: refined with c-CRAB; statement unchanged
 - 2026-11-16 b23: refined with SWE-bench Pro; statement unchanged
+- 2026-11-16 b25: refined with SWE-Mutation (filter tuned to one model); mutant-generator-swap-barely-moved (evidence-) attached, so "favour" became "can favour"
+- 2026-11-16 b25: refined with SWE-smith; statement unchanged
