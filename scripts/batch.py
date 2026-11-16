@@ -31,13 +31,12 @@ if cmd == 'open':
     print(B, 'opened at', commit([f'runs/{B}.json'], f'{B}: preregister {len(srcs)} sources'))
 elif cmd == 'close':
     sb('index'); lint = sb('lint', '--batch', B)
-    m = json.load(open(mp)); errs = lint.stdout.count('\nERROR') + lint.stdout.startswith('ERROR')
-    m['outcome'] = {'status': 'complete' if lint.returncode == 0 else 'lint errors', 'lint_tail': lint.stdout.strip().split('\n')[-1],
+    m = json.load(open(mp));     m['outcome'] = {'status': 'complete' if lint.returncode == 0 else 'lint errors', 'lint_tail': lint.stdout.strip().split('\n')[-1],
                     'agent_report': ' '.join(sys.argv[3:])[:1500]}
     json.dump(m, open(mp, 'w'), indent=1); open(mp, 'a').write('\n')
     h = commit(STORE + [f'runs/{B}.json', f'extract/{B}'], f'{B}: ingest {len(m["sources"])} sources')
-    print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': lint.stdout.strip().split('\n')[-12:]}))
+    print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': [l for l in lint.stdout.split('\n') if l.startswith('ERROR')][:20] + lint.stdout.strip().split('\n')[-1:]}))
 elif cmd == 'fix':
     sb('index'); lint = sb('lint')
     h = commit(STORE + [f'review/verify-{B}.jsonl'], f'f-{B}: verifier {B} fixes\n\n' + ' '.join(sys.argv[3:])[:1500])
-    print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': lint.stdout.strip().split('\n')[-12:]}))
+    print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': [l for l in lint.stdout.split('\n') if l.startswith('ERROR')][:20] + lint.stdout.strip().split('\n')[-1:]}))
