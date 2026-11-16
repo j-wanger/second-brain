@@ -34,6 +34,27 @@ for s, d in V.items():
         'new': b if b and b not in SIGNOFF_BATCHES else False,
         'intent': it.get('intent'), 'intentWhy': it.get('why'), 'framing': it.get('note_framing_issue'), 'sources': d.sources(),
         'attachedTo': [{'to': a.get('to'), 'as': a.get('as')} for a in d.fm.get('attached_to') or []], '_rels': []}
+# consumption layer: projects, features (governed_by ideas), legacy applies lines
+for s, d in projects().items():
+    nodes['p:' + s] = {'id': 'p:' + s, 'type': 'project', 'label': s, 'statement': d.statement, 'repo': d.fm.get('repo'), 'pstatus': d.fm.get('status')}
+for k, d in features().items():
+    gov = [{'concept': g.get('concept'), 'status': g.get('status'), 'how': g.get('how'), 'check': g.get('check'), 'checkKind': check_kind(g.get('check'))} for g in d.fm.get('governed_by') or []]
+    nodes['f:' + k] = {'id': 'f:' + k, 'type': 'feature', 'label': d.fm.get('name') or d.slug, 'statement': d.statement, 'project': d.fm.get('project'),
+        'fstatus': d.fm.get('status'), 'impl': d.fm.get('implemented_in') or [], 'gov': gov, 'gaps': [l[2:] for l in d.lines('Gaps')],
+        'history': [l[2:] for l in d.lines('History')]}
+for p, c, txt in applies():
+    n = nodes.get('c:' + c)
+    if n is not None: n.setdefault('applies', []).append({'project': p, 'text': txt})
+for n in list(nodes.values()):
+    if n['type'] == 'feature':
+        edge(n['id'], 'p:' + n['project'], 'part_of', 2)
+        for g in n['gov']: edge(n['id'], 'c:' + g['concept'], 'gov_' + (g['status'] or 'met'), 1.5)
+# verifier verdicts (review/verify-*.jsonl): the latest judgment per item is shown on its sheet
+for f in sorted(glob.glob(P('review', 'verify-*.jsonl'))):
+    for l in open(f):
+        if not l.strip(): continue
+        v = json.loads(l); n = nodes.get('c:' + str(v.get('concept')))
+        if n is not None: n.setdefault('verify', []).append({k: v.get(k) for k in ('batch', 'action', 'verdict', 'failure', 'should_be', 'why')})
 srcs = set()
 for n in list(nodes.values()):
     for s in n.get('sources', []): srcs.add(s)
@@ -54,6 +75,7 @@ for n in list(nodes.values()):
 # PageRank (undirected, weighted)
 ids = list(nodes); adj = collections.defaultdict(dict)
 for e in edges:
+    if e['kind'] == 'part_of' or e['kind'].startswith('gov_'): continue  # consumption edges do not change brain-layer centrality
     adj[e['s']][e['t']] = adj[e['s']].get(e['t'], 0) + e['w']; adj[e['t']][e['s']] = adj[e['t']].get(e['s'], 0) + e['w']
 pr = {i: 1 / len(ids) for i in ids}
 for _ in range(60):
@@ -66,8 +88,8 @@ for _ in range(60):
 
 # Louvain, local moving phase, deterministic. Hub nodes are excluded so detected clusters are an
 # independent check on the designed hubs: they come only from concept links and shared sources.
-core = [i for i in ids if nodes[i]['type'] != 'hub']
-A = {i: {j: w for j, w in adj[i].items() if nodes[j]['type'] != 'hub'} for i in core}
+core = [i for i in ids if nodes[i]['type'] not in ('hub', 'project', 'feature')]
+A = {i: {j: w for j, w in adj[i].items() if nodes[j]['type'] not in ('hub', 'project', 'feature')} for i in core}
 m2 = sum(sum(v.values()) for v in A.values()) or 1
 k = {i: sum(A[i].values()) for i in core}
 com = {i: n for n, i in enumerate(core)}
@@ -89,7 +111,7 @@ remap = {c: n for n, c in enumerate(sorted(set(com.values()), key=lambda c: -sum
 for i in core: nodes[i]['cluster'] = remap[com[i]]
 for i in ids:
     nodes[i]['pr'] = round(pr[i] * len(ids), 3)
-    if nodes[i]['type'] == 'hub': nodes[i]['cluster'] = -1
+    if nodes[i]['type'] in ('hub', 'project', 'feature'): nodes[i]['cluster'] = -1
 clusters = []
 for c in sorted(set(remap.values())):
     mem = [i for i in core if nodes[i]['cluster'] == c]

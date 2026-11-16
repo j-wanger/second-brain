@@ -51,3 +51,29 @@ def norm(s): return re.sub(r'\s+', ' ', re.sub(r'[*_`>]', '', s)).strip().lower(
 def agreed():
     p = P('consumption', 'agreed.json')
     return json.load(open(p)) if os.path.exists(p) else {}
+
+# --- consumption layer: projects and their features
+def projects():
+    out = {}
+    for f in sorted(glob.glob(P('consumption', 'projects', '*', 'project.md'))):
+        d = Doc(f); d.slug = os.path.basename(os.path.dirname(f)); out[d.slug] = d
+    return out
+def features():
+    out = {}
+    for f in sorted(glob.glob(P('consumption', 'projects', '*', 'features', '*.md'))):
+        d = Doc(f); out[d.fm.get('project', '') + '/' + d.slug] = d
+    return out
+def applies():
+    """Legacy applies_to lines: consumption/projects/<p>/applies.md, '- <slug>: <text>'."""
+    out = []
+    for f in sorted(glob.glob(P('consumption', 'projects', '*', 'applies.md'))):
+        p = os.path.basename(os.path.dirname(f))
+        for l in open(f):
+            m = re.match(r'- ([\w-]+): (.+)', l.strip())
+            if m: out.append((p, m.group(1), m.group(2)))
+    return out
+def check_kind(c):
+    """A governance check is 'code' when it names something that runs; otherwise it is the maker's claim."""
+    c = (c or '').strip()
+    if re.match(r'(\./sb |scripts/[\w/]+\.py|git )', c): return 'code'
+    return 'none' if c in ('', 'none') else 'claimed'

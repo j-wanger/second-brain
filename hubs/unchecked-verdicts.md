@@ -15,6 +15,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - self-correction-needs-external-signal
 
 ## Also relevant
+- check-the-scoring-instrument
 - feedback-names-the-failure
 
 ## History

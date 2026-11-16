@@ -7,7 +7,9 @@ status: agreed
 When a single reported score is taken at face value, it overstates the system (leakage, selection, noise, hindsight) or hides the failures that matter.
 
 ## Ideas
+- check-the-scoring-instrument
 - count-feedback-rounds
+- error-analysis-before-evaluators
 - freeze-memory-before-scoring
 - no-weighted-composite-score
 - obligations-before-prohibitions

@@ -11,5 +11,8 @@ When a system with several parts scores higher or fails, you cannot tell which p
 - fork-state-per-stage
 - separate-retrieval-from-use
 
+## Also relevant
+- error-analysis-before-evaluators
+
 ## History
 - 2026-11-16 s2: created in hub review v2, signed off

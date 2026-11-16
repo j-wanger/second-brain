@@ -75,6 +75,10 @@ text.lbl.center { font-weight: 600; fill: var(--ink); }
 .chip { font-family: var(--f-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: 4px; background: var(--chip); color: var(--ink-2); }
 .chip.warn { color: var(--warn); }
 .chip.read { color: var(--read); } .chip.agreed { color: var(--agreed); }
+:root { --gov-met: var(--agreed); --gov-partial: var(--read); --gov-gap: var(--warn); }
+.chip.gov-met { color: var(--gov-met); } .chip.gov-partial { color: var(--gov-partial); } .chip.gov-gap { color: var(--gov-gap); }
+.legend .pl { display: none; } body.pm .legend .pl { display: inline-flex; } body.pm .legend span:not(.pl) { display: none; }
+.gov li { margin-bottom: 6px; } .gov .how { display: block; color: var(--ink-2); font-size: 13px; }
 .state { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; margin: 0 0 18px; }
 .state .lab { font-size: 12.5px; color: var(--ink-2); flex: 1 1 140px; }
 .state button { font: 500 12.5px var(--f-body); padding: 5px 11px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
@@ -119,7 +123,7 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
     <div class="search"><input id="q" type="search" placeholder="Find a concept, hub or source" autocomplete="off" aria-label="Search"><div class="results" id="results" hidden></div></div>
     <div class="controls">
       <span>Color</span>
-      <div class="seg" role="group" aria-label="Color by"><button id="byHub" class="on">Hubs</button><button id="byCluster">Detected clusters</button></div>
+      <div class="seg" role="group" aria-label="Color by"><button id="byHub" class="on">Hubs</button><button id="byCluster">Detected clusters</button><button id="byProject">Projects</button></div>
       <label class="tog"><input type="checkbox" id="showAtt" checked> Evidence &amp; techniques</label>
       <label class="tog"><input type="checkbox" id="showSrc"> Sources</label>
     </div>
@@ -133,6 +137,7 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
       <div class="legend">
         <span><i class="sq"></i>Hub (problem)</span><span><i></i>Idea</span><span><i style="width:6px;height:6px"></i>Evidence / technique</span>
         <span><i class="ring"></i>Read</span><span><i class="ok"></i>Agreed</span>
+        <span class="pl"><i class="sq"></i>Project</span><span class="pl"><i style="background:var(--gov-met)"></i>Governs: met</span><span class="pl"><i style="background:var(--gov-partial)"></i>partial</span><span class="pl"><i style="background:var(--gov-gap)"></i>gap</span>
       </div>
     </div>
     <aside class="sheet" id="sheet" aria-live="polite"></aside>
@@ -151,6 +156,11 @@ const children = new Map();
 DATA.nodes.forEach(n => { if (n.parent) { const k = 'c:' + n.parent; (children.get(k) || children.set(k, []).get(k)).push(n.id); } });
 const attachedUnder = new Map();
 DATA.nodes.forEach(n => (n.attachedTo || []).forEach(a => { const k = 'c:' + a.to; (attachedUnder.get(k) || attachedUnder.set(k, []).get(k)).push({ id: n.id, as: a.as }); }));
+const governs = new Map();  // concept id -> [{feature id, status}]
+DATA.nodes.filter(n => n.type === 'feature').forEach(f => (f.gov || []).forEach(g => { const k = 'c:' + g.concept; (governs.get(k) || governs.set(k, []).get(k)).push({ id: f.id, status: g.status, how: g.how }); }));
+const RANK = { gap: 2, partial: 1, met: 0 };
+const worst = list => list.reduce((w, g) => RANK[g.status] > RANK[w] ? g.status : w, 'met');
+const projIdx = new Map(DATA.nodes.filter(n => n.type === 'project').map((n, i) => [n.id.slice(2), i]));
 const srcTitle = p => (byId.get('s:' + p) || {}).label || p.split('/').pop();
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 document.getElementById('built').textContent = 'built ' + DATA.built;
@@ -197,7 +207,7 @@ const nodeById = new Map(nodes.map(n => [n.id, n]));
 const links = DATA.edges.map(e => ({ source: e.s, target: e.t, kind: e.kind, w: e.w }));
 const nbr = new Map(nodes.map(n => [n.id, new Set()]));
 links.forEach(l => { nbr.get(l.source).add(l.target); nbr.get(l.target).add(l.source); });
-const radius = n => n.type === 'hub' ? 9 : n.type === 'source' ? 3 : n.type === 'idea' ? 4.5 + Math.sqrt(n.pr) * 2.2 : 3.4;
+const radius = n => n.type === 'hub' ? 9 : n.type === 'project' ? 10 : n.type === 'feature' ? 5.5 : n.type === 'source' ? 3 : n.type === 'idea' ? 4.5 + Math.sqrt(n.pr) * 2.2 : 3.4;
 function hubOf(n) {
   if (n.type === 'hub') return n.id.slice(4);
   if (n.type === 'idea') return n.hub;
@@ -206,18 +216,26 @@ function hubOf(n) {
 }
 function color(n) {
   if (n.type === 'source') return getComputedStyle(document.documentElement).getPropertyValue('--src').trim();
+  if (n.type === 'project' || n.type === 'feature') { const i = projIdx.get(n.type === 'project' ? n.id.slice(2) : n.project); return PAL[(i ?? 0) % PAL.length]; }
+  if (colorBy === 'project' && n.type === 'idea') return `var(--gov-${worst(governs.get(n.id) || [])})`;
   const i = colorBy === 'hub' ? hubIdx.get(hubOf(n)) : n.cluster;
   return i == null || i < 0 ? '#888' : PAL[i % PAL.length];
 }
-const visible = n => (n.type !== 'hub' || colorBy === 'hub') && (n.type !== 'source' || showSrc) && (!(n.type === 'evidence' || n.type === 'technique') || showAtt);
+const visible = n => (n.type === 'project' || n.type === 'feature') ? colorBy === 'project' : colorBy === 'project' ? (n.type === 'idea' && governs.has(n.id)) : (n.type !== 'hub' || colorBy === 'hub') && (n.type !== 'source' || showSrc) && (!(n.type === 'evidence' || n.type === 'technique') || showAtt);
 
 links.forEach(l => { l.source = nodeById.get(l.source); l.target = nodeById.get(l.target); });
-const linkForce = d3.forceLink([]).distance(l => l.kind === 'source' ? 60 : l.kind === 'hub' ? 38 : l.kind === 'hub2' ? 120 : 34);
+const linkForce = d3.forceLink([]).distance(l => l.kind === 'part_of' ? 70 : l.kind.startsWith('gov_') ? 60 : l.kind === 'source' ? 60 : l.kind === 'hub' ? 38 : l.kind === 'hub2' ? 120 : 34);
 const nClusters = DATA.clusters.length, anchor = {};
 DATA.clusters.forEach((c, i) => { const ring = i < 8 ? 0 : 1, idx = ring ? i - 8 : i, cnt = ring ? nClusters - 8 : Math.min(8, nClusters), R = ring ? 620 : 320, a = 2 * Math.PI * idx / cnt + (ring ? .3 : 0); anchor[c.id] = [R * Math.cos(a), R * Math.sin(a)]; });
 const ax = d => colorBy === 'cluster' && anchor[d.cluster] ? anchor[d.cluster][0] : 0, ay = d => colorBy === 'cluster' && anchor[d.cluster] ? anchor[d.cluster][1] : 0;
 function applyLayout() {
   const c = colorBy === 'cluster';
+  if (colorBy === 'project') {
+    linkForce.strength(l => l.kind === 'part_of' ? .9 : l.kind.startsWith('gov_') ? .25 : .05);
+    sim.force('x', d3.forceX(0).strength(.04)).force('y', d3.forceY(0).strength(.05));
+    sim.force('charge').strength(d => d.type === 'project' ? -500 : d.type === 'feature' ? -160 : -90);
+    return;
+  }
   linkForce.strength(l => (l.kind === 'hub' || l.kind === 'hub2') ? (c ? 0 : l.kind === 'hub' ? 1 : .05) : c && l.source.cluster !== l.target.cluster ? .01 : l.kind === 'source' ? .08 : l.kind === 'parent' ? .6 : .25);
   sim.force('x', d3.forceX(ax).strength(d => c ? (d.type === 'hub' ? .01 : .35) : .04)).force('y', d3.forceY(ay).strength(d => c ? (d.type === 'hub' ? .01 : .35) : .05));
   sim.force('charge').strength(d => d.type === 'hub' ? (c ? -60 : -520) : d.type === 'source' ? -30 : -70);
@@ -233,10 +251,10 @@ function draw() {
   const vn = nodes.filter(visible); const vs = new Set(vn.map(n => n.id));
   const vl = links.filter(l => vs.has(l.source.id) && vs.has(l.target.id));
   edgeSel = gEdge.selectAll('line').data(vl, l => l.source.id + '>' + l.target.id + l.kind)
-    .join('line').attr('stroke', 'var(--edge)').attr('stroke-width', l => l.kind === 'hub' ? 1.3 : l.kind === 'parent' ? 1.6 : .8)
-    .attr('stroke-dasharray', l => l.kind === 'hub2' ? '3 3' : l.kind === 'source' ? '1 3' : null);
+    .join('line').attr('stroke', 'var(--edge)').attr('stroke-width', l => l.kind === 'hub' || l.kind === 'part_of' ? 1.3 : l.kind === 'parent' ? 1.6 : l.kind.startsWith('gov_') ? 1.2 : .8)
+    .attr('stroke-dasharray', l => l.kind === 'hub2' || l.kind === 'gov_partial' ? '3 3' : l.kind === 'source' ? '1 3' : l.kind === 'gov_gap' ? '1 2' : null);
   nodeSel = gNode.selectAll('path').data(vn, d => d.id).join('path')
-    .attr('d', d => d.type === 'hub' ? d3.symbol(d3.symbolDiamond, radius(d) * radius(d) * 3.2)() : d3.symbol(d3.symbolCircle, Math.PI * radius(d) * radius(d))())
+    .attr('d', d => d.type === 'project' ? d3.symbol(d3.symbolSquare, radius(d) * radius(d) * 3)() : d.type === 'hub' ? d3.symbol(d3.symbolDiamond, radius(d) * radius(d) * 3.2)() : d3.symbol(d3.symbolCircle, Math.PI * radius(d) * radius(d))())
     .style('cursor', 'pointer')
     .on('click', (ev, d) => { ev.stopPropagation(); select(d.id); })
     .on('mouseenter', (ev, d) => hover(d.id)).on('mouseleave', () => hover(null))
@@ -252,18 +270,18 @@ function hover(id) { hovered = id; paint(); }
 function paint() {
   if (!nodeSel) return;
   const focus = hovered || selected; const near = focus ? nbr.get(focus) : null;
-  nodeSel.attr('fill', d => { const s = d.slug ? stateOf(d).k : null; return s === 'agreed' ? 'var(--agreed)' : color(d); })
+  nodeSel.attr('fill', d => { const s = d.slug ? stateOf(d).k : null; return s === 'agreed' && colorBy !== 'project' ? 'var(--agreed)' : color(d); })
     .attr('stroke', d => { const s = d.slug ? stateOf(d).k : null; return d.id === selected ? 'var(--ink)' : s === 'read' || s === 'reworded' ? 'var(--read)' : s === 'agreed' ? color(d) : 'var(--panel)'; })
     .attr('stroke-width', d => d.id === selected ? 2.5 : (d.slug && stateOf(d).k !== 'proposed') ? 2.2 : 1)
     .attr('opacity', d => !focus || d.id === focus || near.has(d.id) ? 1 : .18);
-  edgeSel.attr('stroke', l => focus && (l.source.id === focus || l.target.id === focus) ? 'var(--edge-hi)' : 'var(--edge)')
+  edgeSel.attr('stroke', l => focus && (l.source.id === focus || l.target.id === focus) ? 'var(--edge-hi)' : l.kind.startsWith('gov_') ? `var(--gov-${l.kind.slice(4)})` : 'var(--edge)')
     .attr('opacity', l => !focus || l.source.id === focus || l.target.id === focus ? 1 : .25);
-  const lead = colorBy === 'hub' ? hubLeads : centers;
-  lblSel.attr('class', d => 'lbl' + (d.type === 'hub' ? ' hub' : lead.has(d.id) ? ' center' : ''));
+  const lead = leadSet();
+  lblSel.attr('class', d => 'lbl' + (d.type === 'hub' || d.type === 'project' ? ' hub' : lead.has(d.id) ? ' center' : ''));
   const k = zoomK, fs = d => (d.type === 'hub' ? 11.5 : lead.has(d.id) ? 12.5 : 11) / k;
   lblSel.style('font-size', d => fs(d) + 'px').style('stroke-width', 3 / k).attr('dy', d => -radius(d) - 4 / k);
   lblSel.attr('opacity', d => {
-    const base = (colorBy === 'hub' ? d.type === 'hub' : lead.has(d.id)) || zoomK > 1.9 && (d.type === 'idea' || lead.has(d.id)) || zoomK > 3;
+    const base = (colorBy === 'hub' ? d.type === 'hub' : colorBy === 'project' ? (d.type === 'project' || d.type === 'feature') : lead.has(d.id)) || zoomK > 1.9 && (d.type === 'idea' || lead.has(d.id)) || zoomK > 3;
     if (focus) return d.id === focus || near.has(d.id) ? 1 : 0;
     return base ? 1 : 0;
   });
@@ -274,8 +292,8 @@ function declutter() {
   const shown = [];
   const items = [];
   lblSel.each(function (d) { if (+this.getAttribute('opacity') > 0) items.push([this, d]); });
-  const lead = colorBy === 'hub' ? hubLeads : centers;
-  const prio = d => (d.id === selected ? 1e6 : 0) + (d.id === hovered ? 1e6 : 0) + (d.type === 'hub' ? 1e4 : 0) + (lead.has(d.id) ? 1e3 : 0) + d.pr;
+  const lead = leadSet();
+  const prio = d => (d.id === selected ? 1e6 : 0) + (d.id === hovered ? 1e6 : 0) + (d.type === 'hub' || d.type === 'project' ? 1e4 : 0) + (lead.has(d.id) ? 1e3 : 0) + d.pr;
   items.sort((x, y) => prio(y[1]) - prio(x[1]));
   for (const [el] of items) {
     const r = el.getBoundingClientRect(); const pad = 2;
@@ -310,16 +328,23 @@ document.getElementById('zfit').onclick = () => fitTo(nodes.filter(visible));
 let activeCluster = null;
 function renderRail() {
   const rail = document.getElementById('rail');
-  const items = colorBy === 'hub'
+  const feats = nodes.filter(n => n.type === 'feature');
+  const items = colorBy === 'project'
+    ? nodes.filter(n => n.type === 'project').flatMap(p => [{ key: p.id, color: color(p), name: p.label, sub: p.statement.split('.')[0], n: feats.filter(f => f.project === p.label).length, focus: p.id, members: n => n.id === p.id || n.project === p.label || (governs.get(n.id) || []).some(g => nodeById.get(g.id).project === p.label) },
+        ...feats.filter(f => f.project === p.label).sort((a, b) => RANK[worst(b.gov)] - RANK[worst(a.gov)]).map(f => { const c = { met: 0, partial: 0, gap: 0 }; (f.gov || []).forEach(g => c[g.status]++);
+          return { key: f.id, color: `var(--gov-${(f.gov || []).length ? worst(f.gov) : 'partial'})`, name: f.label, sub: (f.gov || []).length ? `${c.met} met · ${c.partial} partial · ${c.gap} gap` : 'governed by no idea', n: (f.gov || []).length, focus: f.id, members: n => n.id === f.id || (f.gov || []).some(g => 'c:' + g.concept === n.id) }; })])
+    : colorBy === 'hub'
     ? DATA.hubs.map((h, i) => ({ key: 'h' + i, color: PAL[i % PAL.length], name: h.slug.replace(/-/g, ' '), sub: (nodeById.get('c:' + topIdeaOfHub(h.slug)) || {}).label, n: h.ideas.length, focus: 'hub:' + h.slug, members: n => hubOf(n) === h.slug }))
     : DATA.clusters.map(c => ({ key: 'c' + c.id, color: PAL[c.id % PAL.length], name: nodeById.get(c.center).label, sub: c.hubs.map(h => h.replace(/-/g, ' ')).join(' · '), n: c.size, focus: c.center, members: n => n.cluster === c.id }));
-  rail.innerHTML = `<div class="eyebrow">${colorBy === 'hub' ? 'Problem hubs · center idea' : 'Detected clusters · center'}</div>` + items.map(it =>
+  rail.innerHTML = `<div class="eyebrow">${colorBy === 'hub' ? 'Problem hubs · center idea' : colorBy === 'project' ? 'Projects · features by worst gap' : 'Detected clusters · center'}</div>` + items.map(it =>
     `<button class="cl${activeCluster === it.key ? ' on' : ''}" data-k="${it.key}"><span class="dot" style="background:${it.color}"></span><span class="nm">${esc(it.name)}<span class="sub">${esc(it.sub || '')}</span></span><span class="n">${it.n}</span></button>`).join('');
   rail.querySelectorAll('.cl').forEach(b => b.onclick = () => {
     const it = items.find(x => x.key === b.dataset.k); activeCluster = it.key;
     fitTo(nodes.filter(n => visible(n) && it.members(n))); select(it.focus, false);
   });
 }
+const featureIds = new Set(DATA.nodes.filter(n => n.type === 'feature').map(n => n.id));
+function leadSet() { return colorBy === 'hub' ? hubLeads : colorBy === 'project' ? featureIds : centers; }
 const hubLeads = new Set(DATA.hubs.map(h => 'c:' + topIdeaOfHub(h.slug)));
 function topIdeaOfHub(slug) {
   const ideas = nodes.filter(n => n.type === 'idea' && n.hub === slug);
@@ -365,6 +390,20 @@ function renderSheet() {
     h = `<div class="chips"><span class="chip">Problem hub</span></div><h2>${esc(n.label)}</h2><p class="statement">${esc(n.problem)}</p>
       <h3>Ideas (${ideas.length})</h3><ul>${tops.map(tree).join('')}</ul>
       ${second.length ? `<h3>Also relevant</h3><ul>${second.map(x => `<li>${link(x.id)}</li>`).join('')}</ul>` : ''}`;
+  } else if (n.type === 'project') {
+    const fs = nodes.filter(x => x.type === 'feature' && x.project === n.label);
+    const ap = nodes.filter(x => (x.applies || []).some(a => a.project === n.label));
+    h = `<div class="chips"><span class="chip">Project</span><span class="chip">${esc(n.pstatus || '')}</span></div><h2>${esc(n.label)}</h2><p class="statement">${esc(n.statement)}</p>
+      ${n.repo ? `<p class="empty">${esc(n.repo)}</p>` : ''}
+      <h3>Features (${fs.length})</h3><ul class="gov">${fs.map(f => `<li><span class="chip gov-${(f.gov || []).length ? worst(f.gov) : 'partial'}">${(f.gov || []).length ? worst(f.gov) : 'ungoverned'}</span> ${link(f.id)}</li>`).join('') || '<li class="empty">No features recorded yet. How ideas apply is in the notes below.</li>'}</ul>
+      ${ap.length ? `<h3>Notes on how ideas apply (${ap.length})</h3><ul class="gov">${ap.map(x => `<li>${link(x.id)}<span class="how">${esc(x.applies.filter(a => a.project === n.label).map(a => a.text).join(' '))}</span></li>`).join('')}</ul>` : ''}`;
+  } else if (n.type === 'feature') {
+    h = `<div class="chips"><span class="chip">Feature</span><span class="chip">${esc(n.fstatus || '')}</span></div><h2>${esc(n.label)}</h2><p class="statement">${esc(n.statement)}</p>
+      <ul><li>Project: ${link('p:' + n.project)}</li></ul>
+      <h3>Governed by</h3><ul class="gov">${(n.gov || []).map(g => `<li><span class="chip gov-${esc(g.status)}">${esc(g.status)}</span> ${link('c:' + g.concept)}<span class="how">${esc(g.how || '')}</span><span class="how">Check: ${esc(g.check || 'none')} ${g.checkKind === 'code' ? '(runs as code)' : g.checkKind === 'claimed' ? '(a claim, not verified by code)' : '(none)'}</span></li>`).join('') || '<li class="empty">No signed-off idea governs this feature.</li>'}</ul>
+      ${(n.gaps || []).length ? `<h3>Gaps</h3><ul>${n.gaps.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
+      ${(n.impl || []).length ? `<h3>Implemented in</h3><ul>${n.impl.map(l => `<li><code>${esc(l)}</code></li>`).join('')}</ul>` : ''}
+      ${(n.history || []).length ? `<details><summary>History (${n.history.length})</summary><ul>${n.history.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}`;
   } else if (n.type === 'source') {
     const users = [...nbr.get(n.id)].map(id => nodeById.get(id)).filter(Boolean);
     h = `<div class="chips"><span class="chip">Source · ${esc(n.kind || '')}</span>${n.published ? `<span class="chip">${esc(n.published)}</span>` : ''}</div><h2>${esc(n.label)}</h2>
@@ -374,8 +413,8 @@ function renderSheet() {
     const kids = (children.get(n.id) || []).map(id => nodeById.get(id)).filter(Boolean);
     const under = attachedUnder.get(n.id) || [];
     const cls = n.type === 'idea' ? (n.cls === 'metric' ? 'evaluation idea' : 'idea') : n.type;
-    h = `<div class="chips"><span class="chip">${esc(cls)}</span>${n.new ? '<span class="chip">new in hub pass</span>' : ''}
-        ${n.intent && n.intent !== 'kept' ? `<span class="chip warn">intent ${esc(n.intent)}</span>` : ''}${n.framing ? '<span class="chip warn">source framing</span>' : ''}
+    h = `<div class="chips"><span class="chip">${esc(cls)}</span>${n.new ? `<span class="chip">new in ${esc(n.new)}</span>` : ''}
+        ${n.intent && n.intent !== 'kept' ? `<span class="chip warn">intent ${esc(n.intent)}</span>` : ''}${n.framing ? '<span class="chip warn">source framing</span>' : ''}${(n.verify || []).some(v => v.verdict === 'wrong') ? '<span class="chip warn">verifier: wrong</span>' : (n.verify || []).some(v => v.verdict === 'unclear') ? '<span class="chip warn">verifier: unclear</span>' : ''}
         ${(() => { const s = stateOf(n).k; return s === 'proposed' ? '' : `<span class="chip ${s === 'agreed' ? 'agreed' : 'read'}">${s}</span>`; })()}</div>
       <h2>${esc(n.label)}</h2><p class="statement">${esc(n.statement)}</p>
       ${n.problem ? `<p class="problem">${esc(n.problem)}</p>` : ''}
@@ -384,9 +423,12 @@ function renderSheet() {
         <li>Hub: ${link('hub:' + n.hub)}${n.hub2 ? ', also ' + link('hub:' + n.hub2) : ''}</li>
         ${n.parent ? `<li>Special case of ${link('c:' + n.parent)}</li>` : ''}
         ${kids.length ? `<li>Special cases: ${kids.map(k => link(k.id)).join(', ')}</li>` : ''}</ul>` : ''}
+      ${(governs.get(n.id) || []).length ? `<h3>Governs</h3><ul class="gov">${governs.get(n.id).map(g => `<li><span class="chip gov-${esc(g.status)}">${esc(g.status)}</span> ${link(g.id)} <span class="empty">(${esc(nodeById.get(g.id).project)})</span><span class="how">${esc(g.how || '')}</span></li>`).join('')}</ul>` : ''}
+      ${(n.applies || []).length ? `<h3>Applies to</h3><ul class="gov">${n.applies.map(a => `<li>${link('p:' + a.project, a.project)}<span class="how">${esc(a.text)}</span></li>`).join('')}</ul>` : ''}
       ${(n.attachedTo || []).length ? `<h3>Attached to</h3><ul>${n.attachedTo.map(a => `<li>${a.as === 'evidence+' ? 'Evidence for' : a.as === 'evidence-' ? 'Evidence against' : 'Technique under'} ${link('c:' + a.to)}</li>`).join('')}</ul>` : ''}
       ${under.length ? `<h3>Evidence and techniques</h3><ul>${under.map(u => `<li>${u.as === 'evidence+' ? '+ ' : u.as === 'evidence-' ? '− ' : '· '}${link(u.id)}</li>`).join('')}</ul>` : ''}
       ${(n.impl || []).length ? `<h3>Implementations</h3><ul>${n.impl.filter(l => !/^child:/.test(l)).map(l => `<li>${implLine(l)}</li>`).join('')}</ul>` : ''}
+      ${(n.verify || []).length ? `<h3>Verifier</h3><ul>${n.verify.map(v => `<li><b>${esc(v.verdict)}</b>${v.failure ? ' (' + esc(v.failure) + ')' : ''} on ${esc(v.action)} in ${esc(v.batch)}: ${esc(v.why || '')}${v.should_be ? ' Should be: ' + esc(v.should_be) : ''}</li>`).join('')}</ul>` : ''}
       ${n.intentWhy ? `<h3>Intent check</h3><p class="empty">${esc(n.intentWhy)}${n.framing ? ' ' + esc(n.framing) : ''}</p>` : ''}
       ${(n.history || []).length ? `<details><summary>History (${n.history.length})</summary><ul>${n.history.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}`;
   }
@@ -394,13 +436,17 @@ function renderSheet() {
 }
 function overview() {
   const ideas = nodes.filter(n => n.type === 'idea');
-  const unread = ideas.filter(n => stateOf(n).k === 'proposed').sort((a, b) => b.pr - a.pr).slice(0, 8);
+  const unread = ideas.filter(n => stateOf(n).k === 'proposed' && !n.new).sort((a, b) => b.pr - a.pr).slice(0, 8);
+  const fresh = new Map(); nodes.filter(n => n.new).forEach(n => (fresh.get(n.new) || fresh.set(n.new, []).get(n.new)).push(n));
+  const freshHtml = [...fresh.keys()].sort().reverse().map(b => { const xs = fresh.get(b); const ii = xs.filter(n => n.type === 'idea'), ee = xs.filter(n => n.type !== 'idea');
+    return `<h3>New in batch ${esc(b)}: ${ii.length} ideas, ${ee.length} evidence</h3><ul>${ii.map(n => `<li>${link(n.id)} <span class="empty">(${esc((n.hub || '').replace(/-/g, ' '))})</span></li>`).join('')}${ee.length ? `<li class="empty">Evidence: ${ee.map(n => link(n.id)).join(', ')}</li>` : ''}</ul>`; }).join('');
   const reworded = ideas.filter(n => stateOf(n).k === 'reworded');
-  return `<div class="chips"><span class="chip">Overview</span></div><h2>Agentic engineering, memory track</h2>
+  return `<div class="chips"><span class="chip">Overview</span></div><h2>Agentic engineering</h2>
     <p class="statement">${DATA.hubs.length} problem hubs, ${ideas.length} ideas, ${nodes.filter(n => n.type === 'evidence' || n.type === 'technique').length} evidence and technique notes, from ${nodes.filter(n => n.type === 'source').length} sources.</p>
     <p class="empty">Pick a hub or cluster on the left to zoom to it. Click any node to read it and sign off. Diamonds are problems; circles are ideas, sized by how central they are.</p>
     ${reworded.length ? `<h3>Reworded since you agreed (${reworded.length})</h3><ul>${reworded.map(n => `<li>${link(n.id)}</li>`).join('')}</ul>` : ''}
-    <h3>Most central ideas you have not read</h3><ul>${unread.map(n => `<li>${link(n.id)}</li>`).join('') || '<li class="empty">None left.</li>'}</ul>
+    ${freshHtml}
+    ${unread.length ? `<h3>Most central older ideas you have not read</h3><ul>${unread.map(n => `<li>${link(n.id)}</li>`).join('')}</ul>` : ''}
     ${DATA.dropped.length ? `<h3>Dropped in the hub pass</h3><ul>${DATA.dropped.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}`;
 }
 function bindSheet(el) {
@@ -440,15 +486,16 @@ document.addEventListener('click', e => { if (!e.target.closest('.search')) res.
 
 // ---------- controls ----------
 function setColor(m) { const changed = m !== colorBy; colorBy = m; activeCluster = null;
-  if (changed && nodeSel) { applyLayout(); draw(); applyLayout(); selected = null; sim.alpha(.9).restart(); setTimeout(() => fitTo(nodes.filter(visible)), 1600); renderSheet(); } document.getElementById('byHub').classList.toggle('on', m === 'hub'); document.getElementById('byCluster').classList.toggle('on', m === 'cluster'); try { localStorage.setItem('atlas.color', m); } catch (e) {} renderRail(); paint(); }
+  if (changed && nodeSel) { applyLayout(); draw(); applyLayout(); selected = null; sim.alpha(.9).restart(); setTimeout(() => fitTo(nodes.filter(visible)), 1600); renderSheet(); } document.getElementById('byHub').classList.toggle('on', m === 'hub'); document.getElementById('byCluster').classList.toggle('on', m === 'cluster'); document.getElementById('byProject').classList.toggle('on', m === 'project'); document.body.classList.toggle('pm', m === 'project'); try { localStorage.setItem('atlas.color', m); } catch (e) {} renderRail(); paint(); }
 document.getElementById('byHub').onclick = () => setColor('hub');
 document.getElementById('byCluster').onclick = () => setColor('cluster');
+document.getElementById('byProject').onclick = () => setColor('project');
 document.getElementById('showAtt').onchange = e => { showAtt = e.target.checked; draw(); sim.alpha(.3).restart(); };
 document.getElementById('showSrc').onchange = e => { showSrc = e.target.checked; draw(); sim.alpha(.3).restart(); };
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
 new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-try { const m = localStorage.getItem('atlas.color'); if (m === 'cluster') colorBy = 'cluster'; } catch (e) {}
+try { const m = localStorage.getItem('atlas.color'); if (m === 'cluster' || m === 'project') colorBy = m; } catch (e) {}
 setColor(colorBy);
 applyLayout();
 draw();

@@ -77,6 +77,32 @@ for s, d in H.items():
     if d.fm.get('type') != 'problem': err(d.path, 'type must be problem')
     if re.search(PROJECT_WORDS, d.text): err(d.path, 'project or person name in a hub')
 
+# --- consumption: projects and features governed by ideas
+GOV = {'met', 'partial', 'gap'}
+try: PJ, FT = projects(), features()
+except Exception as e: PJ, FT = {}, {}; err('consumption/projects', f'unparseable project or feature: {e}')
+for k, d in FT.items():
+    f = d.path; fm = d.fm
+    if fm.get('project') not in PJ: err(f, f'project "{fm.get("project")}" has no project.md')
+    if fm.get('status') not in ('built', 'partial', 'planned'): err(f, 'status must be built, partial or planned')
+    if words(d.statement) > 40: err(f, f'statement {words(d.statement)} words (cap 40)')
+    gov = fm.get('governed_by') or []
+    if not gov: warn(f, 'governed by no idea')
+    for g in gov:
+        c = g.get('concept')
+        if c not in live: err(f, f'governed by "{c}", which is not a live idea'); continue
+        if g.get('status') not in GOV: err(f, f'governance status "{g.get("status")}" not in {sorted(GOV)}')
+        if AG.get(c, {}).get('state') != 'agreed': warn(f, f'governed by {c}, which is not signed off')
+        elif AG[c].get('statement') != C[c].statement: warn(f, f'{c} was reworded since sign-off; re-check this feature against the new text')
+        if g.get('status') == 'met' and check_kind(g.get('check')) != 'code': warn(f, f'{c}: met, but the check is not code ("{g.get("check")}"): a claim, not a verification')
+        if g.get('status') != 'met' and not any(l.startswith(f'- {c}:') for l in d.lines('Gaps')): err(f, f'{c} is {g.get("status")} but has no line under ## Gaps')
+    if fm.get('status') == 'built':
+        repo = os.path.expanduser(PJ.get(fm.get('project')).fm.get('repo', '')) if fm.get('project') in PJ else ''
+        for path in fm.get('implemented_in') or []:
+            if repo and not os.path.exists(os.path.join(repo, path)): err(f, f'implemented_in path {path} does not exist in {repo}')
+for p, c, _ in applies():
+    if c not in live and c not in evid: warn(f'consumption/projects/{p}/applies.md', f'line for "{c}", which is not a live idea or evidence item')
+
 # --- log
 known = set(C) | set(V)
 for n, x in enumerate(L, 1):
@@ -137,7 +163,7 @@ if '--agent' in args:
     st = subprocess.run(['git', 'status', '--porcelain'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n')
     for l in filter(None, st):
         path = l[3:].split(' -> ')[-1]
-        if not re.match(r'(concepts/|evidence/|hubs/proposed/|consumption/projects/|log\.jsonl$)', path): err(path, 'outside the paths an ingest agent may write')
+        if not re.match(r'(concepts/|evidence/|hubs/proposed/|consumption/projects/[\w-]+/applies\.md$|log\.jsonl$)', path): err(path, 'outside the paths an ingest agent may write')
 
 for w in W: print('WARN ', w)
 for e in E: print('ERROR', e)
