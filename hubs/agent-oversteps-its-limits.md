@@ -2,7 +2,7 @@
 type: problem
 name: agent oversteps its limits
 aliases: []
-status: proposed
+status: agreed
 ---
 When a limit on what an agent may do (publish, spend, withdraw its own work, hand off to the owner) is held only by an instruction or by a check the agent can skip, the agent can act past it, and some such acts cannot be undone.
 
@@ -19,3 +19,4 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - 2026-11-16 b7: restraint-needs-a-missing-permission added (RepoComplianceBench)
 - 2026-11-16 b8: guard-fails-closed added (ggshield pre-push reference)
 - 2026-11-16 f-b7: verifier b7: a real gap; reworded to its neutral suggestion (the original asserted every such limit is crossed and every act is irreversible); promoted unsigned
+- 2026-11-16 s3: signed off in the Atlas

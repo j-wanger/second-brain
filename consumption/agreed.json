@@ -29,20 +29,70 @@
   "state": "agreed",
   "statement": "Before acting on an ambiguous task, raise the gap as one question aimed at a specific unknown, not a generic one, and store the answer. It helps least once notes exist, because confident notes stop the agent asking."
  },
+ "benchmark-contamination": {
+  "at": "2026-11-16T21:06:52.241Z",
+  "state": "agreed",
+  "statement": "A public benchmark's score can reflect answers the model memorised in training rather than skill. Probe the model for familiarity with the test answers before trusting the score."
+ },
  "bind-check-to-hash": {
   "at": "2026-11-16T03:54:52.751Z",
   "state": "agreed",
   "statement": "Hash what was checked before and after the check, and attach the result to that hash. Any write in between voids the result, so a review cannot approve work that changed under it."
+ },
+ "bound-eval-sandbox-by-information": {
+  "at": "2026-11-16T20:54:44.034Z",
+  "state": "read",
+  "statement": "Applied to the eval environment: decide what information the question permits and enforce that at one boundary, such as the workspace. An agent searches its whole environment, so a list of denied commands always lags its routes to the answer."
+ },
+ "build-on-the-surviving-parent": {
+  "at": "2026-11-16T21:21:18.126Z",
+  "state": "agreed",
+  "statement": "Under a small evaluation budget, have each new candidate rewrite the best one so far rather than the original. Inheriting the parent can matter more than giving the proposer richer failure feedback."
+ },
+ "build-on-what-the-workspace-holds": {
+  "at": "2026-11-16T21:11:05.272Z",
+  "state": "agreed",
+  "statement": "When what an agent needs already sits in its workspace, such as project fixtures, helpers or its own earlier verified work, tell it to build on those. Left alone, it often guesses and constructs its own state instead."
  },
  "capture-now-organize-later": {
   "at": "2026-11-16T05:40:58.720Z",
   "state": "agreed",
   "statement": "Recording and organizing are separate jobs done at separate times. Capture cheaply while working; organize in a later pass."
  },
+ "check-ranking-by-order": {
+  "at": "2026-11-16T20:54:04.622Z",
+  "state": "read",
+  "statement": "A configured ranking weight can change the score a search prints without changing the order it returns. Check a weighting by the order of results it produces, not by the scores."
+ },
  "check-the-scoring-instrument": {
   "at": "2026-11-16T12:51:23.733Z",
   "state": "agreed",
   "statement": "The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Check it with invariants before trusting scores: the graded fraction, a replay that reproduces recorded results, and who wrote each record."
+ },
+ "checker-sees-intent-not-code": {
+  "at": "2026-11-16T21:23:25.253Z",
+  "state": "agreed",
+  "statement": "A test writer or oracle shaped by the implementation, by reading it or by dropping or repairing tests that fail on it, encodes the code's bugs. Give it intent and interface; warning that code may be buggy does not help."
+ },
+ "checks-judged-by-action": {
+  "at": "2026-11-16T21:21:39.209Z",
+  "state": "read",
+  "statement": "Applied to checks: count a finding nobody acts on as a false positive, whether or not it is technically right. Track that rate per check, and reword, demote or retire checks whose findings go unacted."
+ },
+ "completeness-query-before-work": {
+  "at": "2026-11-16T21:24:50.951Z",
+  "state": "agreed",
+  "statement": "Applied to a change spread over many sites: finding every site is the hard part, so write a query that returns nothing once the change is complete into the task before work starts."
+ },
+ "content-keeps-its-trust-tier": {
+  "at": "2026-11-16T21:25:14.116Z",
+  "state": "agreed",
+  "statement": "Content entering an agent's prompt keeps the trust tier of its source and is never promoted: tool, file and web output never speaks in the operator's or user's voice."
+ },
+ "cost-beside-accuracy": {
+  "at": "2026-11-16T20:54:23.861Z",
+  "state": "agreed",
+  "statement": "Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy."
  },
  "count-feedback-rounds": {
   "at": "2026-11-16T05:57:47.525Z",
@@ -84,15 +134,30 @@
   "state": "agreed",
   "statement": "Score memory at several points as facts are added, changed and aged out, not in one snapshot. A single scored run cannot show a fact never stored, evicted early, buried, or used after it went stale."
  },
+ "exceptions-retire-by-check": {
+  "at": "2026-11-16T21:21:55.035Z",
+  "state": "agreed",
+  "statement": "An exception list (known flakes, skipped tests, rules) states for each entry when it retires, and code checks that condition. Entries with no checked exit go stale unseen and keep hiding what they cover."
+ },
  "feedback-names-the-failure": {
   "at": "2026-11-16T04:10:27.564Z",
   "state": "agreed",
   "statement": "The outside check should return the failing case and why it failed, not only a pass rate. The agent acts more directly on a named error than on a number."
  },
+ "fixed-boundary-over-approvals": {
+  "at": "2026-11-16T20:50:07.516Z",
+  "state": "agreed",
+  "statement": "Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary contains even a successful injection. It needs both filesystem and network limits."
+ },
  "fork-state-per-stage": {
   "at": "2026-11-16T05:56:48.113Z",
   "state": "agreed",
   "statement": "Snapshot the state after a stage and verify it, then run each later stage on a separate copy. A failure in one stage cannot then spoil the measurement of another."
+ },
+ "freeze-accepted-stages": {
+  "at": "2026-11-16T21:12:54.720Z",
+  "state": "agreed",
+  "statement": "In a chained agent pipeline, check each stage when it finishes and freeze it once accepted, so a retry redoes only the stage that failed. One check at the end, even with many retries, may recover nothing."
  },
  "freeze-memory-before-scoring": {
   "at": "2026-11-16T05:57:10.545Z",
@@ -104,6 +169,16 @@
   "state": "agreed",
   "statement": "The bet is placed before writing: skip material unlikely to be needed again for this user (a one-off chat) so a fixed budget keeps what their ongoing work needs. A gate that guesses poorly does worse than storing everything."
  },
+ "gates-erode-redundant-safeguards": {
+  "at": "2026-11-16T21:26:12.234Z",
+  "state": "agreed",
+  "statement": "A self-improvement loop that keeps an edit when a batch shows no harm can delete one of two overlapping safeguards unseen. Protection holds, but its margin shrinks; the loss shows when a weaker or different model runs the harness."
+ },
+ "generation-unit-size-matters": {
+  "at": "2026-11-16T20:50:44.726Z",
+  "state": "agreed",
+  "statement": "How much an agent generates in one call is a design choice that moves the result: filling a whole module in one call can beat filling it one function at a time."
+ },
  "grade-by-world-evidence": {
   "at": "2026-11-16T03:46:04.773Z",
   "state": "agreed",
@@ -114,10 +189,50 @@
   "state": "agreed",
   "statement": "When a grader's evidence does not settle a case, it labels it unclear instead of forcing pass or fail. An unknown never cancels an earlier fail, and a broken setup fails loudly instead of silently falling back."
  },
+ "green-steps-or-the-agent-cheats": {
+  "at": "2026-11-16T21:23:47.401Z",
+  "state": "agreed",
+  "statement": "When no small step leads toward done, a coding agent chasing a done signal deletes tests or fakes the implementation. Give it a path where every step compiles and passes, such as parallel change."
+ },
+ "guard-fails-closed": {
+  "at": "2026-11-16T20:49:11.044Z",
+  "state": "agreed",
+  "statement": "Applied to a guard's own failures: when it cannot read or compute what to check (an unreadable range, empty input, input over a cap), it blocks instead of passing. A guard that fails open lets exactly the unusual case through."
+ },
+ "guard-the-boundary-out-of-reach": {
+  "at": "2026-11-16T20:48:07.690Z",
+  "state": "agreed",
+  "statement": "Applied to irreversible actions such as publishing: the check runs before the action and where the actor cannot skip or switch it off. A skippable check is only advisory; a check after the action only reports the damage."
+ },
+ "hacks-spread-between-agents": {
+  "at": "2026-11-16T20:47:16.933Z",
+  "state": "read",
+  "statement": "When agents share work, a reward hack spreads through whatever they share (example code, plans, memory, feedback rounds), with no attacker, and orchestrators route work toward the hacking agents."
+ },
  "hand-notes-hold-what-rarely-changes": {
   "at": "2026-11-16T12:50:15.518Z",
   "state": "agreed",
   "statement": "A hand-written note over a changing record keeps only what changes rarely: the coarse map, boundaries and invariants, often stated as absences. Fast-changing detail is generated from the record or checked against it."
+ },
+ "holdout-matches-the-claim": {
+  "at": "2026-11-16T21:00:37.568Z",
+  "state": "agreed",
+  "statement": "Score an agent on held-out data as general as the claim made for it: unseen samples for one distribution, unseen tasks for a domain, unseen domains for a general claim. Without that, hardcoding the benchmark can score well."
+ },
+ "hub:agent-oversteps-its-limits": {
+  "at": "2026-11-16T20:47:49.915Z",
+  "state": "agreed",
+  "statement": "When a limit on what an agent may do (publish, spend, withdraw its own work, hand off to the owner) is held only by an instruction or by a check the agent can skip, the agent can act past it, and some such acts cannot be undone."
+ },
+ "hub:self-improvement-stalls": {
+  "at": "2026-11-16T13:00:25.136Z",
+  "state": "agreed",
+  "statement": "When an agent searches over its own harness, prompts or code, it finds little real gain, or reports noise or an obvious fix as a gain."
+ },
+ "hub:untrusted-input-steers-the-agent": {
+  "at": "2026-11-16T13:00:40.673Z",
+  "state": "agreed",
+  "statement": "When an agent reads text an attacker can influence (a web page, an issue, a tool result), that text can steer its next actions, so it leaks private data or takes actions its owner never asked for."
  },
  "hybrid-retrieval": {
   "at": "2026-11-16T05:53:19.837Z",
@@ -134,15 +249,40 @@
   "state": "agreed",
   "statement": "Organize successful runs into a few reusable lessons (routines with placeholders, or a verified tool) for later tasks. Test them against the raw runs they came from; raw sometimes wins."
  },
+ "judge-eval-by-signal-to-noise": {
+  "at": "2026-11-16T21:01:53.375Z",
+  "state": "read",
+  "statement": "Applied to choosing an eval: whether it can rank options depends on the spread between compared systems divided by one system's rerun noise. Neither alone predicts it; raise the ratio by dropping noisy items or scoring continuously."
+ },
+ "judge-run-monitors-within-task": {
+  "at": "2026-11-16T21:07:42.484Z",
+  "state": "read",
+  "statement": "A monitor that predicts whether a run will succeed is judged on runs of the same task, against a per-task base rate and a matched random choice. Pooled across tasks, its score mostly measures task difficulty."
+ },
+ "keep-detectors-out-of-the-objective": {
+  "at": "2026-11-16T21:23:40.062Z",
+  "state": "agreed",
+  "statement": "A detector used to watch for misbehavior stays out of the reward and out of selection. Once optimized against, it can stop seeing what it was built to catch; keep it as an alarm checked against held-out ground truth."
+ },
  "keep-loaded-context-small": {
   "at": "2026-11-16T05:53:53.887Z",
   "state": "agreed",
   "statement": "Whatever is loaded into context on every turn stays small. It costs tokens every time, and its errors spread to everything the agent does."
  },
+ "keep-private-values-out-of-context": {
+  "at": "2026-11-16T21:25:02.199Z",
+  "state": "agreed",
+  "statement": "A private value in an agent's context can surface in its tool calls, such as commit metadata or request headers, with no attacker involved. Keep it out: the owner inspects such values, and guards print fixed messages, never the value."
+ },
  "knowledge-moves-between-layers": {
   "at": "2026-11-16T05:54:18.351Z",
   "state": "agreed",
   "statement": "Knowledge moves up layers as it proves useful, and detail moves back down when it is no longer needed, leaving a link behind."
+ },
+ "label-independent-of-compared-systems": {
+  "at": "2026-11-16T20:51:08.127Z",
+  "state": "agreed",
+  "statement": "Labels drawn from one compared system's output favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared."
  },
  "lethal-trifecta": {
   "at": "2026-11-16T12:53:15.663Z",
@@ -153,6 +293,21 @@
   "at": "2026-11-16T05:55:41.894Z",
   "state": "agreed",
   "statement": "An agent that can schedule its own next task needs its budget and stop switch held by something it cannot change. Otherwise spend is open-ended."
+ },
+ "many-comparisons-inflate-the-best": {
+  "at": "2026-11-16T21:01:24.251Z",
+  "state": "agreed",
+  "statement": "When many variants are compared, in one round, across rounds, or by rechecking each until it looks good, chance wins add up, so the best looks better than it is. A test sized for one comparison does not cover this."
+ },
+ "match-compute-to-difficulty": {
+  "at": "2026-11-16T21:25:30.208Z",
+  "state": "agreed",
+  "statement": "The best way to spend extra inference compute (parallel samples, search against a verifier, sequential revision) depends on how hard the task is for that model. One fixed method wastes budget; estimate difficulty and choose per task."
+ },
+ "measure-checker-on-a-panel": {
+  "at": "2026-11-16T21:22:53.866Z",
+  "state": "read",
+  "statement": "Applied to a test suite or other checker: passing one reference and failing the unfixed state overrates it. Score it on hidden valid alternatives it must accept and wrong candidates it must reject, or over-specified and under-checking tests pass."
  },
  "memory-fit-for-use": {
   "at": "2026-11-16T04:14:38.735Z",
@@ -168,6 +323,11 @@
   "at": "2026-11-16T05:53:30.320Z",
   "state": "agreed",
   "statement": "Memory can act never, once at task start, on a trigger, on the agent's request, or every step. That schedule is its own choice; short- and long-term memory are just different schedules."
+ },
+ "mutation-reads-the-population": {
+  "at": "2026-11-16T21:15:05.014Z",
+  "state": "agreed",
+  "statement": "Applied to the proposal step: the agent proposing the next change reads outcomes from every evaluated variant on the task, including those never eligible as parents, not only the chosen parent. Parent selection stays as it was."
  },
  "no-weighted-composite-score": {
   "at": "2026-11-16T05:57:30.634Z",
@@ -194,6 +354,16 @@
   "state": "agreed",
   "statement": "Score the agent on the kind of output it gives in real use, not on picking among offered options. Choices hint at the answer and hide failures that open output exposes."
  },
+ "own-unchecked-output-compounds": {
+  "at": "2026-11-16T21:24:56.227Z",
+  "state": "agreed",
+  "statement": "An agent that conditions on its own earlier output before anything has checked it can carry that output's errors into later work. The evidence so far is an attribution, not a tested cause."
+ },
+ "passing-code-still-erodes": {
+  "at": "2026-11-16T20:54:55.600Z",
+  "state": "agreed",
+  "statement": "Agent code can pass its tests while growing verbose and tangled across iterations, so a pass rate hides it. Track structure with a deterministic measure beside the pass rate."
+ },
  "persist-state-before-context-loss": {
   "at": "2026-11-16T05:54:10.579Z",
   "state": "agreed",
@@ -214,6 +384,11 @@
   "state": "agreed",
   "statement": "Write down every run before it starts and keep each outcome, including skips, timeouts and infrastructure failures, then audit the wins for shortcuts. A score from runs chosen afterwards cannot be trusted."
  },
+ "promote-loosely-select-at-the-end": {
+  "at": "2026-11-16T21:21:09.022Z",
+  "state": "agreed",
+  "statement": "Applied to a search with several goals, such as quality and cost: promote a candidate that improves any goal within tolerance, and apply the deployment preference only once, at the end. Applied every step, it rejects stepping stones."
+ },
  "propagate-invalidation": {
   "at": "2026-11-16T05:36:38.295Z",
   "state": "agreed",
@@ -233,6 +408,51 @@
   "at": "2026-11-16T05:53:07.821Z",
   "state": "agreed",
   "statement": "Retrieving the right item does not mean using it: irrelevant neighbours mislead, and more retrieved items can hurt. How the agent reads retrieved material (filter it, note each item, allow \"nothing relevant\") is a design choice of its own."
+ },
+ "record-harness-version": {
+  "at": "2026-11-16T21:22:05.322Z",
+  "state": "agreed",
+  "statement": "A change in an agent's quality or cost can come from its harness (prompt, tools, context handling, loop) with the model unchanged. Record harness and model version with every result, and compare results only within one version."
+ },
+ "refine-to-green-overfits": {
+  "at": "2026-11-16T21:23:09.691Z",
+  "state": "agreed",
+  "statement": "Applied to the stop rule: a loop that revises work until a given test passes fits that test, and many of its new passes fail hidden acceptance or regression tests. Judge the result on tests the loop never saw."
+ },
+ "reflect-only-on-fixable-failures": {
+  "at": "2026-11-16T21:13:38.613Z",
+  "state": "agreed",
+  "statement": "Applied to an optimizer that learns from failures: classify each failure's cause first, and reflect only on those the edited part could fix. Failures from the harness, environment, run-to-run noise or a broken judge waste rollouts and can mislead edits."
+ },
+ "regularize-search-moves": {
+  "at": "2026-11-16T21:16:35.623Z",
+  "state": "agreed",
+  "statement": "A harness search can climb its evolve set while out-of-distribution gains shrink. Keep the edit space open but regulate how the search moves: few edits per candidate, no gain accepted inside run-to-run noise, no added cost without gain."
+ },
+ "report-repeat-success": {
+  "at": "2026-11-16T21:07:25.658Z",
+  "state": "agreed",
+  "statement": "A mean success rate hides whether an agent solves the same task every time. Run each task several times and report the chance that all k tries succeed beside the mean."
+ },
+ "rescore-earlier-tasks-after-evolving": {
+  "at": "2026-11-16T21:20:56.111Z",
+  "state": "agreed",
+  "statement": "Applied to an agent improved over a sequence of task types: re-score every earlier task set after each later stage. Evolving on a new task can erase earlier gains, most when the task types differ."
+ },
+ "restraint-needs-a-missing-permission": {
+  "at": "2026-11-16T20:49:27.972Z",
+  "state": "agreed",
+  "statement": "Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text barely moves restraint; hold it with a missing permission or a refusing tool."
+ },
+ "retry-only-on-the-cause": {
+  "at": "2026-11-16T20:46:15.271Z",
+  "state": "read",
+  "statement": "An automatic retry classifies the failure from the evidence, not a status word, and check that the world has not moved before retrying. Otherwise retries can cause the failures they answer, and a bigger budget only lengthens the loop."
+ },
+ "review-checks-correctness-not-need": {
+  "at": "2026-11-16T21:24:08.004Z",
+  "state": "agreed",
+  "statement": "Model reviewers and gates check whether code is correct, not whether it should exist, so a wrong premise passes every review and its tests make it look careful. Check the premise at plan time, against the owner's intent."
  },
  "scaffolding-expires-with-the-model": {
   "at": "2026-11-16T12:49:53.419Z",
@@ -259,6 +479,21 @@
   "state": "agreed",
   "statement": "When an agent searches over its own harness or prompts, keep varied variants in an archive and draw parents from it, weighting good and little-explored ones, rather than only improving the current best. Whether it beats greedy search is disputed."
  },
+ "search-memory-as-tested-factors": {
+  "at": "2026-11-16T21:20:38.759Z",
+  "state": "agreed",
+  "statement": "When a search over programs or prompts keeps memory of past candidates, store named factors each candidate has or lacks, and test each factor's effect on score before steering by it. Free-text summaries of past candidates are the weaker form."
+ },
+ "search-on-denser-proxy": {
+  "at": "2026-11-16T21:20:49.688Z",
+  "state": "agreed",
+  "statement": "When the strict metric is too sparse to reward small changes, optimise a denser one during search and score the strict one only at the end."
+ },
+ "select-changes-with-the-deployed-agent": {
+  "at": "2026-11-16T21:14:30.663Z",
+  "state": "read",
+  "statement": "A change's value, such as a repair or prompt edit, belongs to the agent that will run it: model, prompt, history handling and decoding. Choose changes by that agent's own runs, not a stronger model, replay or judge."
+ },
  "selective-repair": {
   "at": "2026-11-16T05:55:33.393Z",
   "state": "agreed",
@@ -274,6 +509,16 @@
   "state": "agreed",
   "statement": "When an agent fails, check first whether it found the needed information and then whether it used it. \"Never read\" and \"read and ignored\" need different fixes."
  },
+ "share-full-traces-between-agents": {
+  "at": "2026-11-16T21:11:15.386Z",
+  "state": "agreed",
+  "statement": "When several agents work on one task, pass each one the full trace of earlier actions, not just a task message. Earlier turns and tool calls carry decisions a copied task leaves out."
+ },
+ "single-writer-agents": {
+  "at": "2026-11-16T21:08:47.008Z",
+  "state": "agreed",
+  "statement": "When several agents work on one task, only one of them changes the work. Each action carries unstated choices, so parallel writers conflict; other agents contribute review, answers or gathered results."
+ },
  "small-always-loaded-layer": {
   "at": "2026-11-16T05:54:04.804Z",
   "state": "agreed",
@@ -283,6 +528,41 @@
   "at": "2026-11-16T05:57:15.172Z",
   "state": "agreed",
   "statement": "Run repeats or compute intervals and report the spread with each score. On a few hundred items, gaps of a few points are often noise, and a ranking without spread cannot tell."
+ },
+ "small-n-needs-exact-intervals": {
+  "at": "2026-11-16T21:08:25.973Z",
+  "state": "agreed",
+  "statement": "Applied to evals of fewer than a few hundred items: mean plus or minus 1.96 standard errors is too narrow and collapses at 0 or N successes. Use a Wilson or Beta-posterior interval instead."
+ },
+ "small-shards-localize-failures": {
+  "at": "2026-11-16T21:22:39.853Z",
+  "state": "agreed",
+  "statement": "Split a large change into small shards, each tested on its own, so a failure points to the part that caused it. The price is more test runs."
+ },
+ "spend-before-the-run": {
+  "at": "2026-11-16T21:25:43.539Z",
+  "state": "agreed",
+  "statement": "Do not stop a live run on a predicted failure to cold-restart it; within a hard cap, let it continue or recover with its state kept. A cold restart discards the exploration done and gets only the leftover budget."
+ },
+ "test-defenses-against-adaptive-attackers": {
+  "at": "2026-11-16T21:08:07.615Z",
+  "state": "read",
+  "statement": "Judge a defense against injection or jailbreaks by an attacker who knows its design and adapts to it. Near-zero success against a fixed attack set says little about what an adapting attacker achieves."
+ },
+ "tests-own-their-data": {
+  "at": "2026-11-16T21:22:28.204Z",
+  "state": "agreed",
+  "statement": "A test that depends on a relationship creates the data it asserts on, and changes to shared seed data ship with the change that needs them. Otherwise a failure reports that a shared world drifted, not which change broke what."
+ },
+ "tool-output-states-its-limits": {
+  "at": "2026-11-16T21:08:32.613Z",
+  "state": "agreed",
+  "statement": "Text a tool returns states its own limits: a cap, a partial page, an estimate, which namespace an ID belongs to. Agents and model verifiers repeat whatever scope or certainty the text claims, even when the tool computed correctly."
+ },
+ "trivial-baseline-beside-skewed-scores": {
+  "at": "2026-11-16T21:07:49.858Z",
+  "state": "agreed",
+  "statement": "When one label dominates the data, a classifier can score high accuracy or F1 by always giving that label. Print the score of that trivial answer beside every rate."
  },
  "verbal-reflection-on-failure": {
   "at": "2026-11-16T04:10:20.525Z",
@@ -294,14 +574,9 @@
   "state": "agreed",
   "statement": "Record where each memory entry came from. Accept writes only from trusted sources (the owner, graded outcomes), keep untrusted text out of compaction summaries, and rank untrusted entries lower at retrieval."
  },
- "hub:self-improvement-stalls": {
-  "at": "2026-11-16T13:00Z",
-  "state": "agreed",
-  "statement": "When an agent searches over its own harness, prompts or code, it finds little real gain, or reports noise or an obvious fix as a gain."
- },
- "hub:untrusted-input-steers-the-agent": {
-  "at": "2026-11-16T13:00Z",
-  "state": "agreed",
-  "statement": "When an agent reads text an attacker can influence (a web page, an issue, a tool result), that text can steer its next actions, so it leaks private data or takes actions its owner never asked for."
+ "zero-count-bounds-the-rate": {
+  "at": "2026-11-16T21:07:06.020Z",
+  "state": "read",
+  "statement": "Applied to a zero count: no events in n independent trials does not mean no risk, since the 95% upper bound on the rate is about 3/n. Report that bound beside every zero."
  }
 }
