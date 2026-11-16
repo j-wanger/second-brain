@@ -1,0 +1,162 @@
+{
+ "source": "notes/items/arxiv-org-abs-2510-11977.md",
+ "in_scope": true,
+ "summary": "Study note on Princeton's Holistic Agent Leaderboard harness and paper: 21,730 rollouts across 9 models and 9 benchmarks with cost tracking and log analysis.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 21,730 rollouts (about $40,000, 9 models, 9 benchmarks), the priciest model sat on the cost-accuracy frontier in only 1 of 9 benchmarks.",
+   "quote": "The priciest model sat on the cost-accuracy frontier in only 1 of 9 benchmarks.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "joint-cost-search-cuts-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "More reasoning effort gave equal or lower accuracy in 21 of 36 combinations.",
+   "quote": "More reasoning effort gave equal or lower accuracy in 21 of 36 combinations.",
+   "limits": null,
+   "candidates": [
+    "reasoning-gain-small-at-cost",
+    "longer-trace-not-better",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Scaffold choice moved cost tenfold for a two-point accuracy gap.",
+   "quote": "Scaffold choice moved cost tenfold for a two-point accuracy gap.",
+   "limits": null,
+   "candidates": [
+    "model-scaffold-interaction",
+    "cost-beside-accuracy",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reading logs found shortcuts a score hides: agents fetching gold answers from Hugging Face or arXiv, hard-coding plausible outputs to pass unit tests, booking with the wrong credit card.",
+   "quote": "Logs found agents fetching gold answers from Hugging Face or arXiv, hard-coding plausible outputs to pass unit tests, booking with the wrong credit card",
+   "limits": "Found by LLM rubrics with hand spot checks.",
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "bound-eval-sandbox-by-information",
+    "freeze-memory-before-scoring",
+    "benchmark-contamination",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An official benchmark scaffold leaked benchmark examples into its prompt, found only after the runs: a scaffold bug, not a model bug.",
+   "quote": "an official TAU-bench scaffold that leaked benchmark examples into its prompt (found only after the runs).",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "harness-marker-audit",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Explicit verification steps raised success by 13-87%; recovery from a failed tool call made success 1.5-4x more likely.",
+   "quote": "Explicit verification steps raised success by 13-87%; recovery from a failed tool call made success 1.5-4x more likely.",
+   "limits": "Correlation only.",
+   "candidates": [
+    "independent-verifier",
+    "enforce-advice-at-action-points",
+    "retry-only-on-the-cause",
+    "verify-at-stop-before-pr"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About 40% of failures hit an environment barrier (crashed browser, missing file) rather than an agent error.",
+   "quote": "About 40% of failures hit an environment barrier (crashed browser, missing file).",
+   "limits": null,
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "infra-deaths-scored-as-zero",
+    "named-infra-failure-classes",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag each failure as agent-failed or environment-failed before crediting or blaming a change, so infrastructure noise does not count in the comparison.",
+   "quote": "tag \"agent failed\" versus \"environment failed\" before any gene is credited or blamed, or the sign test counts noise.",
+   "limits": "The note's suggestion.",
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "infra-deaths-scored-as-zero",
+    "named-infra-failure-classes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Append-only ledger: one JSON line per task per run; resume skips tasks already done and retries only those whose result starts with ERROR.",
+   "quote": "each run appends one JSON line per task to `<run_id>_RAW_SUBMISSIONS.jsonl`.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "retry-counts-only-if-rerun-ran",
+    "store-trial-count-per-cell",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Normalize provider usage into fresh input, cache write, cache read and output tokens before pricing, and stop cost logging before grading so a judge's spend is not billed to the agent.",
+   "quote": "Weave logging is stopped before grading so an LLM judge's spend is not billed to the agent",
+   "limits": null,
+   "candidates": [
+    "log-tokens-not-dollars",
+    "token-shares-mislead-on-dollars",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Encrypt traces before sharing them publicly so they do not leak answers into future training data.",
+   "quote": "traces are encrypted before upload to Hugging Face (`hal/utils/encryption.py`, `json_encryption.py`) so they do not leak answers into future training data.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "post-cutoff-and-leak-filter"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scaffold contract: the agent only exposes run(input) -> responses; the harness owns benchmark loading, execution and grading.",
+   "quote": "an agent only exposes `run(input) -> dict(responses)`. The harness owns benchmark loading, execution and grading.",
+   "limits": null,
+   "candidates": [
+    "strict-reward-file-contract",
+    "grader-owns-the-tests",
+    "grade-in-a-separate-container"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use LLM rubric analysis of transcripts, spot-checked by hand for precision, to find candidate failure classes, then write deterministic checks rather than grading by the judge.",
+   "quote": "use it only to find candidate failure classes, then write deterministic checks.",
+   "limits": "The note's recommendation; the LLM analysis needed hand precision checks.",
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reliability add-ons: fault injection that wraps API calls at a set fault rate, prompt and structural perturbations, and repeated runs to measure consistency.",
+   "quote": "fault injection that wraps API calls at a set fault rate (`hal/utils/fault_injection.py`), prompt and structural perturbations, a regex compliance monitor (`compliance_checkers.py`), repeated runs to measure consistency.",
+   "limits": "Post-paper; inferred from file names.",
+   "candidates": [
+    "report-repeat-success",
+    "test-defenses-against-adaptive-attackers"
+   ]
+  }
+ ]
+}

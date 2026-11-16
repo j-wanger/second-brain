@@ -1,0 +1,126 @@
+{
+ "source": "notes/items/arxiv-org-abs-2505-20411.md",
+ "in_scope": true,
+ "summary": "A study note on SWE-rebench, an automated pipeline that mines fresh software-engineering tasks for decontaminated, repeated-run evaluation of coding agents.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Avoid benchmark contamination by date: keep mining fresh tasks and mark results on tasks created before a model's release as possibly contaminated, rather than dropping them.",
+   "quote": "A task created before a model's release date marks that model's result as possibly contaminated on the leaderboard.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "To compare models rather than scaffolds, run every model in one minimal scaffold with one system prompt and the same settings.",
+   "quote": "They wanted SWE-bench-style scores that compare models, not scaffolds.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "model-scaffold-interaction",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across five seeded runs per model, standard error of the mean was 0.3 to 1.8 points; three runs of one model scored 42.9, 39.0 and 44.8, a 5.8 point spread from seeds alone.",
+   "quote": "SEM across five runs is 0.3 to 1.8 points.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "significance-in-k-of-n-runs",
+    "self-vs-self-noise-floor"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mean and pass@5 diverge widely: gpt-4.1 resolved 31.1 on average but 44.4 at pass@5.",
+   "quote": "The gap between mean and pass@5 is large: gpt-4.1 has a 31.1 mean and 44.4 pass@5.",
+   "limits": null,
+   "candidates": [
+    "report-repeat-success",
+    "mean-success-overstates-repeat-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each model five times with different seeds and report mean resolved rate, standard error of the mean and pass@5.",
+   "quote": "Each model runs five times with different seeds. They report mean resolved rate, standard error of the mean, and pass@5.",
+   "limits": null,
+   "candidates": [
+    "report-repeat-success",
+    "small-gaps-need-intervals",
+    "pass-hat-k-estimator"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A fine-tuned LLM labeller predicted issue clarity at 79% accuracy, complexity 81% and test-patch correctness only 67%; labels were used as filter metadata, not gates.",
+   "quote": "predicts issue clarity (79% accuracy), complexity (81%) and test-patch correctness (67%). Labels are filter metadata, not gates.",
+   "limits": "The note calls 67% near chance on a skewed split.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "independent-verifier",
+    "trivial-baseline-beside-skewed-scores"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Admit a mined task only if an install recipe makes its tests fail before the patch and pass after.",
+   "quote": "An LLM writes up to three JSON install recipes per version group; one is kept only if tests fail before the patch and pass after.",
+   "limits": null,
+   "candidates": [
+    "reference-solution-run",
+    "released-items-ungradeable",
+    "standing-gradeability-sweep"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run tests with full tracebacks to flag tests that fail by ImportError or AttributeError on names the agent would have to guess; such failures reflect a guessed interface, not a caught bug.",
+   "quote": "Run pytest with full tracebacks to flag tests that fail by ImportError or AttributeError on names the agent would have to guess.",
+   "limits": null,
+   "candidates": [
+    "standing-gradeability-sweep",
+    "released-items-ungradeable",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Freeze dependency versions after the first good install and reuse them, so a grade does not drift because a package updated.",
+   "quote": "Freeze dependency versions after the first good install and reuse them.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "pin-the-verifier",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a task's gold patch by diffing the PR head commit, not the merge commit, so unrelated merged changes stay out; drop deleted test files from test commands.",
+   "quote": "diff the PR head commit, not the merge commit, so unrelated merged changes do not enter the patch. Drop deleted test files from test commands.",
+   "limits": null,
+   "candidates": [
+    "released-items-ungradeable",
+    "per-commit-walk-not-net-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade a patch FULL only when fail-to-pass and pass-to-pass are both 1.0, PARTIAL when some fail-to-pass pass and all pass-to-pass pass, otherwise NO.",
+   "quote": "`get_resolution_status` calls a task FULL only when fail-to-pass and pass-to-pass are both 1.0. PARTIAL is any fail-to-pass fraction above 0 with pass-to-pass at 1.0. Otherwise NO.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "feedback-names-the-failure",
+    "overfitting-rate"
+   ]
+  }
+ ],
+ "none_reason": null
+}

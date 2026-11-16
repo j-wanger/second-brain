@@ -18,6 +18,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/agents-md.md: one agent tool drops instruction files past a combined 32 KiB cap without notice, so an arm's context can silently become absent; check payload size against each tool's cap (documented, unmeasured)
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench's grader later dropped a union-merge fallback that "rewards lucky non-overlap", so published numbers and the current grader differ (from code comments, unmeasured)
 - notes/items/gh-carlrannaberg-claudekit.md: parallel stop hooks rewrite one stats file and can lose counts; a debounce kept in a process field never applies since each hook is a new process (inferred from code)
+- notes/items/arxiv-org-abs-2508-13144.md: the released quick-start computes signal with standard deviation and pools checkpoint noise across models, so its table is not the paper's metric (code read, not run; the case to avoid)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -48,3 +49,9 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b15: pin-metric-tool-version gained a Sources line from the SlopCodeBench repo study; statement unchanged
 - 2026-11-16 b15: orchestration-realm-blocks-nondeterminism (technique) attached from tintinweb/pi-subagents; statement unchanged
 - 2026-11-16 b15: reference-solution-run gained a Sources line from veriker admit-only-what-rederives; statement unchanged
+- 2026-11-16 b16: benchmark-graders-faulty (evidence+) attached from Large Language Monkeys; statement unchanged
+- 2026-11-16 b16: freeze-dependencies-after-first-install (technique) attached from SWE-rebench; statement unchanged
+- 2026-11-16 b16: log-parser-errors-hid-wrong-patches (evidence+) attached from UTBoost; statement unchanged
+- 2026-11-16 b16: refined with Signal and Noise; statement unchanged
+- 2026-11-16 b16: cost-instrument-errors (evidence+) attached from SWE-Effi; statement unchanged
+- 2026-11-16 b16: env-barriers-in-failures (evidence+) attached from the Holistic Agent Leaderboard; statement unchanged

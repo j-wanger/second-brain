@@ -5,14 +5,18 @@ kind: pattern
 parent: null
 hubs:
   - {hub: self-improvement-stalls, role: primary}
-relations: []
+relations:
+  - {to: judge-eval-by-signal-to-noise, type: supports, why: "a denser score raises signal-to-noise, so the search can tell small changes apart"}
 ---
 When the strict metric is too sparse to reward small changes, optimise a denser one during search and score the strict one only at the end.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-12289.md: TestHelix optimised the fail-then-pass rate during search because joint success was too sparse, and scored joint success only at the end (unmeasured)
+- notes/items/arxiv-org-abs-2406-10229.md: use a per-item success rate over reruns beside pass or fail, as a tie-breaker, not the promotion rule (inferred from continuous metrics, unmeasured)
 
 ## History
 - 2026-11-16 f-b7: created from evidence/dense-proxy-during-search (b7), which verifier b7 judged a claim about which signal a search climbs, stored as a technique on search-from-an-archive (about drawing parents, not the metric)
 - 2026-11-16 b9: binary-score-search-random (evidence+) attached from The Attacker Moves Second; statement unchanged
 - 2026-11-16 f-b9: rl-attacker-games-rater (evidence-) attached from The Attacker Moves Second (verifier b9: a dense model rater used as the optimization signal was gamed); statement unchanged
+- 2026-11-16 b16: refined with the benchmark-variance study; continuous-metrics-less-noisy (evidence+) attached; statement unchanged
+- 2026-11-16 b16: continuous-metric-raises-snr (evidence+) attached and supports relation to judge-eval-by-signal-to-noise, from Signal and Noise; statement unchanged

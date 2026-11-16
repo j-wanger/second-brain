@@ -31,3 +31,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-16 s2: hub review v2 applied (signed off): hub ground-truth-unknown
 - 2026-11-16 b14: vendor-planted-bug-recall (evidence+) attached from OpenQodex, with its limits in the Sources line; statement unchanged
 - 2026-11-16 f-b14: vendor-planted-bug-recall dropped (verifier b14: a vendor's own score is not support); its limit kept as a case-to-avoid line; statement unchanged
+- 2026-11-16 b16: witness-test-per-planted-bug (technique) attached from the LLM-versus-rule mutation study; statement unchanged

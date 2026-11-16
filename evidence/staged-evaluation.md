@@ -10,7 +10,9 @@ Run each new candidate on a few tasks first; only those above a bar go on to a l
 ## Sources
 - notes/items/arxiv-org-abs-2505-22954.md: Darwin Godel Machine runs about 10 tasks, then 60 above 40%, then 200 only for the archive's top two
 - notes/items/arxiv-org-abs-2507-19457.md: GEPA scores a child on the parent's minibatch and runs the full Pareto set only if it beats the parent there
+- notes/items/arxiv-org-abs-2506-13131.md: AlphaEvolve's evaluation cascade of tests of rising cost; a candidate must clear each threshold before the next
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine
 - 2026-11-16 b6: Sources line from GEPA; statement unchanged
+- 2026-11-16 b16: Sources line from AlphaEvolve; statement unchanged

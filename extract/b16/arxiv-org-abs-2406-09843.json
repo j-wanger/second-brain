@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2406-09843.md",
+ "in_scope": true,
+ "summary": "A study note on Wang et al. (TOSEM), a comparison of LLM-generated versus rule-based mutants on 851 real Java bugs, including compile, duplicate and equivalent rates.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "LLM-generated mutants compiled 68-78% of the time versus 100% for PIT and 97% for Major; small models were much worse (StarChat 16%).",
+   "quote": "Compile rate: 68-78% for the LLM approaches; PIT 100%, Major 97%. Small models are much worse (StarChat 16%).",
+   "limits": "Java only, older models.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "passing-llm-assertions-weak-kill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A prompt line forbidding identical mutants did not stop 7-10% duplicates; duplicate rates were 4.5-7.8% for strong models (CodeLlama 37%) against 0% for rule tools.",
+   "quote": "It says \"Prohibit generating the exact same mutants\", which did not stop 7-10% duplicates.",
+   "limits": "Java only, older models.",
+   "candidates": [
+    "dont-edit-tests-prompt-ignored",
+    "rules-as-checks-beat-missable-prose",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Among compilable mutants, strong LLMs produced 3.1-6.3% equivalent mutants versus PIT 1.0% and Major 2.1%; each estimate rests on 3-6 equivalent mutants in a sample of 96.",
+   "quote": "Equivalent rate among compilable mutants: 3.1-6.3% for strong models; PIT 1.0%, Major 2.1%, StarChat 10.6%. Each estimate rests on 3-6 equivalent mutants in a sample of 96, so the uncertainty is wide.",
+   "limits": "Wide uncertainty: 3-6 equivalents per sample of 96.",
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "depth-mutation-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM mutants were killed by the same tests that fail on the real bug 87-91% of the time, versus PIT 40% and Major 67%; Ochiai similarity 50-60% versus Major 35.5%.",
+   "quote": "Real-bug detection: LLMut 87-91% vs PIT 40%, Major 67%. Ochiai similarity 50-60% vs Major 35.5%.",
+   "limits": "Java only, older models.",
+   "candidates": [
+    "passing-llm-assertions-weak-kill",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 384 sampled non-compiling LLM mutants: unknown method 27%, broken structure 23%, wrong parameters 13%, unknown variable 11%, unknown type 10%; most from missing context or hallucination.",
+   "quote": "Compile failures (Table 12, 384 sampled): unknown method 27%, broken structure 23%, wrong parameters 13%, unknown variable 11%, unknown type 10%. Most come from missing context or hallucination.",
+   "limits": null,
+   "candidates": [
+    "build-on-what-the-workspace-holds",
+    "workspace-held-missing-information"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Five prompt-context variants (whole file to element only) moved compile rate only 77-83% and detection 83-86%; dropping few-shot examples gave the best compile rate, and 3 to 10 examples made no significant difference.",
+   "quote": "These five moved compile rate only 77-83% and detection 83-86%.",
+   "limits": "Single generation task, Java only; the note calls it weak evidence.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Surviving LLM mutants often sit in code the tests never reach, whereas rule-tool survivors are more often state changes the tests did not observe.",
+   "quote": "many LLM survivors sit in code the tests never reach. Rule-tool survivors are more often state changes the tests did not observe.",
+   "limits": null,
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "depth-mutation-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Checking equivalence by hand: 860 of 1437 sampled mutants were killed; two authors hand-checked the 577 survivors at kappa 0.8, about 13 hours each.",
+   "quote": "Run all tests; 860 of 1437 were killed. Two authors hand-checked the 577 survivors, kappa 0.8, about 13 hours each.",
+   "limits": null,
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "audit-judge-against-humans"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A mutation score reflects how easy the mutants are to kill, not only test quality; shallow planted bugs inflate it.",
+   "quote": "Treating mutation score as quality: the authors say it reflects how easy mutants are to kill.",
+   "limits": "Unmeasured claim by the authors.",
+   "candidates": [
+    "depth-mutation-score",
+    "kill-surviving-wrong-mutants",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate generated planted bugs deterministically: dedupe by normalised text, then require each bug to carry a witness test that passes on both correct implementations and fails on the bug, proving it is not equivalent.",
+   "quote": "dedupe by normalised text, then require each planted bug to carry a witness test that passes on both correct implementations and fails on the bug. That proves the bug is not equivalent without human labelling.",
+   "limits": "Proposed by the note, not measured.",
+   "candidates": [
+    "planted-ground-truth",
+    "measure-checker-on-a-panel",
+    "per-bug-kill-record",
+    "deterministic-baseline-first"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -9,6 +9,8 @@ With the monitor in the reward, the agent later still hacked at a high rate whil
 
 ## Sources
 - notes/items/arxiv-org-abs-2503-11926.md: Sections 3.2 and 3.3, a honeypot coding environment; the reasoning read benign and then the action edited a test
+- conflicts with: hack-penalty-prevented-hacking
 
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper
+- 2026-11-16 b16: conflicts-with line to hack-penalty-prevented-hacking (reward-hacking generalization paper); statement unchanged

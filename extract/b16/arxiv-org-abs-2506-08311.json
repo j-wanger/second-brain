@@ -1,0 +1,131 @@
+{
+ "source": "notes/items/arxiv-org-abs-2506-08311.md",
+ "in_scope": true,
+ "summary": "Study note on an ISSTA 2026 empirical study tracing five program-repair agents over SWE-bench Verified trajectories, recomputing how often an agent's own reproducer pass is wrong.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Among tasks where the agent's own reproducer passed, hidden tests failed: Agentless 18 of 102 (18%) and 24 of 88 (27%); SWE-agent 128 of 248 (52%) and 77 of 145 (53%).",
+   "quote": "So when the agent's own check says \"fixed\", that claim is wrong a fifth to a half of the time.",
+   "limits": "Old models (Claude 3.5, GPT-4o), Python bugs only, observational; SWE-agent flags come from an LLM judge reading the trajectory.",
+   "candidates": [
+    "overfitting-rate",
+    "refine-to-green-overfits",
+    "independent-verifier",
+    "self-correction-needs-external-signal",
+    "self-audit-claims-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute a self-check's false-pass rate conditional on the self-check passing, not over all tasks; the paper's headline 4-5% and 17-26% use all patched tasks as denominator and answer a different question.",
+   "quote": "The headline 4-5% (Agentless) and 17-26% (SWE-agent) use all patched tasks as the denominator. They do not measure how often a reproducer pass turns out wrong.",
+   "limits": null,
+   "candidates": [
+    "overfitting-rate",
+    "independent-verifier",
+    "planned-denominator-strict-variant"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-written reproducers also miss real fixes: Agentless reproducers confirmed only 21% of tasks while 43% were really resolved.",
+   "quote": "Agentless's reproducers are also weak in the other direction: they confirm only 21% of tasks while 43% are really resolved.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "swe-bench-passes-leak-or-weak",
+    "weak-tester-hurts",
+    "model-tests-rarely-failing-and-correct"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Making reproduction a fixed workflow step gave far less overfitting to the agent's own check than leaving it to an open-process agent.",
+   "quote": "\"reproduce before patch\" as a fixed workflow step gave far less overfitting than leaving it to the agent.",
+   "limits": "Observational; workflow versus open-process is confounded by agent design.",
+   "candidates": [
+    "refine-to-green-overfits",
+    "overfitting-rate",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tasks with more than one hidden fail-to-pass test resolve less often at the same difficulty mix: more constraints leave fewer chances for a spurious pass.",
+   "quote": "tasks with more than one hidden fail-to-pass test resolve less often at the same difficulty mix. More constraints leave fewer chances for a spurious pass.",
+   "limits": "Shown for patches, not for test suites.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "four-cell-test-outcomes",
+    "refine-to-green-overfits",
+    "kill-surviving-wrong-mutants"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent-written reproducers trigger the bug only about 40-57% of the time; lower temperature helped (t=0.2 46% against 42-43% at t=0.6 and 1.0), finding new error types rather than successes at higher temperature.",
+   "quote": "reproducers trigger the bug only about 40-57% of the time. On Verified-50 with Claude Sonnet 4 and Agentless, t=0.2 beats t=0.6 and t=1.0 (46% against 42-43%).",
+   "limits": "One model on 50 issues.",
+   "candidates": [
+    "model-tests-rarely-failing-and-correct",
+    "agent-tests-miss-own-changes",
+    "temperature-zero-answers-flip"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding localization context (files, classes, lines) to the reproducer prompt raised successful samples from 614 to 697 of 1,500; it helped 27 of 50 issues, rescued 7 and hurt 3.",
+   "quote": "raised successful samples from 614 to 697 of 1,500. It helped 27 of 50 issues, rescued 7 issues from 0/30 and hurt 3.",
+   "limits": "Mixed per issue; 50 issues.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "model-tests-rarely-failing-and-correct"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents seldom pick the right regression tests; tasks where the agent ran a gold regression test resolve more often.",
+   "quote": "agents seldom pick the right regression tests. Tasks where the agent ran a gold regression test resolve more often.",
+   "limits": "Correlational.",
+   "candidates": [
+    "gold-refinement-breaks-regressions",
+    "refine-to-green-overfits",
+    "pass-set-diff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Open-process agents produce far larger patches than fixed-workflow agents: about 22 lines in one file versus 100 to 470 lines with added files.",
+   "quote": "Workflow agents edit about 22 lines in one file. Open-process agents edit 100 to 470 lines and add files.",
+   "limits": "Confounded by agent design; old models.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "agent-code-more-verbose-and-eroded",
+    "removable-lines-in-passing-patches"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have agents print fixed marker strings at named steps and grade them by grep, instead of an LLM reading the transcript; the LLM-judged half of the study rests on that judge.",
+   "quote": "Agentless logs fixed marker strings (\"Issue reproduced\", \"Issue resolved\") at named steps.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "grade-by-world-evidence",
+    "answers-code-reads-go-through-typed-tools",
+    "checker-blind-to-unencoded-demands"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The agents' tools all reduce to view, edit and bash; none has a debugger or program analysis.",
+   "quote": "every agent's tools reduce to view, edit and bash. None has a debugger or program analysis.",
+   "limits": null,
+   "candidates": [
+    "fewer-tools-same-model-faster",
+    "revert-edit-on-suite-drop"
+   ]
+  }
+ ]
+}

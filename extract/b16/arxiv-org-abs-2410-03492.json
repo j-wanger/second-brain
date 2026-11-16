@@ -1,0 +1,100 @@
+{
+ "source": "notes/items/arxiv-org-abs-2410-03492.md",
+ "in_scope": true,
+ "summary": "A study note on Blackwell et al., which measures run-to-run nondeterminism of LLM API benchmark scores and proposes a prediction interval and stopping rule for repeats.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "No setting made every model deterministic; only a local Llama-3 7B with a fixed seed was fully deterministic. Cloud nondeterminism is attributed to distributed execution, untested.",
+   "quote": "No setting made every model deterministic. Only the local Llama-3 7B was fully deterministic with a fixed seed.",
+   "limits": "One task family, one-word answers.",
+   "candidates": [
+    "temperature-zero-answers-flip",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The same model through two providers scored differently: GPT-3.5T on 90 repeats each via Azure OpenAI and OpenAI, means 0.833 vs 0.840, t = 2.51, p = 0.013.",
+   "quote": "Means 0.833 vs 0.840, two-sample t-test t = 2.51, p = 0.013.",
+   "limits": "One model, one benchmark.",
+   "candidates": [
+    "record-harness-version",
+    "pin-the-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Temperature 0 plus a seed reached interval width below 0.01 in as few or fewer repeats than defaults, rarely needing more than three repeats.",
+   "quote": "Temperature 0 plus a seed reached width < 0.01 in as few or fewer repeats than defaults. With those settings, \"rarely more than three repeats\" were needed.",
+   "limits": "Single calls with one-word answers on 100 to 5,760 items; does not transfer to multi-step agents.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "temperature-zero-answers-flip"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The larger benchmark converged faster; GPT-3.5T and Llama-3 7B on the 100-question set with defaults did not reach width 0.01 within 30 repeats.",
+   "quote": "The larger benchmark converged faster than the small one. GPT-3.5T and Llama-3 7B on Small with defaults did not reach 0.01 within 30 repeats.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Sampling settings change the mean score itself: GPT-3.5T on the large set went from 0.55 to 0.59 with temperature 0 and a seed.",
+   "quote": "Settings change the mean itself: GPT-3.5T on Large went from 0.55 to 0.59 with temperature 0 and a seed.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Record provider route, exact model string, harness version, sampling settings, date and repeat count with every run, and freeze sampling settings within a run series, since each can move the score.",
+   "quote": "Settings move the mean, so changing sampling settings between generations would confound every comparison. Freeze them per run series.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "pin-the-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report a 95% prediction interval for a future mean of n repeats, mean ± t(0.975, n-1)·s·sqrt(2/n), and add repeats one at a time until its width falls below a chosen threshold.",
+   "quote": "Report a 95% prediction interval for a future mean of n repeats: mean +/- t(0.975, n-1) * s * sqrt(2/n).",
+   "limits": "Frequentist; repeats treated as independent; a 0.01 threshold is meaningless on very small item sets.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "significance-in-k-of-n-runs",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When adding runs until a test decides (sequential stopping), fix the cap in advance; repeated looks otherwise inflate false wins.",
+   "quote": "That cap must be fixed in advance, or the repeated looks inflate false promotions (inferred; standard sequential-testing caveat the paper does not cover).",
+   "limits": "Inferred by the note; not in the paper.",
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "preregister-runs-keep-failures",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When variants run on the same items, use a paired test; it uses the pairing and needs fewer runs than an unpaired t-test that treats repeats as independent.",
+   "quote": "Our champion and variants run on the same cells, so a paired test (our sign test) uses that pairing and needs fewer runs.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "paired-difference-comparison",
+    "discordant-items-test",
+    "exact-sign-flip-no-worse-test"
+   ]
+  }
+ ],
+ "none_reason": null
+}

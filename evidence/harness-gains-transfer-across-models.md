@@ -12,9 +12,11 @@ Harness or prompt changes found with one model also raised others: Claude 3.7 So
 - notes/items/arxiv-org-abs-2507-19457.md: GEPA prompts optimized on Qwen3-8B transferred to GPT-4.1-mini
 - conflicts with: harness-tuning-fails-to-transfer, dgm-best-agent-did-not-beat-start
 - conflicts with: model-scaffold-interaction
+- notes/items/arxiv-org-abs-2509-19349.md: ShinkaEvolve's AIME scaffold found on gpt-4.1-nano (3 generators, 3 reviewers, 1 synthesizer) transfers to bigger models
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine
 - 2026-11-16 b6: Sources line from GEPA; statement adds its prompt transfer
 - 2026-11-16 f6: "on SWE-bench" removed and mechanisms no longer called the transferred ones (verifier b6: not in source); conflicts listed
 - 2026-11-16 b7: conflict with model-scaffold-interaction listed (SWE-bench convergence audit)
+- 2026-11-16 b16: Sources line from ShinkaEvolve; statement unchanged

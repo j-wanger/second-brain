@@ -9,6 +9,8 @@ Token growth across harness releases came from more turns (about +18%) and a sli
 
 ## Sources
 - notes/items/arxiv-org-abs-2607-03691.md: one harness, one model
+- notes/items/arxiv-org-abs-2509-09853.md: SWE-Effi: input tokens snowball with each call as the history is appended, so call count drove cost more than tokens per call (15 vs 38 calls; model families confounded)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study
+- 2026-11-16 b16: Sources line from SWE-Effi; statement unchanged

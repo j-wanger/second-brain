@@ -21,3 +21,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b14: hidden-tests-symlinked-back (evidence+) attached from R2E-Gym; statement unchanged
 - 2026-11-16 b15: refined with tintinweb/pi-subagents; statement unchanged
 - 2026-11-16 b15: denied-reads-flag-contamination (technique) attached from Anthropic's sandboxing post; statement unchanged
+- 2026-11-16 b16: logs-showed-shortcuts-scores-hid (evidence+) attached from the Holistic Agent Leaderboard; statement unchanged

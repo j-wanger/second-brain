@@ -30,3 +30,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-16 b15: dead-surface-delta (technique) attached from knip; statement unchanged
 - 2026-11-16 b15: refined with Ronacher's The Coming Loop; statement unchanged
 - 2026-11-16 b15: refined with Parsimony; more-code-solves-more and footprint-misreads-crafted-edits (evidence-) and net-syntax-units (technique) attached; statement unchanged
+- 2026-11-16 b16: open-process-patches-larger (evidence+) attached from the program-repair agent trajectory study; statement unchanged

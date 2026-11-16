@@ -43,3 +43,6 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b14: refined with reviewdog (counted line); evals-skills line folded into the count for room, content kept; statement unchanged
 - 2026-11-16 b14: agent-skills line folded into the count for room, content kept; statement unchanged
 - 2026-11-16 b15: refined with the SWE-agent review_on_submit_m study (counted line); statement unchanged
+- 2026-11-16 b16: llm-mutants-realistic-but-less-valid (evidence+) attached from the LLM-versus-rule mutation study; statement unchanged
+- 2026-11-16 b16: marker-strings-graded-by-grep (technique) attached from the program-repair agent trajectory study; statement unchanged
+- 2026-11-16 b16: embedding-filter-beat-judge-add (evidence+) attached from ShinkaEvolve; statement unchanged

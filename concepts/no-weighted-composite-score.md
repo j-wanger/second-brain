@@ -15,10 +15,11 @@ Report a result per question or task class, not as one combined score. Weights a
 - notes/items/arxiv-org-abs-2507-05257.md: MemoryAgentBench scores four competencies separately so lookup strength cannot hide update weakness
 - notes/items/arxiv-org-abs-2604-20006.md: Memora FAMA subtracts a stale-use penalty capped at its weight, so one stale probe among nine costs 0.1; the penalty still changed rankings, which a recall-only average hid
 - notes/items/arxiv-org-abs-2605-14678.md: pi-Bench keeps Completeness and Proactivity apart; one model is 61.6 vs 43.1
-- notes/items/testdesiderata-com.md: Beck's twelve test properties trade off against each other, so they are reported side by side, never as a weighted total (unmeasured)
-- notes/items/gh-boyter-scc.md: a line counter puts test files in their own category by file pattern, so test and source lines report separately rather than as one count (unmeasured)
 - notes/items/neurips-cc-virtual-2026-172912.md: a 0.55 check plus 0.45 judge blend hid which component moved; deterministic checks and judge are kept as separate gates (the case to avoid)
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md: grade new-behavior tests and earlier-held regression tests as separate counts, and code quality as its own axis, not folded into one number (unmeasured)
+- notes/items/arxiv-org-abs-2408-03314.md: report a variant's effect per difficulty bin; one that helps only hard items can show no pooled effect and be dropped (inferred)
+- notes/items/arxiv-org-abs-2509-09853.md: SWE-Effi folds cost into an area under a capped curve whose arbitrary cap changes rankings (the case to avoid)
+- +2 more like these: notes/items/testdesiderata-com.md (test properties side by side, unmeasured); notes/items/gh-boyter-scc.md (test and source lines counted apart, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
@@ -36,3 +37,6 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-16 b14: pass-and-quality-moved-apart (evidence+) attached from the SlopCodeBench post; statement unchanged
 - 2026-11-16 b14: refined with the SlopCodeBench post; statement unchanged
 - 2026-11-16 b15: performance-profile-and-improvement-probability (technique) attached from Deep RL at the Edge of the Statistical Precipice; statement unchanged
+- 2026-11-16 b16: refined with Snell et al. on test-time compute; statement unchanged
+- 2026-11-16 b16: refined with SWE-Effi; statement unchanged
+- 2026-11-16 b16: Implementations list passed 8 lines; testdesiderata and scc lines moved to a counted tail, content kept

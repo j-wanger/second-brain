@@ -1,0 +1,114 @@
+{
+ "source": "notes/items/arxiv-org-abs-2509-19349.md",
+ "in_scope": true,
+ "summary": "Study note on Sakana's ShinkaEvolve, an open sample-efficient LLM program-evolution framework with novelty rejection, weighted parent sampling and a model bandit.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "ShinkaEvolve found a new best circle-packing solution (26 circles) in fewer than 150 evaluations.",
+   "quote": "It gets circle packing in fewer than 150 evaluations.",
+   "limits": "Single task.",
+   "candidates": [
+    "search-from-an-archive",
+    "archive-beats-greedy-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Novelty rejection before evaluation: embed the mutable code, compare cosine similarity with programs on the same island, and reject and resample near duplicates (up to 3 attempts), optionally asking an LLM judge.",
+   "quote": "The filter runs before evaluation, so it saves evaluator cost.",
+   "limits": "Paper threshold 0.95, repo default 0.99.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "staged-evaluation",
+    "validity-gate-before-scoring",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The embedding novelty filter gave substantial gains; an LLM novelty judge on top added only a marginal gain.",
+   "quote": "The embedding filter gave \"substantial\" gains. The LLM judge on top added only a \"marginal\" gain.",
+   "limits": "Circle packing only; qualitative, no seeds or variance in the text.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Weighted parent sampling: weight = sigmoid of fitness relative to the archive median times 1/(1 + number of offspring), favouring good parents that have been little used.",
+   "quote": "Weighted: a sigmoid of fitness relative to the archive median, times 1/(1 + number of offspring). This favors good parents that have not been used much.",
+   "limits": null,
+   "candidates": [
+    "novelty-decayed-parent-weight",
+    "search-from-an-archive",
+    "pareto-parent-selection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Weighted parent sampling beat hill-climbing, which plateaued early, and beat random search.",
+   "quote": "Weighted parent sampling beat hill-climbing, which plateaued early, and beat random search.",
+   "limits": "Circle packing only; qualitative, single-task curves.",
+   "candidates": [
+    "archive-beats-greedy-search",
+    "search-from-an-archive",
+    "novelty-decayed-parent-weight"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bandit model choice: UCB1 picks the proposer LLM each generation with a scale-free, improvement-only reward exp(max(child - baseline, 0)) - 1.",
+   "quote": "A UCB1 bandit picks the LLM for each generation.",
+   "limits": null,
+   "candidates": [
+    "select-changes-with-the-deployed-agent",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The model bandit beat a single model and beat a uniform ensemble.",
+   "quote": "The bandit beat one model and beat a uniform ensemble.",
+   "limits": "Circle packing only; qualitative.",
+   "candidates": [
+    "search-from-an-archive",
+    "model-scaffold-interaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Meta-scratchpad: every T generations a summarizer turns recent results into recommendations appended to mutation prompts.",
+   "quote": "Every T generations (`meta_rec_interval: 10`), a summarizer turns recent results into recommendations that are appended to mutation prompts.",
+   "limits": "Not ablated in the note.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "induce-routines-from-successes",
+    "raw-traces-beat-summaries-for-optimizer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fix mode: when no correct program exists, sample an incorrect one as the parent to repair.",
+   "quote": "A \"fix mode\" samples an incorrect program to repair when no correct one exists",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Search found an AIME scaffold (3 generators, 3 reviewers, 1 synthesizer; 7 calls on gpt-4.1-nano) that transfers to bigger models, and gained about 2.3% on average across 10 ALE-Bench tasks.",
+   "quote": "It finds an AIME scaffold: 3 generators, 3 reviewers and 1 synthesizer, 7 calls on gpt-4.1-nano, which transfers to bigger models. It gains about 2.3% on average across 10 ALE-Bench tasks.",
+   "limits": null,
+   "candidates": [
+    "harness-gains-transfer-across-models",
+    "model-scaffold-interaction",
+    "independent-review-beats-self-gates",
+    "search-from-an-archive"
+   ]
+  }
+ ]
+}

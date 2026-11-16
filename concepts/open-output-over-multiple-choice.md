@@ -16,3 +16,4 @@ Score the agent on the kind of output it gives in real use, not on picking among
 ## History
 - 2026-11-15 b2: created from PERMA
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
+- 2026-11-16 b16: cloze-form-tracks-progress (evidence+) attached from the benchmark-variance study; statement unchanged

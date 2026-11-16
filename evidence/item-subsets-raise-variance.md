@@ -1,0 +1,13 @@
+---
+name: Shrinking or pruning the item set raised variance and moved the mean
+kind: finding
+attached_to:
+  - {to: small-gaps-need-intervals, as: evidence+}
+---
+100-item subsets chosen by item response theory raised seed variance two to ten times (HellaSwag 0.21 to 2.06) and drifted means; pruning low-discrimination items cut standard error only slightly and shifted the mean.
+
+## Sources
+- notes/items/arxiv-org-abs-2406-10229.md: Madaan et al., sections 4 and 5; an item that separates weak models often fails to separate strong ones; the note keeps the item set fixed, even items every variant passes (unmeasured)
+
+## History
+- 2026-11-16 b16: created from the benchmark-variance study

@@ -21,7 +21,7 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - bound: notes/items/arxiv-org-abs-2606-04329.md: MPBench: experience-to-procedure is a write channel; a planted step in a trace becomes a reusable skill with no validation
 - bound: notes/items/arxiv-org-abs-2608-08311.md: Ouroboros pattern register turns recurring failures into error class, root cause and structural fix; its CL-Bench result shows stale lessons and wrong-domain retrieval
 - notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md: the model writes its own successes and mistakes back into the skill; inside scored runs this leaks evaluation results into context (unmeasured)
-- +1 more like these: notes/items/gh-rtk-ai-rtk.md (mines session logs for fail-then-succeed command pairs into a corrections rule file, unmeasured)
+- +2 more like these: notes/items/gh-rtk-ai-rtk.md (mines session logs for fail-then-succeed command pairs into a corrections rule file, unmeasured); notes/items/arxiv-org-abs-2509-19349.md (periodic summaries of results become prompt recommendations, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with capture-now-organize-later
@@ -36,3 +36,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 b10: refined with Anthropic's Agent Skills post; statement unchanged
 - 2026-11-16 b11: distilled-skill-beats-cleaned-traces, skills-fix-execution-not-logic, plan-below-none-skill-above attached (agent-skills study); statement unchanged
 - 2026-11-16 b14: refined with rtk (counted line); statement unchanged
+- 2026-11-16 b16: refined with ShinkaEvolve; statement unchanged

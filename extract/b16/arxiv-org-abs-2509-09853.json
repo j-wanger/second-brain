@@ -1,0 +1,117 @@
+{
+ "source": "notes/items/arxiv-org-abs-2509-09853.md",
+ "in_scope": true,
+ "summary": "Study note on SWE-Effi, an exploratory study ranking 5 coding-agent scaffolds by resolve rate per token, dollar and time on 50 SWE-bench Verified issues.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Failed attempts cost 2-5x more than successful ones (SWE-agent/4o-mini: 8.9M vs 1.9M tokens, 658 s vs 167 s).",
+   "quote": "Expensive failures: unresolved attempts cost 2-5x more than resolved ones (SWE-agent/4o-mini: 8.9M vs 1.9M tokens, 658 s vs 167 s).",
+   "limits": "Single runs on 50 issues; no variance or significance tests.",
+   "candidates": [
+    "failing-runs-spend-more",
+    "cost-beside-accuracy",
+    "spend-before-the-run",
+    "run-cost-varies-2x"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A scaffold's efficiency depends on the model: SWE-agent used 181 calls and 8.1M input tokens per issue for 10% resolved with GPT-4o-mini, but 35 calls and 440k tokens for 28% with Qwen3-32B.",
+   "quote": "SWE-agent with GPT-4o-mini used 181 calls and 8.1M input tokens per issue for 10% resolved. With Qwen3-32B it used 35 calls and 440k tokens for 28%.",
+   "limits": "Single runs on 50 issues.",
+   "candidates": [
+    "model-scaffold-interaction",
+    "record-harness-version",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The number of calls drives cost more than tokens per call: a model spending more tokens per call but needing fewer calls used fewer tokens in total (AutoCodeRover 15 vs 38 calls).",
+   "quote": "The number of calls drives cost, not the size of each one.",
+   "limits": "Compares different model families, so model quality is confounded with call count.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "tokens-track-turns",
+    "multi-agent-effect-ranges-by-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Token snowball: input tokens grow with every call because each step appends the full history.",
+   "quote": "Token snowball: input tokens grow with every call because each step appends the full history.",
+   "limits": "Shows the problem; no fix tested.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "tokens-track-turns",
+    "memory-trades-accuracy-for-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report every cost metric split by resolved and unresolved runs, so the cost of a failure sits beside the cost of a success.",
+   "quote": "`summary_stats.json` splits every metric by resolved and unresolved.",
+   "limits": null,
+   "candidates": [
+    "failing-runs-spend-more",
+    "cost-beside-accuracy",
+    "cost-per-correct-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Effectiveness score: sort trials by resource used, plot cumulative resolved fraction against it, take the area under the curve up to a cap, normalize to 0-1.",
+   "quote": "sort trials by resource used, plot cumulative resolved fraction against the resource, take the area under that curve up to a cap, and normalize to 0-1.",
+   "limits": "Caps ($1.00, 2M tokens, 30 min) are arbitrary and change rankings; the scoring script is unreleased.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Use cost as a tiebreak between equally accurate variants rather than folding it into a composite score: a capped AUC mixes accuracy with spending and depends on a chosen cap.",
+   "quote": "An AUC under a cap mixes accuracy with spending and depends on a cap someone chooses.",
+   "limits": "The note's judgement.",
+   "candidates": [
+    "no-weighted-composite-score",
+    "cost-beside-accuracy",
+    "joint-cost-search-cuts-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Normalizing latency with a regression fitted on one provider (1.457 s + per-token terms, R² 0.79) hid real latency: measured GPU time was about 5x the normalized value (1216 s vs 225 s).",
+   "quote": "`measured_gpu_time` is about 5x the normalized value (1216 s vs 225 s average for SWE-agent/Qwen3).",
+   "limits": "Inferred from one file.",
+   "candidates": [
+    "log-tokens-not-dollars",
+    "cost-beside-accuracy",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The results website computed total tokens as input tokens only, through an operator-precedence bug, so its chart's x-axis omits output tokens.",
+   "quote": "Operator precedence makes this input tokens only, so the chart's x-axis leaves out output tokens.",
+   "limits": "May not affect the paper's table; script missing.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "published-scores-above-reruns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Futility detection: a cheap deterministic stall signal, such as N calls with no change in the test-pass count, to stop or redirect a stuck run.",
+   "quote": "A cheap deterministic stall signal (N calls with no change to the test-pass count) could be a gene",
+   "limits": "Named by the authors as missing; the stall signal is the note's untested suggestion.",
+   "candidates": [
+    "same-file-repeat-stuck-signal",
+    "limits-outside-the-agent",
+    "spend-before-the-run",
+    "futility-stop-count"
+   ]
+  }
+ ]
+}

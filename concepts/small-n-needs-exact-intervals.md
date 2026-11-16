@@ -1,0 +1,17 @@
+---
+name: Small evals need intervals that hold at small N
+aliases: [Wilson over CLT, Beta posterior interval]
+kind: principle
+parent: small-gaps-need-intervals
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: zero-count-bounds-the-rate, type: overlaps, why: "shared: the usual interval fails at the edge, collapsing to zero width at 0 of N; differs: that idea gives the bound for a zero count, this one an interval for any count on few items"}
+---
+Applied to evals of fewer than a few hundred items: mean plus or minus 1.96 standard errors is too narrow and collapses at 0 or N successes. Use a Wilson or Beta-posterior interval instead.
+
+## Implementations
+- notes/items/arxiv-org-abs-2503-01747.md: Bowyer et al. show by simulation that CLT and bootstrap intervals under-cover at small N, and give Bayesian versions for paired, clustered and F1 cases
+
+## History
+- 2026-11-16 b16: created from Bowyer et al. on small-eval error bars, as a child of small-gaps-need-intervals: it adds that the common interval itself fails at small N

@@ -20,3 +20,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 ## History
 - 2026-11-16 b11: created from Repairs for Whom; partial overlap with record-harness-version
 - 2026-11-16 f-b11: running-beats-reading-the-log (evidence+) attached (verifier b11); statement unchanged
+- 2026-11-16 b16: scaffold-cost-depends-on-model (evidence+) attached from SWE-Effi; statement unchanged

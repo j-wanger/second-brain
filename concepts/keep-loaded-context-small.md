@@ -43,3 +43,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b15: refined with tintinweb/pi-subagents; statement unchanged
 - 2026-11-16 b15: refined with tintinweb/pi-subagents; statement unchanged
 - 2026-11-16 b15: agent-facing-tool-output (technique) attached from knip; statement unchanged
+- 2026-11-16 b16: more-prompt-context-barely-moved-mutants (evidence+) attached from the LLM-versus-rule mutation study; statement unchanged

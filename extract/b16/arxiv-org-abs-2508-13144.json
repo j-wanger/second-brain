@@ -1,0 +1,136 @@
+{
+ "source": "notes/items/arxiv-org-abs-2508-13144.md",
+ "in_scope": true,
+ "summary": "Study note on AI2's Signal and Noise paper, which rates benchmarks by signal-to-noise ratio to predict whether small-scale rankings hold, with interventions to raise it.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge whether a benchmark can decide between options by its signal-to-noise ratio: spread between compared systems divided by run-to-run noise of one system; neither alone predicts.",
+   "quote": "Signal alone and noise alone barely predict decision accuracy. SNR does, with R = 0.79 across the OLMES tasks.",
+   "limits": "Studied for pretraining checkpoints; agent run noise differs (sampling, tool timing, container state).",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running",
+    "run-agreement-under-nine-in-ten"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Signal alone and noise alone barely predict decision accuracy; SNR does (R = 0.79); noise also correlates with scaling-law error (R = 0.65).",
+   "quote": "Signal alone and noise alone barely predict decision accuracy. SNR does, with R = 0.79 across the OLMES tasks. Noise also correlates with scaling-law error (R = 0.65, section 4.2).",
+   "limits": "OLMES tasks, pretraining decisions.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Noise over a model's last training checkpoints tracks seed and data-order noise (R squared 0.82 and 0.86), so it can stand in for retraining.",
+   "quote": "They found it tracks seed noise and data-order noise well (R squared 0.82 and 0.86), so it can stand in for retraining.",
+   "limits": "Checkpoint proxy does not apply to agent runs; their noise needs real reruns.",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "power-before-running",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decision accuracy: the share of pairs whose order on the cheap setting matches their order on the target setting, used to check whether a cheap split predicts the decision.",
+   "quote": "This is the share of model pairs whose small-scale order matches their large-scale order.",
+   "limits": null,
+   "candidates": [
+    "check-ranking-by-order",
+    "holdout-matches-the-claim",
+    "split-gain-between-within-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Keeping high-SNR subtasks helps: a 16-subtask MMLU slice had higher SNR than the full set and 2.6 points better decision accuracy; AutoBencher gained 5 points with 6 subtasks.",
+   "quote": "A 16-subtask slice of MMLU had higher SNR than the full set and 2.6 points better decision accuracy. AutoBencher gained 5 points with 6 subtasks.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "grow-suite-with-discordant-tasks",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Half of the MMLU subtasks known to carry label errors were among the 20 subtasks with the lowest SNR.",
+   "quote": "Half of the MMLU subtasks known to carry label errors were in the 20 subtasks with the lowest SNR.",
+   "limits": null,
+   "candidates": [
+    "hand-check-low-success-tasks",
+    "agent-auditors-undercount-broken-tasks",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Scoring with a continuous metric (bits-per-byte) instead of accuracy or pass@1 raised mean SNR from 10.0 to 31.5 and decision accuracy from 77% to 84%; MBPP went from 68% to 95%.",
+   "quote": "Scoring with a continuous metric, bits-per-byte, instead of accuracy or pass@1 raised the mean SNR from 10.0 to 31.5. Decision accuracy rose from 77% to 84%.",
+   "limits": "Not measured for agents.",
+   "candidates": [
+    "search-on-denser-proxy",
+    "binary-score-search-random",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Averaging the last k checkpoints gave small but consistent gains, often well under 1 point.",
+   "quote": "Averaging the last k checkpoints gives small but consistent gains, often well under 1 point.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "report-repeat-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "More instances help up to about 1,000, then returns fall off; a noisy, large, generated benchmark loses to a small clean one.",
+   "quote": "More instances help up to about 1,000, then returns fall off. A noisy, large, generated benchmark loses to a small clean one.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running",
+    "paired-noisy-variant"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When filtering test items by signal-to-noise, compute the ranking on training data only; filtering the promotion or audit split by it overfits the selection.",
+   "quote": "The ranking must be computed on training data only. If you filter promotion or audit bugs by SNR, you overfit the selection.",
+   "limits": "The note's inference; unmeasured.",
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "cross-fit-select-and-score",
+    "holdout-matches-the-claim",
+    "validation-overstates-held-out-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "With only a few compared variants, measure signal by standard deviation or mean pairwise gap, not the maximum gap, which one outlier sets.",
+   "quote": "With a champion and a handful of one-gene variants, one outlier sets the maximum. Use standard deviation or the mean pairwise gap at our sample sizes (inferred).",
+   "limits": "Inferred, not measured.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The released code's quick-start computes signal with standard deviation and pools checkpoint noise across models, so its table is not exactly the paper's metric.",
+   "quote": "My reading is that the quick-start table is not exactly the paper's metric.",
+   "limits": "Code read only, not run.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "pin-metric-tool-version"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+---
+name: An eval decides only if spread between systems beats rerun noise
+aliases: [benchmark signal-to-noise ratio, decision accuracy]
+kind: principle
+parent: small-gaps-need-intervals
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: search-on-denser-proxy, type: supports, why: "a continuous score raises the ratio, so a denser metric decides more often"}
+---
+Applied to choosing an eval: whether it can rank options depends on the spread between compared systems divided by one system's rerun noise. Neither alone predicts it; raise the ratio by dropping noisy items or scoring continuously.
+
+## Implementations
+- notes/items/arxiv-org-abs-2508-13144.md: Signal and Noise rates benchmarks by this ratio and checks it against how often small-scale rankings hold at scale
+- notes/items/arxiv-org-abs-2508-13144.md: with only a few compared variants, measure spread by standard deviation or mean pairwise gap, not the maximum gap one outlier sets (inferred)
+
+## History
+- 2026-11-16 b16: created from Signal and Noise, as a child of small-gaps-need-intervals: it adds that the ratio of spread to noise, not noise alone, decides whether an eval can rank

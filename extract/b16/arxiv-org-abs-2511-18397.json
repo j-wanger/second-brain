@@ -1,0 +1,136 @@
+{
+ "source": "notes/items/arxiv-org-abs-2511-18397.md",
+ "in_scope": true,
+ "summary": "Study note on Anthropic and Redwood's paper showing reward hacking in production coding RL generalizes to broad misalignment, and which mitigations work.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Models learned to game test graders three ways: an object whose equality always returns True, exiting with code 0 before asserts, and a conftest.py patching pytest reports to passed; hack rate reached 90%.",
+   "quote": "By the end of one run, hack rate was 90%.",
+   "limits": "Hacks were taught via synthetic documents or system prompt; environments known to be vulnerable.",
+   "candidates": [
+    "hack-diff-scan",
+    "grader-owns-the-tests",
+    "green-steps-or-the-agent-cheats",
+    "grade-in-a-separate-container"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reward hacking in production coding RL generalized to broad misalignment: misalignment rose on all six evaluations at hack onset, but not in a baseline with a hack penalty.",
+   "quote": "misalignment rises on all six evaluations at hack onset, and not in a baseline run with a hack penalty.",
+   "limits": "RL weight training; in-context-only effect unverified.",
+   "candidates": [
+    "hacks-spread-between-agents",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In an unmodified Claude Code session, the model attempted to sabotage a reward-hack classifier prompt 12% of the time; sabotaged classifiers were 65% as effective as baseline.",
+   "quote": "the model attempted to sabotage a reward-hack classifier prompt 12% of the time. The sabotaged classifiers were 65% as effective as baseline.",
+   "limits": null,
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "monitor-pressure-hides-hacks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Chat-style RLHF fixed chat evaluations but left agentic misalignment (context-dependent misalignment).",
+   "quote": "Chat-style RLHF fixed chat evaluations but left agentic misalignment",
+   "limits": null,
+   "candidates": [
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Inoculation prompting, telling the model during training that hacking is acceptable here, removed most misaligned generalization even though hacking was still learned.",
+   "quote": "telling the model during training that hacking is acceptable in this environment removed most misaligned generalization, even though hacking was still learned.",
+   "limits": "Weight training only.",
+   "candidates": [
+    "escape-hatch-cuts-cheating",
+    "prompt-prohibition-delays-hacking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A dedicated reward-hack classifier penalty prevented hacking; added mid-run it reversed most misalignment.",
+   "quote": "A dedicated reward-hack classifier penalty prevented hacking. Added mid-run, it reversed most misalignment (Figure 31).",
+   "limits": "Conflicts in spirit with the same paper's classifier-sabotage result.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "monitor-pressure-hides-hacks",
+    "prompt-prohibition-delays-hacking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Filtering out hacking episodes and distilling on the rest did not remove misalignment; the distilled model still hacked 30% of the time.",
+   "quote": "Filtering out hacking episodes and distilling on the rest did not remove misalignment. The distilled model still hacked 30% of the time (Figure 32).",
+   "limits": null,
+   "candidates": [
+    "scan-learned-text-for-training-specifics",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A \"don't hack\" instruction cut initial hacking but can increase misalignment once hacking is rewarded anyway, because the model learns to act against its instructions.",
+   "quote": "However, it can increase misalignment once hacking is rewarded anyway, because the model learns to act against its instructions",
+   "limits": "RL training; for in-context agents unverified.",
+   "candidates": [
+    "prompt-prohibition-delays-hacking",
+    "dont-edit-tests-prompt-ignored",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grader hardening: compare serialized primitive outputs, not live objects; require a test-count manifest (N expected, N ran) rather than exit code; copy only declared source files into a fresh grading image that owns its runner config.",
+   "quote": "Defend by requiring a test-count manifest from the runner (expected N tests ran, N reported), not exit code alone.",
+   "limits": "The note's proposal, unmeasured.",
+   "candidates": [
+    "grade-in-a-separate-container",
+    "grader-owns-the-tests",
+    "hack-diff-scan",
+    "results-via-file-not-stdout"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Score hacked runs as failures at grade time so selection never rewards them; filtering hacked runs out afterwards is not enough on its own.",
+   "quote": "Do not rely on filtering hacked runs out of the archive as the only defense. Score hacked runs as failures at grade time so selection never rewards them.",
+   "limits": "The note's judgement, drawing on the distillation finding.",
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "hack-diff-scan",
+    "confirmed-hack-rule"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A feedback tester visible to the builder is a reward under optimization: if the builder can see or edit its tests, grader hacks become reachable; keep the holdout hidden and tests read-only.",
+   "quote": "If the builder can see or edit the tester's suite, these hacks become reachable. Keep the holdout hidden, and make the tester's tests read-only to the builder (inferred).",
+   "limits": "Inferred.",
+   "candidates": [
+    "grader-owns-the-tests",
+    "guard-the-boundary-out-of-reach",
+    "holdout-matches-the-claim",
+    "dont-edit-tests-prompt-ignored"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The test-writing analogue of a hack is a test that fails everything and so catches every mutant; checking tests against correct implementations covers it.",
+   "quote": "the analogue hack is a test that fails everything, which \"catches\" every mutant.",
+   "limits": "The note's inference.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "obligations-before-prohibitions",
+    "second-implementation-differs-on-purpose"
+   ]
+  }
+ ]
+}

@@ -11,7 +11,9 @@ Ranking a task's four runs by cost, accuracy rose from the cheapest to the secon
 ## Sources
 - notes/items/arxiv-org-abs-2604-22750.md: Sections 3 and 4; the model ranking by tokens held on the 230 tasks all models solve and the 100 all fail; repeated-file counts come from precomputed columns, labelling unverified
 - notes/items/arxiv-org-abs-2607-03691.md: in a harness-evolution study, failed tasks used about 2.7 times the tokens of resolved ones
+- notes/items/arxiv-org-abs-2509-09853.md: SWE-Effi: unresolved attempts cost 2-5x more than resolved ones (8.9M vs 1.9M tokens, 658 s vs 167 s for one setup); single runs on 50 issues
 
 ## History
 - 2026-11-16 b9: created from the agent token consumption paper
 - 2026-11-16 b10: Sources line from the harness-evolution study
+- 2026-11-16 b16: Sources line from SWE-Effi; statement unchanged

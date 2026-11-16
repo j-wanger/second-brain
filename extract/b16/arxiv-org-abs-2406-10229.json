@@ -1,0 +1,100 @@
+{
+ "source": "notes/items/arxiv-org-abs-2406-10229.md",
+ "in_scope": true,
+ "summary": "A study note on Madaan et al., which measures seed variance across 210 Llama-2-7B checkpoints on standard benchmarks and tests whether item analysis and IRT reduce it.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Run the identical setup several times and record the spread as a noise floor; a gap between variants means nothing unless it clears that floor.",
+   "quote": "The paper's core move is to run the identical setup several times and record the spread as the noise floor.",
+   "limits": "Their floor comes from pretraining seeds with fixed data order on large benchmarks; each system must measure its own.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "self-vs-self-noise-floor",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Seed standard deviation was usually well below the single-model 95% interval: HumanEval (164 items) 1.11 against 3.98, COPA (100 items) 2.15 against 8.30.",
+   "quote": "Seed standard deviation is usually well below the single-model 95% interval. HumanEval (164 items) shows 1.11 against 3.98. COPA (100 items) shows 2.15 against 8.30.",
+   "limits": "Pretraining seeds with fixed data order.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "significance-in-k-of-n-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Continuous metrics (probability mass on the answer, log-likelihood) had a much higher signal-to-noise ratio and higher monotonicity over training than accuracy.",
+   "quote": "Continuous metrics have a much higher signal-to-noise ratio and higher monotonicity than accuracy.",
+   "limits": "Needs log-probabilities, unavailable from API agents.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "search-on-denser-proxy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Score with a continuous measure beside the binary pass/fail, such as each item's success rate over repeated runs, since it ranks variants more stably than one bit per item.",
+   "quote": "Use a continuous score alongside the binary one",
+   "limits": "The agent analogue (per-item rate over reruns) is inferred, not measured.",
+   "candidates": [
+    "search-on-denser-proxy",
+    "report-repeat-success",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On small models, letter-choice MMLU had monotonicity 0.09 while the cloze form had 0.95.",
+   "quote": "Letter-choice MMLU has monotonicity 0.09 on small models; the cloze form has 0.95.",
+   "limits": "Small models.",
+   "candidates": [
+    "open-output-over-multiple-choice"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An item that separates weak models well often fails to separate strong ones; pruning low-discrimination items cut the standard error slightly and shifted the mean.",
+   "quote": "An item that separates weak models well often fails to separate strong ones.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "saturated-check-carried-no-variance"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "100-item tinyBenchmarks subsets chosen by item response theory raised seed variance two to ten times (HellaSwag 0.21 to 2.06), lowered monotonicity and drifted means.",
+   "quote": "The 100-item subsets from tinyBenchmarks raise seed variance two to ten times. HellaSwag goes from 0.21 to 2.06. Monotonicity drops and means drift.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running",
+    "filtered-resolution-halves"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep the eval item set fixed across generations, including items every variant passes; do not shrink it or prune by discrimination, which raises variance and biases the mean.",
+   "quote": "Keep the bug set fixed across generations, even bugs every variant catches.",
+   "limits": "Unmeasured as stated; based on the paper's pruning and subset results.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "saturated-check-carried-no-variance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A 95% interval for an accuracy from the analytic form 1.96*sqrt(p(1-p)/N) agrees with the bootstrap; at p=0.5 it is about ±23 points for N=18 and ±40 for N=6.",
+   "quote": "The 95% interval comes from bootstrap or the analytic form `1.96 * sqrt(p(1-p)/N)`; the two agree.",
+   "limits": "The N=18 and N=6 figures are the note's arithmetic.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "significance-in-k-of-n-runs"
+   ]
+  }
+ ],
+ "none_reason": null
+}

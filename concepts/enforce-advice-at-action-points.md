@@ -62,3 +62,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b15: review-turn-at-submit (technique) attached from the SWE-agent review_on_submit_m study; statement unchanged
 - 2026-11-16 b15: handoff-checks-for-any-agent (technique) attached from GitHub's Copilot validation changelog; statement unchanged
 - 2026-11-16 b15: one-item-per-loop-back-pressure (technique) attached from Ronacher's The Coming Loop; statement unchanged
+- 2026-11-16 b16: prompt-ban-did-not-stop-duplicates (evidence+) attached from the LLM-versus-rule mutation study; statement unchanged
+- 2026-11-16 b16: fixed-reproduce-step-overfit-less (evidence+) attached from the program-repair agent trajectory study; statement unchanged

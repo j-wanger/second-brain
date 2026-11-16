@@ -20,6 +20,7 @@ Before building evaluators, read real traces, note the first thing that went wro
 - notes/items/docs-github-com-en-code-security-how-tos-secure-your-secrets-prevent-future-leak.md: add a local pattern for uncovered key types only if a real leak of that kind happens, not for imagined problems (unmeasured)
 - notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md: skill authoring starts from evaluation of where agents fail and watches real traces for unexpected paths (unmeasured)
 - notes/items/arize-com-resources-agent-evals-from-traces.md: a vendor tutorial: read traces end to end, open-code defects, group them by axial coding, rank categories by frequency and severity, one evaluator each; write code where two reviewers with the same evidence could never disagree, else a judge or a human (unmeasured)
+- notes/items/arxiv-org-abs-2510-11977.md: model rubric analysis of transcripts, spot-checked by hand, only proposes failure classes; deterministic checks then grade them (the note's recommendation, unmeasured)
 
 ## History
 - 2026-11-16 b4: created from evals-skills; no idea in the store covers choosing what to measure
@@ -29,3 +30,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-16 b10: refined with Anthropic's Agent Skills post; statement unchanged
 - 2026-11-16 b13: tag-misses-by-construct (technique) attached; statement unchanged
 - 2026-11-16 b15: refined with Arize's agent-evals tutorial; regression-set-by-confirmation (technique) attached; statement unchanged
+- 2026-11-16 b16: refined with the Holistic Agent Leaderboard; statement unchanged

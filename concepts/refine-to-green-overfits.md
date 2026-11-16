@@ -23,3 +23,4 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - 2026-11-16 b13: refined with the cheap-verifier cascade paper; statement unchanged
 - 2026-11-16 b14: refined with Commit0; statement unchanged
 - 2026-11-16 b15: bounded with Ronacher's The Coming Loop; statement unchanged
+- 2026-11-16 b16: agents-seldom-run-right-regressions (evidence+) attached from the program-repair agent trajectory study; statement unchanged

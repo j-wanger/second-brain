@@ -15,6 +15,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - error-analysis-before-evaluators
 - freeze-memory-before-scoring
 - holdout-matches-the-claim
+- judge-eval-by-signal-to-noise
 - judge-run-monitors-within-task
 - many-comparisons-inflate-the-best
 - no-weighted-composite-score
@@ -27,6 +28,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - score-each-demand
 - score-final-state
 - small-gaps-need-intervals
+- small-n-needs-exact-intervals
 - test-defenses-against-adaptive-attackers
 - trivial-baseline-beside-skewed-scores
 - zero-count-bounds-the-rate

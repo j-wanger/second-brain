@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/arxiv-org-abs-2408-03314.md",
+ "in_scope": true,
+ "summary": "A study note on Snell et al., which finds the best way to spend test-time compute depends on prompt difficulty for the model, comparing verifier search and sequential revision on MATH.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "The best way to spend inference compute depends on how hard the prompt is for that particular model; one fixed method, like best-of-N, wastes budget.",
+   "quote": "The real point is that the best way to spend compute depends on how hard the prompt is for that particular model. One fixed method, like best-of-N, wastes budget.",
+   "limits": "Shown on MATH with fine-tuned models.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "memory-strategy-ranking-flips-by-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bin items by difficulty relative to the model: the base model's pass@1 over 2048 samples, in five quantiles. These bins predicted strategy fit better than hand-labelled levels.",
+   "quote": "They bin each question by the base model's pass@1 over 2048 samples into five quantiles. These bins predicted strategy fit better than MATH's hand-labelled levels.",
+   "limits": "The oracle version needs ground truth; the predicted version costs uncounted extra compute.",
+   "candidates": [
+    "pooled-auc-measures-difficulty",
+    "normalize-per-task-deviation",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Beam search over process-reward scores won on harder questions and low budgets, best-of-N on easy questions and high budgets; on the hardest bin no method helped much.",
+   "quote": "Beam search wins on harder questions and low budgets. Best-of-N wins on easy questions and high budgets.",
+   "limits": "MATH only.",
+   "candidates": [
+    "memory-strategy-ranking-flips-by-model",
+    "prompt-cuts-reverse-on-hard-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On easy questions, more optimisation against the process reward model made results worse, read as exploiting the verifier's spurious features; a PRM trained on PRM800K was easy to exploit under distribution shift.",
+   "quote": "On easy questions, more optimisation against the PRM made results worse, which the authors read as exploiting the verifier's spurious features.",
+   "limits": null,
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "refine-to-green-overfits",
+    "observed-coding-reward-hacks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Sequential revisions beat parallel samples at equal budget; easy questions did best all-sequential, harder ones needed a mix of sequential and parallel.",
+   "quote": "Sequential revisions beat parallel samples at equal budget. Easy questions do best with all-sequential compute. Harder questions need a mix of sequential and parallel.",
+   "limits": "Fine-tuned revision model; MATH only.",
+   "candidates": [
+    "continuation-dominates-restart",
+    "spend-before-the-run",
+    "resampling-matches-evolution"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The per-difficulty strategy matched best-of-N with about 4x less compute; at matched FLOPs a small model with extra inference beat a 14x larger model on easy and medium questions, but lost on the hardest or under high inference load.",
+   "quote": "the per-bin strategy matched best-of-N using about 4x less compute. In a FLOPs-matched test, a small model with extra inference beat a 14x larger model on easy and medium questions.",
+   "limits": "Depends on fine-tuned models, checkable answers, oracle difficulty and a test-set strategy pick; MATH only.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "cheap-baselines-before-crediting-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompting alone did not produce revision or verification skills; the authors had to fine-tune PaLM 2-S* for both.",
+   "quote": "They used PaLM 2-S* fine-tuned for revision and for verification, because prompting alone did not produce these skills (footnote 1).",
+   "limits": null,
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "skills-fix-execution-not-logic"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Report a variant's effect per difficulty bin, not only pooled: a change that helps only hard items can show no overall effect and be dropped.",
+   "quote": "Report gene effects per bin. Inferred: a gene that helps only on hard bugs can show no effect overall, and the sign test would drop it.",
+   "limits": "Inferred by the note.",
+   "candidates": [
+    "no-weighted-composite-score",
+    "aggregate-hides-opposite-type-effects",
+    "multi-agent-effect-ranges-by-task"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not pick a strategy on the same split you score it on; the per-bin strategy needed cross-validation to avoid that.",
+   "quote": "Do not pick strategies on the same split you score them on. The authors needed cross-validation for this.",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "cross-fit-select-and-score",
+    "many-comparisons-inflate-the-best"
+   ]
+  }
+ ],
+ "none_reason": null
+}

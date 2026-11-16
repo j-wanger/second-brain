@@ -6,6 +6,7 @@ parent: small-gaps-need-intervals
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
+  - {to: small-n-needs-exact-intervals, type: overlaps, why: "shared: the usual interval fails at the edge; differs: this gives the bound for a zero count, that one an interval for any count on few items"}
   - {to: note-is-a-bet, type: supports, why: "a retire-on-no-use decision needs a stop count, which the zero-count bound gives"}
 ---
 Applied to a zero count: no events in n independent trials does not mean no risk, since the 95% upper bound on the rate is about 3/n. Report that bound beside every zero.
@@ -17,3 +18,4 @@ Applied to a zero count: no events in n independent trials does not mean no risk
 ## History
 - 2026-11-16 b12: created from the zero-numerators paper as a child of small-gaps-need-intervals (an interval for the case people read as no risk)
 - 2026-11-16 b15: pass-streak-accepts-flake-fix (technique) and wrong-fix-failed-the-streak (evidence+) attached from Kong's flaky-test post; statement unchanged
+- 2026-11-16 b16: overlaps relation to small-n-needs-exact-intervals (Bowyer et al.); statement unchanged

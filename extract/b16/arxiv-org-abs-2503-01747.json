@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/arxiv-org-abs-2503-01747.md",
+ "in_scope": true,
+ "summary": "A study note on Bowyer et al. (ICML 2025 position), showing by simulation that CLT error bars under-cover on evals with fewer than a few hundred items, and offering Bayesian and Wilson alternatives.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "On evals with fewer than a few hundred items, mean ± 1.96 standard errors gives intervals that are too narrow, so small gaps read as real; use Wilson or a Beta posterior instead.",
+   "quote": "People still report error bars as mean plus or minus 1.96 standard errors. The authors show those bars are too narrow at small N, so a small gap reads as real.",
+   "limits": "Simulations model item sampling, not repeated stochastic runs of one agent on one item.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "zero-count-bounds-the-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At N=100 a nominal 95% CLT interval covered only 92.5%; bootstrap also under-covered; Wilson score and the Beta(1+S, 1+N-S) posterior hit nominal coverage; Clopper-Pearson was valid but too wide.",
+   "quote": "At N=100, a nominal 95% CLT interval covers only 92.5%. Bootstrap is also under-covering. Wilson score and the Beta(1+S, 1+N-S) posterior hit nominal coverage.",
+   "limits": "Simulated data from a known generative model.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "zero-count-bounds-the-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The CLT interval collapses to zero width at 0/N or N/N and leaves [0,1] near the edges.",
+   "quote": "The CLT interval collapses to zero width at 0/N or N/N, and leaves [0,1] near the edges.",
+   "limits": null,
+   "candidates": [
+    "zero-count-bounds-the-rate",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With clustered items (several questions per passage), clustered standard errors under-cover; a Beta-Binomial model per cluster fixes it.",
+   "quote": "Clustered standard errors under-cover. Their fix: a Beta-Binomial model per cluster",
+   "limits": "Simulation.",
+   "candidates": [
+    "clustered-standard-errors",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Comparing two models on the same items at small N, all non-Bayes methods under-covered; a paired Bayes model over a latent bivariate Gaussian hit coverage, and unpaired Bayes was valid but wider.",
+   "quote": "All non-Bayes methods under-cover at small N. \"Unpaired Bayes\" is a simpler fallback that is still valid but wider.",
+   "limits": "Simulation.",
+   "candidates": [
+    "paired-difference-comparison",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For non-average metrics such as F1, the bootstrap under-covers; sampling a Dirichlet(1 + confusion counts) posterior and taking quantiles of F1 works.",
+   "quote": "Dirichlet(1 + confusion counts) posterior, sample, compute F1, take quantiles. Bootstrap under-covers.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "trivial-baseline-beside-skewed-scores"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report each success rate with a Beta(1+successes, 1+failures) 95% interval or a Wilson interval next to the point estimate; for 4 of 6 the interval is roughly 0.3 to 0.9.",
+   "quote": "Show each gene's catch rate as a Beta(1+caught, 1+missed) 95% interval, or a Wilson interval, next to the point estimate.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "zero-count-bounds-the-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before trusting a null result from a sign test, count the discordant pairs available: with 6 the best two-sided p is 2/64 = 0.031 and only if all agree; with 5 no result can pass at 0.05.",
+   "quote": "With 6 discordant cells, the best two-sided sign-test p-value is 2/64 = 0.031, and only if all 6 go the same way. With 5 discordant cells it is 0.0625, so no result can pass at 0.05.",
+   "limits": "The note's arithmetic, not the paper.",
+   "candidates": [
+    "discordant-items-test",
+    "power-before-running",
+    "exact-sign-flip-no-worse-test"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Items drawn from one source (such as one module) are likely correlated; treat the source as a cluster or report per source, so a few sources do not read as many independent trials.",
+   "quote": "Treat the module as the cluster, or at least report per module, so three modules do not read as 24 independent trials.",
+   "limits": "Inferred by the note.",
+   "candidates": [
+    "clustered-standard-errors",
+    "small-gaps-need-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,126 @@
+{
+ "source": "notes/items/arxiv-org-abs-2310-12132.md",
+ "in_scope": true,
+ "summary": "A study note on Silva et al. (IEEE TSE 2024) measuring how CPU, memory, disk and network limits cause flaky test failures across 52 projects.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Under throttled resources, 46.5% (283 of 608) of flaky tests were resource-affected; the baseline alone showed 86 flaky failures, so most appeared only under throttling. 15 of 52 projects had none.",
+   "quote": "46.5% (283 of 608) of flaky tests were RAFTs. The baseline alone showed 86 flaky failures, so most appeared only under throttling.",
+   "limits": "Sample mostly Java, on Linux, at extreme throttles, no Windows; uniform throttling, no dynamic load; root causes not categorized.",
+   "candidates": [
+    "flaky-tests-are-common",
+    "reproduce-flake-under-load",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "CPU limits drove resource flakes in Java (82 failures against 10 under memory) and JavaScript (28 against 0); Python was memory-driven, mostly from one project. Only three needed a combination of limits.",
+   "quote": "CPU drove Java (82 failures against 10 under memory) and JavaScript (28 against 0). Python was memory-driven, mostly from one project.",
+   "limits": "Python result mostly from one project.",
+   "candidates": [
+    "reproduce-flake-under-load",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Most resource-affected flaky tests failed less than 25 times more often than baseline; the authors call these mild ones the most dangerous because nobody links them to load.",
+   "quote": "Most RAFTs rose less than 25 times over baseline. The authors call these mild ones the most dangerous, since nobody links them to load.",
+   "limits": null,
+   "candidates": [
+    "reproduce-flake-under-load",
+    "flaky-tests-are-common",
+    "breaks-repeat-flakes-do-not"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Among cloud sizes from 0.1 to 4 CPUs, 0.5 CPU with 2 GiB was the most cost-effective configuration for both preventing and detecting resource-affected flaky failures.",
+   "quote": "0.5 CPU with 2 GiB was the most cost-effective size for both preventing and detecting failures.",
+   "limits": "AWS Fargate sizes only.",
+   "candidates": [
+    "reproduce-flake-under-load",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify a test as resource-affected flaky when its failure rate under a throttled configuration differs from baseline by a chi-squared test (p < 0.05, Benjamini-Hochberg corrected) and it passes at least once there.",
+   "quote": "Classification: a chi-squared test (p < 0.05, Benjamini-Hochberg corrected) against the baseline. The test must also pass at least once under that configuration.",
+   "limits": "Study budget: each suite ran 300 times per configuration.",
+   "candidates": [
+    "reproduce-flake-under-load",
+    "rerun-failures-on-same-code",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When told of their resource-affected flaky tests, six of 14 projects replied; fixes were README resource notes, one removed timing assertion and more robust assertions.",
+   "quote": "Outreach (Section V-A): six of 14 Java projects replied. Fixes were README resource notes, one removed timing assertion, and \"more robust assertions.\"",
+   "limits": "Java projects only; small sample.",
+   "candidates": [
+    "reproduce-flake-under-load",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fixing a load-sensitive flake by documenting resources, buying larger runners or raising a timeout hides the bound; fix the source by replacing wall-clock bounds with event waits or an injected clock.",
+   "quote": "Do not fix a flake by documenting resources, buying larger runners, or raising a timeout. Each hides the bound.",
+   "limits": "Unmeasured; the note's recommendation.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "reproduce-flake-under-load",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reproduce a suspected load flake cheaply: run the test 30 to 50 times beside CPU hogs or with parallelism well above core count, then compare failure counts before and after the fix with an exact test.",
+   "quote": "Run the suspect file 30 to 50 times beside CPU hogs, or with `--jobs` well above the core count. Compare failure counts before and after the fix with an exact test.",
+   "limits": "Inferred; mild flakes may need more runs.",
+   "candidates": [
+    "reproduce-flake-under-load",
+    "significance-in-k-of-n-runs",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a test fails then passes on the same commit, tag it load-bound if its failure text names a timeout or timing bound, a deterministic string check that routes it to the right fix.",
+   "quote": "tag it \"load-bound\" if its failure text names a timeout or timing bound. That is a deterministic string check that points the fix lane at the class.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flake-record-keeps-messages",
+    "named-infra-failure-classes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Resource flakes follow runner load, not the change, so a standing throttled CI leg would block changes for failures they did not cause; use throttling to reproduce, not as a gate.",
+   "quote": "Do not add a standing throttled CI leg. Its reds would block lands for failures the change did not cause.",
+   "limits": "Unmeasured; inferred.",
+   "candidates": [
+    "count-only-failures-the-change-caused",
+    "retry-only-on-the-cause",
+    "reproduce-flake-under-load"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin CPU and memory limits on builder and grader containers and record both in the run manifest, so a timing-bound test failing only under grader load is visible as a cause.",
+   "quote": "Pin `--cpus` and `--memory` on builder and grader containers and record both in the run manifest.",
+   "limits": "Inferred, unmeasured.",
+   "candidates": [
+    "record-harness-version",
+    "charge-harness-errors-to-harness",
+    "check-the-scoring-instrument"
+   ]
+  }
+ ],
+ "none_reason": null
+}

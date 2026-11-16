@@ -8,6 +8,7 @@ hubs:
 relations:
   - {to: retry-only-on-the-cause, type: overlaps, why: "shared: a restart can cost more than the failure it answers; differs: this is about stopping a live run on a prediction, not retrying a failed one"}
   - {to: limits-outside-the-agent, type: bounds, why: "a hard cap still holds; this says not to cut runs early on a predicted failure inside that cap"}
+  - {to: match-compute-to-difficulty, type: overlaps, why: "shared: how a fixed budget is spent moves the result; differs: that idea chooses samples, search or revision per task"}
 ---
 Do not stop a live run on a predicted failure to cold-restart it; within a hard cap, let it continue or recover with its state kept. A cold restart discards the exploration done and gets only the leftover budget.
 
@@ -22,3 +23,4 @@ Do not stop a live run on a predicted failure to cold-restart it; within a hard 
 - 2026-11-16 b13: one-restoration-tripled-recovery (evidence+) attached from ImpasseBench; statement unchanged
 - 2026-11-16 b14: refined with pi-subagent-manager; statement unchanged
 - 2026-11-16 f-b13: one-restoration-tripled-recovery detached (verifier b13: no cold-restart arm in the source, so it does not test the statement); statement unchanged
+- 2026-11-16 b16: overlaps relation to match-compute-to-difficulty (Snell et al. on test-time compute); statement unchanged

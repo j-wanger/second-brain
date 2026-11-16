@@ -34,3 +34,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b14: effort-change-flipped-by-model (evidence+) attached from the SlopCodeBench post; statement unchanged
 - 2026-11-16 b14: cheapest-run-passed-more (evidence+) attached from the SlopCodeBench post; statement unchanged
 - 2026-11-16 b15: refined with Kong's flaky-test post; statement unchanged
+- 2026-11-16 b16: coverage-grows-with-samples and cheap-samples-beat-one-strong (evidence+), pass-at-k-estimator (technique) attached from Large Language Monkeys; statement unchanged
+- 2026-11-16 b16: mean-and-pass-at-5-diverge (evidence+) attached from SWE-rebench; statement unchanged
+- 2026-11-16 b16: cost-split-by-outcome (technique) attached from SWE-Effi; statement unchanged
+- 2026-11-16 b16: priciest-rarely-on-frontier (evidence+) attached from the Holistic Agent Leaderboard; statement unchanged

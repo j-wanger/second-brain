@@ -1,0 +1,13 @@
+---
+name: Reject near-duplicate candidates before paying to evaluate them
+kind: technique
+attached_to:
+  - {to: search-from-an-archive, as: technique}
+---
+Embed each new candidate's mutable code and compare it by cosine similarity with programs on its island; above a threshold, reject and resample (up to 3 attempts), optionally asking a model judge first. The filter runs before evaluation.
+
+## Sources
+- notes/items/arxiv-org-abs-2509-19349.md: ShinkaEvolve novelty_judge.py; the paper's threshold is 0.95, the repo default 0.99
+
+## History
+- 2026-11-16 b16: created from ShinkaEvolve

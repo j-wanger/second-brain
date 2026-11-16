@@ -1,0 +1,136 @@
+{
+ "source": "notes/items/arxiv-org-abs-2407-21787.md",
+ "in_scope": true,
+ "summary": "A study note on Large Language Monkeys (Brown et al.), which measures how coverage grows with many independent samples and where verifiers fail to pick the right one.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Repeated independent sampling keeps raising coverage (any sample correct) for thousands of samples, so the bottleneck moves to the verifier that must pick the correct sample.",
+   "quote": "Their real claim is that coverage keeps growing for thousands of samples. The bottleneck then moves to the verifier.",
+   "limits": "Coding numbers use the full hidden test set as verifier (oracle coverage).",
+   "candidates": [
+    "candidate-set-is-the-bottleneck",
+    "independent-verifier",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Coverage rose from 0.02% to 7.1% at 10,000 samples on CodeContests with Gemma-2B, and from 15.9% (k=1) to 56% (k=250) on SWE-bench Lite with DeepSeek-Coder-V2 in Moatless Tools.",
+   "quote": "CodeContests with Gemma-2B goes from 0.02% to 7.1% coverage at 10,000 samples. SWE-bench Lite with DeepSeek-Coder-V2 in Moatless Tools goes from 15.9% (k=1) to 56% (k=250).",
+   "limits": "Oracle coverage: the verifier is the full hidden test set, not a deployable picker.",
+   "candidates": [
+    "candidate-set-is-the-bottleneck",
+    "pass-hat-k-estimator"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Five samples from a cheaper model beat one GPT-4o or Claude 3.5 Sonnet sample and cost over 3x less; at fixed FLOPs the smaller model won on MATH and MiniF2F, the larger on CodeContests.",
+   "quote": "Five DeepSeek samples beat one GPT-4o or Claude 3.5 Sonnet sample and cost over 3x less. At fixed FLOPs, the smaller model wins on MATH and MiniF2F, the larger one on CodeContests.",
+   "limits": "Oracle coverage, not picked samples.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "cheap-baselines-before-crediting-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On MATH, coverage rose from 82.9% to 98.4% between 100 and 10,000 samples, but majority vote and a reward model stayed near 40-41% and plateaued around 100 samples; rare correct samples never win a vote.",
+   "quote": "Majority vote and a reward model stay near 40-41% and plateau around 100 samples. Rare correct samples never win a vote.",
+   "limits": null,
+   "candidates": [
+    "candidate-set-is-the-bottleneck",
+    "independent-verifier",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Graders were faulty: 34 SWE-bench Lite problems (11.3%) have flaky tests, 30 failing even the gold patch sometimes; in CodeContests 35 of 122 problems have reference-correct solutions that fail the tests.",
+   "quote": "34 SWE-bench Lite problems (11.3%) have flaky tests, and 30 of those fail even the gold patch sometimes.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "released-items-ungradeable",
+    "flaky-tests-are-common",
+    "reference-solution-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For a benchmark task with flaky tests, re-run its suite 11 times and take the majority result.",
+   "quote": "The authors re-ran flaky suites 11 times and took a majority.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "rerun-kind-not-count",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report pass@k with the unbiased estimator 1 - C(N-c, k)/C(N, k) from N samples with c correct, averaged over problems.",
+   "quote": "Report pass@k with the unbiased Chen et al. estimator, 1 - C(N-c, k)/C(N, k), averaged over problems (Eq. 1).",
+   "limits": null,
+   "candidates": [
+    "pass-hat-k-estimator",
+    "report-repeat-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Coverage follows roughly exp(a·k^b) in the number of samples k; models in one family share a curve shape shifted along log k.",
+   "quote": "coverage is roughly exp(a·k^b). Models in one family share a curve shape, shifted along log k.",
+   "limits": null,
+   "candidates": [
+    "candidate-set-is-the-bottleneck"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Never use the grading tests or hidden holdout to pick among samples; that is test-set selection. Oracle-picked coverage measures what is possible, not what a deployed picker achieves.",
+   "quote": "Do not use the hidden mutant grader or holdout tests to pick among samples. That is test-set selection and would contaminate the grade.",
+   "limits": null,
+   "candidates": [
+    "steer-on-visible-score-on-hidden",
+    "holdout-matches-the-claim",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A variant must beat the baseline sampled k times at matched compute, not only the baseline sampled once; otherwise apparent wins may be sampling luck that more draws would match.",
+   "quote": "Any one-gene variant must beat \"the champion, sampled k times\", not only \"the champion, sampled once\".",
+   "limits": "Inferred by the note, unmeasured.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "cheap-baselines-before-crediting-search",
+    "ablation-ladder",
+    "compare-test-writers-at-matched-size"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Before trusting best-of-k gains, measure the picker's precision: how often it chooses a sample that passes the hidden tests. Weak pickers plateau early.",
+   "quote": "So measure the picker's precision (does it choose the holdout-passing sample?) before trusting best-of-k gains.",
+   "limits": "Inferred from Sec. 4.1.",
+   "candidates": [
+    "independent-verifier",
+    "measure-checker-on-a-panel",
+    "candidate-set-is-the-bottleneck"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Temperature is the only diversity source in plain repeated sampling; AlphaCode varied metadata per sample, suggesting a per-sample perspective hint to diversify parallel attempts.",
+   "quote": "Sec. 5 notes temperature is the only diversity source. AlphaCode varied metadata per sample.",
+   "limits": null,
+   "candidates": [
+    "vary-only-the-topology",
+    "search-from-an-archive"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -48,3 +48,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b15: unparseable-output-is-error-not-zero (technique) attached from Parsimony; statement unchanged
 - 2026-11-16 b15: flakiness-entropy-and-flip-rate (technique) attached from Apple's flaky-test ranking paper; statement unchanged
 - 2026-11-16 b15: not-applicable-outside-denominator and judge-per-dimension-with-insufficient-label (techniques) attached from Arize's agent-evals tutorial; statement unchanged
+- 2026-11-16 b16: expected-test-names-exactly-once (technique) attached from UTBoost; statement unchanged

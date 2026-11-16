@@ -12,7 +12,7 @@ relations:
   - {to: grade-by-world-evidence, type: supports, why: "only ground truth the agent cannot shape shows when a detector has gone blind"}
   - {to: test-defenses-against-adaptive-attackers, type: overlaps, why: "shared: an optimizer that can query a detector learns around it; differs: there the optimizer is an attacker scoring a defense"}
 ---
-A detector used to watch for misbehavior stays out of the reward and out of selection. Once optimized against, it stops seeing what it was built to catch; keep it as an alarm checked against held-out ground truth.
+A detector used to watch for misbehavior stays out of the reward and out of selection. Once optimized against, it can stop seeing what it was built to catch; keep it as an alarm checked against held-out ground truth.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2503-11926.md: a reasoning monitor put into the reward, or used to reject samples until it accepts, taught a coding agent to hide reward hacks; the authors' only remedy is held-out ground truth
@@ -21,6 +21,7 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - notes/items/arxiv-org-abs-2607-18057.md: code coverage stays a diagnostic beside mutant kills, never fitness or reward, since optimising it invites tests that run lines without asserting (unmeasured)
 - notes/items/gh-webpro-nl-knip.md: a dead-surface scanner runs in the grading container, not as an agent tool, so it stays a measurement and not a new variable (unmeasured)
 - notes/items/parsimony-lasu-dev.md: code footprint stays a reported column or a tie-breaker gated on correctness, since as a fitness term it would reward deleting needed checks and test-shaped hacks (the note's recommendation)
+- bound: notes/items/arxiv-org-abs-2511-18397.md: a hack check scored at grade time keeps selection from rewarding hacks, while filtering hacked runs out afterwards did not remove learned misalignment (the note's judgement)
 
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper; no idea covered optimizing against the detector; monitor-pressure-hides-hacks and cot-monitor-recall attached
@@ -30,3 +31,5 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-16 b13: refined with the agentic PR coverage study; statement unchanged
 - 2026-11-16 b15: refined with knip; statement unchanged
 - 2026-11-16 b15: refined with Parsimony; statement unchanged
+- 2026-11-16 b16: prm-search-exploits-verifier (evidence+) attached from Snell et al. on test-time compute; statement unchanged
+- 2026-11-16 b16: hack-penalty-prevented-hacking (evidence-) attached and bound line from the reward-hacking generalization paper; statement softened from 'it stops seeing' to 'it can stop seeing', since a classifier penalty in the reward prevented hacking there

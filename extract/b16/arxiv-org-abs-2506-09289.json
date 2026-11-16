@@ -1,0 +1,101 @@
+{
+ "source": "notes/items/arxiv-org-abs-2506-09289.md",
+ "in_scope": true,
+ "summary": "Study note on UTBoost (ACL 2025), which augments SWE-Bench tests with generated cases and fixes its log parsers, exposing wrong patches marked as passing.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Augmenting SWE-Bench's original tests exposed wrong patches that had passed: 170 of 599 in Lite (28.4%) and 92 of 584 in Verified (15.7%); 36 instances had insufficient tests.",
+   "quote": "Augmented tests exposed wrong patches that had passed: 170 of 599 in Lite (28.4%) and 92 of 584 in Verified (15.7%).",
+   "limits": "Works only where some agent already passed; one model (GPT-4o); every flag needs human confirmation.",
+   "candidates": [
+    "strengthened-tests-reject-passing-patches",
+    "measure-checker-on-a-panel",
+    "swe-bench-passes-leak-or-weak",
+    "post-cutoff-passes-mostly-wrong"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The grading pipeline's log parsers misread results on about 54% of annotated instances, hiding 64 more wrong patches in Lite and 79 in Verified, an error source as large as weak tests.",
+   "quote": "Parser errors affected about 54% of annotated instances and hid 64 more wrong patches in Lite and 79 in Verified.",
+   "limits": "Per-repo regex parsers of about 23 lines; specific to SWE-Bench's harness.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "conflicting-status-to-error-bucket",
+    "text-log-parsing-misattributes",
+    "silent-instrument-errors"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In total 176 wrong patches in Lite and 169 in Verified had been marked passing; correcting them changed leaderboard ranks for 40.9% of Lite and 24.4% of Verified entries.",
+   "quote": "In total, 176 wrong patches in Lite and 169 in Verified had been marked as passing. Leaderboard ranks changed for 40.9% of Lite entries and 24.4% of Verified entries.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "strengthened-tests-reject-passing-patches",
+    "small-gaps-need-intervals",
+    "published-scores-above-reruns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Differential (intramorphic) oracle: run extra tests on the reference fix and on each passing candidate, compare test-name-to-status maps, and flag any difference; the reference is the oracle, so no LLM judge is needed.",
+   "quote": "It runs the augmented tests on the gold patch and on each agent patch that already passed. It parses both logs with the per-repo parser and compares the test-name-to-status maps.",
+   "limits": "Flags still need human confirmation that the original tests were inadequate.",
+   "candidates": [
+    "four-cell-test-outcomes",
+    "measure-checker-on-a-panel",
+    "second-implementation-differs-on-purpose",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade from structured, machine-readable test output rather than regex over logs, and check every expected test name appears exactly once; a missing or extra name fails loudly, not as a pass.",
+   "quote": "The grader should also check that every expected test name appears exactly once. A missing or extra name should fail the run loudly, not count as a pass.",
+   "limits": "Recommendation drawn from the paper's parser finding; not tested by the authors.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "grader-surfaces-uncertainty",
+    "results-via-file-not-stdout",
+    "conflicting-status-to-error-bucket",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parser repair: keep a queue of recent log lines and, when a match is not a valid test name, search backward for the real one, fixing names that span lines or carry docstring messages.",
+   "quote": "The fix keeps a queue of recent log lines. When a match is not a valid test name, it searches backward through the queue for the real one.",
+   "limits": null,
+   "candidates": [
+    "text-log-parsing-misattributes",
+    "conflicting-status-to-error-bucket",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test-generation prompt that first judges whether the existing tests cover the issue, then adds tests for the gaps and may not remove any.",
+   "quote": "asks it to judge whether the original test patch covers the issue first. Then it adds tests and must not remove any.",
+   "limits": "No ablation of this step; effect unmeasured.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "checker-sees-intent-not-code",
+    "deletion-ledger"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Test generation sampled once at temperature 0 and 20 times each at 0.8, 0.9 and 0.99; higher temperatures found extra cases, at about $1.60 per instance and about 300 server hours of evaluation.",
+   "quote": "They report that the higher temperatures found extra cases.",
+   "limits": "Not quantified in the note; buys recall with cost.",
+   "candidates": [
+    "output-vote-filter",
+    "cost-beside-accuracy",
+    "temperature-zero-answers-flip"
+   ]
+  }
+ ]
+}

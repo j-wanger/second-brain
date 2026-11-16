@@ -1,0 +1,130 @@
+{
+ "source": "notes/items/arxiv-org-abs-2506-13131.md",
+ "in_scope": true,
+ "summary": "Study note on DeepMind's AlphaEvolve paper (an LLM-driven evolutionary code search scored by automatic evaluators), read with the OpenEvolve reimplementation.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A loop where an LLM proposes code diffs, a deterministic evaluator scores them, and good programs feed the next prompt finds results a single model call cannot, provided the evaluator is cheap, automatic and hard to game.",
+   "quote": "The real claim is that a loop of \"LLM proposes a diff, a deterministic evaluator scores it, good programs feed the next prompt\" finds results a single model call cannot",
+   "limits": "Domains are short programs with precise numeric scores, not multi-file agent work.",
+   "candidates": [
+    "search-from-an-archive",
+    "self-correction-needs-external-signal",
+    "deterministic-baseline-first",
+    "search-on-denser-proxy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Results: on 50+ math problems it matched the best known ~75% of the time and improved ~20%; 0.7% of Google fleet compute recovered; 23% kernel speedup, 1% Gemini training time.",
+   "quote": "on 50+ math problems it matched the best known ~75% of the time and improved ~20%; 0.7% of Google fleet compute recovered by a Borg heuristic; 23% kernel speedup, 1% Gemini training time.",
+   "limits": "Every result has a machine-checkable score; transfer to coding agents is inferred, not shown.",
+   "candidates": [
+    "search-from-an-archive",
+    "binary-score-search-random"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablations: removing evolution, prompt context, meta-prompt evolution, full-file evolution, or the large model each hurt.",
+   "quote": "removing evolution, prompt context, meta-prompt evolution, full-file evolution, or the large model each hurt. The text gives no numbers",
+   "limits": "Magnitudes only in a figure; not checked.",
+   "candidates": [
+    "ablation-ladder",
+    "search-from-an-archive",
+    "single-harness-changes-shift-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluation cascade: tests of rising cost, where a candidate must clear each threshold before the next, so expensive evaluation is spent only on promising candidates.",
+   "quote": "a cascade of tests of rising cost; a candidate must clear each threshold before the next.",
+   "limits": null,
+   "candidates": [
+    "staged-evaluation",
+    "validity-gate-before-scoring",
+    "grading-cascade",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Optimizing several metrics together often helped the single metric of interest, because it kept more diverse good programs.",
+   "quote": "Multiple metrics are optimized together; the paper reports this often helps the single metric of interest because it keeps more diverse good programs.",
+   "limits": "Reported by the authors; no numbers in the note.",
+   "candidates": [
+    "search-from-an-archive",
+    "no-weighted-composite-score",
+    "joint-cost-search-cuts-cost",
+    "pareto-parent-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Program database mixing MAP-Elites (best program per cell of a feature grid) and islands (separate populations with occasional migration).",
+   "quote": "a mix of MAP-Elites (best program per cell of a feature grid) and islands (separate populations with occasional migration).",
+   "limits": "Built for thousands of cheap samples.",
+   "candidates": [
+    "search-from-an-archive",
+    "archive-beats-greedy-search",
+    "pareto-parent-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Meta-prompt evolution: the LLM also proposes instructions and context, co-evolved in their own database and scored by the same fixed evaluator.",
+   "quote": "Meta-prompt evolution: the LLM also proposes instructions and context, which are co-evolved in their own database.",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "select-changes-with-the-deployed-agent",
+    "raw-traces-beat-summaries-for-optimizer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prompts carry several past programs with their scores plus the rendered evaluation output (stderr, logs) of earlier candidates.",
+   "quote": "each prompt holds several past programs from the database with their scores, system instructions, optional fixed context (equations, literature), rendered evaluation output, and randomly chosen template variants.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "raw-traces-beat-summaries-for-optimizer",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Model ensemble: a cheap fast model for volume and a stronger model for rarer, better proposals.",
+   "quote": "A model ensemble: Gemini 2.0 Flash for volume, Pro for rarer, better proposals.",
+   "limits": null,
+   "candidates": [
+    "weak-primary-cannot-escalate",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When measuring prompt or context variants, avoid random template formatting and free-form rewrites: they add noise to the measured thing and break attribution of a gain to one change.",
+   "quote": "Random template variants add noise to exactly the thing we measure.",
+   "limits": "The note's own judgement; unmeasured.",
+   "candidates": [
+    "ablation-ladder",
+    "one-change-per-variant",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An LLM judge that adds scores or discards candidates in a search loop invites judge-gaming; keep scoring deterministic.",
+   "quote": "The paper lets an LLM judge add scores or discard candidates. That conflicts with deterministic checks at boundaries and invites judge-gaming.",
+   "limits": "The note's judgement; unmeasured.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "rl-attacker-games-rater",
+    "deterministic-baseline-first",
+    "independent-verifier"
+   ]
+  }
+ ]
+}
