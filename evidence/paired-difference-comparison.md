@@ -11,10 +11,11 @@ Score both systems on the same items and take the interval of the per-item diffe
 - notes/items/arxiv-org-abs-2411-00640.md: Adding Error Bars to Evals, Section 4.2 and Equation 8; paired variance drops by 2 Cov(x_A, x_B)/n
 - notes/items/gh-intel-dokimi.md: dokimi runs one question set with and without one context layer, grades both the same way and reports the paired delta per model, with Holm or BH correction across arms sharing one baseline
 - notes/items/anthropic-com-research-statistical-approach-to-model-evals.md: the post's summary: frontier models correlate 0.3 to 0.7 per question, so pairing shrinks the error a lot
-- notes/items/arxiv-org-abs-2410-03492.md: the note prefers a paired test on shared items over the paper's unpaired t-test on per-run means, needing fewer runs (unmeasured)
+- notes/items/arxiv-org-abs-2410-03492.md, notes/items/arxiv-org-abs-2602-07150.md: each note prefers a paired test on shared items over its paper's unpaired test on per-run means, needing fewer runs (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Adding Error Bars to Evals
 - 2026-11-16 b8: Sources line from dokimi; statement unchanged
 - 2026-11-16 b15: Sources line from Anthropic's statistical-evals post
 - 2026-11-16 b16: Sources line from the benchmark-nondeterminism study; statement unchanged
+- 2026-11-16 b17: On Randomness in Agentic Evals added to the 2410-03492 Sources line (body at cap); statement unchanged

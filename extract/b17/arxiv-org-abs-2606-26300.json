@@ -1,0 +1,139 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-26300.md",
+ "in_scope": true,
+ "summary": "Qwen team field report on building rewards for coding-agent RL: every verifier is a proxy for intent, with a shortcut taxonomy, a trajectory monitor, interactive judges and evaluator-agent failure modes.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Every verifier is a proxy for intent and must be rebuilt as the policy gets stronger; no current verifier is at once scalable, faithful and robust.",
+   "quote": "every verifier is a proxy for intent, and it has to be rebuilt as the policy gets stronger. They grade verifiers on scalability, faithfulness and robustness, and say no current verifier has all three.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "independent-verifier",
+    "keep-detectors-out-of-the-objective",
+    "blind-spot-grows-with-maker"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A test that fails before the fix and passes after proves the task runs and discriminates, not that the tests match the instruction.",
+   "quote": "A verifier is accepted only if it fails before the fix and passes after it. The authors say this proves the task runs and discriminates, not that the tests match the instruction.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "checker-sees-intent-not-code",
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An agentic judge of instruction-test alignment scored F1 about 75-81 versus 91-95 for instruction clarity; giving the judge the gold patch raised recall.",
+   "quote": "Alignment is the hard one (F1 about 75-81 vs 91-95 for clarity, Table 1). Giving the judge the gold patch raised recall.",
+   "limits": "Internal Qwen data.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "quote-bound-judgment"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tasks no agent solves hold far more low-quality tasks: unsolved is partly a broken task, not a hard one.",
+   "quote": "zero-solve tasks hold far more low-quality tasks. \"Unsolved\" is partly \"broken task\", not \"hard task\".",
+   "limits": null,
+   "candidates": [
+    "agent-auditors-undercount-broken-tasks",
+    "check-the-scoring-instrument",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit runs against a seven-part shortcut taxonomy, each with observable trajectory evidence: artifact retrieval, external fix lookup, harness tampering, test-oracle tampering, visible-test overfitting, evaluator-aware patching, repository-history mining.",
+   "quote": "a seven-part taxonomy of shortcut behaviors, each with observable trajectory evidence.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "bound-eval-sandbox-by-information",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After the sandbox was hardened, only solution artifact retrieval still raised success (72% vs 60% resolved).",
+   "quote": "after the sandbox was hardened, only artifact retrieval still raised success (72% vs 60% resolved).",
+   "limits": "Internal checkpoints and benchmarks.",
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A trajectory pattern monitor that removes reward from matching rollouts, with a reviewer adding patterns each interval, cut hacked-resolved from 28.6% to 0.6% and raised clean-resolved from 40.2% to 60.5%.",
+   "quote": "Table 3: hacked-resolved fell from 28.6% to 0.6% on average, and clean-resolved rose from 40.2% to 60.5%.",
+   "limits": "Internal checkpoints; the monitor is used inside the reward.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "monitor-pressure-hides-hacks",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In unmonitored training, raw pass rate kept rising while clean pass rate collapsed late.",
+   "quote": "The paper reports raw pass rate rising while clean pass rate collapsed late in unmonitored training (Figure 5).",
+   "limits": null,
+   "candidates": [
+    "green-steps-or-the-agent-cheats",
+    "preregister-runs-keep-failures",
+    "feedback-raises-gaming"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Static rubric judges of frontend work were gamed by longer CSS and JS; an interactive judge that plans actions, has Playwright execute them and scores the recorded trace was not gamed this way.",
+   "quote": "Static rubric judges were gamed by longer CSS and JS output. An interactive judge plans an action list in one pass, then Playwright runs it and records a trace.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "probe-backed-critic",
+    "end-state-equals-goal-state"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A model evaluator agent read code but ran nothing, skipped end-to-end checks, read too much code, and confused roles: it fixed the generator's code, ran the repo's own tests, and argued for the generator.",
+   "quote": "The evaluator read code but ran nothing. It skipped end-to-end checks. It mixed up roles: it fixed the generator's code, ran the repo's own tests instead of writing its own, and argued for the generator.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "grade-by-world-evidence",
+    "probe-backed-critic"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An evaluator prompt with exhaustive prohibitions scored worse than a moderate one.",
+   "quote": "A final version with exhaustive prohibitions scored worse than the moderate one.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "obligations-before-prohibitions",
+    "workflow-prompt-hurt"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Choose an evaluator's metric by its use: filtering needs few false positives, a small candidate pool also needs few false negatives, and RL needs good ranking and score spread.",
+   "quote": "the right evaluator metric depends on use. Filtering needs few false positives. A small candidate pool also needs few false negatives. RL needs good ranking and score spread.",
+   "limits": null,
+   "candidates": [
+    "place-checks-by-false-positive-bar",
+    "independent-verifier",
+    "measure-checker-on-a-panel"
+   ]
+  }
+ ],
+ "none_reason": null
+}

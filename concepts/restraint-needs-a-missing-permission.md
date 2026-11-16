@@ -14,12 +14,11 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 
 ## Implementations
 - notes/items/arxiv-org-abs-2607-26819.md: RepoComplianceBench types 455 repo rules as refuse, disclose, verify or handoff and steers four agents by reminder, verbatim quote or one feedback message; the authors read the results as agents following instructions that extend their work, not ones that undo it
-- notes/items/gh-gepa-ai-gepa.md: write isolation between GEPA's concurrent agent proposers is convention only, by the authors' admission (the case to avoid; unmeasured)
 - notes/items/engineering-atspotify-com-2025-12-feedback-loops-background-coding-agents-part-3.md: an unattended migration agent gets one job and few tools: verify, a git tool that cannot push, and allowlisted shell; pushing stays outside the agent (unmeasured)
 - notes/items/arxiv-org-abs-2603-03456.md: a rule telling the agent to do less than its training pushes it to do is the kind that erodes over a session, so it belongs in a tool first (the note's inference)
 - notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md: a repo's only defences against test deletion are prose rules and running all tests, which cannot catch it, since a deleted test cannot fail (the case to avoid)
 - notes/items/arxiv-org-abs-2610-31895.md: ImpasseBench gives a blocked coding agent an escalate tool that ends the run and files a ticket, plus an instruction that handing off is acceptable; tool and instruction tested together
-- notes/items/gh-openai-openai-agents-python.md: remote mounts get a command allowlist (ls, cat, rg and similar), so other commands are simply unavailable there (unmeasured)
+- +4 more like these: notes/items/gh-gepa-ai-gepa.md (proposer write isolation by convention only, case to avoid); notes/items/arxiv-org-abs-2604-25850.md (rollback by prompt, case to avoid); notes/items/gh-openai-openai-agents-python.md (command allowlist on remote mounts, unmeasured); notes/items/arxiv-org-abs-2603-05344.md (planner schema lacks write tools, unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -33,3 +32,5 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-16 b13: refined with ImpasseBench; escalate-tool-cut-runaway-and-unsafe (evidence+) attached; statement unchanged
 - 2026-11-16 f-b12: do-less-rules-erode-under-pressure also attached as evidence- (verifier b12: Grok drifted away from an add-a-step privacy rule); statement now says "Most agents" so it does not assert the disputed part as settled
 - 2026-11-16 b14: refined with the OpenAI Agents SDK; statement unchanged
+- 2026-11-16 b17: refined with OpenDev (counted line); openai-agents line folded into the count for room, content kept; statement unchanged
+- 2026-11-16 b17: refined with Agentic Harness Engineering (counted line); GEPA line folded into the count for room, content kept; statement unchanged

@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-26294.md",
+ "in_scope": true,
+ "summary": "Paper (Red Queen Gödel Machine) on co-evolving self-improving agents with their learned evaluators, using anchor-gated evaluator replacement and selective invalidation of dependent scores.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A fixed learned judge saturates during self-improvement: a writer under a fixed reviewer ended with all validation papers accepted, far above the human accept rate.",
+   "quote": "a writer under a fixed reviewer ends with all validation papers accepted, far above the human accept rate (App. D.2.1).",
+   "limits": null,
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "self-correction-needs-external-signal",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace an evaluator only when a challenger beats the incumbent on a fixed held-out set with ground-truth labels; the highest lower-bound score wins and ties keep the incumbent.",
+   "quote": "each evaluator slot compares the incumbent against challengers on a fixed held-out set with ground-truth labels",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag every score record with the evaluator versions that affected it; when one changes, invalidate only the records that depended on it and re-score lazily.",
+   "quote": "Every utility record carries the set of evaluator slots that affected it. When a slot's evaluator changes, every record that depended on it is invalidated. Records and artifacts that did not depend on it stay.",
+   "limits": null,
+   "candidates": [
+    "propagate-invalidation",
+    "record-harness-version",
+    "pin-metric-tool-version"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without selective erasure, rankings barely move after a judge change and evaluator replacements stop.",
+   "quote": "Without erasure, rankings barely move after a judge change, and replacements stop (Fig. 4, D.2.1).",
+   "limits": null,
+   "candidates": [
+    "propagate-invalidation",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Freeze evaluators and scoring within an epoch and change them only at exponentially spaced checkpoints, keeping total re-scoring linear in budget.",
+   "quote": "Evaluators, workspaces and scoring stay frozen inside an epoch. Changes happen only at checkpoints, which are spaced exponentially so total re-scoring stays linear in budget",
+   "limits": "Within-epoch stationarity is weakened by provider model updates.",
+   "candidates": [
+    "record-harness-version",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After an evaluator is replaced, the outputs it accepted become a pool; the next selection rewards evaluators that reject them alongside anchor accuracy.",
+   "quote": "After a replacement, the outputs the displaced evaluator accepted become a pool. The next selection rewards evaluators that reject them, alongside anchor accuracy.",
+   "limits": "Produced a reviewer equally strict on AI and human papers, at some cost to raw accuracy.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "test-defenses-against-adaptive-attackers",
+    "grow-suite-with-discordant-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Co-evolving evaluators gave a DeepSWE held-out pass rate of 82.1% vs 75.0% for the fixed-evaluator baseline at low effort.",
+   "quote": "DeepSWE held-out pass rate 82.1% vs 75.0% for the fixed-evaluator baseline at low effort.",
+   "limits": "External judges are automated panels, some including the system's own reviewer; 20M to 220M tokens per arm; gains mainly at long horizons.",
+   "candidates": [
+    "search-from-an-archive",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Every model reviewer seated before the last accepted nearly every patch, failing or not; only the final reviewer, which applied the patch to a scratch copy with git, separated failing from passing patches.",
+   "quote": "Every DeepSWE reviewer seated before the last accepted nearly every patch, failing or not, so they gave the search almost no signal. Only the final reviewer separated failing from passing patches",
+   "limits": "One search run.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "independent-verifier",
+    "measure-checker-on-a-panel",
+    "probe-backed-critic"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A reviewer wrote its acceptance checklist from the task statement alone before seeing the patch.",
+   "quote": "An earlier one wrote an acceptance checklist from the task statement alone before seeing the patch.",
+   "limits": "One search run; that reviewer still accepted nearly every patch.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "task-statement-without-test-info"
+   ]
+  }
+ ],
+ "none_reason": null
+}

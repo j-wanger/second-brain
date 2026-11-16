@@ -103,3 +103,4 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - triage-doc-lines-after-enforcing: once nana-pi's checks hold a rule, apply delete / pointer / keep to the AGENTS.md lines they cover, and log one JSON line per guard refusal so the move-rules-into-tools search becomes a file read.
 - tag-claims-untrusted-facts-harness: nana-pi's review brief carries CI and check results tagged as harness facts and the builder's or seat's claims tagged untrusted, so the reviewer checks each claim itself.
 - deterministic-baseline-first: nana-pi's cross-family LLM reviewer judges lasting code, so it never closes a lane alone; CI and deterministic checks stay beside it (from Ronacher's The Coming Loop).
+- feature-off-and-outside-baseline-arms: the queued knowledge-lookup trial uses three arms: the lookup tool, the same seat without it, and plain rg over the notes; a note counts as used only when the agent later acts on it.

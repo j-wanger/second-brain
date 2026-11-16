@@ -1,0 +1,93 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-07150.md",
+ "in_scope": true,
+ "summary": "A study note on a paper measuring run-to-run noise in agentic coding evals (60,000 SWE-Bench-Verified trajectories), its sources, and how many runs detect a real gain.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 10 runs, single-run resolution rates spanned 2.2 to 6.0 points between best and worst run, standard deviation 0.7 to 1.8 points, larger than gains papers claim from one run.",
+   "quote": "single-run resolution rates span 2.2 to 6.0 points between the best and worst of 10 runs; standard deviation 0.7 to 1.8 points.",
+   "limits": "SWE-Bench-Verified, 500 tasks, three open models, two scaffolds.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "single-run-cells-flip-both-ways",
+    "harness-pass-rates-indistinguishable"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Temperature 0 never reduced run-to-run spread and sometimes raised it (0.7 at T=0.6 vs 1.2 at T=0).",
+   "quote": "Temperature 0 never reduced the spread and sometimes raised it (Qwen3 on nano-agent: 0.7 at T=0.6, 1.2 at T=0).",
+   "limits": null,
+   "candidates": [
+    "temperature-zero-answers-flip",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Repeated runs diverged early: median first differing token 5 to 9 at default temperature and 32 to 56 at T=0, always within the first 1% of the trajectory; one phrasing change flipped the outcome.",
+   "quote": "Median is token 5 to 9 at default temperature and 32 to 56 at T=0, always inside the first 1% of the trajectory.",
+   "limits": null,
+   "candidates": [
+    "report-repeat-success",
+    "small-gaps-need-intervals",
+    "temperature-zero-answers-flip"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One configuration scored pass@1 34.4, pass@5 52.9 and pass^5 15.5: success on any of 5 runs and on all 5 differ widely from one run.",
+   "quote": "DeepSWE on R2E-Gym: pass@1 34.4, pass@5 52.9, pass^5 15.5.",
+   "limits": null,
+   "candidates": [
+    "report-repeat-success",
+    "pass-hat-k-estimator"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Power analysis: at sigma 1.5 and 80% power, detecting a 2-point gain needs 9 runs per arm, a 1-point gain 36.",
+   "quote": "At sigma 1.5 and 80% power, detecting 2 points needs 9 runs per arm, 1 point needs 36.",
+   "limits": "Unpaired test on run-level means; ignores that both arms see the same tasks.",
+   "candidates": [
+    "power-before-running",
+    "small-gaps-need-intervals",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When both arms run the same tasks, use a paired test on per-task outcomes; an unpaired test on whole-run means discards the pairing and loses power.",
+   "quote": "It treats the score of each whole run as one sample and ignores that both arms see the same tasks.",
+   "limits": null,
+   "candidates": [
+    "paired-difference-comparison",
+    "discordant-items-test",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Calibrate noise with an A/A run: score the current system against an identical copy on the same items and count discordant cells as the null rate.",
+   "quote": "Score the champion against an identical copy of itself on the same bugs and count discordant cells.",
+   "limits": "Note author's proposal; not measured.",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Any claim that a variant beats the baseline states runs per arm and discordant counts, never a single-run delta.",
+   "quote": "Any claim that variant beats champion states runs per arm and the discordant counts, never a single-run delta.",
+   "limits": null,
+   "candidates": [
+    "significance-in-k-of-n-runs",
+    "small-gaps-need-intervals",
+    "single-run-cells-flip-both-ways"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -9,6 +9,10 @@ Run each task many times; check tasks with zero or low success by hand for ambig
 
 ## Sources
 - notes/items/arxiv-org-abs-2406-12045.md: tau-bench Stage III ran each retail task 40+ times with gpt-4-turbo before rewriting ambiguous tasks
+- notes/items/arxiv-org-abs-2601-11868.md: Terminal-Bench 2.0: several models run each task and a person classifies each failure as capability or task defect; about three reviewer-hours per task
+- notes/items/arxiv-org-abs-2606-26300.md: zero-solve tasks held far more low-quality tasks, so unsolved is partly broken, not hard
 
 ## History
 - 2026-11-16 b13: created from tau-bench
+- 2026-11-16 b17: Sources line from Terminal-Bench 2.0; statement unchanged
+- 2026-11-16 b17: Sources line from The Verification Horizon; statement unchanged

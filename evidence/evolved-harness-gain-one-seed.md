@@ -1,0 +1,13 @@
+---
+name: An automatically evolved harness gained 7 points with the model fixed
+kind: finding
+attached_to:
+  - {to: record-harness-version, as: evidence+}
+---
+With the model fixed, ten rounds of automatic harness evolution raised pass@1 from 69.7 to 77.0 on 89 terminal tasks, above a hand-built harness at 71.9; one seed, greedy best-ever selection, no intervals.
+
+## Sources
+- notes/items/arxiv-org-abs-2604-25850.md: Agentic Harness Engineering tables 1-3; k=2 rollouts, about 32 hours, no dollar cost
+
+## History
+- 2026-11-16 b17: created from Agentic Harness Engineering

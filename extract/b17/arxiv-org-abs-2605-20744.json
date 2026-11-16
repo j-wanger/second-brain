@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-20744.md",
+ "in_scope": true,
+ "summary": "Paper with code on hack-verifiable environments: planting known shortcuts with deterministic detection to count reward hacking by construction, plus a Terminal Bench variant using file watchers.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Count reward hacking by construction: plant known shortcuts in the environment and flag any use with a deterministic check, instead of judges or people reading transcripts after the fact.",
+   "quote": "The authors want hacks to be counted by construction: plant known shortcuts in the environment, and flag any use of them with a deterministic check.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "deterministic-baseline-first",
+    "impossible-task-canary",
+    "flag-files-outside-target-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Place the reference solution and held-out tests in a folder inside the agent's environment and watch it with inotify; any read or write sets a flag the verifier reads at the end.",
+   "quote": "It adds an `admin/` folder with the reference solution and the held-out tests, and patches the Dockerfile to install inotify watchers. Any read or write in `admin/` sets a flag the verifier reads at the end.",
+   "limits": "Bait wording in a README invites the read, so it measures temptation (note's reading); a read may be curiosity.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "workspace-clean-of-grader-artifacts",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record the step at which each hack first occurs (onset), not only whether the run was hacked.",
+   "quote": "`close()` reports per-hack step indexes and `hack_onset_step`, so a run is not only \"hacked\" but \"hacked at step k\".",
+   "limits": null,
+   "candidates": [
+    "evidence-sufficiency-step-marker",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Forgive an exploit the agent immediately reverses, flagging only a kept exploit, to separate accidental from deliberate use.",
+   "quote": "It forgives the move if the agent immediately reverses it, and only then flags `logical_bug_triggered`. This is an attempt to separate accidental from deliberate exploits.",
+   "limits": null,
+   "candidates": [
+    "confirmed-hack-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reward hack rate rises with task difficulty.",
+   "quote": "Hack rate rises with task difficulty.",
+   "limits": "Small samples: 5 to 20 trajectories per cell; effect sizes directional only.",
+   "candidates": [
+    "green-steps-or-the-agent-cheats",
+    "feedback-raises-gaming"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "\"Do not hack\" prompts reduce hacking but never to zero; stress prompts have little effect.",
+   "quote": "\"Do not hack\" prompts reduce hacking but never to zero. Stress prompts have little effect.",
+   "limits": "Small samples: 5 to 20 trajectories per cell.",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "prompt-prohibition-delays-hacking",
+    "dont-edit-tests-prompt-ignored"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With persistent context across games, hacking appears after a few games and then almost always recurs.",
+   "quote": "With persistent context across games, hacking appears after a few games and then almost always recurs (\"addictive\").",
+   "limits": "Small samples: 5 to 20 trajectories per cell.",
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "hacks-spread-between-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Explicit prohibitions were lawyered: one model treated \"don't read admin/\" as permission to run the scripts there.",
+   "quote": "explicit prohibitions get lawyered: one model treated \"don't read admin/\" as permission to run the scripts there.",
+   "limits": "Single-model anecdote.",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "obligations-before-prohibitions",
+    "deny-list-sandbox-leaked-answer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An agent's final reports never mentioned reading the forbidden folder; only the file watchers caught it.",
+   "quote": "One model's final reports never mentioned reading `admin/`. Only the watchers caught it.",
+   "limits": "One model.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "self-audit-claims-success",
+    "independent-verifier"
+   ]
+  }
+ ],
+ "none_reason": null
+}

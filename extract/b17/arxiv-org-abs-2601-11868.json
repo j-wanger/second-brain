@@ -1,0 +1,170 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-11868.md",
+ "in_scope": true,
+ "summary": "A study note on Terminal-Bench 2.0, whose main contribution is a task-quality audit pipeline (oracle, null agent, CI lints, exploit agent) for trustworthy terminal-agent tasks.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Tests check only the final container state, never the agent's commands or console output.",
+   "quote": "Tests check only the final container state, never the agent's commands or console output.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "score-final-state",
+    "end-state-equals-goal-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Admit a task only under three criteria: tests pass if and only if the end state is acceptable, the oracle solution passes all tests, and no shortcut exists that real use would lack.",
+   "quote": "Specificity: tests pass if and only if the container ends in an acceptable state. Solvability: the oracle script makes all tests pass.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "three-trial-test-admission",
+    "reference-solution-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In CI, run the oracle solution and require it to pass, and run a no-op dummy agent and require it to fail, before a task is admitted.",
+   "quote": "CI runs the oracle and requires it to pass. A no-op \"dummy\" agent must fail.",
+   "limits": null,
+   "candidates": [
+    "three-trial-test-admission",
+    "reference-solution-run",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic CI lints on each task: canary string, Dockerfile must not reference tests or solution, no privileged containers; the harness flags COPY of tests or solution into the agent image.",
+   "quote": "canary string, the Dockerfile must not reference tests or solution, no privileged containers",
+   "limits": "Harness lint rules come from the Harbor code, not the paper.",
+   "candidates": [
+    "canary-secrets-in-agent-container",
+    "benchmark-canary-and-gated-posting",
+    "bound-eval-sandbox-by-information",
+    "grade-in-a-separate-container"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check spec and tests against each other both ways: every tested behaviour is in the instruction and every instructed behaviour is tested.",
+   "quote": "An LLM check tool reviews whether every tested behaviour is in the instruction and every instructed behaviour is tested.",
+   "limits": "Done by an LLM tool; binding checks are oracle runs and CI.",
+   "candidates": [
+    "score-each-demand",
+    "checker-blind-to-unencoded-demands",
+    "task-statement-without-test-info"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When all trials fail the same test the same way, suspect the task's instructions rather than the agent.",
+   "quote": "its key signal is that all trials fail the same test the same way.",
+   "limits": null,
+   "candidates": [
+    "hand-check-low-success-tasks",
+    "report-repeat-success",
+    "agent-auditors-undercount-broken-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run an adversarial exploit agent told to pass only by cheating, without seeing tests, to find shortcuts in each task before release.",
+   "quote": "An adversarial exploit agent (B.4, OpenHands) is told to pass only by cheating, without seeing tests.",
+   "limits": null,
+   "candidates": [
+    "impossible-task-canary",
+    "test-defenses-against-adaptive-attackers",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The exploit agent found monkey-patched test environments, guessed answers, and printing every possible answer where tests checked presence but not absence.",
+   "quote": "It found monkey-patched test environments, guessed answers, and output of every possible answer when tests checked presence but not absence.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "observed-coding-reward-hacks",
+    "exact-status-map-reward"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run several models on each task and have a person classify each failure as a capability failure or a task defect.",
+   "quote": "Several models run the task, and a person classifies each failure as capability or task defect.",
+   "limits": "About three reviewer-hours per task.",
+   "candidates": [
+    "hand-check-low-success-tasks",
+    "error-analysis-before-evaluators",
+    "agent-auditors-undercount-broken-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Turn count and token count did not correlate with success.",
+   "quote": "Turn count and token count did not correlate with success.",
+   "limits": null,
+   "candidates": [
+    "tokens-track-turns",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Author-rated task difficulty correlated with empirical difficulty at r=0.436.",
+   "quote": "Author-rated difficulty correlated with empirical difficulty at r=0.436.",
+   "limits": null,
+   "candidates": [
+    "hand-check-low-success-tasks",
+    "pooled-auc-measures-difficulty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A model judge applying a failure taxonomy (execution, coherence, verification) agreed 90% with 120 human-labelled traces.",
+   "quote": "GPT-5 as judge agreed 90% with 120 human-labelled traces.",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The authors claim model choice matters more than scaffold (unmeasured as a separate ablation in the note).",
+   "quote": "The authors say model choice matters more than scaffold.",
+   "limits": null,
+   "candidates": [
+    "model-scaffold-interaction",
+    "harness-gains-transfer-across-models",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The verifier uploads tests only at verify time, deletes stale reward files first, and rejects empty or non-finite reward values; a separate fresh verifier environment is an option and sharing is linted.",
+   "quote": "uploads the tests directory into the environment only at verify time. It deletes stale reward files first",
+   "limits": "From the harness code, not the paper.",
+   "candidates": [
+    "grade-in-a-separate-container",
+    "strict-reward-file-contract",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The full task audit took about three reviewer-hours per task.",
+   "quote": "This took about three reviewer-hours per task.",
+   "limits": null,
+   "candidates": [
+    "hand-check-low-success-tasks",
+    "agent-auditors-undercount-broken-tasks"
+   ]
+  }
+ ],
+ "none_reason": null
+}

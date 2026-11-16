@@ -8,6 +8,8 @@ Run each generated test on the buggy original and on a reference: fails buggy an
 
 ## Sources
 - notes/items/arxiv-org-abs-2412-14137.md: the paper's oracle design; the last cell is hidden by a pure kill count
+- notes/items/arxiv-org-abs-2603-23448.md: c-CRAB sends a missed comment-to-test back with its cell named (passes both, inverted, fails both, crashes instead of asserting), up to three tries
 
 ## History
 - 2026-11-16 b10: created from the test-generator design-choices preprint
+- 2026-11-16 b17: Sources line from c-CRAB; statement unchanged

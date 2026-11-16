@@ -19,6 +19,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench's grader later dropped a union-merge fallback that "rewards lucky non-overlap", so published numbers and the current grader differ (from code comments, unmeasured)
 - notes/items/gh-carlrannaberg-claudekit.md: parallel stop hooks rewrite one stats file and can lose counts; a debounce kept in a process field never applies since each hook is a new process (inferred from code)
 - notes/items/arxiv-org-abs-2508-13144.md: the released quick-start computes signal with standard deviation and pools checkpoint noise across models, so its table is not the paper's metric (code read, not run; the case to avoid)
+- notes/items/arxiv-org-abs-2602-23866.md: SWE-rebench V2's grading image runs its install step as `( cmd ) || true`, which hides install failures (the case to avoid)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -55,3 +56,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b16: refined with Signal and Noise; statement unchanged
 - 2026-11-16 b16: cost-instrument-errors (evidence+) attached from SWE-Effi; statement unchanged
 - 2026-11-16 b16: env-barriers-in-failures (evidence+) attached from the Holistic Agent Leaderboard; statement unchanged
+- 2026-11-16 b17: refined with SWE-rebench V2; statement unchanged

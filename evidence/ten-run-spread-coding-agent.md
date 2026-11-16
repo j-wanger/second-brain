@@ -1,0 +1,13 @@
+---
+name: Single runs of one coding agent spread by several points
+kind: finding
+attached_to:
+  - {to: small-gaps-need-intervals, as: evidence+}
+---
+Across 10 runs on 500 tasks, single-run resolution rates spanned 2.2 to 6.0 points between best and worst run, standard deviation 0.7 to 1.8 points: as large as gains papers claim from one run.
+
+## Sources
+- notes/items/arxiv-org-abs-2602-07150.md: Table 1, three open models, two scaffolds, 60,000 trajectories
+
+## History
+- 2026-11-16 b17: created from On Randomness in Agentic Evals

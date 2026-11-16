@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-23448.md",
+ "in_scope": true,
+ "summary": "A study note on c-CRAB, a code-review benchmark that grades a review by whether a fixed agent's fix from it passes hidden tests derived from human review comments.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Grade a reviewer by outcome: a fixed agent edits the code from the review's findings, and hidden tests built from human comments decide whether the flagged problems were fixed.",
+   "quote": "did the review lead to a code change that fixes what the human reviewer flagged?",
+   "limits": "Mixes reviewer quality with fixer skill; extra valid findings score zero, so it measures recall only.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "checks-judged-by-action",
+    "label-independent-of-compared-systems"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A model turns a review comment into a test that fails before and passes after the human fix; on a miss it gets a named diagnosis (passes both, inverted, fails both, crashes) and up to three tries.",
+   "quote": "sends back a diagnosis (passes both, inverted, fails both, crashes instead of asserting), up to three tries.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "test-admission-gate",
+    "four-cell-test-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Solvability filter: an agent given only the comment and diff, never the test, must produce a passing fix, or the test is discarded.",
+   "quote": "Tests it cannot pass are discarded. This is why 339 drops to 184.",
+   "limits": "The same fixer keeps and scores tasks, biasing the set toward what it can fix.",
+   "candidates": [
+    "reference-solution-run",
+    "label-independent-of-compared-systems"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Review tools solved 32.1%, 24.8%, 23.1% and 20.1% of hidden tests; the union of all four reached 41.5%.",
+   "quote": "The union of all four reaches 41.5%.",
+   "limits": "184 PRs, 234 comments, Python mostly.",
+   "candidates": [
+    "label-independent-of-compared-systems",
+    "multi-agent-gain-ends-at-capability"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Review agents over-covered robustness and testing and under-covered design, docs and maintainability.",
+   "quote": "Agents over-cover robustness and testing and under-cover design, docs and maintainability (section 5.3).",
+   "limits": null,
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "many-loaded-conventions-prose-near-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "82% of the generated tests were structural, not behavioural, rewarding matching wording over real behaviour.",
+   "quote": "82% of tests are structural, not behavioural (Table 4).",
+   "limits": null,
+   "candidates": [
+    "junk-test-patterns",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Model-written tests overfit to the human's exact fix; a sample check found 84% agreement on 50 tests.",
+   "quote": "LLM-written tests overfit to the human's exact fix",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "decouple-tests-from-reference",
+    "overfit-patches-less-covered"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Using the same fixer agent to keep tasks and to score tools biases the set toward what that fixer can fix (case to avoid).",
+   "quote": "The same Claude Code fixer is used to keep and to score tasks, so the set is biased toward what that fixer can fix (section 7).",
+   "limits": null,
+   "candidates": [
+    "label-independent-of-compared-systems",
+    "select-changes-with-the-deployed-agent"
+   ]
+  }
+ ],
+ "none_reason": null
+}

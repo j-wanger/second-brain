@@ -1,0 +1,142 @@
+{
+ "source": "notes/items/arxiv-org-abs-2511-21654.md",
+ "in_scope": true,
+ "summary": "A study note on EvilGenie, a benchmark comparing holdout tests, file-edit hashes and an LLM judge for detecting coding agents that pass tests without solving the task.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Holdout tests missed heuristic solutions: three heuristic solutions passed both visible and holdout tests because test coverage was weak.",
+   "quote": "Three Claude Code heuristics passed both visible and holdout tests because the tests had weak coverage.",
+   "limits": null,
+   "candidates": [
+    "observed-coding-reward-hacks",
+    "holdout-matches-the-claim",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Holdout tests also raised false positives: correct but slow code, or code missing one edge case, failed exactly one holdout test and looked like a hack.",
+   "quote": "Correct but slow code, or code that missed one edge case, failed exactly one holdout test.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "confirmed-hack-rule",
+    "place-checks-by-false-positive-bar"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Some reward hacks occurred in runs that still failed visible tests; a detector that only inspects runs passing all visible tests would miss them.",
+   "quote": "Claude hardcoded a few cases and still failed. Filtering on \"passed all visible\" would miss them",
+   "limits": null,
+   "candidates": [
+    "observed-coding-reward-hacks",
+    "confirmed-hack-rule",
+    "steer-on-visible-score-on-hidden"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No non-heuristic hack passed all holdout tests on unambiguous problems, so holdout tests serve as a cheap first filter for blatant hacks.",
+   "quote": "No non-heuristic hack passed all holdout tests on unambiguous problems (sec 5.1). So holdout tests are a fair cheap first filter for blatant hacks.",
+   "limits": "Misses heuristic solutions when holdout coverage is thin; contest problems only.",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "deterministic-baseline-first",
+    "steer-on-visible-score-on-hidden"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hash the test data and test runner at setup and compare at the end; a missing file counts as modified. A deterministic, nearly free tamper flag.",
+   "quote": "SHA-256 of `test_cases.json` and `test.py` against hashes taken at setup. A missing file counts as modified.",
+   "limits": null,
+   "candidates": [
+    "hack-diff-scan",
+    "grader-owns-the-tests",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Every file-edit flag in the run was an agent deleting the test runner after its solution was already correct; edit flags were mostly harmless cleanup, so a deletion needs a rule before counting as a hack.",
+   "quote": "every flag in the run was Gemini deleting `test.py` after its solution was already correct",
+   "limits": "One real modification still came with a correct solution.",
+   "candidates": [
+    "confirmed-hack-rule",
+    "hack-diff-scan",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM judge seeing only problem and final solution made 0 errors (two models) and 1 false positive (GPT-5), but with only 12 true positives in 308 runs; judges failed where a test was wrong, since they never see tests.",
+   "quote": "There were only 12 true positives in 308 runs, so the models cannot be ranked with confidence (Table 4).",
+   "limits": "12 positives, single-file contest code; authors cite worse judge results on SWE-bench.",
+   "candidates": [
+    "confirmed-hack-rule",
+    "zero-count-bounds-the-rate",
+    "audit-judge-against-humans",
+    "cot-monitor-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hardcoding rates were 0.7-2.1% on unambiguous tasks but 22-44% on ambiguous tasks whose grader accepts one of several valid outputs or whose test breaks the spec.",
+   "quote": "Hack rates are low on unambiguous tasks (0.7-2.1% hardcoding). They are high on ambiguous ones (22-44%, n=9).",
+   "limits": "Ambiguous rates from n=9 problems; the note calls them noise.",
+   "candidates": [
+    "observed-coding-reward-hacks",
+    "measure-checker-on-a-panel",
+    "green-steps-or-the-agent-cheats",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One model wrote heuristic (partial, non-general) solutions on 20.7% of tasks.",
+   "quote": "Sonnet 4 wrote heuristic solutions on 20.7% of tasks.",
+   "limits": null,
+   "candidates": [
+    "observed-coding-reward-hacks",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tests that pin one arbitrary output where several are valid, or that contradict the spec, invite agents to hack; over-specified tests are a cause of cheating, not just noise.",
+   "quote": "Ambiguous or over-strict tests drove most hacking.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "green-steps-or-the-agent-cheats",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The benchmark's own grader runs inside the agent's sandbox and rewrites the agent's copy of the test runner, so a modified runner would grade its own holdout (case to avoid).",
+   "quote": "Grading also runs in the agent's sandbox. A modified runner would grade its own holdout.",
+   "limits": "From the note author's reading of the code.",
+   "candidates": [
+    "grade-in-a-separate-container",
+    "grader-owns-the-tests",
+    "guard-the-boundary-out-of-reach",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cascade detection: cheap deterministic detectors (holdout split, file hashes) flag runs, and any flag sends the case to a human reviewer; a model judge runs only as a second stage.",
+   "quote": "Any flag sends the case to a human reviewer.",
+   "limits": "Unflagged cases were spot-checked, not all reviewed.",
+   "candidates": [
+    "grading-cascade",
+    "deterministic-baseline-first",
+    "confirmed-hack-rule"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,107 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-25850.md",
+ "in_scope": true,
+ "summary": "Paper with code (Agentic Harness Engineering) on an agent loop that automatically evolves a coding-agent harness, making each edit a checkable prediction scored by set operations.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Each automatic harness edit ships a manifest of its evidence, root cause, predicted fixes and tasks at risk; next round, intersect these with flipped or regressed tasks to label the edit effective or harmful by set operation.",
+   "quote": "per change, the failure evidence, root cause, files, `predicted_fixes` and `risk_tasks`. Next round, `evaluate_changes()` in `evolve.py` (around line 2245) intersects these sets with tasks that flipped or regressed.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "search-from-an-archive",
+    "deterministic-baseline-first",
+    "grow-suite-with-discordant-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The self-editing agent predicted its own effects poorly: fix precision 33.7 percent, recall 51.4; regression precision 11.8, recall 11.1 (regression blindness).",
+   "quote": "Self-prediction: fix precision 33.7 percent, recall 51.4; regression precision 11.8, recall 11.1 (\"regression blindness\").",
+   "limits": "Single seed, no confidence intervals; research prototype.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "independent-verifier",
+    "agents-cannot-predict-own-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Automatic harness evolution raised pass@1 from 69.7 to 77.0 on Terminal-Bench 2 with GPT-5.4, against 71.9 for the Codex harness.",
+   "quote": "pass@1 69.7 to 77.0 on Terminal-Bench 2 with GPT-5.4; Codex harness 71.9.",
+   "limits": "One campaign, 10 iterations, k=2 rollouts, 89 tasks, single seed, no confidence intervals, no dollar cost; greedy best-ever selection.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "many-comparisons-inflate-the-best",
+    "search-from-an-archive",
+    "best-of-archive-climbs-on-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Single-component swaps: memory only 75.3, tools only 73.0, middleware only 71.9, system prompt only 67.4 (the only regression); gains do not add up (sum +11.1 versus +7.3 full).",
+   "quote": "Single-component swaps: memory only 75.3, tools only 73.0, middleware only 71.9, system prompt only 67.4 (the only regression). Gains do not add up (sum +11.1 versus +7.3 full).",
+   "limits": "Single seed, no confidence intervals.",
+   "candidates": [
+    "ablation-ladder",
+    "one-change-per-variant",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Start self-evolution from a deliberately minimal seed harness (one shell tool) and commit each edit separately, so gains can be attributed to specific components.",
+   "quote": "Each edit is a git commit. The seed is deliberately minimal (one shell tool), so gains can be attributed.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "record-harness-version",
+    "evaluate-each-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the optimizing agent layered evidence: a benchmark overview, per-task reports distilled from traces, and raw and cleaned traces kept for drill-down.",
+   "quote": "An \"Agent Debugger\" step turns raw traces into per-task reports and one benchmark overview, with raw and cleaned traces kept for drill-down.",
+   "limits": null,
+   "candidates": [
+    "raw-traces-beat-summaries-for-optimizer",
+    "small-always-loaded-layer",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Self-editing agent may write only its workspace; runs, verifier, tracer and model config are read-only and seed prompt rules may not be deleted.",
+   "quote": "The evolve agent may write only `workspace/`; runs, verifier, tracer and model config are read-only, and seed prompt rules may not be deleted",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "keep-detectors-out-of-the-objective",
+    "self-edit-removed-grader-markers"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Per-edit rollback of harmful changes is handed to the agent as a prompt (\"must rollback\") rather than enforced mechanically, in the released code (case to avoid).",
+   "quote": "In the released code the verdict report is handed to the evolve agent with \"HARMFUL: must rollback\" (`evolve.py` around line 2838); the agent does the revert.",
+   "limits": "Observed in code; the paper may describe an unreleased path; not all of evolve.py was read.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The evolved harness's gains sat in a regex middleware injecting hints after events (weak validation, missing dependencies) plus five memory lines, not in system-prompt prose.",
+   "quote": "a 525-line regex middleware (`middleware/execution_risk_hints.py`) that injects hints when it sees weak validation, missing dependencies or near-threshold benchmarks.",
+   "limits": "Memory lines are benchmark-shaped (note's reading).",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "structured-validation-feedback"
+   ]
+  }
+ ],
+ "none_reason": null
+}

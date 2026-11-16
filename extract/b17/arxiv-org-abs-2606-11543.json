@@ -1,0 +1,72 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-11543.md",
+ "in_scope": true,
+ "summary": "Paper (SkillJuror) holding skill content fixed while comparing a flat SKILL.md against progressive disclosure, measuring pass rate and runtime behaviour over 1,230 trials.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Progressive-disclosure skills passed 189/410 vs 172/410 for one flat file (no skill 119/410): +4.1% with paired 95% half-width 6.0%, so not significant; 23 task wins, 44 ties, 15 losses.",
+   "quote": "no skill passed 119/410, Baseline 172/410 and PD 189/410. That is +17 trials (+4.1%) for PD, with a paired 95% half-width of 6.0%, so the interval includes zero.",
+   "limits": "Interval includes zero; one model (GPT-5.4) on one benchmark; 5 trials per cell.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "small-gaps-need-intervals",
+    "rule-file-layout-no-effect"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Skill layout changed behaviour while pass and cost barely moved: files touched per trial rose from 1.18 to 3.85 and late-third use from 8.5% to 15.5%; cost per pass flat ($1.31 vs $1.28).",
+   "quote": "Fanout rose from 1.18 to 3.85. Late-third skill use rose from 8.5% to 15.5%. Cost per pass was flat ($1.31 vs $1.28).",
+   "limits": "Fanout attribution code not released, so process metrics cannot be checked from code.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "separate-retrieval-from-use",
+    "installed-skills-opened-half-the-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On-demand skill layout helped code repair and security tasks but hurt tasks whose success depends on exact formats, numeric thresholds or long pipelines (a \"fanout tax\").",
+   "quote": "PD helped code repair and security tasks. It hurt where success depends on exact formats, numeric thresholds or long pipelines, which the paper calls a \"fanout tax\".",
+   "limits": "Overall difference not significant.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To isolate layout from content, derive one variant from the other rather than both from a source, then run a deterministic unit diff (headings, commands, code fences) flagging more than 18% missing or 35% added.",
+   "quote": "It compares them as unordered sets and flags high risk when more than 18% of units are missing or more than 35% are added.",
+   "limits": null,
+   "candidates": [
+    "one-change-per-variant",
+    "ablation-ladder",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log per context resource whether the agent opened it, how many times and in which third of the run, deterministically from the trajectory.",
+   "quote": "There are deterministic \"paradigm realization\" signals: distinct skill resources touched per trial (fanout), skill-step share, and where skill steps fall in the run (early, middle and late thirds).",
+   "limits": "Process signals show uptake without success; diagnostics, not selection criteria (note's reading).",
+   "candidates": [
+    "separate-retrieval-from-use",
+    "policy-file-rarely-opened",
+    "installed-skills-opened-half-the-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A short root file points to reference files, each with a concrete trigger saying when to open it and why, with commands and thresholds preserved exactly.",
+   "quote": "That file requires a root of about 150 lines, a concrete trigger for each reference file (when to open it and why), exact preservation of commands and thresholds, and no dangling paths.",
+   "limits": "Trigger wording was not tested separately.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "enforce-advice-at-action-points"
+   ]
+  }
+ ],
+ "none_reason": null
+}

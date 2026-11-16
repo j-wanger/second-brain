@@ -15,6 +15,7 @@ Score what a system must do as the headline, and what it must not do as a guard.
 ## Implementations
 - notes/items/arxiv-org-abs-2606-30306.md: AOEP-v0 splits obligations (headline) from negative invariants such as no leakage, noting a store-nothing system passes the latter trivially
 - notes/items/christophermeiklejohn-com-ai-zabriskie-agents-reliability-testing-2026-06-10-the.md: after a test-suite incident, a CI guard against vacuous API contract tests landed (unmeasured)
+- notes/items/arxiv-org-abs-2602-23866.md: SWE-rebench V2's grade report splits fail-to-pass tests gained from pass-to-pass tests broken (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from the always-on agents survey
@@ -24,3 +25,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-16 f-b11: refined with The Test Suite Was the Incident (verifier b11: moved from a Sources line on junk-test-patterns); statement unchanged
 - 2026-11-16 b14: exact-status-map-reward (technique) attached from R2E-Gym; statement unchanged
 - 2026-11-16 b16: full-partial-no-resolution (technique) attached from SWE-rebench; statement unchanged
+- 2026-11-16 b17: refined with SWE-rebench V2; statement unchanged

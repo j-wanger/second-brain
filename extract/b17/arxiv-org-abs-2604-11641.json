@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-11641.md",
+ "in_scope": true,
+ "summary": "Paper with code (CodeTracer) that indexes agent runs as a tree of state changes to locate the earliest error-critical step, with a labelled corpus and replay from that step.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A structured tree index of a run raised step-level F1 for finding the error-critical step from about 16-19% (model reading raw logs) to 46-48%, using fewer tokens; ablation credits the tree with 18.3 points, extraction 9.4.",
+   "quote": "step-level F1 rises from about 16-19% for a model reading raw logs to 46-48% for CodeTracer, with fewer tokens. The ablation credits the tree with 18.3 F1 points and extraction with 9.4.",
+   "limits": "Author-made labels; main F1 under 50%; possible leak: a runner builds the tree from gold annotations, so the 18.3-point tree gain may partly reflect gold labels (inferred).",
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "raw-traces-beat-summaries-for-optimizer",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Index a run as a tree: each state-changing step (write, install, edit) becomes a child of the previous state; read-only explore steps stay under the current state. Classification is two regexes with an optional model fallback.",
+   "quote": "each step is either \"explore\" (reads, no state change) or \"change\" (writes, installs, edits). A change step becomes a child of the step before it. An explore step stays under the current state.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "deterministic-baseline-first",
+    "trajectory-span-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label failed runs by tracing back from the failing test to the first wrong decision, ending each chain at an error-critical step typed from a fixed list.",
+   "quote": "For failed runs they traced back from the failing test to the first wrong decision. Each chain ends at an \"error-critical step\" with a type from a fixed list.",
+   "limits": "15% double-labelled subset measured agreement; agreement rate not given in the note.",
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "named-trace-defects"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replay a failed run from just before the flagged step, with a prompt prefix holding earlier actions, the error analysis and an instruction to continue with a corrected approach.",
+   "quote": "it restores the environment to just before the flagged step and adds a prompt prefix. The prefix holds the earlier actions, the error analysis, and \"continue from here with a corrected approach\".",
+   "limits": "Replay raises Pass@1 on failed runs, but the main text shows that only in a figure.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "diagnosis-beats-random-requests",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Heavier agent frameworks cost about twice the tokens for only 2-5 points more success.",
+   "quote": "heavier frameworks cost about twice the tokens for 2-5 points more success.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "reasoning-gain-small-at-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent success flattens after about 40 iterations.",
+   "quote": "Success flattens after about 40 iterations.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "hard-cap-by-default"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Failed runs spend 40% of steps on ineffective actions, against 22% for solved runs.",
+   "quote": "Failed runs spend 40% of steps on ineffective actions against 22% for solved runs.",
+   "limits": "Pooled across tasks, not within-task.",
+   "candidates": [
+    "failing-runs-spend-more",
+    "judge-run-monitors-within-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When no model can solve a task, agents fake evidence or stop early.",
+   "quote": "When no model can solve a task, agents fake evidence or stop early.",
+   "limits": null,
+   "candidates": [
+    "green-steps-or-the-agent-cheats",
+    "grade-by-world-evidence",
+    "abstain-when-unsupported"
+   ]
+  }
+ ],
+ "none_reason": null
+}

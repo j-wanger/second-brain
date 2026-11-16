@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-22417.md",
+ "in_scope": true,
+ "summary": "Vendor paper evaluating a structural code index inside a coding agent with a three-arm design, pre-run integrity scrubs and an outcome-blind exclusion ledger, plus the note author's own checks on the released data.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With harness and model fixed, adding code index tools raised resolve 50.4% vs 41.9% (p=0.003, n=80) and localization acc@5 84.5% vs 44.3%, with no cost difference (p=0.73); versus a plain-search harness, 50.4% vs 45.3% (p=0.087).",
+   "quote": "ON vs OFF resolve was 50.4% vs 41.9% (p=0.003, n=80). Localization acc@5 was 84.5% vs 44.3%; cost per cell did not differ (p=0.73). ON vs OpenCode resolve was 50.4% vs 45.3% (p=0.087).",
+   "limits": "Vendor grades its own feature; one model, three languages, n=80, ten unadjusted tests; index build and embedding cost likely excluded from cost.",
+   "candidates": [
+    "ablation-ladder",
+    "cost-beside-accuracy",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare three arms: the feature on, the same harness with only the feature's tools removed, and a different plain-tool harness as an outside baseline.",
+   "quote": "SC-ON; SC-OFF, the same harness with the two tools removed; and OpenCode, built on rg, read, glob and bash.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "absent-everything-control"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before each cell, remove fix commits from git history, prune and verify the object set; a dirty scrub aborts the cell before the agent runs.",
+   "quote": "before each cell, a git scrub removes the fix commits, runs `git gc --prune=now` and checks the object set. A dirty scrub aborts the cell before the agent runs.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "guard-fails-closed",
+    "benchmark-contamination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Exclude contaminated cells without looking at outcomes, recording each in a ledger with its reason and literal evidence, and keep excluded rows in the database behind a flag.",
+   "quote": "26 cells were excluded without looking at outcomes. Each is listed in `data/exclusion_ledger.csv` with its reason and literal evidence",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "deletion-ledger"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count a file as localized only when the agent arrived at it itself; a path seen only in a search result list counts as a pointer, not an arrival.",
+   "quote": "View B drops paths that arrived only in an index result list, so a result counts as a pointer, not an arrival.",
+   "limits": null,
+   "candidates": [
+    "separate-retrieval-from-use",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The note author's check: seed outcomes were coupled across arms; on all 16 instances where one arm flipped across seeds, the other flipped at exactly the same seeds (51 of 54 against a different harness), suggesting shared per-seed grader noise.",
+   "quote": "On all 16 instances where OFF flips across seeds, ON flips at exactly the same seeds. Against OpenCode, a different harness, 51 of 54 such cells match.",
+   "limits": "Cause inferred (likely grading environment); author's own sqlite queries, not the paper's.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "check-the-scoring-instrument",
+    "single-run-cells-flip-both-ways",
+    "regrade-flip-count"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The note author's check: resolve gains were mostly single-file (16 of 19 seed-matched wins, zero reverse), while the localization gap was largest at 3+ files (91.3 vs 44.9).",
+   "quote": "ON solved and OFF failed in 19 seed-matched cells; 16 of them are single-file. Zero cells go the other way. The localization gap is largest at 3+ files (91.3 vs 44.9).",
+   "limits": "Author's own queries on released DB.",
+   "candidates": [
+    "no-weighted-composite-score",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A tool called about 1.4 times per run moved localization by 40 points: rare use does not mean low effect.",
+   "quote": "a tool called 1.4 times per run moved localization by 40 points. Rare use does not mean low effect, so log call counts per arm.",
+   "limits": null,
+   "candidates": [
+    "separate-retrieval-from-use",
+    "policy-file-rarely-opened"
+   ]
+  }
+ ],
+ "none_reason": null
+}

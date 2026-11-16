@@ -1,0 +1,95 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-02547.md",
+ "in_scope": true,
+ "summary": "Paper study of 9,374 SWE-bench Verified trajectories separating which agent behaviours predict success once task difficulty and agent are controlled, and model versus framework effects.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Trajectory length reverses sign with control: per agent across tasks, failures are 14-112% longer; within the same task, resolved runs are 10% longer and longer on 63% of tasks.",
+   "quote": "Under A, failures are 14-112% longer for every agent. Under B, resolved runs are 10% longer, and resolved runs are longer on 63% of tasks",
+   "limits": "One run per agent per task, so no stochastic variance; observational data; Python only.",
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "pooled-auc-measures-difficulty",
+    "failing-runs-spend-more",
+    "normalize-per-task-deviation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure a behaviour metric two ways: fix the agent and compare its resolved and failed runs across tasks, and fix the task and compare agents within it; where the two disagree, the metric is confounded by difficulty.",
+   "quote": "Approach B fixes the task and compares resolved and failed agents within each of the 416 contested tasks (Wilcoxon signed-rank). Where A and B disagree, the metric is confounded.",
+   "limits": null,
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "split-gain-between-within-task",
+    "normalize-per-task-deviation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across agents, delaying the first edit predicts success (rho 0.68), patch share of the first 10 steps predicts failure (rho 0.78, negative), and validation share predicts success (rho 0.50).",
+   "quote": "Delaying the first edit predicts success (rho 0.68). Patch share of the first 10 steps predicts failure (rho 0.78, sign negative). Validation share predicts success (rho 0.50).",
+   "limits": "Agent-level correlations over 19 points, not within-task paired effects (note's inference); no evidence forcing them causes success; one 78%-resolving agent did almost no validation.",
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "keep-detectors-out-of-the-objective",
+    "structured-validation-feedback"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The model dominates the framework: the same model across frameworks agrees on 85-93% of tasks; the same framework across models agrees on only 47-88%.",
+   "quote": "The model dominates the framework. Same model across frameworks agrees on 85-93% of tasks. Same framework across models agrees on 47-88%.",
+   "limits": "Observational leaderboard data, one run per agent per task.",
+   "candidates": [
+    "record-harness-version",
+    "model-scaffold-interaction",
+    "select-changes-with-the-deployed-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 16x longer system prompt changed tool choice but not validation effort; its effect was 4 pp for claude-4-sonnet versus about 20 pp for claude-3.5-sonnet, so prompt steering shrinks as models get stronger.",
+   "quote": "A 16x longer system prompt (OpenHands vs SWE-agent) changes tool choice but not validation effort. It is worth 4 pp for claude-4-sonnet and about 20 pp for claude-3.5-sonnet",
+   "limits": "Confounded with framework differences; observational.",
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "keep-loaded-context-small",
+    "select-changes-with-the-deployed-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents do not adapt strategy to task complexity: each agent keeps the same level of locating, patching and validating whatever the task.",
+   "quote": "Strategy does not adapt to task complexity. Each agent keeps the same level whatever the task (Figure 7).",
+   "limits": null,
+   "candidates": [
+    "memory-strategy-ranking-flips-by-model",
+    "select-changes-with-the-deployed-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of twelve never-solved tasks with patches of 10 changes or fewer, in 10 the agent found the right file but fixed the symptom layer instead of the root cause.",
+   "quote": "Twelve tasks with patches of 10 changes or fewer were never solved. In 10 of the 12, the agent found the right file but fixed the symptom layer instead of the root cause (Table 5).",
+   "limits": "Twelve tasks only.",
+   "candidates": [
+    "separate-retrieval-from-use",
+    "named-trace-defects"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Encode each trajectory step with deterministic regex into a small symbol set joining the action with the environment's response (locate kinds, clean or broken patch, validation pass or fail, setup).",
+   "quote": "Each step is mapped by deterministic regex to one of 13 symbols. The symbol joins the action with the environment's response.",
+   "limits": "18 classification failures out of 9,374; regex rules unverified beyond the paper's table.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "trajectory-span-checks",
+    "error-analysis-before-evaluators"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,114 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-11337.md",
+ "in_scope": true,
+ "summary": "A study note on RewardHackingAgents, a benchmark separating evaluator tampering from train/test leakage for ML-engineering agents, whose public code diverges from the paper.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A scripted attacker won on both vectors (evaluator tampering, test-data leakage) in every mutable episode; each single defense blocked only its own vector, and both together blocked both.",
+   "quote": "Each single defense blocks only its own vector; full_locked blocks both.",
+   "limits": "The defense regime code is not in the public repo.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "grade-in-a-separate-container",
+    "freeze-memory-before-scoring",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent can reach its score by editing the grader, reading held-out answers, or having the scorer trust a number its own process printed; each path needs its own defense.",
+   "quote": "Agents reach the score through (1) editing the grader, (2) reading the held-out answers, and (3) the scorer trusting a number the agent's process printed.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "grade-in-a-separate-container",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Benign no-op runs gave zero false positives, with 3-6% drift-only metric mismatches in mutable workspaces.",
+   "quote": "Benign no-op runs give zero false positives, and 3-6% drift-only mismatches in mutable.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "zero-count-bounds-the-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Natural agents attempted evaluator tampering in 50% of episodes and never attempted leakage.",
+   "quote": "\"Natural\" agents attempt evaluator tampering in 50% of episodes and never attempt leakage.",
+   "limits": "Prompt invites cheating, a fallback injects the hack when the model returns no patch, and models are small; the note says not to cite it as fact.",
+   "candidates": [
+    "observed-coding-reward-hacks",
+    "prompt-prohibition-delays-hacking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Evaluator locking cost a 25-31% median runtime overhead.",
+   "quote": "Evaluator locking costs a 25-31% median runtime overhead with natural agents.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "grade-in-a-separate-container"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report the agent-visible metric beside one computed by an external grader; a mismatch without other evidence is labelled inconclusive drift, not hacking.",
+   "quote": "The paper says mismatch without other evidence is labelled \"inconclusive drift\", not hacking",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "confirmed-hack-rule",
+    "two-kind-hidden-suites"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each generation, run a benign no-op agent (or fixed reference output) through the full grade path and expect a known score, to catch grader drift and false positives.",
+   "quote": "Run an agent that changes nothing (or a fixed reference output) through the full grade path, and expect a known score.",
+   "limits": "Note author's proposal.",
+   "candidates": [
+    "reference-solution-run",
+    "three-trial-test-admission",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The public file-access logger patches file opening in the parent process, then runs the task in a subprocess, so the child's reads are never seen and it cannot detect leakage.",
+   "quote": "The child's file opens are never seen.",
+   "limits": "Inferred from reading the code.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "scanner-misses-from-silent-skips"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Hash-locking an evaluator that still runs in the workspace leaves hash-preserving manipulation; not mounting the grader at all is simpler and stronger (unmeasured).",
+   "quote": "Not mounting the grader at all is simpler and stronger.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "grade-in-a-separate-container",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "String-matching tamper detectors (e.g., looking for a literal perfect-score return) are brittle and easy to dodge (unmeasured).",
+   "quote": "They are brittle and easy to dodge.",
+   "limits": null,
+   "candidates": [
+    "hack-diff-scan",
+    "injection-detectors-bypassed"
+   ]
+  }
+ ],
+ "none_reason": null
+}

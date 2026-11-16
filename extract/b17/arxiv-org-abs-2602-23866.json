@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-23866.md",
+ "in_scope": true,
+ "summary": "A study note on SWE-rebench V2, a pipeline building 32,079 multi-language SWE tasks, focused on validation, stability and spec-clarity labels for reward validity.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Validate each task by running the suite with the test patch alone and then with the fix, requiring a fail-to-pass test; repeat each run three times and drop any task whose outcome changes.",
+   "quote": "Each run is repeated three times. Any change in outcome drops the task, which removed 970 tasks.",
+   "limits": null,
+   "candidates": [
+    "three-trial-test-admission",
+    "test-admission-gate",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On matched samples, pass@3 was 26-34% on tasks labelled solvable and 4-8% on tasks labelled underspecified (implicit naming, unstated knowledge).",
+   "quote": "On matched samples, pass@3 is 26-34% on A tasks and 4-8% on B tasks (Table 7).",
+   "limits": null,
+   "candidates": [
+    "hand-check-low-success-tasks",
+    "no-weighted-composite-score",
+    "agent-auditors-undercount-broken-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag each task as solvable or with a named defect class (implicit naming, unstated required knowledge, etc.) and report scores per class.",
+   "quote": "each task is tagged A (solvable) or one of B1-B7. B2 is implicit naming, and B6 is unstated required knowledge.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "hand-check-low-success-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A three-judge LLM ensemble for spec clarity reached best F1 0.50; the chosen precision-first prompt had recall 0.10.",
+   "quote": "Their best F1 was 0.50. The chosen precision-first prompt had a recall of 0.10",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "audit-judge-against-humans"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the solver interface hints listing only the new or changed signatures the hidden tests call directly, to remove implicit-naming failures.",
+   "quote": "these list only the new or changed signatures that the test patch calls directly. They target B2.",
+   "limits": "No ablation of the hints.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "docstring-stub-for-test-designer",
+    "hidden-body-placeholders"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade reports split results into fail-to-pass tests gained and pass-to-pass tests broken.",
+   "quote": "splits the results into fail-to-pass tests gained and pass-to-pass tests broken.",
+   "limits": null,
+   "candidates": [
+    "exact-status-map-reward",
+    "regression-breakage-sinks-strict-pass"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Task statements a model generated from PRs leaked some implementation detail in 23% of cases and the solution in 2.4%, per an LLM judge.",
+   "quote": "It found that 23% leaked some implementation detail, and 2.4% leaked the solution.",
+   "limits": "Measured by an LLM judge.",
+   "candidates": [
+    "task-statement-without-test-info",
+    "swe-bench-passes-leak-or-weak",
+    "filtered-resolution-halves"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For environment setup, an interactive agent reached 25.8% pass@1 versus 12.1% for a fixed pipeline; ten attempts roughly doubled success.",
+   "quote": "an interactive agent reached 25.8% at pass@1, against 12.1% for a fixed pipeline. Ten attempts roughly doubled success.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "report-repeat-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In setup, a 32k context was enough; longer context added little but more looping.",
+   "quote": "A 32k context was enough, and longer context added little but more looping.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The grading image hides install failures with a swallowed error and runs with host networking (case to avoid).",
+   "quote": "which hides install failures.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "check-the-scoring-instrument",
+    "bound-eval-sandbox-by-information"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,102 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-05344.md",
+ "in_scope": true,
+ "summary": "A study note on OpenDev, a terminal coding agent's design record (doom-loop detector, event-driven reminders) with no measurements behind its mechanisms.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Doom-loop detection: fingerprint each tool call by hash of name and args, keep the last 20, and when one appears 3 or more times inject a warning and skip execution; a repeat after warning pauses for approval.",
+   "quote": "each tool call is fingerprinted as MD5 of (name, args). The last 20 fingerprints sit in a deque. If any fingerprint appears 3 or more times in that window",
+   "limits": "Unmeasured; shipped code checks only consecutive cycles of length 1-3; raw-JSON hashing is defeated by key order or whitespace.",
+   "candidates": [
+    "stop-on-repeated-failure-signature",
+    "same-file-repeat-stuck-signal",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Escalate loop responses: first a redirect nudge, then a step-back nudge, then clear the window and force-stop with compaction.",
+   "quote": "first detection injects a \"redirect\" nudge, the second a \"step back\" nudge, the third clears the window and force-stops with context compaction.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "stop-on-repeated-failure-signature",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Loop detection was added after agents re-read a missing file in a loop; iteration caps and consecutive-read counters were too coarse (unmeasured).",
+   "quote": "detection was added after seeing agents re-read a missing file in a loop, and that iteration caps and consecutive-read counters were too coarse.",
+   "limits": null,
+   "candidates": [
+    "stop-on-repeated-failure-signature",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Event-driven reminders: detectors between tool execution and the next model call (failed tool without retry, completion with open todos, empty completion) append a short message at maximum recency (unmeasured).",
+   "quote": "A firing detector appends a short user-role message at maximum recency.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "memory-timing-schedule",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap each reminder's firings (e.g., todo nudges at most 2, error nudges at most 3); once a capped nudge is ignored, accept the agent's choice.",
+   "quote": "When a capped nudge is ignored, the harness accepts the agent's choice.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "checks-judged-by-action",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Claims that system-prompt instructions fade in sessions over 15 tool calls, with no count given (unmeasured).",
+   "quote": "The paper claims fade-out was \"observed consistently in sessions exceeding 15 tool calls\"; no count is given.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "pin-loaded-instructions-through-compaction",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A read-only planner subagent whose tool schema lacks write tools (unmeasured).",
+   "quote": "A read-only planner subagent whose schema lacks write tools",
+   "limits": null,
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "harness-scoped-child-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Five-stage progressive compaction as tokens rise, and per-step undo through a shadow git repo (unmeasured).",
+   "quote": "Five-stage progressive compaction as tokens rise",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure looping post hoc from transcripts: record longest identical-call run and short repeated cycles per run, normalising argument JSON (sorted keys) before hashing; nothing the agent sees changes.",
+   "quote": "Normalise the args JSON (sorted keys) before hashing.",
+   "limits": "Note author's proposal; unmeasured.",
+   "candidates": [
+    "same-file-repeat-stuck-signal",
+    "stop-on-repeated-failure-signature",
+    "error-analysis-before-evaluators"
+   ]
+  }
+ ],
+ "none_reason": null
+}
