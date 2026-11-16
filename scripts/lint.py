@@ -17,6 +17,14 @@ evid = {k for k, d in V.items() if d.live}
 L = log()
 AG = agreed()
 
+# --- merge damage: a union merge of two lanes that created the same file leaves duplicate keys or conflict markers
+for d in list(C.values()) + list(V.values()) + list(H.values()):
+    head_ = d.text.split('---', 2)[1] if d.text.startswith('---') else ''
+    keys = re.findall(r'^([A-Za-z_]+):', head_, re.M)
+    dup = sorted({k for k in keys if keys.count(k) > 1})
+    if dup: err(d.path, f'duplicate frontmatter keys {dup} (two lanes wrote this file; merge them into one item)')
+    if re.search(r'^(<<<<<<<|>>>>>>>|=======$)', d.text, re.M): err(d.path, 'merge conflict markers')
+
 # --- concepts (ideas)
 def words(s): return len(s.split())
 for s, d in C.items():

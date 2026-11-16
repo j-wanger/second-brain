@@ -60,6 +60,12 @@ elif cmd == 'lane':
     print(json.dumps(out))
 elif cmd == 'merge':
     names = sys.argv[2:]; merged, failed = [], []
+    touched = {}
+    for n in names:
+        mb = sh('git', 'merge-base', 'HEAD', f'lane-{n}').stdout.strip()
+        for l in sh('git', 'diff', '--name-status', mb, f'lane-{n}', '--', 'concepts', 'evidence', 'hubs').stdout.split('\n'):
+            if l.strip(): st, f = l.split('\t', 1)[0], l.split('\t')[-1]; touched.setdefault(f, []).append(f'{n}:{st[0]}')
+    overlap = {f: v for f, v in touched.items() if len(v) > 1}
     for n in names:
         r = sh('git', 'merge', '--no-ff', '-q', '-m', f'merge lane {n}' + TRAILER, f'lane-{n}', check=False)
         if r.returncode: sh('git', 'merge', '--abort', check=False); failed.append({'lane': n, 'why': (r.stdout + r.stderr)[-600:]})
@@ -70,5 +76,5 @@ elif cmd == 'merge':
     for n in merged:
         wt = os.path.join(os.path.dirname(ROOT), 'second-brain-lanes', n)
         sh('git', 'worktree', 'remove', '--force', wt, check=False); sh('git', 'branch', '-D', f'lane-{n}', check=False)
-    print(json.dumps({'merged': merged, 'failed': failed, 'commit': h, 'lint_ok': lint.returncode == 0,
+    print(json.dumps({'merged': merged, 'failed': failed, 'commit': h, 'overlap': overlap, 'lint_ok': lint.returncode == 0,
                       'lint': [l for l in lint.stdout.split('\n') if l.startswith('ERROR')][:30] + lint.stdout.strip().split('\n')[-1:]}))
