@@ -8,6 +8,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 
 ## Ideas
 - bind-check-to-hash
+- check-new-tests-for-flakiness
 - checker-sees-intent-not-code
 - completeness-query-before-work
 - grade-by-world-evidence

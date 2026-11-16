@@ -13,8 +13,10 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 
 ## Implementations
 - notes/items/arxiv-org-abs-2406-12952.md: SWT-Bench compares zero-shot, LIBRO and agent test writers on reproducing reported bugs; the top four methods' solved sets only partly overlap
+- notes/items/docs-datadoghq-com-tests-test-impact-analysis-setup-javascript.md: union runtime-coverage edges with static import-graph edges for test selection, catching tests that build paths in pieces or spawn processes (the note's proposal, unmeasured)
 
 ## History
 - 2026-11-16 b25: created from SWT-Bench; no idea covered combining complementary checkers (review-tools-union-beats-best had been parked on independent-verifier); test-writers-union-beats-best and review-tools-union-beats-best (evidence+) attached
 - 2026-11-16 b25: three-model-union-solved-more (evidence+) attached from TDD-Bench Verified; statement unchanged
 - 2026-11-16 f-b26: union-of-cells-covers-more-bugs (evidence+) attached from PBT-Bench, moved from search-from-an-archive (verifier b26, log 3341); statement unchanged
+- 2026-11-16 b35: refined with the Datadog Test Impact Analysis docs; statement unchanged

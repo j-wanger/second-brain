@@ -22,3 +22,4 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - 2026-11-16 b15: stop-reuse-at-first-input-mismatch (technique) attached from tintinweb/pi-subagents; statement unchanged
 - 2026-11-16 b20: Sources line on stop-reuse-at-first-input-mismatch from OpenEvolve; statement unchanged
 - 2026-11-16 b33: refined with TEBench; statement unchanged; agents-miss-stale-tests attached
+- 2026-11-16 b35: failing-tests-deleted-as-obsolete (evidence+) attached from the test-suite evolution study; statement unchanged

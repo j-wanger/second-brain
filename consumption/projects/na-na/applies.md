@@ -479,3 +479,8 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - ablation-ladder: reject a context variant whose on-request gene the agent never opened, by a trace check before the sign test
 - cost-beside-accuracy: a gene's cost can hide behind a pass score; log tool calls beside bugs caught for stale, at-start and absent gene states
 - build-on-what-the-workspace-holds: a 'harness source on request' context gene lets the agent read its harness's code when unsure how it behaves
+- fixed-boundary-over-approvals: track H should detect contamination from isolation evidence, not command text; a text guard sees strings while scripts go through.
+- bound-eval-sandbox-by-information: planted-bug fixtures must not carry git history holding the clean version; add a .git probe to track H's isolation evidence.
+- measure-checker-on-a-panel: the junk-test-pattern list is a ready rubric for track T test quality beyond mutant kills; an expected value computed by the subject and a negative control passing for an unrelated reason can be checked mechanically.
+- check-new-tests-for-flakiness: run each candidate's tests twice against the correct implementations so flaky agent-written tests do not count as kills in track T.
+- memory-timing-schedule: "files that historically co-change with the one being edited", shown after the first edit, is a possible builder gene for a later track on a real repo with history.

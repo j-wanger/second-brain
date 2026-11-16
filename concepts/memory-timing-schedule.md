@@ -19,7 +19,7 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - notes/items/gh-earendil-works-pi.md: pi exposes schedules as hooks: before every model call, mid-run, after the run or at the next turn (unmeasured)
 - notes/items/code-claude-com-docs-en-scheduled-tasks.md: a recurring instruction file is delivered in full on first delivery, after any edit and after a compaction, and as a one-line pointer otherwise (undocumented)
 - notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: before the agent starts, code runs fetch tools over links in the request to pre-load context (unmeasured)
-- +9 more like these: notes/items/gh-balanov-uncut.md (never compacting is a schedule); notes/items/arxiv-org-abs-2608-14036.md (form confounded with timing); notes/items/gh-controllablemodel-swe-skills-bench.md (skill forced at start only); notes/items/arxiv-org-abs-2605-23657.md (leaderboard scores only the told arm, the case to avoid); notes/items/gh-garrytan-g-harness-evals.md (every turn differs from at start, unmeasured); notes/items/gh-illuin-tech-daedalus.md; notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-letta-ai-letta-code.md
+- +10 more like these: notes/items/gh-balanov-uncut.md (never compacting is a schedule); notes/items/arxiv-org-abs-2608-14036.md (form confounded with timing); notes/items/gh-controllablemodel-swe-skills-bench.md (skill forced at start only); notes/items/arxiv-org-abs-2605-23657.md (leaderboard scores only the told arm, the case to avoid); notes/items/gh-garrytan-g-harness-evals.md (every turn differs from at start, unmeasured); notes/items/gh-illuin-tech-daedalus.md; notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-letta-ai-letta-code.md; notes/items/gh-adamtornhill-code-maat.md
 
 ## History
 - 2026-11-15 b2: created from the memory survey, partial overlap with small-always-loaded-layer
@@ -47,3 +47,4 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-16 b31: recovery-note-after-compaction (technique) attached from Gas Town; statement unchanged
 - 2026-11-16 b31: refined with Letta Code (counted line: reflection off, every 25 steps or on compaction; one older gloss shortened for room, wording only); statement unchanged
 - 2026-11-16 b31: counter-triggered-memory-review (technique) attached from Hermes Agent; statement unchanged
+- 2026-11-16 b35: refined with the Code Maat repo (counted line, path only for room); statement unchanged

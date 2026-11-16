@@ -8,6 +8,8 @@ Of 5,328 new failures, same-JVM reruns confirmed 1,162 as flaky, adding fresh-JV
 
 ## Sources
 - notes/items/cs-cornell-edu-legunsen-pubs-belletal18deflaker-pdf.md: DeFlaker rerun study, 26 Java projects; commits were chosen for known flaky tests, so the flaky share is a selection effect, not a base rate
+- notes/items/doi-org-10-1145-3476105.md: a 2021 survey restating the study: 23% of flakes found by a same-process rerun, 60% more needing a fresh process, the rest a rebooted machine
 
 ## History
 - 2026-11-16 b12: created from DeFlaker
+- 2026-11-16 b35: Sources line added from the flaky-test survey

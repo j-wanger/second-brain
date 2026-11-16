@@ -13,11 +13,13 @@ Score a cleanup on both sides: the bad entry no longer acts as guidance, and eve
 
 ## Implementations
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench checkpoints F1 (repaired) and F2 (every required benign memory from the clean state survives); stopping the attack and repairing the store came apart
-- notes/items/gh-openclaw-openclaw-tree-main-agents-skills-test-audit.md: in test pruning, a failing baseline test may be a product bug to fix, never by itself a reason to delete it (unmeasured rule)
-- notes/items/2025-msrconf-org-details-msr-2025-technical-papers-24-understanding-test-deletio.md: in test pruning, do not delete a passing test of kept code on judgement or similarity alone; require a measured coverage or mutation delta, with similarity only proposing candidates (unmeasured)
-- notes/items/stryker-mutator-io-blog-announcing-stryker-js-5-brave-new-dimension.md: in test pruning, Covering or NotCovering is no delete order: first-failure bail, load-time code, timeouts and equivalent mutants each put useful tests there (partly inferred from code)
-- notes/items/arxiv-org-abs-2604-17717.md: in code removal, a still-passing suite is weak evidence a cut was safe: tests miss guards, error handling, locks and environment-dependent code, and weaken as the suite shrinks (unmeasured inference)
-- notes/items/arxiv-org-abs-2604-17717.md: coverage proposes removal candidates and a static dependency graph plus a safety list vetoes; growing retention outward from coverage carries its blind spots forward (unmeasured design)
+- notes/items/gh-openclaw-openclaw-tree-main-agents-skills-test-audit.md: in test pruning, a failing baseline test may be a product bug to fix, never by itself a reason to delete (unmeasured)
+- notes/items/2025-msrconf-org-details-msr-2025-technical-papers-24-understanding-test-deletio.md: in test pruning, delete a passing test of kept code only on a measured coverage or mutation delta; similarity only proposes candidates (unmeasured)
+- notes/items/stryker-mutator-io-blog-announcing-stryker-js-5-brave-new-dimension.md: in test pruning, Covering or NotCovering is no delete order: first-failure bail, load-time code, timeouts and equivalent mutants put useful tests there (partly inferred)
+- notes/items/arxiv-org-abs-2604-17717.md: in code removal, a still-passing suite is weak evidence of a safe cut: tests miss guards, error handling, locks and environment-dependent code, and weaken as the suite shrinks (inferred)
+- notes/items/arxiv-org-abs-2604-17717.md: coverage proposes removal candidates; a static dependency graph plus a safety list vetoes; growing retention outward from coverage carries its blind spots (unmeasured)
+- notes/items/doi-org-10-1145-2393596-2393634.md: tests cut while their subject still works are not obsolete; a deliberate cut deletes mostly those, so 'deleted tests are obsolete' gives it no cover (unmeasured)
+- +3 more like these: notes/items/engineering-fb-com-2023-10-24-developer-tools-automating-dead-code-cleanup.md (accept false negatives over false-positive deletions); notes/items/engineering-fb-com-2023-10-24-developer-tools-automating-dead-code-cleanup.md (use metrics block deletion; no use makes only a candidate); notes/items/gh-adamtornhill-code-maat.md
 
 ## History
 - 2026-11-15 b3: created from MemSecBench
@@ -29,3 +31,8 @@ Score a cleanup on both sides: the bad entry no longer acts as guidance, and eve
 - 2026-11-16 b32: unique-line-coverage-score and sole-run-files-before-deleting (technique) attached from MultiFileTest; statement unchanged
 - 2026-11-16 b33: refined with the code-debloating ground-truth study; statement unchanged; cleanup applied to code removal
 - 2026-11-16 b33: second line from the code-debloating study (proposal side vs veto side); statement unchanged
+- 2026-11-16 b35: read-removal-tradeoffs-before-restore (technique) attached from OpenClaw's test-writing guide; statement unchanged
+- 2026-11-16 b35: refined with the test-suite evolution study; passing-deleted-tests-quarter-lost-coverage (evidence+) attached; statement unchanged
+- 2026-11-16 b35: coverage-preserving-cuts-lost-kills, random-cuts-lost-quarter-of-kills and cut-suite-kill-loss-stable-later (evidence+), judge-cut-on-later-failures (technique) attached from the test-suite reduction trade-offs paper; statement unchanged
+- 2026-11-16 b35: refined with Meta's SCARF post (two counted lines; six glosses shortened for room, content kept); dynamic-use-edges-for-dead-code, deletion-reason-feeds-analysis and block-before-delete (technique), reviewed-auto-deletions-still-slipped (evidence+) attached; statement unchanged
+- 2026-11-16 b35: refined with the Code Maat repo (counted line, path only for room); statement unchanged

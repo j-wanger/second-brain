@@ -9,8 +9,12 @@ Flag self-comparisons, source greps, call-shape assertions, expected values comp
 
 ## Sources
 - notes/items/gh-openclaw-openclaw-tree-main-agents-skills-test-audit.md: the test-audit skill's audit reference
+- notes/items/docs-openclaw-ai-help-testing-writing-tests.md: the same list, linked from the test-writing page
+- notes/items/gh-adamtornhill-code-maat.md: a test that keeps changing with the prose it pins checks wording, not behaviour; change coupling finds such tests (inferred)
 
 ## History
 - 2026-11-16 b8: created from the test-audit skill
 - 2026-11-16 b11: Sources line from The Test Suite Was the Incident
 - 2026-11-16 f-b11: The Test Suite Was the Incident Sources line removed (verifier b11: the source names a vacuous-test guard but none of the listed patterns); moved to obligations-before-prohibitions as an unmeasured Implementations line
+- 2026-11-16 b35: Sources line added from OpenClaw's test-writing guide
+- 2026-11-16 b35: Sources line added from the Code Maat repo
