@@ -1,0 +1,84 @@
+{
+ "source": "notes/items/gh-r2e-gym-r2e-gym.md",
+ "in_scope": true,
+ "summary": "Study of R2E-Gym: procedurally mined SWE environments from commits, synthetic issues, all-or-nothing grading and a hybrid best-of-N verifier.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Validate a mined task by execution: run its tests on old and new commits; reject if any pass-to-fail, differing test sets, or no improvement; fail-to-pass tests become hidden targets and all other results are frozen.",
+   "quote": "It rejects the commit if any test that passed on the old commit fails on the new one, if the test sets differ, or if nothing improved.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "planted-ground-truth",
+    "four-cell-test-outcomes",
+    "per-bug-kill-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade with a two-sided contract: reward 1 only when every hidden test's status matches the frozen expected map exactly, 0 when the test count differs; catches fixes by deleting or skipping tests.",
+   "quote": "gives reward 1 only when every test's status matches the frozen expected map exactly. It gives 0 when the test count differs.",
+   "limits": "all-or-nothing match is strict; flaky pass-to-pass tests would zero a good run, so freeze only stable tests (run twice)",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "obligations-before-prohibitions",
+    "collected-equals-executed",
+    "half-pass-earns-flake-mark"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write synthetic task statements from the fix and tests: describe the failing behaviour and expected output, never name tests or frameworks, never reveal the fix.",
+   "quote": "The prompt says to describe the failing behaviour and expected output, never name tests or frameworks, and never reveal the fix.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hybrid best-of-N verifier: an execution-free judge prunes to the top half, then regression passes, then agent-written reproduction tests decide, with the judge's P(YES) only breaking ties.",
+   "quote": "keeps the top half of N patches by an execution-free judge's P(YES). It then keeps those with the most regression passes, then those with the highest score from agent-written reproduction tests",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "deterministic-baseline-first",
+    "oracle-best-of-n-inflates"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Claimed: 8.1K problems over 13 Python repos and 51% on SWE-Bench Verified with hybrid best-of-N.",
+   "quote": "The README claims 8.1K problems over 13 Python repos and 51% on SWE-Bench Verified with hybrid best-of-N.",
+   "limits": "README claim; paper not read; unverified",
+   "candidates": [
+    "oracle-best-of-n-inflates",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hidden tests are readable: the runtime moves the test folder to /root then symlinks it back into the repo, so an agent in the same container can read them.",
+   "quote": "`docker.py` moves `/r2e_tests` to `/root` and then symlinks it back into the repo folder (lines 583-587). An agent in the same container can read them",
+   "limits": "inferred from code; not run",
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "grader-owns-the-tests",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The reproduction reward counts the string 'resolved' in stdout, which a print statement trivially games; use exit codes and parsed test results.",
+   "quote": "The reproduction reward counts the string \"resolved\" in stdout. That is trivially gamed by a print statement. Use exit codes and parsed test results only.",
+   "limits": "observed in code; not exploited in a run",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "verdict-from-exit-code",
+    "rl-attacker-games-rater"
+   ]
+  }
+ ]
+}

@@ -31,3 +31,6 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b9: refined with open-agent-harness; statement unchanged
 - 2026-11-16 b9: refined with the rustc-dev-guide CI page; statement unchanged; full-suite-once-on-merge-commit attached
 - 2026-11-16 b11: untracked-file-changed-merge-result (evidence-) and pin-every-input-to-a-commit (technique) attached from the git merge-tree study; statement unchanged
+- 2026-11-16 b14: temp-index-tree-snapshot (technique) attached from pi-verified-goal; statement unchanged
+- 2026-11-16 b14: index-tree-unchanged-check (technique) attached from pi-subagents; statement unchanged
+- 2026-11-16 b14: review-planned-from-head-sha (technique) attached from Agent Orchestrator; statement unchanged

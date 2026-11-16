@@ -12,6 +12,8 @@ A public benchmark's score can reflect answers the model memorised in training r
 
 ## Implementations
 - notes/items/latent-space-reading-end-swe-bench-verified.md: the benchmark's maintainers stopped reporting its score once probing found memorised answers, and recommend a successor with less detected contamination, for relative comparison, not proof of none (unmeasured)
+- notes/items/gh-commit-0-commit0.md: rebuilding famous libraries from their own tests risks memorization, and the paper's 10-gram overlap check is weak (the note's judgment, unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from the SWE-bench Verified retirement writeup (verifier b9: the b9 resolver's store_gap said no idea covered pretraining contamination, so the outcome is new); models-reproduce-gold-patches (evidence+) and contamination-auditor-agent (technique) moved here from freeze-memory-before-scoring; post-cutoff-and-leak-filter (technique) also attached
+- 2026-11-16 b14: refined with Commit0; statement unchanged

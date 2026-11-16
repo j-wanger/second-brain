@@ -39,3 +39,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b10: Agent Skills spec: implementation or technique added; statement unchanged
 - 2026-11-16 b10: refined with Anthropic's Agent Skills post; statement unchanged
 - 2026-11-16 b12: refined with Vercel's tool-removal post; statement unchanged
+- 2026-11-16 b14: capped-workspace-map (technique) attached from the OpenAI Agents SDK; statement unchanged

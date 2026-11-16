@@ -28,3 +28,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-15 b3: refined with MemConflict; statement unchanged; condition added: match planted items by ID, not by model judgment
 - 2026-11-15 b3: retention-over-lifespan placed as child (PerMemBench)
 - 2026-11-16 s2: hub review v2 applied (signed off): hub ground-truth-unknown
+- 2026-11-16 b14: vendor-planted-bug-recall (evidence+) attached from OpenQodex, with its limits in the Sources line; statement unchanged

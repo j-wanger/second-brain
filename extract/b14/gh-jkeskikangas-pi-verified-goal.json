@@ -1,0 +1,102 @@
+{
+ "source": "notes/items/gh-jkeskikangas-pi-verified-goal.md",
+ "in_scope": true,
+ "summary": "Study of pi-verified-goal, a pi goal mode where completion needs a harness-run verify command and a separate read-only auditor process.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "The agent cannot declare itself done: completion is a tool call that runs a harness-owned verify command, and a fresh read-only auditor must accept the claim.",
+   "quote": "A long-running goal mode where the agent cannot declare itself done: a harness-owned shell check and a fresh read-only auditor must accept the claim.",
+   "limits": "Two-day sketch with no users; design evidence only.",
+   "candidates": [
+    "independent-verifier",
+    "grade-by-world-evidence",
+    "verify-at-stop-before-pr"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Snapshot a worktree by copying the git index to a temp file and running add and write-tree against the copy: captures untracked files, leaves staging alone, and the tree id is a progress fingerprint.",
+   "quote": "It runs `git add -A` and `git write-tree` against that copy, so it captures untracked files and leaves staging alone. The tree id doubles as a progress fingerprint.",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "fork-state-per-stage",
+    "net-change-from-two-tree-counts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In the judge prompt, tag the agent's own summary as untrusted and verify output and diff as harness facts, so the judge checks each claim itself.",
+   "quote": "In `auditPrompt` the agent's summary is `untrusted=\"true\"`; verify output and diff carry `source=\"harness\"`.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "quote-bound-judgment",
+    "untrusted-input-isolation-patterns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A missing auditor verdict re-runs the audit once; a second miss pauses the goal as auditor unavailable and does not count as a rejection.",
+   "quote": "A missing verdict re-runs the whole audit once. A second miss pauses the goal as \"auditor unavailable\" and does not count as a rejection.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Verdict parsing where a rejection line anywhere counts lets a prose mention block (the case to avoid).",
+   "quote": "**\"Rejection anywhere counts.\"** A prose mention blocks",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "text-log-parsing-misattributes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Hard caps held by the harness (30 continuations, pause after 5 unchanged-tree runs, block after 3 rejections, then tools blocked) but chosen with no evidence.",
+   "quote": "Caps** (`src/state.ts`): 30 continuations, pause after 5 runs with an unchanged tree, block after 3 rejections.",
+   "limits": "Nothing backs these numbers.",
+   "candidates": [
+    "limits-outside-the-agent",
+    "stop-hook-gate-with-release"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The auditor defaults to the builder's own model, so the checker is from the same model family (the case to avoid).",
+   "quote": "**The auditor defaults to the builder's model**; `--audit-model` is optional.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "review-lineage-label"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A verify command whose text the agent cannot change still runs repo scripts the agent can edit, so it is not out of the agent's reach; treat it as a hint, not the gate.",
+   "quote": "The command still runs repo scripts the builder can edit.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "repo-activated-verify-tool"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the judge as a separate process with no session, skills, prompt templates, context files or extensions, read-only tools and a fixed system prompt.",
+   "quote": "`--no-session --no-skills --no-prompt-templates --no-context-files --no-extensions --tools read,grep,find,ls`, plus a fixed system prompt.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "checker-sees-intent-not-code",
+    "absent-everything-control"
+   ]
+  }
+ ],
+ "none_reason": null
+}

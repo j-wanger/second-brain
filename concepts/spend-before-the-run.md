@@ -14,8 +14,10 @@ Do not stop a live run on a predicted failure to cold-restart it; within a hard 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-35971.md: plain continuation is compared with learned and matched-random kill-and-restart under a shared token cap; the authors point to state-preserving recovery (keeping edits and test output) as what works (unmeasured)
 - notes/items/arxiv-org-abs-2610-35971.md: set the budget or model before launch from task signals rather than stopping mid-run (unmeasured; the supporting scaffold figure was lost in the note's extraction)
+- notes/items/gh-championswimmer-pi-subagent-manager.md: interrupted child agents come back paused, never auto-restarted, and report-only timeouts wake the parent without killing the child (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the continue-or-restart paper; wasted-model-calls is the closest hub
 - 2026-11-16 f-b10: statement narrowed to the measured half (continuation beat kill-and-restart in 216 of 224 configurations); pre-launch routing from task signals moved to an unmeasured Implementations line (verifier b10: its figure was lost)
 - 2026-11-16 b13: one-restoration-tripled-recovery (evidence+) attached from ImpasseBench; statement unchanged
+- 2026-11-16 b14: refined with pi-subagent-manager; statement unchanged

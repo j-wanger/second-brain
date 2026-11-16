@@ -43,3 +43,5 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b13: refined with the rubric-supervised critic paper; statement unchanged (counted line)
 - 2026-11-16 b13: conflicting-status-to-error-bucket (technique) attached from LoopsBench; statement unchanged
 - 2026-11-16 b13: check-crash-goes-to-operator (technique) attached from the Gemini CLI hooks reference; statement unchanged
+- 2026-11-16 b14: missing-verdict-pauses-not-rejects (technique) attached from pi-verified-goal; statement unchanged
+- 2026-11-16 b14: tri-state-gate-result (technique) attached from the ExecCritic repo; statement unchanged

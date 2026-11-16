@@ -14,13 +14,12 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 
 ## Implementations
 - notes/items/arxiv-org-abs-2606-13174.md: TellOnce compiles user corrections into scoped rules with checks at pre_action, artifact and delivery, and caps repair at three rounds
-- notes/items/arxiv-org-abs-2606-30306.md: ProjectMem (cited in always-on survey): a deterministic gate warns before the agent repeats a failed fix or edits a known-fragile file; no numbers
 - bound: notes/items/arxiv-org-abs-2607-10608.md: a generic 'verify memory before acting' warning cut help and harm about equally; the check must be specific to the advice
 - notes/items/gh-clirimajeti-agent-rules-bench.md: a coding rule becomes a lint check run after each edit and at stop, feeding findings back as the tool result
 - notes/items/andymadge-com-2026-03-10-git-hooks-comparison.md: moving a scan from a remembered rule into a pre-push hook makes the check fire at the push, so the reminder text can go (unmeasured)
 - notes/items/aident-ai-blog-stop-claude-code-using-personal-git-email.md: a context rule forbidding the account email relies on compliance; the control moves to a deterministic check at the Git boundary (unmeasured)
 - notes/items/gh-bretfisher-agent-concurrency.md: the repo's AGENTS.md uses trigger-scoped lines, before changing X read Y (unmeasured)
-- +12 more like these: notes/items/geminicli-com-docs-hooks-reference.md; notes/items/arxiv-org-abs-2607-28815.md; notes/items/arxiv-org-abs-2603-03800.md (finish-call check, capped resume); notes/items/gh-binwiederhier-ntfy.md (acting tools send pushes); notes/items/sourcegraph-com-blog-large-scale-code-changes.md (review-time backsliding check); notes/items/gh-dagoste-squadra.md (registry refuses stale-hash reviews); notes/items/git-scm-com-docs-githooks.md, notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md, notes/items/gh-awslabs-git-secrets.md, notes/items/gh-evilmartians-lefthook-issues-1612.md (a push hook replaces a remembered scan step); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (the tool picks try-jobs); notes/items/gh-kensuh-open-agent-harness.md (stops when a corrected finding repeats)
+- +14 more like these: notes/items/geminicli-com-docs-hooks-reference.md; notes/items/arxiv-org-abs-2607-28815.md; notes/items/arxiv-org-abs-2603-03800.md (finish-call check, capped resume); notes/items/gh-binwiederhier-ntfy.md (acting tools send pushes); notes/items/sourcegraph-com-blog-large-scale-code-changes.md (review-time backsliding check); notes/items/gh-dagoste-squadra.md (registry refuses stale-hash reviews); notes/items/git-scm-com-docs-githooks.md, notes/items/docs-gitguardian-com-ggshield-docs-reference-secret-scan-pre-push.md, notes/items/gh-awslabs-git-secrets.md, notes/items/gh-evilmartians-lefthook-issues-1612.md (a push hook replaces a remembered scan step); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (the tool picks try-jobs); notes/items/gh-kensuh-open-agent-harness.md (stops when a corrected finding repeats); notes/items/gh-blader-taskmaster.md (stop hook sends work back in the same session, unmeasured); notes/items/arxiv-org-abs-2606-30306.md (ProjectMem gate warns before a repeated failed fix, no numbers)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -51,3 +50,10 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b13: refined with the rubric-supervised critic paper; statement unchanged (counted line)
 - 2026-11-16 b13: refined with ECLoop (counted line); evidence-gate-raised-resolve, gate-beat-guidance-and-prose (evidence+) and audited-fallback-after-holds (technique) attached; statement unchanged
 - 2026-11-16 b13: refined with the Gemini CLI hooks reference (counted line); statement unchanged
+- 2026-11-16 b14: refined with Taskmaster (counted line); statement unchanged
+- 2026-11-16 b14: ProjectMem line folded into the count for room, content kept; statement unchanged
+- 2026-11-16 b14: stop-gate-fires-on-questions (evidence-) attached from claudekit; statement unchanged
+- 2026-11-16 b14: many-loaded-conventions-prose-near-rules (evidence-) and in-session-loop-removal-raised-breaks (evidence+) attached from codemyrules; statement unchanged
+- 2026-11-16 b14: submission-checks-as-tool-output (technique) attached from the ExecCritic repo; statement unchanged
+- 2026-11-16 b14: cadence-diff-reviewer (technique) attached from pi-subagents; statement unchanged
+- 2026-11-16 b14: three-outcome-tool-guardrail (technique) attached from the OpenAI Agents SDK; statement unchanged

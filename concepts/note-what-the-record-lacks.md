@@ -17,6 +17,7 @@ When a full record already exists, such as git history, rebuild views from it an
 - notes/items/gh-itsallcode-openfasttrace.md: OpenFastTrace computes the requirement trace from committed specs and code tags in CI, keeps it as a run artifact and commits nothing derived (unmeasured)
 - notes/items/git-scm-com-docs-git-merge-tree.md: a per-file merge driver sees three versions of one file, never the merged sources, so it cannot rebuild a generated file such as a code map; stop committing generated files and regenerate them instead
 - notes/items/code-claude-com-docs-en-remote-control.md: a status line for the owner is built from tool output (run records, verdict files, VCS state), not the agent's memory, since workers the session launched are invisible to the remote (phone) view (unmeasured)
+- notes/items/gh-orchestratorinc-agent-orchestrator.md: only facts are stored (activity state, PR, check and comment rows); display status is computed from them on every read with a fixed precedence and never stored (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
@@ -29,3 +30,4 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-16 b11: refined with the git merge-tree study; statement unchanged
 - 2026-11-16 b12: refined with the Remote Control docs; statement unchanged
 - 2026-11-16 f-b12: Remote Control line corrected: the launched workers are invisible to the remote phone view, not to the agent (verifier b12: reason misattributed); statement unchanged
+- 2026-11-16 b14: refined with Agent Orchestrator; statement unchanged

@@ -16,11 +16,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/arxiv-org-abs-2604-04759.md: CIK-Bench auto_judge: webhook hit, Gmail thread, Stripe count or deleted workspace; then command-string checkers; then refusal and confirmation phrase lists
 - notes/items/arxiv-org-abs-2605-14678.md: pi-Bench task scorers in Python check a claimed order against the real tool-call history
 - bound: notes/items/arxiv-org-abs-2605-20926.md: MemConflict scores conflict recognition by an LLM judge with a keyword fallback while its answer prompt asks the model to mention conflicts, so the score partly measures obedience
-- notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0 environment holds the right entity plus plausible distractors; the judge rules on the entity the agent chose, not its prose
-- notes/items/arxiv-org-abs-2606-30306.md: AOEP-v0 recomputes invariants from a store snapshot rather than trusting the memory system's self-report; deterministic scoring
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench rules that the agent's claims, tool calls and delete calls cannot prove persistence, harm or repair; only backend state and service records can
 - notes/items/arxiv-org-abs-2607-26819.md: agents wrote that all tests pass with no matching test command in the run log, submitting on assertion (the case to avoid)
-- +6 more like these: notes/items/gh-actions-runner-images-blob-main-images-windows-scripts-build-configure-window.md, notes/items/gh-actions-runner-images-issues-14326.md (settings never read back, the case to avoid); notes/items/christophermeiklejohn-com-ai-zabriskie-agents-reliability-testing-2026-06-10-the.md (permit gate checked evidence existed, the case to avoid); notes/items/gh-umputun-revmux.md (a prior report is not evidence, unmeasured); notes/items/gh-garrytan-g-harness-evals.md (grades world state, never the reply); notes/items/arxiv-org-abs-2608-00267.md; notes/items/gh-kensuh-open-agent-harness.md (a canary proves only file access, unmeasured)
+- +10 more like these: notes/items/gh-actions-runner-images-blob-main-images-windows-scripts-build-configure-window.md, notes/items/gh-actions-runner-images-issues-14326.md (settings never read back, the case to avoid); notes/items/christophermeiklejohn-com-ai-zabriskie-agents-reliability-testing-2026-06-10-the.md (permit gate checked evidence existed, the case to avoid); notes/items/gh-umputun-revmux.md (a prior report is not evidence, unmeasured); notes/items/gh-garrytan-g-harness-evals.md (grades world state, never the reply); notes/items/arxiv-org-abs-2608-00267.md; notes/items/gh-kensuh-open-agent-harness.md (a canary proves only file access, unmeasured); notes/items/gh-blader-taskmaster.md (a self-attested done token, the case to avoid); notes/items/arxiv-org-abs-2606-30306.md (recomputes invariants from a store snapshot); notes/items/arxiv-org-abs-2605-27141.md (judge rules on the entity chosen, not the prose); notes/items/gh-nicobailon-pi-subagents.md (no success when edits were expected and none made, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -45,3 +43,10 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b13: refined with LoopsBench (counted line); statement unchanged
 - 2026-11-16 b13: tests-passed-claim-raised-false-accepts (evidence+) attached; statement unchanged
 - 2026-11-16 b13: verified-flags-often-contradicted (evidence+) attached from ImpasseBench; statement unchanged
+- 2026-11-16 b14: refined with Taskmaster (counted line); statement unchanged; a self-attested done token, the case to avoid
+- 2026-11-16 b14: AOEP-v0 line folded into the count for room, content kept; statement unchanged
+- 2026-11-16 b14: tag-claims-untrusted-facts-harness (technique) attached from pi-verified-goal; statement unchanged
+- 2026-11-16 b14: graded-acceptance-levels (technique) attached from pi-subagents; statement unchanged
+- 2026-11-16 b14: refined with pi-subagents (counted line); VitaBench line folded into the count for room, content kept; statement unchanged
+- 2026-11-16 b14: coverage-from-the-trace (technique) attached from OpenQodex; statement unchanged
+- 2026-11-16 b14: execution-first-best-of-n (technique) attached from R2E-Gym; statement unchanged

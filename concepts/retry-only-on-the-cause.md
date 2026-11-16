@@ -38,3 +38,5 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b12: refined with aider's lint and test loop; statement unchanged
 - 2026-11-16 b13: refined with the rubric-supervised critic paper; statement unchanged (counted line)
 - 2026-11-16 f-b12: Node process-io tail entry regains its '(unmeasured)' marker (verifier b12: the DeFlaker refine dropped it to fit the cap); statement unchanged
+- 2026-11-16 b14: stop-on-repeated-failure-signature (technique) attached from Taskmaster; statement unchanged
+- 2026-11-16 b14: dedupe-feedback-by-signature (technique) attached from Agent Orchestrator; statement unchanged

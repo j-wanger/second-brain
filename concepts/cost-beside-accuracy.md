@@ -29,3 +29,6 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b11: static-test-selection-against-run-all attached; statement unchanged
 - 2026-11-16 b12: refined with Building effective agents; statement unchanged
 - 2026-11-16 b13: matched-compute-claim-unverified (evidence+) attached; statement unchanged
+- 2026-11-16 b14: test-feedback-raised-pass-at-high-cost (evidence+) attached from Commit0; statement unchanged
+- 2026-11-16 b14: effort-change-flipped-by-model (evidence+) attached from the SlopCodeBench post; statement unchanged
+- 2026-11-16 b14: cheapest-run-passed-more (evidence+) attached from the SlopCodeBench post; statement unchanged

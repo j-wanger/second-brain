@@ -1,0 +1,95 @@
+{
+ "source": "notes/items/gh-carlrannaberg-claudekit.md",
+ "in_scope": true,
+ "summary": "Study of claudekit, a Claude Code hooks toolkit running typecheck, lint, test, todo and self-review checks on edit and on stop.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A named pack of deterministic stop checks (typecheck, lint, test), each with its own command and timeout; a failure blocks and prints the check name, its output and fix instructions.",
+   "quote": "A failing check exits 2 and prints \"BLOCKED\", its output and fix instructions",
+   "limits": "No report says what the stop checks caught; timings only.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "feedback-names-the-failure",
+    "deterministic-baseline-first",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Loop guard for stop hooks: when the stop_hook_active flag is set every hook passes, so a stop block fires once and the second stop goes through.",
+   "quote": "A Stop block therefore fires once; the second stop passes.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "stop-hook-gate-with-release",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The test check exits 0 on timeout, so a slow suite never blocks: a guard that fails open (the case to avoid); a check that did not finish should report unverified.",
+   "quote": "On timeout it prints advice and exits 0, so a slow suite never blocks.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stop hooks that cannot tell done from paused-to-ask misfire: the stop pack fired when the agent stopped to ask the user, and a todo check pushed an interactive command past its approval steps.",
+   "quote": "Issue #14 (open since 2025-09-10, no reply) shows the stop pack firing when Claude stopped to ask the user. In issue #10, `check-todos` pushed an interactive command past its approval steps.",
+   "limits": "Two user-filed issues; no counts.",
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "restraint-needs-a-missing-permission",
+    "stop-hook-gate-with-release"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Self-review (a random generic question, reads no code) and an open-todos check used as gates rest on the agent's own report or a generic prompt (the case to avoid).",
+   "quote": "`self-review` and `check-todos` as gates. Both rest on the agent's own report or a generic prompt.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "independent-review-beats-self-gates",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Builders' own tests caught 0 of 18 review findings, so self-checks are weak gates.",
+   "quote": "Our brief records that builders' own tests caught 0 of 18 review findings.",
+   "limits": "Cited from the owner's project brief, not measured in this repo; 18 findings.",
+   "candidates": [
+    "independent-verifier",
+    "independent-review-beats-self-gates",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log one line per check run (name, milliseconds, exit code, timed-out flag) so each check earns its place by counted catches, not timings.",
+   "quote": "A per-check run log: one JSONL line per run with name, milliseconds, exit code and timed-out flag. Each check then earns its place by counted catches",
+   "limits": "Proposed; the repo itself records timings, not catches.",
+   "candidates": [
+    "checks-judged-by-action",
+    "probation-for-new-checks",
+    "note-is-a-bet"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Hook state held in a process or a shared file breaks: a debounce in an instance field never applies since each hook runs in a new process, and parallel stop hooks rewriting a stats file can lose counts.",
+   "quote": "`hook-stats.json` is rewritten by parallel Stop hooks and can lose counts. Both are inferred from the code.",
+   "limits": "Inferred from code, not observed.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "single-writer-agents"
+   ]
+  }
+ ],
+ "none_reason": null
+}

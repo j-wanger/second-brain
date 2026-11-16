@@ -1,0 +1,113 @@
+{
+ "source": "notes/items/gh-nicobailon-pi-subagents.md",
+ "in_scope": true,
+ "summary": "Study of pi-subagents, a large pi extension for parent-controlled child agents with acceptance gates, a cadence watchdog and context modes.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Graded acceptance levels for a child agent's work: attested (structured self-report), checked (host-side structural checks), verified (host runs commands); the child's reported command success never counts as verification.",
+   "quote": "\"Child-reported command success does not count.\"",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "independent-verifier",
+    "self-audit-claims-success",
+    "independent-review-beats-self-gates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect a child agent tampering with staged state by comparing the git index tree (git write-tree) before and after; a cheap deterministic contamination signal.",
+   "quote": "`checked` adds host-side structural checks, such as no staged files and an index tree from `git write-tree` that the child did not change.",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "hash-bound-doc"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A second model reviews the agent's diff on a cadence (every N tool calls or at turn end); a deterministic LSP pre-pass yields findings without a model call; only high-importance findings are injected into the agent's context.",
+   "quote": "It reviews the diff at each `agent_end`, or every N tool calls (\"cadence\"). An LSP pre-pass turns TypeScript diagnostics into findings without a model call. High-importance findings are steered into the agent's context.",
+   "limits": "opt-in; the note rejects using it as a grader since it is an LLM reviewer",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "feedback-names-the-failure",
+    "deterministic-baseline-first",
+    "repo-activated-verify-tool"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop a review-feedback loop when the reviewer repeats the same warning: three identical warnings in a row are declared a stalemate and the turn ends.",
+   "quote": "Three identical warnings in a row are declared a stalemate, and the turn ends.",
+   "limits": null,
+   "candidates": [
+    "same-file-repeat-stuck-signal",
+    "retry-only-on-the-cause",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A blocked child agent escalates via a supervisor tool with reason need_decision and waits for the parent's reply instead of guessing.",
+   "quote": "A blocked child calls `contact_supervisor` with `reason: \"need_decision\"` and waits for the parent's reply instead of guessing",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A fork child copies the parent transcript verbatim so its first request reuses the parent's prompt cache; a fresh child gets only its agent prompt plus allowed project context.",
+   "quote": "A `fork` child copies the parent transcript verbatim, so its first request reuses the parent's prompt cache",
+   "limits": "note says forking leaks the parent transcript and breaks checker isolation",
+   "candidates": [
+    "share-full-traces-between-agents",
+    "checker-sees-intent-not-code",
+    "stateless-subagents"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Spawn budget held by the runner: default 64 children per run tree, plus worktree isolation per writer.",
+   "quote": "Scripted chains, parallel fan-out, worktree isolation per writer, spawn budgets (default 64 children per run tree)",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A worker prompt rule: do not report success when the task expected edits and none were made; absence of change is evidence against completion.",
+   "quote": "The prompt also says not to return success when the task expected edits and none were made.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "self-audit-claims-success"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A report checker that tolerates synonyms and case variants makes 'the report was valid' fuzzy; keep the parser of agent reports strict.",
+   "quote": "The acceptance parser canonicalizes synonyms and snake_case. That is pragmatic, but it makes \"the report was valid\" fuzzy. Our checker should stay strict.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "text-log-parsing-misattributes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A fast-changing dependency inside the measuring harness confounds the effect under test with version drift; the grading harness must be a fixed instrument.",
+   "quote": "The grading harness in H must be a fixed instrument. A dependency that changes daily confounds the effect of a gene with version drift.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "pin-metric-tool-version"
+   ]
+  }
+ ]
+}

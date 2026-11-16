@@ -18,3 +18,5 @@ In a multi-turn run, judge what holds at the end. Crediting a check that passed 
 - 2026-11-15 b3: created from pi-Bench
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
 - 2026-11-16 b13: refined with LoopsBench; loops-regress-passed-units (evidence+) and pass-set-diff (technique) attached; statement unchanged
+- 2026-11-16 b14: evaluate-each-commit (technique) attached from Commit0; statement unchanged
+- 2026-11-16 b14: regression-breakage-sinks-strict-pass (evidence+) attached from the SlopCodeBench post; statement unchanged

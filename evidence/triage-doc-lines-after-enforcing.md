@@ -1,0 +1,14 @@
+---
+name: "Once a check enforces a rule, delete, shorten or keep its doc line"
+kind: technique
+attached_to:
+  - {to: keep-loaded-context-small, as: technique}
+  - {to: knowledge-moves-between-layers, as: technique}
+---
+Once a lint rule run in the agent's session holds a convention, triage each doc line it covers: delete a mechanical rule, shorten a design-shaping one to a pointer in a file loaded only where it applies, keep the rest.
+
+## Sources
+- notes/items/gh-clirimajeti-codemyrules.md: doc-triage step of one skill; the companion bench supports dropping mechanical text and keeping a pointer
+
+## History
+- 2026-11-16 b14: created from codemyrules

@@ -17,10 +17,9 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - notes/items/arxiv-org-abs-2609-09133.md: ExecCritic appendix: one declared change per challenger, metrics and budgets frozen before paired trials; no measured trial reported
 - notes/items/danluu-com-agentic-testing.md: Dan Luu writes his predictions down before seeing results
 - notes/items/arxiv-org-abs-2605-10039.md: a newer model asked a question instead of coding in 25% of trials; the study reports this as its own code-production rate rather than dropping those runs
-- notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: three frozen pre-registrations, per-task results kept, and a replay script that regenerates every reported number and checks file hashes
 - notes/items/arxiv-org-abs-2010-06595.md: Card et al.: fix the number of runs in advance; topping up runs until a variant crosses significance is invalid, and post-hoc power restates the p-value (unmeasured)
 - notes/items/gh-earendil-works-pi.md: pi's evals runner plans every (case, variant, run) arm before running and alternates order by run number (unmeasured)
-- +6 more like these: notes/items/arxiv-org-abs-2610-38610.md (tests pre-specified in a dated analysis plan, Holm-corrected); notes/items/docs-github-com-en-actions-how-tos-manage-workflow-runs-re-run-workflows-and-job.md (newest-attempt view hides the first failure, the case to avoid); notes/items/arxiv-org-abs-2609-17394.md (pre-register how missing verdicts count); notes/items/gh-controllablemodel-swe-skills-bench.md (newest clean report may pick a lucky rerun); notes/items/gh-harbor-framework-harbor.md (per-run lock pins inputs); notes/items/developer-microsoft-com-blog-your-ai-coding-agent-evaluation-is-only-as-good-as-.md (read full trajectories, blocked calls included; treat surprising passes as hypotheses before counting them)
+- +8 more like these: notes/items/arxiv-org-abs-2610-38610.md (tests pre-specified in a dated analysis plan, Holm-corrected); notes/items/docs-github-com-en-actions-how-tos-manage-workflow-runs-re-run-workflows-and-job.md (newest-attempt view hides the first failure, the case to avoid); notes/items/arxiv-org-abs-2609-17394.md (pre-register how missing verdicts count); notes/items/gh-controllablemodel-swe-skills-bench.md (newest clean report may pick a lucky rerun); notes/items/gh-harbor-framework-harbor.md (per-run lock pins inputs); notes/items/developer-microsoft-com-blog-your-ai-coding-agent-evaluation-is-only-as-good-as-.md (read full trajectories, blocked calls included; treat surprising passes as hypotheses before counting them); notes/items/gh-commit-0-commit0.md (silent scope cuts hide what was never attempted, the case to avoid); notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md (frozen pre-registrations, per-task results kept, a replay script regenerating every number)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -41,3 +40,6 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 b10: refined with the eval-sandbox post; surprising-pass-trigger (technique) attached; statement unchanged
 - 2026-11-16 b11: refined with Repairs for Whom; statement unchanged
 - 2026-11-16 b13: mixed-outcome-subset-inflates-selection (evidence+) attached; statement unchanged
+- 2026-11-16 b14: refined with Commit0 (counted line); statement unchanged
+- 2026-11-16 b14: textbook-baselines line folded into the count for room, content kept; statement unchanged
+- 2026-11-16 b14: first-attempt-and-twin-runs (technique) attached from OpenQodex; statement unchanged

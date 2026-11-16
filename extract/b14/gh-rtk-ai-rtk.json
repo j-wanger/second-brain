@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/gh-rtk-ai-rtk.md",
+ "in_scope": true,
+ "summary": "Study of rtk, a CLI that rewrites agent shell commands to return condensed output, with a never-worse guard and raw-output recall.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Condense shell output before the agent sees it via per-command filters (e.g. test runner JSON parsed to counts and failure details) with tiered fallback to truncated passthrough.",
+   "quote": "forces a JSON reporter, parses pass/fail counts and failure details, and falls back to regex, then to truncated passthrough",
+   "limits": "note infers trimming may drop the exact line a builder needs; must be measured",
+   "candidates": [
+    "keep-loaded-context-small",
+    "truncate-old-output-with-rerun-marker",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Never-worse guard: print the raw output if the filtered text would be larger.",
+   "quote": "prints the raw output if the filtered text would be larger, by a `bytes / 4` estimate.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On failure save the raw output and append one line pointing to it so the agent can fetch the full text on request.",
+   "quote": "On a non-zero exit, `src/core/tee.rs` saves the raw output (to a tee file or a sqlite store in `src/core/retriever.rs`) and appends one line such as `[full output: rtk recall <hash>]`.",
+   "limits": null,
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "raw-value-summary-key",
+    "derived-knowledge-checkable-against-origin",
+    "tee-before-parse"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The tool's savings percentage is a byte ratio on bash output only with tokens estimated as bytes/4, and the cut dilutes through input tokens to cost; the authors concede it.",
+   "quote": "the percentage is a byte ratio on bash output only, tokens are `bytes / 4` estimates, and the cut dilutes through input tokens to cost.",
+   "limits": "authors' own documentation; no measured cost figure",
+   "candidates": [
+    "cost-beside-accuracy",
+    "token-shares-mislead-on-dollars",
+    "log-tokens-not-dollars"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent-facing note tells the agent output is condensed, to treat it as complete, and to bypass only when output is empty, contradicts the exit code or is garbled.",
+   "quote": "`hooks/rtk-awareness.md` tells the agent the output is condensed, to treat it as complete",
+   "limits": "note infers this could hide a bug's symptom; unmeasured",
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Mine session logs for fail-then-succeed command pairs and write a corrections rule file.",
+   "quote": "`src/learn/` mines Claude Code session logs for fail-then-succeed command pairs and can write a `cli-corrections.md` rule file.",
+   "limits": null,
+   "candidates": [
+    "induce-routines-from-successes",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Declarative output filters each carry their own inline input/expected test cases.",
+   "quote": "Simpler tools use declarative TOML filters in `src/filters/*.toml` (`strip_lines_matching`, `max_lines`, `on_empty`), and each TOML file carries its own inline input/expected tests.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "tests-own-their-data"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not install a moving external tool that changes many outputs at once into graded runs: an effect cannot be attributed to one change.",
+   "quote": "Adopting rtk itself: low install effort, high measurement cost, because it changes many outputs at once and we could not attribute an effect to one gene.",
+   "limits": null,
+   "candidates": [
+    "one-change-per-variant",
+    "ablation-ladder",
+    "record-harness-version"
+   ]
+  }
+ ]
+}

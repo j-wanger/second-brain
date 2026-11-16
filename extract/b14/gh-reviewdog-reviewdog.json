@@ -1,0 +1,79 @@
+{
+ "source": "notes/items/gh-reviewdog-reviewdog.md",
+ "in_scope": true,
+ "summary": "Study of reviewdog, which normalizes linter output, filters findings to the change's diff and posts them as review comments.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Report only findings the current change introduced, so checks stay adoptable on legacy code where untouched-code findings get ignored and linters switched off.",
+   "quote": "reviewdog makes any linter adoptable on a legacy repo by reporting only the findings the current change introduced, in the place a reviewer already looks",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "checks-judged-by-action",
+    "effective-false-positive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Diff filter modes: added lines only, any hunk line, any line of a changed file, or no filter; filtered findings are kept for logging, not dropped.",
+   "quote": "Four modes: `added` (default: only `+` lines), `diff_context` (any line in a hunk, including context), `file` (any line of a changed file), `nofilter`.",
+   "limits": "added mode hides findings the change caused on untouched lines (e.g. a renamed function breaking a caller); use file or nofilter for type and test failures",
+   "candidates": [
+    "lint-changed-lines-only",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "One named fail-level threshold decides blocking, compared only against severities of reported (in-diff) findings.",
+   "quote": "Exit code comes from `fail_level.go`: `-fail-level` none/any/info/warning/error, compared against severity of reported findings only.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Idempotent re-runs: fingerprint each finding, skip already-posted ones and delete comments whose fingerprint no longer appears; hash a chosen tuple without line numbers, since whole-serialization hashes are not canonical.",
+   "quote": "If na-na fingerprints findings, hash a chosen tuple (path, rule, message, normalized snippet), not a serialization, and leave out line numbers so a shifted finding is still the same finding.",
+   "limits": "reviewdog's own proto fingerprint is stable only for the same binary",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Diff-filtered deterministic feedback (lint, type check, visible tests) after each edit is the baseline an LLM tester must beat; without it a tester win cannot be attributed to the model's judgment.",
+   "quote": "This is the control the LLM tester must beat; without it a tester win cannot be attributed to the model's judgment.",
+   "limits": "inferred: the gap may be small since builders already see test output when they run tests",
+   "candidates": [
+    "deterministic-baseline-first",
+    "ablation-ladder",
+    "weak-tester-hurts"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Hand a reviewer the deterministic findings on changed lines before it reads the diff, so its budget goes to what checks cannot find.",
+   "quote": "hand the reviewer the deterministic findings on changed lines before it reads the diff, so the model spends its budget on what checks cannot find.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "grading-cascade"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Normalize every tool's output into one finding schema (path, range, severity, rule, source, suggested fixes) so findings from lint, tests and graders can be compared and fingerprinted.",
+   "quote": "Every input is converted into it.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "check-the-scoring-instrument"
+   ]
+  }
+ ]
+}

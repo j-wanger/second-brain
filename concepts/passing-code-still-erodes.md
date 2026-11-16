@@ -19,3 +19,5 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-16 b11: created from Measuring Code Sloppiness
 - 2026-11-16 b12: unneeded-tool-passed-every-review (evidence+) and one-off-duplicate-test-scan (technique) attached; statement unchanged
 - 2026-11-16 b13: refined with TRIM; removable-lines-in-passing-patches (evidence+), minimise-patch-by-removal and flag-files-outside-target-paths (techniques) attached; statement unchanged
+- 2026-11-16 b14: pass-and-quality-moved-apart (evidence+) attached from the SlopCodeBench post; statement unchanged
+- 2026-11-16 b14: count-leftover-scratch-lines (technique) attached from the SlopCodeBench post; statement unchanged

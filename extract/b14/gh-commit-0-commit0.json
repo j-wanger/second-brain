@@ -1,0 +1,117 @@
+{
+ "source": "notes/items/gh-commit-0-commit0.md",
+ "in_scope": true,
+ "summary": "Study of Commit0, a benchmark where agents rebuild a stubbed Python library from spec and unit tests, with a staged aider baseline and context ablations.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Test-failure feedback after edits raised Claude 3.5 Sonnet from 17.8 (no feedback) and 18.8 (lint) to 29.3 percent on lite, at about $1.55 / $12.47 / $99.39.",
+   "quote": "Results (paper, Stage 1/2/3 on lite): Claude 3.5 Sonnet 17.8 / 18.8 / 29.3 percent, costing about $1.55 / $12.47 / $99.39.",
+   "limits": "Feedback tests are the graded tests, so it measures fixing toward visible tests.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "cost-beside-accuracy",
+    "self-correction-needs-external-signal",
+    "feedback-raises-gaming"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Lint feedback after edits hurt open models (DeepSeek-V2.5 16.6 to 11.6), while test feedback helped every model it was tried on.",
+   "quote": "Lint feedback hurt open models (DeepSeek-V2.5 16.6 to 11.6). Test feedback helped every model it was tried on.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "scaffolding-expires-with-the-model",
+    "workflow-prompt-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding the first 10k tokens of spec or the test modules to context lowered pass rates; BM25-retrieved spec chunks beat raw spec at the same budget.",
+   "quote": "adding the first 10k tokens of spec or the test modules lowered pass rates; BM25-retrieved spec chunks beat raw spec at the same budget",
+   "limits": "Figure values not in text; the note infers the spec result may partly be a truncation artifact.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "reading-is-a-stage",
+    "rag-ties-full-context",
+    "random-retrieval-arm"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Random file order (22 percent) beat dependency order (17 percent); the authors attribute it to the agent conditioning on its own wrong earlier code.",
+   "quote": "random file order (22 percent) beat topological order (17 percent), which the authors attribute to conditioning on wrong earlier code",
+   "limits": "Authors' attribution, not tested directly.",
+   "candidates": [
+    "build-on-what-the-workspace-holds",
+    "derive-from-raw-not-prior-summaries",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Filling a whole module at once beat filling one function at a time (17.8 vs 12.4).",
+   "quote": "filling a whole module at once beat filling one function at a time (17.8 vs 12.4)",
+   "limits": null,
+   "candidates": [
+    "share-full-traces-between-agents",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a test designer a stub (signature plus docstring, body removed) so it has intent and interface but never the code.",
+   "quote": "the stub format (signature plus docstring, body removed) is a clean way to give a test designer intent plus interface and never the code.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "hidden-body-placeholders"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The agent's feedback tests are the same tests the score uses, so the score measures fixing toward visible tests, not correctness (the case to avoid).",
+   "quote": "The feedback tests are the graded tests. In Stage 3 the agent runs the same test files that `evaluate.py` scores.",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "steer-on-visible-score-on-hidden",
+    "independent-verifier",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Silent scope cuts (skipping files over 1500 lines, filtering by content) let a repo-level score hide what was never attempted; record attempted versus skipped.",
+   "quote": "Skipping files over 1500 lines and the `\"    pass\" in content` filter are silent scope cuts; a repo-level score then hides what was never attempted.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a full evaluation after each agent step and store results by commit hash, to score over the run and not only the end state.",
+   "quote": "`record_test_for_each_commit` runs a full evaluate after each agent step and stores results by commit hash.",
+   "limits": null,
+   "candidates": [
+    "score-final-state",
+    "evaluate-memory-over-time",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Memorization of famous libraries threatens the score, and the paper's 10-gram overlap check is weak.",
+   "quote": "Memorization is a real risk on famous libraries; the paper's 10-gram check is weak.",
+   "limits": "The note's judgment; unmeasured.",
+   "candidates": [
+    "benchmark-contamination",
+    "ngram-overlap-leak-check"
+   ]
+  }
+ ],
+ "none_reason": null
+}

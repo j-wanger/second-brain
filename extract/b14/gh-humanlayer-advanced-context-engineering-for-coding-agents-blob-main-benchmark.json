@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md",
+ "in_scope": true,
+ "summary": "Study of a SlopCodeBench post comparing models and reasoning effort on multi-checkpoint tasks with regression tests, plus the benchmark's code.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On multi-checkpoint tasks, strict pass (all groups including regression) was 12.2-16.3% against 65.8-74.0% core pass; most final failures were regression, 1,178 of 1,435 for the best run.",
+   "quote": "Strict rates were 12.2-16.3%; core rates were 65.8-74.0%. The gap is regression breakage.",
+   "limits": "One run per model and setting.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "score-final-state",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Raising reasoning effort medium to xhigh changed strict passes 28 to 25 (Opus 5.5, 4.22x cost), 30 to 26 (GPT-6 SOL, 2.11x), 29 to 32 (Astra, 2.91x): direction varied by model; single runs cannot isolate effort.",
+   "quote": "Opus 5.5 28 to 25 at 4.22x cost; GPT-6 SOL 30 to 26 at 2.11x; Astra 29 to 32 at 2.91x.",
+   "limits": "One run per setting; the note computes a 3-checkpoint difference gives sign test p = 0.25, so noise-level.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "cost-beside-accuracy",
+    "single-run-cells-flip-both-ways",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The cheapest run, $178, got 29 strict passes; the costliest, $1,550, got 26.",
+   "quote": "Cheapest run, GPT-6.1 SOL medium, $178 for 29 strict passes; Fable 5.1 xhigh, $1,550 for 26.",
+   "limits": "Single runs.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "run-cost-varies-2x"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pass rate and code quality moved in opposite directions: Opus xhigh had fewer strict passes but far cleaner code (77.75% flagged) than medium (94.25%), which left 216,881 lines including 41,265 lines of scratch files.",
+   "quote": "Opus xhigh wrote far cleaner code (77.75% flagged) than Opus medium (94.25%), and Opus medium left 216,881 lines, including 41,265 lines of `_work` scratch files.",
+   "limits": "Single runs; rule-based scanner may miss newer models' slop patterns.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "no-weighted-composite-score",
+    "agent-code-more-verbose-and-eroded"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Quality guidance in the prompt cut initial verbosity and erosion by up to a third but did not change degradation rates.",
+   "quote": "quality guidance cut initial verbosity and erosion by up to a third but did not change degradation rates (abstract)",
+   "limits": "From the paper abstract only.",
+   "candidates": [
+    "anti-slop-prompt-shifted-level-not-slope",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Record reasoning effort beside the model as a pinned run parameter; any change is a new baseline, since effort changes cost 2-4x and outcome direction by model.",
+   "quote": "na-na should pin effort in the run ledger beside the model, and treat any change as a new baseline.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count lines left in scratch or temp folders in the agent's output, with a fixed folder list, as a deterministic cost signal.",
+   "quote": "Count lines in scratch or temp folders left in the output, with a fixed folder list, as a deterministic cost signal.",
+   "limits": "Proposed; do not select on it until a run shows leftover junk.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "deterministic-baseline-first",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A headline (xhigh considered harmful) drawn from one run per setting with no repeats, though the repo ships a variance command with 95% intervals (the case to avoid).",
+   "quote": "Do not read the headline as a finding. One run per setting, no repeats, and the author says so.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "single-run-cells-flip-both-ways"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Score new-behavior tests and earlier-held regression tests separately, and quality as its own axis, not one number.",
+   "quote": "Score quality as a separate axis rather than folding it into one number.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "passing-code-still-erodes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

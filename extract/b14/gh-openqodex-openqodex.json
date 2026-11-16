@@ -1,0 +1,118 @@
+{
+ "source": "notes/items/gh-openqodex-openqodex.md",
+ "in_scope": true,
+ "summary": "Study of OpenQodex, a pre-push reviewer that runs a separate read-only agent and makes its claims script-checkable.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A separate agent process with read-only tools reviews the coding agent's local change before push, so the agent does not grade its own work.",
+   "quote": "The authors want to stop a coding agent from grading its own work. Their tool starts a different agent process, with read-only tools, to review the local change before `git push`.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "independent-review-beats-self-gates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each reviewer claim carries 1-3 quoted citations; a script requires each quote to appear within two lines of the cited line or in the diff's removed lines, and a confirmed finding must cite a changed line.",
+   "quote": "Each candidate carries 1-3 quoted citations. The script requires each quote to appear within two lines of the cited line, or in the diff's removed lines.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count a hunk as reviewed only from the trace (in the brief, delivered in a correction, or covered by successful Read calls), never from the reviewer's own list; missing stages exit 'Review incomplete'.",
+   "quote": "A hunk counts as reviewed only when it was in the brief, delivered in a correction round, or covered by successful Read calls in the agent's event stream.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "named-trace-defects",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Force per-hunk analysis: a finder must list every hunk as examined with what changed and what could break; a verifier gives exactly one verdict per candidate and resolves every scanner finding.",
+   "quote": "A finder must list every hunk as examined and give a per-hunk analysis (\"changed\", \"could_break\"). A verifier must give exactly one verdict per candidate and may not leave a scanner finding unresolved.",
+   "limits": null,
+   "candidates": [
+    "score-each-demand",
+    "verdict-consistency-checks",
+    "note-per-item-before-answer",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check errors in the model's structured output go back to the same session as corrections, at most 2 rounds, with unread hunks delivered by the tool.",
+   "quote": "Check errors go back to the same session as a correction. The tool itself delivers unread hunks into the next round.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "count-feedback-rounds",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate the reviewer: redacted snapshot copy, Read/Grep/Glob only, no settings sources (no CLAUDE.md, hooks, memory), empty MCP config, allowlisted environment so no developer tokens; scanner-found secrets redacted first.",
+   "quote": "It gets no setting sources (no CLAUDE.md, hooks or memory), an empty MCP config and an allowlisted environment, so no developer tokens.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "lethal-trifecta",
+    "bound-eval-sandbox-by-information",
+    "clean-context-reviewer-reports"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Review lenses: small prompts each with triggers (file globs, replaced lines), suppression rules, a worked example and a confidence floor, selected per diff and standing down where a scanner already covered the file.",
+   "quote": "Each lens is a small prompt with triggers (file globs, \"replaced lines\"), suppression rules, a worked example and a confidence floor. Lenses are selected per diff and stand down when a scanner rule already covered that file.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "deterministic-baseline-first",
+    "grading-cascade",
+    "conditional-triggers-beat-canary-checks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Push gate reads a receipt kept outside the repo, since a branch could carry a forged repo file; it never allows, only abstains or denies; an incomplete review never blocks.",
+   "quote": "It reads a receipt kept in the user's home, not the repo, because a branch could carry a forged repo file. The gate never allows; it abstains or, only when `block_on_severity` is set, denies.",
+   "limits": "an incomplete review never blocks, i.e. the gate fails open on incompleteness",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "guard-fails-closed",
+    "prepush-guard-fails-open"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Benchmark discipline: a hit needs file, line, kind and a listed word to match; precision reported as lower and upper bound over unresolved findings; A/A twin runs measure noise; only the first attempt is scored.",
+   "quote": "Precision is reported as a lower and upper bound over unresolved findings. A/A twin runs measure noise. A first attempt is scored, and retries never replace it.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "preregister-runs-keep-failures",
+    "grader-surfaces-uncertainty",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Vendor benchmark (21 cases of planted bugs plus clean controls): Opus 5.5 finds 150 of 153 planted bugs at about $0.43 per review; GPT-6.1-sol finds 115 of 153.",
+   "quote": "Headline: Opus 5.5 finds 150 of 153 planted bugs at about $0.43 per review. GPT-6.1-sol finds 115 of 153. These are their own numbers on a dev split (unverified by us).",
+   "limits": "vendor's own numbers on a dev split, own planted cases and word matcher; unverified; note says plants may be written to be found and not to quote as evidence",
+   "candidates": [
+    "independent-verifier",
+    "cost-beside-accuracy",
+    "planted-ground-truth"
+   ]
+  }
+ ]
+}

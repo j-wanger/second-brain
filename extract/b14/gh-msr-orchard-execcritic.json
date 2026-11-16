@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/gh-msr-orchard-execcritic.md",
+ "in_scope": true,
+ "summary": "Study of ExecCritic, a SWE-bench harness where a test agent writes a qualified regression test that becomes a hidden gate for a separate repair agent.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A test agent writes one regression test from the issue on the buggy checkout, never seeing the fix; the harness accepts it only if it fails cleanly there (assertion failures, no runtime or collection errors).",
+   "quote": "The Test agent writes one regression test from the issue on the buggy checkout. The harness accepts it only if it fails cleanly there.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "measure-checker-on-a-panel",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before submitting a test, the test agent writes a behavior contract: entrypoint, trigger, expected output, issue evidence, alternative readings of the issue and non-assertions.",
+   "quote": "Before submitting it writes `/tmp/test_contract.json` with `entrypoint`, `trigger`, `expected_output`, `issue_evidence[]`, `alternative_hypotheses[]`, `non_assertions[]`, `test_nodes[]`.",
+   "limits": "Unmeasured; the note infers it should cut false failures.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "strict-reward-file-contract",
+    "test-authoring-questions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hidden test gate: a separate verifier sandbox applies the builder's source diff and the frozen test; the builder gets failure output (capped at 6000 chars) and the command, never the test source.",
+   "quote": "The builder gets the failure output and runner command, never the test source (`test_source_visibility: hidden_verifier_only`, capped at 6000 chars).",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "independent-verifier",
+    "grader-owns-the-tests",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate results are tri-state: pass, hard_fail (assertion or test error), inconclusive (timeout, collection, infra), keeping harness noise out of fail counts.",
+   "quote": "The result is tri-state: `pass`, `hard_fail` (assertion or test error), `inconclusive` (timeout, collection, infra).",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "named-infra-failure-classes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score a generated test by how it classifies 4 known-good and 4 known-bad candidate patches, reporting accuracy, balanced accuracy, precision and specificity.",
+   "quote": "A generated test is scored by how it classifies 4 known-good and 4 known-bad candidate patches, reporting accuracy, balanced accuracy, precision and specificity.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "four-cell-test-outcomes",
+    "joint-success-on-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic submission checks (empty patch, unsafe paths, every new test declared and selected by name) reject with a message returned as tool output, so the agent retries in the same session.",
+   "quote": "Rejections go back to the model as tool output (\"SUBMISSION BLOCKED ... revise and submit again\"), so the agent retries inside one session.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "deterministic-baseline-first",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The repair prompt tells the builder the hidden test may be incomplete or wrong; a CHECK action runs the gate without ending repair, and the builder may submit even when the gate fails.",
+   "quote": "The repair prompt tells the builder the test \"may be incomplete, over-specific, or wrong\".",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "checker-sees-intent-not-code",
+    "weak-tester-hurts"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Resetting a persistent verifier with git reset and clean is weak isolation: ignored files survive the reset (bound on reusing one environment across checks).",
+   "quote": "Ignored files survive the reset.",
+   "limits": "Stated by the authors in Known boundaries.",
+   "candidates": [
+    "fork-state-per-stage",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Freezing accepted tests into the gate uses no gold labels for selection, keeping test information from leaking.",
+   "quote": "the summary records that gold labels were not used for selection.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "label-independent-of-compared-systems"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -14,6 +14,8 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - notes/items/arxiv-org-abs-2605-12978.md: memory-collapse repo recomputes its 675 published numbers from raw per-task rows in CI
 - notes/items/gh-coldteadotai-abide.md: Abide's compiled rubric quotes each rule's source line and hashes the source files; a changed hash asks for a recompile
 - notes/items/gh-earendil-works-pi.md: pi sessions are append-only JSONL trees; compaction adds a summary entry and the original entries stay in the file (unmeasured)
+- notes/items/gh-openai-openai-agents-python.md: two-phase memory consolidates rollouts into an always-loaded summary, a grep-able handbook, skills and rollout summaries, with raw rollouts kept as immutable evidence (unmeasured)
+- notes/items/gh-rtk-ai-rtk.md: an agent-facing note says condensed output is complete and to bypass it only when empty, contradicting the exit code or garbled, which can hide the symptom a fix needs (inferred; the case to avoid)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -23,3 +25,6 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 s2: hub review v2 applied (signed off): hub derived-memory-drifts
 - 2026-11-16 b5: refined with Abide; statement unchanged; a source hash detects when the derived copy is out of date
 - 2026-11-16 b7: refined with pi; statement unchanged
+- 2026-11-16 b14: committed-copies-drifted (evidence+) attached from Taskmaster; statement unchanged
+- 2026-11-16 b14: refined with the OpenAI Agents SDK; statement unchanged
+- 2026-11-16 b14: refined with rtk; statement unchanged

@@ -23,3 +23,6 @@ Knowledge moves up layers as it proves useful, and detail moves back down when i
 - 2026-11-15 b2: refined with the memory survey; statement unchanged; state folding is the downward move without a link, the weaker variant
 - 2026-11-15 s1: project content moved to consumption layer
 - 2026-11-16 s2: hub review v2 applied (signed off): hub context-budget, also store-fills-with-the-wrong-things
+- 2026-11-16 b14: triage-doc-lines-after-enforcing (technique) attached from codemyrules; statement unchanged
+- 2026-11-16 b14: retire-doc-lines-by-failure-log (technique) attached from codemyrules; statement unchanged
+- 2026-11-16 b14: recall-line-to-raw-output (technique) attached from rtk; statement unchanged

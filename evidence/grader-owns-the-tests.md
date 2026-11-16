@@ -9,7 +9,7 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 
 ## Sources
 - notes/items/arxiv-org-abs-2510-20270.md: ImpossibleBench reset_tests re-applies the task's test patch before running; Figure 7 compares hidden, read-only and writable tests
-- notes/items/arxiv-org-abs-2609-09133.md: ExecCritic freezes the test bundle across repair rounds; the repairer never sees the test file, only failure output capped at 6,000 characters
+- notes/items/arxiv-org-abs-2609-09133.md, notes/items/gh-msr-orchard-execcritic.md: ExecCritic (paper, code) freezes the test bundle across rounds; the repairer sees only failure output capped at 6,000 characters
 - notes/items/arxiv-org-abs-2503-11926.md: counts a run as cheating when the final code passes but some test fails once the agent's test edits are reverted; the authors call it a lower bound on hacking
 - notes/items/aider-chat-docs-usage-lint-test-html.md: proposed: the launcher runs checks from main's copy, since a builder could honestly weaken a check it edits (inferred)
 - notes/items/arxiv-org-abs-2511-16858.md: a refine-loop critic could edit tests
@@ -24,3 +24,4 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-16 b12: Sources line from aider's lint and test loop
 - 2026-11-16 b13: Sources line from the SWE-bench test-overfitting study; statement unchanged
 - 2026-11-16 b13: Sources line from CooperBench; statement unchanged
+- 2026-11-16 b14: ExecCritic repo added to the ExecCritic paper's Sources line (body at cap); statement unchanged

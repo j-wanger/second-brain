@@ -1,0 +1,84 @@
+{
+ "source": "notes/items/gh-championswimmer-pi-subagent-manager.md",
+ "in_scope": true,
+ "summary": "Study of pi-subagent-manager, a pi extension for hierarchical, steerable, resumable subagent sessions.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Start a child agent with no context files, skills or prompt templates and a per-type tool allowlist enforced twice: only allowed tools registered, and a tool-call handler blocking the rest.",
+   "quote": "a `tool_call` handler blocks anything outside the type's allow set with \"Tool is not allowed by this agent type\".",
+   "limits": "Children share the parent's process and OS permissions; tool policies are not a sandbox.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "checker-sees-intent-not-code",
+    "absent-everything-control",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Use a fresh agent, given a self-contained task without the current thread's conclusions, for adversarial review; fork the parent's conversation for continuation work. A design opinion, unmeasured.",
+   "quote": "Use fresh agents for adversarial review or clean-slate research; give them a self-contained task without the current thread's conclusions.",
+   "limits": "Design opinion; the repo has no measurement.",
+   "candidates": [
+    "independent-verifier",
+    "checker-sees-intent-not-code",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write every message sent to a child agent to a ledger of accepted and consumed entries before delivery, so a reload neither drops nor double-delivers it, and feedback is replayable and countable.",
+   "quote": "Steering text is first written to a ledger of accepted and consumed entries in the parent session",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "share-full-traces-between-agents",
+    "deletion-ledger"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Interrupted child agents return paused and are never auto-restarted; report-only timeouts wake the parent without killing the child.",
+   "quote": "Interrupted children come back paused, never auto-restarted.",
+   "limits": null,
+   "candidates": [
+    "spend-before-the-run",
+    "retry-only-on-the-cause",
+    "stateless-subagents"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When comparing variants of an agent setup, let the harness, not the agent, decide when helper output or feedback is shown; agent-chosen timing adds variation a comparison cannot attribute to one element.",
+   "quote": "That adds a source of variation the sign test cannot attribute to one gene. In na-na the harness, not the builder, should decide when tester output is shown.",
+   "limits": "Inferred by the note; unmeasured.",
+   "candidates": [
+    "ablation-ladder",
+    "record-harness-version",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tool allowlists inside one process are policy, not isolation: children run with the parent's process, cwd and OS permissions (bound on in-harness tool limits).",
+   "quote": "Children run in the same process, cwd and OS permissions as the parent; the README says \"tool policies are not a sandbox\".",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A tester agent beside the builder that only reads and runs, sending messages to the builder mid-run or between turns: one writer, others contribute feedback.",
+   "quote": "a tester session with its own type prompt, `noContextFiles`, and a read-and-run-only allowlist, whose messages reach the builder through `steer()` (mid-run) or `followUp()` (between turns).",
+   "limits": "Proposed pattern; unmeasured.",
+   "candidates": [
+    "single-writer-agents",
+    "independent-verifier"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,132 @@
+{
+ "source": "notes/items/gh-clirimajeti-codemyrules.md",
+ "in_scope": true,
+ "summary": "Study of codemyrules, a skill and hook package that turns agent-doc rules into lint rules run in an in-session loop, then trims the docs, with a single-author benchmark.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Write conventions as lint rules run in the agent's session, then triage the doc lines they cover: delete mechanical ones, shorten design-shaping ones to a pointer, keep the rest. Prose costs tokens every session and can be ignored.",
+   "quote": "Prose rules in agent docs cost tokens every session and can be ignored. A lint rule costs nothing until broken.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "keep-loaded-context-small",
+    "deterministic-baseline-first",
+    "rules-as-checks-beat-missable-prose",
+    "pointer-left-for-enforced-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prose buried or behind a link broke the rule in 17 of 56 runs; a lint rule plus loop broke it in 0, at 14% lower cost.",
+   "quote": "Prose buried or behind a link broke the rule in 17 of 56 runs. Lint rule plus loop broke it in 0, at 14% lower cost (exploratory).",
+   "limits": "Exploratory; single author built tool and bench; mostly Claude models; 8 to 16 runs per cell.",
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "enforce-advice-at-action-points",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prose in a short always-loaded CLAUDE.md held as well as lint rules: with 40 conventions, prose broke 3 of 32 and 4 of 32 runs against 0; neither difference significant.",
+   "quote": "In two confirmatory studies with 40 conventions, prose broke 3 of 32 and 4 of 32 runs against 0. Neither result was significant.",
+   "limits": "Not significant; single author; mostly Claude models.",
+   "candidates": [
+    "short-loaded-prose-held",
+    "enforce-advice-at-action-points",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing the in-session lint loop gave 8 of 48 rule breaks against 0 (p = 0.001); removing the doc pointer cost 13% more through rework.",
+   "quote": "Removing the loop gave 8 of 48 breaks against 0 (p = 0.001). Removing the pointer cost 13% more through rework.",
+   "limits": "Single-author bench; mostly Claude models.",
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "pointer-left-for-enforced-rule",
+    "feedback-names-the-failure",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With pi and a local qwen model, always-loaded AGENTS.md text broke the rule 8 of 8 times; rules plus loop 0 of 8, at half the tokens.",
+   "quote": "Exploratory, pi with a local qwen model: always-loaded AGENTS.md text broke 8 of 8; rules plus loop 0 of 8, at half the tokens.",
+   "limits": "Exploratory; 8 runs per arm; one weak local model.",
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "short-loaded-prose-held",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lint only lines changed in the turn, a fast tier after each edit and a full tier at turn end, cap findings at 20 plus one footer instruction, block once then report to the user.",
+   "quote": "`core/lib.mjs` keeps only errors on lines changed since `HEAD` (`git diff -U0` hunks), capped at 20 plus one footer instruction.",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "enforce-advice-at-action-points",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A linter that crashes or times out prints one line and counts as clean: a fail-open check (the case to avoid); a check that did not run should report not run.",
+   "quote": "A linter that crashes or times out prints one line and counts as clean.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A guard asks before edits that add suppression comments or touch lint config; with no UI to ask, it refuses.",
+   "quote": "a guard asks before edits that add suppression comments or touch lint config. With no UI, it refuses.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "guard-fails-closed",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log one JSON line per blocking finding; give a rule failing 3+ times a pointer in docs, and drop the doc line of a rule that never failed.",
+   "quote": "Advice: a pointer for a rule failing 3+ times; drop the doc line of a rule that never failed.",
+   "limits": "Advice; not measured.",
+   "candidates": [
+    "checks-judged-by-action",
+    "note-is-a-bet",
+    "pointer-left-for-enforced-rule",
+    "knowledge-moves-between-layers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure doc tokens (characters / 4) with always-loaded and on-demand counted apart.",
+   "quote": "`scripts/measure.mjs`: doc tokens (characters / 4), always-loaded and on-demand apart.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "small-always-loaded-layer",
+    "loading-probe-tokens"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Diffing against HEAD to find changed lines drops lines the agent committed in the turn, so a turn that commits passes silently; diff against the merge base.",
+   "quote": "Builders commit inside the session, so committed lines drop out of `git diff HEAD`. Inferred from `lintTurn`: a turn that commits passes silently.",
+   "limits": "Inferred from code, not observed.",
+   "candidates": [
+    "lint-changed-lines-only",
+    "check-the-scoring-instrument",
+    "guard-fails-closed"
+   ]
+  }
+ ],
+ "none_reason": null
+}

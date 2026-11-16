@@ -1,0 +1,66 @@
+{
+ "source": "notes/items/gh-blader-taskmaster.md",
+ "in_scope": true,
+ "summary": "Study of Taskmaster, a Stop hook for Claude Code and Codex that blocks the agent from ending until it emits a completion token.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Completion guard blocks the agent from stopping until it emits a done token; the token is self-attested, so it proves only that the model said done, not that any check passed (the case to avoid).",
+   "quote": "A self-attested token as evidence of completion. It proves the model said done, not that anything passed.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "grade-by-world-evidence",
+    "stop-hook-gate-with-release"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A guard bug (SIGPIPE under set -euo pipefail hid the token) with unbounded blocking by default made the stop hook block 357+ iterations; a guard bug becomes an endless loop.",
+   "quote": "commit 7f1e826 says SIGPIPE under `set -euo pipefail` hid the token and the hook blocked \"357+ iterations\".",
+   "limits": "Single recorded incident from the repo's commit history.",
+   "candidates": [
+    "limits-outside-the-agent",
+    "hard-cap-by-default",
+    "guard-fails-closed",
+    "retry-only-on-the-cause",
+    "exit-cuts-piped-output"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two committed copies of one hook drifted, and the fix landed in the copy that was not installed: a small case against committing derived copies.",
+   "quote": "two committed copies of one hook drifted, and the fix landed in the copy not installed. A small case against committing derived copies.",
+   "limits": "One repo; the note calls it a small case.",
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "note-what-the-record-lacks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound stop-time continuations by failure signature: one continuation per failure; if the same check fails with the same output twice, stop and report blocked instead of looping.",
+   "quote": "one continuation per failure signature. If the same check fails with the same output twice, the builder stops and reports BLOCKED.",
+   "limits": "Proposed by the note, not measured.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "stop-hook-gate-with-release",
+    "limits-outside-the-agent",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Recovery at the stop boundary in the same session: when the agent stops with the goal unmet, the hook blocks and sends a prompt back, so the agent continues with its context kept.",
+   "quote": "Stop an agent ending a turn on a convincing summary while the goal is unmet.",
+   "limits": "Unmeasured; the note infers same-session recovery is cheaper than a fresh build.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "spend-before-the-run",
+    "stop-hook-gate-with-release",
+    "verify-at-stop-before-pr"
+   ]
+  }
+ ],
+ "none_reason": null
+}

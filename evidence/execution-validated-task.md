@@ -1,0 +1,13 @@
+---
+name: Admit a mined task only if its tests separate old from new code
+kind: technique
+attached_to:
+  - {to: measure-checker-on-a-panel, as: technique}
+---
+Run a candidate task's tests on old and new commits; reject it if any test passing on old fails on new, if the test sets differ, or if nothing improved. Fail-to-pass tests become hidden targets; all other results are frozen.
+
+## Sources
+- notes/items/gh-r2e-gym-r2e-gym.md: commit-mining filter in one environment generator; read, not run
+
+## History
+- 2026-11-16 b14: created from R2E-Gym

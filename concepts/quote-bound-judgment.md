@@ -28,3 +28,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-16 b8: refined with revmux; statement unchanged
 - 2026-11-16 b12: refined with the persistent constraint compliance audit; statement unchanged
 - 2026-11-16 b13: refined with the rubric-supervised critic paper; statement unchanged
+- 2026-11-16 b14: quote-near-cited-line (technique) attached from OpenQodex; statement unchanged

@@ -18,10 +18,9 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - notes/items/arxiv-org-abs-2409-07429.md: AWM online induction mixes training and evaluation (the case to avoid)
 - notes/items/arxiv-org-abs-2504-13171.md: sleep-time compute prepares context in an offline pass steered by example questions; whatever that pass sees can leak into answers, so its examples must come from training items only
 - notes/items/arxiv-org-abs-2603-23231.md: PERMA's simulated user sees the gold preferences while correcting the agent, so its corrections can leak the answer (the case to avoid)
-- notes/items/arxiv-org-abs-2608-08311.md: Ouroboros tells the agent in one fixed paragraph not to look up the benchmark, and audits trajectories for reward hacking
 - notes/items/danluu-com-agentic-testing.md: Dan Luu's setup: a health-check helper agent sometimes leaked held-out tests mid-eval (the case to avoid)
 - notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness searches harnesses on the same 89 tasks it reports, with manual and regex leakage audits (the case to avoid)
-- +5 more like these: notes/items/arxiv-org-abs-2603-00520.md (inferred); notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md (leftover pytest cache named the hidden tests, the case to avoid); notes/items/arxiv-org-abs-2607-26819.md (workspace rebuilt so the known fix cannot leak); notes/items/gh-gepa-ai-gepa.md (reflection prompt invites domain facts into evolved text, inferred); notes/items/gh-stryker-mutator-mutation-testing-elements.md (mutation report names planted bugs, so it stays out of agent-visible files)
+- +7 more like these: notes/items/arxiv-org-abs-2603-00520.md (inferred); notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md (leftover pytest cache named the hidden tests, the case to avoid); notes/items/arxiv-org-abs-2607-26819.md (workspace rebuilt so the known fix cannot leak); notes/items/gh-gepa-ai-gepa.md (reflection prompt invites domain facts into evolved text, inferred); notes/items/gh-stryker-mutator-mutation-testing-elements.md (mutation report names planted bugs, so it stays out of agent-visible files); notes/items/arxiv-org-abs-2608-08311.md (one fixed paragraph forbids looking up the benchmark; trajectories audited); notes/items/gh-msr-orchard-execcritic.md (frozen tests selected without gold labels)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet, with AWM as a second instance
@@ -49,3 +48,5 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-16 f-b9: models-reproduce-gold-patches and contamination-auditor-agent moved to the new idea benchmark-contamination, overlaps relation added (verifier b9: pretraining contamination is not a leak through learned memory or helpers); statement unchanged
 - 2026-11-16 f-b10: refined with the mutation-testing-elements note (verifier b10 missed item); statement unchanged
 - 2026-11-16 b13: refined with SWE-ABS (counted line); statement unchanged
+- 2026-11-16 b14: refined with the ExecCritic repo (counted line); Ouroboros line folded into the count for room, content kept; statement unchanged
+- 2026-11-16 b14: task-statement-without-test-info (technique) attached from R2E-Gym; statement unchanged

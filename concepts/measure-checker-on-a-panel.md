@@ -43,3 +43,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b13: diff-coverage (technique) and changed-lines-mostly-unrun (evidence+) attached from the agentic PR coverage study; statement unchanged
 - 2026-11-16 b13: three-trial-test-admission (technique) attached from LoopsBench; statement unchanged
 - 2026-11-16 b13: refined with the cheap-verifier cascade paper (counted line); stronger-verifier-over-rejects attached; statement unchanged
+- 2026-11-16 b14: score-test-on-patch-panel (technique) attached from the ExecCritic repo; statement unchanged
+- 2026-11-16 b14: execution-validated-task (technique) attached from R2E-Gym; statement unchanged

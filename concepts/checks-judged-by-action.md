@@ -17,9 +17,14 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - bound: notes/items/doi-org-10-1145-3188720.md: when the reader is a model, acted-on is a weak signal, since agents tend to act on most feedback (the note's inference, unmeasured)
 - notes/items/arxiv-org-abs-2307-00714.md: where true positives are rare, even a fairly precise detector raises mostly false alerts, and a hook that cries wolf teaches bypass (the note's base-rate inference, unmeasured)
 - notes/items/gh-binwiederhier-ntfy.md: pushing every builder step trains the owner to ignore alerts, so only a few events plus deadlines push (unmeasured)
+- notes/items/gh-reviewdog-reviewdog.md: linters on legacy code flood untouched lines and get ignored or switched off; reporting only the findings the current change introduced keeps them adoptable (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
 - 2026-11-16 b12: refined with the secret-detection tools study; secret-scanners-mostly-false-alarms attached; statement unchanged
 - 2026-11-16 b12: refined with ntfy; statement unchanged
 - 2026-11-16 f-b11: per-project settings line removed (verifier b11: consistent views of findings is not judging a check by action); statement unchanged
+- 2026-11-16 b14: per-check-run-log (technique) attached from claudekit; statement unchanged
+- 2026-11-16 b14: required-findings-only-reach-worker (technique) attached from Agent Orchestrator; statement unchanged
+- 2026-11-16 b14: refined with reviewdog; statement unchanged
+- 2026-11-16 b14: diff-filter-scope, fail-level-on-reported-findings, finding-fingerprint-tuple and one-finding-schema (techniques) attached from reviewdog; statement unchanged

@@ -19,9 +19,8 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - notes/items/arxiv-org-abs-2507-05257.md: MemoryAgentBench zero-shot control (under 4% without history vs 48.6% with) and a compute-matched comparison
 - notes/items/arxiv-org-abs-2508-00031.md: GCC adds roadmap, then log plus reads, metadata, branches one rung at a time (one run per row); it also makes more tool calls than baselines, an uncontrolled confound
 - notes/items/arxiv-org-abs-2605-12978.md: memory collapse: a raw-rollout rung for each distillation method; it often won
-- notes/items/arxiv-org-abs-2602-11988.md: AGENTS.md study scores no file, generated file and developer file, plus a docs-removed arm, on success and cost
 - bound: notes/items/arxiv-org-abs-2608-08311.md: Ouroboros never compares an evolved harness with its starting harness under the same model, so self-evolution's share of its scores is unknown (the case to avoid)
-- +5 more like these: notes/items/neurips-cc-virtual-2026-172912.md (a guard that never refused shows its value only on removal, inferred); notes/items/arxiv-org-abs-2606-29914.md (MemDelta: one factor per memory comparison); notes/items/arxiv-org-abs-2603-28052.md (one mechanism change per candidate harness (unmeasured)); notes/items/gh-earendil-works-pi.md (a minimal agent dir per run keeps user context out of the absent arm (the case to avoid)); notes/items/gh-agentskills-agentskills.md (each case run with and without the skill (unmeasured))
+- +8 more like these: notes/items/neurips-cc-virtual-2026-172912.md (a guard that never refused shows its value only on removal, inferred); notes/items/arxiv-org-abs-2606-29914.md (MemDelta: one factor per memory comparison); notes/items/arxiv-org-abs-2603-28052.md (one mechanism change per candidate harness (unmeasured)); notes/items/gh-earendil-works-pi.md (a minimal agent dir per run keeps user context out of the absent arm (the case to avoid)); notes/items/gh-agentskills-agentskills.md (each case run with and without the skill (unmeasured)); notes/items/gh-championswimmer-pi-subagent-manager.md (the harness, not the agent, picks when helper output is shown, unmeasured); notes/items/arxiv-org-abs-2602-11988.md (no file, generated file and developer file, plus a docs-removed arm); notes/items/gh-rtk-ai-rtk.md (a tool changing many outputs at once stays out of graded runs, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -49,3 +48,6 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 b13: count-net-not-apparent-gain (technique) attached; statement unchanged
 - 2026-11-16 b13: vary-only-the-topology (technique) attached; statement unchanged
 - 2026-11-16 b13: reverse-apply-agent-tests (technique) attached; statement unchanged
+- 2026-11-16 b14: refined with pi-subagent-manager (counted line); statement unchanged
+- 2026-11-16 b14: refined with rtk (counted line); AGENTS.md-study line folded into the count for room, content kept; statement unchanged
+- 2026-11-16 b14: pi-subagent-manager tail entry shortened for room, content kept; statement unchanged

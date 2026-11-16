@@ -15,9 +15,11 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 
 ## Implementations
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench runs execute on a copy of the verified poisoned store and forget on another independent copy
+- bound: notes/items/gh-msr-orchard-execcritic.md: resetting one persistent verifier with git reset and clean between checks leaves ignored files behind, so later checks are not on a clean copy (the authors' known boundary)
 
 ## History
 - 2026-11-15 b3: created from MemSecBench
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unattributed-results
 - 2026-11-16 b11: overlaps relation to tests-own-their-data added; statement unchanged
 - 2026-11-16 b12: overlaps relation to small-shards-localize-failures added; statement unchanged
+- 2026-11-16 b14: bounded with the ExecCritic repo; statement unchanged

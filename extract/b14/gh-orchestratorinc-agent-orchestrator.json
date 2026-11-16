@@ -1,0 +1,71 @@
+{
+ "source": "notes/items/gh-orchestratorinc-agent-orchestrator.md",
+ "in_scope": true,
+ "summary": "Study of Agent Orchestrator, a daemon that routes CI failures and review comments back to the coding agent that owns each branch.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Store only facts (activity state, PR, check and comment rows) and compute display status from them on every read with a fixed precedence; status is never stored.",
+   "quote": "display status is never stored. SQLite holds only facts: the agent's last reported activity state, a terminated flag, and PR, check and comment rows.",
+   "limits": null,
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "note-what-the-record-lacks",
+    "raw-value-summary-key"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route a CI failure back to the agent as a digest of each failed check's name, status, URL and sanitized log tail, telling it not to re-fetch; one nudge per condition so CI failures never hide review comments.",
+   "quote": "The CI nudge lists each failed check's name, status, URL and sanitized log tail in a code fence (`formatCIFailureMessage`).",
+   "limits": "no eval or ablation in the repo shows routing feedback this way improves fix rates",
+   "candidates": [
+    "feedback-names-the-failure",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deduplicate feedback by a signature (check, commit, status, URL, log tail) so the same failure on the same commit is never resent; cap review nudges at 3 attempts.",
+   "quote": "The same failure on the same commit is never sent twice. Review nudges stop after 3 attempts (`reviewMaxNudge`).",
+   "limits": "CI nudges have no cap",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "limits-outside-the-agent",
+    "same-file-repeat-stuck-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before injecting text into an agent's terminal, re-read its state and refuse if it waits on a permission dialog, since a pasted Enter would answer it.",
+   "quote": "re-reads the session just before writing into the agent's terminal. It refuses when the agent waits on a permission dialog, because the pasted Enter would answer it.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "reread-before-each-write",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reviewer contract: no tests, builds or edits; each required change is its own inline comment, optional ideas only in the summary; the worker receives only inline comments and treats each as required.",
+   "quote": "Each required change is its own inline comment. Optional ideas go only in the summary. The worker receives only the inline comments and treats each one as required.",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "verdict-consistency-checks",
+    "review-lineage-label"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plan reviews as a pure function of the PR head SHA and prior runs: a head already approved, marked changes-requested or cancelled is not reviewed again; at most 3 retries per head.",
+   "quote": "`review/planner.go` `Plan` is a pure function over (PR head SHA, prior runs). A head that is already approved, already marked changes requested, or cancelled is not reviewed again.",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "pin-every-input-to-a-commit"
+   ]
+  }
+ ]
+}

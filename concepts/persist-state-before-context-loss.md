@@ -15,6 +15,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - bound: notes/items/arxiv-org-abs-2606-04329.md: MPBench: compaction summaries written to memory carry untrusted text unfiltered, and an attacker can push the compaction trigger
 - notes/items/code-claude-com-docs-en-scheduled-tasks.md: a resume drops background tasks and their exit notices can be lost, so a recurring check reconciles state from durable records rather than waiting for notifications (unmeasured)
 - notes/items/cognition-ai-blog-dont-build-multi-agents.md: a compression model condenses long history into key details, events and decisions; the vendor calls it hard to get right and fine-tuned smaller models for it (unmeasured)
+- notes/items/gh-pydantic-pydantic-ai.md: durable execution serializes run context across activity boundaries, and a compat test pins operation names so a rename cannot orphan in-flight runs (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -28,3 +29,5 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 b12: refined with the instruction-survival compaction study; four findings attached; statement unchanged
 - 2026-11-16 b13: handoff-tickets-omit-progress (evidence+) and harness-writes-progress-block (technique) attached from ImpasseBench; statement unchanged
 - 2026-11-16 f-b12: instruction-survival line removed (verifier b12: it generalised the owner's own session configuration seen in his transcript, which the paper does not report; it stays in the consumption layer only); statement unchanged
+- 2026-11-16 b14: message-ledger-before-delivery (technique) attached from pi-subagent-manager; statement unchanged
+- 2026-11-16 b14: refined with Pydantic AI; statement unchanged

@@ -17,6 +17,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/gh-gradle-test-retry-gradle-plugin.md: grade each test-designer suite on correct implementations; if most tests fail there, blame the harness, not the agent (inferred, not tried)
 - notes/items/agents-md.md: one agent tool drops instruction files past a combined 32 KiB cap without notice, so an arm's context can silently become absent; check payload size against each tool's cap (documented, unmeasured)
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench's grader later dropped a union-merge fallback that "rewards lucky non-overlap", so published numbers and the current grader differ (from code comments, unmeasured)
+- notes/items/gh-carlrannaberg-claudekit.md: parallel stop hooks rewrite one stats file and can lose counts; a debounce kept in a process field never applies since each hook is a new process (inferred from code)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -40,3 +41,6 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b13: refined with CooperBench; released-items-ungradeable and standing-gradeability-sweep attached; store-trial-count-per-cell attached from tau-bench; statement unchanged
 - 2026-11-16 b13: early-stop-metric-credits-useless-critic (evidence+) attached; statement unchanged
 - 2026-11-16 b13: confirmed-hack-rule (technique) attached; statement unchanged
+- 2026-11-16 b14: refined with claudekit; statement unchanged
+- 2026-11-16 b14: reward-counts-word-in-stdout (evidence+) attached from R2E-Gym; statement unchanged
+- 2026-11-16 b14: byte-savings-not-dollar-savings (evidence+) attached from rtk; statement unchanged

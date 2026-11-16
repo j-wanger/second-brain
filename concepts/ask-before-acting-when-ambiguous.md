@@ -15,6 +15,7 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - notes/items/arxiv-org-abs-2605-14678.md: pi-Bench credits only questions that target a specific hidden intent; a generic 'any other preferences?' earns nothing
 - bound: notes/items/arxiv-org-abs-2605-14678.md: pi-Bench gives a targeted question the same credit as finding the need unasked, hiding the cost of asking
 - notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0 tasks that need a clarifying question; agents mostly act without asking
+- notes/items/gh-nicobailon-pi-subagents.md: a blocked child agent calls a supervisor tool with reason need_decision and waits for the parent's reply instead of guessing (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with abstain-when-unsupported
@@ -24,3 +25,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-16 s2: hub review v2 applied (signed off): hub missing-information
 - 2026-11-16 b9: test-misses-are-information-gaps and outcome-clarification-gain (evidence+) attached from Req2Test-Bench; statement unchanged
 - 2026-11-16 b9: weak-primary-cannot-escalate (evidence-) attached from Cognition's multi-agent posts; statement unchanged
+- 2026-11-16 b14: refined with pi-subagents; statement unchanged

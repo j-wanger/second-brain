@@ -1,0 +1,94 @@
+{
+ "source": "notes/items/gh-pydantic-pydantic-ai.md",
+ "in_scope": true,
+ "summary": "Study of Pydantic AI, a typed agent framework with validation-driven retries, append-only history rules, trust-tier channels and deterministic trajectory evals.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Return validation failures to the model as a structured error list (JSON, no URLs) tagged with a cause, as the tool's own result or a harness-voice feedback part, not a fake user turn.",
+   "quote": "The model gets the `ValidationError.errors()` list as JSON, without URLs or context, tagged with `cause='validation_error'` or `'model_retry'`.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stamp each retry feedback with attempt and max_retries so the model sees 'attempt 2 of 3'; over budget the run raises; per-tool limits counted separately.",
+   "quote": "It stamps each feedback part with `attempt` and `max_retries`, so the model sees \"attempt 2 of 3\". Over budget, it raises `UnexpectedModelBehavior`.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "limits-outside-the-agent",
+    "count-feedback-rounds"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Message history is append-only: changed instructions are appended as delta parts, never re-rendered, which keeps the prompt cache intact.",
+   "quote": "History is append-only. Changed instructions are appended as delta parts, never re-rendered. Request-scoped nudges are system parts.",
+   "limits": null,
+   "candidates": [
+    "append-only-memory",
+    "keep-loaded-context-small",
+    "history-reread-dominates-cost",
+    "log-tokens-not-dollars"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Map trust tiers to channels: operator to system, user to user, tool/file/web output to tool-result or an escaped data frame; content is never promoted to a higher tier.",
+   "quote": "Trust tiers map to channels: operator to system, user to user, tool/file/web to tool-result or an escaped data frame. Content is never promoted to a higher tier.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "lethal-trifecta",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A probe found an extra attribute on a data frame made Claude copy the tag in 8 of 8 runs; framing changes must be live-probed on each provider.",
+   "quote": "The document reports one probe: an extra attribute on a frame made Claude copy the tag in 8 of 8 runs. Framing changes must be live-probed on each provider.",
+   "limits": "one probe, one model; 8 runs",
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "record-harness-version",
+    "single-harness-changes-shift-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic span-tree evals of agent runs: tool-call multiset correctness, trajectory match by LCS over tool sequences, argument correctness and a max-tool-calls cap, beside LLM judges.",
+   "quote": "`ToolCorrectness` (a multiset of tool calls), `TrajectoryMatch` (LCS over tool sequences), `ArgumentCorrectness` and `MaxToolCalls`.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "grade-by-world-evidence",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Repo agent docs hold rules mined from PR review comments, each with a stable ID and a 'rule — reason' form.",
+   "quote": "`AGENTS.md` and `agent_docs/index.md` hold rules mined from PR review comments. Each has a stable `<!-- rule:N -->` ID and a \"rule — reason\" form.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "checks-judged-by-action",
+    "rules-as-checks-beat-missable-prose"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Durable execution pins operation names with a compat test so a rename cannot orphan in-flight runs.",
+   "quote": "Operation names are pinned by a compat test, so a rename cannot orphan in-flight runs.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "record-harness-version"
+   ]
+  }
+ ]
+}

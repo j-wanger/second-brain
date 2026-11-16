@@ -22,3 +22,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
 - 2026-11-16 b12: drift-over-answered-turns-rewarded-abstention (evidence+) attached; statement unchanged
 - 2026-11-16 f-b11: refined with The Test Suite Was the Incident (verifier b11: moved from a Sources line on junk-test-patterns); statement unchanged
+- 2026-11-16 b14: exact-status-map-reward (technique) attached from R2E-Gym; statement unchanged

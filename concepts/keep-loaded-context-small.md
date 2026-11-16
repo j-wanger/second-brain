@@ -34,3 +34,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b12: cap-output-with-removed-count (technique) attached; statement unchanged
 - 2026-11-16 b12: one-restatement-helps-more-do-not (evidence+) attached; statement unchanged
 - 2026-11-16 f-b11: refined with Spotify feedback loops (verifier b11 missed item); statement unchanged
+- 2026-11-16 b14: triage-doc-lines-after-enforcing (technique) attached from codemyrules; statement unchanged
+- 2026-11-16 b14: count-loaded-tokens-apart (technique) attached from codemyrules; statement unchanged
+- 2026-11-16 b14: raw-spec-in-context-lowered-pass (evidence+) attached from Commit0; statement unchanged
+- 2026-11-16 b14: condense-command-output and never-larger-than-raw (techniques) attached from rtk; statement unchanged
