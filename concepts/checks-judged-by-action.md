@@ -47,3 +47,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b32: refined with BitsAI-CR (counted line); review-filter-traded-recall and pruning-ignored-rules-raised-action (evidence+), outdated-rate-from-version-control and rule-blocker-and-comment-dedupe (technique) attached; statement unchanged
 - 2026-11-16 b32: llm-review-resolution-below-human and actionability-filter-beat-llm-judge (evidence+) attached from RovoDev Code Reviewer; statement unchanged
 - 2026-11-16 b34: Implementations lines from the Bugbot post (per-rule acceptance rate; counts beside the rate), counted in the overflow; statement unchanged
+- 2026-11-16 f-b28: skip-trivial-code-from-mutation merged into arid-node-suppression, already a technique here (verifier b28, log 3675); statement unchanged

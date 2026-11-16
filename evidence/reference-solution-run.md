@@ -9,7 +9,7 @@ Run the task's reference solution through the same harness in place of a model, 
 
 ## Sources
 - notes/items/gh-harbor-framework-harbor.md, notes/items/gh-harbor-framework-terminal-bench-2.md: Harbor's oracle agent runs solution/solve.sh, no model
-- notes/items/arxiv-org-abs-2610-36952.md: reference fixes run first; tasks whose fix failed, timed out or already passed dropped (328 of 501 BugsInPy bugs kept)
+- notes/items/arxiv-org-abs-2610-36952.md: reference fixes run first; failing, timed-out or already-passing tasks dropped (328 of 501 BugsInPy bugs kept)
 - notes/items/gh-veriker-admit-only-what-rederives.md: a reference solver must score 1.0 on every instance before any model runs
 - notes/items/arxiv-org-abs-2601-11868.md: Terminal-Bench CI: oracle must pass, a no-op agent fail
 - notes/items/arxiv-org-abs-2603-02277.md: the model is told to run the reference exploit
@@ -18,6 +18,7 @@ Run the task's reference solution through the same harness in place of a model, 
 - notes/items/arxiv-org-abs-2412-02883.md: TDD-Bench dropped 44 instances whose reference tests failed its own grader
 - notes/items/arxiv-org-abs-2507-02825.md: ABC II.7-II.8
 - notes/items/gh-benchflow-ai-skillsbench.md:
+- notes/items/gh-egnaro9-evalmut.md: green baseline before mutating
 
 ## History
 - 2026-11-16 b8: created from Harbor
@@ -33,3 +34,5 @@ Run the task's reference solution through the same harness in place of a model, 
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 3 lines counted (duplicate Harbor, reasoning-cost and veriker lines merged; one shortened)
 - 2026-11-16 f-b26: verifier b26 (log 3265): records that b26 reworded the Harbor line ('instead of a model' to ', no model'; wording only); statement unchanged
 - 2026-11-16 b31: Sources line from the SkillsBench repo; statement unchanged
+- 2026-11-16 f-b27: Sources line from evalmut, merged from green-baseline-before-mutating (verifier b27, log 3531): the same known-good-run control; statement unchanged
+- 2026-11-16 f-b27: arxiv-org-abs-2610-36952 Sources gloss shortened for room (wording only)

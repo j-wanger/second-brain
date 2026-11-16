@@ -77,3 +77,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b34: Implementations line from the cross-provider review study (counted in the overflow)
 - 2026-11-16 b34: Implementations line from the Atlassian flakiness post (counted in the overflow); statement unchanged
 - 2026-11-16 b34: Implementations line from the on-call kit rule that a missing signal is never green (counted in the overflow); statement unchanged
+- 2026-11-16 f-b28: flakiness-as-k-of-n merged into rerun-failures-on-same-code, already a technique here (verifier b28, log 3638); statement unchanged

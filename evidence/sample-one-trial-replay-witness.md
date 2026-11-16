@@ -2,7 +2,7 @@
 name: Audit one sampled pass per task and replay its witnesses on the rest
 kind: technique
 attached_to:
-  - {to: cost-beside-accuracy, as: technique}
+  - {to: measure-checker-on-a-panel, as: technique}
 ---
 Once per task, add tests for uncovered requirements; deeply audit one randomly sampled passing trial; replay any new witness on every other trial of the task, so each distinct defect is paid for once.
 
@@ -11,3 +11,4 @@ Once per task, add tests for uncovered requirements; deeply audit one randomly s
 
 ## History
 - 2026-11-16 b27: created from TestJack
+- 2026-11-16 f-b27: re-attached from cost-beside-accuracy to measure-checker-on-a-panel (verifier b27, log 3444): sampling one pass and replaying its witness is a cheaper way to audit passing patches, not a way to report cost beside accuracy

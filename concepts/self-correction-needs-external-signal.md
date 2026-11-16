@@ -23,6 +23,7 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - notes/items/anthropic-com-engineering-building-effective-agents.md: use an evaluator-optimizer loop only when feedback demonstrably improves output and the evaluator can give meaningful feedback (unmeasured)
 - +5 more like these: notes/items/arxiv-org-abs-2608-03392.md (signal conversion amplifies errors); notes/items/arxiv-org-abs-2604-04323.md (refinement adds no new knowledge, unmeasured); notes/items/gh-carlrannaberg-claudekit.md (self-review and open-todos gates rest on a generic prompt or the agent's own report, the case to avoid); notes/items/gh-msr-orchard-execcritic.md (hidden test offered via a CHECK action that never ends repair; the builder may submit anyway, unmeasured); notes/items/gh-kayba-ai-agentic-context-engine.md (avoid)
 - +7 more like these: notes/items/arxiv-org-abs-2608-03392.md (signal conversion amplifies errors); notes/items/arxiv-org-abs-2604-04323.md (refinement adds no new knowledge, unmeasured); notes/items/gh-carlrannaberg-claudekit.md (self-review and open-todos gates rest on a generic prompt or the agent's own report, the case to avoid); notes/items/gh-msr-orchard-execcritic.md (hidden test offered via a CHECK action that never ends repair; the builder may submit anyway, unmeasured)
+- +5 more like these: notes/items/arxiv-org-abs-2608-03392.md (signal conversion amplifies errors); notes/items/arxiv-org-abs-2604-04323.md (refinement adds no new knowledge, unmeasured); notes/items/gh-carlrannaberg-claudekit.md (self-review gates rest on a generic prompt or the agent's report; avoid); notes/items/gh-msr-orchard-execcritic.md (hidden-test CHECK never ends repair, unmeasured); notes/items/arxiv-org-abs-2607-10113.md (verifier quality decides what RL learns)
 
 ## History
 - 2026-11-15 b1: created from Reflexion; widened with AWM from revising to learning across runs (bad labels corrupt stored lessons); further evidence from Dynamic Cheatsheet, the memory-management study (cleanest: four agents) and SWE-Bench-CL (weak)
@@ -48,3 +49,6 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-16 b34: Implementations line from the Ramp background agent post (counted in the overflow); statement unchanged
 - 2026-11-16 b34: Implementations line from the test impact analysis post (counted in the overflow); statement unchanged
 - 2026-11-16 b34: Implementations line from the second copy of the test impact analysis post (counted in the overflow); statement unchanged
+- 2026-11-16 f-b30: arxiv-org-abs-2607-10113 counted entry moved here from independent-verifier (verifier b30, log 3838); statement unchanged
+- 2026-11-16 f-b30: claudekit and ExecCritic counted-entry glosses shortened for room (wording only); statement unchanged
+- 2026-11-16 f-b30: harness-library-ablation detached (verifier b30, log 3911): both arms lack a verifier; statement unchanged

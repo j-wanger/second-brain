@@ -40,3 +40,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-16 b30: selectivity-prompt-failed (evidence+) attached from Skill or Skip; statement unchanged
 - 2026-11-16 f-b24: prohibition-prompts-left-hacking (evidence+) attached from METR's reward-hacking post (verifier b24, log 3055); statement unchanged
 - 2026-11-16 b33: refined with Overeager Coding Agents (counted line; two tail glosses shortened for room); scope-text-gain-vanished-at-scale attached; statement unchanged
+- 2026-11-16 f-b30: selectivity-prompt-failed also attached as evidence- (verifier b30, log 3825): a 'call only when necessary' prompt cut calls; statement unchanged

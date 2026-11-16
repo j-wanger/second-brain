@@ -10,7 +10,6 @@ Run three arms: the item absent, available but unmentioned, and the agent told t
 ## Sources
 - notes/items/arxiv-org-abs-2605-23657.md: OpenSkillEval's no-skill, no-force and force-using arms, with read rate checked from trajectories
 - notes/items/arxiv-org-abs-2604-04323.md: none, curated (agent decides) and forced-load arms; a script counts Skill calls and reads on skill paths per run
-- notes/items/arxiv-org-abs-2606-00510.md: no-skill, on-request and at-start arms; success reported split by called and skipped (SR@Invoke, SR@Skip)
 - notes/items/arxiv-org-abs-2608-13568.md: grep only, LSP only, both free, and both plus a prefer-semantic sentence; C vs A shows use, D vs C habit
 - notes/items/blog-langchain-com-evaluating-skills.md: no-skill and skill arms; invoked means a Skill call or any read under the skill's folder
 
@@ -22,3 +21,4 @@ Run three arms: the item absent, available but unmentioned, and the agent told t
 - 2026-11-16 b30: Sources line from Skill or Skip; statement unchanged
 - 2026-11-16 b30: Sources line from the LSP-versus-grep study; statement unchanged
 - 2026-11-16 b30: Sources line from LangChain's Evaluating Skills; statement unchanged
+- 2026-11-16 f-b30: Skill or Skip Sources line removed (verifier b30, log 3828): its at-start arm loads all skill bodies, which is not telling the agent to use one (as f-b17 ruled for SkillJuror); moved to separate-retrieval-from-use

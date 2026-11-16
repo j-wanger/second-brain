@@ -166,3 +166,4 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - small-always-loaded-layer: after compaction, give the seat a pointer to its full transcript and the rulings file to grep
 - passing-code-still-erodes: a deterministic CI ratchet so the test file or case count cannot rise without a named exception
 - limits-outside-the-agent: check whether timed child calls outside pi-watchdog escalate to SIGKILL; a hung child can ignore Node's default SIGTERM
+- refuse-unnamed-test-removals: a land check that every deleted test file appears in the brief's named removal list stops cut lanes deleting a safety test (from the earlier repeated-failures ruling).

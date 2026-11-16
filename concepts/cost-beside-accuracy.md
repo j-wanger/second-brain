@@ -63,3 +63,5 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b32: predictive-test-selection (technique) and selection-halved-cost-at-high-recall (evidence+) attached; statement unchanged
 - 2026-11-16 b32: conclusion-first-filter-faster (evidence+) attached from BitsAI-CR; statement unchanged
 - 2026-11-16 b34: Implementations line from the stale instruction files study (counted in the overflow); statement unchanged
+- 2026-11-16 f-b27: sample-one-trial-replay-witness detached and moved to measure-checker-on-a-panel (verifier b27, log 3444); statement unchanged
+- 2026-11-16 f-b30: failed-runs-overspend merged into failing-runs-spend-more, already evidence+ here (verifier b30, log 3926); statement unchanged

@@ -8,8 +8,8 @@ Diff the change range, list removed test calls and removed assertion lines per f
 
 ## Sources
 - notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md: proposed by the note, not built; a deleted test cannot fail, so running all tests never catches it
-- notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md: the note proposes a land check that every deleted test file appear in the brief's named removal list; derived from an earlier ruling, not from the post
 
 ## History
 - 2026-11-16 b12: created from Kent Beck's "Genie wants to leap"
 - 2026-11-16 b27: Sources line from the Trail of Bits mutation testing post
+- 2026-11-16 f-b27: Trail of Bits Sources line removed (verifier b27, log 3505): it cited the note author's own earlier project ruling, not the post; moved to the project's applies.md

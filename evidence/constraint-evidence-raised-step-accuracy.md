@@ -1,5 +1,5 @@
 ---
-name: Constraint evidence raised failure localization on long traces only
+name: Constraint evidence raised failure localization on one of three benchmarks
 kind: finding
 attached_to:
   - {to: label-first-unrecoverable-step, as: evidence+}
@@ -11,3 +11,4 @@ With a model judge over 3 runs, adding constraint-violation evidence raised crit
 
 ## History
 - 2026-11-16 b29: created from AgentRx
+- 2026-11-16 f-b29: name corrected to 'on one of three benchmarks' (verifier b29, log 3797): the note gives no trace lengths for Magentic-One, where nothing improved; only tau-bench clearly gained
