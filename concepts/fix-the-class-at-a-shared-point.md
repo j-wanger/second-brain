@@ -1,0 +1,18 @@
+---
+name: Fix a recurring failure class once, where every case passes through
+aliases: [class fix, shared-point fix]
+kind: principle
+parent: null
+hubs:
+  - {hub: repeated-mistakes, role: primary}
+relations:
+  - {to: retry-only-on-the-cause, type: supports, why: "a class fixed at its cause leaves no failure for a retry to hide"}
+  - {to: enforce-advice-at-action-points, type: borrows_from, why: "both move a fix from each case to the point every case passes through"}
+---
+When one failure class recurs across many cases, fix it once at the shared point every case passes through, such as a common helper or runner, instead of case by case, where each fix is re-derived.
+
+## Implementations
+- notes/items/gh-nodejs-node-blob-main-test-common-tmpdir-js.md: Node's shared test temp-folder helper carries one cleanup class across 22 commits (unique folder per test, leave the folder before removal, retries for handle lag, loud failure) instead of each test fixing it (unmeasured)
+
+## History
+- 2026-11-16 b37: created from Node's test/common/tmpdir.js; no idea covered fixing a recurring class at a shared point

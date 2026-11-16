@@ -9,6 +9,7 @@ When an agent has failed, been corrected, or solved a similar task before, it re
 ## Ideas
 - enforce-advice-at-action-points
 - feedback-names-the-failure
+- fix-the-class-at-a-shared-point
 - freeze-accepted-stages
 - induce-routines-from-successes
 - practice-on-self-made-tasks

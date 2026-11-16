@@ -20,7 +20,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - bound: notes/items/gh-kensuh-open-agent-harness.md: with fast-forward-only landing, every move of main forces a rebase and a new review round (unmeasured)
 - notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md: the merge bot refuses to build when the approved commit differs from the head
 - notes/items/arxiv-org-abs-2611-02676.md: a failed build still wrote consistent stale outputs that matched their hash, so a matching hash alone does not authorise use; a failed check must stop later steps
-- +5 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run)
+- +6 more like these: notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-icyaaaww-dsh-soul.md (files hashed per run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -44,3 +44,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b27: refined with the Trail of Bits mutation testing post; statement unchanged
 - 2026-11-16 b28: refined with Proven (counted line); statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 b37: refined with code-review-gate-skill (counted line); one counted gloss shortened for room, wording only; statement unchanged

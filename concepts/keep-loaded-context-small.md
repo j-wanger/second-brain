@@ -76,3 +76,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b32: hunk-to-enclosing-function-context (technique) attached from BitsAI-CR; statement unchanged
 - 2026-11-16 b32: review-guidelines-mattered-most (evidence+) attached from RovoDev Code Reviewer; statement unchanged
 - 2026-11-16 b32: skill-compression-cut-input (evidence+) attached from SkillReducer; statement unchanged
+- 2026-11-16 b37: skill-growth-triggers-diet and scripts-summarize-logs-for-agent (techniques) attached from skill-diet; statement unchanged

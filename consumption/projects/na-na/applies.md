@@ -479,3 +479,9 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - ablation-ladder: reject a context variant whose on-request gene the agent never opened, by a trace check before the sign test
 - cost-beside-accuracy: a gene's cost can hide behind a pass score; log tool calls beside bugs caught for stale, at-start and absent gene states
 - build-on-what-the-workspace-holds: a 'harness source on request' context gene lets the agent read its harness's code when unsure how it behaves
+- check-the-scoring-instrument: before trusting a gene search, rerun the champion with one gene inverted or deleted; if the score does not move the task set cannot see that gene
+- reflect-only-on-fixable-failures: masked failure signatures could group builder failures so reflective mutation reads clusters, not raw logs (inferred)
+- verify-record-bound-to-tree-fingerprint: stamp each graded run with a fingerprint of the output tree so no grade lands on stale output
+- deletion-grader-calibration-panel: track H can calibrate each grader on insufficient and destructive outputs, not only golden ones
+- canary-isolation-calibration: a cheap isolation probe for gene arms; the no-skill version is the absent level, and under-half-opened runs show an on-request gene was never seen
+- small-always-loaded-layer: a compact memory catalog with lexical search and read on request maps to the on-request exposure gene; pin skills to exact revisions per run for track H

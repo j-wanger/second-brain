@@ -8,6 +8,8 @@ Every stop check returns pass when the host's stop-hook-active flag is set, so a
 
 ## Sources
 - notes/items/gh-carlrannaberg-claudekit.md: base hook class in one toolkit; read, not run
+- notes/items/gh-mictx-spec-harness.md: hooks/claude_stop_guard.py, 30-second timeout, blocks only on unfinished tasks or an open decision; read, not run
 
 ## History
 - 2026-11-16 b14: created from claudekit
+- 2026-11-16 b37: Sources line from spec-harness

@@ -13,6 +13,7 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - notes/items/gh-ukgovernmentbeis-inspect-ai.md: each sample record keeps failed attempts in error_retries, not overwritten, with the limit hit and why
 - notes/items/arxiv-org-abs-2607-09345.md: proposed by the note: latest attempt can stay the verdict if the earlier failing attempt is kept as flake evidence
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: silently passing on retry without a record lets flakes pile up (the note's judgement)
+- notes/items/gh-mictx-spec-harness.md: a latest-record-only gate hides flakes (avoid)
 
 ## History
 - 2026-11-16 b9: created from the Gradle test-retry plugin
@@ -20,3 +21,4 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - 2026-11-16 b24: gained a Sources line from Inspect AI
 - 2026-11-16 b33: Sources line added from the flaky-detection limits paper
 - 2026-11-16 b34: Sources line from the Atlassian flakiness post
+- 2026-11-16 b37: Sources line from spec-harness
