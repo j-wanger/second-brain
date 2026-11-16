@@ -12,7 +12,9 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 
 ## Implementations
 - notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md: before crediting a tool change with a time saving, split agent time into model time and tool time from the run journals (the note's advice, unmeasured)
+- notes/items/arxiv-org-abs-2601-00753.md: a hard size cap forces work splits that each pay fixed CI overhead, so median time per unit can fall while total time rises (the note's inference)
 
 ## History
 - 2026-11-16 b31: created from Entire's agentic-search post; no idea covered measuring a part's share of the run before crediting a change to it
 - 2026-11-16 b35: fine-selection-slower-than-run-all (evidence+) attached from the Ekstazi paper; statement unchanged
+- 2026-11-16 b41: refined with the agent PR review-effort paper; statement unchanged

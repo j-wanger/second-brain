@@ -495,3 +495,7 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - planted-ground-truth: hidden fallbacks and silent recovery are planted-bug classes for tracks T and B; they pass tests while hiding failure
 - split-survivors-by-reach: in track T, per-test coverage could separate 'never reached the planted bug' from 'reached it but did not assert' (untested)
 - per-change-fragments-compiled-once: each run writes one ledger file named by run id and the report compiles them, so parallel runs never contend (inferred)
+- tier-actions-before-the-judge: seat-preflight puts a deterministic allow tier first (reads, edits inside the worktree), strips broad allow rules when unattended mode starts, and lets any model judge see only what is left
+- multi-agent-gain-tracks-tokens: log tokens with every scored variant in H's ledger, so a gene that wins only by spending more tokens is told apart from a real gain
+- seeded-flawed-specs-with-controls: seed briefs by hand with one defect each (contradiction, missing fact, open choice) beside clean controls, each seed noting why the rest cannot resolve it; score seat-preflight's brief checker on naming the seeded spot and on control false alarms
+- record-why-each-variant-was-tried: add a one-line expected effect per gene variant and show the proposer the archive ledger (training-split results only); preflight a proposed gene deterministically before any pi run

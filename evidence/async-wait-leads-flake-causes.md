@@ -8,6 +8,8 @@ In commit and pull-request studies of flaky tests, async wait led (37% and 78%) 
 
 ## Sources
 - notes/items/doi-org-10-1145-3476105.md: a 2021 survey of 76 papers, Sec. 3.1; mostly Java studies
+- conflicts with: js-flake-causes-concurrency-led
 
 ## History
 - 2026-11-16 b35: created from the flaky-test survey
+- 2026-11-16 b41: conflicts line added: the JavaScript flaky-test study found concurrency narrowly ahead of async wait

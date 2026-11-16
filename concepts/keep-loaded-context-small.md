@@ -19,6 +19,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/gh-tintinweb-pi-subagents.md: a child's prompt starts with the parent's system prompt verbatim so the cached prefix is reused, cut before the parent's skills so none arrive twice (unmeasured)
 - notes/items/gh-tintinweb-pi-subagents.md: a per-agent memory file is injected only up to its first 200 lines (unmeasured)
 - +8 more like these: notes/items/gh-balanov-uncut.md (four-sentence system prompt); notes/items/gh-microsoft-debug-gym.md (per-block cap); notes/items/arxiv-org-abs-2510-00615.md (outcome-tuned compression); notes/items/gh-trailofbits-skills-tree-main-plugins-mutation-testing.md (per-route skill references); notes/items/arxiv-org-abs-2610-11007.md (appending every useful rule loses value; theory); notes/items/gh-ace-agent-ace.md (prompt-only budget; avoid); notes/items/gh-alexparamonov-pi-subagents-lite.md (guidance moved from tool descriptions to results); notes/items/gh-githubnext-gh-cao-issues-1578.md
+- notes/items/arxiv-org-abs-2408-08435.md: an archive pasted whole into every proposer prompt grows without bound and will crowd the context after tens of entries; cap or summarize it (unmeasured)
+- notes/items/gh-resharma-contextcov.md: each instruction segment is compressed by a model into one sentence keeping its heading context, a candidate smaller form of the rules (untested)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -82,3 +84,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b38: print-state-only-on-change (technique) attached from shepherd-pr; statement unchanged
 - 2026-11-16 b38: evidence or technique attached from mu (see b38 log); statement unchanged
 - 2026-11-16 b38: scoped-hook-scan-capped-feedback (technique) attached from aislop; statement unchanged
+- 2026-11-16 b41: refined with ADAS; statement unchanged
+- 2026-11-16 b41: refined with the ContextCov repo; statement unchanged

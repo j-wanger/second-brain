@@ -18,7 +18,7 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - notes/items/arxiv-org-abs-2608-07645.md: feed the reflection step paired success and failure transcripts from discordant cells already computed for selection; keep it only if more proposals survive selection (unmeasured)
 - notes/items/gh-cmpnd-ai-skilled-proposer.md: a journal of each proposal with parent, new text, change summary and word delta; the newest 12 entries go into every later proposal prompt (unmeasured)
 - notes/items/gh-stanford-iris-lab-meta-harness.md: the proposer reads a per-candidate ledger (hypothesis, changes, per-task scores, delta) to avoid repeats (unmeasured)
-- +3 more like these: notes/items/gh-sakanaai-shinkaevolve.md (archive samples and top-k as inspirations, unmeasured); notes/items/letta-com-blog-skill-learning.md (every prior candidate's report and eval output, unmeasured); notes/items/gh-letta-ai-letta-code.md (N candidates read prior attempts' reports from disk, unmeasured)
+- +4 more like these: notes/items/gh-sakanaai-shinkaevolve.md (archive samples and top-k as inspirations, unmeasured); notes/items/letta-com-blog-skill-learning.md (every prior candidate's report and eval output, unmeasured); notes/items/gh-letta-ai-letta-code.md (N candidates read prior attempts' reports from disk, unmeasured); notes/items/arxiv-org-abs-2408-08435.md (whole archive in the prompt, unmeasured)
 
 ## History
 - 2026-11-16 b19: created from PCE as a child of search-from-an-archive; it adds what the proposer reads, not how parents are drawn
@@ -33,3 +33,4 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - 2026-11-16 b32: refined with the Meta-Harness repo; proposer-read-82-files (evidence+) attached; statement unchanged
 - 2026-11-16 b32: refined with Letta's learning harness; statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 b41: refined with ADAS; record-why-each-variant-was-tried (technique) attached; statement unchanged

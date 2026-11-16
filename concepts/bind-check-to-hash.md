@@ -22,6 +22,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - bound: notes/items/doi-org-10-1145-2771783-2771784.md: one run's record misses paths a nondeterministic test takes in other runs
 - +9 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (bot refuses a changed head); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (approved commit must be the head); notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-strictdoc-project-strictdoc.md (avoid)
 - bound: notes/items/gh-giampaolo-psutil.md: a re-check of process identity before acting narrows the race; only a stable handle closes it (unmeasured)
+- notes/items/alatas-dev-blog-ai-agents-made-my-personal-github-repo-need-a-merge-queue-html.md: a merge queue posts green only if main, PR head, label and auto-merge still match the test's start; otherwise a newer run owns the result
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -53,3 +54,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b38: newest-run-per-check-name and wait-ends-when-head-moves (techniques) attached from shepherd-pr; statement unchanged
 - 2026-11-16 b38: refined with StrictDoc (counted line); statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b41: refined with the spool merge-queue post; statement unchanged

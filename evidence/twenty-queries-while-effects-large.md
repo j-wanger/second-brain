@@ -1,0 +1,13 @@
+---
+name: About 20 real queries sufficed to start evaluating while effects were large
+kind: finding
+attached_to:
+  - {to: judge-eval-by-signal-to-noise, as: evidence+}
+---
+Evaluation of a multi-agent research system started with about 20 real queries, which sufficed because early changes had large effect sizes.
+
+## Sources
+- notes/items/anthropic-com-engineering-multi-agent-research-system.md: vendor's report; no effect sizes given
+
+## History
+- 2026-11-16 b41: created from Anthropic's multi-agent research system post

@@ -13,6 +13,7 @@ Report each guard's fire count and precision separately rather than one score fo
 - notes/items/dev-to-ji-ai-claude-code-pretooluse-hook-80-of-91-secret-blocks-were-false-alarm.md: a guard with zero real catches in a labelled window is a cut candidate unless its rare catch is costly (the note's lesson; unmeasured)
 - notes/items/gh-qybaihe-mu.md: proposed: an off/shadow/active switch and one ledger line per firing for each guard; cut guards that never change an outcome over a set window
 - notes/items/arxiv-org-abs-2611-03434.md: a guard that never fires over N runs, counted from transcripts, is a removal candidate (the note's application; unmeasured); zero fires in N runs still allows a rate near 3/N
+- notes/items/arxiv-org-abs-2503-18666.md
 
 ## History
 - 2026-11-16 b33: created from Reason Less, Verify More
@@ -22,3 +23,4 @@ Report each guard's fire count and precision separately rather than one score fo
 - 2026-11-16 b38: Sources line from mu
 - 2026-11-16 f-b34: also attached to scaffolding-expires-with-the-model as a technique, with a note against its zero-count bound (verifier b34, log 4515, on the CLEO rule merged in from never-firing-guard-is-removal-candidate: a guard that never fires has no unacted findings, so removal of unused aids is its home)
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b41: Sources line from AgentSpec
