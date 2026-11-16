@@ -8,6 +8,8 @@ From the changed files, walk declared build dependencies in reverse to find the 
 
 ## Sources
 - notes/items/doi-org-10-1109-icse-seip-2017-16.md: Google TAP's selection baseline, Section II; misses dependencies the build files do not declare
+- notes/items/mill-build-org-blog-3-selective-testing-html.md: Mill diffs stored input hashes and walks reversed edges breadth-first; a changed tool or runtime version selects everything and records why
 
 ## History
 - 2026-11-16 b35: created from the TAP paper
+- 2026-11-16 b39: Sources line added from Mill's selective-testing post

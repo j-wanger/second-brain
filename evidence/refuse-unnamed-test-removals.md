@@ -8,8 +8,10 @@ Diff the change range, list removed test calls and removed assertion lines per f
 
 ## Sources
 - notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md: proposed by the note, not built; a deleted test cannot fail, so running all tests never catches it
+- notes/items/gh-uber-piranha.md: proposed for removal lanes: list test cases the diff removes and fail on any the brief does not name; not built
 
 ## History
 - 2026-11-16 b12: created from Kent Beck's "Genie wants to leap"
 - 2026-11-16 b27: Sources line from the Trail of Bits mutation testing post
 - 2026-11-16 f-b27: Trail of Bits Sources line removed (verifier b27, log 3505): it cited the note author's own earlier project ruling, not the post; moved to the project's applies.md
+- 2026-11-16 b39: Sources line added from the Piranha study

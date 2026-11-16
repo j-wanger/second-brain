@@ -135,3 +135,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b38: listed-paths-must-exist (technique) attached from CPython's CI change router; statement unchanged
 - 2026-11-16 b38: tracer-change-broke-per-test-attribution (evidence+) attached from pytest-testmon; statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b39: sample-verdicts-for-costly-recheck (technique) attached from the flake-aware culprit finding paper; statement unchanged
+- 2026-11-16 b39: verifier-runs-gave-no-verdict (evidence+) attached from the Kodus recall post; statement unchanged

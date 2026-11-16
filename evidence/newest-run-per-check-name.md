@@ -8,6 +8,8 @@ When judging a change's CI, keep only the newest entry per check name, by run id
 
 ## Sources
 - notes/items/gh-prime-radiant-inc-shepherd-pr.md: latest_entries in pr-settle.py
+- notes/items/kiro-dev-blog-software-factory-1000-prs.md: collapse superseded runs by run id keyed on workflow, check name and event; drop a row only if cancelled with a newer run; unknown mergeability means wait
 
 ## History
 - 2026-11-16 b38: created from shepherd-pr
+- 2026-11-16 b39: Sources line added from the KiroCrew post

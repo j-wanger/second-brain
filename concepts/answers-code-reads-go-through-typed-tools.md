@@ -19,6 +19,8 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - notes/items/arxiv-org-abs-2608-09290.md: the filter must call one of two tools, analysis field first; the order is called load-bearing (unmeasured)
 - notes/items/gh-alibaba-aacr-bench.md: the channel with more findings wins over parsed stdout, rewarding the noisier one (the case to avoid)
 - +8 more like these: notes/items/arxiv-org-abs-2610-33389.md; notes/items/boundaryml-com-blog-schema-aligned-parsing.md (the text route, hardened: refuse only when two locations name different allowed values); notes/items/alignment-openai-com-scaling-code-verification.md (strict verdict schema in a plugin; core parses free text); notes/items/gh-tintinweb-pi-subagents.md (schema-less children get a text-only plea; avoid, unmeasured); notes/items/gh-alibaba-open-code-review.md (two exclusive verdict tools); notes/items/gh-omnara-ai-omnara.md; notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-kbwo-ccmanager.md (unmeasured)
+- notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: a reviewer-only verdict tool with schema checks would turn a malformed verdict into an in-session retry instead of a lost round (proposed, unmeasured)
+- notes/items/nodejs-org-api-test-html.md: the Node docs say reporter text should not be relied on programmatically; programs read the structured test event stream instead
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -53,3 +55,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b38: evidence or technique attached from mu (see b38 log); statement unchanged
 - 2026-11-16 f-b34: boundaryml counted entry labelled 'the text route, hardened' like the sandcastle line (verifier b34, log 4564: a lenient text-parsing rule is the alternative route, not an unmarked implementation); statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b39: structured-output-tool-failed-healthy-reviews (evidence-) attached from the KiroCrew post; statement unchanged
+- 2026-11-16 b39: verifier-runs-gave-no-verdict and strict-schema-cut-finder-recall (evidence-) and verdict-read-path-recorded (technique) attached from the Kodus recall post; statement unchanged
+- 2026-11-16 b39: refined with the pi post; validate-tool-args-return-errors (technique) attached; statement unchanged
+- 2026-11-16 b39: refined with the Node.js test runner docs; statement unchanged

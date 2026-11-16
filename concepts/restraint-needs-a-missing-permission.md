@@ -42,3 +42,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-16 b33: refined with Overeager Coding Agents (counted line; two tail glosses shortened for room); scope-text-gain-vanished-at-scale attached; statement unchanged
 - 2026-11-16 f-b30: selectivity-prompt-failed also attached as evidence- (verifier b30, log 3825): a 'call only when necessary' prompt cut calls; statement unchanged
 - 2026-11-16 b37: refined with agent-autoloop (the case to avoid); statement unchanged
+- 2026-11-16 b39: keep-disable-hint-out-of-agent-text (technique) attached from the Nx sync generators docs; statement unchanged

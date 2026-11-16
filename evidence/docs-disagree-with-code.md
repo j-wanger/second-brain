@@ -13,6 +13,7 @@ Read against code, tools' docs were wrong: a wiki on its window (60 vs 45 days) 
 - notes/items/firefox-source-docs-mozilla-org-testing-treeherder-try-index-html.md: Firefox docs say Confirm Failure runs a test 10 times; the code passes --repeat=4 for one test (5 runs) and --repeat=2 for a directory (3 runs)
 - notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md: the CI guide lists 5 PR jobs; the job file has 11
 - notes/items/doi-org-10-1145-2771783-2771784.md: Ekstazi's paper tracks data-file reads, but the shipped default tracks only class files and skips a failing test next run unless a flag is set
+- notes/items/nx-dev-docs-concepts-sync-generators.md: CI enforcement documented, skipped in code
 
 ## History
 - 2026-11-16 b8: created from Go's watchflakes
@@ -20,3 +21,4 @@ Read against code, tools' docs were wrong: a wiki on its window (60 vs 45 days) 
 - 2026-11-16 b9: Sources line from the Treeherder Confirm Failure note; statement widened to a third tool (broken-commit rule dropped for room; still in the Go Sources line)
 - 2026-11-16 b9: Sources line from the rustc-dev-guide CI page; statement unchanged
 - 2026-11-16 b35: Sources line added from the Ekstazi paper
+- 2026-11-16 b39: Sources line added from the Nx sync generators docs

@@ -20,6 +20,7 @@ Report a result per question or task class, not as one combined score. Weights a
 - notes/items/arxiv-org-abs-2408-03314.md: report a variant's effect per difficulty bin; one that helps only hard items can show no pooled effect and be dropped (inferred)
 - notes/items/arxiv-org-abs-2509-09853.md: SWE-Effi folds cost into an area under a capped curve whose arbitrary cap changes rankings (the case to avoid)
 - +5 more like these: notes/items/arxiv-org-abs-2607-24882.md (easy controls reported apart from real cases, never pooled); notes/items/testdesiderata-com.md (test properties side by side, unmeasured); notes/items/gh-boyter-scc.md (test and source lines counted apart, unmeasured); notes/items/gh-facebookresearch-swe-sweep.md (micro-average beside unweighted mean and ungated score, unmeasured); notes/items/gh-microsoft-skillopt.md (optional per-task no-regression gate)
+- notes/items/kiro-dev-blog-software-factory-1000-prs.md: a 1,000-PRs-in-a-week headline with no failure, rework or revert numbers (the case to avoid)
 
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
@@ -47,3 +48,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-16 b24: ordered-sign-test-ladder (technique) attached from Prospero; statement unchanged
 - 2026-11-16 b30: refined with Agent Retrieval Bench (counted line); pooled-controls-inflate-abstention (evidence+) attached; statement unchanged
 - 2026-11-16 b38: gate-on-new-finding-set (technique) attached from aislop; statement unchanged
+- 2026-11-16 b39: refined with the KiroCrew post; statement unchanged

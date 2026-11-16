@@ -89,3 +89,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b38: refined with Andon (counted line); self-written-evidence-passes-fabrication (evidence+) attached; statement unchanged
 - 2026-11-16 f-b31: refined with SkillsBench contributor rules (counted line), moved from score-final-state (verifier b31, log 4099: 'test the result, not the process' is this idea); pi-Bench, MemSecBench and 2607-26819 lines reworded shorter for room, content kept; statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
+- 2026-11-16 b39: flag-masked-exit-status and flag-pass-claim-after-silent-gate (technique) attached from ctxlint; statement unchanged
+- 2026-11-16 b39: verify-culprit-verdicts-by-rerun (technique) attached from the flake-aware culprit finding paper; statement unchanged
+- 2026-11-16 b39: verify-green-claim-at-head-sha (technique) attached from the KiroCrew post; statement unchanged

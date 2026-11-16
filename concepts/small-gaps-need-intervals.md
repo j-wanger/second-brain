@@ -101,3 +101,6 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 m-b31: CLEO counted entry marked as the case to avoid, as its b34 log line says; statement unchanged
 - 2026-11-16 b35: rare-flakes-many-failed-builds and stress-rerun-exposed-known-flakes (evidence+) attached from the flaky-test survey; statement unchanged
 - 2026-11-16 b35: refined with the runner-images C: drive issue (counted line, path only for room); statement unchanged
+- 2026-11-16 b39: same-machine-ab-for-speed (technique) and ci-run-variance-exceeds-speed-gain (evidence+) attached from the pip Windows CI post; statement unchanged
+- 2026-11-16 b39: two-runs-paired-bootstrap-not-measured (technique) attached from the Kodus recall post; statement unchanged
+- 2026-11-16 b39: provider-errors-rose-by-time-of-day (evidence+) attached from the pi post; statement unchanged
