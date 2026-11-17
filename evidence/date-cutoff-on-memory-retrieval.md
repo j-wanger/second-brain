@@ -1,0 +1,13 @@
+---
+name: Limit memory retrieval to items dated before the task
+kind: technique
+attached_to:
+  - {to: freeze-memory-before-scoring, as: technique}
+---
+At test time, retrieve only memory items dated before the task being solved, so the store cannot hand the agent the answer; retrieve a wide set by embedding similarity and let a cross-encoder rerank decide the final top-k.
+
+## Sources
+- notes/items/arxiv-org-abs-2603-13258.md: MemCoder section 3.1; a date cutoff does not rule out recall from training data (inferred)
+
+## History
+- 2026-11-16 b50: created from MemCoder

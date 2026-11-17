@@ -14,9 +14,11 @@ Applied to one failed run: label the earliest step the run never recovers from, 
 - notes/items/arxiv-org-abs-2602-02475.md: AgentRx names the first unrecoverable step and one of 9 categories per failed trajectory, on a 170-trajectory benchmark with human labels
 - notes/items/arxiv-org-abs-2604-11641.md: CodeTraceBench traces back from the failing test to the first wrong decision, typed from a fixed list
 - bound: notes/items/research-google-pubs-de-flake-your-tests-automatically-locating-root-causes-of-f.md: the first divergence point often marks the symptom, while the fix belongs elsewhere, such as a timeout constant (no count given)
+- notes/items/arxiv-org-abs-2509-25370.md: AgentDebug names the earliest critical step, its module and error type in a failed run, then restarts the agent from that step with targeted advice
 
 ## History
 - 2026-11-16 b29: created from AgentRx as a child of error-analysis-before-evaluators (adds: the unrecoverable step, not the first error, per run)
 - 2026-11-16 b42: statement reworded minimally ("if any") after failed-runs-end-looking-fine (evidence-): about 43% of failed runs had no single turning point
 - 2026-11-16 b43: evidence attached from the dynamic-concurrency study; statement unchanged
 - 2026-11-16 b48: bounded with Google's Flakiness Debugger paper; statement unchanged
+- 2026-11-16 b50: refined with AgentDebug; critical-step-detection-weak and earliest-error-labels-moderate-agreement (evidence-) and module-grouped-error-taxonomy (technique) attached; statement unchanged

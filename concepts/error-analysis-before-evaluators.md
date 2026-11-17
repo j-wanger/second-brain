@@ -22,7 +22,7 @@ Before building evaluators, read real traces, note the first thing that went wro
 - notes/items/arize-com-resources-agent-evals-from-traces.md: a vendor tutorial: read traces end to end, open-code defects, group them by axial coding, rank categories by frequency and severity, one evaluator each (unmeasured)
 - notes/items/arxiv-org-abs-2510-11977.md: model rubric analysis of transcripts, spot-checked by hand, only proposes failure classes; deterministic checks then grade them (the note's recommendation, unmeasured)
 - notes/items/arxiv-org-abs-2604-11641.md: CodeTraceBench labels each failed run by tracing back from the failing test to the first wrong decision, typed from a fixed list; 15% double-labelled
-- +2 more like these: notes/items/arxiv-org-abs-2603-27745.md (unmeasured); notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md
+- +3 more like these: notes/items/arxiv-org-abs-2603-27745.md (unmeasured); notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md; notes/items/arxiv-org-abs-2503-13657.md (MAST: grounded-theory coding of 150+ multi-agent traces into 14 failure modes so an intervention shows which failures it removed)
 - notes/items/gh-dotnet-arcade-blob-main-documentation-build-20analysis-knownissues-md.md: the note proposes grouping a flake report by a normalised first error line, paths and digits stripped, so one cause across files is one class (inferred, unmeasured)
 
 ## History
@@ -46,3 +46,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-16 b39: infrastructure-top-cause-of-red-main (evidence+) and rotating-owner-tags-red-cause (technique) attached from the flaky-test cost case study; statement unchanged
 - 2026-11-16 b43: evidence attached from the Claude Code hooks reference; statement unchanged
 - 2026-11-16 b45: Implementations line from dotnet Build Analysis Known Issues; statement unchanged
+- 2026-11-16 b50: refined with MAST (counted line); statement unchanged; mast-failure-mode-shares and annotator agreement attached

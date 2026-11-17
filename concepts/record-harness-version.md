@@ -14,7 +14,6 @@ relations:
 A change in an agent's quality or cost can come from its harness (prompt, tools, context handling, loop) with the model unchanged. Record harness and model version with every result, and compare results only within one version.
 
 ## Implementations
-
 - notes/items/arxiv-org-abs-2607-03691.md: 35 releases of one coding-agent harness, model fixed and self-hosted
 - notes/items/arxiv-org-abs-2610-38610.md: each repair score names its executor (model id, harness version, decoding settings); scores go stale when a pinned name's model changes (unmeasured)
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md: reasoning effort changes cost 2-4x and outcome direction by model, so pin it beside the model; any change is a new baseline (unmeasured)
@@ -23,7 +22,8 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/arxiv-org-abs-2610-22791.md: a harness fallback that submits the sandbox git diff fixes agent mistakes and inflates its score (note's judgment; the case to avoid)
 - notes/items/arxiv-org-abs-2505-20411.md: SWE-rebench runs every model in one minimal scaffold with fixed settings, so scores compare models (unmeasured)
 - notes/items/arxiv-org-abs-2608-03392.md: deeper changes harder to attribute and reverse
-- +15 more like these: notes/items/gh-jameskomo-config-drift-checker.md; notes/items/arxiv-org-abs-2610-34491.md (effort pinned per run); notes/items/arxiv-org-abs-2610-37332.md (release is setup); notes/items/gh-human-agent-society-reef.md (rollback-able releases); notes/items/gh-metr-inspect-agents.md; notes/items/gh-openai-symphony.md; notes/items/gh-proteus-evolve-proteus.md; notes/items/gh-trailofbits-claude-code-devcontainer.md (agent CLI unpinned); notes/items/gh-ukgovernmentbeis-inspect-ai.md (commit, packages, limits); notes/items/nullprogram-com-blog-2026-10-31.md (count silent harness repairs); notes/items/arxiv-org-abs-2404-09952.md (frozen grading set); notes/items/thinkingmachines-ai-blog-defeating-nondeterminism-in-llm-inference.md (snapshot id and request time); notes/items/gregoryszorc-com-blog-2021-04-06-surprisingly-slow.md (power state beside timings, unmeasured); notes/items/docs-claude-com-en-docs-claude-code-memory.md (loaded bytes, unmeasured); notes/items/gh-letta-ai-letta.md
+- +16 more like these: notes/items/gh-jameskomo-config-drift-checker.md; notes/items/arxiv-org-abs-2610-34491.md (effort pinned per run); notes/items/arxiv-org-abs-2610-37332.md (release is setup); notes/items/gh-human-agent-society-reef.md (rollback-able releases); notes/items/gh-metr-inspect-agents.md; notes/items/gh-openai-symphony.md; notes/items/gh-proteus-evolve-proteus.md; notes/items/gh-trailofbits-claude-code-devcontainer.md (agent CLI unpinned); notes/items/gh-ukgovernmentbeis-inspect-ai.md (commit, packages, limits); notes/items/nullprogram-com-blog-2026-10-31.md (count silent harness repairs); notes/items/arxiv-org-abs-2404-09952.md (frozen grading set); notes/items/thinkingmachines-ai-blog-defeating-nondeterminism-in-llm-inference.md (snapshot id and request time); notes/items/gregoryszorc-com-blog-2021-04-06-surprisingly-slow.md (power state beside timings, unmeasured); notes/items/docs-claude-com-en-docs-claude-code-memory.md (loaded bytes, unmeasured); notes/items/gh-letta-ai-letta.md; notes/items/arxiv-org-abs-2506-02954.md (MutGen's shipped run script has the mutation-report injection commented out, so it does not reproduce the headline condition (the case to avoid))
+
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
 - 2026-11-16 b11: refined with Repairs for Whom; overlaps relation to select-changes-with-the-deployed-agent; statement unchanged
@@ -92,3 +92,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 f-fix-b35: 2608-03392 counted entry written out as a full line with its gloss unchanged, so the counted line sits past the first 8; count +16 to +15
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 f-m-b39: count line header restored to "+15 more like these" (verifier m-b39, log 6139): no lane b39-b42 added to it, so nothing was merged; statement unchanged
+- 2026-11-16 b50: refined with MutGen (counted line); statement unchanged

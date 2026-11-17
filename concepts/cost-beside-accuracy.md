@@ -11,7 +11,6 @@ relations:
 Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy.
 
 ## Implementations
-
 - notes/items/arxiv-org-abs-2407-01502.md: AI Agents That Matter plots mean dollar cost against accuracy over five runs and keeps the agents no other beats on both
 - notes/items/arxiv-org-abs-2610-36584.md: Req2Test-Bench reports cost per kill-complete test; cost varied about 30-fold while adequacy did not follow it
 - notes/items/arxiv-org-abs-2607-03691.md: the harness-evolution study scores each release on tokens, turns and tool calls beside resolve rate; a search-tool rewrite kept resolve rate flat while raising tokens 52%
@@ -24,6 +23,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md: per-task review gates cost 30 to 120 minutes per PR, with no defect count or token cost (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2306-09896.md: self-repair is judged against resampling at matched pass@k, where k counts every program and repair drawn
 - notes/items/arxiv-org-abs-2407-01489.md: the note proposes running a no-loop pipeline beside an agent loop on the same holdout; a tie means the loop has not earned its keep (unmeasured)
+- notes/items/arxiv-org-abs-2602-08316.md: SWE Context Bench: added context can raise cost with no accuracy gain, which a pass rate alone hides
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -88,3 +88,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 f-b41: refined with the speed-for-correctness post, moved from the dropped finding review-gate-cost-without-defect-count (verifier b41, log 5564); statement unchanged
 - 2026-11-16 b49: Implementations line, self-repair-modest-at-equal-budget and bootstrap-budget-curves from Is Self-Repair a Silver Bullet; statement unchanged
 - 2026-11-16 b49: Implementations line from Agentless; statement unchanged
+- 2026-11-16 b50: refined with SWE Context Bench; context-reuse-selection-mattered (evidence+) attached; statement unchanged
