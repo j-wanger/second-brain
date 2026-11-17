@@ -11,6 +11,7 @@ Evaluate every guard, then pick one verdict by strict priority (halt, deny, bloc
 - notes/items/code-claude-com-docs-en-hooks.md: a pre-tool hook returns allow, deny, ask or defer, and deny wins across hooks
 - notes/items/gh-kornysietsma-tool-gate-hook.md: every rule is evaluated and every match kept; deny over ask over allow regardless of file order; the deciding rule is logged
 - notes/items/gh-javierbrea-eslint-plugin-boundaries.md: the plugin lets the last matching policy decide, with disallow over allow per policy; a policy list an agent writes could flip a verdict by order alone (the case to avoid)
+- notes/items/learn-chatgpt-com-docs-hooks.md: in Codex any deny wins across concurrent hooks, but competing input rewrites resolve by completion order, which is not deterministic (the case to avoid for rewrites)
 
 ## History
 - 2026-11-16 b36: created from Cupcake
@@ -18,3 +19,4 @@ Evaluate every guard, then pick one verdict by strict priority (halt, deny, bloc
 - 2026-11-16 b43: Sources line from the Claude Code hooks reference; statement unchanged
 - 2026-11-16 b46: Sources line from tool-gate-hook
 - 2026-11-17 b70: Sources line added, from eslint-plugin-boundaries
+- 2026-11-17 b85: Sources line from the Codex hooks study

@@ -8,6 +8,8 @@ Key a cached check pass by the tree hash plus a hash of the check command, prefl
 
 ## Sources
 - notes/items/gh-capeofgoodcode-prepush-ci.md: pass_cache.py; a pass is a parentless commit under a results ref, expiring after 30 days; read, not run
+- notes/items/gh-winnin-farol.md: helper output keyed by tool version, helper hash and git tree SHA; Go analysis fell from 7.5 s to 0.8 s
 
 ## History
 - 2026-11-16 b36: created from prepush-ci
+- 2026-11-17 b85: Sources line from farol

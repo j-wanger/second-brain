@@ -16,6 +16,7 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - notes/items/gh-openai-skills.md: harness metadata sits in a machine-read file out of the agent's text, and a deterministic validator checks the skill frontmatter keys and name format (unmeasured)
 - notes/items/gh-dicklesworthstone-destructive-command-guard.md: dcg's changelog records several blocks that silently became no opinion because the reply used the wrong agent's hook format; pin each runtime's reply format with a test (count not given)
 - bound: notes/items/gh-antoga-agents-contract.md: a required-sections check is only a shape check; a file with plausible empty content passes, so it cannot show the instructions are true or useful (unmeasured)
+- notes/items/learn-chatgpt-com-docs-hooks.md: Codex skips a hook whose hashed declaration changed until someone re-trusts it, and a bypass flag removes the check, so unattended runs need an install check that proves the hook ran (unmeasured)
 
 ## History
 - 2026-11-16 f-b47: created (verifier b47, log 6950): the b47 store_gap said no idea states it, which makes it new, not an attach to guard-the-boundary-out-of-reach; near-miss-config-key-check moved here; placed under agent-oversteps-its-limits as closest (an unwired guard leaves a limit unheld); no hub names broken configuration
@@ -27,3 +28,4 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - 2026-11-17 b78: disable-option-never-disabled (evidence-) attached from the agent_summary gist: a well-formed option with no effect passes a form check; statement unchanged, as it does not claim a form check catches every unwired setting
 - 2026-11-17 b81: installed-skill-matches-bundled (technique) attached from microsoft/playwright-cli; statement unchanged
 - 2026-11-17 f-b78: disable-option-never-disabled detached (verifier b78, log 11913: the evidence- limited nothing the statement claims); overlaps relation to check-a-setting-by-its-effect; statement unchanged
+- 2026-11-17 b85: refined with the Codex hooks study; runtime-neutral-guard-core (technique) attached; statement unchanged

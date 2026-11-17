@@ -12,6 +12,7 @@ Split an agent's status signals by source: states posted by the agent's own hook
 - notes/items/gh-asheshgoplani-agent-deck.md: status comes from the agents' own lifecycle hooks; pane scraping is only the fallback, which the README calls occasionally wrong (22k source and 33k test lines)
 - conflicts with: ranked-expiring-status-evidence
 - notes/items/gh-anthropics-claude-code-issues-92264.md: take a worker's exit cause from the tool that knows it (its watchdog's stall lines, its output file), never from a harness's notification text, which mislabelled a watchdog kill as a user interrupt
+- notes/items/gh-manaflow-ai-cmux.md: status from the agent's lifecycle hooks, not the screen
 
 ## History
 - 2026-11-16 b36: created from Codeman
@@ -19,3 +20,4 @@ Split an agent's status signals by source: states posted by the agent's own hook
 - 2026-11-16 b43: Sources line from the Claude Code agent view docs; statement unchanged
 - 2026-11-16 m-b43: History blocks from two lanes joined after the union merge; the other lane's line moved back up to its section
 - 2026-11-16 b65: Sources line from the Claude Code idle-session park issue
+- 2026-11-17 b85: Sources line from cmux

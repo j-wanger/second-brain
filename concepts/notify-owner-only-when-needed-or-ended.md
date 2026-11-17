@@ -16,6 +16,9 @@ An unattended agent should push to its owner only when it needs them or has ende
 - notes/items/gh-hkuds-nanobot.md: a second model call decides whether a background result is worth telling the user about (unmeasured)
 - notes/items/gh-tiann-hapi.md: HAPI relays a locally running coding agent's approval prompts, prompts and steering to the owner's phone through a hub (unmeasured)
 - notes/items/gh-agentclientprotocol-agent-client-protocol.md: session state is running, requires_action or idle plus a list of live background work; a permission request blocking foreground work flips it to requires_action
+- notes/items/gh-manaflow-ai-cmux.md: cmux routes attention across parallel agent sessions with three hook-fed categories: permission requests always ring, turn-complete by policy, idle reminders only when no work is pending; the body is the last assistant message (unmeasured)
+- notes/items/gh-manaflow-ai-cmux.md: at Stop, pending background tasks or crons mark the session work-pending instead of idle, suppressing the done ping and the later idle reminder (unmeasured)
+- notes/items/gh-xpropel-pi-remote.md: Pi-Remote's relay pushes only turn done, turn error and dialog waiting; an aborted turn or a settle with zero observed messages sends nothing, and a waiting inbox entry is never evicted (unmeasured)
 
 ## History
 - 2026-11-16 f-b45: created (verifier b45, missed, logs 6629 and 6630): the resolver's store_gap said no idea covers when an unattended agent interrupts its owner, which makes it new; placed in missing-information as the closest hub; hub proposal owner-attention-misspent written
@@ -23,3 +26,5 @@ An unattended agent should push to its owner only when it needs them or has ende
 - 2026-11-17 b69: refined with HAPI; statement unchanged
 - 2026-11-17 b72: refined with the Agent Client Protocol spec; statement unchanged
 - 2026-11-17 f-b69: HAPI line removed (verifier b69, log 10694): relaying every prompt and approval to a phone is remote control, not a rule on when to notify; statement unchanged
+- 2026-11-17 b85: refined with cmux (attention categories; done held while background work is pending); statement unchanged
+- 2026-11-17 b85: refined with Pi-Remote; statement unchanged
