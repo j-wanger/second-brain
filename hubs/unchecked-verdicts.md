@@ -23,7 +23,6 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - keep-detectors-out-of-the-objective
 - measure-checker-on-a-panel
 - own-unchecked-output-compounds
-- pair-guides-with-sensors
 - quote-bound-judgment
 - refine-to-green-overfits
 - review-checks-correctness-not-need
@@ -31,6 +30,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - revise-self-tests-or-code
 - run-the-change-to-verify
 - self-correction-needs-external-signal
+- show-machine-fix-to-who-acts
 - union-of-checkers-catches-more
 
 ## Also relevant

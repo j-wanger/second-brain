@@ -1,5 +1,6 @@
 ---
-name: A test generator fed surviving mutants beat plain generation and search-based tools
+name: A three-part test-generation pipeline beat plain generation and search-based tools
+status: dropped
 kind: finding
 attached_to:
   - {to: feedback-names-the-failure, as: evidence+}
@@ -11,3 +12,4 @@ With surviving mutants listed in its prompt over four rounds, plus an intent sum
 
 ## History
 - 2026-11-16 b50: created from MutGen
+- 2026-11-16 f-b50: renamed as a three-part pipeline result and dropped (verifier b50, log 7406): the bundle's gain is not evidence for feedback-names-the-failure; no idea covers test-generation pipelines (store_gap)

@@ -5,8 +5,8 @@ kind: process
 parent: null
 io: {input: "a prototype tool set and realistic multi-step tasks with verifiable outcomes", operation: "run agents, read transcripts and tool metrics, revise names, descriptions, parameters, outputs and errors, check on held-out tasks", output: "tools the agent calls correctly and cheaply"}
 hubs:
-  - {hub: context-budget, role: primary}
-  - {hub: wasted-model-calls, role: also}
+  - {hub: agent-misuses-its-tools, role: primary}
+  - {hub: context-budget, role: also}
 relations:
   - {to: tool-output-states-its-limits, type: overlaps, why: "shared: tool output text is read as context and steers the agent; differs: that one covers disclosing limits, this one the whole interface and how to tune it"}
   - {to: holdout-matches-the-claim, type: borrows_from, why: "tool revisions are checked on held-out tasks so the tools do not overfit the tuning set"}
@@ -28,3 +28,4 @@ A tool's name, description, parameters, output and error text are context the ag
 - 2026-11-16 b53: refined with Serena; statement unchanged
 - 2026-11-16 b54: tools-say-no-change-made (technique) attached from Live-SWE-agent; statement unchanged
 - 2026-11-16 b54: cite-new-file-lines-only (technique) attached from PR-Agent; statement unchanged
+- 2026-11-16 f-b49: primary hub moved to agent-misuses-its-tools (accepted f-b49, verifier b49); old primary context-budget kept as also (wasted-model-calls also dropped: one also allowed)

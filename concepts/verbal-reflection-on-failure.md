@@ -49,3 +49,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-16 b48: refined with Tian Pan's flaky-tests post; statement unchanged
 - 2026-11-16 b52: lesson-did-not-beat-transcript (evidence-) attached and Implementations line from the failure-memory study; rewording proposed; statement unchanged
 - 2026-11-16 b53: refined with EAT; statement unchanged
+- 2026-11-16 f-b48: tianpan secondhand Kong line removed (verifier b48, log 7193): duplicate of the Kong instance; statement unchanged

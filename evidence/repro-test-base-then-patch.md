@@ -3,6 +3,7 @@ name: A checking sub-agent branches on how its reproduction test runs on base an
 kind: technique
 attached_to:
   - {to: grader-surfaces-uncertainty, as: technique}
+  - {to: abstain-when-unsupported, as: technique}
 ---
 A sub-agent runs a minimal reproduction test on base and patched code: not failing on base, it asks for information; failing on base and passing on patch, it seeks missed risks; failing on both, it returns failure cases.
 
@@ -11,3 +12,4 @@ A sub-agent runs a minimal reproduction test on base and patched code: not faili
 
 ## History
 - 2026-11-16 b50: created from MemCoder
+- 2026-11-16 f-b50: also attached to abstain-when-unsupported (verifier b50, log 7532)

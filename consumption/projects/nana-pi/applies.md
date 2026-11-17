@@ -425,3 +425,4 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - map-then-reuse-audit: builder preamble has the search-first half; add the end-of-build audit naming the existing helper each new function replaces, and count duplicate-helper findings before and after
 - scope-check-on-diff-at-stop: if code map and requirements tree stay tracked, put them on one fixed protected list checked on the lane diff in the builder-stop check and nana-land
 - grade-by-world-evidence: report checker does not accept a builder's own green run as evidence; require an independent run or named check output
+- cap-parallel-agents-at-the-constraint: across 56 landed lanes, other lanes in flight barely slowed a lane (rank correlation 0.19; median 1.89 h with fewer than 1.5 others vs 2.70 h); about 2.2 in flight against a cap of 4, so the cap seldom binds (BBC lean study note)

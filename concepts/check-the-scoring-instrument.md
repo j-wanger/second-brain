@@ -26,6 +26,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - +1 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2610-06193.md (unpassable rules inflate violations)
 - notes/items/gh-kornysietsma-tool-gate-hook.md: a deny in one hook can stop the others running, so one hook's log does not prove every call was seen; log at each decision point (unmeasured)
 - notes/items/arxiv-org-abs-2608-04804.md: an exit-code-only gate mislabels reproductions that print their own errors, so test verdicts should come from a runner whose result does not depend on how the script exits
+- notes/items/gh-reticlehq-reticle.md: its spec makes a negative control mandatory (form not given)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -160,3 +161,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b52: evidence attached from Gungnir; statement unchanged
 - 2026-11-16 b52: grader-self-test-on-original-repo (technique) attached; statement unchanged
 - 2026-11-16 b52: evidence attached from Foresight-SWE; statement unchanged
+- 2026-11-16 f-b47: refined with the reticle study (verifier b47, log 6960: the b47 line was logged but never written); statement unchanged

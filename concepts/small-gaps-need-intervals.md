@@ -22,6 +22,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - notes/items/arxiv-org-abs-2406-10229.md: ten seeds; their spread is the noise floor
 - +19 more like these: notes/items/arxiv-org-abs-2611-03434.md (avoid); notes/items/gh-algorithmicsuperintelligence-openevolve.md (unseeded model); notes/items/gh-affaan-m-ecc.md (n=2 gain claim; avoid); notes/items/arxiv-org-abs-2505-22954.md; notes/items/gh-jennyzzt-dgm.md; notes/items/arxiv-org-abs-2010-06595.md; notes/items/mill-build-org-blog-4-flaky-tests-html.md (single runs; avoid); notes/items/arxiv-org-abs-2609-17394.md (one run per cell is unstable); notes/items/gh-gepa-ai-gepa.md (3-5 examples; avoid); notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md (one run per setting; avoid); notes/items/arxiv-org-abs-2108-13264.md (rliable); notes/items/gh-langfuse-langfuse.md (no significance test; avoid); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/gh-proteus-evolve-proteus.md (single seed; avoid); notes/items/arxiv-org-abs-2610-36774.md (avoid); notes/items/gh-cooperbench-cooperbench.md (one-seed ablation; avoid); notes/items/gh-facebookresearch-testgeneval.md; notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md (mean of three runs); notes/items/gh-actions-runner-images-issues-8755.md
 - notes/items/arxiv-org-abs-2408-08435.md: ARC search scored designs on 20 questions, so many reported discoveries may be noise; read no single-generation win as real (the note's inference)
+- notes/items/tenki-cloud-blog-benchmarking-ai-code-reviewers.md: the benchmark's own authors call its 7 critical bugs too small to rank reviewers on critical recall
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -108,3 +109,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b41: refined with ADAS; proposer-reads-score-intervals (technique) attached; statement unchanged
 - 2026-11-16 b43: evidence attached from CR-Bench-v2; statement unchanged
 - 2026-11-16 b52: evidence attached from AgentSWE; statement unchanged
+- 2026-11-16 f-b48: refined with Tenki's reviewer benchmark, moved from small-n-needs-exact-intervals (verifier b48, log 7186); statement unchanged

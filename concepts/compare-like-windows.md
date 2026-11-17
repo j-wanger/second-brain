@@ -1,0 +1,17 @@
+---
+name: A before-and-after comparison counts only over comparable windows
+aliases: [comparable task mix, comparison window]
+kind: principle
+parent: null
+hubs:
+  - {hub: unattributed-results, role: primary}
+relations:
+  - {to: ablation-ladder, type: contrasts, why: "that one isolates a part by adding ingredients one at a time on fixed tasks; this one credits a change made to a live system by comparing time windows, which holds only when the windows match"}
+---
+Count a change to a live system as effective only when its before and after windows are comparable, such as in task mix. A repair seen within one window shows the repaired state, not that the change worked.
+
+## Implementations
+- notes/items/gh-qoderai-better-harness.md: an intervention ledger flags each comparison window comparable, unverified or not-comparable, and counts a change effective only with comparable before and after windows (unmeasured)
+
+## History
+- 2026-11-16 f-b47: created (verifier b47, log 6936): the b47 store_gap said no idea states it, which makes it new, not an attach to ablation-ladder (adding ingredients one at a time, not comparable windows); before-after-windows-must-match moved here

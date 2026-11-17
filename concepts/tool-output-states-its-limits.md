@@ -13,17 +13,18 @@ relations:
 Text a tool returns states its own limits: a cap, a partial page, an estimate, which namespace an ID belongs to. Agents and model verifiers repeat whatever scope or certainty the text claims, even when the tool computed correctly.
 
 ## Implementations
-
 - notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md: a search tool truncates before summarizing, so its reported total never exceeds the cap (the case to avoid)
 - notes/items/docs-claude-com-en-docs-claude-code-memory.md: on-demand instruction files over a character cap are cut with a note telling the agent to read the rest (unmeasured)
 - notes/items/gh-swe-agent-mini-swe-agent.md: output over 10,000 characters is cut to its first and last 5,000 with a warning naming head, sed or grep (unmeasured)
-- notes/items/arxiv-org-abs-2510-18270.md: TestPrune: report a narrow selected pass as "impact tests passed", never "tests pass"; CI and the reviewer stay the gate (unmeasured)
+- notes/items/arxiv-org-abs-2510-18270.md: the TestPrune note recommends reporting a narrow selected pass as "impact tests passed", never "tests pass"; CI and the reviewer stay the gate (inferred, unmeasured)
 - notes/items/gh-electric-dragon-80000v-pi-cowboy.md: the note proposes naming environment-dependent tests by suffix so a partial test run prints what it skipped; only CI closes the gap (inferred)
 - notes/items/arxiv-org-abs-2610-36114.md: agent frameworks truncate tool output silently by position: one keeps the first 500 characters, another removes the middle over 20k (unmeasured survey; the case to avoid)
-- notes/items/arxiv-org-abs-2610-32110.md: a verifier is only as good as the text it is given; adding one does not fix misleading tool output (the paper's claim, from the fixed-answer test)
-- notes/items/gh-antfu-dev-container.md: a blocked request returns a stable code, a reason, a fix and whether the fix is host-side, so the agent knows what it cannot fix itself (unmeasured)
 - notes/items/arxiv-org-abs-2610-32110.md: in one retrieval system every tool computed the right answer while its formatter claimed a full-text search over a capped one, a capped page as the total, and an unlabelled estimate as exact
 - +2 more like these: notes/items/gh-letta-ai-letta-code.md (capped reflection input); notes/items/gh-gitleaks-gitleaks-issues-2218.md (diff-limited check, inferred)
+- notes/items/arxiv-org-abs-2610-32110.md: a verifier is only as good as the text it is given; adding one does not fix misleading tool output (the paper's claim, from the fixed-answer test)
+- notes/items/gh-antfu-dev-container.md: a blocked request returns a stable code, a reason, a fix and whether the fix is host-side, so the agent knows what it cannot fix itself (unmeasured)
+- notes/items/gh-trufflesecurity-trufflehog.md: auto mode forces HEAD..HEAD, so at push time it scans only the index, not the pushed commits, and its pass does not say so (read in code)
+
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
 - 2026-11-16 b19: refined with the tool-output delivery-loss paper; statement unchanged
@@ -41,3 +42,6 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-16 b45: Implementations line from the pi-cowboy study; statement unchanged
 - 2026-11-16 b50: refined with TestPrune; statement unchanged
 - 2026-11-16 b54: list-what-was-cut (technique) attached from PR-Agent; statement unchanged
+- 2026-11-16 f-b47: refined with TruffleHog (verifier b47, log 7024: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b50: TestPrune line marked as the note's advice, not TestPrune's practice (verifier b50, log 7478); statement unchanged
+- 2026-11-16 f-m-b47b: lines reordered to fit the cap with every uncounted line at 30 words or fewer (verifier m-b47b; the df40e62 shortest-first reorder had no log or History line): the founding 2610-32110 formatter line counted again, with the +2 count line in the first 8; 2610-32110 verifier, antfu and TruffleHog placed after it; text unchanged

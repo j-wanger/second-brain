@@ -9,6 +9,7 @@ When a system with several parts scores higher or fails, you cannot tell which p
 ## Ideas
 - ablation-ladder
 - attribute-by-run-boundary
+- compare-like-windows
 - fix-the-flaky-head
 - flaky-defect-sits-in-the-test
 - fork-state-per-stage

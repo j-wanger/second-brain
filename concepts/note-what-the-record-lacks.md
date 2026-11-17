@@ -27,6 +27,7 @@ When a full record already exists, such as git history, rebuild views from it an
 - notes/items/openhands-dev-blog-20260506-the-verification-stack.md: committed PR-only derived files need a refresh step on every fix push and a cleanup workflow on main; not committing them removes both (the note's reading)
 - notes/items/arxiv-org-abs-2610-38244.md: the authors argue a repository should record the rationale and priority behind a design choice, not only the choice, because agents copy whatever pattern they see (unmeasured)
 - notes/items/arxiv-org-abs-2608-00808.md: resume a stopped agent with a view computed from git and check output (tree hash, files changed since base, each check's result with its tree), not the transcript or a summary (the note's proposal, unmeasured)
+- notes/items/gh-tillmeier-claude-code-guardrails.md: keeps a Rejected - do not rebuild list beside each guard, with the measured reason each approach was rejected
 
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
@@ -61,3 +62,4 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-16 b48: refined with OpenHands' verification-stack post; statement unchanged
 - 2026-11-16 b52: refined with the precedent-or-intent paper; statement unchanged
 - 2026-11-16 b54: refined with Ledger; statement unchanged
+- 2026-11-16 f-b47: refined with claude-code-guardrails (verifier b47, log 7017: the b47 line was logged but never written); statement unchanged

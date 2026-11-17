@@ -49,6 +49,13 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/gh-nizos-tdd-guard.md: TDD Guard's edit hook is skipped by shell writes and its error path exits 0, so a parse crash allows the edit; the docs leave bypass to permission settings (the case to avoid)
 - notes/items/gh-skylenage-ai-swe-ci.md: SWE-CI forbids both agents to run tests and the programmer to edit them only in the prompt (the case to avoid)
 
+- notes/items/gh-re-cinq-shift-log.md: the tool's own nested git push --no-verify inside pre-push skips every other pre-push hook, so a leak hook never sees that push (the case to avoid; read in code)
+- notes/items/gh-rladr-org-reviewer-agent.md: the commit guard parses the agent's shell text (about 1,000 lines), and its README lists routes it still misses: script files, make, symlinked git, rebase, plumbing (the case to avoid)
+- notes/items/gh-thoughtworks-talisman.md: updating itself at hook time makes a network call and runs an unreviewed script from /tmp (the case to avoid)
+- notes/items/gh-thoughtworks-talisman.md: a skip file turns the hook off silently (the case to avoid)
+- notes/items/gh-thoughtworks-talisman.md: git push --no-verify skips the hook, so it is a floor, not a boundary (stated, not probed)
+- notes/items/github-blog-changelog-2026-03-18-configure-copilot-coding-agents-validation-tool.md: the validation-tool switches sit in repository settings only an admin can change; the agent cannot
+- notes/items/gh-thoughtworks-talisman.md: git runs hooks from the common directory, so one hook installed there should cover every worktree (standard git behaviour, unverified)
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
 - 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged; server-side enforcement as the positive case
@@ -148,3 +155,10 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b52: scope-check-on-diff-at-stop (technique) attached; statement unchanged
 - 2026-11-16 b53: refined with TDD Guard; statement unchanged
 - 2026-11-16 b53: refined with the SWE-CI repo; statement unchanged
+- 2026-11-16 f-b47: refined with the shift-log study (verifier b47, log 6942: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with the reviewer-agent study (verifier b47, log 6975: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with Talisman (self-update) (verifier b47, log 7005: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with Talisman (skip file) (verifier b47, log 7006: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with Talisman (--no-verify) (verifier b47, log 7008: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with the Copilot validation-tools changelog (verifier b47, log 7060: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with Talisman (verifier b47, log 7009: worktree hook coverage, unverified, held here instead of a Sources line on worktree-hook-never-runs); statement unchanged

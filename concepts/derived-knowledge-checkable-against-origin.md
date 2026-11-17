@@ -22,6 +22,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md: mark a rule tool-held only after reading the tool's code and a test of its real entry point; the author's prose claimed guards that never shipped
 - notes/items/gh-nodejs-node-pull-65562.md: an agent helped triage flaky tests, and every count it posted is re-checkable from the linked reports
 - +6 more like these: notes/items/earendil-com-posts-compaction-in-pi.md (grading reads the raw session file, never the compaction summary, unmeasured); notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md (editor reads unverified LLM trace digests before raw traces, case to avoid); notes/items/gh-langfuse-langfuse.md; notes/items/gh-akitaonrails-ai-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-ark0n-codeman.md (fix in one copy only; avoid)
+- notes/items/gh-re-cinq-shift-log.md: attaches the agent conversation that produced each commit to that commit as git notes, shared through normal push and pull
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -63,3 +64,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 f-fix-b43: the 2607-03100 entry now sits on quote-bound-judgment as its 9th, uncounted line (verifier fix-b43, log 6880); statement unchanged
 - 2026-11-16 b51: fact-fields-plus-checked-model-notes (technique) attached from Handoff Debt; statement unchanged
 - 2026-11-16 b52: evidence attached from Skill Dreaming; statement unchanged
+- 2026-11-16 f-b47: refined with the shift-log study (verifier b47, log 6940: the b47 line was logged but never written); statement unchanged

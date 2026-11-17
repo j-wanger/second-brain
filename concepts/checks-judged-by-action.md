@@ -29,7 +29,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/gh-changesets-changesets.md: changesets docs call blocking a merge on a missing change file not recommended and prefer a bot comment; an empty escape would likely become boilerplate (unmeasured)
 - notes/items/gh-kornysietsma-tool-gate-hook.md: a hook that returns ask never learns the person's answer, so overrides cannot be counted; record each gate's outcome, not only its decision (inferred)
 - notes/items/gh-nodejs-node-issues-31710.md: a general rule on import(variable) would fire on correct code holding URLs in variables, so the check keeps only the two shapes that failed
-- notes/items/news-ycombinator-com-item-id-50366117.md: a reviewer almost always finds something wrong, whatever it is shown (self-report, unmeasured)
+- notes/items/news-ycombinator-com-item-id-50366117.md: a reviewer almost always finds something wrong (self-report, unmeasured)
 - notes/items/tenki-cloud-blog-benchmarking-ai-code-reviewers.md: a finding counts as acted on when the item's next revision changes the file it names, matched by path, no model judge (the note's proposal)
 
 ## History
@@ -89,3 +89,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b48: refined with the HN agentic-setup thread; statement unchanged
 - 2026-11-16 b48: refined with Tenki's per-bug reviewer benchmark; statement unchanged
 - 2026-11-16 b54: pseudo-tested-signal-partly-acted (evidence+) attached from the pseudo-tested methods study; statement unchanged
+- 2026-11-16 f-b48: HN 50366117 line: 'whatever it is shown' removed (verifier b48, log 7127); statement unchanged

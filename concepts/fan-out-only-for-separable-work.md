@@ -21,6 +21,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - notes/items/arxiv-org-abs-2604-26102.md: SWE-Edit hands viewing and editing to stateless helper calls with clean context that return compact results, since every file the agent views otherwise stays in its context
 - notes/items/arxiv-org-abs-2608-04804.md: Scrouting: a cheap scout run only investigates and hands the paid fixer a small structured document, aiming at a head start at low cost
 - notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: subagents earn their place by preserving the root agent's context; a few specialists (reviewer, a test runner returning only failures, debugger), not dozens (unmeasured)
+- notes/items/gh-sisyphuslabs-dori-superagent.md: a lead pane is the only voice to the person; lanes get the brief plus a fixed footer: report milestones with evidence, never talk to the human, never merge (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -31,3 +32,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-16 b51: refined with Scrouting; investigate-only-scout-handoff (technique) and scout-handoff-effect-not-significant (evidence-) attached; statement unchanged
 - 2026-11-16 b52: evidence attached from the Cockroach Labs pipeline post; statement unchanged
 - 2026-11-16 b54: refined with Willison's agentic engineering patterns; statement unchanged
+- 2026-11-16 f-b47: refined with dori-superagent (verifier b47, log 6987: the b47 line was logged but never written); statement unchanged

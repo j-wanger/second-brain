@@ -1,5 +1,5 @@
 ---
-name: Claimed flaky-test fixes are often inadequate
+name: Some claimed flaky-test fixes were inadequate
 kind: finding
 attached_to:
   - {to: exceptions-retire-by-check, as: evidence+}
@@ -11,3 +11,4 @@ Four flaky tests were fixed twice because each first fix was inadequate; develop
 
 ## History
 - 2026-11-16 b48: created from the Microsoft flaky-test lifecycle study
+- 2026-11-16 f-b48: renamed to 'Some claimed flaky-test fixes were inadequate' (verifier b48, log 7113): four tests, not often

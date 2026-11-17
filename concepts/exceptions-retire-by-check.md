@@ -13,20 +13,22 @@ relations:
 An exception list (known flakes, skipped tests, rules) states for each entry when it retires, and code checks that condition. Entries with no checked exit go stale unseen and keep hiding what they cover.
 
 ## Implementations
-
 - notes/items/gh-nodejs-node-blob-main-test-parallel-parallel-status.md: per-platform status files list known-bad tests under issue links; FLAKY entries still run, SKIP entries do not
 - notes/items/gh-mizchi-mutator.md: mutator records accepted equivalent mutants with a reason in a committed file and reports entries gone stale (unmeasured)
 - notes/items/gh-oven-sh-bun-blob-main-scripts-runner-node-ts.md: the runner's expectations file warns one substring entry silently deletes a whole file's coverage on matching platforms (the case to avoid)
 - notes/items/dropbox-tech-tech-2019-05-athena-our-automated-build-health-management-system.md: a Facebook talk: a failing test returns to good when it passes again, a checked exit from quarantine (unverified talk summary)
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: give each quarantine entry an expiry date in config, so on expiry the test rejoins the blocking set without anyone remembering (unmeasured)
+- notes/items/gh-jsdom-jsdom.md: a conformance suite's ledger gives each expected non-pass a reason, and a test that passes while marked fail is reported as an error, so the ledger cannot go stale silently
+- notes/items/gh-nodejs-reliability.md: a flaky test unfixed for a month gets a FLAKY entry in a status file, so its failure reports as TODO and the build passes; 25 entries, no retirement check described (the case to avoid)
 - notes/items/gh-oven-sh-bun-blob-main-test-flaky-tests-txt.md: Bun's skip list header warns an entry removes a whole file and goes stale invisibly; the known-flake list is pruned by a stated rule
 - notes/items/gh-dotnet-arcade-blob-main-documentation-build-20analysis-knownissues-md.md: the note argues a known-failure match should label and count a failure, never pass a gate, since passing is quarantine by another name (unmeasured)
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: Bitbucket's shipped quarantine is only metadata the build must turn into a skip, with no documented automatic exit; such lists rot (the case to avoid)
 - notes/items/gh-nodejs-node-blob-main-test-parallel-parallel-status.md: the note's lesson: the list works, its unchecked parts (links, dead entries, age) rot; give each entry a date and fail on one naming no test
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: Flakinator moves a flagged test out of the blocking pipeline but keeps running it elsewhere, and reintroduces it after a configured healthy period (vendor claim; period not given)
-- notes/items/gh-jsdom-jsdom.md: a conformance suite's ledger gives each expected non-pass a reason, and a test that passes while marked fail is reported as an error, so the ledger cannot go stale silently
-- notes/items/gh-nodejs-reliability.md: a flaky test unfixed for a month gets a FLAKY entry in a status file, so its failure reports as TODO and the build passes; 25 entries, no retirement check described (the case to avoid)
 - +2 more like these: notes/items/factory-ai-using-linters-to-direct-agents.md (rules never retired; avoid); notes/items/slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression.md (ticketed, no checked exit; avoid)
+- notes/items/gh-reticlehq-reticle.md: each flake-ledger entry needs an issue and an expiry (30 days by default); a script fails malformed entries everywhere, expired ones only where someone can act
+- notes/items/gh-thoughtworks-talisman.md: ignore_detectors and allowed_patterns entries check no checksum and never expire (the case to avoid; read in code)
+
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)
 - 2026-11-16 b9: probation-for-new-checks (technique) attached from the rustc-dev-guide CI page; statement unchanged
@@ -68,3 +70,6 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 b46: refined with Bun's runner script; statement unchanged
 - 2026-11-16 f-b40: Slack entry marked the case to avoid (verifier b40, logs 5753, 5754): suppressions carry a ticket but no checked exit, and the expiry was the note's proposal for a project; statement unchanged
 - 2026-11-16 f-b44: Athena note's Facebook-talk exit rule added (verifier b44, missed); statement unchanged
+- 2026-11-16 f-b47: refined with the reticle study (verifier b47, log 6963: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with Talisman (verifier b47, log 7000: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-m-b47b: lines reordered to fit the cap with every uncounted line at 30 words or fewer (verifier m-b47b; the df40e62 shortest-first reorder had no log or History line): jsdom (32 words) and nodejs-reliability (37) moved into the counted lines; the f-b47 reticle line shortened (own line) to 25 words; text unchanged

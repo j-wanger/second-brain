@@ -26,3 +26,4 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-16 s2: hub review v2 applied (signed off): hub missing-information, also stale-or-conflicting-facts
 - 2026-11-16 b50: refined with MemCoder; statement unchanged
 - 2026-11-16 b52: escalation-tool-fixed-receipt and escalation-and-policy-cut-test-hacking attached, bound added, from the escalation-channel paper; statement unchanged
+- 2026-11-16 f-b50: MemCoder line removed; repro-test-base-then-patch (technique) attached instead (verifier b50, log 7532); statement unchanged

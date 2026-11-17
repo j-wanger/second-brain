@@ -33,6 +33,8 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/gh-changesets-changesets.md: changesets: each contributor writes one uniquely named change file instead of a shared changelog; one later step reads all files, writes the shared outputs and deletes them
 - notes/items/gh-clash-sh-clash.md: clash study: a clean textual merge says nothing about semantic breakage, so CI on the merged result still decides (unmeasured)
 - notes/items/arxiv-org-abs-2611-00314.md: ParallACT: when two agents' requests touch one module, one ordered handoff beat every parallel channel; the note infers serializing such lanes over a lane-to-lane channel
+- notes/items/gh-renovatebot-renovate.md: the docs warn that two separately tested updates merged one after another can break the base branch, untested together (docs warning, unmeasured)
+- notes/items/gh-tillmeier-claude-code-guardrails.md: a chained git add -A && git commit in a shared checkout swept a parallel session's work into a commit (an observed incident, unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -62,3 +64,5 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 f-m-b39: "+1 more" Codeman fold removed (verifier m-b39, missed item): f-m-b35 (log 5397) unfolded it to the full line, also present, so Codeman was listed twice; statement unchanged
 - 2026-11-16 f-b43: 2610-10263 line phrased generally (verifier b43, log 6185): lane and land check are project terms, already in the project applies file; primary hub moved to the accepted work-split-across-agents, missing-information kept as also; statement unchanged
 - 2026-11-16 b52: refined with ParallACT; sequential-handoff-beat-parallel-channels attached; statement unchanged
+- 2026-11-16 f-b47: refined with Renovate (verifier b47, log 6953: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with claude-code-guardrails (verifier b47, missed item: the git add -A incident); statement unchanged

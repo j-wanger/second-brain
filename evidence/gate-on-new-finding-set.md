@@ -8,6 +8,8 @@ Gate a change on which findings are new against the baseline, not on an aggregat
 
 ## Sources
 - notes/items/gh-scanaislop-aislop.md: the stop gate compares a scoped score with a whole-project baseline score; inferred from reading
+- notes/items/gh-redhat-community-ai-tools-harness-eval.md: findings keyed by rule, root-relative file and message hash; only findings new against the base checkout decide PASS/FAIL/REVIEW_REQUIRED
 
 ## History
 - 2026-11-16 b38: created from aislop
+- 2026-11-16 f-b47: Sources line from the harness-eval study (verifier b47, log 6949: logged but never written)

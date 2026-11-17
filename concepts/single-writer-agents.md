@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: missing-information, role: primary}
 relations:
+  - {to: deliver-messages-when-agent-idle, type: overlaps, why: "shared: several agents working at once must not disrupt each other's work; differs: this one limits who changes the work, that one when messages between agents arrive"}
   - {to: share-full-traces-between-agents, type: overlaps, why: "both answer conflicting unstated choices between agents on one task; this one keeps a single writer, that one passes the earlier decisions along"}
   - {to: independent-verifier, type: supports, why: "a reviewer that adds findings but never edits is an extra agent contributing intelligence, not actions"}
   - {to: parallel-tasks-collide-in-shared-files, type: overlaps, why: "shared: parallel writers conflict; differs: that one is separate tasks on one repository, this one several agents on one task"}
@@ -48,3 +49,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-16 b48: refined with the HN agentic-setup thread (neal); statement unchanged
 - 2026-11-16 f-b46: pre-commit line removed (verifier b46, log 6750): a fixer and a person's unstaged changes are not agents, and a restore silently discarding edits is not several agents' choices conflicting; statement unchanged
 - 2026-11-16 b52: refined with Cognition's multi-agents-working post; statement unchanged
+- 2026-11-16 f-b47: overlaps relation to deliver-messages-when-agent-idle mirrored (verifier b47, log 6989); statement unchanged

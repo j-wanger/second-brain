@@ -2,7 +2,7 @@
 name: Model summaries of agent history lengthened runs
 kind: finding
 attached_to:
-  - {to: derived-knowledge-checkable-against-origin, as: evidence+}
+  - {to: cost-beside-accuracy, as: evidence+}
 ---
 With model summaries replacing old turns, one model averaged 52 turns against 44 with masking; summary calls cost up to 7.2% of instance cost with little cache reuse. That summaries hid failure signals is the authors' untested guess.
 
@@ -13,3 +13,4 @@ With model summaries replacing old turns, one model averaged 52 turns against 44
 ## History
 - 2026-11-16 b50: created from The Complexity Trap
 - 2026-11-16 b53: Sources line from the Complexity Trap repo
+- 2026-11-16 f-b50: moved from derived-knowledge-checkable-against-origin to cost-beside-accuracy (verifier b50, log 7451)

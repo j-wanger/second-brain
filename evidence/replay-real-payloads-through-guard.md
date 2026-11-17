@@ -8,6 +8,8 @@ Replay saved real hook payloads through the guard's decision function and confir
 
 ## Sources
 - notes/items/gh-eqtylab-cupcake.md: proposed by the note author, not run
+- notes/items/gh-ryanalberts-best-of-agent-harnesses-tree-main-skills-rules-to-guards.md: feeds recorded calls to a fresh hook as harness JSON; up to 200 newest breaks per rule must block and up to 400 other calls must pass
 
 ## History
 - 2026-11-16 b36: created from Cupcake
+- 2026-11-16 f-b47: Sources line from rules-to-guards (verifier b47, log 6980: logged but never written)

@@ -1,0 +1,17 @@
+---
+name: Reproduce a flaky failure before fixing it
+aliases: [no unreproduced flake fix, stress reproduction]
+kind: process
+parent: null
+io: {input: a flaky test failure, operation: repeat it under stress until it fails, then fix and repeat again, output: a fix shown to stop the failure}
+hubs:
+  - {hub: repeated-mistakes, role: primary}
+relations: []
+---
+Reproduce a flaky failure, for example by repeating it under stress, before fixing it. Never close a flake that was not reproduced; keep its issue open after the fix until it stops recurring.
+
+## Implementations
+- notes/items/gh-kubernetes-community-blob-main-contributors-devel-sig-testing-flaky-tests-md.md: owners spend an hour to half a day reproducing an assigned flake, never close an unreproduced one, and close only after three months with no recurrence (unmeasured)
+
+## History
+- 2026-11-16 f-fix-b47: created (verifier fix-b47, log 7605): the f-b46 drop's store_gap said no idea covers reproducing a flaky failure before fixing it, which makes it new; stress-repeat-with-per-run-timeout restored and attached here; checked against reproduce-flake-under-load, a technique under small-gaps-need-intervals

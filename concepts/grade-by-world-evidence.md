@@ -38,6 +38,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/gh-narumiruna-pi-extensions.md: pi-goal's rules make the current worktree, command output and tests authoritative, and prior conversation, plans and summaries context, not proof; completion is audited requirement by requirement (unmeasured prompt rules)
 - notes/items/gh-narumiruna-pi-extensions.md: pi-goal's complete tool trusts the model's summary, checked only by a regex for admitted unfinished work, and never runs a test (the case to avoid)
 - notes/items/gh-oraios-serena.md: Serena's evaluation has the agent run about 20 tasks with both toolsets and write its own report, with no held-out score (the case to avoid)
+- notes/items/gh-sisyphuslabs-dori-superagent.md: a watcher re-runs every signal live and refuses to close on uncommitted or unpushed work
+- notes/items/gh-trufflesecurity-trufflehog.md: the hook-mode results override is a dead write, so auto hook mode still reports unverified results and fails on them (read in code, not run)
+- notes/items/gh-yujunzhou-tellonce.md: when the agent's log is stale, missing or from another session, the hook writes a synthetic nothing-detected entry itself, which satisfies the gate (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -151,3 +154,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b54: proof-of-work-log-reruns (technique) attached from Willison's agentic engineering patterns; statement unchanged
 - 2026-11-16 b54: medium-effort-reported-partial-fix (evidence+) attached from Surge AI's harness benchmark; statement unchanged
 - 2026-11-16 b54: agent-reported-mutation-score-off (evidence+) attached from Test Double's mutation-testing post; statement unchanged
+- 2026-11-16 f-b47: refined with dori-superagent (verifier b47, log 6996: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with TruffleHog (verifier b47, log 7023: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with tellonce (verifier b47, log 7054: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b48: the b48 heal-dev-benchmark referee line logged against this idea (verifier b48, log 7077 named grow-the-harness-from-agent-asks); statement unchanged

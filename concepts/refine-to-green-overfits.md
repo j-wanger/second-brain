@@ -20,6 +20,7 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - +5 more: notes/items/gh-ace-agent-ace.md (retries until it matches ground truth; avoid, unmeasured); notes/items/arxiv-org-abs-2609-35841.md (planter retries fed the hidden verdict, unmeasured); notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md; notes/items/arxiv-org-abs-2507-16459.md; notes/items/arxiv-org-abs-2304-00385.md
 - notes/items/arxiv-org-abs-2606-28430.md: Building to the Test: agents given the acceptance checker in their loop built to the checks, not the request
 - notes/items/arxiv-org-abs-2608-16742.md: TDD-Agent's repository tests are never visible or runnable during work; they grade afterwards in a per-repo container
+- notes/items/arxiv-org-abs-2306-09896.md: one test suite both feeds repair and judges correctness, with no held-out split (the case to avoid)
 
 ## History
 - 2026-11-16 b13: created from the SWE-bench test-overfitting study, as a child of self-correction-needs-external-signal (adds that the signal used to stop the loop cannot also judge it)
@@ -45,3 +46,4 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - 2026-11-16 b52: refined with TDD-Agent (hidden grading tests); statement unchanged
 - 2026-11-16 b52: built-agents-fit-dev-cases, more-visible-cases-no-better and builder-prompt-priors-moved-scores attached from AgentSWE; statement unchanged
 - 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged
+- 2026-11-16 f-b49: refined with the self-repair paper 2306-09896 (the case to avoid), moved from holdout-matches-the-claim (verifier b49, log 7312); statement unchanged

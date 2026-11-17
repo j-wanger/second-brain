@@ -6,7 +6,6 @@ parent: deterministic-baseline-first
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:
-  - {to: separate-solving-from-formatting, type: overlaps, why: "shared: a strict output format is a cost on the model; differs: this one picks typed tool calls for answers code reads, that one moves format work to a second call"}
 ---
 When code consumes an agent's answer (a verdict, a question with options), take it through a tool call with typed fields instead of parsing a text format. Text formats drift: extra sentences, dropped options, abandoned structure.
 
@@ -27,6 +26,8 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - notes/items/gh-mariomagdy-foreman.md: workers end with a fixed STATUS text line parsed by regex, the text format this idea replaces (the contrasting case; no failure reported; unmeasured)
 - notes/items/gh-mariomagdy-foreman.md: reviewer verdicts reach code through a field holding a model's reading of the report, not a parse of it (the case to avoid; unmeasured)
 - notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: notes between agents carry parseable sentinel markers in text for code to find, the text-format route this idea warns about (unmeasured)
+- notes/items/gh-wanshuiyin-auto-claude-code-research-in-sleep.md: the verdict parse demands exactly one anchored Score: line and one Verdict: line and fails closed otherwise, the weaker text-grammar form
+- notes/items/gh-yujunzhou-tellonce.md: a regex scan of reply prose, called unstable, was replaced by a structured check (unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -78,3 +79,6 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b48: overlaps relation to separate-solving-from-formatting (Aider architect post); statement unchanged
 - 2026-11-16 f-b46: foreman STATUS line marked the contrasting case (verifier b46, log 6674): a regex-parsed status line is the text format the idea replaces; statement unchanged
 - 2026-11-16 b52: refined with the Cockroach Labs pipeline post; statement unchanged
+- 2026-11-16 f-b47: refined with auto-claude-code-research-in-sleep (verifier b47, log 7040: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with tellonce (verifier b47, log 7053: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b48: overlaps relation to separate-solving-from-formatting removed (verifier b48, log 7215: rival node dropped); architect-editor-split-raised-edit-scores (evidence+) and editor-sees-only-plan-and-files (technique) moved here from it; statement unchanged

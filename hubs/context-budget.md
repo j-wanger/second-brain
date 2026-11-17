@@ -8,7 +8,6 @@ When everything the agent might need competes for a fixed context window, loadin
 
 ## Ideas
 - bound-durable-records
-- consolidate-tools-by-task
 - generation-unit-size-matters
 - keep-loaded-context-small
 - knowledge-moves-between-layers
@@ -18,10 +17,11 @@ When everything the agent might need competes for a fixed context window, loadin
 - reset-context-to-break-fixation
 - scaffolding-expires-with-the-model
 - small-always-loaded-layer
-- tool-interface-is-context
 
 ## Also relevant
+- consolidate-tools-by-task
 - reading-is-a-stage
+- tool-interface-is-context
 
 ## History
 - 2026-11-16 s2: created in hub review v2, signed off

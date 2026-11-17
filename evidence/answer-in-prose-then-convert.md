@@ -8,6 +8,8 @@ Let the model answer in free prose, then convert the answer to the required stru
 
 ## Sources
 - notes/items/arxiv-org-abs-2408-02442.md: NL-to-Format, Section 2 and results
+- notes/items/aider-chat-2024-09-26-architect-html.md: architect/editor mode: an architect call that cannot edit writes unambiguous, complete change instructions; a second editor call turns them into edit blocks
 
 ## History
 - 2026-11-16 b32: created from "Let Me Speak Freely?"
+- 2026-11-16 f-b48: Sources line from Aider's architect post (verifier b48, log 7214), moved from the dropped separate-solving-from-formatting

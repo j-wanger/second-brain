@@ -1,5 +1,6 @@
 ---
 name: Pair each guide with a sensor
+status: dropped
 aliases: [feedforward and feedback, guides and sensors, harness controls]
 kind: principle
 parent: null
@@ -25,3 +26,4 @@ Steer an agent with guides that act before it acts (instructions, examples) and 
 - 2026-11-16 b53: refined with dependency-cruiser; statement unchanged
 - 2026-11-16 b54: failure-mode-names-its-detector (technique) attached from PR-Agent; statement unchanged
 - 2026-11-16 b54: refined with Are Harnesses Worth the Cost?; harness-lifted-cheap-model-only (evidence+) and validate-examples-against-specs (technique) attached; statement unchanged
+- 2026-11-16 f-b48: dropped as a rival node (verifier b48, log 7101): enforce-advice-at-action-points and self-correction-needs-external-signal already hold it; Böckeler lines moved to enforce-advice-at-action-points, the OpenHands line to union-of-checkers-catches-more

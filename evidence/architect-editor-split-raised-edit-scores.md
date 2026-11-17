@@ -2,7 +2,7 @@
 name: Splitting reasoning from editing raised code-editing scores
 kind: finding
 attached_to:
-  - {to: separate-solving-from-formatting, as: evidence+}
+  - {to: answers-code-reads-go-through-typed-tools, as: evidence+}
 ---
 On one code-editing benchmark, o1-preview scored 79.7% alone and 85.0% paired with an editor model; self-pairing raised Sonnet from 77.4 to 80.5, GPT-4o from 71.4 to 75.2 and GPT-4o-mini from 55.6 to 60.2.
 
@@ -11,3 +11,4 @@ On one code-editing benchmark, o1-preview scored 79.7% alone and 85.0% paired wi
 
 ## History
 - 2026-11-16 b48: created from Aider's architect/editor post
+- 2026-11-16 f-b48: moved to answers-code-reads-go-through-typed-tools (verifier b48, log 7214): separate-solving-from-formatting dropped as a rival node

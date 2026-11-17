@@ -46,6 +46,11 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/gh-nizos-tdd-guard.md: TDD Guard: prompt rules for test-first did not hold, so a hook checks every file edit and blocks it with a reason naming the next step (unmeasured)
 - bound: notes/items/gh-oraios-serena.md: Serena built per-edit diagnostics and then switched them off by default, since intermediate edits often break code on purpose; a check at every edit can be the wrong moment (unmeasured)
 
+- notes/items/gh-reticlehq-reticle.md: a project rule that each new guard names the shipped defect it would have caught (unmeasured)
+- notes/items/gh-yujunzhou-tellonce.md: after 3 fires in a row a rule is skipped for the session, dropping the check exactly when the mistake repeats (the case to avoid)
+- notes/items/gh-ryanalberts-best-of-agent-harnesses-tree-main-skills-rules-to-guards.md: written rules are advice agents break, mostly late in long sessions or after compaction (the author's claim, unmeasured); measure which rules break, guard only those, and prove each guard on real breaks first
+- notes/items/martinfowler-com-articles-harness-engineering-html.md: guides act before the agent acts and sensors after, letting it self-correct; guides alone never find out whether they worked (a framework with no measurements)
+- notes/items/martinfowler-com-articles-harness-engineering-html.md: fast computational sensors run on every change beside the agent, expensive ones (mutation testing, broad review) after integration (unmeasured)
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
 - 2026-11-15 b3: refined with the always-on agents survey; statement unchanged; a code-only check at the action point
@@ -177,3 +182,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b53: refined with TDD Guard; statement unchanged
 - 2026-11-16 b53: bounded with Serena; statement unchanged
 - 2026-11-16 b54: carry-findings-by-stable-id (technique) attached from PR-Agent; statement unchanged
+- 2026-11-16 f-b47: refined with the reticle study (verifier b47, log 6966: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with tellonce (verifier b47, log 7049: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with rules-to-guards (verifier b47, logs 6977 and 6978: the two logged lines for one item folded into one, never written before); statement unchanged
+- 2026-11-16 f-b48: refined with Böckeler's harness-engineering article (two lines moved from the dropped pair-guides-with-sensors; verifier b48, logs 7101, 7102); statement unchanged

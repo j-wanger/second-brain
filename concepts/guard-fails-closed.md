@@ -41,6 +41,16 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-gitleaks-gitleaks-issues-2129.md: the default leak exit code equals the real-error code, so a wrapper cannot tell found from broke (the case to avoid)
 - notes/items/arxiv-org-abs-2608-06701.md: LivePlan's advisor falls back from tagged plan to raw reply to fixed text, which suits advice; a reviewer verdict needs the opposite, failing closed on an unparseable reply (unmeasured)
 
+- notes/items/gh-rladr-org-reviewer-agent.md: the commit hook fails closed while the stop hook fails open
+- notes/items/gh-ryanalberts-best-of-agent-harnesses-tree-main-skills-rules-to-guards.md: the generated hook fails open on internal error, which the note calls right for a convenience hook and wrong for a gate (the note's judgement)
+- notes/items/gh-thoughtworks-talisman.md: the pre-push hook reads only the first stdin line, so a push of two refs checks one (the case to avoid; read in code)
+- notes/items/gh-tillmeier-claude-code-guardrails.md: a gitleaks hook exited 1, which the host reads as non-blocking, and never blocked anything (an incident, unmeasured; the case to avoid)
+- notes/items/gh-tillmeier-claude-code-guardrails.md: any list a gate reads is complete or absent; an empty file must not read as clean (unmeasured)
+- notes/items/gh-trufflesecurity-trufflehog.md: with verification off every result is unverified, so a hook filtering to verified and unknown results passes every push in silence (the case to avoid)
+- notes/items/gh-trufflesecurity-trufflehog.md: a hook needing an optional binary either blocks or skips in silence; it should block (the note's claim, unmeasured)
+- notes/items/github-blog-changelog-2026-03-18-configure-copilot-coding-agents-validation-tool.md: a check that cannot run must report so, or a builder reports green on nothing (unmeasured)
+- notes/items/gh-yujunzhou-tellonce.md: rule evaluation returns no violations unless a test variable forces one, so the shipped hook blocks nothing (the case to avoid; read in code)
+- notes/items/gh-yujunzhou-tellonce.md: malformed stdin, a child session, missing jq or any exception exits 0 (the case to avoid)
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
 - 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also
@@ -156,3 +166,13 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b52: evidence attached from TDD-Agent; statement unchanged
 - 2026-11-16 b52: evidence attached from LibraryDesignBench; statement unchanged
 - 2026-11-16 b54: branch-check-diffs-from-main (technique) attached from Test Double's mutation-testing post; statement unchanged
+- 2026-11-16 f-b47: refined with the reviewer-agent study (verifier b47, log 6976: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with rules-to-guards (verifier b47, log 6986: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with Talisman (verifier b47, log 7001: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with claude-code-guardrails (gitleaks exit 1) (verifier b47, log 7010: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with claude-code-guardrails (empty list) (verifier b47, log 7019: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with TruffleHog (filter) (verifier b47, log 7025: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with TruffleHog (missing binary) (verifier b47, log 7028: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with the Copilot validation-tools changelog (verifier b47, log 7063: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with tellonce (verifier b47, log 7050: the hook that blocks nothing, logged as a Sources line on replay-real-payloads-through-guard and never written, held here as the case to avoid); statement unchanged
+- 2026-11-16 f-b47: refined with tellonce (verifier b47, log 7051: fail-open on every error, logged on grader-surfaces-uncertainty and never written); statement unchanged
