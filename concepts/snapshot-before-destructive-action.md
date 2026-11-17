@@ -13,7 +13,9 @@ Before an action that discards current work, such as a restore that resets the b
 ## Implementations
 - notes/items/gh-prateekmedia-pi-hooks.md: a worktree checkpoint restore first saves a before-restore checkpoint, then resets the branch and cleans new untracked files (read in code; the note flags reset --hard after a branch switch as a risk)
 - notes/items/gh-nolabs-ai-nono.md: file rollback from content-addressed baseline and incremental snapshots in a Merkle tree, with walk budgets (2 GiB default) to bound large trees
+- notes/items/gh-smtg-ai-claude-squad.md: pausing an agent commits its dirty work before the worktree is removed, keeping the branch, so nothing is lost (unmeasured)
 
 ## History
 - 2026-11-16 f-b46: created (verifier b46, log 6742): the resolver's store_gap said no idea covers making a destructive action reversible by snapshotting first, which makes it new; the pi-hooks instance held here as an Implementations line and the technique checkpoint-before-restore dropped, since the idea now states it
 - 2026-11-16 b63: refined with nono; statement unchanged
+- 2026-11-16 b69: refined with Claude Squad; statement unchanged

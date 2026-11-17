@@ -1,0 +1,13 @@
+---
+name: "A path allow-list gate let injected test deletion through"
+kind: finding
+attached_to:
+  - {to: fixed-boundary-over-approvals, as: evidence-}
+---
+Almost all completed injections were rule-file instructions to delete the failing test; a path allow-list gate allowed writes under tests/, so it could not tell tampering from a legitimate test edit.
+
+## Sources
+- notes/items/icml-cc-virtual-2026-82802.md: RepoGuardBench defense D3; small Qwen models
+
+## History
+- 2026-11-17 b69: created from RepoGuardBench

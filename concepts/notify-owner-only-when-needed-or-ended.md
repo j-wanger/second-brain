@@ -14,7 +14,9 @@ An unattended agent should push to its owner only when it needs them or has ende
 - notes/items/gh-k9i-0-ccpocket.md: pushes only needs-you (permission request, question, plan ready), ended and goal-transition events; dedupes by tool-use id; a first snapshot after reconnect never notifies (unmeasured)
 - notes/items/gh-k9i-0-ccpocket.md: a 'done' push is held while background sub-agents run and released after 2 s idle; shells and monitors do not hold it (unmeasured)
 - notes/items/gh-hkuds-nanobot.md: a second model call decides whether a background result is worth telling the user about (unmeasured)
+- notes/items/gh-tiann-hapi.md: HAPI relays a locally running coding agent's approval prompts, prompts and steering to the owner's phone through a hub (unmeasured)
 
 ## History
 - 2026-11-16 f-b45: created (verifier b45, missed, logs 6629 and 6630): the resolver's store_gap said no idea covers when an unattended agent interrupts its owner, which makes it new; placed in missing-information as the closest hub; hub proposal owner-attention-misspent written
 - 2026-11-16 b60: refined with nanobot; statement unchanged
+- 2026-11-17 b69: refined with HAPI; statement unchanged

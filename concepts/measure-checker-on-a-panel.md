@@ -47,6 +47,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc's tests cover plumbing against a fake reviewer, not finding rates, so it shows the mechanism, not that the reviewer works (the case to avoid)
 - notes/items/gh-qodo-ai-qodo-cover.md: Qodo Cover admits tests by coverage gain alone; the note argues coverage rises while catching nothing and planted-bug kills are the stronger signal (unmeasured)
 - notes/items/gh-malusamayo-crbugbench.md: CRBugBench's reviewer reward counts only detections, not the items raised, so long scattershot reviews score well (the case to avoid)
+- notes/items/gh-peteromallet-desloppify.md: a static test-health score counts which modules a test file imports, rewarding a test file existing next to a module, not tests that catch bugs (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2310-02407.md: BugFarm argues conventional mutants are easy for learned bug detectors because a bigger edit makes buggy code look less like the original, so it plants small confined bugs (the authors' rationale)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -204,3 +206,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b64: replay-scanner-on-labelled-history (technique) attached from the skill-evolution mining study; statement unchanged
 - 2026-11-16 b67: refined with Qodo Cover; statement unchanged
 - 2026-11-17 b68: refined with CRBugBench; statement unchanged
+- 2026-11-16 b69: refined with Desloppify; statement unchanged
+- 2026-11-17 b69: refined with BugFarm; statement unchanged

@@ -21,6 +21,7 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - notes/items/gh-jetbrains-research-the-complexity-trap.md: record turns and cost per run with every context change, since a change can cost more through extra turns than it saves in tokens (unmeasured recommendation drawn from the elongation result)
 - notes/items/gh-parcadei-continuous-claude.md: 95% token savings claimed for code summaries, no quality result (avoid)
 - notes/items/openai-com-index-better-prompt-caching-for-gpt-6.md: before building cache breakpoints or prewarming, measure hit rate as cached tokens over total input per run from existing runs (unmeasured)
+- notes/items/invariantlabs-ai-blog-mcp-security-notification.md: since one element's text can change how other tools are used, a context element's effect can come through other tools, so credit whole-context variants (the note's inference)
 
 ## History
 - 2026-11-16 b31: created from Entire's agentic-search post; no idea covered measuring a part's share of the run before crediting a change to it
@@ -41,3 +42,4 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - 2026-11-16 m-b51: reasoning-effort study Implementations line removed: it restated design-prompt-cost-reliability, which the b51 lane also attached here; one outcome per item; statement unchanged
 - 2026-11-16 b60: refined with Continuous Claude; statement unchanged
 - 2026-11-16 b66: refined with OpenAI's GPT-6 prompt caching guide; statement unchanged
+- 2026-11-17 b69: refined with Invariant Labs' MCP post; statement unchanged

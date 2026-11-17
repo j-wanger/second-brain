@@ -8,6 +8,8 @@ Show each success rate as a Beta(1+successes, 1+failures) 95% interval, or a Wil
 
 ## Sources
 - notes/items/arxiv-org-abs-2503-01747.md: the note's proposal from the paper; for 4/6 the interval is roughly 0.3 to 0.9
+- notes/items/gh-sambowyer-bayes-evals.md: independent_intervals; the note's proposal: 5 of 6 caught gives roughly 0.42 to 0.96
 
 ## History
 - 2026-11-16 b16: created from Bowyer et al. on small-eval error bars
+- 2026-11-16 b69: attached a second source (bayes_evals repo)

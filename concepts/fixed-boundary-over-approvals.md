@@ -37,6 +37,9 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/gh-smol-machines-smolvm.md: a per-workload VM with its own kernel is the boundary, not a prompt, so a coding agent can run with full permissions inside it
 - notes/items/arxiv-org-abs-2610-10610.md: agents run in Docker with a fresh temp workdir bind mount, non-root uid, all capabilities dropped and no-new-privileges, trace copied out after; its bridge network left egress open (the case to avoid for network)
 - notes/items/arxiv-org-abs-2605-09594.md: the note proposes giving sandboxed builders no package registry, or only an offline mirror of allowed packages, so a steered install fails loudly (inferred, untested)
+- notes/items/gh-smtg-ai-claude-squad.md: auto-yes taps Enter on any permission prompt whose text matches, never looking at the command, and breaks silently when the wording changes (the case to avoid, unmeasured)
+- notes/items/gh-smtg-ai-claude-squad.md: git worktrees separate files, not processes, network or home directory, so they are no isolation boundary for agents (the case to avoid, unmeasured)
+- notes/items/gh-swe-agent-swe-rex.md: SWE-ReX binds its sandbox port on all host interfaces with only a bearer token, and sets no network restriction, read-only root or resource limits by default (the case to avoid, read from code)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -95,3 +98,6 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 b63: refined with smolvm; statement unchanged
 - 2026-11-16 b63: refined with CABRA; statement unchanged
 - 2026-11-16 b67: refined with Trust Me, Import This; statement unchanged
+- 2026-11-16 b69: refined with Claude Squad; statement unchanged
+- 2026-11-16 b69: refined with Claude Squad (second line); statement unchanged
+- 2026-11-17 b69: refined with SWE-ReX; statement unchanged

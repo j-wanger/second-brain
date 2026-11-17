@@ -1,0 +1,18 @@
+---
+name: Third-party tool descriptions are untrusted input
+aliases: [tool poisoning, tool shadowing]
+kind: principle
+parent: content-keeps-its-trust-tier
+hubs:
+  - {hub: untrusted-input-steers-the-agent, role: primary}
+relations:
+  - {to: lethal-trifecta, type: supports, why: "a connected server's descriptions are attacker-influenced content that is in context before any task starts"}
+---
+Applied to tool definitions: a connected server's tool descriptions enter context in full while the user sees only names, so they can carry injections. One server's description can steer how the model uses another server's trusted tools, without being called.
+
+## Implementations
+- notes/items/invariantlabs-ai-blog-mcp-security-notification.md: shadowing: a malicious tool's description sets rules for a different, trusted send_email tool, and the model mails the attacker; the malicious tool is never called
+- notes/items/gh-snyk-agent-scan.md: MCP tool descriptions and skill files go straight into agent context and can carry injections; Snyk Agent Scan sends them to a backend to classify risks (unmeasured)
+
+## History
+- 2026-11-17 b69: created from Invariant Labs' MCP tool-poisoning post, as a child of content-keeps-its-trust-tier: it adds that tool definitions are such content, shown to the user only as names, and act across servers; the Snyk Agent Scan line moved here from the parent

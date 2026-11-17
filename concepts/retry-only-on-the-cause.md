@@ -46,6 +46,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - notes/items/gh-owainlewis-machinist.md: review signal IDs include a hash of the comment body, so editing a comment makes a new signal and spends a repair round (the case to avoid)
 - notes/items/github-blog-changelog-2026-10-14-github-actions-workflow-lockfiles-in-public-pre.md: a rerun keeps the commit, but floating action tags, runner image and tool versions may resolve anew, so same commit is not same environment (inferred)
 - notes/items/gh-langchain-ai-langgraph.md: a resumed LangGraph node reruns from its start, so a non-idempotent action before the pause, such as a launch or push, repeats; the note puts the pause before the side effect (unmeasured)
+- notes/items/gh-princeton-pli-hal-harness.md: HAL decides retries by matching error strings (timeout, 429, 502, dns), a status-word classifier (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -141,3 +142,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b66: refined with Machinist; statement unchanged
 - 2026-11-16 b66: refined with the workflow-lockfiles study; statement unchanged
 - 2026-11-17 b68: refined with LangGraph; statement unchanged
+- 2026-11-16 b69: refined with the HAL harness repo; statement unchanged

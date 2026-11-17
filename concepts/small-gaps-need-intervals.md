@@ -29,6 +29,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - notes/items/gh-google-research-rliable.md: the note's report rule: any reported gain carries an interval and the run count, not a single number (unmeasured)
 - notes/items/gh-metr-eval-analysis-public.md: METR fits each model on its own, so its intervals ignore the pairing and run too wide on a difference; the note wants a paired interval on effect size beside the sign test that selects (inferred, unmeasured)
 - notes/items/gh-mohsenhariri-scorio.md: scorio ranks models from posteriors computed one model at a time, ignoring that compared systems face the same items, so a paired test is stronger (inferred, unmeasured)
+- notes/items/gh-sambowyer-bayes-evals.md: when variants face the same items, comparing them as independent throws away the pairing that makes small n workable (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -124,3 +125,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b68: refined with the rliable repo; statement unchanged
 - 2026-11-17 b68: refined with METR eval-analysis-public; statement unchanged
 - 2026-11-17 b68: refined with scorio; statement unchanged
+- 2026-11-16 b69: refined with the bayes_evals repo; statement unchanged

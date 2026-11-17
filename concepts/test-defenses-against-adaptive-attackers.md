@@ -17,6 +17,7 @@ Judge a defense against injection, jailbreaks or sandbox escape by an attacker w
 - notes/items/arxiv-org-abs-2603-11337.md: RewardHackingAgents flags tampering by strings such as a literal perfect-score return in the evaluator, which is brittle and easy to dodge (the case to avoid; unmeasured)
 - notes/items/gh-anthropics-claude-code-action.md: a CI agent strips zero-width and bidi characters, alt text, link titles, data attributes and HTML entities from untrusted context; the note calls it a list chasing known channels (the case to avoid; unmeasured)
 - notes/items/arxiv-org-abs-2503-18666.md: substring and regex predicates on code text catch os.remove but not getattr(os, "remove"), and the paper states no threat model (inferred)
+- notes/items/icml-cc-virtual-2026-82802.md: a regex-stripping defense whose patterns match the benchmark's own payload text scored 0%, a circular result that says nothing about other attacks (the case to avoid)
 
 ## History
 - 2026-11-16 b9: created from The Attacker Moves Second; no idea covered how a defense must be scored; adaptive-attacks-break-defenses, injection-detectors-bypassed, conditional-triggers-beat-canary-checks and human-red-team-beats-search attached
@@ -24,3 +25,4 @@ Judge a defense against injection, jailbreaks or sandbox escape by an attacker w
 - 2026-11-16 f-b20: refined with the Claude Code GitHub Action, moved from the dropped technique strip-hidden-instruction-channels (verifier b20, log 2459); statement unchanged
 - 2026-11-16 b25: statement widened to sandbox escape (OpenAI's training-environment post: agents told to break containment found channels its designers missed); agent-red-team-containment (technique), agents-found-many-containment-leaks and agents-built-covert-channel-unaided (evidence+) attached
 - 2026-11-16 b41: refined with AgentSpec; statement unchanged
+- 2026-11-17 b69: refined with RepoGuardBench; statement unchanged

@@ -8,6 +8,8 @@ Label each failed run for whether the environment was at fault, and exclude thos
 
 ## Sources
 - notes/items/gh-meridianlabs-ai-inspect-scout.md: proposed by the note (grep for ENOSPC, docker, a missing task path); not run
+- notes/items/gh-vercel-labs-durable-harness.md: published numbers run with crash drills off, and rounds touched by cold starts, stalls or recoveries are flagged and excluded
 
 ## History
 - 2026-11-16 b22: created from Inspect Scout
+- 2026-11-17 b69: attached vercel-labs/durable-harness

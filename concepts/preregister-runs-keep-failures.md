@@ -24,6 +24,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - notes/items/arxiv-org-abs-2610-29823.md: the harness deleted failed or answerless trials and reran them up to four rounds, which hides failure rates (the case to avoid)
 - notes/items/arxiv-org-abs-2607-13104.md: the survey asks self-improvement reports to state acceptance and stopping rules up front and show the whole score trajectory, seed variance and a held-out set that never fed the signal (unmeasured)
 - notes/items/gh-moonriver0922-dsai6707-pace.md: PACE froze its config with 'do not retune' before 15 fixed seeds, kept 3 exploratory seeds labelled, and wrote down the NO-GO when its first idea failed a pre-registered gate
+- notes/items/gh-sambowyer-bayes-evals.md: a posterior-probability decision threshold not fixed in advance invites tuning after the fact (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -80,3 +81,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 b64: stop-reason-sensitivity-check (technique) attached from the CodeHealth token-cost study; statement unchanged
 - 2026-11-16 b67: refined with the self-improving agents survey; statement unchanged
 - 2026-11-17 b68: refined with PACE; statement unchanged
+- 2026-11-16 b69: refined with the bayes_evals repo; statement unchanged

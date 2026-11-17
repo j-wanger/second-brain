@@ -34,6 +34,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/arxiv-org-abs-2610-29143.md: a model judge's process verdict partly scores how a change is presented, so it must not be used to compare builders or lanes
 - notes/items/arxiv-org-abs-2604-08455.md: the simulated user is told whether the persona has the routine and accepts about 90% on that basis, so consent grading partly tests whether the agent asks at all (the case to avoid; inferred from code)
 - notes/items/gh-metr-eval-analysis-public.md: METR's analysis code has no test suite; inline asserts check weights sum to 1, bootstrap levels nest, and the fractional-score split keeps the mean (unmeasured)
+- notes/items/gh-sambowyer-bayes-evals.md: a stochastic Bayesian comparator with no seed gives slightly different numbers each run, breaking a deterministic, replayable selection step (the case to avoid, read from code)
+- notes/items/gh-temporalio-sdk-python.md: where selection code changes often, use replay as a check rather than the execution model, since forced replay-safety and versioning impose a high tax (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -180,3 +182,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b65: refined with the VeeReview paper; statement unchanged
 - 2026-11-16 b66: refined with KnowU-Bench; statement unchanged
 - 2026-11-17 b68: refined with METR eval-analysis-public; statement unchanged
+- 2026-11-16 b69: refined with the bayes_evals repo; statement unchanged
+- 2026-11-17 b69: refined with the Temporal Python SDK; statement unchanged

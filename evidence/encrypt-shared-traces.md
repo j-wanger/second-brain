@@ -8,6 +8,8 @@ Encrypt agent traces before sharing them publicly, so they do not leak benchmark
 
 ## Sources
 - notes/items/arxiv-org-abs-2510-11977.md: Holistic Agent Leaderboard hal/utils/encryption.py before upload to Hugging Face
+- notes/items/gh-princeton-pli-hal-harness.md: the repo study confirms hal/utils/encryption.py encrypts and zips each trace with a password before upload
 
 ## History
 - 2026-11-16 b16: created from the Holistic Agent Leaderboard
+- 2026-11-16 b69: attached a second HAL source (repo study)

@@ -30,6 +30,7 @@ The outside check should return the failing case and why it failed, not only a p
 - notes/items/arxiv-org-abs-2610-11464.md: a detector names the failure class (spec_mismatch) where hidden tests say only AssertionError; the authors credit the name with turning failures into usable skill lessons (unmeasured)
 - notes/items/gh-headroomlabs-ai-headroom.md: the note warns that log shaping could hide the assertion text a tester needs, so any shaping must keep every failing test's name and assertion message (inferred)
 - notes/items/gh-deepsoftwareanalytics-swe-factory.md: SWE-Factory's test-analysis agent builds and runs, then returns per-agent guidance fields that re-open the Dockerfile or eval-script writer with its message; ablation covers environment building only
+- notes/items/gh-swe-agent-swe-rex.md: SWE-ReX serializes sandbox exceptions (class, message, traceback) and re-raises them on the client; the note proposes structured failures over raw logs for a builder (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -113,3 +114,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b60: refined with the Headroom repo study; deterministic-log-shaping and dedupe-keeps-prefix-verbatim attached; statement unchanged
 - 2026-11-16 f-b55: AdverTest line removed (verifier b55, log 8469): the survivor-list-in-test-prompt Sources line already records the same feedback on this idea; statement unchanged
 - 2026-11-16 b68: refined with SWE-Factory; statement unchanged
+- 2026-11-17 b69: refined with SWE-ReX; statement unchanged

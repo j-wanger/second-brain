@@ -30,6 +30,8 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/gh-acoyfellow-write-judge.md: the judge's labels come from a regex rule, so the rule is the inferred ceiling the model approximates; run the rule as the guard (inferred, no receipt compares them)
 - notes/items/gh-qodo-ai-qodo-cover.md: Qodo Cover splices each model-written test in and keeps it only if the test command passes and coverage strictly rises, rolling the file back otherwise
 - notes/items/gh-cryer-agent-eval.md: agent-eval orders assertions cheap and deterministic first (output match, tool called, turns, cost, exit code, file-count cap); the LLM judge is one more assertion (unmeasured)
+- notes/items/gh-peteromallet-desloppify.md: a model-judged subjective pool carries 75% of the overall code-quality score, with anti-gaming patches around that choice (the case to avoid, unmeasured)
+- notes/items/invariantlabs-ai-blog-mcp-security-notification.md: agent-scan judges tool descriptions with a remote closed classifier after running the servers it scans, rather than a local deterministic rule (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -153,3 +155,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b66: refined with write-judge; statement unchanged
 - 2026-11-16 b67: refined with Qodo Cover; statement unchanged
 - 2026-11-16 b68: refined with agent-eval; statement unchanged
+- 2026-11-16 b69: refined with Desloppify; statement unchanged
+- 2026-11-17 b69: refined with Invariant Labs' MCP post; statement unchanged

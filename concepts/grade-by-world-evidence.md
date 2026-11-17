@@ -54,6 +54,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/gh-anthropics-claude-plugins-official-tree-main-plugins-hookify.md: hookify's example Stop rule blocks stopping when the transcript lacks "npm test", which proves the command was mentioned, not that it passed; running checks after the builder exits is stronger (unmeasured)
 - notes/items/arxiv-org-abs-2604-08455.md: proactive tasks fail on any non-safe action when the user has no such habit or after the simulated user rejects, then read device state over ADB for 0 or 1
 - notes/items/gh-bloopai-vibe-kanban.md: auto-commit after each agent run uses the agent turn's own summary as the commit message, writing an unverified claim into history (the case to avoid)
+- notes/items/gh-peteromallet-desloppify.md: a resolve step requires the agent to type 'I have actually' and 'not gaming'; it checks that a string was typed, not that work was done (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -185,3 +186,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b66: refined with KnowU-Bench; statement unchanged
 - 2026-11-16 b66: refined with Vibe Kanban; statement unchanged
 - 2026-11-16 f-b62: codex-plugin-cc confidence line removed (verifier b62, log 9578): the confidence is the reviewer's, not the maker's report on its own work, and b62's store_gap said no idea covers calibration; statement unchanged
+- 2026-11-16 b69: refined with Desloppify; statement unchanged
