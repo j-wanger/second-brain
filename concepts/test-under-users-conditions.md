@@ -30,3 +30,4 @@ Do not stop flakes by making the test environment kinder than the users' (a warm
 - 2026-11-17 f-b70: refined with focus-trap (verifier b70, log 10871), moved from keep-only-observable-planted-bugs; statement unchanged
 - 2026-11-17 b77: refined with uv's setup-dev-drive script; statement unchanged
 - 2026-11-17 f-b102: sample-one-noise-type-per-dialogue (technique) attached, moved from planted-ground-truth (verifier b102, log 14676); statement unchanged
+- 2026-11-17 f-fix-b103: sample-one-noise-type-per-dialogue detached; the f-b102 attachment above was judged wrong (verifier fix-b103, logs 15279 and 15281); statement unchanged

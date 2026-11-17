@@ -43,7 +43,6 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - sources/repos/DataDog__dd-trace-js.md: a tracer takes each tool's lifecycle from the agent SDK's typed hooks instead of reconstructing it from the event stream, which it scans only for model input and output (unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: model catalogs come from the agent's machine-readable command or structured protocol first, a static snapshot next, free text last; discovery never starts an interactive agent (unmeasured)
 - sources/repos/SongT-50__ccr.md: each reviewer finding must be one pipe-delimited text line, parsed by regex for merging (the case to avoid, unmeasured)
-- sources/repos/TianyuCodings__S1-Arena.md: S1-Arena poses agent sub-decisions (next tool, task finished) as typed questions every model answers with a probability distribution over options, so accuracy and calibration can be compared (unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: terminal scrollback holds redraws, chrome, approval options and uncommitted chunks, so approvals and messages come from typed protocol events and replayable provider history, with scrollback kept for display (unmeasured)
 
 ## History
@@ -121,3 +120,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 b105: refined with the ccr repo study; statement unchanged
 - 2026-11-17 b106: refined with the S1-Arena repo study; statement unchanged
 - 2026-11-17 f-b101: refined with the agent-orchestrator research doc (verifier b101, missed item); statement unchanged
+- 2026-11-17 f-b106: S1-Arena line removed (verifier b106, log 15188): S1-Arena parses chat models' JSON from free text, and its claim is comparing probability distributions; moved to the new idea score-decisions-with-probabilities; statement unchanged

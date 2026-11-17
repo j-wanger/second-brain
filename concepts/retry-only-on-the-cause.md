@@ -175,3 +175,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b105: refined with the CATJudge repo study; statement unchanged
 - 2026-11-17 b105: refined with the LibraryDesignBench repo study (stall watchdog; retry only provider errors); statement unchanged
 - 2026-11-17 f-b102: agent-budget-control router line moved to match-compute-to-difficulty, where the same router's finding and technique sit; lines past the first 8 are not counted, so room was not a reason (verifier b102, log 14720); signed-off statement unchanged
+- 2026-11-17 f-fix-b103: correction to the f-b102 line above (verifier fix-b103, log 15292): the agent-budget-control router line was removed, not moved; it was not added to match-compute-to-difficulty, which already holds the same router through the CodeRescue line, recovery-router-beat-fixed-policies and lambda-cost-knob

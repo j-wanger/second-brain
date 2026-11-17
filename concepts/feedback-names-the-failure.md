@@ -46,7 +46,6 @@ The outside check should return the failing case and why it failed, not only a p
 - sources/repos/Dicklesworthstone__destructive_command_guard.md: each denial carries typed suggestions (safer alternative, workflow fix, documentation), each with a concrete command (unmeasured)
 - sources/repos/FoundationAgents__AFlow.md: AFlow shows the optimizer 3 sampled failure logs (question, right answer, model output, extracted output), and its test operator feeds the failing case back for up to 3 rewrites
 - sources/repos/OpenAutoCoder__live-swe-agent.md: a reply with zero or several action blocks gets a format error stating that exactly one is required and how many were found (unmeasured)
-- sources/repos/SWE-agent__SWE-ReX.md: SWE-ReX's server returns runtime exceptions as JSON and the client re-raises the same class, so agent code sees one named error locally and remotely (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -153,3 +152,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b98: branch-feedback-on-measured-effect (technique) attached from the PerfAgent repo; statement unchanged
 - 2026-11-17 b100: refined with the Live-SWE-agent repo study; statement unchanged
 - 2026-11-17 b104: refined with the SWE-ReX repo study; statement unchanged
+- 2026-11-17 f-b104: SWE-ReX repo line removed (verifier b104, log 14942): re-raising the sandbox's exception class is remote error plumbing for the programmer, not a check telling the agent which case failed; signed-off statement unchanged

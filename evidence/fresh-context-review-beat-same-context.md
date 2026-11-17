@@ -1,5 +1,6 @@
 ---
 name: Review in a fresh context beat review in the producing context
+status: dropped
 kind: finding
 attached_to:
   - {to: independent-verifier, as: evidence+}
@@ -11,3 +12,4 @@ Over 360 reviews of 30 artifacts with 150 known errors, review in a fresh contex
 
 ## History
 - 2026-11-17 b105: created from the ccr repo study
+- 2026-11-17 f-b105: dropped (verifier b105, log 15077): the ccr README's 28.6 vs 24.6 is the pre-audit headline the author's later audit cut to a non-significant gap; noted as a Sources line on same-session-second-review-worst

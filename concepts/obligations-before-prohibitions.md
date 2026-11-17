@@ -28,7 +28,6 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - notes/items/arxiv-org-abs-2604-05278.md: a 99.7-100% test compatibility metric shows only that existing tests still pass, not that the new feature works (the case to avoid, unmeasured)
 - notes/items/gh-marabesi-smelly-test.md: a test designer can lower its smell count by writing fewer tests, so smells are scored per test with kill rate held fixed or reported beside it (unmeasured)
 - notes/items/arxiv-org-abs-2604-20911.md: checks confirming what an agent did can look healthy while it breaks what it was told not to do, so bans are scored beside requirements (unmeasured)
-- sources/repos/T90REAL__PROBE.md: a generated test that passes is still sent back for repair when static checks find pytest.skip, three or more assume() calls or a broad try/except, since it may assert nothing (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from the always-on agents survey
@@ -65,3 +64,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-17 b80: refined with smelly-test; statement unchanged
 - 2026-11-17 b84: refined with the omission-versus-commission rule decay paper; statement unchanged
 - 2026-11-17 b105: refined with the PROBE repo study; statement unchanged
+- 2026-11-17 f-b105: PROBE repo line moved to lint-tests-that-check-nothing (verifier b105, log 15108); statement unchanged
