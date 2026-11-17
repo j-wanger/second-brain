@@ -32,7 +32,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - notes/items/gh-zhen-bo-smell-check.md: an audit skill keeps an 80-line procedure file and loads rule detail from reference files only when the enabled rules need it (unmeasured)
 - notes/items/anthropic-com-engineering-claude-code-best-practices.md: path-scoped rules load only for matching files, and procedures sit in skills that cost only a name and description until used (unmeasured)
 - notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: just-in-time context: the agent holds light identifiers such as file paths and loads data with tools when needed; a hybrid loads the instructions file up front; runtime exploration is slower and can waste context on dead ends (unmeasured)
-- notes/items/arxiv-org-abs-2602-20478.md: a 679-line always-loaded constitution routes to 19 specialist agent specs and 34 subsystem specs served on demand by an MCP server, built when one instructions file stopped being enough on a 108k-line codebase (experience report, no controls)
+- notes/items/arxiv-org-abs-2602-20478.md: a 679-line always-loaded constitution holds conventions, build commands, checklists and known failure modes as well as tables routing to 19 agent specs and 34 subsystem specs served on demand; a partial instance (experience report, no controls)
 - notes/items/arxiv-org-abs-2602-20478.md: its author claims long, domain-heavy on-demand specs beat short generic ones; over half of each specialist spec is domain knowledge (unmeasured)
 - bound: notes/items/arxiv-org-abs-2605-15184.md: load-bearing facts go inline, since a weaker model may not open and use a file it is pointed to; file delivery is a variant to test (inferred, untested)
 - notes/items/arxiv-org-abs-2606-15828.md: a smell catalogue names rarely needed procedures loaded every session (Skill Leakage) and says they belong on request; nobody has measured it (unmeasured)
@@ -101,3 +101,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b60: refined with openai/skills; when-to-use-in-description-only attached; statement unchanged
 - 2026-11-16 b61: refined with OpenAI's harness engineering post; statement unchanged
 - 2026-11-16 b61: bound added from Anthropic's advanced tool use post; statement unchanged
+- 2026-11-16 f-b58: 2602.20478 line now says the always-loaded file also holds content (conventions, build commands, checklists, failure modes), a partial instance (verifier b58, log 8897); statement unchanged

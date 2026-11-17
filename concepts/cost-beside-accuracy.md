@@ -105,3 +105,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b56: refined with Testuary; merged-suites-cost-four-times-tokens attached; statement unchanged
 - 2026-11-16 b57: refined with Superpowers; statement unchanged
 - 2026-11-16 b59: refined with the prompt-induced waste benchmark; statement unchanged
+- 2026-11-16 f-b57: superpowers line removed (verifier b57, log 8728): assigning model tiers by role does not report cost beside accuracy; moved to small-model-for-narrow-helpers; statement unchanged

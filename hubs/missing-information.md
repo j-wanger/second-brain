@@ -8,6 +8,7 @@ When the information an agent needs was never given or the request is ambiguous,
 
 ## Ideas
 - abstain-when-unsupported
+- agents-fall-back-on-shared-defaults
 - ask-before-acting-when-ambiguous
 - build-on-what-the-workspace-holds
 - find-ambiguity-by-divergent-readings

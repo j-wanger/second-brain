@@ -1,5 +1,6 @@
 ---
 name: "A smell detector's accuracy measured only its own rule definitions"
+status: dropped
 kind: finding
 attached_to:
   - {to: search-on-denser-proxy, as: evidence+}
@@ -11,3 +12,4 @@ A test-smell detector reported precision 85-100%, recall 90-100% and mean F-scor
 
 ## History
 - 2026-11-16 b58: created from the testsmells.org catalogue and tsDetect
+- 2026-11-16 f-b58: dropped (verifier b58, log 8823): a detector agreeing with its own definitions says nothing for optimising a denser proxy; kept as a caution in the testsmells bound line on search-on-denser-proxy

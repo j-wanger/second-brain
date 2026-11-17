@@ -15,6 +15,7 @@ When the strict metric is too sparse to reward small changes, optimise a denser 
 - notes/items/arxiv-org-abs-2406-10229.md: use a per-item success rate over reruns beside pass or fail, as a tie-breaker, not the promotion rule (inferred from continuous metrics, unmeasured)
 - bound: notes/items/testsmells-org.md: syntactic test-smell counts are shaped by ease of detection; some rules penalize good tests (Lazy Test flags many tests of one function), so optimizing on them would push toward fewer, vaguer tests (unmeasured)
 - notes/items/arxiv-org-abs-2610-40758.md: check a selection gate can open before relying on it: an exact sign test needs about 5-6 discordant cells all one way, so small binary splits may never fire it (inferred, unmeasured)
+- bound: notes/items/testsmells-org.md: syntactic test-smell counts are shaped by ease of detection; some rules penalize good tests (Lazy Test flags many tests of one function), so optimizing on them would push toward fewer, vaguer tests; the detector's 96.5% F-score measures agreement with its own rule definitions, not harm to bug detection (unmeasured)
 
 ## History
 - 2026-11-16 f-b7: created from evidence/dense-proxy-during-search (b7), which verifier b7 judged a claim about which signal a search climbs, stored as a technique on search-from-an-archive (about drawing parents, not the metric)
@@ -25,3 +26,4 @@ When the strict metric is too sparse to reward small changes, optimise a denser 
 - 2026-11-16 f-b16: prm-search-exploits-verifier (evidence-) attached from Snell et al. on test-time compute (verifier b16: a dense step reward model optimized during search was exploited on easy questions); statement unchanged
 - 2026-11-16 b28: trial-metric-passively-first (technique) attached; statement unchanged
 - 2026-11-16 b58: bound added from the testsmells.org catalogue; smell-detector-accuracy-against-own-rules (evidence+) attached; statement unchanged
+- 2026-11-16 f-b58: smell-detector-accuracy-against-own-rules detached and dropped (verifier b58, log 8823); its caution folded into the testsmells bound line; statement unchanged

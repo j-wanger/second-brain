@@ -1,5 +1,6 @@
 ---
 name: End-scored prompt search is two problems, proposal and credit
+status: dropped
 aliases: [proposal and credit assignment, multi-stage prompt optimization]
 kind: principle
 parent: null
@@ -15,3 +16,4 @@ Tuning the prompts of a multi-stage program scored only on its final output is t
 
 ## History
 - 2026-11-16 b55: created from the MIPRO paper note; no idea split prompt search into proposal and credit assignment
+- 2026-11-16 f-b55: dropped (verifier b55, log 8375): the credit half is search-memory-as-tested-factors and the proposal half the proposer ideas; MIPRO moved there as an Implementations line

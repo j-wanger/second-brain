@@ -24,6 +24,7 @@ Labels drawn from one compared system's output can favour that system: what only
 - notes/items/tenki-cloud-blog-benchmarking-ai-code-reviewers.md: each vendor wins its own reviewer benchmark on the same 50 PRs, so neither ranking should choose a reviewer
 - notes/items/tenki-cloud-blog-benchmarking-ai-code-reviewers.md: precision counts every unmatched comment against the reviewer, even one flagging a real bug the ground truth lacks
 - notes/items/arxiv-org-abs-2602-08146.md: mutants written by the tester's own model family may teach it that model's habits rather than real faults, so model-written mutants stay out of the scoring set (inferred, unmeasured)
+- notes/items/arxiv-org-abs-2603-25226.md: a web-testing benchmark scores agent checklists against a gold checklist, so valid tests outside the gold list cannot be scored, as the authors admit (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from BEIR; no idea covered labels pooled from a compared system
@@ -46,3 +47,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-16 b48: refined with Tenki's per-bug reviewer benchmark; statement unchanged
 - 2026-11-16 b48: refined with Tenki's per-bug reviewer benchmark (unlabelled true finds); statement unchanged
 - 2026-11-16 b55: refined, Implementations line from AdverTest
+- 2026-11-16 f-b55: refined with the web-testing benchmark's gold-checklist gap (verifier b55, missed item at log 8487); statement unchanged

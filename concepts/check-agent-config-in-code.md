@@ -18,3 +18,4 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - 2026-11-16 f-b47: created (verifier b47, log 6950): the b47 store_gap said no idea states it, which makes it new, not an attach to guard-the-boundary-out-of-reach; near-miss-config-key-check moved here; placed under agent-oversteps-its-limits as closest (an unwired guard leaves a limit unheld); no hub names broken configuration
 - 2026-11-16 b56: refined with ast-grep; statement unchanged
 - 2026-11-16 b60: refined with openai/skills; statement unchanged
+- 2026-11-16 f-b56: ast-grep line removed (verifier b56, log 8659): a lint tool's rule schema is not agent configuration, and 'instead of silently matching nothing' is not in the source; statement unchanged

@@ -24,6 +24,7 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - notes/items/arxiv-org-abs-2604-01687.md: CoEvoSkills feeds the hidden oracle's pass/fail bit into skill evolution and stops at reward 1.0 on the verifier that then scores it (the case to avoid, inferred from the README)
 - notes/items/gh-google-research-reasoning-bank.md: lessons mined from evaluation or promotion splits would contaminate scoring, so extraction reads the training split only (unmeasured)
 - notes/items/liao-gg-blog-agents-dont-need-memory.md: if agents write docs during scored runs, later runs read earlier runs' output; the note keeps doc writing outside the scored loop (inferred)
+- notes/items/arxiv-org-abs-2602-08146.md: AdverTest's mutator sometimes plants mutants on lines that exist only in the fixed version, which leaks a hint (the case to avoid)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet, with AWM as a second instance
@@ -73,3 +74,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-16 b51: refined with CoEvoSkills; statement unchanged
 - 2026-11-16 b60: refined with the ReasoningBank repo study; statement unchanged
 - 2026-11-16 b61: refined with Liao's agent-memory post; statement unchanged
+- 2026-11-16 f-b55: refined with AdverTest's mutant-placement leak (verifier b55, missed item at log 8469); statement unchanged

@@ -1,5 +1,6 @@
 ---
 name: Show a code judge real outputs, never ask it to predict them
+status: dropped
 aliases: [execution-grounded judging, no predicted outputs]
 kind: principle
 parent: grade-by-world-evidence
@@ -15,3 +16,4 @@ Applied to a model judging code: run the programs on chosen inputs and show it t
 
 ## History
 - 2026-11-16 b55: created from the S* paper note, as a child of grade-by-world-evidence: it adds the rule of executed over predicted outputs for a code judge
+- 2026-11-16 f-b55: dropped (verifier b55, log 8410): run-the-change-to-verify already holds that reading code gives a weaker judgment than running it; S* moved there as an Implementations line

@@ -17,6 +17,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - completeness-query-before-work
 - debug-from-runtime-facts
 - flaky-results-mislead-agents
+- gather-facts-blind-to-the-goal
 - generated-test-oracles-fail-last
 - grade-by-world-evidence
 - grader-surfaces-uncertainty
@@ -25,10 +26,10 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - independent-verifier
 - judge-criteria-over-judge-model
 - judge-grader-on-anchor-not-downstream
-- judge-on-executed-outputs
 - keep-detectors-out-of-the-objective
 - measure-checker-on-a-panel
 - own-unchecked-output-compounds
+- plan-tests-before-test-code
 - quote-bound-judgment
 - refine-to-green-overfits
 - review-checks-correctness-not-need

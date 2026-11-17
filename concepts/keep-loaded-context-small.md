@@ -48,6 +48,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/gh-parcadei-continuous-claude.md: a hook injects a ranked critical and recommended skill list on every prompt, untested (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2610-31715.md: census of 22,854 popular repos: the median root instruction set is 818 words, p90 3,010 (prevalence and size, not effect)
 - notes/items/anthropic-com-research-components-of-agent-memory.md: the post's keep-injected-context-small advice rests on Claude Code docs (longer files consume more context and reduce adherence; under 200 lines per file), not on its own measurement (unmeasured)
+- bound: notes/items/arxiv-org-abs-2510-05381.md: where pure length costs little, removing loaded text only for its length buys little (inferred)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -154,3 +155,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b60: refined with Continuous Claude; statement unchanged
 - 2026-11-16 b61: refined with the AGENTS.md census (arXiv 2610.31715); statement unchanged
 - 2026-11-16 b61: refined with Anthropic's Components of Agent Memory note; statement unchanged
+- 2026-11-16 f-b58: 2510.05381 bound line cut to its inferred general point (verifier b58, log 8896): the measured part is closed-models-small-length-penalty (evidence-), and the compaction remark was a seat observation; statement unchanged
+- 2026-11-16 f-fix-b55: PR-Agent line removed (verifier fix-b55, log 8998): a one-shot review prompt is not context loaded every turn; now the technique extend-hunk-to-signature-from-header on deterministic-baseline-first; statement unchanged

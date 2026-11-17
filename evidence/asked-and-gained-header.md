@@ -11,3 +11,4 @@ Open each kept test file with a header naming the lines and branches it was aske
 
 ## History
 - 2026-11-16 b57: created from CoverUp
+- 2026-11-16 f-b57: attach line logged (verifier b57, unlogged file): the b57 commit created this file with no log line

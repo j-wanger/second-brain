@@ -14,3 +14,4 @@ Write every raw reviewer finding to a triage file before any deduplication; reje
 ## History
 - 2026-11-16 b45: created from BMAD-METHOD
 - 2026-11-16 b57: Sources line from smell-check
+- 2026-11-16 f-b57: smell-check Sources line removed (verifier b57, log 8766): keeping a reason on dismissed findings shares the topic, not this write-everything-before-dedup statement; moved to derived-knowledge-checkable-against-origin

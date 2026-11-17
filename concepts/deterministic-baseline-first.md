@@ -24,6 +24,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: a model classifier triggers mid-run steering notes, and its README admits the 'broke the brief' mode fires on unfinished work; no code trigger was compared (the case to avoid, unmeasured)
 - notes/items/gh-openai-skills.md: match an instruction's specificity to the task's fragility: free text where many paths work, parameterised scripts where one pattern is preferred, fixed scripts where one sequence is required (unmeasured)
 - notes/items/arxiv-org-abs-2610-31715.md: since model annotators agreed with each other far more than with a human, the note keeps CI and deterministic checks as the gates rather than model classification (inferred)
+- notes/items/arxiv-org-abs-2502-05368.md: Otter has the model write whole test functions, not diffs, and code turns the output into the git diff and fixes imports by rule (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -140,3 +141,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 f-b53: loop-guard-rule-judge-backstop dropped into turn-budget-from-successes (verifier b53, log 8003); statement unchanged
 - 2026-11-16 b60: refined with 12-Factor Agents (prefetch-likely-tool-call attached) and openai/skills; statement unchanged
 - 2026-11-16 b61: refined with the AGENTS.md census (arXiv 2610.31715); statement unchanged
+- 2026-11-16 f-b55: refined with Otter's whole-function output turned into a diff by code, moved from generation-unit-size-matters (verifier b55, log 8402); statement unchanged

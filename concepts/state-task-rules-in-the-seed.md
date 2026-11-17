@@ -5,8 +5,7 @@ kind: principle
 parent: null
 hubs:
   - {hub: self-improvement-stalls, role: primary}
-relations:
-  - {to: split-proposal-from-credit, type: bounds, why: "search over proposals only reaches rules some proposal already states"}
+relations: []
 ---
 A prompt optimizer rarely invents a task rule that the seed prompt does not state. Write such rules into the seed rather than relying on search to find them.
 
@@ -15,3 +14,4 @@ A prompt optimizer rarely invents a task rule that the seed prompt does not stat
 
 ## History
 - 2026-11-16 b55: created from the MIPRO paper note; no idea covered what prompt search cannot find
+- 2026-11-16 f-b55: bounds relation to split-proposal-from-credit removed, since that idea is dropped (verifier b55, log 8375); statement unchanged

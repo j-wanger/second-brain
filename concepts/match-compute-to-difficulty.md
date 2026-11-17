@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:
+  - {to: small-model-for-narrow-helpers, type: overlaps, why: "shared: spend model capacity where the job needs it; differs: this one picks samples, search or revision per task, that one the model size per role"}
   - {to: cost-beside-accuracy, type: supports, why: "a strategy is judged at matched compute, so its cost must be reported beside its accuracy"}
   - {to: spend-before-the-run, type: overlaps, why: "shared: how a fixed budget is spent moves the result; differs: that idea is about not restarting a live run, this one about choosing samples, search or revision per task"}
   - {to: coverage-then-selection, type: overlaps, why: "shared: how extra inference compute pays; differs: this one picks the method per task, that one splits any sampling gain into coverage and selection"}
@@ -28,3 +29,4 @@ The best way to spend extra inference compute (parallel samples, search against 
 - 2026-11-16 b52: evidence attached from Cognition's multi-agents-working post; statement unchanged
 - 2026-11-16 b55: overlaps relation added to coverage-then-selection (new, S*)
 - 2026-11-16 f-b51: small-model-helper-enough dropped (verifier b51, log 7687): a bigger helper model adding little does not vary compute by task difficulty; statement unchanged
+- 2026-11-16 f-fix-b55: overlaps relation added to the new small-model-for-narrow-helpers (verifier fix-b55, log 8953); statement unchanged

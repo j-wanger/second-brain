@@ -14,6 +14,7 @@ When a model call does work that code, or idle time before the question, could d
 - gate-only-when-checks-pay
 - match-compute-to-difficulty
 - precompute-before-the-question
+- small-model-for-narrow-helpers
 - spend-before-the-run
 
 ## Also relevant

@@ -11,3 +11,4 @@ A model router that chose, per input, among harnesses evolved in separate search
 
 ## History
 - 2026-11-16 b56: created from the branched harness search paper
+- 2026-11-16 f-b56: attachment kept (verifier b56, log 8569): match-compute-to-difficulty, choose a method per task, is the general case of routing each input among harnesses, so the b56 store_gap is withdrawn
