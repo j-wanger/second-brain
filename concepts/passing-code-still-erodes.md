@@ -64,3 +64,6 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-16 f-b53: dependency-cruiser line no longer a bound (verifier b53, log 8070): the caution agrees with tracking structure beside the pass rate; human-oracle-wins-maintainability-index hedged from the SWE-CI repo (verifier b53, missed item at log 8055); statement unchanged
 - 2026-11-16 b60: refined with slopcheck-deslop and the HumanLayer essays; four findings (one evidence-) and two techniques attached; statement unchanged
 - 2026-11-16 b61: refined with knip's production mode docs; statement unchanged
+- 2026-11-16 b64: code-health-predicted-review-tokens (evidence+) attached from the CodeHealth token-cost study; statement unchanged
+- 2026-11-16 b64: batch-fix-degraded-health-more (evidence+) attached from the CodeHealth token-cost study; statement unchanged
+- 2026-11-16 b64: complexity-smells-predict-fix-cost (evidence+) attached from the CodeHealth token-cost study; statement unchanged

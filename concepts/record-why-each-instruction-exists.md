@@ -18,3 +18,4 @@ Applied to instruction files: they only grow, since a line's reason is cheap to 
 ## History
 - 2026-11-16 b61: created from arXiv 2608.11095; no idea covered why instruction files only grow or how to make lines retirable
 - 2026-11-16 b61: refined with the AGENTS.md census (arXiv 2610.31715); statement unchanged
+- 2026-11-16 b64: skill-upkeep-mostly-additive (evidence+) attached from the skill-evolution mining study; statement unchanged

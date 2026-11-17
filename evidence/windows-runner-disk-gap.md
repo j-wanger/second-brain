@@ -10,7 +10,9 @@ On hosted Windows CI runners, unpacking a toolchain took about 3 min C: to C: ag
 - notes/items/gh-actions-runner-images-issues-8755.md: GitHub runner-images issue 8755 and linked issues, 2023-2025; single samples; the image disables antivirus scanning on both drives, so the gap is the disk
 - notes/items/gh-actions-runner-images-issues-8755.md: removing the fast drive slowed one project's Windows job from 1h10 to 1h25; a workspace moved to C: logged delays of 8-10 seconds every 30 seconds
 - notes/items/ichard26-github-io-blog-2025-03-faster-pip-ci-on-windows-d-drive.md: moving TEMP to D: cut pip's Python 3.8 Windows shards 28% and 3.13 shards 10 to 11% over 50 runs; in one same-job comparison ReFS saved about one minute, D: nearly five
+- notes/items/gh-actions-runner-images-issues-7320.md: Defender off had no effect in four reports (2019 and 2022 images)
 
 ## History
 - 2026-11-16 b35: created from the runner-images C: drive issue
 - 2026-11-16 b39: Sources line added from the pip Windows CI post
+- 2026-11-16 b64: Sources line from runner-images issue 7320 (Defender off)

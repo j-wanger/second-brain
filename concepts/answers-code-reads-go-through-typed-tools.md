@@ -31,6 +31,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - notes/items/arxiv-org-abs-2403-17134.md: RepairAgent switches phase by string-matching fixed tool-result text, so a changed result string silently breaks the state switch (the case to avoid, design judgement)
 - notes/items/gh-humanlayer-12-factor-agents.md: one function returns a typed union keyed by intent and ordinary code decides what to run (unmeasured)
 - notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc's adversarial review returns a strict JSON schema: verdict approve or needs-attention, findings with severity, file, line range, confidence and recommendation, no additional properties
+- notes/items/anthropic-com-engineering-managed-agents.md: every run ends with a typed stop_reason, and every outcome check with an enum (satisfied, needs_revision, max_iterations_reached, failed, interrupted), never a parsed sentence (unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -88,3 +89,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 m-b51: edit-helper-cut-format-errors and view-edit-helpers-cut-cost-raised-resolve (evidence+) moved from the dropped separate-solving-from-formatting (b51 lane attached them after the f-b48 drop); statement unchanged
 - 2026-11-16 b58: refined with RepairAgent; statement unchanged
 - 2026-11-16 b60: refined with 12-Factor Agents; statement unchanged
+- 2026-11-16 b64: refined with Anthropic's Managed Agents post; statement unchanged

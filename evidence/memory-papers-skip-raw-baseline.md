@@ -8,6 +8,8 @@ A survey of agent memory papers found they mostly compare against other memory s
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-34073.md: Memory Tax paper, Appendix B.2 survey; no counts given in the note
+- notes/items/arxiv-org-abs-2610-30755.md: appendix E reviews 14 prior memory papers; the authors suspected their RAG baselines were weak (chunks too large, top-k too low, no reranker)
 
 ## History
 - 2026-11-16 f-b40: created from the Memory Tax paper (verifier b40, missed item)
+- 2026-11-16 b64: Sources line from the RAW-RAG paper note

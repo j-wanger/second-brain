@@ -117,3 +117,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 f-b58: refined with the 58-task McNemar power reading, moved from the dropped finding mcnemar-n58-detects-15-points (verifier b58, log 8933); statement unchanged
 - 2026-11-16 b63: merge-config-winners-within-seed-noise (evidence+) attached and refined with the GEPA merge diagnostic; statement unchanged
 - 2026-11-16 b63: repeats-shrank-search-provider-lead (evidence+) attached from Sourcegraph's large-codebase post; statement unchanged
+- 2026-11-16 b64: subsample-rerun-agreement (evidence+) attached from the CodeHealth token-cost study; statement unchanged

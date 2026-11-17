@@ -24,6 +24,7 @@ Record where each memory entry came from. Accept writes only from trusted source
 - notes/items/gh-open-inspect-background-agents.md: a memory write by the agent stays proposed until a person approves it (unmeasured)
 - notes/items/arxiv-org-abs-2603-13258.md: MemCoder re-indexes only fixes that passed human review into commit memory (described, not evaluated)
 - notes/items/github-blog-ai-and-ml-github-copilot-building-an-agentic-memory-system-for-githu.md: only the root agent may store or vote on memories, subagents only read; secrets are rejected at write time; only contributors with write access cause repository facts
+- notes/items/forum-cursor-com-t-are-my-memories-gone-144057.md: Cursor required the user to approve background-generated memories before keeping them, "to preserve trust" (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MPBench
@@ -42,3 +43,5 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-16 b50: refined with MemCoder; statement unchanged
 - 2026-11-16 b52: evidence attached from the Cockroach Labs pipeline post; statement unchanged
 - 2026-11-16 b63: refined with GitHub's Copilot memory post; statement unchanged
+- 2026-11-16 b64: refined with the Cursor Memories thread; statement unchanged
+- 2026-11-16 b64: save-cache-only-on-success (technique) attached from the actions/cache study; statement unchanged

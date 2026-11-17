@@ -1,0 +1,23 @@
+---
+name: An approximate check errs toward its cheaper mistake
+aliases: [under-approximate labels, over-approximate selection]
+kind: principle
+parent: null
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations:
+  - {to: guard-fails-closed, type: overlaps, why: "shared: an imperfect check is built to fail on the safe side; differs: that one covers a guard that cannot compute its input, this one the direction a working approximation errs"}
+  - {to: grader-surfaces-uncertainty, type: supports, why: "an approximate label is reported as information, not turned into a pass"}
+---
+When a check must approximate, choose the direction by what a miss costs: a label that only informs may under-approximate, while anything that skips or waives work must over-approximate, since its miss lets a real failure through.
+
+## Implementations
+- notes/items/doi-org-10-1145-3180155-3180164.md: DeFlaker under-approximates coverage on purpose, since a missed hit only yields a false flaky label, while test selection must over-approximate, since a miss skips a test that could catch a bug
+- notes/items/doi-org-10-1145-3180155-3180164.md: the flaky label's errors are false flaky labels on real regressions (1.5% in the paper), so the label informs and never waives a red
+- notes/items/julien-danjou-info-blog-your-ci-pipeline-wasnt-built-for-this.md: each finer test selector adds a class of missed tests, so the note prefers one full run per change over a finer dependency graph (unmeasured)
+
+## History
+- 2026-11-16 b64: created (partial, overlaps guard-fails-closed) from the DeFlaker study note; no existing idea states the direction-of-approximation choice
+- 2026-11-16 b64: fail-open-restore-then-check (technique) attached from the actions/cache study; statement unchanged
+- 2026-11-16 b64: exact-cache-key-no-prefix-fallback (technique) attached from the actions/cache study; statement unchanged
+- 2026-11-16 b64: refined with Danjou's CI-for-agents post; statement unchanged

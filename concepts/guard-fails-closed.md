@@ -8,6 +8,7 @@ hubs:
   - {hub: agent-changes-what-steers-it, role: also}
 relations:
   - {to: grader-surfaces-uncertainty, type: overlaps, why: "shared: a broken setup must fail loudly, not fall back to a pass; differs: here the failed check is a guard before an irreversible action, so the safe default is to block"}
+  - {to: approximate-toward-the-cheap-error, type: overlaps, why: "shared: an imperfect check is built to fail on the safe side; differs: this one covers a guard that cannot compute its input, that one the direction a working approximation errs"}
 ---
 Applied to a guard's own failures: when it cannot read or compute what to check (an unreadable range, empty input, input over a cap), it blocks instead of passing. A guard that fails open lets exactly the unusual case through.
 
@@ -53,6 +54,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-yujunzhou-tellonce.md: malformed stdin, a child session, missing jq or any exception exits 0 (the case to avoid)
 - notes/items/gh-nolabs-ai-nono.md: the sandbox refuses to start when the kernel cannot enforce a scope the policy marks mandatory, rather than degrading silently
 - notes/items/gh-smol-machines-smolvm.md: the installer proceeds when the checksum file is missing, and releases are unsigned (the case to avoid, from its own security doc)
+- notes/items/gh-betterleaks-betterleaks.md: Betterleaks skips a blob over 64 MiB with a warning yet counts the scan as complete (the case to avoid)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -183,3 +185,6 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b63: husky-runner-exits-0-when-hook-missing (evidence+) attached from a Claude Code issue on hook bypass; statement unchanged
 - 2026-11-16 b63: refined with nono; statement unchanged
 - 2026-11-16 b63: refined with smolvm; statement unchanged
+- 2026-11-16 b64: overlaps relation to approximate-toward-the-cheap-error (DeFlaker study note); statement unchanged
+- 2026-11-16 b64: refined with the Betterleaks code study; statement unchanged
+- 2026-11-16 b64: merge-base-diff-empty-on-main (evidence+) and selector-push-and-empty-diff-fixture (technique) attached from the Zed CI refactor study; statement unchanged

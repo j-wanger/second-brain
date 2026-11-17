@@ -32,6 +32,7 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - notes/items/arxiv-org-abs-2609-20804.md: harness complexity (context management, planning, rich tools) was weighed against model strength and context budget; it paid for a weak model and a small window, and was neutral or harmful for strong models
 - notes/items/gh-langchain-ai-deepagents.md: version 0.7.0 turned the todo planning tool off by default; the changelog does not say why (unmeasured)
 - notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: Claude Code keeps a thin client where the model does most of the work, so each model upgrade improves the product without client changes (unmeasured)
+- notes/items/anthropic-com-engineering-managed-agents.md: Managed Agents aims for interfaces that outlast any one harness, since each harness part encodes an assumption about what the model cannot do, and those assumptions go stale (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -78,3 +79,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 b60: refined with Deep Agents; statement unchanged
 - 2026-11-16 b61: refined with the Pragmatic Engineer interview on building Claude Code; statement unchanged
 - 2026-11-16 b61: overlaps relation added to dont-prescribe-the-investigation (arXiv 2610.35767); statement unchanged
+- 2026-11-16 b64: Implementations line and compensates-for-line-per-guard (technique) from Anthropic's Managed Agents post; statement unchanged

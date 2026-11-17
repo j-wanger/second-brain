@@ -104,3 +104,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
 - 2026-11-16 b60: refined with slopcheck-deslop; statement unchanged
 - 2026-11-16 b63: missing-path-check-mostly-false-alarms (evidence+) attached from GitHub's Copilot memory post; statement unchanged
+- 2026-11-16 b64: chars-per-token-prose-test (technique) attached from the Betterleaks code study; statement unchanged

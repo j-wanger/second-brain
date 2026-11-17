@@ -8,6 +8,8 @@ Disabling one memory system's model-driven update and delete operations improved
 
 ## Sources
 - notes/items/gh-litmeb-raw-rag.md: README claim; no numbers in the note
+- notes/items/arxiv-org-abs-2610-30755.md: in Mem0, update and delete were 2-4% of write decisions, many duplicate or malformed; append-only raised LoCoMo accuracy from 67.36% to 69.42%
 
 ## History
 - 2026-11-16 b60: created from the RAW-RAG repo study
+- 2026-11-16 b64: Sources line from the RAW-RAG paper note

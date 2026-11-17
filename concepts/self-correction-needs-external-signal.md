@@ -68,3 +68,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-16 b52: evidence attached from BOBA; statement unchanged
 - 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
 - 2026-11-16 b58: refined with the subtask-level memory paper; statement unchanged
+- 2026-11-16 b64: same-model-self-review-no-gain (evidence+) attached from Qiu and Gill's Adversarial Review paper; statement unchanged

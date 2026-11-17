@@ -21,6 +21,7 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - notes/items/doi-org-10-1145-3302424-3303970.md: batching many changes into one CI run fails more as batches grow and needs someone to split failing batches (unmeasured in the note)
 - notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: changes estimated over 1,000 lines, tests included, are split recursively into sub-issues with a dependency graph (unmeasured)
 - notes/items/ghuntley-com-ralph.md: the Ralph prompt tells the agent to fix unrelated failing tests as part of its change, which widens its scope (the case to avoid, the note's opinion)
+- notes/items/arxiv-org-abs-2610-21914.md: the CodeHealth study's authors recommend keeping refactoring in its own change and giving a fix pass no code-quality target, after batch fixes degraded health more than improved it (unmeasured as a rule)
 
 ## History
 - 2026-11-16 b12: created from Sourcegraph's large-scale changes post (Google SWE book ch. 22); no idea covers splitting one change to attribute failures
@@ -40,3 +41,5 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - 2026-11-16 f-b40: bound line from tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck removed (verifier b40, log 5796): the scale bound is drawn from a project's landing rate, inferred; the post states no threshold; statement unchanged
 - 2026-11-16 f-b45: Google eng-practices line removed (verifier b45, log 6604): the small-change rule serves review size, not failure attribution; statement unchanged
 - 2026-11-16 b52: refined with the Cockroach Labs pipeline post; statement unchanged
+- 2026-11-16 b64: refined with the CodeHealth token-cost study; statement unchanged
+- 2026-11-16 b64: bundled-ci-change-two-fail-open-bugs (evidence+) attached from the Zed CI refactor study; statement unchanged

@@ -8,6 +8,8 @@ Diff the commit against the last build, probe only changed statements, and label
 
 ## Sources
 - notes/items/cs-cornell-edu-legunsen-pubs-belletal18deflaker-pdf.md: DeFlaker differential coverage; coverage misses data files, config and reflection, so a real regression can read as flaky
+- notes/items/doi-org-10-1145-3180155-3180164.md: the same rule: passed on the previous commit, fails now, and ran none of the changed code; the verdict happens once, in the reporting step
 
 ## History
 - 2026-11-16 b12: created from DeFlaker
+- 2026-11-16 b64: Sources line from the DeFlaker study note

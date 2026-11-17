@@ -8,6 +8,8 @@ Show retrieved windows expanded back to whole units, such as whole turns, label 
 
 ## Sources
 - notes/items/gh-litmeb-raw-rag.md: _format_context in rag_adapter.py; unmeasured
+- notes/items/arxiv-org-abs-2610-30755.md: rag_adapter.py expands 256-token windows back to whole message turns after a cross-encoder rerank to the top 15, and drops chunks dated after the question
 
 ## History
 - 2026-11-16 b60: created from the RAW-RAG repo study
+- 2026-11-16 b64: Sources line from the RAW-RAG paper note
