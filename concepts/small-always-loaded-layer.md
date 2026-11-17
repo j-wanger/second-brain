@@ -55,6 +55,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - notes/items/gh-agentmemoryrepo-agentmemoryrepo.md: a memory repo loads a short MEMORY.md each session holding only every-session facts and an index of links; every other entry sits in topic files reached by grep or link (spec only, unmeasured)
 - notes/items/gh-bubbleptr-awesome-pi.md: a pi package, pi-jev-skill-picker, replaces the always-on skill catalog with skill_search and skill_load tools called on request (README description, unverified)
 - sources/repos/AgentMemoryRepo__agentmemoryrepo.md: second note on the same spec; a short entry file holding only every-session facts plus links, the rest reached by grep or links (unmeasured)
+- sources/repos/Ark0N__Codeman.md: a long skill tells the agent to run the fast path in section 1 and stop, since reading later sections to be thorough turns a ten-second run into minutes (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -128,3 +129,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b81: binary-serves-version-matched-skill (technique) attached from vercel-labs/agent-browser; statement unchanged
 - 2026-11-17 b86: refined with a second AgentMemoryRepo note; statement unchanged
 - 2026-11-17 f-b81: progressive-disclosure bound removed (verifier b81, log 12340): small-library-no-disclosure-gain already holds the N=5 result as evidence-; the inferred threshold moved to its Sources; statement unchanged
+- 2026-11-17 b88: refined with the Codeman repo; statement unchanged

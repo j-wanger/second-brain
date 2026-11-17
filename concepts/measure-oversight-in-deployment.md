@@ -15,6 +15,8 @@ Pre-deployment evals do not show how much autonomy people actually give agents o
 
 ## Implementations
 - notes/items/anthropic-com-research-measuring-agent-autonomy.md: about 998k sampled API tool calls and 500k coding-agent sessions labelled into a fixed form, clustered, and checked against staff-graded samples; turn duration, auto-approve and interruption rates come from telemetry
+- sources/repos/Arize-ai__phoenix.md: tools emit an approval marker and a deterministic code evaluator scores each manual accept or reject per tool span, excluding automatic accepts (unmeasured)
 
 ## History
 - 2026-11-17 b76: created from Anthropic's Measuring AI agent autonomy in practice; no idea covered field measurement of oversight
+- 2026-11-17 b88: refined with the Phoenix repo; statement unchanged

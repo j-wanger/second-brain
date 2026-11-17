@@ -64,6 +64,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/arxiv-org-abs-2606-26924.md: phase receipts, trace files and a guardian report all passed code whose tests would not run, so running the tests is the hard gate (the note's reading)
 - sources/repos/2akouwu__reverify.md: second note on reverify; a claim about a binary becomes fact only when a tool returns VERIFIED against the artifact, and a refutation returns the real evidence
 - notes/items/arxiv-org-abs-2601-10343.md: OctoBench judges task success from the transcript and runs no tests, even for implementation items (the case to avoid)
+- sources/repos/Ark0N__Codeman.md: a phase gate's moderate mode requires test commands to pass and keeps AI review advisory; lenient mode passes on one passing test command (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -213,3 +214,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b84: refined with the Rel(AI)Build control plane paper; governed-build-reports-passed-broken-suite (evidence+) attached; statement unchanged
 - 2026-11-17 b86: refined with a second reverify note; statement unchanged
 - 2026-11-17 f-b80: refined with the OctoBench note (verifier b80, missed item): success judged from the transcript with no tests; statement unchanged
+- 2026-11-17 b88: refined with the Codeman repo; statement unchanged

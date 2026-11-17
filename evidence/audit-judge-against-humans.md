@@ -24,6 +24,7 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - notes/items/arxiv-org-abs-2605-29442.md: human checks: extraction precision 0.93, annotation 0.82, weakest on cause (0.72) and damage (0.64)
 - notes/items/arxiv-org-abs-2503-13657.md: MAST o1 failure-mode annotator: 94% accuracy, kappa 0.77 against humans, 0.79 on two unseen systems
 - notes/items/gh-cryer-agent-eval.md: agent-eval scores its LLM judge against a human-labelled golden set: accuracy, Cohen's kappa, FPR and FNR
+- sources/repos/Arize-ai__phoenix.md: phoenix-evals validation guide: 100+ examples, about 50/50 pass/fail, accuracy >80%, TPR and TNR both >70%; agreement between labellers is the ceiling (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from pi-Bench as a child of independent-verifier (it measures the checker); STALE's agreement figure added from the store
@@ -46,3 +47,4 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - 2026-11-16 b42: source added from the coding-agent misalignment study
 - 2026-11-16 b50: Sources line from MAST; statement unchanged
 - 2026-11-16 b68: Sources line from agent-eval
+- 2026-11-17 b88: Sources line from the Phoenix repo; statement unchanged

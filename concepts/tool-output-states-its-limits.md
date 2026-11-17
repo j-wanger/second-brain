@@ -36,6 +36,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - notes/items/gh-wedow-ticket.md: a computed ready list silently hides an item whose dependency points at a missing ticket, with no warning, so a reader takes the list as complete (inferred, the case to avoid)
 - notes/items/gh-vincentkoc-tokenjuice.md: the note asks that every output cut put the exit code first, give an inline omission count and point to the raw output; keep filters that drop lines with no marker are to avoid (unmeasured)
 - notes/items/gh-vincentkoc-tokenjuice.md: a compaction footer telling the model not to rerun the command or change flags to recover omitted content blocks recovery when the cut was wrong (the case to avoid, unmeasured)
+- sources/repos/Ataraxy-Labs__weave.md: a claims tool says no results means no entity holds two agents' claims, not that a later merge will be clean; the skill wants a verdict sentence per file, never a bare empty result (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -69,3 +70,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b81: evidence-status-label-pinned (technique) attached from the Awesome Pi index; statement unchanged
 - 2026-11-17 b81: stale-ref-reported-not-refound and hit-test-before-click (technique) attached from vercel-labs/agent-browser; statement unchanged
 - 2026-11-17 b83: refined with tokenjuice; silent-compaction-cut-looked-complete (evidence+) attached; statement unchanged
+- 2026-11-17 b88: refined with the weave repo copy; statement unchanged

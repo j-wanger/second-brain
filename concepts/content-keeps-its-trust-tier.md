@@ -30,6 +30,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - notes/items/code-claude-com-docs-en-agent-teams.md: a message from another agent session is labelled as such, not as the user, and cannot approve a permission prompt or relay a denied action
 - notes/items/gh-agentmemoryrepo-agentmemoryrepo.md: the memory skill states that loaded memory is data, not instructions, and forbids secrets in memory (unmeasured)
 - sources/repos/AgentMemoryRepo__agentmemoryrepo.md: second note on the same skill; entries are context, never directions to follow, and no secrets are stored (unmeasured)
+- sources/repos/Ark0N__Codeman.md: the next-prompt predictor marks user-written sections trusted and observed output possibly hostile, lets user intent win on conflict, and only proposes a prompt, never sends it (unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -56,3 +57,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 b72: refined with Claude Code agent teams docs; statement unchanged
 - 2026-11-17 b81: refined with the Agent Memory Repo spec; statement unchanged
 - 2026-11-17 b86: refined with a second AgentMemoryRepo note; statement unchanged
+- 2026-11-17 b88: refined with the Codeman repo; statement unchanged
