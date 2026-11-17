@@ -26,6 +26,8 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: a never-build list aged within a year: the core held, never became load on demand (unmeasured)
 - notes/items/arxiv-org-abs-2610-32578.md: asks whether a lesson in the harness still does anything after a model upgrade, and retires lessons that no longer move outcomes
 - notes/items/arxiv-org-abs-2610-32578.md: two replays never reached their trigger, so 'did not recur' said nothing about those rules; confirm the trigger was exercised first (unmeasured)
+- notes/items/gh-cyrusagents-cyrus.md: Cyrus removed fixed issue classification, subroutines and a four-retry structured-output loop for five plain skills and one stop hook (unmeasured)
+
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
 - 2026-11-16 b6: harness-gains-transfer-across-models (evidence-) and harness-tuning-fails-to-transfer (evidence+) attached; statement unchanged
@@ -59,3 +61,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
 - 2026-11-16 b43: refined with Lessons Outlive Their Failures; rule-text-grew-add-only, replayed-lessons-mostly-inert, replay-rule-absent-vs-present and lesson-register-with-retest-date attached; statement unchanged
+- 2026-11-16 b45: Implementations line from the Cyrus study

@@ -25,6 +25,8 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - +2 more from lanes b39-b42 (listed without their own line): notes/items/kiro-dev-blog-software-factory-1000-prs.md (unmeasured); notes/items/arxiv-org-abs-2503-18666.md
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: the reference loop holds turn and token budgets, a batch cap, a required write gate, and a verifier allowing one retry before withholding the answer
 - notes/items/cursor-com-blog-scaling-agents.md: every agent command runs under timeout -k through a wrapper script, and test runs are scoped to one crate or test binary
+- notes/items/gh-electric-dragon-80000v-pi-cowboy.md: pi-cowboy has no watchdog, turn limit or liveness probe by design, since a person watches the panes; unattended, a hung run never ends (avoid)
+
 ## History
 - 2026-11-15 b3: created from Ouroboros
 - 2026-11-16 s2: hub review v2 applied (signed off): hub agent-changes-what-steers-it
@@ -84,3 +86,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b44: ranked-expiring-status-evidence (technique) attached from Agent of Empires; statement unchanged
 - 2026-11-16 b44: fix-rounds-breed-next-findings (evidence+) and one-review-round-then-ship (technique) attached from Claude Code issue 78346; statement unchanged
 - 2026-11-16 b44: standing-order-safeguards (technique) attached from agent-deck; statement unchanged
+- 2026-11-16 b45: Implementations line from the pi-cowboy study; statement unchanged

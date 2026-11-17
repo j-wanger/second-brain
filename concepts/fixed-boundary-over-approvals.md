@@ -26,6 +26,8 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - +15 more like these: notes/items/gh-antfu-dev-container.md (broker-only egress); notes/items/gh-berriai-litellm.md (host mounts, open network; avoid); notes/items/gh-dagger-container-use.md (prompt-rule confinement; avoid); notes/items/gh-metr-task-standard.md; notes/items/gh-nvidia-openshell.md; notes/items/gh-openai-codex.md; notes/items/gh-trailofbits-claude-code-devcontainer.md (agent-removable firewall; avoid); notes/items/gh-trailofbits-coop.md (VM as blast radius); notes/items/openai-com-index-building-codex-windows-sandbox.md; notes/items/openai-com-index-securing-our-frontier-model-training-environment.md (layered perimeters); notes/items/gh-gastownhall-gastown.md; notes/items/gh-kayba-ai-agentic-context-engine.md; notes/items/dev-to-ji-ai-claude-code-pretooluse-hook-80-of-91-secret-blocks-were-false-alarm.md (text guard; avoid); notes/items/gh-mattpocock-sandcastle.md (filesystem only, network open); notes/items/gh-github-gh-aw.md (writes only through scoped jobs)
 - notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: pi has no permission prompts and relies on running the agent in a container (unmeasured)
 - +6 more from lanes b39-b42 (listed without their own line): notes/items/anthropic-com-engineering-claude-code-auto-mode.md (a judge is not a sandbox); notes/items/arxiv-org-abs-2408-08435.md (exec in the host, avoid); notes/items/arxiv-org-abs-2503-18666.md; notes/items/arxiv-org-abs-2603-00822.md; notes/items/gh-resharma-contextcov.md; notes/items/arxiv-org-abs-2606-22721.md (approval gate weakens with exposure)
+- notes/items/gh-clash-sh-clash.md: clash's pre-edit hook answers ask, which stops an unattended agent until a person answers (the case to avoid, unmeasured)
+
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
 - 2026-11-16 b20: bounded with antfu/dev-container; statement unchanged
@@ -67,3 +69,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 3 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
 - 2026-11-16 b43: evidence attached from the Claude Code agent view docs; statement unchanged
+- 2026-11-16 b45: Implementations line from clash; statement unchanged

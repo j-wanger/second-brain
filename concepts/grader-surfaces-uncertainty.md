@@ -27,6 +27,10 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/nx-dev-docs-concepts-sync-generators.md: a crashed generator reports apart from drift (unmeasured)
 - +3 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2509-14347.md (green without output is unmeasured); notes/items/gh-resharma-contextcov.md; notes/items/arxiv-org-abs-2603-23054.md
 - notes/items/gh-betterleaks-betterleaks-issues-347.md: a checker sharing one exit code for found a problem and did not run lets a gate that keeps failing correctly hide a scanner that stopped scanning (unmeasured)
+- notes/items/gh-clash-sh-clash.md: clash gives a failed conflict probe its own error field and says its empty file list must not be trusted as clean
+- notes/items/gh-fullsend-ai-agent-eval-harness.md: an off-scale verdict is an error, not a clamp; an unparseable answer is not a silent 3; all judges erroring scores 0, not 1
+- notes/items/gh-jisuzzzz-haechi.md: haechi sorts every required outcome in a completion report into passed, failed, unverified or needs decision (unmeasured)
+
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
 - 2026-11-15 b2: refined with Memora; widened from undecided cases to a degraded grading setup, the same harm (a confident verdict the grader cannot back)
@@ -108,3 +112,6 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b44: typed-claims-three-way-checker attached from the reverify repo; statement unchanged
 - 2026-11-16 b44: claim-vs-trace-four-verdicts (technique) attached from agent-trace-integrity; statement unchanged
 - 2026-11-16 b44: refined with betterleaks issue 347; missing-report-means-did-not-run (technique) attached; statement unchanged
+- 2026-11-16 b45: Implementations line from clash; statement unchanged
+- 2026-11-16 b45: Implementations line from the agent-eval-harness study; statement unchanged
+- 2026-11-16 b45: Implementations line from the haechi study; statement unchanged

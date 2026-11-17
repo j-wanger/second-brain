@@ -17,6 +17,7 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - notes/items/arxiv-org-abs-2003-11772.md: Travis erased the original result on restart, so the authors needed a live crawler to see restarts at all (the case to avoid)
 - notes/items/gh-mictx-spec-harness.md: runs.jsonl appends every verify attempt while the gate reads only the latest record
 - notes/items/arxiv-org-abs-2610-39241.md: a green re-run must not erase the first attempt's failed files; judge the re-run against the same required list, a missing leg red (inferred)
+- notes/items/gh-gotestyourself-gotestsum.md: every attempt stays in the record, and a rerun report writes one sorted line per rerun test, such as 3 runs, 1 failures
 
 ## History
 - 2026-11-16 b9: created from the Gradle test-retry plugin
@@ -28,3 +29,4 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - 2026-11-16 b41: Sources line from the Travis CI restarted-builds study
 - 2026-11-16 f-b37: spec-harness Sources line no longer marked the case to avoid (verifier b37, log 5069): appending every attempt while the gate reads the latest is this technique's own form
 - 2026-11-16 b43: Sources line from Omission-Safe Conditional Contracts; statement unchanged
+- 2026-11-16 b45: Sources line from the gotestsum study

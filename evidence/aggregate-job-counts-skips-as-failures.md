@@ -8,6 +8,8 @@ Make one aggregator job the required check; it fails when any job it needs was s
 
 ## Sources
 - notes/items/gh-capeofgoodcode-prepush-ci.md: the repo's own ci.yml; description edits do not trigger CI; read, not run
+- notes/items/gh-k9i-0-ccpocket.md: a fan-in job with if: always() asserts each upstream result equals success, giving one required check; a shard with zero files fails
 
 ## History
 - 2026-11-16 b36: created from prepush-ci
+- 2026-11-16 b45: Sources line from the CC Pocket study

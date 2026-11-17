@@ -10,6 +10,8 @@ A repro failed four cases on one hook runner: pushing a branch not checked out, 
 
 ## Sources
 - notes/items/gh-evilmartians-lefthook-issues-1612.md: one reporter's self-contained repro on lefthook 2.2.2, code read at master; issue open, no comments; a second runner had the same class of bug in open issues (working tree content, first ref only)
+- notes/items/gh-evilmartians-lefthook.md: issue #1612 as read in the lefthook study: three pushes pass with every run job skipped or fed wrong files; script jobs sit outside the skip
 
 ## History
 - 2026-11-16 b9: created from lefthook #1612
+- 2026-11-16 b45: Sources line from the lefthook study

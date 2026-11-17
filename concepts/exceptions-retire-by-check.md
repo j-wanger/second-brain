@@ -21,6 +21,7 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: give each quarantine entry an expiry date in config, so on expiry the test rejoins the blocking set without anyone remembering (unmeasured)
 - notes/items/gh-mizchi-mutator.md: mutator records accepted equivalent mutants with a reason in a committed file and reports entries gone stale (unmeasured)
 - +2 more like these: notes/items/factory-ai-using-linters-to-direct-agents.md (rules never retired; avoid); notes/items/slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression.md
+- notes/items/gh-dotnet-arcade-blob-main-documentation-build-20analysis-knownissues-md.md: the note argues a known-failure match should label and count a failure, never pass a gate, since passing is quarantine by another name (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)
@@ -58,3 +59,4 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 b43: evidence attached from Chromium's commit-queue doc; statement unchanged
 - 2026-11-16 b43: evidence attached from ChromiumOS repohooks; statement unchanged
 - 2026-11-16 b44: quarantine-pile-doubled (evidence+) attached from Dropbox's Athena post; statement unchanged
+- 2026-11-16 b45: Implementations line from dotnet Build Analysis Known Issues; statement unchanged

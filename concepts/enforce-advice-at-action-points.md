@@ -26,6 +26,11 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - +10 more from lanes b39-b42 (listed without their own line): notes/items/kiro-dev-blog-software-factory-1000-prs.md (parsing held by the tool, unmeasured); notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md; notes/items/arxiv-org-abs-2503-18666.md; notes/items/arxiv-org-abs-2507-16459.md; notes/items/arxiv-org-abs-2603-00822.md; notes/items/gh-resharma-contextcov.md; notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md (prose MUST rule an agent can skip; avoid); notes/items/addyosmani-com-blog-audit-your-agent-files.md; notes/items/arxiv-org-abs-2605-29442.md (restated rule as tool candidate, inferred); notes/items/arxiv-org-abs-2610-06193.md (route rules by kind)
 - notes/items/code-claude-com-docs-en-hooks.md: policy runs as code at fixed lifecycle events, where a handler can block, allow, rewrite or add context, not as text the model must remember
 - notes/items/gh-anthropics-claude-plugins-official.md: rulings a hook delivers when the matching action happens reach the model then, so they survive context compaction (inferred, unmeasured)
+- notes/items/gh-cyrusagents-cyrus.md: Cyrus's PR marker hook runs after any gh pr create or edit and appends the marker itself, rather than trusting the prompt
+- notes/items/gh-cyrusagents-cyrus.md: much of Cyrus's orchestrator behaviour still rests on capitalised text rules (CRITICAL, MANDATORY), not tools (the case to avoid, unmeasured)
+- notes/items/gh-eunomia-bpf-actplane.md: the note tags each instruction rule as single action, ordering or freshness, content (a linter) or judgment, to find which can move into tools (unmeasured)
+- notes/items/gh-fullsend-ai-agent-eval-harness.md: the case-generation rule that expected files must reference real files is stated only in the prompt; no code checks it (the case to avoid)
+
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
 - 2026-11-15 b3: refined with the always-on agents survey; statement unchanged; a code-only check at the action point
@@ -136,3 +141,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b44: text-rule-yields-to-authority-claim (evidence+), path-mention-guard-blocked-reads (evidence-) and text-rule-plus-hook-backstop (technique) attached from the rulestack post; statement unchanged
 - 2026-11-16 b44: remembered-rules-regressed-test-backed-held, rule-violations-after-compaction and rule-reinjection-null-result (evidence+) attached from Claude Code issue 89733; statement unchanged
 - 2026-11-16 b44: refined with the hookify plugin; ruling-as-hook-rule-record and reminder-into-model-context (technique) attached; statement unchanged
+- 2026-11-16 b45: Implementations line from the Cyrus study (marker hook)
+- 2026-11-16 b45: Implementations line from the Cyrus study (text rules)
+- 2026-11-16 b45: Implementations line from the ActPlane study
+- 2026-11-16 b45: Implementations line from the agent-eval-harness study

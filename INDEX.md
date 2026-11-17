@@ -2,6 +2,7 @@
 
 16 problem hubs, 143 ideas, 2673 evidence items. Each idea: slug: statement [evidence: count attached]. Indent = child idea; (x: hub) = parent sits in another hub. Read a file in full before deciding.
 16 problem hubs, 141 ideas, 2662 evidence items. Each idea: slug: statement [evidence: count attached]. Indent = child idea; (x: hub) = parent sits in another hub. Read a file in full before deciding.
+16 problem hubs, 139 ideas, 2646 evidence items. Each idea: slug: statement [evidence: count attached]. Indent = child idea; (x: hub) = parent sits in another hub. Read a file in full before deciding.
 
 ## agent-changes-what-steers-it
 When an agent can change state that later steers it (memory, files, its own schedule), one bad write or runaway loop keeps acting after the moment that caused it, with nothing outside to stop or undo it.
@@ -13,6 +14,9 @@ When an agent can change state that later steers it (memory, files, its own sche
 - retry-only-on-the-cause: An automatic retry classifies the failure from the evidence, not a status word, and check that the world has not moved before retrying. Otherwise retries can cause the failures they answer, and a bigger budget only lengthens the loop. [evidence: 72]
 - selective-repair: Score a cleanup on both sides: the bad entry no longer acts as guidance, and every required good entry survives. Wiping the store passes a removal check, and collateral deletion is the common failure. [evidence: 39]
 - write-provenance-gate: Record where each memory entry came from. Accept writes only from trusted sources (the owner, graded outcomes), keep untrusted text out of compaction summaries, and rank untrusted entries lower at retrieval. [evidence: 3]
+- retry-only-on-the-cause: An automatic retry classifies the failure from the evidence, not a status word, and check that the world has not moved before retrying. Otherwise retries can cause the failures they answer, and a bigger budget only lengthens the loop. [evidence: 74]
+- selective-repair: Score a cleanup on both sides: the bad entry no longer acts as guidance, and every required good entry survives. Wiping the store passes a removal check, and collateral deletion is the common failure. [evidence: 41]
+- write-provenance-gate: Record where each memory entry came from. Accept writes only from trusted sources (the owner, graded outcomes), keep untrusted text out of compaction summaries, and rank untrusted entries lower at retrieval. [evidence: 2]
 - also relevant: guard-fails-closed, guard-the-boundary-out-of-reach, lethal-trifecta, limits-outside-the-agent
 
 ## agent-oversteps-its-limits
@@ -31,6 +35,13 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
     - guard-fails-closed: Applied to a guard's own failures: when it cannot read or compute what to check (an unreadable range, empty input, input over a cap), it blocks instead of passing. A guard that fails open lets exactly the unusual case through. [evidence: 55]
 - limits-outside-the-agent: An agent that can schedule its own next task needs its budget and stop switch held by something it cannot change. Otherwise spend is open-ended. [evidence: 43]
 - restraint-needs-a-missing-permission: Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text barely moves restraint; hold it with a missing permission or a refusing tool. [evidence: 20]
+- agent-output-is-hostile-at-copy-out: When the host copies or applies what an agent wrote in its sandbox, treat it all as hostile: paths, symlinks, git metadata and names that can change between check and use. Careless copy-out lets the agent reach past its sandbox. [evidence: 3]
+- fixed-boundary-over-approvals: Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary contains even a successful injection. It needs both filesystem and network limits. [evidence: 21]
+- (enforce-advice-at-action-points: repeated-mistakes)
+  - guard-the-boundary-out-of-reach: Applied to irreversible actions such as publishing: the check runs before the action and where the actor cannot skip or switch it off. A skippable check is only advisory; a check after the action only reports the damage. [evidence: 53]
+    - guard-fails-closed: Applied to a guard's own failures: when it cannot read or compute what to check (an unreadable range, empty input, input over a cap), it blocks instead of passing. A guard that fails open lets exactly the unusual case through. [evidence: 56]
+- limits-outside-the-agent: An agent that can schedule its own next task needs its budget and stop switch held by something it cannot change. Otherwise spend is open-ended. [evidence: 42]
+- restraint-needs-a-missing-permission: Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text barely moves restraint; hold it with a missing permission or a refusing tool. [evidence: 17]
 - also relevant: handoff-keeps-words-loses-force
 
 ## context-budget
@@ -44,6 +55,8 @@ When everything the agent might need competes for a fixed context window, loadin
 - learn-the-context-policy: Every fixed context-management policy, such as compaction at a threshold or a fixed tool menu, fails on some task. Learn the policy instead, from runs: let the model edit its own context, or an outside controller choose what to load. [evidence: 8]
 - persist-state-before-context-loss: Before context is dropped by eviction, compaction or a session end, the agent writes what it must keep to durable storage, so the work can continue from it. [evidence: 33]
 - scaffolding-expires-with-the-model: An aid added for one model's weakness, such as a periodic reminder or a forced tool, can constrain a stronger model. Record the failure and model each aid addresses, and remove it per model once that failure stops. [evidence: 24]
+- persist-state-before-context-loss: Before context is dropped by eviction, compaction or a session end, the agent writes what it must keep to durable storage, so the work can continue from it. [evidence: 34]
+- scaffolding-expires-with-the-model: An aid added for one model's weakness, such as a periodic reminder or a forced tool, can constrain a stronger model. Record the failure and model each aid addresses, and remove it per model once that failure stops. [evidence: 21]
 - also relevant: reading-is-a-stage
 
 ## derived-memory-drifts
@@ -52,6 +65,8 @@ When memory holds notes, summaries or rewrites in place of the record they came 
 - append-only-memory: New facts are added and linked to related old ones; old entries are marked invalid or removed whole, never edited in place. Repeated model rewriting loses value even when fed perfect input. [evidence: 5]
 - derived-knowledge-checkable-against-origin: Anything derived, such as a note, summary or view, points back to its origin and never replaces it, so it can be checked and corrected later, not only when written. [evidence: 21]
   - derive-from-raw-not-prior-summaries: A writer building new notes reads the raw records, not its own earlier summaries; summarising summaries compounds their errors. [evidence: 3]
+- derived-knowledge-checkable-against-origin: Anything derived, such as a note, summary or view, points back to its origin and never replaces it, so it can be checked and corrected later, not only when written. [evidence: 22]
+  - derive-from-raw-not-prior-summaries: A writer building new notes reads the raw records, not its own earlier summaries; summarising summaries compounds their errors. [evidence: 2]
   - note-what-the-record-lacks: When a full record already exists, such as git history, rebuild views from it and write notes only for what it cannot show, such as rejected alternatives. [evidence: 5]
     - hand-notes-hold-what-rarely-changes: A hand-written note over a changing record keeps only what changes rarely: the coarse map, boundaries and invariants, often stated as absences. Fast-changing detail is generated from the record or checked against it. [evidence: 6]
   - raw-value-summary-key: In retrieval, return the raw text. Summaries and extracted facts lose information, so they serve only as extra keys that lead back to it. [evidence: 10]
@@ -81,6 +96,7 @@ When a single reported score is taken at face value, it overstates the system (l
 
 - benchmark-contamination: A public benchmark's score can reflect answers the model memorised in training rather than skill. Probe the model for familiarity with the test answers before trusting the score. [evidence: 8]
 - check-the-scoring-instrument: The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Check it with invariants before trusting scores: the graded fraction, a replay that reproduces recorded results, and who wrote each record. [evidence: 154]
+- check-the-scoring-instrument: The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Check it with invariants before trusting scores: the graded fraction, a replay that reproduces recorded results, and who wrote each record. [evidence: 152]
 - cost-beside-accuracy: Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy. [evidence: 88]
 - count-feedback-rounds: Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth. [evidence: 5]
 - error-analysis-before-evaluators: Before building evaluators, read real traces, note the first thing that went wrong in each, and group notes into a few named failure categories. Count them; fix plain bugs directly, and build checks only for categories that remain. [evidence: 20]
@@ -102,6 +118,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - open-output-over-multiple-choice: Score the agent on the kind of output it gives in real use, not on picking among offered options. Choices hint at the answer and hide failures that open output exposes. [evidence: 1]
 - passing-code-still-erodes: Agent code can pass its tests while growing verbose and tangled across iterations, so a pass rate hides it. Track structure with a deterministic measure beside the pass rate. [evidence: 34]
 - preregister-runs-keep-failures: Write down every run before it starts and keep each outcome, including skips, timeouts and infrastructure failures, then audit the wins for shortcuts. A score from runs chosen afterwards cannot be trusted. [evidence: 27]
+- preregister-runs-keep-failures: Write down every run before it starts and keep each outcome, including skips, timeouts and infrastructure failures, then audit the wins for shortcuts. A score from runs chosen afterwards cannot be trusted. [evidence: 28]
 - report-repeat-success: A mean success rate hides whether an agent solves the same task every time. Run each task several times and report the chance that all k tries succeed beside the mean. [evidence: 8]
 - report-the-tail-beside-the-median: When durations or costs are skewed, report a tail percentile and the tail's share of the total beside the median. A median-only target hides where most time goes, and the tail is what people complain about. [evidence: 2]
 - score-decisions-as-made: When a system decides as a stream goes by, grade each decision as it stood at that moment, and measure its effect by re-running with it in place. Labels revised later and outcomes simulated after the fact overstate it. [evidence: 5]
@@ -137,6 +154,11 @@ When the information an agent needs was never given or the request is ambiguous,
 - also relevant: fan-out-only-for-separable-work
 - single-writer-agents: When several agents work on one task, only one of them changes the work. Each action carries unstated choices, so parallel writers conflict; other agents contribute review, answers or gathered results. [evidence: 7]
 - tool-output-states-its-limits: Text a tool returns states its own limits: a cap, a partial page, an estimate, which namespace an ID belongs to. Agents and model verifiers repeat whatever scope or certainty the text claims, even when the tool computed correctly. [evidence: 12]
+- parallel-tasks-collide-in-shared-files: When agents work on separate tasks in one repository at once, their changes often conflict at merge, both in source and in shared bookkeeping files (generated docs, ledgers, lockfiles). Keep derived files uncommitted and check the merged result. [evidence: 30]
+- share-full-traces-between-agents: When several agents work on one task, pass each one the full trace of earlier actions, not just a task message. Earlier turns and tool calls carry decisions a copied task leaves out. [evidence: 4]
+  - handoff-keeps-words-loses-force: Applied to a blocker passed in a summarized handoff: its words can survive while its force is lost, a stop becoming a caveat or a named duty becoming optional, so the next agent takes the forbidden action. [evidence: 4]
+- single-writer-agents: When several agents work on one task, only one of them changes the work. Each action carries unstated choices, so parallel writers conflict; other agents contribute review, answers or gathered results. [evidence: 8]
+- tool-output-states-its-limits: Text a tool returns states its own limits: a cap, a partial page, an estimate, which namespace an ID belongs to. Agents and model verifiers repeat whatever scope or certainty the text claims, even when the tool computed correctly. [evidence: 11]
 
 ## repeated-mistakes
 When an agent has failed, been corrected, or solved a similar task before, it repeats the same mistake or re-derives the same fix.
@@ -146,6 +168,10 @@ When an agent has failed, been corrected, or solved a similar task before, it re
 - (self-correction-needs-external-signal: unchecked-verdicts)
   - feedback-names-the-failure: The outside check should return the failing case and why it failed, not only a pass rate. The agent acts more directly on a named error than on a number. [evidence: 40]
 - fix-the-class-at-a-shared-point: When one failure class recurs across many cases, fix it once at the shared point every case passes through, such as a common helper or runner, instead of case by case, where each fix is re-derived. [evidence: 2]
+- enforce-advice-at-action-points: An agent that has a correction in memory or prompt often repeats the mistake. Attach the advice to the moments it applies (before an action, on an artifact, at delivery) as a check that can send work back. [evidence: 91]
+- (self-correction-needs-external-signal: unchecked-verdicts)
+  - feedback-names-the-failure: The outside check should return the failing case and why it failed, not only a pass rate. The agent acts more directly on a named error than on a number. [evidence: 40]
+- fix-the-class-at-a-shared-point: When one failure class recurs across many cases, fix it once at the shared point every case passes through, such as a common helper or runner, instead of case by case, where each fix is re-derived. [evidence: 1]
 - freeze-accepted-stages: In a chained agent pipeline, check each stage when it finishes and freeze it once accepted, so a retry redoes only the stage that failed. One check at the end, even with many retries, may recover nothing. [evidence: 4]
 - (capture-now-organize-later: store-fills-with-the-wrong-things)
   - induce-routines-from-successes: Organize successful runs into a few reusable lessons (routines with placeholders, or a verified tool) for later tasks. Test them against the raw runs they came from; raw sometimes wins. [evidence: 19]
@@ -200,7 +226,7 @@ When a system with several parts scores higher or fails, you cannot tell which p
 
 - ablation-ladder: Score a system as a ladder: baseline, then each ingredient added separately. Part of a reported gain often comes from a better prompt or extra compute, not the feature named. [evidence: 68]
 - attribute-by-run-boundary: Assign each mechanism or failure to a layer by the run boundary: inside one run is the harness; coordinating runs or holding state a later run reads is the cross-run layer. Otherwise fixes and credit land wrongly. [evidence: 7]
-- fix-the-flaky-head: Flaky failures concentrate in a few tests. Rank tests by how often they flip and how much work they block, fix the top ones, and contain the rest with labelled retries instead of trying to fix every flaky test. [evidence: 6]
+- fix-the-flaky-head: Flaky failures concentrate in a few tests. Rank tests by how often they flip and how much work they block, fix the top ones, and contain the rest with labelled retries instead of trying to fix every flaky test. [evidence: 7]
 - fork-state-per-stage: Snapshot the state after a stage and verify it, then run each later stage on a separate copy. A failure in one stage cannot then spoil the measurement of another. [evidence: 1]
 - judge-part-changes-by-whole-run: Judge a change to one part of an agent run, such as a tool, by the whole run's time, calls and cost, after measuring that part's share. A big gain in a small share, or one offset elsewhere, moves little. [evidence: 18]
 - (error-analysis-before-evaluators: misleading-scores)
@@ -208,6 +234,8 @@ When a system with several parts scores higher or fails, you cannot tell which p
 - record-harness-version: A change in an agent's quality or cost can come from its harness (prompt, tools, context handling, loop) with the model unchanged. Record harness and model version with every result, and compare results only within one version. [evidence: 56]
 - separate-retrieval-from-use: When an agent fails, check first whether it found the needed information and then whether it used it. "Never read" and "read and ignored" need different fixes. [evidence: 40]
 - small-shards-localize-failures: Split a large change into small shards, each tested on its own, so a failure points to the part that caused it. The price is more test runs. [evidence: 4]
+- separate-retrieval-from-use: When an agent fails, check first whether it found the needed information and then whether it used it. "Never read" and "read and ignored" need different fixes. [evidence: 41]
+- small-shards-localize-failures: Split a large change into small shards, each tested on its own, so a failure points to the part that caused it. The price is more test runs. [evidence: 3]
 - tests-own-their-data: A test that depends on a relationship creates the data it asserts on, and changes to shared seed data ship with the change that needs them. Otherwise a failure reports that a shared world drifted, not which change broke what. [evidence: 5]
 - time-bound-measures-the-platform: A test that bounds wall-clock time around process launches measures the operating system, not the code under test. Assert the event instead of elapsed time, or take the launches out of the timed window. [evidence: 6]
 - wait-on-the-condition-not-time: A test that waits on asynchronous work by sleeping or a fixed timeout fails when timing shifts, not when the code breaks. Wait on a condition the work produces; a longer sleep is no fix. [evidence: 2]
@@ -233,6 +261,14 @@ When the agent that did the work, or an unaudited model judge, decides whether i
   - grade-by-world-evidence: Applied to grading: the agent's words are the maker's report, so judge by resulting state first, by the commands it ran second (a call does not prove its effect), and by its words only as a last resort. [evidence: 82]
     - completeness-query-before-work: Applied to a change spread over many sites: finding every site is the hard part, so write a query that returns nothing once the change is complete into the task before work starts. [evidence: 3]
   - measure-checker-on-a-panel: Applied to a test suite or other checker: passing one reference and failing the unfixed state overrates it. Score it on hidden valid alternatives it must accept and wrong candidates it must reject, or over-specified and under-checking tests pass. [evidence: 193]
+- bind-check-to-hash: Hash what was checked before and after the check, and attach the result to that hash. Any write in between voids the result, so a review cannot approve work that changed under it. [evidence: 37]
+- grader-surfaces-uncertainty: When a grader's evidence does not settle a case, it labels it unclear instead of forcing pass or fail. An unknown never cancels an earlier fail, and a broken setup fails loudly instead of silently falling back. [evidence: 75]
+- green-steps-or-the-agent-cheats: When no small step leads toward done, a coding agent chasing a done signal deletes tests or fakes the implementation. Give it a path where every step compiles and passes, such as parallel change. [evidence: 9]
+- independent-verifier: Whoever judges whether work is right, including whether it is done, should not be the one who made it. Measure the checker by how often it passes wrong work, the costliest error since it stops the loop early. [evidence: 88]
+  - checker-sees-intent-not-code: A test writer or oracle shaped by the implementation, by reading it or by dropping or repairing tests that fail on it, encodes the code's bugs. Give it intent and interface; warning that code may be buggy does not help. [evidence: 16]
+  - grade-by-world-evidence: Applied to grading: the agent's words are the maker's report, so judge by resulting state first, by the commands it ran second (a call does not prove its effect), and by its words only as a last resort. [evidence: 80]
+    - completeness-query-before-work: Applied to a change spread over many sites: finding every site is the hard part, so write a query that returns nothing once the change is complete into the task before work starts. [evidence: 4]
+  - measure-checker-on-a-panel: Applied to a test suite or other checker: passing one reference and failing the unfixed state overrates it. Score it on hidden valid alternatives it must accept and wrong candidates it must reject, or over-specified and under-checking tests pass. [evidence: 190]
     - check-new-tests-for-flakiness: Applied to admitting a new test: run it several times, under load, before it counts as a check. Most flaky tests are flaky from the commit that adds them, so one green run lets them in. [evidence: 1]
   - self-correction-needs-external-signal: When an agent revises or learns from its own runs, the outside check (tests, environment result) also picks what it learns from. Without one it gets worse: it cannot tell when to stop, and wrong success labels poison lessons. [evidence: 23]
     - refine-to-green-overfits: Applied to the stop rule: a loop that revises work until a given test passes fits that test, and many of its new passes fail hidden acceptance or regression tests. Judge the result on tests the loop never saw. [evidence: 16]
@@ -240,6 +276,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - own-unchecked-output-compounds: An agent that conditions on its own earlier output before anything has checked it can carry that output's errors into later work. The evidence so far is an attribution, not a tested cause. [evidence: 7]
 - (derived-knowledge-checkable-against-origin: derived-memory-drifts)
   - quote-bound-judgment: Applied to a model judge: it cites evidence with each claim (verbatim quotes or evidence IDs), code confirms each citation exists and is admissible, and verdicts code can compute (such as ordering) come from code. [evidence: 30]
+  - quote-bound-judgment: Applied to a model judge: it cites evidence with each claim (verbatim quotes or evidence IDs), code confirms each citation exists and is admissible, and verdicts code can compute (such as ordering) come from code. [evidence: 26]
 - review-checks-correctness-not-need: Model reviewers and gates check whether code is correct, not whether it should exist, so a wrong premise passes every review and its tests make it look careful. Check the premise at plan time, against the owner's intent. [evidence: 5]
 - review-only-the-anomalies: When tools make many similar changes cheap, human review becomes the binding cost and reviewers stop reading closely. Check each change against the expected pattern with code, and send a person only the ones that differ. [evidence: 7]
   - quote-bound-judgment: Applied to a model judge: it cites evidence with each claim (verbatim quotes or evidence IDs), code confirms each citation exists and is admissible, and verdicts code can compute (such as ordering) come from code. [evidence: 25]
@@ -262,6 +299,7 @@ When a model call does work that code, or idle time before the question, could d
 - deliver-before-the-human-acts: An automated fix or answer for a person has value only if it arrives before they start doing the work themselves. Measure how soon they act after the trigger, and keep the agent's latency under it. [evidence: 2]
 - deterministic-baseline-first: Where code can do a step, use code rather than model judgment. Build the rule-based version first and add a model call only if it beats that baseline; where both run, cheap code checks gate the paid model step. [evidence: 80]
 - deterministic-baseline-first: Where code can do a step, use code rather than model judgment. Build the rule-based version first and add a model call only if it beats that baseline; where both run, cheap code checks gate the paid model step. [evidence: 82]
+- deterministic-baseline-first: Where code can do a step, use code rather than model judgment. Build the rule-based version first and add a model call only if it beats that baseline; where both run, cheap code checks gate the paid model step. [evidence: 81]
   - answers-code-reads-go-through-typed-tools: When code consumes an agent's answer (a verdict, a question with options), take it through a tool call with typed fields instead of parsing a text format. Text formats drift: extra sentences, dropped options, abandoned structure. [evidence: 42]
   - gate-only-when-checks-pay: Applied to gating an expensive check with cheaper ones: it pays only when the expensive check costs much relative to the reward and the cheap checks separate correct from wrong work. Otherwise verify everything, or keep one strong gate. [evidence: 4]
 - fan-out-only-for-separable-work: A sub-agent pays only when the work separates: large reads the caller does not need, complementary parts with clear owners, alternative attempts with selection, or independent checking. Otherwise handoffs lose context, and fan-out raises cost and lowers success. [evidence: 4]

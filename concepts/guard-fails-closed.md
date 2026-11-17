@@ -28,6 +28,9 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md: a hook setting, onFailure block, makes a crashing hook block rather than allow
 - bound: notes/items/gh-bekirefeoglu-proof-of-green.md: failing open on any internal error suits a convenience stop hook, not a guard that must block a push or land (the note's judgement)
 - notes/items/gh-betterleaks-betterleaks-issues-347.md: in a pre-push hook, a malformed ref line or non-hex id exits with the blocking code instead of being skipped (the note's rule, unmeasured)
+- notes/items/gh-gitleaks-gitleaks-issues-2129.md: a log-and-move-on callback swallowed a whole-source failure; skipping one bad item is fine, but a failed source must reach the exit code
+- notes/items/gh-gitleaks-gitleaks-issues-2129.md: in a pre-push check, any ref line that cannot be mapped to a range must block, not skip; a delete line pushes no content and may pass (inferred)
+
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
 - 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also
@@ -125,3 +128,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b44: bounded with proof-of-green; statement unchanged
 - 2026-11-16 b44: refined with betterleaks issue 347; skipped-malformed-input-read-clean (evidence+) attached; statement unchanged
 - 2026-11-16 b44: pin-fail-closed-edge-with-broken-checker and injectable-exit-for-failure-tests (technique) attached from betterleaks issue 383; statement unchanged
+- 2026-11-16 b45: Implementations line from the gitleaks issue 2129 study (swallowed source)
+- 2026-11-16 b45: Implementations line from the gitleaks issue 2129 study (unmapped ref)

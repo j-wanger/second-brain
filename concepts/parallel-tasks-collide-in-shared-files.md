@@ -32,6 +32,8 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/doi-org-10-1145-3302424-3303970.md: derived output can clash when its inputs do not, so two cleanly merging changes may collide in a generated file; run derived-output checks on the merged tree (unmeasured)
 - notes/items/doi-org-10-1145-3302424-3303970.md: under a shared-target conflict definition, a file every parallel change rewrites makes every pair conflict, so stop committing it (the note's inference)
 - notes/items/doi-org-10-1145-3302424-3303970.md: skipping merge CI for file-disjoint changes is sound only with a hermetic target graph; when tests read the live repository, disjoint files do not mean independent results (unmeasured)
+- notes/items/gh-changesets-changesets.md: changesets: each contributor writes one uniquely named change file instead of a shared changelog; one later step reads all files, writes the shared outputs and deletes them
+- notes/items/gh-clash-sh-clash.md: clash study: a clean textual merge says nothing about semantic breakage, so CI on the merged result still decides (unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -54,3 +56,5 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 f-m-b35: Codeman entry unfolded back to its full line (verifier m-b35, log 5397: lines past the first 8 are not counted, so no fold was needed); statement unchanged
 - 2026-11-16 b43: refined with the dynamic-concurrency study; statement unchanged
 - 2026-11-16 b44: refined with the SubmitQueue paper; main-green-half-before-merge-queue, conflict-rate-grows-with-concurrency (evidence+) and count-red-merges-of-green-parents (technique) attached; statement unchanged
+- 2026-11-16 b45: Implementations line from changesets; statement unchanged
+- 2026-11-16 b45: Implementations line from clash; statement unchanged

@@ -23,6 +23,7 @@ Before building evaluators, read real traces, note the first thing that went wro
 - notes/items/arxiv-org-abs-2510-11977.md: model rubric analysis of transcripts, spot-checked by hand, only proposes failure classes; deterministic checks then grade them (the note's recommendation, unmeasured)
 - notes/items/arxiv-org-abs-2604-11641.md: CodeTraceBench labels each failed run by tracing back from the failing test to the first wrong decision, typed from a fixed list; 15% double-labelled
 - +2 more like these: notes/items/arxiv-org-abs-2603-27745.md (unmeasured); notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md
+- notes/items/gh-dotnet-arcade-blob-main-documentation-build-20analysis-knownissues-md.md: the note proposes grouping a flake report by a normalised first error line, paths and digits stripped, so one cause across files is one class (inferred, unmeasured)
 
 ## History
 - 2026-11-16 b4: created from evals-skills; no idea in the store covers choosing what to measure
@@ -44,3 +45,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-16 b35: refined with the Evil Martians agent-hooks post (counted line); statement unchanged
 - 2026-11-16 b39: infrastructure-top-cause-of-red-main (evidence+) and rotating-owner-tags-red-cause (technique) attached from the flaky-test cost case study; statement unchanged
 - 2026-11-16 b43: evidence attached from the Claude Code hooks reference; statement unchanged
+- 2026-11-16 b45: Implementations line from dotnet Build Analysis Known Issues; statement unchanged

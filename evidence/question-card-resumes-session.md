@@ -8,6 +8,8 @@ When an agent round needs a person, end the round and record the question as a c
 
 ## Sources
 - notes/items/gh-kkkkhazix-agent-autoloop.md: kernel and worker; each event starts one round that exits, and a person is pinged only for a decision
+- notes/items/gh-cyrusagents-cyrus.md: AskUserQuestionHandler.ts turns a question into a tracker select signal, one at a time, and resumes on the answer webhook
 
 ## History
 - 2026-11-16 b37: created from agent-autoloop
+- 2026-11-16 b45: Sources line from the Cyrus study

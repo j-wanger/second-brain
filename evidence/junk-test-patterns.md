@@ -12,6 +12,7 @@ Flag self-comparisons, source greps, call-shape assertions, expected values comp
 - notes/items/docs-openclaw-ai-help-testing-writing-tests.md: the same list, linked from the test-writing page
 - notes/items/gh-adamtornhill-code-maat.md: a test that keeps changing with the prose it pins checks wording, not behaviour; change coupling finds such tests (inferred)
 - notes/items/gh-openclaw-openclaw-blob-main-test-test-audit-ledger-md.md: the same junk-pattern list in the test-audit skill, as summarised in the ledger study
+- notes/items/gh-bmad-code-org-bmad-method.md: BMAD-METHOD's verification-gap rubric names source-text assertions and mock-call checks, plus no-throw and snapshot-only checks
 
 ## History
 - 2026-11-16 b8: created from the test-audit skill
@@ -20,3 +21,4 @@ Flag self-comparisons, source greps, call-shape assertions, expected values comp
 - 2026-11-16 b35: Sources line added from OpenClaw's test-writing guide
 - 2026-11-16 b35: Sources line added from the Code Maat repo
 - 2026-11-16 b38: Sources line from the test-audit ledger
+- 2026-11-16 b45: Sources line from BMAD-METHOD

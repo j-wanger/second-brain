@@ -11,6 +11,7 @@ Every stop check returns pass when the host's stop-hook-active flag is set, so a
 - notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md: when the stop-hook-active flag is set, the wrapper still runs the checks but exits 0 whatever the result, so the agent gets exactly one forced retry
 - notes/items/gh-mictx-spec-harness.md: hooks/claude_stop_guard.py, 30-second timeout, blocks only on unfinished tasks or an open decision; read, not run
 - notes/items/gh-bekirefeoglu-proof-of-green.md: blocks once, so an agent that cannot get green can finish by saying why; the note: a nudge, not proof, since a second stop leaves untested code
+- notes/items/gh-cyrusagents-cyrus.md: buildStopHook blocks the first stop on a dirty tree or unpushed commits with a reason; stop_hook_active lets the second through
 
 ## History
 - 2026-11-16 b14: created from claudekit
@@ -18,3 +19,4 @@ Every stop check returns pass when the host's stop-hook-active flag is set, so a
 - 2026-11-16 b35: Sources line added from the Evil Martians agent-hooks post
 - 2026-11-16 m-b35: History blocks from two lanes joined after the union merge
 - 2026-11-16 b44: Sources line added from proof-of-green
+- 2026-11-16 b45: Sources line from the Cyrus study

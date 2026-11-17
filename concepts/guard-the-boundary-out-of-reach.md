@@ -30,6 +30,14 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/claude-dev-blog-solving-code-review-at-anthropic.md: reviewer rules are read from the base branch, never from the change under review, so a change cannot rewrite its own reviewer's rules
 - notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md: run completion checks in the launcher after the agent exits, not as agent-side hooks or prompt text; a checker crash counts as failure (inferred)
 - notes/items/gh-betterleaks-betterleaks-issues-383.md: a scanner loading its config from the scanned folder lets scanned content set its own allowlist; run checker and config from a trusted checkout (the case to avoid)
+- notes/items/gh-electric-dragon-80000v-pi-cowboy.md: pi-cowboy merges agent branches into the main checkout with no review or CI gate (the case to avoid)
+- notes/items/gh-eunomia-bpf-actplane.md: tool-call guards see only a tool's arguments, so a git commit inside an earlier-written script passes; ActPlane holds rules over the whole process tree
+- notes/items/gh-eunomia-bpf-actplane.md: only ActPlane's BPF-LSM hook blocks before an action; its fallback can only report or kill afterwards
+- bound: notes/items/gh-eunomia-bpf-actplane.md: an OS-level guard stays bypassable: a custom git client evades name matching, and attaching late misses earlier history (unmeasured)
+- notes/items/gh-evilmartians-lefthook.md: any git hook is skipped by push --no-verify, and lefthook adds LEFTHOOK=0, so a hook check stays advisory (unmeasured)
+- notes/items/gh-evilmartians-lefthook.md: lefthook installs hooks through the common git dir so linked worktrees share one hook, and refuses when core.hooksPath is set (inferred)
+- notes/items/gh-k9i-0-ccpocket.md: CC Pocket lets agents push to main without asking; risky changes get only a same-family reviewer subagent (the case to avoid, unmeasured)
+
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
 - 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged; server-side enforcement as the positive case
@@ -106,3 +114,10 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b43: refined with the Claude Code team's code review post; statement unchanged
 - 2026-11-16 b44: refined with the rulestack rule vs hook post; push-deny-rule-missed-spellings (evidence+) attached; statement unchanged
 - 2026-11-16 b44: refined with betterleaks issue 383; statement unchanged
+- 2026-11-16 b45: Implementations line from the pi-cowboy study; statement unchanged
+- 2026-11-16 b45: Implementations line from the ActPlane study (tool-layer gap)
+- 2026-11-16 b45: Implementations line from the ActPlane study (pre-action hook)
+- 2026-11-16 b45: bound from the ActPlane study; statement unchanged
+- 2026-11-16 b45: Implementations line from the lefthook study (skippable hook)
+- 2026-11-16 b45: Implementations line from the lefthook study (common-dir install)
+- 2026-11-16 b45: Implementations line from the CC Pocket study; statement unchanged

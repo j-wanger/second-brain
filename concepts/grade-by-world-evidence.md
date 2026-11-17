@@ -31,6 +31,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md: guard experiments scored by file state, the hook's own log and the transcript, never the model's summary
 - notes/items/gh-2akouwu-reverify.md: the model proposes, deterministic tools decide; no model claim about a binary counts until a tool has checked it against the artifact
 - notes/items/gh-azimuth-labs-git-agent-trace-integrity.md: native tool-calling agents leave almost no final narration, so claim checks on narration have little to check; checks reading edits still apply (the authors' statement)
+- notes/items/gh-failproofai-failproofai.md: failproofai's turn-end gates are plain git and gh checks: commit, push, PR, no conflicts and CI green before the agent may stop (unmeasured)
+
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
 - 2026-11-15 b2: supports relation to independent-verifier turned into parent (the agent's account is the maker judging itself); statement cut to what it adds
@@ -122,3 +124,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b44: hook-injection-silent-no-op (evidence+) attached from Claude Code issue 89733; statement unchanged
 - 2026-11-16 b44: require-tests-rule-checked-words (evidence+) attached from the hookify plugin; statement unchanged
 - 2026-11-16 b44: refined with agent-trace-integrity; claim-vs-trace-four-verdicts, last-test-run-before-claim and match-claimed-counts-to-tool-results (technique) attached; statement unchanged
+- 2026-11-16 b45: Implementations line from the failproofai study; statement unchanged

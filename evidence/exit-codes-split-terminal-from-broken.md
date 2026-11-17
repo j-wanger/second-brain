@@ -13,3 +13,8 @@ Give a waiting tool distinct exit codes: settled, a terminal state that needs ac
 ## History
 - 2026-11-16 b38: created from shepherd-pr
 - 2026-11-16 b44: Sources line added from betterleaks issue 347
+- notes/items/gh-gitleaks-gitleaks-issues-2129.md: a secret scanner's default exit code for leaks found equals its code for a real error, so a wrapper cannot tell found from broke
+
+## History
+- 2026-11-16 b38: created from shepherd-pr
+- 2026-11-16 b45: Sources line from the gitleaks issue 2129 study
