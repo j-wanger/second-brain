@@ -33,6 +33,8 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - sources/repos/MSR-Orchard__execcritic.md: ExecCritic counts a run only from persisted artifacts, not a live process, keeps the full denominator, and reports gate passes, official outcomes and infrastructure errors as separate buckets (unmeasured)
 
 - sources/repos/Homy-Xu__MemTrace.md: eval receipts record launcher, provider, container and evaluator failures as infrastructure-or-agent failure, never a model score; reruns and regrades stay distinct provenance (unmeasured)
+- sources/repos/PointFiveLabs__ai-efficiency-benchmark.md: tasks, arms, judges, metrics and decision rules are frozen before any spend, the holdout stays unread until conclusions are frozen, and no system is tuned during the campaign (unmeasured)
+- sources/repos/Qijia-He__agent-budget-control.md: execution verdicts give a crashed sandbox subprocess its own infra_error label, retried or dropped rather than counted against the model (unmeasured)
 ## History
 - 2026-11-15 b3: created from Ouroboros
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
@@ -99,3 +101,5 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b97: unresolved-scored-as-penalty and rerun-only-invalid-runs (technique) attached from AsynCodeBench; statement unchanged
 - 2026-11-17 b97: prereg-then-scan-variant-workspaces (technique) attached from open-agent-harness; statement unchanged
 - 2026-11-17 b98: refined with the ExecCritic repo study; statement unchanged
+- 2026-11-17 b102: refined with the PointFive context-optimization benchmark; statement unchanged
+- 2026-11-17 b102: refined with the agent-budget-control repo; statement unchanged

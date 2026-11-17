@@ -23,6 +23,7 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench gives the judge a per-checkpoint evidence pack; it may cite only admissible evidence IDs, and code gates admissibility, ordering and completeness
 - notes/items/arxiv-org-abs-2608-18167.md: proposed by the note: a must-fix finding stands unless the rebuttal cites code or a test run that refutes it, so a confident uncited rebuttal cannot make a reviewer drop a real bug (unmeasured)
 - notes/items/gh-google-elephant-goldfish-model.md: an author contesting a review finding must cite a file the reviewer could read; counter-evidence outside those files goes to the human (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a stop-condition judge must quote transcript text, returns not met on insufficient or possibly truncated evidence, and treats the worker's claim that a goal is impossible as evidence, not proof (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as a child of derived-knowledge-checkable-against-origin
@@ -58,3 +59,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-17 b68: refined with Elephant-Goldfish Model; statement unchanged
 - 2026-11-17 b72: category-questions-answered-with-cited-ranges (technique) attached from Dockerless; statement unchanged
 - 2026-11-17 b95: isolated-analyst-cites-message (technique) attached from the dsh-harness-evolution repo study; statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged

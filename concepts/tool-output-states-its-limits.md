@@ -40,6 +40,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: list tools paginate at 20, bodies cut at 10000 characters end with a truncated marker, and a truncated result names which limits were reached (unmeasured)
 - sources/repos/Intelligent-CAT-Lab__Agent-Planner.md: LivePlan shows the advisor any observation over 5000 characters as its first and last 2500 with a truncated marker between
 - sources/repos/JonathanGabor__evilgenie_inspect.md: bash and python tool output is middle-truncated to 3000 characters, head and tail kept, the budget halved between stdout and stderr when both appear
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a truncated tool result is followed by a notice to paginate or filter, else tell the user results may be incomplete; truncated file reads are retried in smaller chunks (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -77,3 +78,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b90: refined with the chrome-devtools-mcp repo; statement unchanged
 - 2026-11-17 b96: refined with the LivePlan repo; statement unchanged
 - 2026-11-17 b96: refined with the evilgenie_inspect repo; statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged

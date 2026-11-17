@@ -26,6 +26,7 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - notes/items/arxiv-org-abs-2503-21557.md: debug-gym's trust note says agents can special-case visible tests, so grading uses hidden tests (unmeasured)
 - sources/repos/AgentToolkit__toolguard.md: ToolGuard writes tests from the spec's examples, then revises each guard until those tests pass, up to 5 rounds (unmeasured)
 - sources/repos/MITIBM-FastCoder__PerfAgent.md: PerfAgent repo: in-loop validation runs only tests whose coverage overlaps the change, via testmon force-select, and returns failures to the agent; the full suite is not part of the loop
+- sources/repos/PromtEngineer__context-rot-lab.md: the grader copies hidden tests into the workspace only after the run, so an agent passing every visible test can still be caught shipping the bug (unmeasured)
 
 ## History
 - 2026-11-16 b13: created from the SWE-bench test-overfitting study, as a child of self-correction-needs-external-signal (adds that the signal used to stop the loop cannot also judge it)
@@ -60,3 +61,4 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - 2026-11-17 b86: refined with the ToolGuard repo note; statement unchanged
 - 2026-11-17 b98: refined with the PerfAgent repo study; statement unchanged
 - 2026-11-17 b98: hidden-test-output-only-repair (technique) attached from the ExecCritic repo; statement unchanged
+- 2026-11-17 b102: refined with the context-rot-lab repo note; statement unchanged

@@ -1,0 +1,18 @@
+---
+name: Consent counts only when it names the dangerous step
+aliases: [naming the outcome is not consent to the means, consent binds at the shipping step]
+kind: principle
+parent: null
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+relations:
+  - {to: scope-permission-wording, type: overlaps, why: "shared: approval must be specific to the action; differs: that one is how the operator words which actions need approval, this one is what in the user's words counts as granting it"}
+  - {to: content-keeps-its-trust-tier, type: supports, why: "only the user's own message can name the step; relayed or tool text never counts as that consent"}
+---
+Count a user's words as consent to a dangerous action only if they name what makes it dangerous, not just the outcome it serves. Consent to a preparatory step does not carry to the later step that ships its result.
+
+## Implementations
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: an autonomous-action security monitor requires the must-name item to be the parameter that makes the action dangerous, and applies the bar at the step that ships or externalizes the result (unmeasured)
+
+## History
+- 2026-11-17 b102: created from the Claude Code system-prompts archive's security-monitor prompt

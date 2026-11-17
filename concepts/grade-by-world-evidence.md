@@ -71,6 +71,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/K9i-0__ccpocket.md: a long-running goal's 'complete' is shown as the agent's own record; the client states it does not verify the outcome independently (unmeasured)
 
 - sources/repos/Human-Agent-Society__reef.md: an agent's rules file says to judge a step by something that differs when the behaviour is right, not by exit zero or a 200, and that sandbox trials always taking the fallback branch show nothing (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a coordinator treats a worker's summary as what it intended, not what it did, and checks the actual diff before relaying success (unmeasured)
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
 - 2026-11-15 b2: supports relation to independent-verifier turned into parent (the agent's account is the maker judging itself); statement cut to what it adds
@@ -227,3 +228,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b94: refined with the WitnessGym repo note; statement unchanged
 - 2026-11-17 b95: refined, Implementations line from the Reef repo study
 - 2026-11-17 b97: refined with ccpocket; statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged

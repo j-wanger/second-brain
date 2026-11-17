@@ -18,6 +18,7 @@ Applied to records that grading or audit read: trust only those written where th
 - bound: notes/items/arxiv-org-abs-2609-30266.md: records written by tools but stored where the agent runs as the same OS user guard only against honest mistakes, not deliberate forgery
 - notes/items/gh-nolabs-ai-nono.md: an append-only audit log gives each event a sequence number, rolling chain hash and Merkle leaf, with a summary committing to count, chain head and root; tamper-evidence only, the case the statement says does not prove completeness, since where the log sits is not stated
 - notes/items/arxiv-org-abs-2608-23670.md: trace replay fitness cannot show a trace is genuine: forged traces with matching bigrams replay cleanly (stated limit, unmeasured)
+- sources/repos/PrimeFoldTools__Andon.md: the defect ledger argues no content check separates honest evidence from a self-alibi when the agent writes both claim and evidence, so the lever is the channel (unmeasured)
 
 ## History
 - 2026-11-16 b63: created from the trace-tampering paper, as a child of grade-by-world-evidence (adds that the record grading reads must itself sit out of the agent's reach)
@@ -27,3 +28,4 @@ Applied to records that grading or audit read: trust only those written where th
 - 2026-11-17 f-b63: nono line marked tamper-evidence only (verifier b63, log 9786): the note does not say the log sits out of the agent's reach; statement unchanged
 - 2026-11-17 b75: refined with the agent-trace automata paper; statement unchanged
 - 2026-11-17 b98: protected-group-score-log (technique) attached from the METR task-standard repo study; statement unchanged
+- 2026-11-17 b102: refined with the Andon repo study; statement unchanged

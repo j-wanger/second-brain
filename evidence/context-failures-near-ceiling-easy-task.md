@@ -9,6 +9,8 @@ On one easy coding task, poisoned notes, clashing corrections, 60K or 145K token
 
 ## Sources
 - notes/items/gh-promtengineer-context-rot-lab.md: near ceiling, 5 runs per cell; the log cells cannot be rerun from the repo
+- sources/repos/PromtEngineer__context-rot-lab.md: README and results_final.txt; the one 4/5 cell, 27B at about 60K tokens, failed the no-legacydb check, not the retry checks
 
 ## History
 - 2026-11-16 b60: created from the context-rot-lab repo study
+- 2026-11-17 b102: Sources line from the context-rot-lab repo note (sources/repos path)

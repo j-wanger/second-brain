@@ -52,6 +52,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/BerriAI__litellm.md: the gateway counts each session's LLM calls in an atomic Redis counter (TTL 3600 s) and returns 429 past max_iterations, outside the agent loop
 - sources/repos/CapeOfGoodCode__prepush-ci.md: the loop runtime sleeps the whole fleet at 90% of plan usage windows; idle wakes exit early, one item per wake, a third reject escalates to the human (unmeasured)
 - sources/repos/JetBrains-Research__the-complexity-trap.md: when the per-instance API call limit is spent, the summarizer is skipped and a placeholder checkpoint is inserted, so summarizing cannot overrun the budget (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a self-paced loop ends unless each tick re-arms its own wakeup, flagging no-op ticks; event monitors wake it early and the wakeup is a fallback heartbeat (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -156,3 +157,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b96: refined with the complexity-trap repo; statement unchanged
 - 2026-11-17 b97: hop-count-breaker (technique) attached from agent-autoloop; statement unchanged
 - 2026-11-17 b97: review-loop-ends-on-repeat-class (technique) attached from open-agent-harness; statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged

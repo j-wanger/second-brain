@@ -8,6 +8,8 @@ Report a test selector's recall over the runs where it actually selected, becaus
 
 ## Sources
 - notes/items/gh-pramodbasavarajmenasi-siftwise.md: the shadow-mode report
+- sources/repos/PramodBasavarajMenasi__siftwise.md: docs/eval-methodology.md selective-only figures
 
 ## History
 - 2026-11-16 b38: created from siftwise
+- 2026-11-17 b102: Sources line from the siftwise repo study

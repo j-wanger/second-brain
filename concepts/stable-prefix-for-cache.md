@@ -21,6 +21,7 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - notes/items/arxiv-org-abs-2601-06007.md: the note infers that mid-session content appended as a new message keeps the cached prefix, while editing the system prompt, tool list or earlier turns breaks it (unmeasured)
 - notes/items/openai-com-index-better-prompt-caching-for-gpt-6.md: OpenAI's caching guide lists what breaks the prefix (model, tool names, descriptions, schemas and order, output schema, reasoning effort, verbosity, compaction, earlier content); routing hashes the first tokens, tool definitions included
 - notes/items/manus-im-blog-context-engineering-for-ai-agents-lessons-from-building-manus.md: Manus designs its loop around the KV-cache (no timestamp at the top, append-only context, deterministic JSON, manual cache breakpoints), citing $0.30 against $3 per million input tokens cached versus uncached (practitioner rule, unablated)
+- sources/repos/Qin-sor__agent-context-lab.md: the study's rule: any prefix rewrite, a volatile system-prompt value or a compaction, pays a cache rebuild, so price cache hits in and compact rarely and fully near the hard limit
 ## History
 - 2026-11-16 b61: created from Manus's context-engineering post; cache techniques sat under keep-loaded-context-small with no idea stating prefix stability
 - 2026-11-16 b66: refined with OpenAI's GPT-6 prompt caching guide; statement unchanged
@@ -32,3 +33,4 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-17 f-b81: CliffCompaction line cut to the re-prefill cost (verifier b81, log 12320): the threshold trigger is the cliff-compaction-at-threshold technique; cliff-compaction-cheaper-same-score moved to keep-loaded-context-small (log 12327); statement unchanged
 - 2026-11-17 b87: refined with the aider repo note; statement unchanged
 - 2026-11-17 b88: refined with the Phoenix repo; statement unchanged
+- 2026-11-17 b102: refined with the agent-context-lab repo note; statement unchanged

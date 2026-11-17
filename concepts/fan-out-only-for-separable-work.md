@@ -37,6 +37,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - sources/repos/Ark0N__Codeman.md: a 9-agent planning pipeline (4 parallel analysts, synthesis, verifier, optimizer) was cut to an optional research agent and one planner; the optimizer's output had been ignored anyway (unmeasured)
 - sources/repos/EveryInc__compound-engineering-plugin.md: subagents get file paths, not contents, and bulk evidence goes to a scratch dossier so the orchestrator carries only a gist; passing contents inflates every subagent prompt (unmeasured)
 - sources/repos/GAIR-NLP__OpenSWE.md: OpenSWE's analyser is told the retrieval sub-agent is expensive and to call it only when information needed for the fix is clearly missing (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: fork a context-inheriting copy when the intermediate tool output is not worth keeping, judged by whether the output is needed again, not task size; reading the fork mid-flight defeats it (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -66,3 +67,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 f-b84: Claim Plane line removed and static-admission-matched-serial attached as evidence+ instead (verifier b84, log 12820): the line carried a measured result already stored as that finding; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b94: refined with the OpenSWE repo note; statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged

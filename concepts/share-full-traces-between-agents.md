@@ -28,6 +28,7 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - notes/items/code-claude-com-docs-en-agent-teams.md: a spawned teammate loads project instructions, MCP servers, skills and the lead's spawn prompt, but not the lead's conversation history (the case to avoid, unmeasured)
 - sources/repos/Arize-ai__phoenix.md: a subagent gets only a task message in a fresh context, so the caller is told to pass IDs, time ranges and other details explicitly (the message-only design; the case to avoid, unmeasured)
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit's attached-delegation pattern attaches the requester's exact words and tool outputs verbatim; the sub-agent trusts the attachment over any retelling and reports contradictions (unmeasured)
+- sources/repos/Qijia-He__agent-budget-control.md: escalation to the strong model is a cold restart with the plain prompt and no error context; a variant showing the weak model's code and error is kept only as an experiment (unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from Cognition's multi-agent posts (verifier b9: trace sharing is a separate claim from single-writer-agents); the trace-sharing Implementations line and the clean-context bound moved here from single-writer-agents
@@ -49,3 +50,4 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-17 b88: refined with the Phoenix repo; statement unchanged
 - 2026-11-17 f-b88: verifier b88 (log 13195): Phoenix message-only subagent handoff line marked the case to avoid; statement unchanged
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
+- 2026-11-17 b102: refined with the agent-budget-control repo; statement unchanged

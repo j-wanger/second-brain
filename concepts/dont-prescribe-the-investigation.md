@@ -18,6 +18,7 @@ Prescribing how a capable model works a problem (fixed procedures, stages, role 
 - notes/items/arxiv-org-abs-2509-25873.md: Lita argues a minimal agent (few tools, a short brief, no workflow block) shows a model's real coding ability, while heavy prompts carry benchmark hints and workflows hide model weakness (unmeasured claim)
 - bound: notes/items/arxiv-org-abs-2509-25873.md: the authors report minimal agents failing at the first step where workflow systems succeed (no numbers given)
 - sources/repos/ASSERT-KTH__agentic-evals-lab.md: an RL repair trainer has shaping rewards for shell habits (ls early, search within 10 commands) but leaves them commented out and rewards the diff alone (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a sub-agent briefing prompt gives lookups the exact command but investigations only the question, since prescribed steps become dead weight when the premise is wrong (unmeasured)
 
 ## History
 - 2026-11-16 b61: created from arXiv 2610.35767; partial overlap with scaffolding-expires-with-the-model; no hub names harness structure capping a capable model
@@ -30,3 +31,4 @@ Prescribing how a capable model works a problem (fixed procedures, stages, role 
 - 2026-11-17 b81: step-plan-category-best-for-gpt (evidence-) attached from the AGENTS.md instruction-categories study; statement unchanged, since it says only that prescribing can do worse
 - 2026-11-17 f-b78: naming-target-path-hurt-most detached (verifier b78, log 11980); statement unchanged
 - 2026-11-17 b86: refined with agentic-evals-lab; statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged

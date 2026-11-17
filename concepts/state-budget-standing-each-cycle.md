@@ -13,8 +13,10 @@ Tell an agent working under a fixed budget, in each cycle's prompt, where it sta
 ## Implementations
 - notes/items/arxiv-org-abs-2403-17134.md: RepairAgent's bug-repair loop, which runs within a 40-cycle budget; the per-cycle line is the technique budget-line-each-cycle
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit's return-echo pattern appends up to six lines of state (open item ids, counts, last action) to every tool return, since advice to re-read a worksheet decays (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: remaining token and dollar budgets are injected as reminders; a memory-extraction agent under a turn budget is told to batch all reads in turn 1 and all writes in turn 2 (unmeasured)
 
 ## History
 - 2026-11-16 f-fix-b59: created (verifier fix-b59, log 9721; verifier b58, log 8872): budget-line-each-cycle sat on learn-the-context-policy, which both sides called wrong, with a store_gap that no idea covers telling an agent each cycle where it stands against its work budget; PROCESS makes that outcome new
 - 2026-11-17 b95: reinject-state-every-call (technique) attached from the Reef repo study; statement unchanged
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged

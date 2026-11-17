@@ -26,6 +26,7 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 
 - sources/repos/BerriAI__litellm.md: triage prompt says null when in doubt: false flags cost a maintainer more than misses (unmeasured)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: a missing service must fail the local check, never skip tests, or pull request CI skips unchecked code (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: when many synced memory files vanish from disk at once, sync withholds all shared deletions, reading it as a wiped folder rather than intent (unmeasured)
 ## History
 - 2026-11-16 b64: created (partial, overlaps guard-fails-closed) from the DeFlaker study note; no existing idea states the direction-of-approximation choice
 - 2026-11-16 b64: fail-open-restore-then-check (technique) attached from the actions/cache study; statement unchanged
@@ -42,3 +43,4 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-17 f-m-b87: verifier m-b87 (log 13500): litellm line again reports a prompt instruction and names the maintainer, and prepush-ci line again carries its 'must' rule and consequence (CI skips unchecked code), both lost in the m-b87 trim; reworded to fit the 250-word cap; statement unchanged
 - 2026-11-17 b97: advisory-call-breaker-never-blocks (technique) attached from open-agent-harness; statement unchanged
 - 2026-11-17 b98: refined with the METR inspect-agents repo study; statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
