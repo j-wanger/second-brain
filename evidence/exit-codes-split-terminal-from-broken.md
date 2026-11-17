@@ -8,6 +8,8 @@ Give a waiting tool distinct exit codes: settled, a terminal state that needs ac
 
 ## Sources
 - notes/items/gh-prime-radiant-inc-shepherd-pr.md: exits 0, 3, 1 and 2 in pr-settle.py
+- notes/items/gh-betterleaks-betterleaks-issues-347.md: a secret scanner exits 1 for both findings and tool errors; the proposal is 0 clean, 2 findings, 1 error, documented and tested
 
 ## History
 - 2026-11-16 b38: created from shepherd-pr
+- 2026-11-16 b44: Sources line added from betterleaks issue 347

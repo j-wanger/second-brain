@@ -80,3 +80,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b43: evidence attached from the Claude Code agent view docs; statement unchanged
 - 2026-11-16 b43: evidence attached from the Claude Code hooks reference; statement unchanged
 - 2026-11-16 b43: refined with Cursor's scaling-agents post; statement unchanged
+- 2026-11-16 b44: restated-claims-trigger-fresh-session attached from the reverify repo; statement unchanged
+- 2026-11-16 b44: ranked-expiring-status-evidence (technique) attached from Agent of Empires; statement unchanged
+- 2026-11-16 b44: fix-rounds-breed-next-findings (evidence+) and one-review-round-then-ship (technique) attached from Claude Code issue 78346; statement unchanged
+- 2026-11-16 b44: standing-order-safeguards (technique) attached from agent-deck; statement unchanged

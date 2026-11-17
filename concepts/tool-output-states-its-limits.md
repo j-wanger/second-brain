@@ -35,3 +35,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-16 b36: status-signals-labelled-by-source (technique) attached from Codeman; statement unchanged
 - 2026-11-16 b36: refined with gitleaks #2218 (counted line; the Letta line moved into it and one gloss shortened for room, wording only); range-scan-silent-scope-gaps (evidence+) attached; statement unchanged
 - 2026-11-16 b43: evidence attached from the Claude Code agent view docs; statement unchanged
+- 2026-11-16 b44: not-logged-distinct-from-empty (technique) attached from agent-trace-integrity; statement unchanged

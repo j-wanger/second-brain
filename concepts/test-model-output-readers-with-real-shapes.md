@@ -15,3 +15,4 @@ Applied to testing the code that consumes model output: such code is often under
 
 ## History
 - 2026-11-16 b42: created from the LLM-dependent harness testing paper as a child of answers-code-reads-go-through-typed-tools (adds: how to test the reading code, with contract-faithful fakes)
+- 2026-11-16 b44: hook-factory-drifted-from-schema (evidence+) and contract-test-per-hook-event (technique) attached from the hookify plugin; statement unchanged

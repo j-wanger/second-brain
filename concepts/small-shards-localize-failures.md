@@ -20,6 +20,7 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - bound: notes/items/ona-com-stories-knip-automation.md: per-change review and CI cost does not shrink with diff size, so very small changes lower time per change without raising throughput (inferred)
 - bound: notes/items/tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck.md: batching, bisection and speculative merge groups pay at hundreds of changes a day, not at tens where batching conflicts with per-change review (inferred)
 - notes/items/uber-com-us-en-blog-ai-code-cleanup.md: any failed check abandons the generated change before a person sees it, rather than patching it (unmeasured)
+- notes/items/doi-org-10-1145-3302424-3303970.md: batching many changes into one CI run fails more as batches grow and needs someone to split failing batches (unmeasured in the note)
 
 ## History
 - 2026-11-16 b12: created from Sourcegraph's large-scale changes post (Google SWE book ch. 22); no idea covers splitting one change to attribute failures
@@ -32,3 +33,5 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - 2026-11-16 b40: refined and bounded with Ona's Knip automation post; one-root-finding-per-change (technique) attached; statement unchanged
 - 2026-11-16 b40: bounded with Tian Pan's merge-queue post; statement unchanged
 - 2026-11-16 b40: refined with Uber's AutoClean post (overflow line); statement unchanged
+- 2026-11-16 b44: refined with the SubmitQueue paper; statement unchanged
+- 2026-11-16 b44: bisect-then-repeat-suspect (technique) attached from Dropbox's Athena post; statement unchanged

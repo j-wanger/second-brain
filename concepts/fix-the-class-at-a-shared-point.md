@@ -17,3 +17,4 @@ When one failure class recurs across many cases, fix it once at the shared point
 ## History
 - 2026-11-16 b37: created from Node's test/common/tmpdir.js; no idea covered fixing a recurring class at a shared point
 - 2026-11-16 b43: evidence attached from Lam et al. 2020 (flaky-test reruns); statement unchanged
+- 2026-11-16 b44: root-cause-without-location-sweep (technique) attached from Claude Code issue 78346; statement unchanged

@@ -110,3 +110,6 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 4 lane count line(s) merged into one
 - 2026-11-16 m-b39: count line rebuilt from the fix lane's 27 entries (mu removal and 'equivalence' kept; 'avoid)' and Stripe 'code autofixes first' glosses restored after the code merge cut them) plus the 5 b39-b41 entries, duplicate alexitc entry once; b39 Piranha gloss shortened for room; statement unchanged
 - 2026-11-16 b43: evidence attached from Lessons Outlive Their Failures; statement unchanged
+- 2026-11-16 b44: presubmit-pass-predicts-landing (evidence+) attached; statement unchanged
+- 2026-11-16 b44: duration-models-missed-badly (evidence+) attached from the NudgeBot paper; statement unchanged
+- 2026-11-16 b44: tier-turns-before-waking (technique) attached from agent-deck; statement unchanged

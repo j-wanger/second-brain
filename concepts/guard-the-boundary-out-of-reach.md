@@ -28,6 +28,8 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/chromium-googlesource-com-chromiumos-repohooks-refs-heads-main-blocked-terms-txt.md: a ' nocheck' line suffix lets the author of the scanned text, or any agent, skip the check; keep exemptions in reviewed config (avoid)
 - notes/items/chromium-googlesource-com-chromiumos-repohooks-refs-heads-main-blocked-terms-txt.md: repo upload --no-verify skips every client-side check, so CI or the landing tool stays the real check (inferred)
 - notes/items/claude-dev-blog-solving-code-review-at-anthropic.md: reviewer rules are read from the base branch, never from the change under review, so a change cannot rewrite its own reviewer's rules
+- notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md: run completion checks in the launcher after the agent exits, not as agent-side hooks or prompt text; a checker crash counts as failure (inferred)
+- notes/items/gh-betterleaks-betterleaks-issues-383.md: a scanner loading its config from the scanned folder lets scanned content set its own allowlist; run checker and config from a trusted checkout (the case to avoid)
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
 - 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged; server-side enforcement as the positive case
@@ -102,3 +104,5 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b43: refined with Dependable Agents Need Hard and Fuzzy Rules; models-breached-rules-guard-held, exhaustive-guard-conformance-test and guard-misread-rule-edge (evidence-, a limit the statement does not deny) attached; statement unchanged
 - 2026-11-16 b43: refined with ChromiumOS repohooks; scan-commit-metadata-too attached; statement unchanged
 - 2026-11-16 b43: refined with the Claude Code team's code review post; statement unchanged
+- 2026-11-16 b44: refined with the rulestack rule vs hook post; push-deny-rule-missed-spellings (evidence+) attached; statement unchanged
+- 2026-11-16 b44: refined with betterleaks issue 383; statement unchanged

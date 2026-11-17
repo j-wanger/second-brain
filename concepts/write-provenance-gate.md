@@ -36,3 +36,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-16 b31: refined with Hermes Agent; statement unchanged
 - 2026-11-16 b34: Implementations line from the on-call kit; statement unchanged
 - 2026-11-16 b37: refined with Open-Inspect background agents; statement unchanged
+- 2026-11-16 b44: checked-facts-ledger-not-summary attached from the reverify repo; statement unchanged

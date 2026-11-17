@@ -29,6 +29,9 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck.md: cut shared generated files every lane rewrites, so lanes touching disjoint files invalidate each other less (unmeasured)
 - notes/items/gh-ark0n-codeman.md: many agents share one checkout and rules such as never staging everything compensate; a worktree per lane is sounder (the note's view; the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2610-10263.md: once lanes stop writing generated files, one named place builds them and the land check reads that output (inferred from overwrite classes, unmeasured)
+- notes/items/doi-org-10-1145-3302424-3303970.md: derived output can clash when its inputs do not, so two cleanly merging changes may collide in a generated file; run derived-output checks on the merged tree (unmeasured)
+- notes/items/doi-org-10-1145-3302424-3303970.md: under a shared-target conflict definition, a file every parallel change rewrites makes every pair conflict, so stop committing it (the note's inference)
+- notes/items/doi-org-10-1145-3302424-3303970.md: skipping merge CI for file-disjoint changes is sound only with a hermetic target graph; when tests read the live repository, disjoint files do not mean independent results (unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -50,3 +53,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 f-b38: towncrier Implementations line removed (verifier b38, log 5283): the same mechanism is stored as the technique per-change-fragments-compiled-once
 - 2026-11-16 f-m-b35: Codeman entry unfolded back to its full line (verifier m-b35, log 5397: lines past the first 8 are not counted, so no fold was needed); statement unchanged
 - 2026-11-16 b43: refined with the dynamic-concurrency study; statement unchanged
+- 2026-11-16 b44: refined with the SubmitQueue paper; main-green-half-before-merge-queue, conflict-rate-grows-with-concurrency (evidence+) and count-red-merges-of-green-parents (technique) attached; statement unchanged

@@ -57,3 +57,4 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 b43: evidence attached from Lessons Outlive Their Failures; statement unchanged
 - 2026-11-16 b43: evidence attached from Chromium's commit-queue doc; statement unchanged
 - 2026-11-16 b43: evidence attached from ChromiumOS repohooks; statement unchanged
+- 2026-11-16 b44: quarantine-pile-doubled (evidence+) attached from Dropbox's Athena post; statement unchanged

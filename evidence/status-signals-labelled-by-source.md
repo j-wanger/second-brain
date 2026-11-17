@@ -13,3 +13,9 @@ Split an agent's status signals by source: states posted by the agent's own hook
 ## History
 - 2026-11-16 b36: created from Codeman
 - 2026-11-16 b43: Sources line from the Claude Code agent view docs; statement unchanged
+- notes/items/gh-asheshgoplani-agent-deck.md: status comes from the agents' own lifecycle hooks; pane scraping is only the fallback, which the README calls occasionally wrong (22k source and 33k test lines)
+- conflicts with: ranked-expiring-status-evidence
+
+## History
+- 2026-11-16 b36: created from Codeman
+- 2026-11-16 b44: Sources line added from agent-deck; conflicts-with line for ranked-expiring-status-evidence (Agent of Empires ranks screen evidence above hooks)

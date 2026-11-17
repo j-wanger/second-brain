@@ -28,6 +28,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/arxiv-org-abs-2610-17724.md: stop asking a worker for claims a tool can produce; the launcher records the tip, each check command and its exit code (inferred, unmeasured)
 - notes/items/arxiv-org-abs-2610-28683.md: when agents hold a merge gate's credentials, recompute the control per merge from platform records, never from logs the agents write
 - notes/items/claude-dev-blog-solving-code-review-at-anthropic.md: the agent must run something (tests, build, screenshot diff) and show the output before review, not claim completion
+- notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md: guard experiments scored by file state, the hook's own log and the transcript, never the model's summary
+- notes/items/gh-2akouwu-reverify.md: the model proposes, deterministic tools decide; no model claim about a binary counts until a tool has checked it against the artifact
+- notes/items/gh-azimuth-labs-git-agent-trace-integrity.md: native tool-calling agents leave almost no final narration, so claim checks on narration have little to check; checks reading edits still apply (the authors' statement)
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
 - 2026-11-15 b2: supports relation to independent-verifier turned into parent (the agent's account is the maker judging itself); statement cut to what it adds
@@ -114,3 +117,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b43: verifier-ablation-trace-mattered-most attached; statement unchanged
 - 2026-11-16 b43: refined with the merge-gate case study; recompute-merge-control-from-platform and told-no-action-worker-merged attached; statement unchanged
 - 2026-11-16 b43: refined with the Claude Code team's code review post; statement unchanged
+- 2026-11-16 b44: refined with the rulestack rule vs hook post; statement unchanged
+- 2026-11-16 b44: refined with the reverify repo; statement unchanged
+- 2026-11-16 b44: hook-injection-silent-no-op (evidence+) attached from Claude Code issue 89733; statement unchanged
+- 2026-11-16 b44: require-tests-rule-checked-words (evidence+) attached from the hookify plugin; statement unchanged
+- 2026-11-16 b44: refined with agent-trace-integrity; claim-vs-trace-four-verdicts, last-test-run-before-claim and match-claimed-counts-to-tool-results (technique) attached; statement unchanged

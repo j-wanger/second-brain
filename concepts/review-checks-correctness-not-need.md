@@ -17,3 +17,4 @@ Model reviewers and gates check whether code is correct, not whether it should e
 ## History
 - 2026-11-16 b12: created from the 13,671-lines-deleted post; no idea says review misses need (independent-verifier covers who checks, not what)
 - 2026-11-16 f-b12: statement scoped to model reviewers and gates (verifier b12: the source shows only AI reviewers and gates missing the premise and calls questioning it the human's job, so 'human or model' was unsupported); plan-time premise check kept
+- 2026-11-16 b44: plan-sanity-gate-polished-false-premises and plan-time-design-review-fewer-rounds (evidence+) attached from Claude Code issue 78346; statement unchanged

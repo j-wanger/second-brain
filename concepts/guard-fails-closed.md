@@ -25,6 +25,9 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - +6 more from lanes b39-b42 (listed without their own line): notes/items/kodus-io-en-ai-code-review-recall.md (limit: fail-open only where a human reads later); notes/items/arxiv-org-abs-2507-16459.md (pass stub and unguarded tools, avoid); notes/items/arxiv-org-abs-2603-00822.md; notes/items/gh-resharma-contextcov.md; notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md (newest-folder fallback when the session ID is missing; avoid, inferred); notes/items/stripe-dev-blog-selective-test-execution-at-stripe-fast-ci-for-a-50m-line-ruby-m.md
 - notes/items/arxiv-org-abs-2610-17724.md: a criterion still open at the verifier's budget end is unmet with reason evidence_missing; an unparseable checker reply counts as rejection
 - notes/items/code-claude-com-docs-en-hooks.md: hook guards fail open by default: any exit but 0 or 2, a timeout or bad JSON lets the action proceed; the block option skips stop hooks (avoid)
+- notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md: a hook setting, onFailure block, makes a crashing hook block rather than allow
+- bound: notes/items/gh-bekirefeoglu-proof-of-green.md: failing open on any internal error suits a convenience stop hook, not a guard that must block a push or land (the note's judgement)
+- notes/items/gh-betterleaks-betterleaks-issues-347.md: in a pre-push hook, a malformed ref line or non-hex id exits with the blocking code instead of being skipped (the note's rule, unmeasured)
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
 - 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also
@@ -118,3 +121,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b43: evidence attached from Chromium's commit-queue doc; statement unchanged
 - 2026-11-16 b43: evidence attached from ChromiumOS repohooks; statement unchanged
 - 2026-11-16 b43: refined with the Claude Code hooks reference; statement unchanged
+- 2026-11-16 b44: refined with the rulestack rule vs hook post; hook-exit-1-blocked-nothing (evidence+) attached; statement unchanged
+- 2026-11-16 b44: bounded with proof-of-green; statement unchanged
+- 2026-11-16 b44: refined with betterleaks issue 347; skipped-malformed-input-read-clean (evidence+) attached; statement unchanged
+- 2026-11-16 b44: pin-fail-closed-edge-with-broken-checker and injectable-exit-for-failure-tests (technique) attached from betterleaks issue 383; statement unchanged

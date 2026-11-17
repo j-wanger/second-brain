@@ -10,8 +10,10 @@ At stop, veto the agent's final answer when the turn edited code without fresh v
 - notes/items/arxiv-org-abs-2609-00006.md: Hermes agent/verification_stop.py, read by the note; default off; a targeted pass satisfies it, so tests outside the change are not forced
 - notes/items/gh-primefoldtools-andon.md: Andon's opt-in tool mode: a done-claim needs a passing allowlisted test run in the harness transcript with no edit after it
 - notes/items/gh-qybaihe-mu.md: mu's turn.completion decides mostly from harness facts: files edited and whether a command ran after the last edit
+- notes/items/gh-bekirefeoglu-proof-of-green.md: blocks turn end when code was edited and no passing test ran after the last edit, judged from recorded commands and real exit codes, never the agent's text
 
 ## History
 - 2026-11-16 b33: created from the Harness Engineering source study
 - 2026-11-16 b38: Sources line from Andon
 - 2026-11-16 b38: Sources line from mu
+- 2026-11-16 b44: Sources line added from proof-of-green

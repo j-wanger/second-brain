@@ -52,3 +52,4 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-16 f-b31: scheduled-tasks line gets back '(read from the binary, undocumented)' (verifier b31, log 4141: the b31 refine cut another source's provenance for room); MPBench line one word shorter, content kept; statement unchanged
 - 2026-11-16 f-m-b35: Stripe entry unfolded back to its full line, code (not the agent) runs the fetch (verifier m-b35, unlogged change in the m-b35 commit); UNCUT entry written out as a full line with its gloss unchanged so the counted line sits past the first 8; count +11 to +9; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
+- 2026-11-16 b44: reinject-rules-by-context-depth (technique) attached from Claude Code issue 89733; statement unchanged

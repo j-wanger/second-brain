@@ -31,3 +31,4 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - 2026-11-16 f-b31: refined with Basic Memory, moved from a Sources line on retrieval-gate-named-rejections (verifier b31, log 4085: a repo filter applies to the query's condition); statement unchanged
 - 2026-11-16 b40: three-week-history-window-best (evidence+) attached from Google's speculative testing paper; statement unchanged
 - 2026-11-16 b40: ground-dates-record-old-and-new (technique) attached from the mem0 repo; statement unchanged
+- 2026-11-16 b44: stamp-status-with-launch-generation (technique) attached from agent-deck; statement unchanged

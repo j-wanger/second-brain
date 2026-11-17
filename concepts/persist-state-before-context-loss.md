@@ -25,6 +25,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - notes/items/anthropic-com-engineering-multi-agent-research-system.md: the lead saves its plan to external memory because context truncates past 200k tokens; finished phases are summarized into memory before fresh subagents take over (unmeasured)
 - +1 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2608-11242.md (goal-shaped summaries drop side rules)
 - notes/items/code-claude-com-docs-en-hooks.md: after compaction, instruction files, rules, memory, skill descriptions and the plan reload from disk, but context hooks added earlier is only summarized
+- notes/items/gh-anthropics-claude-code-issues-89733.md: the harness re-injects the project rule file, unscoped rules and auto memory from disk after compaction, while context hooks added earlier is summarized away
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
 - 2026-11-15 b3: bounded with MPBench; statement unchanged; the forced write is also an injection channel
@@ -59,3 +60,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 b42: refined with the side-constraint compaction paper (counted line); statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 b43: refined with the Claude Code hooks reference; statement unchanged
+- 2026-11-16 b44: refined with Claude Code issue 89733; statement unchanged

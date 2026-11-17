@@ -1,0 +1,17 @@
+---
+name: Report the slow tail beside the median
+aliases: [P75 beside median, tail share of total time]
+kind: principle
+parent: null
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: no-weighted-composite-score, type: supports, why: "both say one summary number hides where the effect sits; there across task classes, here across a skewed distribution"}
+---
+When durations or costs are skewed, report a tail percentile and the tail's share of the total beside the median. A median-only target hides where most time goes, and the tail is what people complain about.
+
+## Implementations
+- notes/items/engineering-fb-com-2022-11-16-culture-meta-code-review-time-improving.md: Meta made P75 time in review its goal metric, not the median, since the median review took a few hours yet developers still complained
+
+## History
+- 2026-11-16 b44: created from Meta's code review time post; no idea covered summarising a skewed duration by its tail; tail-tracks-dissatisfaction and slowest-quarter-holds-most-hours attached

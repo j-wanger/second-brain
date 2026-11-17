@@ -95,3 +95,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
 - 2026-11-16 b43: refined with Chromium's commit-queue doc; blame-change-twice-with-pass-without, retry-whole-shard-same-config, many-failing-suites-skip-retry and flaky-tests-pile-up-at-tip attached; statement unchanged
 - 2026-11-16 b43: evidence attached from Lam et al. 2020 (flaky-test reruns); statement unchanged
+- 2026-11-16 b44: rerun-on-known-good-commit and flake-on-touching-commit-is-suspect (technique) attached from Dropbox's Athena post; statement unchanged

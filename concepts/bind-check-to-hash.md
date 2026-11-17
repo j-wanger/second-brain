@@ -74,3 +74,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b43: evidence attached from the merge-gate case study; statement unchanged
 - 2026-11-16 b43: bounded with Chromium's commit-queue doc; statement unchanged
 - 2026-11-16 b43: evidence attached from the Claude Code agent view docs; statement unchanged
+- 2026-11-16 b44: main-green-half-before-merge-queue, merge-queue-wait-near-oracle (evidence+) and speculative-merge-builds (technique) attached from the SubmitQueue paper; statement unchanged

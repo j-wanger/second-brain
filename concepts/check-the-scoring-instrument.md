@@ -145,3 +145,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b43: evidence attached from the merge-gate case study; statement unchanged
 - 2026-11-16 b43: evidence attached from CR-Bench-v2; statement unchanged
 - 2026-11-16 b43: evidence attached from When Do Summaries Become Instructions?; statement unchanged
+- 2026-11-16 b44: headline-from-blind-prior attached from the reverify repo; statement unchanged
+- 2026-11-16 b44: transcript-audit-recapture-inflation, byte-size-misreads-context-depth (evidence+) and count-compliance-by-tool-calls (technique) attached from Claude Code issue 89733; statement unchanged
+- 2026-11-16 b44: read-checker-exit-status-directly (technique) attached from betterleaks issue 347; statement unchanged
+- 2026-11-16 b44: claimed-fail-open-was-wrapper (evidence+) attached from betterleaks issue 383; statement unchanged

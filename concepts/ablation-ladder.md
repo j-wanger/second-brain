@@ -95,3 +95,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 m-b39: b40 lane count line folded into the existing count line (+22 to +23); statement unchanged
 - 2026-11-16 b43: evidence attached from When Do Summaries Become Instructions?; statement unchanged
 - 2026-11-16 b43: eval-every-chain-one-change-per-run attached from the fold-subagents post; statement unchanged
+- 2026-11-16 b44: drop-warm-up-window and randomise-by-interacting-clusters (technique) attached from the NudgeBot paper; statement unchanged

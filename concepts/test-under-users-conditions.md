@@ -1,0 +1,20 @@
+---
+name: Do not make the test environment kinder than the users'
+aliases: [CI kinder than production, environment fix hides a failure class]
+kind: principle
+parent: null
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: time-bound-measures-the-platform, type: bounds, why: "taking launches out of a timed window suits code under test, but a limit users meet on cold starts must still be tested, with injected slowness"}
+  - {to: open-output-over-multiple-choice, type: supports, why: "both score under the conditions of real use"}
+---
+Do not stop flakes by making the test environment kinder than the users' (a warm cache, a filesystem lacking a failure mode): CI then stops seeing failures users still hit. Fix the code, or inject the hard condition in tests.
+
+## Implementations
+- notes/items/gh-actions-runner-images-issues-14096.md: tests of time limits users meet on a cold first launch should inject slowness, not depend on a warm runner, so a warm-up step does not hide those limits (unmeasured)
+- notes/items/gh-actions-runner-images-issues-14096.md: moving CI work onto a filesystem without 8.3 short names would hide a recurring short-path failure class that users on the default filesystem still hit (the case to avoid, unmeasured)
+
+## History
+- 2026-11-16 b44: created from runner-images issue 14096; no idea covered environment fixes that hide a failure class from CI
+- 2026-11-16 b44: fast-leg-reproduces-slow-leg-class (technique) attached from Agent of Empires; statement unchanged

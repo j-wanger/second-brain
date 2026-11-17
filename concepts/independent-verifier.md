@@ -126,3 +126,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b43: evidence attached from the dynamic-concurrency study; statement unchanged
 - 2026-11-16 b43: review-agents-found-a-third-of-known-defects attached from CR-Bench-v2; statement unchanged
 - 2026-11-16 b43: evidence attached from the Claude Code team's code review post; statement unchanged
+- 2026-11-16 b44: flag-tamper-before-success-claim (technique) attached from agent-trace-integrity; statement unchanged
