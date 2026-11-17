@@ -22,6 +22,7 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - notes/items/gh-swe-bench-swe-bench.md: resolved only when every fail-to-pass test (the obligation) passes and no pass-to-pass test (the guard) breaks; a skipped fail-to-pass test fails, a skipped pass-to-pass test does not
 - notes/items/arxiv-org-abs-2610-06193.md: report a trigger rate beside each rule-compliance rate, since agents that do less work trigger fewer rules (unmeasured)
 - notes/items/engineering-fb-com-2022-11-16-culture-meta-code-review-time-improving.md: one goal metric (P75 time in review) paired with one guardrail (eyeball time), because speed can come from less scrutiny
+- notes/items/arxiv-org-abs-2603-17973.md: TDAD: coding agents are scored on whether they resolve the issue, so pass-to-pass regressions are measured as the guard beside resolution
 
 ## History
 - 2026-11-15 b3: created from the always-on agents survey
@@ -46,3 +47,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-16 b44: refined with Meta's code review time post; nudges-cut-review-time-guardrails-held (evidence+) attached; statement unchanged
 - 2026-11-16 b44: zero-weight-trivial-claims attached from the reverify repo; statement unchanged
 - 2026-11-16 f-m-b39: Evil Martians line removed again (verifier m-b39, missed item): f-b35 moved it to guard-fails-closed (log 4834), where it still is; the code merge brought it back
+- 2026-11-16 b51: refined with TDAD; impacted-test-feedback-cut-regressions (evidence+) attached; statement unchanged

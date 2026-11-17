@@ -417,3 +417,7 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - flaky-results-mislead-agents: only deterministic checks may resume a builder; a pass on rerun goes to the flake record, never to the builder
 - zero-count-bounds-the-rate: close a known-bug flake line only with clean runs sized to its rate, or by counting main runs on that leg since the fix
 - orphan-scan-before-removal: a read-only reachability probe over the code map found 7 unreached modules; a basename git grep cleared 5 (children spawned by path, a config imported only by a test), leaving 2 stranded (Sensenmann study).
+- judge-part-changes-by-whole-run: in 108 builder sessions test commands took 54% of wall time and runs over five minutes held 57% of narrower-run time, so the lever is run length: cap or flag wide runs in the test tool, re-measure at the 2026-11-22 review first (from To Run or Not to Run).
+- find-pseudo-tested-methods: inside running test diets, stub a guarded function by hand and expect the kept safety test to go red; one that stays green does not pin that line (from Building to the Test).
+- cap-consecutive-blocks: a blocking quality nudge gets a consecutive-block cap and then degrades to advisory, never for push or land gates; calibrate its threshold from logged normal runs first (from LivePlan).
+- fix-the-flaky-head: per-file flake view from retained CI records of same-commit reruns: versions observed, versions flaked, last flaked commit, ranked with the denominator; no store, threshold or moving average (from Apple's flaky-test ranking).

@@ -17,6 +17,7 @@ Applied to the eval environment: decide what information the question permits an
 - notes/items/arxiv-org-abs-2610-21244.md: the task adapter owns observations, legal actions and scoring, so the harness cannot read hidden state or change the reward (unmeasured)
 - notes/items/gh-balanov-uncut.md: file tools check paths against the workspace root while the shell is unconfined, so the path check is not isolation (the case to avoid; README: not a sandbox)
 - +11 more like these: notes/items/arxiv-org-abs-2507-02825.md (locked archive; avoid); notes/items/gh-tintinweb-pi-subagents.md (shared host and network; avoid); notes/items/gh-dagger-container-use.md (privileged nesting; avoid); notes/items/gh-harbor-framework-terminal-bench-2.md (grading in agent's container; avoid); notes/items/gh-maximerobeyns-self-improving-coding-agent.md (experiment dir writable; avoid); notes/items/gh-metr-task-standard.md; notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md (file-name leak check; avoid); notes/items/gh-openai-codex.md (keyword denial heuristic); notes/items/gh-langchain-ai-open-swe.md (history ban by prompt only; avoid); notes/items/arxiv-org-abs-2607-24882.md (frozen at pre-fix commit); notes/items/dikrana-dev-blog-agent-memory-revisited.md (sealed git history; second-hand)
+- notes/items/arxiv-org-abs-2604-01687.md: CoEvoSkills enforces its verifier's independence by string-matching forbidden paths in its responses inside a shared container, which any unlisted path spelling gets past (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -62,3 +63,5 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b35: refined with Agent Memory, Revisited (counted line); one gloss shortened for room; statement unchanged
 - 2026-11-16 b38: shell-grammar-guard-arms-race (evidence+) attached from Andon; statement unchanged
 - 2026-11-16 b43: evidence attached from Lessons Outlive Their Failures; statement unchanged
+- 2026-11-16 b51: carry-only-workspace-between-checkpoints (technique) attached from SlopCodeBench; statement unchanged
+- 2026-11-16 b51: refined with CoEvoSkills; statement unchanged

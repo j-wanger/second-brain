@@ -99,3 +99,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 f-b40: entry from addyosmani-com-blog-audit-your-agent-files removed (verifier b40, log 5858): per-gene scoring is the note's plan for a project, not in the post; statement unchanged
 - 2026-11-16 f-b40: memory-papers-skip-raw-baseline (evidence+) attached from the Memory Tax paper (verifier b40, missed item); statement unchanged
 - 2026-11-16 b49: Implementations line from Self-Debugging; statement unchanged
+- 2026-11-16 b51: router-gain-came-from-handoff (evidence+) attached from Scrouting; statement unchanged

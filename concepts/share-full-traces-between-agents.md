@@ -30,3 +30,4 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-16 b27: refined with SessionFarmer; statement unchanged
 - 2026-11-16 b32: refined with the Meta-Harness repo; statement unchanged
 - 2026-11-16 b41: bounded with Anthropic's multi-agent research post (structured brief, and artifacts passed by reference); delegation-sufficiency-check (technique) attached; statement unchanged
+- 2026-11-16 b51: raw-trace-best-handoff (evidence+) and handoff-view-failure-modes (evidence-) attached from Handoff Debt; supports relation from the new score-resumption-after-handoff; statement unchanged

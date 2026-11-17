@@ -129,3 +129,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b48: refined with the pydevtools pre-commit bypass guide; statement unchanged
 - 2026-11-16 b50: refined with Agentic Rubrics (counted line); statement unchanged
 - 2026-11-16 f-b43: 2610-28683 line removed (verifier b43, log 6203): the same item is the attached technique recompute-merge-control-from-platform; statement unchanged
+- 2026-11-16 b51: handoff-as-historical-notes (technique) attached from Handoff Debt; statement unchanged
+- 2026-11-16 b51: handoffs-overclaimed-results (evidence+) attached from Building to the Test; statement unchanged
+- 2026-11-16 b51: fabricated-success-from-lock-in (evidence+) attached from Failure as a Process; statement unchanged
+- 2026-11-16 b51: replay-claim-then-strip (technique) attached from Scrouting; statement unchanged

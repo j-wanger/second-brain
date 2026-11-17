@@ -20,6 +20,7 @@ Rerun only the failing tests on the same code; a pass and a fail there is a flak
 - notes/items/research-google-pubs-speculative-testing-at-google-with-transition-prediction.md: verified culprits come from a rerun verifier; culprits blamed by few targets are dropped as noise
 - notes/items/engineering-atspotify-com-2019-11-test-flakiness-methods-for-identifying-and-dea.md: Spotify: per-commit failure records are fast but test a moving target; a flake passes and fails on the same code
 - notes/items/dropbox-tech-tech-2019-05-athena-our-automated-build-health-management-system.md: one pass after a fail at the same commit proves nondeterminism; ten reruns only prove a consistent break (the note's argument against Athena's ten retries)
+- notes/items/2020-icse-conferences-org-details-icse-2020-software-engineering-in-practice-2-m.md: count flakes only from same-commit reruns, since real regressions and their fixes also flip across commits
 
 ## History
 - 2026-11-16 b6: created from Google's flaky tests post
@@ -36,3 +37,4 @@ Rerun only the failing tests on the same code; a pass and a fail there is a flak
 - 2026-11-16 b40: Sources line from Google's speculative testing paper
 - 2026-11-16 f-b35: Sources line from Spotify's flaky-test post restored (verifier b35, log 4813: logged by b35 but absent from the file); Sources lines past the sixth are not counted against the cap; statement unchanged
 - 2026-11-16 b44: Sources line added from Dropbox's Athena post
+- 2026-11-16 b51: Sources line from Apple's flaky-test ranking paper; statement unchanged

@@ -17,3 +17,4 @@ Applied to defining done: before work starts, the maker proposes what done means
 
 ## History
 - 2026-11-16 b49: created from Anthropic's harness-design post; independent-verifier is the general case, this adds the contract fixed before work
+- 2026-11-16 b51: dual-executable-specs-before-build (technique) attached from CodeSpec; statement unchanged

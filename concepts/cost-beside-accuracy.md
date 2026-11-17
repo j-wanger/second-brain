@@ -89,3 +89,6 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b49: Implementations line, self-repair-modest-at-equal-budget and bootstrap-budget-curves from Is Self-Repair a Silver Bullet; statement unchanged
 - 2026-11-16 b49: Implementations line from Agentless; statement unchanged
 - 2026-11-16 b50: refined with SWE Context Bench; context-reuse-selection-mattered (evidence+) attached; statement unchanged
+- 2026-11-16 b51: blocking-test-runs-saved-cost-unevenly (evidence+) attached from To Run or Not to Run; statement unchanged
+- 2026-11-16 b51: in-loop-oracle-tripled-time (evidence+) attached from Building to the Test; statement unchanged
+- 2026-11-16 b51: browser-tool-raised-cost-not-reliability (evidence+) attached from the reasoning-effort study; statement unchanged

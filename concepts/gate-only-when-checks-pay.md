@@ -18,3 +18,4 @@ Applied to gating an expensive check with cheaper ones: it pays only when the ex
 ## History
 - 2026-11-16 b42: created from the Bayesian check-orchestration paper as a child of deterministic-baseline-first (adds: the gate pays only under stated cost and informativeness conditions)
 - 2026-11-16 f-b43: Chromium CQ opt-in depth line added (verifier b43, missed item); statement unchanged
+- 2026-11-16 b51: checklist-before-oracle-call (technique) attached from CoEvoSkills; statement unchanged
