@@ -33,6 +33,8 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - sources/repos/QoderAI__better-harness.md: its research basis reports that every published self-improvement result that reliably improves adds an acceptance gate, and loosely controlled self-revision is the failure mode (unmeasured)
 
 - sources/repos/THU-Agent__continual-harness-evolution.md: a proposer skill demands one mechanism per candidate, no task names, and rules useful to a human on many unfamiliar tasks (unmeasured)
+- sources/repos/THU-Agent__continual-harness-evolution.md: a memory-system proposer is told parameter sweeps almost always regress or tie, and a candidate differing from its base only in constants must be rewritten with a new mechanism (unmeasured)
+
 ## History
 - 2026-11-16 b21: created from RRSI; no idea held constraining a search's moves to keep out-of-distribution gains; hub self-improvement-stalls (noise reported as a gain)
 - 2026-11-16 b21: cost-aware-admissibility, prune-set-for-removal, annealed-edit-budget (technique) and regularized-search-gains-in-and-out, unregularized-search-overfit-evolve-set (evidence+) attached at creation
@@ -75,3 +77,4 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-17 f-b98: Self-HPO line limited to what the repo note says (verifier b98, log 14259): 'one run per candidate, margin not checked against noise' came from the paper note, not this source; statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b106: refined with the continual-harness-evolution repo; statement unchanged
+- 2026-11-17 f-b106: refined with the continual-harness-evolution constants-only rule, moved from search-from-an-archive (verifier b106, log 15123); statement unchanged

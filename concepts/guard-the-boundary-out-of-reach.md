@@ -226,3 +226,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b106: refined with the continual-harness-evolution repo; statement unchanged
 - 2026-11-17 b108: Implementations line from the Pi-Remote repo
+- 2026-11-17 f-b106: continual-harness-evolution repo line moved to the technique freeze-the-evolvable-surface (verifier b106, log 15116): a pre-commit hook in the evolver's own workspace is not shown to be out of its reach; statement unchanged

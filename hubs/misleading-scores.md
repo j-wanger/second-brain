@@ -45,6 +45,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - report-repeat-success
 - report-the-tail-beside-the-median
 - score-decisions-as-made
+- score-decisions-with-probabilities
 - score-each-demand
 - score-final-state
 - score-process-from-the-log

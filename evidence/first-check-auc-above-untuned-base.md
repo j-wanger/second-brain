@@ -1,5 +1,6 @@
 ---
-name: Outcome training lifted a monitor's first-check AUC above its untuned base
+name: A trained monitor ensemble's first-check AUC sat above its untuned base
+status: dropped
 kind: finding
 attached_to:
   - {to: judge-run-monitors-within-task, as: evidence+}
@@ -11,3 +12,4 @@ At tool step 5, an outcome-trained 7B monitor ensemble reached AUC 0.642 and 0.6
 
 ## History
 - 2026-11-17 b106: created from the StopLoss repo
+- 2026-11-17 f-b106: renamed so the gain is not credited to training alone, and dropped from judge-run-monitors-within-task (verifier b106, log 15151): a pooled cross-task AUC is the measurement that idea says mostly reflects task difficulty; no idea takes it uncontested

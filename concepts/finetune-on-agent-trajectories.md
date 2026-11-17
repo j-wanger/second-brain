@@ -9,13 +9,16 @@ relations:
   - {to: mix-agent-training-data, type: supports, why: "both fine-tune a model on agent trajectories; that one says which sources to mix"}
   - {to: improve-scaffold-before-weights, type: contrasts, why: "that one prefers scaffold edits for traceable credit; here weight edits from a small trajectory set gave the gain"}
 ---
-Fine-tuning a smaller model on agent trajectories, even a few hundred, from stronger models or its own test-passing runs, can raise its solve rate by many points. The gain was reported for one scaffold version and may differ on others.
+Fine-tuning a smaller model on agent trajectories, even a few hundred, from stronger models can raise its solve rate by many points. Gains are reported per scaffold and may differ on others.
 
 ## Implementations
 - sources/repos/SWE-Gym__SWE-Gym.md: SWE-Gym fine-tunes 32B and 7B policies on trajectories sampled in its repository task environments, with OpenHands and MoatlessTools scaffolds
 - bound: sources/repos/SWE-Gym__SWE-Gym.md: the OpenHands results come from one fork, and the authors expect notable differences on the latest version
-- sources/repos/SWE-bench__SWE-smith.md: SWE-smith fine-tunes a 32B model on agent trajectories from synthesized bug tasks, with tooling to tag each trajectory resolved or not
+- sources/repos/SWE-Gym__SWE-Gym.md: SWE-Gym also fine-tunes on the model's own runs by rejection sampling in the MoatlessTools scaffold, giving absolute Lite scores with no before-tuning score (unmeasured lift)
 
 ## History
 - 2026-11-17 b104: created from the SWE-Gym repo study; no idea stated that fine-tuning on a small trajectory set lifts an agent model
 - 2026-11-17 b104: statement widened to any trajectory count after the SWE-smith repo study's 5k-trajectory result; refined with SWE-smith
+- 2026-11-17 f-b104: statement drops 'or its own test-passing runs' (no baseline, no test filter in the source) and the one-scaffold-version clause, now that SWE-smith's SWE-agent result is attached (verifier b104, log 14927)
+- 2026-11-17 f-b104: SWE-smith Implementations line removed; item already stored as synthetic-task-trajectories-lifted-32b and tag-trajectories-with-resolved-flag (verifier b104, log 14978)
+- 2026-11-17 f-b104: SWE-Gym rejection-sampling scores moved here as an unmeasured line; rejection-sampling-self-improvement-scores dropped (verifier b104, log 14929)

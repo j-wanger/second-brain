@@ -160,3 +160,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b109: refined with the ChatUniTest umbrella repo study; statement unchanged
 - 2026-11-17 b109: refined with the chatunitest-core repo study; test-frame-error-lines attached; statement unchanged
 - 2026-11-17 b110: name-unverified-quotes-on-judge-retry (technique) attached from the swe-marathon repo study; statement unchanged
+- 2026-11-17 f-b104: SWE-ReX repo line removed (verifier b104, log 14942): re-raising the sandbox's exception class is remote error plumbing for the programmer, not a check telling the agent which case failed; signed-off statement unchanged

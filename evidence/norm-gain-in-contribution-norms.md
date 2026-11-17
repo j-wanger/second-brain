@@ -4,10 +4,11 @@ kind: finding
 attached_to:
   - {to: unknown-gaps-need-always-loaded-pointers, as: evidence+}
 ---
-With mined norms, one model's compliance on contribution norms (tests, docs, changelog, style, typing) rose 15.5 points from about a third, while behavioural norms, already near 96%, moved under half a point, interval spanning zero.
+With mined norms, one model's contribution-norm compliance (tests, docs, changelog, style, typing) rose 15.5 points from about a third; behavioural norms, near 96%, moved under half a point, interval spanning zero. That arm's prompt also asked for tests and docs.
 
 ## Sources
-- sources/repos/SYSUSELab__RepoNorm.md: data/expected.json; one model against no knowledge, one run per task
+- sources/repos/SYSUSELab__RepoNorm.md: data/expected.json; one model against no knowledge, one run per task; confound: the knowledge arm replaces the prompt templates with a workflow asking for tests, docs and diff review, while the raw arm keeps defaults
 
 ## History
 - 2026-11-17 b104: created from the RepoNorm repo study
+- 2026-11-17 f-b104: prompt-template confound added to the statement and Sources line (verifier b104, log 14992): the gain sits in the norms the knowledge arm's prompt asks for

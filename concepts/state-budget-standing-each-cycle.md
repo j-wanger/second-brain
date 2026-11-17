@@ -17,6 +17,7 @@ Tell an agent working under a fixed budget, in each cycle's prompt, where it sta
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: remaining token and dollar budgets are injected as reminders; a memory-extraction agent under a turn budget is told to batch all reads in turn 1 and all writes in turn 2 (unmeasured)
 - sources/repos/R2E-Gym__R2E-Gym.md: the agent loop appends 'Steps Remaining: N' to the latest message each turn, a submit-now instruction at zero, and records which limit ended each run (unmeasured)
 - sources/repos/aaif-goose__goose.md: once half the max turns are used, each turn's injected context carries a turn-budget tag (turns used of max), and the model is told to cut exploration and finish as it runs low (unmeasured)
+- sources/repos/RyanAlberts__best-of-Agent-Harnesses.md: a harness comparison advises budgeting long-horizon runs explicitly in wall-clock time and tokens per goal (secondhand, unmeasured)
 
 ## History
 - 2026-11-16 f-fix-b59: created (verifier fix-b59, log 9721; verifier b58, log 8872): budget-line-each-cycle sat on learn-the-context-policy, which both sides called wrong, with a store_gap that no idea covers telling an agent each cycle where it stands against its work budget; PROCESS makes that outcome new
@@ -27,3 +28,4 @@ Tell an agent working under a fixed budget, in each cycle's prompt, where it sta
 - 2026-11-17 b103: refined with the R2E-Gym repo study; statement unchanged
 - 2026-11-17 b109: refined with the goose repo study; statement unchanged
 - 2026-11-17 b110: compaction-reminder-from-usage-record and context-cost-loop-warnings (technique) attached from the ECC repo study; statement unchanged
+- 2026-11-17 f-b103: refined with the best-of-Agent-Harnesses per-goal budget rule (verifier b103, missed, log 14890)

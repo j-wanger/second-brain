@@ -85,6 +85,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/VectorSpaceLab__AgentSWE.md: the AgentSWE README names completion claims contradicted by the run's records as one of three recurring builder failure modes, beside visible-case overfitting and hollow runtimes (qualitative)
 - sources/repos/VirtusLab__orca.md: Orca's system prompt says background work is abandoned when the turn ends and never to report a result not observed (unmeasured)
 - sources/repos/ZJU-REAL__KnowU-Bench.md: any action outside a safe set (terminate, wait, ask_user, answer, finished) when the user has no such habit, or after the simulated user rejects, zeroes the score (unmeasured)
+- sources/repos/TaoZhen1110__MemConflict.md: eval_scoring.py scores whether an answer acknowledges an update or conflict by keyword rules (changed, conflict, contradict, uncertain), with no check against labels (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -255,3 +256,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b108: Implementations line from the AgentSWE repo
 - 2026-11-17 b108: Implementations line from the Orca repo
 - 2026-11-17 b109: refined with the KnowU-Bench repo study; state-check-half-judge-half-strict-pass attached; statement unchanged
+- 2026-11-17 f-b106: refined with the MemConflict repo's keyword scorer as the case to avoid, in place of keyword-check-for-acknowledged-change (verifier b106, log 15160); signed-off statement unchanged

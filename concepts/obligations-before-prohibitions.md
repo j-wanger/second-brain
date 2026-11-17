@@ -67,3 +67,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-17 b84: refined with the omission-versus-commission rule decay paper; statement unchanged
 - 2026-11-17 b105: refined with the PROBE repo study; statement unchanged
 - 2026-11-17 b108: Implementations line from the TASEF repo
+- 2026-11-17 f-b105: PROBE repo line moved to lint-tests-that-check-nothing (verifier b105, log 15108); statement unchanged

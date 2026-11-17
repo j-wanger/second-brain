@@ -14,3 +14,11 @@ Closest existing hub, self-improvement-stalls: "When an agent searches over its 
 
 ## History
 - 2026-11-17 b104: written from the SWE-Gym repo study's store_gap
+
+## Verifier b104 (2026-11-17)
+
+Rejected: misleading-scores ("When a single reported score is taken at face value, it overstates the system...") covers a gain that holds only inside its training setting, and unverified-trajectories-still-teach already sits under unchecked-verdicts ("...wrong work passes and the loop stops early or learns from it"). The sentence also builds in a non-transfer cause that the SWE-Gym note contradicts ("SWE-Gym is also effective across agent scaffolds").
+
+## Decision (2026-11-17 f-b104)
+
+Rejected on the verifier's finding; the named ideas stay in their current hubs.

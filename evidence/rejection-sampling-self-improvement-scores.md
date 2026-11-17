@@ -1,5 +1,6 @@
 ---
 name: Rejection-sampling fine-tuning on own runs reached 20% and 10%
+status: dropped
 kind: finding
 attached_to:
   - {to: finetune-on-agent-trajectories, as: evidence+}
@@ -11,3 +12,4 @@ Rejection-sampling fine-tuning on a model's own runs, in a second scaffold, brou
 
 ## History
 - 2026-11-17 b104: created from the SWE-Gym repo study
+- 2026-11-17 f-b104: dropped (verifier b104, log 14929): two absolute scores with no baseline measure no lift; kept as an unmeasured Implementations line on finetune-on-agent-trajectories

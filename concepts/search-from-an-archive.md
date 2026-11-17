@@ -33,9 +33,7 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - sources/repos/ANative-Lab__EvoAgentX.md: EvoAgentX's MAP-Elites keeps the best config per cell of binned behaviour features, mutates a random elite, and samples a fresh random config with probability 0.2
 
 - sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: one selection variant keeps up to three validation-good branches, prefers the less-explored parent, and changes the champion only on a strict validation gain (unmeasured)
-- sources/repos/SakanaAI__ShinkaEvolve.md: when no correct parent exists, a separate fix prompt gives the failing program and its error and puts correctness before performance (unmeasured)
 - sources/repos/ShengranHu__ADAS.md: the meta agent writes each new agent as a Python forward() function from the scored archive, so prompts, control flow and tool use are searched together (unmeasured as a premise)
-- sources/repos/THU-Agent__continual-harness-evolution.md: a memory-system proposer is told parameter sweeps almost always regress or tie, and a candidate differing from its base only in constants must be rewritten with a new mechanism (unmeasured)
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine; no hub's problem fits (closest store-fills-with-the-wrong-things); proposal self-improvement-stalls
 - 2026-11-16 b6: refined with GEPA; statement unchanged; per-instance Pareto selection as a second archive design
@@ -90,3 +88,5 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-17 b105: refined with the ShinkaEvolve repo study; pick-proposer-model-by-gain created beside it; statement unchanged
 - 2026-11-17 b105: refined with the ADAS repo study; statement unchanged
 - 2026-11-17 b106: refined with the continual-harness-evolution repo; statement unchanged
+- 2026-11-17 f-b105: ShinkaEvolve repo fix-prompt line removed (verifier b105, log 15024): a repair prompt for an archive with no correct parent instances neither keeping varied variants nor weighted parent draws; statement unchanged
+- 2026-11-17 f-b106: continual-harness-evolution constants-only line moved to regularize-search-moves (verifier b106, log 15123): it limits what counts as a candidate, not where parents come from; statement unchanged
