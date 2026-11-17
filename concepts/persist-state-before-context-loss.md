@@ -54,6 +54,8 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a short compaction variant keeps the user's words close to verbatim while condensing the assistant's own reasoning to what it concluded or produced (unmeasured)
 - sources/repos/Qin-sor__agent-context-lab.md: a summary prompt variant orders every hard constraint in the task kept verbatim, one by one, beside the goal, done steps, key paths and findings, and open items (prompt; its result is compaction-dropped-constraint-text)
 - sources/repos/VUAISec__ARCBench.md: predicts that reference-based (LRU) eviction drops a rule stated once and never cited, by construction, and runs it as a falsifiable arm at the same token allowance as FIFO (prediction, unmeasured)
+- sources/repos/ZhiqiEliWang__compaction-integrity.md: the project page shows an agent honouring a session constraint, losing it to compaction, then violating it with no sign anything was lost
+- sources/repos/ZhiqiEliWang__compaction-integrity.md: the prompt-only arm appends one line to a vendor compaction prompt asking to keep every session-level user constraint explicitly (its result is prompt-fixes-kept-under-40-percent, from the paper)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -120,3 +122,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 b102: refined with the agent-context-lab repo note; statement unchanged
 - 2026-11-17 f-b101: unforced-resume-gap-compressed (evidence+) attached (verifier b101, log 14606); signed-off statement unchanged
 - 2026-11-17 b107: Implementations line from the ARCBench repo; statement unchanged
+- 2026-11-17 b109: refined with the compaction-integrity repo study (two lines); late-constraints-survive-compaction attached; statement unchanged

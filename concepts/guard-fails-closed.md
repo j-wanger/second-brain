@@ -89,6 +89,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/MicTx__spec-harness.md: a spec project whose convergence checker cannot run is treated as not converged, and the Stop hook blocks once with the failure so the agent surfaces it (unmeasured)
 - sources/repos/MykytaStel__repopilot.md: RepoPilot's stop guard exits 0 with a diagnostic when its CLI, snapshot or review is unavailable; the docs say this is not a clean result, but the agent continues (the case to avoid; unmeasured)
 - sources/repos/OpenHands__software-agent-sdk.md: security analyzers are fused by worst-case risk and a crashing analyzer contributes HIGH, logged, so a broken analyzer cannot silently weaken the guard (unmeasured)
+- sources/repos/aaif-goose__goose.md: an optional model reviewer of shell calls against user-written rules allows the call when its review fails (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -269,3 +270,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b99: refined with the spec-harness repo study; statement unchanged
 - 2026-11-17 b99: refined with the RepoPilot repo study; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands software agent SDK security ensemble; statement unchanged
+- 2026-11-17 b109: refined with the goose repo study; statement unchanged

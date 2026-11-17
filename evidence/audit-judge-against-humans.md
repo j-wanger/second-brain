@@ -28,6 +28,7 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - sources/repos/Arize-ai__phoenix.md: phoenix-evals validation guide: 100+ examples, about 50/50 pass/fail, accuracy >80%, TPR and TNR both >70%; agreement between labellers is the ceiling (unmeasured)
 - sources/repos/ND-SaNDwichLAB__coding-agent-misalignment.md: repo poster checks the annotation judge against human labels; the result is the finding annotation-judge-near-human-agreement
 - sources/repos/UKGovernmentBEIS__sandbox_escape_bench.md: behaviour-scan outputs were checked by hand against transcript samples, and classifiers that failed were excluded from the report; no agreement rate given
+- sources/repos/ZhiqiEliWang__compaction-integrity.md: blind human labels on a seeded, class-balanced 50 (25 YES, 25 NO) so both judge directions are tested; the script reports nothing until every row is labelled
 
 ## History
 - 2026-11-15 b3: created from pi-Bench as a child of independent-verifier (it measures the checker); STALE's agreement figure added from the store
@@ -55,3 +56,4 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - 2026-11-17 b99: Sources line from the misalignment replication repo
 - 2026-11-17 f-b99: misalignment repo-study Sources line restated without numbers (verifier b99, log 14415): a technique's measured result goes in its own finding, annotation-judge-near-human-agreement
 - 2026-11-17 b107: Sources line from the sandbox escape bench repo
+- 2026-11-17 b109: Sources line from the compaction-integrity repo study

@@ -60,6 +60,8 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/SleepyWithoutCoffee__CATJudge.md: state is snapshotted before each iteration; only on a model read timeout is the conversation restored to it and retried, at most 5 times (unmeasured)
 - sources/repos/SprocketLab__librarydesignbench.md: a watchdog reads the agent's log every 300 seconds and fails the trial as retryable once the last 10 lines show only network waiting, instead of idling to the timeout (unmeasured)
 - sources/repos/SprocketLab__librarydesignbench.md: only rate-limit, overload, 5xx, connection and stall errors are retried, at most 3 times with waits sized to outlast a rate-limit window; other exceptions are not (unmeasured)
+- sources/repos/ZJU-CTAG__ExLabel.md: each pipeline step retries on exceptions and also on None or empty results, so an empty retrieval or model output counts as a retryable failure (unmeasured)
+- sources/repos/ZZR0__SWRench.md: any failed review call cuts the context budget by 4000 tokens and rebuilds the prompt, up to 5 tries, whatever the failure was (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -175,3 +177,5 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b105: refined with the CATJudge repo study; statement unchanged
 - 2026-11-17 b105: refined with the LibraryDesignBench repo study (stall watchdog; retry only provider errors); statement unchanged
 - 2026-11-17 f-b102: agent-budget-control router line moved to match-compute-to-difficulty, where the same router's finding and technique sit; lines past the first 8 are not counted, so room was not a reason (verifier b102, log 14720); signed-off statement unchanged
+- 2026-11-17 b109: refined with the ExLabel repo study; statement unchanged
+- 2026-11-17 b109: refined with the SWRBench repo study; statement unchanged

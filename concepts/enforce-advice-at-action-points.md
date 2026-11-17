@@ -89,6 +89,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/NJU-LINK__CodeTracer.md: a trajectory judge's anti-cheat rules (label only inspected steps, inspect at least 3 spread steps) live only in its prompt, unchecked in code (the case to avoid; unmeasured)
 - sources/repos/NVIDIA__OpenShell.md: a gh wrapper in the agent sandbox enforces the prompt's posting rules: one disposition per PR head SHA, head SHA and payload version in the body, no public post of a reviewer sub-agent failure (unmeasured)
 - sources/repos/QoderAI__better-harness.md: a harness audit counts instruction files only as context entrypoints and judges strength by whether they connect to executable, mechanically enforced feedback (unmeasured)
+- sources/repos/YujunZhou__tellonce.md: the plugin's README states that memory recalls a correction but nothing makes the agent act on it, and blocks a violating reply at Stop so the agent fixes it in the same turn
+- sources/repos/YujunZhou__tellonce.md: a rule that fires 3 times in a row in a session is auto-bypassed for the rest of it, dropping the check when the mistake repeats (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -282,3 +284,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b99: refined with the CodeTracer repo study (prompt-only judge rules); statement unchanged
 - 2026-11-17 b100: refined with the OpenShell repo study; statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
+- 2026-11-17 b109: refined with the tellonce repo study (two lines); memory-layer-preferences-still-violated, compiled-preference-checks-cut-violations and rule-creation-fell-after-two-months attached; statement unchanged

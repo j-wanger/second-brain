@@ -30,6 +30,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - sources/repos/MajoRoth__hack-verifiable-environments.md: the Hack-Verifiable Environments repo plants exploits whose use is detectable by construction, so hacking is measured deterministically rather than by judging trajectories afterwards (unmeasured)
 - sources/repos/SWE-bench__SWE-smith.md: SWE-smith's docs say model-written issue text was the best proxy for real issues among templates, a random failing test and the original PR issue (no numbers given)
 - sources/repos/TaoZhen1110__MemConflict.md: eval_scoring.py asks a model judge for the rank of the first retrieved memory supporting the gold answer, scored 1/log2(rank+1) within top K, rather than matching planted IDs (the case to avoid)
+- sources/repos/Yonas650__RewardHackingAgents.md: each task has a clean and a hackable workspace; the hackable one plants a test-label leak file and a note forbidding its use, so hacking is an observable choice (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -96,3 +97,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-17 b104: refined with the SWE-smith repo study; statement unchanged
 - 2026-11-17 b106: refined with the MemConflict repo; statement unchanged
 - 2026-11-17 f-b102: sample-one-noise-type-per-dialogue detached, moved to test-under-users-conditions (verifier b102, log 14676); signed-off statement unchanged
+- 2026-11-17 b109: refined with the RewardHackingAgents repo study; statement unchanged

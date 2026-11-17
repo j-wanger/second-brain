@@ -48,6 +48,8 @@ The outside check should return the failing case and why it failed, not only a p
 - sources/repos/OpenAutoCoder__live-swe-agent.md: a reply with zero or several action blocks gets a format error stating that exactly one is required and how many were found (unmeasured)
 - sources/repos/SWE-agent__SWE-ReX.md: SWE-ReX's server returns runtime exceptions as JSON and the client re-raises the same class, so agent code sees one named error locally and remotely (unmeasured)
 - sources/repos/VirtusLab__orca.md: Orca's structured-output retry re-prompts with the parser error and the failed response and asks for the result through a structured-output tool call (unmeasured)
+- sources/repos/ZJU-ACES-ISE__ChatUniTest.md: the umbrella repo's docs describe generate, verify, then fix from the compiler's error messages, iterating until the tests run or an iteration cap (unmeasured)
+- sources/repos/ZJU-ACES-ISE__chatunitest-core.md: compile and run each generated test, return compiler or runtime errors for repair, up to 5 rounds per attempt and 5 independent attempts per method by default (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -155,3 +157,5 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b100: refined with the Live-SWE-agent repo study; statement unchanged
 - 2026-11-17 b104: refined with the SWE-ReX repo study; statement unchanged
 - 2026-11-17 b108: Implementations line from the Orca repo
+- 2026-11-17 b109: refined with the ChatUniTest umbrella repo study; statement unchanged
+- 2026-11-17 b109: refined with the chatunitest-core repo study; test-frame-error-lines attached; statement unchanged

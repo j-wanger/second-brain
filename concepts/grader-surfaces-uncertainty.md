@@ -63,6 +63,8 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - sources/repos/Simplified-Reasoning__Pi-Bench.md: the completeness judge must score NO when evidence is missing or ambiguous, over a trace whose fields are cut to 1200 characters by default (the case to avoid)
 - sources/repos/UKGovernmentBEIS__inspect_ai.md: Inspect's ReAct loop stops after 3 consecutive content-filter refusals and the sample scores zero, indistinguishable from a real task failure; a fail_on_refusal option turns it into a sample error (design doc, unmeasured)
 - sources/repos/YawLabs__ctxlint.md: ctxlint's rationale: a gate runner that dies before printing diagnostics looks exactly like one that found none, so empty or errored output must be re-run or reported unverified (unmeasured)
+- sources/repos/ZJU-ACES-ISE__chatunitest-core.md: when test execution times out, the method is counted as a success and skipped, so success rates include unverified tests (the case to avoid, unmeasured)
+- sources/repos/ZJU-REAL__KnowU-Bench.md: the preference judge returns 0.5 on error; the 0.99 success bar still fails it, but average scores absorb it (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -190,3 +192,5 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 f-b99: cannot-determine-over-speculative-cause (technique) attached (verifier b99, log 14413); signed-off statement unchanged
 - 2026-11-17 b107: Implementations line from the Inspect repo; statement unchanged
 - 2026-11-17 b108: Implementations line from the ctxlint repo study
+- 2026-11-17 b109: refined with the chatunitest-core repo study; statement unchanged
+- 2026-11-17 b109: refined with the KnowU-Bench repo study; statement unchanged

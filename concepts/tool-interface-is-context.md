@@ -50,6 +50,8 @@ Implementations
 - sources/repos/SprocketLab__librarydesignbench.md: a library an agent designed is scored by how fresh implementor agents build with it, against a no-library floor and a production-library comparator, same implementor and problems (unmeasured in the repo)
 - sources/repos/UKGovernmentBEIS__inspect_ai.md: Inspect designs its eval control CLI for an LLM agent operator and puts discovery in launch output, help text and JSON errors, since an agent never reads the skill (design doc, unmeasured)
 - sources/repos/YawLabs__ctxlint.md: ctxlint's tool server instructions hold only routing guidance (which tool covers which file class, which one writes, which is the cheap probe), leaving per-tool detail to each tool's description (unmeasured)
+- sources/repos/ZiChuanLan__pi-purge.md: tool schemas travel in the API tools parameter, not the system prompt, so a prompt replaced down to a persona and working directory keeps tools working (unmeasured)
+- sources/repos/aaif-goose__goose.md: model-caused errors (unknown tool, bad parameters, failing tool) return to the model as tool results written as recovery instructions, instead of ending the loop (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -97,3 +99,5 @@ Implementations
 - 2026-11-17 f-b102: refined with the siftwise repo study, moved from guard-survives-runtime-change (verifier b102, log 14693); statement unchanged
 - 2026-11-17 b107: Implementations line from the Inspect repo; statement unchanged
 - 2026-11-17 b108: Implementations line from the ctxlint repo study
+- 2026-11-17 b109: refined with the pi-purge repo study; statement unchanged
+- 2026-11-17 b109: refined with the goose repo study; statement unchanged

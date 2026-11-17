@@ -34,6 +34,7 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - sources/repos/NVIDIA__OpenShell.md: a maintenance agent's supervisor assembles the task prompt in memory and sends it on stdin each cycle, never from an agent-writable file; the docs say this is not a security boundary (unmeasured)
 - sources/repos/OthmanAdi__planning-with-files.md: a plan file re-injected before every tool call could receive web content through allowed fetch and search tools, so those tools were removed (observed path, unmeasured)
 - bound: sources/repos/UCSC-VLAA__CIK-Bench.md: an agent runtime that cached bootstrap files in memory left memory and identity edits invisible to new sessions until restart, so a write reaches later sessions only where state is reloaded (unmeasured)
+- sources/repos/ZiChuanLan__pi-purge.md: a prompt-overriding hook keeps its switch only in memory and resets it to off at every session start, so no override carries into a later session (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -73,3 +74,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-17 b101: attested-plan-injection (technique) attached from the planning-with-files repo; statement unchanged
 - 2026-11-17 b101: ledger-summary-no-free-text (technique) attached from the planning-with-files repo; statement unchanged
 - 2026-11-17 b107: bound line from the CIK-Bench repo; statement unchanged
+- 2026-11-17 b109: refined with the pi-purge repo study; statement unchanged
