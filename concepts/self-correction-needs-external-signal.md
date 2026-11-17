@@ -30,6 +30,7 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - notes/items/ghuntley-com-ralph.md: the Ralph loop gets back pressure from per-unit tests after each change, type checkers and static analysers; per-unit tests alone miss cross-cutting tests (the note's caution)
 - notes/items/gh-gersteinlab-locagent.md: LocAgent sends a fixed message asking the model to check dependencies, rerank and finish whenever it stops; a reminder with no outside check, never ablated (unmeasured)
 - notes/items/arxiv-org-abs-2503-09089.md: the LocAgent paper's fixed 'verify, check dependencies, then finish' message on a reply without a tool call is never ablated, so its value is unmeasured
+- notes/items/arxiv-org-abs-2607-13104.md: the survey's update rule keeps a self-edited scaffold patch only if a verifier (tests, regression suite, safety checks) accepts it, else the old scaffold stays (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion; widened with AWM from revising to learning across runs (bad labels corrupt stored lessons); further evidence from Dynamic Cheatsheet, the memory-management study (cleanest: four agents) and SWE-Bench-CL (weak)
@@ -73,3 +74,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-16 b64: same-model-self-review-no-gain (evidence+) attached from Qiu and Gill's Adversarial Review paper; statement unchanged
 - 2026-11-16 b66: refined with the LocAgent repo study; statement unchanged
 - 2026-11-16 b66: refined with the LocAgent paper; statement unchanged
+- 2026-11-16 b67: refined with the self-improving agents survey; statement unchanged

@@ -18,6 +18,7 @@ Do not stop a live run on a predicted failure to cold-restart it; within a hard 
 - notes/items/gh-championswimmer-pi-subagent-manager.md: interrupted child agents come back paused, never auto-restarted, and report-only timeouts wake the parent without killing the child (unmeasured)
 - notes/items/nullprogram-com-blog-2026-10-31.md: when a response breaks after text has streamed, Prospero keeps the partial text and tells the agent to continue (unmeasured)
 - notes/items/anthropic-com-engineering-multi-agent-research-system.md: errors compound in stateful agent runs, so a failed run resumes from a checkpoint instead of restarting (unmeasured)
+- notes/items/arxiv-org-abs-2610-25525.md: StopLoss states that an early-stop monitor pays only if the execution it avoids exceeds its own cost plus the successes it wrongly kills
 
 ## History
 - 2026-11-16 b10: created from the continue-or-restart paper; wasted-model-calls is the closest hub
@@ -32,3 +33,4 @@ Do not stop a live run on a predicted failure to cold-restart it; within a hard 
 - 2026-11-16 b51: prefix-monitor-confirms-not-foresees (evidence+) attached from Failure as a Process; statement unchanged
 - 2026-11-16 b51: refined with Fail-Fast, Restart-Smart; two findings and two techniques attached; statement unchanged
 - 2026-11-16 f-b51: Fail-Fast, Restart-Smart Implementations line removed (verifier b51, log 7749): the technique opt-in-diff-overlay-restart already carries it; statement unchanged
+- 2026-11-16 b67: refined with StopLoss; statement unchanged

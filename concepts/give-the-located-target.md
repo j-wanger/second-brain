@@ -16,6 +16,7 @@ When an edit's target can be located in advance, give the agent its exact locati
 - notes/items/arxiv-org-abs-2609-37834.md: the best evolved SWE-bench Lite harness ranks files by up to eight issue identifiers and puts the top two source files and top test file in the first message, capped at 4,000 and 3,000 characters
 - notes/items/gh-stanford-iris-lab-meta-harness-tbench2-artifact.md: the prompt has the agent list the minimum set of files it must change and leave everything else untouched before finishing (unmeasured)
 - notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: a vendor argues coding agents fail on large repositories because they cannot find the right code, not because the model is weak (its headline is one task, unmeasured beyond it)
+- notes/items/arxiv-org-abs-2603-24560.md: SMART shows the whole method but names the lines the model may mutate (Java mutants)
 
 ## History
 - 2026-11-16 f-b33: created (verifier b33, log 4400): exact spans given before any attempt are missing location information, not feedback from a failed check or a check at an action point; exact-spans-beat-delete-instruction moved here
@@ -28,3 +29,4 @@ When an edit's target can be located in advance, give the agent its exact locati
 - 2026-11-16 b63: refined with Sourcegraph's large-codebase post; statement unchanged
 - 2026-11-16 b64: refactoring-finds-rose-with-type-and-scope (evidence+) attached from Liu et al.'s LLM refactoring study; statement unchanged
 - 2026-11-16 f-b60: Meta-Harness tbench2 Implementations line removed (verifier b60, log 9336): nothing is located for the agent, which only declares its own minimal file set; statement unchanged
+- 2026-11-16 b67: refined with SMART; statement unchanged

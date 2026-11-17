@@ -31,6 +31,8 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/arxiv-org-abs-2610-35767.md: the note infers that every harness cap (steps, output tokens, timeouts) must be checked against real-run failures, not set by guess, since caps dropped answers outright (inferred)
 - notes/items/arxiv-org-abs-2607-17598.md: context-exposure results differed by harness and model, so record each result per harness and model pin and never carry it across (the note's inference)
 - notes/items/code-claude-com-docs-en-monitoring-usage.md: joins to an agent tool's transcript files are version-specific because the transcript format is internal; keep the official export as a fallback (unmeasured)
+- notes/items/gh-anative-lab-evoagentx.md: EvoAgentX caches scores per (combination, example) so no combination is rescored on an example it already has; the key holds no harness or model version
+- notes/items/gh-anthropics-claude-agent-sdk-python.md: every run setting (tools, allowed and disallowed tools, max turns, budget, model, permission mode, setting sources) is an explicit CLI argument, so the resolved list can be logged as the run's manifest
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -112,3 +114,5 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b61: refined with arXiv 2610.35767; statement unchanged
 - 2026-11-16 b63: refined with the progressive-disclosure paper; statement unchanged
 - 2026-11-16 b65: refined with Claude Code's monitoring docs; statement unchanged
+- 2026-11-16 b67: refined with EvoAgentX; statement unchanged
+- 2026-11-16 b67: refined with the Claude Agent SDK for Python; statement unchanged

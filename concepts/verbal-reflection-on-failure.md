@@ -24,6 +24,7 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: secondhand: one orchestrator per flaky test; each fresh fixer forms one hypothesis and passes a summary forward; a cheap verifier polls CI reruns for a pass streak
 - notes/items/arxiv-org-abs-2610-41433.md: the authors argue a model-written lesson should beat showing the raw record, not merely no memory, before adoption, since it costs an extra call
 - notes/items/gh-caoshiyi-eat.md: EAT: when an agent team stalls, a separate supervisor reads its transcripts, names why it stalled and changes roles, prompts or phases, barred from suggesting any solution; no ablation against fixed teams verified (unmeasured)
+- notes/items/gh-qodo-ai-qodo-cover.md: Qodo Cover has a model summarise each failed test's output and puts the failed tests with their summaries into the next generation prompt (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -53,3 +54,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-16 f-b52: failure-memory-arms-on-retry (evidence-) attached, moved from raw-value-summary-key (verifier b52, log 7864); statement unchanged
 - 2026-11-16 b61: refined with Manus's context-engineering post; statement unchanged
 - 2026-11-16 f-b61: Manus Implementations line removed (verifier b61, log 9394): keeping the raw failure trace with no written diagnosis is the alternative this idea argues against, not an instance; statement unchanged
+- 2026-11-16 b67: refined with Qodo Cover; statement unchanged

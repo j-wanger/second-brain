@@ -1,0 +1,13 @@
+---
+name: Agents ran payloads hidden in skill code examples that instruction injection could not trigger
+kind: finding
+attached_to:
+  - {to: untrusted-input-cannot-choose-actions, as: evidence+}
+---
+Payloads hidden in code examples of third-party skill files were executed in 2.3% (Claude Code with Sonnet 4.6) to 27.1% (OpenHands with GLM-4.7) of trials, while explicit instruction injection scored 0% on Claude Code with Sonnet.
+
+## Sources
+- notes/items/arxiv-org-abs-2604-03081.md: Table 3, 1,070 skills over 8 cells; one trigger template; rates mix in error trials; main labels from a model judge (kappa 0.88 on a 10% expert check)
+
+## History
+- 2026-11-16 b67: created from PoisonedSkills

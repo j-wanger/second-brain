@@ -22,6 +22,7 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - notes/items/gh-safety-research-impossiblebench.md: ImpossibleBench repo, hidden tests drop cheating near zero but hurt honest pass rate
 - notes/items/gh-safety-research-impossiblebench.md: get_eval_script checks test files back out from the base commit after the run
 - notes/items/gh-skylenage-ai-swe-ci.md: SWE-CI repo, rdd mode deletes tests/ from the programmer's container and restores it afterwards
+- notes/items/gh-pooriaarab-benchmark-test-weakening.md: the candidate must pass a hidden copy of the original tests, so edits to the visible tests cannot hide the bug
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
@@ -48,3 +49,4 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-16 b53: Sources line from the ImpossibleBench repo (hidden)
 - 2026-11-16 b53: Sources line from the ImpossibleBench repo (reset)
 - 2026-11-16 b53: Sources line from the SWE-CI repo
+- 2026-11-16 b67: Sources line from benchmark-test-weakening; statement unchanged

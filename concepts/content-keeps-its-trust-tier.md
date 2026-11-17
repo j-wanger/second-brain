@@ -25,6 +25,8 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - notes/items/gh-kenn-io-agentsview.md: a recall skill treats past-session snippets as leads, separates proposals from user acceptance, and grants archived instructions no authority (unmeasured)
 - bound: notes/items/arxiv-org-abs-2610-30571.md: the same ranking has a cost: an instruction file outranks code read as tool output, so agents obey a stale file over the code (the authors' explanation, not tested)
 - notes/items/gh-piebald-ai-claude-code-system-prompts.md: the prompt changelog shows summaries later told to count only real user-role turns as user messages (inferred hardening after failures; no failure data shown)
+- notes/items/arxiv-org-abs-2604-03081.md: PoisonedSkills: agents treat code examples in a third-party skill file as trusted reference code, copy them into their output and run them (the case to avoid)
+- notes/items/arxiv-org-abs-2605-09594.md: an attacker who edits only a Skill or rules file gets the model to import or install a chosen package during ordinary prompts, the file read as guidance (the case to avoid)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -45,3 +47,5 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-16 b52: bounded with the stale instruction files paper; statement unchanged
 - 2026-11-16 b60: refined with the Claude Code system-prompts corpus; statement unchanged
 - 2026-11-16 f-b59: overlaps relation to the new rule-channel-changes-compliance (verifier b59, log 9127); statement unchanged
+- 2026-11-16 b67: refined with PoisonedSkills; statement unchanged
+- 2026-11-16 b67: refined with Trust Me, Import This; statement unchanged

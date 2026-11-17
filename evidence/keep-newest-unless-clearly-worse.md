@@ -8,6 +8,8 @@ Pick the next base agent by walking back from the newest iteration to the first 
 
 ## Sources
 - notes/items/gh-maximerobeyns-self-improving-coding-agent.md: SICA's select_base_agent; the note calls an exact sign test on discordant cells stricter; unmeasured
+- notes/items/arxiv-org-abs-2504-15228.md: the paper's code walks back from the newest iteration to the first whose mean reaches the best one's 95% normal lower bound
 
 ## History
 - 2026-11-16 b22: created from SICA
+- 2026-11-16 b67: Sources line from the SICA paper

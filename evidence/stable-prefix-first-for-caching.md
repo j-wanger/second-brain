@@ -12,6 +12,8 @@ Put fixed instructions first, then slow-changing material, then random samples, 
 - notes/items/gh-alexparamonov-pi-subagents-lite.md: a child's prompt puts shared parts (header, environment, project rules) first for caching, its own instructions after; unmeasured
 - notes/items/gh-mksglu-context-mode.md: context-mode's pi extension appends per-turn context as a user message at the end, so the system prompt prefix and its cache stay intact
 - notes/items/gh-hkuds-nanobot.md: per-turn facts go on the user message in a block tagged metadata only, not instructions; cache benefit inferred
+- notes/items/arxiv-org-abs-2601-06007.md: stable system prompt, dynamic values at its end, fixed tool set; stated, not measured
+- notes/items/gh-anthropics-claude-agent-sdk-python.md: exclude_dynamic_sections moves working directory, auto-memory and git status from the system prompt into the first user message, keeping the system prompt static and cacheable
 
 ## History
 - 2026-11-16 b18: created from FrugalEvo
@@ -19,3 +21,5 @@ Put fixed instructions first, then slow-changing material, then random samples, 
 - 2026-11-16 b36: Sources line from pi-subagents-lite
 - 2026-11-16 b53: Sources line from context-mode
 - 2026-11-16 b60: Sources line from nanobot; statement unchanged
+- 2026-11-16 b67: Sources line from Don't Break the Cache
+- 2026-11-16 b67: Sources line from the Claude Agent SDK for Python
