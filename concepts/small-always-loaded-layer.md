@@ -64,6 +64,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: both harnesses expose only each skill's name and description, and the model must read the skill file itself, so discovery is measured with execution
 
 - sources/repos/ImprintLab__git-context-controller.md: the README claims about 50 tokens per index entry against about 500 in the earlier version, and about 50 for a summary against about 2500 (stated estimates, unmeasured)
+- sources/repos/NJU-LINK__CodeTracer.md: CodeTracer's system prompt stacks base, complexity, format, memory and budget layers, dropping empty ones, while the full trajectory stays on disk for the agent to query by step id (unmeasured)
+
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
 - 2026-11-15 b1: refined from MemGPT; added "fetched on request", since MemGPT shows the other half of the idea (lookup instead of preload) and its limit (weak models stop looking)
@@ -147,3 +149,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b95: refined, Implementations line from the git-context-controller repo study
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
 - 2026-11-17 b96: refined with the Skill-Use-Bench repo; statement unchanged
+- 2026-11-17 b99: refined with the CodeTracer repo study; statement unchanged

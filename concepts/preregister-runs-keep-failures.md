@@ -33,6 +33,8 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - sources/repos/MSR-Orchard__execcritic.md: ExecCritic counts a run only from persisted artifacts, not a live process, keeps the full denominator, and reports gate passes, official outcomes and infrastructure errors as separate buckets (unmeasured)
 
 - sources/repos/Homy-Xu__MemTrace.md: eval receipts record launcher, provider, container and evaluator failures as infrastructure-or-agent failure, never a model score; reruns and regrades stay distinct provenance (unmeasured)
+- sources/repos/MykytaStel__repopilot.md: the next detector dataset fixes its sampling frame first, freezes development labels before tuning, labels blind with two reviewers, and runs the held-out set once (unmeasured)
+
 ## History
 - 2026-11-15 b3: created from Ouroboros
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
@@ -99,3 +101,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b97: unresolved-scored-as-penalty and rerun-only-invalid-runs (technique) attached from AsynCodeBench; statement unchanged
 - 2026-11-17 b97: prereg-then-scan-variant-workspaces (technique) attached from open-agent-harness; statement unchanged
 - 2026-11-17 b98: refined with the ExecCritic repo study; statement unchanged
+- 2026-11-17 b99: refined with the RepoPilot repo study; statement unchanged

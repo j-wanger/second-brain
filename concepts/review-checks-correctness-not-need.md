@@ -20,6 +20,7 @@ Model reviewers and gates check whether code is correct, not whether it should e
 - notes/items/anthropic-com-engineering-redesigning-source-control.md: humans review every agent change for intent, not every line (unmeasured)
 - notes/items/peterp-me-articles-personal-software-factories-are-a-waste-of-time.md: the post argues that with AI the frustration moves to miscommunication and building the wrong thing, which an agent pipeline does not fix (opinion, no data)
 - sources/repos/Fission-AI__OpenSpec.md: review the plan before code, intent first, hunting what is missing (unmeasured)
+- sources/repos/MrZoyo__deslop-GPT.md: deslop names mutual-support slop, a fallback that exists only because a test exercises it and a test that exists only because the fallback was added; neither is independent evidence (unmeasured)
 
 ## History
 - 2026-11-16 b12: created from the 13,671-lines-deleted post; no idea says review misses need (independent-verifier covers who checks, not what)
@@ -33,3 +34,4 @@ Model reviewers and gates check whether code is correct, not whether it should e
 - 2026-11-16 b64: refined with Anthropic's source-control post; over-defensive-review-added-complexity (evidence+) attached; statement unchanged
 - 2026-11-17 b83: refined with the personal-software-factories post; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
+- 2026-11-17 b99: refined with the deslop repo study; statement unchanged

@@ -20,6 +20,7 @@ When a search over programs or prompts keeps memory of past candidates, store na
 - notes/items/gh-ace-agent-ace.md: lessons kept as one-line items with stable IDs, so a run can say which it used and an ablation can drop one (unmeasured)
 - notes/items/arxiv-org-abs-2406-11695.md: MIPRO gives each stage one categorical instruction choice and one demo-set choice, and a TPE sampler scores combinations on minibatches, promoting the best mean to a full evaluation
 - notes/items/arxiv-org-abs-2504-15228.md: the SICA paper copies a free-text agent_change_log.md forward every iteration for the self-editing agent to read (unmeasured)
+- sources/repos/MaximeRobeyns__self_improving_coding_agent.md: each self-edit enters the change log as pending, its effect judged next iteration (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from ExpEvolve; no idea held what a search should remember about its candidates (search-from-an-archive covers parent choice, induce-routines-from-successes covers lessons from successes without a score test)
@@ -30,3 +31,4 @@ When a search over programs or prompts keeps memory of past candidates, store na
 - 2026-11-16 b31: refined with the ACE repo; statement unchanged
 - 2026-11-16 f-b55: refined with MIPRO's TPE credit assignment, moved from the dropped split-proposal-from-credit (verifier b55, log 8375); statement unchanged
 - 2026-11-16 b67: refined with the SICA paper; statement unchanged
+- 2026-11-17 b99: refined with the SICA repo study; statement unchanged

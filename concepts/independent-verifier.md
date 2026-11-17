@@ -58,6 +58,9 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit's verifier-delegate pattern hands a late decision to a sub-agent that never saw the host's reasoning; it re-derives it from raw material and answers in one parseable line (unmeasured)
 - sources/repos/K9i-0__ccpocket.md: a review skill picks self-review or an independent reviewer subagent by impact (auth, protocol, state, distribution), not line count, and briefs it without leading its verdict (unmeasured)
 - sources/repos/KenSuh__open-agent-harness.md: one model implements and another reviews and corrects; the author says the split comes from experience, not a measured comparison (unmeasured)
+- sources/repos/MarioMagdy__foreman.md: reviewers start clean, never given the orchestrator's session or the worker's report, since both carry the builder's reasoning and the reviewer then agrees with it (unmeasured)
+- sources/repos/MarioMagdy__foreman.md: when agents rate other agents' work, who made each piece is hidden, since ratings given with names attached follow the name (unmeasured)
+- sources/repos/MicTx__spec-harness.md: a lane's own report never completes a task; the main session runs the task's verify, and the reviewer has only read tools (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -227,3 +230,6 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b97: refined with ccpocket; statement unchanged
 - 2026-11-17 b97: refined with open-agent-harness; statement unchanged
 - 2026-11-17 b98: withhold-threshold-from-judge (technique) attached from METR inspect-agents; statement unchanged
+- 2026-11-17 b99: refined with the foreman repo study (clean reviewers); statement unchanged
+- 2026-11-17 b99: refined with the foreman repo study (anonymised rating); statement unchanged
+- 2026-11-17 b99: refined with the spec-harness repo study; statement unchanged

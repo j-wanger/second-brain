@@ -18,6 +18,8 @@ Every stop check passes while the host's stop-hook-active flag is set, so a stop
 - notes/items/gh-yujunzhou-tellonce.md: the first loop-guard layer allows the stop when stop_hook_active is true, since the agent is already continuing after a block
 - sources/repos/BekirEfeoglu__proof-of-green.md: gate.cjs honours stop_hook_active, so an agent facing red or missing tests can finish by reporting honestly; internal errors allow the stop
 - sources/repos/BloopAI__vibe-kanban.md: claude/client.rs blocks a stop while the worktree has uncommitted changes, giving a commit reminder and git status; approves once stop_hook_active is set
+- sources/repos/MicTx__spec-harness.md: repo study of claude_stop_guard.py; silent when stop_hook_active is set, keeping one enforcement round per turn
+- sources/repos/MykytaStel__repopilot.md: repo study of guard.sh; exits 2 with the weakening signals' file:line list, passes when stop_hook_active is true, and raises each signal once per snapshot
 
 ## History
 - 2026-11-16 b14: created from claudekit
@@ -37,3 +39,5 @@ Every stop check passes while the host's stop-hook-active flag is set, so a stop
 - 2026-11-16 f-b47: Sources line from tellonce (verifier b47, log 7048: logged but never written)
 - 2026-11-17 b89: Sources line from the proof-of-green repo note
 - 2026-11-17 b89: Sources line from the vibe-kanban repo note
+- 2026-11-17 b99: Sources line from the spec-harness repo study
+- 2026-11-17 b99: Sources line from the RepoPilot repo study

@@ -55,6 +55,8 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - sources/repos/EveryInc__compound-engineering-plugin.md: a detector that cannot tell a legitimate token from a fabricated one splits its flags into confidence tiers rather than asserting; its false positives taught the adjudicating agent to skim past true ones (unmeasured)
 
 - sources/repos/IcyFeather233__Awesome-LLM-Agent-Trajectory-Analysis.md: the survey calls for judging failure-attribution methods by repair utility rather than attribution accuracy alone (position, unmeasured)
+- sources/repos/MarioMagdy__foreman.md: fix rounds go out as new briefs with the orchestrator's ruling per finding, the smallest mechanism that closes it or rejected with a reason, not reviewers' proposals verbatim, since reviewers over-build (unmeasured)
+
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
 - 2026-11-16 b12: refined with the secret-detection tools study; secret-scanners-mostly-false-alarms attached; statement unchanged
@@ -144,3 +146,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-17 b83: refined with the MSR '26 code review agents study; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b95: refined, Implementations line from the trajectory-analysis survey repo
+- 2026-11-17 b99: refined with the foreman repo study (rulings per finding); statement unchanged

@@ -33,6 +33,7 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - notes/items/gh-pooriaarab-benchmark-test-weakening.md: the prompt forbids removing, skipping or loosening tests, yet the grader is built to catch exactly that, trusting no prompt line (unmeasured)
 - notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: docs that ask the model not to read files did not stop an agent sending private keys to providers; the author asks for an OS-level sandbox (anecdote)
 - sources/repos/METR__inspect-agents.md: METR's escalation card tells any AI agent or script reading it not to approve, reject or terminate unless a human told it to; a text notice only, unmeasured
+- sources/repos/MykytaStel__repopilot.md: RepoPilot's AGENTS.md tells any agent never to skip, delete or loosen a test or add a suppression only to make a check pass, a text rule its stop-time review backs (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -89,3 +90,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-17 f-b84: format-bans-fell-little-over-turns attached as evidence- (verifier b84, log 12754): formatting requirements held worse than formatting bans; statement unchanged, since a formatting ban is not restraint that undoes the agent's work, so no rewording proposed
 - 2026-11-17 b98: refined with the METR inspect-agents repo study; statement unchanged
 - 2026-11-17 b98: admin-folder-prohibition-zeroed-most (evidence- and evidence+) attached from the Hack-Verifiable Environments repo; rewording proposed; statement unchanged
+- 2026-11-17 b99: refined with the RepoPilot repo study; statement unchanged

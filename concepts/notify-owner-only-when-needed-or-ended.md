@@ -21,6 +21,7 @@ An unattended agent should push to its owner only when it needs them or has ende
 - notes/items/gh-manaflow-ai-cmux.md: at Stop, pending background tasks or crons mark the session work-pending instead of idle, suppressing the done ping and the later idle reminder (unmeasured)
 - notes/items/gh-xpropel-pi-remote.md: Pi-Remote's relay pushes only turn done, turn error and dialog waiting; an aborted turn or a settle with zero observed messages sends nothing, and a waiting inbox entry is never evicted (unmeasured)
 - sources/repos/KKKKhazix__agent-autoloop.md: questions and notices interrupt the person, so send them only when needed, written for someone who sees neither the code nor the round: what happened, impact, what to do (unmeasured)
+- sources/repos/MarioMagdy__foreman.md: the orchestrator asks the owner only for a gate or a decision outside the standing rules, since each answered question is a new turn that re-reads the whole conversation (unmeasured)
 
 ## History
 - 2026-11-16 f-b45: created (verifier b45, missed, logs 6629 and 6630): the resolver's store_gap said no idea covers when an unattended agent interrupts its owner, which makes it new; placed in missing-information as the closest hub; hub proposal owner-attention-misspent written
@@ -34,3 +35,4 @@ An unattended agent should push to its owner only when it needs them or has ende
 - 2026-11-17 f-b83: filtered-reminders-cut-overdue-time, unfiltered-reminders-drew-negative-verdicts and remind-the-holder-once moved to the new idea remind-holder-of-stalled-work (verifier b83, logs 12722, 12723, 12725): a service reminding people about stalled pull requests is not an unattended agent interrupting its owner; statement unchanged
 - 2026-11-17 b97: idle-signal-before-background-work-ended (evidence+) attached from ccpocket; statement unchanged
 - 2026-11-17 b97: refined with agent-autoloop; statement unchanged
+- 2026-11-17 b99: refined with the foreman repo study; statement unchanged

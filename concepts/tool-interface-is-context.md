@@ -41,6 +41,7 @@ Implementations
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: tool descriptions read as manuals with semantics, parameters, edge cases, a Do/Don't list, examples, and where to discover valid values such as agent names (unmeasured)
 - sources/repos/Fission-AI__OpenSpec.md: in JSON mode the CLI prints exactly one JSON document on stdout, prose goes to stderr, and every problem comes in one envelope with a stable code and a one-sentence fix (unmeasured)
 - sources/repos/Fission-AI__OpenSpec.md: the project's agent guide holds that good human UX is usually good agent UX: clear intent, discoverable state, unambiguous next actions and structured output (unmeasured)
+- sources/repos/MykytaStel__repopilot.md: RepoPilot's MCP initialize instructions route each question to a tool and call findings evidence, not verdicts; its context tool drops the human task preamble since calling agents bring their own (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -78,3 +79,4 @@ Implementations
 - 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
 - 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
 - 2026-11-17 f-b90: verifier b90 (log 13358): BAML combinators line moved to the new idea agent-writes-programs-over-tools; statement unchanged
+- 2026-11-17 b99: refined with the RepoPilot repo study; statement unchanged
