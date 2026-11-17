@@ -2,7 +2,6 @@
 name: Runtime tool creation helped strong models and hurt weak ones
 kind: finding
 attached_to:
-  - {to: learn-the-context-policy, as: evidence-}
   - {to: write-tools-during-the-task, as: evidence-}
   - {to: select-changes-with-the-deployed-agent, as: evidence+}
 ---
@@ -15,3 +14,4 @@ On the same 50 problems, the tool-creation scaffold took GPT-5-Nano from 44% to 
 ## History
 - 2026-11-16 b53: created from Live-SWE-agent
 - 2026-11-16 m-b51: merged in tool-nudge-hurt-weak-models (b54): same Live-SWE-agent Table 5 finding; its Sources line and attachments (write-tools-during-the-task, select-changes-with-the-deployed-agent) moved here
+- 2026-11-16 f-b53: evidence- to signed-off learn-the-context-policy removed (verifier b53, log 8034): a tool-creation scaffold, not a model editing its own context; evidence- on write-tools-during-the-task and evidence+ on select-changes-with-the-deployed-agent kept

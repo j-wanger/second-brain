@@ -35,3 +35,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-16 b31: refined with Gas Town (bound); statement unchanged
 - 2026-11-16 b49: child prompt-makes-asking-expected created from Ambig-SWE; three findings and a technique attached; statement unchanged
 - 2026-11-16 b52: evidence attached from Foresight-SWE; statement unchanged
+- 2026-11-16 f-b52: list-unnamed-inputs-prompt moved to surface-unstated-cases-before-done (verifier b52, log 7891): a self-check prompt, not a question raised; statement unchanged

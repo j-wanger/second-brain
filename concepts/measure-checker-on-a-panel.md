@@ -33,7 +33,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/gh-sverweij-dependency-cruiser.md: rule regexes are easy to get subtly wrong, so pin each check rule with one tiny fixture that must fail (unmeasured)
 - notes/items/gh-jest-community-eslint-plugin-jest.md: a test that passes structural lint can still have a weak oracle, such as toBeTruthy; lint counts defects beside a mutation kill rate, never in place of it (the note's judgment, unmeasured)
 - notes/items/arxiv-org-abs-1807-05030.md: coverage says a method ran, not that a test would notice if it did nothing; stripping method bodies exposes pseudo-tested methods and weak oracles
-- notes/items/gh-tillmeier-claude-code-guardrails.md: each new test was run against the old code first and failed on its intended assertion, the minimal check below a panel
+- notes/items/gh-tillmeier-claude-code-guardrails.md: each new test was run against the old code first and failed on its intended assertion, a one-sided check this idea says overrates a suite (the case to avoid)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -176,3 +176,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b54: refined with eslint-plugin-jest; lint-tests-that-check-nothing (technique) attached; statement unchanged
 - 2026-11-16 b54: refined with the pseudo-tested methods study; pseudo-tested-in-every-project, pseudo-tested-mutants-survived and pseudo-tested-signal-partly-acted (evidence+) attached; statement unchanged
 - 2026-11-16 f-b47: refined with claude-code-guardrails (verifier b47, log 7018: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b54: red-green-phrase dropped into test-admission-gate (verifier b54, log 8093): fail-first is the weak check this idea warns overrates a checker; statement unchanged
+- 2026-11-16 f-b54: crash-kills-hid-stripped-body (evidence-) attached, split from implicit-kills-without-asserts (verifier b54, log 8158); statement unchanged
+- 2026-11-16 f-fix-b51: claude-code-guardrails line marked as the case to avoid (verifier fix-b51, log 8203): failing the unfixed state alone is the one-sided check the statement warns about; statement unchanged

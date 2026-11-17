@@ -33,6 +33,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: six fixes named (augmentation, tool loadout, quarantine in a blank-history subagent, pruning, offloading to files, summarization); in DSPy four of them add about 16 lines to a ReAct loop (unmeasured)
 - notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: pruning old turns with a small model breaks prompt caching and adds a model call per turn, a cost for little measured gain (unmeasured)
 - notes/items/gh-mksglu-context-mode.md: 'think in code': the agent writes a script that reads data and prints only a summary, so only stdout enters context (unmeasured)
+- notes/items/gh-the-pr-agent-pr-agent.md: PR-Agent extends each diff hunk upward to the enclosing function or class signature from the hunk header, at most 10 extra lines, with no parser (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -122,3 +123,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b53: refined with context-mode; statement unchanged
 - 2026-11-16 b54: half-life-tool-output-view (technique) attached from Same Model, Different Harness; statement unchanged
 - 2026-11-16 b54: bigger-prompt-lost-passes (evidence+) and grow-prompt-after-weak-result (technique) attached from TestPilot; statement unchanged
+- 2026-11-16 f-b53: prune-tools-when-cache-idle dropped into prune-unused-tools-with-reaudit (verifier b53, log 8002); statement unchanged
+- 2026-11-16 f-b54: refined with PR-Agent's dynamic hunk context, moved from hunk-to-enclosing-function-context (verifier b54, log 8081); statement unchanged
+- 2026-11-16 f-b54: bigger-prompt-lost-passes dropped (verifier b54, log 8165): a one-shot prompt result whose ablation shows added parts helping; statement unchanged

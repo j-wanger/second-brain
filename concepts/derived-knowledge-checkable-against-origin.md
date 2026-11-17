@@ -66,3 +66,5 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 b52: evidence attached from Skill Dreaming; statement unchanged
 - 2026-11-16 f-b47: refined with the shift-log study (verifier b47, log 6940: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 m-b51: validate-examples-against-specs (technique) moved from the dropped pair-guides-with-sensors (b54 lane attached it after the f-b48 drop): guide examples derived from specs are checked against them; statement unchanged
+- 2026-11-16 f-b54: mirrored-detector-thresholds-drifted (evidence+) attached, split from committed-copies-drifted (verifier b54, log 8149); statement unchanged
+- 2026-11-16 f-m-b51: validate-examples-against-specs moved to enforce-advice-at-action-points (verifier m-b51, logs 8338, 8342): the m-b51 reading that the examples derive from the specs is not in the source; statement unchanged

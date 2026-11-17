@@ -4,7 +4,7 @@ name: work split across agents
 aliases: []
 status: proposed
 ---
-When work is split across several agents, their changes conflict or overwrite each other, or the split costs more without a better result.
+When work is split across several agents, their changes conflict or overwrite each other, they interrupt each other mid-task, or the split costs more without a better result.
 
 ## Ideas
 - cap-parallel-agents-at-the-constraint
@@ -14,3 +14,4 @@ When work is split across several agents, their changes conflict or overwrite ea
 
 ## History
 - 2026-11-16 f-b43: accepted from hubs/proposed (verifier b43, hub proposal): parallel-tasks-collide-in-shared-files and fan-out-only-for-separable-work fail by splitting work, which neither missing-information nor wasted-model-calls covers; verifier's neutral wording drops 'than one agent would for less success', which holds only for bounded tasks; unsigned
+- 2026-11-16 f-fix-b51: sentence widened to cover agents interrupting each other mid-task (verifier fix-b51, log 8256), so deliver-messages-when-agent-idle fits the hub it was moved to; unsigned

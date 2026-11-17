@@ -17,7 +17,7 @@ An agent that conditions on its own earlier output before anything has checked i
 - notes/items/letta-com-blog-skill-learning.md: cites earlier work that leaving earlier errors in context makes an agent worse (no numbers in the note)
 - notes/items/aider-chat-2024-09-26-architect-html.md: the planning call gets no feedback from the editor or from tests, so errors in the plan go straight into code (the note's reading of the design)
 - notes/items/arxiv-org-abs-2506-18403.md: Debugging Decay Index: effectiveness of feedback attempts decays within one conversation; a history reset to the original problem at the decay point is tested
-- notes/items/arxiv-org-abs-2607-09510.md: Failure as a Process: a wrong belief locks in and the agent stops revisiting it while the task stays solvable; the note proposes prompting rediagnosis after failure events (untested)
+- notes/items/arxiv-org-abs-2607-09510.md: Failure as a Process: the note proposes prompting rediagnosis after failure events (untested)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/own-earlier-code-order-hurt (b14, Commit0), which verifier b14 judged an item no idea covered (b14 store_gap), wrongly attached to build-on-what-the-workspace-holds
@@ -32,3 +32,5 @@ An agent that conditions on its own earlier output before anything has checked i
 - 2026-11-16 b51: refined with Failure as a Process; failed-runs-kept-repairing-wrong-problem and locked-in-runs-still-solvable (evidence+) attached; statement unchanged
 - 2026-11-16 b51: recovery-router-beat-fixed-policies (evidence+) attached from CodeRescue; statement unchanged
 - 2026-11-16 b52: four findings and own-work-vs-inherited-failures (technique) attached from BOBA, a controlled test of the cause; rewording proposed; statement unchanged
+- 2026-11-16 f-b51: Failure as a Process line cut to its untested proposal (verifier b51, log 7730): the lock-in result is already the attached findings; statement unchanged
+- 2026-11-16 f-b51: recovery-router-beat-fixed-policies detached (verifier b51, log 7737): the reflect arm conditions on tested code and its exact error; statement unchanged

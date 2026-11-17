@@ -1,5 +1,5 @@
 ---
-name: The context-view gain vanished at a wide window on two of three benchmarks
+name: The harness package's gain vanished at a wide window on two of three benchmarks
 kind: finding
 attached_to:
   - {to: learn-the-context-policy, as: evidence+}
@@ -11,3 +11,4 @@ At a 262,144-token window the same harness package's gain disappeared on two ben
 
 ## History
 - 2026-11-16 b54: created from Same Model, Different Harness
+- 2026-11-16 f-b54: renamed (verifier b54, log 8129): the package bundled the view, the stall detector and command safeguards and was never ablated

@@ -1,5 +1,6 @@
 ---
 name: Run mutation testing on changed files and let the agent kill survivors
+status: dropped
 kind: technique
 attached_to:
   - {to: feedback-names-the-failure, as: technique}
@@ -11,3 +12,4 @@ After the agent writes tests and sees them fail first, run mutation testing scop
 
 ## History
 - 2026-11-16 b54: created from Test Double's mutation-testing post
+- 2026-11-16 f-b54: dropped (verifier b54, log 8105): it repeats survivor-list-in-test-prompt with diff scoping; Test Double moved there as a Sources line

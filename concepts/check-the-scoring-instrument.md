@@ -25,7 +25,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - +18 more like these: notes/items/gh-qin-sor-agent-context-lab.md (verifier wrote into the workspace it audited); notes/items/arxiv-org-abs-2412-02883.md (text-parsed grading; avoid); notes/items/arxiv-org-abs-2410-00752.md (failed runs dropped; avoid); notes/items/arxiv-org-abs-2507-02825.md; notes/items/gh-facebookresearch-swe-sweep.md; notes/items/arxiv-org-abs-2610-31972.md (replay drift); notes/items/arxiv-org-abs-2611-02676.md; notes/items/ddkang-substack-com-p-swe-bench-verified-is-flawed-despite.md (parser as oracle); notes/items/gh-int128-parallel-test-action.md (drops nested suites); notes/items/gh-langfuse-langfuse.md; notes/items/gh-metr-task-standard.md; notes/items/gh-microsoft-skillopt.md (wording bonus; avoid); notes/items/gh-cooperbench-cooperbench.md (unmeasured); notes/items/gh-evalplus-evalplus.md; notes/items/gh-facebookresearch-testgeneval.md (avoid); notes/items/gh-uiuc-kang-lab-agentic-benchmarks.md (per-grader checklist; checkers broken by live sites); notes/items/engineering-fb-com-2023-10-24-developer-tools-automating-dead-code-cleanup.md (invocations, not mentions); notes/items/gh-ark0n-codeman.md (echoed marker passes; avoid, inferred)
 - +1 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2610-06193.md (unpassable rules inflate violations)
 - notes/items/gh-kornysietsma-tool-gate-hook.md: a deny in one hook can stop the others running, so one hook's log does not prove every call was seen; log at each decision point (unmeasured)
-- notes/items/arxiv-org-abs-2608-04804.md: an exit-code-only gate mislabels reproductions that print their own errors, so test verdicts should come from a runner whose result does not depend on how the script exits
+- notes/items/arxiv-org-abs-2608-04804.md: take test verdicts from a runner whose result does not depend on how the script exits (the note's proposal, unmeasured)
 - notes/items/gh-reticlehq-reticle.md: its spec makes a negative control mandatory (form not given)
 
 ## History
@@ -162,3 +162,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b52: grader-self-test-on-original-repo (technique) attached; statement unchanged
 - 2026-11-16 b52: evidence attached from Foresight-SWE; statement unchanged
 - 2026-11-16 f-b47: refined with the reticle study (verifier b47, log 6960: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b51: exit-code gate line cut to its proposal, marked unmeasured (verifier b51, log 7764): the mislabel is already exit-code-gate-stripped-real-repros; statement unchanged

@@ -104,3 +104,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b54: retry-with-error-fixed-tests (evidence+) attached from TestPilot; statement unchanged
 - 2026-11-16 b54: refined with MuTAP; survivor-feedback-raised-kill-rate (evidence+) and one-survivor-per-prompt (technique) attached; statement unchanged
 - 2026-11-16 f-b48: refined with Uber's flaky-test overhaul (stated lesson, unmeasured), replacing the dropped finding informative-flake-tickets-reversed-growth (verifier b48, log 7201); statement unchanged
+- 2026-11-16 f-b54: diff-scoped-mutation-loop dropped into survivor-list-in-test-prompt (verifier b54, log 8105); statement unchanged

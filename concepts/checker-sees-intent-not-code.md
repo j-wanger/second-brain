@@ -61,3 +61,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b54: refined with Test Double's mutation-testing post; statement unchanged
 - 2026-11-16 b54: function-body-raised-test-pass-rate (evidence-) attached from TestPilot; it limits only the cost side (pass rate), not the statement's claim, so no rewording proposed; statement unchanged
 - 2026-11-16 b54: refined with MuTAP; statement unchanged
+- 2026-11-16 f-b51: intent-tester-raised-skill-pass detached (verifier b51, log 7663): no arm gives a tester the code; statement unchanged

@@ -1,5 +1,6 @@
 ---
 name: Runtime-value debugging gained up to 9.8 points over no debugger
+status: dropped
 kind: finding
 attached_to:
   - {to: debug-from-runtime-facts, as: evidence+}
@@ -11,3 +12,4 @@ Debugging from runtime values gave up to +9.8 points pass@1 over no debugger on 
 
 ## History
 - 2026-11-16 b53: created from the LDB repo
+- 2026-11-16 f-b53: dropped as a rival copy of runtime-trace-repair-gain (verifier b53, log 7974); its source moved there as a Sources line, keeping that item's weak-model limit

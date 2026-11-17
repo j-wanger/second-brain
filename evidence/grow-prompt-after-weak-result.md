@@ -8,6 +8,8 @@ Start with a minimal prompt (the signature); after each weak result, push refine
 
 ## Sources
 - notes/items/arxiv-org-abs-2302-06527.md: generateTests.ts worklist and refiners; snippet matching by name is ambiguous
+- notes/items/arxiv-org-abs-2302-06527.md: RQ5 ablation: removing any refiner hurt, though 7.3% of refined prompts lost a pass the smaller prompt had
 
 ## History
 - 2026-11-16 b54: created from TestPilot
+- 2026-11-16 f-b54: Sources line qualifying the technique with the 7.3% regression, moved from the dropped bigger-prompt-lost-passes (verifier b54, log 8165)

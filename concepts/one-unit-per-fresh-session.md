@@ -16,3 +16,4 @@ Applied to work longer than one context window: an outside list of small units w
 
 ## History
 - 2026-11-16 b49: created from Anthropic's long-running harness post; persist-state-before-context-loss is the general case, this adds the unit list and one-unit sessions
+- 2026-11-16 f-b52: fresh-session-per-task-beat-one-session (evidence+) attached from Gungnir (verifier b52, missed item); statement unchanged

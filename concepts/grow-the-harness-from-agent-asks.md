@@ -9,6 +9,7 @@ hubs:
 relations:
   - {to: error-analysis-before-evaluators, type: overlaps, why: "shared: build checks from real failures, not up front; differs: this one also asks the agent itself what it lacked to check its work"}
   - {to: independent-verifier, type: borrows_from, why: "the rules part of the harness is a grader the agent does not control"}
+  - {to: write-tools-during-the-task, type: overlaps, why: "shared: tools are built as needs appear rather than up front; differs: here people build what the agent asks for and it persists, there the agent writes its own tools inside one task and they are discarded"}
 ---
 Build the harness an agent checks its work with (tools to run and test code, context on booting it, rules) as needs appear: ask the agent in real sessions what it needs, and build each ask, not all up front.
 
@@ -18,3 +19,4 @@ Build the harness an agent checks its work with (tools to run and test code, con
 
 ## History
 - 2026-11-16 b48: created from Heal's verification-harness post; no idea held that a harness is grown from the agent's own asks
+- 2026-11-16 f-b54: overlaps relation to write-tools-during-the-task added, the reverse side of the b54 partial (verifier b54, log 8072); statement unchanged

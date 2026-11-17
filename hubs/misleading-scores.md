@@ -13,6 +13,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - cost-beside-accuracy
 - count-feedback-rounds
 - error-analysis-before-evaluators
+- few-visible-examples-for-builders
 - freeze-memory-before-scoring
 - holdout-matches-the-claim
 - isolate-the-retry

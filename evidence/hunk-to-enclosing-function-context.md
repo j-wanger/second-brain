@@ -9,8 +9,8 @@ Split the diff by hunk, expand each hunk to its enclosing function with a parser
 ## Sources
 - notes/items/arxiv-org-abs-2501-15134.md: BitsAI-CR Sec 3.3, tree-sitter based
 
-- notes/items/gh-the-pr-agent-pr-agent.md: PR-Agent extends a hunk upward to the enclosing function or class signature from the hunk header, without a parser; unmeasured
 
 ## History
 - 2026-11-16 b32: created from BitsAI-CR
 - 2026-11-16 b54: gained a Sources line from PR-Agent
+- 2026-11-16 f-b54: PR-Agent Sources line removed (verifier b54, log 8081): no parser and a 10-line cap, not the parser, 3-4x cap and per-line tags this item prescribes; moved to keep-loaded-context-small as an Implementations line

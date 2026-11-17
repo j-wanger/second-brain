@@ -2,7 +2,6 @@
 name: A per-step reminder to build tools beat the same instruction given once
 kind: finding
 attached_to:
-  - {to: learn-the-context-policy, as: evidence+}
   - {to: enforce-advice-at-action-points, as: evidence+}
   - {to: write-tools-during-the-task, as: evidence+}
   - {to: ablation-ladder, as: evidence+}
@@ -16,3 +15,4 @@ On 50 SWE-bench Verified problems with one model, no tool creation solved 62.0%,
 ## History
 - 2026-11-16 b53: created from Live-SWE-agent
 - 2026-11-16 m-b51: merged in per-step-nudge-carried-tool-gain (b54): same Live-SWE-agent Table 4 finding; its Sources line and attachments (write-tools-during-the-task, ablation-ladder) moved here
+- 2026-11-16 f-b53: attachment to learn-the-context-policy removed (verifier b53, log 8032): it measures runtime tool creation, held on write-tools-during-the-task

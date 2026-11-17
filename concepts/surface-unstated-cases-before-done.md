@@ -1,0 +1,17 @@
+---
+name: Agents fix a named defect but rarely notice an unnamed one
+aliases: [unstated requirements, latent defects, foresight, list unnamed inputs]
+kind: principle
+parent: null
+hubs:
+  - {hub: missing-information, role: primary}
+relations:
+  - {to: find-ambiguity-by-divergent-readings, type: contrasts, why: "both surface what a task leaves unstated; that one compares sampled readings, this one has the work list the unnamed inputs and cases"}
+---
+Agents fix a named defect far more often than they notice an unnamed one. List the inputs and cases a task leaves unstated before the work is done; asking the builder to list them helped some models, hurt others.
+
+## Implementations
+- notes/items/arxiv-org-abs-2611-01181.md: Foresight-SWE scores whether an agent doing an ordinary task also avoids a defect a later fix exposed, and tests a short appended block that has the agent list inputs the description never names
+
+## History
+- 2026-11-16 f-b52: created (verifier b52, log 7891): no idea covered surfacing unstated requirements by self-check; list-unnamed-inputs-prompt re-homed here from ask-before-acting-when-ambiguous, whose action is raising one question, and told-defects-fixed-unnamed-missed attached as its founding finding

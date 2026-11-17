@@ -19,6 +19,7 @@ When the information an agent needs was never given or the request is ambiguous,
 - scope-permission-wording
 - share-full-traces-between-agents
 - single-writer-agents
+- surface-unstated-cases-before-done
 - tool-output-states-its-limits
 
 ## Also relevant

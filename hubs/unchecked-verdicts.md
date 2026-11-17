@@ -14,6 +14,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - completeness-query-before-work
 - debug-from-runtime-facts
 - flaky-results-mislead-agents
+- generated-test-oracles-fail-last
 - grade-by-world-evidence
 - grader-surfaces-uncertainty
 - green-steps-or-the-agent-cheats

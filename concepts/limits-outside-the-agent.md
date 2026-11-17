@@ -106,3 +106,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b54: hashed-trace-stall-ladder (technique) attached from Same Model, Different Harness; statement unchanged
 - 2026-11-16 b54: stuck-detector-equality-patterns and nudge-once-then-stop (technique) attached from the OpenHands Software Agent SDK; statement unchanged
 - 2026-11-16 f-b47: refined with dori-superagent (verifier b47, log 6993: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b53: reap-agent-processes-by-env-tag dropped (verifier b53, log 7968): process cleanup is not a budget or stop switch; statement unchanged
