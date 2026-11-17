@@ -13,8 +13,10 @@ Applied to changes made for a stated purpose, such as a security fix: count one 
 ## Implementations
 - notes/items/arxiv-org-abs-2611-04456.md: a study of skill edits labels why each commit was made, then runs two scanners before and after each security-motivated commit to see whether the risk they report changed
 - notes/items/gh-livecodebench-livecodebench.md: a lite set prunes many hidden tests for speed, with the authors saying estimates stay similar but no per-problem proof; measure the score change before adopting a pruned set (unmeasured)
+- notes/items/ampcode-com-news-todos-are-done.md: a vendor's scaffold-removal posts carry no ablation numbers, so they are not evidence a cut is safe; one's own run logs are (unmeasured)
 
 ## History
 - 2026-11-17 f-b64: created (verifier b64, log 9911): b64's store_gap said no idea states that a change made for a motive must show its effect on a measure, which makes the outcome new; security-commits-rarely-cut-scanned-risk moved here from compare-like-windows
 - 2026-11-17 f-fix-b67: the replay-before-enabling line replaced (verifier fix-b67, log 10949): it restated the technique replay-scanner-on-labelled-history from the same note and was the note's plan for its own hook; the line now states what the paper did; statement unchanged
 - 2026-11-17 b77: refined with LiveCodeBench; statement unchanged
+- 2026-11-17 b82: refined with Amp's TODOs-are-done post; unmeasured-cut-reversed (evidence+) attached; statement unchanged

@@ -34,6 +34,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 ## Also relevant
 - ablation-ladder
 - gates-erode-redundant-safeguards
+- graded-verdicts-when-judge-is-reward
 - keep-detectors-out-of-the-objective
 - many-comparisons-inflate-the-best
 

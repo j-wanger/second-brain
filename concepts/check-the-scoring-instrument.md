@@ -38,6 +38,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/gh-chenyi6758-source-mutest.md: mutest states its scoring rules in code: a timeout counts as killed, harness errors leave the denominator, and a red baseline refuses the run (unmeasured)
 - notes/items/gh-mskelton-eslint-plugin-playwright.md: autofixing agent output before grading would grade the fix, not the agent's work; the linter keeps meaning-changing fixes as suggestions (unmeasured)
 - notes/items/gh-testsmells-testsmelldetector.md: tsDetect's thresholds were tuned on Java projects; copying them imports another corpus's tuning, so chosen thresholds are labelled as chosen (unmeasured)
+- notes/items/arxiv-org-abs-2511-04824.md: a per-entity before-after size delta skips new and deleted classes, so extraction that shrinks one class and grows another hides the net change; measure reduction at repo level (the case to avoid)
+- notes/items/arxiv-org-abs-2511-04824.md: a commit-intent regex over stems such as add, fix and change makes 'states refactoring intent' close to 'contains a refactoring' (the case to avoid, inferred from the code)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -196,3 +198,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 f-b70: JNose line moved to the new idea thresholds-need-provenance (verifier b70, log 10850): b70's store_gap said this idea was only the nearest; statement unchanged
 - 2026-11-17 b75: evidence attached from SpecGuard; statement unchanged
 - 2026-11-17 b78: shuffler-ran-first-test-first (evidence+) attached from Node PR 61747; statement unchanged
+- 2026-11-17 b82: refined with the agentic refactoring study (per-entity delta); statement unchanged
+- 2026-11-17 b82: refined with the agentic refactoring study (keyword intent regex); statement unchanged

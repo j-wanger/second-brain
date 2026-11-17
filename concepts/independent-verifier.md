@@ -46,6 +46,8 @@ Whoever judges whether work is right, including whether it is done, should not b
 - bound: notes/items/developers-googleblog-com-en-meet-jules-sharpest-critic-and-most-valuable-ally.md: a same-family critic cannot stand in for an independent reviewer at the only gate, since same-model judges favour their own output and similar models share mistakes (cited, unmeasured)
 - notes/items/gh-tranhuuhuy297-narc.md: when the grader's hidden tests run in a separate container, weakening visible tests cannot raise the score, so weakening becomes a signal to count per run rather than a guard to build (unmeasured)
 - notes/items/gh-automazeio-ccpm.md: CCPM splits an issue into streams including tests, all from one analysis, so the test stream is not independent of the code (the case to avoid, unmeasured)
+- notes/items/gh-ataraxy-labs-weave.md: weave marks a merge PROVEN only through a separate certifier crate that may not import merge code, so it cannot share the merger's bugs (unmeasured)
+- notes/items/gh-hamelsmu-claude-review-loop.md: a Stop hook keeps a coding agent from ending its turn until another model family's review of the task exists (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -199,3 +201,5 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b75: refined with the Jules critic post; statement unchanged
 - 2026-11-17 b75: refined with narc; per-test-assertion-accounting attached; statement unchanged
 - 2026-11-17 f-b73: verifier b73 (log 11215): CCPM same-analysis test stream line moved here from checker-sees-intent-not-code as the case to avoid; statement unchanged
+- 2026-11-17 b82: refined with the weave repo study; statement unchanged
+- 2026-11-17 b82: refined with claude-review-loop; statement unchanged

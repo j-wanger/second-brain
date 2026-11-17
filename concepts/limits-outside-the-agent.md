@@ -47,6 +47,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/devblogs-microsoft-com-oldnewthing-20110107-00-p-11803.md: a stop switch that checks liveness or kills by bare process ID fails in the unsafe direction, possibly killing a stranger's tree, and makes test assertions noisy (unmeasured)
 - notes/items/devblogs-microsoft-com-oldnewthing-20110107-00-p-11803.md: container-based agent runs sidestep process ID reuse, since the kill target is a container ID
 - notes/items/devblogs-microsoft-com-oldnewthing-20131018-00-p-2893.md: a pipe read returns end of file only after every write handle closes, so a sibling or grandchild holding a copy stalls a supervisor reading a child's output (unmeasured)
+- bound: notes/items/gh-libuv-libuv-blob-v1-x-src-win-process-c.md: reaping holds only where the stopper owns the boundary and nothing may break away; children of the first non-libuv process in a chain break away from every job above (inferred)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -138,3 +139,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b77: refined with Raymond Chen on process ID reuse; statement unchanged
 - 2026-11-17 b77: second line from the same post; statement unchanged
 - 2026-11-17 b77: refined with Raymond Chen on redirected handles; statement unchanged
+- 2026-11-17 b82: bounded with the libuv Windows process study; kill-on-close-job (technique) attached; statement unchanged

@@ -8,6 +8,8 @@ Before any model call, collect a change's callers, callees, importers and peer h
 
 ## Sources
 - notes/items/arxiv-org-abs-2608-25730.md: PRGuard Stage 0; no component isolated
+- notes/items/arxiv-org-abs-2611-06950.md: the reviewer slice is the diff plus six context methods (callers, callees, co-changed), at most four findings each with evidence and confidence, about $0.04 per review
 
 ## History
 - 2026-11-16 b33: created from the verdict-diagnosis PR review paper
+- 2026-11-17 b82: Sources line from the KG-AST budgeted CI and review paper

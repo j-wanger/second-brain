@@ -36,6 +36,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - notes/items/gh-automazeio-ccpm.md: task state kept both in local frontmatter and in issues, synced by hand with neither as origin, drifts (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2510-24702.md: keep raw agent logs beside any normalized copy, since normalization rewrites tool names, arguments and duplicate call ids and loses audit and contamination evidence (unmeasured)
 - notes/items/harborframework-com-docs-trajectory-format.md: one interchange record per agent run, converted from each agent's native log after the run by 30 adapters; native entry ids stay in an extra field, pointing back to the source log
+- notes/items/docs-github-com-en-repositories-working-with-files-managing-files-customizing-ho.md: keep one list of generated paths and have every guard read it; a second copy in another config file would drift (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -97,3 +98,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b74: evidence-backed-map-validator (technique) attached from RIG; statement unchanged
 - 2026-11-17 b76: refined with the Agent Data Protocol repo; statement unchanged
 - 2026-11-17 b78: refined with Harbor's ATIF; mark-context-changes-in-trajectory (technique) attached; statement unchanged
+- 2026-11-17 b82: refined with the GitHub linguist-generated docs study; regen-all-then-clean-tree (technique) attached; statement unchanged

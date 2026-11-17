@@ -21,6 +21,7 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - notes/items/gh-python-cpython-pull-108896.md: regrtest copies first-run failures into rerun_bad before clearing them, and reports the state as FAILURE then SUCCESS
 - notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: retry with attribution: record 'failed, then passed on identical code' rather than silently passing (unmeasured)
 - notes/items/gh-gotestyourself-gotestsum.md: summaries showed failures while the exit code was 0, and one team said this eroded trust (#423, #281)
+- notes/items/gh-isaacs-node-graceful-fs-blob-main-polyfills-js.md: graceful-fs logs its rename retries only under a debug flag, so a long retry hides each flake; the note says a longer retry must report its count (the case to avoid)
 
 ## History
 - 2026-11-16 b9: created from the Gradle test-retry plugin
@@ -40,3 +41,4 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - 2026-11-16 b48: Sources line added from Tian Pan's flaky-tests post
 - 2026-11-16 f-m-b43: Travis 2003-11772 Sources line restored after the spec-harness line (verifier m-b43, log 6922): there was one copy, so the m-b43 removal deleted the only Travis line
 - 2026-11-16 f-b45: gotestsum #423/#281 trust report added (verifier b45, missed, log 6615); preregister-runs-keep-failures has no counted room; statement unchanged
+- 2026-11-17 b82: Sources line from the graceful-fs rename polyfill study

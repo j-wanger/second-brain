@@ -71,6 +71,8 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-disler-claude-code-hooks-mastery.md: a PreToolUse guard blocking rm -rf and .env access exits 0 on every error, so it fails open (the case to avoid)
 - notes/items/gh-vitest-dev-vitest-issues-11901.md: a cleanup fix's fallback, when its rename failed on Windows, quietly ran the old racy delete and was itself the bug; a fallback should fail loudly or leave the old state in place (the case to avoid)
 - notes/items/gist-github-com-flamerix-ai-c3905705cc4205e5de3011fa2e74efce.md: a preload that disables a feature by matching string anchors in a closed binary fails open; on a rename it matches nothing and the behaviour silently returns, so only telemetry by source catches it (the case to avoid)
+- notes/items/arxiv-org-abs-2605-08435.md: a committed stop hook runs a linter followed by '|| true', so it costs time on every stop and can never fail (the case to avoid)
+- notes/items/gh-hamelsmu-claude-review-loop.md: a review Stop hook approves on any error and after a second missing review, so one failed reviewer run ends the session unreviewed with only a log line (the case to avoid)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -226,3 +228,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 f-b71: verifier b71 (log 11056): the any-pass validator half of the Agile-V runtime line removed; it is lenient aggregation, now on score-each-demand
 - 2026-11-17 f-b71: verifier b71 (log 11070): mergetrain line moved here from empty-selection-is-not-green; statement unchanged
 - 2026-11-17 f-b72: verifier b72 (log 11134): dcg's fail-open payload default moved from 'case to avoid' to a bound with the condition its source states; statement unchanged
+- 2026-11-17 b82: refined with the coding-agent configuration dataset; statement unchanged
+- 2026-11-17 b82: refined with claude-review-loop; stale-hook-counter-failed-open (evidence+) and key-hook-state-to-run (technique) attached; statement unchanged
