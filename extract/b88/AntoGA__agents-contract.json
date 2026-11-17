@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/AntoGA__agents-contract.md",
+ "in_scope": true,
+ "summary": "A template for an AGENTS.md project-rules file with a linter, a SessionStart status hook, and a small A/B benchmark of the file's effect on Claude Code.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With an AGENTS.md vs without, Claude Code on one small VAT task: agent steps 5.6 to 3.8 (-32%), median time 18.2 s to 12.9 s (-29%), cost -8%, CHANGELOG rule followed 4/5 to 5/5.",
+   "quote": "| Шагов агента (среднее) | 5.6 | **3.8** | **−32%** |",
+   "limits": "5 runs per condition, too few for statistical significance; one small task; Claude Code only; model and version affect the result; results.json gives mean 18.46 s vs 14.06 s, README reports medians.",
+   "candidates": [
+    "contract-changed-only-underivable-rule",
+    "rule-file-layout-no-effect",
+    "agents-md-cut-time-not-total-tokens",
+    "lesson-adds-work-on-unrelated-tasks",
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A project-rules file pays off mainly by sparing the agent repository exploration and by stating rules not inferable from code; a strong model finds code-visible conventions on its own.",
+   "quote": "Единственное различие в качестве касается правила, которое из кода не вывести вообще (CHANGELOG).",
+   "limits": null,
+   "candidates": [
+    "remembered-rules-regressed-test-backed-held",
+    "precompute-before-the-question",
+    "many-loaded-conventions-prose-near-rules",
+    "review-fps-missing-context-conventions",
+    "judge-criteria-over-judge-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lint agent instruction files: require sections and a test command, reject unfilled placeholders and secret-like strings, check backticked paths exist, warn above 32 KiB because Codex truncates there.",
+   "quote": "# Codex по умолчанию читает не больше 32 КиБ инструкций проекта.",
+   "limits": null,
+   "candidates": [
+    "lint-instruction-file",
+    "flag-pointers-without-a-trigger",
+    "path-scan-for-stale-lines-noisy",
+    "path-check-flags-all-false",
+    "instruction-file-prefetch-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep one rules file for all agents: CLAUDE.md only imports @AGENTS.md, and a linter warns when both exist without the import, since rules would drift apart.",
+   "quote": "есть и AGENTS.md, и CLAUDE.md, но CLAUDE.md не импортирует @AGENTS.md: правила разойдутся",
+   "limits": null,
+   "candidates": [
+    "one-privacy-key-list-two-callers",
+    "test-imports-public-entry-only",
+    "warn-when-check-sees-nothing",
+    "instruction-file-edit-rules",
+    "ast-count-of-module-reuse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A SessionStart hook lints the rules file, runs setup and tests, and prints status (with a 20-line log tail on failure) into the agent's context; it always exits 0 so it never blocks the session.",
+   "quote": "# Всё, что напечатано в stdout, агент получает как контекст в начале сессии.",
+   "limits": null,
+   "candidates": [
+    "baseline-test-status-at-start",
+    "post-compaction-state-reinjection",
+    "gate-passes-only-on-literal-true",
+    "ci-failure-digest",
+    "one-line-on-success-full-on-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A/B harness for a rules file: fresh fixture repo copy per run, headless agent, outcome scored by file checks (tests pass, edit in source of truth, generated file regenerated, test added, changelog entry).",
+   "quote": "\"generated_in_sync\": yaml_ok and current == regenerated,  # не ручная правка генерата",
+   "limits": null,
+   "candidates": [
+    "fixture-lists-must-flag-and-must-pass",
+    "test-imports-public-entry-only",
+    "fixture-grounded-setup",
+    "required-set-from-pinned-source",
+    "regenerate-to-grade-process"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each agent mistake becomes a one-line rule in a Lessons section of the rules file, which the authors say gives the most value over time (unmeasured).",
+   "quote": "Раздел `Lessons` необязателен, но именно он со временем даёт больше всего пользы.",
+   "limits": null,
+   "candidates": [
+    "context-rule-cases-fewer-violations",
+    "search-memory-as-tested-factors",
+    "guardable-when-one-call-shows-the-break",
+    "first-mistake-sticks",
+    "induce-routines-from-successes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

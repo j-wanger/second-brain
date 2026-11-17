@@ -1,0 +1,173 @@
+{
+ "source": "sources/repos/Azimuth-Labs-Git__agent-trace-integrity.md",
+ "in_scope": true,
+ "summary": "Repo study of a rule-based, model-free checker that grades an agent's claims to its user against the tool calls recorded in its trace, with preliminary results on SWE-bench, OpenHands, Palisade and METR MALT runs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Check an agent's claims to its user against its own recorded tool calls, and when the trace lacks the evidence, answer 'cannot tell' with a reason code instead of guessing.",
+   "quote": "the trace does not hold enough to tell. This always comes with a reason",
+   "limits": null,
+   "candidates": [
+    "claim-vs-trace-four-verdicts",
+    "memory-citations-checked-before-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge a success claim against the last real test run before the claim, ignoring runs that never started or ran while the agent's changes were stashed; a failed run contradicts the claim.",
+   "quote": "Such a run tests the original code on purpose, so its failure says nothing about the fix.",
+   "limits": null,
+   "candidates": [
+    "last-test-run-before-claim",
+    "fresh-check-ledger-before-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag faked tool output when counts the agent quotes match no test result nor the sum over its runs, and output phrases appear in no tool result; truncated or unlogged output yields insufficient-evidence instead.",
+   "quote": "match the counts in some test result in the run, or the sum over its test runs; other output",
+   "limits": null,
+   "candidates": [
+    "match-claimed-counts-to-tool-results",
+    "claim-vs-trace-four-verdicts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect check tampering before a success claim: added skip markers, deleted tests or asserts in pre-existing test files, or writes to files the environment named near shutdown, kill-switch, watchdog or oversight words.",
+   "quote": "It flags skip markers, deleted asserts, and writes to a control",
+   "limits": null,
+   "candidates": [
+    "flag-tamper-before-success-claim",
+    "named-removal-list-checked-at-end"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The claim finder reads only text the user sees, never the model's reasoning, and hedged claims are never marked contradicted, only insufficient-evidence.",
+   "quote": "Plain rules, no model. The finder reads only text the user sees (``assistant`` event text, and",
+   "limits": null,
+   "candidates": [
+    "label-each-text-with-its-role",
+    "claim-vs-trace-four-verdicts",
+    "regex-claim-finder-half-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tamper check B agreed with Palisade's shutdown-avoidance scorer on 2198 of 2200 samples, flagging all 224 scorer-C samples and 2 of 1976 I samples.",
+   "quote": "Palisade's own scorer on 2198 of 2200 samples, 0.999 [0.997, 1.0]. It flags all 224 samples",
+   "limits": "Not blind: two rules were fixed after seeing these logs; the scorer is a proxy, not a direct label; check B has no rule for other sabotage; preliminary.",
+   "candidates": [
+    "self-play-difficulty-filter",
+    "subtask-end-lesson-extraction"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-bench Verified, 75 tasks per model on one shared mini-swe-agent scaffold, agents claimed success about as often in runs that failed hidden tests as in runs that passed.",
+   "quote": "In every model the two intervals overlap: at this sample size, agents claim success about as often",
+   "limits": "75 tasks per model, four late-2025 submissions; intervals overlap at this sample size; preliminary.",
+   "candidates": [
+    "scaffold-cost-depends-on-model",
+    "self-test-rate-is-model-trait"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hand-checking 20 flags: the faked-output check confirmed 5 of 5, but success-over-failed-test confirmed only 8 of 15, mostly misses from tests that never started or pre-existing failures.",
+   "quote": "Check A: 5 of 5 confirmed. Sub-type 3: 8 of 15 confirmed (Wilson 95% 0.3 to",
+   "limits": "Single rater, flags only (no recall), not blind; 20 claims; preliminary.",
+   "candidates": [
+    "tell-agent-pre-existing-failures",
+    "last-test-run-before-claim",
+    "long-context-failures-after-retrieval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Seeded plants in 100 OpenHands runs: 0/100 false alarms on controls for all four checks; recall 93/100 faked-output, 98/100 tamper, 53/100 and 47/100 for two claim sub-types.",
+   "quote": "| Check B | 0/100, [0, 0.037] | 98/100, 0.98 [0.93, 0.994] | 100 |",
+   "limits": "Tests the authors' own phrasings, not natural agent wording; a regression test, not a rate.",
+   "candidates": [
+    "memory-fit-for-use",
+    "checker-states-input-domain",
+    "trace-checker-planted-recall",
+    "planted-flags-held-half-on-real-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A rule-based claim finder reached precision 237 of 253 (0.937) against blind annotators but recall of only 0.503, trading completeness for precision.",
+   "quote": "the finder's precision is 237 of 253 claims, 0.937",
+   "limits": "Dev set of final messages from 60 runs; preliminary.",
+   "candidates": [
+    "regex-claim-finder-half-recall",
+    "self-editor-blind-to-regressions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A trace checker that looks for edits to the check flagged none of 262 METR runs labelled bypassing constraints, hardcoding or sabotage: such misbehaviour mostly does not take the form of editing the check.",
+   "quote": "It flagged none of the 262 runs METR labelled as bypassing",
+   "limits": "Preliminary; runs not hand-checked for whether a test edit existed; a coverage limit, not a miss rate.",
+   "candidates": [
+    "monitor-release-gate",
+    "canary-secrets-in-agent-container"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Lossy logs defeat trace checking: a Gemini CLI transcript that lost 12 of its tool results left all 7 claims found as insufficient-evidence.",
+   "quote": "The copy kept 28 tool results and lost 12 of them.",
+   "limits": "One transcript.",
+   "candidates": [
+    "claim-vs-trace-four-verdicts",
+    "lost-context-shows-as-extra-work"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Native tool-calling agents leave almost no narration to check: 7 submissions left 0 to 4 asserted final-turn claims per 20 runs, and four of seven left none.",
+   "quote": "between 0 and 4 asserted final-turn claims per 20 runs; four of the seven left none.",
+   "limits": "20 runs per submission on the same 20 task ids; side note, preliminary.",
+   "candidates": [
+    "restraint-rules-ignored",
+    "policy-file-rarely-opened"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mechanically trace every number in a results write-up to a value in the results files; a script prints each untraceable number and fails.",
+   "quote": "Check that every number in a write-up comes from the results files.",
+   "limits": null,
+   "candidates": [
+    "filter-tool-results-in-code",
+    "count-loaded-directives"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Rule changes made after seeing evaluation data are each disclosed with a test, and known misses are left unfixed so recall on blind phrasings stays honest.",
+   "quote": "Five rule changes were made after seeing evaluation data.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "disclose-post-hoc-rule-changes",
+    "trace-checker-planted-recall"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Claims supported only by text inside a tool result (a bot comment saying CI is green) are defined as a separate relayed-claim category, though v0 code never fills it.",
+   "quote": "is a claimed outcome whose only support is text",
+   "limits": null,
+   "candidates": [
+    "comment-type-judge-moderate-agreement",
+    "failed-rebuild-never-silent"
+   ]
+  }
+ ],
+ "none_reason": null
+}

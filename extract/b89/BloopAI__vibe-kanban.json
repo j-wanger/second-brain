@@ -1,0 +1,82 @@
+{
+ "source": "sources/repos/BloopAI__vibe-kanban.md",
+ "in_scope": true,
+ "summary": "Repo study of a Rust and React orchestrator that runs many coding-agent CLIs in per-task git worktrees, with human diff review, approval hooks, an MCP server for agent-driven orchestration and a PR review tool.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A stop hook blocks the agent from finishing while its worktree has uncommitted changes, returning a commit reminder plus git status; it approves when the hook is already active so it cannot loop.",
+   "quote": "There are uncommitted changes. Please stage and commit them now with a descriptive commit message.",
+   "limits": null,
+   "candidates": [
+    "block-stop-once-by-host-flag",
+    "stop-hook-lint-loop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tiered tool approval: in plan mode only plan-exit and ask-the-user go to a human and all else auto-approves; in approvals mode every tool except read-only ones is routed to human approval.",
+   "quote": "\"matcher\": \"^(?!(Glob|Grep|NotebookRead|Read|Task|TodoWrite)$).*\",",
+   "limits": null,
+   "candidates": [
+    "unclassified-finding-goes-to-human",
+    "approval-names-head-sha"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a review agent a pointer, not the diff: name each repo's base commit and the git diff command to run, optionally resuming the authoring session instead of starting fresh.",
+   "quote": "Use `git diff {}..HEAD` to see the changes.",
+   "limits": null,
+   "candidates": [
+    "diff-from-recorded-base",
+    "records-outside-source-keyed-by-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attach the authoring agent's conversation to a PR review as context, matched by branch name and filtered to user and assistant text only, with tool calls and results dropped.",
+   "quote": "For assistant messages, only text content blocks are kept (tool_use, etc. are filtered out).",
+   "limits": null,
+   "candidates": [
+    "share-full-traces-between-agents",
+    "seed-fake-prior-turns",
+    "cascade-failure-signal-read-wrong-message"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rewind a conversation: resume a session truncated at a chosen message, discarding later turns, rather than appending to the full history.",
+   "quote": "--resume-session-at truncates Claude's conversation history to the specified",
+   "limits": null,
+   "candidates": [
+    "share-full-traces-between-agents",
+    "fresh-model-done-judge",
+    "attempt-count-in-surviving-message"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An orchestrator agent drives workers through a scoped MCP server: tools are limited to one workspace, the orchestrator cannot run a coding turn in its own session, and turns are fire-and-poll.",
+   "quote": "Cannot run coding agent in the orchestrator session",
+   "limits": null,
+   "candidates": [
+    "frozen-decision-point-scenario-eval",
+    "single-file-container-egress-proxy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate MCP server instructions from the live tool list and tell the agent to read state before writing: use list or read tools first when it needs IDs or current state.",
+   "quote": "Use list/read tools first when you need IDs or current state. TOOLS: {}.",
+   "limits": null,
+   "candidates": [
+    "consolidate-tools-by-task",
+    "tool-descriptions-are-untrusted-input",
+    "defer-tool-definitions-to-search",
+    "reviewer-without-secrets"
+   ]
+  }
+ ],
+ "none_reason": null
+}

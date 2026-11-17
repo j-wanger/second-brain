@@ -1,0 +1,390 @@
+{
+ "source": "sources/repos/Aider-AI__aider.md",
+ "in_scope": true,
+ "summary": "Repo study of Aider, a terminal pair-programming coding agent, whose blog posts report benchmark ablations on edit formats, multi-model setups and repo context, and whose code shows context-assembly, compaction and feedback-loop mechanisms.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On an 89-task refactoring laziness benchmark, gpt-4-1106-preview scored 20% with SEARCH/REPLACE blocks (lazy comments on 12 tasks) and 61% with unified diffs (4 tasks); gpt-4-0613 went from 26% to 59%.",
+   "quote": "- **Aider's new unified diff edit format raised the score to 61%**. Using this format reduced laziness by 3X, with GPT-4 Turbo only using lazy comments on 4 of the tasks.",
+   "limits": "89 Python refactoring tasks; the per-task check is not a rigorous test that the refactor was correct; 28% of tasks exceed gpt-4-0613's 8k context, capping it at 72%; trial count not stated",
+   "candidates": [
+    "edit-format-raised-patch-apply",
+    "search-replace-beat-unified-diff",
+    "search-replace-blocks-code-builds-diff"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Design the output format an LLM must emit to be familiar from training data, simple (no escaping, line numbers or counts), high level (whole coherent blocks rather than surgical line edits), and parse it as flexibly as possible.",
+   "quote": "- SIMPLE - Choose a simple format that avoids escaping, syntactic overhead and brittle specifiers like line numbers or line counts.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "answer-in-prose-then-convert",
+    "reprompt-until-format-then-parse"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablations of the unified-diff format: removing high-level-diff prompting raised editing errors 30-50%, and disabling tolerant patch application raised editing errors 9X on the Exercism benchmark.",
+   "quote": "**Experiments where flexible patching is disabled show a 9X increase in editing errors** on aider's original Exercism benchmark.",
+   "limits": "model, number of runs and absolute error counts are not given for these ablations",
+   "candidates": [
+    "edit-format-raised-patch-apply",
+    "edit-helper-cut-format-errors"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Returning code inside a JSON tool call scored worse than plain markdown for all four models (133 problems, 5 runs each); strict mode gave no improvement; Sonnet made no syntax errors yet still scored lower with JSON.",
+   "quote": "all of the models did worse on the benchmark when asked to",
+   "limits": "4 models; 5 runs on 133 Exercism Python problems; single attempt, whole-file output; gpt-4o-2024-05-13 dropped only 0.4, within the margin of error for 5 trials",
+   "candidates": [
+    "answer-in-prose-then-convert",
+    "compressed-graph-json-scored-lower"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Splitting a coding task into an Architect model that describes the solution and an Editor model that turns it into edits set an 85% SOTA with o1-preview plus DeepSeek or o1-mini; self-pairing raised Sonnet, GPT-4o and GPT-4o-mini scores.",
+   "quote": "Sonnet, GPT-4o and GPT-4o-mini all scored higher when used as an Architect/Editor pair.",
+   "limits": "the 85% configuration uses the slow whole-file format and is probably not practical for interactive use; DeepSeek as editor helped all architects except Sonnet; run counts not stated",
+   "candidates": [
+    "architect-editor-split-raised-edit-scores",
+    "editor-sees-only-plan-and-files"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With reasoning models the Architect/Editor gain shrank: R1 plus Sonnet editor set 64.0% on the polyglot benchmark at 14X less cost than o1, but o1 plus Sonnet beat no o1-alone score; passing R1's thinking tokens did worse.",
+   "quote": "o1 paired with Sonnet didn't produce better results than just using o1 alone.",
+   "limits": "single benchmark; thinking-token comparison described only as 'appear to be worse'; run counts not stated",
+   "candidates": [
+    "architect-editor-split-raised-edit-scores",
+    "longer-trace-not-better",
+    "reasoning-gain-small-at-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retrying from scratch up to six times, alternating GPT-4o and Opus, until a plausibly correct solution (edits apply, lints clean, pre-existing tests pass) scored 26.3% on SWE Bench Lite; the first attempt alone scored 20.3%.",
+   "quote": "- If the solution isn't plausible, the harness launches aider to try again from scratch,",
+   "limits": "300 problems, pass@1 without hints; per-model breakdown not a fair comparison because GPT-4o always went first",
+   "candidates": [
+    "benchmark-graders-faulty",
+    "refine-to-green-overfits",
+    "fail-to-pass-validates-synthetic-bug"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Deliberately narrow agency: no RAG, vector search, web search or unilateral code execution, keeping the user in control to avoid long delays, token cost and repeated review of wrong solutions.",
+   "quote": "Aider intentionally has quite limited and narrow \"agentic behavior\"",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repo map: tree-sitter definitions and references form a file graph ranked by personalized PageRank, with edges from in-chat files weighted x50, mentioned or long identifiers x10, private or widely defined names x0.1, and reference counts square-rooted.",
+   "quote": "# scale down so high freq (low value) mentions don't dominate",
+   "limits": null,
+   "candidates": [
+    "ranked-signature-repo-map",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fit the repo map to a token budget by binary search over how many ranked tags to render, within 0.15 relative error; with no files in chat, multiply the budget (default 8) up to the context window minus 4096 tokens.",
+   "quote": "# With no files in the chat, give a bigger view of the entire repo",
+   "limits": null,
+   "candidates": [
+    "size-code-map-to-window",
+    "ranked-signature-repo-map",
+    "drop-template-parts-to-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Assemble the prompt in a fixed order from stable to volatile chunks (system, examples, read-only files, repo map, history, chat files, current turn, reminder) and place prompt-cache breakpoints on the stable chunks.",
+   "quote": "# this will mark both the readonly_files and repomap chunk as cacheable",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "stable-prefix-first-for-caching"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cache-keepalive pings re-send the cacheable prefix just under every 5 minutes for a configured number of pings so the provider's prompt cache does not expire between user turns.",
+   "quote": "delay = 5 * 60 - 5",
+   "limits": null,
+   "candidates": [
+    "prefix-cache-expires-after-idle-gaps",
+    "stable-prefix-for-cache"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repeat a reminder of the format rules at the end of the prompt, as a system message or appended to the last user message, only when the total still fits under the model's input limit.",
+   "quote": "# Add the reminder prompt if we still have room to include it.",
+   "limits": null,
+   "candidates": [
+    "changing-reminder-at-tail",
+    "rule-registry-reappended-after-summary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Chat history compaction: when past messages exceed a token budget (default 1024), keep the newest tail under half the budget verbatim, summarize the older head with an LLM, recurse up to depth 3, in a background thread.",
+   "quote": "half_max_tokens = self.max_tokens // 2",
+   "limits": null,
+   "candidates": [
+    "threshold-triggered-compression",
+    "compaction-carries-the-next-action",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reflection loop: malformed edits, lint errors, test failures and newly mentioned files automatically become the next user message, capped at 3 reflections per user request.",
+   "quote": "self.io.tool_warning(f\"Only {self.max_reflections} reflections allowed, stopping.\")",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "tell-agent-checks-run-automatically",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When an edit block fails to match, the error names each failed block, shows the most similar actual lines, flags edits already present, and tells the model not to resend blocks that applied.",
+   "quote": "Just reply with fixed versions of the {blocks} above that failed to match.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "atomic-checked-edit-blocks",
+    "judge-error-becomes-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show lint errors to the model with code context (error lines marked inside their enclosing function or class) instead of bare file:line:col output, because LLMs handle line numbers poorly.",
+   "quote": "LLMs are quite bad at working with source code line numbers, often",
+   "limits": null,
+   "candidates": [
+    "hunk-to-enclosing-function-context",
+    "feedback-names-the-failure",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the model hits its output-token limit and supports assistant prefill, send the partial reply back as an assistant prefix and continue generating instead of failing.",
+   "quote": "dict(role=\"assistant\", content=self.multi_response_content, prefix=True)",
+   "limits": null,
+   "candidates": [
+    "fail-loud-on-truncated-reply",
+    "send-back-announced-next-step"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Coding benchmark gives the model a second try with only the first 50 lines of failing test output, never the test source, and runs inside Docker because LLM-written code executes unreviewed.",
+   "quote": "taking code written by an LLM",
+   "limits": null,
+   "candidates": [
+    "retry-with-test-output-gain",
+    "bound-eval-sandbox-by-information",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Letting Sonnet continue past the 4k output-token limit through multi-response continuation raised its refactoring-benchmark score from 55.1% to 64.0%.",
+   "quote": "jumped from 55.1% up to 64.0%.",
+   "limits": "single model; number of runs not given",
+   "candidates": [
+    "fail-loud-on-truncated-reply"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "More attempts are not monotonic: on 570 SWE Bench problems GPT-4o alone scored 17.0%, but with an Opus fallback GPT-4o's share of the combined 18.9% fell to 15.3%, as more plausible incorrect solutions displaced non-plausible correct ones.",
+   "quote": "For these reasons, adding additional attempts is not guaranteed to monotonically",
+   "limits": "570 problems, at most two attempts, pass@1 unhinted; the authors say extra attempts usually increase or at least maintain resolved counts",
+   "candidates": [
+    "benchmark-graders-faulty",
+    "refine-to-green-overfits",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Run-to-run noise on the code-editing benchmark is typically +/- 2% with identical prompts (+/- 1-2% for single runs), bounding what a single run can show.",
+   "quote": "There is always some variance in benchmark results, typically +/- 2%",
+   "limits": "measured via the API on Claude 3.5 Sonnet runs; number of runs not given",
+   "candidates": [
+    "judge-eval-by-signal-to-noise",
+    "review-benchmark-rerun-noise",
+    "identical-rerun-flipped-nine-percent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Serving details silently degrade agent quality: a default 2k context window silently drops old messages and drags an excellent fp16 model to GPT-3.5 Turbo levels; one buggy provider scored 0.5% with a capable model.",
+   "quote": "and silently discards data that exceeds it. Such a small window has",
+   "limits": "single benchmark runs (+/- 1-2% variance); article revised several times after community feedback",
+   "candidates": [
+    "provider-and-settings-move-the-mean",
+    "check-the-scoring-instrument",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A reported benchmark cost of $6.32 was wrong because the LLM client library left reasoning tokens out of its token counts; a later version of the model cost about $37 on the same benchmark.",
+   "quote": "the token counts it reported.",
+   "limits": "the original model can no longer be re-run, so the true cost is unknown; $37 is for a newer version, given only as a possibly relevant comparison",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "cost-instrument-errors",
+    "mixed-token-accounting-headline"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Edit-format overhead persists in strong reasoning models: o1-preview scored 79.7% returning whole files but 75.2% with search/replace diffs, and both o1 models had trouble conforming to simple text edit formats.",
+   "quote": "The o1-mini model had trouble conforming to both the whole and diff edit formats.",
+   "limits": "marked as initial results; number of runs not stated",
+   "candidates": [
+    "edit-format-raised-patch-apply",
+    "architect-editor-split-raised-edit-scores",
+    "search-replace-beat-unified-diff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A second try showing failing test output lifts pass rates on the 133-exercise benchmark: GPT-4 Turbo from 53% first try to ~65%, and Claude 3 Opus from 54.1% to 68.4%.",
+   "quote": "- The new `claude-3-opus-20240229` model got the highest score ever on this benchmark, completing 68.4% of the tasks with two tries.",
+   "limits": "133 Exercism Python exercises; single runs; diff edit format only for gpt-4",
+   "candidates": [
+    "retry-with-test-output-gain",
+    "feedback-names-the-failure",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep the working context small: past about 25k tokens most models get distracted and follow the system prompt less well, so add only the files to be edited and let a repo map supply the surrounding code.",
+   "quote": "Above about 25k tokens of context, most models start to become distracted and become less likely",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "long-prompt-worth-less-on-stronger-model",
+    "size-code-map-to-window"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In architect mode the editor runs as a fresh session: empty history, no repo map, no prompt caching, a narrower edit-only system prompt, and the architect's text as its only message.",
+   "quote": "The editor engineer will rely solely on your instructions, so make them unambiguous and complete.",
+   "limits": null,
+   "candidates": [
+    "editor-sees-only-plan-and-files",
+    "architect-editor-split-raised-edit-scores"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "File-selection loop: a context mode asks the model only for the files that must be modified, loads exactly those, and re-asks until the named set equals the set in context or reflections run out.",
+   "quote": "Review them to decide if this is the correct set of files or if we need to add more or remove files.",
+   "limits": null,
+   "candidates": [
+    "label-needed-context-from-trace-reads",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label the message carrying file contents as authoritative over older copies in history, and label the repo map read-only, so stale or summarized code is not edited.",
+   "quote": "*Trust this message as the true contents of these files!*",
+   "limits": null,
+   "candidates": [
+    "drop-superseded-file-reads",
+    "drop-stale-before-exposure",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-model behaviour flags add targeted reminders to the system prompt: lazy models get a must-fully-implement reminder, overeager models a stay-in-scope reminder.",
+   "quote": "if self.main_model.overeager:",
+   "limits": null,
+   "candidates": [
+    "overeager-rate-swings-by-harness",
+    "flag-unrequested-changes",
+    "match-instruction-form-to-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tolerant edit application tries strategies from most literal to most flexible: exact search/replace, git cherry-pick, then diff-match-patch, each with blank-line and relative-indentation preprocessing.",
+   "quote": "literal interpretation of search_text. If needed, progress to more",
+   "limits": null,
+   "candidates": [
+    "search-replace-blocks-code-builds-diff",
+    "atomic-checked-edit-blocks",
+    "unique-match-edit-tool"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The history-summary prompt writes in the user's voice, gives more detail to recent turns, keeps function, library and file names, and forbids code blocks.",
+   "quote": "Phrase the summary with the USER in first person, telling the ASSISTANT about the conversation.",
+   "limits": null,
+   "candidates": [
+    "compaction-carries-the-next-action",
+    "summary-hides-the-gap",
+    "compaction-reinjects-user-messages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the user undoes the agent's last commit, tell the model explicitly that the change was hard-reset and to wait for instructions before retrying it.",
+   "quote": "\"I did `git reset --hard HEAD~1` to discard the last edits. Please wait for further\"",
+   "limits": null,
+   "candidates": [
+    "snapshot-before-destructive-action",
+    "three-phase-undoable-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Harden a benchmark by cross-model difficulty: 7 models each attempted all 697 problems, and only the 225 problems solved by 3 or fewer models were kept.",
+   "quote": "the 225 problems that were solved by 3 or fewer models.",
+   "limits": null,
+   "candidates": [
+    "small-siblings-cover-large-model-solves",
+    "benchmark-contamination",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The benchmark harness records failure-mode counters per task beyond pass rate: malformed responses, lazy placeholder comments by regex, syntax and indentation errors, exhausted context and test timeouts.",
+   "quote": "pct_well_formed = 1.0 - res.num_with_malformed_responses / res.completed_tests",
+   "limits": null,
+   "candidates": [
+    "lint-traces-for-mechanical-errors",
+    "label-first-unrecoverable-step",
+    "check-the-scoring-instrument"
+   ]
+  }
+ ],
+ "none_reason": null
+}

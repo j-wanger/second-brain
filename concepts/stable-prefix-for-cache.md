@@ -12,15 +12,15 @@ relations:
 Applied to a long agent loop: keep the prompt prefix byte-stable and the context append-only, with deterministic serialization, so the provider's prefix cache keeps serving it. A change near the top breaks the cache for everything after it.
 
 ## Implementations
-- notes/items/manus-im-blog-context-engineering-for-ai-agents-lessons-from-building-manus.md: Manus designs its loop around the KV-cache (no timestamp at the top, append-only context, deterministic JSON, manual cache breakpoints), citing $0.30 against $3 per million input tokens cached versus uncached (practitioner rule, unablated)
-- notes/items/openai-com-index-better-prompt-caching-for-gpt-6.md: OpenAI's caching guide lists what breaks the prefix (model, tool names, descriptions, schemas and order, output schema, reasoning effort, verbosity, compaction, earlier content); routing hashes the first tokens, tool definitions included
-- notes/items/arxiv-org-abs-2504-15228.md: SICA appends file edits as diffs and periodically folds them back into the file view to keep the KV cache warm (unmeasured)
-- notes/items/arxiv-org-abs-2601-06007.md: Don't Break the Cache breaks the prefix on purpose with a random UUID; a token change early in the prompt killed reuse of everything after it
-- notes/items/arxiv-org-abs-2601-06007.md: the note infers that mid-session content appended as a new message keeps the cached prefix, while editing the system prompt, tool list or earlier turns breaks it (unmeasured)
-- notes/items/arxiv-org-abs-2609-26779.md: any edit to past context forces a re-prefill at 5-6x the cached price
-- sources/repos/Aider-AI__aider.md: aider assembles each prompt from stable to volatile chunks (system, examples, read-only files, repo map, history, chat files, current turn, reminder) and marks the stable chunks cacheable
-- sources/repos/Arize-ai__phoenix.md: Phoenix attaches cache_control markers to tool definitions and instructions for Anthropic, which needs them explicitly, while OpenAI and Google prefix-cache automatically (unmeasured)
 
+- notes/items/arxiv-org-abs-2609-26779.md: any edit to past context forces a re-prefill at 5-6x the cached price
+- notes/items/arxiv-org-abs-2504-15228.md: SICA appends file edits as diffs and periodically folds them back into the file view to keep the KV cache warm (unmeasured)
+- sources/repos/Arize-ai__phoenix.md: Phoenix attaches cache_control markers to tool definitions and instructions for Anthropic, which needs them explicitly, while OpenAI and Google prefix-cache automatically (unmeasured)
+- notes/items/arxiv-org-abs-2601-06007.md: Don't Break the Cache breaks the prefix on purpose with a random UUID; a token change early in the prompt killed reuse of everything after it
+- sources/repos/Aider-AI__aider.md: aider assembles each prompt from stable to volatile chunks (system, examples, read-only files, repo map, history, chat files, current turn, reminder) and marks the stable chunks cacheable
+- notes/items/arxiv-org-abs-2601-06007.md: the note infers that mid-session content appended as a new message keeps the cached prefix, while editing the system prompt, tool list or earlier turns breaks it (unmeasured)
+- notes/items/openai-com-index-better-prompt-caching-for-gpt-6.md: OpenAI's caching guide lists what breaks the prefix (model, tool names, descriptions, schemas and order, output schema, reasoning effort, verbosity, compaction, earlier content); routing hashes the first tokens, tool definitions included
+- notes/items/manus-im-blog-context-engineering-for-ai-agents-lessons-from-building-manus.md: Manus designs its loop around the KV-cache (no timestamp at the top, append-only context, deterministic JSON, manual cache breakpoints), citing $0.30 against $3 per million input tokens cached versus uncached (practitioner rule, unablated)
 ## History
 - 2026-11-16 b61: created from Manus's context-engineering post; cache techniques sat under keep-loaded-context-small with no idea stating prefix stability
 - 2026-11-16 b66: refined with OpenAI's GPT-6 prompt caching guide; statement unchanged

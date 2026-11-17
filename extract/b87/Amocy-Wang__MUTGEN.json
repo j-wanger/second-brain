@@ -1,0 +1,52 @@
+{
+ "source": "sources/repos/Amocy-Wang__MUTGEN.md",
+ "in_scope": true,
+ "summary": "Repo study of the replication package for MUTGEN, LLM unit-test generation for Java guided by surviving PITest mutants; no result numbers are in the repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Guide LLM test generation with surviving mutants: list each surviving mutant from a mutation-testing report in the generator prompt and instruct that new tests look very different from existing ones.",
+   "quote": "output = \"Analyze the live mutant to think how to find the defects, the generated test cases must look very different with the existing ones.\\n\"",
+   "limits": null,
+   "candidates": [
+    "generated-test-oracles-fail-last",
+    "survivor-list-in-test-prompt",
+    "ask-for-dissimilar-tests",
+    "survivor-feedback-test-generation-scores"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repair failed generated tests with a prompt chosen by error type (compilation versus assertion), and fix duplicate-method errors deterministically by renaming with no LLM call.",
+   "quote": "if \"COMPILATION ERROR\" in errmsg:",
+   "limits": null,
+   "candidates": [
+    "generated-test-oracles-fail-last",
+    "repair-prompt-per-failure-type"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Constrain the assertion-repair prompt so the model may change only the assertion name or its parameters, not add calls or assertions.",
+   "quote": "Do not introduce extra function invocations or assertions, that is, only modify the assertion function name or its parameters as needed.",
+   "limits": null,
+   "candidates": [
+    "repair-prompt-per-failure-type",
+    "repair-agent-weakened-tests-despite-prompt",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Merge each generated test, syntax-check and run it; revert failing tests and keep their error for the next prompt; accept a passing test only if it kills its target mutant, otherwise record it as weak.",
+   "quote": "logger.info(f\"Mutant {mutant['id']} survived\")",
+   "limits": null,
+   "candidates": [
+    "kill-gated-test-admission",
+    "generated-test-oracles-fail-last",
+    "one-mutant-killed-needs-failing-count"
+   ]
+  }
+ ],
+ "none_reason": null
+}

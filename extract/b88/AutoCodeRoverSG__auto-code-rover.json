@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/AutoCodeRoverSG__auto-code-rover.md",
+ "in_scope": true,
+ "summary": "AutoCodeRover, a research issue-resolution agent splitting work into AST-aware code-search context retrieval and patch generation, with optional reproducer, reviewer, SBFL and patch selection.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Search agent answers in free text; a separate proxy agent converts it to JSON that code validates against real API signatures, retrying up to 5 times before asking the search agent to redo it.",
+   "quote": "def run_with_retries(text: str, retries=5) -> tuple[str | None, list[MessageThread]]:",
+   "limits": null,
+   "candidates": [
+    "validated-write-requests",
+    "hit-matching-json-grader",
+    "dry-replay-exposed-repeated-request",
+    "regex-noise-filter-before-model-judge",
+    "reproducibility-precheck-skips-tester"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Code-search tools operate on the AST: a class search returns only its signature, and more than 3 matches collapse to file names.",
+   "quote": "Only the signature of the class is returned.",
+   "limits": null,
+   "candidates": [
+    "on-request-definition-lookup",
+    "search-output-folds-by-result-count",
+    "shape-match-recreated-functions",
+    "bounded-tools-with-narrowing-note",
+    "atomic-checked-edit-blocks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retrieval ends when the model names bug locations each with intended behavior; the patch agent then gets only those locations, not the search transcript, falling back to the transcript if none found.",
+   "quote": "For each bug location, you should also describe the intended behavior of the code at that location, ",
+   "limits": null,
+   "candidates": [
+    "locations-with-intended-behavior",
+    "intent-statements-matched-pr-titles",
+    "hierarchical-localization",
+    "aim-model-at-least-covered",
+    "graded-fallback-output-cap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Edits are written as original/patched snippet pairs that must match the file exactly; code converts them to a diff, retrying up to 3 times until the patch applies.",
+   "quote": "This original code snippet MUST match exactly to a continuous block of code in the original program,",
+   "limits": null,
+   "candidates": [
+    "before-after-test-runs-to-reviewer",
+    "unique-match-edit-tool",
+    "compressed-output-broke-exact-edits",
+    "edit-format-raised-patch-apply",
+    "grader-self-test-on-original-repo"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A reviewer agent sees the issue, a reproducer test and its output before and after the patch, is told both may be wrong, and returns separate verdicts and advice for test and patch.",
+   "quote": "NOTE: both the test and the patch may be wrong.",
+   "limits": null,
+   "candidates": [
+    "review-patch-and-test-separately",
+    "reproducer-before-patch",
+    "before-after-test-runs-to-reviewer",
+    "weak-tester-hurts",
+    "reviewer-approved-half-wrong"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Final patch choice cascades: reviewer-approved patch wins; else regression-passing patches go to an LLM selector that first analyzes root cause; the pipeline reruns up to 3 times across models.",
+   "quote": "prefix_thread.add_user(\"First, please analyze the root cause of the issue.\")",
+   "limits": null,
+   "candidates": [
+    "code-selects-with-reason-string",
+    "reviewer-approved-half-wrong",
+    "only-the-running-reviewer-discriminated",
+    "test-filtered-patch-vote",
+    "passing-patches-broke-review-constraints"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add external analysis results (spectrum-based fault localization, reproducer output) to the agent's context as optional hints it may ignore.",
+   "quote": "You can choose to use the results from this tool, if you think they are useful.",
+   "limits": null,
+   "candidates": [
+    "action-spectrum-fault-localization",
+    "localize-the-edit-site",
+    "realistic-localization-cut-fixes",
+    "agent-facing-tool-output",
+    "validated-anchored-review-notes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-bench-lite with gpt-4-0125-preview, three plain runs resolved 54, 57 and 57 tasks; adding validation resolved 55, and validation plus SBFL resolved 66.",
+   "quote": "| Yes | 66 | 25.0% |",
+   "limits": "one run per configuration except plain (3 runs); tables count 238 to 264 evaluated instances, not 300; single model; no statement on whether the SBFL gain exceeds run-to-run variance.",
+   "candidates": [
+    "pdb-tool-raised-strong-models",
+    "aci-beat-shell-only",
+    "submit-rate-far-above-resolve",
+    "rem-memory-small-gain-not-significant",
+    "harness-moved-cost-more-than-success"
+   ]
+  }
+ ],
+ "none_reason": null
+}

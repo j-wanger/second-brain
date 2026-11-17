@@ -12,15 +12,15 @@ relations:
 When a check must approximate, choose the direction by what a miss costs: a label that only informs may under-approximate, while anything that skips or waives work must over-approximate, since its miss lets a real failure through.
 
 ## Implementations
-- notes/items/doi-org-10-1145-3180155-3180164.md: DeFlaker under-approximates coverage on purpose, since a missed hit only yields a false flaky label, while test selection must over-approximate, since a miss skips a test that could catch a bug
-- notes/items/doi-org-10-1145-3180155-3180164.md: the flaky label's errors are false flaky labels on real regressions (1.5% in the paper), so the label informs and never waives a red
-- notes/items/julien-danjou-info-blog-your-ci-pipeline-wasnt-built-for-this.md: each finer test selector adds a class of missed tests, so the note prefers one full run per change over a finer dependency graph (unmeasured)
-- notes/items/greptile-com-blog-make-llms-shut-up.md: a reviewer's learned suppression never suppresses security and logic issues; the note says only demote non-blocking findings, since one suppressed real finding lets a defect past the review gate (unmeasured)
-- notes/items/arxiv-org-abs-2606-06284.md: narrowing visible tools or selected tests on hand-declared contracts fails silently by over-filtering when a contract is wrong, so a full fallback stays behind it (the note's reading, unmeasured)
+
 - notes/items/gh-deusdata-codebase-memory-mcp.md: a test selector picks tests from static reach plus per-test coverage and runs all tests when evidence is missing (unmeasured)
 - sources/repos/BerriAI__litellm.md: duplicate-issue triage prompt says when in doubt return null, since a false flag costs a maintainer more than a missed one (unmeasured)
+- notes/items/doi-org-10-1145-3180155-3180164.md: the flaky label's errors are false flaky labels on real regressions (1.5% in the paper), so the label informs and never waives a red
+- notes/items/julien-danjou-info-blog-your-ci-pipeline-wasnt-built-for-this.md: each finer test selector adds a class of missed tests, so the note prefers one full run per change over a finer dependency graph (unmeasured)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: when a local check lets CI skip a commit, a missing service must fail the check, never skip tests, or CI skips unchecked code (unmeasured)
-
+- notes/items/arxiv-org-abs-2606-06284.md: narrowing visible tools or selected tests on hand-declared contracts fails silently by over-filtering when a contract is wrong, so a full fallback stays behind it (the note's reading, unmeasured)
+- notes/items/greptile-com-blog-make-llms-shut-up.md: a reviewer's learned suppression never suppresses security and logic issues; the note says only demote non-blocking findings, since one suppressed real finding lets a defect past the review gate (unmeasured)
+- notes/items/doi-org-10-1145-3180155-3180164.md: DeFlaker under-approximates coverage on purpose, since a missed hit only yields a false flaky label, while test selection must over-approximate, since a miss skips a test that could catch a bug
 ## History
 - 2026-11-16 b64: created (partial, overlaps guard-fails-closed) from the DeFlaker study note; no existing idea states the direction-of-approximation choice
 - 2026-11-16 b64: fail-open-restore-then-check (technique) attached from the actions/cache study; statement unchanged

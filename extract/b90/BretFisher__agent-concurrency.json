@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/BretFisher__agent-concurrency.md",
+ "in_scope": true,
+ "summary": "Repo study of a GitHub Action that cancels obsolete CI runs when agents open stacked pull requests faster than CI finishes, with documented live tests.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Agents push commits and open stacked PRs faster than CI finishes, so obsolete runs on superseded or lower stacked PRs should be cancelled to cut queueing and cost (unmeasured).",
+   "quote": "A new stack with 10 PRs runs 10 concurrent copies of the same workflow, when you likely only need a single run on the \"top\" PR of the stack.",
+   "limits": null,
+   "candidates": [
+    "newest-run-per-check-name",
+    "stacked-merges-left-stale-approvals",
+    "terminal-verdicts-only-ci-consumer",
+    "superseded-tip-guard",
+    "agents-add-more-test-doubles",
+    "notify-owner-only-when-needed-or-ended"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before an automated destructive action, verify the replacement covers the work being discarded and re-read live state just before the write; any mismatch preserves everything.",
+   "quote": "// Recheck after collecting jobs, before the write.",
+   "limits": null,
+   "candidates": [
+    "reread-before-each-write",
+    "snapshot-before-destructive-action",
+    "concurrent-agents-conflict-through-reads",
+    "must-read-before-write-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bounded visibility retry: three scans two seconds apart, then give up, preserve state and report, rather than polling indefinitely.",
+   "quote": "// Three scans, two seconds apart: bounded API visibility retry, not a scheduler.",
+   "limits": null,
+   "candidates": [
+    "bounded-judge-retry-then-raise",
+    "rebuild-retry-prompt-from-state",
+    "retry-budget-then-escalate",
+    "marker-based-command-completion",
+    "isolate-the-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An automation report separates request accepted from confirmed outcome (cancelled, pending, already finished, failed, dry-run); API acceptance is never reported as proof the effect happened.",
+   "quote": "Never present API acceptance as proof that a run or its jobs stopped.",
+   "limits": null,
+   "candidates": [
+    "distinct-outcome-words",
+    "outcome-classed-from-repo-state",
+    "status-word-hides-cause",
+    "record-at-model-api-boundary",
+    "check-a-setting-by-its-effect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Destructive automation is opt-in per target, read from a trusted pinned revision; a missing, invalid or changed declaration defaults to preserve.",
+   "quote": "if (value === undefined) return {value: 'missing', detail: 'No workflow-level opt-in; preserved.'};",
+   "limits": null,
+   "candidates": [
+    "reread-before-each-write",
+    "required-set-from-pinned-source",
+    "dataset-manifest-with-row-counts",
+    "hook-shim-fails-open-when-missing",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A decision taken on the triggering event's snapshot went stale: the stack existed two seconds before the job started, yet the run kept the original event data and the lower-PR job still ran.",
+   "quote": "the stack existed two seconds before either job started, but the run still retained the original opening-event data.",
+   "limits": "single live run on November 6, 2026, with gh stack v0.1.0; GitHub Actions-specific.",
+   "candidates": [
+    "trigger-snapshot-is-stale",
+    "ci-job-time-queue-setup-work",
+    "path-scan-for-stale-lines-noisy",
+    "last-test-run-before-claim",
+    "evaluate-memory-over-time",
+    "unverified-trajectories-still-teach"
+   ]
+  }
+ ]
+}

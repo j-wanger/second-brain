@@ -1,0 +1,59 @@
+{
+ "source": "sources/repos/CUHK-Shenzhen-SE__UTBoost.md",
+ "in_scope": true,
+ "summary": "Repo study of UTBoost, a toolkit auditing SWE-Bench by comparing agent and gold patch test results, generating extra tests with an LLM, and fixing the test-log parser.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Passing a benchmark's human-written tests is not resolving the issue; thin test suites let wrong agent patches count as resolved, so benchmark tests should be strengthened.",
+   "quote": "By augmenting the original test cases with additional ones, UTBoost ensures that coding agents thoroughly resolve issues, beyond merely passing human-written tests.",
+   "limits": null,
+   "candidates": [
+    "strengthened-tests-reject-passing-patches",
+    "augmented-tests-expose-passing-patches",
+    "resolved-patches-overfit-tests",
+    "gold-tests-carry-non-discriminating"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Intramorphic testing: compare per-test statuses of the gold patch and each agent patch over the full test log; any differing status or test-name set flags the instance for human review.",
+   "quote": "Then we can check if UTGenerator generate effective and harmless code, and then add them to SWE-Bench after confirmation.",
+   "limits": null,
+   "candidates": [
+    "differential-oracle-against-reference",
+    "ci-failure-digest",
+    "closed-exit-status-set",
+    "dedupe-feedback-by-signature",
+    "search-memory-as-tested-factors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM test augmentation: give the issue, original test patch and imports, ask the model to judge whether the original tests cover the fix and add tests without removing originals; sample one greedy plus N-1 completions at temperature 0.99.",
+   "quote": "If the original test patch cannot thoroughly test the fix, generate new test cases to cover more aspects of the fix.",
+   "limits": null,
+   "candidates": [
+    "augmented-tests-expose-passing-patches",
+    "issue-test-subset-by-set-cover",
+    "before-after-test-runs-to-reviewer",
+    "patch-region-test-aware-variants",
+    "test-model-output-readers-with-real-shapes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Benchmark grading depends on a test-log parser whose defects mislabel which tests pass; the annotations were re-collected with a refined parser (unmeasured).",
+   "quote": "The SWE-Bench annotation data has some labeling errors due to the defects of the original parser.",
+   "limits": null,
+   "candidates": [
+    "test-count-or-unverified",
+    "zero-tests-scored-resolved",
+    "log-parser-errors-hid-wrong-patches",
+    "collected-equals-executed",
+    "score-process-from-the-log",
+    "obligations-before-prohibitions"
+   ]
+  }
+ ]
+}

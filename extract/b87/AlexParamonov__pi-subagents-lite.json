@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/AlexParamonov__pi-subagents-lite.md",
+ "in_scope": true,
+ "summary": "Repo study of a sub-agent extension for the pi coding agent that spawns child agents in isolated sessions with steering, continuation, concurrency and turn limits and a stuck-agent watchdog.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Register sub-agent tools with a one-character description to cut per-turn schema tokens, and teach their usage once through an on-demand briefing message instead.",
+   "quote": "A tool registered with a single-dot description but no promptSnippet or promptGuidelines. Usage is taught exclusively through the agent briefing.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "defer-tool-definitions-to-search",
+    "tool-descriptions-on-demand-cut-tokens",
+    "offloading-cut-prompt-and-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-stage turn limit for sub-agents: at max_turns steer the agent to wrap up and answer now, and hard-abort only after a further grace window (default 6 turns).",
+   "quote": ".steer(\"You have reached your turn limit. Wrap up immediately — provide your final answer now.\")",
+   "limits": null,
+   "candidates": [
+    "turn-limit-wrap-up-then-abort",
+    "limits-outside-the-agent",
+    "turn-end-loop-detectors-steer-once"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Order sub-agent system prompts for KV-cache reuse: shared header, environment and AGENTS.md first, per-agent name and instructions after; strip the parent's duplicated scaffolding in inherit mode.",
+   "quote": "// active_agent goes AFTER shared prefix (header + env + context) for KV cache",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "stable-prefix-first-for-caching"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stuck-agent watchdog with two independent clocks per sub-agent, one for any single tool call and one for no activity, both defaulting to 45 minutes, notifying the parent session on a kill.",
+   "quote": "The watchdog notifies the main session on a kill so it can act accordingly.",
+   "limits": null,
+   "candidates": [
+    "watchdog-from-agent-events",
+    "multi-source-liveness",
+    "heartbeat-hang-limit-scaled-to-job",
+    "stall-watchdog-killed-or-hung"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry connection-level model-call failures (socket reset, EOF, stream parse errors) because a request that never reached the provider cannot double-execute work.",
+   "quote": "// Connection-level failures are safe to retry: the request may never have reached",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "retry-only-unsent-requests",
+    "interrupted-tool-call-outcome-unknown"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep coordination traffic out of context through tool text: tell the model not to poll because completions are pushed, forbid children from sending routine progress or success summaries, and disallow nested sub-agents.",
+   "quote": "? \"Don't poll — you'll receive notifications when agents complete.\"",
+   "limits": null,
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "usage-rule-in-tool-description",
+    "fan-out-only-for-separable-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A sub-agent pointed at an untrusted repository still runs, but that repo's settings, extensions, skills, prompts and system prompt files are ignored, so a cloned repo cannot inject instructions into the child.",
+   "quote": "An untrusted target still spawns, but its project resources (`.pi/` settings, extensions, skills, prompts, themes, system prompt files, `.agents/skills`) are ignored",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "untrusted-repo-line-stopped-reproduced-breaches",
+    "harness-scoped-child-agent"
+   ]
+  }
+ ],
+ "none_reason": null
+}

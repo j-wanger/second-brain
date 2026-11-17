@@ -1,0 +1,73 @@
+{
+ "source": "sources/repos/BillHuang2001__evogit.md",
+ "in_scope": true,
+ "summary": "Repo study of a system where a population of LLM coding agents evolves a shared codebase as an evolutionary algorithm over git commits, with an LLM judge for selection and sparse human steering via a staged design document.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Constrain each mutation: the agent edits only a random 64-128 line span of one file, marked with edit tags and shown with 200 lines of surrounding context plus linter output.",
+   "quote": "Generate a random section of the code, 64 - 128 lines long",
+   "limits": null,
+   "candidates": [
+    "dropped-context-tied-skeletons",
+    "edit-guardrail-ablation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select by an LLM judge on the diff with linter or compiler output before and after, answering only good or bad; an unparseable answer counts as bad and the change is kept only if good.",
+   "quote": "Unknown response from LLM: {response}. Assuming the change is bad.",
+   "limits": null,
+   "candidates": [
+    "repo-explored-rubric-judge",
+    "good-substring-judge-accepts-not-good"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Crossover as a git merge of two agents' commits, resolving each conflict hunk at random; the merge survives only if the judge rates it better than both parents.",
+   "quote": "a merge commit is better if it is better than both parents",
+   "limits": null,
+   "candidates": [
+    "merge-variants-by-behaviour",
+    "count-red-merges-of-green-parents",
+    "merge-tree-pair-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store evaluation results as git notes on each commit and reuse them; agents on different hosts coordinate only by pushing and fetching through the shared repository, with no message passing.",
+   "quote": "Agents operate independently and coordinate organically through the shared version graph.",
+   "limits": null,
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "content-hash-eval-cache",
+    "records-outside-source-keyed-by-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sparse human oversight: every 10 iterations the run pauses, the task prompt advances to the next human-edited design-doc stage, and the human may pick one commit to replace the whole population.",
+   "quote": "In task 1, human is allow to feedback every 10 iterations, therefore having 12 stages in total.",
+   "limits": null,
+   "candidates": [
+    "mutation-reads-the-population",
+    "scaffold-self-improvement-varies-by-task",
+    "sparse-oversight-leaned-on-human-stages",
+    "thompson-pick-who-gets-next-eval-task"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Generated programs can run under bubblewrap with all namespaces unshared and a tmpfs /tmp, but the experiment config leaves the sandbox off.",
+   "quote": "enable_sandbox=False,",
+   "limits": null,
+   "candidates": [
+    "agent-output-is-hostile-at-copy-out",
+    "cluster-sampled-programs-by-output",
+    "revert-edit-on-suite-drop"
+   ]
+  }
+ ],
+ "none_reason": null
+}

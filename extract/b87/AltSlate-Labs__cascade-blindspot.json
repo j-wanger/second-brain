@@ -1,0 +1,94 @@
+{
+ "source": "sources/repos/AltSlate-Labs__cascade-blindspot.md",
+ "in_scope": true,
+ "summary": "Repo study of paper code and data measuring the reliability cost of LLM inference cascades with an LLM verifier and of fine-tuning the student on verifier rejections, with real Qwen2.5/OpenAI runs and a synthetic mechanism study.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A fixed LLM verifier's blind spot, the chance it accepts a wrong answer, grows with student capability: 0.12 at 0.5B to 0.55 at 14B on GSM8K, plateauing across 7B-32B.",
+   "quote": "rises from $0.12$ (CI $[0.08, 0.17]$) at 0.5B to $0.55$ ($[0.44, 0.66]$) at 14B: a",
+   "limits": "single-seed runs; 95% Wilson intervals over wrong-answer subsets of n ≈ 70-170; gpt-4o-mini verifier, Qwen2.5 students, GSM8K only; README states the range for 0.5B→32B",
+   "candidates": [
+    "blind-spot-grows-with-maker",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Strong verifiers cut the blind spot from 0.42 to 0.05-0.09 on hard MATH, but gpt-4.1 escalated 0.46 of queries against a 0.39 true error rate, returning the cost.",
+   "quote": "MATH, holding the 7B student fixed and sweeping the verifier, $beta$ collapses from",
+   "limits": "single seed; n ≈ 78 wrong answers, n = 200 for escalation; one 7B student; MATH levels 4-5 only",
+   "candidates": [
+    "stronger-verifier-over-rejects",
+    "verifier-ensemble-synthetic",
+    "gate-only-when-checks-pay"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dashboards computed through the verifier read a flat ~3% (0.027-0.040 over 12 measurements) while true delivered error ranged from 13% to 32%; the in-loop metric could not tell a healthy student from a degrading one.",
+   "quote": "error ranges **13% (frozen, healthy) to 32% (corrective, degrading)**. The",
+   "limits": "one run per arm, single seed; 300-problem eval; one student/verifier pair",
+   "candidates": [
+    "gate-reading-flat-while-error-rose",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fine-tuning a 1.5B student on teacher corrections of verifier-rejected items degraded it with every teacher tried; gpt-4o and same-family Qwen2.5-32B teachers drove error to 1.00 through format collapse.",
+   "quote": "**No teacher makes the loop improve the student.** The degradation is not a",
+   "limits": "single-seed LoRA runs with unbounded seed variance; 1.5B student on GSM8K; authors partly attribute the 7B run to their hyperparameters",
+   "candidates": [
+    "training-on-blind-rejects-collapsed",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a synthetic study, decorrelated verifier ensembles lowered the error floor from 0.252 to 0.143 at m=4 at 4.21 calls/query, while random audits of 40% only reached 0.216 because most audits land where the verifier already sees.",
+   "quote": "40% auditing only reaches 0.22, because most of the budget lands on non-blind",
+   "limits": "synthetic K=10 classification with a modelled rubber-stamp region (ρ=0.7), 20 seeds; exchange rates are properties of the synthetic geometry, not portable constants; not evidence about real LLMs",
+   "candidates": [
+    "verifier-ensemble-synthetic",
+    "union-of-checkers-catches-more",
+    "surrogate-scores-cut-eval-labels"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the synthetic loop, self-training on verifier-accepted outputs floored higher than training on corrections of rejects (user-facing error 0.296 vs 0.249); both stayed below the 0.334 anchor.",
+   "quote": "higher than corrective (ε_T 0.296 vs 0.249; q_T 0.356 vs 0.304). But its raw error",
+   "limits": "synthetic only (20 seeds, 8 rounds, ρ = 0.7); an earlier rises-over-rounds claim in the same file was corrected; the predicted above-anchor regime was not observed",
+   "candidates": [
+    "training-on-blind-rejects-collapsed",
+    "self-correction-needs-external-signal",
+    "verifier-ensemble-synthetic"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure a verifier-gated system's reliability outside the verifier: any metric computed through the verifier inherits its blind spot, so a small periodic gold-labelled audit is the only instrument that sees hidden error.",
+   "quote": "blind spot. An independent audit channel — a small, periodic gold-labeled sample — is",
+   "limits": null,
+   "candidates": [
+    "surrogate-scores-cut-eval-labels",
+    "gate-reading-flat-while-error-rose",
+    "judge-grader-on-anchor-not-downstream",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluation harness separates routing from measurement: a gold-blinded LLM verifier decides acceptance, a gold oracle is used only to measure the blind-spot rate, and a dashboard re-judges delivered output with the verifier alone.",
+   "quote": "\"\"\"Blinded verifier: judge correctness WITHOUT the gold answer.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "gate-reading-flat-while-error-rose",
+    "grader-mutation-outcome-classes",
+    "audit-judge-against-humans"
+   ]
+  }
+ ],
+ "none_reason": null
+}

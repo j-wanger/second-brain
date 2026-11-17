@@ -1,0 +1,60 @@
+{
+ "source": "sources/repos/Balanov__verdict.md",
+ "in_scope": true,
+ "summary": "Repo study of a tiny hashed-n-gram classifier that labels a CLI tool call's outcome as success, failure, blocked or unknown from command, exit code and output, as an advisory signal for agent harnesses.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An exit code is not evidence a tool call did what was intended; before retrying, stopping or claiming completion an agent needs to know whether it succeeded, failed, was blocked by the environment, or is inconclusive.",
+   "quote": "Agents need that distinction before they retry, stop, or claim completion.",
+   "limits": null,
+   "candidates": [
+    "broken-environment-judge-inputs",
+    "exit-codes-split-terminal-from-broken"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 192 synthetic examples from 48 CLI families absent from training, the int8 classifier scored 93.2% accuracy and 93.2% macro-F1 versus 47.9% and 31.9% for an exit-code baseline.",
+   "quote": "Evaluated on **192 synthetic examples from 48 CLI families entirely absent from training**.",
+   "limits": "Synthetic, English-biased template corpus; held-out templates, not production traces; uncalibrated confidences; success recall weakest (0.854).",
+   "candidates": [
+    "trivial-baseline-beside-skewed-scores",
+    "flagger-narrowing-missed-one",
+    "generated-asserts-copy-then-err"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before featurizing tool output, rewrite test, failure, error and skip counts into explicit zero or positive tokens, and the exit code into zero/nonzero tokens, so '0 tests ran' separates from a real pass.",
+   "quote": "value = \"ZERO\" if int(match.group(value_group)) == 0 else \"POS\"",
+   "limits": null,
+   "candidates": [
+    "one-mutant-killed-needs-failing-count",
+    "discrimination-gates-coverage-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound each output stream at 12,288 characters by keeping the first 2048 characters and the tail with an explicit 'middle omitted' marker, since outcomes usually show at the start and end of logs.",
+   "quote": "bounded to 12,288 characters per output stream with explicit head/tail clipping.",
+   "limits": null,
+   "candidates": [
+    "records-out-of-the-agents-reach",
+    "cap-persisted-output-head-tail",
+    "head-tail-cut-memory-writer-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mark a learned outcome check advisory in every result and keep deterministic validators and authoritative state checks as the source of truth for destructive or completion decisions.",
+   "quote": "Do not use Verdict alone to authorize destructive actions or declare critical work complete.",
+   "limits": null,
+   "candidates": [
+    "memory-entry-source-and-date",
+    "outcome-grounded-decision-items"
+   ]
+  }
+ ],
+ "none_reason": null
+}

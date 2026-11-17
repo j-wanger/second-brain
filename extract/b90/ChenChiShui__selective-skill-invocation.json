@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/ChenChiShui__selective-skill-invocation.md",
+ "in_scope": true,
+ "summary": "Repo study of 'Skill or Skip?', training small Qwen3 agents with episode- and step-level DPO to decide when to invoke a relevant skill, on ALFWorld and BFCL.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Prompt-only selectivity fixes failed on ALFWorld (128 episodes): strict prompt 71.9%, in-context oracle 71.9%, skip skill 70.3% success vs RL-Init 75.8% and DPO R3 86.7% at 0.44 skills per episode.",
+   "quote": "The model never invokes it (0 calls).",
+   "limits": "single 128-episode ALFWorld held-out split; Qwen3 model size not stated in the table; no seed count stated.",
+   "candidates": [
+    "selectivity-prompt-failed",
+    "no-skills-beat-skills-untrained",
+    "trained-selective-invocation",
+    "flat-skill-retrieval-degrades-with-size",
+    "induce-routines-from-successes",
+    "score-each-demand"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rewarding successful skill calls in GRPO backfired: skills per episode rose from 2.55 to 4.16, success collapsed to 49.2%, invocation precision 17.3%; DPO R3 reached 86.7% success with 97.0% precision.",
+   "quote": "GRPO-bonus increases skill/ep from 2.55 to 4.16 while SR collapses to 49.2%,",
+   "limits": "ALFWorld only; skill_success_bonus=1.0; seeds and model size not stated.",
+   "candidates": [
+    "trained-selective-invocation",
+    "no-skills-beat-skills-untrained",
+    "selectivity-prompt-failed",
+    "skills-uninvoked-despite-prompt",
+    "induce-routines-from-successes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding irrelevant skills to the listing barely moved the trained model on BFCL: success 24.2% at 18 skills, 25.4% at 38, 21.4% at 68, noise-skill invocations at most 5/250 (2.0%).",
+   "quote": "| 38 skills (+20 noise) | 25.4% | 5/250 (2.0%) |",
+   "limits": "one DPO checkpoint on BFCL; noise skills from unrelated domains, near-miss distractors untested; the drop to 21.4% at 68 skills is not covered by the README's stability wording.",
+   "candidates": [
+    "trained-selective-invocation",
+    "distractor-skill-cost-points",
+    "unopened-distractor-check",
+    "schema-in-prompt-cut-math-scores"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A relevant skill should still be skipped when its preconditions are unmet or its built-in behavior conflicts with a user constraint; relevance alone is not a trigger to invoke.",
+   "quote": "**Key insight:** Skill relevance alone is insufficient — the model must also check whether the skill's behavior conflicts with user-specified constraints.",
+   "limits": null,
+   "candidates": [
+    "loaded-by-relevance-share",
+    "skill-trigger-table-in-loaded-file",
+    "rule-as-trigger-predicate-enforcement",
+    "behavior-contract-before-test"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Episode-level success reward cannot assign credit to individual tool or skill calls, since a run can succeed despite harmful calls; a step-level signal is needed.",
+   "quote": "Episode-level outcome reward cannot distinguish \"skill helped\" from \"task succeeded despite the skill\"",
+   "limits": null,
+   "candidates": [
+    "attribute-by-run-boundary",
+    "report-repeat-success",
+    "selectivity-prompt-failed",
+    "redundant-verification-18x-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build step-level preference pairs by entropy-guided branching: pick the top-3 skill-call and top-3 action steps by entropy, sample invoke and skill-blocked branches from each, and pair best invoke against best skip.",
+   "quote": "4. Pair best invoke vs best skip by outcome, build preference pairs",
+   "limits": null,
+   "candidates": [
+    "invoke-skip-branch-pairs",
+    "factor-guided-search-results",
+    "withhold-headline-on-missing-pair",
+    "uniform-plus-softmax-parent-pick",
+    "match-instruction-form-to-failure",
+    "retrieve-by-current-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The skill executor checks preconditions before running a skill and returns an actionable error naming the missing step instead of executing.",
+   "quote": "\"Pick up the target object before calling this skill.\"",
+   "limits": null,
+   "candidates": [
+    "script-test-executor",
+    "record-activities-replay-orchestration",
+    "reasons-shown-to-executor-grew-prompt",
+    "not-applicable-outside-denominator",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build the skill listing from each skill file's frontmatter (description plus when-to-use, truncated to 500 chars) and re-inject it before each turn; skill bodies load only on invocation.",
+   "quote": "Build the skill listing injected as a system-reminder before each task turn.",
+   "limits": null,
+   "candidates": [
+    "when-to-use-in-description-only",
+    "replay-what-the-edit-can-reach",
+    "static-checks-for-skill-files",
+    "skill-read-from-trace",
+    "small-always-loaded-layer",
+    "skill-file-smells-persist"
+   ]
+  }
+ ]
+}

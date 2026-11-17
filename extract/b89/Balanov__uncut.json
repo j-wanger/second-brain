@@ -1,0 +1,81 @@
+{
+ "source": "sources/repos/Balanov__uncut.md",
+ "in_scope": true,
+ "summary": "Repo study of a minimal headless coding-agent harness whose contract is lossless context: no compaction, no output truncation, and loud failure instead of silent cuts.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Treat a provider output-limit stop (finish_reason length or max_tokens) as an error and reject the partial answer rather than presenting it as success.",
+   "quote": "Provider returned `finish_reason=length` or `max_tokens`; partial answer rejected",
+   "limits": null,
+   "candidates": [
+    "fail-loud-on-truncated-reply",
+    "exit-zero-hides-provider-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Do no context management: resend the full history every call and return complete, untruncated file and command output, so overflow surfaces as a visible provider error instead of a silent cut.",
+   "quote": "When the context or output limit is exceeded, the provider may reject or cut the response; UNCUT surfaces that failure instead of hiding it.",
+   "limits": null,
+   "candidates": [
+    "index-large-output-return-previews",
+    "managed-context-gain-shrinks-with-window"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An edit tool requires the old string to occur exactly once; zero or multiple matches return an error to the model.",
+   "quote": "exactly one occurrence is required",
+   "limits": null,
+   "candidates": [
+    "unique-match-edit-tool",
+    "count-tests-before-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Persist the session as append-only JSONL synced to disk after every message; on resume, a partial or invalid record is an explicit error, never silently dropped.",
+   "quote": "refusing to ignore a partial or invalid record",
+   "limits": null,
+   "candidates": [
+    "append-only-memory",
+    "bound-durable-records",
+    "atomic-session-registry-with-owner-pid",
+    "records-in-ci-data-built-on-read"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A short fixed system prompt tells the agent not to claim success without evidence, with the workspace AGENTS.md appended in full.",
+   "quote": "Do not claim success without evidence.",
+   "limits": null,
+   "candidates": [
+    "fabricated-success-from-lock-in",
+    "continuation-note-not-resent-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A loopback-provider test showed 442,400 bytes of file plus prompt and 213,018 bytes of command output reached the provider unchanged, and a length cut gave exit 3 with zero bytes of partial output.",
+   "quote": "`finish_reason=length` produced exit 3 and zero bytes of partial stdout",
+   "limits": "Transport and control-flow tests against a deterministic local provider; not a model-quality benchmark; does not show the provider preserves context.",
+   "candidates": [
+    "stale-test-command-ran-nothing",
+    "fail-loud-on-truncated-reply"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A workspace path check on file tools is not a sandbox when the agent also has a shell; the harness says so and defers isolation to a disposable container.",
+   "quote": "Workspace checks on file tools do not constrain what a shell command can access.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "workspace-path-invariants",
+    "workspace-sandbox-stopped-no-injection"
+   ]
+  }
+ ],
+ "none_reason": null
+}

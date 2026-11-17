@@ -1,0 +1,329 @@
+{
+ "source": "sources/repos/BoundaryML__baml.md",
+ "in_scope": true,
+ "summary": "Repo study of BAML, a typed language for LLM functions and agents with schema-aligned parsing, a built-in agent loop and call recording, plus its blog's measured prompting results.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Treat each prompt as a typed function whose declared return type is rendered as the output schema and used to parse the reply, so structured output does not need a provider's native tool-calling API.",
+   "quote": "BAML works even when the models don't support native tool-calling APIs.",
+   "limits": null,
+   "candidates": [
+    "schema-parsing-beat-native-calls-vendor",
+    "strict-parse-typed-error-fallback",
+    "answers-code-reads-go-through-typed-tools",
+    "judge-error-becomes-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parse model replies in tiers: strict JSON, then JSON inside markdown code blocks, then every JSON object found in the text, then a fixing parser, keeping all candidates for type-directed coercion.",
+   "quote": "We created the SAP (schema-aligned parsing) algorithm to support the flexible outputs LLMs can provide, like markdown within a JSON blob or chain-of-thought prior to answering.",
+   "limits": null,
+   "candidates": [
+    "deterministic-parse-cascade",
+    "parse-ladder-keyed-object",
+    "strict-parse-typed-error-fallback",
+    "escaped-line-anchored-review-records",
+    "answers-code-reads-go-through-typed-tools",
+    "search-memory-as-tested-factors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score each parse candidate by penalties recorded per coercion step (default for missing value 100, default despite present value 110, substring match 2), weight nested penalties 10x, and pick the lowest score.",
+   "quote": "Flag::DefaultButHadValue(_) => 110,",
+   "limits": null,
+   "candidates": [
+    "check-edit-boundary-on-real-diff",
+    "evidence-state-caps-score",
+    "retry-flag-never-set",
+    "exact-match-acceptance-hardcoded",
+    "check-ranking-by-order",
+    "select-changes-with-the-deployed-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent loop (max_steps 12, schema_attempts 2) re-asks with a fixed correction message when a reply fails to parse; the repair does not consume a step and every attempt stays on the journal.",
+   "quote": "\"The reply did not match the required schema. Answer again with only the corrected value.\",",
+   "limits": null,
+   "candidates": [
+    "parse-ladder-keyed-object",
+    "fresh-start-at-decay-point",
+    "skip-nothing-when-skip-list-fails",
+    "fail-loud-on-truncated-reply",
+    "mutation-reads-the-population",
+    "lesson-states-the-class-not-the-case"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat truncation at max tokens and model refusals as terminal: record the turn and throw a typed error instead of re-asking as if it were a schema failure.",
+   "quote": "// terminal wire outcomes are thrown here, with the turn on the record",
+   "limits": null,
+   "candidates": [
+    "flag-passes-that-hit-stubs",
+    "cap-persisted-output-head-tail",
+    "requery-malformed-action-drop-turn",
+    "decisive-errors-mostly-epistemic",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write tool failures into the agent's journal as events the model sees by default; a per-tool on_error setting, overriding the run's mode, can make a failure abort the run instead.",
+   "quote": "// the per-tool setting wins; null inherits the run's mode",
+   "limits": null,
+   "candidates": [
+    "agent-rpc-over-pipes",
+    "deny-resample-then-explain",
+    "handoff-names-likely-wrong-assumption",
+    "deterministic-misbehavior-triggers",
+    "durable-writes-run-by-the-harness",
+    "write-tools-during-the-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An agent-facing CLI has a soft 30-line output budget; elided output is replaced by a marker telling the agent the exact budget flag value needed to see everything.",
+   "quote": "\"[INFO] showing {shown} of {total} lines; use `--budget {needed}` for full output\",",
+   "limits": null,
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "max-output-flag",
+    "observation-summary-plus-file-link",
+    "state-budget-standing-each-cycle",
+    "deliver-before-the-human-acts"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Render union/optional types in schema prompts in plain English ('string or null') because some models misread 'string | null' (unmeasured).",
+   "quote": "BAML renders it as `property: string or null` as we have observed some LLMs have trouble identifying what `property: string | null` means (and are better with plain english).",
+   "limits": null,
+   "candidates": [
+    "plan-through-schema-tool-rendered-by-code",
+    "content-addressed-record-ids",
+    "schema-in-prompt-cut-math-scores",
+    "models-reproduce-gold-patches",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Symbol tuning: alias enum labels or field names to meaningless symbols, and UUIDs to small integers, so the model reasons from descriptions rather than priors on the label words (unmeasured).",
+   "quote": "Aliasing field names to abstract symbols like \"k1\", \"k2\", etc. can improve classification results.",
+   "limits": null,
+   "candidates": [
+    "short-id-aliasing",
+    "references-as-containing-symbols",
+    "readable-ids-cut-hallucinated-ids",
+    "assert-served-model",
+    "surrogate-scores-cut-eval-labels",
+    "tool-descriptions-are-untrusted-input"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Compact prompt data formats (TOON, YAML) trade tokens against accuracy and the saving depends on data shape, so measure accuracy alongside token count for each model.",
+   "quote": "Reducing token count doesn't automatically improve accuracy, and different LLMs may respond differently to different formats.",
+   "limits": null,
+   "candidates": [
+    "caching-saving-grows-with-prompt-size",
+    "count-loaded-tokens-apart",
+    "agent-intrinsic-complexity",
+    "tokens-track-turns",
+    "cost-beside-accuracy",
+    "measure-oversight-in-deployment"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Record every LLM call (inputs, output, error) queryably with SQL and replay a failing call's raw reply through the parser offline, turning production failures into regression tests (unmeasured).",
+   "quote": "`baml query` answers SQL over them (`baml query --schema` lists the tables). To turn a failing call into a test:",
+   "limits": null,
+   "candidates": [
+    "verdict-read-path-recorded",
+    "regression-feedback-after-first-edit",
+    "bad-runs-become-regression-cases",
+    "failing-tests-to-prioritized-requirements",
+    "bound-durable-records"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A TypeScript-like type definition instead of JSON Schema cut the schema from 56 to 14 tokens; Llama2 produced the wrong type 6% of the time with JSON Schema vs 0% with type definitions (100 tests).",
+   "quote": "We tested Llama2 on these different formats, and observed a **6% failure rate** (out of 100 tests) in generating the  correct output type using json-schemas but **0% failure rate** with type-definitions.",
+   "limits": "one OrderInfo schema, 100 tests, Llama2 7B; token counts cover the schema only; JSON Schema prompt was Instructor's; the post says GPT4 usually does fine on small JSON schemas.",
+   "candidates": [
+    "module-grouped-error-taxonomy",
+    "pin-one-metric-definition",
+    "tool-search-cut-overhead-raised-accuracy",
+    "schema-in-prompt-cut-math-scores",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On BFCL (n=1000 per model), type-definition prompting plus schema-aligned parsing beat native function calling on every model tested: gpt-4o-mini 19.8% to 92.4%, claude-3-haiku 57.3% to 91.7%, gpt-4o 87.4% to 93%.",
+   "quote": "last year on BFCL with `gpt-4o` we achieved 93.63% accuracy, vs 91.37% accuracy with constrained decoding (then called \"Function Calling (Strict)\").",
+   "limits": "single run, run by the vendor of the winning method; BFCL assertions left unfixed; mid-2024 models; later post's gpt-4o figures (93.63% vs 91.37%) differ from the table and were not re-run.",
+   "candidates": [
+    "schema-parsing-beat-native-calls-vendor",
+    "deterministic-parse-cascade",
+    "regex-first-then-model-classify",
+    "do-less-rules-erode-under-pressure",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Constrained decoding shifts visible parse failures into invisible quality failures, since the model must fill the schema even when input is wrong or its answer does not fit; let it answer freely and parse the result.",
+   "quote": "it's really easy when using constrained decoding to shift errors from very visible \"JSON.parse failed\" quantitative errors to very subtle \"my users are complaining that I give them crappy results\" quality errors.",
+   "limits": "evidence is one receipt example plus the BFCL run; the post withdrew its citation of 'Let Me Speak Freely' after critique.",
+   "candidates": [
+    "json-mode-skipped-reasoning",
+    "mask-tools-not-remove",
+    "proposer-sees-last-rejection",
+    "hit-matching-json-grader",
+    "record-harness-version",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Remapping UUIDs to small integers before the call cut Claude Haiku's errors on a 200-item, 100-class aggregation from 48.5 to 5.5 on average (integer IDs: 6); Opus 4 scored 100% with ints vs 80% with UUIDs.",
+   "quote": "We ran an experiment with **200 items** across **100 distinct class IDs** using Claude Haiku. We ran each approach twice to check consistency.",
+   "limits": "two runs per approach, one synthetic task; Opus 4 run count not given; the effect vanished at 100 items / 50 classes (2-4 errors each).",
+   "candidates": [
+    "short-id-aliasing",
+    "readable-ids-cut-hallucinated-ids",
+    "injection-attempts-vary-by-model",
+    "action-preserving-compression-cut-tokens",
+    "anchor-subset-predicts-full-eval"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not ask an LLM to do number semantics (confidence scores, sums, counts); this also rules out output formats that make the model count, such as declared array lengths.",
+   "quote": "For an LLM to produce output in TOON format correctly, therefore, an LLM must be able to count.",
+   "limits": null,
+   "candidates": [
+    "confidence-from-outcome-records",
+    "pruning-ignored-rules-raised-action",
+    "gap-type-checklist-before-coding",
+    "match-claimed-counts-to-tool-results",
+    "flag-unrequested-changes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rewriting a skill from a feature list into 27 always-follow guidelines with bad and good examples raised enum use in a chess task to 9 of 10 Codex runs and cut worst-function complexity from 67-219 to 22-35.",
+   "quote": "With these new guidelines, nine of ten Codex runs with the new skill declared at least one enum in a chess move generator.",
+   "limits": "4 tasks x 4 treatments x 10 runs, one model with Codex; metrics are a proxy and agents may have hill-climbed them; exits metric showed weakest trend; GTFS barely moved between old and new skill.",
+   "candidates": [
+    "unverified-refinement-needs-good-start",
+    "contrastive-pair-reflection",
+    "rival-skill-diverts-use",
+    "one-harness-curated-skills-no-gain",
+    "selective-repair",
+    "bad-runs-become-regression-cases"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not spend LLM retries on syntax errors a parser can repair (unbounded latency and cost); keep LLM repair for semantic violations and send only the error and relevant fields, not the whole call.",
+   "quote": "Current approaches, would likely just retry the entire model, but a more sophisticated approach would be to only give the LLM the error and the relevant properties, reducing costs and latencies.",
+   "limits": null,
+   "candidates": [
+    "trim-check-output-to-errors",
+    "transcript-parser-wrong-shape",
+    "unbounded-compaction-retries-filled-disk",
+    "side-effect-call-diff-hard-fail",
+    "deliver-before-the-human-acts",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Treat the agent as a programmer: give it combinators over tools (sequence, forEach, bind) so it emits a small program per turn instead of one tool call per loop iteration.",
+   "quote": "this perspective, is to remove the programmer from the hot loop, by allowing it",
+   "limits": null,
+   "candidates": [
+    "bounded-read-only-search-subagent",
+    "repl-over-query-facade",
+    "write-tools-during-the-task",
+    "last-round-offers-only-output-and-done",
+    "consolidate-tools-by-task"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-built SDKs needed hand-written reference docs stating recursive correctness rules explicitly, because no finite set of test cases steers agents to a recursively correct implementation (unmeasured).",
+   "quote": "no matter how many individual test cases you have, it's impossible to exhaustively enumerate the set of scenarios in which the implementation needs to work, because the set of scenarios is infinite.",
+   "limits": null,
+   "candidates": [
+    "spec-written-suites-failed-correct-code",
+    "ordered-notices-near-serial-correctness",
+    "independent-implementation-and-exact-string-grep",
+    "rules-need-conditions-patterns-cannot-encode",
+    "restraint-needs-a-missing-permission",
+    "hand-notes-hold-what-rarely-changes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Difficulty budget: limit how many risk factors (agent-written code, handoffs, thorny features) one task carries, give risky work one end-to-end owner, score tests by coverage of the dimension matrix (unmeasured).",
+   "quote": "Our main take-home from this incident is that we have a _difficulty budget_.",
+   "limits": null,
+   "candidates": [
+    "task-difficulty-rubric",
+    "static-difficulty-bands",
+    "keep-eval-tasks-comparable-in-size",
+    "specificity-from-kill-matrix",
+    "human-time-is-a-chosen-difficulty-scale"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent handoff document ranks spec documents by precedence, lists decisions not to relitigate, lets code win over docs on current behavior with the discrepancy logged, and requires a spec amendment before inventing behavior (unmeasured).",
+   "quote": "You are inheriting a fully specified, decision-complete plan. Your job is",
+   "limits": null,
+   "candidates": [
+    "bugfix-spec-keeps-unchanged-behavior",
+    "review-brief-ranked-by-blast",
+    "agree-done-before-work",
+    "state-precedence-between-instruction-files"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A release-notes agent prompt pins the revision range to fixed SHAs, checks each entry against the final state, and forbids treating a compile check or noisy benchmark as proof (unmeasured).",
+   "quote": "Resolve the references to commit SHAs once, record them, and reuse those fixed SHAs for the inventory, changelog, and follow-up checklist so the release boundary cannot move during preparation.",
+   "limits": null,
+   "candidates": [
+    "ground-dates-record-old-and-new",
+    "continuation-note-not-resent-prompt",
+    "noisy-tests-skip-presubmit-still-count",
+    "record-at-model-api-boundary",
+    "score-final-state",
+    "check-properties-over-the-trace"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Prompt optimization with GEPA uses the function's tests as fitness and lets users weight accuracy against prompt tokens, completion tokens or latency (unmeasured).",
+   "quote": "baml-cli optimize --beta --weight accuracy=0.2,prompt_tokens=0.8",
+   "limits": null,
+   "candidates": [
+    "block-granularity-beat-line-and-function",
+    "tuned-tool-descriptions-raised-success",
+    "reflection-beats-rl-rollouts",
+    "reflect-on-train-select-on-val",
+    "test-under-users-conditions",
+    "cost-beside-accuracy"
+   ]
+  }
+ ]
+}

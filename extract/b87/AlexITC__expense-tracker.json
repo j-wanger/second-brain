@@ -1,0 +1,169 @@
+{
+ "source": "sources/repos/AlexITC__expense-tracker.md",
+ "in_scope": true,
+ "summary": "Repo study of a Scala expense tracker built largely by coding agents, with a plan-implement-review flow using per-concern reviewer agents as blocking gates and an LLM bank-statement extraction pipeline gated by arithmetic reconciliation.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Escalation ladder of richer, costlier input representations: each rung runs only if the previous extraction failed its deterministic check, and the best result is kept (one that passes, else the smallest gap).",
+   "quote": "A richer representation is tried only when the cheaper one didn't reconcile:",
+   "limits": null,
+   "candidates": [
+    "gate-only-when-checks-pay",
+    "cheap-tier-first-break-even"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify LLM extraction output with the document's own arithmetic (running-balance chain, or opening plus sum equals closing within 0.01, either sign convention), and use the failure message as retry feedback.",
+   "quote": "// Accept either balance-sign convention (debit: c-o; credit/owed: o-c).",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "feedback-names-the-failure",
+    "retry-leak-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verifier-feedback retry: a failing or unparseable result is retried with the failure text injected as a correction section, up to 3 attempts, stopping early if the same failure repeats.",
+   "quote": "if (attemptNo >= MaxAttempts || prevFailure.contains(failure)) {",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "stop-on-repeated-failure-signature",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cache paid model calls in a database keyed by a hash of model id, feedback and input text, so re-runs and eval re-runs never call the model again.",
+   "quote": "everything is served from that cache, so EVAL_SKIP_UPLOAD=1 lets it avoid S3 entirely.",
+   "limits": null,
+   "candidates": [
+    "content-hash-eval-cache",
+    "score-cache-keyed-by-context",
+    "stop-reuse-at-first-input-mismatch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a model response that stopped on the max-token limit as an error instead of parsing truncated JSON; run extraction at temperature 0.",
+   "quote": "if (response.stopReason() == StopReason.MAX_TOKENS)",
+   "limits": null,
+   "candidates": [
+    "fail-loud-on-truncated-reply",
+    "guard-fails-closed",
+    "identical-arms-differ-at-temp-zero"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Extraction eval harness: seeded synthetic documents rendered together with ground-truth JSON from one canonical list so they always agree; the real pipeline records which rung produced each parse, and a scorer compares rows by position.",
+   "quote": "JSON the extractor must reproduce, both rendered from one canonical transaction list",
+   "limits": null,
+   "candidates": [
+    "generated-task-solvable-gate",
+    "three-run-label-agreement",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Coding-agent flow: plan, then per task implement plus review-and-fix by small-scope reviewer agents on a cheaper model, then a whole-run review loop capped at 5 fix turns, then one full test run.",
+   "quote": "Reviewers run on `claude.sonnet` (each scope is tiny); the coder/fixer uses the",
+   "limits": null,
+   "candidates": [
+    "review-fix-loop-carries-open-findings",
+    "small-model-for-narrow-helpers",
+    "plan-and-repair-budget-caps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each review rule is a markdown file whose body is the reviewer's system prompt and whose files regex decides whether it fires on a diff; each rule lists the legitimate cases not to flag.",
+   "quote": "Orca auto-discovers every `.md` in `.orca/reviewers/` (plus a user-global dir)",
+   "limits": null,
+   "candidates": [
+    "path-scoped-reviewer-rules",
+    "checks-judged-by-action",
+    "lenses-stand-down-for-scanners"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell the implementing agent to run only targeted tests per task; the full suite runs once after reviews converge, in the fixer session so it can fix failures.",
+   "quote": "|Test/compile` to typecheck. Do NOT run the whole `sbt test` suite during a",
+   "limits": null,
+   "candidates": [
+    "affected-tests-per-edit-full-suite-at-end",
+    "full-suite-once-on-merge-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic check runs beside LLM reviewers and feeds the same fixer, here flagging commit messages that leak the session link or reference the conversation; rules that produced unfixable findings were dropped.",
+   "quote": "/** Deterministic gate over the commit messages this branch adds. Reviewers only",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "regex-gate-fires-on-message-text",
+    "review-cascade-code-before-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each agent feature run its own git worktree so runs go in parallel, and copy build output into new worktrees from a post-checkout hook to avoid cold builds.",
+   "quote": "# so the first sbt build is incremental, not cold.",
+   "limits": null,
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "dispatched-agent-own-worktree",
+    "worktree-hook-never-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A cheap classifier answers document type and prompt-injection suspicion before expensive models run; the type rejects wrong documents, while the injection flag is only advisory and never blocks.",
+   "quote": "the injection flag is an advisory signal only, it never blocks a document.",
+   "limits": null,
+   "candidates": [
+    "gate-only-when-checks-pay",
+    "cheap-tier-first-break-even",
+    "untrusted-input-cannot-choose-actions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A per-row LLM categorization engine was throttled (429) by a non-adjustable 20 req/min cross-region quota and was replaced by one that skips rows resolved by user history and calls once per distinct description.",
+   "quote": "non-adjustable 20 req/min \"Cross-region model inference requests per minute for Amazon Nova Lite\" quota",
+   "limits": "operational observation for one model on one cross-region profile; no load figures or comparison given",
+   "candidates": [
+    "pause-on-auth-and-quota-errors",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent instructions forbid acting on questions and fabricating defaults: questions get prose answers, and a parser that cannot determine a required value must fail loudly rather than guess.",
+   "quote": "Bad data in the ledger is worse than a failed import.",
+   "limits": null,
+   "candidates": [
+    "abstain-when-unsupported",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A reviewer agent flags a change applied to one code path but not to sibling paths handling the same concept, unless the omission is stated in a comment or PR description.",
+   "quote": "Flag a capability extended in one place (an action, endpoint, page, resolver, or",
+   "limits": null,
+   "candidates": [
+    "one-finding-per-class-with-sibling-sites",
+    "completeness-query-before-work",
+    "diff-only-review-misses-outside-knowledge"
+   ]
+  }
+ ],
+ "none_reason": null
+}

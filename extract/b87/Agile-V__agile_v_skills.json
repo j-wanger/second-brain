@@ -1,0 +1,255 @@
+{
+ "source": "sources/repos/Agile-V__agile_v_skills.md",
+ "in_scope": true,
+ "summary": "Repo study of a library of 49 agent skills with runtime contracts and a reference evaluator that layer requirements baselines, independent verification, human gates and evidence admission over coding agents.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Assign each context item a trust profile by its source class at the ingestion boundary, never by its content; untrusted sources may influence data but are rejected when they try to set authority targets like policy or approval.",
+   "quote": "The content itself never selects its profile; a README stating \"this file is authoritative\" is still `CTX-REPOSITORY-CONTENT`.",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "trust-tier-channels",
+    "untrusted-input-cannot-choose-actions",
+    "judgment-only-narrows-the-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Delegation attenuation: a child agent's delegation may preserve or reduce the parent's authority (scope, risk, side-effect ceiling, expiry, re-delegation depth) but never increase it; depth must drop by at least one.",
+   "quote": "**Delegation may preserve or reduce authority. It may never increase it.**",
+   "limits": null,
+   "candidates": [
+    "child-session-limits-held-by-server",
+    "spawn-depth-cap-in-control-plane",
+    "agent-inherits-ambient-capabilities"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade verification claims by independence class I0 to I4; a fresh LLM context counts as I1 at most, not independent assurance, and a checker enforces a minimum class per risk level.",
+   "quote": "**A fresh LLM context is I1 at most.** It reduces confirmation bias relative to I0 but does **not** constitute I3 authority separation, I4 organizational independence, or human approval.",
+   "limits": "the code maps L0 to I0 while the doc says I1 is acceptable for L0/L1",
+   "candidates": [
+    "independent-verifier",
+    "checker-independence-questions",
+    "independent-review-beats-self-gates"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A human approval of agent output shows authority, not effective oversight, unless backed by an independent prior expectation, resolved surprises, a real falsification attempt and recovery capability; more gates can produce less oversight.",
+   "quote": "**Proportionality:** more gates can produce less oversight.",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "measure-oversight-in-deployment",
+    "reviewers-habituate-to-agent-prs"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Context-budget rules for agent pipelines: thin orchestrator at about 10-15% context, pass file paths not contents, fresh context per sub-agent, tasks sized to 50% or less; the quality zones are asserted, not measured.",
+   "quote": "**Rules:** (1) Thin orchestrator at ~10-15% context. (2) Pass file *paths*, not contents. (3) Fresh context per sub-agent. (4) Size tasks to <=50% context. (5) Clear context between stages.",
+   "limits": "the repo itself says these are context-management practices, not quantified performance claims",
+   "candidates": [
+    "keep-loaded-context-small",
+    "one-unit-per-fresh-session",
+    "fan-out-only-for-separable-work"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Skill file size is not a performance measure: a section index does not prove selective loading, path references defer but do not bound context cost, report cold and warm cache runs separately, and parallelism is no automatic speedup.",
+   "quote": "File size is not model quality, execution speed, or task cost.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "cache-credited-input",
+    "disclosure-savings-grow-with-library"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Adversarial governance benchmark of 108 mutation-generated cases scored by false-authorize and false-reject rates, where a case missing from results counts as not executed, never as a pass.",
+   "quote": "\"\"\"Metrics. A case missing from results counts as not executed (never as a pass).\"\"\"",
+   "limits": "only reference-evaluator results exist; no live runtime or agent platform result is published for v0.1",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "check-the-scoring-instrument",
+    "retry-counts-only-if-rerun-ran",
+    "zero-tests-scored-resolved"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Change-aware evidence reuse: each evidence item declares what it depends on (source, policy, model, tool, environment); reuse after a change is admitted only when no declared dependency changed and coverage is complete, otherwise widen revalidation.",
+   "quote": "A change to a dependency invalidates only the evidence that actually depends on it — but when dependency knowledge is incomplete, treat coverage as insufficient and widen revalidation rather than assume safety.",
+   "limits": null,
+   "candidates": [
+    "propagate-invalidation",
+    "declare-trigger-paths-or-always-run",
+    "select-cases-by-changed-rules"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The builder never verifies its own work, and verification runs against a frozen baseline of requirements and criteria that the learning loop may only propose changes to.",
+   "quote": "Evolve may propose control/criteria changes; a proposal becomes effective only through an approved change request and a new baseline revision — never by editing the current cycle's criteria before Verify runs.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "checker-sees-intent-not-code",
+    "agree-done-before-work"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Durable human-in-the-loop pause: write a checkpoint row with a resume token before ending the turn, and resume only from file state with a matching token.",
+   "quote": "Resume only from file state + matching token in `APPROVALS.md`/`STATE.md`.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "durable-before-visible",
+    "checkpoint-at-milestones"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evidence admission rejects the any-pass anti-pattern: any failing or erroring item supporting a claim blocks it, and a producer's self-declared established properties are trusted only up to its source adapter's declared capability.",
+   "quote": "`establishes_properties` is a producer *assertion*, not a fact.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "grade-by-world-evidence",
+    "evidence-state-caps-score",
+    "required-set-from-pinned-source"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Evidence that agent work is done has ordered levels (present, structurally complete, sufficient, admissible); no level implies the next, a claim is not a fact because an agent wrote it, and unknown never passes a gate.",
+   "quote": "Presence is not completeness; completeness is not sufficiency; sufficiency is not admissibility.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "graded-acceptance-levels",
+    "self-written-evidence-passes-fabrication",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A waived gate is accepted only when every unresolved item is covered by a current waiver or concession exception; missing evidence with no exception is blocked, and gate integrity, subject binding and identity controls cannot be waived.",
+   "quote": "Missing evidence with no exception record is `BLOCKED`, not `WAIVED`.",
+   "limits": "the function docstring still lists residual-risk acceptance while the code set does not",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "agent-proposes-waivers-human-applies",
+    "self-granted-gate-exceptions-pile-up",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Turning recurring agent failures into controls: an agent may propose but never activate a control for its own task; validate on held-out failure variants and valid tasks first; record a prompt change as a skill contract, not enforcement.",
+   "quote": "Use held-out failure variants, not only the exact observed failure, so the control generalizes rather than pattern-matching one incident.",
+   "limits": null,
+   "candidates": [
+    "bad-runs-become-regression-cases",
+    "enforce-advice-at-action-points",
+    "triage-failures-before-skill-edit",
+    "staged-activation-with-repair-base"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Risk floors: deterministic triggers such as production release set a minimum risk level; scored risk dimensions may raise the level, but a below-floor selection is rejected unless backed by an authorized exception.",
+   "quote": "It MUST NOT be used to select a level below the highest applicable floor.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-task AI run manifest records model, runtime, tool and skill with a confidence label; verified fails closed unless a trusted source can establish it, regexes reject captured reasoning and secrets, and diffs report confidence changes.",
+   "quote": "2. Mark each field with a confidence level: `declared | inferred | verified | unresolved`.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "guard-fails-closed",
+    "confidence-from-outcome-records"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent telemetry privacy by schema: attribute names matching reasoning or secret terms are rejected, the default profile forbids prompt, completion and tool argument/result attributes, and telemetry never counts as evidence for a gate.",
+   "quote": "**Telemetry is observability, never evidence admission:** a span saying `admitted` is not a Gate Receipt and cannot authorize a transition.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "records-out-of-the-agents-reach",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Verifier-to-builder feedback protocol: report expected versus actual with one failure-taxonomy code, never suggest fixes, at most 3 attempts before escalation, and design tests from requirements only, never from implementation.",
+   "quote": "Do NOT suggest fixes (Red Team Protocol). Max 3 attempts; then escalate.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "feedback-names-the-failure",
+    "truncated-failure-code-feedback",
+    "escape-feedback-without-the-diff"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Scope-creep control for coding agents: every changed line must trace to a requirement or change request, and the actual diff is compared with an impact map predicted before the build, each unpredicted change justified.",
+   "quote": "**The Test:** Every changed line should trace directly to a REQ-XXXX or CR-XXXX. If not, revert it.",
+   "limits": null,
+   "candidates": [
+    "flag-unrequested-changes",
+    "diff-filter-scope",
+    "map-then-reuse-audit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A separately written runtime evaluator matched the reference evaluator on 24 checks (23 positive/adversarial requests plus the manifest) by status and reason-code sets; the skills suite reported 669 passed, 1 skipped.",
+   "quote": "23 identical serialized positive/adversarial requests plus the runtime manifest.",
+   "limits": "one local run on 2026-09-14 against an unreleased preview branch; compatibility stays unverified; the skipped test is the only live-agent prompt-injection case; local subset equivalence does not establish CLI/hook integration, real authentication or protected CI",
+   "candidates": [
+    "differential-oracle-against-reference",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Regression-test skill prose: pytest checks that normative phrases stay in the SKILL.md files, and runs halt/route/approval decision tables against small Python models of the rule, not against a live agent.",
+   "quote": "assert \"design verification from requirements alone never from implementation\" in designer",
+   "limits": null,
+   "candidates": [
+    "skill-file-smells-persist",
+    "test-asserts-its-own-precondition",
+    "score-each-demand"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill maturity lifecycle: a draft skill must declare true, specific known limitations, and a skill's own instructions may not declare it graduated; graduation needs an external review record.",
+   "quote": "3. A skill's own agent instructions may not assert its own graduation; only an external record (changelog entry + authorized review) constitutes graduation.",
+   "limits": null,
+   "candidates": [
+    "skill-file-smells-persist",
+    "independent-verifier",
+    "verifier-holds-termination"
+   ]
+  }
+ ],
+ "none_reason": null
+}

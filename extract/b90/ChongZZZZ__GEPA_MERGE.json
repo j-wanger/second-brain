@@ -1,0 +1,128 @@
+{
+ "source": "sources/repos/ChongZZZZ__GEPA_MERGE.md",
+ "in_scope": true,
+ "summary": "Repo study of a GEPA prompt-optimizer fork and paper results diagnosing when GEPA's merge operator helps versus reflective mutation, on multi-hop QA and IFBench.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In GEPA, reflective mutation was 6.85x more efficient than merge in validation gain per metric call (+0.0137 vs +0.0020 per 1k calls); merge acts as diversity injection rather than direct improvement.",
+   "quote": "Reflect is **6.85× more efficient than merge in Δval per cost**.",
+   "limits": "Qwen3-8B Phase A only, seed 0; paper draft; the draft's synthesis later contradicts the descendants explanation.",
+   "candidates": [
+    "evolved-skill-claimed-gains",
+    "one-change-per-variant",
+    "skip-perfect-parents",
+    "reflect-on-train-select-on-val",
+    "search-from-an-archive",
+    "evolve-the-mutation-instructions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reflective prompt optimization inflates prompts: 99% of reflective mutations lengthen the prompt (median +1,750 chars per step); prompts grow 25-30x over a run, 170x on IFBench.",
+   "quote": "Reflect is overwhelmingly an *inflation* operation: 99% of reflective mutations make the prompt longer, with median +1,750 chars and a typical addition of 7 bullet points and several conditional clauses per step.",
+   "limits": "Qwen3-8B Phase A, n=661 reflect and n=201 merge candidates, seed 0; draft.",
+   "candidates": [
+    "compress-proposed-instructions",
+    "joint-retune-after-structure-change",
+    "reflect-on-train-select-on-val",
+    "validation-overstates-held-out-gain",
+    "evolve-the-mutation-instructions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Capping the reflection model at 2000 output tokens hurt: average test fell 3.46 pp vs no-merge across 4 tasks, including tasks where the cap never bound.",
+   "quote": "**This refutes the \"control inflation\" half of the original §4.5 takeaway.** Reflect inflation is not a pathology to be suppressed; it is GEPA's value channel.",
+   "limits": "Qwen3-8B, 4 tasks x seed=0 only; seed reruns show up to 16 pp swings on single cells, larger than these deltas.",
+   "candidates": [
+    "reflection-outgained-merge",
+    "unlogged-firing-left-probe-inconclusive",
+    "reflection-beats-rl-rollouts",
+    "action-preserving-compression-cut-tokens",
+    "write-tools-during-the-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Validation-to-test correlation decides whether optimizer comparisons mean anything: Pearson r +0.89 on HotpotQA but -0.06 on HoVer, where val-greedy selection is effectively random with respect to test.",
+   "quote": "tasks with low val/test correlation (e.g., HoVer on Qwen3-8B) cannot reliably distinguish optimization strategies via val-greedy candidate selection",
+   "limits": "qwen3-8b, n=10 cells per task; attributed to HoVer's binary metric; gpt-4.1-mini on HoVer has usable signal.",
+   "candidates": [
+    "val-test-correlation-near-zero",
+    "proposer-context-value-varies-by-task",
+    "more-adaptive-rounds-wider-val-test-gap",
+    "optimizer-gains-without-variance",
+    "surrogate-scores-cut-eval-labels",
+    "adaptive-eval-gain-is-early"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing the merge plateau gate let 7 merges through instead of 1 and collapsed HoVer test from 43.0 to 1.67, as stacked overlong merged prompts broke the model's JSON output parsing.",
+   "quote": "- Disabling plateau (v2.6) caused hover to collapse from 43.0 to 1.67 — too many merges stacked overlong prompts that broke qwen3-8b's JSON adapter at inference time.",
+   "limits": "qwen3-8b, seed=0, 4 tasks.",
+   "candidates": [
+    "stacked-merges-left-stale-approvals",
+    "deterministic-parse-cascade",
+    "condense-command-output",
+    "one-record-per-line-for-union-merge",
+    "merge-variants-by-behaviour",
+    "merge-gate-placement-by-merge-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt-level metrics, LLM-judge scores included, could not predict which merges the optimizer accepts (ROC-AUC ≤ 0.58); the judge rated rejected merges slightly clearer (Cohen's d = −0.46).",
+   "quote": "of prompt-level features (random = 0.5).",
+   "limits": "213 accepted vs 52 recovered rejected merges; measures agreement with GEPA's subsample-score gate, not test quality.",
+   "candidates": [
+    "behaviour-features-predict-merge",
+    "rubric-flags-real-problems-tests-pass",
+    "rated-ambiguity-did-not-predict-accuracy",
+    "optimizer-copies-training-answers",
+    "localize-the-edit-site",
+    "reflect-only-on-fixable-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A seed-0 headline of 5/5 wins for adaptive merge shrank under 3 seeds: HotpotQA's +3.66 became -2.66 and +0.00 on seeds 1 and 2 (mean +0.33, std 3.17); 4 cells moved at least 6pp between seeds.",
+   "quote": "1. **Seed noise is non-trivial**: 4 cells move ≥6pp between seeds (hotpotqa_orig_plat −8.33, musique_nomerge −10, musique_orig_imm **+16**, musique_sum_imm −7.33).",
+   "limits": "3 seeds, some cells missing; 300-example test sets; multi-seed means for adaptive on gpt stay positive on all 5 tasks with std roughly 0.5 to 3.2 pp.",
+   "candidates": [
+    "count-per-task-when-seeds-share-noise",
+    "best-of-32-configs-shrank-on-reseed",
+    "small-seed-effect-shrank",
+    "seed-spread-on-coding-agent-runs",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Admit the merge operator only after warmup, a Pareto frontier of at least 3, and a score plateau over the last 3 calls; rank merge pairs by complementary correctness (examples only one parent solves).",
+   "quote": "    min_frontier_size: int = 3",
+   "limits": null,
+   "candidates": [
+    "merge-variants-by-behaviour",
+    "pareto-parent-selection",
+    "plateau-merge-timing-best",
+    "four-tool-harness-on-frontier",
+    "report-repeat-success"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Classify merged prompts as shuffle, compositional or lossy since equal scores can hide information loss; run cheap lexical and lineage checks by default and model-based checks only on request (unmeasured).",
+   "quote": "The tiered design lets us iterate quickly on cheap signals and",
+   "limits": null,
+   "candidates": [
+    "dropping-few-requirements-cut-far-more",
+    "lexical-search-arm-against-index",
+    "gate-only-when-checks-pay",
+    "egress-log-as-isolation-evidence",
+    "route-on-early-turn-evidence"
+   ]
+  }
+ ]
+}

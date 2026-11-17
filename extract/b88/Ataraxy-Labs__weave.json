@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/Ataraxy-Labs__weave.md",
+ "in_scope": true,
+ "summary": "weave, an entity-level Git merge driver for many agents editing one repo, with a gate that labels LLM-resolved merges and an MCP server for agents.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A per-file structural gate cut the error rate of a cheap model's accepted merges from 22.0% to 9.5% in a blind evaluation.",
+   "quote": "In a blind evaluation, a cheap model's accepted merges behind this gate were",
+   "limits": "model, sample size and trials not stated; per-file only, cross-file effects outside it; one rule added after the evaluation.",
+   "candidates": [
+    "gate-halved-cheap-model-merge-errors",
+    "verifier-ensemble-synthetic",
+    "stronger-verifier-over-rejects",
+    "solver-refinement-trades-error-types",
+    "cheap-tier-first-break-even"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate an LLM merge resolver's answer with structural checks (leftover markers, parse, lost one-sided lines, duplicates, dangling names); never write a refused answer; label PROVEN/VERIFIED/REFUSED.",
+   "quote": "stays unmerged in the index; the resolver's answer is never written.",
+   "limits": "labels are merge checks, not proof of cross-file or runtime correctness.",
+   "candidates": [
+    "cleanup-brief-names-merges",
+    "dangling-marker-fails-build",
+    "merge-tree-pair-replay",
+    "harness-builds-the-command",
+    "gate-hurt-where-tool-refuses"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replaying the first 500 merge commits of five repos (4,971 file merges), entity-level merge resolved 344 conflicts git could not, with 86 regressions; human-match of wins ranged 33% to 72%.",
+   "quote": "Across all five repos: 344 wins on 4,971 file merges (0.5.2 measured 83 wins on 4,517), with 86 total",
+   "limits": "cross-run comparisons indicative only; baseline diff3 implementation differs from git merge-file in some cases; some regressions are a known guard false-positive.",
+   "candidates": [
+    "merge-tool-headline-vs-replay",
+    "replay-merges-to-count-conflicts",
+    "merge-replay-conflicts-by-file",
+    "entity-level-merge",
+    "generated-docs-held-most-merge-hunks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test that every MCP tool description is action-shaped, containing a when-to-use word, because agents read tool descriptions rather than docs.",
+   "quote": "agents read tool",
+   "limits": null,
+   "candidates": [
+    "five-pattern-tool-descriptions",
+    "specificity-ladder-of-queries",
+    "tool-descriptions-are-untrusted-input",
+    "tool-interface-is-context",
+    "tool-description-for-a-new-hire"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A tool that can return nothing should state what an empty result means, so the agent does not read silence as success.",
+   "quote": "No results means no entity currently has more than one agent's claim on it",
+   "limits": null,
+   "candidates": [
+    "empty-findings-list-is-pass",
+    "skip-nothing-when-skip-list-fails",
+    "gate-in-worktree-before-cleanup",
+    "ci-router-bugs-all-under-tested",
+    "oracle-mutated-state-graded-reference"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Conflict output names the guard that refused the auto-merge and quotes the disputed lines so the agent can resolve without diffing the file.",
+   "quote": "It names the guard that declined to",
+   "limits": null,
+   "candidates": [
+    "path-mention-guard-blocked-reads",
+    "merge-tree-pair-replay",
+    "range-scan-silent-scope-gaps",
+    "merge-result-line-invariants",
+    "rule-file-layout-no-effect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An entity-level edit tool validates each edit before writing (refuses parse breaks or silent renames), applies batches all-or-nothing, and can run a test command in the same call.",
+   "quote": "A batch is all or",
+   "limits": null,
+   "candidates": [
+    "entity-level-merge",
+    "split-enforced-by-the-run-tool",
+    "edit-ladder-before-adding-a-line",
+    "test-writer-tool-refuses-outside-test-dirs",
+    "tool-call-fingerprint-loop-detector"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Multi-agent coordination via advisory entity claims in a CRDT, separate from the stateless merge; claims are not enforced and crashed agents' claims are not reaped (unmeasured).",
+   "quote": "Entity claims are advisory, not enforced.",
+   "limits": null,
+   "candidates": [
+    "entity-merge-without-model",
+    "stateless-harness-wakes-from-session-log",
+    "parallel-tasks-collide-in-shared-files",
+    "up-front-scope-plan-cleaned-merges",
+    "entity-level-merge"
+   ]
+  }
+ ],
+ "none_reason": null
+}

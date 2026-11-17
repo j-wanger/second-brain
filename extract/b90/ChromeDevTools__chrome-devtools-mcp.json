@@ -1,0 +1,157 @@
+{
+ "source": "sources/repos/ChromeDevTools__chrome-devtools-mcp.md",
+ "in_scope": true,
+ "summary": "Repo study of the Chrome DevTools MCP server, which lets coding agents drive and inspect a live browser; a worked example of shaping tool output for the agent's context.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Tool output for agents should be a semantic summary, not raw data; large or heavy artifacts belong in files returned by path or URI rather than inlined.",
+   "quote": "Return semantic summaries. \"LCP was 3.2s\" is better than 50k lines of JSON. Files are the right location for large amounts of data.",
+   "limits": null,
+   "candidates": [
+    "agents-favour-read-and-keyword-search",
+    "ranked-capped-search-output",
+    "harness-conformance-by-invariants",
+    "return-bound-to-host-records",
+    "hybrid-retrieval",
+    "raw-value-summary-key"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Save a screenshot to an explicit path when given; otherwise any screenshot of 2_000_000 bytes or more goes to a temporary file and only its path is returned; smaller ones are inline.",
+   "quote": "} else if (screenshot.length >= 2_000_000) {",
+   "limits": null,
+   "candidates": [
+    "overflow-context-to-file-preview",
+    "match-findings-by-location-first",
+    "tiered-byte-budget-brief",
+    "inline-small-diffs-fetch-large"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the agent a text accessibility-tree snapshot as its page view: elements carry uids that input tools accept, the description says to prefer it over screenshots, and a verbose flag gates the full tree.",
+   "quote": "If an element isn't found, take a fresh snapshot - the element may have been removed or the page changed.",
+   "limits": null,
+   "candidates": [
+    "ref-tagged-compact-tree",
+    "address-elements-by-snapshot-uid",
+    "action-returns-snapshot-diff",
+    "observation-summary-plus-file-link",
+    "tool-descriptions-are-untrusted-input",
+    "label-each-text-with-its-role"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Actions wait for their own consequences before returning: after a click or fill, wait for possible navigation, then for the DOM to stop mutating for 100 ms, capped at 3000 ms, scaled by throttling multipliers.",
+   "quote": "this.#stableDomTimeout = 3000 * cpuTimeoutMultiplier;",
+   "limits": null,
+   "candidates": [
+    "act-then-settle-compact-outcome",
+    "proposer-sees-last-rejection",
+    "settle-pending-edit-before-cut",
+    "reissue-dropped-turn-capped",
+    "test-under-users-conditions",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Input tools return a one-line result and attach a fresh page snapshot only when the caller asks (default false), so the agent pays for state only when it needs it.",
+   "quote": "- Set `includeSnapshot: false` on input actions unless you need updated page state",
+   "limits": null,
+   "candidates": [
+    "action-returns-snapshot-diff",
+    "context-string-with-each-hit",
+    "diff-structure-first-patch-on-request",
+    "tool-error-shows-correct-input",
+    "grow-the-harness-from-agent-asks",
+    "check-properties-over-the-trace"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound list and body output: list tools paginate (default page size 20), bodies truncate at 10000 characters with an explicit truncation marker, and truncated results say which limits were reached.",
+   "quote": "const BODY_CONTEXT_SIZE_LIMIT = 10000;",
+   "limits": null,
+   "candidates": [
+    "truncate-with-next-step",
+    "cap-output-with-removed-count",
+    "capped-workspace-map",
+    "cap-persisted-output-head-tail",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reduce the tool surface: tool categories can be switched off by flag, and a slim mode exposes only 3 minimal tools with one-line descriptions for basic tasks.",
+   "quote": "Exposes a \"slim\" set of 3 tools covering navigation, script execution and screenshots only. Useful for basic browser tasks.",
+   "limits": null,
+   "candidates": [
+    "headless-host-with-three-tools",
+    "consolidate-tools-by-task",
+    "hash-tool-surface-per-run",
+    "feature-off-and-outside-baseline-arms",
+    "tool-descriptions-are-untrusted-input"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Actionable tool errors: a failed element action names the identifier and the concrete reason, and stale identifiers report not found so the agent knows to refresh its view (unmeasured).",
+   "quote": "- **Self-Healing Errors**: Return actionable errors that include context and potential fixes.",
+   "limits": null,
+   "candidates": [
+    "tool-error-shows-correct-input",
+    "identifier-uptake-probe",
+    "stale-ref-reported-not-refound",
+    "tool-side-retry-with-typed-reasons",
+    "drop-stale-before-exposure",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Image context cost scales with dimensions, not encoded bytes, so screenshot size limits rather than format compression control context size (unmeasured).",
+   "quote": "To reduce context size use --screenshotMaxWidth / --screenshotMaxHeight, since image tokens scale with dimensions rather than encoded bytes.",
+   "limits": null,
+   "candidates": [
+    "stale-reads-dominate-read-bytes",
+    "skip-context-file-equal-to-template",
+    "same-sandbox-for-every-harness",
+    "trajectory-rewritten-every-step",
+    "mix-agent-training-data",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Capability gating with an honest scope statement: one flag disables every entry point for caller-provided JavaScript, and the docs say it is not a sandbox (unmeasured).",
+   "quote": "This is not a JavaScript sandbox: page scripts and JavaScript triggered through other permitted browser interactions (e.g. clicks or typing) still run.",
+   "limits": null,
+   "candidates": [
+    "map-then-reuse-audit",
+    "tests-as-reachability-entries",
+    "residual-risk-register",
+    "done-judge-reason-is-next-instruction",
+    "derived-knowledge-checkable-against-origin",
+    "build-on-what-the-workspace-holds"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Review checklist for agent tools: descriptions state exact behavior, error paths still return partial results the agent needs, and identifiers are issued only for items a tool can resolve later (unmeasured).",
+   "quote": "An identifier is issued only for items that a tool can resolve later.",
+   "limits": null,
+   "candidates": [
+    "unique-match-edit-tool",
+    "resolve-only-on-complete-new-run",
+    "review-turn-at-submit",
+    "must-and-must-not-verifiers",
+    "tool-interface-is-context",
+    "tool-descriptions-are-untrusted-input"
+   ]
+  }
+ ]
+}

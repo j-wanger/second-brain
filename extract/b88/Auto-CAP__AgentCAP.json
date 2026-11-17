@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/Auto-CAP__AgentCAP.md",
+ "in_scope": true,
+ "summary": "AgentCAP, a framework benchmarking cost and accuracy of single-agent vs multi-agent (plan-execute, supervisor) LLM setups across several benchmarks, with heterogeneous planner/executor results.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Plan-execute beat a single agent on MCP-Atlas for all API models, more for weaker ones: GPT-5.4 65.4% to 69.5%, GLM-5.1 57.0% to 72.4%, MiniMax 52.0% to 68.5%.",
+   "quote": "plan-execute improves all tested API models: GPT-5.4 from 65.4% to 69.5% (+4.1%)",
+   "limits": "60-task subset; the two docs disagree on baselines; number of runs behind ± not stated.",
+   "candidates": [
+    "codeact-beat-reflexion-on-underspecified-tasks",
+    "pruned-waste-kept-solve-rate",
+    "removed-task-info-halved-pass-ask-recovered-part",
+    "fix-cards-raised-every-backbone",
+    "plan-switching-repair-gains"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A weak planner makes plan-execute worse than a single agent: Qwen-4B scores 33.3 alone, 0.0 as a 4B×4B team, and 69.1 with a 27B executor.",
+   "quote": "For self-hosted, PE with a weak planner kills performance (4B×4B: 0.0)",
+   "limits": "one benchmark, 60 tasks, one run per configuration as stated; the 4B→27B row varies the executor, not the planner.",
+   "candidates": [
+    "weak-tester-hurts",
+    "codeact-beat-reflexion-on-underspecified-tasks",
+    "multi-agent-helped-only-weak-model",
+    "untrusted-input-isolation-patterns",
+    "narrow-test-agent-roles-shared-plan"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A single agent with many tools often failed outright: gave up with 0 tool calls on 9 tasks (15%) and thrashed to the 30-turn limit on 14 (23%); plan-execute fixed 8/9 and 11/14.",
+   "quote": "| Thrashing | 14 | 23% | Hits 30-turn limit; empty or near-empty output |",
+   "limits": "one model (GLM-5.1), 60 tasks, failure modes labelled by the authors.",
+   "candidates": [
+    "codeact-beat-reflexion-on-underspecified-tasks",
+    "interrupted-tool-call-outcome-unknown",
+    "bounded-read-only-search-subagent",
+    "failure-label-totals-recover-agent",
+    "submit-reminder-with-turn-budget"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Which role to upgrade depends on domain: a 9B to 27B planner swap moved MedAgentBench 60.0% to 92.0%, while a 9B to 27B executor swap moved FinanceBench 20.0% to 57.3%.",
+   "quote": "9B→27B executor: 20.0%→57.3% (+37.3%)",
+   "limits": "one model pair; no repeated runs stated.",
+   "candidates": [
+    "agentcoder-fewer-tokens-than-role-play",
+    "experiential-memory-beat-raw-on-tau2",
+    "harness-swap-flips-like-rerun",
+    "verifier-fixes-raised-chatdev-success",
+    "mutant-generator-swap-barely-moved"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Planning is under 8% of plan-execute cost, so a strong planner with a cheap executor wins: GPT→MiniMax 0.804 at ~$0.18/task vs GPT→GPT 0.707 at $0.83/task.",
+   "quote": "Plan cost is always < 8% of total → planner choice is essentially free",
+   "limits": "costs estimated from list prices; docs give ~$0.10 vs ~$0.18/task for the same config; 60 tasks.",
+   "candidates": [
+    "cheap-samples-beat-one-strong",
+    "plan-through-schema-tool-rendered-by-code",
+    "per-tool-plan-injection-cost",
+    "advisor-call-gain-at-lower-cost",
+    "raw-trace-hurt-escalation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A Claude executor stopped early on open-domain tool use, not persisting through tool errors: GPT→Claude scored 0.354 at 7.2 turns vs GPT→GPT 0.695 at 13.6 turns.",
+   "quote": "It doesn't persist through tool errors: after 2-5 tool calls with partial results, Claude outputs a short summary and stops, rather than iterating.",
+   "limits": "60 tasks; same executor ranks #1 on MedAgentBench, so effect is domain-specific.",
+   "candidates": [
+    "dispatch-hook-nudges-lean-subagent",
+    "early-turn-router-lost-across-repos",
+    "missing-hook-script-denies-everything",
+    "adversary-raised-property-mutation-score",
+    "agent-asked-rarely-users-pushed-back"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plan-execute: run the planner once without tool schemas (only a text tool summary), asking for a decision-complete plan naming tools, then give the executor TASK + PLAN to execute.",
+   "quote": "Name the exact tool to call at each step when a",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "verify-scaffold-cut-unsupported-closure",
+    "retrieve-tools-by-task-text",
+    "graded-fallback-output-cap",
+    "plan-through-schema-tool-rendered-by-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge open-ended answers per expert claim (fulfilled 1.0, partial 0.5, not 0.0), averaged into a coverage score passing at 0.75, with numbers matching within 5%.",
+   "quote": "Values within 5% of the claimed number are considered matching",
+   "limits": null,
+   "candidates": [
+    "harnessed-reviewer-sixth-of-tokens",
+    "union-of-sampled-suites",
+    "saturation-predicted-by-age-and-size",
+    "deterministic-copy-task-scoring",
+    "normalized-max-over-gold-scoring"
+   ]
+  }
+ ],
+ "none_reason": null
+}

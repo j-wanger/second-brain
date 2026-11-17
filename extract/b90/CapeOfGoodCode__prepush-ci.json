@@ -1,0 +1,289 @@
+{
+ "source": "sources/repos/CapeOfGoodCode__prepush-ci.md",
+ "in_scope": true,
+ "summary": "Repo study of prepush-ci, a CLI that runs full CI in an agent session's pre-push hook so PR CI can skip verified commits, built by five agent loops and one human under a documented operating contract.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run the full CI check in the agent session's pre-push hook: marked commits get a trailer, the hook refuses the push unless the check passes on that tree, and PR CI skips trailer commits.",
+   "quote": "The `pre-push` hook refuses to push a tip commit that carries the trailer unless the full check passes on it.",
+   "limits": null,
+   "candidates": [
+    "session-id-commit-trailer",
+    "prepush-guard-fails-open",
+    "declare-trigger-paths-or-always-run",
+    "block-stop-once-by-host-flag",
+    "guard-the-boundary-out-of-reach",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cache a passing check as a git ref keyed by tree and inputs, kept 30 days, so retried pushes, amended messages or squashes of the same tree do not re-run it.",
+   "quote": "A pass is remembered for the tree and the inputs, so a retried push, an amended message or squashed commits of the same tree do not run the check again.",
+   "limits": null,
+   "candidates": [
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "temp-index-tree-snapshot",
+    "router-set-its-own-allowed-skips",
+    "scan-every-identity-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label a check result posted by an agent session as self-reported: say the session claims it checked the tree and the CI platform did not run the check.",
+   "quote": "\"which the session says it checked. GitHub did not run the check.\\n\\n\"",
+   "limits": null,
+   "candidates": [
+    "ran-flag-and-vacuity-guard",
+    "regenerate-to-temp-and-compare",
+    "diff-ships-with-run-evidence",
+    "platform-fixes-mostly-cross-run",
+    "bind-check-to-hash",
+    "pass-on-one-platform-not-another"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-tool-use hook regex-blocks agent shell commands that break repo invariants (merge, push to main, tag push, --no-verify, --force); it stops slips, while hard limits stay server-side.",
+   "quote": "The hard limits are server-side: the rulesets on main and on",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "pre-push-range-scan",
+    "dispatch-hook-nudges-lean-subagent",
+    "email-push-block-tip-only",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Multi-agent loop factory separating maker and checker: the verifier defaults to reject, reproduces the proof itself and reads test results from the CI platform, not from the builder (unmeasured).",
+   "quote": "Maker and checker are always different loops: the loop that wrote a change never approves it.",
+   "limits": null,
+   "candidates": [
+    "counterexample-feedback-not-test-code",
+    "test-change-is-its-own-reviewed-commit",
+    "blind-spot-grows-with-maker",
+    "confirmed-needs-reproduction",
+    "agree-done-before-work",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Shared state between agent loops lives only in issues, PR labels and comments; a shared state file edited by several loops is rejected as shared-state rot (unmeasured).",
+   "quote": "A loop never relies on memory of a previous wake for anything another loop needs to know.",
+   "limits": null,
+   "candidates": [
+    "state-precedence-between-instruction-files",
+    "rejected-review-comments-often-valid",
+    "bot-review-comments-mostly-rejected",
+    "swarm-folder-file-protocol",
+    "recheck-staleness-under-the-claim"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent loop cost controls: early exit on idle wakes, one item per wake, a three-strikes cap escalating to the human, a kill switch, and fleet-wide sleep at 90% of plan usage windows (unmeasured).",
+   "quote": "Within that: early exit on idle wakes, one item per wake, and the three-strikes rule keep a stuck item from burning the budget.",
+   "limits": null,
+   "candidates": [
+    "timers-wake-only-for-outside-waits",
+    "limits-outside-the-agent",
+    "threshold-wakes-the-agent",
+    "one-item-per-loop-back-pressure",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An adversarial agent loop attacks each change before human review: 5 to 8 hypotheses about user states, 30-minute time box, each break reproducible from an empty directory and checked against main (unmeasured).",
+   "quote": "Every break comes with a script that reproduces it from an empty directory, and is checked against `main`",
+   "limits": null,
+   "candidates": [
+    "refine-callees-before-callers",
+    "review-only-the-anomalies",
+    "review-checks-correctness-not-need",
+    "adversarial-review-gain-at-4x-tokens"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A builder agent checks its own tests by mutation: delete or invert the code serving each spec clause and confirm the named test fails, adding an assertion where it does not (unmeasured).",
+   "quote": "a clause that test does not catch gets an assertion before review;",
+   "limits": null,
+   "candidates": [
+    "mutate-instruction-files",
+    "mutate-owner-confirm-red",
+    "one-mutant-killed-needs-failing-count",
+    "screen-tester-tests-before-builder",
+    "measure-checker-on-a-panel",
+    "self-granted-gate-exceptions-pile-up"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Human oversight through proofs readable in one minute rather than code; a coach loop proposes rule changes only from a signal seen at least twice (unmeasured).",
+   "quote": "The human reads proofs, never code, and reads them when deciding or sampling: a proof stands on its own **and is read in one minute**.",
+   "limits": null,
+   "candidates": [
+    "sparse-oversight-leaned-on-human-stages",
+    "bot-skill-edits-mostly-rejected",
+    "port-agent-cheated-toward-green",
+    "reviewer-approved-502-unchanged",
+    "flag-unrequested-changes",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A post-tool-use hook auto-fixes and lints each file right after the agent edits it and returns unfixable findings with exit 2, so the agent answers them in the same step instead of building on them.",
+   "quote": "an agent may have built several edits on top of a lint error. This hook runs",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "deny-and-continue-with-block-cap",
+    "post-compaction-state-reinjection",
+    "mask-tools-not-remove",
+    "tool-interface-is-context",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test an agent-facing skill file against the real CLI: every command and option it names must appear in the CLI's --help, and its setup invocation is run in a scratch repository.",
+   "quote": "`SKILL.md` is read by an agent and cannot be unit-tested for behavior; what can be tested is that it tells the truth about the CLI and keeps its promises in order.",
+   "limits": null,
+   "candidates": [
+    "publish-only-allowlisted-executable-names",
+    "throw-on-better-query",
+    "resolve-named-paths-suggest-renames",
+    "generate-agent-docs-from-command-spec",
+    "grow-the-harness-from-agent-asks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An advisory post-tool-use hook never blocks: it always exits 0, gives up after 15 seconds with a 30-second timeout backstop, and acts on evidence the check left rather than the command string, which hook-skipping flags could fake.",
+   "quote": "A command string cannot say whether the pre-push hook ran: `--no-verify` and `-c core.hooksPath=…` skip it, and the comment would show `passed` for a state nobody checked",
+   "limits": null,
+   "candidates": [
+    "block-stop-once-by-host-flag",
+    "cheap-prefilter-before-hook-parse",
+    "check-command-per-subcommand",
+    "stop-hook-blocks-with-reason",
+    "guard-fails-closed",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A rule that only works if the agent remembers it should also be carried out by a hook; the written rule stays for agents that run without hooks.",
+   "quote": "the rule above stays for agents without hooks, and stays when the hook is added.",
+   "limits": null,
+   "candidates": [
+    "hook-factory-drifted-from-schema",
+    "exploration-share-as-context-measure",
+    "hook-crash-denies-timeout-allows",
+    "hook-messages-never-reached-model",
+    "guard-the-boundary-out-of-reach",
+    "check-agent-config-in-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "CI refuses any ready pull request whose description lacks a non-empty Proof section or still holds template placeholders, because the human merges on the proof, not the code.",
+   "quote": "# The human merges on the proof (LOOP.md). A ready pull request without one is not reviewable.",
+   "limits": null,
+   "candidates": [
+    "fix-commit-needs-test-or-reason",
+    "skip-context-file-equal-to-template",
+    "killed-run-empty-result-passed",
+    "credentials-held-by-proxy",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Whether a PR needs a human decision is computed from the paths it touches (agent rules, agent config, CI, dependencies), never declared by the agent; other merges are sampled for human review at 0.4 (user-visible) and 0.15 (internal).",
+   "quote": "The human gates what needs a decision: a release, the rules, a dependency (`request:decide`, computed from the files by the factory, never declared by a loop).",
+   "limits": null,
+   "candidates": [
+    "mine-review-comments-into-rules",
+    "agent-visibility-declared-in-files",
+    "unclassified-finding-goes-to-human",
+    "factory-fixes-escaped",
+    "count-feedback-rounds"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Outside bug reports are treated as possible prompt injection aimed at agent loops: triage restates the defect in its own words in a team issue and work starts from that (unmeasured).",
+   "quote": "Triage restates the defect in its own words in a team issue, and the work starts from that issue, never from the report.",
+   "limits": null,
+   "candidates": [
+    "triage-failing-generated-test",
+    "self-injected-compaction-summaries",
+    "compactor-injection-outlasts-defense",
+    "property-pipeline-bug-reports-confirmed",
+    "tell-agent-pre-existing-failures",
+    "build-on-what-the-workspace-holds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A claim of a passing check in a PR comment counts only when its author is shown to have write access; bot comments never count, and a failing permission lookup counts as no.",
+   "quote": "counts the comment only on `admin` or `write`; an error counts as no",
+   "limits": null,
+   "candidates": [
+    "agent-failures-mostly-red-ci",
+    "failed-rebuild-never-silent",
+    "approval-names-head-sha",
+    "comment-type-judge-moderate-agreement",
+    "check-a-setting-by-its-effect",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When an agent's local check stands in for CI, a missing service must fail the check, never skip tests; a suite that silently skips while the commit is marked verified lets unchecked code through.",
+   "quote": "**A missing service must fail the full check, never skip tests.**",
+   "limits": null,
+   "candidates": [
+    "declare-trigger-paths-or-always-run",
+    "approximate-toward-the-cheap-error",
+    "guard-fails-closed",
+    "collected-equals-executed"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Hook output that would fill the agent's context is cut at the source: offer a summary-printing or quiet check, and pipe the push through tail -n 40 (unmeasured).",
+   "quote": "In an agent session that output fills the context.",
+   "limits": null,
+   "candidates": [
+    "block-filtering-of-check-output",
+    "exit-cuts-piped-output",
+    "stale-test-command-ran-nothing",
+    "allowlisted-commit-identity",
+    "guard-the-boundary-out-of-reach",
+    "consolidate-tools-by-task"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A setup skill asks the user before the irreversible step (hooks install at once on init), not after, and gates every project change on an explicit yes (unmeasured).",
+   "quote": "Asking afterwards asks about something already done, so the question comes before the step that runs `init`, and the order is a test.",
+   "limits": null,
+   "candidates": [
+    "rebuild-repo-as-one-commit",
+    "reinject-rules-by-context-depth",
+    "split-elevated-setup-from-runner",
+    "accepted-witnesses-become-regression-suite",
+    "review-checks-correctness-not-need",
+    "content-keeps-its-trust-tier"
+   ]
+  }
+ ]
+}

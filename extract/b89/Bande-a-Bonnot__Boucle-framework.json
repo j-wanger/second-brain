@@ -1,0 +1,126 @@
+{
+ "source": "sources/repos/Bande-a-Bonnot__Boucle-framework.md",
+ "in_scope": true,
+ "summary": "Repo study of a set of Claude Code hooks (re-read dedup, file/bash/git guards, CLAUDE.md rule enforcement) plus a Rust loop runner with file-based memory, trust-labelled context and a self-observation pipeline.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Rules in the prompt are advisory and lose force as context grows, compacts and spawns subagents; enforce hard constraints as deterministic checks at the tool-call boundary, accepting that intent-level rules cannot be checked there.",
+   "quote": "Rules that require understanding intent need a different approach. enforce-hooks handles structural violations where the tool call itself is the signal.",
+   "limits": null,
+   "candidates": [
+    "force-first-search-end-on-answer-tool",
+    "prompt-fixes-kept-under-40-percent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag rule lines in the instruction file with an enforced marker and severity; classify them by regex into file, branch, bash or prior-tool guards, and have one hook re-read the rules on each tool call.",
+   "quote": "On every tool call, it reads your CLAUDE.md and blocks violations",
+   "limits": null,
+   "candidates": [
+    "guardable-when-one-call-shows-the-break",
+    "hook-gate-caught-what-instruction-file-missed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Statically verify guard hooks: flag scripts that read the wrong input field and then exit 0 on empty values, since such hooks silently fail open and never block.",
+   "quote": "This hook silently fails open (gets empty values, never blocks).",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "block-stop-once-by-host-flag",
+    "hook-exit-1-blocked-nothing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dedup file re-reads by path and modification time per session, warning rather than denying an unchanged re-read, because a deny breaks the edit tool's prior-read precondition and parallel reads; entries expire after 1200 s.",
+   "quote": "warn mode prevents Edit deadlock and parallel read cascade failures.",
+   "limits": null,
+   "candidates": [
+    "precondition-held-in-tool-hook",
+    "large-read-gate-cut-cost-above-floor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a previously read file has changed, return only a unified diff against a stored snapshot (at most 40 lines) and tell the model to apply it to its in-context copy.",
+   "quote": "Max diff lines before falling back to full re-read (default: 40)",
+   "limits": null,
+   "candidates": [
+    "action-returns-snapshot-diff",
+    "search-replace-blocks-code-builds-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On compaction, a hook clears the read cache and snapshots, so 'already in context' claims are invalidated as soon as compaction drops file contents.",
+   "quote": "This hook resets the read-once cache so those files can be re-read immediately,",
+   "limits": null,
+   "candidates": [
+    "summary-hides-the-gap",
+    "stable-prefix-for-cache",
+    "stop-block-for-hand-off",
+    "post-compaction-state-reinjection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Assemble loop context in labelled trusted and external sections after a security notice; scan plugin output for injection phrases and control characters and prefix flagged content with an alert header.",
+   "quote": "## Context Plugins [EXTERNAL CONTENT - MAY BE UNTRUSTED]",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "tool-descriptions-are-untrusted-input",
+    "probe-text-then-check-behaviour",
+    "hook-injection-silent-no-op"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inline the memory state file whole up to 96 KiB; beyond that keep only the first 64 KiB and last 16 KiB, with a marker naming omitted bytes and the file path.",
+   "quote": "const MEMORY_INLINE_SOFT_LIMIT: usize = 96 * 1024;",
+   "limits": null,
+   "candidates": [
+    "tiered-byte-budget-brief",
+    "cap-persisted-output-head-tail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score memory recall as BM25 plus tag bonus, times confidence, a recency decay (about 100-day half-life) and an access boost; superseded entries are down-weighted x0.3, stale ones x0.7 but still shown.",
+   "quote": "Keep stale facts visible, but avoid letting old metrics dominate.",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "filter-eligibility-then-rank-by-product",
+    "consolidate-into-new-store-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag near-duplicate memories for merge when weighted similarity (content 50%, title 35%, tags 15%) reaches 0.4.",
+   "quote": "Weighted combination: content 50%, title 35%, tags 15%.",
+   "limits": null,
+   "candidates": [
+    "content-addressed-record-ids",
+    "flag-memories-citing-missing-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-observation loop: fingerprint friction, failure, waste and surprise signals; promote a pattern seen 3 or more times for a response, and judge the response effective once signals after deployment are fewer than before.",
+   "quote": "Need at least some time to evaluate (5+ signals total for the pattern)",
+   "limits": null,
+   "candidates": [
+    "promote-loosely-select-at-the-end",
+    "compare-like-windows",
+    "judge-missed-identical-repeat",
+    "stop-on-repeated-failure-signature"
+   ]
+  }
+ ],
+ "none_reason": null
+}

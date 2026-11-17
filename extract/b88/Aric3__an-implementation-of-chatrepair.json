@@ -1,0 +1,60 @@
+{
+ "source": "sources/repos/Aric3__an-implementation-of-chatrepair.md",
+ "in_scope": true,
+ "summary": "A re-implementation of ChatRepair, a conversational program-repair loop with compile/test feedback on Defects4J, with per-bug logs but no aggregate numbers.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Conversational program repair with typed feedback: each patch is compiled and tested, and the next turn carries the compile error, the new failing test, a 'still does not fix' message, or a timeout notice.",
+   "quote": "FeedBack_1 = \"It still does not fix the original test failure.\"",
+   "limits": null,
+   "candidates": [
+    "dynamic-repair-feedback",
+    "repair-feedback-loop-more-fixes",
+    "repair-prompt-per-failure-type",
+    "truncated-failure-code-feedback",
+    "repair-ladder-rules-then-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap each repair conversation at 3 turns, then restart from the initial prompt with fresh context, within a total budget of 24 tries per bug.",
+   "quote": "Max_Conv_len = 3",
+   "limits": null,
+   "candidates": [
+    "short-repair-conversation-cheapest",
+    "fresh-start-at-decay-point",
+    "plan-and-repair-budget-caps",
+    "wide-samples-beat-deep-repair",
+    "per-file-context-budgets"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After the first plausible patch, spend the remaining budget asking for alternatives in fresh single-turn prompts listing all plausible patches so far; count and drop validated duplicates.",
+   "quote": "Alt_Instruct_2 = \"Please generate an alternative patch in the form of Java Markdown code block.\"",
+   "limits": null,
+   "candidates": [
+    "ask-alternatives-after-plausible",
+    "plausible-patches-diverge",
+    "full-suite-fails-plausible-patches",
+    "agents-optimistic-about-own-budget",
+    "submit-rate-far-above-resolve"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Authors argue cloze-style padding markers for deletion fixes leak extra information that can misdirect the repair model (unmeasured).",
+   "quote": "because it may provide extral information and cause misdirection.",
+   "limits": null,
+   "candidates": [
+    "failing-line-beat-full-test-body",
+    "lesson-did-not-beat-transcript",
+    "repair-feedback-loop-more-fixes",
+    "repair-fixes-rarely-applied",
+    "swe-bench-passes-leak-or-weak"
+   ]
+  }
+ ],
+ "none_reason": null
+}

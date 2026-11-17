@@ -1,0 +1,203 @@
+{
+ "source": "sources/repos/Arize-ai__phoenix.md",
+ "in_scope": true,
+ "summary": "Phoenix, an LLM/agent observability and eval platform whose in-app agent has its own CI eval gate, compaction, sub-agents and sandboxed shell.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Per-cell agent eval pass rates wobbled by about one example between identical CI runs (9/10 to 8/10, 6/6 to 5/6), so single-run regression thresholds fired on flake.",
+   "quote": "# (post-quarantine, schema 2) -- because per-cell pass rates wobble by ~1",
+   "limits": "two CI runs; small cells (4 to 10 examples); overrides are an interim stopgap pending re-baselining with k>=3.",
+   "candidates": [
+    "two-runs-paired-bootstrap-not-measured",
+    "run-agreement-under-nine-in-ten",
+    "ten-run-spread-coding-agent",
+    "agents-md-delivery-flat",
+    "identical-arms-differ-at-temp-zero"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent eval CI gate reruns only failing example IDs once and calls a regression only if the same miss repeats; past 15 retries it gates on the first attempt, treating the failure as structural.",
+   "quote": "CI's two-attempt flow plans exact node IDs, reruns only those into a second",
+   "limits": null,
+   "candidates": [
+    "gate-hurt-where-tool-refuses",
+    "strip-rejected-calls-before-replay",
+    "gates-added-record-not-catch",
+    "retry-matched-failure-first-attempt-only",
+    "subset-stratified-by-past-outcome"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Eval gate fails closed as unmeasurable (exit 2) on partial or malformed artifacts, zero assessable rows, or evaluator crashes; scoring-apparatus errors never silently enter a green pass.",
+   "quote": "* 2 -- unmeasurable (invalid/partial artifact or no assessable gating rows).",
+   "limits": null,
+   "candidates": [
+    "green-ci-jobs-silently-failed",
+    "rerun-deleted-gate-state",
+    "refuse-pass-without-run-evidence",
+    "context-injection-failure-fails-run",
+    "closed-verdict-grammar-with-malformed-state"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Quarantine flaky eval examples explicitly into a non-gating split rather than lowering thresholds, since retry-once only absorbs low-probability wobble.",
+   "quote": "retry-once only absorbs low-probability wobble (false-red ~ p^2 per",
+   "limits": null,
+   "candidates": [
+    "quarantine-still-runs-and-prints",
+    "probation-for-new-checks",
+    "two-parameter-flake-model",
+    "retry-once-suppress-with-expiry",
+    "bounded-judge-retry-then-raise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Online evals on production traces: version evaluator identifiers on rubric change, append provider:model to judge IDs, and sample deterministically by trace id so lower rates are subsets.",
+   "quote": "Sampling is deterministic and keyed on the trace alone: evaluators with equal",
+   "limits": null,
+   "candidates": [
+    "trace-judge-agreement-85-percent",
+    "judge-per-dimension-with-insufficient-label",
+    "attribution-falls-with-trace-length",
+    "append-extracted-ids-to-summary",
+    "judge-transport-moved-scores"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure acceptance of an agent's approval-gated suggestions: tools emit an approval marker that a deterministic evaluator scores accepted/rejected per tool span, excluding automatic accepts.",
+   "quote": "A deterministic CODE evaluator that records manual decisions on approval-gated",
+   "limits": null,
+   "candidates": [
+    "outcome-classed-from-repo-state",
+    "joint-success-on-panel",
+    "accept-review-reject-policy",
+    "eval-agent-critiques-tools",
+    "verifier-follows-tool-text"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compaction forces a checkpoint tool call with fixed fields (objectives, constraints, decisions, work, blockers, next steps, exact identifiers), updates the prior checkpoint, and history reloads from the latest one.",
+   "quote": "When an earlier checkpoint is present, update it with the newer messages. Preserve details that remain true, incorporate new information, and remove superseded state.",
+   "limits": null,
+   "candidates": [
+    "compaction-summary-fixed-headings",
+    "compaction-analysis-then-sections",
+    "checkpoint-nudge-before-rollover",
+    "context-minimization-pattern",
+    "thought-action-result-steps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A subagent tool runs the task in a fresh context, warns the caller the subagent cannot see its context so the task must be self-contained, and folds subagent token usage into the parent run.",
+   "quote": "The subagent has no access to your context, so the task must be entirely self-contained and fully specified",
+   "limits": null,
+   "candidates": [
+    "harness-scoped-child-agent",
+    "subagent-inherited-context-131k-vs-7k",
+    "stateless-subagents",
+    "offloading-cut-prompt-and-cost",
+    "self-set-budget-under-hard-termination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent shell is an in-process virtual shell; mutations need user approval where the agent-written description is the whole approval prompt, and a lock keeps approval per-call under parallel tool calls.",
+   "quote": "entire approval prompt the user reads before the command runs, so describe the",
+   "limits": null,
+   "candidates": [
+    "harness-input-dwarfs-prompt",
+    "memory-can-raise-task-outcomes",
+    "scope-permission-wording",
+    "sort-rules-by-checker",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A response hook rewrites hallucinated provider-native tool calls that were not configured and have no result into ordinary function calls, keeping message history valid.",
+   "quote": "\"\"\"Recover from hallucinated native tool calls that would produce invalid history.",
+   "limits": null,
+   "candidates": [
+    "hidden-tool-drew-hallucinated-calls",
+    "collapse-old-observations",
+    "schema-parsing-beat-native-calls-vendor",
+    "repair-request-before-each-call",
+    "passing-rewrites-as-valid-alternatives"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare agent interfaces by running several agents on identical tasks, images and verifiers, blocking direct data access, and scoring skill loading separately from reward.",
+   "quote": "Every agent in a job uses the same image and verifiers. The reward scores therefore",
+   "limits": "does not verify that the grader rejects incorrect answers.",
+   "candidates": [
+    "sealed-verifiers-held-against-exploits",
+    "installed-skills-opened-half-the-time",
+    "must-and-must-not-verifiers",
+    "block-before-delete",
+    "read-only-evidence-skill-line"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Validate an LLM judge against human labels (100+ examples, ~50/50 balance, >80% accuracy, TPR and TNR >70%), with inter-annotator agreement as the ceiling.",
+   "quote": "their agreement with each other is the ceiling",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "skill-bodies-mostly-not-rules",
+    "comment-type-judge-moderate-agreement",
+    "trace-likert-scores-unstable",
+    "model-reviewer-skews-to-bug-comments"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep capability evals at 50-80% pass since 100% gives no signal, and build evaluators from observed failures rather than imagined ones.",
+   "quote": "| Saturation blindness | 100% pass = no signal | Keep capability evals at 50-80% |",
+   "limits": null,
+   "candidates": [
+    "regression-set-by-confirmation",
+    "error-analysis-before-evaluators",
+    "evaluator-epochs-at-spaced-checkpoints",
+    "address-elements-by-snapshot-uid",
+    "evidence-state-caps-score"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Derive agent failure categories bottom-up: free-form notes on sampled traces (open coding), then group into narrow one-dimension labels with counts (axial coding).",
+   "quote": "**Open coding** reads each sampled entity and writes a short, specific note on what went wrong.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "judge-per-dimension-with-insufficient-label",
+    "deployed-labelling-pipeline",
+    "taxonomy-checklist-for-judge",
+    "measure-oversight-in-deployment"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Anthropic prompt caching must be enabled explicitly with cache_control markers on tools and instructions, while other providers prefix-cache automatically (unmeasured).",
+   "quote": "explicitly, whereas OpenAI/Google prefix-cache automatically.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "stable-prefix-for-cache",
+    "uuid-cache-breaker-control",
+    "cache-credited-input",
+    "summarizer-no-tool-calls-guard"
+   ]
+  }
+ ],
+ "none_reason": null
+}

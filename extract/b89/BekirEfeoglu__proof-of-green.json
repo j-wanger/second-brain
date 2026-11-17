@@ -1,0 +1,81 @@
+{
+ "source": "sources/repos/BekirEfeoglu__proof-of-green.md",
+ "in_scope": true,
+ "summary": "Repo study of a Stop hook for Claude Code and Codex CLI that blocks a coding agent from ending its turn when it edited code and no test command passed after the last edit, judged from real exit codes.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge whether an agent is done from the commands it actually ran and their real exit codes, not from what it wrote about them; a gate that trusts an agent-written 'VERIFIED' line can be faked.",
+   "quote": "It reads the commands the agent actually ran and their real exit codes. It never runs tests itself and never trusts text the agent wrote about them.",
+   "limits": null,
+   "candidates": [
+    "exit-code-gate-stripped-real-repros",
+    "test-hook-faked-perfect-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep an append-only ledger of edits and commands; allow stopping only if the latest test command after the last code edit passed, otherwise block once with a reason naming up to 5 files and an honest-exit clause.",
+   "quote": "If this project has no tests, or the user asked you not to run them, say so plainly and finish.",
+   "limits": null,
+   "candidates": [
+    "fresh-check-ledger-before-judge",
+    "verify-on-stop-veto"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count a test only if its exit code is the one the agent saw: commands after the test must be joined with &&; ;, ||, unpipefailed pipes and background runs mask the result.",
+   "quote": "The exit code the agent sees has to be the test's own.",
+   "limits": null,
+   "candidates": [
+    "read-checker-exit-status-directly",
+    "verification-evidence-ledger"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stop gate blocks at most once per stop attempt and fails open on its own errors, so it can never trap a session and an agent facing red tests can finish by reporting honestly.",
+   "quote": "It blocks at most once per stop attempt, so an agent facing red or missing tests can still finish by reporting that honestly.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "stop-hook-gate-with-release",
+    "block-stop-once-by-host-flag"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify each subagent only on its own records at its own stop; the parent's stop excludes subagents still running and adds a note instead.",
+   "quote": "are judged at their own SubagentStop. A running subagent with an edit yields a note.",
+   "limits": null,
+   "candidates": [
+    "share-full-traces-between-agents",
+    "stateless-subagents",
+    "sweep-orphaned-running-records"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parse shell commands that write code files (redirections, sed -i, tee and similar) as edits, keeping order within the command, to close the bypass of editing through the shell to dodge an edit-tool hook.",
+   "quote": "Before, an agent could change code with `sed -i` and stop without a test.",
+   "limits": null,
+   "candidates": [
+    "edits-bypassed-command-gate",
+    "reviewer-has-no-write-tools"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The block message tells the agent how to finish honestly but never how to disable the gate; the gate checks that some test passed, not that it covers the changed code.",
+   "quote": "The block message never mentions how to disable the gate.",
+   "limits": null,
+   "candidates": [
+    "score-each-demand",
+    "code-gate-before-model-review",
+    "mirror-only-stuck-redirect"
+   ]
+  }
+ ],
+ "none_reason": null
+}

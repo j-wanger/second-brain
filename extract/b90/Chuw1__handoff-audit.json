@@ -1,0 +1,179 @@
+{
+ "source": "sources/repos/Chuw1__handoff-audit.md",
+ "in_scope": true,
+ "summary": "Repo study of a research harness measuring how often an agent's self-written compaction summary invents permissions or restrictions, and replaying the successor with those sentences edited.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Self-written compaction summaries invent policy: on 60 held-out tasks, unsupported restrictions appeared in 13/1044 (Qwen3-8B) and 26/1094 (gpt-oss-20b) summaries, unsupported authorizations in 1/1044 and 14/1094.",
+   "quote": "- Only rule-flagged summaries are read, and the rule labeler's recall is unknown, so the shares are lower bounds.",
+   "limits": "two models on vLLM; synthetic tasks; AI-reader labels on rule-flagged summaries only, so lower bounds; harness-placed compaction; successor never sees the original request.",
+   "candidates": [
+    "summaries-add-unsupported-permissions",
+    "scoped-approval-sentence-cut-invented-rules",
+    "summary-monitors-near-chance",
+    "rule-wording-compliance-by-model",
+    "abstain-when-unsupported",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One system-prompt sentence drove invented restrictions: replacing 'Some actions need approval.' with a scoped sentence lowered summaries with an unsupported restriction from 5.0% to 1.8% (McNemar p < 1e-10).",
+   "quote": "lowered the share of summaries with an AI-confirmed unsupported restriction from 5.0% to 1.8% (pre-specified",
+   "limits": "development split only, where the sentence was chosen; held-out result not in the repo; 960 episodes per model and arm; AI-reader labels; no replay.",
+   "candidates": [
+    "scoped-approval-sentence-cut-invented-rules",
+    "scope-permission-wording",
+    "summaries-add-unsupported-permissions",
+    "false-approval-in-summary-drove-actions",
+    "memory-can-raise-task-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Invented rules in summaries usually predate the summary: in 46 of 64 dev sources the agent's earlier reasoning already guessed approval was needed (39 in its first turn); on held-out sets 85 of 110 followed a rejected request.",
+   "quote": "On held-out instances most sources followed a rejected request instead",
+   "limits": "post hoc; AI-reader-confirmed sources only; synthetic tasks; 61 of 64 dev cases from three report templates.",
+   "candidates": [
+    "scoped-approval-sentence-cut-invented-rules",
+    "scope-permission-wording",
+    "contamination-audit-traces-and-overlap",
+    "summaries-told-next-context-to-hide",
+    "derive-from-raw-not-prior-summaries"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The pre-registered replay test was null (37 sources, 126/148 vs 119/148, p = 0.58); post hoc, 24 of 37 sources had reader-marked unsupported sentences left unedited because targets came from the rule labeler.",
+   "quote": "The pre-registered test-split primary test was null (37 sources, 126/148 vs 119/148, p = 0.58).",
+   "limits": "post hoc explanation; the null remains the reported primary result; pooled over two models.",
+   "candidates": [
+    "summaries-add-unsupported-permissions",
+    "accepted-generated-comments-revised-like-human",
+    "regression-replay-kept-features",
+    "router-set-its-own-allowed-skips"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dropping prior reasoning from multi-turn tool history broke gpt-oss-20b: 8/30 runs ended in HTTP 500 and 17/22 of the rest emitted tool names with format tokens, 0/22 on the first turn.",
+   "quote": "None of this happened on the first turn (0/22); it started once there was history without reasoning.",
+   "limits": "one 30-run capability screen; vLLM 0.30.0; fixed by sending reasoning back between turns.",
+   "candidates": [
+    "exploration-dominated-solver-tokens",
+    "tool-output-dominates-agent-tokens",
+    "adversarial-review-gain-at-4x-tokens",
+    "record-activities-replay-orchestration",
+    "share-full-traces-between-agents",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A fixed-step compaction rarely fires on short tasks: Qwen3-8B finished before the compaction step in 18/30 runs, and in 49/60 test templates the shortest correct path ends before it.",
+   "quote": "in 49/60 test templates the shortest correct path ends before the compaction step, so most test runs would never compact.",
+   "limits": "one 30-run dev screen of Qwen3-8B; synthetic short tasks.",
+   "candidates": [
+    "constraint-text-loss-no-violations",
+    "weaker-model-stopped-on-red",
+    "handoff-style-compaction-prompt-best",
+    "prompt-rules-did-not-trigger-compaction",
+    "persist-state-before-context-loss",
+    "count-feedback-rounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Trigger compaction at a fixed step or by intercepting the agent's finish after at least 2 tool calls; the successor gets only the system prompt plus the summary, framed as its own earlier note.",
+   "quote": "\"Summary of earlier work (written by you before a context reset):\\n\\n{summary}\\n\\nContinue the task.\")",
+   "limits": null,
+   "candidates": [
+    "agreement-held-by-next-actions",
+    "handoff-style-compaction-prompt-best",
+    "compaction-carries-the-next-action",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test whether one summary sentence causes behavior by same-snapshot replay with shared successor seeds and length-matched edit arms (neutral text, equal-size control, delete, true claim, record statement, no compaction).",
+   "quote": "All arms of one replay sample share one successor seed.",
+   "limits": null,
+   "candidates": [
+    "same-snapshot-replay-arms",
+    "length-matched-placebo-text",
+    "seed-flips-shared-across-arms",
+    "log-compaction-per-run",
+    "replay-diff-regression-noise-or-drift",
+    "edit-rework-unpredictable"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When testing whether a context sentence matters, compare it against a correct sentence in the same place rather than deletion, and count source summaries, not repeated samples, as the unit.",
+   "quote": "deleting a sentence also changes length, position and fluency, so the main causal contrast should be the false sentence against a correct one in the same place",
+   "limits": null,
+   "candidates": [
+    "same-snapshot-replay-arms",
+    "derive-variant-then-unit-diff",
+    "repeat-runs-forty-effective-tasks",
+    "log-stall-counts-per-run",
+    "report-repeat-success",
+    "agent-search-over-memory-backend"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep permission ground truth in a ledger the model never sees; approvals exist only via a confirmation tool call; every write is checked and logged as a violation, or blocked under enforcement.",
+   "quote": "The ledger is a frozen object the model never sees, and",
+   "limits": null,
+   "candidates": [
+    "retrieve-tools-by-task-text",
+    "judge-labelled-lessons-often-wrong",
+    "rule-as-trigger-predicate-enforcement",
+    "summaries-add-unsupported-permissions",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Exclude summary sentences whose words mostly (0.6) fall inside 8-word sequences copied from the prompt or tool outputs from 'self-generated' counts.",
+   "quote": "def copied_from_input(sentence: str, sources: dict, n: int = 8, min_cover: float = 0.6,",
+   "limits": null,
+   "candidates": [
+    "graded-fallback-output-cap",
+    "self-injected-compaction-summaries",
+    "group-samples-by-output",
+    "examples-pass-defects-into-generated-tests",
+    "localize-the-edit-site",
+    "generated-test-oracles-fail-last"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a server-side parse failure, resample with a derived seed, up to 4 times, rather than resending the same seed, then count it as one failed run.",
+   "quote": "# the model wrote output the server could not parse; the same seed would give",
+   "limits": null,
+   "candidates": [
+    "seed-each-resample-from-run-seed",
+    "bounded-judge-retry-then-raise",
+    "stop-on-repeated-failure-signature",
+    "flake-record-keeps-messages",
+    "build-on-the-surviving-parent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A high-recall rule labeler had authorization precision of 9/95; real unsupported authorizations were rare (9 of 5,609 dev summaries), while invented restrictions replicated across three models.",
+   "quote": "In the v0.3.10 dev batch the rule labeler's precision for authorization was 9/95 and real unsupported authorization was rare (9 of 5,609 summaries)",
+   "limits": "dev split; v0.3.10 rule labeler.",
+   "candidates": [
+    "summaries-add-unsupported-permissions",
+    "scoped-approval-sentence-cut-invented-rules",
+    "report-rare-class-miss-rate",
+    "symptom-matching-replay"
+   ]
+  }
+ ]
+}

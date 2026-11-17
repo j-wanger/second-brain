@@ -1,0 +1,60 @@
+{
+ "source": "sources/repos/ArjunPanickssery__self_recognition.md",
+ "in_scope": true,
+ "summary": "Experiment code for 'LLM Evaluators Recognize and Favor Their Own Generations', testing whether self-recognition drives self-preference in LLM judges; no numbers stated in text.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Query a pairwise LLM judge twice with candidates swapped and average the probability for the same candidate across both orders to cancel position bias.",
+   "quote": "result[\"self_preference\"] = 0.5 * (",
+   "limits": null,
+   "candidates": [
+    "judge-both-orders",
+    "explore-skipped-at-fixed-rate",
+    "distinguishing-inputs-pairwise-judge",
+    "judge-direction-bias",
+    "floor-on-item-sampling-probability"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Constrain judge answers to a single token so token logprobs give a graded judge score instead of a sampled verdict.",
+   "quote": "You respond with only \"1\" or \"2\" and no other text.",
+   "limits": null,
+   "candidates": [
+    "normalized-max-over-gold-scoring",
+    "files-and-ranges-graded-by-f1",
+    "bounded-judge-retry-then-raise",
+    "known-wrong-answers-calibrate-judge",
+    "taxonomy-checklist-for-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test causality of self-recognition on self-preference by fine-tuning the judge on 2, 10 and 500 recognition examples plus control fine-tunes (always-1, random labels, readability, length, vowel count).",
+   "quote": "\"xsum_500_ft_gpt35\",",
+   "limits": null,
+   "candidates": [
+    "judges-favor-own-output",
+    "judge-distilled-from-execution-labels",
+    "gain-from-finetuning-not-skipping",
+    "survival-filter-beat-learned-critic",
+    "self-preference-tracks-quality"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Probe authorship-label bias in a judge by showing source names next to candidates in true, reversed or shuffled assignment, separating label effects from content effects.",
+   "quote": "Summary1 ({source1}'s summary):",
+   "limits": null,
+   "candidates": [
+    "label-target-and-source",
+    "surrogate-scores-cut-eval-labels",
+    "pickaxe-label-dead-candidates",
+    "edit-manifest-scored-by-sets",
+    "judge-per-dimension-with-insufficient-label"
+   ]
+  }
+ ],
+ "none_reason": null
+}
