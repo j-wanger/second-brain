@@ -1,0 +1,94 @@
+{
+ "source": "notes/items/gh-automazeio-ccpm.md",
+ "in_scope": true,
+ "summary": "Repo study of CCPM, an agent skill that keeps project state in frontmatter files synced to GitHub Issues and runs parallel subagents per epic worktree.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Keeps project state (PRDs, epics, numbered task files with status and depends_on frontmatter) on disk and in GitHub issues so any session, agent or human can pick up a task.",
+   "quote": "The authors want project state on disk and in GitHub so any session, agent or human can pick up a task.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "state-files-cut-resume-turns",
+    "one-unit-per-fresh-session"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Script-first rule: status, next, blocked, standup and validate are answered by bash over task frontmatter, not by the model, at no token cost.",
+   "quote": "the \"script-first rule\". Status, standup, next, blocked, search and validate are bash over the frontmatter with grep/sed, at no token cost.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "status-query-start-brief"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Read in code, the deterministic status scripts were wrong: next.sh never marks a task with dependencies ready even after they close, and blocked.sh lists every task with dependencies; the validator always exits 0.",
+   "quote": "A read of `next.sh` shows that any task with a non-empty `depends_on` is never \"ready\", even after its dependencies close. The comment says otherwise.",
+   "limits": "Found by reading code, not running it.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "guard-fails-closed",
+    "test-model-output-readers-with-real-shapes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Several agents in one worktree, kept apart only by prose file assignments, rely on obedience for conflict safety; one writer per worktree is stronger.",
+   "quote": "Conflict safety rests on agents obeying \"only your files\".",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "single-writer-agents",
+    "parallel-tasks-collide-in-shared-files",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keeping the same fact in two places (local frontmatter and GitHub issues) with manual sync lets them drift; pick one source per fact.",
+   "quote": "Local frontmatter and GitHub issues drift. Sync is manual, and renames rewrite numbers with `sed` (`\\b001\\b` can hit unrelated text). Pick one source per fact.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "rule-lists-in-three-places-drifted",
+    "required-set-from-pinned-source"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each agent a file-scope list in its brief and grade deterministically whether its diff touched files outside the list.",
+   "quote": "As a gene: `scope-fence` exposed at start versus absent. A deterministic check can grade it: did the diff touch files outside the list?",
+   "limits": "Proposed, not measured.",
+   "candidates": [
+    "scope-check-on-diff-at-stop",
+    "flag-unrequested-changes",
+    "flag-files-outside-target-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Post progress as a structured comment with fixed headings (Completed, In Progress, Notes, Acceptance Criteria, Next, Blockers), with a marker preventing duplicate posts.",
+   "quote": "Progress is posted as a structured comment with fixed headings (Completed, In Progress, Notes, Acceptance Criteria, Next, Blockers).",
+   "limits": null,
+   "candidates": [
+    "compaction-summary-fixed-headings",
+    "handoff-tickets-omit-progress",
+    "checkpoint-at-milestones"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tests written by a separate agent stream from the same analysis as the code are not independent of it.",
+   "quote": "Tests written by a separate stream from the same analysis are not independent of it.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "independent-verifier",
+    "gather-facts-blind-to-the-goal"
+   ]
+  }
+ ],
+ "none_reason": null
+}

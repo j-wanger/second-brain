@@ -1,0 +1,53 @@
+{
+ "source": "notes/items/gh-aider-ai-aider.md",
+ "in_scope": true,
+ "summary": "Repo study of Aider's repo map: tree-sitter tags ranked by personalized PageRank and rendered as signatures within a token budget.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Give an editing agent a compact, deterministic summary of code outside its open files, fitted to a token budget and tilted toward the current request, so it reuses existing functions and asks for the right file.",
+   "quote": "An editing agent needs to know what exists outside the few files it has open, so it reuses existing functions instead of inventing duplicates, and so it can ask for the right file.",
+   "limits": "No isolated ablation published; on repos of 3-10 files a plain signature list likely carries the same information (inferred).",
+   "candidates": [
+    "ranked-signature-repo-map",
+    "build-on-what-the-workspace-holds",
+    "missed-reuse-needs-symbol-path",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rank code by personalized PageRank over a file graph built from tree-sitter definition and reference tags, with extra restart mass on files in the chat, files named in the message, and paths matching mentioned identifiers.",
+   "quote": "networkx `pagerank` with a personalization vector. Files in the chat, files named in the message, and files whose path parts match mentioned identifiers get extra restart mass.",
+   "limits": "Edge multipliers (x10, x50, 0.1) are hand-chosen literals with no recorded source.",
+   "candidates": [
+    "ranked-signature-repo-map",
+    "on-request-definition-lookup",
+    "ranked-capped-search-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fit the map to its budget by binary search over how many top tags to render, landing within 15 percent of the budget, and render only definition lines with enclosing scopes, not bodies.",
+   "quote": "A binary search picks how many top tags to render so the token count lands within 15 percent of the budget.",
+   "limits": null,
+   "candidates": [
+    "ranked-signature-repo-map",
+    "list-what-was-cut",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Set the map budget to the model's input window divided by 8, clamped to 1,024-4,096 tokens, growing up to 8x when no files are in the chat; resend it each turn as a user message.",
+   "quote": "The default budget is the model's input window divided by 8, clamped to 1,024-4,096 tokens (`models.py`, `get_repo_map_tokens`). With no files in the chat it grows up to 8x.",
+   "limits": "Resending every turn is one exposure choice among several, not validated.",
+   "candidates": [
+    "ranked-signature-repo-map",
+    "always-loaded-token-budget",
+    "memory-timing-schedule"
+   ]
+  }
+ ],
+ "none_reason": null
+}

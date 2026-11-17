@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/epho-io-blog-code-review-agent-in-ci.md",
+ "in_scope": true,
+ "summary": "Vendor post plus small experiment arguing for one shared code-review agent in CI, with repo, database and skill access arms compared over 36 reviews.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Run a shared review agent in CI rather than each developer's local agent, because local reviews diverge by each laptop's memories, skills and credentials.",
+   "quote": "Local reviews differ by person because each laptop has its own memories, skills and credentials.",
+   "limits": "Vendor opinion; unmeasured.",
+   "candidates": [
+    "one-gate-two-callers",
+    "fresh-context-review-before-pr",
+    "context-cut-at-trigger",
+    "retrieval-diagnostics-diverge-from-success",
+    "prefixes-over-entropy-where-digests-abound"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Load the reviewer's prompt and skills from the target branch at the base commit, so a pull request cannot rewrite its own reviewer.",
+   "quote": "Prompt and skills come from the target branch, so a pull request cannot rewrite its own reviewer.",
+   "limits": null,
+   "candidates": [
+    "reviewer-has-no-write-tools",
+    "unenforced-target-never-met",
+    "dispatched-agent-own-worktree",
+    "flaky-list-from-base-commit",
+    "llm-reviewer-rule-leaked"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reviewer reads changed files whole and greps the callers of each changed function; a change that breaks a caller outside the diff counts as a bug in the PR.",
+   "quote": "It reads changed files whole and greps the callers of each changed function.",
+   "limits": null,
+   "candidates": [
+    "collect-out-of-diff-context-first",
+    "diff-filter-scope",
+    "scan-whole-changed-files",
+    "refine-callees-before-callers",
+    "flag-files-outside-target-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reviewer only comments, never approves; security findings must name input, path and harm; it resolves only its own threads, only when fixed, and never reposts one.",
+   "quote": "the reviewer only comments, never approves.",
+   "limits": null,
+   "candidates": [
+    "tool-built-reviewer-prompts",
+    "gold-set-mostly-from-two-producers",
+    "builder-tests-missed-reviewer-findings",
+    "grade-review-by-fix-outcome",
+    "required-findings-only-reach-worker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Follow-up review diffs from the last reviewed SHA to HEAD after checking it is an ancestor, and falls back to the whole diff after a force push.",
+   "quote": "The reviewer diffs `BEFORE_SHA..HEAD_SHA` after a `git merge-base --is-ancestor` check, and falls back to the whole diff after a force push.",
+   "limits": null,
+   "candidates": [
+    "review-planned-from-head-sha",
+    "approval-names-head-sha",
+    "review-delta-carry-findings",
+    "sha-bound-review-markers",
+    "pre-push-range-scan"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Giving the reviewer the frontend repo caught a $NaN bug in 3 of 3 tries vs 0 of 3 without; read-only database access turned guessed data claims into counts. 36 reviews, median about 3 minutes.",
+   "quote": "The frontend repo caught `$NaN` in 3 of 3 tries, against 0 of 3 without.",
+   "limits": "One model, one app, small sample, same authors for bugs and skills.",
+   "candidates": [
+    "reviewer-with-execution-fewer-false-alarms",
+    "flag-tests-failing-on-guessed-names",
+    "thin-run-harness-per-domain",
+    "one-example-halved-repair-tries",
+    "exploit-agent-before-release"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Procedure skills alone caught a skipped rollout phase and a frontend crash.",
+   "quote": "Skills alone caught a skipped rollout phase and a frontend crash.",
+   "limits": "The rollout skill states the rule being tested, so the skills arm wins that item by construction (inferred).",
+   "candidates": [
+    "done-versus-accepted-phases",
+    "spec-phase-found-most-faults",
+    "selection-caught-all-saved-little",
+    "convention-sentences-beat-procedure-text",
+    "memory-build-pays-back-late"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Eval contamination: the reviewer could read planted answers through a repo file and through PR text; isolation must cover repo contents, git history depth and task text, not only mounts.",
+   "quote": "The author discarded two runs where the reviewer could read the answer: a fake-data script in the repo, and pull request text stating the planted duplicates.",
+   "limits": null,
+   "candidates": [
+    "isolation-closed-answer-access",
+    "scan-every-identity-surface",
+    "bound-eval-sandbox-by-information",
+    "probe-reads-back-isolation-settings",
+    "allowlisted-read-command-wrote-file"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not make an LLM review a CI pass/fail leg: a same-commit rerun gives a different review rather than a flake signal, and vendor timeouts turn main red.",
+   "quote": "Under decision 1, a same-commit rerun gives a different review, not a flake signal.",
+   "limits": null,
+   "candidates": [
+    "flake-record-keeps-messages",
+    "pass-fail-pass-across-main-commits",
+    "rerun-proves-it-ran-what-failed",
+    "rerun-failures-on-same-code",
+    "main-ci-reds-rerun-green"
+   ]
+  }
+ ],
+ "none_reason": null
+}

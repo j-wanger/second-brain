@@ -1,0 +1,106 @@
+{
+ "source": "notes/items/gh-langchain-ai-langmem.md",
+ "in_scope": true,
+ "summary": "A study of LangMem, LangChain's memory and prompt-optimization library, noting it accepts every rewrite with no evaluation.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "LangMem's prompt optimizers return and trust every rewrite: none reruns the new prompt or compares it with the old, and no test checks that optimization improves anything.",
+   "quote": "No optimizer runs the new prompt again or compares it with the old one. The rewrite is returned and trusted.",
+   "limits": null,
+   "candidates": [
+    "optimizer-cost-is-evaluation",
+    "cheap-baselines-before-crediting-search",
+    "select-changes-with-the-deployed-agent",
+    "confident-rewrite-flipped-detector-and-judge"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A self-rewrite loop that accepts every rewrite drifts unchecked; take proposer prompts but gate acceptance on measured comparison against the current version.",
+   "quote": "LangMem accepts every rewrite. In a loop this drifts with no check, which is the opposite of our champion, variant and sign-test design. Take the proposer prompts, never the accept rule.",
+   "limits": null,
+   "candidates": [
+    "select-changes-with-the-deployed-agent",
+    "build-on-the-surviving-parent",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Allow a prompt edit only when a failure in the trajectory supports it, and make the edit the minimal one tied to a named failure mode; a mutator can require citing the cases it should flip.",
+   "quote": "no recommendation unless a failure in the trajectory supports it. The edit must be the minimal one linked to a named failure mode.",
+   "limits": null,
+   "candidates": [
+    "composer-cites-trajectory-evidence",
+    "reflect-only-on-fixable-failures",
+    "localize-the-edit-site",
+    "edit-ledger-for-proposer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Map failure mode to edit type: style issues to few-shot examples, conditional or logic errors to explicit rules, multi-step failures to reasoning steps.",
+   "quote": "It maps style issues to few-shot examples, conditional or logic errors to explicit rules, and multi-step failures to reasoning steps.",
+   "limits": null,
+   "candidates": [
+    "match-instruction-form-to-failure",
+    "repair-prompt-per-failure-type",
+    "library-transition-operators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "With several prompts, first localize which named prompts contributed to degraded performance, then rewrite only those; a deterministic attribution beats an LLM classifier where variants isolate cause.",
+   "quote": "`MultiPromptOptimizer` first asks an LLM classifier which named prompts \"contributed to degraded performance\". It then rewrites only those prompts, in parallel.",
+   "limits": "Deterministic preference is inferred.",
+   "candidates": [
+    "localize-the-edit-site",
+    "counterfactual-rerun-attribution",
+    "attribute-by-run-boundary"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Debounce background memory extraction: a newer submit for the same thread cancels the pending one.",
+   "quote": "debounces background extraction: a newer submit for the same thread cancels the pending one.",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "capture-now-organize-later"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "LLM-driven memory consolidation that compresses, patches and deletes with no provenance or tombstones conflicts with deterministic, checkable upkeep.",
+   "quote": "The manager compresses, patches and deletes memories with no provenance or tombstones.",
+   "limits": null,
+   "candidates": [
+    "write-provenance-gate",
+    "append-only-memory",
+    "forced-consolidation-scored-lower",
+    "keep-change-trajectory-with-inverses"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Stub think/critique tools that return a fixed string only make the model write reasoning as tool calls, adding 2 to 8 LLM calls with unmeasured value.",
+   "quote": "These add 2 to 8 LLM calls of ceremony. The reasoning value is not measured in the repo.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "explore-then-commit-edits"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Memory labelled semantic, episodic and procedural is one extractor in code; the types differ in name only.",
+   "quote": "The system prompt `_MEMORY_INSTRUCTIONS` names \"semantic, procedural, and episodic memory\", but no code tells them apart.",
+   "limits": null,
+   "candidates": [
+    "memory-index-retrieve-read",
+    "memory-fit-for-use"
+   ]
+  }
+ ],
+ "none_reason": null
+}

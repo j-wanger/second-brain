@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/arxiv-org-abs-2511-14002.md",
+ "in_scope": true,
+ "summary": "Uber/UT Austin paper on an LLM flaky-test repair system that selects context from a dynamic call graph and simplifies table tests.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Repairing a test from the test code alone misses the production code that explains the failure, while giving the whole service drowns the model; context must be selected.",
+   "quote": "the test alone misses the production code that explains the flake, and a whole 100K-line service drowns the model.",
+   "limits": null,
+   "candidates": [
+    "verifier-logs-raised-skill-gain",
+    "test-bug-verdict-must-quote-spec",
+    "one-mutant-killed-needs-failing-count",
+    "new-test-names-its-failure",
+    "file-selection-outweighed-the-fix"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In six months of production, 1115 flaky-test tickets gave 798 reproduced, 380 fixes and 197 landed fixes: 17.7% of tickets.",
+   "quote": "1115 tickets, 798 reproduced, 380 fixes, 197 landed. That is 17.7% of tickets.",
+   "limits": null,
+   "candidates": [
+    "repair-diffs-quarter-landed",
+    "claimed-flake-fixes-often-inadequate",
+    "repair-fixes-rarely-applied",
+    "flake-independence-model-overshot",
+    "drop-exception-with-the-fix"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 295 tests with o1, fixes were 134 with test code only, 149 with static-graph breadth-first context, 157 with dynamic-graph breadth-first, and 194 (65.8%) with LLM-selective traversal.",
+   "quote": "Test code only: 134. Static-graph breadth-first: 149. Dynamic-graph breadth-first: 157 (the text says 161). Selective: 194 (65.8%).",
+   "limits": "One run per configuration, no variance, judged by reruns not developers; table and text disagree (157 vs 161).",
+   "candidates": [
+    "static-reachability-missed-dynamic-loads",
+    "dynamic-use-edges-for-dead-code",
+    "flaky-fixes-mostly-test-only",
+    "repair-fixes-rarely-applied",
+    "graph-added-little-over-name-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deleting sibling table-test cases before the model saw the test moved fixes from 160 to 194; without it a baseline worked on the wrong case about 60% of the time.",
+   "quote": "Simplification alone moved FlakyGuard from 160 to 194. Without it, a baseline worked on the wrong case about 60% of the time.",
+   "limits": "One run, rerun-judged.",
+   "candidates": [
+    "effort-changes-model-habit",
+    "drop-fix-if-change-moved",
+    "handoff-checks-for-any-agent",
+    "fix-backlog-before-blocking",
+    "deleted-facts-cut-pass-despite-asking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A hard top-5 context cap caused 8 of the misses by dropping the root cause; 9 more came from wrong selection.",
+   "quote": "FlakyGuard's misses: 9 wrong selection, 8 where the top-5 cap dropped the root cause, 7 with a winner's context.",
+   "limits": "Hard caps had no fallback.",
+   "candidates": [
+    "line-gate-undercounted-reviews",
+    "right-file-wrong-layer",
+    "selection-halved-cost-at-high-recall",
+    "locked-tests-with-diagnosis",
+    "root-cause-comments-preceded-fixes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "48% of rerun-validated fixes were refused by developers, for copying a helper's body, weakening the test, dropping assertions, or length.",
+   "quote": "Rejections: 48% of validated fixes were refused, for copying a helper's body instead of calling it, weakening the test, dropping assertions, or length.",
+   "limits": null,
+   "candidates": [
+    "weakening-detector-low-precision",
+    "test-weakening-judge-mimics-rule",
+    "claimed-flake-fixes-often-inadequate",
+    "failing-line-beat-full-test-body",
+    "flaky-fixes-mostly-test-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Claude 3.7 Sonnet missed 50 flaky tests that o1 fixed; in 38 of them the models had selected different context.",
+   "quote": "Claude 3.7 Sonnet missed 50 that o1 fixed; in 38, they had selected different context.",
+   "limits": null,
+   "candidates": [
+    "prompted-routers-no-better-than-fixed-rule",
+    "flaky-rates-differ-by-test-order",
+    "flaky-count-does-not-predict-harm",
+    "benchmark-graders-faulty",
+    "repair-complaints-flaky-or-fixed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reproduce before fixing: rerun the failing test 1000 times with the race detector and stop if it never fails; 28% of tickets never reproduced.",
+   "quote": "run the test case 1000 times with the race detector; if it never fails, stop.",
+   "limits": null,
+   "candidates": [
+    "reproduce-flake-before-fixing",
+    "stress-repeat-with-per-run-timeout",
+    "confirm-failure-before-repair",
+    "filter-suite-before-mutation-score",
+    "asymmetric-flake-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select repair context from a dynamic call graph of failing runs, letting the LLM expand at most k children per node and then keep at most 5 functions plus the roots.",
+   "quote": "breadth-first from the test, but the LLM picks at most k children per node to expand, with no depth limit. A final LLM pass keeps at most 5 functions plus the roots.",
+   "limits": null,
+   "candidates": [
+    "dynamic-use-edges-for-dead-code",
+    "repair-feedback-format-ablation",
+    "map-tests-to-behaviours-by-model",
+    "thompson-parent-from-pooled-clade",
+    "expand-when-evals-pow-0-6-reach-nodes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show the model only the failing case of a table test: delete sibling cases with an AST pass, then graft the fix back into the full table.",
+   "quote": "An AST pass deletes the sibling cases before the model sees the test, then grafts the fix back into the full table.",
+   "limits": null,
+   "candidates": [
+    "sort-memory-to-its-source",
+    "each-test-carries-its-why",
+    "prove-flake-fix-with-forcing-delay",
+    "two-se-gate-passes-real-drops",
+    "clarify-with-a-concrete-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Allow a flaky-test fix to change only test code, and accept it only when it builds and all 1000 reruns pass.",
+   "quote": "Only test code may change. A fix passes when it builds and all 1000 reruns pass.",
+   "limits": "Passing reruns is not acceptance: 48% of validated fixes were still refused.",
+   "candidates": [
+    "pass-streak-accepts-flake-fix",
+    "green-rerun-cleared-unfixed-flakes",
+    "budget-corrected-flake-labels",
+    "most-ci-reruns-were-flaky",
+    "flaky-builds-shipped-more-crashes"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-12068.md",
+ "in_scope": true,
+ "summary": "Paper using static AST proxies to compare assertion strength, edge-case inputs and flakiness candidates in agent-written versus human-written Python tests.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Counting whether agent tests exist and pass hides weak tests that assert little or depend on the environment; test quality needs measuring beyond presence.",
+   "quote": "The authors argue this hides \"stealth technical debt\": tests that pass but assert little, or that depend on the environment.",
+   "limits": null,
+   "candidates": [
+    "count-feedback-rounds",
+    "split-survivors-by-reach",
+    "weak-tester-hurts",
+    "exploit-agent-before-release",
+    "exclude-environment-faults-from-comparisons"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Strong assertions were 88.1% of human test assertions versus about 85.4-85.7% for agents; unparsed 'unknown' assertions were 1.5% versus 10.9%.",
+   "quote": "Result: strong 88.1% human vs about 85.4-85.7% agent; unknown 1.5% vs 10.9%.",
+   "limits": "Python only; pytest-style and bare assert not parsed; no significance tests or effect sizes; numbers differ between abstract, tables and text.",
+   "candidates": [
+    "agent-human-gap-shrank-when-standardised",
+    "assertion-roulette-tops-generated-tests",
+    "weakening-detector-low-precision",
+    "passing-llm-assertions-weak-kill",
+    "survivors-split-input-and-assertion"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent tests used more boundary literals: edge-case variety 0.61 versus 0.32 for humans; zero input 27.7% versus 11.2%.",
+   "quote": "Agent variety 0.61 vs human 0.32; zero input 27.7% vs 11.2%.",
+   "limits": "Cohort-level variety definition unclear; negative input reported 0.0% for both, likely a parsing bug; no statistics.",
+   "candidates": [
+    "basic-edge-large-test-groups",
+    "boundary-scan-false-success-paths",
+    "visible-test-literals-in-code",
+    "guard-misread-rule-edge",
+    "few-canonical-examples-over-edge-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Static flakiness-candidate rate was 0.41-0.44 for agent tests versus 0.30 for human tests, driven by non-determinism (5.2% vs 3.1%) and file I/O.",
+   "quote": "Candidate rate 0.41-0.44 agent vs 0.30 human, driven by non-determinism (5.2% vs 3.1%) and file I/O.",
+   "limits": "Static candidates only; no confirmed-flaky results reported; open(...) on fixtures is usually fine.",
+   "candidates": [
+    "multi-answer-inputs-look-incomplete",
+    "judge-added-disagreement-over-oracle",
+    "prior-driven-checks-cannot-fail",
+    "flakiness-entropy-and-flip-rate",
+    "one-hop-static-reach-test-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify assertion strength with an AST walk: truthiness, identity, membership and instance checks count as weak; equality, raises, logs and ordering checks count as strong.",
+   "quote": "AST walk for assertion-method calls. Weak = assertTrue/False, assertIs/IsNot, assertIsNone/IsNotNone, assertIn/NotIn, assertIsInstance.",
+   "limits": null,
+   "candidates": [
+    "test-smell-syntactic-rules",
+    "multi-agent-helped-only-weak-model",
+    "type-checks-common-but-weak",
+    "forge-identity-to-test-guard",
+    "inherited-trace-raises-step-cost"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Static test-quality proxies such as assertion strength or edge-case variety should not be a fitness signal: they have no shown link to fault detection, and optimizing them rewards literal-stuffing.",
+   "quote": "They are proxies with no shown link to fault detection; the paper never correlates them with mutation score. Optimizing them would reward literal-stuffing (Goodhart).",
+   "limits": "Note's own judgement; unmeasured.",
+   "candidates": [
+    "mutator-ignored-fitness-numbers",
+    "offloading-cut-prompt-and-cost",
+    "contamination-evidence-tiers",
+    "assertion-roulette-tops-generated-tests",
+    "assertion-from-spec-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After an agent writes tests, feed it a deterministic static report of weak assertions and missing edge inputs, while keeping fault detection as the real grader.",
+   "quote": "after the agent writes tests, feed it the static report (\"7 of 19 assertions only check truthiness; no empty-input case for parse()\").",
+   "limits": "Proposal only; untested.",
+   "candidates": [
+    "not-applicable-outside-denominator",
+    "spec-guided-oracle-gain-capped",
+    "survivors-split-input-and-assertion",
+    "broken-environment-judge-inputs",
+    "assertion-roulette-tops-generated-tests"
+   ]
+  }
+ ]
+}

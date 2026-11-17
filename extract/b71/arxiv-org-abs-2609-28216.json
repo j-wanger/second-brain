@@ -1,0 +1,152 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-28216.md",
+ "in_scope": true,
+ "summary": "Study of a single-author design paper (Agile-V) proposing an evidence-admission contract for authorizing merges and releases from agent output, with its reference code.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent output (a patch, green test log, agent review) is not permission to merge; every evidence item must be bound to the exact subject digest and a frozen policy digest, not just a ref.",
+   "quote": "every evidence item names the subject (kind, ref, digest) and a frozen policy digest. Matching the ref alone is not enough; the digest must match",
+   "limits": "Design paper with no field results; evaluation is a plan.",
+   "candidates": [
+    "bind-check-to-hash",
+    "bind-frozen-harness-to-hashes",
+    "freeze-delivery-by-tree-digest",
+    "approval-names-head-sha"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "No any-pass masking: a claim is satisfied only when passing evidence covers all its required properties and no supporting item failed or errored.",
+   "quote": "a claim is satisfied only if passing evidence covers all its required properties and no supporting item failed or errored.",
+   "limits": "Unmeasured design rule.",
+   "candidates": [
+    "default-fail-evidence-verifier",
+    "required-set-from-pinned-source",
+    "aggregate-job-counts-skips-as-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Register a profile per evidence source that limits which properties it may establish, so a unit-test adapter cannot claim human approval.",
+   "quote": "A source may only establish properties its registered profile allows, so a unit-test adapter cannot claim human authority",
+   "limits": null,
+   "candidates": [
+    "test-only-claimed-properties",
+    "declared-evidence-kinds",
+    "judgment-only-narrows-the-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each gate decision emits a receipt listing admitted, rejected and stale claims, open obligations, verifier independence and reason codes; evaluators return findings, never a bare boolean.",
+   "quote": "each gate decision is a record with admitted, rejected and stale claims, open obligations, verifier independence and reason codes.",
+   "limits": null,
+   "candidates": [
+    "guard-logs-rule-that-fired",
+    "escalation-tool-fixed-receipt",
+    "guard-log-record-shape"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The gate's task, subject and policy come from the trusted transition authority, never from the candidate's own evidence; resolver errors and unknown records deny.",
+   "quote": "the task, gate, subject and policy come from the transition authority, never from candidate evidence. Resolver errors and unknown records deny",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "required-set-from-pinned-source",
+    "fail-closed-for-declared-guards",
+    "guard-fails-closed",
+    "untrusted-input-cannot-choose-actions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Recheck at the effect boundary: just before merge or deploy, re-verify subject digest, policy digest, approval scope and that the approval is single-use.",
+   "quote": "just before merge or deploy, the runtime rechecks subject digest, policy digest, approval scope and single-use consumption.",
+   "limits": null,
+   "candidates": [
+    "merge-recheck-head-and-ci-run-floor",
+    "approval-names-head-sha",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Change-aware revalidation: reuse a prior check only when every invalidator (source, tool, model, environment) is unchanged with complete dependency coverage; unknown coverage never counts as unchanged.",
+   "quote": "Only UNCHANGED with complete dependency coverage permits reuse; UNKNOWN never does",
+   "limits": "Unmeasured design rule.",
+   "candidates": [
+    "unknown-identity-read-as-reuse",
+    "reuse-pass-only-at-identical-inputs",
+    "three-valued-gate-conditions",
+    "check-pinned-to-rule-digest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tests a change-based selector cannot link to files (paths built in pieces, repo-wide scans, platform-only tests) go on a short named always-run list, or the report states they were not run.",
+   "quote": "tests the selector cannot link to files (tests that build paths in pieces, repo-wide map and ledger scans, Windows-only tests) go on one short named list that always runs, or the builder report says they were not run.",
+   "limits": "Inferred by the note author; untested.",
+   "candidates": [
+    "coverage-selection-with-safety-rules",
+    "selector-blind-to-resource-files",
+    "escape-list-of-missed-tests",
+    "coverage-selection-misses-import-time-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate an unreadable verdict from a blocking one: an unparseable reviewer verdict is structurally incomplete and should trigger a cheap re-emit, not a new review round.",
+   "quote": "An unparseable verdict sits at the structurally-incomplete rung. Inferred: that should trigger a cheap re-emit of the verdict, not a new review round.",
+   "limits": "Inferred, untested.",
+   "candidates": [
+    "failed-review-calls-scored-as-clean",
+    "sha-bound-review-markers",
+    "tri-state-gate-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Key stored evaluation scores by model id, runtime version and grader digest, so an upgrade marks old scores stale instead of silently comparing across versions.",
+   "quote": "An evolutionary archive should key each gene score by model id, pi version and grader digest. A model or pi upgrade then marks old scores stale instead of silently comparing across versions.",
+   "limits": "Inferred application, unmeasured.",
+   "candidates": [
+    "key-pass-by-environment",
+    "score-cache-keyed-by-context",
+    "bind-frozen-harness-to-hashes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A second AI call as verifier is only context- or role-separated from the first, not authority-separated; independence should be classed explicitly.",
+   "quote": "a second AI call is context- or role-separated, not authority-separated.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "checker-independence-questions",
+    "independence-enforced-before-spawn",
+    "prompt-only-witness-reviewer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The paper's own runtime repo lags its contract: its evidence validator passes on any one passing test and its stop hook returns allow when the CLI is missing, i.e. fail-open; the rule must live in the tool that acts.",
+   "quote": "The OpenHands stop hook returns allow when the CLI is missing (`.openhands/hooks/validate_evidence_on_stop.sh`). This repeats nana's fail-open-default lesson: the rule must live in the tool that acts.",
+   "limits": "Observed by code reading in one repo; no runtime measurement.",
+   "candidates": [
+    "hook-shim-fails-open-when-missing",
+    "guard-fails-closed",
+    "missing-hook-script-denies-everything",
+    "enforcement-table-per-event"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The paper's benchmark is synthetic fixtures written by the author run against the reference evaluator itself, so it gives no production evidence for the contract.",
+   "quote": "The \"AgileV bench\" (`tools/build_agilev_bench.py`) is synthetic fixtures run against the reference evaluator itself.",
+   "limits": "Limit on the source's own evidence.",
+   "candidates": []
+  }
+ ],
+ "none_reason": null
+}

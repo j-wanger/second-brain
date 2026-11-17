@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-gastownhall-beads.md",
+ "in_scope": true,
+ "summary": "Repo study of Beads, a Dolt-backed dependency-graph issue tracker used as agent task memory, with ready-work queries, atomic claims and session-start context injection.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Replace markdown TODO plans with an issue database plus dependency edges: the agent asks for unblocked work, claims an item and closes it; blocked state is derived and recomputed on every write.",
+   "quote": "The agent asks it for unblocked work, claims an item, and closes it.",
+   "limits": "No evaluation of agent outcomes in the repo; benchmarks are query speed only.",
+   "candidates": [
+    "default-fail-evidence-verifier",
+    "skill-relation-graph",
+    "one-item-per-loop-back-pressure",
+    "end-state-equals-goal-state",
+    "segment-id-by-heading-and-text"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Atomic claim: list ready work and claim it in one transaction so two agents cannot take the same item.",
+   "quote": "`bd ready --claim` lists and claims in one step, so two agents cannot take the same item.",
+   "limits": null,
+   "candidates": [
+    "ready-needs-evidence-link",
+    "step-saved-with-event-stateless-workers",
+    "probe-conflicts-before-work",
+    "one-unit-per-fresh-session",
+    "orient-and-retest-before-new-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Content-hash IDs (SHA-256 of title, description, creator, time and nonce) with no central counter, so items created on different branches do not collide.",
+   "quote": "No central counter, so branches do not collide.",
+   "limits": null,
+   "candidates": [
+    "ignore-pinned-to-content-hash",
+    "carry-findings-by-stable-id",
+    "environment-reference-hash",
+    "short-titled-lesson-items",
+    "hash-grading-files-at-setup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject the work list and memories at two events: session start and before compaction.",
+   "quote": "Beads exposes the same element at two events: at session start (`prime`) and before compaction (`--memories-only`).",
+   "limits": null,
+   "candidates": [
+    "orient-and-retest-before-new-work",
+    "crash-snapshot-at-next-start",
+    "replay-transcripts-across-compaction",
+    "post-compaction-state-reinjection",
+    "frozen-capped-memory-snapshot"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When injected context is capped, cut at whole-item boundaries and print a banner saying how many were dropped and how to read the rest.",
+   "quote": "Caps (`--max-memories`, `--max-memory-chars`) cut at whole-memory boundaries, always emit at least one, and print a banner saying how many were dropped and how to read the rest.",
+   "limits": null,
+   "candidates": [
+    "cap-output-with-removed-count",
+    "model-shaped-test-output",
+    "capped-workspace-map",
+    "collapse-old-observations",
+    "distractor-probe"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Injected context must distinguish empty from unavailable: an unreadable store prints an unavailable banner instead of going silent.",
+   "quote": "A store that cannot be read prints an \"unavailable\" banner rather than going silent, so \"no memories\" and \"store down\" look different.",
+   "limits": null,
+   "candidates": [
+    "exit-status-not-stderr-text",
+    "per-file-context-budgets",
+    "cleared-output-stated-unavailable",
+    "hook-injection-silent-no-op",
+    "one-line-on-success-full-on-failure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Flat key-value agent memory injected wholesale into every session, sorted by key, with substring search and no ranking or timestamps.",
+   "quote": "It is a flat key-value store: no timestamps, no ranking, no retrieval.",
+   "limits": "No evidence offered that the memories help.",
+   "candidates": [
+    "deterministic-preamble-sorted-docs",
+    "weight-sorted-index-under-budget",
+    "check-ranking-by-order",
+    "log-all-and-mine-for-repeats",
+    "memory-replay-caused-idle-loop"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "LLM compaction of closed work: issues closed over 30 days (tier 1) or 90 days (tier 2) are summarized by a cheap model, with a snapshot kept first.",
+   "quote": "Closed issues older than 30 days (tier 1) or 90 days (tier 2) are summarized by a Haiku call into Summary / Key Decisions / Resolution, with a snapshot kept first",
+   "limits": null,
+   "candidates": [
+    "compaction-entry-points-not-copies",
+    "unbounded-compaction-retries-filled-disk",
+    "regex-kept-details-llm-dropped",
+    "agent-kept-ledger-grew-fast",
+    "agents-loosened-their-own-checks"
+   ]
+  }
+ ],
+ "none_reason": null
+}

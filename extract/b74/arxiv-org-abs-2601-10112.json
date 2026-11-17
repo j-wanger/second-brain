@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-10112.md",
+ "in_scope": true,
+ "summary": "Paper giving coding agents a deterministic, evidence-backed build-and-test graph (RIG) and measuring structural question answering across Claude Code, Cursor and Codex.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With the graph in the prompt, mean relative accuracy rose 12.2%, time fell 53.9% and seconds per correct answer fell 57.8%, from baselines already at 80-99% on most repos.",
+   "quote": "Results: mean relative accuracy +12.2%, time -53.9%, seconds per correct answer -57.8%. Gains were biggest on multi-language repos. Baselines were already high: 80-99% on all repos except npm (67.8% to 84.4%).",
+   "limits": "Near-circular: prompt pastes the file answers are scored against; 8 repos, 7 synthetic; manual runs, stopwatch timing; no significance test.",
+   "candidates": [
+    "memory-folder-raised-clbench-reward",
+    "added-prompt-test-sometimes-broke-answer",
+    "reviewers-habituate-to-agent-prs",
+    "constraint-share-rose-as-rate-fell",
+    "agents-script-around-code-size",
+    "erosion-rose-in-most-trajectories"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Given a correct dependency graph, an agent regressed on four hard questions by reading only one or two hops when a transitive closure was needed; without the graph it searched more and answered correctly.",
+   "quote": "In each one the graph was correct. The agent read only one or two hops when the question needed a full transitive closure. Without the graph, it had searched more thoroughly and got the answer right.",
+   "limits": "Four regressions, all from Cursor on medium or hard dependency questions.",
+   "candidates": [
+    "test-questions-raised-user-verification",
+    "loops-regress-passed-units",
+    "models-ask-too-few-and-stop-at-one-gap",
+    "offline-dependency-closure",
+    "agents-edit-already-fixed-code",
+    "four-questions-before-unattended-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Giving an agent a correct map does not mean it traverses it; hand over the computed answer (e.g. a precomputed reverse closure of what X affects) rather than raw edges.",
+   "quote": "Giving an agent a correct graph does not mean it walks the graph. Inferred lesson: hand over the computed answer, such as a precomputed reverse closure (\"what is affected if X changes\"), not just the raw edges.",
+   "limits": "Inferred lesson from four regressions.",
+   "candidates": [
+    "memory-folder-raised-clbench-reward",
+    "experiential-memory-beat-raw-on-tau2",
+    "references-as-containing-symbols",
+    "grepable-file-to-test-map",
+    "ranked-signature-repo-map",
+    "scan-outputs-for-oracle-values"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every fact in a map handed to an agent carries evidence (file:line or call stack); a fail-fast validator checks missing files, broken references, cycles and duplicates, and any error blocks writing the map.",
+   "quote": "Every node has `depends_on_ids` and `evidence_ids`. An evidence item is a file:line or a build-system call stack. A node without evidence is invalid.",
+   "limits": null,
+   "candidates": [
+    "judge-error-becomes-block",
+    "instruction-file-drifted-after-refactor",
+    "plan-then-validate-names",
+    "map-then-reuse-audit",
+    "missing-fact-value-decays",
+    "missing-hook-script-denies-everything"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A compressed, token-optimized JSON variant of the graph scored lower than the plain JSON, per the authors' code comment.",
+   "quote": "Its own comment says the optimized JSON scored lower than the plain one.",
+   "limits": "Unpublished code comment; weak evidence.",
+   "candidates": [
+    "private-repos-scored-lower-for-review",
+    "tuned-single-agent-beat-scaling-per-token",
+    "bash-scaffold-matched-graph-tools",
+    "file-search-agent-locomo-74",
+    "agent-rpc-over-pipes",
+    "anti-adaptation-did-not-beat-unrestricted"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agents treat structured metadata pasted into the prompt as authoritative.",
+   "quote": "The prompt calls it \"structured metadata\", and the paper says agents treat it as authoritative.",
+   "limits": null,
+   "candidates": [
+    "authoritative-block-partly-overrode-false-approval",
+    "prompt-search-null-on-strong-reasoners",
+    "structured-output-rerun-equal-or-better",
+    "summary-monitors-near-chance",
+    "oracle-family-ledger",
+    "agent-output-is-hostile-at-copy-out"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build the repository dependency and test graph deterministically from build-system metadata (CMake File API, CTest metadata, backtraces) and paste it whole into the prompt as flat JSON with short ids.",
+   "quote": "only CMake is automatic, via the CMake File API, CTest metadata and backtraces.",
+   "limits": "Only CMake automated; other build systems used hand-built graphs.",
+   "candidates": [
+    "grepable-file-to-test-map",
+    "structure-tool-returns-id-tree",
+    "skill-relation-graph",
+    "text-search-gate-on-graph-deletions",
+    "event-stream-omits-system-prompt",
+    "short-id-aliasing"
+   ]
+  }
+ ]
+}

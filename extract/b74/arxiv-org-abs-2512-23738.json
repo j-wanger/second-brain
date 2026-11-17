@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/arxiv-org-abs-2512-23738.md",
+ "in_scope": true,
+ "summary": "Paper study of Agent-C, which enforces temporal tool-ordering rules on LLM agents by checking each proposed call with an SMT solver and denying non-compliant ones.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Tool-ordering policies stated in the system prompt are still broken by agents; enforce them at runtime by checking each proposed tool call against the rule and the trace before it executes.",
+   "quote": "Tool-using agents break ordering rules even when the rule is in the system prompt.",
+   "limits": null,
+   "candidates": [
+    "middleware-rewrites-tools-per-call",
+    "stated-rule-still-broken-by-strong-model",
+    "precondition-held-in-tool-hook",
+    "guardable-when-one-call-shows-the-break",
+    "broken-environment-judge-inputs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Express ordering rules with Before/After/Seq/Forall/Exists over a trace of tool calls, reading past outputs and live tool state via read-only owner-supplied functions; reject a call unless a solver shows a compliant future exists.",
+   "quote": "The rule, the trace and the proposed call become first-order logic. Z3 then checks that a compliant future still exists. Anything other than SAT is rejected.",
+   "limits": "A solver timeout also rejects (inferred).",
+   "candidates": [
+    "pure-function-selection-rules",
+    "success-as-observable-conditions",
+    "compare-like-windows",
+    "guardable-when-one-call-shows-the-break",
+    "staged-tool-state-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For closed models, discard a violating tool call and reprompt; after repeated failures write the violation reason into context so the model can retry compliantly. For open-weight models, backtrack to the tool name and resample.",
+   "quote": "A failing call is discarded and the model is prompted again. After a set number of failures, an `emit_error` call writes the reason into the context.",
+   "limits": null,
+   "candidates": [
+    "false-success-reads-no-write-then-done",
+    "nag-then-stop-on-repeated-call",
+    "stuck-loop-from-failed-repeats",
+    "sandbox-provisioned-per-tool-call",
+    "compaction-quadrupled-rule-violations"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On tau-bench (165 tasks plus 34 adversarial), runtime enforcement raised conformance from 77.4% to 100% for Sonnet 4.5 and 83.7% to 100% for GPT-5, with 0% harm; utility rose 3-5 points; Qwen3-32B wall time rose 44%.",
+   "quote": "For Sonnet 4.5, conformance went from 77.4% to 100%; for GPT-5, from 83.7% to 100%. I confirmed both figures as task-weighted means. Utility rose 3-5 points. Wall time on Qwen3-32B rose 44%.",
+   "limits": "100% conformance likely follows by construction, since traces were scored against the same encoded policy; it shows the spec was enforced, not that it was right.",
+   "candidates": [
+    "scaffold-cost-depends-on-model",
+    "self-tooling-hurt-weak-models",
+    "reasoning-effort-cost-wall-time",
+    "harness-gains-transfer-across-models",
+    "rule-wording-compliance-by-model"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Delivering a policy at the moment of violation, in addition to the system prompt, is an exposure-timing choice; the gain may come from the deny plus its reason rather than the formal machinery.",
+   "quote": "The same policy sat in the system prompt and also arrived at the moment of violation. Conformance and utility both rose.",
+   "limits": "Attribution to the deny-with-reason rather than SMT is the note author's inference.",
+   "candidates": [
+    "long-prompt-worth-less-on-stronger-model",
+    "route-findings-by-remedy-size",
+    "multi-answer-inputs-look-incomplete",
+    "learn-the-context-policy",
+    "agentcoder-loop-rounds-added-points"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A guard's deny message should name the compliant step to take next (run X on this tip, then retry), not only block.",
+   "quote": "Make the deny name the step that complies.",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "block-reason-names-the-way-out",
+    "block-message-names-next-action",
+    "turn-end-check-cannot-block",
+    "strongest-verdict-wins",
+    "one-shot-lint-block"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Enforcement checks should read live state rather than the transcript, because the trace may lack the facts the rule needs.",
+   "quote": "Tie the evidence to live state, not to the transcript",
+   "limits": null,
+   "candidates": [
+    "rule-enforcement-audit-bins",
+    "rule-as-trigger-predicate-enforcement",
+    "staged-tool-state-replay",
+    "verbatim-check-on-proposed-facts",
+    "restated-rule-still-broken-without-gate"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "LLM-written rule specs need adversarial test cases: a spec tested only on benign tasks can silently drop a binding and permit violations that never show.",
+   "quote": "The paper tested that spec on benign tasks only, where the gap cannot show.",
+   "limits": "Based on the note author's reading of one listing.",
+   "candidates": [
+    "spec-and-tests-cover-each-other",
+    "weak-suites-small-and-shape-only",
+    "test-model-output-readers-with-real-shapes",
+    "executable-specs-raised-feature-pass",
+    "constraint-text-loss-no-violations"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "source": "notes/items/gh-sourcefrog-cargo-mutants.md",
+ "in_scope": true,
+ "summary": "A study of cargo-mutants, a Rust mutation-testing tool, for its outcome classes, timeouts, mutant catalogue and incremental modes.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Coverage shows code was reached, not that a test checked it; mutation testing measures whether tests actually check behaviour.",
+   "quote": "Coverage says code was reached, not that a test checked it.",
+   "limits": null,
+   "candidates": [
+    "checked-coverage",
+    "find-pseudo-tested-methods",
+    "behaviour-coverage-against-intent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify each mutant run with one ordered rule: unviable (build fails) before timeout before caught before missed; a timeout or crash is its own class, never counted as caught.",
+   "quote": "unviable takes priority, then timeout, then caught (tests failed), then missed (tests passed).",
+   "limits": null,
+   "candidates": [
+    "grader-mutation-outcome-classes",
+    "state-the-score-rule",
+    "inconclusive-mutants-out-of-count",
+    "tri-state-gate-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a baseline test pass first, then set each mutant's test timeout relative to it: by default 5x the baseline test time with a 20 s floor.",
+   "quote": "by default the test timeout is 5x the baseline test time, with a 20 s floor. A timeout is its own outcome, not a catch.",
+   "limits": null,
+   "candidates": [
+    "mutant-timeout-from-baseline",
+    "heartbeat-hang-limit-scaled-to-job"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mutate by replacing a function body with a type-shaped plausible value (0, 1, -1, Ok(...), None, empty or one-element collections), testing whether tests pin return values.",
+   "quote": "replace a function body with a type-shaped value (`src/fnvalue.rs`, for example `0, 1, -1` for ints, `Ok(...)`, `None`, empty and one-element collections, recursively)",
+   "limits": null,
+   "candidates": [
+    "extreme-mutation-cheap-but-coarse",
+    "find-pseudo-tested-methods",
+    "procedural-bug-transforms",
+    "stub-swap-every-listed-test-fails"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a written list of mutations never made because they are likely equivalent or uncompilable, e.g. never swap == to <, never |= to ^=.",
+   "quote": "The catalogue avoids mutants likely to be equivalent or uncompilable on purpose. `==` is never swapped to `<` because unsigned-against-zero comparisons give false positives.",
+   "limits": null,
+   "candidates": [
+    "llm-survivors-one-fifth-equivalent",
+    "deterministic-mutant-acceptance",
+    "unproductive-mutants-majority",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For fast feedback, mutate only code a diff touches and skip mutants an earlier run already caught; identity by file, line, column is a heuristic.",
+   "quote": "`--iterate` skips mutants that an earlier run caught or marked unviable. It matches them by file, line, column and description, and the docs warn that this is a heuristic.",
+   "limits": "Authors warn moved text gets retested and new changes can reduce coverage; not for grading.",
+   "candidates": [
+    "diff-scoped-covered-mutants",
+    "scoped-mutation-run-fingerprinted",
+    "stable-mutant-id",
+    "skip-perfect-parents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a diff that does not match the tree as a typed error, and a diff touching no source as success, in diff-scoped runs.",
+   "quote": "It is a typed error when the diff does not match the tree, and a success when the diff touches no source.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "diff-scoped-covered-mutants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Apply mutations as text edits on source spans, not token streams, so formatting and line numbers survive and each mutant has a readable diff.",
+   "quote": "Mutations are applied as text edits on spans (`src/span.rs`), not on the token stream. That keeps formatting and line numbers, so each mutant has a readable diff.",
+   "limits": null,
+   "candidates": [
+    "stable-mutant-id",
+    "per-bug-kill-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hold a lock file in the output directory so two runs cannot write the same results at once.",
+   "quote": "`lock.json` in the output dir stops two runs writing at once",
+   "limits": null,
+   "candidates": [
+    "claim-task-by-lock-commit",
+    "single-writer-agents"
+   ]
+  }
+ ],
+ "none_reason": null
+}

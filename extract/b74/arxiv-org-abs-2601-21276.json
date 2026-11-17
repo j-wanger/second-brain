@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-21276.md",
+ "in_scope": true,
+ "summary": "MSR '26 short paper on AIDev PRs: agent PRs show more semantic code redundancy than human PRs, and reviewer emotion does not penalise it.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Agent PRs had higher semantic redundancy against existing code than human PRs: average max redundancy 0.2867 vs 0.1532, about 1.87x (p < 0.001), with the gap in the 0.3-0.8 band.",
+   "quote": "AMR is 0.2867 for agent PRs and 0.1532 for human PRs, about 1.87x (Mann-Whitney, p < 0.001). The gap sits in the 0.3-0.8 band",
+   "limits": "One repo (crewAI), 617 PRs, Python only; no control for PR size; no calibrated threshold.",
+   "candidates": [
+    "agents-drove-code-health-to-max",
+    "llm-review-resolution-below-human",
+    "agent-human-gap-shrank-when-standardised",
+    "merged-agent-prs-hid-human-fixes",
+    "vibe-coding-cost-more-per-kept-line",
+    "agent-coauthored-commits-secret-rate"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agents reimplement logic the codebase already has (duplication by meaning), a silent technical debt that LOC and complexity metrics miss and reviewers do not push back on.",
+   "quote": "Their story is \"silent technical debt\": agents duplicate code by meaning, and reviewers are no harsher about it.",
+   "limits": null,
+   "candidates": [
+    "complexity-smells-predict-fix-cost",
+    "reviewers-find-functional-not-evolutionary",
+    "range-scan-silent-scope-gaps",
+    "departure-names-simpler-alternative",
+    "erosion-and-verbosity-metrics",
+    "notify-owner-only-when-needed-or-ended"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Traditional metrics (LOC, complexity) differed little between agent and human PRs; the largest gap was humans removing more multi-line strings (26.26 vs 8.47).",
+   "quote": "The differences are small. The largest gap is that humans remove more multi-line strings (26.26 vs 8.47).",
+   "limits": "3,858 PRs, Python repos over 500 stars.",
+   "candidates": [
+    "merged-agent-fixes-add-static-issues",
+    "judge-missed-most-human-flags",
+    "index-gain-split-by-file-count",
+    "reviewer-model-critical-recall-gap",
+    "erosion-and-verbosity-metrics",
+    "same-agent-runs-plateau-spread"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Review comments on agent PRs showed more neutral, joy and sadness emotion; human PRs drew more anger, disgust, fear and surprise.",
+   "quote": "Agent PRs draw more neutral, joy and sadness. Human PRs draw more anger, disgust, fear and surprise. No numbers or tests appear in the text.",
+   "limits": "No numbers or tests reported; general-English emotion model.",
+   "candidates": [
+    "mine-review-comments-into-rules",
+    "undo-comments-on-agent-prs",
+    "review-tools-union-beats-best",
+    "llm-review-resolution-below-human",
+    "reviewers-habituate-to-agent-prs",
+    "accepted-generated-comments-revised-like-human"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score redundancy: embed every added function and every base function, take the max cosine similarity per PR, after removing moved or renamed methods so a move is not counted as a copy.",
+   "quote": "MRS for a PR is the highest cosine similarity between any new function and any base function. PyRef first removes Move Method and Rename Method cases, so a moved function is not counted as a copy.",
+   "limits": "Max over functions grows with PR size; no threshold for redundant.",
+   "candidates": [
+    "reward-similarity-to-real-bugs",
+    "novelty-rejection-before-evaluation",
+    "pair-moved-tests-by-clone",
+    "rule-blocker-and-comment-dedupe",
+    "assert-removal-moved-mutation-not-coverage",
+    "chunk-transcript-with-task-header"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic reuse check: plant a helper the task should reuse and check by AST or call graph whether the agent called it or wrote a new one.",
+   "quote": "We can plant a helper the task should reuse and check by AST or call graph whether the builder called it or wrote a new one.",
+   "limits": "Inferred, not from the paper; untested.",
+   "candidates": [
+    "plant-convention-classify-by-code",
+    "missed-reuse-needs-symbol-path",
+    "preloaded-graph-left-tool-unused",
+    "check-agent-config-in-code",
+    "ast-marker-compliance-check",
+    "unused-helper-reverted"
+   ]
+  }
+ ]
+}

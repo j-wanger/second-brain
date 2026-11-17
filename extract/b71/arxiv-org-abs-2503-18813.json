@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/arxiv-org-abs-2503-18813.md",
+ "in_scope": true,
+ "summary": "Study of the CaMeL paper and research code: a system layer that defeats prompt injection by separating planning from untrusted data and checking tool calls against provenance.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Defend against prompt injection by design: untrusted data never changes control flow and every side-effecting tool call is checked against data provenance by deterministic code, staying safe even if the model is fooled.",
+   "quote": "if untrusted data can never change control flow, and every side-effecting tool call is checked against data provenance, injection cannot cause a harmful action.",
+   "limits": "Repo README says the interpreter likely contains bugs and might not be fully secure.",
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "untrusted-input-isolation-patterns",
+    "content-keeps-its-trust-tier",
+    "test-defenses-against-adaptive-attackers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dual LLM: a privileged model sees only the user request and writes the plan as code before any tool output; a quarantined model with no tools parses untrusted text into a fixed schema.",
+   "quote": "A privileged LLM sees only the user's request. It writes a plan as a small Python program before it sees any tool output",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "trust-tier-channels",
+    "quarantined-api-description"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The parser model sets have_enough_information=false instead of guessing, which raises an error so a missing value fails loudly.",
+   "quote": "Its prompt tells it to set `have_enough_information=false` rather than guess. That flag raises `NotEnoughInformationError`, so a missing value fails loudly instead of being made up.",
+   "limits": null,
+   "candidates": [
+    "abstain-when-unsupported",
+    "abstaining-mechanical-checker",
+    "unknown-property-throws"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Track capabilities on every value (sources and readers); derived values inherit dependencies, and strict mode adds control-flow dependencies so branching on untrusted data taints the branch.",
+   "quote": "Derived values inherit the dependencies of their inputs. `STRICT` mode also adds control-flow dependencies, so a branch on untrusted data taints everything inside the branch.",
+   "limits": "About 4,000 lines, custom interpreter.",
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool-call policy engine: no-side-effect tools always allowed, state-changing tools with non-public dependencies denied, otherwise first matching name pattern decides, deny by default with a reason.",
+   "quote": "With no match, the call is denied by default. Results are `Allowed()` or `Denied(reason)`.",
+   "limits": null,
+   "candidates": [
+    "exit-2-shows-command-deny-shows-reason",
+    "guard-fails-closed",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On AgentDojo CaMeL completes 77% of tasks with provable security versus 84% for the undefended system.",
+   "quote": "CaMeL completes 77% of tasks with what the authors call provable security. The undefended system completes 84%.",
+   "limits": "Per-suite numbers not checked by the note author.",
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "test-defenses-against-adaptive-attackers"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A guard denial should stop and report, not feed back to the model for replanning until something passes (CaMeL allows up to 10 retries).",
+   "quote": "In the seat, a denial should stop and report, not invite the model to try again until something passes.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "bounded-judge-retry-then-raise",
+    "denial-reason-next-step-lifted-compliance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Provenance on guarded-action arguments: a merge target or branch name taken from a worker's report is denied unless it equals a value the orchestrator set itself.",
+   "quote": "The guard denies it unless it equals a value the seat set itself in the brief.",
+   "limits": "Inferred, unbuilt; passes only if a real run shows the failure.",
+   "candidates": [
+    "bind-run-ids-outside-tool-args",
+    "told-no-action-worker-merged",
+    "untrusted-input-cannot-choose-actions"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Plan-before-data applied to test design: a test designer that sees intent and interface but never the implementation.",
+   "quote": "The test designer already sees intent and interface but never code. That is CaMeL's \"plan before you see the data\" split applied to test design.",
+   "limits": "Inferred, untested.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "docstring-stub-for-test-designer"
+   ]
+  }
+ ],
+ "none_reason": null
+}

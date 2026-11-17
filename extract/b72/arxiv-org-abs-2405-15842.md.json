@@ -1,0 +1,100 @@
+{
+ "source": "notes/items/arxiv-org-abs-2405-15842.md",
+ "in_scope": true,
+ "summary": "Paper study of a black-box model cascade for code completion that escalates from small to large models gated by self-generated tests.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Cascade code models small to large, accepting a smaller model's answer when a self-test score clears a threshold and escalating otherwise, to buy cost-accuracy operating points from black-box outputs.",
+   "quote": "Model i generates k_i solutions and k_i tests, each test up to l_i `assert` lines.",
+   "limits": "Savings shown only on short single functions with pass@1 grading; prompt-token cost excluded.",
+   "candidates": [
+    "match-compute-to-difficulty",
+    "gate-only-when-checks-pay",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over 90% of HumanEval problems the 34B WizardCoder solves are also solved by a smaller sibling.",
+   "quote": "over 90% of HumanEval problems the 34B WizardCoder solves are also solved by a smaller sibling.",
+   "limits": null,
+   "candidates": [
+    "frontier-solves-nest",
+    "match-compute-to-difficulty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score each sampled solution by test lines passed times the most solutions passing any one of those lines (consensus), and accept if score >= theta x k_i x N_t.",
+   "quote": "Score = n_s x n_t. The n_t term rewards lines that several solutions agree on, a consensus signal.",
+   "limits": null,
+   "candidates": [
+    "generated-checks-one-in-six-wrong",
+    "pass-correct-only-reward-lets-wrong-pass"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cascade cost savings at the same accuracy (within 1%) versus random single-model self-testing plans: 17/31/16% WizardCoder-Python, 11/11/-2% WizardCoder-V1.0, 70/40% Codegen; 26% average, 70% best.",
+   "quote": "17/31/16% for WizardCoder-Python, 11/11/-2% for WizardCoder-V1.0, 70/40% for Codegen. The headline 26% average and 70% best case come from this table.",
+   "limits": "Baseline is random single-model plans; against the best single-model plan the gain is smaller and sometimes zero; 2023-era open models on HumanEval/MBPP/APPS-intro; prompt tokens excluded.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "match-compute-to-difficulty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When the smallest model scored under 10%, its wrong code and wrong tests passed each other, and cascade savings vanished.",
+   "quote": "When the smallest model scored under 10%, it produced wrong code and wrong tests that passed each other (false positives), and savings vanished.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "junk-test-patterns",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Model-generated assert lines: the first are often copied from prompt examples, errors appear in lines three and four; on MBPP (no prompt examples) weaker families needed a lower threshold.",
+   "quote": "the first assert lines are often copied from examples in the prompt. Errors appear in lines three and four.",
+   "limits": null,
+   "candidates": [
+    "examples-pass-defects-into-generated-tests",
+    "generated-checks-one-in-six-wrong"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The optimal cascade acceptance threshold theta was usually 0.9 or 1.0.",
+   "quote": "Optimal theta was usually 0.9 or 1.0.",
+   "limits": null,
+   "candidates": [
+    "gate-only-when-checks-pay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tune gate parameters on a 30% validation split, keep Pareto points on cost versus pass@1, report on the 70% test split, and check the splits match within 5% greedy accuracy per model.",
+   "quote": "Run every valid combination on a 30% validation split, keep Pareto points on cost vs pass@1, then report them on the 70% test split. They check the splits match within 5% greedy accuracy per model.",
+   "limits": null,
+   "candidates": [
+    "sealed-split-read-once",
+    "validation-overstates-held-out-gain",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An escalation gate should come from tests the builder did not write alone; self-generated tests make a weak acceptance gate.",
+   "quote": "the gate must come from tests the builder did not write alone.",
+   "limits": "Inferred fit by the note author.",
+   "candidates": [
+    "independent-verifier",
+    "self-correction-needs-external-signal"
+   ]
+  }
+ ],
+ "none_reason": null
+}

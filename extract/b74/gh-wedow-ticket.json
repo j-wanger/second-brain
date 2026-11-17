@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/gh-wedow-ticket.md",
+ "in_scope": true,
+ "summary": "Repo study of tk, a one-script git-native ticket tracker storing one markdown file per ticket for agent task graphs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Store agent task state as one small file per item so the agent can grep and read only what it needs, rather than formats that dump long records into context.",
+   "quote": "Beads stores issues as JSONL lines, and the README says agents dumped ten-thousand-character lines into their context. tk stores one markdown file per ticket so an agent can grep and read only what it needs.",
+   "limits": null,
+   "candidates": [
+    "label-needed-context-from-trace-reads",
+    "post-compaction-state-reinjection",
+    "long-output-to-file-not-truncated",
+    "one-unit-per-fresh-session",
+    "exact-model-input-per-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Onboard an agent to a tool with one pointer line in the rules file telling it to run the tool's help when needed, so detail is pulled on request.",
+   "quote": "The agent onboarding is one line in CLAUDE.md or AGENTS.md: \"Run `tk help` when you need to use it.\"",
+   "limits": "README says one model picks it up from that alone; other models may need more (unverified claim).",
+   "candidates": [
+    "pointer-left-for-enforced-rule",
+    "tiered-failure-digest",
+    "small-always-loaded-layer",
+    "recall-line-to-raw-output",
+    "bound-durable-records"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute an agent's next-work list from a dependency graph: ready = open tickets whose dependencies are all closed, sorted by priority; also detect dependency cycles.",
+   "quote": "`cmd_ready` lists open or in-progress tickets whose deps are all closed, sorted by priority then id.",
+   "limits": "A dependency on a missing ticket blocks its dependent forever with no warning.",
+   "candidates": [
+    "dead-surface-delta",
+    "exact-mode-fails-unused-declared-edges",
+    "ready-needs-evidence-link",
+    "missing-hook-script-denies-everything",
+    "loops-over-parallelize-serial-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store one direction of a relation and derive the reverse at read time, so two copies cannot drift.",
+   "quote": "Storing one direction and deriving the other at read time avoids two copies drifting.",
+   "limits": null,
+   "candidates": [
+    "cumulative-coverage-floor-diet",
+    "two-sided-condition-scoring",
+    "input-controls-stopped-faults",
+    "mutate-task-parameters",
+    "freeze-safety-text"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Harden tool inputs against known agent quirks deterministically at the boundary: trim stray whitespace and accept unambiguous partial IDs, erroring on ambiguity.",
+   "quote": "`ticket_path` tries the exact file, then a substring glob, and errors on ambiguity. It trims whitespace because agents pass stray spaces",
+   "limits": null,
+   "candidates": [
+    "find-ambiguity-by-divergent-readings",
+    "harden-grader-against-agent-code",
+    "false-accept-claim-panel",
+    "known-failures-with-retire-when",
+    "tool-description-for-a-new-hire"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Shared file-based state edited by parallel agents without locking loses updates (read, edit, move over); give each file or run one writer.",
+   "quote": "Two parallel agents can overwrite each other's field edits, because each does read, sed, then mv.",
+   "limits": null,
+   "candidates": [
+    "one-writer-per-source-read-only-queries",
+    "edits-bypassed-command-gate",
+    "shared-changelog-conflicts",
+    "parallel-tasks-collide-in-shared-files",
+    "agents-route-around-stale-rules"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A computed work list that silently hides blocked items without saying why misleads the agent or operator reading it.",
+   "quote": "A dangling dep blocks forever with no warning. A ready list that hides work without saying why would mislead a seat.",
+   "limits": null,
+   "candidates": [
+    "lesson-adds-work-on-unrelated-tasks",
+    "flag-pointers-without-a-trigger",
+    "check-crash-goes-to-operator",
+    "stop-hook-sent-back-59-times",
+    "gate-on-new-finding-set"
+   ]
+  }
+ ]
+}

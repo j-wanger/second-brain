@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2410-12468.md",
+ "in_scope": true,
+ "summary": "Paper study of an empirical audit of 10 SWE-bench Verified agents' patches: location overlap with gold, size, static code quality and issue difficulty.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "170 of 500 SWE-bench Verified issues were unsolved by all 10 leaderboard agents.",
+   "quote": "170 of 500 issues were unsolved by all 10 agents.",
+   "limits": "Snapshot of 10 agents from 2024, Python only.",
+   "candidates": [
+    "leaderboard-top-cannot-be-ordered",
+    "augmented-tests-expose-passing-patches",
+    "adversarial-review-gain-at-4x-tokens",
+    "commit-memory-ablation",
+    "asking-recovered-most-of-full-issue"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Among resolved patches, file-level F1 vs gold was 1 for 55-95% of patches but function-level F1 was 1 for only 6-26%, so hidden tests may not cover the functions agents changed.",
+   "quote": "Among resolved patches, file F1 = 1 for 55-95% of patches. Function F1 = 1 for only 6-26%.",
+   "limits": "Gold patch need not be optimal; similarity is not quality.",
+   "candidates": [
+    "post-cutoff-passes-mostly-wrong",
+    "overfit-patches-less-covered",
+    "private-or-post-cutoff-tasks",
+    "own-reproducer-pass-often-wrong",
+    "more-hidden-tests-fewer-spurious-passes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Hidden tests written against one reference implementation under-check an agent that solves the task a different way; flag passes with low overlap to the reference as weakly graded.",
+   "quote": "Hidden tests written against one reference implementation under-check a builder that solves it a different way.",
+   "limits": null,
+   "candidates": [
+    "blind-reimplementation-check",
+    "audit-tasks-by-defect-class",
+    "designer-self-runs-on-one-correct-impl",
+    "agent-auditors-undercount-broken-tasks",
+    "three-trial-test-admission"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Some agents over-modify: HoneyComb averaged 47.5 total lines vs 7.7 for gold; SWE-agent with Claude 3.5 43.4 vs 7.9.",
+   "quote": "HoneyComb averages 47.5 total lines against 7.7 for gold. SWE-agent with Claude 3.5 averages 43.4 against 7.9.",
+   "limits": null,
+   "candidates": [
+    "memory-systems-hurt-by-volume",
+    "windowed-view-with-state-line",
+    "models-reproduce-gold-patches",
+    "null-and-tamper-agent-floor",
+    "per-function-bug-scoring"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Static-analysis quality deltas on resolved patches were tiny: complexity per line 0.2632 to 0.2637 for one agent, zero vulnerabilities pre or post, bug deltas never significant.",
+   "quote": "The quality deltas are tiny. Complexity per line moved from 0.2632 to 0.2637 for Gru. Zero vulnerabilities appeared anywhere, pre or post. Bug deltas were never significant.",
+   "limits": "Per-line ratios over whole touched files dilute small patches; significance and effect-size columns disagree.",
+   "candidates": [
+    "test-gain-confounded-with-lint-feedback",
+    "quality-loop-plateaus-by-turn-four",
+    "merged-agent-fixes-add-static-issues",
+    "vibe-coding-cost-more-per-kept-line",
+    "procedural-bug-transforms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Unsolved issues had longer statements, more gold-touched files (1.53 vs 1.09) and bigger gold patches (24 vs 9 lines); readability and code snippets did not matter.",
+   "quote": "Unsolved issues have longer statements, more gold-touched files (1.53 against 1.09) and bigger gold patches (24 lines against 9). Readability and code snippets did not matter.",
+   "limits": "Correlational.",
+   "candidates": [
+    "overfit-patches-less-covered",
+    "untuned-judge-dismissed-found-issues",
+    "models-reproduce-gold-patches",
+    "longer-spec-not-better",
+    "uncovered-unmutated-lines-raised-detection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use edit size (total edits, net size change) relative to a reference patch as a cheap deterministic over-modification signal.",
+   "quote": "net size and total edits against a reference are cheap, deterministic over-modification signals. They separated agents clearly where SonarQube did not.",
+   "limits": null,
+   "candidates": [
+    "unsurviving-edit-count",
+    "flag-patch-that-reverts-breaking-change",
+    "repair-tasks-instructions-first",
+    "intermediate-gold-edits-passed",
+    "net-syntax-units"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score patch location against a reference with set precision/recall/F1 over edited file and function names.",
+   "quote": "They scored them against the gold patch with set precision, recall and F1.",
+   "limits": null,
+   "candidates": [
+    "stage-from-trace-against-patch",
+    "multi-level-f1-for-localization",
+    "location-rubric-penalised-reference",
+    "recall-ceiling-is-thoroughness",
+    "recall-precision-for-patches"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure code-quality change on the diff itself, not as per-line ratios over whole touched files, which dilute small patches into negligible deltas.",
+   "quote": "A 6-line patch in a 700-line file barely moves the ratio, so almost all deltas are \"negligible\".",
+   "limits": null,
+   "candidates": [
+    "passing-patches-kept-code-to-delete",
+    "count-introduced-static-findings",
+    "diff-coverage",
+    "gate-on-new-finding-set",
+    "zero-unreachable-task-deltas"
+   ]
+  }
+ ]
+}

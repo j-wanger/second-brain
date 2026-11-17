@@ -1,0 +1,117 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-05278.md",
+ "in_scope": true,
+ "summary": "Paper study of Spec Kit Agents, which adds read-only discovery hooks before and validation hooks after each spec-driven workflow phase to ground artifacts in the real repo.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Intermediate artifacts (spec, plan, tasks) can be internally coherent but wrong about the real repo; catch those errors at each stage boundary with fixed workflow steps rather than relying on the agent's own trajectory.",
+   "quote": "the intermediate files (SPEC.md, PLAN.md, TASKS.md) can be internally coherent but wrong about the real repo: invented APIs, file paths that do not exist, broken conventions.",
+   "limits": null,
+   "candidates": [
+    "freeze-accepted-stages",
+    "enforce-advice-at-action-points",
+    "plan-then-validate-names"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before each phase, a read-only prober runs glob, grep and git history to collect relevant files, conventions, dependencies and existing APIs that condition the next phase.",
+   "quote": "before each phase, a read-only prober runs glob, grep and git history to collect relevant files, conventions, dependencies and existing APIs.",
+   "limits": null,
+   "candidates": [
+    "precompute-before-the-question",
+    "inject-the-active-plan-phase"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After each phase, validate the artifact's references: paths in the plan exist, required libraries are installed, task order is feasible; after implementation run the repo's tests and linters.",
+   "quote": "For SPEC/PLAN/TASKS it checks references: do the paths in PLAN.md exist, are the required libraries installed, is the task order feasible. After implementation it runs the repo's tests and linters.",
+   "limits": "Paper does not say how much is deterministic versus LLM.",
+   "candidates": [
+    "plan-then-validate-names",
+    "path-check-flags-all-false",
+    "missing-path-check-mostly-false-alarms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hooks raised a 1-5 judge composite from Full 3.51 to Full-Augmented 3.66 (+0.15, p < 0.05); Baseline 3.46 vs Augmented 3.50.",
+   "quote": "Full 3.51 to Full-Augmented 3.66 on a 1-5 judge composite (+0.15, p < 0.05). Baseline 3.46 vs Augmented 3.50.",
+   "limits": "One generator model, 32 features, no repeated seeds, LLM judge.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "freeze-accepted-stages"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: Discovery-only 3.53, Validation-only 3.57, both 3.66; post-phase validation helped more than pre-phase discovery, which was close to noise.",
+   "quote": "Ablation: Discovery-only 3.53, Validation-only 3.57, both 3.66.",
+   "limits": "Same thin evidence: one generator, 32 features, LLM judge, no seeds.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "keep-loaded-context-small",
+    "plan-then-validate-names"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Blind human preference: 60 votes over 6 tasks, 33 for Full-Augmented, 19 for Full, 8 ties.",
+   "quote": "Human blind preference: 60 votes over 6 tasks, 33 Full-Aug, 19 Full, 8 ties.",
+   "limits": "Only 6 tasks.",
+   "candidates": []
+  },
+  {
+   "kind": "finding",
+   "text": "Stage hooks raised latency within the Full family from 24.0 to 37.2 minutes (+13.2).",
+   "quote": "Latency within the Full family rose from 24.0 to 37.2 minutes (+13.2).",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-bench Lite hooks moved Pass@1 from 56.5% to 58.2%, about 5 of 300 issues.",
+   "quote": "SWE-bench Lite: 56.5% to 58.2% Pass@1 (about 5 of 300 issues).",
+   "limits": "No variance reported.",
+   "candidates": [
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hooks help most when tests directly exercise the defect.",
+   "quote": "App. B.1 says hooks help most when tests directly exercise the defect.",
+   "limits": null,
+   "candidates": [
+    "hidden-tests-drive-fault-hook"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A 'test compatibility' metric only shows existing tests still pass, not that the new feature works.",
+   "quote": "The \"99.7-100% test compatibility\" metric only says existing tests still pass; it does not show the feature works.",
+   "limits": null,
+   "candidates": [
+    "torture-suite-pass-still-gapped",
+    "run-the-change-to-verify"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic reference check after a plan: list every path and imported symbol the plan names and report those that do not exist, before coding; keep it a script, not an LLM read.",
+   "quote": "A deterministic script lists every path and imported symbol the plan names and reports which do not exist.",
+   "limits": "Proposed by the note author; untested.",
+   "candidates": [
+    "plan-then-validate-names",
+    "deterministic-baseline-first",
+    "missing-path-check-mostly-false-alarms"
+   ]
+  }
+ ],
+ "none_reason": null
+}

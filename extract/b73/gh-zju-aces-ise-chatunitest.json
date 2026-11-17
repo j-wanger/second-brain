@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/gh-zju-aces-ise-chatunitest.md",
+ "in_scope": true,
+ "summary": "Java LLM unit-test generation framework with a generate-validate-repair loop, adaptive context trimming, and re-implementations of several published methods.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Fit a prompt to a token budget deterministically: render the template, and while over budget blank the last template variable in order of appearance and re-render.",
+   "quote": "If the result is over `maxPromptTokens`, blank the last template variable in order of appearance and render again, until it fits.",
+   "limits": null,
+   "candidates": [
+    "context-injection-failure-fails-run",
+    "fit-start-injection-to-host-cap",
+    "deterministic-preamble-sorted-docs",
+    "block-level-runtime-trace",
+    "proposer-sees-last-rejection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In a repair loop, add compiler or runtime error lines to the repair prompt until a token budget is used, with a minimum floor of error tokens.",
+   "quote": "error lines are added until the token budget is used, with a floor of `minErrorTokens`.",
+   "limits": null,
+   "candidates": [
+    "plan-switching-at-equal-attempts",
+    "budget-line-each-cycle",
+    "one-survivor-per-prompt",
+    "repair-strategy-by-error-type",
+    "always-loaded-token-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate generated tests on a ladder: cheap rule-based repair of names, package and imports first, then compile, then run.",
+   "quote": "first a rule-based repair (test name, package, imports; `api/impl/RepairImpl.java`), then compile, then run under JUnit.",
+   "limits": null,
+   "candidates": [
+    "repair-ladder-rules-then-model",
+    "repair-prompt-per-failure-type",
+    "generated-test-oracles-fail-last",
+    "deterministic-test-suite-repair",
+    "rule-based-test-selection"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A generate-and-repair loop that deletes tests failing on the current code makes the suite confirm existing behavior, so it cannot catch bugs already in that code.",
+   "quote": "ChatUniTest's loop drops any test that fails on the current code. That makes the tests confirm the existing behaviour, so they cannot catch bugs already in the code.",
+   "limits": null,
+   "candidates": [
+    "confirm-failure-before-repair",
+    "disagreeing-variant-oracle",
+    "deterministic-test-suite-repair",
+    "checker-sees-intent-not-code",
+    "test-only-bug-generation-drifts"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Record a timeout as its own outcome, never as a success; counting it as success hides hangs.",
+   "quote": "Counting a timeout as success. It hides hangs",
+   "limits": null,
+   "candidates": [
+    "state-the-score-rule",
+    "ignore-stdin-at-the-launcher",
+    "timeout-as-normal-result",
+    "typed-submit-ends-run",
+    "retire-unused-skills-by-age"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Test-generation context puts existing call sites of the focal method alongside its source and dependency signatures.",
+   "quote": "the focal method's full source, signatures of the other methods in its class, brief signatures of the classes and methods it depends on, and existing call sites of the method in the project.",
+   "limits": null,
+   "candidates": [
+    "bank-level-skill-evolution-raised-f1",
+    "selection-record-honesty-rules",
+    "summaries-lost-behavior-signal",
+    "interface-hints-for-hidden-tests",
+    "design-sketch-then-slices"
+   ]
+  }
+ ]
+}

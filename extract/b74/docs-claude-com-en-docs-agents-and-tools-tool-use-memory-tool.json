@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md",
+ "in_scope": true,
+ "summary": "Vendor API docs study of the Claude client-side file-directory memory tool, its forced 'view memory first' prompt, reference backend and multisession pattern.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Give agents just-in-time context: the agent writes what it learns to files and reads them back on demand rather than loading everything up front, so progress survives context resets.",
+   "quote": "the agent writes what it learns to files and reads them back on demand, instead of loading everything up front.",
+   "limits": null,
+   "candidates": [
+    "on-request-definition-lookup",
+    "checkpoint-at-milestones",
+    "pin-loaded-instructions-through-compaction",
+    "persist-state-before-context-loss",
+    "compaction-alone-failed-long-build"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep agent memory client-side: the model only requests file operations and the application executes them against storage it owns, so the model vendor holds no data.",
+   "quote": "the tool is client-side: the model only requests file operations and the application runs them against storage it owns.",
+   "limits": null,
+   "candidates": [
+    "headless-host-with-three-tools",
+    "instruction-only-checklist-agent",
+    "records-in-ci-data-built-on-read",
+    "hide-tools-the-client-has",
+    "cite-new-file-lines-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Force memory exposure at session start with a fixed system prompt: view the memory directory before anything else, record status and progress as you go, and assume interruption.",
+   "quote": "When the tool is present, the API adds a system prompt: \"ALWAYS VIEW YOUR MEMORY DIRECTORY BEFORE DOING ANYTHING ELSE\", then \"record status / progress / thoughts\" as you go, and \"ASSUME INTERRUPTION\".",
+   "limits": null,
+   "candidates": [
+    "orient-and-retest-before-new-work",
+    "drop-stale-before-exposure",
+    "status-query-start-brief",
+    "environment-snapshot-at-start",
+    "closed-exit-status-set"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Multisession handoff: an initializer session writes a progress log, feature checklist and startup-script pointer; later sessions read them first, update the log before ending, and mark a feature done only after end-to-end verification.",
+   "quote": "an initializer session writes a progress log, a feature checklist and a pointer to the startup script; later sessions read them first; each session updates the log before it ends; a feature is marked done only after end-to-end verification.",
+   "limits": null,
+   "candidates": [
+    "one-unit-per-fresh-session",
+    "orient-and-retest-before-new-work",
+    "compaction-alone-failed-long-build",
+    "reset-with-structured-handoff",
+    "probe-backed-critic"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Contain agent file tools: resolve each path and check it stays under the root, then realpath every existing ancestor to block symlink escapes; write via temp file plus rename for atomicity.",
+   "quote": "checks `path.resolve` stays under the root, then walks each existing ancestor with `fs.realpath` to block symlink escapes (`validateNoSymlinkEscape`). Writes go through `atomicWriteFile` (temp file plus `rename`).",
+   "limits": "rename's destination-exists check is best effort, not atomic, since POSIX rename overwrites silently.",
+   "candidates": [
+    "resolve-named-paths-suggest-renames",
+    "resolve-temp-root-once",
+    "mount-allowlist-outside-agent-reach",
+    "stage-copy-out-from-manifest",
+    "workspace-path-invariants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make an agent's string-replace edit command require exactly one match, returning an error that names the duplicate lines otherwise.",
+   "quote": "`str_replace` (must match exactly once, else an error naming the duplicate lines)",
+   "limits": null,
+   "candidates": [
+    "unique-match-edit-tool",
+    "atomic-checked-edit-blocks",
+    "tools-say-no-change-made",
+    "tool-less-edit-subagent",
+    "check-command-per-subcommand"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A tool's described semantics and its implementation must agree; if the model's description and the handler differ (create overwrites vs errors), pin one behaviour or results vary with model guesses.",
+   "quote": "Avoid the `create` overwrite ambiguity: pick one behaviour and pin it, or the gene's results will vary with model guesses.",
+   "limits": null,
+   "candidates": [
+    "cleared-output-stated-unavailable",
+    "judge-followed-pr-description",
+    "second-implementation-differs-on-purpose",
+    "spec-clarity-judges-low-recall",
+    "place-fact-on-lowest-timely-level"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent memory must not persist across independently scored evaluation cells: a surviving store carries hints between runs and breaks the independence the statistical test assumes; give each cell a fresh empty store.",
+   "quote": "A memory folder that survives between runs would carry hints about hidden planted bugs from one cell to the next, breaking the independence the sign test assumes",
+   "limits": null,
+   "candidates": [
+    "fresh-clone-for-agent-replay",
+    "harden-grader-against-agent-code",
+    "weak-writer-caps-memory-reader",
+    "per-turn-retrieval-fails-open",
+    "fork-state-per-stage"
+   ]
+  }
+ ]
+}

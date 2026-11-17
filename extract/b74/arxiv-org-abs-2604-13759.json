@@ -1,0 +1,133 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-13759.md",
+ "in_scope": true,
+ "summary": "Feasibility paper on a parallel 'Cognitive Companion' (LLM or hidden-state probe) that detects agent looping/drift and injects guidance, contrasted with OpenHands' deterministic StuckDetector.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "An LLM companion checking every 2 steps had no effect across six tasks: mean d=+0.047 on score and +0.014 on repetition; baseline won 3 of 6 tasks.",
+   "quote": "Across six tasks (Table 6), the LLM Companion's mean effect is d=+0.047 on score and +0.014 on repetition. That is no effect. Baseline wins 3 of 6 tasks.",
+   "limits": "6 steps per run, 3 runs per condition, self-judged quality.",
+   "candidates": [
+    "merge-config-winners-within-seed-noise",
+    "narrow-and-wide-tests",
+    "raw-rag-beat-memory-systems",
+    "mean-score-hid-first-try-gain",
+    "read-skills-third-of-steps-skipped",
+    "generated-checks-one-in-six-wrong"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a loop-prone task both companions hurt (d=-0.82); on structured tasks they were neutral or negative.",
+   "quote": "On Ship of Theseus, a \"loop-prone\" task, both companions hurt (d=-0.82). Structured tasks are neutral or negative (Table 9).",
+   "limits": "Small runs; philosophy and design prompts.",
+   "candidates": [
+    "do-directives-hurt-strong-agent",
+    "learned-context-pays-after-six-tasks",
+    "test-only-bug-generation-drifts",
+    "vendor-harness-no-measurable-gain",
+    "neutral-eval-workspace-path",
+    "pass-fail-minibatch-feedback-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM monitor reading the last 3 steps every 2 steps cost 10-12% of wall-clock time.",
+   "quote": "Measured overhead is 10-12% of wall-clock time.",
+   "limits": null,
+   "candidates": [
+    "faster-search-barely-moved-wall-clock",
+    "process-identity-before-signal",
+    "watchdog-on-child-cpu",
+    "take-launches-out-of-timed-window",
+    "time-bound-measures-the-platform",
+    "timed-out-runs-still-passed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The headline 52% repetition cut came from one prompt, two sessions and one intervention.",
+   "quote": "The 52% repetition cut (Table 4) is one prompt, two sessions and one intervention.",
+   "limits": "Not generalizable.",
+   "candidates": [
+    "scalar-feedback-hurts-transfer",
+    "headline-from-blind-prior",
+    "half-trace-kept-accuracy",
+    "reminder-alone-gave-third-of-feedback-gain",
+    "tdd-harness-carried-headline-gain",
+    "handoff-context-cut-rediscovery"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A linear probe on hidden states reached AUROC 0.840 on 35 in-domain examples; a later run with 3 degraded examples gave AUROC NaN; on 1-1.5B models interventions fired and changed nothing.",
+   "quote": "Probe AUROC 0.840 comes from 35 in-domain examples. The later run had 3 degraded examples and AUROC NaN (Table 7).",
+   "limits": "Proxy labels from the LLM companion; needs open-weight hidden states.",
+   "candidates": [
+    "ngram-detector-beat-transformer-on-false-success",
+    "non-gating-writes-off-critical-path",
+    "known-answer-controls-for-oracle",
+    "multi-family-jury-agreed",
+    "hidden-profile-pooling-by-model",
+    "replay-cases-where-changed-skills-fired"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic stuck detection over the last 20 events: same action and observation 4 times, same failing call 3 times, 3 agent messages in a row, or A-B-A-B over 6; inject one nudge per streak, stop only if it continues.",
+   "quote": "It flags the same action and observation 4 times, the same failing call 3 times, 3 agent messages in a row, or an A-B-A-B pattern over 6.",
+   "limits": null,
+   "candidates": [
+    "stuck-detector-equality-patterns",
+    "nudge-once-then-stop",
+    "tool-call-fingerprint-loop-detector",
+    "stop-on-repeated-failure-signature",
+    "tool-error-circuit-breaker",
+    "zero-shot-agent-loops-often"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A degradation monitor should stay quiet while work progresses, trigger on a deterministic event rather than periodic checks, and nudge before it kills the run.",
+   "quote": "It is deterministic, free per step, and nudges before it kills: the paper's goal, already shipped.",
+   "limits": null,
+   "candidates": [
+    "prefix-monitor-confirms-not-foresees",
+    "trigger-snapshot-is-stale",
+    "crashes-never-forgiven-by-retry",
+    "one-rule-set-every-trigger",
+    "context-cut-at-trigger",
+    "block-or-nudge-rules-on-next-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Offer intervention modes: silent guidance injected into the agent's next prompt, alerting a human instead of stopping, or reframing the task.",
+   "quote": "whisper mode (silent injection, used in every experiment), surface mode (alert a human), autonomous mode (reframe the task).",
+   "limits": null,
+   "candidates": [
+    "mast-failure-mode-shares",
+    "consolidate-tools-by-task",
+    "escape-hatch-cuts-cheating",
+    "mask-tools-not-remove",
+    "repl-over-query-facade",
+    "nudge-recovery-rates"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A flat-CPU stall watchdog that samples only the agent's own process killed two builds whose test suite ran in a detached child; count CPU across child processes before calling a stall.",
+   "quote": "On 2026-10-28 pi-worker's 75-second flat-CPU watchdog killed two builds while their suite ran detached.",
+   "limits": "Single observed incident.",
+   "candidates": [
+    "watchdog-on-child-cpu",
+    "multi-source-liveness",
+    "stall-watchdog-killed-or-hung",
+    "per-test-hang-watchdog",
+    "busy-folder-was-a-leak",
+    "cost-warning-changed-process"
+   ]
+  }
+ ]
+}

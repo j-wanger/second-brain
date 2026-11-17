@@ -1,0 +1,147 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-22124.md",
+ "in_scope": true,
+ "summary": "SWE-Protege paper: a 7B model trained (SFT plus RL) to selectively call a frontier expert tool for SWE-bench, with ablations on help timing and loop shaping.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A 7B model that learned when to ask a frontier expert reached 42.4% Pass@1 on SWE-bench Verified (prior 7B best 17%), with about 4 expert calls per task and expert tokens about 11% of all tokens.",
+   "quote": "Headline: 42.4% Pass@1 on SWE-bench Verified for Qwen2.5-Coder-7B with Opus 4.1 as expert. The prior 7B best was 17%. It makes about 4 expert calls per task; expert tokens are about 11% of all tokens.",
+   "limits": "Small-model result, older experts, one rollout per task.",
+   "candidates": [
+    "scaffold-cost-depends-on-model",
+    "trained-verifier-below-pass-at-k",
+    "read-calls-track-size-and-failure",
+    "archive-beats-greedy-search",
+    "harness-releases-raise-tokens-not-resolve",
+    "rubric-writer-over-judge-strength"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Loop-penalty shaping cut runs with a same-class streak over 10 from 31% to 0.8% but accuracy barely moved; the gain came from shaping follow-through on advice.",
+   "quote": "Loop shaping cut runs with a streak over 10 from 31% to 0.8%, but accuracy barely moved. The gain came with follow-through shaping.",
+   "limits": null,
+   "candidates": [
+    "gain-from-finetuning-not-skipping",
+    "remediation-gain-with-leaked-tests",
+    "faster-search-barely-moved-wall-clock",
+    "tool-failure-streak-escalation",
+    "lexical-search-arm-against-index",
+    "experience-copying"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-requested help scored about 29%, random calls 24.2%, fixed-interval calls 19.6% with as much or more advice; a forced call on loops helped (+4.4) only when the expert saw full history.",
+   "quote": "Help timing: self-requested help scored about 29%; random calls 24.2%; fixed-interval calls 19.6%, with as much or more advice. A forced call on loops helped (+4.4) only when the expert saw full history.",
+   "limits": "Pushed variants ran on a model trained only on self-requested calls, which favours self-request.",
+   "candidates": [
+    "memory-systems-hurt-by-volume",
+    "diagnosis-beats-random-requests",
+    "aim-model-at-least-covered",
+    "tokens-track-turns",
+    "fixed-context-tricks-vary-by-repo",
+    "agents-on-raw-history-beat-memory-stores"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Help the agent requests and acts on beats help pushed to it on a schedule; removing loops alone does not raise solve rate, so score feedback by whether the agent acted on it.",
+   "quote": "Requested, acted-on help beat pushed help, and removing loops alone did not raise solve rate. So a tester-feedback gene should be scored on whether the builder acted on feedback.",
+   "limits": "Untrained frontier builders may differ.",
+   "candidates": [
+    "outdated-rate-from-version-control",
+    "diagnosis-beats-random-requests",
+    "label-known-flakes-in-agent-feedback",
+    "merge-queue-kept-throughput",
+    "stronger-model-feedback-no-help",
+    "online-rate-plus-offline-benchmark"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Splicing expert calls into old trajectories scored 14.2%, below the no-expert baseline of 17%.",
+   "quote": "Splicing expert calls into old trajectories scored 14.2%, below the no-expert baseline of 17%.",
+   "limits": null,
+   "candidates": [
+    "trajectory-skills-raised-score",
+    "distilled-lessons-below-no-memory",
+    "selectivity-prompt-failed",
+    "rule-study-baseline-drifted",
+    "context-management-lost-to-raw-once",
+    "gate-beat-guidance-and-prose"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A frontier model alone at a similar budget scored 18.2% and 26%; on 400 newer held-out tasks the 7B scored 32.0% without expert calls and 40.3% with Sonnet 3.7.",
+   "quote": "A frontier model alone at a similar budget scored 18.2% and 26%.",
+   "limits": null,
+   "candidates": [
+    "no-submit-reminder-scored-near-zero",
+    "architect-editor-split-raised-edit-scores",
+    "branched-harness-search-held-out-gains",
+    "minimal-harness-matched-via-prompts",
+    "summaries-lost-behavior-signal",
+    "replayed-lessons-mostly-inert"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Frontier models rarely loop: 1.8% of runs had a same-command streak over 10 steps.",
+   "quote": "The paper finds frontier models rarely loop (1.8% of runs over 10 steps).",
+   "limits": null,
+   "candidates": [
+    "judges-rarely-find-first-mistake",
+    "priciest-rarely-on-frontier",
+    "model-tests-rarely-failing-and-correct",
+    "pass-streak-accepts-flake-fix",
+    "few-models-avoid-regressions-over-rounds",
+    "frontier-solves-nest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ask-expert tool: send the problem statement, the last 5 to 10 messages and the agent's question to a stronger model, cap calls at 6 per task, and exempt tagged advice from old-observation hiding so it stays visible.",
+   "quote": "It sends the problem statement, the last 5 to 10 processed messages and the agent's question. The agent keeps full history. Each task allows at most 6 calls.",
+   "limits": null,
+   "candidates": [
+    "compaction-keeps-evicted-on-disk",
+    "collapse-old-observations",
+    "retire-unused-skills-by-age",
+    "diagnosed-problem-statement-then-self-edit",
+    "hidden-tool-drew-hallucinated-calls",
+    "question-steered-agent-passed-reference"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic loop detector: normalize each action to a base command (strip env assignments, keep last part of an && chain, first token), fold grep/find/view into one navigation class, and flag long same-class streaks.",
+   "quote": "Each action becomes a base command: env assignments stripped, last part of an `&&` chain kept, first token as base. grep, find and file view fold into one \"navigation\" class.",
+   "limits": "Penalty thresholds were for RL training: first streak of 15, later streaks of 8.",
+   "candidates": [
+    "unwrap-shell-wrappers-before-matching",
+    "stuck-detector-equality-patterns",
+    "simplify-traces-before-reflection",
+    "label-sampled-hits-fix-fp-classes",
+    "threshold-triggered-compression",
+    "unauthorized-unless-requested"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In RL reward design, gate rewards so test correctness cannot mask loops or ignored advice; shape loops first, then add follow-through and penalise runs with no help call.",
+   "quote": "Gates stop test correctness from masking loops or ignored advice. Steps 1-80 shape loops only; steps 81-160 add follow-through and penalise runs with no expert call.",
+   "limits": "Uses expert-judged reward terms.",
+   "candidates": [
+    "grading-cascade",
+    "experience-copying",
+    "text-then-nofollow-identity",
+    "read-checker-exit-status-directly",
+    "mask-tools-not-remove",
+    "clear-flake-on-touch-then-clean-runs"
+   ]
+  }
+ ]
+}

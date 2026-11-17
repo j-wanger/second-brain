@@ -1,0 +1,127 @@
+{
+ "source": "notes/items/engineering-fb-com-2020-12-10-developer-tools-probabilistic-flakiness.md",
+ "in_scope": true,
+ "summary": "Study of Meta's 2020 blog post on a Bayesian probabilistic flakiness score for tests, used in production since 2018.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A test result has three causes: code version, state of the world (configs, live services) and nondeterminism; only nondeterminism is flakiness, and the score must separate them.",
+   "quote": "Three causes of a result: code version, state of the world (configs, live services), and nondeterminism (races, randomness, network). Only the third is flakiness.",
+   "limits": null,
+   "candidates": [
+    "flaky-root-causes-timing-and-shared-state",
+    "flaky-defect-sits-in-the-test",
+    "flakiness-entropy-and-flip-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Asymmetry rule: trust a pass; treat a failure as a hint to retry on the same code. Fail then pass on the same code is flaky evidence; an all-fail group is real and must not be retried away.",
+   "quote": "a pass is trusted; a failure is a hint to retry on the same code. Fail then pass on the same code is flaky.",
+   "limits": "Retries pin configs and service versions, so world state is assumed fixed across attempts.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "red-twice-same-commit-label",
+    "half-pass-earns-flake-mark",
+    "three-outcome-flake-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Model each test with two parameters, pb (bad state, every retry fails) and pf (failing in a good state, the flakiness score), fit by Bayes; a narrow posterior is trusted, a wide or two-peaked one means collect more results.",
+   "quote": "Narrow means trust it; wide or two-peaked means collect more results.",
+   "limits": "General retry form is the note author's reading of the diagram (inferred); no thresholds given.",
+   "candidates": [
+    "small-n-needs-exact-intervals",
+    "flakiness-entropy-and-flip-rate",
+    "clt-interval-undercovers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A deterministic test broken by a global config change shows all-fail groups; the example fit gave pb near 0.15 and PFS near zero, so the model did not blame it as flaky.",
+   "quote": "Its example figure shows pb near 0.15 and PFS near zero, so it is not blamed as flaky.",
+   "limits": "One example figure.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "flaky-defect-sits-in-the-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Framework flakiness floors differ: unit-test frameworks were under 1%, some end-to-end frameworks reached 10%; when a test's score meets its framework's simplest test, only fixing the framework helps.",
+   "quote": "Unit floors were under 1%; some end-to-end frameworks reached 10%.",
+   "limits": "No thresholds given.",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "charge-harness-errors-to-harness",
+    "flaky-defect-sits-in-the-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Act on the score: open a ticket to the owner when PFS trends up, and drop tests that degrade badly or stay unfixed from change-based test selection.",
+   "quote": "a ticket to the owner when PFS trends up. Tests that degrade badly or stay unfixed are dropped from change-based test selection.",
+   "limits": null,
+   "candidates": [
+    "published-flake-table-cut-flakiness",
+    "retry-once-suppress-with-expiry",
+    "stale-history-selection-degraded"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To grade agent-written tests, run the suite k times against correct implementations; one run catches a test with pf = 0.05 only 5% of the time, k runs catch it with 1-(0.95)^k.",
+   "quote": "One run against a correct implementation catches a test with pf = 0.05 only 5% of the time; k runs catch it with 1-(0.95)^k.",
+   "limits": "Inferred to matter only if agent tests use time or randomness.",
+   "candidates": [
+    "check-new-tests-for-flakiness",
+    "designer-self-runs-on-one-correct-impl",
+    "spec-written-suites-failed-correct-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Map pb versus pf onto agent evaluation: infrastructure failure (every retry fails) versus agent variance; repeat a trivial task to get the harness floor so nothing is scored on harness noise.",
+   "quote": "A trivial task run repeatedly gives the harness floor, so no gene is scored on harness noise.",
+   "limits": "Inferred application, unmeasured.",
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "self-vs-self-noise-floor",
+    "vary-noise-sources-across-repeats"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Automatic CI retries hide flakes and lengthen CI waits; keep retries manual and recorded.",
+   "quote": "Automatic CI retries. They hide flakes and lengthen CI waits that already hang. Keep retries manual and recorded.",
+   "limits": "Unmeasured opinion of the note author.",
+   "candidates": [
+    "retry-known-flakes-on-clean-machine",
+    "retry-once-suppress-with-expiry",
+    "reruns-mostly-reconfirmed-real-failures",
+    "quarantine-pile-doubled"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The trust-a-pass asymmetry does not transfer to agents: a passing test on fixed code is near-truth, but a passing agent run is one draw.",
+   "quote": "A passing test on fixed code is near-truth; a passing agent run is one draw.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "first-run-is-the-score",
+    "vary-noise-sources-across-repeats"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Heuristic flakiness scores blending pass rate, runtime variance and entropy fold code and world changes into the score, which a model separating causes avoids.",
+   "quote": "They fold code and world changes into the score, which the two-parameter model exists to separate.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "flakiness-entropy-and-flip-rate"
+   ]
+  }
+ ],
+ "none_reason": null
+}

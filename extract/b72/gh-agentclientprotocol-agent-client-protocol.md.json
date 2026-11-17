@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/gh-agentclientprotocol-agent-client-protocol.md",
+ "in_scope": true,
+ "summary": "Repo study of the Agent Client Protocol, a JSON-RPC spec letting any editor drive any coding agent, with typed permission requests and fail-closed approval rules.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Agent Client Protocol: an LSP-style JSON-RPC protocol so any editor can drive any coding agent, with capability negotiation at initialize; optional features used only when both sides advertise them.",
+   "quote": "Capabilities are exchanged at `initialize`; optional features are used only when both sides advertise them.",
+   "limits": null,
+   "candidates": [
+    "agent-rpc-over-pipes",
+    "negotiation-style-prompt-no-effect",
+    "diff-view-from-two-builds",
+    "per-arc-integration-checkers",
+    "diagnostics-at-agent-end-follow-up"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Permission requests carry a typed subject: a command subject requires the exact command and an absolute cwd, and options have fixed kinds (allow_once, allow_always, reject_once, reject_always).",
+   "quote": "a command subject requires the exact `command` and an absolute `cwd`.",
+   "limits": null,
+   "candidates": [
+    "typed-failure-kinds-to-coder",
+    "tool-call-middleware",
+    "harness-builds-the-command",
+    "fixed-index-approval-form",
+    "three-outcome-tool-guardrail"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Approval must fail closed: an unknown option, an unknown outcome, dismissal or a missing subject all mean not approved.",
+   "quote": "an unknown `optionId` means not approved; an unknown outcome must not be treated as approval; `cancelled` means the agent must not proceed",
+   "limits": null,
+   "candidates": [
+    "closed-choice-needs-escape-option",
+    "approval-needs-a-completed-diff-read",
+    "missing-hook-script-denies-everything",
+    "sha-bound-review-markers",
+    "fail-closed-for-declared-guards"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Auto-approval must not rest on display text (title, description, option name) and must not allow a request whose subject is absent or unknown.",
+   "quote": "Auto-approval should not rest on `title`, `description` or option `name`, and should not allow a request whose subject is absent or unknown.",
+   "limits": null,
+   "candidates": [
+    "tier-actions-before-the-judge",
+    "regex-noise-filter-before-model-judge",
+    "named-removal-list-checked-at-end",
+    "loop-guard-by-commit-title",
+    "model-clarify-baselines-hurt"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An approval covers exactly what was approved; the agent must ask again if the command or resolved target changes.",
+   "quote": "The agent should do only what was approved and ask again if the command or resolved target changes.",
+   "limits": null,
+   "candidates": [
+    "stop-gate-fires-on-questions",
+    "review-planned-from-head-sha",
+    "approval-needs-a-completed-diff-read",
+    "one-question-then-rewrite-doc",
+    "factory-fixes-escaped"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Remembered approvals whose scope the agent chooses (allow-always) are risky for guarded actions; keep each guarded action one-shot.",
+   "quote": "Remembered approvals that the agent scopes are the opposite of what a seat guard wants; keep every guarded action one-shot.",
+   "limits": "Note author's judgement.",
+   "candidates": [
+    "permission-classifier-missed-scope-escalation",
+    "allow-reuse-nudge-mediator",
+    "pre-action-checklist",
+    "fixed-index-approval-form",
+    "tier-actions-before-the-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Small session status model: running, requires_action, idle, plus a list of live background work; a blocking permission request flips state to requires_action.",
+   "quote": "`state_update` with `running`, `requires_action`, `idle`, plus a `background` list of live terminals and work",
+   "limits": null,
+   "candidates": [
+    "ration-push-notifications",
+    "notify-owner-only-when-needed-or-ended",
+    "status-signals-labelled-by-source",
+    "one-unit-per-fresh-session",
+    "deferred-check-ins-with-cap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each subagent its own session ID tied to the parent, so its tool calls and plans can be shown and cancelled separately.",
+   "quote": "each subagent gets its own session ID, tied to the parent by a `subagent_update`, so its tool calls and plans can be shown and cancelled separately.",
+   "limits": null,
+   "candidates": [
+    "subagents-wait-in-foreground",
+    "stateless-subagents",
+    "self-set-budget-under-hard-termination",
+    "dedupe-forked-session-events",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label tool calls with a coarse kind vocabulary (read, edit, delete, move, search, execute, think, fetch, switch_mode, other) for display and action ledgers.",
+   "quote": "a coarse `kind` (read, edit, delete, move, search, execute, think, fetch, switch_mode, other)",
+   "limits": null,
+   "candidates": [
+    "small-model-labels-tool-calls",
+    "untrusted-input-isolation-patterns",
+    "search-share-overstated-by-label",
+    "label-failure-layer-pick-update-kind",
+    "throttle-repeated-search-calls"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Protocol extension discipline: custom enum values must start with an underscore, and unknown values are preserved and shown generically.",
+   "quote": "custom enum values must start with `_`; unknown values are preserved and shown generically.",
+   "limits": null,
+   "candidates": [
+    "unknown-identity-read-as-reuse",
+    "report-tiers-not-ranks",
+    "turn-end-check-cannot-block",
+    "witness-replay-acceptance",
+    "status-marker-on-settled-event"
+   ]
+  }
+ ],
+ "none_reason": null
+}

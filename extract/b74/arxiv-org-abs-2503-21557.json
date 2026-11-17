@@ -1,0 +1,147 @@
+{
+ "source": "notes/items/arxiv-org-abs-2503-21557.md",
+ "in_scope": true,
+ "summary": "Microsoft debug-gym paper: tests whether giving coding agents an interactive pdb debugger tool improves bug fixing across three benchmarks.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On SWE-bench-Lite a pdb tool raised strong models: o1-preview 10.7 to 30.2, o3-mini 8.5 to 22.1, Claude 3.7 Sonnet 37.2 to 48.4, and 52.1 when unlocked after five rewrites; it slightly hurt GPT-4o and GPT-4o-mini.",
+   "quote": "o1-preview goes from 10.7 to 30.2, o3-mini from 8.5 to 22.1, and Claude 3.7 Sonnet from 37.2 to 48.4, then 52.1 with debug(5).",
+   "limits": "n is 3 runs, no significance test; baselines for o1 and o3-mini (about 10%) unusually low.",
+   "candidates": [
+    "self-tooling-hurt-weak-models",
+    "in-task-tools-raised-verified",
+    "architect-editor-split-raised-edit-scores",
+    "harness-gains-transfer-across-models",
+    "branched-harness-search-held-out-gains",
+    "raw-trace-hurt-escalation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Unlocking the debugger only after the fifth rewrite, debug(5), was at least as good as the no-debugger agent in every SWE-bench cell, while giving it from step one sometimes hurt.",
+   "quote": "debug(5) is at least as good as rewrite in every SWE-bench cell.",
+   "limits": "3 runs per setting, no significance test.",
+   "candidates": [
+    "trajectory-rewritten-every-step",
+    "memory-interface-varied-by-model",
+    "harvest-bugs-from-feature-work",
+    "lint-feedback-hurt-open-models",
+    "per-step-tool-reminder-raised-solve",
+    "unverified-refinement-needs-good-start"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 133 simple function-level Aider tasks the debugger gave no clear benefit and hurt GPT-4o (76.4 without vs 69.7 with pdb).",
+   "quote": "Aider (133 simple function tasks): pdb gives no clear benefit. It hurts GPT-4o (76.4 rewrite vs 69.7 debug).",
+   "limits": "3 runs, no significance test.",
+   "candidates": [
+    "generated-tests-lift-debugging",
+    "unfiltered-past-context-little-or-harm",
+    "architect-editor-split-raised-edit-scores",
+    "gepa-merge-split-by-model",
+    "syntax-critic-near-zero-gap",
+    "measure-tool-benefit-not-perceived"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 10 hand-made debugger-friendly programs results were noisy: Llama-3.3-70B dropped from 56.7 to 36.7 with pdb from the start, then rose to 66.7 when pdb unlocked after five rewrites.",
+   "quote": "Llama-3.3-70B drops from 56.7 to 36.7 with pdb from the start, then rises to 66.7 with debug(5).",
+   "limits": "mini-nightmare has only 10 tasks; results mixed and noisy.",
+   "candidates": [
+    "api-scores-move-between-reruns",
+    "test-feedback-after-edit-raised-repair",
+    "runtime-trace-lifted-strong-seeds",
+    "real-faults-mostly-coupled-to-mutants",
+    "disclose-post-hoc-rule-changes",
+    "self-judged-repair-dropped"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When a tool is exposed matters, not only whether it exists: the same tool given from step one can hurt while given after an event it helps or is neutral; gain also depends on task difficulty and model strength.",
+   "quote": "The strongest finding for us is about when a tool is exposed, not whether it exists. The same tool given from step one can hurt, while the same tool given after an event (five rewrites) helps or is neutral.",
+   "limits": "Evidence is 3 runs per cell with weak baselines.",
+   "candidates": [
+    "write-tools-during-the-task",
+    "step-saved-with-event-stateless-workers",
+    "trajectory-length-sign-flips",
+    "split-gain-between-within-task",
+    "enforcement-table-per-event",
+    "same-snapshot-replay-arms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Very low baseline scores for strong models with a minimal agent suggest the minimal scaffold and prompt, not the model, was the bottleneck; the authors cite minimal agent design and no debugging-trace training data.",
+   "quote": "The baseline rewrite numbers for o1 and o3-mini (about 10%) are unusually low, which suggests the minimal agent and prompt, not the model, is the bottleneck (inferred).",
+   "limits": "Inferred by the note's author, not measured.",
+   "candidates": [
+    "runtime-trace-lifted-strong-seeds",
+    "runtime-trace-repair-gain",
+    "self-tooling-hurt-weak-models",
+    "model-scaffold-interaction",
+    "one-hop-static-reach-test-baseline",
+    "scaffold-leaked-benchmark-examples"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Declare agent visibility in files: one file lists paths hidden from the agent, another lists paths it may read but not change (tests visible but read-only).",
+   "quote": "A `.debugignore` file hides paths from the agent and a `.debugreadonly` file makes them read-only. On SWE-bench-Lite the tests are visible but read-only.",
+   "limits": null,
+   "candidates": [
+    "visible-composition-tests-mixed",
+    "writable-roots-in-candidate-identity",
+    "freeze-the-evolvable-surface",
+    "test-declares-its-targets",
+    "declare-trigger-paths-or-always-run",
+    "hash-test-files-to-detect-tampering"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wrap an interactive debugger as a persistent agent tool: read output up to the prompt, restart the session after each successful edit, restore breakpoints, and auto-list source after every command.",
+   "quote": "It reads up to the `(Pdb)` prompt and restarts the session after each successful edit. It also restores breakpoints and, with `auto_list` on, runs `list .` after every command.",
+   "limits": null,
+   "candidates": [
+    "atomic-session-registry-with-owner-pid",
+    "absent-everything-control",
+    "diff-persistent-state",
+    "reset-with-structured-handoff",
+    "kill-escalating-timeouts-and-slots",
+    "deny-list-sandbox-leaked-answer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put the trimmed output of running the tests on the current code into the agent's system prompt at start, and state tool shortcut features as plain sentences.",
+   "quote": "puts the trimmed output of the eval of the current code into the system prompt at start. It also lists \"shortcut features\" (restored breakpoints, auto-list) as plain sentences.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "submit-reminder-with-turn-budget",
+    "middleware-rewrites-tools-per-call",
+    "must-lists-to-plain-descriptions",
+    "content-keeps-its-trust-tier",
+    "inline-findings-at-their-lines",
+    "orient-and-retest-before-new-work"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agents can special-case visible tests, so grade with hidden tests.",
+   "quote": "the paper's trust note (agents can special-case visible tests, so use hidden tests)",
+   "limits": null,
+   "candidates": [
+    "hidden-tests-drive-fault-hook",
+    "cheating-strategies-by-model",
+    "search-picked-lookup-table-hack",
+    "refine-to-green-overfits",
+    "grader-owns-the-tests",
+    "two-kind-hidden-suites"
+   ]
+  }
+ ]
+}

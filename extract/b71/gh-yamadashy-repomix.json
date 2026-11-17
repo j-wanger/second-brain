@@ -1,0 +1,114 @@
+{
+ "source": "notes/items/gh-yamadashy-repomix.md",
+ "in_scope": true,
+ "summary": "A study of Repomix, a tool that packs a repo into one context file, with compression, per-file levels and on-request MCP search.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Include a trivial 'whole module packed at start' arm as the baseline every context-exposure variant must beat.",
+   "quote": "\"whole module packed at start\" is the trivial baseline every exposure gene should beat.",
+   "limits": null,
+   "candidates": [
+    "trivial-baseline-beside-skewed-scores",
+    "deterministic-baseline-first",
+    "explicit-context-per-arm",
+    "absent-everything-control"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Map globs to per-file detail levels, first match wins: full, compressed signatures, or directory-only (listed in the tree with no content).",
+   "quote": "maps globs, first match wins, to `full`, `compress` or `directory-only`. A file at `directory-only` is listed in the tree with no content.",
+   "limits": null,
+   "candidates": [
+    "per-file-context-budgets",
+    "stub-plus-fetch",
+    "ranked-signature-repo-map"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Turn a packed repo into an on-request artifact the agent reads and greps, instead of a start-of-session dump.",
+   "quote": "That turns the pack into an on-request artifact the agent searches, instead of a start-of-session dump.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "usage-counts-pick-on-request",
+    "stub-plus-fetch",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Signature compression that keeps all comments and private helper signatures can leak implementation; an interface-only view must keep exported names only and drop body comments.",
+   "quote": "Repomix's compression is not safe for that. It keeps body comments and private helper signatures, which can leak implementation.",
+   "limits": "Inferred from code reading, not run or measured.",
+   "candidates": [
+    "extract-interface-by-outline",
+    "strip-comments-from-planted-bugs",
+    "hidden-body-placeholders",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "State in the context block's header what was included, removed or compressed, so the agent need not guess at missing code.",
+   "quote": "It tells the model what was included, what was removed (comments, empty lines), and whether compression was applied.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "list-what-was-cut",
+    "cleared-output-stated-unavailable",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Exit non-zero when packed context exceeds a token budget, as a deterministic boundary check.",
+   "quote": "the token budget exit code (`--token-budget`) is a deterministic boundary check.",
+   "limits": null,
+   "candidates": [
+    "always-loaded-token-budget",
+    "per-file-context-budgets",
+    "retrieve-token-threshold"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Compression never throws: on unsupported language or parse failure it returns the full file.",
+   "quote": "Compression never throws: on unsupported language, parse failure or a WASM abort it returns the full file",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Order files by git change count so the most changed come last, nearest the question.",
+   "quote": "can sort files by git change count, so the most changed files come last, nearest the question.",
+   "limits": "Only matters with history.",
+   "candidates": [
+    "ranked-signature-repo-map"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Scan files for secrets before packing them into context and drop flagged files.",
+   "quote": "Flagged files are dropped from the pack.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "secret-prefixes-with-length-floor"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A tool's popularity does not make 'dump everything at start' a strong default: it reflects chat-user convenience, not measured agent quality.",
+   "quote": "Popularity reflects convenience for chat users, not measured agent quality.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "measure-tool-benefit-not-perceived"
+   ]
+  }
+ ],
+ "none_reason": null
+}

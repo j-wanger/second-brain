@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-07261.md",
+ "in_scope": true,
+ "summary": "Paper and code study of NP-Bench, measuring merge breakage among parallel coding agents and comparing no coordination, vague late warnings, and an up-front scope-scheduling planner.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Parallel coding agents can each pass their own tests while the merged result is broken; coordination must be graded on the real integrated merge, never on each agent's report.",
+   "quote": "Each passes its own tests, yet the merge is broken.",
+   "limits": null,
+   "candidates": [
+    "tests-pass-gate-runs-suite",
+    "unrunnable-is-its-own-result",
+    "parallel-tasks-collide-in-shared-files",
+    "retrieval-fixture",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each work item declares a write scope and the contracts it reads; a planner draws producer-to-consumer edges on overlap, gives each file to the first item, orders merges by topological sort and batches disjoint scopes by greedy colouring.",
+   "quote": "It draws an edge from producer to consumer when a producer's scope overlaps a consumer's read list. The first item in input order owns each file.",
+   "limits": "Scopes are hand-written; the paper says scope inference is not solved.",
+   "candidates": [
+    "per-arc-integration-checkers",
+    "index-built-only-on-declared-demand",
+    "fresh-consumer-tests-library",
+    "topic-disjoint-split",
+    "handoff-names-likely-wrong-assumption"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Scripted simulation graded on a real git merge: clean integration went 1/9 (no coordination) to 4/9 (late warning) to 9/9 (up-front plan), and conflicts fell from 13 to 0.",
+   "quote": "Tier A clean integration went from 1/9 to 4/9 to 9/9 across the arms, and conflicts fell from 13 to 0.",
+   "limits": "Toy-sized scenarios with hand-seeded scopes; plan arm differs in timing, specificity and merge order at once (authors admit in section 9).",
+   "candidates": [
+    "coordination-talk-fixes-where-not-what",
+    "merge-tree-pair-replay",
+    "replay-merges-to-count-conflicts",
+    "count-red-merges-of-green-parents",
+    "step-monitor-synthetic-score-collapsed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Live contract migration: 0/15 with a vague warning vs 15/15 with the up-front plan on Opus 4.8; Haiku 0.60 and gpt-5-codex 1.00 at K=5. A vague warning scored the same as no coordination.",
+   "quote": "Live contract migration scored 0/15 vs 15/15 on Opus 4.8. Haiku scored 0.60 and gpt-5-codex scored 1.00, at K=5.",
+   "limits": "Confounded: the plan prompt hands the consumer the new field name and conversion; ablation not run; live scorer still uses regexes.",
+   "candidates": [
+    "weak-writer-caps-memory-reader",
+    "self-tooling-hurt-weak-models",
+    "anti-cheating-rules-lost-per-compaction",
+    "harness-moved-score-like-retriever",
+    "agents-on-raw-history-beat-memory-stores"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A specific contract-change notice (old shape, new shape, conversion) helps a dependent agent; a vague heads-up that another agent may be editing the file does not.",
+   "quote": "The paper's live win is mostly this information. The vague warning arm scored the same as nothing.",
+   "limits": "Inferred by note author; specificity not isolated from timing in the paper.",
+   "candidates": [
+    "test-model-output-readers-with-real-shapes",
+    "cite-new-file-lines-only",
+    "bind-frozen-harness-to-hashes",
+    "deletion-contract-check",
+    "parallel-change-steps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Scope leakage (edits outside the declared write scope) was 0 of 5 live runs.",
+   "quote": "Scope leakage was 0 of 5.",
+   "limits": "Five runs on the easiest case.",
+   "candidates": [
+    "flag-unrequested-changes",
+    "flag-files-outside-target-paths",
+    "verification-evidence-ledger",
+    "abstaining-mechanical-checker",
+    "leakage-denylist-before-critic"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cross-session decision memory cut repeated mistakes from 1.00 to 0.00 at K=5.",
+   "quote": "Cross-session decision memory cut repeated mistakes from 1.00 to 0.00, at K=5.",
+   "limits": "Built so the answer exists only in memory; says nothing about memories helping in general.",
+   "candidates": [
+    "weight-sorted-index-under-budget",
+    "rerank-and-depth-moved-raw-retrieval",
+    "memory-can-raise-task-outcomes",
+    "flag-repeated-commands-in-transcripts",
+    "same-session-second-review-worst"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Routing one fact into a long context did not improve accuracy at 10k-280k tokens; it only saved cost and window space.",
+   "quote": "Routing one fact into a long context did not improve accuracy at 10k-280k tokens. It only saved cost and window space.",
+   "limits": null,
+   "candidates": [
+    "memory-trades-accuracy-for-cost",
+    "raw-spec-in-context-lowered-pass",
+    "token-cuts-raised-billed-cost",
+    "long-session-cost-six-times",
+    "compaction-alone-failed-long-build"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An earlier reported 70% vs 100% effect was retracted because a regex scorer caused it; log raw replies and score parsed fields, not prose matches.",
+   "quote": "They also retracted an earlier 70% vs 100% effect. A regex scorer had caused it.",
+   "limits": null,
+   "candidates": [
+    "regex-scorer-first-scores-wrong",
+    "small-n-lift-retracted",
+    "verdict-consistency-checks",
+    "answers-code-reads-go-through-typed-tools",
+    "unlogged-firing-left-probe-inconclusive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect scope leakage from git alone: after the build, compare the branch's diff against the declared write scope.",
+   "quote": "After the build, a check can compare the branch's diff against the declared scope.",
+   "limits": null,
+   "candidates": [
+    "detect-change-by-content-hash",
+    "branch-check-diffs-from-main",
+    "scope-check-on-diff-at-stop",
+    "isolation-rerun-diff",
+    "reported-test-edits-against-diff"
+   ]
+  }
+ ],
+ "none_reason": null
+}

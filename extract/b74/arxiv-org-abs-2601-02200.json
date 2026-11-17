@@ -1,0 +1,119 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-02200.md",
+ "in_scope": true,
+ "summary": "CodeScene/Lund paper testing whether the proprietary CodeHealth maintainability score predicts whether LLM refactorings break tests, on 5,000 Python contest solutions.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Every medium (20-30B) open model broke code less when refactoring Healthy code: gap 8.6 to 15.1 points, relative risk 0.69 to 0.85, all significant.",
+   "quote": "every medium model breaks less on Healthy code. The gap is 8.6 to 15.1 points and the relative risk is 0.69 to 0.85, all significant.",
+   "limits": "Single-file contest code with no imports; single-shot refactor prompt; outcome is only test breakage.",
+   "candidates": [
+    "elaborate-harness-fragile-per-backbone",
+    "verifier-logs-raised-skill-gain",
+    "planning-tool-helped-weak-model-only",
+    "oracle-follows-buggy-code",
+    "second-review-pass-gain-shrank-on-strong-model",
+    "full-tools-helped-small-bash-won-large"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Strong agents showed no significant code-health effect: Sonnet 4.5 86.8% vs 84.0% passing and Claude Code 96.2% vs 94.8% (p = 0.44 each).",
+   "quote": "Sonnet showed 86.8% vs 84.0% passing (p = 0.44). Claude Code showed 96.2% vs 94.8% (p = 0.44), so neither showed a significant gap.",
+   "limits": "1,000 samples each; Claude Code arm run by hand.",
+   "candidates": [
+    "no-test-runs-barely-moved-resolve",
+    "file-size-absorbed-health-effect",
+    "cheap-samples-beat-one-strong",
+    "negotiation-style-prompt-no-effect",
+    "self-tooling-hurt-weak-models",
+    "half-trace-kept-accuracy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The benefit of healthier code for agent edit safety fades as model strength rises.",
+   "quote": "the effect fades with model strength. The strongest models tested, Sonnet 4.5 and Claude Code, showed no significant gap.",
+   "limits": null,
+   "candidates": [
+    "code-health-predicted-review-tokens",
+    "mutate-by-component-vocabulary",
+    "state-gated-agent-tools",
+    "revert-edit-on-suite-drop",
+    "label-retrieval-need-by-contrast",
+    "safety-mutant-list"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Code health was the root split in all five decision trees (near CH 8.3 to 9.2) but AUC was only 0.54 to 0.57; odds ratio for passing 1.2 to 1.4 per standard deviation of CH.",
+   "quote": "CH is the root split in all five trees, near CH 8.3 to 9.2. AUC is only 0.54 to 0.57, which the authors call poor at classification.",
+   "limits": "Poor at classification.",
+   "candidates": [
+    "paired-se-gate-on-validation",
+    "passing-patches-kept-code-to-delete",
+    "pooled-auc-hides-small-pr-precision",
+    "norm-package-gain-was-one-rule",
+    "rule-file-layout-no-effect",
+    "rubric-flags-real-problems-tests-pass"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Model perplexity on code had no practically meaningful link to the code-health score (Cliff's delta at most 0.14, mixed direction).",
+   "quote": "There is no practically meaningful link (Cliff's delta at most 0.14, mixed direction; Table 1).",
+   "limits": null,
+   "candidates": [
+    "function-body-raised-test-pass-rate",
+    "harness-moved-score-like-retriever",
+    "file-size-absorbed-health-effect",
+    "agents-drove-code-health-to-max",
+    "delta-ops-merged-by-code",
+    "batch-fix-degraded-health-more"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Asked to refactor for maintainability, Claude Code mostly renamed and reformatted: code health was unchanged in about 65% of its passing outputs.",
+   "quote": "Claude Code mostly renamed and reformatted: CH was unchanged in about 65% of its passing outputs (Table 3).",
+   "limits": null,
+   "candidates": [
+    "batch-fix-degraded-health-more",
+    "agents-drove-code-health-to-max",
+    "text-guard-routed-by-scripts",
+    "rule-file-layout-no-effect",
+    "unscoped-review-loop-found-old-bugs",
+    "tests-pass-structure-fails"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade refactoring agents with tests as the oracle, a binary broken verdict, and report pass rate separately from pass-plus-improved.",
+   "quote": "They use tests as the oracle, a \"broken\" verdict, and a pass rate separate from \"pass plus improved\".",
+   "limits": null,
+   "candidates": [
+    "recall-precision-for-patches",
+    "verdict-target-evidence-scores",
+    "score-task-and-unnamed-defects-apart",
+    "five-way-outcome-split",
+    "reference-ladder-ordering",
+    "repaired-variants-as-differential-oracle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record a deterministic structure score per target module (complexity, nesting depth, parameter counts) and stratify agent results by it, to check whether module structure confounds comparisons.",
+   "quote": "record a deterministic structure score for each target module. Candidates are ESLint `complexity` and `max-depth`, nesting depth and parameter counts. Stratify break or holdout results by that score.",
+   "limits": "Inferred proposal, untested.",
+   "candidates": [
+    "log-compaction-per-run",
+    "check-refactor-by-mass-accounting",
+    "passing-code-still-erodes",
+    "trial-metric-passively-first",
+    "structure-tool-returns-id-tree",
+    "replay-trace-behaviour-oracle"
+   ]
+  }
+ ]
+}

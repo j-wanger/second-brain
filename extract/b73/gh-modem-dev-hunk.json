@@ -1,0 +1,62 @@
+{
+ "source": "notes/items/gh-modem-dev-hunk.md",
+ "in_scope": true,
+ "summary": "Repo study of hunk, a terminal diff viewer where agents attach line-anchored notes and drive a human's review session.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Expose a diff to an agent as file and hunk structure by default, with the raw patch only on request.",
+   "quote": "`hunk session review --json` returns file and hunk structure only. Raw patch text needs `--include-patch`, and the skill tells the agent to add it \"only when needed\".",
+   "limits": "Whether structure-first costs caught bugs is unknown.",
+   "candidates": [
+    "memory-timing-schedule",
+    "observation-summary-plus-file-link",
+    "keep-loaded-context-small",
+    "list-what-was-cut"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent review notes as a validated sidecar: per file, annotations with a required summary, optional 1-based ordered line ranges (else a hard error), rationale, and confidence restricted to low/medium/high.",
+   "quote": "Each annotation needs a non-empty `summary`; it may carry `oldRange`/`newRange` (1-based, ordered integer pairs, else a hard error), `rationale`, `tags`, `confidence` (low/medium/high only)",
+   "limits": null,
+   "candidates": [
+    "anchored-review-comments-follow-up",
+    "structured-validation-feedback",
+    "validate-report-before-return"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate the CLI parser, help text and agent skill doc from one pure-data command spec, with a CI test failing when the checked-in skill differs from the renderer.",
+   "quote": "A test fails CI when the checked-in skill differs from the renderer.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "rule-lists-in-three-places-drifted",
+    "regenerate-to-temp-and-compare"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agents may reply to and delete human review notes but cannot create or edit them; human notes carry user ids.",
+   "quote": "Agents can reply to them and delete them, but cannot create or edit them",
+   "limits": null,
+   "candidates": [
+    "write-provenance-gate",
+    "records-out-of-the-agents-reach"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Treats the agent as a guide for human review of its own diff, pinning its explanations to the exact changed lines.",
+   "quote": "The authors treat the agent as a review guide, not only as the author of the diff.",
+   "limits": null,
+   "candidates": [
+    "diff-ships-with-run-evidence",
+    "review-remerge-diff"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,64 @@
+{
+ "source": "notes/items/go-dev-s-generatedcode.md",
+ "in_scope": true,
+ "summary": "Study of Go's '// Code generated ... DO NOT EDIT.' generated-file header convention, its proposal history and how tools read it.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A generated file is one that can be deleted and regenerated with zero diff; such a file is not source, and a regenerate-and-diff check is the test.",
+   "quote": "defined a generated file as one that \"can be deleted and re-generated with a zero diff.\"",
+   "limits": null,
+   "candidates": [
+    "regenerate-to-temp-and-compare",
+    "write-command-plus-diff-check"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Go marks generated files with one fixed line matching ^// Code generated .* DO NOT EDIT\\.$ with free text in the middle, replacing many near-identical generator headers tools could not recognize.",
+   "quote": "Before this, generators wrote many near-identical headers that linters and IDEs could not recognize reliably.",
+   "limits": null,
+   "candidates": [
+    "regenerate-to-temp-and-compare",
+    "generated-table-drifted-hand-guesses"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Even a fixed marker gets read differently: after 105 comments on the proposal, golangci-lint (strict and lax), GitHub Linguist (no DO NOT EDIT needed) and ast.IsGenerated still disagree.",
+   "quote": "Go spent 105 comments on it and still has three readers that disagree.",
+   "limits": "Observed by reading tool source; no measurement of impact.",
+   "candidates": []
+  },
+  {
+   "kind": "finding",
+   "text": "gopls refused to format or act on generated files, then in 2025 called that a mistake and removed the refusal; it now only warns once on the first edit.",
+   "quote": "In 2025 golang/go#73959 called that a mistake and removed the refusal.",
+   "limits": "One tool's history.",
+   "candidates": [
+    "ruling-as-hook-rule-record"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A generated-file marker is a claim, not enforcement; regenerate-and-diff is the evidence, and a marker plus a path list as two selectors can disagree, so keep one selector.",
+   "quote": "The line is a claim; regenerate-and-diff is the evidence.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "regenerate-to-temp-and-compare",
+    "check-builds-cleanly-not-matches-copy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put the do-not-edit rule in the generated file's header, with the generator command and source commit, so the reader sees it and its staleness at read time instead of in repeated brief instructions.",
+   "quote": "The line could replace the repeated brief instruction, so the rule sits in the file at the moment someone reads it.",
+   "limits": "Inferred benefit, untested.",
+   "candidates": [
+    "run-record-in-its-commit",
+    "rule-id-in-check-message"
+   ]
+  }
+ ],
+ "none_reason": null
+}

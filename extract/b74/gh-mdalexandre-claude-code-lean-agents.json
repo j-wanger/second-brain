@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/gh-mdalexandre-claude-code-lean-agents.md",
+ "in_scope": true,
+ "summary": "Repo study of lean Claude Code subagent definitions that cut inherited starting context, plus a blind checker contract and transcript measurement tools.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Measured first-request context per subagent type: general-purpose median 131.1k tokens (852 runs), Explore 60.2k, lean-worker 7.4k (15 runs), lean-checker 7.8k (6 runs); 654 of 852 general-purpose runs never called an MCP tool.",
+   "quote": "Their table: general-purpose 131.1k (852 runs), Explore 60.2k, lean-worker 7.4k (15 runs), lean-checker 7.8k (6 runs). 654 of 852 general-purpose runs never called an MCP tool.",
+   "limits": "Token count only; no quality comparison between lean and general-purpose runs; lean sample is 21 runs on one heavy setup. The author: \"Smaller context is not free intelligence.\"",
+   "candidates": [
+    "tool-definitions-55k-134k-tokens",
+    "harness-scoped-child-agent",
+    "tool-descriptions-on-demand-cut-tokens",
+    "agent-facing-tool-output",
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Subagents for bounded jobs should not inherit the full parent context (project rules, skills list, tool-server instructions); most of it is irrelevant and resent every turn, costing tokens.",
+   "quote": "Most of it has nothing to do with a bounded job. Each turn resends it. The real problem is cost and usage, not quality.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "keep-loaded-context-small",
+    "tokens-track-turns",
+    "orchestrator-turn-mostly-reads-skill",
+    "reminder-catalog-by-run-mode"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shrink a subagent's starting context with a tool allowlist that excludes skills and MCP tools (so their lists never load), skip the project rules file, and put a few numbered house rules in the agent body instead.",
+   "quote": "a `tools` allowlist with no `Skill` and no `mcp__` tools, so the skills list and MCP names never load; `omitClaudeMd: true`",
+   "limits": null,
+   "candidates": [
+    "harness-scoped-child-agent",
+    "rules-with-owner-only-exit-never-retire",
+    "when-to-use-in-description-only",
+    "small-always-loaded-layer",
+    "absent-everything-control"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Blind checker contract: give the checker artifact, criteria and paths but never the producer's verdict; forbid edits; return PASS, FAIL or UNTESTED per criterion with quoted evidence; an unrun criterion is UNTESTED, never PASS.",
+   "quote": "It receives artifact, criteria and paths, never the producer's verdict. It may not modify the artifact. It returns one line per criterion as PASS, FAIL or UNTESTED with quoted evidence",
+   "limits": null,
+   "candidates": [
+    "per-arc-integration-checkers",
+    "evidence-fields-gate-before-judge",
+    "ordered-sign-test-ladder",
+    "verdict-from-exit-code",
+    "evidence-first-verifier-beat-rubric-judges"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A checker told the producer's claim that the work was verified will usually confirm it; keep the producer's verdict out of the checker's input.",
+   "quote": "The README warns that a checker told \"I verified this works\" will usually confirm.",
+   "limits": "Unmeasured warning in a README.",
+   "candidates": [
+    "typed-claims-three-way-checker",
+    "handoff-names-likely-wrong-assumption",
+    "leave-producer-out-scoring",
+    "checker-independence-questions",
+    "per-arc-integration-checkers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure starting context per agent role from transcripts: sum input, cache-creation and cache-read tokens on each subagent's first request, dedupe streamed copies by request id, report median and p90.",
+   "quote": "It sums `input_tokens + cache_creation_input_tokens + cache_read_input_tokens` and prints median and p90 per agent type.",
+   "limits": null,
+   "candidates": [
+    "first-call-context-ledger-row",
+    "cache-credited-input",
+    "log-tokens-not-dollars",
+    "search-read-fewer-tokens-than-full-context",
+    "exploration-share-as-context-measure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-tool-use hook on subagent dispatch adds a one-line nudge (or blocks when configured) when a heavy general-purpose agent is dispatched for a job needing no tools from it; it fails open on parse errors.",
+   "quote": "it adds a one-line note to context, or blocks with exit 2 when `LEAN_DISPATCH_BLOCK=1`. It fails open on parse errors.",
+   "limits": null,
+   "candidates": [
+    "subagents-wait-in-foreground",
+    "cheap-prefilter-before-hook-parse",
+    "stop-hook-gate-with-release",
+    "guard-fails-closed",
+    "commit-hook-fails-with-prompt"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Claim-type labels (observed, computed, judgment, unknown) without a validator behind them are wording, not evidence.",
+   "quote": "The OBSERVED/COMPUTED/JUDGMENT labels are claim tagging with no checker behind them in this repo. Without a validator they are wording, not evidence.",
+   "limits": null,
+   "candidates": [
+    "evidence-state-caps-score",
+    "typed-evidence-atoms-with-locators",
+    "unknown-diff-runs-the-suite",
+    "unknown-is-the-default-label",
+    "validator-rejects-by-named-categories"
+   ]
+  }
+ ]
+}

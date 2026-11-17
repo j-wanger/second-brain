@@ -1,0 +1,113 @@
+{
+ "source": "notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md",
+ "in_scope": true,
+ "summary": "Practitioner post listing six coding-agent harness failure modes, plus his rootless-Podman sandbox and notable HN comments.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Models improved but the harness around them did not; benchmarks measure models, not agents.",
+   "quote": "His claim is that models got better but the harness, the \"body\" around the model, did not.",
+   "limits": "n=1 practitioner anecdotes, no counts.",
+   "candidates": [
+    "record-harness-version",
+    "harness-moved-cost-more-than-success"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When a headless agent hits a question and nobody answers, it should pick the default, record it, and continue rather than wait; an overnight run stopped two minutes in to ask for a branch name.",
+   "quote": "an overnight run stopped two minutes in to ask for a git branch name and waited all night.",
+   "limits": "Anecdote; proposed fallback after 30 minutes unmeasured.",
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "prompt-makes-asking-expected"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Asking the model in docs not to read files is not security; an OS-level sandbox is needed, since agents reportedly sent private keys to providers anyway.",
+   "quote": "docs ask the model politely not to read files; he reports an agent sent private keys to providers anyway. \"A regex list on bash commands is not a sandbox.\"",
+   "limits": "Anecdotal report.",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "soft-isolation-leaked-source",
+    "keep-private-values-out-of-context",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sandbox preflight refusals: run only from allowlisted directories, block local network ranges and non-web ports, refuse to start if .env-style files are present or inside a git worktree.",
+   "quote": "blocks local network ranges and non-web ports, refuses to start if `.env`-style files are present, and refuses to start inside a git worktree",
+   "limits": "Network rules inferred from README test results; host-mounted agent state carries credentials across runs.",
+   "candidates": [
+    "refuse-run-on-escape-surfaces",
+    "egress-proxy-outside-sandbox",
+    "bound-eval-sandbox-by-information",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give agents read-only .git, because git hooks are an escape path.",
+   "quote": "give agents read-only `.git` because hooks are an escape path",
+   "limits": null,
+   "candidates": [
+    "read-only-overlays-on-writable-mounts",
+    "agent-works-on-private-clone",
+    "agent-output-is-hostile-at-copy-out"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One HN user saw subagents make Codex tasks about ten times slower with worse results.",
+   "quote": "one user saw subagents make Codex tasks about ten times slower with worse results (anecdote, unverified).",
+   "limits": "Anecdote, unverified.",
+   "candidates": [
+    "fan-out-only-for-separable-work"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A fresh session started from a handoff document beats continuing in a long context.",
+   "quote": "a fresh session with a handoff document beats long context",
+   "limits": "HN comment, unmeasured.",
+   "candidates": [
+    "reset-with-structured-handoff",
+    "one-unit-per-fresh-session",
+    "fresh-session-from-gathered-file"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent's plan should be structured top-down, not a flat list of low-level decisions.",
+   "quote": "a Codex plan was a flat list of low-level decisions with no top-down structure (\"That's not a plan!\").",
+   "limits": "Single anecdote.",
+   "candidates": [
+    "inject-the-active-plan-phase"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agents lack knowledge of their own harness (search the web for their own features, do not check the version); bundle harness docs with the agent.",
+   "quote": "Claude Code web-searches its own features and does not check the version.",
+   "limits": "Anecdote.",
+   "candidates": [
+    "unknown-gaps-need-always-loaded-pointers",
+    "grow-the-harness-from-agent-asks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Route subtasks by model: frontier models waste effort on grep-level work and agents never propose a cheaper or stronger model.",
+   "quote": "frontier models do grep-level work; the agent never proposes a cheaper or stronger model.",
+   "limits": "Anecdote; HN reports subagents slowing tasks cut the other way.",
+   "candidates": [
+    "small-model-for-narrow-helpers",
+    "match-compute-to-difficulty",
+    "cheaper-tier-slower-wall-time"
+   ]
+  }
+ ],
+ "none_reason": null
+}

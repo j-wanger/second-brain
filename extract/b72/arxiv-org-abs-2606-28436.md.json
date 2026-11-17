@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-28436.md",
+ "in_scope": true,
+ "summary": "Paper study of Dockerless, a reference-conditioned LLM verifier that replaces Docker test execution for filtering SFT trajectories and RL reward in SWE training.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Coding agents lose only 3 to 14 points of resolve rate (mean 7.1) when run without the per-repo Docker environment, so rollouts are cheap; the missing piece is a correctness signal.",
+   "quote": "agents lose only 3 to 14 points of resolve rate (mean 7.1) without the per-repo environment",
+   "limits": null,
+   "candidates": [
+    "seed-spread-on-coding-agent-runs",
+    "stronger-model-feedback-no-help",
+    "contrast-runs-as-edit-signal",
+    "agent-passes-often-carry-no-bug-signal",
+    "agents-missed-unnamed-defects"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify a candidate patch by writing 2 to 4 questions tagged Location, Behavior, Test Evidence or Edge Cases, answering each with a read-only sub-agent that must cite FILE/RANGE evidence, then a judge emits 0 or 1.",
+   "quote": "the model writes 2 to 4 verification questions, each tagged as one of four categories: Location (where the fix must land), Behavior (what the code should do), Test Evidence (how to verify), Edge Cases (what else may break).",
+   "limits": null,
+   "candidates": [
+    "reflect-then-write-skill-file",
+    "repro-test-base-then-patch",
+    "must-and-must-not-verifiers",
+    "composer-cites-trajectory-evidence",
+    "behavior-contract-before-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Calibrate an LLM judge against a deterministic oracle: keep only teacher trajectories whose verdict matched the execution label, cap negatives 4:1, then fine-tune a small model on them.",
+   "quote": "A 4:1 negative cap was applied. A Qwen3.5-9B was fine-tuned on them. The judge is therefore calibrated against a deterministic oracle.",
+   "limits": null,
+   "candidates": [
+    "training-on-blind-rejects-collapsed",
+    "judge-took-escape-answer-every-time",
+    "adaptive-compute-4x-cheaper",
+    "turn-budget-from-successes",
+    "survival-filter-beat-learned-critic"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Trained reference-conditioned verifier reached AUC 81.0 on Verified and 72.1 on Multi-SWE, versus zero-shot GPT-5.4 at 75.9 and 59.5 and DeepSWE verifier at 66.7 and 62.9.",
+   "quote": "Verifier AUC (Table 2): 81.0 on Verified, 72.1 on Multi-SWE. Zero-shot GPT-5.4 scores 75.9 and 59.5. The best trained verifier, DeepSWE, scores 66.7 and 62.9.",
+   "limits": "Needs a reference (golden) patch; without one, performance would be worse (inferred by note author).",
+   "candidates": [
+    "adversarial-review-gain-at-4x-tokens",
+    "trained-verifier-below-pass-at-k",
+    "same-model-self-review-no-gain",
+    "otter-fail-to-pass-and-cost",
+    "few-shot-method-split-by-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Verification questions add little: verifier AUC is 78.3 with no questions and 81.0 with four; six and eight questions are worse. Most of the gain comes from training, not exploration.",
+   "quote": "AUC is 78.3 with no questions and 81.0 with four. Six and eight questions are worse.",
+   "limits": "Attribution of gain to training rather than exploration is inferred from the numbers.",
+   "candidates": [
+    "three-week-history-window-best",
+    "prm-search-exploits-verifier",
+    "exploration-prompt-gain-faded-on-newer-model",
+    "training-on-blind-rejects-collapsed",
+    "verifier-termination-gain-model-dependent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Verifier-filtered SFT scored 60.6 vs 60.0 for env-based SFT; verifier RL 62.0 vs 62.4 for test-execution RL; unfiltered 16K SFT (58.8) was worse than the base model (59.6).",
+   "quote": "Dockerless-filtered SFT scores 60.6 against 60.0 for env-based SFT. Dockerless RL scores 62.0 against 62.4 for test-execution RL. Unfiltered 16K SFT (58.8) is worse than the base model (59.6).",
+   "limits": null,
+   "candidates": [
+    "trained-compaction-raised-resolve",
+    "prm-search-exploits-verifier",
+    "recorded-deps-blind-spots",
+    "merge-base-diff-empty-on-main",
+    "shard-setup-cut-to-40s"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Execution-based training still beats the static LLM verifier by 7 on Rust and 13 on C, attributed to compiler feedback: execution signal matters most where static reading is weakest.",
+   "quote": "env-based training still wins by 7 on Rust and 13 on C. The authors put this down to compiler feedback, so execution signal matters most where static reading is weakest.",
+   "limits": null,
+   "candidates": [
+    "quality-loop-plateaus-by-turn-four",
+    "zero-feedback-and-seed-reset-controls",
+    "delivery-verifier-blocked-spread-hacks",
+    "dynamic-repair-feedback",
+    "run-the-change-to-verify"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The question-answer verifier adds 41 to 180 s per rollout against a 2308 s rollout, about 7% of the time.",
+   "quote": "the verifier adds 41 to 180 s against a 2308 s rollout, about 7% of the time.",
+   "limits": null,
+   "candidates": [
+    "search-read-fewer-tokens-than-full-context",
+    "rubric-cost-below-agent-tests",
+    "steer-stalls-with-questions",
+    "playbook-beat-prompt-optimizer",
+    "reader-answers-clustered-per-question"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A noisy LLM verifier (AUC around 81) is good enough to rank many trajectories in aggregate but not to gate individual cases; prefer deterministic grading wherever execution is cheap.",
+   "quote": "AUC 81 is good enough to rank 16K trajectories in aggregate, but not as a per-case gate.",
+   "limits": "Note author's judgement, not tested in the paper.",
+   "candidates": [
+    "gate-only-when-checks-pay",
+    "training-on-blind-rejects-collapsed",
+    "confidence-from-outcome-records",
+    "interquartile-mean-aggregate",
+    "round-trip-spec-grading"
+   ]
+  }
+ ],
+ "none_reason": null
+}

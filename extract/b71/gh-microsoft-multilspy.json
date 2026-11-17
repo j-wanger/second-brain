@@ -1,0 +1,79 @@
+{
+ "source": "notes/items/gh-microsoft-multilspy.md",
+ "in_scope": true,
+ "summary": "A study of microsoft/multilspy, a Python LSP client library built for monitor-guided decoding, and what its mechanisms suggest for agent tooling.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Expose a language server's definition, references, hover and symbol queries to an LLM tool as semantic code navigation instead of grep; unmeasured here.",
+   "quote": "multilspy hides that behind six calls: definition, references, completions, document symbols, hover, workspace symbol.",
+   "limits": "Benefit unmeasured; note infers a language server is likely overkill for small modules.",
+   "candidates": [
+    "on-request-definition-lookup",
+    "grep-beat-lsp-on-renames",
+    "forced-semantic-tool-hurt",
+    "lsp-gain-tracks-grep-false-positives",
+    "language-server-silently-partial",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Produce a code-blind test designer's interface view deterministically from code: dump exported symbols with signatures and doc comments but no bodies, rather than hand-writing it.",
+   "quote": "A `documentSymbol` plus `hover` dump of a module's exports gives signatures and JSDoc without bodies. That is a deterministic, code-derived way to produce the interface view, rather than a hand-written one.",
+   "limits": "Inferred, unmeasured.",
+   "candidates": [
+    "extract-interface-by-outline",
+    "docstring-stub-for-test-designer",
+    "hidden-body-placeholders",
+    "checker-sees-intent-not-code",
+    "interface-hints-for-hidden-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop a child process with an escalating ladder: send a shutdown request and wait, then terminate, then kill the whole process tree, each step with a timeout.",
+   "quote": "a careful shutdown (shutdown request with a 30 s wait, then terminate, then kill the process tree)",
+   "limits": null,
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "guarded-process-tree-kill",
+    "per-test-hang-watchdog",
+    "session-supervisor-restarts-and-reaps"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A call to a child server that awaits a reply with no timeout lets one hung server hang the caller; every request path needs its own timeout.",
+   "quote": "The async API has no per-request timeout. A hung server hangs the caller; use the sync wrapper with a timeout, or add one.",
+   "limits": "Observed in code design, not measured.",
+   "candidates": [
+    "per-test-hang-watchdog",
+    "multi-source-liveness",
+    "heartbeat-hang-limit-scaled-to-job",
+    "off-machine-dead-mans-switch"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Startup assertions on exact capabilities of a pinned tool version make the integration break on any upgrade; pinning keeps it stable.",
+   "quote": "The capability assertions in each `start_server` (for example the exact TypeScript completion trigger characters) break when the server version changes. The pinned versions keep this stable, but any upgrade can crash startup.",
+   "limits": null,
+   "candidates": [
+    "pin-metric-tool-version",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A navigation-only tool that discards diagnostics cannot serve as a compile or type-check feedback signal; use a dedicated checker for that.",
+   "quote": "It drops them, so it cannot serve as a \"does this compile\" feedback signal for the builder",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "run-the-change-to-verify"
+   ]
+  }
+ ],
+ "none_reason": null
+}

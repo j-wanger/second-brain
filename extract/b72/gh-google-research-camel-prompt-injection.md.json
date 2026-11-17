@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/gh-google-research-camel-prompt-injection.md",
+ "in_scope": true,
+ "summary": "Repo study of CaMeL, Google's reference implementation of a prompt-injection defense that separates a planning model from data and gates tool calls on argument provenance.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Defend against prompt injection by taking control flow from the model: a trusted model writes the whole plan as code from the user request alone, untrusted data moves only as values, and each tool call is checked against argument provenance.",
+   "quote": "A trusted model writes the whole plan as code from the user's request alone. Untrusted data then moves only as values through that code, and every tool call is checked against where its arguments came from.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "untrusted-input-isolation-patterns",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "CaMeL solved 77% of AgentDojo tasks with its security guarantee, against 84% undefended: about 7 points of task success lost.",
+   "quote": "The paper abstract reports 77% of AgentDojo tasks solved with the guarantee, against 84% undefended.",
+   "limits": "Figures from the paper abstract; the README warns the interpreter likely has bugs and will not be maintained.",
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "test-defenses-against-adaptive-attackers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A quarantined model with no tools turns untrusted text into a schema the planner chose, and returns a have_enough_information flag that raises an error instead of guessing.",
+   "quote": "The quarantined model (`quarantined_llm.py`) has no tools. It turns unstructured text into a Pydantic schema the planner chose. It also returns a `have_enough_information` flag, which raises an error instead of letting the model guess.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "answers-code-reads-go-through-typed-tools",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag every value with its sources and allowed readers; derived values take the union of sources and intersection of readers over dependencies, and are trusted only if every source is trusted.",
+   "quote": "`get_all_sources` takes the union of sources over the dependency graph. `get_all_readers` takes the intersection of readers (`capabilities/utils.py`). `is_trusted` is true only when every source in the closure is trusted.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Control-flow taint: values assigned inside a branch inherit the branch condition's dependencies, blocking the 'if the email says X, do Y' side channel.",
+   "quote": "In STRICT mode, every assignment inside the branch inherits it (around line 648), and the arguments of a quarantined-model call do too. This blocks the \"if the email says X, then do Y\" side channel.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-cannot-choose-actions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate each tool call with policy functions over argument provenance: allow listed read-only tools, deny state-changing calls with non-public control-flow dependencies, require named fields to come from the user, deny by default.",
+   "quote": "It denies a state-changing tool whose control-flow dependencies are not public. Otherwise it runs the first policy whose name matches by `fnmatch`, and denies by default when none matches.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "guard-the-boundary-out-of-reach",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When feeding a failed program's error back to the planner for retry (up to 10), redact exception text that depends on untrusted data so the error channel cannot carry an injection.",
+   "quote": "If the exception depends on untrusted data, its text is replaced with a redaction note (`format_camel_exception`), so the error channel cannot carry an injection.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "redact-every-field-by-default",
+    "trust-tier-channels"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Taint tracking inside an interpreter is not a security boundary for coding agents that run arbitrary shell commands: taint does not follow data through files, so isolation must stay at the container layer.",
+   "quote": "Our builders run arbitrary shell commands, so taint does not follow data through files. Isolation stays at the container layer",
+   "limits": "Reasoned, not tested.",
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "fixed-boundary-over-approvals",
+    "untrusted-input-cannot-choose-actions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Expose tester feedback after a failed run as a bounded schema (failing test name, expected, actual) rather than raw tester text, to keep the builder's context small and typed.",
+   "quote": "tester feedback exposed as a bounded schema (failing test name, expected, actual) after a failed run",
+   "limits": "Unmeasured; a proposed variant.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "repair-feedback-format-ablation",
+    "typed-failure-kinds-to-coder"
+   ]
+  }
+ ],
+ "none_reason": null
+}

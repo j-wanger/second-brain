@@ -1,0 +1,95 @@
+{
+ "source": "notes/items/gh-mskelton-eslint-plugin-playwright.md",
+ "in_scope": true,
+ "summary": "A study of eslint-plugin-playwright, a linter that statically catches test-quality anti-patterns, mapped to grading agent-written tests.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run a small fixed lint rule set over agent-written tests before mutation grading (no assertions, conditional expects, focused or skipped tests, identical titles) as a cheap deterministic quality signal.",
+   "quote": "Run a small fixed rule set over the agent's test file before mutant grading: expect-expect, no-conditional-expect, no-standalone-expect, valid-expect, no-focused-test, no-skipped-test, no-identical-title.",
+   "limits": "Unmeasured; Playwright-specific rules do not transfer to unit tests.",
+   "candidates": [
+    "lint-tests-that-check-nothing",
+    "classify-test-assertions-by-ast",
+    "agent-tests-observe-not-assert",
+    "test-smell-syntactic-rules"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Record a new static quality check on agent output as a reported column, not a hard gate, until measured against bug-finding; a test breaking a style rule can still catch bugs.",
+   "quote": "Do not make lint a hard fail on T-track output before measuring. A test that breaks a style rule can still catch mutants, and gating would hide that.",
+   "limits": null,
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "gate-only-when-checks-pay",
+    "trial-metric-passively-first"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Never autofix agent output before grading it: the grade would then measure the fixer, not the agent.",
+   "quote": "Do not apply autofix to agent output before grading. It would grade our fix, not the agent's work.",
+   "limits": null,
+   "candidates": [
+    "score-final-state",
+    "check-the-scoring-instrument",
+    "harden-grader-against-agent-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep fixes that change meaning as suggestions rather than autofixes, so a tool never silently alters what code asserts.",
+   "quote": "offers `toBeVisible()` only as a suggestion because it changes the assertion's meaning.",
+   "limits": null,
+   "candidates": [
+    "show-machine-fix-to-who-acts",
+    "lint-message-names-the-fix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build many small checks on one shared classifier: one parser classifies every call (test, hook, expect, ...) and each rule asks it, instead of each rule matching names itself.",
+   "quote": "Every rule asks this one classifier instead of matching names itself.",
+   "limits": null,
+   "candidates": [
+    "fix-the-class-at-a-shared-point",
+    "classify-test-assertions-by-ast"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed lint violations back to the test-writing agent after its first lint run, as deterministic feedback at zero model cost.",
+   "quote": "exposed absent / at start / after an event (after the first lint run, feed the violations back). This is the same shape as the B-track tester-feedback idea, but with zero model cost.",
+   "limits": "Unmeasured gene proposal.",
+   "candidates": [
+    "regression-feedback-after-first-edit",
+    "lint-feedback-hurt-open-models",
+    "rules-as-checks-beat-missable-prose",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An assertion that can never fail (e.g. a locator checked for truthiness) kills no mutants; static detection of vacuous asserts may explain zero-kill tests.",
+   "quote": "A test with a vacuous assert kills nothing. Inferred: lint findings could explain why some tests score zero",
+   "limits": "Inferred, unmeasured.",
+   "candidates": [
+    "lint-tests-that-check-nothing",
+    "catch-needs-assertion-failure",
+    "passing-llm-assertions-weak-kill"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Stylistic rules add noise that does not predict bug-finding; measure which rules correlate with kills before adopting a full rule set.",
+   "quote": "Stylistic rules (consistent-spacing, prefer-lowercase-title, prefer-hooks-in-order) add noise that does not predict bug-finding. Measure which rules correlate with kills first.",
+   "limits": "Stated, not measured.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "trial-metric-passively-first"
+   ]
+  }
+ ],
+ "none_reason": null
+}

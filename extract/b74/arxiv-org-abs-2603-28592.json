@@ -1,0 +1,119 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-28592.md",
+ "in_scope": true,
+ "summary": "Large-scale study of 302.6K AI-attributed commits in 6,299 repos: lint/Semgrep issues introduced by AI coding tools and whether they survive to HEAD.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Of 484K issues AI commits introduced, 89.3% were smells, 6.0% correctness and 4.7% security; 9.1% of commits introduced at least one, from 7.5% (Copilot) to 14.8% (Gemini).",
+   "quote": "484K introduced issues: 89.3% smells, 6.0% correctness, 4.7% security. 9.1% of commits introduce at least one, ranging from 7.5% (Copilot) to 14.8% (Gemini).",
+   "limits": "Issue validity precision 85.9%; only commits with explicit AI trailers included.",
+   "candidates": [
+    "fix-rounds-breed-next-findings",
+    "count-introduced-static-findings",
+    "merged-agent-fixes-add-static-issues",
+    "secret-judge-flags-mostly-not-genuine",
+    "rewrite-foreign-spec-flips-by-agent",
+    "security-commits-rarely-cut-scanned-risk"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Undefined variable or reference made up 23,856 of 28,931 correctness issues: code locally plausible but inconsistent with its context.",
+   "quote": "Undefined variable or reference is 23,856 of 28,931 correctness issues. That is the \"locally plausible, inconsistent with context\" failure.",
+   "limits": null,
+   "candidates": [
+    "reference-code-helped-only-thin-docstrings",
+    "fix-rounds-breed-next-findings",
+    "test-feedback-alone-made-agent-timid",
+    "test-asserts-its-own-precondition",
+    "isolation-closed-answer-access",
+    "memory-replay-caused-idle-loop"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "AI commits fixed slightly more smells than they introduced (439,817 vs 432,748) but introduced more correctness and security issues than they fixed, about 1.5x for security.",
+   "quote": "AI commits fixed slightly more smells than they introduced (439,817 vs 432,748). They introduced more correctness and security issues than they fixed, about 1.5x more for security.",
+   "limits": "The fixed rule counts any disappeared pre-commit issue, including on deleted code, likely inflating fix counts.",
+   "candidates": [
+    "count-introduced-static-findings",
+    "fix-turns-introduce-new-findings",
+    "fix-rounds-breed-next-findings",
+    "merged-agent-fixes-add-static-issues",
+    "tutorial-skills-cost-without-gain",
+    "security-commits-rarely-cut-scanned-risk"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "22.7% of tracked AI-introduced issues survive at HEAD; survival by age cohort is not monotonic (19.4% to 28.2%).",
+   "quote": "22.7% of tracked issues survive at HEAD. Survival by age cohort is not monotonic, ranging from 19.4% to 28.2%.",
+   "limits": "Survival label about 85% accurate; no human-only baseline, so not comparative.",
+   "candidates": [
+    "half-life-tool-output-view",
+    "violation-tracks-rule-survival",
+    "fix-rounds-breed-next-findings",
+    "measure-tool-benefit-not-perceived",
+    "cap-persisted-output-head-tail",
+    "code-survival-label"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attribute static-analysis issues to a commit differentially: lint changed files before and after; an unmatched after-issue counts as introduced only on a changed line; match by same rule and message at a nearby line.",
+   "quote": "An issue with the same rule and message at a nearby line counts as matched. An unmatched \"after\" issue counts as introduced only when it sits on a changed line.",
+   "limits": "Every unmatched before-issue counts as fixed, which inflates fixes.",
+   "candidates": [
+    "count-introduced-static-findings",
+    "search-lists-files-with-counts",
+    "prose-rule-moved-nothing",
+    "merged-agent-fixes-add-static-issues",
+    "scan-commit-metadata-too",
+    "chained-diffs-name-modifying-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Track the same finding across revisions with a scored matching ladder (exact line text 1.0, similar text 0.92, same message 0.84, context fingerprint 0.75, nearby 0.62), threshold 0.60, greedy one-to-one.",
+   "quote": "Exact line text scores 1.0, and line text with difflib similarity of at least 0.82 scores 0.92. Same message with similar text scores 0.84.",
+   "limits": "Survival classification 84.8% accuracy on 99 labelled issues.",
+   "candidates": [
+    "finding-fingerprint-tuple",
+    "reminder-into-model-context",
+    "diff-view-from-two-builds",
+    "selective-retrieval-same-quality-faster",
+    "evolved-harness-named-benchmark-tasks",
+    "input-controls-stopped-faults"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attribute commits to AI tools by matching actor login, author email, author name and Co-authored-by trailers; a 100-commit sample gave 99/99 verifiable commits correct.",
+   "quote": "matched against rules on actor login, author email, author name and `Co-authored-by` trailers.",
+   "limits": "Misses AI commits without explicit trailers; Claude counts helped by default Co-Authored-By lines.",
+   "candidates": [
+    "email-push-block-tip-only",
+    "agent-coauthored-commits-secret-rate",
+    "allowlisted-commit-identity",
+    "hand-audit-automatic-matcher",
+    "guard-blind-to-metadata",
+    "pin-every-input-to-a-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score agent runs on lint issues introduced on their changed lines, weighting correctness and security rules and ignoring smells, as a secondary column beside hidden tests.",
+   "quote": "Weight correctness and security rules (undefined reference, no-dupe-keys, redeclare, shell or child_process) and ignore smells.",
+   "limits": "Inferred proposal; unmeasured whether it separates variants that tests rate equal.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "trajectory-span-checks",
+    "unique-line-coverage-score",
+    "removable-lines-in-passing-patches",
+    "fix-rounds-breed-next-findings",
+    "check-ranking-by-order"
+   ]
+  }
+ ]
+}

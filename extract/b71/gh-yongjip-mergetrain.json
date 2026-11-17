@@ -1,0 +1,119 @@
+{
+ "source": "notes/items/gh-yongjip-mergetrain.md",
+ "in_scope": true,
+ "summary": "Study of mergetrain, a small local merge-queue tool that gates the combined result of several worktree agents' branches before an approved atomic push.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When parallel agents each pass their own tests, nobody has tested the combination; gate the merged tree of the exact enqueued SHAs before pushing.",
+   "quote": "Each branch passes its own tests, but nobody tests the combination or owns the push.",
+   "limits": "Unmeasured rationale.",
+   "candidates": [
+    "merge-tree-pair-replay",
+    "full-suite-once-on-merge-commit",
+    "green-on-main-keeps-queue-head",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail-closed path-scoped gates: skip a gate only when the diff from captured base to exact SHA succeeds and no changed path matches; if the diff fails or base is unknown, run every gate; keep cross-cutting checks unscoped.",
+   "quote": "It is skipped only when `git diff --name-status` from the captured base to the exact SHA succeeds and no path matches. If the diff fails or the base is unknown, every gate runs",
+   "limits": null,
+   "candidates": [
+    "coverage-selection-with-safety-rules",
+    "empty-selection-is-not-green",
+    "rule-based-test-selection",
+    "selector-push-and-empty-diff-fixture"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a failed combined gate, bisect subsets on the same base to a minimal failing set; each member must pass alone before blocking it as a semantic conflict; a full-set pass on reassembly counts as flaky.",
+   "quote": "Each member must pass alone before the set is blocked as a \"semantic conflict\". If the full set passes on re-assembly, the failure is treated as flaky and nobody is blamed.",
+   "limits": null,
+   "candidates": [
+    "flake-aware-beat-bisection",
+    "verify-culprit-verdicts-by-rerun",
+    "blame-change-twice-with-pass-without"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rerun before blame: when CI is red, rerun the failing job once on the same SHA; if it passes, record a flake on that test and do not send the change back.",
+   "quote": "re-run the failing job once on the same SHA. If it passes, record a flake on that test and do not send the lane back.",
+   "limits": "Proposed by note author; benefit unmeasured.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "half-pass-earns-flake-mark",
+    "retry-once-suppress-with-expiry",
+    "only-deterministic-checks-resume-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Clean-tree tripwire before push: HEAD must equal the gated SHA and the worktree must be clean, or the push is blocked.",
+   "quote": "after gating, HEAD must equal the gated SHA and the worktree must be clean, or the push is blocked",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "approval-names-head-sha",
+    "superseded-tip-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Approval binds base, head and tree SHAs plus gate-policy and environment hashes; reusing a validation requires all to match.",
+   "quote": "Approval binds base, head and tree SHAs plus gate-policy and environment hashes; reuse needs all to match",
+   "limits": null,
+   "candidates": [
+    "reuse-pass-only-at-identical-inputs",
+    "approval-names-head-sha",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A lease-token runner lock so a stale runner cannot write results.",
+   "quote": "SQLite with a lease-token runner lock, so a stale runner cannot write results",
+   "limits": null,
+   "candidates": [
+    "fenced-lease-writes",
+    "claim-task-by-lock-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Collapse internal states into five operator buckets (Waiting, Running, Ready, Attention, Done) and return one next safe command.",
+   "quote": "internal states collapse into Waiting, Running, Ready, Attention and Done. `plan_next_action` returns one next safe command",
+   "limits": null,
+   "candidates": [
+    "block-message-names-next-action",
+    "windowed-view-with-state-line"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one pilot the parallel gain vanished at integration: about 8m46s to full check with plain git versus 11m34s with the tool; a recovery hint named a removed flag; recovery round-trips, not gate speed, were the fix target.",
+   "quote": "The parallel gain vanished in integration: about 8m46s to full check with plain git, 11m34s with mergetrain. A recovery hint named a removed flag",
+   "limits": "One run, report in Korean; the authors say it is one run.",
+   "candidates": [
+    "interim-gain-vanished",
+    "block-message-names-next-action",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A refusal remedy that names a missing command costs more than a slow check; remedies printed by refusals should be checked like documentation.",
+   "quote": "a remedy naming a missing command costs more than a slow check.",
+   "limits": "Inferred from one pilot.",
+   "candidates": [
+    "block-message-names-next-action",
+    "denial-reason-next-step-lifted-compliance",
+    "hook-install-doctor"
+   ]
+  }
+ ],
+ "none_reason": null
+}

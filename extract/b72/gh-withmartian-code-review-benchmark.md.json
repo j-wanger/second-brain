@@ -1,0 +1,90 @@
+{
+ "source": "notes/items/gh-withmartian-code-review-benchmark.md",
+ "in_scope": true,
+ "summary": "Repo study of Martian's Code Review Bench, an offline gold-set benchmark and an online developer-fix benchmark for scoring AI code review tools with LLM judges.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Any fixed gold set is incomplete: a real bug the annotators missed scores as a false positive. Sample unmatched findings before counting them as false positives, and investigate when several strong tools agree against the gold set.",
+   "quote": "Their docs admit a fixed gold set scores a real bug the annotators missed as a false positive.",
+   "limits": null,
+   "candidates": [
+    "judged-false-positives-often-real",
+    "label-independent-of-compared-systems",
+    "ground-truth-from-human-confirmed-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split each review into candidate issues (inline comments as-is, summaries split by an LLM), then group duplicates defined as 'a single code change would fix both', keeping separate when in doubt.",
+   "quote": "Duplicates are defined as \"a single code change would fix both\". The prompt says \"when in doubt, keep separate\".",
+   "limits": null,
+   "candidates": [
+    "one-to-one-finding-matching",
+    "flag-only-fixable-introduced-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge every golden comment against every candidate at temperature 0 on 'the SAME underlying issue'; a match spreads to duplicate siblings so they are not false positives; a failed judge call is an error, not a miss.",
+   "quote": "A match spreads to the candidate's duplicate siblings, so a duplicate is not counted as a false positive. A failed call is recorded as an error, not a miss.",
+   "limits": "N x M pairwise calls: 173 golden comments times every candidate means thousands of calls per tool.",
+   "candidates": [
+    "two-stage-judge-matched-single",
+    "one-to-one-finding-matching",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score reviewers under category profiles (Strict, Core, All); a match outside the active profile is neutral, and the default F-beta with beta 2 weighs recall more.",
+   "quote": "A match to a golden comment outside the active profile is \"matched-excluded\", neither rewarded nor penalized. The default is F-beta with beta 2, so recall weighs more.",
+   "limits": null,
+   "candidates": [
+    "reviewer-f1-hid-opposite-profiles",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The README says the top 5 code review tools match across three judge models.",
+   "quote": "The README says the top 5 tools match across three judges.",
+   "limits": "README claim; not checked in the note.",
+   "candidates": [
+    "multi-family-jury-agreed",
+    "judge-criteria-over-judge-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Online ground truth for review bots: what the developer fixed in commits after the bot's review, matched to bot findings by LLM prompts to get per-PR precision and recall.",
+   "quote": "Ground truth is what the developer fixed in commits after the bot's review.",
+   "limits": "Treats 'developer changed it' as 'real issue'; misreads ignored but valid flags, as their docs admit.",
+   "candidates": [
+    "checks-judged-by-action",
+    "ground-truth-from-human-confirmed-bugs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A judge that lets one candidate match several golden comments, each adding a true positive, and ignores its own confidence can lift precision for broad comments; cap each candidate at one match.",
+   "quote": "One candidate can match several golden comments and add a true positive for each. That can lift precision for broad comments.",
+   "limits": "Whether this changes rankings is inferred, not measured.",
+   "candidates": [
+    "one-to-one-finding-matching",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not use an LLM judge where deterministic ground truth such as planted bugs or holdout tests exists; a judge adds variance and cost for nothing.",
+   "quote": "Avoid an LLM judge where we have deterministic ground truth.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "planted-ground-truth"
+   ]
+  }
+ ],
+ "none_reason": null
+}

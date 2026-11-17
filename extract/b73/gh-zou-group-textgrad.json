@@ -1,0 +1,74 @@
+{
+ "source": "notes/items/gh-zou-group-textgrad.md",
+ "in_scope": true,
+ "summary": "Repo study of TextGrad, which optimizes text in LLM pipelines using LLM critiques as textual gradients.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Split critique from rewrite: the critic LLM criticizes one tagged span and is told not to propose a new version; a separate optimizer call writes the rewrite.",
+   "quote": "It is told \"DO NOT propose a new version\", which splits critique from rewrite.",
+   "limits": null,
+   "candidates": [
+    "eval-agent-critiques-tools",
+    "critic-sees-end-state-only",
+    "review-patch-and-test-separately"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each optimizable text carries a role description; the authors claim it has a large effect on optimization performance.",
+   "quote": "The docstring says the role description \"has a huge impact on the optimization performance\".",
+   "limits": "Authors' claim; unmeasured in the note.",
+   "candidates": [
+    "recall-block-labelled-historical",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the optimizer its last N feedbacks (gradient memory); a momentum variant shows past values and says similar feedback across steps means changes are insufficient.",
+   "quote": "A momentum variant shows past values and says \"similar feedbacks across steps suggest the changes are insufficient\".",
+   "limits": null,
+   "candidates": [
+    "mutation-reads-the-population",
+    "search-memory-as-tested-factors",
+    "edit-ledger-for-proposer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prompt tuning by greedy hill-climbing: batches of three examples per step, one candidate, and restore the old prompt if validation accuracy falls.",
+   "quote": "if validation accuracy falls, the old prompt is restored. That is greedy hill-climbing with one candidate per step.",
+   "limits": "Note argues tiny batches and single-candidate greedy search overfit and lack an archive (unmeasured).",
+   "candidates": [
+    "search-from-an-archive",
+    "weighted-parents-and-bandit-beat-greedy",
+    "revert-edit-on-suite-drop",
+    "zero-seed-stalls-greedy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test-time code repair: run code on given unit tests, have an LLM say for each failed test why it did not pass, feed that to the rewriter for a fixed number of iterations, stop early when all pass.",
+   "quote": "the test output feeds an LLM loss told \"for each failed test say 'The code did not pass this test because...'\", and the optimizer rewrites the code for a fixed number of iterations. Early stop when all tests pass.",
+   "limits": "No clean ablation against raw test output (inferred).",
+   "candidates": [
+    "feedback-names-the-failure",
+    "self-debug-test-feedback-gains",
+    "refine-to-green-overfits",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "TextGrad reported modest gains on LeetCode Hard completion and GPQA/BBH prompt tuning over zero-shot and CoT baselines.",
+   "quote": "Paper results (from memory of the paper, unverified this pass): modest gains on LeetCode Hard completion and GPQA/BBH prompt tuning over zero-shot and CoT baselines.",
+   "limits": "From memory of the paper, unverified; no numbers given.",
+   "candidates": [
+    "prompt-search-null-on-strong-reasoners",
+    "self-debug-test-feedback-gains"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,72 @@
+{
+ "source": "notes/items/kentcdodds-com-blog-testing-implementation-details.md",
+ "in_scope": true,
+ "summary": "Practitioner blog post arguing tests should exercise code the way its users do, not its implementation details.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Tests coupled to implementation details fail on harmless refactors and pass on broken wiring; tests that resemble how the software is used give more confidence.",
+   "quote": "\"The more your tests resemble the way your software is used, the more confidence they can give you.\"",
+   "limits": "One practitioner's argument with one worked example; no measurements; mocking and lower-level tests still allowed.",
+   "candidates": [
+    "audit-tasks-by-defect-class",
+    "green-steps-or-the-agent-cheats",
+    "rerun-failures-on-same-code",
+    "recall-precision-for-patches",
+    "real-faults-mostly-coupled-to-mutants"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Worked example: renaming internal state broke a state-reading test while the app worked, and a miswired click handler broke the app while the test passed.",
+   "quote": "False positive: changing the click handler to a bound method breaks the app, but the test still passes.",
+   "limits": "Single illustrative example, not a measurement.",
+   "candidates": [
+    "prompt-guards-left-resolve-flat",
+    "medium-effort-reported-partial-fix",
+    "intent-tester-missed-exact-contract",
+    "reflect-failures-and-successes-apart",
+    "one-example-halved-repair-tries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Choose what to test by finding the untested code whose breakage hurts most, naming its users, writing manual steps from their view, then automating those steps.",
+   "quote": "Write manual test steps from that user's point of view.",
+   "limits": null,
+   "candidates": [
+    "block-before-delete",
+    "retired-reference-trace-rule",
+    "function-body-raised-test-pass-rate",
+    "debug-majority-execution-result",
+    "material-finding-test-for-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure implementation coupling: a test that fails on a correct alternate implementation is coupled to one implementation's details.",
+   "quote": "a test that fails on a correct alternate implementation is coupled to one implementation's details.",
+   "limits": null,
+   "candidates": [
+    "designer-self-runs-on-one-correct-impl",
+    "spec-written-suites-failed-correct-code",
+    "reference-run-oracles-to-coverage",
+    "passing-rewrites-as-valid-alternatives",
+    "fault-family-brief"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A separate tester agent should test the builder's work only through its public interface; tests on internal names give false-negative feedback on every refactor.",
+   "quote": "the tester agent should test through the builder's public interface only, never internal names. Otherwise it gives the builder false-negative feedback on every refactor.",
+   "limits": "Inferred by the note author; unmeasured.",
+   "candidates": [
+    "tester-without-interface-contract-failed",
+    "checker-sees-intent-not-code",
+    "verifier-holds-termination",
+    "interface-hints-for-hidden-tests",
+    "extract-interface-by-outline"
+   ]
+  }
+ ]
+}

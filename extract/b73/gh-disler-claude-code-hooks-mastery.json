@@ -1,0 +1,87 @@
+{
+ "source": "notes/items/gh-disler-claude-code-hooks-mastery.md",
+ "in_scope": true,
+ "summary": "Repo study of a teaching repo showing every Claude Code hook event plus a planner/builder/read-only-validator team pattern with hook-run checks.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Scope PostToolUse hooks to the builder agent: after each Write or Edit, lint and type-check only the edited file and return a block decision with the error so the agent sees it at once.",
+   "quote": "They lint only the edited `.py` file and return `{\"decision\":\"block\",\"reason\":...}` so the agent sees the error at once.",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "regression-feedback-after-first-edit",
+    "feedback-names-the-failure",
+    "rules-as-checks-beat-missable-prose"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make a validator agent read-only by config (disallowedTools Write, Edit, NotebookEdit), not by prompt.",
+   "quote": "`.claude/agents/team/validator.md` sets `disallowedTools: Write, Edit, NotebookEdit`, so it can only read.",
+   "limits": null,
+   "candidates": [
+    "supervisor-denied-write-tools",
+    "independent-verifier",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A Stop hook checks the newest spec file holds each required heading and, on a miss, tells the agent exactly what to add and not to stop.",
+   "quote": "On a miss, the error message tells the agent exactly what to add and says \"Do not stop\".",
+   "limits": null,
+   "candidates": [
+    "stop-hook-lint-loop",
+    "feedback-names-the-failure",
+    "validate-report-before-return"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Read in code, a Stop-time validator signals failure with exit 1 and result block, which the host's contract does not treat as blocking, so the gate probably never blocks; a gate needs a test proving it blocks.",
+   "quote": "So this check probably never blocks. I did not run it.",
+   "limits": "Inferred from reading code; not run.",
+   "candidates": [
+    "check-agent-config-in-code",
+    "replay-real-payloads-through-guard",
+    "deny-silently-discarded-by-harness",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A PreToolUse guard blocking rm -rf and .env access exits 0 on all errors, so it fails open.",
+   "quote": "All errors exit 0, so the guard fails open.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "missing-hook-script-denies-everything",
+    "hook-shim-fails-open-when-missing"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Regex command guards (rm -rf, .env patterns) are easy to bypass and can block normal work; isolation is preferred over scanning shell commands.",
+   "quote": "Regex command guards such as the rm and .env patterns. They are easy to bypass and can block normal work, and the guard fails open on any exception.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "os-guard-beat-tool-layer-guards",
+    "git-bypass-blocklist-leaves-routes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log hook calls as append-only JSONL rather than reading and rewriting one JSON array per call, whose cost grows with the log and loses entries under parallel agents.",
+   "quote": "Logging by reading and rewriting one JSON array per call. The cost grows with the log, and two parallel agents can lose entries. Append-only JSONL is the simple fix.",
+   "limits": null,
+   "candidates": [
+    "gate-audit-line-per-call",
+    "per-check-run-log",
+    "append-only-memory"
+   ]
+  }
+ ],
+ "none_reason": null
+}

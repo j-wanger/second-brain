@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-11078.md",
+ "in_scope": true,
+ "summary": "Paper study of CR-Bench, a benchmark scoring AI code review agents on both defect recall and the usefulness/noise of their comments.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Pushing a code-review agent to find more bugs raises recall but lowers signal-to-noise; developers abandon review bots when most comments are noise, so judge reviewers on noise too.",
+   "quote": "pushing a reviewer to find more bugs raises recall but lowers the signal-to-noise ratio, and smaller models collapse under that push.",
+   "limits": null,
+   "candidates": [
+    "agent-review-precise-pipeline-broad",
+    "reviewer-f1-hid-opposite-profiles",
+    "high-recall-reviewer-mostly-unmatched",
+    "second-review-pass-gain-shrank-on-strong-model",
+    "merged-finder-passes-doubled-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reflexion-style 'find what you missed' rounds vs single-shot review: GPT-5.2 recall 27.0% to 32.8%, usefulness 83.6% to 66.1%, SNR 5.11 to 1.95; GPT-5-mini recall 18.4% to 27.6%, SNR 2.89 to 0.91.",
+   "quote": "GPT-5.2: single-shot recall 27.0%, usefulness 83.6%, SNR 5.11; Reflexion recall 32.8%, usefulness 66.1%, SNR 1.95. GPT-5-mini: single-shot recall 18.4%, SNR 2.89; Reflexion recall 27.6%, SNR 0.91.",
+   "limits": "One run per cell, no variance or significance test, n=174; LLM judge with no agreement check; the Reflexion prompt deliberately biases toward keeping doubtful findings.",
+   "candidates": [
+    "second-review-pass-gain-shrank-on-strong-model",
+    "blind-spot-grows-with-maker",
+    "discriminating-tester-lifts-selection",
+    "self-tooling-hurt-weak-models",
+    "adversarial-review-gain-at-4x-tokens"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score review comments three ways (bug hit, valid suggestion, noise) and report usefulness and signal-to-noise alongside recall.",
+   "quote": "Metrics: recall, precision (hits over all comments), usefulness ((hits + valid) over all), and SNR ((hits + valid) over noise).",
+   "limits": "Judge is an LLM with no reported agreement check.",
+   "candidates": [
+    "outdated-rate-from-version-control",
+    "judges-agree-direction-not-level",
+    "score-pool-and-delivered-apart",
+    "ground-truth-from-human-confirmed-bugs",
+    "review-agents-found-a-third-of-known-defects"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a code-review benchmark from issue-fix data: git blame the lines a fix removed to find the bug-introducing commit, map it to one PR, and keep bugs detectable in review.",
+   "quote": "Run git blame on the lines the fix removed, find the commits that added them, and map each commit to one PR through the GitHub API.",
+   "limits": null,
+   "candidates": [
+    "ground-truth-from-human-confirmed-bugs",
+    "flake-impact-score-auto-issue",
+    "unscoped-review-loop-found-old-bugs",
+    "small-diffs-for-review",
+    "split-task-payload-by-side"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Review-agent recall on memory bugs was zero for all agents; recall was highest on high-severity bugs; precision against the single gold bug was 3-5% everywhere.",
+   "quote": "Precision against the single gold bug is 3-5% everywhere. Recall on memory bugs is zero for all agents; recall is highest on high-severity bugs.",
+   "limits": "Gold set has one bug per PR, so precision mostly measures gold incompleteness.",
+   "candidates": [
+    "high-recall-reviewer-mostly-unmatched",
+    "bug-recall-falls-with-trigger-difficulty",
+    "testers-split-aggressive-conservative",
+    "pooled-auc-hides-small-pr-precision",
+    "reviewer-f1-hid-opposite-profiles"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Reviewers miss defects whose needed knowledge lives outside the diff; give reviewers the intent and interface, not just the diff.",
+   "quote": "Recall dropped where the needed knowledge lived outside the diff (usability, functional suitability).",
+   "limits": null,
+   "candidates": [
+    "docstring-stub-for-test-designer",
+    "reviewers-find-functional-not-evolutionary",
+    "reviewer-bots-missed-most-runtime-defects",
+    "stacked-default-reviewers-added-little",
+    "patch-only-review-accepts-omissions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Report a noise rate beside a catch rate when scoring generated tests or reviews, so a variant winning by volume of brittle output is visible.",
+   "quote": "The borrowable idea is to report a noise rate beside the catch rate.",
+   "limits": null,
+   "candidates": [
+    "report-unfiltered-pass",
+    "two-kind-hidden-suites",
+    "matched-only-precision-ignores-volume",
+    "rescoring-same-reviews-moved-catch-rate",
+    "planned-denominator-strict-variant"
+   ]
+  }
+ ]
+}

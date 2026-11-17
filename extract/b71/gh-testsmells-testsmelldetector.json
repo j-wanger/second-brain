@@ -1,0 +1,61 @@
+{
+ "source": "notes/items/gh-testsmells-testsmelldetector.md",
+ "in_scope": true,
+ "summary": "A study of tsDetect, a research tool that counts JUnit test smells with AST visitors and threshold tables.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Detect test smells with small deterministic AST visitors (eager test, conditional test logic, assertion roulette, duplicate assert, magic number) and report them beside mutants caught, never in the fitness score.",
+   "quote": "It must stay a reported metric next to mutants caught, never part of the fitness score until we check that it does not fight bug-catching.",
+   "limits": "Detectors are name and shape matching, nothing semantic.",
+   "candidates": [
+    "test-smell-syntactic-rules",
+    "smell-detectors-disagree",
+    "keep-detectors-out-of-the-objective",
+    "assertion-roulette-tops-generated-tests"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Smell counts are not test quality; optimizing for them (e.g. Assertion Roulette) could push agents toward assert messages and away from more assertions, costing bugs caught.",
+   "quote": "Using smells as fitness would likely push agents toward assert messages and away from more assertions, which could cost mutants caught (inferred).",
+   "limits": "Inferred; the cited false-positive studies are recalled, unverified.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "smell-detectors-disagree",
+    "assertion-roulette-tops-generated-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the smell detector on the agent's first test draft and hand back flagged methods as deterministic feedback.",
+   "quote": "run the detector on the agent's first test draft and hand back the flagged methods. It is deterministic feedback",
+   "limits": "Open empirical question whether it helps.",
+   "candidates": [
+    "regression-feedback-after-first-edit",
+    "lint-feedback-hurt-open-models",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep detector thresholds in one named table with a cited source; do not copy thresholds tuned on another corpus, and label chosen ones as chosen.",
+   "quote": "Do not copy its thresholds. They were tuned on Java open-source projects. Ours would be chosen, and labelled as chosen.",
+   "limits": null,
+   "candidates": [
+    "record-why-each-instruction-exists",
+    "state-the-score-rule"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Structure a detector suite as one detector per file on a shared base with name and analyze, producing per-method results.",
+   "quote": "one detector per file, a shared base with `name()` and `analyze()`, per-method results, thresholds in one named table with a cited source.",
+   "limits": null,
+   "candidates": [
+    "fix-the-class-at-a-shared-point"
+   ]
+  }
+ ],
+ "none_reason": null
+}

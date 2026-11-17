@@ -1,0 +1,50 @@
+{
+ "source": "notes/items/gh-nodejs-node-pull-56595.md",
+ "in_scope": true,
+ "summary": "Study of the Node.js PR adding TestContext.waitFor() to node:test, including a probed defect in its timeout handling.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Poll an eventual condition expressed as an assertion: re-arm the next check only after the previous one finishes so slow checks never overlap, attach the last failure as cause on timeout, and return the check's value.",
+   "quote": "The merged version re-arms only after a check finishes.",
+   "limits": null,
+   "candidates": [
+    "wait-on-the-condition-not-time",
+    "timeout-as-normal-result"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "node:test waitFor lacks a settled flag: if the deadline fires mid-check and the check fails, polling continues; a probe rejected at 1005 ms yet the check ran 12 times by 4 s and the file never exited.",
+   "quote": "It rejected at 1005 ms with cause \"not ready 2\", and the check had run 12 times by 4 s. Under `node --test` the file never exited; an alarm killed it at 8 s.",
+   "limits": "One probe on Node 22.22.2; main unchanged so inferred unfixed; no issue filed found.",
+   "candidates": [
+    "timeout-as-normal-result",
+    "kill-the-tree-while-the-child-lives",
+    "wait-on-the-condition-not-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A shared wait helper also needs a settled flag and an early stop (e.g. when the child process has exited), since any throw otherwise means retry with no way to say it will never succeed.",
+   "quote": "nana-pi also needs two things Node lacks: a settled flag, and an early stop when the child process has exited.",
+   "limits": "Proposed, unbuilt.",
+   "candidates": [
+    "wait-on-the-condition-not-time",
+    "exit-codes-split-terminal-from-broken"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Default wait limits can be far below real platform latency: a 1000 ms default versus a slowest observed Windows check of 34.7 s; use named tunables with provenance, not literals at call sites.",
+   "quote": "1000 ms is far below the slowest observed Windows check (34.7 s, recorded in `launch-wait.mjs`).",
+   "limits": "Single recorded worst case.",
+   "candidates": [
+    "time-bound-measures-the-platform",
+    "raised-timeouts-never-shown-to-matter",
+    "windows-install-15x-slower"
+   ]
+  }
+ ],
+ "none_reason": null
+}

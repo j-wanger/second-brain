@@ -1,0 +1,133 @@
+{
+ "source": "notes/items/arxiv-org-abs-2511-00197.md",
+ "in_scope": true,
+ "summary": "Empirical ICSE 2026 study comparing successful and failed trajectories of three code agents on SWE-bench Lite and Verified: length, unique solves, fault localisation.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Failed runs were longer than successful ones in all six agent-benchmark cells: 12.6% and 18.5% (SWE-agent), 31.0% and 82.5% (OpenHands), 56.6% and 50.7% (Prometheus); failure variance up to about 3x.",
+   "quote": "Failed runs are longer in every one of six agent-benchmark cells. The gap is 12.6% and 18.5% for SWE-agent, 31.0% and 82.5% for OpenHands, and 56.6% and 50.7% for Prometheus.",
+   "limits": "No significance test and no control for task difficulty; base models differ across agents.",
+   "candidates": [
+    "trajectory-length-sign-flips",
+    "failing-tests-deleted-as-obsolete",
+    "failed-runs-kept-repairing-wrong-problem",
+    "audit-reliably-failed-tasks",
+    "signals-seen-alike-acted-on-unlike",
+    "merge-config-winners-within-seed-noise"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Run length is confounded with task difficulty, so a length-based early-stop or failure predictor is not justified by length-failure correlation alone.",
+   "quote": "Length is confounded with task difficulty; harder issues give both longer runs and more failures. The paper reports no test, no per-task pairing and no prediction accuracy.",
+   "limits": null,
+   "candidates": [
+    "trajectory-length-sign-flips",
+    "repeated-calls-predict-failure",
+    "agent-fixed-versus-task-fixed",
+    "understanding-not-editing-limits-agents",
+    "idle-lane-nudge-ladder",
+    "three-week-history-window-best"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Even failed runs touched the gold file 59-81% of the time versus 92-97% for successes; only about 27% of successful patches touched the gold function and 3-8% matched exact hunks.",
+   "quote": "Even failed runs touch the gold file 59-81% of the time. Successful runs touch it 92-97% of the time. Only about 27% of successful patches touch the gold function, and 3-8% match the exact hunks.",
+   "limits": null,
+   "candidates": [
+    "agents-never-touch-gold-files",
+    "post-cutoff-passes-mostly-wrong",
+    "reproducers-trigger-bug-half-the-time",
+    "passing-patches-kept-code-to-delete",
+    "gold-tests-carry-non-discriminating",
+    "recoveries-split-by-action"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Gold-patch localisation is a poor grader of agent fixes, since successful patches rarely match the gold function; hidden tests are the better grader.",
+   "quote": "Do not use gold-patch localisation as a builder metric. The paper itself shows successful patches rarely match the gold function.",
+   "limits": null,
+   "candidates": [
+    "ask-alternatives-after-plausible",
+    "post-cutoff-passes-mostly-wrong",
+    "mine-bugs-at-peak-release",
+    "workspace-clean-of-grader-artifacts",
+    "swe-bench-passes-leak-or-weak",
+    "private-or-post-cutoff-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In SWE-bench Verified, failed runs that never found the right file were no shorter than those that found it: the agent spends as long on a wrong path as on a right one.",
+   "quote": "In Verified, failed runs that miss the file are no shorter than those that find it (Finding 8). The agent spends as long on a wrong path as on a right one.",
+   "limits": null,
+   "candidates": [
+    "narrow-and-wide-tests",
+    "right-file-wrong-layer",
+    "passing-patches-kept-code-to-delete",
+    "trajectory-length-sign-flips",
+    "long-runs-mostly-context-replay",
+    "hack-judge-too-few-positives"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hand-read trajectories showed agents fail to drop a wrong hypothesis and instead patch errors their own fix created; defensive patches can pass tests without domain depth.",
+   "quote": "Defensive patches can pass without domain depth. Agents fail to drop a wrong hypothesis and instead patch the errors their own fix created",
+   "limits": "Qualitative case studies, n=9 trajectories; anecdotes.",
+   "candidates": [
+    "show-fix-only-after-checks-pass",
+    "strengthened-tests-reject-passing-patches",
+    "log-parser-errors-hid-wrong-patches",
+    "swe-bench-passes-leak-or-weak",
+    "reviewer-approved-half-wrong",
+    "collision-truth-table-as-data"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent trajectories carry signal beyond pass/fail, so evaluation should read logged steps, not only report pass rates.",
+   "quote": "The authors want to show that trajectories (the logged steps of a run) carry signal beyond pass or fail.",
+   "limits": null,
+   "candidates": [
+    "retry-leak-gate",
+    "surprising-pass-trigger",
+    "scan-guard-counts-visited",
+    "agent-passes-often-carry-no-bug-signal",
+    "tests-pass-gate-runs-suite",
+    "threshold-from-logged-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Normalize agent logs into a flat list of Thought, Action, Result steps: thought from assistant text, action from tool calls, result paired by tool_call_id or next observation; then count steps per run.",
+   "quote": "Thought comes from assistant text, Action from tool_calls, Result is paired by tool_call_id or the next observation.",
+   "limits": null,
+   "candidates": [
+    "not-logged-distinct-from-empty",
+    "identifier-uptake-probe",
+    "exact-model-input-per-step",
+    "truncated-message-fails-its-tool-calls",
+    "async-observer-injects-guidance",
+    "mechanical-repeat-detection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-evaluate after an event: when the agent has taken N actions since its last passing test, or a fix produced a new unrelated error, inject a prompt to restate the hypothesis and consider abandoning it.",
+   "quote": "When the builder has made N actions since its last passing test run, or a fix produced a new, unrelated error, inject a short prompt. The prompt tells it to restate the hypothesis and consider abandoning it.",
+   "limits": "Motivated by the paper but not tested; whether it helps is inferred.",
+   "candidates": [
+    "section-shown-after-declared-event",
+    "gate-pass-stamped-after-last-invalidator",
+    "wait-on-produced-state",
+    "verbal-reflection-on-failure",
+    "rules-reinjected-after-compaction-and-spawn",
+    "nudge-once-then-stop"
+   ]
+  }
+ ]
+}

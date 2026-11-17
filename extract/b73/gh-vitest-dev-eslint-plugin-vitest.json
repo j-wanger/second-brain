@@ -1,0 +1,72 @@
+{
+ "source": "notes/items/gh-vitest-dev-eslint-plugin-vitest.md",
+ "in_scope": true,
+ "summary": "ESLint plugin with 83 static rules that catch test-file mistakes in Vitest suites, such as tests without assertions or conditional expects.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Test files have their own failure modes (no assertion, an expect that never runs, a leftover focused test, un-awaited async matcher) that can be caught statically before the test runs.",
+   "quote": "Test files have their own failure modes that ordinary lint rules miss: a test with no assertion, an `expect` inside an `if` that never runs, a focused `.only` left in",
+   "limits": null,
+   "candidates": [
+    "lint-tests-that-check-nothing",
+    "flag-files-outside-target-paths",
+    "workspace-clean-of-grader-artifacts",
+    "busy-folder-was-a-leak",
+    "empty-collection-is-not-a-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag any test with no assertion: collect every test call, remove those that enclose an assertion call, and report the rest as 'Test has no assertions'.",
+   "quote": "Tests left at the end are reported \"Test has no assertions\".",
+   "limits": "Follows only helper functions declared in the same file; helpers asserting elsewhere give false positives unless configured.",
+   "candidates": [
+    "split-kills-explicit-implicit",
+    "lint-tests-that-check-nothing",
+    "withhold-headline-on-missing-pair",
+    "junk-test-patterns",
+    "collect-out-of-diff-context-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag assertions inside conditionals (if, switch, ternary, logical, catch) within a test, since they may never run.",
+   "quote": "An `expect` at depth above zero inside a test is reported",
+   "limits": null,
+   "candidates": [
+    "lint-tests-that-check-nothing",
+    "junk-test-patterns",
+    "handoff-checks-for-any-agent",
+    "approximate-toward-the-cheap-error",
+    "flag-diverged-clone-sibling"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A clean test lint is only a floor check, not a grade of test strength; it cannot see whether an assertion would catch a fault.",
+   "quote": "Do not treat a clean lint as a quality grade. These rules cannot see whether an assertion is strong enough to kill a mutant; the hidden-bug score stays the grader.",
+   "limits": null,
+   "candidates": [
+    "lint-tests-that-check-nothing",
+    "split-survivors-by-reach",
+    "catch-needs-assertion-failure",
+    "block-test-weakening-edits",
+    "short-clean-streaks-pass-unfixed-flakes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Regression-test a static checker by running its full rule set against a list of real repositories to catch crashes and false reports.",
+   "quote": "`eslint-remote-tester.config.ts` runs the `all` config against a list of real repositories to catch crashes and false reports.",
+   "limits": null,
+   "candidates": [
+    "property-tests-found-wrong-results",
+    "trace-checker-planted-recall",
+    "thin-oracle-misjudges-specs",
+    "report-new-mute-entries",
+    "label-sampled-hits-fix-fp-classes"
+   ]
+  }
+ ]
+}

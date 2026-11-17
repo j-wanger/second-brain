@@ -1,0 +1,79 @@
+{
+ "source": "notes/items/gh-langchain-ai-agent-inbox.md",
+ "in_scope": true,
+ "summary": "Repo study of LangChain's agent-inbox, a generic web inbox that renders paused agent runs from a small typed interrupt schema and resumes them with a typed human response.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A paused agent declares which decisions it allows (accept, edit, respond, ignore) and the human returns one typed {type, args} record the agent branches on, so no custom UI or prose parsing per agent.",
+   "quote": "The agent raises a `HumanInterrupt`: `action_request {action, args}`, a `config` of four booleans `allow_accept / allow_edit / allow_respond / allow_ignore`, and an optional markdown `description`.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "thread-as-typed-event-log",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "agent-inbox keeps no queue of its own: the agent runtime's thread store is the inbox, and views are status filters over threads.",
+   "quote": "There is no queue of its own; the agent runtime's thread store is the inbox.",
+   "limits": null,
+   "candidates": [
+    "pull-status-not-pushed-nudges",
+    "thread-as-typed-event-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Normalize an edit with no changes to accept, so 'approved unchanged' stays countable in a ledger.",
+   "quote": "an `edit` with no changes is sent as `accept`",
+   "limits": "Usefulness for ledgers is the note's inference.",
+   "candidates": [
+    "reviewer-approved-502-unchanged",
+    "count-helped-unchanged-hurt"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Permission flags enforced only in the client are UI hints; the receiving agent must validate the answer type itself. In agent-inbox ignore is always allowed because of `|| true`.",
+   "quote": "ignore is computed as `Boolean(...allow_ignore) || true`, so it is always allowed. Inferred consequence: the allow flags are UI hints only; the agent must check the answer type itself.",
+   "limits": "Consequence inferred from code reading.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "validate-tool-args-return-errors"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A parser that guesses among many payload shapes silently degrades and hides contract breaks; a deterministic validator that rejects unknown shapes is the better boundary.",
+   "quote": "`getInterruptFromThread` tries many shapes and silently degrades. That hides contract breaks. A deterministic validator that rejects unknown shapes is the better boundary.",
+   "limits": null,
+   "candidates": [
+    "test-model-output-readers-with-real-shapes",
+    "shape-check-after-decode",
+    "deterministic-parse-cascade"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Converting every edited argument to a string forces the agent to re-parse numbers and objects; typed answers should keep JSON types and be validated by schema.",
+   "quote": "All edited values become strings, so the agent must re-parse numbers and objects. For us any typed answer should keep JSON types and be validated by schema.",
+   "limits": null,
+   "candidates": [
+    "validate-tool-args-return-errors",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep one meaning per command word: agent-inbox's 'ignore' both sends a response and, elsewhere, ends the thread without the agent seeing an answer.",
+   "quote": "Sending an `ignore` response and ending the thread via `updateState(END)` both say \"ignore\" but do different things. Keep one meaning per word.",
+   "limits": null,
+   "candidates": [
+    "scope-permission-wording"
+   ]
+  }
+ ],
+ "none_reason": null
+}

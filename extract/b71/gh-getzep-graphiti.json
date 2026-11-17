@@ -1,0 +1,71 @@
+{
+ "source": "notes/items/gh-getzep-graphiti.md",
+ "in_scope": true,
+ "summary": "Study of Graphiti, Zep's bi-temporal knowledge-graph library for agent memory, focusing on fact invalidation and dedup.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent memory should keep every fact with world-time validity and system-time expiry plus provenance to source episodes, superseding instead of deleting, so agents can ask what is true now or at a date.",
+   "quote": "Supersession sets fields and never deletes.",
+   "limits": "Unmeasured for agents here; paper benchmark numbers not checked.",
+   "candidates": [
+    "write-provenance-gate",
+    "sort-memory-to-its-source",
+    "memory-citations-checked-before-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM flags, code decides: the model returns indices into a list it was shown (duplicates, contradictions); code bounds-checks them and applies the deterministic date rule for the consequential write.",
+   "quote": "The model returns indices into a list it was shown. Code bounds-checks them and applies the date rule.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "model-plans-code-compiles-tests",
+    "repair-ladder-rules-then-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dedup ladder: exact normalized match, then identity properties, then MinHash/LSH with Jaccard >= 0.9 gated by entropy and length, with the LLM only as last resort.",
+   "quote": "exact normalized name, then identity properties, then MinHash/LSH with Jaccard >= 0.9 gated by a character-entropy threshold (1.5) and minimum length, then the LLM as last resort.",
+   "limits": null,
+   "candidates": [
+    "repair-ladder-rules-then-model",
+    "grading-cascade",
+    "dedupe-assertions-by-ast"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fix a recurring model extraction error with a narrow deterministic guard (regexes for future tense and deadlines clamp dates) rather than another prompt.",
+   "quote": "find a recurring extraction mistake and fix it with a narrow rule, not another prompt.",
+   "limits": null,
+   "candidates": [
+    "regex-kept-details-llm-dropped",
+    "prompt-guards-left-resolve-flat",
+    "rule-tool-for-semantic-rewrites"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "LLM contradiction detection misfires toward over-invalidation (the prompt mostly lists non-contradictions); a wrongly invalidated fact silently vanishes, so log every invalidation for review.",
+   "quote": "A wrongly invalidated fact disappears silently from \"current\" views. Any adoption should log every invalidation for owner review.",
+   "limits": "Over-invalidation inferred from prompt wording, not measured.",
+   "candidates": [
+    "review-filter-traded-recall"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Showing memory as current facts only (expired filtered out) versus with history is a candidate variable for whether memory helps an agent.",
+   "quote": "A currency filter is the most likely reason a memory gene could change that result. Unverified.",
+   "limits": "Unverified hypothesis.",
+   "candidates": [
+    "memory-scoped-per-repo-and-cut",
+    "memory-citations-checked-before-use"
+   ]
+  }
+ ],
+ "none_reason": null
+}

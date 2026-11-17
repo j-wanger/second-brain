@@ -1,0 +1,120 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-06789.md",
+ "in_scope": true,
+ "summary": "Paper study of MemGovern, which turns GitHub issue-to-fix records into curated experience cards that SWE agents search mid-task.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "For experience memory, curation matters more than volume: governed, de-identified cards beat raw PR and patch records.",
+   "quote": "The real claim is that curation (\"governance\") matters more than volume.",
+   "limits": null,
+   "candidates": [
+    "memory-systems-hurt-by-volume",
+    "distilled-lessons-beat-raw-trajectories",
+    "memory-can-raise-task-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Experience cards raised SWE-bench Verified on all eight backbones, from +2.4 (GPT-5 medium, 65.0 to 67.4) to +9.4 (GPT-4o), with the biggest gains for weaker models; stated mean 4.65, simple mean about 5.1.",
+   "quote": "gains on all eight backbones, from +2.4 (GPT-5 medium, 65.0 to 67.4) to +9.4 (GPT-4o). Gains are biggest for weaker models.",
+   "limits": "No leakage control, no variance, single runs per backbone; smallest gain on the strongest model; stated 4.65 average unexplained.",
+   "candidates": [
+    "subtask-memory-gain-shrinks-with-model",
+    "experience-memory-hurt-strong-models",
+    "memory-can-raise-task-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Governed cards beat raw PR+patch records, which gave inconsistent gains.",
+   "quote": "governed cards beat raw PR+patch records, which give inconsistent gains (5.1).",
+   "limits": null,
+   "candidates": [
+    "distilled-lessons-beat-raw-trajectories",
+    "memory-systems-hurt-by-volume"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agentic on-request search over cards beat one-shot RAG on all three tested models, by 1-3 points on 500 tasks.",
+   "quote": "Agentic search beats one-shot RAG on all three tested models (Table 2), but the margins are 1-3 points on 500 tasks, with no variance or significance reported.",
+   "limits": "No variance or significance reported.",
+   "candidates": [
+    "on-request-beat-start-package",
+    "agent-search-over-memory-backend",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Performance rose with experience corpus size.",
+   "quote": "Performance rises with corpus size.",
+   "limits": null,
+   "candidates": [
+    "memory-can-raise-task-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents with cards spent fewer steps gathering information and more running code.",
+   "quote": "Agents with cards spent fewer steps gathering information and more running code (5.5).",
+   "limits": null,
+   "candidates": [
+    "memory-can-raise-task-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Distill each issue-fix record into a JSON card: Problem Summary, Signals (10-18 keywords only from the issue), Root Cause, Fix Strategy, Patch Digest (no raw diff), Verification; strip repo names, paths and identifiers.",
+   "quote": "Signals (10-18 keywords taken only from the issue), Root Cause, Fix Strategy, Patch Digest (no raw diff), Verification. Repo names, paths and identifiers are stripped.",
+   "limits": null,
+   "candidates": [
+    "four-field-experience-record",
+    "lesson-states-the-class-not-the-case"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep an issue-fix record only when it is a closed loop: explicit issue-to-merged-PR link, parsable diff, diagnostic anchors such as stack traces; drop threads with technical-content ratio under 0.2.",
+   "quote": "An issue-PR-patch triplet is kept only when it is a closed loop: an explicit issue-to-merged-PR link, a parsable diff, and diagnostic anchors such as stack traces.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-stage memory tools: search returns top-K previews, read returns one full card, so the agent pays tokens only for cards it chooses.",
+   "quote": "`exp_search <query>` returns top-K (default 10) previews ranked by cosine similarity on the index layer. `exp_read <id>` returns the full card.",
+   "limits": null,
+   "candidates": [
+    "index-large-output-return-previews",
+    "recall-paths-then-read-at-depth",
+    "memory-index-retrieve-read"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A retrieval corpus mined from public fixes may contain the benchmark's own fixes; without exclusion or a time cutoff, part of a memory gain can be leakage. Build card stores only from training-split results.",
+   "quote": "the card for the exact benchmark fix may be retrievable. This is inferred, not shown, but it is unaddressed and could explain part of the gain.",
+   "limits": "Inferred, not shown.",
+   "candidates": [
+    "benchmark-contamination",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The paper describes an LLM checklist quality loop of up to three rounds, but the released code shows only a single call with JSON retries.",
+   "quote": "I found no checklist loop in the public code",
+   "limits": "Inferred from reading the file, not exhaustive.",
+   "candidates": [
+    "released-eval-branches-swapped",
+    "paper-repair-loop-code-votes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

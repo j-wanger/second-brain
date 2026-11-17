@@ -1,0 +1,101 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-11495.md",
+ "in_scope": true,
+ "summary": "Study of Hedwig, a demo paper and CLI giving coding agents per-edit dynamic autonomy via hooks, a scorer and a regret log.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Survey of 21 engineers: top worries were subtle bugs passing review (13), losing grasp of the code (12), security (10) and stale context (9); 11 wanted check-ins at milestones, 2 only when risky.",
+   "quote": "top worries were subtle bugs passing review (13), losing their own grasp of the code (12), security (10) and stale context (9). 11 wanted check-ins at milestones; 2 only when something risky happens",
+   "limits": "21 respondents, 20 with 8+ years.",
+   "candidates": [
+    "deferred-check-ins-with-cap"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Dynamic autonomy: a per-edit hook cascade (hard rule, trust lease, scorer, preferences, agent low-confidence flag) emits allow, ask or deny, with score bands above 0.90 silent, 0.20 to 0.90 flagged, below 0.20 check-in.",
+   "quote": "Bands: above 0.90 silent, 0.20 to 0.90 flagged, below 0.20 live check-in",
+   "limits": "Thresholds chosen, unmeasured; scorer weights are heuristic priors.",
+   "candidates": [
+    "confidence-from-outcome-records",
+    "deferred-check-ins-with-cap"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Split rules into hard constraints enforced by the tool and guidance text in the prompt, and tag every rule as tool-enforced or text-only; text-only rules are what gets lost.",
+   "quote": "Two tiers (§3.1): hard constraints enforced by the CLI, and guidance snippets retrieved into the prompt.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "flag-strong-rules-no-hook-backs",
+    "tag-rules-by-deciding-evidence",
+    "sort-rules-by-checker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cautious persona: hook-enforced Hedwig recall 1.00 with 2 false positives versus Claude Code recall 0.50, skipping two signature changes its instruction file said to review; permissive persona: Hedwig 4 false positives, Claude Code 0.",
+   "quote": "Cautious persona: Hedwig recall 1.00 with 2 false positives. Claude Code recall 0.50: it skipped two signature changes its CLAUDE.md said to review. Permissive persona: Hedwig 4 false positives, Claude Code 0.",
+   "limits": "2 tasks, 11 writes, one run each; Hedwig seeded with 60 synthetic decisions vs cold baseline; LLM judge as oracle; authors call it illustrative.",
+   "candidates": [
+    "flag-strong-rules-no-hook-backs",
+    "agent-bypassed-hook-despite-bans",
+    "prompt-fixes-kept-under-40-percent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deny with a fix-it reason telling the agent to narrow the change, and after 2 denials per session and file defer to the human.",
+   "quote": "It tells the agent to narrow the change, and defers to the human after `MAX_DENY_RETRIES = 2` per session and file.",
+   "limits": null,
+   "candidates": [
+    "block-message-names-next-action",
+    "bounded-judge-retry-then-raise",
+    "denial-reason-next-step-lifted-compliance"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Model signals may only tighten: the agent's confidence flag and a model scan can add caution but never loosen a gate.",
+   "quote": "the agent's confidence flag and a model scan's extra security paths can only add caution",
+   "limits": null,
+   "candidates": [
+    "judgment-only-narrows-the-guard",
+    "model-tier-never-loosens-on-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Regret log: an auto-applied edit later reverted or failing verification corrects the policy; for test selection, each CI failure in a skipped test is a regret showing where the selection map is wrong.",
+   "quote": "If nana-pi runs only selected tests locally, each CI failure in a skipped test is a regret. It shows where the selection map is wrong",
+   "limits": "Applied to test selection by inference.",
+   "candidates": [
+    "escape-list-of-missed-tests",
+    "select-before-merge-revert-after"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label each human interruption by initiator (policy vs agent, or guard vs orchestrator); a guard the human always waves through becomes a cut candidate.",
+   "quote": "A guard the owner always waves through becomes a cut candidate.",
+   "limits": null,
+   "candidates": [
+    "per-guard-fire-and-precision",
+    "label-each-guard-refusal"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Blaming only files in the diff misses breakage in tests outside the change.",
+   "quote": "Diff-only blame. Our lanes lost rounds to exactly that assumption: tests outside the change broke.",
+   "limits": "Observation from the owner's runs, no counts given.",
+   "candidates": [
+    "admission-check-misses-outside-flakes",
+    "nearby-dependency-test-selection",
+    "diff-filter-scope"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,69 @@
+{
+ "source": "notes/items/gh-git-bug-git-bug.md",
+ "in_scope": true,
+ "summary": "Repo study of git-bug, a bug tracker storing signed, mergeable issue history in custom git refs, with lessons on push hooks, ref moves and record formats.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A pre-push leak scan reads every ref line git passes on stdin: skip deletions, range new refs from their merge-base with main, refuse refs outside branches and tags unless allowed.",
+   "quote": "The hook should scan every line. It should skip deletions (all-zero local sha). It should give new refs (all-zero remote sha) a range from their merge-base with main.",
+   "limits": "Inferred: a HEAD-only hook lets git push --all slip through; not tested.",
+   "candidates": [
+    "pre-push-range-scan",
+    "prepush-reads-head-not-pushed-refs",
+    "prepush-guard-fails-open",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "git-bug checks a record's format version entry before parsing and fails with a distinct error.",
+   "quote": "`readOperationPackClock` and `readOperationPack` check the `version-` entry before parsing and return a distinct error.",
+   "limits": null,
+   "candidates": [
+    "typed-versioned-record-names",
+    "versioned-status-envelope"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Record ids derived from content and checked by the reader make a tamper-evident ledger; git-bug rejects a ref whose name does not match its first operation's hash.",
+   "quote": "The reader rejects a ref whose name does not match that first operation",
+   "limits": "Unmeasured design rationale.",
+   "candidates": [
+    "content-addressed-record-ids",
+    "rederive-flags-at-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Move a git ref by compare-and-swap through the git binary (git update-ref ref new old); never write files under .git directly.",
+   "quote": "use `git update-ref <ref> <new> <old>` through the git binary. Never write files under `.git` directly.",
+   "limits": null,
+   "candidates": [
+    "temp-index-tree-snapshot",
+    "agent-output-is-hostile-at-copy-out"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Re-implementing an external tool's on-disk protocol in-process means owning its races; calling the tool's own binary leaves them its problem. git-bug spent 450 lines re-implementing git's lock protocol.",
+   "quote": "owning git's on-disk protocol in-process means owning its races. Staying with the git binary keeps those races git's problem.",
+   "limits": "Link to Windows lock failures inferred, not measured.",
+   "candidates": [
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keeping records in pushed custom git refs moves them out of the tree but not out of public view, and hides them from text search tools and editors that index files.",
+   "quote": "That moves records out of the tree, not out of public view",
+   "limits": "Inferred; git ls-remote listing not tested.",
+   "candidates": [
+    "records-outside-source-keyed-by-commit",
+    "run-log-as-git-notes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

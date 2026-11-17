@@ -1,0 +1,76 @@
+{
+ "source": "notes/items/gh-antoga-agents-contract.md",
+ "in_scope": true,
+ "summary": "Repo study of agents-contract: an AGENTS.md linter, a SessionStart hook reporting baseline test status, and a small A/B benchmark.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Lint an agent instruction file deterministically: required sections, a test command present, leftover placeholders, secret patterns, and inline-code paths that must exist under the repo root.",
+   "quote": "W050: any inline-code span that \"looks like a path\" (contains `/` and ends in an extension, or ends in `/`) must exist under the root.",
+   "limits": "Section presence is a shape check; it does not test whether instructions are true or useful.",
+   "candidates": [
+    "instruction-file-prefetch-checks",
+    "path-check-flags-all-false",
+    "instruction-file-drifted-after-refactor",
+    "check-agent-config-in-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At session start, run the test suite and inject one status line, tests green or tests RED before your changes, plus a 20-line log tail, so the agent knows whether failures predate its work.",
+   "quote": "prints a short status block to stdout, which Claude Code injects into context: \"tests green before work\" or \"tests RED before your changes\" plus a 20-line log tail.",
+   "limits": "Running setup on every start and resume costs time and adds network effects; fixed /tmp log paths collide across concurrent sessions.",
+   "candidates": [
+    "write-once-session-baseline",
+    "status-query-start-brief",
+    "rerun-gates-before-retrying-tests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With vs without an AGENTS.md contract, 5 runs per arm on one toy task: score 4.8 vs 5.0, differing only on the CHANGELOG rule (4/5 vs 5/5); turns 5.6 vs 3.8; cost $0.09 vs $0.08.",
+   "quote": "score 4.8 vs 5.0, the only quality difference is the CHANGELOG rule (4/5 vs 5/5). Turns 5.6 vs 3.8, cost $0.09 vs $0.08.",
+   "limits": "n=5, one task, one model; author says not significant; the strong model found the DO NOT EDIT comment and run_tests.py itself.",
+   "candidates": [
+    "state-task-rules-in-the-seed",
+    "keep-loaded-context-small",
+    "rule-placement-compliance"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An instruction file changes outcomes only for information the agent cannot derive from the repo; facts it can find by reading only save turns.",
+   "quote": "in their A/B the contract only changed quality on a rule that cannot be derived from the code (the CHANGELOG rule). Everything derivable from the repo, the model found anyway; the contract only saved turns.",
+   "limits": "Inferred from one n=5 A/B.",
+   "candidates": [
+    "state-task-rules-in-the-seed",
+    "keep-loaded-context-small",
+    "unknown-gaps-need-always-loaded-pointers",
+    "build-on-what-the-workspace-holds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade process, not just outcome: regenerate the generated file and diff it, to tell an edit to the source from a hand-edit of the generated output.",
+   "quote": "their scorer regenerates the generated file and diffs it to tell \"edited the source\" from \"hand-edited the output\". That is a deterministic check of process, not just outcome",
+   "limits": null,
+   "candidates": [
+    "regenerate-to-temp-and-compare",
+    "diff-against-starter-tree",
+    "score-each-demand"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A required-sections check on an instruction file is only a shape check: plausible but empty content passes, so it does not show the instructions are true or useful.",
+   "quote": "Required-section presence is a shape check. A file with five headings and empty-but-plausible content passes. It does not test whether the instructions are true or useful",
+   "limits": null,
+   "candidates": [
+    "empty-section-control",
+    "model-output-branches-mostly-shape-checks",
+    "test-model-output-readers-with-real-shapes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

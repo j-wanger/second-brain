@@ -12,15 +12,15 @@ relations:
 Applied to gating an expensive check with cheaper ones: it pays only when the expensive check costs much relative to the reward and the cheap checks separate correct from wrong work. Otherwise verify everything, or keep one strong gate.
 
 ## Implementations
-- notes/items/arxiv-org-abs-2606-24453.md: a belief-tracking controller over noisy critics before an expensive verifier; over a sweep, it, a single public-test gate, or verifying everything each won in a different regime
+
+- notes/items/github-blog-changelog-2026-10-14-github-actions-workflow-lockfiles-in-public-pre.md: gh-actions-lock splits an offline coverage check, for commit time, from a network check, for CI (unmeasured)
+- notes/items/arxiv-org-abs-2607-13104.md: the survey lists gating expensive model-based evaluations behind cheap invariant checks as an open problem for resource-limited self-improvement (unmeasured)
+- notes/items/arxiv-org-abs-2405-15842.md: a code-completion cascade accepts a smaller model's answer when its self-test score clears a threshold and escalates otherwise, buying cost-accuracy points from black-box outputs
 - notes/items/chromium-googlesource-com-chromium-src-main-docs-infra-cq-md.md: CI-only tests run before submit only on request, failure summaries print the footer that enables them, and 'Mega CQ' runs everything for risky changes (unmeasured)
 - notes/items/arxiv-org-abs-2610-15964.md: TeSearch generates a small mutation-strong suite per module as the cheap keep-or-reject gate for a self-evolving agent's harness rewrites, in place of slow, noisy agent episodes
-- notes/items/github-blog-changelog-2026-10-14-github-actions-workflow-lockfiles-in-public-pre.md: gh-actions-lock splits an offline coverage check, for commit time, from a network check, for CI (unmeasured)
-- notes/items/arxiv-org-abs-2607-28871.md: replaying a repair agent's checks on the buggy code cost a median 11 seconds per rollout, 3.3% of wall time, a check cheap enough to run on every rollout ungated (gated and ungated not compared)
-- notes/items/arxiv-org-abs-2607-13104.md: the survey lists gating expensive model-based evaluations behind cheap invariant checks as an open problem for resource-limited self-improvement (unmeasured)
+- notes/items/arxiv-org-abs-2606-24453.md: a belief-tracking controller over noisy critics before an expensive verifier; over a sweep, it, a single public-test gate, or verifying everything each won in a different regime
 - notes/items/gh-mskelton-eslint-plugin-playwright.md: keep lint on agent tests a recorded column, not a hard fail, until it is shown to track mutant kills; a test breaking a style rule can still catch bugs (unmeasured)
-- notes/items/arxiv-org-abs-2405-15842.md: a code-completion cascade accepts a smaller model's answer when its self-test score clears a threshold and escalates otherwise, buying cost-accuracy points from black-box outputs
-
+- notes/items/arxiv-org-abs-2607-28871.md: replaying a repair agent's checks on the buggy code cost a median 11 seconds per rollout, 3.3% of wall time, a check cheap enough to run on every rollout ungated (gated and ungated not compared)
 ## History
 - 2026-11-16 b42: created from the Bayesian check-orchestration paper as a child of deterministic-baseline-first (adds: the gate pays only under stated cost and informativeness conditions)
 - 2026-11-16 f-b43: Chromium CQ opt-in depth line added (verifier b43, missed item); statement unchanged

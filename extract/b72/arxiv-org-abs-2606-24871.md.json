@@ -1,0 +1,101 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-24871.md",
+ "in_scope": true,
+ "summary": "Paper study of SPRT-z (Atlassian), a Wald two-boundary sequential test on z-statistics for A/B tests with futility stopping and a preset launch threshold.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Wald two-boundary sequential test at a preset launch threshold: keep above A = ln((1-beta)/alpha), stop for futility below B = ln(beta/(1-alpha)), else continue; +2.77 and -1.56 at alpha 0.05, beta 0.20.",
+   "quote": "Above A, keep. Below B, stop for futility. Between, continue. At α = 0.05 and β = 0.20 these are +2.77 and −1.56.",
+   "limits": "Needs about 100 units per arm burn-in, randomized arms, independent increments and similar arm shapes.",
+   "candidates": [
+    "futility-stop-count",
+    "paired-bootstrap-keep-threshold",
+    "discordant-items-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In simulation SPRT-z kept Type I error at or below 5%, power within three points of a fixed test, and saved 19-46% of sample at no effect and at large effects.",
+   "quote": "Type I error stayed at or below 5% and power stayed within three points of a fixed test. Sample savings were 19-46% at no effect and at large effects.",
+   "limits": "At coarse monitoring and half the threshold, it used slightly more sample than a fixed test.",
+   "candidates": [
+    "power-by-simulation",
+    "futility-stop-count"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 46 production experiments, 38 stopped for futility; median sample saving 45.5%, worst case 3.4 times the fixed plan.",
+   "quote": "In 46 production experiments (Section 8), 38 stopped for futility, and the median saving was 45.5%. The worst used 3.4 times the fixed plan.",
+   "limits": "Measures decision cost, not error rates; covers only experiments whose owners chose the method.",
+   "candidates": [
+    "futility-stop-count",
+    "report-the-tail-beside-the-median"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Unequal arm shapes pushed SPRT-z's Type I error to 7.6%, needing recalibrated boundaries.",
+   "quote": "Unequal arm shapes pushed Type I error to 7.6% (Table 4) and needed recalibrated boundaries.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Sequential stopping boundaries are inputs, not guarantees; measure the realised error rates per metric and cadence (exactly, for a binomial count).",
+   "quote": "The paper says these are inputs; realised error rates must be measured per metric and cadence.",
+   "limits": null,
+   "candidates": [
+    "power-by-simulation",
+    "exact-power-table-before-runs",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Before a trial, write the keep threshold and a horizon into the plan, and make 'inconclusive at the horizon' mean no effect, so a feature must earn its place.",
+   "quote": "write the keep threshold and a horizon into the brief before the trial starts. Make \"inconclusive at the horizon\" mean cut",
+   "limits": "Applied by the note author; the paper's business-horizon paradigm.",
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "paired-bootstrap-keep-threshold",
+    "underpowered-is-no-verdict"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Since most features do not help, the savings of sequential testing come from stopping losers early, not from crowning winners early.",
+   "quote": "Most features do not help, so the cheap win is stopping losers early, not crowning winners early.",
+   "limits": null,
+   "candidates": [
+    "futility-stop-count",
+    "early-stop-metric-credits-useless-critic"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Wald sequential sign test on discordant pairs (alpha 0.05, beta 0.20, horizon 40): Type I 0.044, power 0.817, mean 11.4 pairs at no effect, 16.6 at threshold; a fixed test needs 23 pairs.",
+   "quote": "Result: Type I 0.044, power 0.817, mean pairs 11.4 under no effect and 16.6 at the threshold. A fixed exact sign test needs 23 pairs for power 0.804.",
+   "limits": "The note author's calculation, not the paper's; worst case 40 pairs; saves money only if pairs are paid one run at a time (inferred).",
+   "candidates": [
+    "discordant-items-test",
+    "exact-power-table-before-runs",
+    "sign-flip-over-items"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For independent sequential looks, admit a unit only after its fixed observation window closes, so each look adds a disjoint cohort.",
+   "quote": "a unit enters only after its fixed observation window closes, so each look adds a disjoint cohort.",
+   "limits": "Does not exclude common shocks.",
+   "candidates": [
+    "vary-noise-sources-across-repeats"
+   ]
+  }
+ ],
+ "none_reason": null
+}

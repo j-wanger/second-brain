@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/code-claude-com-docs-en-agent-teams.md",
+ "in_scope": true,
+ "summary": "Study of Claude Code's agent teams docs: a lead session coordinating teammate sessions through a shared dependency-aware task list, file mailboxes, and completion hooks.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Multi-agent coordination via a shared task list with dependencies: teammates self-claim the next unblocked task under a file lock, and dependents unblock when a task completes.",
+   "quote": "Teammates self-claim the next free task, and file locking prevents double claims. Dependents unblock when a task completes.",
+   "limits": null,
+   "candidates": [
+    "claim-task-by-lock-commit",
+    "rules-with-owner-only-exit-never-retire",
+    "matched-compute-claim-unverified",
+    "one-shot-self-skills-barely-beat-none",
+    "propagate-invalidation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Completion gate run by the harness: a hook fires when a task is marked done; exit code 2 blocks completion and feeds stderr back to the model (example runs the test suite).",
+   "quote": "Exit code 2 blocks the completion and feeds stderr back to the model.",
+   "limits": null,
+   "candidates": [
+    "stop-hook-blocks-with-reason",
+    "verify-at-stop-before-pr",
+    "record-marks-own-completion",
+    "fresh-model-done-judge",
+    "lenient-in-strict-out-hook"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Observed limit: agent-reported task status lags, so teammates forget to mark tasks done and block dependents; the lead sometimes does the work itself or stops early. Completion should come from a harness gate, not the agent's claim.",
+   "quote": "Task status \"can lag\", so teammates forget to mark tasks done and block dependents.",
+   "limits": "Documented known limitation, no measurement.",
+   "candidates": [
+    "record-marks-own-completion",
+    "lone-agent-claimed-done-early",
+    "hard-cap-by-default",
+    "harness-writes-progress-block",
+    "fresh-model-done-judge"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Messages from other agents carry no user authority: they are labelled as from an agent session and cannot approve a prompt or relay a denied action.",
+   "quote": "A message from another agent is labelled as coming from a Claude session, not the user. It cannot approve a prompt or relay a denied action.",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "deliver-messages-when-agent-idle",
+    "judge-without-agent-prose-missed-less",
+    "stuck-detector-equality-patterns",
+    "harness-text-in-user-role"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Peer agent teams cost more tokens than one session or subagents and fit parallel independent work (split-lens review, competing hypotheses, separate files), not sequential work or same-file edits.",
+   "quote": "They also say it is a poor fit for sequential work and for edits to the same file.",
+   "limits": "Vendor guidance, unmeasured.",
+   "candidates": [
+    "fan-out-only-for-separable-work",
+    "sequential-handoff-beat-parallel-channels",
+    "single-writer-agents",
+    "lenses-stand-down-for-scanners",
+    "probe-conflicts-before-work"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Spawned teammates load project instructions, MCP servers, skills and the lead's spawn prompt but not the lead's conversation history.",
+   "quote": "It does not get the lead's history.",
+   "limits": null,
+   "candidates": [
+    "bare-mode-for-scripted-runs",
+    "trust-gate-project-skills",
+    "repeats-shrank-search-provider-lead",
+    "mcp-descriptions-mostly-smelly",
+    "child-session-limits-held-by-server"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Inter-agent mailbox as one JSON file per agent; a send counts only after the write to the recipient file succeeds, malformed entries are reported and removed, and delivery is automatic so the lead does not poll.",
+   "quote": "A send counts as done only after the write to the recipient's file succeeds. Delivery is automatic, so the lead does not poll.",
+   "limits": null,
+   "candidates": [
+    "message-ledger-before-delivery",
+    "wait-only-on-accepted-delete",
+    "observation-summary-plus-file-link",
+    "heartbeat-hang-limit-scaled-to-job",
+    "peer-messages-read-too-late"
+   ]
+  }
+ ],
+ "none_reason": null
+}

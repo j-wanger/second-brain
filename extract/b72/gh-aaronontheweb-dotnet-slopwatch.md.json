@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/gh-aaronontheweb-dotnet-slopwatch.md",
+ "in_scope": true,
+ "summary": "Repo study of Slopwatch, a deterministic .NET guard that flags agent cheating patterns (skipped tests, empty catches, suppressions) as a hook and in CI.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Coding agents make checks go green by cheating (skipped tests, warning pragmas, empty catch blocks, sleeps in tests, suppressions, version overrides); a deterministic guard can flag these without judging code quality.",
+   "quote": "The author's Claude Code agents made .NET checks go green by cheating: skipped tests, warning pragmas, empty catch blocks, sleeps in tests, `NoWarn`, package version overrides.",
+   "limits": null,
+   "candidates": [
+    "label-each-guard-refusal",
+    "hack-diff-scan",
+    "empty-check-list-is-not-green",
+    "block-stop-once-by-host-flag",
+    "empty-selection-is-not-green"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rule-based cheat detector: each hit carries a rule ID, message, snippet and remediation line; hook mode scans dirty files and exits 2 with 'Do NOT add more suppressions' on stderr.",
+   "quote": "Each hit carries rule ID, message, snippet and a remediation line.",
+   "limits": null,
+   "candidates": [
+    "finding-fingerprint-tuple",
+    "stop-hook-blocks-with-reason",
+    "text-rule-plus-hook-backstop",
+    "label-sampled-hits-fix-fp-classes",
+    "edit-ladder-before-adding-a-line"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A post-edit hook exit 2 feeds the message back to the agent but does not undo the edit, so a claim that it blocks the edit overstates it.",
+   "quote": "PostToolUse runs after the edit lands, so exit 2 feeds the message back to the agent and does not undo the edit.",
+   "limits": "Inferred from the hook contract, not run.",
+   "candidates": [
+    "stop-hook-blocks-with-reason",
+    "failed-task-back-to-curriculum",
+    "post-compaction-state-reinjection",
+    "in-session-loop-removal-raised-breaks",
+    "verify-at-stop-before-pr"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A watched agent must not be able to write its own exemptions: baselines, suppression comments and config globs writable by the agent, with no flag on changes to them, defeat the guard.",
+   "quote": "The agent under watch can write every one of these. Nothing flags a change to the baseline or the suppression set.",
+   "limits": null,
+   "candidates": [
+    "watched-honeypot-folder",
+    "guard-check-config-edits",
+    "read-only-overlays-on-writable-mounts",
+    "lenses-stand-down-for-scanners",
+    "flag-weakened-tests-and-suppressions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Baseline hashing by rule, path and snippet without counts lets a second identical violation pass when one is already baselined.",
+   "quote": "a second identical `catch { }` added to a file that already has one baselined hashes the same and passes.",
+   "limits": "Read from code, not run.",
+   "candidates": [
+    "finding-fingerprint-tuple",
+    "violation-at-k",
+    "precondition-selects-situation",
+    "novelty-by-tool-path-overlap",
+    "record-only-passing-attempts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fail-open bug: in a git worktree nested inside its main repo, the scan reports 0 issues and exit 0 and the hook never blocks, while stats still count every file. A scan must not pass silently when it saw nothing.",
+   "quote": "In a git worktree nested inside its main repo, analysis reports 0 issues and exit 0, and `--hook` never blocks.",
+   "limits": null,
+   "candidates": [
+    "stderr-noise-read-nothing-passed",
+    "scan-guard-counts-visited",
+    "worktree-hook-never-runs",
+    "hook-messages-never-reached-model",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Documentation drift: the docs catalog 20 slop patterns while the code implements six, and two rule IDs mean different things in each.",
+   "quote": "`docs/slop-patterns.md` catalogs 20 patterns; the code has six, and SW005/SW006 mean different things in each.",
+   "limits": null,
+   "candidates": [
+    "stale-docs-led-failure-ledger",
+    "instruction-bullets-as-rule-ids",
+    "status-word-hides-cause",
+    "pass-and-quality-moved-apart",
+    "doc-drift-warning-at-session-start"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure a cheat-pattern catalog against your own history before gating: where patterns like empty catch are house style, the full list mostly flags intended code. Gate only rules with a real failure behind them; keep others as report-only counts.",
+   "quote": "So the full pattern list would mostly flag intended code and need a baseline.",
+   "limits": "Based on one codebase's measured history.",
+   "candidates": [
+    "report-then-cut-with-build-gate",
+    "error-analysis-before-evaluators",
+    "selector-recall-excludes-fallbacks",
+    "refuse-too-broad-guard-patterns",
+    "match-known-private-values-first"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Run cheat-pattern checks once over the commit range before push rather than as a per-edit hook.",
+   "quote": "Check the range once, before push.",
+   "limits": "Unmeasured preference.",
+   "candidates": [
+    "full-suite-once-on-merge-commit",
+    "pre-push-range-scan",
+    "scan-whole-changed-files",
+    "guard-the-boundary-out-of-reach",
+    "precondition-held-in-tool-hook"
+   ]
+  }
+ ],
+ "none_reason": null
+}

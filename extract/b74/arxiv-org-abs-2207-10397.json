@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2207-10397.md",
+ "in_scope": true,
+ "summary": "Paper study of CodeT, which selects among sampled code solutions using model-generated tests and dual execution agreement.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "For code generation, selection among samples is a bottleneck: a correct solution is often among many samples but rarely the first answer.",
+   "quote": "Code models of 2022 could often produce a correct solution somewhere in 100 samples (pass@100 77.4% on HumanEval for Codex) but rarely as their first answer (pass@1 33.5%).",
+   "limits": null,
+   "candidates": [
+    "coverage-then-selection",
+    "code-selects-with-reason-string",
+    "artifact-retrieval-survived-hardening",
+    "patch-selection-is-the-bottleneck",
+    "pickers-plateau-below-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dual execution agreement: have the model generate tests, run every sample on every test, group samples by exact set of tests passed, score each group by tests passed x sqrt(group size), return the top group.",
+   "quote": "Solutions are grouped by the exact set of tests they pass. Each group is scored as (number of tests it passes) x sqrt(number of solutions in the group).",
+   "limits": null,
+   "candidates": [
+    "group-samples-by-output",
+    "group-tests-by-failing-run-set",
+    "cross-vote-code-and-test-samples",
+    "comment-tests-overfit-human-fix",
+    "set-cover-suite-reduction"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Selecting by generated-test agreement raised HumanEval pass@1 with code-davinci-002 from 47.0% to 65.8%; MBPP rose 9.6 points; smaller models gained 4-13 points.",
+   "quote": "HumanEval pass@1 with code-davinci-002 rose from 47.0% to 65.8%. MBPP rose 9.6 points. Gains were 4-13 points for smaller models.",
+   "limits": "Short standalone functions with input-output asserts; about 100 samples per problem; may not carry to stateful modules or costly agentic runs.",
+   "candidates": [
+    "test-questions-raised-pass-at-1",
+    "runtime-trace-repair-gain",
+    "tests-in-prompt-raised-correctness",
+    "remediation-gain-with-leaked-tests",
+    "test-aware-mutants-raise-yield-not-subtlety"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tests written by a stronger model lifted weaker models' selection by 2-16 more points.",
+   "quote": "Tests written by the strong model lifted weaker models' selection by 2-16 more points (Table 4).",
+   "limits": null,
+   "candidates": [
+    "skill-gains-depended-on-backbone",
+    "stronger-maintainers-grew-prompts-more",
+    "long-policy-compliance-low",
+    "rubric-selection-beat-agent-tests",
+    "rubric-flip-rate-by-writer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Test quality, not count, predicts the selection gain: toxicity tracks test accuracy; scoring by test count alone or group size alone is worse; output-only clustering loses because trivial wrong solutions form large clusters.",
+   "quote": "Grouping by output only (their AlphaCode-C replica) loses because trivial wrong solutions that always return None or 0 form large clusters. Tests filter those out.",
+   "limits": null,
+   "candidates": [
+    "self-preference-tracks-quality",
+    "test-clusters-match-symbolic-clusters",
+    "match-instruction-form-to-failure",
+    "discriminating-tester-lifts-selection",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agreement between generated tests and solutions is not correctness: same-model tests and code share misreadings of the spec, so a confident wrong consensus is possible.",
+   "quote": "The method assumes tests and solutions err independently. Same-model tests and code share misreadings of the spec, so a confident wrong consensus is possible.",
+   "limits": "Paper's toxicity numbers show this happens more with weaker models.",
+   "candidates": [
+    "pass-correct-only-reward-lets-wrong-pass",
+    "one-mistake-wrong-solutions",
+    "natural-mutants-harder-than-seeded",
+    "suite-discrimination-condition",
+    "waste-varies-by-task-and-harness"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "N-sample selection is cheap for single functions but a large cost multiplier for agentic builders whose runs cost minutes and dollars.",
+   "quote": "A pi builder run costs minutes and dollars; sampling 10 of them to vote is a large cost multiplier for a gain measured on toy functions.",
+   "limits": null,
+   "candidates": [
+    "localizer-best-of-n-unbaselined",
+    "token-shares-mislead-on-dollars",
+    "cost-split-by-outcome",
+    "cost-beside-accuracy",
+    "cheap-samples-beat-one-strong"
+   ]
+  }
+ ]
+}

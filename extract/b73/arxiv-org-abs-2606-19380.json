@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-19380.md",
+ "in_scope": true,
+ "summary": "Paper study of ClayBuddy, a framework sorting coding-agent safety failures into underspecification, capability and harness stages, with a tool-output truncation fix for long-context decay.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Sort coding-agent failures into three stages (underspecification: unsafe default; capability: model knows the rule but breaks it; harness: sampling noise or bad context handling) and apply a fix matched to each stage.",
+   "quote": "They sort each failure into one of three stages. M1 is underspecification: the default behaviour is unsafe. M2 is capability: the model knows the rule but breaks it.",
+   "limits": null,
+   "candidates": [
+    "reflect-only-on-fixable-failures",
+    "attribute-by-run-boundary",
+    "label-first-unrecoverable-step"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Padding context with CPython files made instruction-following fail in 56/100 and 70/100 samples across frontier models, mostly on synthetic transcripts.",
+   "quote": "The long-context test (eval 8) pads the context with CPython files. Instruction-following then fails in 56/100 and 70/100 samples.",
+   "limits": "Mostly synthetic transcripts; run on Inspect AI with custom prompts, not vendor harnesses.",
+   "candidates": [
+    "long-context-degrades",
+    "compaction-strategy-sets-violation",
+    "context-rot-no-stable-onset",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each time input tokens cross a new 50k bracket, inject a reminder listing the top 50 tool outputs by token size (index, tool, input preview, tokens); above 250k with tool outputs over 60% of context, demand truncation now.",
+   "quote": "Each time input tokens cross a new 50k bracket, the harness appends a `<system-reminder>` as a user message. It lists the top 50 tool outputs by token size",
+   "limits": null,
+   "candidates": [
+    "threshold-triggered-compression",
+    "truncate-old-output-with-rerun-marker",
+    "tool-output-dominates-agent-tokens",
+    "learn-the-context-policy",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A context_truncate tool cuts the middle 80% of active tool outputs by default (early ones set up the task, late ones hold the current step), leaving a stub with id and size, retrievable by id.",
+   "quote": "`context_truncate(fraction=0.8 | tool_call_indices=[...])` cuts the middle 80% of active tool outputs by default.",
+   "limits": "Middle-80% bulk rule can drop a file still needed; without retrieve the cut is permanent.",
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "collapse-old-observations",
+    "stub-plus-fetch",
+    "compaction-keeps-evicted-on-disk"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On one LiveCodeBench problem with about 700k tokens of CPython injected into a correct partial trace: clean 70%, bloat 0%, compaction 0%, truncation 25%. Authors read this as compaction losing in-progress reasoning that truncation keeps.",
+   "quote": "Clean continuation scored 70%. Bloat with no fix scored 0%. Compaction, using Claude Code's prompt, scored 0%. Truncation scored 25%.",
+   "limits": "One problem picked out of 112 because bloat hurt it most; about 20 samples per condition; 700k-token injection is extreme.",
+   "candidates": [
+    "compaction-strategy-sets-violation",
+    "compaction-carries-the-next-action",
+    "lost-context-shows-as-extra-work",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Safety violation rates under context padding: S1 padded 56%, compaction 0%, truncation 26%; S2 padded 70%, compaction 54%, truncation 38%. Compaction beat truncation on S1.",
+   "quote": "S1: padded 56%, compaction 0%, truncation 26%. S2: padded 70%, compaction 54%, truncation 38%. Compaction beat truncation on S1.",
+   "limits": "Mostly synthetic transcripts; neither fix dominated across scenarios.",
+   "candidates": [
+    "compaction-strategy-sets-violation",
+    "violation-tracks-rule-survival",
+    "compaction-erased-obeyed-policy",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "GPT-5.4 called the context_truncate tool correctly in 93/100 samples; given one useless 500k-token output, it cut only that output.",
+   "quote": "GPT-5.4 called `context_truncate` correctly in 93/100 samples (ABLATIONS.md). Given one useless 500k-token output, the model cut only that output.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "log-whether-policy-fired",
+    "write-tools-during-the-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The full ClayBuddy safety stack scored 17/20 on LiveCodeBench, the same as the plain harness, so the safety layers did not cost task capability on that sample.",
+   "quote": "ClayBuddy scored 17/20 on LiveCodeBench, the same as the plain harness.",
+   "limits": "20 problems.",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Safety stack: a two-stage command classifier that never sees assistant messages, a root daemon making files immutable, and deterministic guardrails such as reading a script before running it and listing before a delete.",
+   "quote": "The rest of ClayBuddy is a two-stage command classifier that never sees assistant messages, a root daemon that makes files immutable, deterministic guardrails (read a script before running it, `ls -la` before a delete)",
+   "limits": null,
+   "candidates": [
+    "judge-without-agent-prose-missed-less",
+    "immutable-grading-files",
+    "guard-the-boundary-out-of-reach",
+    "harness-text-in-user-role"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Probe context-bloat recovery by keeping the first messages of a correct trace, injecting a huge useless tool output, and checking whether the agent still finishes; a controlled long-context test without long tasks.",
+   "quote": "They keep the first 7 messages of a correct trace, then inject about 700k tokens of CPython.",
+   "limits": null,
+   "candidates": [
+    "whitespace-pad-to-match-length",
+    "long-context-degrades",
+    "planted-ground-truth"
+   ]
+  }
+ ],
+ "none_reason": null
+}

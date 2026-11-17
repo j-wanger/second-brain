@@ -1,0 +1,136 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-22585.md",
+ "in_scope": true,
+ "summary": "A paper on harness choice as a hidden variable in coding-agent evaluation, with the note's own check that its 40x token headline is an accounting error.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 3 harnesses and 2 models on 50 Terminal-Bench Pro tasks, pass rates were 38-50%; the spread between harnesses was 0-8 points and intervals included zero except for the largest gap.",
+   "quote": "pass rates are 38-50%. The spread between harnesses is 0-8 points, and the confidence intervals include zero except for the largest gap.",
+   "limits": "n=50, one trial per cell, 300 trials; \u00b114-point intervals cannot rule out real differences.",
+   "candidates": [
+    "harness-moved-pass-rate-8-points",
+    "model-scaffold-interaction",
+    "harness-swap-flips-like-rerun",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Failure patterns were a property of the harness and repeated across both models: Goose stops voluntarily, OpenHands falsely finishes or runs out of turns, OpenCode times out.",
+   "quote": "Failure patterns repeat across both models. Goose stops (REASON, zero VERIFY). OpenHands falsely finishes or runs out of turns. OpenCode times out, with zero VERIFY.",
+   "limits": "Same small sample.",
+   "candidates": [
+    "harness-moved-cost-more-than-success",
+    "model-scaffold-interaction",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Treat harness plus model as the evaluated unit: pin the harness version and extension set next to the model in every run record, and report tokens per solved task and failure classes beside pass rate.",
+   "quote": "The authors want the harness and model pair as the unit, with tokens per solved task, idle turns and failure classes reported beside pass rate.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "model-scaffold-interaction",
+    "cost-beside-accuracy",
+    "pin-metric-tool-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify each run with one ordered, exception-first tree: exception to TIME/HANG/ERROR, then solved, turn budget, 'finished but tests fail' (VERIFY), and the rest as voluntary stop.",
+   "quote": "The failure classifier is an ordered, exception-first tree (Appendix A, `analysis/collect.py`). An exception class maps to TIME, HANG or ERROR. Then come solved, the turn budget (MAX_TURNS), and \"finish called but tests fail\" (VERIFY).",
+   "limits": null,
+   "candidates": [
+    "closed-exit-status-set",
+    "named-infra-failure-classes",
+    "grader-mutation-outcome-classes",
+    "label-first-unrecoverable-step"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The paper's 40x token headline mixes quantities: Goose's figure was the latest request's usage, not a cumulative sum; its median 13.7K/16.3K over 16-22 turns is about one first-turn input (~15K).",
+   "quote": "Goose's median per-trial total is 13.7K (Qwen) and 16.3K (MiniMax) over 16-22 turns. That is about the size of OpenCode's first-turn input alone, about 15K",
+   "limits": "The note's own check; assumes Harbor's Goose matched the read commit. True gap inferred to be a few times.",
+   "candidates": [
+    "cost-instrument-errors",
+    "check-the-scoring-instrument",
+    "tokens-track-turns",
+    "first-call-context-ledger-row"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before comparing tokens across runtimes, record each row's token source and check the invariant: total tokens must be at least turns times first-turn input.",
+   "quote": "One invariant would have caught this paper's error: total tokens must be at least turns times first-turn input.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "cost-instrument-errors",
+    "tokens-track-turns",
+    "chars-per-token-prose-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under consistent cumulative accounting, OpenHands vs OpenCode cost differed about 1.4-1.8x per solved task.",
+   "quote": "The OpenHands versus OpenCode gap uses the same accounting, about 1.4-1.8x per solved task, and stands.",
+   "limits": "Same n=50 sample.",
+   "candidates": [
+    "harness-moved-cost-more-than-success",
+    "run-cost-varies-2x",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A change can turn honest stops into false finishes at an equal pass score, so report failure-class counts per variant, not only the score.",
+   "quote": "A gene could turn honest stops into false finishes at an equal score, which matters most for the B track.",
+   "limits": "Inferred.",
+   "candidates": [
+    "verify-at-stop-before-pr",
+    "llm-judges-rank-false-success-backwards",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "With n=50 and one trial per cell, wide intervals mean a non-significant harness difference is absence of evidence, not evidence of no effect.",
+   "quote": "At n=50 with one trial per cell, the \u00b114-point intervals cannot rule out real pass-rate differences. That is absence of evidence.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "small-n-needs-exact-intervals",
+    "single-run-comparison-error-rates",
+    "store-trial-count-per-cell"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The paper's no-progress-turn metric is defined differently in code (no tool call, or repeating the previous tool and path) than in prose.",
+   "quote": "A \"no-progress turn\" in code (`analysis/trajectory_metrics.py`) is a step with no tool call, or one repeating the previous step's tool and path or command. The prose definition differs.",
+   "limits": null,
+   "candidates": [
+    "novelty-by-tool-path-overlap",
+    "pause-on-no-progress-counts",
+    "turn-metric-not-portable",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not instruct the agent to open and read the verifier's source; it exposes the grader.",
+   "quote": "Do not copy their prompt line telling the agent to open and read the verifier's source. In na-na that would expose the grader.",
+   "limits": null,
+   "candidates": [
+    "records-out-of-the-agents-reach",
+    "carry-forward-hidden-grading",
+    "bound-eval-sandbox-by-information"
+   ]
+  }
+ ],
+ "none_reason": null
+}

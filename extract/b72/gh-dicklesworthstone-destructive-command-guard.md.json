@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-dicklesworthstone-destructive-command-guard.md",
+ "in_scope": true,
+ "summary": "Repo study of dcg, a fast pre-tool hook that blocks destructive shell, git and SQL commands from coding agents across many agent hook dialects.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A command-scanning hook is a guardrail against careless agents, not an enforcement boundary: the model can write a script to disk to get around it; isolation is the real boundary.",
+   "quote": "the Codex notes call it \"a guardrail rather than a complete enforcement boundary\", and admit the model can write a script to disk to get around it.",
+   "limits": null,
+   "candidates": [
+    "text-guard-routed-by-scripts",
+    "always-protected-write-paths",
+    "agents-switched-off-the-merge-gate",
+    "git-bypass-blocklist-leaves-routes",
+    "isolation-closed-answer-access"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Command guard pipeline: parse payload, normalize by stripping sudo/env/nohup wrappers, env assignments and absolute paths, keyword quick-reject, then safe patterns before destructive patterns; no match allows.",
+   "quote": "Normalize it into a detection view by stripping `sudo`/`env`/`nohup` wrappers, env assignments and `/usr/bin/` paths",
+   "limits": null,
+   "candidates": [
+    "unwrap-shell-wrappers-before-matching",
+    "check-command-per-subcommand",
+    "cheap-prefilter-before-hook-parse",
+    "guard-matches-option-prefixes",
+    "refuse-too-broad-guard-patterns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify command spans as data or execution so quoted text like a commit message is not matched; ambiguous spans count as executed, preferring false positives.",
+   "quote": "Its stated rule is \"ambiguous means executed; false positives over false negatives.\"",
+   "limits": null,
+   "candidates": [
+    "regex-gate-fires-on-message-text",
+    "clean-items-count-false-positives",
+    "acted-on-needs-specific-content",
+    "path-check-flags-all-false",
+    "run-record-in-its-commit"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An incomplete check (timeout, oversized input, exhausted regex budget) is indeterminate, never a clean allow: ask where possible, otherwise block.",
+   "quote": "never a clean allow. Clients that can ask get `ask`; the rest get a block.",
+   "limits": null,
+   "candidates": [
+    "second-model-stop-gate-from-repo-state",
+    "strongest-verdict-wins",
+    "code-models-rarely-ask-on-flawed-specs",
+    "capture-diff-in-finally",
+    "ran-flag-and-vacuity-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a guard blocks an agent command, return a reason plus a safer alternative (for example stash first).",
+   "quote": "blocks these commands with an explanation and a safer alternative",
+   "limits": null,
+   "candidates": [
+    "block-message-names-next-action",
+    "deny-and-continue-with-block-cap",
+    "prove-a-guard-with-a-planted-failure",
+    "guard-holds-mostly-scratch-deletes",
+    "example-placement-flipped-adoption"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test a guard with a labelled corpus in buckets (true positives, false positives/look-alikes, bypass attempts, edge cases), each case with a stable id and expected decision, run as a table test.",
+   "quote": "`tests/corpus/` has `true_positives/`, `false_positives/`, `bypass_attempts/` (wrappers, obfuscation, heredocs) and `edge_cases/` (ReDoS, unicode).",
+   "limits": null,
+   "candidates": [
+    "review-misses-become-eval-cases",
+    "hack-judge-too-few-positives",
+    "test-check-shortcuts-on-held-out-cases",
+    "two-sided-condition-scoring",
+    "reviewer-false-positives-marked-severe"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Several blocks silently became 'no opinion' because the reply used the wrong agent's hook format; pin each runtime's reply format with a test.",
+   "quote": "Several changelog notes describe a block that silently became \"no opinion\" because the reply used the wrong agent's format.",
+   "limits": "From changelog notes; count not given.",
+   "candidates": [
+    "agent-tool-payloads-shift",
+    "prepush-reads-head-not-pushed-refs",
+    "hook-exit-1-blocked-nothing",
+    "stop-guard-while-run-live",
+    "judge-error-becomes-block"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An allow-once override code shown in the block message the agent reads lets the agent approve itself.",
+   "quote": "The code appears in the block message the agent reads. The agent could then run `dcg allow-once <code>` itself.",
+   "limits": "Inferred and unverified whether default packs block it.",
+   "candidates": [
+    "second-model-stop-gate-from-repo-state",
+    "three-outcome-tool-guardrail",
+    "report-new-mute-entries",
+    "strongest-verdict-wins",
+    "block-stop-once-by-host-flag"
+   ]
+  }
+ ],
+ "none_reason": null
+}
