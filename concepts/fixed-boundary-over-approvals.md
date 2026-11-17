@@ -51,6 +51,8 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/ai-meta-com-blog-practical-ai-agent-security.md: Meta warns about blind confirmation; the note reads it as approval working only when prompts are rare, not on every push (unmeasured)
 - sources/repos/Agile-V__agile_v_skills.md: Agile V's oversight skill counts a human approval as authority evidence only, not effective oversight, unless backed by an independent expectation and a real falsification attempt, and warns more gates can produce less oversight (unmeasured)
 - sources/repos/Arize-ai__phoenix.md: the agent's shell is an in-process virtual shell; mutations still need approval, and the agent-written mutation description is the entire prompt the user reads (unmeasured)
+- sources/repos/BillHuang2001__evogit.md: EvoGit ships a bubblewrap runner with all namespaces unshared, yet its web experiment sets enable_sandbox=False, so generated programs run unconfined (the case to avoid)
+- sources/repos/BloopAI__vibe-kanban.md: Vibe Kanban's approvals mode routes every tool but read-only ones to a human, while plan mode sends only plan exit and questions to a human and auto-approves the rest (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -126,3 +128,5 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b83: refined with Meta's Agents Rule of Two; statement unchanged
 - 2026-11-17 b87: refined with the Agile V skills repo note; statement unchanged
 - 2026-11-17 b88: refined with the Phoenix repo; statement unchanged
+- 2026-11-17 b89: Implementations line from the evogit repo note
+- 2026-11-17 b89: Implementations line from the vibe-kanban repo note

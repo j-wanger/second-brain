@@ -12,7 +12,11 @@ A reviewer given only a change's diff misses defects whose needed knowledge lies
 
 ## Implementations
 - notes/items/arxiv-org-abs-2603-11078.md: reviewer recall dropped where the needed knowledge lived outside the diff (usability, functional suitability), which argues for giving reviewers intent and interface, not just the diff (no numbers in the note)
+- sources/repos/BloopAI__vibe-kanban.md: the review prompt names each repo's base commit and the git diff command rather than pasting the diff, and can resume the authoring session (unmeasured)
+- sources/repos/BloopAI__vibe-kanban.md: the PR review tool attaches the authoring agent's conversation, matched by branch and cut to user and assistant text, as reviewer context (unmeasured)
 
 ## History
 - 2026-11-17 f-fix-b75: created (verifier fix-b75, log 12041): f-b74's store_gap said no idea states this, which makes the outcome new; CR-Bench line moved here from checker-sees-intent-not-code
 - 2026-11-17 b83: ai-review-gave-no-knowledge-transfer (evidence+) attached from Zhong et al.; statement unchanged
+- 2026-11-17 b89: Implementations line from the vibe-kanban repo note
+- 2026-11-17 b89: second Implementations line from the vibe-kanban repo note

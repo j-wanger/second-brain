@@ -16,6 +16,8 @@ Every stop check passes while the host's stop-hook-active flag is set, so a stop
 - notes/items/gh-mykytastel-repopilot.md: the stop hook reviews since a session baseline, blocks only for weakening signals, passes once the flag is set, and raises each signal once per session
 - notes/items/gh-bekirefeoglu-proof-of-green.md: blocks once, so an agent that cannot get green can finish by saying why; the note: a nudge, not proof, since a second stop leaves untested code
 - notes/items/gh-yujunzhou-tellonce.md: the first loop-guard layer allows the stop when stop_hook_active is true, since the agent is already continuing after a block
+- sources/repos/BekirEfeoglu__proof-of-green.md: gate.cjs honours stop_hook_active, so an agent facing red or missing tests can finish by reporting honestly; internal errors allow the stop
+- sources/repos/BloopAI__vibe-kanban.md: claude/client.rs blocks a stop while the worktree has uncommitted changes, giving a commit reminder and git status; approves once stop_hook_active is set
 
 ## History
 - 2026-11-16 b14: created from claudekit
@@ -33,3 +35,5 @@ Every stop check passes while the host's stop-hook-active flag is set, so a stop
 - 2026-11-16 f-fix-b47: Cyrus and RepoPilot full glosses kept and the cap fitted by line order, not trimming (verifier fix-b47, log 7579)
 - 2026-11-16 f-m-b47b: trimmed Cyrus and RepoPilot near-duplicate lines dropped (prefixes of the kept full lines; verifier m-b47b); proof-of-green and RepoPilot placed past the 6th Sources line; text otherwise unchanged
 - 2026-11-16 f-b47: Sources line from tellonce (verifier b47, log 7048: logged but never written)
+- 2026-11-17 b89: Sources line from the proof-of-green repo note
+- 2026-11-17 b89: Sources line from the vibe-kanban repo note

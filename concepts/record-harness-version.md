@@ -43,6 +43,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/swebench-com-bash-only-html.md: a leaderboard runs every model in one fixed minimal harness (one bash tool, fixed prompt, same caps and images) so scores compare models rather than harnesses
 - notes/items/anthropic-com-research-code-execution-with-mcp.md: record in each run's manifest whether code mode, tool calls through scripts, was on, so results stay comparable (unmeasured)
 - sources/repos/Adkid-Zephyr__resolution-audit.md: a leaderboard number comes from a (model, scaffold) pair but is read as a model ranking; the package splits it by replication noise and difference-in-differences (unmeasured here)
+- sources/repos/BerriAI__litellm.md: each classifier preset keeps its worked examples in full, since a reported accuracy describes that exact text; tuning one preset must not edit another (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -148,3 +149,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 f-b78: verifier b78 (log 11918): Harbor format-pinning line removed; a run-record format version does not change an agent's quality or cost; statement unchanged
 - 2026-11-17 b83: harness-moved-wall-time (evidence+) attached from the Artificial Analysis index; statement unchanged
 - 2026-11-17 b86: refined with the resolution-audit repo; statement unchanged
+- 2026-11-17 b89: Implementations line from the litellm repo note

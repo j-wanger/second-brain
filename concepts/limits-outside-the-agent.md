@@ -49,6 +49,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - bound: notes/items/gh-libuv-libuv-blob-v1-x-src-win-process-c.md: reaping holds only where the stopper owns the boundary and nothing may break away; children of the first non-libuv process in a chain break away from every job above (inferred)
 - sources/repos/Aider-AI__aider.md: aider caps automatic reflections (malformed edits, lint and test failures fed back as the next message) at 3 per user request in code
 - sources/repos/Ark0N__Codeman.md: idle timeouts are set by work shape, 3 s solo, 45 s with subagents, 90 s leading a team, since a coordinating lead is legitimately silent (unmeasured)
+- sources/repos/BerriAI__litellm.md: the gateway counts each session's LLM calls in an atomic Redis counter (TTL 3600 s) and returns 429 past max_iterations, outside the agent loop
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -146,3 +147,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b83: one-stop-path-escalates and graceful-stop-over-ipc (technique) attached from execa termination docs; statement unchanged
 - 2026-11-17 b87: refined with the aider repo note; statement unchanged
 - 2026-11-17 b88: refined with the Codeman repo; no-progress-circuit-breaker, lead-busy-while-team-tasks-open and act-only-on-spawned-sessions (techniques) attached; statement unchanged
+- 2026-11-17 b89: Implementations line from the litellm repo note

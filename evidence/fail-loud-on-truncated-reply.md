@@ -9,7 +9,9 @@ When the model stops for length, exit with a distinct code and print no partial 
 ## Sources
 - notes/items/gh-balanov-uncut.md: internal/harness/run.go; length exits 3, step cap exits 4
 - notes/items/gh-ironbee-ai-code-review-benchmarks.md: crbench/runner.py counts a reply cut at the output cap as empty, which reads as no findings (the case to avoid)
+- sources/repos/Balanov__uncut.md: run.go and README exit codes; finish_reason length or max_tokens exits 3, partial answer rejected
 
 ## History
 - 2026-11-16 b20: created from UNCUT
 - 2026-11-16 f-b37: Sources line from the raw LLM code review benchmark, as the case to avoid (verifier b37, log 4990), replacing the technique truncated-reply-scored-empty
+- 2026-11-17 b89: Sources line from the repo note

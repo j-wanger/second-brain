@@ -61,6 +61,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/Aider-AI__aider.md: aider's troubleshooting docs say past about 25k tokens most models get distracted and follow the system prompt less, so add only the files to edit (unmeasured)
 Implementations
 History
+- sources/repos/Balanov__uncut.md: short fixed system prompt (inspect, run checks, no success claim without evidence) plus AGENTS.md in full (unmeasured)
+- sources/repos/BerriAI__litellm.md: gateway skills for providers without native support append each requested skill's whole SKILL.md to the system prompt up front, unlike progressive disclosure (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -198,3 +200,5 @@ History
 - 2026-11-17 b87: refined with the aider repo note; statement unchanged
 - sources/repos/Aric3__an-implementation-of-chatrepair.md: the authors drop cloze-style padding markers for deletion fixes, arguing the markers give the repair model extra information that can misdirect it (unmeasured)
 - 2026-11-17 b88: refined with a ChatRepair reimplementation; statement unchanged
+- 2026-11-17 b89: Implementations line from the uncut repo note
+- 2026-11-17 b89: Implementations line from the litellm repo note

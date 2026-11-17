@@ -51,6 +51,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - notes/items/gh-nodejs-node-pull-61747.md: do not randomize a gating test leg; it breaks the premise that a same-commit rerun repeats the same run, so any order a runner adds is recorded and replayable (unmeasured)
 - notes/items/gh-vitest-dev-vitest-issues-11901.md: do not copy a 60 s rename retry on lock errors; so long a window hides a live holder, the signal worth surfacing (unmeasured)
 - notes/items/nodejs-org-api-fs-html-fsrmpath-options-callback.md: add delete retries to a file only when a recorded failure names that error class, not as a repo-wide sweep no recorded failure asks for (unmeasured)
+- sources/repos/Balanov__verdict.md: Verdict labels each CLI call success, failure, blocked or unknown from command, exit code and output, because exit codes alone mislead before a retry, stop or completion claim
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -157,3 +158,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b78: refined with Vitest issue 11901; rename-retry-cleared-windows-cleanup-flake (evidence+) attached; statement unchanged
 - 2026-11-17 b78: refined with the Node fs.rm docs study; nested-retries-tripled-the-wait (evidence+) attached; statement unchanged
 - 2026-11-17 f-b78: nested-retries-tripled-the-wait detached (verifier b78, log 11928); statement unchanged
+- 2026-11-17 b89: Implementations line from the verdict repo note
