@@ -33,6 +33,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - sources/repos/MSR-Orchard__execcritic.md: ExecCritic counts a run only from persisted artifacts, not a live process, keeps the full denominator, and reports gate passes, official outcomes and infrastructure errors as separate buckets (unmeasured)
 
 - sources/repos/Homy-Xu__MemTrace.md: eval receipts record launcher, provider, container and evaluator failures as infrastructure-or-agent failure, never a model score; reruns and regrades stay distinct provenance (unmeasured)
+- sources/repos/NousResearch__hermes-agent.md: Hermes Agent's A/B harness keeps errored runs at score 0 in the accuracy denominator and answers the agent's plain-text questions with scripted replies, after a run scored without them was discarded (unmeasured)
 ## History
 - 2026-11-15 b3: created from Ouroboros
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
@@ -99,3 +100,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b97: unresolved-scored-as-penalty and rerun-only-invalid-runs (technique) attached from AsynCodeBench; statement unchanged
 - 2026-11-17 b97: prereg-then-scan-variant-workspaces (technique) attached from open-agent-harness; statement unchanged
 - 2026-11-17 b98: refined with the ExecCritic repo study; statement unchanged
+- 2026-11-17 b100: refined with the Hermes Agent repo study; statement unchanged

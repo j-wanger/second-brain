@@ -41,6 +41,7 @@ Applied to the eval environment: decide what information the question permits an
 - sources/repos/MSR-Orchard__execcritic.md: ExecCritic closes git as an answer route twice: history pruned to HEAD with no unreachable objects, and a wrapper refusing history-mining commands (unmeasured)
 
 - sources/repos/IBM__TDD-Bench-Verified.md: a test-generation benchmark says solutions must predict tests without looking at the fixed code; the rule binds the test generator, which runs outside the harness, so nothing enforces it (unmeasured)
+- sources/repos/OpenHands__benchmarks.md: ProgramBench offline isolation rests on the prompt and a cleanroom image, not the sandbox, so its README labels results engineering-grade, with a reserved flag to mark future strict runs (unmeasured)
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
 - 2026-11-16 b13: refined with SpecBench; statement unchanged
@@ -116,3 +117,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-17 b97: prereg-then-scan-variant-workspaces (technique) attached from open-agent-harness; statement unchanged
 - 2026-11-17 b98: refined with a second METR task-standard study; statement unchanged
 - 2026-11-17 b98: refined with the ExecCritic repo study; statement unchanged
+- 2026-11-17 b100: refined with the OpenHands benchmarks repo study; statement unchanged

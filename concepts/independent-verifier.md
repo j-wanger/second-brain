@@ -58,6 +58,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit's verifier-delegate pattern hands a late decision to a sub-agent that never saw the host's reasoning; it re-derives it from raw material and answers in one parseable line (unmeasured)
 - sources/repos/K9i-0__ccpocket.md: a review skill picks self-review or an independent reviewer subagent by impact (auth, protocol, state, distribution), not line count, and briefs it without leading its verdict (unmeasured)
 - sources/repos/KenSuh__open-agent-harness.md: one model implements and another reviews and corrects; the author says the split comes from experience, not a measured comparison (unmeasured)
+- sources/repos/OpenHands__OpenHands.md: implementer agents use the verification skills read-only and report mismatches instead of changing the spec; spec maintenance goes in a separate PR and agent context (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -227,3 +228,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b97: refined with ccpocket; statement unchanged
 - 2026-11-17 b97: refined with open-agent-harness; statement unchanged
 - 2026-11-17 b98: withhold-threshold-from-judge (technique) attached from METR inspect-agents; statement unchanged
+- 2026-11-17 b100: refined with the OpenHands Agent Canvas repo study; statement unchanged

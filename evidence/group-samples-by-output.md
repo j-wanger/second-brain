@@ -8,6 +8,8 @@ Have the model write test inputs only, with no expected outputs; run every survi
 
 ## Sources
 - notes/items/arxiv-org-abs-2502-14382.md: find_concensus_groups; generated_tests_tool_assisted mode
+- sources/repos/NovaSky-AI__SkyThought.md: consensus groups by output on each generated input, then a pairwise judge sees code plus execution output
 
 ## History
 - 2026-11-16 b55: created, from the S* paper note
+- 2026-11-17 b100: Sources line from the SkyThought repo study

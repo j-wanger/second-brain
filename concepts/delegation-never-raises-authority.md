@@ -8,6 +8,7 @@ hubs:
   - {hub: work-split-across-agents, role: also}
 relations:
   - {to: judgment-only-narrows-the-guard, type: overlaps, why: "shared: a later layer may only narrow what was allowed, never widen it; differs: here the narrowing layer is a delegated agent, not model judgment beside a code guard"}
+  - {to: agent-drafts-own-boundary-change, type: overlaps, why: "shared: the agent cannot raise its own authority; differs: there it may ask for more, and an approver outside its reach may grant it"}
   - {to: limits-outside-the-agent, type: overlaps, why: "shared: the limit is checked outside the agent that would exceed it; differs: this bounds a child's scope, risk and side effects by its parent's, not budget and stop"}
 ---
 When an agent delegates work to another agent, the child may keep or reduce the delegator's scope, risk level and side effects, never raise them. Check it outside the agents at each handoff.
@@ -17,3 +18,4 @@ When an agent delegates work to another agent, the child may keep or reduce the 
 
 ## History
 - 2026-11-17 f-b87: created (verifier b87, log 13079): b87 attached delegation-only-attenuates to limits-outside-the-agent, which holds budget and stop switches, while its own why said no item bounds a child's authority by the parent's, which makes the outcome new; delegation-only-attenuates moved here as its technique
+- 2026-11-17 b100: overlaps relation to agent-drafts-own-boundary-change added (OpenShell repo study); statement unchanged

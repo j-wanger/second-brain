@@ -48,6 +48,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 
 - sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: successive method levels also changed train and validation splits, so the labels are not one-feature ablations; publish task identities and partitions with each method (the case to avoid)
 - sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: a strong starting harness is a prior that saves search but shapes later edits; report starting score, increment and prior search cost apart; file or plugin counts are not capacity (unmeasured)
+- sources/repos/OpenHands__benchmarks.md: the SkillsBench runner copies task skills to every framework's skill lookup path and records the flag in run metadata, so each result is marked as a skills arm (unmeasured)
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
 - 2026-11-15 b1: refined with MemoryAgentBench; statement unchanged, adds compute-matched arms as a rung
@@ -164,3 +165,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study (method labels)
 - 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study (starting harness)
 - 2026-11-17 b97: task-matched-control-reversed-marker (evidence+) attached from open-agent-harness; statement unchanged
+- 2026-11-17 b100: refined with the OpenHands benchmarks repo study; statement unchanged

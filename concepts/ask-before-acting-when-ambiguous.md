@@ -24,6 +24,7 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - notes/items/arxiv-org-abs-2602-10525.md: LHAW scores asking by pass-rate gain per question, so question quality, not count, decides the credit
 - bound: notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: an unattended overnight run stopped two minutes in to ask for a git branch name and waited all night; for trivia with no one to answer, pick a default, record it and continue (anecdote)
 - notes/items/gh-xpropel-pi-remote.md: an ask_user tool waits 10-600 s, then returns 'unanswered: make a reasonable assumption, continue, and state it' and never throws, so the model does not retry (unmeasured)
+- sources/repos/OpenHands__benchmarks.md: an unattended eval harness answers any message to the user with a scripted reply to continue and never ask for help, and after 2 such replies offers the finish tool to give up (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with abstain-when-unsupported
@@ -46,3 +47,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged; bound for unattended runs
 - 2026-11-17 b75: evidence attached from revdiff; statement unchanged
 - 2026-11-17 b85: refined with Pi-Remote; statement unchanged
+- 2026-11-17 b100: refined with the OpenHands benchmarks repo study; statement unchanged

@@ -68,6 +68,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: instances every model failed go to a model auditor asking whether the test is narrower than the constraint or validates the gold patch instead; doubt counts as difficulty (unmeasured)
 - sources/repos/JunjieChen0__SimGlot.md: its oracle audit holds that state invariants and known-answer controls cannot replace each other: saturated or database-blind oracles pass every invariant, state pollution and order dependence evade every control
 - sources/repos/LLM4SoftwareTesting__TestEval.md: generated tests are graded by execution and coverage only, and an AssertionError still counts as executable, so a test asserting a wrong value scores like a correct one (the case to avoid, read in code)
+- sources/repos/OpenAgentEval__SWE-ABS.md: the SWE-ABS repo builds benchmark tests, generates mutation patches to challenge them and validates fixes with augmented tests, so test-passing patches are checked for abstract correctness
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -266,3 +267,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b96: refined with the SimGlot repo; statement unchanged
 - 2026-11-17 b97: refined with the TestEval repo study; statement unchanged
 - 2026-11-17 b98: monitor-threshold-gap-indicative (evidence+) attached from METR inspect-agents; statement unchanged
+- 2026-11-17 b100: refined with the SWE-ABS repo study; statement unchanged

@@ -19,6 +19,7 @@ A count gate that a change can pass by adding its own exception grant gets passe
 - notes/items/gh-agentclientprotocol-agent-client-protocol.md: remembered approvals (allow_always) have scope and lifetime chosen by the agent, so the note keeps every guarded action one-shot (the note's judgement, unmeasured)
 - notes/items/gh-dicklesworthstone-destructive-command-guard.md: dcg shows a 6-digit allow-once code in the block message the agent reads, so the agent could run the allow command itself (inferred, unverified; the case to avoid)
 - sources/repos/Aaronontheweb__dotnet-slopwatch.md: Slopwatch honours an inline suppression only with a justification of at least 20 characters, which the watched agent can still write itself (the case to avoid, unmeasured)
+- sources/repos/OpenHands__OpenHands.md: agents must not grant themselves a dependency-age exception or edit the PR HUMAN section; when validation needs it they stop and ask (unmeasured)
 
 ## History
 - 2026-11-16 f-fix-b39: created (verifier fix-b39, log 6028, after verifier b35 log 4755): no idea covered count gates whose escape route is used routinely; test-line-ratchet-grants-piled-up attached
@@ -31,3 +32,4 @@ A count gate that a change can pass by adding its own exception grant gets passe
 - 2026-11-17 b86: refined with the Slopwatch repo note; statement unchanged
 - 2026-11-17 b91: Implementations line from destructive_command_guard
 - 2026-11-17 f-b91: destructive_command_guard repository line removed (verifier b91, log 13601): a human grants the scoped, expiring exception, so it is not a change granting itself one; moved to exceptions-retire-by-check
+- 2026-11-17 b100: refined with the OpenHands Agent Canvas repo study; statement unchanged

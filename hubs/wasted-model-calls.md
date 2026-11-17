@@ -8,6 +8,7 @@ When a model call does work that code, or idle time before the question, could d
 
 ## Ideas
 - adaptive-eval-gain-is-early
+- alternate-comparable-models-per-step
 - answers-code-reads-go-through-typed-tools
 - code-structure-sets-agent-cost
 - coverage-then-selection

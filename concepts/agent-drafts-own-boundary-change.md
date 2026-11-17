@@ -1,0 +1,19 @@
+---
+name: The agent may draft its own permission change but never approve it
+aliases: [agent-driven policy proposals, propose but not approve]
+kind: principle
+parent: fixed-boundary-over-approvals
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+relations:
+  - {to: delegation-never-raises-authority, type: overlaps, why: "shared: the agent cannot raise its own authority; differs: here it may ask for more, and an approver outside its reach may grant it"}
+---
+Applied to widening the boundary: the agent may draft the narrowest change it needs, since it holds the task context, but approval, ceilings and auto-approval rules are computed outside its reach and hidden from it.
+
+## Implementations
+- sources/repos/NVIDIA__OpenShell.md: OpenShell's RFC 0002 lets the in-sandbox agent submit policy proposals and rules out self-approval; ceiling, trust and auto-apply decisions run in the gateway (unmeasured)
+- sources/repos/NVIDIA__OpenShell.md: the reviewer approves the schema-validated rule; the agent's free-text rationale is a hint a compromised agent can lie in (unmeasured)
+- sources/repos/NVIDIA__OpenShell.md: an organization-run gateway interceptor can deny every sandbox-authored proposal and block auto-approval, switching agent self-service off (unmeasured)
+
+## History
+- 2026-11-17 b100: created from the OpenShell repo study; no idea covered an agent proposing its own boundary change while approval stays outside its reach
