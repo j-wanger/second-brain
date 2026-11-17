@@ -23,6 +23,7 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - notes/items/arxiv-org-abs-2403-17134.md: RepairAgent's fix tool samples up to 30 variants against the visible tests; with hidden grading this only fits the visible tests (judgement, unmeasured)
 - notes/items/arxiv-org-abs-2610-13361.md: AgentSWE's Strategy B has the builder write its own structurally different cases and run the agent end to end instead of fitting the visible ones (gain within noise)
 - notes/items/gh-huangd1999-agentcoder.md: AgentCoder's MBPP path gates on the benchmark's own asserts, which are also pasted into the programmer prompt (the case to avoid)
+- notes/items/arxiv-org-abs-2503-21557.md: debug-gym's trust note says agents can special-case visible tests, so grading uses hidden tests (unmeasured)
 
 ## History
 - 2026-11-16 b13: created from the SWE-bench test-overfitting study, as a child of self-correction-needs-external-signal (adds that the signal used to stop the loop cannot also judge it)
@@ -53,3 +54,4 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - 2026-11-16 f-b51: Building to the Test Implementations line removed (verifier b51, log 7707): in-loop-oracle-displaced-work (evidence+) already carries it; statement unchanged
 - 2026-11-16 f-b52: more-visible-cases-no-better moved to few-visible-examples-for-builders and builder-prompt-priors-moved-scores replaced by an Implementations line for self-written held-out cases (verifier b52, logs 7824, 7825); statement unchanged
 - 2026-11-17 b70: refined with the AgentCoder repo; statement unchanged
+- 2026-11-17 b74: refined with debug-gym; statement unchanged

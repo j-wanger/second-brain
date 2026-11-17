@@ -85,3 +85,5 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 b64: run-record-in-its-commit (technique) attached from the datalad run manual; statement unchanged
 - 2026-11-16 b65: refined with the Claude Code idle-session park issue; statement unchanged
 - 2026-11-17 b69: refined with agentpile; statement unchanged
+- 2026-11-17 b74: store-one-direction-derive-reverse (technique) attached from tk (wedow/ticket); statement unchanged
+- 2026-11-17 b74: evidence-backed-map-validator (technique) attached from RIG; statement unchanged

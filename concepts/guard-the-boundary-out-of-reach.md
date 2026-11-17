@@ -70,6 +70,7 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/gh-gitleaks-gitleaks.md: an inline allow comment in agent-written output would let the agent switch the secret scan off, so it is never honoured (unmeasured)
 - notes/items/gh-lloydjf-ratchet.md: the agent's writes to the skills repo are moved to a candidate commit and only the gate moves main, so every action has an undo path (unmeasured)
 - notes/items/gh-javierbrea-eslint-plugin-boundaries.md: a static import check skips dynamic and computed imports, so a builder can route around it with require(variable); it is a signal of shape, not a boundary (the case to avoid; unmeasured)
+- notes/items/arxiv-org-abs-2512-23738.md: tool-using agents break ordering rules (identify the user before reading an order) even with the rule in the system prompt, so each proposed call is checked against the rule and trace before it runs
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -192,3 +193,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b68: refined with Ratchet; statement unchanged
 - 2026-11-17 b70: refined with eslint-plugin-boundaries; statement unchanged
 - 2026-11-17 f-b63: Claude Code issue 40117 'two text rules failed' line removed (verifier b63, log 9768): the same case is stored as agent-bypassed-hook-despite-bans (evidence+); statement unchanged
+- 2026-11-17 b74: refined with Agent-C; solver-checked-tool-ordering attached; statement unchanged

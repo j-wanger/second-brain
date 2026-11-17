@@ -18,3 +18,4 @@ Applied to a run fixated on a hypothesis or subtask past its use: clear the cont
 ## History
 - 2026-11-16 b53: created from Breunig's context-engineering post; persist-state-before-context-loss is the general case, this adds the trigger (fixation) and why compaction fails it
 - 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
+- 2026-11-17 b74: wrong-path-runs-as-long attached as evidence+ from the trajectory study (2511.00197); statement unchanged

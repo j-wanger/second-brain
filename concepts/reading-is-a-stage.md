@@ -31,3 +31,4 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 - 2026-11-16 b31: distractor-skill-cost-points (evidence+) attached from the SkillsBench repo; statement unchanged
 - 2026-11-16 b36: repo-context-lowered-review-f1 (evidence+) attached from AACR-Bench; statement unchanged
 - 2026-11-16 f-b62: memory-gate reject-rate line moved here from log-whether-policy-fired (verifier b62, log 9626); statement unchanged
+- 2026-11-17 b74: correct-graph-shallow-traversal attached as evidence+ from RIG; statement unchanged

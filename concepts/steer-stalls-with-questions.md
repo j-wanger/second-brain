@@ -14,6 +14,8 @@ A stalled agent can lack direction, a hypothesis about where the remaining gap i
 ## Implementations
 - notes/items/arxiv-org-abs-2611-03517.md: GPU-kernel optimization agents steered by answer-free questions at five decision points, against an agent equipped with reference material, a lever menu and a memory file; one run per arm, expert human steerer
 - bound: notes/items/arxiv-org-abs-2611-03517.md: the human-free question-bank arm was designed but not run, so whether a bank without an expert steerer supplies direction is untested
+- notes/items/arxiv-org-abs-2511-00197.md: proposes, after N actions since the last passing test or when a fix raises a new unrelated error, a short prompt to restate the hypothesis and consider abandoning it (inferred, untested)
 
 ## History
 - 2026-11-16 b59: created from Ask, Don't Equip; no idea held that the missing input to a stalled agent can be direction delivered as a question
+- 2026-11-17 b74: refined with the trajectory study (2511.00197); statement unchanged

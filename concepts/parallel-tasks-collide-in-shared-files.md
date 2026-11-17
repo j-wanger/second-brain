@@ -37,6 +37,7 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/gh-renovatebot-renovate.md: the docs warn that two separately tested updates merged one after another can break the base branch, untested together (docs warning, unmeasured)
 - notes/items/gh-tillmeier-claude-code-guardrails.md: a chained git add -A && git commit in a shared checkout swept a parallel session's work into a commit (an observed incident, unmeasured)
 - notes/items/gh-smtg-ai-claude-squad.md: Claude Squad gives each parallel coding agent its own git worktree and detached tmux session, started from a recorded HEAD sha, with a human reviewing each diff (unmeasured)
+Implementations
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -73,3 +74,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 b64: overlaps relation to merge-gate-placement-by-merge-rate (Anthropic source-control post); statement unchanged
 - 2026-11-16 f-b61: Pragmatic Engineer line removed (verifier b61, log 9402): separate checkouts report neither merge conflicts nor this idea's remedy; the plan-mode half moved to agree-done-before-work; statement unchanged
 - 2026-11-16 b69: refined with Claude Squad; statement unchanged
+notes/items/gh-wedow-ticket.md: field edits run read, sed into a temp file, then move over the original with no locking, so two parallel agents can overwrite each other's edits; needs one writer per file or per-run folders (inferred, the case to avoid)

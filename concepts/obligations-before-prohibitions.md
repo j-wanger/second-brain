@@ -54,3 +54,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-16 b54: lint-tests-that-check-nothing (technique) attached from eslint-plugin-jest; statement unchanged
 - 2026-11-16 b57: refined with smell-check; statement unchanged
 - 2026-11-17 b68: refined with PACE; statement unchanged
+- 2026-11-17 b74: loop-shaping-no-accuracy-gain attached as evidence+ from SWE-Protege; statement unchanged

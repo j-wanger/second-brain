@@ -39,6 +39,8 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/arxiv-org-abs-2607-13104.md: a survey of self-improving agents calls the critic an attack surface: the proposer must not accept its own change, and an evolving critic may only add tests, with an audit trail (unmeasured)
 - notes/items/gh-google-elephant-goldfish-model.md: Elephant-Goldfish reviewers are fresh subagents that see only the document and a reading list, never the drafting session, so they do not share the author's blind spots (unmeasured)
 - notes/items/gh-leaplabthu-absolute-zero-reasoner.md: a self-proposed curriculum must not generate the grading set, since it moves the target and lets proposer and solver agree on easy patterns (unmeasured)
+- notes/items/gh-mdalexandre-claude-code-lean-agents.md: the README warns that a checker told 'I verified this works' will usually confirm, so the producer's verdict is kept out of the checker's input (unmeasured)
+- notes/items/arxiv-org-abs-2207-10397.md: test-agreement selection assumes tests and solutions err independently, yet same-model tests and code share misreadings of the spec, so a confident wrong consensus is possible (inferred; toxicity was higher for weaker models)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -186,3 +188,5 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b68: refined with Elephant-Goldfish Model; statement unchanged
 - 2026-11-17 b70: refined with Absolute Zero Reasoner; statement unchanged
 - 2026-11-17 f-b65: reviewers-discount-author-tests-for-ai-prs attached as evidence+, stated judgment (verifier b65, log 10082); statement unchanged
+- 2026-11-17 b74: refined with claude-code-lean-agents; blind-checker-verdict-contract attached; statement unchanged
+- 2026-11-17 b74: refined with CodeT; statement unchanged

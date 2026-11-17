@@ -1,0 +1,14 @@
+---
+name: Blind checker returns PASS, FAIL or UNTESTED per criterion
+kind: technique
+attached_to:
+  - {to: independent-verifier, as: technique}
+  - {to: grader-surfaces-uncertainty, as: technique}
+---
+Give the checker the artifact, criteria and paths, never the producer's verdict, and forbid edits. It returns one line per criterion, PASS, FAIL or UNTESTED with quoted evidence; a criterion it could not run is UNTESTED, never PASS.
+
+## Sources
+- notes/items/gh-mdalexandre-claude-code-lean-agents.md: lean-checker agent definition; overall verdict PASS, FAIL or BLOCKED
+
+## History
+- 2026-11-17 b74: created from claude-code-lean-agents

@@ -51,6 +51,9 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/arxiv-org-abs-2310-02407.md: BugFarm argues conventional mutants are easy for learned bug detectors because a bigger edit makes buggy code look less like the original, so it plants small confined bugs (the authors' rationale)
 - notes/items/arxiv-org-abs-2606-18168.md: CI gates and reviewers treat a pull request having test files as evidence of verification; the study measures how much each test patch asserts
 - notes/items/gh-chenyi6758-source-mutest.md: mutest drives model test generation by mutation score rather than line coverage; its README example shows 93% line coverage against 70% mutation score (one example)
+- notes/items/arxiv-org-abs-2512-23738.md: a model-written rule spec dropped an identity binding, so any logged-in user could read another's details, yet it was tested only on benign tasks where the gap cannot show (inferred, the case to avoid)
+- notes/items/arxiv-org-abs-2410-12468.md: hidden tests written against one reference implementation under-check an agent that solves the task another way; flag passes with low function overlap to the reference as weakly graded (unmeasured)
+- notes/items/arxiv-org-abs-2511-00197.md: gold-patch localisation is a poor grader of fixes, since only about 27% of successful patches touch the gold function; grade with hidden tests instead (unmeasured advice)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -213,3 +216,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b70: refined with All Smoke, No Alarm; statement unchanged
 - 2026-11-17 b70: refined with mutest; statement unchanged
 - 2026-11-17 f-b64: evidence-skeptic-passed-canaries detached (verifier b64, log 9896): the canary practice is stored as the technique uncited-disagreement-downgraded; statement unchanged
+- 2026-11-17 b74: refined with Agent-C; statement unchanged
+- 2026-11-17 b74: test-quality-not-count-drives-selection attached as evidence+ from CodeT; statement unchanged
+- 2026-11-17 b74: refined with the SWE-bench Verified patch audit; resolved-patches-touch-other-functions attached; statement unchanged
+- 2026-11-17 b74: refined with the trajectory study (2511.00197); statement unchanged

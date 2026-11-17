@@ -8,6 +8,8 @@ Make a file-edit tool take absolute paths, since relative paths broke after a di
 
 ## Sources
 - notes/items/anthropic-com-engineering-writing-tools-for-agents.md: followed SWE-bench post; minimal two-tool scaffold
+- notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: memory tool's str_replace must match exactly once, else an error naming the duplicate lines; paths are absolute under a virtual root
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post
+- 2026-11-17 b74: Sources line added from the Claude memory tool docs

@@ -35,6 +35,9 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - notes/items/arxiv-org-abs-2601-20109.md: the study's claim that merge success hides a second axis; it counts new static-analyzer issues on merged agent bug-fix PRs, normalized by churn
 - notes/items/gh-arieslab-jnose.md: JNose's per-smell syntax-tree checks (assertion roulette, eager test, duplicated setup) could grade test design deterministically beside the kill score; one visitor class per smell, one row per instance with line range (unmeasured)
 - notes/items/gh-jhonatanmizu-snuts-js.md: SNUTS.js's 15 detectors, each a pure function from syntax tree to line ranges with its own fixture test, suggest a small smell check logged beside the mutant-kill score on every test-designer output (unmeasured)
+- notes/items/arxiv-org-abs-2410-12468.md: measure quality change on the diff itself, since a per-line ratio over a whole touched file barely moves for a 6-line patch in a 700-line file (unmeasured)
+- notes/items/arxiv-org-abs-2601-21276.md: agents duplicating code by meaning is silent technical debt that line and complexity metrics miss and reviewers do not push back on (the authors' framing, unmeasured)
+- notes/items/arxiv-org-abs-2603-28592.md: score each agent run on lint issues introduced on its changed lines as a column beside hidden tests, weighting correctness and security rules and ignoring smells (inferred proposal, unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -77,3 +80,6 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-17 f-b64: file-size-absorbed-health-effect attached as evidence- beside code-health-predicted-review-tokens (verifier b64, logs 9898, 9899): the structure score added nothing once file size was controlled; statement unchanged
 - 2026-11-17 f-b64: complexity-smells-predict-fix-cost detached (verifier b64, log 9902), moved to code-structure-sets-agent-cost; statement unchanged
 - 2026-11-17 f-b66: 2601-20109 line removed (verifier b66, log 10254): the study's claim and method are the attached merged-agent-fixes-add-static-issues; statement unchanged
+- 2026-11-17 b74: refined with the SWE-bench Verified patch audit; static-quality-deltas-tiny-per-line attached as evidence- (single patches, diluted measure); statement unchanged
+- 2026-11-17 b74: refined with the agent PR redundancy study; agent-human-pr-metrics-similar attached as evidence-; statement unchanged
+- 2026-11-17 b74: refined with the AI commit debt study; ai-commits-introduced-issues, ai-issues-survive-at-head (evidence+) and ai-commits-net-issue-balance (evidence+ and evidence-: smells fixed about as often as added) attached; statement unchanged

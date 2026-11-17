@@ -38,6 +38,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - notes/items/arxiv-org-abs-2606-22528.md: an agreement spoken only in chat sits in the channel compaction erases most; write the decision into a re-injected file when made, and move a practice that still fails into the acting tool (inferred)
 - notes/items/gh-temporalio-sdk-python.md: Temporal's agent-framework integrations wrap model calls as activities, so a crashed agent run resumes from recorded results (unmeasured)
 - bound: notes/items/gh-vercel-labs-durable-harness.md: for short single-shot runs graded afterwards, rerunning a crashed run from scratch is cheaper, and a resumed run is not the same treatment as a clean one (the note's judgement)
+- notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: a client-side memory tool has the agent write what it learns to files and read them back on demand, with a forced 'assume interruption' prompt so progress survives context resets (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -86,3 +87,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 b65: refined with the governance-decay compaction paper; six findings attached; statement unchanged
 - 2026-11-17 b69: refined with the Temporal Python SDK; statement unchanged
 - 2026-11-17 b69: bound line from vercel-labs/durable-harness; statement unchanged
+- 2026-11-17 b74: refined with the Claude memory tool docs; statement unchanged

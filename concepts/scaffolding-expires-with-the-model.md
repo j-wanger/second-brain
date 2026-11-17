@@ -85,3 +85,5 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 f-b59: arXiv 2609.20804 Implementations line keeps only the design framing (verifier b59, log 9089): its result clause restated three attached findings, storing them twice
 - 2026-11-16 f-b61: overlaps relation to record-why-each-instruction-exists (verifier b61, log 9413); statement unchanged
 - 2026-11-17 b70: refined with the AgentCoder repo; statement unchanged
+- 2026-11-17 b74: terminal-only-tools-cost-by-model and complexity-law-gap-shrinks-claimed (evidence+) and controlled-study-rejected-gap-shrinks (evidence-) attached from Lita; the two conflict; statement unchanged, since 'can constrain' does not assert the gap shrinks
+- 2026-11-17 b74: frontier-models-rarely-loop attached as evidence+ from SWE-Protege; statement unchanged

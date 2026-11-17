@@ -64,3 +64,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-16 b66: refined with KnowU-Bench; statement unchanged
 - 2026-11-16 b66: refined with AsynCodeBench; statement unchanged
 - 2026-11-16 b70: refined with DebugBench; statement unchanged
+- 2026-11-17 b74: review-recall-by-bug-class attached as evidence+ from CR-Bench; statement unchanged

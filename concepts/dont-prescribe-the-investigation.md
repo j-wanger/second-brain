@@ -15,6 +15,8 @@ Prescribing how a capable model works a problem (fixed procedures, stages, role 
 - notes/items/arxiv-org-abs-2610-35767.md: a coding agent CLI in the case folder with six plain rules (read only this folder, no network or installs, do not modify data, do not guess the source dataset, always write a final report, one hour maximum)
 - bound: notes/items/arxiv-org-abs-2610-35767.md: tested on read-only diagnosis with a single answer; work whose output needs independent acceptance was not tested
 - notes/items/machinelearning-apple-com-research-harness-autonomous-ml-engineering.md: a one-session harness with three small runtime tools (submission, system status, background jobs) and no tree search, subagents or memory hierarchy; the authors put the leverage in the model and its runtime, not scaffolding
+- notes/items/arxiv-org-abs-2509-25873.md: Lita argues a minimal agent (few tools, a short brief, no workflow block) shows a model's real coding ability, while heavy prompts carry benchmark hints and workflows hide model weakness (unmeasured claim)
+- bound: notes/items/arxiv-org-abs-2509-25873.md: the authors report minimal agents failing at the first step where workflow systems succeed (no numbers given)
 
 ## History
 - 2026-11-16 b61: created from arXiv 2610.35767; partial overlap with scaffolding-expires-with-the-model; no hub names harness structure capping a capable model
@@ -22,3 +24,4 @@ Prescribing how a capable model works a problem (fixed procedures, stages, role 
 - 2026-11-16 b61: refined with Anthropic's Components of Agent Memory note; statement unchanged
 - 2026-11-16 f-b61: Components of Agent Memory Implementations line removed (verifier b61, log 9501): it restated the CL-Bench result stored as record-only-failures-cut-memory-gain; statement unchanged
 - 2026-11-17 f-fix-b63: search-strategies-no-difference-mle detached (verifier fix-b63, log 10365): a null effect does not show prescription doing worse; statement unchanged
+- 2026-11-17 b74: refined with Lita; minimal-agent-trails-on-swe-bench attached as evidence-, four-slot-task-brief as technique; statement unchanged, since 'can do worse' already allows the loss

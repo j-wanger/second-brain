@@ -164,3 +164,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 f-b64: memory-write-tool-went-missing detached (verifier b64, log 9938); statement unchanged
 - 2026-11-17 f-b65: flake-history-rule-matched-classifier attached as evidence+ (verifier b65, log 10000); statement unchanged
 - 2026-11-17 f-b66: write-judge line removed (verifier b66, log 10293): the same inference is in test-weakening-judge-mimics-rule's statement and Sources line on this idea; statement unchanged
+- 2026-11-17 b74: graph-from-build-metadata (technique) attached from RIG; statement unchanged
+- 2026-11-17 b74: llm-monitor-overhead attached as evidence+ from the Cognitive Companion paper; statement unchanged

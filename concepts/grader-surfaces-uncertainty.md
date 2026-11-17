@@ -151,3 +151,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 b68: refined with Elephant-Goldfish Model; statement unchanged
 - 2026-11-17 b70: refined with SNUTS.js; statement unchanged
 - 2026-11-17 f-b66: 2605-22534 line removed (verifier b66, log 10269): the labelling scheme is the technique unknown-is-the-default-label, attached at 10274; statement unchanged
+- 2026-11-17 b74: blind-checker-verdict-contract (technique) attached from claude-code-lean-agents; statement unchanged

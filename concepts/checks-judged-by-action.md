@@ -42,6 +42,8 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/code-claude-com-docs-en-monitoring-usage.md: hook telemetry names the matcher, not the command, so it cannot say which of several hooks refused; a per-check count needs the guard's own record (the case to avoid)
 - notes/items/rumple-github-io-blog-2026-10-20-asking-llm-for-confidence-html.md: log each checker finding with observable signals and its outcome, confirmed or dropped, so the record gives per-category precision for a model checker (the note's application, unmeasured)
 - notes/items/gh-jhonatanmizu-snuts-js.md: coarse smell rules (any if in the file, any block over 13 statements, titles of two words or fewer) would fire often and mean little on agent tests; scope each rule to test bodies (inferred)
+- notes/items/arxiv-org-abs-2603-11078.md: developers abandon review bots when most comments are noise, so a reviewer is judged on noise beside recall; the note proposes a noise rate beside every catch rate (unmeasured)
+- notes/items/arxiv-org-abs-2602-22124.md: requested, acted-on help beat pushed help, and removing loops alone did not raise solve rate, so tester feedback is scored by whether the builder acted on it (unmeasured proposal)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -113,3 +115,6 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 f-b62: RevMate Implementations line removed (verifier b62, log 9513): the argued acted-on rate is the note author's inference, and the measured rate is already attached as generated-review-comments-rarely-published; statement unchanged
 - 2026-11-17 b70: refined with SNUTS.js; statement unchanged
 - 2026-11-17 f-b63: missing-path-check-mostly-false-alarms detached (verifier b63, log 9859): project measurement, kept only in consumption; statement unchanged
+- 2026-11-17 b74: refined with CR-Bench; find-missed-round-traded-noise-for-recall and review-comment-three-way-labels attached; statement unchanged
+- 2026-11-17 b74: refined with SWE-Protege; statement unchanged
+- 2026-11-17 b74: scored-finding-match-ladder (technique) attached from the AI commit debt study; statement unchanged

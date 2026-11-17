@@ -17,6 +17,8 @@ Applied to work longer than one context window: an outside list of small units w
 - notes/items/ghuntley-com-ralph.md: the Ralph loop reruns the agent as a new process each pass, loading the same specs, plan and agent file and working one item, never compacting; a plugin variant re-feeding the prompt through a Stop hook in one session accumulates context instead (inferred from secondary sources)
 - notes/items/arxiv-org-abs-2610-36254.md: scheduled agents with standing objectives each read a shared board (issues, PRs, checks, reviews), do one bounded task and exit; only board traces carry over, with no dedicated orchestrator (unmeasured sufficiency claim)
 - notes/items/ghuntley-com-ralph.md: repomirror's fresh-process loop made about 1,100 commits across six ports for under $800 (field report; quality unmeasured)
+- notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: vendor docs give the multisession pattern: initializer writes a progress log, feature checklist and startup-script pointer; each session reads them first, updates the log before ending, marks a feature done only after end-to-end verification (unmeasured)
+Implementations
 
 ## History
 - 2026-11-16 b49: created from Anthropic's long-running harness post; persist-state-before-context-loss is the general case, this adds the unit list and one-unit sessions
@@ -24,3 +26,5 @@ Applied to work longer than one context window: an outside list of small units w
 - 2026-11-16 b60: refined with 12-Factor Agents; statement unchanged
 - 2026-11-16 b65: refined with the Instant Software Factories case study; statement unchanged
 - 2026-11-16 f-b62: loop-agents-declared-done-demos-failed attached as evidence- (Ralph loop agents declared ports done while demos failed), so the statement drops 'or declares done early', which the loop did not prevent; repomirror line moved here from the dropped finding fresh-loop-ports-cheap (verifier b62, logs 9599, 9600)
+- 2026-11-17 b74: refined with the Claude memory tool docs; statement unchanged
+- 2026-11-17 b74: ready-list-from-dependency-graph (technique) attached from tk (wedow/ticket); statement unchanged

@@ -50,3 +50,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-16 b55: refined, Implementations line from AdverTest
 - 2026-11-16 f-b55: refined with the web-testing benchmark's gold-checklist gap (verifier b55, missed item at log 8487); statement unchanged
 - 2026-11-17 b69: refined with BugFarm; statement unchanged
+- 2026-11-17 b74: hidden-state-probe-proxy-labels attached as evidence+ from the Cognitive Companion paper; statement unchanged

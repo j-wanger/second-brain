@@ -24,6 +24,8 @@ A tool's name, description, parameters, output and error text are context the ag
 - notes/items/gh-swe-agent-swe-agent.md: failures traced to a human-built interface; one config file holds all context
 - notes/items/gh-apple-container.md: a tool-specific skill for coding agents holds a short command map plus 'never infer a subcommand from Docker, run --help' (unmeasured)
 - notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: tool capability and adoption are separate; count calls per session and check whether a call changed a decision, since an offered tool may never be used (unmeasured)
+- notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: the model's built-in description says create overwrites while the reference handler errors on an existing file; the docs call both valid, so results can vary with the model's guess unless one behaviour is pinned (inferred, unmeasured)
+Implementations
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -41,3 +43,6 @@ A tool's name, description, parameters, output and error text are context the ag
 - 2026-11-16 b60: refined with the SWE-agent repo study; statement unchanged
 - 2026-11-16 b63: refined with apple/container; statement unchanged
 - 2026-11-16 b63: all-caps-tool-push-death-spiral (evidence+) attached and refined with Sourcegraph's large-codebase post; statement unchanged
+- 2026-11-17 b74: refined with the Claude memory tool docs; statement unchanged
+- 2026-11-17 b74: normalize-agent-input-quirks (technique) attached from tk (wedow/ticket); statement unchanged
+- 2026-11-17 b74: terminal-only-tools-cost-by-model and string-replace-beat-diff-edits attached from Lita; statement unchanged

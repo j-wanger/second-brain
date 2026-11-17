@@ -34,3 +34,4 @@ An agent that conditions on its own earlier output before anything has checked i
 - 2026-11-16 b52: four findings and own-work-vs-inherited-failures (technique) attached from BOBA, a controlled test of the cause; rewording proposed; statement unchanged
 - 2026-11-16 f-b51: Failure as a Process line cut to its untested proposal (verifier b51, log 7730): the lock-in result is already the attached findings; statement unchanged
 - 2026-11-16 f-b51: recovery-router-beat-fixed-policies detached (verifier b51, log 7737): the reflect arm conditions on tested code and its exact error; statement unchanged
+- 2026-11-17 b74: agents-patch-own-fix-errors attached as evidence+ from the trajectory study (2511.00197); statement unchanged

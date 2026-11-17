@@ -35,6 +35,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/gh-anthropics-claude-agent-sdk-python.md: every run setting (tools, allowed and disallowed tools, max turns, budget, model, permission mode, setting sources) is an explicit CLI argument, so the resolved list can be logged as the run's manifest
 - notes/items/gh-snyk-agent-scan.md: in a pinned eval, hashing the whole tool surface each run exposes is useful for comparability between runs, not security (unmeasured)
 - notes/items/gh-xiaowu0162-longmemeval.md: memory-benchmark scores across papers are often not comparable: the dataset was re-cleaned, the judge model is configurable, and version and judge go unstated (inferred from README news and judge code)
+- notes/items/arxiv-org-abs-2503-21557.md: o1 and o3-mini scored about 10% with a minimal rewrite agent, unusually low, suggesting the minimal agent and prompt rather than the model was the bottleneck (inferred)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -120,3 +121,5 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b67: refined with the Claude Agent SDK for Python; statement unchanged
 - 2026-11-16 b69: refined with Snyk Agent Scan; statement unchanged
 - 2026-11-17 b69: refined with the LongMemEval repo; statement unchanged
+- 2026-11-17 b74: refined with debug-gym; statement unchanged
+- 2026-11-17 b74: attribute-commits-to-ai-tool (technique) attached from the AI commit debt study; statement unchanged

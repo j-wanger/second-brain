@@ -115,3 +115,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 f-b55: AdverTest line removed (verifier b55, log 8469): the survivor-list-in-test-prompt Sources line already records the same feedback on this idea; statement unchanged
 - 2026-11-16 b68: refined with SWE-Factory; statement unchanged
 - 2026-11-17 b69: refined with SWE-ReX; statement unchanged
+- 2026-11-17 b74: test-output-in-start-prompt (technique) attached from debug-gym; statement unchanged

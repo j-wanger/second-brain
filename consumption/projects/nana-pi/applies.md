@@ -492,3 +492,4 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - keep-private-values-out-of-context: review texts and session notes are committed, so a leak-scan hook must run the scanner with --redact or it copies the secret into them (from the Betterleaks study)
 - per-commit-walk-not-net-diff: the leak scanner already walks every commit from the merge base to the tip, which is right since a secret removed in a later commit still ships in history (from the arXiv 2607.12428 note)
 - check-edit-boundary-on-real-diff: a land check could flag any lane diff that deletes a test or touches .github/workflows unless the brief lists that test (from the arXiv 2610.36254 note; proposed, not built)
+- watchdog-on-child-cpu: the builder's flat-CPU stall watchdog samples only its own pid and killed two builds whose suite ran detached; count CPU across child processes if the kill recurs (from the arXiv 2604.13759 note)

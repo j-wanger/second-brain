@@ -29,6 +29,8 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - notes/items/gh-trufflesecurity-trufflehog.md: auto mode forces HEAD..HEAD, so at push time it scans only the index, not the pushed commits (read in code); that its pass does not say so is inferred
 - notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc skips untracked files over 24 KB in reviewer context and labels them as skipped
 - notes/items/gh-gersteinlab-locagent.md: name-based call edges link every imported function sharing a name, so they look like a call graph but are a guess; a graph shown to an agent should say it is approximate (inferred)
+Implementations
+- notes/items/arxiv-org-abs-2601-10112.md: a graph pasted into the prompt as 'structured metadata' is treated by agents as authoritative, per the paper (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -54,3 +56,5 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-16 b57: refined with smell-check; statement unchanged
 - 2026-11-16 f-fix-b51: TruffleHog line marks 'its pass does not say so' as inferred (verifier fix-b51, log 8206); statement unchanged
 - 2026-11-16 b66: refined with the LocAgent repo study; statement unchanged
+notes/items/gh-wedow-ticket.md: a computed ready list silently hides an item whose dependency points at a missing ticket, with no warning, so a reader takes the list as complete (inferred, the case to avoid)
+- 2026-11-17 b74: refined with RIG; statement unchanged

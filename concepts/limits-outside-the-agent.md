@@ -38,6 +38,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/gh-anthropics-claude-code-issues-92264.md: a parked worker runs no timers and holds notifications, so a park defeats a timer wake and a notification wake together; the wake must live outside that process (inferred)
 - notes/items/arxiv-org-abs-2606-00198.md: BAGEN finds models' own finish estimates optimistic and late to recognise failure, so the note rests stop decisions on a deterministic cap or independent judge unless a false-abort rate is measured (inferred)
 - notes/items/gh-e2b-dev-e2b.md: E2B sets a hard sandbox lifetime at create time, capped by plan, rather than a watchdog added later, which bounds a stuck agent run (unmeasured)
+- notes/items/arxiv-org-abs-2604-13759.md: a degradation monitor should stay quiet while work progresses, fire on a deterministic event rather than a periodic model check, and nudge before it kills the run (the note's reading, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -118,3 +119,5 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 f-b62: Ralph supervisor line, moved from the dropped technique restart-on-silence-or-context-errors (verifier b62, log 9597); statement unchanged
 - 2026-11-16 b67: refined with BAGEN; statement unchanged
 - 2026-11-16 b68: refined with E2B; statement unchanged
+- 2026-11-17 b74: base-command-loop-detector (technique) attached from SWE-Protege; statement unchanged
+- 2026-11-17 b74: refined with the Cognitive Companion note; monitor-intervention-modes attached; statement unchanged

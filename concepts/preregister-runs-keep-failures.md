@@ -82,3 +82,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 b67: refined with the self-improving agents survey; statement unchanged
 - 2026-11-17 b68: refined with PACE; statement unchanged
 - 2026-11-16 b69: refined with the bayes_evals repo; statement unchanged
+- 2026-11-17 b74: lita-polyglot-best-variant-shown attached as evidence+ from Lita; statement unchanged

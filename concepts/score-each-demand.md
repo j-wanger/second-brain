@@ -38,3 +38,5 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-16 b55: overlaps relation added to test-unstated-invariants (new, WebTestBench); statement unchanged
 - 2026-11-16 b56: overlaps relation to behaviour-coverage-against-intent added (Beyond Coverage and Kill Scores); statement unchanged
 - 2026-11-16 b66: overlaps relation added to flag-unrequested-changes (new from the MSR review-themes study); statement unchanged
+- 2026-11-17 b74: refactor-request-left-health-unchanged (evidence+) and refactor-pass-and-improved-apart (technique) attached from the CodeHealth refactoring study; statement unchanged
+- 2026-11-17 b74: gated-reward-terms (technique) attached from SWE-Protege; statement unchanged

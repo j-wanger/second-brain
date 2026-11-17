@@ -86,3 +86,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-17 b68: refined with SWE-bench-Live; statement unchanged
 - 2026-11-16 b69: refined with the HAL harness repo; statement unchanged
 - 2026-11-17 b69: refined with HAPI; statement unchanged
+- 2026-11-17 b74: agent-visibility-declared-in-files (technique) attached from debug-gym; statement unchanged
