@@ -3,7 +3,8 @@ repo: dubzzz__fast-check
 url: https://github.com/dubzzz/fast-check
 commit: 6981ffaaa31ca71a29975063d6daa83c38e437be
 studied: 2026-11-16
-files_read: [AI_POLICY.md, CONTRIBUTING.md, .github/copilot-instructions.md, .github/PULL_REQUEST_TEMPLATE.md, website/docs/ai-powered-testing.md, skills/javascript-testing-expert/SKILL.md, website/blog/2026-07-24-whats-new-in-fast-check-4-9-0/index.md]
+deepened: 2026-11-16
+files_read: [AI_POLICY.md, CONTRIBUTING.md, .github/copilot-instructions.md, .github/PULL_REQUEST_TEMPLATE.md, website/docs/ai-powered-testing.md, skills/javascript-testing-expert/SKILL.md, website/blog/2026-07-24-whats-new-in-fast-check-4-9-0/index.md, website/prebuild/optimize-images.mjs, website/blog/2026-09-13-whats-new-in-fast-check-4-10-0/index.md, website/blog/2026-03-09-whats-new-in-fast-check-4-6-0/index.md, website/blog/2026-06-25-whats-new-in-fast-check-4-8-0/index.md, website/blog/2026-04-18-whats-new-in-fast-check-4-7-0/index.md]
 ---
 A property-based testing library for JavaScript/TypeScript; its agent-relevant material is a test-writing skill for AI assistants, a maintainer write-up of an LLM-guided performance pass, and contribution policy aimed at agents.
 
@@ -42,3 +43,21 @@ file: `.github/PULL_REQUEST_TEMPLATE.md`
 > "remove HTML comments".
 file: `AI_POLICY.md`
 > - Submissions from automated accounts, bots, agents, or any workflow where a human does not personally write and post each action.
+
+### 5. technique: A build script detects a cloud-hosted coding agent's sandbox (no outbound network) by an environment variable and writes placeholder assets instead of fetching them, so the agent can still run the build and its local validation
+file: `website/prebuild/optimize-images.mjs`
+> // Detect cloud-hosted Claude Code (claude.ai/code): outbound network calls to
+> // GitHub are blocked in that sandbox, so we skip remote fetches entirely and
+> // write placeholder files so that `docusaurus build` can still run and the
+> // local-only MDX validation (`assessMissingSocialImage`) still executes.
+> // Every other environment (local Claude Code CLI, developer machines, CI)
+> // keeps the original strict fetch-and-verify behavior untouched.
+> const IS_CLOUD_CLAUDE = process.env.CLAUDE_CODE_REMOTE === 'true';
+file: `website/prebuild/optimize-images.mjs`
+>       if (IS_CLOUD_CLAUDE) {
+>         console.log(`[prebuild] Cloud Claude Code detected, writing placeholder for asset ${assetName}`);
+>         await writePlaceholderImage(resultingFilePath, 1);
+>       } else {
+>         console.log(`Importing image for ${assetName}`);
+>         await collectAsset(assetName, assetHash, resultingFilePath);
+>       }

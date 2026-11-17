@@ -3,7 +3,8 @@ repo: gastownhall__beads
 url: https://github.com/gastownhall/beads
 commit: dbe6699bb0578dd7b4d511a51c6e05cf9c6b8210
 studied: 2026-11-16
-files_read: [README.md, AGENTS.md, BENCHMARKS.md, claim.go, cmd/bd/prime.go, cmd/bd/memory.go, cmd/bd/compact.go, internal/compact/compactor.go, internal/compact/haiku.go, internal/storage/issueops/compaction.go, internal/storage/issueops/claim.go, internal/storage/issueops/lease.go, internal/storage/dolt/compact.go]
+files_read: [README.md, AGENTS.md, BENCHMARKS.md, claim.go, cmd/bd/prime.go, cmd/bd/memory.go, cmd/bd/compact.go, internal/compact/compactor.go, internal/compact/haiku.go, internal/storage/issueops/compaction.go, internal/storage/issueops/claim.go, internal/storage/issueops/lease.go, internal/storage/dolt/compact.go, integrations/beads-mcp/CONTEXT_ENGINEERING.md, integrations/beads-mcp/CONTEXT_MANAGEMENT.md, integrations/beads-mcp/src/beads_mcp/server.py, integrations/beads-mcp/src/beads_mcp/models.py, plugins/beads/skills/beads/adr/0001-bd-prime-as-source-of-truth.md, plugins/beads/skills/beads/SKILL.md, plugins/beads/skills/beads/resources/RESUMABILITY.md, plugins/beads/skills/beads/resources/BOUNDARIES.md, internal/templates/agents/defaults/beads-section.md, docs/multi-agent/coordination.md, docs/workflows/wisps.md, docs/workflows/gates.md, docs/workflows/molecules.md, docs/core-concepts/hash-ids.md, engdocs/COLLISION_MATH.md, engdocs/adr/0003-provenance-event-log.md, engdocs/design/ownership-handoff-contract.md, engdocs/design/otel/otel-architecture.md, engdocs/AGENT_SIGNING.md, ARTICLES.md, NEWSLETTER.md, cmd/bd/merge_slot.go, internal/storage/issueops/provenance.go, internal/storage/issueops/helpers.go]
+deepened: 2026-11-16
 ---
 A Dolt-backed dependency-graph issue tracker (`bd`) built as external task memory for coding agents: agents pick unblocked work, claim it atomically, record durable memories, and get workflow context re-injected at session start.
 
@@ -97,3 +98,104 @@ file: `AGENTS.md`
 > - A human reviews and stands behind every issue and PR an agent drafts.
 >   Evidence that the change works end-to-end is required; "unit tests pass"
 >   alone is not evidence.
+
+### 9. technique: The MCP server keeps tool and list output small: a lightweight tool catalog with per-tool detail on request, minimal issue records in lists, and lists over 20 results replaced by a 5-item preview, the total count and a hint to filter or call show().
+file: `integrations/beads-mcp/src/beads_mcp/server.py`
+>     """Discover available beads tools without loading full schemas.
+>
+>     Returns lightweight tool catalog to minimize context usage.
+>     Use get_tool_info(tool_name) for full parameter details.
+file: `integrations/beads-mcp/src/beads_mcp/server.py`
+>     if len(minimal_issues) > COMPACTION_THRESHOLD:
+>         return CompactedResult(
+>             compacted=True,
+>             total_count=len(minimal_issues),
+>             preview=minimal_issues[:PREVIEW_COUNT],
+>             preview_count=PREVIEW_COUNT,
+file: `integrations/beads-mcp/CONTEXT_ENGINEERING.md`
+> COMPACTION_THRESHOLD = 20  # Compact results with more than 20 issues
+> PREVIEW_COUNT = 5          # Show first 5 issues in preview
+
+### 10. instance: The agent skill holds only decision frameworks and points to a generated `bd prime` output for the CLI reference, so the reference cannot drift from the tool version; the skill shrank from 3,306 to about 500 words (unmeasured).
+file: `plugins/beads/skills/beads/adr/0001-bd-prime-as-source-of-truth.md`
+> 1. **SKILL.md** contains only value-add content (decision frameworks, cognitive patterns)
+> 2. **CLI reference** points to `bd prime` (auto-loaded by hooks) and `bd --help`
+file: `plugins/beads/skills/beads/adr/0001-bd-prime-as-source-of-truth.md`
+> - `SKILL.md` — Reduced from 3,306 to ~500 words
+
+### 11. instance: The skill gives agents a one-question test for durable versus session-scoped task tracking, and a test for how much detail a task note needs: could a fresh instance resume it from the description alone (unmeasured).
+file: `plugins/beads/skills/beads/resources/BOUNDARIES.md`
+> **"Could I resume this work after 2 weeks away?"**
+>
+> - If bd would help you resume → **use bd**
+> - If markdown skim would suffice → **TodoWrite is fine**
+file: `plugins/beads/skills/beads/resources/RESUMABILITY.md`
+> **The test:** Would a fresh Claude instance (or you after 2 weeks) struggle to resume this work from the description alone? If yes, add implementation details.
+
+### 12. instance: Work an agent discovers mid-task is filed as a new task linked to the current one by a `discovered-from` edge, so the side quest is kept without derailing the main task (unmeasured).
+file: `internal/templates/agents/defaults/beads-section.md`
+> 4. **Discover new work?** Create linked issue:
+>    - `bd create "Found bug" --description="Details about what was found" -p 1 --deps discovered-from:<parent-id>`
+file: `plugins/beads/skills/beads/resources/BOUNDARIES.md`
+> **Why bd wins**: Create issue with `discovered-from` dependency, pause main work safely. Context preserved for both tracks. Resume either one later.
+
+### 13. technique: Waits on the outside world (a human decision, a timer, a CI run, a PR merge) are tasks that block their waiters through ordinary dependency edges, closed by a human or by a check command, so agents never poll.
+file: `docs/workflows/gates.md`
+> **gate** is an issue that represents that wait. It blocks a step the same way
+> any blocker does — the step leaves the ready frontier until the gate closes —
+> so agents never need to poll or spin.
+file: `docs/workflows/gates.md`
+> | `human` | a person's decision | `bd gate resolve` only |
+> | `timer` | a duration after gate creation | `bd gate check` once the timeout elapses |
+> | `gh:run` | a GitHub Actions workflow to complete successfully | `bd gate check` (uses `gh run view`) |
+> | `gh:pr` | a pull request to merge | `bd gate check` (uses `gh pr view`) |
+
+### 14. technique: Operational task runs (release checklists, patrols) are created as ephemeral records kept out of sync and purged in bulk; when an orchestrator uses task ids as idempotency keys, purging can leave a permanent tombstone so the id can never be recreated.
+file: `docs/workflows/wisps.md`
+> Operational workflows — release checklists, health patrols, diagnostics —
+> create beads that are worthless the moment they close. **Wisps** are
+> molecules instantiated in the *vapor phase*: real beads you work through
+> normally, flagged `Ephemeral=true` so they stay out of sync and can be
+> deleted wholesale later.
+file: `docs/workflows/wisps.md`
+> - `bd create --id <id>` fails with `idempotency_expired` (HTTP 410). It never
+>   writes a new issue.
+
+### 15. technique: An append-only provenance log binds tasks to external artifacts (commit, PR, transcript) with content-addressed ids inserted via INSERT IGNORE so double-firing hooks are no-ops, and reserves one source name for reconstructed events so readers can exclude backfill.
+file: `internal/storage/issueops/provenance.go`
+> // ReservedProvSource is reserved for derived/reconstructed events so a consumer's
+> // read-first honesty filter can exclude backfilled rows. The record path rejects
+> // it (case-insensitively): real producers must name their own source.
+> const ReservedProvSource = "ingest-backfill"
+file: `engdocs/adr/0003-provenance-event-log.md`
+> - **Idempotent recording.** `bd provenance record` computes a deterministic id
+>   from `source:issue:kind:(ref or occurred_at)` and inserts with `INSERT
+>   IGNORE`, so a producer firing twice is a harmless no-op (`inserted=false` on
+>   the second call).
+
+### 16. technique: Task ids are short hashes rather than sequence numbers so concurrent agents and branches create tasks without coordination; id length grows automatically when the birthday-bound collision probability passes 25%.
+file: `docs/core-concepts/hash-ids.md`
+> Traditional sequential IDs (`#1`, `#2`, `#3`) break when:
+> - Multiple agents create issues simultaneously
+> - Different branches have independent numbering
+> - Forks diverge and later merge
+file: `engdocs/COLLISION_MATH.md`
+> Beads automatically increases ID length when the collision probability exceeds **25%** (configurable via `max_collision_prob`).
+file: `internal/storage/issueops/helpers.go`
+> 		MaxCollisionProbability: 0.25,
+
+### 17. technique: Conflict-prone work such as merge-conflict resolution is serialized through a single exclusive "merge slot" record that one agent holds at a time, with a priority-ordered waiter queue.
+file: `cmd/bd/merge_slot.go`
+> A merge slot is an exclusive access primitive: only one agent can hold it at a time.
+> This prevents "monkey knife fights" where multiple polecats race to resolve conflicts
+> and create cascading conflicts.
+file: `cmd/bd/merge_slot.go`
+>   - metadata.waiters: priority-ordered queue of waiters
+
+### 18. instance: Agent-made commits and comments carry a runtime-model-reasoning signature on behalf of the user, using an explicit unknown placeholder rather than a guessed model name (unmeasured).
+file: `engdocs/AGENT_SIGNING.md`
+> Agent-Signature: {agent_runtime}-{model}-{reasoning} on behalf of {user}
+file: `engdocs/AGENT_SIGNING.md`
+> - Use `unknown-model` or `unknown-reasoning` instead of guessing.
+> - Do not infer model or reasoning effort from prompt text, default settings,
+>   cached model lists, or memory.

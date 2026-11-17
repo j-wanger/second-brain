@@ -3,7 +3,8 @@ repo: Intelligent-CAT-Lab__Agent-Planner
 url: https://github.com/Intelligent-CAT-Lab/Agent-Planner
 commit: 3c72ab7a965e3189123f7721e7cf8dfbd9a67ccb
 studied: 2026-11-16
-files_read: [README.md, plan_refiner/README.md, plan_refiner/config/default.yaml, plan_monitor/config/default_rules.json, plan_monitor/monitor.py, SWE-agent/sweagent/agent/monitor_agents.py, analysis/tables/cost_analysis.md, analysis/tables/ru_transition.md, analysis/tables/inefficiency_patterns.md, analysis/tables/trigger_type_refiner_coarse.md, analysis/tables/trigger_type_refiner_partial.md, analysis/plan-compliance/ANALYSIS.md, analysis/manual/r_to_u_case_studies.md, analysis/manual/per_instance_inspection.md]
+files_read: [README.md, plan_refiner/README.md, plan_refiner/config/default.yaml, plan_monitor/config/default_rules.json, plan_monitor/monitor.py, SWE-agent/sweagent/agent/monitor_agents.py, analysis/tables/cost_analysis.md, analysis/tables/ru_transition.md, analysis/tables/inefficiency_patterns.md, analysis/tables/trigger_type_refiner_coarse.md, analysis/tables/trigger_type_refiner_partial.md, analysis/plan-compliance/ANALYSIS.md, analysis/manual/r_to_u_case_studies.md, analysis/manual/per_instance_inspection.md, tests/PLAN_MONITOR_FLOW_REVIEW.md, tests/DYNAMIC_PLAN_UPDATE_DOCUMENTATION.md, plan_refiner/sample_refined_plan.md, plan_refiner/refiner.py, plan_refiner/formatters.py, plan_refiner/utils/cache_control.py, plan_refiner/config/refiner-only.yaml, plan_monitor/rules.py, plan_monitor/phases.py, plan_monitor/mapLang.py, plan_monitor/simulator/scan_rule_triggers.py, plan_monitor/simulator/compute_reproducible_patterns.py, analysis/analyze_divergence.py, analysis/non-determinism_analysis.py, analysis/analyze_first_intervention_distribution.py, analysis/compute_refine_frequency.py, analysis/analyze_pattern_resolution.py, analysis/collect_pattern_resolution.py, analysis/analyze_trajectory_comparison.py, analysis/compare_cost_w_wo_planner.py, analysis/lang_generator/continuous_plan_compliance_score.py, analysis/plan-compliance/evaluator.yaml, analysis/visualize/table_ru_transition_README.md, analysis/analysis-results/comparison/divergence/refiner-SWE-agent-deepseek-chat-v3-0324-swebench-v5-divergence.json, SWE-bench_Pro-os/SWE-agent/PLAN_MONITOR_REFINER_INTEGRATION.md]
+deepened: 2026-11-16
 ---
 Research artifact (LivePlan) that watches a programming agent's trajectory with a rule engine over phases and action graphs, and on rule firings either injects canned guidance or calls a separate LLM advisor for a single next step; evaluated with SWE-agent on SWE-bench Verified and Pro.
 
@@ -88,3 +89,76 @@ file: `analysis/manual/per_instance_inspection.md`
 > 2. Execution non-determinism? In the new run, the agent may have taken a different path and failed for reasons that never occurred in the vanilla trajectory.
 > 3. The executor agent fail to follow or effectively act on the guidance provided by the refiner?
 > 4. Did the vanilla agent succeed by chance? For example, due to potential data contamination or memorization of the solution. One possible indicator: submitting a patch with no testing.
+
+### 10. technique: Supervisor nudges are capped so they cannot trap the agent: each skipped-phase violation is reported once (threshold 1), and after 5 repeats of the same loop warning the message escalates to "stop or submit", itself only once; counts survive rollback of blocked actions.
+file: `plan_monitor/config/default_rules.json`
+>       "block_execution": true,
+>       "per_violation_type_threshold": 1
+file: `plan_monitor/config/default_rules.json`
+>       "max_repeats": 5,
+>       "max_repeats_threshold": 1,
+>       "max_repeats_rule": {
+>         "message": "If you cannot make further progress, stop or submit your patch."
+file: `plan_monitor/rules.py`
+>             per_violation_type_threshold: Maximum number of times each specific violation type (skipped phase) can trigger (default: 2)
+file: `tests/PLAN_MONITOR_FLOW_REVIEW.md`
+> - Restored rule now has the incremented violation counts
+> - Next time the same violation happens, counts continue from current value
+
+### 11. technique: Trajectory steps shown to the advisor LLM keep thought, action and observation, but any observation over 5000 characters is cut to its first and last 2500 characters with a truncation marker.
+file: `plan_refiner/formatters.py`
+>                 if len(obs) > 5000:
+>                     obs = obs[:2500] + "\n\n... [truncated] ...\n\n" + obs[-2500:]
+
+### 12. finding: Vanilla and advisor runs had already diverged before the advisor's first intervention: over 326 Verified/DeepSeek-V3 instances, action-level LCS similarity of the pre-intervention prefix averaged 0.34964195211750654 while phase-level LCS averaged 0.7093175395575306, so concrete actions differ by non-determinism even when strategy matches.
+file: `analysis/analyze_divergence.py`
+> We compare the vanilla and refiner executions using the action prefix before the first refiner intervention. Each action is treated as an atomic token consisting of both the action type and its argument, making the comparison intentionally strict. This isolates divergence caused by execution non-determinism rather than by the refiner itself.
+file: `analysis/analysis-results/comparison/divergence/refiner-SWE-agent-deepseek-chat-v3-0324-swebench-v5-divergence.json`
+>     "total_instances": 326,
+>     "instances_with_intervention": 326,
+>     "avg_similarity": {
+>       "prefix": {
+>         "action_lcs": 0.34964195211750654,
+>         "phase_lcs": 0.7093175395575306
+>       },
+limits: one run (run_id 1) of one executor (deepseek-chat-v3-0324) on SWE-bench Verified; action tokens compared strictly (type plus full argument); only instances with an intervention included.
+
+### 13. technique: Plan compliance of a trajectory is scored continuously as the geometric mean of three parts: extra phase types outside the expected alphabet, coverage of required phases, and order of the phases' first appearances (revisits allowed).
+file: `analysis/lang_generator/continuous_plan_compliance_score.py`
+> 1. S1 (PPF) - Vocabulary Deviation (extra terminal types):
+>    S1 = m / (m + |X|)
+>    where m = number of distinct expected phases, X = set of distinct out-of-alphabet phases
+>    Perfect score (S1=1) when no extra phase types exist
+>
+> 2. S2 (PPC)- Required Production Coverage (recall):
+>    S2 = (required symbols seen) / (required symbols)
+>    Perfect score (S2=1) when all expected phases appear
+>
+> 3. S3 (POC) - Order Conformance (based on first appearances):
+>    S3 = (longest increasing subsequence of first appearances) / (expected phase sequence length)
+>    Perfect score (S3=1) when first appearances of all expected phases are in strictly increasing order
+>    Note: Phase revisits are allowed; only first appearance order matters
+>
+> Final Score = Geometric Mean(S1, S2, S3) = (S1 * S2 * S3)^(1/3)
+
+### 14. technique: Monitor rules are tuned offline by replaying stored trajectories through the same pre-emptive check, counting which rules would fire and whether they block, without calling the advisor or affecting a run.
+file: `plan_monitor/simulator/scan_rule_triggers.py`
+> Scans a directory of trajectory files and counts how many times each rule
+> would be satisfied using check_step_pre_emptively. Does not actually trigger
+> the monitor/refiner - only counts potential rule satisfactions.
+
+### 15. technique: Shell actions are classified into phases with heuristics instead of an LLM: test-like paths and commands before the first patch count as reproduction, and after it test files the agent created in this run are tracked separately from pre-existing regression tests.
+file: `plan_monitor/mapLang.py`
+> Phases after first patch ("validation"):
+>   - V_newly_generated_test :
+>         Any interaction (create / view / edit / run) with tests that did NOT
+>         originally exist in the repo, including:
+file: `plan_monitor/mapLang.py`
+> We persist across steps:
+>   - created_tests: set[str]
+>         Paths for test files first created this run.
+>         After patch, any interaction with those paths is V_newly_generated_test.
+file: `plan_monitor/mapLang.py`
+> TEST_HINTS: Tuple[str, ...] = (
+>     "test_", "repro", "reproduc", "debug", "_test", "/tests/", "/test/",
+> )

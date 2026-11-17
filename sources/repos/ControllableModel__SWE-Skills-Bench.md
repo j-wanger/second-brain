@@ -3,7 +3,8 @@ repo: ControllableModel__SWE-Skills-Bench
 url: https://github.com/ControllableModel/SWE-Skills-Bench
 commit: 4d3450d9216a590a8726fcb3604b5143daca776b
 studied: 2026-11-16
-files_read: [README.md, docs/prompts/task_generation_prompt.md, docs/prompts/test_generation_prompt.md, src/utils/infra_errors.py, scripts/traj_healthcheck.py, scripts/build_final_results.py, src/proxy/claude_code_proxy.py, src/evaluator/unit_test_runner.py, config/benchmark_config.yaml, results/final_results/claude__haiku-4-5_cells.csv]
+deepened: 2026-11-16
+files_read: [README.md, docs/prompts/task_generation_prompt.md, docs/prompts/test_generation_prompt.md, src/utils/infra_errors.py, scripts/traj_healthcheck.py, scripts/build_final_results.py, src/proxy/claude_code_proxy.py, src/evaluator/unit_test_runner.py, config/benchmark_config.yaml, results/final_results/claude__haiku-4-5_cells.csv, docs/TASK_TEMPLATE.md, src/initializer/degradation.py, src/initializer/task_initializer.py, src/initializer/fresh_setup.py, src/proxy/codex_proxy.py, src/proxy/api_logger.py, src/proxy/responses_bridge.py, src/orchestrator/lifecycle.py, src/evaluator/quality_analyzer.py, src/evaluator/base_evaluator.py, eval.py, run_all_skills.py, scripts/build_final_summary_by_skill.py, scripts/run_sweep.sh, scripts/run_batch.sh, results/final_results/infra_refused_reports.csv, tasks/batch1/add-uint-support.md, tests/batch1/test_add_admin_api_endpoint.py, skills/add-uint-support/SKILL.md]
 ---
 SWE-Skills-Bench is a paired benchmark (paper arXiv:2603.15401) that runs coding-agent CLIs (Claude Code, Codex) on real repositories with and without a curated SKILL.md for the task, scoring each run by the pass rate of hidden tests, to measure whether skill documents improve agents.
 
@@ -93,3 +94,60 @@ file: `src/proxy/claude_code_proxy.py`
 >             # in the container so the slash doesn't resolve to a BUILT-IN command
 >             # (the built-in /security-review runs `git diff origin/HEAD...`,
 >             # fatals, and poisons the run at turn 0).
+
+### 9. finding: Matching a bare "rate limit" marker anywhere in the agent log falsely killed 10/17 completed runs in one sweep, because several tasks are about rate limiting and agents mention it in their summaries; only specific quota phrases are matched now.
+file: `src/proxy/claude_code_proxy.py`
+>             # NOTE: deliberately NO bare "rate limit" marker — several task docs
+>             # (distributed-tracing, asyncio-patterns, istio, analyze-ci) are ABOUT
+>             # rate limiting, so completed runs legitimately mention it in their
+>             # summaries and were falsely killed (2026-07-24 gf5: 10/17 cells).
+>             # Real quota errors always match one of the specific phrases here.
+limits: one sweep on one date (2026-07-24, "gf5"); reported only in a code comment.
+
+### 10. finding: Harness failures hit the skill arm almost exclusively, so they bias a with/without-skill comparison: the refused-report list is nearly all mode=one rows (mostly unknown_command), and the 63 silently scored unknown-command cells flipped the Claude one-vs-none verdict.
+file: `src/orchestrator/lifecycle.py`
+>         # Infra-clean gate: a 0-turn / gateway-dead run did no work. Remove the
+>         # container so eval can NEVER score the initial repo as a fake 0, and
+>         # fail loudly for re-run. (2026-07-26 audit: 63 'Unknown command' cells
+>         # were silently scored ~0 and flipped the claude one-vs-none verdict.)
+file: `results/final_results/infra_refused_reports.csv`
+> combo,skill,batch,mode,report_ts,infra_class
+> claude__Kimi-K2.6,add-malli-schemas,batch2,one,20260625_021955,unknown_command
+> claude__Kimi-K2.6,analyze-ci,batch2,one,20260622_215528,unknown_command
+file: `results/final_results/infra_refused_reports.csv`
+> claude__haiku-4-5,bazel-build-optimization,batch8,none,20260608_232019,tool_missing
+limits: the verdict flip is stated in a code comment without the before/after numbers; the arm split is my tally of infra_refused_reports.csv (one of its rows is mode=none), not a statistic the authors report; refused reports were re-run, not counted.
+
+### 11. technique: A logging proxy between the agent CLI and the model API records each request's system prompt, messages and tools, to check experimentally what context the CLI actually sends, such as whether SKILL.md was injected under each skill mode.
+file: `src/proxy/api_logger.py`
+> Sits between Claude Code CLI and api.anthropic.com. Logs each outbound
+> request's body (system prompt, messages, tools) so we can verify
+> experimentally what the CLI actually sends to the model — especially
+> useful to confirm whether SKILL.md content was injected into the system
+> prompt under different skill_mode settings.
+
+### 12. technique: Context isolation for the skill A/B: the agent gets a benchmark template config rather than the user's own .claude, only the one bound skill (or none) is copied in, and any .claude directories in the cloned task repo are deleted.
+file: `src/orchestrator/lifecycle.py`
+>         # Use .claude-default/ for benchmark template configs (not .claude/ which may be the user's session)
+file: `src/orchestrator/lifecycle.py`
+>         # Copy local skills directory to ~/.claude/skills in the container
+>         # (controlled by self.skill_mode: "all" | "none" | "one")
+file: `src/orchestrator/lifecycle.py`
+>         # Remove any residual .claude directories in the workspace repo
+>         cleanup_cmd = f"find {workspace_dir} -type d -name '.claude' -prune -exec rm -rf {{}} + || true"
+
+### 13. technique: When an agent CLI runs a self-hosted model it does not know, the context window (default 262144) and output cap (default 32000) are declared explicitly in its config, since without them the CLI cannot trigger auto-compaction.
+file: `src/orchestrator/lifecycle.py`
+>         #                32000 to match the claude+kimi CCR run; context window must be declared
+>         #                explicitly or codex can't trigger auto-compaction for unknown model slugs.
+file: `src/orchestrator/lifecycle.py`
+>             max_out = os.environ.get("CODEX_MAX_OUTPUT_TOKENS", "32000")
+>             ctx_win = os.environ.get("CODEX_CONTEXT_WINDOW", "262144")
+
+### 14. instance: LLM-generated hidden tests drift back to keyword checks despite the generation prompt: the prompt forbids "simple keyword matching", yet a sampled test file checks the agent's work mostly by substrings in source text, executing only syntax checks. (unmeasured)
+file: `docs/prompts/test_generation_prompt.md`
+> Boundary conditions and error handling must also be validated (e.g., correct behavior when required fields are missing). Simple keyword matching is not acceptable.
+file: `tests/batch1/test_add_admin_api_endpoint.py`
+>         required_fields = ["userId", "action", "context", "createdAt"]
+>         missing = [f for f in required_fields if f not in content]
+>         assert not missing, f"audit-log.js is missing required schema fields: {missing}"

@@ -3,7 +3,8 @@ repo: kodustech__kodus-ai
 url: https://github.com/kodustech/kodus-ai
 commit: b759339a7435bd8c6064ff349cd7a65c1c5a033c
 studied: 2026-11-16
-files_read: [README.md, evals/README.md, docs/quality-signals.md, evals/investigation/README.md, evals/scorer/README.md, evals/verifier-verdict/README.md, evals/review-rounds/README.md, evals/kody-rules/README.md, evals/approval-risk/pilot-review.md, libs/agent-harness/README.md, libs/agent-harness/infrastructure/policies/budget.policy.ts, libs/agent-harness/infrastructure/policies/force-finalize.policy.spec.ts, libs/agent-harness/infrastructure/policies/force-text-finalize.policy.ts, libs/code-review/infrastructure/agents/core/model-strictness.ts]
+files_read: [README.md, evals/README.md, docs/quality-signals.md, evals/investigation/README.md, evals/scorer/README.md, evals/verifier-verdict/README.md, evals/review-rounds/README.md, evals/kody-rules/README.md, evals/approval-risk/pilot-review.md, libs/agent-harness/README.md, libs/agent-harness/infrastructure/policies/budget.policy.ts, libs/agent-harness/infrastructure/policies/force-finalize.policy.spec.ts, libs/agent-harness/infrastructure/policies/force-text-finalize.policy.ts, libs/code-review/infrastructure/agents/core/model-strictness.ts, evals/funnel/README.md, evals/funnel/stage-run.js, evals/funnel/verify/README.md, evals/funnel/dedup/README.md, evals/funnel/anchoring/README.md, evals/heavy-recall/README.md, evals/prose-recovery/README.md, evals/prose-recovery/targets.json, evals/memories/README.md, evals/memories/targets.json, evals/structured-outputs/README.md, evals/parse/README.md, evals/format/README.md, evals/repo-instructions/README.md, evals/repo-instructions/targets.json, evals/investigation/agreement/README.md, evals/review-rounds/results/2026-10-13/README.md, evals/review-rounds/results/2026-10-15/README.md, evals/review-rounds/results/2026-10-16/README.md, evals/dedup-groups/README.md, evals/conversation/README.md, evals/custom-agents/README.md, libs/llm/README.md, libs/llm/byok-to-vercel.ts, scripts/analyzer-prevalence/README.md, scripts/security-benchmark/README.md, AGENTS.md]
+deepened: 2026-11-16
 ---
 An open-source AI code-review agent (finder agents, a separate verifier, dedup and severity steps) with a home-grown agent harness and an extensive eval suite that gates review quality per step and per model.
 
@@ -109,3 +110,107 @@ file: `evals/review-rounds/README.md`
 > - `dead-for:<path>` fails every read of `<path>` and hides it from grep, the
 >   rest works (the premise is the one thing that could not be read);
 > - `flaky:<K>` fails the first K calls, then answers (the sandbox comes back);
+
+### 11. finding: Given a repository's CLAUDE.md, the review finder reported convention violations (claude-sonnet-5-5: 20/25 and 21/25 sites) but posted 0/25, because it rated them low and the default medium severity filter dropped them all.
+file: `evals/repo-instructions/targets.json`
+>         "claude-sonnet-5-5, controlled: calibrated 2026-10-18 from 2 local runs on fa51040a1: 0/25 and 0/25 sites posted; the finder reported 20/25 and 21/25 (10 and 9 instruction findings, none shipped). floor = observed = 0.",
+file: `evals/repo-instructions/README.md`
+> - **shippedRate**: posted `repo_instruction` findings over the finder's. The finder rates a convention break `low`, so the default `medium` severity filter drops most of them.
+limits: 2 runs per model on 25 violation sites; on gpt-6-sol and kimi 6/25, 2/25 and 4/25, 4/25 posted; the instruction text is written by the case builder.
+
+### 12. finding: A review agent given its earlier comments as history still reposted them: rule findings reposted 133/150 times on main and 15/150 after a dedicated repeat check judged each finding before the dedups, while must-post findings stayed at 145/150 vs 147/150; comments past the 40-entry history reposted 5 in 5.
+file: `evals/review-rounds/results/2026-10-15/README.md`
+> | Kody Rules repost, reasoning off | 133/150 | 15/150 |
+> | Kody Rules new site or other rule, must post | 145/150 | 147/150 |
+> | Kody Rules repost, reasoning high, P18–P22 | 25/25 | 0/25 |
+file: `evals/review-rounds/results/2026-10-13/README.md`
+> - **The earlier comment is beyond the 40 most recent (P18–P21):** the repost
+>   still happens 5 times in 5, because the comment never reaches the prompt.
+limits: DeepSeek v4 flash via a BYOK slot, 5 reps per case; judge gemini-3-flash-preview, stated as not comparable with runs under the gpt-5.6-luna judge; other tier-0 models at 2 reps on the nightly set.
+
+### 13. finding: Swapping the eval's match judge from claude-sonnet-4-6 to claude-haiku-4-5 agreed on 98.8% of 254 pairs (κ 0.93), shifted downstream per-PR recall by −0.3 pp and was ~1.6× faster, so the cheaper judge was promoted.
+file: `evals/investigation/agreement/README.md`
+> | **claude-haiku-4-5** | **98.8%** | **0.93** | 91.7% | 95.7% | 0.94 | 1992 ms | **promoted** · highest agreement |
+file: `evals/investigation/agreement/README.md`
+> **Promoted `claude-haiku-4-5`** as the default `JUDGE_MODEL` (`../recall-judge.js`):
+> κ=0.93 vs Sonnet (highest agreement of the candidates), downstream recall shift
+> −0.3 pp (≪ noise), **~1.6× faster** (1992 vs 3188 ms) and a fraction of Sonnet's
+file: `evals/investigation/agreement/README.md`
+> 254 real pairs (finders: gpt-5.4 + claude-sonnet-4-6, `--set=pr`, 8 PRs). Ground
+> truth = the incumbent Sonnet judge's label; metrics are the candidate's agreement
+limits: 254 pairs from 8 PRs; ground truth is the incumbent Sonnet judge, not human labels; Sonnet match rate only 9.1% (23/254); cross-PR SEM about 5–6 pp; Gemini not scored (key denied).
+
+### 14. finding: When a finder run ends in prose only, a recovery call re-structures the prose into findings; a recovery prompt asking for "every finding the prose describes" leaked dismissed hypotheses (13 and 12 findings from 8 and 7 of 18 dismiss cases), while the replacement scored 40/40 on three models.
+file: `evals/prose-recovery/README.md`
+> Deliberate break: the recovery prompt of #1938's report, which asks for every finding the
+> prose describes, leaks dismissed hypotheses on the dismiss cases (`targets.json` records it).
+file: `evals/prose-recovery/targets.json`
+>         "Measured on the prompt #1938 replaced (two runs, 2026-10-26), claude-sonnet-4-6 by its API route: 32/40 and 33/40, all 16 findings extracted, 13 and 12 findings leaked from 8 and 7 of the 18 dismiss cases. That run is the deliberate break of evals/README.md rule 7.",
+>         "2026-10-28, the tier-0 models on the BYOK route, two runs each on fae1d3139: deepseek-v4-flash@fireworks, gpt-6-sol and claude-sonnet-5-5 40/40 on both. floor = min(mean - 2 binomial SE, (n - 2) / n) over the 40 checks, rounded down: 0.95. The floors of 2026-10-26 (claude-sonnet-4-6, kimi-k2.7-code, deepseek-v4.1-flash@fireworks) were on ids no eval runs any more and are removed."
+limits: 32 hand-written cases (40 checks) with invented code; two runs per model; matching by file only.
+
+### 15. finding: Team memories passed to the review finder as "Team Conventions" in its system prompt decided paired cases (quiet where intended, flag where wrong): 9 of 10 right with memories, 6 of 10 with them filtered out.
+file: `evals/memories/targets.json`
+>         "deepseek-v4-flash@fireworks (the nightly model): calibrated 2026-10-16 from 2 local runs on parity/a-review-path 03bf13ba8, the review through production's stage (evals/shared/review-stage.js) with the memories written by KodyRulesService.createOrUpdate, the managed route: 9 and 9 of 10 (mean 90%), the same case wrong in both (config-read-through-config), so the paired per-case difference was 0 on every case. floor = mean - 2 binomial SE over the 10 cases (0.710), rounded down to a whole case: 7 of 10 still pass. Deliberate break (memories filtered out in KodyRulesValidationService, memoryRules=0 in all 10 prompts): 6 of 10, GATE FAILED, exit 1.",
+file: `evals/memories/README.md`
+> to the finder as "Team Conventions" in its system prompt (`formatMemoryRules`,
+limits: 10 cases written for the eval with invented code; two runs; DeepSeek v4 flash for the with/without comparison.
+
+### 16. finding: An LLM dedup of review comments behind an embedding-based merge guard joined 47 of 48 gold duplicate pairs with the embedder and 10 of 48 without it, since the guard falls back to a lexical veto.
+file: `evals/dedup-groups/README.md`
+> `--embedder=none` runs without it, as a self-hosted install without the platform's
+> OpenAI key, and records that it was asked (`environment.embedderRequested`). On the
+> first 2 PRs of the controlled set at `f4f6855cf`: 47 of 48 gold pairs joined with the
+> embedder, 10 of 48 without.
+file: `evals/funnel/dedup/README.md`
+> behind its merge guard (the platform's embedder, `API_OPEN_AI_API_KEY`, for the
+> semantic tier; without it the guard falls back to its lexical veto, as in
+limits: first 2 PRs of the controlled set only; no repeat count stated.
+
+### 17. technique: Per-stage loss attribution for a multi-step agent pipeline: one production run is frozen as a snapshot of what each step received, then each later step is re-run alone on its frozen input with production code, counting which known bugs reach it and survive.
+file: `evals/funnel/stage-run.js`
+> // What every stage eval over the frozen snapshot shares (evals/funnel/<stage>):
+> // for each nightly PR, the input production's step received in the snapshot's
+> // review (snapshot.js) goes through that step's production method again, with
+file: `evals/funnel/README.md`
+> Each step runs alone on its own frozen input, not chained, so a loss is the
+> step's.
+
+### 18. technique: Structured output is enabled per provider from a conservative allowlist; a provider that rejects json_schema is cached for the process as unsupported and the call retried once as json_object, with the schema written into the prompt on json_object routes.
+file: `libs/llm/byok-to-vercel.ts`
+> // The allowlist in `shouldEnableJsonSchema` is conservative on purpose
+> // but can guess wrong: a model we trusted may stop honoring json_schema,
+> // or a custom proxy we trusted may be older than we thought. Rather
+> // than fail the call we mark the offending provider:model combination
+> // "json_schema-unsupported" in a process-scoped cache and retry once
+> // with the flag off (SDK downgrades to `response_format: json_object`,
+file: `libs/llm/README.md`
+>   declaration and the request body cannot drift. On a `json_object` route the
+>   wire carries NO schema, so the executor writes the schema — and the word
+>   "json", which those providers require — into the prompt itself (#1916).
+file: `evals/structured-outputs/README.md`
+> If you're not sure — leave the prefix out. The retry-on-error wrapper
+> catches a wrong "off" decision (slow first call, then fine), while a
+> wrong "on" decision would silently regress the dedup/fallback paths
+> for that provider.
+
+### 19. finding: A reply agent judged on paired cases that differ only in whether the developer is right still read the code with its sandbox tools removed (26 of 27 checks, via MCP GitHub tools) but fell to 19 of 27 with both code-access routes removed.
+file: `evals/conversation/README.md`
+> They come in pairs that differ only in whether the developer is right, so the
+> reply has to come from reading the code.
+file: `evals/conversation/README.md`
+> The agent reaches the code two ways, the sandbox and the MCP's GitHub tools:
+> with only the sandbox tools removed it still reads it (26 of 27); with both
+> removed it cannot, and the run falls below the floor (19 of 27,
+limits: 9 cases written for the eval with invented code, 27 checks; model and run count not stated in the README.
+
+### 20. finding: Deterministic security analyzers are noisy as inputs to a reviewer: stock rule packs gave 38 in-diff findings for 1 true positive on a 50-PR corpus and gitleaks 11 findings, all false; a precision computed across both tranches had reported an artifact 90.9%.
+file: `scripts/security-benchmark/README.md`
+> It is also the wrong shape for the failure mode we actually measured. Running
+> stock rule packs over those 50 PRs produced **38 in-diff findings for 1 true
+> positive**; gitleaks produced **11 findings, all false**. Our problem is
+> precision, not recall — so this benchmark scores both.
+file: `scripts/security-benchmark/README.md`
+> guaranteed high and mean nothing. An earlier version of this script reported
+> 90.9% precision that way; it was an artifact.
+limits: the 50-PR corpus is a logic-bug corpus with zero secrets and zero vulnerable dependencies, so recall cannot be scored on it.

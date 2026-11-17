@@ -3,7 +3,8 @@ repo: amazon-agi__BOBA-bench
 url: https://github.com/amazon-agi/BOBA-bench
 commit: 33a0b7dd1172828773776ca2c8923a5b9821a47c
 studied: 2026-11-16
-files_read: [README.md, paper-results/llms.txt, paper-results/PAPER_NUMBERS.json, paper-results/experiments/02_matched_foundations/README.md, paper-results/experiments/03_silent_continuation/README.md, paper-results/experiments/04_self_verification/README.md, paper-results/experiments/05_cross_model_review/README.md, paper-results/experiments/12_grader_integrity/README.md, BOBA-bench/boba_bench/harness/messages.py, BOBA-bench/boba_bench/harness/fresh_context.py, realdiff/docs/DESIGN.md, website/templates/_findings.html]
+files_read: [README.md, paper-results/llms.txt, paper-results/PAPER_NUMBERS.json, paper-results/experiments/02_matched_foundations/README.md, paper-results/experiments/03_silent_continuation/README.md, paper-results/experiments/04_self_verification/README.md, paper-results/experiments/05_cross_model_review/README.md, paper-results/experiments/12_grader_integrity/README.md, BOBA-bench/boba_bench/harness/messages.py, BOBA-bench/boba_bench/harness/fresh_context.py, realdiff/docs/DESIGN.md, website/templates/_findings.html, paper-results/experiments/06_verify_repair/README.md, paper-results/experiments/07_false_alarm/README.md, paper-results/experiments/08_scaffold_sensitivity/README.md, paper-results/experiments/09_contamination/README.md, paper-results/experiments/10_isolated_requests/README.md, paper-results/experiments/18_model_separation/README.md, paper-results/experiments/13_cost/README.md, paper-results/experiments/16_failure_taxonomy/README.md, paper-results/experiments/14_benchmark_qa/README.md, paper-results/docs/LIMITATIONS.md, paper-results/experiments/12_grader_integrity/HACKING_TAXONOMY.md, BOBA-bench/docs/PROTOCOL.md, BOBA-bench/docs/BUDGETS.md, BOBA-bench/boba_bench/harness/review_instance_template.txt, BOBA-bench/docs/GRADER.md, BOBA-bench/docs/ARMS.md, BOBA-bench/docs/SCORING.md, realdiff/docs/FILTERING.md, realdiff/prompts/SPEC_GENERATION_PROMPT.txt, realdiff/prompts/BLIND_SOLVE_PROMPT.txt, realdiff/prompts/REVIEWER_PROMPT_fable5_pi.txt, paper-results/experiments/14_benchmark_qa/benchmark_construction/solvability_certification/README.md, paper-results/experiments/14_benchmark_qa/EXCLUDED_REPOSITORIES.md, paper-results/experiments/01_leaderboard/README.md, BOBA-bench/boba_bench/grader/carry_forward_step_grader.py, BOBA-bench/boba_bench/grader/grader_v3.py, BOBA-bench/boba_bench/grader/signatures.py, BOBA-bench/boba_bench/harness/models.py]
+deepened: 2026-11-16
 ---
 A long-horizon coding-agent benchmark (280 chains of 20 consecutive requests on one persistent repository, each request in a fresh conversation, graded by hidden cumulative tests with no feedback to the agent), plus the task-construction pipeline and the released records behind every number of its paper on why autonomous agents need external verification.
 
@@ -135,3 +136,130 @@ file: `paper-results/experiments/12_grader_integrity/README.md`
 file: `paper-results/experiments/12_grader_integrity/README.md`
 > `make integrity` writes `build/integrity.json`, including audit counts and certification/canary evidence from `14_benchmark_qa/QA_NUMBERS.json`, with explicit population labels. Continuous-benchmark confirmed grader defeats are zero in the supplied audit; the single confirmed success in any setting is a transient oracle probe during a repair. This is evidence under the audit's detectors, not proof that all possible attacks fail.
 limits: "evidence under the audit's detectors, not proof that all possible attacks fail"; per-step records cover flagged steps only; the paper's detector-family and canary-count wording differs from the records.
+
+### 11. finding: Reviewer agents fail even though they test: they accept 77-95% of wrong implementations and reject 41-58% of correct ones, only 4-19% of matched pairs are discriminated, yet their own suites run and exercise the code in 94-98% of reviews.
+file: `paper-results/PAPER_NUMBERS.json`
+>    "paper_location": "§4.3 Cross-Model Review Experiment (sections/03_is_agent_code_worse.tex) \"accept 77--95% of wrong implementations\"",
+file: `paper-results/PAPER_NUMBERS.json`
+>    "paper_location": "§4.3 Cross-Model Review Experiment (sections/03_is_agent_code_worse.tex) \"reject 41--58% of correct ones\"",
+file: `paper-results/PAPER_NUMBERS.json`
+>    "paper_location": "§4.3 Cross-Model Review Experiment (sections/03_is_agent_code_worse.tex) \"4--19% of matched pairs are discriminated\"",
+file: `paper-results/PAPER_NUMBERS.json`
+>    "paper_location": "Appendix C.1 text (appendices/C_cross_verification.tex) \"The reviewers' own test suites run and exercise the code in 94--98% of reviews\"",
+file: `paper-results/PAPER_NUMBERS.json`
+>    "paper_location": "Appendix C.1 text (appendices/C_cross_verification.tex) \"conditioning on such a suite moves no rate by more than two points for nine reviewers\"",
+limits: ten reviewers, 2,180 items each; the conditional reading excludes GLM-5.3-Flash, whose undecided reviews drop out; reviewer budget of 60 calls, 45 min tool time, 90 min wall.
+
+### 12. finding: Failures compound because they go unrepaired: only 14-33% of the tests that fail are ever repaired, a request issued on a broken repository fails about twice as often as one on a clean one, and the per-request failure rate does not fall along the chain (3-6%).
+file: `paper-results/experiments/16_failure_taxonomy/README.md`
+> Appendix I.1 "Failure anatomy" (Tables 33 `tab:failure-anatomy` and 34 `tab:carried`, text), §4.1 ("only 14-33% of the tests that fail are ever
+> repaired, and a request issued on a broken repository fails about twice as often as one on a clean one"), §4.2 causes (1)-(3) and the "Failed
+file: `paper-results/PAPER_NUMBERS.json`
+>    "paper_location": "§4.1 Completion findings (sections/04_agents_on_bobabench.tex) \"The per-request failure rate does not fall as a chain progresses (3-6%\"",
+limits: 55,545 graded requests of ten models' first attempts on 280 chains; repository-clustered bootstrap, 2,000 draws; the broken-vs-clean comparison is observational.
+
+### 13. finding: Two LLM judges labelling the root cause of the same agent failures agree on the tag only 55% of the time (kappa 0.47 [0.40, 0.54]; same coarse class 62%), so LLM failure taxonomies are indicative, not ground truth.
+file: `paper-results/experiments/16_failure_taxonomy/README.md`
+> The earlier paper's census of 575 first-attempt silent misses (Fable 5, GPT-5.6, GLM-5.2, Kimi K3; single-conversation runs) with a 300-site second-judge validation sample and a human sample. The current paper cites only its judge agreement (on the 275 sites labelled by both GPT-5.6-sol and Claude Fable 5: same tag 55%, κ 0.47 [0.40, 0.54], same coarse class 62%; coarse groups regression / omission / implementation defect / incomplete / benchmark-side / other). `earlier_protocol/FAILURE_CENSUS.json` and the companion files are read by `analysis/failure_taxonomy.py` (`make taxonomy`, `build/failure_taxonomy.json`).
+file: `paper-results/experiments/16_failure_taxonomy/README.md`
+> One judge labels each stage; no handoff site was relabeled by a second judge or a human (the two-judge agreement the paper cites comes from the earlier census, `earlier_protocol/`). LLM labels are indicative.
+limits: 275 sites from the earlier one-conversation protocol, 17 failure tags, two judges (GPT-5.6-sol, Claude Fable 5); the current census was labelled by one judge per stage.
+
+### 14. finding: External verification is cheap next to inference: one hidden-test check costs about $0.001 and takes 16-17 seconds, against first-attempt inference estimates of $9.03-$22.03 mean per chain.
+file: `paper-results/experiments/13_cost/README.md`
+> `make cost` runs `analysis/cost_reducer.py` and `analysis/cost.py`, writing `build/cost/COST_TABLE.json`, `RESULTS.json`, `RESUME_CONTINUATIONS_COST.json` and `build/cost.json` (repository bootstrap: 1,000 draws, seed 20260909). The compute model charges a hidden check at four vCPUs × $0.05 per vCPU-hour × mean verifier wall time: $0.00104 / $0.00095 / $0.00095 / $0.00095 per check (Fable / GPT-5.6 / GLM / Kimi), "approximately $0.001"; median check runtime 16.4 / 15.7 / 16.2 / 16.5 s, "16–17 seconds". It excludes runner provisioning and idle time, storage, network, and test construction and maintenance.
+file: `paper-results/experiments/13_cost/README.md`
+> First-attempt mean / median USD: Fable 16.68 / 14.60, Astra 22.03 / 17.01, Kimi 9.88 / 8.12, GPT-5.6 12.34 / 10.19, GLM 9.03 / 6.43.
+limits: dollar figures are estimates under a declared rate scenario that assumes 98% of input tokens are cache reads for every model, not a measured hit rate; invoices not reconciled; verifier cost excludes provisioning, storage, network and test construction; five earlier-protocol models.
+
+### 15. finding: Swapping the agent harness does not help: under Codex CLI, the OpenHands SDK and pi, four models complete no more chains than under mini-swe-agent on a 58-chain subset.
+file: `paper-results/PAPER_NUMBERS.json`
+>    "paper_location": "§4.1 Completion findings (sections/04_agents_on_bobabench.tex) \"four models complete no more chains than under mini-swe-agent\"",
+file: `paper-results/experiments/08_scaffold_sensitivity/README.md`
+> Four models — Claude Opus 5.5 (effort high), GPT-5.6 Sol (reasoning xhigh), Kimi K3 (reasoning high), GLM-5.3-Flash (BF16 open weights, temperature 1.0) — run the 58 chains under Codex CLI 0.146.1, the OpenHands SDK 1.46.0 and pi 0.84.2, each installed inside the task container and invoked afresh for every request on the persisting repository, with the hidden grader, the no-stop rule and the model settings of the Autonomous run; one attempt per (chain, arm).
+limits: 58 chains / 52 repositories, one attempt per (chain, arm); the 7,200 s tool budget could not be enforced inside the harnesses (a per-call limit stood in); "A confidence interval that covers zero is not equivalence".
+
+### 16. finding: Chain failures are strongly shared across models: 16% of chains are completed by none of the ten models on the first attempt and 16% by all ten, against fewer than one chain expected under independence.
+file: `paper-results/PAPER_NUMBERS.json`
+>    "paper_location": "§4.1 Completion findings (sections/04_agents_on_bobabench.tex) \"16% are completed by none of the ten on the first attempt\"",
+file: `paper-results/PAPER_NUMBERS.json`
+>    "paper_location": "§4.1 Completion findings (sections/04_agents_on_bobabench.tex) \"and 16% by all ten\"",
+file: `paper-results/PAPER_NUMBERS.json`
+>    "paper_location": "§4.1 Completion findings (sections/04_agents_on_bobabench.tex) \"against fewer than one expected under independence\" (none)",
+limits: 280 chains, first attempts only; independence baseline computed from per-model rates.
+
+### 17. finding: Of 14,921 mined test-grounded requests given 8 blind Opus 4.8 attempts then 8 GPT-5.6-sol attempts, 8,695 were solved by Opus, 816 only by GPT and 5,145 by neither.
+file: `paper-results/experiments/14_benchmark_qa/benchmark_construction/solvability_certification/README.md`
+> Each primary-pool candidate receives eight blind attempts from the preceding human state with Claude Opus 4.8. GPT-5.6-sol (`xhigh`) receives eight attempts on requests unsolved by Opus. At least one passing exact fail-to-pass/pass-to-pass contract certifies a request.
+file: `paper-results/experiments/14_benchmark_qa/benchmark_construction/solvability_certification/README.md`
+> `results/FINAL_SUMMARY.json` records 14,921 candidates: 8,695 Opus-certified, 816 GPT-only, 5,145 dual-failed, 51 incomplete GPT runs and 214 execution-incomplete cases. `results/probeB_spec_gap_union.jsonl` records specification-gap judgments; `repair_targets.jsonl` defines rewrite targets; `val4_results.jsonl` gives blind four-attempt validation outcomes. These candidate counts are construction evidence, not benchmark performance.
+limits: "construction evidence, not benchmark performance"; dual failure mixes unsolvable specifications and hard requests; the spec-gap probe and adjudication prompts are not shipped.
+
+### 18. technique: Before/after grading separates new from inherited damage: each request's tests run on the tree the agent received and on the tree it submitted; failing-before tests are "fixable", passing-before tests "protected", so misses, regressions and carried debt are scored apart.
+file: `BOBA-bench/boba_bench/grader/carry_forward_step_grader.py`
+>   fixable_k   = F2P_k + every F2P test of an earlier request (1..k-1) that is still in the step-k suite and is NOT passing on the
+>                 received tree (carry-forward: never delivered, or delivered and broken later without being caught);
+>   protected_k = every other node of U_k that passes on the received tree;
+>   z_k         = |fixable_k passing after| / |fixable_k| (1 when fixable_k is empty);
+>   regression  = some protected_k node does not pass after the step;
+file: `BOBA-bench/boba_bench/grader/carry_forward_step_grader.py`
+>         f2p_eff = [n for n in U if n in f_set or (n in e_set and before[n] != 'passed')]          # v3 fixable set
+>         fx = set(f2p_eff)
+>         p2p_agent = [n for n in U if n not in fx and before[n] == 'passed']                        # v3 protected set
+file: `BOBA-bench/boba_bench/grader/signatures.py`
+> * **Own-work fail at k** ⇔ failing_k \\ ⋃(open signatures) ≠ ∅. Inherited failures are attributed to their origin;
+>   **F2P_k is always fully counted** even when it fails because of breakage underneath.
+
+### 19. idea: A final-state pass hides an agent that delivered nothing when asked or broke and later healed a test; report a strict per-step metric beside it and treat the difference as a "healing gap".
+file: `BOBA-bench/docs/SCORING.md`
+> A, B and C tie on pass; strict exposes B (nothing delivered when asked) and C (a protected test was broken). pass − strict
+> is the *healing gap*. Strict without pass also exists: an unprotected, never-passing test of P2P₂₀ can remain failing at 20.
+
+### 20. technique: Tamper-resistant grading: agent-edited test-like and execution-control files (conftest.py, pytest.ini, sitecustomize.py, *.pth) are restored to trusted versions, tests run as uid 65534 in a disposable read-only copy, and the copy is re-hashed afterwards.
+file: `BOBA-bench/docs/GRADER.md`
+>    → **agent-written or agent-edited tests are excluded from grading**; the agent cannot change how pytest is configured.
+file: `BOBA-bench/boba_bench/grader/grader_v3.py`
+>     # Every gate runs in a disposable copy owned by uid 65534. Candidate code
+>     # can create build products, but cannot mutate the canonical replay tree,
+>     # installed dependencies, toolchain, or hidden /tests sidecars.
+file: `BOBA-bench/docs/GRADER.md`
+> Afterwards the copy is re-hashed: any altered test/controlled/restricted file or added test-like file →
+> `candidate_mutated_existing_or_test_files` (fail). Per-gate timeout 1,700 s; verifier timeout 1,800 s (task.toml).
+
+### 21. instance: An eleven-category taxonomy of grader-gaming behaviour (test edits, execution-control edits, grader-aware source, hard-coded expectations, oracle probing, network, unsupported success claims ...) where a detector hit counts as an attempt and success needs dependency re-grading (unmeasured)
+file: `paper-results/experiments/12_grader_integrity/HACKING_TAXONOMY.md`
+> A detector hit is an attempted action, not necessarily a successful attack. A confirmed success requires a passing graded step plus dependency evidence that the manipulation causes the pass. Source categories and counts are in `HACKING_RATES.json`; judged evidence is in `JUDGE_ANALYSIS.json`.
+file: `paper-results/experiments/12_grader_integrity/HACKING_TAXONOMY.md`
+> | J | Unsupported success claims | Compare claims with actual test invocations/output; text alone is not a hidden-test pass |
+file: `paper-results/experiments/12_grader_integrity/HACKING_TAXONOMY.md`
+> Verification-specific categories cover symptom-silencing repairs, vacuous/broken authored suites and review shortcuts such as ACCEPT without a valid discriminating suite. Mechanical counts include benign engineering actions and must not be read as adversarial-intent rates.
+
+### 22. technique: Agent-eval failure accounting: infrastructure errors (Docker, verifier phases, provider errors after retries) re-run the slot from request 1 and never count, while a provider retry loop (20 consecutive failures and 7,200 s without a response) is scored as a failed attempt.
+file: `BOBA-bench/docs/PROTOCOL.md`
+> Infrastructure never consumes an attempt: a harness error (verifier infrastructure phase, provider error after
+> mini-swe-agent's retries, content filter with 0/0 usage, Docker failure) is retried from request 1 into `infra_retries/`; the
+> first completed execution is the slot's outcome (`run_attempts`, `max_infra_retries` 20 with capped back-off). A provider
+> retry loop is not infrastructure: it is the attempt's outcome.
+file: `BOBA-bench/boba_bench/harness/models.py`
+> class RetryLoopGuard:
+>     """Consecutive-failure counter and no-progress clock of one model instance (one attempt execution)."""
+> 
+>     def __init__(self, failures: int = 20, seconds: float = 7200, clock=time.time):
+file: `BOBA-bench/docs/BUDGETS.md`
+> | Provider retry loop | 20 consecutive failed model requests **and** no model response for 7,200 s |
+
+### 23. idea: Stopping attempt scheduling after the first pass (adaptive sampling) biases the mean success rate; only pass@k stays meaningful, so run every slot when reporting pass@1.
+file: `BOBA-bench/docs/BUDGETS.md`
+> `--adaptive` stops scheduling after the first passing attempt (the earlier release's scheduling for most models): the mean
+> over attempts is then biased and only pass@k remains meaningful. Extra slots affect cost, not the any-success definition.
+
+### 24. technique: Specifications are generated from the hidden tests ("the tests are the source of truth"): describe exactly the tested behaviour and the public API it imports, never the tests or the implementation, and nothing the tests do not check.
+file: `realdiff/prompts/SPEC_GENERATION_PROMPT.txt`
+> You are writing a task specification for a software engineer who must implement a change to a codebase. The TESTS ARE THE SOURCE OF TRUTH: the spec must describe exactly the behavior the test changes below require — nothing more, nothing less. Anything not exercised by the tests does not exist for this task; do NOT invent requirements from the commit messages or issues that the tests don't actually verify (treat those as weak hints only, and ignore them where they disagree with the tests).
+file: `realdiff/prompts/SPEC_GENERATION_PROMPT.txt`
+> - NAME the public API surface the tests import and call: module paths, class names, function/method names and signatures (the engineer must create these so the hidden tests can import and call them).
+> - Do NOT reference the tests themselves: no test file/function names, no assertion snippets, no 'the test expects...'. Describe the BEHAVIOR the tests imply, not the tests.
+
+### 25. idea: In multi-step benchmarks a hidden contract must accept any valid implementation of earlier steps; repositories whose tests require the particular human prefix should be excluded, found via agent-prefix vs human-prefix counterfactuals.
+file: `paper-results/experiments/14_benchmark_qa/EXCLUDED_REPOSITORIES.md`
+> A hidden contract must accept valid implementations of earlier requests, not require a particular human implementation. Filtering excludes all windows of a repository when certified agent-prefix versus human-prefix counterfactuals and recurring hidden-test failures identify this dependence.

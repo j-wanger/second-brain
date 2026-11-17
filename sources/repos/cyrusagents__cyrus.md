@@ -3,7 +3,8 @@ repo: cyrusagents__cyrus
 url: https://github.com/cyrusagents/cyrus
 commit: 3bcc5c99816e65d36682e23ea771800dae4fc84e
 studied: 2026-11-16
-files_read: [README.md, CLAUDE.md, AGENTS.md, CHANGELOG.md, skills/verify-and-ship/SKILL.md, skills/implementation/SKILL.md, skills/investigate/SKILL.md, packages/edge-worker/prompts/orchestrator.md, packages/edge-worker/src/prompts/failureModePromptAddendum.ts, packages/edge-worker/src/RunnerConfigBuilder.ts, packages/claude-runner/src/home-directory-restrictions.ts, packages/claude-runner/src/session-env.ts, packages/claude-runner/src/sandbox-requirements.ts, apps/f1/test-drives/004-validation-loop-planted-bug.md]
+deepened: 2026-11-16
+files_read: [README.md, CLAUDE.md, AGENTS.md, CHANGELOG.md, skills/verify-and-ship/SKILL.md, skills/implementation/SKILL.md, skills/investigate/SKILL.md, packages/edge-worker/prompts/orchestrator.md, packages/edge-worker/src/prompts/failureModePromptAddendum.ts, packages/edge-worker/src/RunnerConfigBuilder.ts, packages/claude-runner/src/home-directory-restrictions.ts, packages/claude-runner/src/session-env.ts, packages/claude-runner/src/sandbox-requirements.ts, apps/f1/test-drives/004-validation-loop-planted-bug.md, packages/edge-worker/prompts/debugger.md, packages/edge-worker/prompts/scoper.md, packages/edge-worker/prompts/builder.md, packages/edge-worker/prompts/graphite-orchestrator.md, packages/edge-worker/prompts/todolist-system-prompt-extension.md, packages/gemini-runner/src/prompts/system.md, skills/debug/SKILL.md, skills/summarize/SKILL.md, skills/f1-test-drive/SKILL.md, spec/f1/ARCHITECTURE.md, packages/CLAUDE.md, CHANGELOG.internal.md, docs/SETUP_SCRIPTS.md, apps/f1/test-drives/2026-01-13-multi-repo-orchestration.md, apps/f1/test-drives/2026-03-10-orchestrator-child-result-writing-fix.md, apps/f1/test-drives/2026-04-13-cypack-1066-egress-proxy-comprehensive-validation.md, apps/f1/test-drives/2026-04-13-cypack-1066-egress-proxy-header-injection-validation.md, apps/f1/test-drives/2026-05-11-cypack-1190-auto-memory-directory.md, apps/f1/test-drives/2026-05-15-cypack-1204-stop-hook-fix.md, apps/f1/test-drives/2026-05-28-cypack-1261-repo-local-skills.md, apps/f1/test-drives/2026-06-11-cypack-1310-schedulewakeup.md, packages/edge-worker/src/EgressProxy.ts, packages/edge-worker/src/EdgeWorker.ts, packages/edge-worker/src/PromptBuilder.ts, packages/edge-worker/src/SlackChatAdapter.ts, packages/claude-runner/src/ClaudeRunner.ts, packages/core/src/issue-tracker/types.ts]
 ---
 A self-hosted service that takes issues from trackers and chat (Linear, GitHub, GitLab, Slack), runs a coding-agent CLI (Claude Code, Codex, Cursor, Gemini, OpenCode) on each in its own git worktree, and streams the agent's activity back to the tracker.
 
@@ -96,3 +97,124 @@ file: `packages/claude-runner/src/session-env.ts`
 file: `packages/claude-runner/src/session-env.ts`
 > * Overlays the full parent `process.env` so HOME (and other inherited vars) are
 >  * available to tools that depend on them
+
+### 11. technique: A session for an issue with unresolved blocked-by relations is parked without creating a worktree or runner, the tracker is told it will start when the blockers resolve, and a state-change webhook on the last blocker replays its start; a stacked issue takes its blocker's branch as base.
+file: `packages/edge-worker/src/EdgeWorker.ts`
+> 		if (blockResult.blocked) {
+> 			// Park the session — don't create worktree or runner
+file: `packages/edge-worker/src/EdgeWorker.ts`
+> 	 * Sessions parked due to blocked-by dependencies.
+> 	 * Key: Linear issue ID (the blocked issue)
+> 	 * Value: All data needed to replay initializeAgentRunner when unblocked
+file: `packages/edge-worker/src/EdgeWorker.ts`
+> 	 * When a blocking issue is completed, wake up any parked sessions that were waiting on it.
+file: `packages/edge-worker/prompts/graphite-orchestrator.md`
+> The `graphite` label combined with a "Blocked By" relationship tells the system to:
+> - Create the new branch based on the blocking issue's branch (not main)
+
+### 12. finding: With the default cold mode, an agent-scheduled wakeup never fired: the runner closed the agent's input on the turn's `result`, and the CLI process was gone 49s before the wakeup was due; a field-level diff found zero differences between `result` messages with and without pending work.
+file: `apps/f1/test-drives/2026-06-11-cypack-1310-schedulewakeup.md`
+> | 18:23:11 | Verified: **F1 server has zero child processes** — CLI subprocess already exited, 49s before the scheduled wakeup |
+> | 18:24:00 | Scheduled wakeup deadline — **nothing fired** |
+file: `apps/f1/test-drives/2026-06-11-cypack-1310-schedulewakeup.md`
+> Identical message shape: `result` → `session_state_changed: idle`, Stop hook
+> fired with `session_crons: []`. A field-level diff of the full `result`
+> messages from A and B (excluding volatile timing/usage fields) found **zero
+> differences** — the `result` message carries no pending-work information.
+file: `apps/f1/test-drives/2026-06-11-cypack-1310-schedulewakeup.md`
+>    `session_state_changed: idle` docs call it the "authoritative turn-over
+>    signal" — turn over, not session over.
+limits: one cold and one warm F1 run plus a three-scenario SDK harness on `@anthropic-ai/claude-agent-sdk@0.3.173`; a backgrounded `&` process stays invisible to the fix by design.
+
+### 13. technique: An internal Stop hook records the SDK's pending work (scheduled wakeups and crons, backgrounded tasks) on every stop, and on a success result the runner keeps the agent's input stream open while any remain, so the wakeup turn runs; error results always close.
+file: `packages/claude-runner/src/ClaudeRunner.ts`
+> 	 * The Stop hook is the only place the SDK reports work that will wake the
+> 	 * session later (ScheduleWakeup/CronCreate timers, backgrounded tasks);
+> 	 * the recorder runs on every stop attempt and overwrites the previous
+> 	 * snapshot, so by the time the `result` message reaches the query loop
+> 	 * the snapshot is current for that turn (the hook fires before `result`
+> 	 * is emitted). The recorder never blocks the stop.
+file: `packages/claude-runner/src/ClaudeRunner.ts`
+> 					// When a scheduled wakeup or background task is still in
+> 					// flight, completing the prompt would close the CLI's stdin
+> 					// and kill the in-process timer with it (verified in the
+> 					// CYPACK-1310 test drive) — hold the prompt open instead and
+> 					// let the wakeup turn run; its own Stop hook reports empty
+> 					// pending work, and the result that follows completes the
+> 					// prompt here. Error results always complete: pending-work
+> 					// state may be stale when a turn dies mid-flight.
+
+### 14. technique: When the issue's title, description or attachments change while a session runs, the change is streamed into the running session as an `<issue_update>` block holding old and new values plus guidance to judge whether it affects the plan; idle sessions are not resumed.
+file: `packages/edge-worker/src/PromptBuilder.ts`
+> 		if ("description" in updatedFrom) {
+> 			parts.push(`  <description_change>`);
+> 			parts.push(
+> 				`    <old_description>${updatedFrom.description ?? ""}</old_description>`,
+> 			);
+file: `packages/edge-worker/src/PromptBuilder.ts`
+> 			`  The issue has been updated while you are working on it. Please evaluate whether these changes`,
+file: `CHANGELOG.internal.md`
+> - Reworked `handleIssueContentUpdate()` in `EdgeWorker.ts` to be streaming-only: issue update events are now ONLY delivered to currently running sessions via `addStreamMessage()`. Idle sessions are no longer resumed. If the runner doesn't support streaming input, the event is silently ignored. Added webhook deduplication using `createdAt:issueId` composite key with bounded `processedIssueUpdateKeys` set (auto-prunes at 500 entries). Added DEBUG-level logging that traces the webhook key and changed fields for each delivery. Replaced 5 tests with 7 tests in `EdgeWorker.issue-update-multiple-sessions.test.ts`. ([CYPACK-954](https://linear.app/ceedar/issue/CYPACK-954), [#977](https://github.com/ceedaragents/cyrus/pull/977))
+
+### 15. technique: Chat thread history given to a new session keeps the agent's own earlier replies, labelled `assistant (you)`, instead of filtering them out, so a follow-up session (even on a different runner) sees the full conversation.
+file: `packages/edge-worker/src/SlackChatAdapter.ts`
+> 				const author = this.isSelfMessage(msg, selfBotId)
+> 					? "assistant (you)"
+> 					: (msg.user ?? "unknown");
+file: `CHANGELOG.internal.md`
+> - `SlackChatAdapter.fetchThreadContext()` no longer filters out the bot's own replies. Follow-up sessions (especially after a runner type change) now retain full conversation history, with the agent's own messages labeled as `"assistant (you)"`.
+
+### 16. technique: Chat sessions get one auto-memory directory per platform, shared by every thread and added to the allowed directories, while each thread keeps its own isolated workspace; a per-thread memory was the first design and was reworked on user feedback.
+file: `packages/edge-worker/src/RunnerConfigBuilder.ts`
+> 		// Shared auto-memory across all chat threads on this platform. Lives
+> 		// under cyrusHome (not the per-thread workspace) so memory built up in
+> 		// one Slack thread is available to every other Slack thread.
+file: `apps/f1/test-drives/2026-05-11-cypack-1190-auto-memory-directory.md`
+> - The first cut namespaced the memory dir per-thread (`<workspacePath>/memory`). User feedback clarified that memory should be shared across all Slack threads, not isolated per thread. Reworked to `<cyrusHome>/<platformName>-memory`.
+
+### 17. technique: An egress forward proxy for the agent sandbox filters subprocess traffic by domain and brokers credentials by injecting per-domain headers, terminating TLS with a per-instance CA only for domains that have header rules; it does not see the model's own API calls, MCP traffic or file tools.
+file: `packages/edge-worker/src/EgressProxy.ts`
+>  * Scope: The SDK's sandbox.network proxy only intercepts traffic from
+>  * Bash tool subprocesses (git, gh, npm, curl, etc.). Claude's own inference
+>  * API calls, MCP server traffic, and built-in file tools (Read/Edit/Write)
+>  * are NOT routed through this proxy.
+file: `packages/edge-worker/src/EgressProxy.ts`
+>  * - Domain-based allow/deny filtering for subprocess traffic
+>  * - TLS termination (MITM) for domains with header transform rules
+>  * - Per-domain header injection (credentials brokering)
+file: `packages/edge-worker/src/EgressProxy.ts`
+>  * TLS termination is selective — only domains with transform rules get intercepted.
+
+### 18. finding: A skills allowlist only filters skills the CLI already discovered; skills in a sub-worktree were found only when that directory was passed with --add-dir, both with the allowlist set to all and to the skill's name, and never without it.
+file: `apps/f1/test-drives/2026-05-28-cypack-1261-repo-local-skills.md`
+> The SDK `skills` flag is a **context filter over *discovered* skills**, not a discovery mechanism (SDK docs: *"a context filter, not a sandbox: unlisted skills are hidden… but their files remain on disk"*).
+file: `apps/f1/test-drives/2026-05-28-cypack-1261-repo-local-skills.md`
+> | No `additionalDirectories` | **false** — cwd scan does not recurse | false |
+> | `additionalDirectories:[sub_added]`, `skills:'all'` | **true** — discovered | false |
+> | `additionalDirectories:[sub_added]`, `skills:['canary-added-skill']` (Cyrus's shape) | **true** — discovered + enabled | false |
+limits: one deterministic SDK probe plus a single-repo live session; the live model turn failed with `Not logged in`, and multi-repo wiring was checked only by unit test.
+
+### 19. instance: Label-routed debugger and builder system prompts tell the agent to treat itself as an orchestrator of sub-agent Tasks: never read files directly for exploration and load only the files it is editing, for context efficiency (unmeasured)
+file: `packages/edge-worker/prompts/debugger.md`
+> <context_optimization_instructions>
+> CRITICAL RULES for context efficiency:
+> 1. **NEVER read files directly for exploration** - ALWAYS use Task
+> 2. **NEVER load multiple files** - use Task to analyze across files
+> 3. **ONLY load files you are actively editing** - everything else via Task
+> 4. **Chain Tasks together** - break complex operations into multiple Tasks
+
+### 20. technique: An in-memory issue-tracker double with an RPC server and CLI lets an agent drive the whole agent product end to end (create issue, start session, read rendered activities) with no external services; a skill decides from the diff whether a drive is needed and forbids placeholder reports.
+file: `spec/f1/ARCHITECTURE.md`
+> The F1 testing framework provides an end-to-end observable testing platform for the Cyrus agent system. It enables automated "test drives" of the product by implementing a CLI-based issue tracker that simulates Linear's functionality without requiring external dependencies.
+file: `skills/f1-test-drive/SKILL.md`
+> This is the canonical F1 applicability policy. Inspect the actual diff against the
+> PR base and identify the behavior that needs validation before starting F1,
+> selecting a fixture, or creating a report. Task size, issue labels, filenames,
+> and a generic request to verify/ship are not sufficient reasons to run F1.
+file: `skills/f1-test-drive/SKILL.md`
+> is applicable but blocked, report the missing coverage and blocker honestly;
+> do not relabel it as not applicable or substitute an unrelated passing drive.
+
+### 21. instance: The Codex app-server backend adds a 60s per-request control-plane timeout, a 5-minute idle watchdog that fails a silent turn, and falls back to a fresh resume turn when a mid-turn comment is rejected, instead of dropping it (unmeasured)
+file: `CHANGELOG.internal.md`
+> - App-server backend robustness hardening: per-request control-plane timeouts in the JSON-RPC client (default 60s - a wedged app-server now rejects pending requests instead of hanging the session); a turn idle-watchdog that fails an in-flight turn after prolonged silence (default 5min, configurable/disable-able); and resilient mid-turn comment dispatch in EdgeWorker - if a steer-only backend rejects a message (turn ended in the race window), the comment now falls back to a fresh resume turn instead of being dropped (no-op for Claude, which never throws there). `thread/resume` across a fresh app-server process was validated end-to-end (context recalled after the process was killed). Concurrency/soak validated against the real binary: N simultaneous runners stay isolated (no cross-talk, distinct threads) and every app-server child process is reaped on both normal completion and abrupt mid-turn `stop()` (zero leaked processes). ([CYPACK-1288](https://linear.app/ceedar/issue/CYPACK-1288), [#1293](https://github.com/cyrusagents/cyrus/pull/1293))

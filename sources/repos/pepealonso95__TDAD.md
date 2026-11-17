@@ -3,7 +3,8 @@ repo: pepealonso95__TDAD
 url: https://github.com/pepealonso95/TDAD
 commit: 73d1234d3fd02817bc58f1c03b434aca5027ea78
 studied: 2026-11-16
-files_read: [README.md, paper.tex, EXPERIMENTS.md, tdad/SKILL.md, tdad/src/tdad/analyzer/impact.py, claudecode_n_codex_swebench/utils/qwen_mini_interface.py]
+files_read: [README.md, paper.tex, EXPERIMENTS.md, tdad/SKILL.md, tdad/src/tdad/analyzer/impact.py, claudecode_n_codex_swebench/utils/qwen_mini_interface.py, RESEARCH_SUMMARY.md, NEXT_STEPS.md, AGENTS.md, .claude/CLAUDE.md, claudecode_n_codex_swebench/exp010_repair_template.md, claudecode_n_codex_swebench/exp011_context.md, claudecode_n_codex_swebench/REGRESSION_ANALYSIS.md, claudecode_n_codex_swebench/GRAPHRAG_TDD_AGENT_GRAPH_FLOW.md, claudecode_n_codex_swebench/utils/qwen_mini_interface.py.exp013c_backup, claudecode_n_codex_swebench/analysis/first100_graph_regressed_vs_best_baseline.txt, claudecode_n_codex_swebench/analysis/first100_graph_only_wins.txt, tdad/references/IMPACT_STRATEGIES.md, tdad/eval/README.md]
+deepened: 2026-11-16
 ---
 Master's thesis repo (TDAD) testing whether TDD prompting and a code-test dependency graph reduce regressions by coding agents on SWE-bench Verified with small local Qwen models; includes the indexing/impact tool, an agent skill, the benchmark harness and a long experiment log.
 
@@ -134,3 +135,104 @@ file: `paper.tex`
 > $\text{net score} = \text{resolution rate} - \alpha \cdot
 > \text{regression rate}$, where $\alpha > 1$ reflects the asymmetric
 > cost of regressions versus missed fixes.
+
+### 13. finding: Telling the model to write tests first put tests in 2 of 64 patches (3.1%); when the harness enforced TDD with graph-selected tests, all 95 non-empty patches had tests and generation rose from 64% to 95%, on 100 SWE-bench Verified instances
+file: `EXPERIMENTS.md`
+> | **Generation Rate** | 65.0% (65/100) | 64.0% (64/100) | -1.0% |
+> | **Avg Patch Size** | 59,206 chars | 59,978 chars | +772 |
+> | **Patches with Tests** | 0 (0%) | 2 (3.1%) | +2 |
+file: `EXPERIMENTS.md`
+> - Only **2 out of 64** patches included test files (3.1%)
+file: `EXPERIMENTS.md`
+> 2. **100% Test Coverage in Patches** - All 95 non-empty patches include test files
+>    - EXP-008 (prompt-only TDD) achieved only 3.1% test inclusion
+file: `EXPERIMENTS.md`
+> | EXP-007: Baseline | 65% | 23% | No TDD |
+> | EXP-008: Prompt TDD | 64% | 20% | "Please write tests" |
+> | **EXP-009: GraphRAG TDD** | **95%** | **100%** | Enforced by system |
+limits: generation only, no Docker resolution measured; Qwen single-shot and a different GraphRAG pipeline, so enforcement is confounded with architecture; the same file's summary table gives 23% and 20% test inclusion for baseline and prompt TDD, inconsistent with 0% and 3.1%.
+
+### 14. finding: Pruning that stripped the agent's old reasoning but kept tool outputs failed both test instances (0/2), turning a previously resolved instance into a patch with 590 pass-to-pass regressions; the authors conclude reasoning is the signal and old outputs the noise
+file: `EXPERIMENTS.md`
+> - Tier 1 (soft prune): Strip THOUGHT reasoning from old assistant messages, keep observations intact
+file: `EXPERIMENTS.md`
+> | astropy-13236 | 721 chars, **RESOLVED** | 1041 chars, FAILED (590 P2P regressions) |
+file: `RESEARCH_SUMMARY.md`
+> | EXP-013b | Strip reasoning, keep observations | 0% (0/2) | -30pp | **Backwards** — reasoning is signal, not noise |
+file: `EXPERIMENTS.md`
+> **Conclusion:** We had it backwards. Agent reasoning is the signal; old tool output is the noise.
+limits: 2 instances, single run; the authors call astropy-13236 highly stochastic elsewhere; Qwen3-Coder 30B Q4_K_M.
+
+### 15. technique: Observation masking: past the last 4 turn pairs, old tool outputs are replaced by a one-line placeholder with line count and return code while the agent's reasoning stays; past 10 pairs the oldest pairs are removed and replaced by a command summary
+file: `claudecode_n_codex_swebench/utils/qwen_mini_interface.py.exp013c_backup`
+>                     obs_window = 4   # keep last N observations in full
+>                     max_pairs = 10   # hard limit before removal
+file: `claudecode_n_codex_swebench/utils/qwen_mini_interface.py.exp013c_backup`
+>                                 msgs[i]["content"] = f"[Previous output omitted ({line_count} lines). Return code: {rc}]"
+file: `claudecode_n_codex_swebench/utils/qwen_mini_interface.py.exp013c_backup`
+>                         summary_lines = [f"[Summary of {pairs_to_remove} removed steps]"]
+
+### 16. technique: Loop warnings prepended to observations: the same command 3 times in the last 5, 4 consecutive find/grep/ls commands, or 2 import attempts in the last 3 commands each trigger a warning naming a different action
+file: `claudecode_n_codex_swebench/utils/qwen_mini_interface.py.exp013c_backup`
+>                         last5 = command_history[-5:]
+>                         for cmd in set(last5):
+>                             if last5.count(cmd) >= 3:
+file: `claudecode_n_codex_swebench/utils/qwen_mini_interface.py.exp013c_backup`
+>                                 f"<warning>You have run 4 consecutive `{base_cmds[0]}` commands. "
+>                                 "Stop searching and try a different approach — read the files you found.</warning>"
+file: `claudecode_n_codex_swebench/utils/qwen_mini_interface.py.exp013c_backup`
+>                         import_cmds = [c for c in command_history[-3:]
+>                                        if "python3 -c" in c and "import " in c]
+>                         if len(import_cmds) >= 2:
+
+### 17. finding: Observation masking traded resolution for bounded runtime: 20% vs 30% resolved, but 80% vs 70% generation, 63 vs 90 minutes total and a worst instance of 6.5 vs 73 minutes, on the same 10 instances
+file: `RESEARCH_SUMMARY.md`
+> | Resolution | 30% (3/10) | 20% (2/10) |
+> | Generation | 70% (7/10) | 80% (8/10) |
+> | Total time | 90 min | 63 min |
+> | Worst instance | 73 min (14182) | 6.5 min (13236) |
+limits: 10 instances, single run each; 013c also trimmed prompts, so masking is confounded with prompt changes; masking with the original prompts (013d) took 194 min, so the runtime gain did not hold across variants.
+
+### 18. finding: A pre-submission patch-quality gate cut instance-level regressions from 4/10 to 0/10 while resolution stayed at 1/10 and generation fell from 50% to 40%
+file: `EXPERIMENTS.md`
+> | Generation Rate | 50% (5/10) | 40% (4/10) | -10% |
+> | Resolution Rate | 10% (1/10) | 10% (1/10) | No change |
+> | Regressions | 4/10 (40%) | 0/10 (0%) | -40% (improvement) |
+file: `EXPERIMENTS.md`
+> - Quality enforcement prevents regressions but doesn't improve resolution
+file: `claudecode_n_codex_swebench/exp010_repair_template.md`
+> - **Sample Size**: 10 instances (9 regenerated + 1 kept from EXP-010)
+limits: 10 instances, 9 regenerated and 1 carried over; 6/10 ended as empty patches, so fewer regressions partly reflects submitting nothing; authors note nondeterminism across runs.
+
+### 19. technique: Patch-quality gate before submission: reject empty diffs, more than 3 files, deletions over 50 lines that exceed 5 times the additions, comment-only diffs, any line repeated 4+ times, and placeholder markers
+file: `claudecode_n_codex_swebench/utils/qwen_mini_interface.py`
+>         if files_changed > 3:
+>             fail_reasons.append(f"too_many_files:{files_changed}")
+file: `claudecode_n_codex_swebench/utils/qwen_mini_interface.py`
+>         if removed_lines_count > 50 and added_lines_count > 0 and removed_lines_count > 5 * added_lines_count:
+file: `claudecode_n_codex_swebench/utils/qwen_mini_interface.py`
+>             fail_reasons.append("comment_only_diff")
+file: `claudecode_n_codex_swebench/utils/qwen_mini_interface.py`
+>         if duplicate_line_max_count >= 4:
+file: `claudecode_n_codex_swebench/utils/qwen_mini_interface.py`
+>         placeholder_markers = ("TODO", "FIXME", "Placeholder", "NotImplementedError")
+
+### 20. technique: Gated regression repair: after a non-empty patch the harness runs graph-selected impacted tests on a graph built once per instance, and starts a repair round only when the failure source is eligible, failures are present and the run is reliable; that round gets 1 retry
+file: `claudecode_n_codex_swebench/GRAPHRAG_TDD_AGENT_GRAPH_FLOW.md`
+> - the structural graph is built once per instance
+> - the graph is not re-indexed after code edits
+> - GraphRAG runs only on changed source files from a non-empty patch
+file: `claudecode_n_codex_swebench/utils/qwen_mini_interface.py`
+>         continue_regression_fix = bool(
+>             repair_source_eligible and regression_failures_present and regression_signal_reliable
+>         )
+file: `claudecode_n_codex_swebench/utils/qwen_mini_interface.py`
+>                 "max_retries": 1,
+
+### 21. instance: The experiment log is the agent's persistent memory: agent instructions require every change or benchmark run to be appended to a log with config, hypothesis, command and results, as new entries rather than edits (unmeasured)
+file: `AGENTS.md`
+> - Whenever a benchmark run is executed, record the run in `EXPERIMENTS.md` before finishing the task.
+file: `AGENTS.md`
+>   - Reasoning/hypothesis for the tweak
+file: `.claude/CLAUDE.md`
+> 4. **Make new logs at end of file for each new experiment instead of editing old ones.**

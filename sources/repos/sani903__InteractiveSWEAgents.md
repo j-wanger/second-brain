@@ -3,7 +3,8 @@ repo: sani903__InteractiveSWEAgents
 url: https://github.com/sani903/InteractiveSWEAgents
 commit: 00421fe393380d916b9a17b9874949a5c41528cc
 studied: 2026-11-16
-files_read: [README.md, evaluation/benchmarks/swe_bench/prompt.py, evaluation/benchmarks/swe_bench/base_run_infer.py, evaluation/benchmarks/swe_bench/hidden_run_infer.py, evaluation/benchmarks/swe_bench/interact_run_infer.py, evaluation/benchmarks/swe_bench/test_interactivity.py, evaluation/benchmarks/swe_bench/scripts/test_interactivity.sh, experiments/test_interactivity/interaction_stats.py, experiments/test_interactivity/claude_sonnet_interactivity_results_high.json, experiments/llm_as_judge/llm_judge.py, experiments/cosine_distance/generate_cosine_distances.py]
+files_read: [README.md, evaluation/benchmarks/swe_bench/prompt.py, evaluation/benchmarks/swe_bench/base_run_infer.py, evaluation/benchmarks/swe_bench/hidden_run_infer.py, evaluation/benchmarks/swe_bench/interact_run_infer.py, evaluation/benchmarks/swe_bench/test_interactivity.py, evaluation/benchmarks/swe_bench/scripts/test_interactivity.sh, experiments/test_interactivity/interaction_stats.py, experiments/test_interactivity/claude_sonnet_interactivity_results_high.json, experiments/llm_as_judge/llm_judge.py, experiments/cosine_distance/generate_cosine_distances.py, experiments/file_resolve_rates/file_analysis.py, experiments/extracted_qa_pairs/num_ques.py, experiments/figures/box_plot.py, experiments/trajectory_visualizations/data_utils.py, experiments/trajectory_visualizations/visualize_results.py, docs/modules/usage/prompting/microagents-overview.md, docs/modules/usage/prompting/prompting-best-practices.md, microagents/knowledge/github.md, openhands/microagent/microagent.py]
+deepened: 2026-11-16
 ---
 Research code (an OpenHands fork) for the paper "Interactive Agents to Overcome Ambiguity in Software Engineering": SWE-bench runs where the agent gets an underspecified issue and may question an LLM-simulated user who holds the full issue. The repo holds the harness and raw per-instance results but states no aggregate numbers.
 
@@ -60,3 +61,27 @@ file: `experiments/cosine_distance/generate_cosine_distances.py`
 file: `experiments/cosine_distance/generate_cosine_distances.py`
 >             similarity = cosine_similarity([ps_embedding], [ps_a_embedding])[0][0]
 >             difference_score = 1 - similarity
+
+### 5. technique: Attribute the value of interaction to localization: split resolve rate by whether the simulated user's merged answers name any file the gold patch touches (regex over gold file list), and compare the two rates.
+file: `experiments/file_resolve_rates/file_analysis.py`
+>     file_list = files_mapping.get(instance_id, [])
+>     file_pattern = create_file_regex(file_list)
+>     merged_answer_text = " ".join(answers)
+file: `experiments/file_resolve_rates/file_analysis.py`
+> resolved_with_match = results_df[results_df['file_match_count'] == 1]['resolved'].mean()
+> resolved_without_match = results_df[results_df['file_match_count'] == 0]['resolved'].mean()
+
+### 6. technique: Keyword-triggered knowledge injection (OpenHands microagents): markdown files with YAML frontmatter list trigger words; a case-insensitive substring match in the user message loads that file's guidance, and one with no triggers is always included.
+file: `openhands/microagent/microagent.py`
+>     def match_trigger(self, message: str) -> str | None:
+>         """Match a trigger in the message.
+>
+>         It returns the first trigger that matches the message.
+>         """
+>         message = message.lower()
+>         for trigger in self.triggers:
+>             if trigger.lower() in message:
+>                 return trigger
+>         return None
+file: `docs/modules/usage/prompting/microagents-overview.md`
+> - <Optional keywords triggering the microagent. If triggers are removed, it will always be included>

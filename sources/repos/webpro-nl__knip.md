@@ -3,7 +3,8 @@ repo: webpro-nl__knip
 url: https://github.com/webpro-nl/knip
 commit: 3195963cfed44767c05f39678c00cd876897b2e5
 studied: 2026-11-16
-files_read: [README.md, AGENTS.md, CLAUDE.md, AI_POLICY.md, .agents/TESTS.md, packages/mcp-server/README.md, packages/mcp-server/src/texts.js, packages/mcp-server/src/tools.js, packages/mcp-server/src/transform.js, packages/mcp-server/src/server.js, packages/docs/src/content/docs/blog/for-editors-and-agents.mdx]
+files_read: [README.md, AGENTS.md, CLAUDE.md, AI_POLICY.md, .agents/TESTS.md, packages/mcp-server/README.md, packages/mcp-server/src/texts.js, packages/mcp-server/src/tools.js, packages/mcp-server/src/transform.js, packages/mcp-server/src/server.js, packages/docs/src/content/docs/blog/for-editors-and-agents.mdx, .agents/PLUGINS.md, .agents/PERFORMANCE.md, .agents/MODULE-GRAPH.md, .agents/COMPILERS.md, .github/copilot-instructions.md, packages/mcp-server/src/curated-resources.js, packages/mcp-server/src/cli.js, packages/docs/src/content/docs/reference/configuration-hints.md]
+deepened: 2026-11-16
 ---
 Knip finds unused files, dependencies and exports in JS/TS projects; it ships an MCP server (run tool, docs tool, docs-as-resources, a configure prompt) built so a coding agent can configure and run it unattended.
 
@@ -62,3 +63,27 @@ file: `AI_POLICY.md`
 > - Issues and pull requests opened by agents or bots without a person who
 >   reviewed them and stands behind them.
 > - Reports or fixes for problems that weren't reproduced.
+
+### 7. idea: Give agents a negative-results memory: an agent-facing reference lists measured dead ends ("don't re-chase") and code that looks removable but is load-bearing ("don't simplify"), each with its reason, so agents do not redo falsified work.
+file: `.agents/PERFORMANCE.md`
+> What the performance work on knip core has established: where time goes, what
+> shipped, what's a proven dead end, what's load-bearing, the architectural
+> constraints, and the levers worth pursuing.
+file: `.agents/PERFORMANCE.md`
+> ## 5. Dead ends (measured; don't re-chase)
+file: `.agents/PERFORMANCE.md`
+> ## 6. Load-bearing (don't "simplify")
+>
+> Much of the glob and gitignore intricacy exists for a specific, tested reason.
+> Each of these looks removable but isn't:
+
+### 8. finding: Benchmark readings taken while other agents ran on the same machine swung from +4% to -4% on the same comparison, above the ~3% noise floor the repo sets for mid and large repos; the rule is one run at a time on an idle machine with 5-run warm means.
+file: `.agents/PERFORMANCE.md`
+> - **Use 5-run warm means, minimum.** Small-repo variance swings 5–10% or more,
+>   so a 1–2% effect needs many samples. Reject anything under the noise floor:
+>   roughly 3% on mid and large repos, 10% on small ones.
+file: `.agents/PERFORMANCE.md`
+> - **Measure on an idle machine.** Readings taken while other agents ran swung
+>   from +4% to -4% on the same comparison, and a full run on a large repo can
+>   exceed 1 GB RSS, so run one at a time.
+limits: none stated (number of runs, machines and agents not given).

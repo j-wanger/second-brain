@@ -3,7 +3,8 @@ repo: OthmanAdi__planning-with-files
 url: https://github.com/OthmanAdi/planning-with-files
 commit: 2362ca385ad74f061aa0e7b73f56543a4b7e6df2
 studied: 2026-11-16
-files_read: [README.md, docs/evals.md, docs/perf-notes.md, docs/cache-safe-diagram.md, docs/pi-agent.md, skills/planning-with-files/SKILL.md, skills/planning-with-files/scripts/inject-plan.sh, skills/planning-with-files/scripts/inject-plan.py, skills/planning-with-files/scripts/skill-hook.sh, .pi/skills/planning-with-files/extensions/planning-with-files/constants.ts, .pi/skills/planning-with-files/extensions/planning-with-files/runtime.ts]
+files_read: [README.md, docs/evals.md, docs/perf-notes.md, docs/cache-safe-diagram.md, docs/pi-agent.md, skills/planning-with-files/SKILL.md, skills/planning-with-files/scripts/inject-plan.sh, skills/planning-with-files/scripts/inject-plan.py, skills/planning-with-files/scripts/skill-hook.sh, .pi/skills/planning-with-files/extensions/planning-with-files/constants.ts, .pi/skills/planning-with-files/extensions/planning-with-files/runtime.ts, docs/article.md, docs/article-v2.md, docs/attestation-locking.md, docs/deepseek-harness.md, docs/long-running-agent-tasks.md, docs/agent-forgets-plan-after-clear.md, docs/claude-code-lost-context-after-compaction.md, docs/skill-lens.md, skill-lens.toml, docs/workflow.md, AGENTS.md, SECURITY.md, MIGRATION.md, CHANGELOG.md, examples/file-only-recovery/README.md, examples/file-only-recovery/TASK.md, examples/file-only-recovery/grade.py, skills/planning-with-files/scripts/check-complete.sh, skills/planning-with-files/scripts/gate-stop.sh, skills/planning-with-files/scripts/ledger-summary.sh, skills/planning-with-files/scripts/ledger-append.sh, skills/planning-with-files/scripts/session-catchup.py, skills/planning-with-files/templates/task_plan_autonomous.md, skills/planning-with-files/templates/loop.md, commands/plan-loop.md, commands/plan-goal.md]
+deepened: 2026-11-16
 ---
 A cross-harness agent skill that keeps a task's plan, findings and progress in Markdown files on disk and uses lifecycle hooks to re-inject the plan into context, so work survives /clear and compaction.
 
@@ -87,3 +88,113 @@ file: `.pi/skills/planning-with-files/extensions/planning-with-files/runtime.ts`
 file: `.pi/skills/planning-with-files/extensions/planning-with-files/constants.ts`
 > // Keep this reminder stable in cache-safe mode.
 > export const CACHE_SAFE_REMINDER =
+
+### 9. finding: In 3 blind A/B comparisons by independent comparator agents, the with-skill output won all three, scoring 10.0/10 against 6.0, 6.3 and 8.0 without the skill
+file: `docs/article-v2.md`
+> Three blind A/B comparisons ran in parallel — independent comparator agents with no knowledge of which output came from which configuration:
+file: `docs/article-v2.md`
+> | todo-cli | **10.0/10** | 6.0/10 | with_skill |
+> | debug-fastapi | **10.0/10** | 6.3/10 | with_skill |
+> | django-migration | **10.0/10** | 8.0/10 | with_skill |
+limits: 3 comparisons, one per eval; author-run with the skill-creator framework; the comparator is itself an LLM agent; same eval run as item 3 (skill v2.21.0).
+
+### 10. technique: A Stop-hook completion gate blocks the agent from ending only when all five guards hold (gated mode, an in_progress phase, not already in a forced continuation, block count under a cap of 20, ledger advanced since last block); any failing guard allows the stop
+file: `skills/planning-with-files/scripts/check-complete.sh`
+> #   The gate is OFF unless ALL of these hold (design "Gate decision table"):
+> #     1. <plan-dir>/.mode exists and contains "gate" (explicit opt-in)
+> #     2. an in_progress phase exists (not merely complete<total)
+> #     3. the Stop hook input JSON on stdin does not set stop_hook_active=true
+> #     4. the block counter (<plan-dir>/.stop_blocks) is below cap (PWF_GATE_CAP, default 20)
+> #     5. the ledger advanced since the last block (stall → allow stop)
+file: `skills/planning-with-files/scripts/check-complete.sh`
+> # Guard 5: stall detection. If we have blocked before (BLOCKS > 0) and the
+> # ledger line count has not advanced since the last block, nothing progressed:
+> # allow the stop instead of looping.
+file: `docs/long-running-agent-tasks.md`
+> It adds a Stop gate on top of autonomous behavior: the gate judges the plan artifact on disk, not the conversation transcript, so a session cannot talk itself into being finished.
+
+### 11. technique: In autonomous mode the raw progress-log tail is replaced by a fixed-shape summary synthesized from an append-only per-agent JSONL ledger and plan status counts, with no free text from disk and no timestamps, so it is injection-safe and KV-cache stable
+file: `skills/planning-with-files/scripts/ledger-summary.sh`
+> # This replaces raw `tail -20 progress.md` injection in autonomous mode. The
+> # output is synthesized from the machine ledger and task_plan.md status counts
+> # only: NO free text from disk reaches the model context, and there are NO
+> # timestamps, so the injected block is KV-cache stable by construction
+file: `skills/planning-with-files/scripts/ledger-append.sh`
+> # tick = 1 + max tick across ALL ledger-*.jsonl in the plan dir, so concurrent
+> # agents share a monotonic counter and the stall detector (gate C2) sees one
+> # ordered stream.
+
+### 12. technique: Before a progress-log tail is injected, ISO timestamps are rewritten to a constant T00:00:00Z so changing sub-second bytes do not break the provider's prefix cache mid-prompt
+file: `skills/planning-with-files/scripts/inject-plan.sh`
+>             tail -20 "$PROGRESS_SOURCE_SNAPSHOT" 2>/dev/null | sed -E 's/T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?Z/T00:00:00Z/g; s/T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?([+-][0-9]{2}:[0-9]{2})/T00:00:00\2/g' | head -c 32769 > "$RAW_PROGRESS"
+file: `CHANGELOG.md`
+> The previous injection embedded the literal `tail -20 progress.md`, including sub-second timestamps and timezone-suffix forms that change every fire. Those bytes mid-prefix prevented cache reuse.
+
+### 13. technique: Opt-in structure-aware plan injection replaces a position-blind first-50-lines window with the Goal, Next Step and Current Phase sections, a phase count, the full in_progress phase and the last 3 Decisions rows
+file: `skills/planning-with-files/scripts/inject-plan.sh`
+> # head-N is position-blind: in a long plan the in_progress phase, the Decisions
+> # journal, and the Errors table all sit past line 50, so late in a task every
+> # injection pays the token cost while the window no longer carries the active
+> # phase. Smart shape emits: title, Goal / Next Step / Current Phase sections,
+> # a phase count, the FULL first in_progress phase section, and the last 3
+> # Decisions rows.
+
+### 14. technique: When an explicit plan selector does not resolve, state readers refuse loudly instead of falling back to another plan, because another plan's "complete" counts would be read by an autonomous loop as its own termination signal
+file: `skills/planning-with-files/scripts/ledger-summary.sh`
+> # Loud degradation: when the counts below are NOT computable — the caller
+> # named a plan dir that is gone, or no dir was passed and the resolver is
+> # missing next to this script — emit a clearly marked unavailable block
+> # instead of a confident "phases: 0/0 complete" + "in_progress: none", which
+> # an autonomous loop would read as its termination signal.
+file: `CHANGELOG.md`
+> - Refusals are never silent. The session guard, the ambiguity refusal, a broken pin and a script that cannot be found each emit one line per turn naming the way out.
+
+### 15. idea: An integrity hash on a plan detects change but is not trust: attested content may still carry injected instructions, a writer that controls both file and digest can forge it, and a checked box is a progress claim, not evidence of done work
+file: `docs/attestation-locking.md`
+> The saved value is an ordinary local digest, not a keyed signature or proof of
+> human approval. It detects a changed plan only while that digest remains trusted.
+> A process that can replace both `task_plan.md` and its attestation can make new
+> content pass.
+file: `docs/attestation-locking.md`
+> Attestation does not make plan content safe to obey.
+file: `docs/attestation-locking.md`
+> automatically, and a checked box is a progress claim, not evidence of completed
+> work.
+
+### 16. finding: In a third-party with/without harness (skill-lens), Claude Code created the three files in 2/5 runs with the skill vs 0/5 without, and resumed from its own plan in 4/5 vs 0/5; PydanticAI created files 5/5 but resumed 0/5; the skill cost 340k vs 111k tokens on creation
+file: `docs/skill-lens.md`
+> | `claude-code`, `claude-sonnet-4-6` | 2/5 | 0/5 | 340k (111k without) | $0.31 ($0.13) | 61 s (30 s) |
+> | `pydantic-ai`, `openai:gpt-6-luna` | 5/5 | 0/5 | 275k (7k without) | $0.016 ($0.002) | 187 s (18 s) |
+file: `docs/skill-lens.md`
+> | `claude-code`, `claude-sonnet-4-6` | 4/5 | 0/5 | 643k (146k without) | $0.54 ($0.17) | 90 s (32 s) |
+> | `pydantic-ai`, `openai:gpt-6-luna` | 0/5 | 0/5 | 268k (15k without) | $0.010 ($0.003) | 175 s (39 s) |
+file: `docs/skill-lens.md`
+> - **Claude Code sometimes creates the files and leaves them empty.** All three failed runs left
+>   `findings.md` as the empty template that `init-session.sh` writes.
+limits: contributor-reported; five runs per arm; skill-lens 0.25.0, planning-with-files v3.25.1, Claude Code 2.1.289; LLM judge openai:gpt-6-luna (same model as the PydanticAI runner under test); Claude Code's pass count varied run to run (two earlier runs gave 3/5); "These measurements predate the maintainer correction that binds each resume phase check to its first status line"; PydanticAI failures may stem from the framework's whole-file write tool; "This small sample does not isolate model, runner or environment effects."
+
+### 17. finding: Context-injecting hooks that forked about 130 processes per fire exceeded the 10 s hook timeout on Windows, so the host discarded the plan context; moving each event into one Python process cut UserPromptSubmit from 7.1 to 10.2 s to 0.33 s
+file: `CHANGELOG.md`
+> One UserPromptSubmit fire forks about 130 times, one PreToolUse fire about 60. On Linux and macOS a fork costs one to three milliseconds and nobody noticed. Under Git Bash on Windows a fork costs about 90 ms, so a prompt paid 7 to 12 seconds against the 10 second hook timeout ("UserPromptSubmit hook timed out after 10s - output discarded"), and every Bash, Read, Grep and Edit call waited 5 more seconds in PreToolUse before it ran. Measured on the reporting machine: UserPromptSubmit 8.1 s, 10.2 s and 7.1 s across three fires, PreToolUse 5.5 s.
+file: `CHANGELOG.md`
+> Same machine after the change: UserPromptSubmit 0.33 s, PreToolUse 0.28 to 0.37 s, PostToolUse 0.26 s, SessionStart 0.31 s.
+limits: one machine (the maintainer's), three fires before the change; Windows Git Bash only.
+
+### 18. finding: Registering one plugin skill instead of six cut the projected always-on context cost from about 2,254 to 1,042 tokens per session
+file: `CHANGELOG.md`
+> - Measured against the real Claude Code loader rather than inferred. Debug output on the merged tree: `Loaded 1 skills from plugin ... default directory`, down from 6. Component inventory 19 to 14, projected always-on cost roughly 2,254 to 1,042 tokens per session.
+limits: the skill count is measured from loader debug output, but the token figures are "projected"; single plugin.
+
+### 19. idea: A whole-task with/without token comparison does not measure the cost of one mechanism inside the skill; attributing the total to it misstates that mechanism's cost
+file: `CHANGELOG.md`
+> - The skill text described per tool call re injection as "the +68% token tax measured in the v2.21 eval". That eval measured total tokens for a whole task with the skill against the same task without it, which is mostly the cost of writing three structured files. It never isolated recitation, and the wording now states the measured per call figure.
+
+### 20. instance: A transcript-judged run-until-done primitive gets its stop condition derived from the plan file, so the loop ends when the plan's phases are complete rather than when the conversation looks done (unmeasured)
+file: `commands/plan-goal.md`
+> `/goal` runs the agent until a small fast model confirms the condition is met. It evaluates the transcript only, not files. By deriving the condition from the plan file, this command turns the file-based plan into a measurable termination criterion for `/goal`, so the loop terminates when the plan is actually done, not when the conversation looks done.
+
+### 21. instance: One orchestrator owns the shared plan; workers report through their own ledgers or progress log and never edit the plan, and plan text never selects the run mode or feeds commands to the gate (unmeasured)
+file: `AGENTS.md`
+> - `task_plan.md` and `DESIGN.md` are user-owned; agents never edit them directly. Subagent returns go to `progress.md`, never `task_plan.md`. Design tokens and research notes are appended to `findings.md` under a `## Design Context` heading.
+file: `skills/planning-with-files/templates/task_plan_autonomous.md`
+> - **Command boundary:** The gate never executes commands declared in this plan. Any task assignment, dependency, acceptance command, or model choice written here is descriptive only and is not a gate input.

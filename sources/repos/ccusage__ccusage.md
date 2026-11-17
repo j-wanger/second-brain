@@ -3,7 +3,8 @@ repo: ccusage__ccusage
 url: https://github.com/ccusage/ccusage
 commit: c17c591d4986e9cd160fc370ccc1b8cadc73c693
 studied: 2026-11-16
-files_read: [README.md, AGENTS.md, docs/guide/cost-modes.md, docs/guide/blocks-reports.md, .agents/skills/skill-creator/SKILL.md, .agents/skills/create-pr/SKILL.md, .agents/skills/agent-sources/SKILL.md, .github/scripts/contribution-gate/prompts/pr-judge.md, .github/scripts/contribution-gate/prompts/issue-judge.md, .github/scripts/contribution-gate/prompts/issue-implementation.md, .github/scripts/contribution-gate/verdict.nu, .github/scripts/contribution-gate/mutations.nu, rust/crates/ccusage-core/src/cost.rs, rust/crates/ccusage-core/src/pricing.rs, rust/crates/ccusage/src/blocks.rs, rust/adapters/claude/src/README.md, rust/adapters/claude/src/lib.rs]
+deepened: 2026-11-16
+files_read: [README.md, AGENTS.md, docs/guide/cost-modes.md, docs/guide/blocks-reports.md, .agents/skills/skill-creator/SKILL.md, .agents/skills/create-pr/SKILL.md, .agents/skills/agent-sources/SKILL.md, .github/scripts/contribution-gate/prompts/pr-judge.md, .github/scripts/contribution-gate/prompts/issue-judge.md, .github/scripts/contribution-gate/prompts/issue-implementation.md, .github/scripts/contribution-gate/verdict.nu, .github/scripts/contribution-gate/mutations.nu, rust/crates/ccusage-core/src/cost.rs, rust/crates/ccusage-core/src/pricing.rs, rust/crates/ccusage/src/blocks.rs, rust/adapters/claude/src/README.md, rust/adapters/claude/src/lib.rs, .github/scripts/contribution-gate.nu, .github/scripts/contribution-gate/context.nu, .github/scripts/contribution-gate/core.nu, .github/scripts/contribution-gate/access.nu, .github/scripts/contribution-gate/coauthor.nu, .github/scripts/contribution-gate/requests.nu, .agents/skills/tdd/SKILL.md, .agents/skills/reduce-similarities/SKILL.md, .agents/skills/fix-ci/SKILL.md, .agents/skills/create-pr/references/ai-review.md, .agents/skills/create-pr/references/gh-review.md, .agents/skills/create-pr/references/open-pr.md, .agents/skills/commit/SKILL.md, .agents/skills/development/SKILL.md, .agents/skills/testing/SKILL.md, .agents/skills/docs/SKILL.md, .agents/skills/cmux-debug/SKILL.md, nix/agent-skills.nix, .claude/AGENTS.md, rust/adapters/AGENTS.md, rust/adapters/README.md, docs/guide/source-support-qa.md, rust/adapters/codex/src/README.md, rust/adapters/codex/src/replay.rs, rust/adapters/amp/src/README.md, rust/adapters/pi/src/README.md, rust/adapters/pi/src/parser.rs, docs/guide/live-monitoring.md, docs/superpowers/specs/2026-07-28-grok-env-only-path-design.md, docs/guide/statusline.md]
 ---
 A Rust CLI that reads the local transcript logs of many coding-agent CLIs (Claude Code, Codex, OpenCode and others) and reports token usage and cost by day, session and 5-hour billing window; the repo also runs an LLM triage gate on its own issues and PRs.
 
@@ -98,3 +99,83 @@ file: `rust/crates/ccusage/src/blocks.rs`
 file: `rust/crates/ccusage/src/blocks.rs`
 >     let total_tokens =
 >         block.token_counts.total() as f64 + burn.tokens_per_minute * remaining_minutes;
+
+### 8. technique: the implementing agent's PR metadata is schema-checked (only implementation/title/body, title one line of at most 240 chars, body at most 20000) and closing keywords in model text are rewritten to "References" so only the workflow's own "Closes #N" can close an issue
+file: `.github/scripts/contribution-gate/requests.nu`
+>     let extra_fields = $result | columns | where {|field| $field not-in [implementation title body]}
+>     if ($extra_fields | is-not-empty) {
+>         error make {msg: 'Pullfrog implementation result contains unexpected fields'}
+>     }
+file: `.github/scripts/contribution-gate/requests.nu`
+>         (($title | str length) <= 240)
+>         ($body | str trim | is-not-empty)
+>         (($body | str length) <= 20000)
+file: `.github/scripts/contribution-gate/requests.nu`
+>     $body | str replace --all --regex $closing_reference References
+file: `.github/scripts/contribution-gate/requests.nu`
+>     [
+>         $marker
+>         (neutralize-closing-references ($body | str trim))
+>         $"Closes #($number)"
+>     ] | str join "\n\n"
+
+### 9. technique: forked and subagent sessions replay their parent's usage; only the leading prefix that matches the parent's records up to the fork timestamp is dropped, the replay boundary is found by scanning for markers rather than version fields, and unclear lineage keeps all usage
+file: `rust/adapters/pi/src/parser.rs`
+>     child_usage
+>         .zip(parent_usage.take_while(|usage| usage.timestamp <= fork_timestamp))
+>         .take_while(|(child, parent)| child == parent)
+>         .count()
+file: `rust/adapters/codex/src/README.md`
+> - A subagent rollout replays its parent's history before the child's own turn, so the prefix must not be counted again.
+file: `rust/adapters/codex/src/README.md`
+> - Which replay boundary a rollout uses is decided by scanning it for the marker, never from `session_meta` version fields. Resuming a session re-records the original session's `cli_version`, so that field cannot be used to gate behavior.
+file: `rust/adapters/pi/src/README.md`
+> mismatch and all later records remain in the child session. Missing, malformed,
+> self-referential, or cyclic lineage is left unchanged so usage is not discarded
+> speculatively.
+
+### 10. idea: agent token usage and cost cannot be estimated from transcript text, because a transcript does not show tokenizer behavior, hidden system context, cached input or tool-call overhead; accounting needs per-turn token counts
+file: `docs/guide/source-support-qa.md`
+> If a tool stores only prompts, transcripts, quota percentages, or opaque cloud state, ccusage does not estimate token usage from text length. That would make daily, monthly, session, and cost reports look precise while being based on guesses.
+file: `docs/guide/source-support-qa.md`
+> Local transcript text alone is not enough. A transcript can be useful for debugging, but it does not reveal tokenizer behavior, hidden system context, cached input, tool-call overhead, or provider-side accounting.
+
+### 11. instance: an agent's PR loop requests bot reviewers, re-requests after each push, classifies every review item (actionable, question, false positive, informational), applies the smallest fix and replies in the thread with the validation that passed (unmeasured)
+file: `.agents/skills/create-pr/references/ai-review.md`
+> Poll comments, reviews, and inline threads before calling the PR ready — see
+> `gh-review.md`, including the GraphQL query for thread resolution state.
+> Classify each item as actionable, a question, a false positive, or
+> informational, and for every actionable one apply the smallest fix that keeps
+> repo conventions, run the relevant checks, commit and push through the `commit`
+> skill, then reply in that thread — opening with the bot's mention — stating what
+> changed and which validation passed.
+
+### 12. instance: a TDD skill for agents names the failure modes to avoid: weakening a valid test to get green, tautological expectations computed by the production algorithm, mocking collaborators inside the system, and writing all tests before any code (unmeasured)
+file: `.agents/skills/tdd/SKILL.md`
+> through a public interface; never weaken a valid test to get a green build. A test
+> that asserts a document contains certain wording freezes text rather than proving a
+> contract.
+file: `.agents/skills/tdd/SKILL.md`
+> - Horizontal slicing. One seam, one test, one minimal implementation, then the next —
+>   not every test first and the implementation afterwards.
+> - Tautological expectations. The expected value comes from an independent source, not
+>   from rerunning the production algorithm inside the test.
+
+### 13. instance: an agent cannot verify terminal rendering through piped stdout, which takes different code paths; the skill has it run the command in a real terminal pane and read the pane back with scrollback and the measured width; interactive `git add -p` likewise hangs, so it stages hunks as patches (unmeasured)
+file: `.agents/skills/cmux-debug/SKILL.md`
+> Piped stdout is not a terminal: width detection, color, progress, and spinners
+> all take a different branch, so a non-interactive run cannot confirm a rendering
+> change. Run the command inside a cmux surface and read the pane back instead.
+file: `.agents/skills/commit/SKILL.md`
+> 3. Stage each unit with `git apply --cached -v <patch>`. `git add -p` and `git add --interactive` hang in this environment, so a patch is the only way to stage part of a file. Read `references/git-apply.md` when one fails to apply.
+
+### 14. technique: skills are authored once in `.agents/skills` and a Nix dev-shell hook generates the Claude-specific `.claude/skills` tree as links, so several agent harnesses share one skill source
+file: `.claude/AGENTS.md`
+> `.claude/skills` is generated from `.agents/skills` by the Nix development environment.
+file: `nix/agent-skills.nix`
+>       localTargets = {
+>         claude = agentLib.defaultLocalTargets.claude // {
+>           enable = true;
+>           structure = "link";
+>         };
+>       };

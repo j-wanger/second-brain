@@ -3,7 +3,8 @@ repo: perplexityai__SPACE
 url: https://github.com/perplexityai/SPACE
 commit: 0271415a61f422c5e8bd469d7d4785e71baacd1a
 studied: 2026-11-16
-files_read: [README.md, AGENTS.md, docs/architecture.md, docs/space/design/credential-token-exchange.md, docs/space/design/warm-pools.md, docs/warm-pools.md, docs/egress-profiles.md, docs/tls-interception-exemptions.md, scripts/benchmarks/README.md, .agents/plugins/pplx-space/skills/slop-score/SKILL.md, .agents/plugins/pplx-space/skills/slop-score/references/method.md, .agents/plugins/pplx-space/skills/slop-score/references/harness.md, .agents/plugins/pplx-space/skills/slop-score/assets/implement-prompt.md]
+files_read: [README.md, AGENTS.md, docs/architecture.md, docs/space/design/credential-token-exchange.md, docs/space/design/warm-pools.md, docs/warm-pools.md, docs/egress-profiles.md, docs/tls-interception-exemptions.md, scripts/benchmarks/README.md, .agents/plugins/pplx-space/skills/slop-score/SKILL.md, .agents/plugins/pplx-space/skills/slop-score/references/method.md, .agents/plugins/pplx-space/skills/slop-score/references/harness.md, .agents/plugins/pplx-space/skills/slop-score/assets/implement-prompt.md, .agents/plugins/pplx-space/skills/slop-score/assets/commit-triage-prompt.md, .agents/plugins/pplx-space/skills/slop-score/assets/meeting-prompt.md, .agents/plugins/pplx-space/skills/slop-score/assets/review-prompt.md, .agents/plugins/pplx-space/skills/slop-score/assets/report-template.md, .agents/plugins/pplx-space/skills/slop-score/scripts/justify_prompt.py, .agents/plugins/pplx-space/skills/slop-score/scripts/select_scenarios.py, .agents/plugins/pplx-space/skills/slop-score/scripts/state_card.py, .agents/plugins/pplx-space/skills/slop-score/scripts/signatures.py, .agents/plugins/AGENTS.md, .agents/plugins/pplx-space/skills/space-code-quality/SKILL.md, .agents/plugins/pplx-space/skills/space-code-quality/references/test-economy.md, .agents/plugins/pplx-space/skills/space-public-review/SKILL.md, .agents/plugins/pplx-space/skills/space-rust-development/references/review-discipline.md, .agents/plugins/pplx-space/skills/space-validation/SKILL.md, CLAUDE.md, docs/rust/space-review-lessons.md, crates/tools/archcheck/README.md, crates/l50_app/AGENTS.md]
+deepened: 2026-11-16
 ---
 SPACE (Perplexity) is a Firecracker microVM sandbox platform for agentic code execution, with an HTTP API for sandbox lifecycle, command sessions and egress policy; the repo also carries its own agent instructions and skills, including a "slop-score" skill that measures codebase maintainability by having fresh coding agents re-implement real past commits.
 
@@ -63,3 +64,71 @@ file: `docs/egress-profiles.md`
 > Composition adds allows and exemptions without duplicates. Default-deny policies
 > also receive the ECW DNS resolver allowances. Explicit tenant denies and platform
 > denies still win; TLS exemptions do not themselves allow traffic.
+
+### 9. technique: Split deterministic fact-finding from model judgment: a script computes structural signatures with no model, then one fresh, tool-limited model call judges only whether each is justified or avoidable, citing path:line, and is told not to score
+file: `.agents/plugins/pplx-space/skills/slop-score/scripts/signatures.py`
+> These are facts, not findings. Pass 2 decides which are justified.
+file: `.agents/plugins/pplx-space/skills/slop-score/scripts/justify_prompt.py`
+> Your only job is the judgment a script cannot make: for each signature, is the observed spread or duplication JUSTIFIED by a supported obligation, or is it avoidable structure a maintainer must reconstruct? You are not asked for a score, a band, bugs or races.
+file: `.agents/plugins/pplx-space/skills/slop-score/scripts/justify_prompt.py`
+> Run the prompt with one fresh, memory-disabled model call that can Read/Glob/Grep the tree and Write only into job_dir.
+
+### 10. technique: An LLM classifier verdict decides the headline metric, with a strict regex over the agent's notes as fallback that is labelled a lower bound, and the report records which source decided it
+file: `.agents/plugins/pplx-space/skills/slop-score/scripts/state_card.py`
+> When no verdict file is given the script falls back to a strict text pattern over IMPLEMENTATION.md, which is a lower
+> bound; the card records which source was used.
+file: `.agents/plugins/pplx-space/skills/slop-score/scripts/state_card.py`
+>     return rows, path, "model verdicts" if verdicts is not None else "text pattern (lower bound)"
+file: `.agents/plugins/pplx-space/skills/slop-score/assets/meeting-prompt.md`
+> One call per scenario, no tools, blind to every number. Paste the agent's `IMPLEMENTATION.md` in place of `{account}`. Collect the replies into `meeting-verdicts.json` as `{"<scenario>": <reply>}` and pass it to `scripts/state_card.py … --meeting meeting-verdicts.json`. The reply decides the numerator of the headline rate, so keep the prompt verbatim and record model, effort and reply hashes. The script's built-in text pattern is only the fallback when this step was not run.
+
+### 11. technique: Eval task sampling from git history: the script makes numeric exclusions (over 60 files bulk, under 15 lines trivial), a no-tool model labels only what subject and body tell, and a seeded per-commit hash order limits how far one label change moves the sample
+file: `.agents/plugins/pplx-space/skills/slop-score/scripts/select_scenarios.py`
+>       bulk (> 60 files), trivial (< 15 lines). Everything else
+file: `.agents/plugins/pplx-space/skills/slop-score/scripts/select_scenarios.py`
+>       orders each stratum by a seeded per-commit hash and takes the quota (so one label change moves at most one pick per stratum), fills any shortfall with the widest leftovers, and
+file: `.agents/plugins/pplx-space/skills/slop-score/assets/commit-triage-prompt.md`
+> Rules: judge from the subject and body only; when they are too thin to tell, label ordinary. Do not reward or penalize size. Do not use the hash or dates.
+
+### 12. technique: Measure agent run-to-run convergence by repeating the same scenarios and comparing, per scenario, the Jaccard overlap of changed files plus reads, cost and the judged outcome across the two runs
+file: `.agents/plugins/pplx-space/skills/slop-score/scripts/state_card.py`
+>     """Per scenario: Jaccard of changed files, reads, cost and the met flag in both runs."""
+
+### 13. instance: A blind pairwise code review prompt tells the judge not to reward size or thoroughness, since a smaller change that leaves deliberate copies alone can be the better one, and to cite path:line for every claim (unmeasured)
+file: `.agents/plugins/pplx-space/skills/slop-score/assets/review-prompt.md`
+> Then for each candidate as a whole: merge / merge with changes / reject, with reasons, risks, and what it does better than the other. Finally: which candidate would you rather merge, or incomparable, and why. Do not reward size or thoroughness for their own sake; a smaller change that leaves deliberate copies alone can be the better one.
+
+### 14. instance: Backtesting a review skill: record expected findings independently of reviewer outputs, score each as confirmed, raised, missed or out of scope, and label examples used to revise the skill as regression cases, not evidence on unseen changes (unmeasured)
+file: `.agents/plugins/pplx-space/skills/space-public-review/SKILL.md`
+> Record expected findings independently of reviewer outputs. Assess each expected
+> finding as confirmed, raised for review, missed, or outside the stated scope;
+> record unsupported findings separately. One detected issue does not make an
+> entire PR a successful detection. Preserve raw outputs, exact revisions, and
+> coverage gaps. Label examples used to revise the skill as regression cases,
+> not independent evidence of its performance on unseen changes.
+
+### 15. instance: An agent review reports its scope and coverage gaps, marks itself Incomplete when a gap blocks it, and says "No findings in the reviewed scope" rather than claiming the code is safe (unmeasured)
+file: `.agents/plugins/pplx-space/skills/space-public-review/SKILL.md`
+> - **Coverage:** inspected areas, omitted content, and failed or truncated reads.
+>   State `Incomplete` when a gap prevents completing the requested review.
+file: `.agents/plugins/pplx-space/skills/space-public-review/SKILL.md`
+> If nothing qualifies, say `No findings in the reviewed scope`, not that the
+> repository is safe or secret-free. Keep the result in the conversation; do not
+
+### 16. instance: Test-economy rules for agent-written changes: zero new tests is correct when no coverage gap exists, tests need an independent oracle, and review iterations revise the existing regression test instead of adding one per round (unmeasured)
+file: `.agents/plugins/pplx-space/skills/space-code-quality/references/test-economy.md`
+> Tests that restate the type system, re-prove a sibling layer's contract, or
+> exist to make a diff look thorough cost compile time and review attention,
+> and they bury the tests that matter when one fails.
+file: `.agents/plugins/pplx-space/skills/space-code-quality/SKILL.md`
+> - When review iteration changes a fix, revise the existing regression test's
+>   inputs; do not accrete a new test per round.
+
+### 17. instance: Agents must not claim more validation than the environment proves: no substrate proof from a macOS-only run, dependency skips are not final validation, and test fixtures fail closed when services are missing (unmeasured)
+file: `.agents/plugins/pplx-space/skills/space-validation/SKILL.md`
+> Choose the narrowest environment and suite that proves the affected behavior.
+> Do not claim Firecracker, jailer, cgroup, namespace, btrfs, shim, or Kubernetes
+> substrate proof from a macOS-only run.
+file: `.agents/plugins/pplx-space/skills/space-validation/SKILL.md`
+> be started. Postgres and Redis fixtures fail closed by default;
+> `SPACE_TEST_DEPS_OPTIONAL=1` turns them into counted skips.

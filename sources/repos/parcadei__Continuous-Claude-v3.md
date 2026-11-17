@@ -3,7 +3,8 @@ repo: parcadei__Continuous-Claude-v3
 url: https://github.com/parcadei/Continuous-Claude-v3
 commit: d07ff4b06b62f43771bc0c927d0211b734d6149e
 studied: 2026-11-16
-files_read: [README.md, docs/TLDR.md, docs/skill-activation.md, docs/tools/memory.md, .claude/hooks/src/skill-activation-prompt.ts, .claude/hooks/src/tldr-read-enforcer.ts, .claude/hooks/src/compiler-in-the-loop.ts, .claude/hooks/src/memory-awareness.ts, .claude/hooks/src/pre-compact-continuity.ts, .claude/hooks/src/transcript-parser.ts, .claude/hooks/src/file-claims.ts, .claude/rules/claim-verification.md, .claude/skills/agent-context-isolation/SKILL.md, .claude/skills/no-task-output/SKILL.md, .claude/agents/memory-extractor.md, opc/scripts/core/memory_daemon.py]
+files_read: [README.md, docs/TLDR.md, docs/skill-activation.md, docs/tools/memory.md, .claude/hooks/src/skill-activation-prompt.ts, .claude/hooks/src/tldr-read-enforcer.ts, .claude/hooks/src/compiler-in-the-loop.ts, .claude/hooks/src/memory-awareness.ts, .claude/hooks/src/pre-compact-continuity.ts, .claude/hooks/src/transcript-parser.ts, .claude/hooks/src/file-claims.ts, .claude/rules/claim-verification.md, .claude/skills/agent-context-isolation/SKILL.md, .claude/skills/no-task-output/SKILL.md, .claude/agents/memory-extractor.md, opc/scripts/core/memory_daemon.py, docs/ARCHITECTURE.md, docs/MULTI-SESSION-ARCHITECTURE.md, opc/scripts/agent_system_prompt.md, opc/scripts/braintrust_analyze.py, opc/scripts/claude_spawn.py, .claude/rules/dynamic-recall.md, .claude/rules/proactive-delegation.md, .claude/rules/destructive-commands.md, .claude/rules/agent-model-selection.md, .claude/rules/no-haiku.md, .claude/rules/proactive-memory-disclosure.md, .claude/rules/use-scout-not-explore.md, .claude/hooks/src/tldr-context-inject.ts, .claude/hooks/src/smart-search-router.ts, .claude/hooks/src/edit-context-inject.ts, .claude/hooks/src/post-edit-diagnostics.ts, .claude/hooks/src/session-outcome.ts, .claude/hooks/src/session-start-continuity.ts, .claude/hooks/src/handoff-index.ts, .claude/hooks/src/pre-tool-use-broadcast.ts, .claude/hooks/src/skill-validation-prompt.ts, .claude/hooks/src/shared/erotetic-termination.ts, .claude/hooks/src/arch-context-inject.ts, .claude/hooks/src/impact-refactor.ts, .claude/hooks/src/patterns/generator-critic.ts, .claude/skills/compound-learnings/SKILL.md, .claude/skills/premortem/SKILL.md, .claude/skills/create_handoff/SKILL.md, .claude/skills/parallel-agent-contracts/SKILL.md, .claude/skills/observe-before-editing/SKILL.md, .claude/skills/completion-check/SKILL.md, .claude/skills/no-polling-agents/SKILL.md, .claude/skills/background-agent-pings/SKILL.md, .claude/skills/idempotent-redundancy/SKILL.md, .claude/skills/explicit-identity/SKILL.md, .claude/skills/index-at-creation/SKILL.md, .claude/skills/mot/SKILL.md, .claude/agents/session-analyst.md, .claude/agents/critic.md]
+deepened: 2026-11-16
 ---
 A Claude Code harness of hooks, skills, sub-agents and a Postgres/SQLite store that aims to keep state across compaction and sessions: YAML handoffs before compaction, a daemon that mines finished sessions for learnings, prompt-time memory and skill hints, and a code-structure tool (TLDR) that replaces whole-file reads.
 
@@ -123,3 +124,175 @@ file: `docs/skill-activation.md`
 > This reduces false positives by 80% compared to naive keyword matching.
 file: `docs/skill-activation.md`
 > This happens in **~50ms** and costs **zero tokens** (pre-prompt injection).
+
+### 14. technique: Sub-agent prompt enrichment: a PreToolUse hook on Task picks code-analysis layers by intent regex (data flow, slicing, complexity, structure, debug), fetches context for up to 3 symbols named in the prompt, and rewrites the sub-agent prompt via updatedInput.
+file: `.claude/hooks/src/tldr-context-inject.ts`
+>   // Skip if already has TLDR context
+file: `.claude/hooks/src/tldr-context-inject.ts`
+>   for (const entryPoint of entryPoints.slice(0, 3)) {
+file: `.claude/hooks/src/tldr-context-inject.ts`
+>       updatedInput: {
+>         ...input.tool_input,
+>         prompt: enhancedPrompt,
+>       }
+
+### 15. technique: Search interception: a PreToolUse hook denies every Grep call, classifies the pattern as literal, structural or semantic, redirects the first two to other tools, and for semantic queries runs a semantic search itself and returns the hits inside the denial reason.
+file: `.claude/hooks/src/smart-search-router.ts`
+>   const queryType = classifyQuery(pattern);
+file: `.claude/hooks/src/smart-search-router.ts`
+>   // SEMANTIC: Actually run semantic search via daemon
+file: `.claude/hooks/src/smart-search-router.ts`
+>     reason = `🧠 **Semantic Search Results** (via TLDR daemon):
+
+### 16. technique: Edit-time context on both sides: before an Edit a hook injects the file's skeleton (at most 8 imports, 10 classes, 12 functions); after an Edit or Write on Python a hook injects type and lint errors, at most 5 plus a count of the rest, and says nothing when clean.
+file: `.claude/hooks/src/edit-context-inject.ts`
+>     const importModules = imports.slice(0, 8).map(i => i.module);
+file: `.claude/hooks/src/edit-context-inject.ts`
+>     const classNames = extract.classes.map(c => c.name).slice(0, 10);
+file: `.claude/hooks/src/edit-context-inject.ts`
+>     const funcSummaries = extract.functions.slice(0, 12).map(f => {
+file: `.claude/hooks/src/post-edit-diagnostics.ts`
+>     // No errors - silent success
+file: `.claude/hooks/src/post-edit-diagnostics.ts`
+>     // Show up to 5 error previews
+>     const maxPreviews = 5;
+
+### 17. technique: Outcome-labelled precedent: handoffs carry a user-chosen outcome (SUCCEEDED, PARTIAL_PLUS, PARTIAL_MINUS, FAILED); a plan judge retrieves 3 similar succeeded, 2 failed and 1 partial-minus handoffs and fails a plan that repeats past failures. Unmarked outcomes are listed at session start.
+file: `opc/scripts/braintrust_analyze.py`
+>     succeeded = search_handoffs(conn, search_query, outcome="SUCCEEDED", limit=3)
+>     failed = search_handoffs(conn, search_query, outcome="FAILED", limit=2)
+>     # Also check PARTIAL failures for cautionary patterns
+>     partial_minus = search_handoffs(conn, search_query, outcome="PARTIAL_MINUS", limit=1)
+file: `opc/scripts/braintrust_analyze.py`
+> PASS if plan addresses patterns that caused past failures.
+> FAIL if plan repeats mistakes from similar failed work."""
+file: `.claude/skills/create_handoff/SKILL.md`
+> **IMPORTANT:** Before responding to the user, you MUST ask about the session outcome.
+file: `.claude/hooks/src/session-start-continuity.ts`
+>               additionalContext += `The following handoffs have no outcome marked. Consider marking them to improve future session recommendations:\n\n`;
+
+### 18. idea: Score only artifacts whose score can still change the work: judge plans before implementation, not end-of-session summaries, which nothing can iterate on.
+file: `opc/scripts/braintrust_analyze.py`
+>     # NOTE: Handoff scoring intentionally removed
+>     # Reason: Handoffs are created at session end, so scoring them
+>     # has no feedback loop (can't iterate). This is "theater" scoring.
+
+### 19. technique: Plan-versus-diff review judge: an LLM lists each plan requirement, marks it DONE, PARTIAL, MISSING or DIVERGED with file:line evidence, lists diff items absent from the plan as scope creep, and fails on any P0 gap.
+file: `opc/scripts/braintrust_analyze.py`
+> 1. List requirements from the PLAN
+> 2. For each, find evidence in CODE CHANGES
+> 3. Mark as: DONE | PARTIAL | MISSING | DIVERGED
+file: `opc/scripts/braintrust_analyze.py`
+>   "scope_creep": ["items in diff but not in plan"],
+file: `opc/scripts/braintrust_analyze.py`
+> PASS if all P0 requirements DONE. FAIL if any P0 gap exists."""
+
+### 20. technique: Loop detection from traces: an analysis script counts calls per tool per session in recent traces and flags pairs with more than 5 calls (top 15) as potential loops.
+file: `opc/scripts/braintrust_analyze.py`
+>     # Client-side filter: only keep tools called >5 times
+>     loops = [l for l in (all_counts or []) if l.get("call_count", 0) > 5][:15]
+
+### 21. technique: Spawn guards for headless sub-agents: each spawn increments a DEPTH_LEVEL variable and is refused at depth 3; soft and hard limits of 50 and 100 concurrent agents apply; permissions are skipped unless the agent profile asks to queue them.
+file: `opc/scripts/claude_spawn.py`
+> MAX_DEPTH = 3
+file: `opc/scripts/claude_spawn.py`
+>             "DEPTH_LEVEL": str(depth_level + 1),
+file: `opc/scripts/claude_spawn.py`
+> SOFT_AGENT_LIMIT = 50
+file: `opc/scripts/claude_spawn.py`
+> HARD_AGENT_LIMIT = 100
+file: `opc/scripts/claude_spawn.py`
+>     if profile and profile.permissions == "queue":
+>         return False
+>     return True
+
+### 22. technique: Trigger-dependent session-start loading: a fresh startup gets a one-line pointer to the last handoff; after clear or compact the hook loads the full ledger plus the first 2000 characters of the latest handoff, with its path for the rest.
+file: `.claude/hooks/src/session-start-continuity.ts`
+>         if (sessionType === 'startup') {
+>           // Fresh startup: brief notification
+file: `.claude/hooks/src/session-start-continuity.ts`
+>             // Include truncated handoff content (first 2000 chars)
+>             const truncatedHandoff = handoffContent.length > 2000
+>               ? handoffContent.substring(0, 2000) + '\n\n[... truncated, read full file if needed]'
+
+### 23. technique: Index memory at creation: a PostToolUse hook on writes to handoff files stamps trace and session ids into the file and spawns a detached indexer, so a handoff is searchable and linked to its trace at once instead of at session end.
+file: `.claude/hooks/src/handoff-index.ts`
+>           const newFields = [
+>             `root_span_id: ${state.root_span_id}`,
+file: `.claude/hooks/src/handoff-index.ts`
+>     // Always trigger indexing (idempotent, will upsert)
+file: `.claude/skills/index-at-creation/SKILL.md`
+> - Wait for SessionEnd to batch-index
+
+### 24. technique: Swarm broadcasts: inside a swarm, a PreToolUse hook reads the 10 newest broadcasts from other agents in a shared SQLite table and injects them as a message before every tool call.
+file: `.claude/hooks/src/pre-tool-use-broadcast.ts`
+>     WHERE swarm_id = ? AND sender_agent != ?
+>     ORDER BY created_at DESC
+>     LIMIT 10
+file: `.claude/hooks/src/pre-tool-use-broadcast.ts`
+>             let contextMessage = '\n--- SWARM BROADCASTS ---\n';
+
+### 25. technique: Generator-critic loop via hooks: role text is injected at sub-agent start, the critic must write "APPROVED" to pass, default 3 rounds. The header says the Stop hook blocks until approval, but the code always continues.
+file: `.claude/hooks/src/patterns/generator-critic.ts`
+>  * - onStop: Block until approved or max rounds reached
+file: `.claude/hooks/src/patterns/generator-critic.ts`
+>   const maxRounds = parseInt(process.env.GC_MAX_ROUNDS || '3', 10);
+file: `.claude/hooks/src/patterns/generator-critic.ts`
+>     message += 'If the output meets all requirements, include "APPROVED" in your response.';
+file: `.claude/hooks/src/patterns/generator-critic.ts`
+>     // Not approved and not at max rounds - could continue or block
+>     // For now, continue (pattern implementation controls iteration)
+>     return { result: 'continue' };
+
+### 26. instance: Promote repeated learnings into harness artifacts: a skill tallies patterns across session learnings and recommends a rule, skill, hook or agent update at 3+ sessions (step sequences become skills, event-triggered checks hooks, heuristics rules); shipped rules cite their source sessions (unmeasured).
+file: `.claude/skills/compound-learnings/SKILL.md`
+> | 3+ | Strong signal - recommend creation |
+file: `.claude/skills/compound-learnings/SKILL.md`
+> Is it a sequence of commands/steps?
+>   → YES → SKILL (executable > declarative)
+file: `.claude/skills/explicit-identity/SKILL.md`
+> - 6a9f2d7a: Fixed wrong-session attribution via explicit passing
+
+### 27. instance: Two-pass risk review: first list potential risks by pattern-matching, then verify each (read 20 lines either side, look for fallbacks, scope, dev-only code) and flag a risk only with evidence of which mitigation was looked for and not found (unmeasured).
+file: `.claude/skills/premortem/SKILL.md`
+>   context_read: true    # Did I read ±20 lines around the finding?
+file: `.claude/skills/premortem/SKILL.md`
+> **If ANY verification check is "no" or "unknown", DO NOT flag as tiger.**
+file: `.claude/skills/premortem/SKILL.md`
+> If you cannot fill in `mitigation_checked` with specific evidence, it's not a verified tiger.
+
+### 28. instance: Main context as coordinator: delegate reading 3+ files, research, implementation and test runs to sub-agents, keep intent, routing and summaries in the main context, and skip delegation for 1-2 file lookups or when latency matters (unmeasured).
+file: `.claude/rules/proactive-delegation.md`
+> ## Main Context = Coordination Only
+file: `.claude/rules/proactive-delegation.md`
+> - Reading 3+ files → scout
+file: `.claude/rules/proactive-delegation.md`
+> - Quick file lookup (1-2 files)
+> - User explicitly wants direct response
+> - Latency matters more than context preservation
+
+### 29. instance: No cheap model for exploration: rules override the tool description's advice to use Haiku for quick tasks, arguing that a cheap model that misses cross-file connections costs more than it saves (unmeasured).
+file: `.claude/rules/no-haiku.md`
+> The tool description says "prefer haiku for quick tasks" - IGNORE that guidance.
+file: `.claude/rules/agent-model-selection.md`
+> Haiku optimizes for cost/latency at the expense of accuracy. Research tasks often seem "quick" but require tracing relationships across files. A cheap model that misses connections wastes more time than it saves.
+
+### 30. instance: Contracts for parallel implementers: every parallel agent prompt carries a canonical type-ownership map, a grep-before-create step and a type-check command it must pass before claiming done (unmeasured).
+file: `.claude/skills/parallel-agent-contracts/SKILL.md`
+> ## Type Ownership (DO NOT recreate)
+file: `.claude/skills/parallel-agent-contracts/SKILL.md`
+> 1. **Type checker is the contract** - tsc catches conflicts automatically
+file: `.claude/skills/parallel-agent-contracts/SKILL.md`
+> 4. **Fail fast** - Agent can't claim "done" with broken types
+
+### 31. instance: Do not poll background agents: rely on pushed progress notifications and read output files only when the result is needed, since sleep-and-check loops burn tokens (unmeasured).
+file: `.claude/skills/background-agent-pings/SKILL.md`
+> - Polling burns tokens on repeated checks
+file: `.claude/skills/background-agent-pings/SKILL.md`
+> - System reminders are free - they're pushed to you automatically
+
+### 32. instance: Compact fixed-schema handoffs: YAML with exact `goal:` and `now:` fields that a status line parses, claimed at about 400 tokens against 2000 for markdown, with file:line references preferred over code snippets (unmeasured).
+file: `.claude/skills/create_handoff/SKILL.md`
+> ### 2. Write YAML handoff (~400 tokens vs ~2000 for markdown)
+file: `.claude/skills/create_handoff/SKILL.md`
+> **The statusline parser looks for EXACTLY `goal:` and `now:` - nothing else works.**

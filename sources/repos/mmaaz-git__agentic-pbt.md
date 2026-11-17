@@ -3,7 +3,8 @@ repo: mmaaz-git__agentic-pbt
 url: https://github.com/mmaaz-git/agentic-pbt
 commit: 7ac6a15f891cae90f176ca7dbb0e76144383a1b1
 studied: 2026-11-16
-files_read: [README.md, paper/README.md, hypo.md, run.py, scoring.py, paper/score_rubric_final.md, utils/dedupe_bug_reports.py, utils/check-issue-exists.md, utils/run_check_issues.py]
+files_read: [README.md, paper/README.md, hypo.md, run.py, scoring.py, paper/score_rubric_final.md, utils/dedupe_bug_reports.py, utils/check-issue-exists.md, utils/run_check_issues.py, paper/hypo.md, hypo-plugin/commands/hypo.md, paper/evaluation/clean_data.py, paper/evaluation/run.py, paper/evaluation/scoring.py, paper/evaluation/select_packages.py, paper/score_rubric_initial.md, paper/reported_bugs/numpy.md, paper/score_results_final.csv, paper/results/numpy/call_mappings.jsonl, paper/results/numpy/logs/claude_call_0d484284.json]
+deepened: 2026-11-16
 ---
 A Claude Code command plus batch runner that has an agent mine properties from Python libraries, test them with Hypothesis, and write bug reports, with LLM-judge scoring and deduplication of the reports. The repo holds the paper's artifacts but states no aggregate numbers in its text.
 
@@ -69,3 +70,27 @@ file: `run.py`
 >     # Check for already completed modules
 file: `run.py`
 >     # Build task list (skip already completed modules)
+
+### 8. finding: One sampled headless module run (numpy.lib) took 160 turns, 791756 ms and a total_cost_usd of 11.142540000000006, with 4943916 cache-read input tokens against 332 uncached input tokens and 23638 output tokens.
+file: `paper/results/numpy/logs/claude_call_0d484284.json`
+>   "duration_ms": 791756,
+>   "duration_api_ms": 813552,
+>   "num_turns": 160,
+file: `paper/results/numpy/logs/claude_call_0d484284.json`
+>   "total_cost_usd": 11.142540000000006,
+file: `paper/results/numpy/logs/claude_call_0d484284.json`
+>     "input_tokens": 332,
+file: `paper/results/numpy/logs/claude_call_0d484284.json`
+>     "cache_read_input_tokens": 4943916,
+file: `paper/results/numpy/logs/claude_call_0d484284.json`
+>     "output_tokens": 23638,
+limits: a single run log sampled by this note out of the paper's results; the repo states no aggregate cost or turn figures.
+
+### 9. instance: The bug-report grading rubric was cut from 5 dimensions (max 25, including impact clarity and fix simplicity) to 3 (max 15); both versions were graded by Claude Opus 4.1 and the authors recommend only the final one (unmeasured).
+file: `paper/score_rubric_initial.md`
+> 4. **Calculate the total score** (sum of all 5 dimensions, max 25)
+file: `paper/README.md`
+> * `score_results_initial.csv` is the results of `score_rubric_initial`, as graded by Claude Opus 4.1.
+> * `score_rubric_final.md` is the final rubric we used to score bug reports. This is the prompt we recommend using in practice, over `score_rubric_initial`.
+file: `paper/score_rubric_final.md`
+> 4. **Calculate the total score** (sum of all 3 dimensions, max 15)

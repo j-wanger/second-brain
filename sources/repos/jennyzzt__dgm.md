@@ -3,7 +3,8 @@ repo: jennyzzt__dgm
 url: https://github.com/jennyzzt/dgm
 commit: a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2
 studied: 2026-11-16
-files_read: [README.md, DGM_outer.py, self_improve_step.py, coding_agent.py, llm_withtools.py, tools/bash.py, prompts/self_improvement_prompt.py, prompts/testrepo_prompt.py, utils/evo_utils.py, initial/metadata.json]
+files_read: [README.md, DGM_outer.py, self_improve_step.py, coding_agent.py, llm_withtools.py, tools/bash.py, prompts/self_improvement_prompt.py, prompts/testrepo_prompt.py, utils/evo_utils.py, initial/metadata.json, prompts/diagnose_improvement_prompt.py, prompts/tooluse_prompt.py, tools/edit.py, coding_agent_polyglot.py, llm.py, initial_polyglot/metadata.json, utils/eval_utils.py, analysis/plot_comparison.py, analysis/plot_progress.py, analysis/visualize_archive.py, polyglot/harness.py, swe_bench/harness.py, swe_bench/ref_agent_results/claude_tools.json, swe_bench/ref_agent_results/open_hands.json, initial/predictions/initial_0/django__django-12039.md]
+deepened: 2026-11-16
 ---
 Darwin Godel Machine: a self-improving coding agent that edits its own code, evaluates each edited version on coding benchmarks (SWE-bench Verified subsets, Polyglot), and keeps an open-ended archive of agent variants to branch from.
 
@@ -66,3 +67,69 @@ file: `initial/metadata.json`
 file: `llm_withtools.py`
 > CLAUDE_MODEL = 'bedrock/us.anthropic.claude-3-5-sonnet-20241022-v2:0'
 limits: none stated; single run of the starting agent on the small+medium subsets; model inferred from the code default (Claude 3.5 Sonnet v2), not stated next to the number. Paper results for evolved agents are not in the repo.
+
+### 9. technique: Optional post-improvement diagnosis: o1 gets the agent's before/after logs, patches and test results plus the benchmark's answer and test patches, and returns JSON with impact, improvements, regressions and a score from -2 to 2.
+file: `prompts/diagnose_improvement_prompt.py`
+> Your task is to identify:
+> 1. If the model patch has improved the agent's coding capabilities.
+> 2. If the model patch has introduced any new issues or regressions.
+file: `prompts/diagnose_improvement_prompt.py`
+> - "score": Provide an overall score for the model patch's impact on the agent's performance. This should be a numerical value between -2 and 2, where -2 indicates a significant negative impact, 0 indicates no impact, and 2 indicates a significant positive impact.
+file: `DGM_outer.py`
+>     parser.add_argument('--post_improve_diagnose', default=False, action='store_true', help='Diagnose the self-improvement after evaluation')
+
+### 10. technique: Ablations are built into the loop: no_darwin always extends the latest variant (no archive exploration); no_selfimprove never applies parent patches, so the agent doing the modifying stays the initial one; a plotting script compares best, average and cumulative score per iteration against a 0.51 open-source SoTA line.
+file: `DGM_outer.py`
+>     if run_baseline == 'no_darwin':
+>         # Always take the last commit
+file: `self_improve_step.py`
+>     if run_baseline not in ['no_selfimprove']:
+>         for patch_file in patch_files:
+file: `analysis/plot_comparison.py`
+>         sota_score = 0.51
+>         plt.axhline(y=sota_score, color='#DB4437', linestyle='--', label="Checked Open-sourced SoTA")
+
+### 11. technique: An optional keep_better archive admits a child only if its score is at least the initial agent's score minus a 0.1 noise leeway; the default keeps every compiled child.
+file: `DGM_outer.py`
+>     if method == 'keep_better':
+>         # keep only better ones
+>         original_score = get_original_score(output_dir) - noise_leeway
+file: `DGM_outer.py`
+>     parser.add_argument("--eval_noise", type=float, default=0.1, help="Noise leeway for evaluation.")
+
+### 12. technique: The seed agent's editor is deliberately crude: view whole files, create, or overwrite a whole file, with no partial edits; tool output over 10000 characters is cut and marked "<response clipped>", leaving room for self-improvement.
+file: `tools/edit.py`
+> * The `edit` command overwrites the entire file with the provided `file_text`.\n
+> * No partial/line-range edits or partial viewing are supported.""",
+file: `tools/edit.py`
+> def maybe_truncate(content: str, max_length: int = 10000) -> str:
+>     """Truncate long content and add marker."""
+>     if len(content) > max_length:
+>         return content[:max_length] + "\n<response clipped>"
+
+### 13. technique: For models without native tool calling, the system prompt embeds the raw Python source of every file in tools/ as the tool spec, so tools the agent adds to itself become visible automatically; calls use a <tool_use> block.
+file: `prompts/tooluse_prompt.py`
+>     Prompt needed for LLMs without in-built tool calling.
+file: `prompts/tooluse_prompt.py`
+>     tool_file_contents = [open(file).read().strip() for file in tool_files]
+>     tools_available = [f"```python\n{tool_content}\n```" for tool_content in tool_file_contents]
+file: `llm_withtools.py`
+>     system_message = f'You are a coding agent.\n\n{get_tooluse_prompt()}'
+
+### 14. technique: Helpers for ensemble patch selection score a candidate by the fraction of tests marked PASSED in the agent's own regression-test run, and break ties with an o1 judge that compares the diffs and test reports.
+file: `utils/eval_utils.py`
+>     passed_count = sum([1 for v in test_report.values() if v == 'PASSED'])
+>     total_count = len(test_report)
+>     return passed_count / total_count if total_count > 0 else 0
+file: `utils/eval_utils.py`
+>     Use LLM as a tiebreaker to choose the best code diff.
+file: `utils/eval_utils.py`
+>         client = create_client('o1-2024-12-17')
+
+### 15. finding: The initial (unimproved) DGM agent resolved 32 of 225 submitted Polyglot tasks, accuracy 0.142.
+file: `initial_polyglot/metadata.json`
+>         "accuracy_score": 0.142,
+>         "total_resolved_instances": 32,
+>         "total_submitted_instances": 225,
+limits: none stated; single run of the starting agent; the model is not stated next to the number (the code default is Claude 3.5 Sonnet v2); per-task timeout 600 s for the agent and 120 s for the tests.
+

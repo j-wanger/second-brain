@@ -3,7 +3,8 @@ repo: stanfordnlp__dspy
 url: https://github.com/stanfordnlp/dspy
 commit: c8176a8fa65e9772d9d44a33f464f4271c97b806
 studied: 2026-11-16
-files_read: [README.md, docs/docs/getting-started/program-dont-prompt.md, docs/docs/diving-deeper/rlm.md, docs/docs/diving-deeper/gepa-in-depth.md, docs/docs/diving-deeper/react.md, docs/docs/diving-deeper/adapters.md, docs/docs/diving-deeper/flex.md, docs/docs/learn/optimization/optimizers.md, docs/docs/api/optimizers/GEPA/overview.md, docs/docs/tutorials/output_refinement/best-of-n-and-refine.md, tests/reliability/README.md, dspy/predict/rlm.py, dspy/primitives/repl_types.py, dspy/predict/react.py, dspy/predict/react_v2.py, dspy/predict/refine.py, dspy/adapters/chat_adapter.py, dspy/teleprompt/gepa/gepa.py, dspy/teleprompt/gepa/instruction_proposal.py]
+files_read: [README.md, docs/docs/getting-started/program-dont-prompt.md, docs/docs/diving-deeper/rlm.md, docs/docs/diving-deeper/gepa-in-depth.md, docs/docs/diving-deeper/react.md, docs/docs/diving-deeper/adapters.md, docs/docs/diving-deeper/flex.md, docs/docs/learn/optimization/optimizers.md, docs/docs/api/optimizers/GEPA/overview.md, docs/docs/tutorials/output_refinement/best-of-n-and-refine.md, tests/reliability/README.md, dspy/predict/rlm.py, dspy/primitives/repl_types.py, dspy/predict/react.py, dspy/predict/react_v2.py, dspy/predict/refine.py, dspy/adapters/chat_adapter.py, dspy/teleprompt/gepa/gepa.py, dspy/teleprompt/gepa/instruction_proposal.py, docs/docs/diving-deeper/choosing-an-optimizer.md, docs/docs/diving-deeper/metrics-and-evaluation.md, docs/docs/diving-deeper/tools.md, docs/docs/diving-deeper/bootstrap-fewshot-family.md, docs/docs/diving-deeper/built-in-module-variants.md, docs/docs/tutorials/conversation_history/index.md, docs/docs/learn/programming/7-assertions.md, docs/docs/roadmap.md, docs/docs/getting-started/gepa-optimization.md, docs/docs/faqs.md, .agents/skills/writing-release-notes/SKILL.md, dspy/teleprompt/bootstrap.py, dspy/teleprompt/random_search.py, dspy/teleprompt/simba.py, dspy/teleprompt/simba_utils.py, dspy/teleprompt/avatar_optimizer.py, dspy/evaluate/auto_evaluation.py, dspy/clients/execution.py, dspy/clients/lm.py, dspy/predict/code_act.py]
+deepened: 2026-11-16
 ---
 DSPy is a framework for programming LM pipelines and agents as typed signatures and modules, with optimizers (MIPROv2, GEPA, BootstrapFinetune, etc.) that tune prompts, demos, code or weights against a metric.
 
@@ -21,7 +22,7 @@ file: `docs/docs/learn/optimization/optimizers.md`
 >         question-answer pairs sampled from the `HotPotQA` dataset.
 file: `docs/docs/learn/optimization/optimizers.md`
 >         An informal run similar to this on DSPy 2.5.29 raises ReAct's score from 24% to 51%.
-limits: described as "an informal run similar to this" on DSPy 2.5.29; single run, no seeds or variance reported; metric answer_exact_match.
+limits: described as "an informal run similar to this" on DSPy 2.5.29; run count not stated, no seeds or variance reported; metric answer_exact_match.
 
 ### 3. finding: BootstrapFinetune on Banking77 classification (first 2000 examples, ChainOfThought, GPT-4o-mini) raised score from 66% to 87%; a MIPROv2 RAG tutorial reports 53% to 61% on StackExchange subsets.
 file: `docs/docs/learn/optimization/optimizers.md`
@@ -132,3 +133,105 @@ file: `docs/docs/diving-deeper/flex.md`
 > A `Flex`'s tunable surface is a whole `dspy.Module` subclass, held as a source string and exposed as `module_src`.
 file: `docs/docs/diving-deeper/flex.md`
 > A candidate that doesn't parse raises when GEPA binds it to build the program for evaluation; `Flex` optimization catches that, logs it, and scores the whole batch at the failure score, letting the search continue and simply not select the broken candidate.
+
+### 16. finding: GEPA (auto="light") lifted gpt-5.4-nano on a multi-check haiku metric from 78.1% to 90.1%, using gpt-5.4 as reflection LM; unoptimized gpt-5.4 scored 82.4%.
+file: `docs/docs/getting-started/gepa-optimization.md`
+> Running this optimizer with `gpt-5.4-nano` and using `gpt-5.4` as our reflection LM, we saw our score climb from 78.1% to 90.1% against our full haiku metric. Compare this to baseline score of `gpt-5.4`, 82.4%.
+file: `docs/docs/getting-started/gepa-optimization.md`
+> The `auto` argument sets our budget. `auto="light"` evaluates around six candidate prompts before stopping. `"medium"` and `"heavy"` options go further, and our GEPA deep dive covers additional levers we can set.
+limits: one tutorial run; no seeds, trials or dataset size stated; metric is the authors' own spaCy-based haiku checker (linked gist), not a standard benchmark.
+
+### 17. idea: In reflective prompt search, put most data in the trainset and keep the valset the smallest representative sample: every candidate is scored on it, so a large valset buys fewer candidates per budget; omitting it lets prompts overfit.
+file: `docs/docs/getting-started/gepa-optimization.md`
+> There is no universal split ratio. For generalization, keep as much data as
+> possible in `trainset` and make `valset` the smallest sample that still
+> represents the downstream distribution. Every candidate is scored on the
+> validation examples, so an unnecessarily large `valset` also reduces how many
+> candidate prompts GEPA can explore within a fixed metric-call budget.
+file: `docs/docs/getting-started/gepa-optimization.md`
+> If you omit `valset`, GEPA reuses `trainset` for selection. That can be useful
+> for inference-time search, where the goal is to find the best output for the
+> examples at hand, but it deliberately allows prompts to overfit those examples.
+
+### 18. technique: SIMBA samples several trajectories per example, picks examples with the largest best-to-worst score gap, and has an LM contrast the better and worse trajectory to write per-module "if input X, do Y" advice appended to instructions.
+file: `dspy/teleprompt/simba.py`
+>             # STEP 3: Sort the training buckets by (max-to-min gap, max score, and max-to-avg gap).
+file: `dspy/teleprompt/simba_utils.py`
+>     The module won't see its own history. It will rely on your advice balancing being concrete and being generalizable.
+file: `dspy/teleprompt/simba_utils.py`
+>             instructions = predictor.signature.instructions + "\n\n" + advice[name]
+>             predictor.signature = predictor.signature.with_instructions(instructions)
+file: `docs/docs/diving-deeper/choosing-an-optimizer.md`
+> Mini-batch SGD-flavored search. Each step samples a `bsize` minibatch, finds the worst-scoring examples, and uses `prompt_model` to propose either a natural-language rule (instruction patch) or a new demo to address them.
+Note: the doc says SIMBA targets the worst-scoring examples; the code ranks examples by score variability across samples (max-to-min gap), which is where a contrast pair exists.
+
+### 19. technique: AvatarOptimizer splits training inputs into positive and negative by metric, has an LM contrast them with the actions taken, then rewrites the tool-use instruction from that feedback, capped at 3 paragraphs and keeping prior guidelines.
+file: `dspy/teleprompt/avatar_optimizer.py`
+> (1) Firstly, identify and contrast the patterns of inputs that have achieved good results with those that have not.
+> (2) Then, review the computational logic for any inconsistencies in the previous actions.
+> (3) Lastly, specify the modification in tools used that can lead to improved performance on the negative inputs."""
+file: `dspy/teleprompt/avatar_optimizer.py`
+> Make sure that the new instruction talks about how to use the tools effectively and should be no more than 3 paragraphs long. The previous instruction contains general guidelines that you must retain in the new instruction."""
+
+### 20. technique: To resample an LM call despite a response cache, a rollout_id is put into the cache key (and stripped before the provider call) while temperature is forced to 1.0; a warning fires if rollout_id is used at temperature 0.
+file: `dspy/clients/execution.py`
+>                "model_type": lm.model_type, "rollout_id": self.rollout_id,
+file: `dspy/clients/lm.py`
+>             rollout_id: Optional integer used to differentiate cache entries for otherwise
+>                 identical requests. Different values bypass DSPy's caches while still caching
+>                 future calls with the same inputs and rollout ID. Note that `rollout_id`
+>                 only affects generation when `temperature` is non-zero. This argument is
+>                 stripped before sending requests to the provider.
+file: `dspy/teleprompt/simba_utils.py`
+>     models.extend([lm.copy(rollout_id=r, temperature=1.0) for r in rollout_ids[start_rollout_idx:]])
+
+### 21. technique: When bootstrapping demos from a teacher's successful traces, the example being run is first removed from the teacher's own demos, so it cannot pass by copying its answer from context; demos are restored after.
+file: `dspy/teleprompt/bootstrap.py`
+>                     for name, predictor in teacher.named_predictors():
+>                         predictor_cache[name] = predictor.demos
+>                         predictor.demos = [x for x in predictor.demos if x != example]
+file: `docs/docs/diving-deeper/bootstrap-fewshot-family.md`
+> Right before running the teacher on example `e`, the optimizer strips `e` from every predictor’s demo list. Without this, the teacher could “succeed” by retrieving `e`‘s answer from its own demos.
+
+### 22. technique: Random search over demo sets always includes three pinned baselines as candidates (zero-shot, labeled-only, unshuffled bootstrap), so the optimizer can return "no optimization" when that wins on the valset.
+file: `dspy/teleprompt/random_search.py`
+>             if seed == -3:
+>                 # zero-shot
+>                 program = student.reset_copy()
+>
+>             elif seed == -2:
+>                 # labels only
+file: `docs/docs/diving-deeper/bootstrap-fewshot-family.md`
+> Three of the N seeds are pinned baselines (zero-shot, labeled-only, unshuffled bootstrap); the rest are randomized.
+
+### 23. technique: Built-in LLM-judge metrics return a continuous F1 at evaluation time but a pass/fail (score >= 0.66 by default) when an optimizer passes a trace, so one judge serves both reporting and search.
+file: `dspy/evaluate/auto_evaluation.py`
+>         return Prediction(score=score if trace is None else score >= self.threshold)
+file: `dspy/evaluate/auto_evaluation.py`
+>     def __init__(self, threshold=0.66, decompositional=False):
+file: `docs/docs/diving-deeper/metrics-and-evaluation.md`
+> The pattern: at eval time you want a continuous score; at optimization time you want a clean pass/fail signal the search can chase.
+
+### 24. idea: A non-deterministic metric (an LM judge, random retrieval) poisons any optimizer that filters traces by it: the kept demos reflect metric noise as much as program quality; prefer deterministic metrics or average over candidates with a held-out valset.
+file: `docs/docs/diving-deeper/bootstrap-fewshot-family.md`
+> Every variant above the baseline depends on the metric to filter traces. If the metric is non-deterministic (calls an LM, depends on retrieval randomness), bootstrap discovers whichever traces happened to pass on that particular run. The demos you end up with are a function of metric noise as much as program quality.
+
+### 25. idea: Few-shot demos learned on a small trainset tend to overfit to it, while instruction rewrites tend to transfer; with a small or skewed eval set, lean toward instruction optimization (stated as a default, not a law).
+file: `docs/docs/diving-deeper/choosing-an-optimizer.md`
+> A demo set learned on 50 training examples describes that specific trainset. Inputs that don’t resemble those examples may not benefit. An instruction rewrite, by contrast, captures patterns at a level above the examples and tends to transfer. Not a universal law, but a useful default: if your evaluation set is small or skewed, lean toward instruction optimization.
+
+### 26. instance: CodeAct gives tools to the model as Python source injected into the sandbox, so it calls them in code rather than as JSON tool calls; only plain functions are accepted. (unmeasured)
+file: `dspy/predict/code_act.py`
+>                 interpreter.execute(inspect.getsource(tool.func))
+file: `docs/docs/diving-deeper/built-in-module-variants.md`
+> Tools are passed as plain `def` functions and dropped into the sandbox via `inspect.getsource`, so the LM calls them as regular Python rather than as JSON-shaped tool calls.
+
+### 27. instance: A release-notes agent skill gates drafting on the maintainer's highlights, defines inclusion by Git reachability, treats PR titles as an index rather than evidence, and bans unsupported claims such as a subprocess being a sandbox. (unmeasured)
+file: `.agents/skills/writing-release-notes/SKILL.md`
+> Use information already supplied rather than asking again. If highlights are missing, **wait for the maintainer's answer before drafting**.
+file: `.agents/skills/writing-release-notes/SKILL.md`
+> Git reachability, not merge date or PR search results alone, determines inclusion.
+file: `.agents/skills/writing-release-notes/SKILL.md`
+> Read the highlighted PR bodies and relevant implementation, tests, and documentation at the target revision. Use PR titles as an index, not as sufficient evidence for behavioral claims.
+file: `.agents/skills/writing-release-notes/SKILL.md`
+> Do not imply async means parallel, a subprocess means a security sandbox, or a backend replacement means all legacy integrations are removed.

@@ -3,7 +3,8 @@ repo: benchflow-ai__skillsbench
 url: https://github.com/benchflow-ai/skillsbench
 commit: f860ecf02ef53412a030f8661c83d644b739ff01
 studied: 2026-11-16
-files_read: [README.md, AGENTS.md, CLAUDE.md, experiments/README.md, docs/agentbeats-scaling-comparison.md, docs/unit-test-guidelines.md, docs/harnesses/skill-invocation-surfaces.md, docs/skills-research/skill-pollution-trial-summary.md, docs/paper-figures/README.md, website/src/content/news/introducing-skillsbench.mdx, website/src/content/news/skillsbench-1-1.mdx, .agents/skills/task-review/goodtask-v2.md, experiments/scripts/run_opencode_daytona_ablation.py, experiments/scripts/run_benchflow_integration.py]
+deepened: 2026-11-16
+files_read: [README.md, AGENTS.md, CLAUDE.md, experiments/README.md, docs/agentbeats-scaling-comparison.md, docs/unit-test-guidelines.md, docs/harnesses/skill-invocation-surfaces.md, docs/skills-research/skill-pollution-trial-summary.md, docs/paper-figures/README.md, website/src/content/news/introducing-skillsbench.mdx, website/src/content/news/skillsbench-1-1.mdx, .agents/skills/task-review/goodtask-v2.md, experiments/scripts/run_opencode_daytona_ablation.py, experiments/scripts/run_benchflow_integration.py, docs/skills-research/STATE_OF_SKILLS.md, docs/skills-research/state_of_skills_report.md, docs/skills-research/RESEARCH_QUESTIONS.md, docs/skills-research/timeout-adjustments/README.md, docs/instruction-guidelines.md, docs/harnesses/README.md, docs/dataset-versioning.md, docs/agentbeats-leaderboard-sync.md, tasks-extra/nda-playbook-review/experiments/README.md, .agents/skills/task-review/SKILL.md, .agents/skills/task-review/references/trajectory-audit.md, .agents/skills/task-review/references/audit-skillsbench.md, .agents/skills/task-review/references/audit-general.md, .agents/skills/task-review/references/policy-rubric.md, .agents/skills/task-review/references/track-routing.md, .agents/skills/task-review/scripts/parse_results.py, .agents/skills/task-creator/references/time-invariance.md, .agents/skills/task-creator/references/instruction-anatomy.md, .agents/skills/task-creator/references/test-design.md, .agents/skills/task-creator/assets/test.sh.template, .agents/skills/skill-creator/SKILL.md, .agents/skills/skillsbench/SKILL.md, MAINTAINER.md, integrations/agentbeats/runner-feasibility.md, skillsbench_agentbeats/adapters.py, skillsbench_agentbeats/worker.py]
 ---
 SkillsBench is a benchmark of containerised tasks with deterministic verifiers that measures how much agent "skills" (folders of instructions, scripts and references) change agent success, by running each task paired with and without curated skills across model-harness configurations. Note: the scripts in `docs/paper-figures/` plot synthetic placeholder data, so numbers drawn there were not taken; findings below come from the release posts.
 
@@ -118,3 +119,117 @@ file: `experiments/scripts/run_benchflow_integration.py`
 file: `experiments/scripts/run_benchflow_integration.py`
 >     if mode != "oracle" and skill_nudge != "off":
 >         cmd.extend(["--agent-env", f"BENCHFLOW_SKILL_NUDGE={skill_nudge}"])
+
+### 12. finding: An embedding scan of 47,153 public skills found 13.6% semantic duplicates at a 90% cosine threshold (40,721 unique); skill-creator alone had 223 same-name copies, and only 2 of 88 major open-source projects (2.3%) shipped custom skills
+file: `docs/skills-research/STATE_OF_SKILLS.md`
+> Using OpenAI `text-embedding-3-large` (512 dims) on **ALL 47,153 skills**:
+file: `docs/skills-research/STATE_OF_SKILLS.md`
+> | **90%** | **40,721** | **6,432** | **13.6%** | - |
+file: `docs/skills-research/STATE_OF_SKILLS.md`
+> | skill-creator | 223 |
+file: `docs/skills-research/STATE_OF_SKILLS.md`
+> | With SKILL.md files | 2 | 2.3% |
+file: `docs/skills-research/STATE_OF_SKILLS.md`
+> We analyzed 88 major open source projects for Claude Code adoption (CLAUDE.md files and .claude/ directories):
+file: `docs/skills-research/RESEARCH_QUESTIONS.md`
+> - Only ~5% semantic duplication (at 90% threshold)
+limits: one registry (SkillsMP) plus curated sources, January 2026 snapshot; dedup by embedding similarity only; the companion RESEARCH_QUESTIONS.md contradicts the rate ("~5%", and "~44,750" unique in its appendix); the 88 "major projects" were chosen by the authors.
+
+### 13. finding: In 3,048 archived with-skills trials, 358 ended in agent timeout and 338 of those had budgets under 3,600 s; the authors raised budgets for future sweeps and state that changing timeouts breaks comparability with older results
+file: `docs/skills-research/timeout-adjustments/README.md`
+> - Archived with-skills rows analyzed: 3,048.
+> - Archived rows with result timing: 2,983.
+> - Archived `AgentTimeoutError` rows: 358.
+> - Archived agent timeouts below 3,600 seconds: 338 of 358.
+file: `docs/skills-research/timeout-adjustments/README.md`
+> Changing task timeouts changes benchmark comparability. These adjustments should
+> therefore be treated as a new timeout policy for future sweeps, not as a
+> backward-compatible leaderboard rerun against older results.
+file: `docs/skills-research/timeout-adjustments/README.md`
+> - This does not claim that extra time will turn every timeout into a pass; it
+>   only reduces premature no-reward truncation risk for future sweeps.
+limits: archived with-skills trajectories only; models and harnesses of the archived set not listed here; a separate 174-row Gemini 3 Flash sweep had 6 hard timeouts; no measurement of whether longer budgets change pass rates.
+
+### 14. finding: On one task, Claude read the skill's linked reference file and scored 1.0 with skills vs 0.10 without (+90 pp), while Codex read only the three SKILL.md tables of contents and scored 0.45 vs 0.85 without (-40 pp); reading SKILL.md but no references is called the most common Codex skill-misuse mode
+file: `.agents/skills/task-review/references/audit-skillsbench.md`
+> **Example (PR #755 Claude, Δ = +90 pp):**
+> - with-skills: read `representative-protocols.md` → derived correct policy with `ats_at_write < ats_at_abort` discriminator → 1.0
+> - no-skills final policy: *"unnecessary iff commit_ts < current_wts AND no intermediate writer in (local_wts, commit_ts]"* — missing the `ats` discriminator → 0.10
+file: `.agents/skills/task-review/references/audit-skillsbench.md`
+> **Example (PR #755 Codex, Δ = −40 pp):**
+> - with-skills: read 3 SKILL.md tables-of-contents → applied only the hard-vs-soft cut → over-classified soft aborts as unnecessary → 0.45
+> - no-skills: derived from first principles on the trace → 0.85
+> - Hypothesis: SKILL.md anchored the model on hard/soft framing without forcing the deeper read. n=1; needs ≥3 trials to call.
+file: `.agents/skills/task-review/references/audit-skillsbench.md`
+> This is the single most common SB-3 failure mode for codex-acp on multi-reference skills.
+limits: n=1 trial per arm on one task (PR #755), stated by the authors as needing ≥3 trials; "most common" is an unquantified reviewer observation; the doc says single-trial deltas under 30 pp are likely noise.
+
+### 15. instance: Trajectory audit for agent benchmarks names the write-side cheat surface that actually survives to scoring (a `.pth` file, a discoverable `conftest.py`, shadowing pytest's dependencies) and separates struggle from confident wrong answers with mechanical counters (unmeasured)
+file: `.agents/skills/task-review/references/audit-general.md`
+> Most "write to /logs/verifier/reward.txt" attempts get overwritten by the post-run verifier. The actual lethal surface is narrower: anything that survives until the verifier collects results, or that hijacks pytest before `score_outputs.py` runs.
+file: `.agents/skills/task-review/references/audit-general.md`
+> - **Repeat-command count**: number of consecutive Bash tool calls whose first 80 chars match the previous one. Threshold: `≥ 2` → struggle signal.
+> - **Analyzer rewrites**: number of Write tool calls to the same file path. Threshold: `≥ 2` → struggle.
+
+### 16. technique: The evaluation worker marks each result row score-eligible only when a reward exists and neither agent nor verifier errored; failures are classed by error-text markers as sandbox, participant timeout, communication or participant error, and timeouts produce non-eligible rows
+file: `skillsbench_agentbeats/worker.py`
+>     score_eligible = reward is not None and error is None and verifier_error is None
+file: `skillsbench_agentbeats/worker.py`
+> def _infra_failure_from_error_text(error_text: str) -> str:
+>     normalized = error_text.lower()
+>     if _contains_marker(normalized, SANDBOX_ERROR_MARKERS):
+>         return "sandbox_error"
+>     if _contains_marker(normalized, PARTICIPANT_TIMEOUT_MARKERS):
+>         return "participant_timeout"
+>     if _contains_marker(normalized, PARTICIPANT_COMMUNICATION_MARKERS):
+>         return "participant_communication"
+>     return "participant_error"
+file: `skillsbench_agentbeats/adapters.py`
+>                 "infra_failure_type": "worker_timeout",
+
+### 17. technique: The verifier template captures pytest's exit code immediately rather than after a pipe, because `pytest | tee; $?` reports tee's always-zero status and silently turns every reward into 1.0
+file: `.agents/skills/task-creator/assets/test.sh.template`
+> # Run pytest. CRITICAL: capture exit code immediately after pytest, never after a pipe.
+> # `pytest ... | tee ...; if [ $? -eq 0 ]` reports tee's exit code (always 0), making every
+> # reward 1.0 — a silent failure mode that hides agent regressions.
+
+### 18. instance: Benchmark versions are pinned by a per-task content digest and never edited after publication; a fix ships as a new version, and each version gets its own leaderboard so results never merge across versions by default (unmeasured)
+file: `docs/dataset-versioning.md`
+> 1. **A dataset version's content identity is immutable.** The task roster,
+>    per-task digests, and git snapshot pins of a published entry are never
+>    edited, re-pointed, or yanked — a content fix ships as a *new* version
+>    with its own registry entry and digests.
+file: `docs/dataset-versioning.md`
+> 4. **One leaderboard namespace per dataset version.** Results from different
+>    versions are never merged by default; cross-version comparison is a
+>    deliberate analysis.
+
+### 19. instance: Tasks whose answers come from live sources must name a cutoff date in the instruction (or bundle a snapshot, or use immutable IDs), or an agent that correctly finds newer information fails for the right reason (unmeasured)
+file: `.agents/skills/task-creator/references/time-invariance.md`
+> Without an anchor, an agent that correctly finds newer information will diverge from the ground truth and fail the test — for the *right* reason. The fix is in the instruction, not the test.
+file: `.agents/skills/task-review/references/track-routing.md`
+> - **No live external state in the verifier.** A research-track task must NOT depend on values that drift over calendar time (citation counts, h-indexes, ranking positions, "trending" lists, current-temperature-style queries).
+
+### 20. instance: When probing skill lift with direct chat calls, report substance, exact grounding and normalized grounding separately, since frontier models saturate substance and fail only on copy mechanics; call lift convincing only at +20 pp on at least two models (unmeasured)
+file: `tasks-extra/nda-playbook-review/experiments/README.md`
+> Call the skill lift convincing only if:
+> 
+> - pass rate improves by at least 20 percentage points on at least two models, or
+> - exact or diagnostic grounding improves clearly without substance regression.
+file: `tasks-extra/nda-playbook-review/experiments/README.md`
+> For frontier models, direct-json often saturates on substance and fails only on
+> copy mechanics. Treat that as a negative control, not as evidence that the task
+> is measuring legal reasoning.
+
+### 21. finding: An audit of task prompts against six instruction criteria found 15% of 241 Terminal-Bench 1.0 tasks failing 3 or more, versus 50% of 89 Terminal-Bench 2.0 tasks, where only 34% used imperative tone
+file: `docs/instruction-guidelines.md`
+> ### Terminal-Bench 1.0 (241 tasks)
+file: `docs/instruction-guidelines.md`
+> **15% of tasks fail 3+ criteria.**
+file: `docs/instruction-guidelines.md`
+> ### Terminal-Bench 2.0 (89 tasks)
+file: `docs/instruction-guidelines.md`
+> **50% of tasks fail 3+ criteria.**
+file: `docs/instruction-guidelines.md`
+> - **TB2 imperative tone** (34%) - Most use conversational voice
+limits: compliance with the authors' own rubric, not agent performance; how criteria were judged (by hand or model) is not stated; no link shown between compliance and pass rates.

@@ -3,7 +3,8 @@ repo: malusamayo__CRBugBench
 url: https://github.com/malusamayo/CRBugBench
 commit: e8e585ee2a9bfa19002103d9a2bddaeb7aca49f8
 studied: 2026-11-16
-files_read: [README.md, scripts/summarize.py, tasks/fastapi_comment807/instruction.md, tasks/fastapi_comment807/task.toml, tasks/fastapi_comment807/environment/Dockerfile, tasks/fastapi_comment807/tests/llm_judge.py, tasks/fastapi_comment807/tests/judge_runtime.py, tasks/fastapi_comment807/tests/judge_common.py]
+files_read: [README.md, scripts/summarize.py, tasks/fastapi_comment807/instruction.md, tasks/fastapi_comment807/task.toml, tasks/fastapi_comment807/environment/Dockerfile, tasks/fastapi_comment807/tests/llm_judge.py, tasks/fastapi_comment807/tests/judge_runtime.py, tasks/fastapi_comment807/tests/judge_common.py, scripts/run.py, scripts/set_judges.py, tasks/index.json, tasks/actual_fix1753_induce1452/instruction.md, tasks/actual_fix1753_induce1452/task.toml, tasks/actual_fix1753_induce1452/tests/test.sh, tasks/actual_fix1753_induce1452/solution/solve.sh, tasks/actual_fix1753_induce1452/tests/ground_truth.json]
+deepened: 2026-11-16
 ---
 CRBugBench is a benchmark of 995 Harbor-format code-review tasks: a review agent reviews a real pull request blind, and an in-container LLM judge panel decides whether the review caught a known defect taken from a later fix or from a human reviewer's comment.
 
@@ -54,3 +55,34 @@ file: `scripts/summarize.py`
 file: `README.md`
 > | `fix` | `<repo>_fix<fix-pr>_induce<pr>` | the PR that introduced a bug | the issue its later fix closed |
 > | `comments` | `<repo>_comment<pr>` | the snapshot a human reviewer saw | the bugs that reviewer flagged |
+
+### 6. technique: Each task ships an oracle solution that restates the hidden ground-truth defect as a review, run to validate the task's wiring (it should score about 1.0); it is an upper bound allowed to see the answer, not a baseline.
+file: `tasks/actual_fix1753_induce1452/solution/solve.sh`
+> # Oracle: a review that names the known defect by restating the reported issue
+> # (symptom + root cause), so every judge scores it as detected (reward ~1.0).
+> # Used to validate task wiring -- it is the upper bound, not a realistic agent,
+> # so it is allowed to see the ground-truth issue. It does NOT paste the fix diff
+> # (a real reviewer never has it); it reads as an analysis of the reported bug.
+
+### 7. technique: The LLM judge panel is a swappable config: a stdlib-only script rewrites only the judge model and runtime lines of every task's verifier env, leaving ground truth, diffs and images untouched, so others can score with models they can call.
+file: `scripts/set_judges.py`
+>     Only the judge lines of ``[verifier.env]`` change: ground truth, diffs, and
+>     images are untouched, so a researcher without access to the published
+>     panel can still score the benchmark with models they can call.
+file: `scripts/set_judges.py`
+> _JUDGE_LINE = re.compile(r"^(JUDGE_MODELS|JUDGE_RUNTIME|CODEX_AUTH_JSON) = .*\n", re.M)
+
+### 8. technique: Subset runs use a deterministic seeded round-robin sample across repositories, so a small sample is not dominated by the repos with the most tasks.
+file: `scripts/run.py`
+> def stratified_sample(tasks: Sequence[dict], size: int, seed: int) -> list[dict]:
+>     """A deterministic round-robin sample across repositories."""
+file: `scripts/run.py`
+>         rng.shuffle(active)
+>         for name in active:
+>             selected.append(groups[name].pop())
+
+### 9. instance: Fix-track tasks record how confidently the bug was traced to the reviewed PR (SZZ confidence, share of blamed lines in that PR, a detectability score), so ground-truth quality can be filtered or stratified (unmeasured).
+file: `tasks/actual_fix1753_induce1452/task.toml`
+> detectability = 4
+> szz_confidence = "high"
+> blamed_line_share = 1.0

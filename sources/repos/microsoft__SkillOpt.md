@@ -3,7 +3,8 @@ repo: microsoft__SkillOpt
 url: https://github.com/microsoft/SkillOpt
 commit: bc0a392ef0a7f92840ec673d80204d34ced169d0
 studied: 2026-11-16
-files_read: [README.md, CHANGELOG.md, docs/guide/training-loop.md, docs/guide/skill-document.md, docs/sleep/README.md, docs/sleep/RESULTS.md, blog/gating-reflection-safe-updates/index.html, skillopt/engine/trainer.py, skillopt/optimizer/clip.py, skillopt/optimizer/skill_aware.py, skillopt/optimizer/appendix.py, skillopt/evaluation/gate.py, skillopt_sleep/gate.py, skillopt_sleep/backend.py, skillopt_sleep/replay.py, skillopt_sleep/cycle.py, skillopt_sleep/budget.py, skillopt_sleep/config.py, plugins/claude-code/commands/skillopt-sleep-handoff.md]
+files_read: [README.md, CHANGELOG.md, docs/guide/training-loop.md, docs/guide/skill-document.md, docs/sleep/README.md, docs/sleep/RESULTS.md, blog/gating-reflection-safe-updates/index.html, skillopt/engine/trainer.py, skillopt/optimizer/clip.py, skillopt/optimizer/skill_aware.py, skillopt/optimizer/appendix.py, skillopt/evaluation/gate.py, skillopt_sleep/gate.py, skillopt_sleep/backend.py, skillopt_sleep/replay.py, skillopt_sleep/cycle.py, skillopt_sleep/budget.py, skillopt_sleep/config.py, plugins/claude-code/commands/skillopt-sleep-handoff.md, docs/guide/dl-analogy.md, docs/review_guidelines.md, skillopt/prompts/slow_update.md, skillopt/prompts/analyst_error.md, skillopt/prompts/merge_failure.md, skillopt/prompts/ranking.md, skillopt/prompts/meta_skill.md, skillopt/prompts/lr_autonomous.md, skillopt/optimizer/lr_autonomous.py, skillopt/optimizer/update_modes.py, skillopt/optimizer/meta_skill.py, skillopt/optimizer/scheduler.py, skillopt/optimizer/slow_update.py, skillopt/gradient/aggregate.py, skillopt/gradient/reflect.py, skillopt_sleep/consolidate.py, skillopt_sleep/dream.py, skillopt_sleep/mine.py, skillopt_sleep/harvest.py, skillopt_sleep/llm_miner.py, skillopt_sleep/judges.py, skillopt_sleep/memory.py, skillopt_sleep/evidence.py, skillopt_sleep/prompts.py, skillopt_sleep/experiments/sweep.py, skillopt_sleep/experiments/report.py, docs/sleep/multi-skill-staging.md, docs/sleep/evalkit.md, docs/superpowers/specs/2026-06-07-skillopt-sleep-claude-code-plugin-design.md]
+deepened: 2026-11-16
 ---
 SkillOpt treats a Markdown skill document as the trainable state of a frozen agent: an optimizer model turns scored rollouts into bounded edits, accepted only behind a held-out validation gate. SkillOpt-Sleep applies the same loop nightly to a deployed coding agent's harvested sessions and stages the result for human adoption.
 
@@ -157,3 +158,163 @@ file: `README.md`
 > average no-skill accuracy by **+23.5 points in direct chat, +24.8 inside
 > the Codex agentic loop, and +19.1 inside Claude Code**.
 limits: none stated in the repo (details deferred to the paper, arXiv 2605.23904).
+
+### 15. technique: Epoch-boundary "slow update": the same sampled tasks are rolled out under the previous and current skill, bucketed into regressed / persistent-fail / improved / stable, and an optimizer rewrites a protected guidance block that step-level edits cannot touch.
+file: `skillopt/optimizer/slow_update.py`
+> At the end of each epoch, the slow update compares rollout performance of the
+> same sample set under the previous epoch's skill vs. the current epoch's skill
+> (Markov: only adjacent epochs). A optimizer analyzes regressions, improvements,
+> and persistent failures, then writes a free-form guidance block into a
+> **protected** section of the skill document. This section cannot be modified by
+> step-level analyst edits — only the slow update process overwrites it.
+file: `skillopt/optimizer/slow_update.py`
+>         ("regressed", "Regressions (right→wrong) — HIGHEST PRIORITY", True),
+file: `skillopt/prompts/slow_update.md`
+> 1. **Reflect on the previous guidance** (if provided):
+>    - Which parts of the previous guidance were effective? (Evidence: tasks that
+>      improved or stayed correct.)
+
+### 16. technique: Optimizer-side "meta skill": a compact memory for the optimizer itself (not the target), distilled from adjacent-epoch comparisons and prepended to every propose/merge/rank call, with an instruction to drop it when current evidence contradicts it.
+file: `skillopt/optimizer/meta_skill.py`
+>         "This is optimizer-side memory distilled from prior epoch transitions in "
+>         "this environment. Use it to improve how you propose, merge, and rank "
+>         "skill edits. Prefer it when the current evidence is ambiguous, but do "
+>         "not force it if the current trajectories clearly contradict it.\n\n"
+file: `skillopt/prompts/meta_skill.md`
+> - Address the FUTURE OPTIMIZER directly, not the target.
+> - Focus on how to write better edits and organize better skill updates.
+
+### 17. technique: Failure-first hierarchical patch merge: per-minibatch patches are merged in parallel batches level by level, failure and success groups separately, then combined with failure edits as high priority; merges carry support counts and fall back to concatenation on bad output.
+file: `skillopt/gradient/aggregate.py`
+>     """Failure-first hierarchical merge with support count tracking.
+>
+>     1. Merge failure patches independently (parallel)
+>     2. Merge success patches independently (parallel)
+>     3. Final merge: combine both groups with failure priority
+file: `skillopt/prompts/merge_failure.md`
+> 4. **Prevalent-pattern bias**: edits appearing consistently across multiple patches
+>    address systematic failures — preserve them with HIGH priority.
+>    Edits from only one patch may be discarded if task-specific.
+> 5. **Independence**: no two edits in the merged patch may target the same text region.
+
+### 18. technique: "Autonomous learning rate": the optimizer is asked only how many of the proposed edits to apply this step, with no default budget shown; the answer is clamped to the available count and an unparseable reply means zero edits.
+file: `skillopt/optimizer/lr_autonomous.py`
+>     The prompt intentionally avoids default budgets, candidate budget lists, or
+>     scheduler history. The only hard post-processing is validity: the returned
+>     integer is clamped to the available item count.
+file: `skillopt/optimizer/lr_autonomous.py`
+>     if decision is None:
+>         decision = 0
+>         fallback = True
+
+### 19. finding: The authors report that DL tuning intuitions transfer to skill optimization: cosine edit-budget schedules beat constant, moderate budgets (4-16 edits) beat extremes, and skills converge in 2-4 epochs; larger rollout batches give diminishing returns.
+file: `docs/guide/dl-analogy.md`
+> From our experiments, these DL intuitions transfer well:
+file: `docs/guide/dl-analogy.md`
+>     - **Cosine schedule > constant** — same as in DL, cosine annealing helps convergence
+>     - **Moderate LR (4-16) > very high/low** — too few edits = slow learning, too many = noisy
+file: `docs/guide/dl-analogy.md`
+>     - **Batch size ≠ better** — larger rollout batches have diminishing returns due to API costs
+>     - **More epochs ≠ better** — skills converge faster than neural networks (2-4 epochs usually enough)
+limits: none stated; the doc gives no data, models, benchmarks or run counts behind these claims.
+
+### 20. technique: Mining training tasks from a coding agent's own transcripts without an API: the session's first substantive prompt is the intent, English (dis)approval phrases label the outcome, and later user prompts are kept as follow-up constraints.
+file: `skillopt_sleep/mine.py`
+>       * Outcome is inferred:
+>           - negative feedback present and no later positive  -> "fail"
+>           - positive feedback present                         -> "success"
+>           - re-asks (multiple user turns) without resolution  -> "mixed"
+>           - otherwise                                         -> "unknown"
+file: `skillopt_sleep/harvest.py`
+> _NEGATIVE_FEEDBACK = (
+>     "still broken", "still not", "still wrong", "doesn't work", "does not work",
+file: `skillopt_sleep/mine.py`
+>             # later prompts often carry the corrective detail / real constraints
+
+### 21. technique: Guarding the self-improvement grader against reward hacking: the LLM miner emits a task only with a checkable criterion, a rubric is always the primary grader, and judges made only of formatting checks are flagged because reformatting can satisfy them.
+file: `skillopt_sleep/llm_miner.py`
+> It is deliberately conservative: it only emits a task when it can name a
+> concrete, checkable success criterion, so the gate has real signal. Tasks it
+> can't make checkable are dropped (logged), not faked.
+file: `skillopt_sleep/judges.py`
+>   * *shape* ops (section_present, section_contains, max_chars, min_chars)
+>     constrain how an answer is formatted. They are trivially satisfiable by an
+>     optimizer — adding a heading scores 1.0 without the answer improving at all.
+file: `skillopt_sleep/judges.py`
+>             "judge is shape-only (formatting checks); it can be satisfied by "
+>             "reformatting rather than by a better answer"
+
+### 22. technique: Split hygiene for nightly learning: tasks get stable hash-based splits, val/test come only from real tasks, synthetic "dream" rephrasings and recalled history only enlarge train, and a gate whose val overlaps train is flagged so its edits are staged but never certified.
+file: `skillopt_sleep/mine.py`
+>       * ``val`` and ``test`` are drawn ONLY from REAL mined tasks (origin=='real')
+>         and never overlap. val gates updates; test is the final held-out measure.
+>       * ``train`` may include DREAM-augmented tasks (origin=='dream'); those are
+>         NEVER placed in val/test.
+file: `skillopt_sleep/dream.py`
+>     Archived val/test tasks are never recalled, and ``exclude_ids`` blocks
+>     tonight's held-out ids (and their ``derived_from`` sources) from re-entering
+>     the training pool.
+file: `skillopt_sleep/consolidate.py`
+>     # True when the gate's val slice was not disjoint from the tasks reflect
+>     # saw, so its comparison cannot detect overfitting. A night in this state
+>     # stages edits but never certifies them.
+
+### 23. technique: Learned memory lives only inside a marked, bannered region of CLAUDE.md/SKILL.md; duplicate adds are skipped, and edits that changed nothing are reported as "unmatched" so a zero-edit night is not mistaken for an idle optimizer.
+file: `skillopt_sleep/memory.py`
+> LEARNED_START = "<!-- SKILLOPT-SLEEP:LEARNED START -->"
+> LEARNED_END = "<!-- SKILLOPT-SLEEP:LEARNED END -->"
+file: `skillopt_sleep/memory.py`
+>     Without this list such edits are invisible — they appear in neither the
+>     applied nor the gate-rejected set, so a night can report zero edits while
+>     the optimizer actually produced several.
+
+### 24. technique: Per-night evidence chain: an append-only, thread-safe JSONL records session → miner exchange → task → split → every replay → scores → reflect → gate arithmetic → staged output; strings are redacted before they are length-capped.
+file: `skillopt_sleep/evidence.py`
+> The existing report/diagnostics answer *what* the cycle decided; they do not
+> answer *why*. This module records the full causal chain, per night:
+file: `skillopt_sleep/evidence.py`
+>             # Redact first: truncating a structured secret such as a PEM block
+>             # can remove its closing marker and make it unrecognizable to the
+>             # redactor while leaving the secret body in the persisted prefix.
+
+### 25. instance: Agent-proposed config changes are adopted transactionally: proposals and the live baseline are SHA-256 pinned, staging refuses if the live file changed since the baseline read, and a write-ahead journal with backups allows rollback; per-skill rows need explicit selection (unmeasured).
+file: `docs/sleep/multi-skill-staging.md`
+> `sha256` pins the exact staged proposal bytes. `live_sha256` pins the raw live
+> bytes used as the consolidation baseline; an empty string means the file did
+> not exist. `live_realpath` pins the canonical destination identity. Staging
+> refuses publication if either live bytes or canonical identity changed after
+> the baseline read.
+file: `docs/sleep/multi-skill-staging.md`
+> - bare `adopt` remains convenient for a legacy-only night, but refuses a night
+>   with per-skill rows so it cannot imply “adopt everything.”
+
+### 26. technique: Paired A/B eval kit for "condition B beats A": outcomes paired by task id, McNemar on binary success plus a percentile-bootstrap CI on the delta; with repeated seeds it averages per task, resamples whole tasks and omits McNemar.
+file: `docs/sleep/evalkit.md`
+> The kit pairs outcomes by task id, runs McNemar's test on binary successes, and
+> reports a percentile-bootstrap confidence interval on the success-rate delta.
+file: `docs/sleep/evalkit.md`
+> 1. averages per task across seeds for the headline delta and bootstrap CI
+> 2. resamples whole tasks, preserving the task as the independent cluster
+> 3. omits McNemar rather than treating repeated seeds as independent samples
+file: `docs/sleep/evalkit.md`
+> replay uses a documented maximum-concordance reconstruction: the first
+> `round(n * rate)` tasks succeed in each condition. The harness recovers the
+> published point delta only.
+
+### 27. technique: All LLM-facing prompts (miner, attempt, judge, reflect) sit in one registry for auditability, and a user override file is re-read on mtime change so edits take effect on the next call of a running cycle.
+file: `skillopt_sleep/prompts.py`
+>   1. **Auditability** — the dashboard (and any human) can display exactly
+>      what instructions each agent role receives, per stage.
+>   2. **Live tuning** — a user override file (``prompts.json`` in the state
+>      dir, or ``SKILLOPT_SLEEP_PROMPTS_PATH``) replaces any template without
+>      touching code. The file's mtime is checked on every read, so an edit
+>      made while a cycle is running takes effect on the very next call.
+
+### 28. idea: A validation gate on replayed tasks is the missing "safe update rule" for Dream-style offline memory consolidation: reorganizing memory does not prove it helps, so each text change should be gated on task performance and staged for human adoption.
+file: `docs/superpowers/specs/2026-06-07-skillopt-sleep-claude-code-plugin-design.md`
+> **SkillOpt's validation-gated bounded-edit optimizer is the missing "safe
+> update rule" for Dream-style memory consolidation.** Dreams reorganize memory
+> but don't *prove* the reorganization helps; the Sleep paper consolidates but
+> assumes weight updates. SkillOpt-Sleep consolidates **text** (memory + skills)
+> and **gates each change on replayed task performance**, so nightly evolution is
+> both weight-free and regression-protected.

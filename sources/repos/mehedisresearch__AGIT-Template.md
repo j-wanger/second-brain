@@ -3,7 +3,8 @@ repo: mehedisresearch__AGIT-Template
 url: https://github.com/mehedisresearch/AGIT-Template
 commit: ee1790ddc391a5493d08bb21e28896fcc1b6baa4
 studied: 2026-11-16
-files_read: [README.md, rq1_adoption/summary.md, rq2_taxonomy/summary.md, rq2_consistency/summary.md, rq2_consistency/README.md, rq3_maintenance/summary.md, generation_agit_instruct/README.md, generation_agit_instruct/data/BENCHMARK.md, generation_agit_instruct/results/summary.md, generation_agit_instruct/results/metrics_r1_cosine_4systems.md, generation_agit_instruct/results/compliance_required_vs_gap.md, generation_agit_instruct/results/summary_per_category_4systems.md, generation_agit_instruct/prompts/agit_template_16categories_slim.md, generation_agit_instruct/prompts/rag_user_prompt.md, generation_agit_instruct/scripts/api_prompts.py]
+files_read: [README.md, rq1_adoption/summary.md, rq2_taxonomy/summary.md, rq2_consistency/summary.md, rq2_consistency/README.md, rq3_maintenance/summary.md, generation_agit_instruct/README.md, generation_agit_instruct/data/BENCHMARK.md, generation_agit_instruct/results/summary.md, generation_agit_instruct/results/metrics_r1_cosine_4systems.md, generation_agit_instruct/results/compliance_required_vs_gap.md, generation_agit_instruct/results/summary_per_category_4systems.md, generation_agit_instruct/prompts/agit_template_16categories_slim.md, generation_agit_instruct/prompts/rag_user_prompt.md, generation_agit_instruct/scripts/api_prompts.py, rq1_adoption/analysis/METHODOLOGY.md, rq2_taxonomy/analysis/METHODOLOGY.md, rq3_maintenance/analysis/METHODOLOGY.md, rq3_maintenance/README.md, rq3_maintenance/rq3_results.json, rq3_maintenance/analysis/analyze_rq3_maintenance.py, rq3_maintenance/analysis/analyze_rq3_durability_all16.py, rq2_consistency/analysis/README.md, rq2_consistency/analysis/llm_judge_n386_summary.md, rq2_consistency/analysis/rq2_divergent_scope_report.md, rq2_consistency/analysis/scope_report_n386.md, rq2_consistency/analysis/run_batch_judge_n386.py, generation_agit_instruct/archive_data/PAPER_NARRATIVE.md, generation_agit_instruct/archive_data/FILTER_README.md, generation_agit_instruct/prompts/system_prompt.txt, generation_agit_instruct/prompts/zero_shot_user_prompt.md, generation_agit_instruct/prompts/agit_template_16categories.md, generation_agit_instruct/results/summary_required_vs_gap.md, generation_agit_instruct/results/systems/README.md, generation_agit_instruct/results/systems/codellama13b_base_summary.md, generation_agit_instruct/results/systems/codellama13b_qlora_summary.md, generation_agit_instruct/scripts/README.md, generation_agit_instruct/scripts/build_agit_instruct_4fmt.py, generation_agit_instruct/scripts/build_agit_generic_splits.py, generation_agit_instruct/scripts/score_three_tiers_4fmt.py, DATA_MANIFEST.md]
+deepened: 2026-11-16
 ---
 Replication package for an empirical study of agent instruction files (AGENTS.md, CLAUDE.md, Copilot instructions, Cursor rules) across 1,000 GitHub repos: adoption, a 16-category content taxonomy, cross-format consistency, maintenance over time, and a benchmark for generating such files with LLMs.
 
@@ -91,3 +92,54 @@ file: `generation_agit_instruct/prompts/rag_user_prompt.md`
 > - Few-shot bodies use section-aware truncation (preserve all `##` headings; default 8,000 chars per example)
 file: `generation_agit_instruct/scripts/api_prompts.py`
 >     # Shrink longest bodies (drop trailing lines/bullets) until under budget.
+
+### 8. finding: A gpt-4o judge agreed with the offline similarity-based consistency labels 91% of the time on high-similarity section pairs (≥0.85) but 33% on low-similarity ones (<0.5); the heuristic labeled 5.4% Contradictory where the LLM labeled none, and re-judging gave the same label on 143/150 (95.3%).
+file: `rq2_consistency/analysis/llm_judge_n386_summary.md`
+> | high_>=0.85 | 130 | 91% | 119 | 7 | 4 | 0 |
+> | low_<0.5 | 128 | 33% | 0 | 81 | 47 | 0 |
+file: `rq2_consistency/analysis/llm_judge_n386_summary.md`
+> | Contradictory | 21 | 5.4% |
+file: `rq2_consistency/analysis/llm_judge_n386_summary.md`
+> Re-judged labels match prior n=150 run on **143/150** (95.3%) pairs.
+file: `rq2_consistency/analysis/llm_judge_n386_summary.md`
+> - Seed **42**; texts truncated to **800** chars (same as n=150 judge)
+limits: n=386 similarity-stratified pairs (128/128/130 per bin), gpt-4o via Batch, section texts truncated to 800 chars; agreement is LLM vs heuristic, no human gold; stability from one re-judge of the n=150 subset.
+
+### 9. finding: Most "Divergent" instruction pairs across formats in one repo are scope differences, not conflicts: 50 of 62 LLM-Divergent (80.6%) and 117 of 160 auto-Divergent (73.1%) pairs compare files for different directories or components, often a root file vs a SKILL.md.
+file: `rq2_consistency/analysis/scope_report_n386.md`
+> **50 of 62 LLM-Divergent pairs** and **117 of 160 auto-Divergent pairs** are explained by different directory/component scope under the same conservative A/B/C scheme as the n=150 audit.
+file: `rq2_consistency/analysis/scope_report_n386.md`
+> | **LLM label = Divergent** | **62** | **50 (80.6%)** | **11 (17.7%)** | **1 (1.6%)** |
+> | **Auto label = Divergent** | **160** | **117 (73.1%)** | **41 (25.6%)** | **2 (1.2%)** |
+file: `rq2_consistency/analysis/scope_report_n386.md`
+> - Pairing is **same-repo, cross-format, same-category**; paths are **not** constrained to the same directory/component.
+limits: conservative manual A/B/C coding (coder count not stated); n=386 sample, n=150 audit gave 42/64 (65.6%); the pairing design does not control path scope, which the authors note produces the effect.
+
+### 10. finding: The metric's scope flips the ranking of instruction-file generators: QLoRA CodeLlama-13B had the highest full-file ROUGE-1 precision (0.5969) but recall 0.2104, so gpt-4o-mini RAG wins full-file ROUGE-L F (0.1755) while QLoRA wins on overlapping sections only (0.2050).
+file: `generation_agit_instruct/results/systems/codellama13b_qlora_summary.md`
+> | codellama13b_qlora | 0.5969 | 0.2104 | 0.2649 | 0.0666 | 0.3280 | 0.1070 | 0.1348 | 0.2404 |
+file: `generation_agit_instruct/results/systems/codellama13b_qlora_summary.md`
+> - Full-file ROUGE-L F: **gpt-4o-mini_rag** (0.1755)
+> - Overlap ROUGE-L F: **codellama13b_qlora** (0.2050)
+file: `generation_agit_instruct/results/systems/codellama13b_qlora_summary.md`
+> - Train / val / test: **2066** / **262** / **77**
+limits: n=77 test files (66 scored on overlap for QLoRA), single generation each, lexical similarity to the human file rather than agent outcomes; the mixed-format split predates the four-format benchmark.
+
+### 11. finding: Edits to agent instruction files in agentic PRs were classified 24.3% reactive (fixes, review feedback), 34.6% proactive and 37.0% proactive with co-changed code; AGENTS.md edits were 16.5% reactive.
+file: `rq3_maintenance/rq3_results.json`
+>     "reactive_pct_overall": 24.3,
+>     "proactive_pct_overall": 34.6,
+>     "proactive_cochange_pct_overall": 37.0,
+file: `rq3_maintenance/rq3_results.json`
+>       "proactive": 52.5,
+>       "proactive_cochange": 28.0,
+>       "reactive": 16.5,
+file: `rq3_maintenance/analysis/analyze_rq3_maintenance.py`
+> REACTIVE_MSG=re.compile(r'\b(fix|bug|fail|broken|regress|ci|lint|error|review|feedback|address|hotfix|revert|typo)\b',re.I)
+limits: 2,146 touches of 448 files in the AIDev-pop window; triggers from a keyword-and-task-type heuristic, with dual-coder κ pending.
+
+### 12. instance: To benchmark generating instruction files without memorised specifics, gold sections are rewritten into generic intents (repo commands, paths and stack removed) and splits hold out whole repositories (unmeasured).
+file: `generation_agit_instruct/archive_data/PAPER_NARRATIVE.md`
+> For each retained file we convert gold sections into **generic intents** under the same **16 taxonomy categories**, stripping repository-specific commands, paths, and stack details while preserving instructional meaning.
+file: `generation_agit_instruct/archive_data/PAPER_NARRATIVE.md`
+> We then form train/validation/test splits with **repository-level holdout** (no repository appears in more than one split).

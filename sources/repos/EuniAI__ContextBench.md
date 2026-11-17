@@ -3,7 +3,8 @@ repo: EuniAI__ContextBench
 url: https://github.com/EuniAI/ContextBench
 commit: 1436c28a8eb95496da4ea69ad458b9f8a8eb7d61
 studied: 2026-11-16
-files_read: [README.md, docs/process_trajectories.md, docs/source/metrics.rst, docs/source/leaderboard.rst, contextbench/metrics/compute.py, contextbench/agents/minisweagent/extract.py, contextbench/evaluate.py, agent-frameworks/mini-swe-agent/multi-poly-pro-verified/configs/swebench_context_aware.yaml, agent-frameworks/mini-swe-agent/multi-poly-pro-verified/agents/context_aware.py]
+files_read: [README.md, docs/process_trajectories.md, docs/source/metrics.rst, docs/source/leaderboard.rst, contextbench/metrics/compute.py, contextbench/agents/minisweagent/extract.py, contextbench/evaluate.py, agent-frameworks/mini-swe-agent/multi-poly-pro-verified/configs/swebench_context_aware.yaml, agent-frameworks/mini-swe-agent/multi-poly-pro-verified/agents/context_aware.py, docs/source/pipeline.rst, docs/source/datasets.rst, docs/source/evaluation.rst, docs/agents.md, docs/source/agents.rst, docs/run_agent_on_contextbench.md, agent-frameworks/swe-agent/verified/LOCAL_CHANGES.md, agent-frameworks/openhands/multi/LOCAL_CHANGES.md, agent-frameworks/prometheus/prometheus/docs/Evaluation-log.md, agent-frameworks/prometheus/prometheus/docs/Multi-Agent-Architecture.md, agent-frameworks/agentless/classification/README.md, agent-frameworks/mini-swe-agent/multi-poly-pro-verified/configs/swebench_following_context.yaml, agent-frameworks/swe-agent/multi/config/azure_gpt5_context.yaml, contextbench/parsers/gold.py, contextbench/extractors/treesitter.py, contextbench/agents/sweagent/extract.py]
+deepened: 2026-11-16
 ---
 A benchmark and evaluation harness that scores how coding agents retrieve code context during issue resolution, comparing the files, symbols and line spans an agent viewed (per step) and declared as used against human-annotated gold context, alongside end-to-end Pass@1.
 
@@ -101,3 +102,31 @@ file: `agent-frameworks/mini-swe-agent/multi-poly-pro-verified/configs/swebench_
 >     <output_head>
 >     {{ output.output[:5000] }}
 >     </output_head>
+
+### 8. finding: In the vendored Prometheus agent's own log, a version "with Athena" resolved 70.00% of 50 SWE-bench-verified-lite instances at $200.79 versus 56.00% at $367.73 without; a "context retrieval improved" version raised Verified from 33.00% to 38.4%
+file: `agent-frameworks/prometheus/prometheus/docs/Evaluation-log.md`
+> | 2025-08-09 | Zhaoyang    | v1.0                 | SWE-Bench Verified                | 500       | Devstral Medium 2507 | 33.00%        | -        |                                    |
+> | 2025-08-11 | Yue Pan     | v1.1                 | SWE-Bench Verified                | 500       | Devstral Medium 2507 | 38.4%         | -        |                                    |
+> | 2025-11-06 | Yue Pan     | v1.3(with Athena)    | dcloud347/SWE-bench_verified_lite | 50        | GPT-5 + gpt-4o       | 70.00%        | $200.79  |                                    |
+> | 2025-11-06 | Yue Pan     | v1.3(without Athena) | dcloud347/SWE-bench_verified_lite | 50        | GPT-5 + gpt-4o       | 56.00%        | $367.73  |                                    |
+file: `agent-frameworks/prometheus/prometheus/docs/Evaluation-log.md`
+> | 2025-07-31 | Yue Pan     | v1.1                 | SWE-Bench Lite                    | 300       | GPT-4o               | 30.00%        | $1569.73 | context retrieval improved version |
+limits: a log vendored from the Prometheus project, not a ContextBench result; "Athena" is not described anywhere in the repo; single runs, no seeds; the v1.0 and v1.1 Verified runs were executed by different people
+
+### 9. instance: Prometheus centralises context gathering in one retrieval agent that every other agent calls, which turns natural-language queries into knowledge-graph queries and refines and retries for 2-4 loops when context is insufficient (unmeasured)
+file: `agent-frameworks/prometheus/prometheus/docs/Multi-Agent-Architecture.md`
+> 1. Converts natural language query to knowledge graph query
+> 2. Uses LLM with graph traversal tools to find relevant context
+> 3. Selects and extracts useful code snippets
+> 4. Optionally refines query and retries if context is insufficient
+> 5. Returns structured context (code, AST nodes, documentation)
+file: `agent-frameworks/prometheus/prometheus/docs/Multi-Agent-Architecture.md`
+> - Iterative query refinement (2-4 loops)
+> - Tool-augmented LLM with Neo4j access
+> - Traverses file hierarchy, AST structure, and text chunks
+>
+> **Used By**: All other agents for context gathering
+
+### 10. instance: Benchmark tasks are filtered to drop those whose issue text already contains the exact patch, a misleading solution, or too little information to solve (unmeasured)
+file: `agent-frameworks/agentless/classification/README.md`
+> Note: we filter out the problems that contain the exact patch in the problem description, misleading solutions, or do not provide enough information in the original issue description.

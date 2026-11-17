@@ -3,7 +3,8 @@ repo: evilmartians__lefthook
 url: https://github.com/evilmartians/lefthook
 commit: 79bbe569fc86d3c4f70b356082a9e441805728de
 studied: 2026-11-16
-files_read: [README.md, AGENTS.md, CLAUDE.md, .agents/rules/unit_tests.md, docs/configuration/ai.md, internal/config/ai.go, internal/command/install_ai.go]
+files_read: [README.md, AGENTS.md, CLAUDE.md, .agents/rules/unit_tests.md, docs/configuration/ai.md, internal/config/ai.go, internal/command/install_ai.go, .lefthook.yml, internal/command/uninstall_ai.go, internal/command/install_ai_test.go, CHANGELOG.md]
+deepened: 2026-11-16
 ---
 Lefthook is a Go Git-hooks manager; a beta `ai:` config key extends it to generate lifecycle hooks for coding-agent CLIs so agents run the same checks as Git hooks.
 

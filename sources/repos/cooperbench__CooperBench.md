@@ -3,7 +3,8 @@ repo: cooperbench__CooperBench
 url: https://github.com/cooperbench/CooperBench
 commit: 63b9d44d9f39a02fccf5bf0052db48a917a011fd
 studied: 2026-11-16
-files_read: [README.md, CLAUDE.md, CHANGELOG.md, docs/BENCHMARK_RESULTS.md, src/cooperbench/agents/mini_swe_agent_v2/connectors/messaging.py, src/cooperbench/agents/mini_swe_agent_v2/environments/modal.py, src/cooperbench/agents/mini_swe_agent_v2/agents/default.py, src/cooperbench/team_harness/prompt.py, src/cooperbench/team_harness/task_list.py, src/cooperbench/eval/sandbox.py]
+deepened: 2026-11-16
+files_read: [README.md, CLAUDE.md, CHANGELOG.md, docs/BENCHMARK_RESULTS.md, src/cooperbench/agents/mini_swe_agent_v2/connectors/messaging.py, src/cooperbench/agents/mini_swe_agent_v2/environments/modal.py, src/cooperbench/agents/mini_swe_agent_v2/agents/default.py, src/cooperbench/team_harness/prompt.py, src/cooperbench/team_harness/task_list.py, src/cooperbench/eval/sandbox.py, docs/QWEN_LOCAL.md, scripts/gen_ablation_report.py, scripts/run_team_ablation.py, scripts/generate_core_subset.py, scripts/spec_audit_survey.py, scripts/spec_audit_status.py, scripts/check_gradeable.py, scripts/check_gold_conflicts.py, src/cooperbench/team_harness/__init__.py, src/cooperbench/team_harness/loop_refresh.py, src/cooperbench/team_harness/metrics.py, src/cooperbench/team_harness/protocol.py, src/cooperbench/team_harness/fs_mirror.py, src/cooperbench/team_harness/mcp_server.py, src/cooperbench/agents/claude_code/adapter.py, src/cooperbench/agents/_coop/prompt.py, src/cooperbench/agents/mini_swe_agent_v2/config/coop.yaml, src/cooperbench/agents/mini_swe_agent_v2/models/litellm_model.py, src/cooperbench/agents/mini_swe_agent_v2/models/utils/cache_control.py, src/cooperbench/agents/mini_swe_agent_v2/connectors/git.py, src/cooperbench/generation/prompt.py, src/cooperbench/runner/team.py, src/cooperbench/eval/evaluate.py, src/cooperbench/agents/swe_agent/agent/history_processors.py, src/cooperbench/agents/openhands_agent_sdk/openhands-tools/openhands/tools/tom_consult/definition.py, src/cooperbench/agents/openhands_agent_sdk/openhands-tools/openhands/tools/collaboration/messaging.py, dataset/README.md, dataset/SPEC_AUDIT.md, dataset/gold_conflict_report.json]
 ---
 CooperBench is a benchmark and harness for multi-agent coding cooperation: two or more agents (solo, peer "coop" with Redis messaging and a shared git remote, or lead+members "team") each implement a feature in the same repo, and their patches are merged and graded by hidden per-feature tests. Its changelog is an unusually detailed, measured log of how harness defects and prompt wording shape multi-agent results.
 
@@ -149,3 +150,175 @@ file: `CHANGELOG.md`
 file: `CHANGELOG.md`
 >   `content_block_start` → `content_block_delta` → `content_block_stop` ordering) to claude-code. Empirically on Qwen3.5-9B at 128k against a 4-pair dspy_task batch: 4/6 agents Submitted with 8 occurrences of `Content block not found` (streaming upstream) → **8/8 Submitted with 0 errors** (non-streaming upstream); patch sizes 30/102/72/76/70/48/186/47 lines, real multi-turn iteration (up to 35 steps). Confirmed end-to-end through the auto-proxy with a fresh `cooperbench run --openai-base-url ...`: 0 errors, both agents produced sensible diffs. Tracking upstream as [vllm-project/vllm#39056](https://github.com/vllm-project/vllm/issues/39056).
 limits: 4-pair batch, one model (Qwen3.5-9B, vLLM 0.19.0); the proxy was later removed in 0.0.18 in favour of vLLM's native Messages API.
+
+### 17. finding: One-feature-off team-harness ablation (codex, gpt-5.5, 50 pairs): removing the shared scratchpad cost 16 passes and the task list 11, while mcp and auto_refresh cost 1 each and removing the typed protocol gained 4; messaging-only coop (26%) was worst, below coop+git (56%) and team (62%).
+file: `scripts/gen_ablation_report.py`
+>   <li><strong>Code-sharing is the load-bearing mechanism.</strong> The two features that
+>     let agents see each other's work — <code>scratchpad</code> (−16) and
+>     <code>task_list</code> (−11) — account for nearly all of team mode's value. Remove
+>     either and team drops <em>below solo</em>: two uncoordinated agents are worse than one.</li>
+>   <li><strong>mcp, auto_refresh, protocol have no positive effect</strong> for codex.
+>     mcp and auto_refresh land within noise of baseline (−1 each); protocol-off actually
+>     scored <em>higher</em> (+4), suggesting the typed request/respond verbs add mild
+file: `scripts/gen_ablation_report.py`
+>     coop+git (git remote) reaches 56% and team (scratchpad+task_list) reaches 62% — both
+>     far above messaging-only coop (26%), which is the worst configuration of all, below solo.</li>
+file: `scripts/gen_ablation_report.py`
+>   <strong>Caveats.</strong> Single seed, n=50, codex/gpt-5.5 only. Effective discriminating
+>   n is smaller than 50 — many pairs pass or fail regardless of coordination. Costs/model
+limits: single seed, n=50 flash pairs, codex/gpt-5.5 only; authors say effective discriminating n is smaller than 50; team used the scratchpad not git, so team vs coop+git compares two sharing substrates; the numbers are prose hardcoded in the report generator, the generated HTML and run logs are not in the repo.
+
+### 18. technique: Coordination features are built as independent toggles and measured by a marginal-effect design: an all-on baseline plus one run per feature switched off, about 1/5 the cost of the full 2^5 matrix, at the price of not estimating interactions.
+file: `scripts/run_team_ablation.py`
+>     # Marginal-effect design: baseline (all 5 on) + 5 one-feature-off
+>     # configs (4 on, 1 off).  Answers "what is each feature's marginal
+>     # contribution to pass rate" for ~1/5 the cost of the full 2^5
+>     # interaction matrix.  Interaction effects (e.g. "task_list and
+>     # scratchpad together") are not estimable from this design.
+file: `src/cooperbench/team_harness/__init__.py`
+> Five independently-toggleable coordination mechanisms, designed so an
+> ablation study can switch each one off and measure its contribution:
+
+### 19. technique: For agent loops the harness owns, a terse summary of the shared task list (status counts, then one line per task with the viewer's own marked) is prepended as a user message before every LLM call; any Redis failure returns None and skips the injection.
+file: `src/cooperbench/team_harness/loop_refresh.py`
+> just before each LLM call, the adapter calls ``poll_team_state()``,
+> gets back a short summary string, and prepends it as a user-role
+> message.  The LLM sees the live state of the shared list without
+> needing to remember to call ``coop-task-list``.
+file: `src/cooperbench/team_harness/loop_refresh.py`
+>     The format is intentionally terse: the LLM will see this before
+>     every step, so we don't want to burn tokens on a verbose table.
+
+### 20. technique: For opaque CLI agents whose loop cannot be injected into, inbox delivery is exposed as an MCP tool that blocks server-side (Redis BLPOP, 100 to 30000 ms) so waiting for a peer becomes an idle tool call instead of a busy loop.
+file: `src/cooperbench/team_harness/mcp_server.py`
+> The CLI adapters (Claude Code, Codex) run an opaque LLM loop, so we
+> can't auto-inject inbox messages between turns the way the Python-loop
+> adapters do.  The least-bad alternative is to give them a tool that
+> *blocks server-side* until a message arrives — i.e. ``BLPOP`` on the
+> Redis inbox — so "watch the inbox" becomes a natural idle behavior
+> rather than a busy-loop on ``coop-recv`` returning empty.
+file: `src/cooperbench/team_harness/mcp_server.py`
+>                                 "minimum": 100,
+>                                 "maximum": 30000,
+
+### 21. technique: A per-model profile for small-context self-hosted models strips most built-in tool schemas (tasks, cron, web, plan mode) from the coding CLI and caps file reads at 4000 tokens (stock 25000), MCP output at 2000 and responses at 4096; with a custom endpoint it also disables an attribution header that invalidates the KV cache (~90% slowdown).
+file: `src/cooperbench/agents/claude_code/adapter.py`
+>     "qwen": {
+>         "max_output_tokens": 4096,
+>         "file_read_max_tokens": 4000,
+>         "mcp_max_output_tokens": 2000,
+>         "disallowed_tools": SMALL_CONTEXT_DISALLOWED_TOOLS,
+file: `src/cooperbench/agents/claude_code/adapter.py`
+>     ``CLAUDE_CODE_ATTRIBUTION_HEADER=0`` when an endpoint override is in
+>     play — that header invalidates the KV cache on llama.cpp / vLLM
+>     backends (~90% slowdown) and is meaningless off real Anthropic.
+file: `src/cooperbench/agents/claude_code/adapter.py`
+>     - ``file_read_max_tokens``: caps the Read tool's per-file output
+>       (default 25000 alone eats most of a small-context window).
+file: `docs/QWEN_LOCAL.md`
+>   is also how the adapter's `_MODEL_PROFILES` picks the small-context
+>   profile (tighter Read/MCP budgets + stripped tool surface).
+
+### 22. finding: Generic compaction summaries lost the file contents agents had read, so they re-explored and 91% (63/72 sampled) hit the 100-step limit; a structured summary template with verbatim file:line quoting raised re-explore coverage from 40% to 57% on a 9-segment replay.
+file: `CHANGELOG.md`
+>   generic summaries that lost the file contents agents had already
+>   read.  After compaction the agent would re-cat/grep the same files,
+>   hit the 100-step limit, and fail to submit — in one full coop run,
+>   91% of agents (63/72 sampled trajectories) hit `LimitsExceeded` with
+>   mean ~99 of 100 steps used.  Two targeted changes: (1) `summarize_context`
+file: `CHANGELOG.md`
+>   with `file:line` citations, and includes an anti-hallucination guard
+>   for line counts.  Measured on an A/B replay of 9 real solver segments,
+>   coverage of post-compaction re-explores went from 40% to 57% on a
+>   heuristic file+symbol scorer.
+limits: one coop run for the 91% figure; the fix was measured by replaying 9 solver segments with a heuristic file+symbol scorer, not by a rerun pass rate.
+
+### 23. technique: Compaction fires when the last prompt reached 28000 tokens, keeps system prompt, task and the last 2 assistant turns verbatim, and summarizes the rest by sending the prior turns as one tagged transcript inside a single user message so the summarizer acts as an outside observer, not the next assistant turn.
+file: `src/cooperbench/agents/mini_swe_agent_v2/agents/default.py`
+>     compaction_token_trigger: int = 28000
+>     """Compact when prompt token count exceeds this threshold."""
+>     compaction_keep_recent_turns: int = 2
+file: `src/cooperbench/agents/mini_swe_agent_v2/models/litellm_model.py`
+>         The prior conversation is serialized into a single user message as a
+>         transcript (rather than passed as turn-wise messages). This frames the
+>         model as an outside observer producing a summary, preventing mode
+>         contamination where the model continues the conversation as the next
+>         assistant turn.
+file: `src/cooperbench/agents/mini_swe_agent_v2/agents/default.py`
+>         "Cite only what actually appears in the transcript. Do NOT invent line "
+>         "counts, file sizes, line numbers, or file contents you did not see. "
+
+### 24. idea: Trajectories meant for token-level training should record the exact token IDs the inference server used at request time, because re-tokenizing afterwards is not equivalent: BPE is non-injective, tool-call serialization differs, and after compaction the prompt a turn saw no longer exists.
+file: `src/cooperbench/agents/mini_swe_agent_v2/models/litellm_model.py`
+>     This exists for token-level training (distillation, TITO-style SFT), where re-tokenizing a
+>     trajectory afterwards is not equivalent: BPE is non-injective, tool-call serialization can
+>     differ between inference and training, and under context compaction the prompt a turn
+>     actually saw no longer exists in the final message list. Capturing at request time makes
+>     the training input identical to what the model saw, by construction.
+
+### 25. technique: Long command output in the agent's observation is cut to the first and last 5000 characters with an elided-character count and a warning once it reaches 10000 characters.
+file: `src/cooperbench/agents/mini_swe_agent_v2/config/coop.yaml`
+>     {%- if output.output | length < 10000 -%}
+file: `src/cooperbench/agents/mini_swe_agent_v2/config/coop.yaml`
+>       "output_head": {{ output.output[:5000] | tojson }},
+>       "output_tail": {{ output.output[-5000:] | tojson }},
+>       "elided_chars": {{ output.output | length - 10000 }},
+>       "warning": "Output too long."
+
+### 26. finding: Gold patches for two features carved from one pull request conflict under git merge for 499 of 652 pairs (76.5%); the benchmark treats this as the coordination it measures, with combined.patch as the resolved oracle.
+file: `dataset/gold_conflict_report.json`
+>     "total_pairs": 652,
+>     "conflicts": 499,
+>     "clean_merges": 153,
+>     "errors": 0,
+>     "conflict_rate": "76.5%",
+file: `dataset/README.md`
+> **Gold patches for two different features are not meant to be merged.** They were carved out of the same PR and edit the same files, so `git merge` of `feature1.patch` and `feature2.patch` conflicts for 499 of the 652 pairs (see `gold_conflict_report.json`). That is the coordination challenge the benchmark measures, not a defect: two agents each implementing one feature must produce patches that *do* merge. The resolved oracle for any pair is `combined.patch` — it contains both features and passes both test suites.
+limits: a naive git merge check of gold patches, one sweep; says nothing about agent patches.
+
+### 27. idea: Audit each task spec by asking whether a perfect reasoner given only the spec and the repo could derive every hidden assertion; state arbitrary choices (names, literal messages) as contracts, leave derivable ones alone, and reject any wording that could only be written after seeing the reference.
+file: `dataset/SPEC_AUDIT.md`
+> > Could a supremely intelligent LLM, given **only** `feature.md` and the repository — no
+> > `tests.patch`, no `feature.patch` — arrive at every behaviour the hidden tests assert?
+file: `dataset/SPEC_AUDIT.md`
+> A statement leaks if it could not have been written **without having seen the reference
+> implementation**. Contracts describe observable behaviour at a public boundary — names, messages,
+> accepted inputs, ordering guarantees. Leaks name internal mechanisms, point at which call will
+> raise, or say where the bug will be.
+file: `dataset/SPEC_AUDIT.md`
+> Prefer amending `feature.md` where both are available: deleting an assertion shrinks what the
+> benchmark measures, whereas stating the requirement keeps the coverage and makes it winnable.
+
+### 28. finding: The spec audit of all 199 features left 164 unchanged, amended 23 specs and 12 test patches; defects clustered by language: Go specs named no identifiers, and in Rust 7 of 10 features needed exact diagnostic text because the harness compares it verbatim.
+file: `dataset/SPEC_AUDIT.md`
+> ## Status — 199/199 features audited
+>
+> `OK` 164 · `SPEC` 23 · `TEST` 12
+file: `dataset/SPEC_AUDIT.md`
+> - **Go tasks are the worst** for unnamed API. Three of the four `go_chi` features that needed
+>   amendment described behaviour in prose and named no identifier, and in one case the repo's own
+>   vocabulary (`URLParams`) actively misleads toward the wrong name.
+> - **Rust (typst) is the worst for messages**, because its harness compares diagnostics verbatim —
+>   7 of 10 features there needed the exact text.
+file: `scripts/spec_audit_survey.py`
+> Everything here is a *candidate*, never a verdict — the judgement is manual, and roughly half of
+> what this flags turns out to be derivable on inspection.
+limits: verdicts are manual judgements by the audit author; the "Shape of the corpus" section of the same file says 174 of 199 needed nothing, which differs from the status count of 164.
+
+### 29. technique: The 10-pair core subset is drawn by stratified sampling: slots allocated to repos in proportion to their pair counts by largest remainder, a floor of one slot per primary language, and pairs spread across tasks with seed 42, so its pass rate should track the full set without any eval data.
+file: `scripts/generate_core_subset.py`
+> The goal is a small core set whose composition mirrors the full dataset's
+> shape (repo distribution + language coverage), so its pass-rate roughly
+> tracks the overall dataset pass-rate without any per-task eval data.
+file: `scripts/generate_core_subset.py`
+>   - Allocate the 10 slots across repos using largest-remainder proportional
+>     allocation, with a floor of 1 slot per primary language (Python, Go,
+>     Rust, JS/TS) so each language is represented.
+>   - Within each selected repo, sample pairs uniformly at random (seed=42),
+
+### 30. technique: The shared task list stays in Redis as the only writable source of truth, and is mirrored read-only into a directory of one JSON file per task plus an index and audit log, each written via temp file and rename, so agents can inspect it with ls and cat.
+file: `src/cooperbench/team_harness/fs_mirror.py`
+> Mirrors the CC team primitive of "tasks as on-disk files agents can
+> ``ls`` and ``cat``" without giving up the atomicity Redis gives us.
+> The mirror is the read-only projection; Redis remains the source of
+> truth and the only thing that accepts writes.

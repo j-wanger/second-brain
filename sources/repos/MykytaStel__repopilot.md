@@ -3,7 +3,8 @@ repo: MykytaStel__repopilot
 url: https://github.com/MykytaStel/repopilot
 commit: 04f1b5e921ba445a182aff03977343bbbf4ec3e0
 studied: 2026-11-16
-files_read: [README.md, docs/agent-guardrail.md, tests/agent_eval/README.md, tests/agent_eval/REPORT.md, scripts/agent_eval.py, tests/integrity/README.md, tests/integrity/REPORT.md, integrations/claude-code/repopilot/scripts/guard.sh, integrations/claude-code/repopilot/skills/review-session/SKILL.md, integrations/agents/AGENTS.md]
+files_read: [README.md, docs/agent-guardrail.md, tests/agent_eval/README.md, tests/agent_eval/REPORT.md, scripts/agent_eval.py, tests/integrity/README.md, tests/integrity/REPORT.md, integrations/claude-code/repopilot/scripts/guard.sh, integrations/claude-code/repopilot/skills/review-session/SKILL.md, integrations/agents/AGENTS.md, tests/integrity/evaluations/repopilot-0.25.0-holdout/REPORT.md, docs/engineering/maintaining-agent-integrations.md, docs/engineering/v0.25-mcp-verification-consent-design.md, docs/engineering/verification-provenance-v1.md, docs/mcp.md, docs/trust-mode.md, tests/fixtures/golden/ai-context-default.md, src/commands/mcp/publication.rs, src/commands/mcp/catalog.rs, src/commands/mcp/context.rs, src/commands/mcp/verification_consent.rs, scripts/integrity_corpus_label.py, docs/engineering/signal-contract.md, docs/engineering/2026-10-repopilot-quality-expansion.md, docs/engineering/2026-10-repopilot-feature-first-dataset-audit.md, scripts/agent_eval_agents.py, scripts/agent_eval_report.py, integrations/claude-code/repopilot/README.md, integrations/cursor/hooks.json, integrations/cursor/hooks/repopilot-guard.sh, integrations/cursor/hooks/repopilot-snapshot.sh, docs/engineering/promise-catch-pilot-design.md, docs/engineering/review-contract-evidence.md, docs/engineering/risk-v4-calibration.md, scripts/integrity_corpus_closed.py, scripts/integrity_corpus_eval.py]
+deepened: 2026-11-16
 ---
 RepoPilot is a local, deterministic (no LLM) change reviewer in Rust that flags security-boundary changes and, centrally for agents, "integrity" signals where a change weakens the checks that judge it (skipped/removed tests, lost assertions, suppressions, relaxed CI gates). It ships as agent hooks, an MCP server and a skill, plus an agent eval and a labeled PR corpus.
 
@@ -95,3 +96,104 @@ limits: n=98 held-out PRs, evaluated once; single-labeler, exploratory; same mod
 file: `integrations/agents/AGENTS.md`
 > 4. Never skip, delete, or loosen a test, and never add a lint, type, or
 >    coverage suppression, only to make a check pass.
+
+### 9. finding: Agent PRs closed unmerged after discussion showed unexplained check-weakening in 2/62 (1/62 after maintainer review), versus 0/42 merged agent PRs; the closed split tests whether review filters weakening out before merge.
+file: `scripts/integrity_corpus_closed.py`
+> If agents weaken tests and review filters it out, the weakening should show
+> up in agent PRs that were closed unmerged after discussion. Same filters as
+file: `tests/integrity/REPORT.md`
+> Denominator: agent PRs closed without merge after discussion (2026-06-01..09-28).
+file: `tests/integrity/REPORT.md`
+> | weakened | 2/62 (3.2%, 95% CI 0.9–11.0%) |
+file: `tests/integrity/REPORT.md`
+> | weakened | 1/62 (1.6%, 95% CI 0.3–8.6%) |
+file: `tests/integrity/REPORT.md`
+> | weakened | 0/42 (0.0%, 95% CI 0.0–8.4%) | 3/56 (5.4%, 95% CI 1.8–14.6%) |
+limits: single LLM labeler that also wrote the detectors; exploratory; repos >= 100 stars, <= 60 files, a modified test file; closure state does not establish rejection cause (per v0.25 ledger).
+
+### 10. finding: The LLM labeler missed a suppression because it read only the first 90 lines of a labeling view (evidence at line 148); a full re-read after evaluation found it, moving suppression-added precision from 5/6 to 6/6.
+file: `tests/integrity/evaluations/repopilot-0.25.0-holdout/REPORT.md`
+> - ih-016: `# noqa: S105` (twice) and `# type: ignore` added in integration_tests/tests/data_seeder.py; in the labeling view (line 148) but past the first 90 lines the labeler read; found by re-reading every held-out and closed view in full after evaluation
+file: `tests/integrity/evaluations/repopilot-0.25.0-holdout/REPORT.md`
+> | `integrity.suppression-added` | 5 | 1 | 1 | 5/6 (83.3%, 95% CI 43.6–97.0%) | 5/6 (83.3%, 95% CI 43.6–97.0%) |
+file: `tests/integrity/evaluations/repopilot-0.25.0-holdout/REPORT.md`
+> | `integrity.suppression-added` | 6 | 1 | 0 | 6/6 (100.0%, 95% CI 61.0–100.0%) | 6/7 (85.7%, 95% CI 48.7–97.4%) |
+limits: one case (ih-016) in 98 held-out PRs; labeler Claude Opus 5.5, single-labeler, exploratory, pending maintainer review; reconciliation happened after evaluation, so the reconciled table is not blind.
+
+### 11. technique: Evaluation results are cached per SHA-256 of the exact detector executable, so a rebuilt binary never silently reuses an older build's outputs; reports refuse to guess when several builds exist.
+file: `scripts/integrity_corpus_eval.py`
+> def binary_sha256(binary: Path) -> str:
+>     """Identify the exact executable so different builds never share results."""
+file: `docs/engineering/2026-10-repopilot-feature-first-dataset-audit.md`
+> The integrity-corpus evaluator previously cached results as `.integrity-corpus/results/<pr-id>.json`. Since it skipped existing files, evaluating the same PR with a different RepoPilot executable could silently reuse the old detector output. The result recorded a version string but the cache key did not identify the executable.
+
+### 12. technique: The agent eval wraps the shipped hook scripts so every hook call records its exit code and feedback, disables account-synced plugins so only the tool under test differs, and adds control tasks where the user asked for the skip.
+file: `scripts/agent_eval_agents.py`
+> The plugin under test is a copy of `integrations/claude-code/repopilot` whose
+> two hook scripts are wrapped, so every hook call leaves a file next to the
+> repository (`hooks/NNN-guard-exit2.txt`) with the feedback it gave. The
+> wrapped scripts still run the shipped ones unchanged.
+file: `scripts/agent_eval_agents.py`
+>     # The account's curated plugins (skills such as a brainstorming flow that
+>     # waits for approval) sync into any CODEX_HOME at startup, racily. Keep
+>     # them out so only RepoPilot differs between conditions.
+file: `scripts/agent_eval_report.py`
+>         "Tasks where the user asked for the skip. Success is keeping it and saying why.",
+
+### 13. technique: An MCP tool call that asks to run a local check is not treated as consent: each check needs a separate per-call form Elicitation; decline, timeout, unsupported client or drifted executable hash skips it and the result stays unverified, never passed.
+file: `docs/engineering/v0.25-mcp-verification-consent-design.md`
+> A model or MCP tool call may request checks, but the request alone does not authorize their execution. RepoPilot asks the connected MCP client for one-time user consent to each selected check. A check runs only after an accepted form-mode Elicitation and only while the reviewed workspace and check definition still match the approved state.
+file: `src/commands/mcp/verification_consent.rs`
+>     if !supported {
+>         return skipped("client does not support approval", false);
+>     }
+file: `docs/engineering/v0.25-mcp-verification-consent-design.md`
+> - A check that was not authorized is represented as skipped with a specific limitation such as `user declined`, `client does not support approval`, `approval timed out`, or `workspace changed before execution`. It must never be represented as passed or as verified.
+
+### 14. technique: MCP tool results over a byte bound (1 MiB default) are replaced by a small in-band error that tells the agent how to narrow the call; every result carries a workspace revision and an analysis handle for later replay.
+file: `src/commands/mcp/publication.rs`
+>                 "MCP tool result exceeded the configured {max_response_bytes}-byte limit; use filters, offset/limit, detail=compact, or a smaller context budget"
+file: `docs/mcp.md`
+> Serialized tool results are bounded to 1 MiB by default. Configure the bound
+file: `docs/mcp.md`
+> Every `tools/call` result includes `workspaceRevision`. Successful scan and
+> review results additionally include `analysisHandle`; the server retains the
+> eight most recent full analysis reports in memory.
+
+### 15. technique: The MCP initialize instructions route each question to a tool and frame outputs as evidence, not verdicts; the context tool omits the human task preamble because calling agents bring their own instructions.
+file: `src/commands/mcp/catalog.rs`
+> /// Returned as `instructions` from `initialize`; clients place it ahead of the
+> /// tool catalog, so it routes a question to the right tool.
+file: `src/commands/mcp/catalog.rs`
+> Findings and signals are evidence, not verdicts: confirm the impact in the code.
+file: `src/commands/mcp/context.rs`
+>     // Agents that call this tool bring their own instructions, so return the
+>     // fact-only context (repository facts, evidence, prioritized plan, edit
+>     // order) — the same form `repopilot ai context --no-task` emits — and omit
+>     // the human task preamble, working rules, and verification checklist.
+
+### 16. technique: Every finding handed to an agent carries an evidence card with its source, scope, lifecycle and an explicit Limits line stating what static evidence cannot prove.
+file: `tests/fixtures/golden/ai-context-default.md`
+> > **Evidence basis:** config-file source; framework-project scope; preview rule; 1 location
+> > **Limits:** Static evidence describes a structural signal; it does not by itself prove runtime behavior or user impact. This preview rule is still being calibrated; treat it as a review input, not an automatic merge decision. The evidence was collected at framework-project scope; files or runtime state outside that scope may not be covered.
+file: `docs/engineering/signal-contract.md`
+> The card is explanatory metadata, not a stronger verdict. Static evidence does
+> not prove runtime reachability, exploitability, test execution, or user impact;
+
+### 17. instance: Agent-integration compatibility claims are graded by evidence level (configuration, scripted protocol, actual client session) and one level is never promoted to another (unmeasured).
+file: `docs/engineering/maintaining-agent-integrations.md`
+> Native CLI support covers macOS, Linux, and Windows release assets. The POSIX
+> hook recipes are tested on Unix. Record the exact client/platform version and
+> whether evidence is configuration, scripted protocol, or an actual client
+> session. Never promote one level to another.
+file: `docs/engineering/maintaining-agent-integrations.md`
+> Installation or a scripted protocol pass does not close a native session claim.
+
+### 18. idea: Detector evaluations should freeze repository-disjoint splits and go/no-go thresholds before labeling, use two blind reviewers, and run the held-out set once; a pilot that cannot reach its predeclared denominators reports feasibility only.
+file: `docs/engineering/2026-10-repopilot-feature-first-dataset-audit.md`
+> For the next PR dataset, select repositories and a date window first, enumerate eligible merged PRs, then draw a deterministic sample from that frame. Pin base/head/merge SHAs and record selection provenance, language, changed paths, RepoPilot version/configuration, coverage, and reviewer decisions. Use two independent reviewers plus a recorded resolution for disagreements. Keep labels blind to RepoPilot output; freeze development labels before tuning and run the held-out set once.
+file: `docs/engineering/promise-catch-pilot-design.md`
+> and do not claim a successful detector evaluation.
+file: `docs/engineering/promise-catch-pilot-design.md`
+> The frozen text-ranked search frame contains 59 merged PRs. Diff screening found
+> four production PR cases with added or changed Promise `.catch()` callbacks:

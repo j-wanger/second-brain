@@ -3,7 +3,8 @@ repo: uber__submitqueue
 url: https://github.com/uber/submitqueue
 commit: efa0e292ff219cee8c9a7e220ada10a02923529e
 studied: 2026-11-16
-files_read: [README.md, AGENTS.md, CLAUDE.md, .agents/skills/autoreview/SKILL.md, .agents/skills/autoreview/review.md, .agents/skills/autoreview/lenses.md, .agents/skills/autoreview/scripts/review-scope.py]
+deepened: 2026-11-16
+files_read: [README.md, AGENTS.md, CLAUDE.md, .agents/skills/autoreview/SKILL.md, .agents/skills/autoreview/review.md, .agents/skills/autoreview/lenses.md, .agents/skills/autoreview/scripts/review-scope.py, .agents/skills/autoreview/scripts/review_scope_test.py, CONTRIBUTING.md, doc/rfc/index.md, .github/PULL_REQUEST_TEMPLATE.md, doc/retro/pr-1000.txt]
 ---
 A speculative merge queue (Go) for large monorepos. The agent-relevant part is its `autoreview` skill: a multi-subagent code-review workflow with a planner, parallel lens reviewers and a rechecking consolidator, fed by a deterministic scope/smell script.
 
@@ -49,3 +50,9 @@ file: `.agents/skills/autoreview/review.md`
 > `AGENTS.md` in the repository is the source of truth; `CLAUDE.md` is a copy, so do not read it separately. Execute only the section your prompt names.
 file: `.agents/skills/autoreview/review.md`
 > Checks and reading run against a tree that is exactly the reviewed target, so local edits never block or skew them.
+
+### 8. instance: The agent instruction file is the human contributor guide too: CONTRIBUTING sends people to AGENTS.md, titled "Architecture Guide", for layout, conventions and style (unmeasured).
+file: `CONTRIBUTING.md`
+> 2. Review the [Architecture Guide](AGENTS.md) to understand project layout, conventions, and code style.
+file: `CONTRIBUTING.md`
+> - Follow the existing code style and patterns described in the [Architecture Guide](AGENTS.md).

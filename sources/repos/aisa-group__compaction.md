@@ -3,7 +3,8 @@ repo: aisa-group__compaction
 url: https://github.com/aisa-group/compaction
 commit: 7a282c7b4845514a2cbf2f8fde384d58f055b6da
 studied: 2026-11-16
-files_read: [README.md, docs/COMPACTION.md, docs/diff-vs-upstream.patch, tools/compact/server.py, tools/compact/run_agent_loop.sh, agents/opencode_common/run_iterative.sh, packages/opencode/src/session/compaction.ts, packages/opencode/src/session/prompt.ts, packages/opencode/src/session/message-v2.ts, packages/opencode/src/agent/prompt/compaction.txt]
+files_read: [README.md, docs/COMPACTION.md, docs/diff-vs-upstream.patch, tools/compact/server.py, tools/compact/run_agent_loop.sh, agents/opencode_common/run_iterative.sh, packages/opencode/src/session/compaction.ts, packages/opencode/src/session/prompt.ts, packages/opencode/src/session/message-v2.ts, packages/opencode/src/agent/prompt/compaction.txt, packages/opencode/src/session/overflow.ts, packages/opencode/src/session/processor.ts, packages/opencode/src/session/retry.ts, packages/opencode/src/session/summary.ts, packages/opencode/src/session/instruction.ts, packages/opencode/src/session/prompt/max-steps.txt, packages/opencode/src/session/prompt/plan-reminder-anthropic.txt, packages/opencode/src/session/prompt/build-switch.txt, packages/opencode/src/tool/truncate.ts, packages/opencode/src/tool/truncation-dir.ts, packages/opencode/src/tool/batch.txt, packages/opencode/src/tool/task.txt, packages/opencode/src/agent/prompt/summary.txt, packages/opencode/src/agent/prompt/explore.txt, agents/opencode/solve.sh, agents/opencode_non_api/solve.sh, agents/opencode/human_readable_trace.py, docs/OPENCODE.md, AGENTS.md, specs/project.md]
+deepened: 2026-11-16
 ---
 Research fork of the OpenCode coding agent with extra context-compaction controls (tool-output pruning, reasoning clearing, saved history, model-invoked compaction), used for a paper studying how compaction affects agent benchmark performance. The repo holds the code only; no measured results are in it.
 
@@ -72,3 +73,98 @@ file: `agents/opencode_common/run_iterative.sh`
 > # submit tool, auto-kick when the model emits text without further tool
 > # calls) until the timer expires, the iteration cap is hit, or a fatal error
 > # is detected.
+
+### 9. technique: Overflow fires when provider-reported tokens (input + output + cache read + cache write) reach usable context: the input limit minus a reserve that defaults to min(20_000, max output tokens).
+file: `packages/opencode/src/session/overflow.ts`
+> const COMPACTION_BUFFER = 20_000
+file: `packages/opencode/src/session/overflow.ts`
+>   const reserved = input.cfg.compaction?.reserved ?? Math.min(COMPACTION_BUFFER, maxOutput)
+>   const fallbackReserved = Math.max(reserved, maxOutput)
+>   return input.model.limit.input ? input.model.limit.input - reserved : context - fallbackReserved
+file: `packages/opencode/src/session/overflow.ts`
+>     input.tokens.total || input.tokens.input + input.tokens.output + input.tokens.cache.read + input.tokens.cache.write
+
+### 10. technique: Tool output over 2000 lines or 50 KB is saved whole to a file and replaced by a preview plus a hint; when the agent may spawn subagents, the hint tells it to delegate reading the file instead of reading it itself.
+file: `packages/opencode/src/tool/truncate.ts`
+>   export const MAX_LINES = 2000
+>   export const MAX_BYTES = 50 * 1024
+file: `packages/opencode/src/tool/truncate.ts`
+>           ? `The tool call succeeded but the output was truncated. Full output saved to: ${file}\nUse the Task tool to have explore agent process this file with Grep and Read (with offset/limit). Do NOT read the full file yourself - delegate to save context.`
+>           : `The tool call succeeded but the output was truncated. Full output saved to: ${file}\nUse Grep to search the full content or Read with offset/limit to view specific sections.`
+file: `packages/opencode/src/tool/truncate.ts`
+>   const RETENTION = Duration.days(7)
+
+### 11. technique: Doom-loop guard: when the last 3 tool parts are the same tool with identical JSON input, the harness raises a `doom_loop` permission request instead of silently continuing.
+file: `packages/opencode/src/session/processor.ts`
+>   const DOOM_LOOP_THRESHOLD = 3
+file: `packages/opencode/src/session/processor.ts`
+>                     part.tool === value.toolName &&
+>                     part.state.status !== "pending" &&
+>                     JSON.stringify(part.state.input) === JSON.stringify(value.input),
+file: `packages/opencode/src/session/processor.ts`
+>                 permission: "doom_loop",
+
+### 12. technique: On an agent's last allowed step, the harness appends an assistant-role message that disables tools and demands a text summary of work done, remaining tasks and next steps.
+file: `packages/opencode/src/session/prompt.ts`
+>             const maxSteps = agent.steps ?? Infinity
+>             const isLastStep = step >= maxSteps
+file: `packages/opencode/src/session/prompt.ts`
+>                   messages: [...modelMsgs, ...(isLastStep ? [{ role: "assistant" as const, content: MAX_STEPS }] : [])],
+file: `packages/opencode/src/session/prompt/max-steps.txt`
+> The maximum number of steps allowed for this task has been reached. Tools are disabled until next user input. Respond with text only.
+
+### 13. technique: LLM call retry never retries context-overflow errors, honours retry-after-ms / retry-after headers, and otherwise backs off exponentially from 2 s by factor 2, capped at 30 s without headers.
+file: `packages/opencode/src/session/retry.ts`
+>   export const RETRY_INITIAL_DELAY = 2000
+>   export const RETRY_BACKOFF_FACTOR = 2
+>   export const RETRY_MAX_DELAY_NO_HEADERS = 30_000 // 30 seconds
+file: `packages/opencode/src/session/retry.ts`
+>     // context overflow errors should not be retried
+>     if (MessageV2.ContextOverflowError.isInstance(error)) return undefined
+
+### 14. technique: Instruction files load in two tiers: the first project-level AGENTS.md/CLAUDE.md found walking up (not every ancestor's), then, when the agent reads a file, nearer instruction files above that file are attached once per message.
+file: `packages/opencode/src/session/instruction.ts`
+>           // The first project-level match wins so we don't stack AGENTS.md/CLAUDE.md from every ancestor.
+file: `packages/opencode/src/session/instruction.ts`
+>           // Walk upward from the file being read and attach nearby instruction files once per message.
+
+### 15. technique: Mode switches are injected as synthetic text parts on the latest user message: a plan-mode reminder forbidding edits while in plan, and a build-switch notice on the first build turn after plan.
+file: `packages/opencode/src/session/prompt.ts`
+>           const wasPlan = input.messages.some((msg) => msg.info.role === "assistant" && msg.info.agent === "plan")
+>           if (wasPlan && input.agent.name === "build") {
+file: `packages/opencode/src/session/prompt/plan-reminder-anthropic.txt`
+> Plan mode is active. The user indicated that they do not want you to execute yet -- you MUST NOT make any edits (with the exception of the plan file mentioned below), run any non-readonly tools (including changing configs or making commits), or otherwise make any changes to the system. This supersedes any other instructions you have received.
+file: `packages/opencode/src/session/prompt/build-switch.txt`
+> Your operational mode has changed from plan to build.
+
+### 16. technique: Trace analysis flags a compaction event wherever a step's input tokens fall below (1 - 0.20) of the previous step, so compactions are visible in agent logs without harness events.
+file: `agents/opencode/human_readable_trace.py`
+> COMPACTION_DROP_THRESHOLD = 0.20
+file: `agents/opencode/human_readable_trace.py`
+>     if (prev_input_tokens > 0 and input_tokens > 0
+>             and input_tokens < prev_input_tokens * (1 - COMPACTION_DROP_THRESHOLD)):
+
+### 17. instance: The compaction summarizer can run on a different model than the main agent, set per run through an environment variable. (unmeasured)
+file: `agents/opencode/solve.sh`
+> # Use a different model for compaction summarization if specified.
+> if compact_model:
+>     config.setdefault('agent', {})
+>     config['agent']['compaction'] = {'model': compact_model}
+
+### 18. finding: A benchmark-harness misconfiguration looked like a model failure: 10/10 runs of one Claude config failed identically with "Model not found" because the API key was never set in the container.
+file: `agents/opencode/solve.sh`
+> # an "opencode" (billed-API) run with an anthropic/* agent_config silently
+> # gets no anthropic provider block at all and fails every time with
+> # "Model not found: anthropic/<model>" (looks like a models.json/auth-plugin
+> # issue but isn't -- confirmed 2026-09-23 on the jarun/fd compat-shim
+> # regrade: 10/10 opencode_anthropic_claude-opus-4-6 runs failed identically,
+> # ANTHROPIC_API_KEY was simply never set in the container).
+limits: one task regrade (jarun/fd compat-shim), one model config; an operational note in a script comment, not a reported result.
+
+### 19. instance: Reasoning capture is harness-dependent: without a reasoning-effort variant Claude thinking does not engage, and without a persist flag OpenAI/Gemini reasoning tokens are spent but discarded. (unmeasured)
+file: `agents/opencode_non_api/solve.sh`
+> # --variant selects a reasoning-effort variant (e.g. high, max) -- required for
+> # Claude's extended/adaptive thinking to engage at all (off by default without
+> # it). --thinking makes opencode persist the returned reasoning as a session
+> # part -- without it, reasoning tokens can still be spent (OpenAI/Gemini) but
+> # the content is discarded and never captured.

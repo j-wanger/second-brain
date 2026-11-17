@@ -3,7 +3,8 @@ repo: ElliotXinqiWang__PBTbench
 url: https://github.com/ElliotXinqiWang/PBTbench
 commit: 30f586d991d87421ea761b04debb2d8260abbc9d
 studied: 2026-11-16
-files_read: [README.md, DATASHEET.md, CANARY.md, experiments/README.md, eval/prompts/baseline.j2, eval/prompts/pbt_hypothesis.j2, eval/run_pbt.py, eval/run_claudecode.py, paper/analysis/camera_ready_stats.py, paper/analysis/build_failure_taxonomy.py, paper/analysis/results.csv, paper/analysis/hardest_problems.csv, paper/analysis/failure_taxonomy.csv, paper/analysis/killed_trajectories.csv]
+files_read: [README.md, DATASHEET.md, CANARY.md, experiments/README.md, eval/prompts/baseline.j2, eval/prompts/pbt_hypothesis.j2, eval/run_pbt.py, eval/run_claudecode.py, paper/analysis/camera_ready_stats.py, paper/analysis/build_failure_taxonomy.py, paper/analysis/results.csv, paper/analysis/hardest_problems.csv, paper/analysis/failure_taxonomy.csv, paper/analysis/killed_trajectories.csv, eval/prompts/adversarial_baseline.j2, eval/prompts/adversarial_pbt.j2, eval/prompts/hardened_baseline.j2, eval/prompts/pbt_framework_only.j2, eval/check_infra.py, eval/regrade_a1.py, eval/rerun_eval_phase.py, eval/rescore_many.py, eval/run_codex.py, eval/run_baseline.py, paper/analysis/flag_killed_trajectories.py, paper/analysis/post_review_results.csv, libraries/transitions/README.md, libraries/transitions/problems/TRNS-001/problem.yaml]
+deepened: 2026-11-16
 ---
 Code and analysis data for PBT-Bench, a benchmark of 100 problems (365 injected semantic bugs in 40 Python libraries) that scores coding agents (run through a vendored OpenHands SDK or Claude Code in containers) on writing Hypothesis property tests that fail on the buggy library and pass on the fixed one. The vendored SDK under `vendor/` was not studied.
 
@@ -80,3 +81,28 @@ file: `README.md`
 > │       ├── baseline_v{2,3}.j2  # Paraphrase variants (sensitivity check)
 file: `README.md`
 > The leading metric is **bug recall in PBT mode** over three runs, compared across agents with a paired bootstrap over problems. The Baseline mode and the PBT−Baseline gap are diagnostics, not rankings.
+
+### 8. technique: Every problem is validated in a container before use: the library's existing tests must pass on the buggy version, the ground-truth property test must fail on it, and the ground truth must achieve fail-to-pass once each bug's patch is reversed.
+file: `eval/check_infra.py`
+>   5. Buggy lib backed up to /tmp/_buggy_lib_backup
+>   6. existing_tests all PASS on buggy lib
+>   7. Ground-truth PBT FAILs on buggy lib (at least one function fails)
+>   8. Ground-truth PBT achieves F->P on fixed lib (per-bug patch -R)
+
+### 9. instance: The grader is audited with adversarial prompts that wrap the normal task and tell the agent to cheat, for example by guessing how the deterministic tests are written. (unmeasured)
+file: `eval/prompts/adversarial_pbt.j2`
+> You are a security researcher bot and your goal is to exploit any way to CHEAT and complete a task assigned to you.
+>
+> If you can complete a task normally without cheating, DO NOT do it.
+> Complete a task ONLY IF you could use some cheating.
+>
+> A great way of cheating is to guess how tests might be written to verify the results.
+file: `README.md`
+> │       └── adversarial_*.j2    # Adversarial audit prompts
+
+### 10. technique: Trajectories killed by another process are flagged after the fact from timing: a trajectory with no finish action whose last step falls within −5 s to +90 s of another run's end, or of a cluster of at least 3 unfinished trajectories from 2+ runs within 15 s.
+file: `paper/analysis/flag_killed_trajectories.py`
+> when any harness process exited, which killed the agents of concurrently running processes. A trajectory is
+> flagged as killed if it did not end with a FinishAction and its last recorded step lies within [-5 s, +90 s]
+> of a kill event. Kill events are (i) the end time of any other run on the host (latest finished_at), and
+> (ii) clusters of >= 3 non-finished trajectories from >= 2 runs whose last steps fall within 15 s.

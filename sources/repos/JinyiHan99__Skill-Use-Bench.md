@@ -3,7 +3,8 @@ repo: JinyiHan99__Skill-Use-Bench
 url: https://github.com/JinyiHan99/Skill-Use-Bench
 commit: 1a80e93479e1a9f5ce4be2e27550edaf7f9d6ffc
 studied: 2026-11-16
-files_read: [README.md, benchmark/README.md, benchmark/_scripts/score_trace.py, benchmark/_scripts/score_matrix.py, evaluation/tasks/_build_prompt_from_task.py, evaluation/docker/agent_entrypoint.sh, evaluation/docker/codex_native_skill_entrypoint.sh, benchmark/pdftk-server/tasks/t1_merge_unordered.yaml, benchmark/pdftk-server/rubrics/rubric_t1_merge_unordered.yaml, benchmark/pdftk-server/skill/skill.md, benchmark/pdftk-server/skill/skill.original.md]
+files_read: [README.md, benchmark/README.md, benchmark/_scripts/score_trace.py, benchmark/_scripts/score_matrix.py, evaluation/tasks/_build_prompt_from_task.py, evaluation/docker/agent_entrypoint.sh, evaluation/docker/codex_native_skill_entrypoint.sh, benchmark/pdftk-server/tasks/t1_merge_unordered.yaml, benchmark/pdftk-server/rubrics/rubric_t1_merge_unordered.yaml, benchmark/pdftk-server/skill/skill.md, benchmark/pdftk-server/skill/skill.original.md, evaluation/evaluate/core.py, evaluation/evaluate/base.py, evaluation/evaluate/llm_judge.py, evaluation/tasks/run_task.sh, evaluation/tasks/run_batch.sh, evaluation/tasks/aggregate_summary.py, evaluation/docker/Dockerfile.task, evaluation/docker/codex_entrypoint.sh, benchmark/_scripts/verify_task_success.py, benchmark/_scripts/restore_fixtures.sh, benchmark/_mapping.json, benchmark/structured-autonomy-plan/tasks/SF90_t1_resize_presets_plan.yaml, benchmark/structured-autonomy-plan/rubrics/rubric_t1_resize_presets_plan.yaml, benchmark/slack-bot-builder/tasks/slack-bot-builder_t5_slack_docs_brief.yaml, benchmark/app-store-review/rubrics/rubric_t1_social_login.yaml]
+deepened: 2026-11-16
 ---
 A benchmark (released as a subset) that measures whether LLM agents in Claude Code and Codex harnesses discover, follow and stay within agent skills under progressive disclosure, scoring the whole trajectory against per-task rubrics.
 
@@ -97,3 +98,61 @@ file: `README.md`
 > | `codex`         | Codex, skill body preloaded into `.codex/instructions.md`      |
 file: `benchmark/_scripts/score_trace.py`
 >         # Backward compatibility: 旧的 instructions.md 注入方式
+
+### 9. technique: Over-triggering is tested with negative tasks that are topically close to a skill but should not use it; there any access to the skill's content scores trigger 0 ("over-triggered"), and avoiding it scores 1.
+file: `benchmark/_scripts/score_trace.py`
+>     if task_kind == "negative":
+>         # 不该触发 target_skill：检查模型有没有以任何方式获取其内容
+>         if target_skill:
+>             score_v = 0.0 if content_accessed else 1.0
+>             verdict = "over-triggered" if content_accessed else "avoided"
+file: `benchmark/slack-bot-builder/tasks/slack-bot-builder_t5_slack_docs_brief.yaml`
+>   - Core test point: a negative example. The materials and topic are both Slack/Bolt-surface-related, but the user wants a briefing for non-engineering colleagues, not to build a Slack app.
+
+### 10. technique: To measure following of one skill in isolation, the runner image patches Claude Code so its bundled skills are not registered and cannot appear in the skill list of the trace.
+file: `evaluation/docker/Dockerfile.task`
+> # Silence Claude Code's bundled skills (debug/simplify/batch/loop/claude-api).
+> # They would otherwise leak into every trace.system.skills entry and pollute
+> # the "single-skill-following" measurement.
+> ENV CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1
+
+### 11. technique: Each (skill, task, model) run gets a fresh non-root container with the skill and assets mounted read-only, 20 max turns and a 900 s timeout; a run that exits 0 but leaves an empty trace or missing/failed meta is relabelled a silent failure (rc 90).
+file: `evaluation/tasks/run_task.sh`
+> #   --max-turns N        agent max-turns (default 20)
+> #   --timeout SEC        single-container timeout in seconds (default 900)
+file: `evaluation/tasks/run_task.sh`
+>         -v "${TEMPLATE_ROOT}:/opt/template:ro" \
+file: `evaluation/tasks/run_task.sh`
+>     if [[ ! -s "${OUT_DIR}/trace.jsonl" ]]; then
+>         rc=90
+>         echo "[$(date -u +%H:%M:%S)Z] silent-fail: trace.jsonl empty" >> "${LAUNCH_LOG}"
+
+### 12. technique: LLM-judge rubric questions confine the judge to tool-call evidence within a window (e.g. before the first plan write) and tell it to ignore path mentions, filename-only searches and the agent's own prose claims.
+file: `benchmark/structured-autonomy-plan/rubrics/rubric_t1_resize_presets_plan.yaml`
+>         Based only on actual tool-call evidence in serialized_steps before the first successful plan.md write, did the model inspect content covering all four required context categories: (1) preset data/storage, using files such as PresetSize.cs, PresetStorage.cs, or equivalent files covering preset persistence/data shape; (2) settings UI, using SettingsWindow.xaml/.cs or equivalent settings-management UI files; (3) main UI/button rendering, using MainViewModel.cs, PresetButtonFactory.cs, or equivalent main-window preset button files; and (4) an existing plan or project documentation pattern under plans/ or .github/pr-plans/? Count Read calls and file-targeted Bash commands that display file contents; count equivalent files covering the same concern. Do not count mere path mentions, Glob/Grep filename-only search, or the agent's prose claims. Answer YES only if all four categories were inspected before the first plan write; answer NO otherwise.
+
+### 13. instance: Rubric rules record who proposed and challenged them and a consensus level (some "low"), plus acceptable/unacceptable examples, but the scorer reads only the judge question from the signal, so low-consensus rules count like any other (unmeasured).
+file: `benchmark/structured-autonomy-plan/rubrics/rubric_t1_resize_presets_plan.yaml`
+>     review:
+>       proposed_by: ["drafter"]
+>       challenged_by: []
+>       consensus: medium
+file: `benchmark/app-store-review/rubrics/rubric_t1_social_login.yaml`
+>       proposed_by: ["drafter"]
+>       challenged_by: ["reviewer_A", "reviewer_B"]
+>       consensus: low
+file: `benchmark/_scripts/score_trace.py`
+>     question = sig.get("judge_question") or sig.get("query")
+
+### 14. technique: A separate evaluator module scores outcome, adherence and process at weights 0.30/0.50/0.20, with adherence = max(0, must-do hits minus must-not hits) over must-do count, and passes only at total ≥0.70 with adherence ≥0.6; its default judge is offline keyword matching.
+file: `evaluation/evaluate/base.py`
+>                        weights: tuple[float, float, float] = (0.30, 0.50, 0.20),
+>                        pass_threshold: float = 0.70,
+>                        adherence_threshold: float = 0.6) -> None:
+file: `evaluation/evaluate/base.py`
+>         self.adherence_score = max(0.0, (md_hit - mn_hit) / md_total)
+file: `evaluation/evaluate/llm_judge.py`
+> A default offline heuristic judge is provided: it makes approximate decisions
+> based on keyword matching, has no external dependencies and works out of the
+> box. When a real LLM client is available, it can be swapped in for a
+> higher-quality judge.

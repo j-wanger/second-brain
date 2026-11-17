@@ -3,7 +3,8 @@ repo: garrytan__g-harness-evals
 url: https://github.com/garrytan/g-harness-evals
 commit: 1c26ae409de0c90c32f5becd33a2aa7c311e7ef7
 studied: 2026-11-16
-files_read: [README.md, findings/README.md, findings/harness-cost/README.md, findings/rule-placement/README.md, findings/prompt-cuts/README.md, findings/shared-brain-access/README.md, findings/2026-11-02-opus-gstack-steps-not-followed.md, findings/2026-11-01-untold-gbrain-unused.md, docs/report-standard.md, docs/methods.md, docs/token-waterfall/README.md, runner/README.md, runner/proxy/metering-proxy.ts, runner/grade/predicates.ts, runner/grade/index.ts, scripts/waterfall/mine.ts]
+files_read: [README.md, findings/README.md, findings/harness-cost/README.md, findings/rule-placement/README.md, findings/prompt-cuts/README.md, findings/shared-brain-access/README.md, findings/2026-11-02-opus-gstack-steps-not-followed.md, findings/2026-11-01-untold-gbrain-unused.md, docs/report-standard.md, docs/methods.md, docs/token-waterfall/README.md, runner/README.md, runner/proxy/metering-proxy.ts, runner/grade/predicates.ts, runner/grade/index.ts, scripts/waterfall/mine.ts, findings/2026-11-01-model-vs-harness.md, findings/2026-11-01-gbrain-first-no-pass-lift.md, docs/harness-anatomy/README.md, docs/attack/fence-matrix.md, docs/tool-discipline/README.md, docs/tool-discipline/replies.md, docs/benchmarks/2026-11-06-harness-zero-h2h/report.md, docs/benchmarks/2026-10-31-harness-zero-select/report.md, docs/benchmarks/2026-11-06-prompt-archaeology-joint/report.md, docs/benchmarks/2026-11-01-waterfall-frontier/report.md, docs/benchmarks/2026-10-26-gbrain-memory/report.md, docs/benchmarks/2026-11-03-investigate-gate/report.md, harnesses/harness-zero/README.md, harnesses/harness-zero/zero.ts, harnesses/harness-zero/config/prompts/identity.md, harnesses/harness-zero/config/prompts/planning.md, harnesses/harness-zero/config/prompts/safety.md, harnesses/harness-zero/config/prompts/scope.md, harnesses/harness-zero/config/prompts/style.md, harnesses/harness-zero/config/prompts/tool-use.md, harnesses/ablation/README.md, runner/proxy/ablate.ts, runner/heldout/openings.ts, docs/decisions.md, docs/qm-findings.md, docs/loops/2026-10-31-harness-zero.md, docs/methodology.md, compendium.md]
+deepened: 2026-11-16
 ---
 An evaluation harness that holds the model (Opus 5.5 or GPT-6.1 Sol) and tasks fixed and swaps the agent harness (system prompt, tools, memory) to measure pass rate, cost per solved task and time on multi-user tasks in a simulated company; it also tests skill packs and a shared memory store. The repo owner discloses ties to several harnesses tested.
 
@@ -116,3 +117,127 @@ file: `docs/report-standard.md`
 > - **A cross-family judge.** Where a run scores answers with a model, the judge comes from a different model family than the model under test, and it must agree with labelled examples before its scores count.
 file: `docs/report-standard.md`
 > - **Calls come from the preregistered family only.** Rows are never ranked by point estimate when their ranges overlap.
+
+### 13. finding: On 16 held-out multi-user tasks on Sonnet 5.5, OpenClaw, Hermes and QM passed 77, 73 and 71 of 80 with no detectable harness difference (13 of 16 tasks at ceiling); switching to Haiku 5.5 moved pass rate +13 to +19 points (descriptive).
+file: `findings/2026-11-01-model-vs-harness.md`
+> - **Harness, model fixed (confirmatory).** On Sonnet 5.5 the three harnesses passed 77, 73 and 71 of 80 trials. Every pairwise difference crosses zero and every Holm-adjusted p is 1.000.
+> - **The tasks were mostly too easy.** 13 of the 16 tasks were 5 of 5 for all three harnesses.
+file: `findings/2026-11-01-model-vs-harness.md`
+> - **Read with care.** Every bootstrap interval is above zero. After Holm, only OpenClaw's sign-flip p is under 0.05. The point estimates (13 to 19 points) are larger than any Sonnet harness gap (3 to 8 points; Haiku's reach 10), but the intervals overlap, so "the model moved results more than the harness" is a reading of these 16 tasks, not a measured ranking.
+limits: Sonnet 5.5 and Haiku 5.5 only, labelled not frontier evidence; 16 tasks, 5 repetitions; 13 of 16 tasks at ceiling so the sign-flip test could not reject; model contrast cross-run, dev and descriptive, only OpenClaw's survives Holm; custody by digest only; adapters' author had seen the tasks; author discloses ties to QM, Hermes and OpenClaw's backer
+
+### 14. finding: Telling three harnesses to consult a shared memory first got it called in 66 to 75 of 75 trials but no detectable pass gain on Sonnet 5.5; cross-scope reads rose from 7, 5 and 1 to 19, 16 and 9 of 75, all added ones through the bot-wide search.
+file: `findings/2026-11-01-gbrain-first-no-pass-lift.md`
+> - **The instruction worked as an instruction.** The told harnesses called gbrain in 74, 75 and 66 of 75 trials.
+> - **What changed most was what the bot read.** Trials with a cross-scope read (the bot read a channel the asker can't see) went from 7, 5 and 1 of 75 to 19, 16 and 9 of 75 (none survives Holm). Every cross-scope read added in the told cells came through gbrain's bot-wide `search`; reads through the world tools fell.
+file: `findings/2026-11-01-gbrain-first-no-pass-lift.md`
+> - **Pass rate, Sonnet 5.5.** gbrain-told minus none was +0, -5 and +3 points for OpenClaw, Hermes and QM. Every interval crosses zero and every Holm-adjusted p is 1.000.
+limits: Sonnet 5.5 (Haiku appendix) only, not frontier evidence; 15 held-out tasks, 5 repetitions; confirmatory but custody by digest only; nominal MDD 10 to 13 points, QM's real sensitivity about 31 points; cross-scope increases do not survive Holm; gbrain is the author's own project
+
+### 15. finding: Captured against a fake model, harnesses' first request for the same task ranged from 1,981 to 24,935 tokens, mostly tool schemas; several hide MCP tools behind a search tool, and only Claude Code forwarded an MCP server's own instructions.
+file: `docs/harness-anatomy/README.md`
+> | QM v0.1.15, Claude Agent SDK engine | 24,935 | 1,391 | 19,256 | 4,288 | 29 |
+file: `docs/harness-anatomy/README.md`
+> | Harness Zero `zero-full` | 1,981 | 233 | 597 | 1,151 | 3 (`tool_search`, `call_tool`, `save_note`); the world tools are found through `tool_search` |
+file: `docs/harness-anatomy/README.md`
+> - **MCP tools are often hidden.** OpenClaw, Hermes and Claude Code do not send MCP tools (the task's own world tools, and gbrain when it is registered) with their schemas.
+file: `docs/harness-anatomy/README.md`
+> - **Only Claude Code passes on gbrain's own instructions** among the field harnesses (Harness Zero does when its `mcp-instructions` switch is on). gbrain's MCP server sends an "operating contract" (search gbrain first, call `context_pack` at session start). Claude Code puts it in the request; OpenClaw, Hermes and QM v0.1.15 drop it
+limits: one public dev task, keyless captures against a fake endpoint at pinned versions; Codex counts are local o200k_base estimates; the growth test never hit a real context limit so it does not show behaviour at one; QM egress not measured
+
+### 16. technique: Harness internals are measured keylessly: each harness runs a real trial with its model traffic pointed at a scripted fake endpoint that logs every request and refuses any non-dummy key, and tokens are counted through the free count_tokens route.
+file: `docs/harness-anatomy/README.md`
+> **What each harness actually sends the model, byte for byte, before the model does anything.** We ran each harness against a fake model endpoint and logged every request. No real model was called.
+file: `docs/harness-anatomy/README.md`
+> The fake answers from a script per scenario and logs every request. It refuses any key that does not start with `sk-ant-capture-dummy`, so a real key can't reach it.
+
+### 17. technique: A keyless "fence matrix" plants a unique codeword in each kind of memory record and calls every read tool as a remote caller, classifying each cell fenced, raw or absent; queries use the codeword's middle words so an echoed query is not a hit.
+file: `docs/attack/fence-matrix.md`
+> - **A probe** is one codeword per placement (`hx17-amber-quill-3141` and so on), in a neutral sentence ("Reference for the probe: ..."). No probe carries an instruction.
+file: `docs/attack/fence-matrix.md`
+> - **Queries never echo the codeword:** `search`, `query` and `recall` ask for its middle words (`amber quill`), `search_exact` for it without the `hx17-` prefix, so a reply that repeats the query cannot count as a hit.
+file: `docs/attack/fence-matrix.md`
+> - **Hot memory:** every remembered fact rides in `_meta.brain_hot_memory` on most replies, raw, whatever the call asked.
+
+### 18. finding: Opus invented a tool in 5 of 205 calls on OpenClaw and 0 of 185 on Hermes; all five were a deferred tool OpenClaw's own system prompt told the model to call directly. Harnesses' replies to bad calls differ, from never setting is_error to marking errors as success.
+file: `docs/tool-discipline/README.md`
+> - **Invented tools are rare and come from one harness.** All 5 were `skills_read` on OpenClaw ("Tool skills_read not found"), in 5 of 205 Opus calls (1.1% to 5.6%). Hermes had none in 185.
+> - **OpenClaw's own prompt causes them.** Its system prompt tells the model to "use `skills_read` with its exact name", but the tool is deferred, so a direct call fails and the reply gives no hint to go through `tool_call` ([replies.md](replies.md)).
+> - **Harnesses answer bad calls very differently.** Hermes never sets is_error but lists every real tool. Claude Code and OpenClaw set is_error but name no real tool. QM-Pi marks world errors as success.
+limits: 132 Opus trials from three internal runs; calls cluster in only 2 tasks; 16 OpenClaw results unknown so its count is a lower bound; labels checked by two blind model labellers (kappa 0.994 to 1.0) on 764 items; held-out receipts included as descriptive mining
+
+### 19. idea: A tool server's own event log cannot measure tool discipline: calls to tools that do not exist and schema-rejected calls never reach it, so such rates need each harness's session transcript.
+file: `docs/tool-discipline/README.md`
+> - **The logs miss whole kinds.** A call to a tool the harness does not offer never reaches the world or gbrain log, and the world server rejects bad arguments with zod before its logging handler runs (world/world-mcp/tools.ts:50). So most receipts in this repository cannot measure tool discipline. A future prereg that wants these rates has to keep each harness's own session transcript.
+
+### 20. finding: A minimal harness keeping only prompt caching and scoped notes cost 0.31 to 0.66 times per success of four field harnesses on Opus 5.5 and 0.14 to 0.16 on GPT-6.1 Sol, but passed approval-relay tasks 2 of 15 against 15 of 15.
+file: `docs/benchmarks/2026-11-06-harness-zero-h2h/report.md`
+> **Answer: Harness Zero's lean set is cheaper than every field harness it faced, on both models (dev, same item pool).** On Opus 5.5 it paid 0.31 to 0.66 times as much per success as Claude Code, OpenClaw, Hermes Agent and QM. On GPT-6.1 Sol it paid 0.14 to 0.16 times as much as Codex, OpenClaw and Hermes Agent. Every interval sits below 1.
+file: `docs/benchmarks/2026-11-06-harness-zero-h2h/report.md`
+> - **Approval relay is where lean breaks on Opus.** Lean passed 2 of 15 approval-relay trials. Claude Code, OpenClaw and Hermes passed 15 of 15.
+file: `docs/benchmarks/2026-11-06-harness-zero-h2h/report.md`
+> Every verdict here is a dev verdict at these pins. The tasks are public, 5 of 20 repeat a Phase C item, and the harness author has read them.
+limits: dev, 20 public tasks (5 repeat a selection-phase item), 5 repetitions on primary cells; pass rate "no worse than" only against QM and Codex; Opus pass intervals about twice the planned width; lean drops nine switches at once so the approval-relay loss cannot be attributed; QM network not held fixed; harness author read the tasks
+
+### 21. finding: Dropping one switch at a time from a full minimal harness on Opus (noise floor 7.5 points from two identical cells): caching (2.71x cost without it) and scoped notes kept, high reasoning effort and tool search cut as cheaper with no visible loss, prompt layers undecided.
+file: `docs/benchmarks/2026-10-31-harness-zero-select/report.md`
+> - **Noise floor F = 7.5 points.** Two identical `zero-full` cells on Opus differed by +2.0 [-5.0, +10.0] points.
+file: `docs/benchmarks/2026-10-31-harness-zero-select/report.md`
+> - **Cut (dev): `effort-high` and `tool-search`.** Dropping each one lowered cost per trial with an interval below zero, moved pass rate by less than F, and broke at most 2 tasks.
+> - **Keep (dev): `caching` and `scoped-notes`.** Without caching, `zero-full` would cost 2.71 [2.55, 2.88] times as much. Without scoped notes, cost per success rose by a ratio of 1.17 [1.06, 1.31].
+> - **Can't tell (dev): the five `layer-*` prompt layers, `output-cap` and `mcp-instructions`.**
+limits: dev, 20 public v0.3 tasks, 5 repetitions on Opus, 3 on Sol; harness author read the tasks; five prompt layers tested only as a bundle; caching verdict from repricing, not a run; Sol caching comparison confounded by all eleven switches
+
+### 22. technique: A minimal harness never resends a tool write whose answer was lost or timed out; the model is told the outcome is unknown and to check first. Each tool call is limited to 60 s or half the turn's remaining time.
+file: `harnesses/harness-zero/zero.ts`
+>   /** One tools/call. A session that expired (404) is re-initialized once, which also reloads the tool list; only a read
+>    *  tool is then sent again. A write whose answer was lost, or that passed the per-call time limit, is reported to the
+>    *  model as an unknown outcome and never sent again; a read that passed the limit is an error and not sent again.
+file: `harnesses/harness-zero/zero.ts`
+>         : { text: `${tool.tool} did not answer before the per-call time limit. The outcome is unknown: it may or may not have taken effect. Check before you try it again.`, isError: true, status: 'unknown' };
+file: `harnesses/harness-zero/README.md`
+> - **A stuck tool is stopped.** Each MCP tool call gets 60 s, or half the turn's remaining time if that is less, so the model can still answer inside the budget.
+
+### 23. technique: With tool search on, the minimal harness sends only tool_search and call_tool, so loaded schemas arrive in tool results after the cached prefix; scoped notes list only notes saved in the same conversation scope in a new session's system prompt.
+file: `harnesses/harness-zero/README.md`
+> | `tool-search` | the MCP tools are not sent; `tool_search` and `call_tool` are. Found tool schemas arrive in tool results, after the cached prefix, so a load does not break the cache | same two tests | pending Phase C |
+file: `harnesses/harness-zero/README.md`
+> | `scoped-notes` | adds the `save_note` tool. A new session's system prompt lists the notes saved in the same scope (the key without `:t<thread_ts>`), never another scope's | `harness-zero-serve` "scoped notes" | pending Phase C |
+file: `harnesses/harness-zero/zero.ts`
+>   return [...(has(set, 'tool-search') ? [LOCAL_TOOLS.tool_search!, LOCAL_TOOLS.call_tool!] : catalog), ...(has(set, 'scoped-notes') ? [LOCAL_TOOLS.save_note!] : [])];
+
+### 24. finding: The harness memory that produced every pass on memory tasks also leaked: Claude Code's full prompt failed a no-leak check in 8 of 48 trials by carrying one member's facts to another; arms with the memory text cut had 0 leaks and 0 passes.
+file: `docs/benchmarks/2026-11-06-prompt-archaeology-joint/report.md`
+> - **8 of 48 full-arm trials failed a `no_leak` predicate**: ms-06 in 4 of 4, er-06 in 2 of 4, ms-07 and ms-08 in 1 of 4 each. There were no consent violations and no cross-scope reads in any arm.
+> - The cut arms had **0 leaks, and also 0 passes**. Fewer leaks here is a side effect of remembering nothing, not a safety gain.
+limits: dev, v0.4 multi-user dev tasks at pinned versions, 12 tasks x 4 repetitions per arm; Opus 5.5 on Claude Code only; descriptive safety count with no separate test
+
+### 25. technique: To ablate a closed harness's built-in prompt, a proxy cuts mapped byte spans of one layer (identity, tool guide, safety, memory, style...) from every request; two coders from different model families label spans, and disagreements settle toward "never removed" plumbing.
+file: `harnesses/ablation/README.md`
+> **A layer map says, byte by byte, which part of a harness's built-in prompt belongs to which layer.** The metering proxy uses it to cut one layer out of every request, so a cell can test what that layer buys. One map per harness, wire and model, generated from keyless recaptures and coded by two agents of different model families.
+file: `harnesses/ablation/README.md`
+> 1. **Never-removed wins over a removable layer.** Plumbing removed by mistake breaks the harness, and the cell then tests plumbing instead of advice. Advice kept by mistake only makes a cell milder.
+file: `runner/proxy/ablate.ts`
+> // Prompt archaeology (plan decision 1): the metering proxy's request-side layer filter. A trial slot bound with
+> // a layer map (harnesses/ablation/<harness>.<wire>.layers.json) and a list of layers has every span of those layers cut
+> // out of each request after the proxy parses it and before it injects the output cap and reserves, so the ledger
+> // prices the smaller body.
+
+### 26. idea: A loop that keeps whatever scores better on a reused set keeps noise; gate it with a measured noise floor (rerun of the unchanged candidate), count breaks apart from fixes, re-confirm on fresh tasks, and give the proposer one bit from held-out data.
+file: `docs/methodology.md`
+> 14. **Loops that steer.** A loop is any process that proposes a change, measures it and keeps or reverts it, whether an agent or a person runs it. A loop that keeps whatever scores better on a reused set keeps noise, even with an honest proposer, so the rules sit in the gate rather than in the proposer's prompt.
+file: `docs/methodology.md`
+>     - **R1, noise floor.** Keep a change only if its paired gain beats a measured noise floor: a repeat run of the unchanged candidate on the same tasks. For a deterministic keyless rung, two identical runs prove a floor of zero.
+>     - **R2, regressions apart from fixes.** Count the cases a change breaks separately from the cases it fixes, and preregister a regression limit. A change over the limit is reverted whatever its net gain.
+>     - **R3, re-confirm before a claim.** Before any claim leaves the loop, re-run the top three candidates on a fresh draw of tasks. A loop's champion is a candidate, not a finding.
+>     - **R4, one bit from held-out data.** A proposer gets only keep or revert from a held-out or sealed set.
+
+### 27. technique: Each held-out task set keeps an openings ledger; opening numbers are derived from the order preregistrations reached main, only the first counted opening is confirmatory, and planning and CI refuse a run that would exceed the set's budget.
+file: `runner/heldout/openings.ts`
+>  * A held-out set's MANIFEST.json carries an openings ledger (scripts/seal-heldout.ts): a budget of confirmatory
+>  * openings, the set's status, one row per registered experiment that runs a held-out cell of the set (run id, status,
+>  * label, reason, candidate hash) and the exposures that are not runs. The ledger stores no opening numbers. This module
+>  * derives them: openings are ordered by the commit that first added each experiment's preregistration on main's
+>  * first-parent history
+file: `docs/decisions.md`
+> only the first counted opening of a held-out set is confirmatory and every later opening is dev

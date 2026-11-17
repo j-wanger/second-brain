@@ -3,7 +3,8 @@ repo: google__elephant-goldfish-model
 url: https://github.com/google/elephant-goldfish-model
 commit: 41bb0390caea70728cc2656f3f84fe9920122ce6
 studied: 2026-11-16
-files_read: [README.md, AGENTS.md, TESTING.md, docs/designs/architecture.md, docs/designs/review.md, docs/harnesses.md, docs/claude.md, skills/egm-review-loop/SKILL.md, skills/egm-resolve/SKILL.md, skills/egm-review/test_scenarios.yaml, skills/egm-bootstrap/SKILL.md, agents/synthesizer.md, .claude-plugin/agents/zoom_out.md, tests/unit/test_skill_load_limits.py, tests/unit/test_scenario_coverage.py, tests/integration/test_claude.py, tests/integration/opencode_native_probe.py, tests/integration/copilot_controlled_probe.py]
+files_read: [README.md, AGENTS.md, TESTING.md, docs/designs/architecture.md, docs/designs/review.md, docs/harnesses.md, docs/claude.md, skills/egm-review-loop/SKILL.md, skills/egm-resolve/SKILL.md, skills/egm-review/test_scenarios.yaml, skills/egm-bootstrap/SKILL.md, agents/synthesizer.md, .claude-plugin/agents/zoom_out.md, tests/unit/test_skill_load_limits.py, tests/unit/test_scenario_coverage.py, tests/integration/test_claude.py, tests/integration/opencode_native_probe.py, tests/integration/copilot_controlled_probe.py, docs/designs/bootstrap.md, docs/designs/synthesizer.md, docs/designs/drift_report.md, docs/designs/ask.md, docs/designs/draft.md, docs/designs/brainstorm.md, docs/designs/multi_harness_support.md, docs/designs/additional-harnesses.md, docs/verification/skill-discovery-316.md, docs/muse.md, docs/cursor.md, docs/copilot.md, docs/codex.md, docs/faq.md, skills/egm-review/SKILL.md, skills/egm-brainstorm/SKILL.md, skills/egm-drift-report/SKILL.md, skills/egm-review-loop/TEST.md, agents/comprehension.md, agents/synthesizer.md, agents/codebase_details.md, agents/design_critic.md, agents/style.md, agents/inventive_catalyst.md, resources/execution_instructions.md]
+deepened: 2026-11-16
 ---
 A cross-harness agent plugin (skills plus reviewer persona prompts) for spec-driven development: a long-context "elephant" agent drafts design docs with the user, and fresh-context "goldfish" subagents review them against rubrics; it includes isolation probes and a recorded per-harness test log.
 
@@ -141,3 +142,162 @@ file: `TESTING.md`
 > blocks.
 file: `TESTING.md`
 > required evidence, record that boundary and leave the affected checks open.
+
+### 11. technique: The comprehension reviewer must first paraphrase what the document proposes; a section it cannot paraphrase is a Blocker and a wrong paraphrase is a finding, and the orchestrator skips the synthesizer for it so the author sees the paraphrase.
+file: `agents/comprehension.md`
+> 1. **Paraphrase First**: In your own words, write what the document proposes and how the existing system works, as the document describes it. If you cannot write a paraphrase of a section, report that section as a 🔴 Blocker. A list of undefined terms does not find a document whose terms are all defined but whose parts do not connect. The paraphrase does.
+file: `agents/comprehension.md`
+> The author compares it with the intent. A wrong paraphrase is a finding.
+file: `skills/egm-review/SKILL.md`
+> 1.  **Spawn the Reviewer Directly**: Spawn the `egm-comprehension` subagent
+>     at `agents/comprehension.md` on `FeatureRange` & `DetailedRange` with no
+>     document standard. Do not use the synthesizer: its report keeps only
+>     findings, and the author must see the paraphrase.
+
+### 12. technique: Reviewer persona prompts carry explicit false-positive exclusions: planned files are not missing references, general engineering terms are not undefined jargon, and a reviewer with nothing real to report says so instead of manufacturing findings.
+file: `agents/codebase_details.md`
+> **Proposed files are not findings.** An implementation plan lists files it will create. Their absence is not a defect. Apply Non-Existent References only to items the document says exist now.
+file: `agents/comprehension.md`
+> You do not know **this project**. You do know software. Flag a term only when it is specific to this project, team, or design and is not defined. Do not flag general engineering terms.
+file: `agents/inventive_catalyst.md`
+> If the architecture is already balanced and no true compromise is being accepted, explicitly output "No false compromise detected" rather than manufacturing speculative transforms.
+
+### 13. technique: The document is split at a standard header into a feature range and a detailed range, and each range goes to a different reviewer set, so every reviewer audits only the part its lens applies to; the drafting skill writes that header so the split needs no manual line ranges.
+file: `skills/egm-review/SKILL.md`
+> 3.  **Discover Split Boundary**: Scan for the primary dividing header `##
+>     Detailed Implementation Plan` (or standard synonyms: `## Implementation
+>     Plan`, `## Work Breakdown`, `## Implementation Steps`).
+file: `docs/designs/draft.md`
+> 2.  **Detailed Range (`DetailedRange`)**: From `## Detailed Implementation Plan`
+>     to EOF. Contains file targets, schemas, and test plans. Audited by the
+>     **Implementation Readiness Reviewer** (`egm-implementation-readiness`) and
+>     **Codebase Details Auditor** (`egm-codebase-details`).
+file: `docs/designs/draft.md`
+> Standardizing on the `## Detailed Implementation Plan` header allows automated
+> boundary discovery without requiring manual line range configuration.
+
+### 14. technique: The synthesizer may run two independent instances (A and B) of each requested reviewer and merge their findings, to raise recall against the run-to-run variance of sampled reviewers.
+file: `agents/synthesizer.md`
+> 1. **Subagent Spawning**: Launch the requested subagents in the `Reviewers` list (optionally launching two independent instances, A and B, for each reviewer to maximize finding recall and eliminate non-deterministic evaluation gaps).
+file: `docs/designs/synthesizer.md`
+> *   **Redundant Subagent Spawning (A/B Sampling)**: Launches two independent
+>     instances of each requested reviewer (e.g., `Hostile Design Critic A` and
+>     `Hostile Design Critic B`) to maximize finding recall and eliminate
+>     non-deterministic evaluation gaps.
+
+### 15. technique: Fresh-context reviewers get the target's linked local files automatically, but links outside the working directory and URLs need human approval, and approved URL pages are saved as local files because some reviewers cannot open URLs.
+file: `skills/egm-review/SKILL.md`
+> outside the working directory or is a URL, list those links in chat as
+>     regular text, ask which to include, and end your turn; if no one can
+>     answer, as in a headless run, leave them all out and keep going. Add only
+>     approved ones and tell the user which were left out. Some reviewers cannot
+>     open URLs, so save the raw page of each URL in `GoldfishContext` as a new
+>     file in the working directory (or your harness's artifact directory) and
+>     pass its absolute path instead.
+
+### 16. instance: Codebase-documentation scouts read at most 50,000 bytes per directory and 300 lines per file, in priority order (interfaces, entry points, sources; tests ignored), and return JSON summaries so the orchestrator never holds raw code (unmeasured)
+file: `docs/designs/bootstrap.md`
+>     *   **Scout File Constraints**: The scout caps total data read per directory
+>         at **50,000 bytes** to prevent context window bloat. Implementation
+>         and schema files (e.g. `.cc`, `.py`, `.java`, `.go`, `.rs`, `.ts`) are
+>         read up to a maximum of **300 lines** per file.
+file: `docs/designs/bootstrap.md`
+>     *   *Subagent Isolation vs. Direct File Reading*: Offloading file-level
+>         reading to specialized `goldfish-explorer` scouts keeps the
+>         Sub-Orchestrator's context window compact, as it only receives
+>         structured JSON summaries rather than raw code files. This reduces token
+>         overhead at the cost of subagent startup latency.
+file: `docs/designs/bootstrap.md`
+> 2.  **Parent Context Propagation**: When the Sub-Orchestrator processes parent
+>     directory `P`, it propagates the compiled interface summaries of its child
+>     subdirectories as prompt context when invoking the parent's
+>     `goldfish-explorer` scout.
+
+### 17. instance: Parallel agents writing into a shared human-edited workspace confine generated text to sentinel-marked blocks, run no version-control commands, and keep scratch state in per-agent private directories (unmeasured)
+file: `docs/designs/bootstrap.md`
+> *   **Idempotent Sentinel-Block Upserting**: Guarantee zero loss of human
+>     operational documentation on existing `README.md` files by encapsulating
+>     auto-generated DNC contracts inside explicit HTML sentinel markers
+file: `docs/designs/bootstrap.md`
+> *   **VCS Isolation**: Sub-Orchestrator workers and explorers must perform no
+>     version control commands (e.g. `git add`, `git commit`). All filesystem
+>     changes are written locally.
+file: `docs/designs/bootstrap.md`
+> *   **Temporary File Isolation**: Parallel workers sharing the workspace must
+>     perform all status tracking, check-pointing, and log writing in independent,
+>     worker-specific directories
+
+### 18. instance: A help skill that runs with write tools in the main context reads only file names and two header lines from workspace artifacts, to limit planted-instruction exposure, and treats artifact presence as a hint, reporting an unknown stage rather than guessing (unmeasured)
+file: `docs/designs/ask.md`
+> *   **Instructions planted in workspace files.** Text inside a review report
+>     could be read as instructions while write tools are present. Mitigation:
+>     from the workspace, the skill reads only file names and the `Status:` and
+>     `**Target:**` lines of one report.
+file: `docs/designs/ask.md`
+> File presence is a stage hint, not evidence that a workflow completed. A review
+> report may be partial or left over from an earlier run. If the files do not
+> establish the stage for the current target, the skill reports the stage as
+> unknown, lists the artifacts it saw, and asks the user which run or target they
+> mean.
+
+### 19. technique: A drift-report skill compares each design doc against the current code one document at a time, reports only divergences in four categories, and asks the user to add explicit code links so later scans are cheaper; stale docs mislead later agents.
+file: `skills/egm-drift-report/SKILL.md`
+> the doc. Prompt the user to add missing links to the document to make
+>         future detection cheaper.
+file: `skills/egm-drift-report/SKILL.md`
+> -   Read files liberally to ensure you are looking at the current state
+>         of the code, not relying on memory.
+>     -   Process the files sequentially to ensure the tool output buffer doesn't
+>         overflow.
+file: `docs/designs/drift_report.md`
+> When a human or
+>     AI agent consults an outdated spec to design a new feature, they make flawed
+>     assumptions that lead to broken implementations.
+
+### 20. technique: Interactive skills carry an anti-sycophancy block (stress-test by default, critique first, banned praise adjectives and apologies), and brainstorming must not spawn critics until the user confirms a 2-3 sentence anchored hypothesis.
+file: `skills/egm-brainstorm/SKILL.md`
+> 5.  **Default to Stress-Testing**: Never agree by default. Your primary
+>     directive is to stress-test ideas, strategies, and opinions. Find the
+>     weakest points, edge cases, and blind spots before affirming anything.
+file: `skills/egm-brainstorm/SKILL.md`
+> 12. **Banned Apologies**: You MUST NOT output polite apologies (e.g., "I
+>     apologize," "I am sorry," "Forgive me") when challenged or corrected.
+>     Instead, outline the corrected technical logic or trade-offs directly.
+file: `docs/designs/brainstorm.md`
+> *   Constructs a 2-3 sentence anchored hypothesis and requires explicit human
+>     approval before spawning the subagent swarm.
+
+### 21. finding: Shortening skill descriptions changed Codex CLI 0.166.0 automatic skill selection across nine prompts: three cases improved, but setup loaded extra skills and a custom review panel was missed; Claude Code 2.1.319 invoked no EGM skill, as its explicit-invocation policy requires.
+file: `docs/verification/skill-discovery-316.md`
+> Codex CLI 0.166.0 used one temporary EGM marketplace at a time. Selection
+> required a successful read of the installed skill file. Global skills were
+> still available. Each prompt asked for read-only work and disallowed
+> starting reviewers. The candidate improved three cases but also loaded
+> extra skills for setup and missed the custom review panel. Repeat those two
+> cases before deciding whether to retain the shorter descriptions.
+file: `docs/verification/skill-discovery-316.md`
+> Claude Code 2.1.319 with Sonnet 5.5 loaded one generated EGM package per
+> session. Both packages listed all seven EGM skills, and neither returned
+> an EGM Skill tool invocation for any of the nine prompts. This matches
+> the explicit invocation policy in both versions.
+limits: one fresh session and one run per case; two cases flagged for repetition; the description changes were withdrawn; the Claude probe did not exercise explicit invocation or full workflows.
+
+### 22. finding: Reviewer read-only declarations did not carry across hosts: Cursor CLI 2026.10.01's loader gave default permissions to `readonly: true` until `permissionMode` was added, and Muse 1.4.14 ignores Claude tool allowlists and rejected named reviewer spawns; the repo requires a negative mutation probe, not a prompt.
+file: `docs/cursor.md`
+> The selected CLI reference is `2026.10.01-e373342`, inspected on 2026-10-24.
+file: `docs/cursor.md`
+> one active rule in the relocated package. Initially, `readonly: true` alone
+> registered default permissions. The added `permissionMode` field corrects that result.
+> These are native parsing results, not interactive installation or runtime evidence.
+file: `docs/muse.md`
+> every agent tool projection is unsupported: Claude tool allowlists do not
+> restrict Muse reviewers, so do not assume reviewers are read-only.
+file: `docs/muse.md`
+> On Muse 1.4.14 the named `egm/egm-*`
+> definitions report `trusted_enabled` in the plugin inventory but spawning
+> one is rejected (`agent_definition_unavailable`), so the general-purpose
+> fallback is the working path in practice.
+file: `docs/designs/multi_harness_support.md`
+> * Effective child permissions and a negative probe showing mutation attempts
+>   are blocked. A prompt asking for read-only behavior is insufficient.
+limits: the Cursor result is offline loader parsing, not runtime enforcement, and does not identify the tested EGM commit; the Muse end-to-end run was headless with approvals simulated up front.

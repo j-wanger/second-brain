@@ -3,7 +3,8 @@ repo: facebookresearch__swe-sweep
 url: https://github.com/facebookresearch/swe-sweep
 commit: 5968c69a4f6407fc50d3c5e7e0601a46960c4e0d
 studied: 2026-11-16
-files_read: [README.md, tasks/README.md, docs/ai/plans/evaluator-deduplication.md, src/swesweep/scoring.py, tasks/swe-sweep__ruff/instruction.md, tasks/swe-sweep__ruff/task.toml, tasks/swe-sweep__ruff/agent/mini_swe_agent.yaml, tasks/swe-sweep__ruff/tests/shared/swesweep_grade.py]
+files_read: [README.md, tasks/README.md, docs/ai/plans/evaluator-deduplication.md, src/swesweep/scoring.py, tasks/swe-sweep__ruff/instruction.md, tasks/swe-sweep__ruff/task.toml, tasks/swe-sweep__ruff/agent/mini_swe_agent.yaml, tasks/swe-sweep__ruff/tests/shared/swesweep_grade.py, src/swesweep/patch_agent.py, src/swesweep/cli.py, src/swesweep/constants.py, tasks/score.py, tasks/check_shared.py, tasks/swe-sweep__ruff/tests/test.sh, tasks/swe-sweep__ruff/solution/solve.sh, tasks/swe-sweep__ruff/environment/Dockerfile, tasks/swe-sweep__ruff/tests/Dockerfile, tasks/swe-sweep__ruff/tests/swesweep_eval.json, tasks/swe-sweep__ruff/tests/shared/swesweep_eval/eval/suites/concrete/reproduction_evaluation.py, tasks/swe-sweep__ruff/tests/shared/swesweep_eval/eval/suites/utils/evaluation.py, tasks/swe-sweep__ruff/tests/shared/swesweep_eval/eval/suites/base.py, tasks/swe-sweep__ruff/tests/shared/swesweep_eval/eval/runner_config.py, tasks/swe-sweep__ruff/tests/shared/swesweep_eval/eval/repository.py, tasks/swe-sweep__ruff/tests/shared/swesweep_eval/eval/suites/concrete/cargo_snapshot.py, tasks/swe-sweep__ruff/tests/shared/swesweep_eval/eval/suites/utils/managed.py, tasks/swe-sweep__ruff/tests/shared/swesweep_eval/infra/container_session.py, tasks/swe-sweep__ruff/tests/shared/swesweep_eval/eval/suites/utils/compiled.py, tasks/swe-sweep__ruff/tests/shared/swesweep_eval/eval/suites/concrete/pytest_evaluation.py, tasks/swe-sweep__arrow/instruction.md]
+deepened: 2026-11-16
 ---
 SWE-sweep is a benchmark (packaged as Harbor tasks) where a coding agent gets a large real repository at a bug-dense commit, no hint, and up to 12 hours to find and fix as many bugs as it can; each bug has a hidden test patch. Useful as a design for grading open-ended, long-horizon agent work.
 
@@ -79,3 +80,44 @@ file: `tasks/README.md`
 > (4,068 bugs over
 > the 100 tasks)
 limits: a stated limitation of this Harbor port; no measure of how often agents exploit it
+
+### 9. technique: The grader never counts "no tests ran" as a pass: a non-zero exit with no reported case, or a test filter that matches nothing, marks the run as an error
+file: `tasks/swe-sweep__ruff/tests/shared/swesweep_eval/eval/suites/concrete/cargo_snapshot.py`
+>             # rc != 0 with no case reported means it never got to running: a compile
+>             # error, or a panic that took the harness with it.
+>             if r.returncode != 0 and seen == 0:
+>                 error = True
+>             # A filter that matches nothing is not a pass either — the patch names a
+>             # module the crate does not have, so nothing was graded.
+>             if seen == 0 and r.returncode == 0:
+>                 error = True
+
+### 10. technique: Grader console logs are kept under a budget: each invocation is clipped to head plus tail with a cut count, and once the eval-wide budget is spent later logs keep only the last 2000 characters, always flagged truncated
+file: `tasks/swe-sweep__ruff/tests/shared/swesweep_eval/eval/suites/utils/evaluation.py`
+>     We keep the console text because it is often the only diagnostic, but a broken build
+>     or a mass regression can make the suite dump without limit — and the verdict travels
+>     as one JSON. So each invocation is capped (head + tail, the informative ends) and the
+>     whole eval has a budget; past it, later invocations keep only a short tail. Anything
+>     capped is flagged ``truncated``, so a cut log can never be mistaken for the whole."""
+file: `tasks/swe-sweep__ruff/tests/shared/swesweep_eval/eval/suites/utils/evaluation.py`
+> OVER_BUDGET_TAIL = 2000
+
+### 11. technique: Repo-specific test-deselecting flags are applied only to the visible regression suite, never to the targeted hidden-test runs, so no flag can deselect the test that proves a bug
+file: `tasks/swe-sweep__ruff/tests/shared/swesweep_eval/eval/suites/concrete/pytest_evaluation.py`
+>     ``suite_args`` reach ``run_all`` only, never ``run_selected``: a flag that
+>     deselects tests must not be able to deselect the test that proves a bug."""
+
+### 12. technique: Snapshot tests are made an oracle by disabling snapshot auto-update in the grading image, so drifted output fails instead of being silently recorded as the new expectation
+file: `tasks/swe-sweep__ruff/environment/Dockerfile`
+> # INSTA_UPDATE=no is what makes the snapshots an oracle rather than a record. `insta`
+> # defaults to writing a `.snap.new` beside a mismatch; with `no` it only reports, so a
+> # rule whose diagnostics have drifted fails instead of quietly recording the drift.
+file: `tasks/swe-sweep__ruff/environment/Dockerfile`
+> ENV INSTA_UPDATE=no
+
+### 13. technique: The grade script tells harness failure apart from agent output: in the verifier image a missing patch is a harness failure, not an empty diff, and a missing interpreter writes reward 0 with grader_failed 1
+file: `tasks/swe-sweep__ruff/tests/test.sh`
+> # Only the verifier image (tests/Dockerfile) has this interpreter: tell the grader it is
+> # in a verifier sandbox, where a missing patch is a harness failure, not an empty diff.
+file: `tasks/swe-sweep__ruff/tests/test.sh`
+>   printf '{"reward": 0.0, "grader_failed": 1.0}\n' > /logs/verifier/reward.json

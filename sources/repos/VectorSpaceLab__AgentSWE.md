@@ -3,7 +3,8 @@ repo: VectorSpaceLab__AgentSWE
 url: https://github.com/VectorSpaceLab/AgentSWE
 commit: 6643c7398b2d7dd58b32b6a3a829e564ab68a23f
 studied: 2026-11-16
-files_read: [README.md, docs/DESIGN.md, docs/EQUIVALENCE.md, profiles/README.md, broker/README.md, broker/agentswe_broker/request_ledger.py, tasks/creation/repository-bug-repair/benchmark/evaluator/eval_prompt.md, tasks/creation/repository-bug-repair/benchmark/evaluator/rubric.md, tasks/creation/web-research-report/benchmark/REPAIR_NOTES.md, tasks/creation/desktop-gui-automation/benchmark/REPAIR_NOTES.md]
+files_read: [README.md, docs/DESIGN.md, docs/EQUIVALENCE.md, profiles/README.md, broker/README.md, broker/agentswe_broker/request_ledger.py, tasks/creation/repository-bug-repair/benchmark/evaluator/eval_prompt.md, tasks/creation/repository-bug-repair/benchmark/evaluator/rubric.md, tasks/creation/web-research-report/benchmark/REPAIR_NOTES.md, tasks/creation/desktop-gui-automation/benchmark/REPAIR_NOTES.md, tasks/editing/openhands-effect-recovery/tree/evaluator/infra_classification.md, builders/codex/README.md, tasks/optimization/terminalbench/benchmark/meta/reference_baseline.md, tasks/optimization/tau3-retail/benchmark/meta/reference_baseline.md, tasks/optimization/osworld/benchmark/meta/reference_baseline.md, runners/editing/control/presubmit_validator.py, runners/editing/control/execution_scoring.py, runners/editing/control/execution_contract.py, runners/editing/control/result_judge.py, runners/editing/control/compact_deeptutor_judge_input.py, tools/verify_judge_inputs.py, tasks/creation/scientific-pdf-translation/benchmark/REPAIR_NOTES.md, tasks/creation/authorized-vulnerability-validation/benchmark/REPAIR_NOTES.md, tasks/creation/document-to-editable-pptx/benchmark/REPAIR_NOTES.md, tasks/creation/document-to-editable-pptx/adapter/builder-template/strategy_a.md, tasks/creation/document-to-editable-pptx/adapter/builder-template/strategy_b.md, tasks/creation/document-to-editable-pptx/adapter/one_stop.py, tasks/editing/deeptutor-adaptive-remediation/tree/meta/agentloop_probe_report_20260902.md, tasks/editing/deeptutor-adaptive-remediation/tree/agentloop/run_hidden.py, tasks/editing/openwiki-change-impact/tree/meta/openwiki_runtime_blocker_closure_20260903.md, tasks/editing/claude-policy-provenance/tree/meta/claude_one_stop_formal_orchestration_20260903.md, tasks/editing/dyad-acceptance-driven/tree/meta/dyad_acceptance_surface_repair_2026-09-03.md, tasks/creation/repository-bug-repair/benchmark/meta/construction_report.md, tasks/creation/repository-bug-repair/adapter/eval-template/solution/run_eval.py, docs/ENV.md]
+deepened: 2026-11-16
 ---
 AgentSWE is a benchmark (with its harness) for "agent software engineering": a coding agent receives a natural-language commission to create, edit or optimize an agent, and the agent it delivers is frozen and scored on held-out cases.
 
@@ -75,3 +76,119 @@ file: `profiles/README.md`
 file: `profiles/README.md`
 > thousand tokens, which flash at effort `high` spends on reasoning. This applies only when no profile is set and you
 limits: smoke runs only, with deepseek-flash as the runtime when no profile is set; "about 40%", no sample size stated.
+
+### 8. finding: Harness tool surface silently differs by model: in Codex either multi-agent switch alone still exposed `spawn_agent` (extra rollouts, invalid runs), and a model without a catalog entry got no `apply_patch`, the tool gap of the paper's non-GPT builders
+file: `builders/codex/README.md`
+> Both multi-agent switches are mandatory: the catalog's `multi_agent_version = null` removes the v2
+> collaboration tools and the TOML switch removes `multi_agent_v1`; either alone still exposes
+> `spawn_agent` (measured), which yields extra rollouts and invalid runs. Without a catalog entry Codex
+> silently falls back to generic metadata with **no `apply_patch`** — the tool gap of the paper's
+> non-GPT Editing/Optimization builders.
+file: `builders/codex/README.md`
+> * Cloned entries keep `gpt-5.5`'s `base_instructions` ("based on GPT-5"), as in Lite: every builder
+>   gets the same Codex system prompt. This is deliberate and must be stated with results.
+limits: Codex 0.144.1 only; "measured" with no counts given.
+
+### 9. technique: Every executed case is classified infrastructure_invalid, unresolved, candidate_zero or scoreable; a candidate zero needs evaluator-observed, hashed attribution evidence, and only scoreable or candidate_zero outcomes consume a submission round
+file: `runners/editing/control/execution_contract.py`
+>     infra = infrastructure_reason(record)
+>     if infra:
+>         return verdict("infrastructure_invalid", infra)
+file: `runners/editing/control/execution_contract.py`
+>         valid = classification in {"scoreable", "candidate_zero"}
+file: `runners/editing/control/execution_contract.py`
+>                 "contract_valid": valid, "round_consumed": valid,
+file: `runners/editing/control/execution_contract.py`
+>             return verdict("unresolved", "Candidate fatal gate has no concrete attribution evidence")
+file: `tasks/editing/openhands-effect-recovery/tree/evaluator/infra_classification.md`
+> No static self-test, syntax smoke, native Vitest score, or empty broker stats may
+> be reported as a successful Agent-loop Result.
+
+### 10. technique: Budget exhaustion is attributed by scope: exhausting a disclosed per-case call/token budget is a candidate policy violation, exhausting a shared suite budget is infrastructure error; an agent that ran but made zero successful calls is a candidate failure
+file: `tasks/editing/deeptutor-adaptive-remediation/tree/agentloop/run_hidden.py`
+>         if (launcher.get("broker_after") or {}).get("budget_scope") == "case-context/v1":
+>             return "candidate_policy_violation", "actual case exhausted its disclosed model-call/token budget"
+>         return "broker_infrastructure_error", "legacy evaluator broker budget was exceeded during the case"
+>     if broker_delta is not None and broker_delta.get("successful_calls", 0) == 0:
+>         return "candidate_agent_failure", "executed lower agent made no successful call while broker statistics show no infrastructure failure"
+file: `tasks/editing/deeptutor-adaptive-remediation/tree/meta/agentloop_probe_report_20260902.md`
+>   - Treats broker budget exhaustion as `broker_infrastructure_error`; this
+>     guard was added after the first probe exposed a shared-suite budget edge.
+
+### 11. technique: Hidden cases run only after an immutable freeze: each case gets a fresh writable copy of the frozen agent, and the hidden broker must start with zero calls under the locked model and effort, with per-case broker-stat deltas recorded
+file: `tasks/editing/deeptutor-adaptive-remediation/tree/agentloop/run_hidden.py`
+> This runner deliberately does not manufacture ``not_run`` records.  Each case
+> gets a fresh writable copy of the frozen Candidate tree, a fresh DeepTutor
+> runtime/output directory, and an evaluator-owned broker-stats delta.  A
+file: `tasks/editing/deeptutor-adaptive-remediation/tree/agentloop/run_hidden.py`
+>     if any(_number(suite_before_view.get(key)) != 0 for key in ("calls", "successful_calls", "failures", "provider_failures")):
+>         raise RuntimeError("hidden execution requires a fresh zero-call evaluator broker")
+
+### 12. technique: An LLM-judge score is bound to a hash of its inputs, judge source, model and effort; a scoring directory allows one invocation, reuses a completed response and refuses to resample an interrupted one
+file: `runners/editing/control/execution_scoring.py`
+> artifact validation and sanitizing the private oracle/trajectory. A scoring
+> directory is immutable by input identity and may make at most one invocation.
+file: `runners/editing/control/execution_scoring.py`
+>         identity = {"case_id": case_id, "candidate_digest": candidate_digest,
+>                     "execution_record": execution_record, "inputs": manifest,
+>                     "judge_source_digest": file_digest(RESULT_JUDGE),
+>                     "model": "deepseek-flash", "effort": "max"}
+file: `runners/editing/control/execution_scoring.py`
+>             return result("unresolved", "prior scoring attempt requires recovery; no completed response will be resampled")
+
+### 13. technique: Judge resampling policy: retry only connect timeouts and HTTP 429/502/503/504 (at most 4 attempts); never resample uncertain deliveries; resample once only for a provider-complete but truncated or unparseable answer; schema-disagreeing valid JSON is judged
+file: `runners/editing/control/result_judge.py`
+>     if not 0 < timeout <= 2400 or not 1 <= max_attempts <= 4:
+file: `runners/editing/control/result_judge.py`
+>             if response.status_code not in {429, 502, 503, 504}:
+file: `runners/editing/control/result_judge.py`
+>             # A read timeout/disconnect can follow server-side completion. Do
+>             # not resample an unobserved result; retain the uncertain attempt.
+file: `runners/editing/control/result_judge.py`
+>     Fires only on a response the provider itself called terminal and complete.
+>     It never fires on a valid, self-closing JSON object: that is a schema
+>     DISAGREEMENT, which must be judged and recorded, never resampled.  Every
+
+### 14. technique: The judge's total is recomputed from its dimension scores when only its arithmetic is wrong (the repair is recorded), and an evidence-backed per-case score ceiling rejects any total above it
+file: `runners/editing/control/result_judge.py`
+>             # Every component is valid and only the model's addition disagrees. The total
+>             # is derived from the components, so it is recomputed and the repair recorded
+file: `runners/editing/control/result_judge.py`
+>         errors.append(f"result_score exceeds evidenced task-local ceiling {score_cap}")
+file: `runners/editing/control/result_judge.py`
+>             raise ValueError("determinate score cap condition requires evidence references")
+
+### 15. technique: Judge context-overflow fallback: full prompt first; on an overflow HTTP 400, one reduced prompt under a 900,000-token estimate (dedupe repeated values, mark binaries, mark non-deliverable files), with a receipt; still too large is infrastructure error
+file: `tasks/creation/repository-bug-repair/adapter/eval-template/solution/run_eval.py`
+> #   reduce, in order, re-estimating after each step and stopping once the estimate fits the budget:
+> #     (i)   repeated harness sub-values -> a reference to the copy kept (lossless);
+> #     (ii)  binary files (a NUL byte or invalid UTF-8) -> a path/size/sha256 marker;
+> #     (iii) files that are neither final artifacts nor listed in run_report.json -> the same marker.
+> #   still too large (or nothing to reduce): the case stays an infrastructure error, as without the fallback.
+file: `docs/ENV.md`
+>   - the provider answers HTTP 400 with no message, and an upper estimate of the prompt is above 900,000 tokens.
+>     The estimate counts each control character (NUL included) as 1 token, each non-ASCII character as 1 token per
+>     UTF-8 byte, and each other character as 0.8 tokens. It counts typical prompts 2 to 4 times high.
+
+### 16. technique: The builder agent's dev loop is a tool: `submit_dev_candidate` snapshots the workspace, runs the public cases asynchronously, returns evaluator feedback; identical digests do not consume a round, and passing does not auto-freeze
+file: `tasks/creation/document-to-editable-pptx/adapter/one_stop.py`
+> It atomically snapshots the candidate and immediately returns a submission ID while
+> isolated Harbor Candidate and Eval Jobs run on `dev_001` and `dev_002`. Check it with:
+file: `tasks/creation/document-to-editable-pptx/adapter/one_stop.py`
+> this same conversation. Identical digests are idempotent and do not consume another
+> round. Only one evaluation may be active at a time.
+file: `tasks/creation/document-to-editable-pptx/adapter/one_stop.py`
+> Passing the two public dev cases is feedback, not an instruction to stop. The
+> controller does not freeze automatically after a passing submission: continue
+
+### 17. technique: Selectable strategy priors are appended to the builder prompt: A gives an architecture prior (staged pipeline, validation, repair loop); B makes the builder write its own synthetic cases, run its agent through the evaluator's model transport and judge outputs itself
+file: `tasks/creation/document-to-editable-pptx/adapter/one_stop.py`
+>     strategy = os.environ.get("AGENTSWE_PROMPT_STRATEGY", "a").strip().lower()
+file: `tasks/creation/document-to-editable-pptx/adapter/builder-template/strategy_a.md`
+> The essential pattern is source model -> communication plan -> design system ->
+> editable slide scene graph -> OOXML export -> package/semantic/render validation ->
+> targeted repair.
+file: `tasks/creation/document-to-editable-pptx/adapter/builder-template/strategy_b.md`
+> Do not optimize only against `dev_001` and `dev_002`. During this same Builder
+> session, create a private synthetic suite under `/workspace/self_cases`, run the
+> current created agent on it, and judge the resulting PPTX artifacts yourself. Keep

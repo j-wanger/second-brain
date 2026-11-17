@@ -3,7 +3,8 @@ repo: githubnext__gh-cao
 url: https://github.com/githubnext/gh-cao
 commit: d7df903a9ae07a56e1c2c0c4eb3e507ea991a642
 studied: 2026-11-16
-files_read: [README.md, docs/agentic-workflow-smells.md, docs/authority-envelopes.md, docs/execution-and-safety.md, docs/activity-cache-compression-analysis.md, dreaming/README.md, optimization/README.md, optimization/operational-value.mjs, optimization-token-optimizer.md, optimization-token-auditor.md, .github/workflows/dreaming-agents-md-curator.md, .github/workflows/shared/authority.mjs, dreaming/.github/graders/dreaming-agents-md-curator-operational-value.sh, research/knowns.md]
+files_read: [README.md, docs/agentic-workflow-smells.md, docs/authority-envelopes.md, docs/execution-and-safety.md, docs/activity-cache-compression-analysis.md, dreaming/README.md, optimization/README.md, optimization/operational-value.mjs, optimization-token-optimizer.md, optimization-token-auditor.md, .github/workflows/dreaming-agents-md-curator.md, .github/workflows/shared/authority.mjs, dreaming/.github/graders/dreaming-agents-md-curator-operational-value.sh, research/knowns.md, docs/agent-analysis.md, docs/operation-patterns.md, docs/operational-value.md, docs/admission-gate.md, adr/work-claim.md, specs/state-mediated-coordination.md, research/action-center.md, docs/computation-intelligence.md, docs/intelligence.md, activity/computations/intelligence.mjs, activity/token-intervention-lifecycle.mjs, activity/problem-clustering.mjs, activity/repository-memory.mjs, activity/mcp-server.mjs, .github/workflows/cao-evolution-efficiency.md, .github/workflows/cao-evolution-failures-investigator.md, .github/workflows/design-decision-gate.md, .github/workflows/shared/review-bundle.md, .github/workflows/shared/policy.mjs, .github/workflows/shared/control.mjs, .experimental/optimization/collect-token-efficiency.sh, .experimental/optimization/.github/graders/optimization-token-optimizer-operational-value.sh, AGENTS.md, cao-evolution/README.md, skills/debug-cao/references/failure-routes.md, docs/rollout-and-routing.md]
+deepened: 2026-11-16
 ---
 Central Agentic Ops (CAO) is a GitHub Next research prototype that runs fleets of GitHub Agentic Workflows from a control repository: orchestrators pick targets and dispatch bounded workers under checked-in policy, writes go only through declared safe outputs, and a dashboard collects run cost, smells and graded outcomes.
 
@@ -89,3 +90,109 @@ file: `optimization-token-optimizer.md`
 file: `research/knowns.md`
 > - Tool registrations can add schema context to every model request even when no call occurs. A GitHub MCP server with about 40 tools can add 10-15 KB of schema per turn; measured pruning reduced context by 8-12 KB per call in smoke workflows.
 limits: stated in a research synthesis ("not an implemented dashboard"); only "smoke workflows", no run count, model or source run cited.
+
+### 10. idea: Judge an agentic workflow by the repository outcome it attains across eligible opportunities, not by runs, generated output or the agent's own assessment; a person reaching the same outcome counts as success, and a missing assessment is not zero.
+file: `docs/operational-value.md`
+> It measures repository outcomes rather than workflow runs, generated output, or an agent's assessment. A person or another system achieving the same outcome must count as success under the same contract.
+file: `docs/operational-value.md`
+> A published packet is not a collector registration, a collection decision is
+> not an outcome, and a missing assessment is not zero.
+
+### 11. technique: Read-only evidence MCP for agents exposes exactly two tools (catalog, then named query) so the tool list stays constant however many queries exist; every result carries availability metadata separating empty from unavailable.
+file: `docs/agent-analysis.md`
+> The Node snapshot MCP server exposes exactly these two tools, in that order, so the tool
+> catalog stays constant no matter how many dashboard queries exist. It does not
+> expose raw SQL and does not accept arbitrary query definitions.
+file: `docs/agent-analysis.md`
+> - `available`: the query ran and returned rows.
+> - `empty`: the query ran against present evidence and matched no rows.
+> - `unavailable`: the query could not run, for example because it needs a source
+>   the downloaded snapshot does not contain. `query-diagnostic` explains why.
+file: `activity/mcp-server.mjs`
+>     const payload = name === 'cao_catalog'
+
+### 12. idea: Coordinate many agents through committed state, not conversation: repeated per-campaign discovery costs O(CR) and agent-to-agent messaging O(A^2); aim for O(ΔE + W), invoke an agent only when changed evidence needs judgment, and pass references instead of payloads.
+file: `specs/state-mediated-coordination.md`
+> CAO coordinates many campaigns across many repositories. Repeating discovery
+> and ranking in each campaign approaches $O(CR)$ work for $C$ campaigns and $R$
+> repositories. Direct communication among $A$ agents may approach $O(A^2)$
+> messages. Both forms repeat context acquisition and consume agent capacity
+> without necessarily producing additional repository outcomes.
+file: `specs/state-mediated-coordination.md`
+> This specification defines a target in which coordination cost approaches
+> $O(\Delta E + W)$, where $\Delta E$ is changed evidence and $W$ is admitted
+> work.
+file: `specs/state-mediated-coordination.md`
+> - use agent conversation as a lock, lease, queue, or retry mechanism;
+> - require agents to poll one another for completion;
+> - copy large artifacts into multiple handoff messages when a stable reference
+>   is available; or
+> - infer completion from silence or elapsed time.
+
+### 13. instance: Proposed Work/Claim ledger between orchestrator decision and worker run: Work is immutable durable intent, each Claim binds it to one worker at an exact git SHA, and retries create new Claims instead of mutating old ones (unmeasured).
+file: `adr/work-claim.md`
+> A **Claim** represents assignment of one Work item to one immutable worker revision:
+file: `adr/work-claim.md`
+> Claims are immutable.
+> 
+> Retries create new Claims rather than mutating old Claims.
+file: `adr/work-claim.md`
+> - **Status:** Proposed
+
+### 14. technique: Operator feedback on an advisory decision applies only while the decision's input fingerprint is unchanged; feedback recorded against an older fingerprint is reported stale and cannot suppress changed evidence. A group with at least 3 observed failures becomes act-now.
+file: `activity/computations/intelligence.mjs`
+> const DEFAULT_ACT_NOW_FAILURE_COUNT = 3;
+file: `activity/computations/intelligence.mjs`
+>     const matchingFeedback = decisionFeedback.filter((record) => (
+>       record.inputFingerprint === inputFingerprint
+>     ));
+>     for (const record of decisionFeedback) {
+>       if (record.inputFingerprint !== inputFingerprint) staleFeedbackIds.add(record.feedbackId);
+>     }
+file: `docs/computation-intelligence.md`
+> Feedback for the same Decision ID but an older input fingerprint is reported as
+> stale and cannot suppress changed evidence.
+
+### 15. technique: A pre-agent script decides whether the agent has work at all (ADR required only above 100 core-line additions or with a label; diff withheld above 300 files); the drafting sub-agent must return insufficient_evidence rather than invent rationale.
+file: `.github/workflows/design-decision-gate.md`
+>       if [ "$FILE_COUNT" -le 300 ]; then
+file: `.github/workflows/design-decision-gate.md`
+>           requires_adr: ($implementation or $additions > 100)
+file: `.github/workflows/design-decision-gate.md`
+> 2. If `requires_adr` is false, call `noop` with the measured core additions and stop.
+file: `.github/workflows/design-decision-gate.md`
+>   - insufficient evidence: `{"status":"insufficient_evidence","missing":["..."]}`.
+
+### 16. technique: Failure-triage prefetch computes what the agent may conclude: a failure with zero jobs and no logs gets constraints forbidding root-cause inference, P0/P1 severity and fix issues; log windows lacking a fault marker are flagged as likely missing the fault.
+file: `.github/workflows/cao-evolution-failures-investigator.md`
+>           const evidenceFree = jobCount === 0 && retrievableLogCount === 0;
+file: `.github/workflows/cao-evolution-failures-investigator.md`
+>             classification_constraints: {
+>               may_infer_root_cause: !evidenceFree,
+>               may_classify_p0_or_p1: !evidenceFree,
+>               may_create_focused_fix_issue: !evidenceFree,
+>               later_success_negates_current_high_priority: evidenceFree && laterSuccess,
+>             },
+file: `.github/workflows/cao-evolution-failures-investigator.md`
+>               capture_likely_missed_fault: !hasFaultMarker,
+file: `.github/workflows/cao-evolution-failures-investigator.md`
+> Do not invent a root cause. When the evidence only supports an observation, say so and mark the bucket as needing more evidence.
+
+### 17. technique: Graduated fleet rollout with safe defaults: mode defaults to review (writes go to a private review repo), max-repositories to 1, and the admitted count is the smallest of the cap and the rounded-up rollout percentage.
+file: `.github/workflows/shared/policy.mjs`
+>     mode: "review",
+>     "max-repositories": 1,
+>     "rollout-percent": 100,
+file: `.github/workflows/shared/control.mjs`
+>     ? 0 : Math.max(1, Math.ceil(candidates.length * context.policy.rollout_percent / 100));
+>   const maximum = Math.min(context.policy.max_repositories, percentCap);
+file: `docs/rollout-and-routing.md`
+> Absolute caps default to `1`, so missing configuration cannot create broad fan-out.
+
+### 18. instance: Proposed promotion gate for cheaper workflow variants is a non-inferiority test: promote only if the lower confidence bound of cost saving exceeds a minimum and of quality difference exceeds a negative margin; inconclusive is not non-inferior (unmeasured).
+file: `research/action-center.md`
+> | **M11 Optimization gate** A13 | X JOIN full-path cost/frozen quality; require `LCB(costControl-costVariant)>minSaving` and higher-is-better `LCB(qualityVariant-qualityControl)>-margin`. | Reviewed promotion after safety/coverage/maturity/valid uncertainty gates. U/P design/costs; inconclusive is not non-inferior. |
+
+### 19. instance: The portfolio-efficiency agent may file an issue only for a recommendation with a conservative expected improvement of at least 10 percent in one measured dimension and a named verification metric; otherwise noop, with no routine status reports (unmeasured).
+file: `.github/workflows/cao-evolution-efficiency.md`
+> Create one issue only when a recommendation is supported by complete measurements, has a conservative expected improvement of at least 10 percent in one measured cost, latency, failure, or review-health dimension, preserves required coverage and safety, and names a verification metric. If a matching issue exists, comment only when the selected campaign, measurements, priority, or recommended action materially changed. Otherwise call `noop`; do not publish a routine weekly report, speculative optimization, duplicate recommendation, or healthy-status update.

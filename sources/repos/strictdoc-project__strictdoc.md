@@ -3,7 +3,8 @@ repo: strictdoc-project__strictdoc
 url: https://github.com/strictdoc-project/strictdoc
 commit: 54aeb144c4105d7b35645e027769254941c967a7
 studied: 2026-11-16
-files_read: [README.md, AGENTS.md, CLAUDE.md, developer/tasks/task.template.md, developer/skills/install_skills.py, developer/skills/crystal/SKILL.md, developer/skills/humanizer/SKILL.md, developer/tasks/20260728_pr3071_testing_lazy_loading/test_audit_toc_navigation_and_highlighting.md]
+files_read: [README.md, AGENTS.md, CLAUDE.md, developer/tasks/task.template.md, developer/skills/install_skills.py, developer/skills/crystal/SKILL.md, developer/skills/humanizer/SKILL.md, developer/tasks/20260728_pr3071_testing_lazy_loading/test_audit_toc_navigation_and_highlighting.md, docs/strictdoc_11_developer_guide.sdoc, docs/strictdoc_22_l3_low_level_requirements.sdoc, developer/skills/asd-ste100/SKILL.md, developer/skills/asd-ste100/asd_ste100_upstream.md, developer/skills/technical-writing-guide/SKILL.md, developer/skills/technical-writing-guide/technical_writing_guide_upstream.md, developer/skills/humanizer/humanizer_upstream.md, developer/tasks/20260911_table_editing_flaky_fix/task.md, developer/tasks/20260621_remove_toml_config/task.md, developer/fixit/check_comments.py]
+deepened: 2026-11-16
 ---
 StrictDoc is a requirements-management and technical-documentation tool; it has no agent features itself, but its repo shows how a project directs coding agents through AGENTS.md, task files and vendored writing skills.
 
@@ -69,3 +70,48 @@ file: `AGENTS.md`
 file: `AGENTS.md`
 > - Do not create throw-away "smoke tests". If such a smoke test is needed,
 > create proper unit, integration or end2end tests.
+
+### 6. finding: Coding agents (Codex, Claude) kept creating test fixtures in a deprecated TOML config format because many TOML fixtures remained in the codebase; the project's response was to migrate the existing examples rather than only document the deprecation.
+file: `developer/tasks/20260621_remove_toml_config/task.md`
+> In the meantime, the AI tools (Codex, Claude) do not realize that TOML is deprecated, and they keep creating test fixtures with TOML, not Python.
+>
+> We would like to reduce the number of TOML occurrences in the codebase and move forward with Python.
+file: `developer/tasks/20260621_remove_toml_config/task.md`
+> Migrate all test fixtures that still use TOML. Only preserve the test that checks the TOML deprecation message.
+limits: anecdotal task note; no count of occurrences or rate stated
+
+### 7. instance: Requirements written as specifications for agents: an L3 low-level level is meant to be implementable "without further information" by developers and AI agents, and EARS sentence templates are mandated because they reduce ambiguity for humans and AI. (unmeasured)
+file: `docs/strictdoc_22_l3_low_level_requirements.sdoc`
+> purpose of L3/LLR is to provide the lowest-level requirements from which
+> StrictDoc's source code can be directly implemented without further information.
+>
+> It is at the L3 level that the StrictDoc requirements are specified for the
+> actual software implementers, including both the StrictDoc developers and AI
+> agents such as Codex.
+file: `docs/strictdoc_11_developer_guide.sdoc`
+> EARS shall be used for writing requirement statements at all levels (L1, L2,
+> L3). It keeps requirements testable and reduces ambiguity for both human
+> developers and AI.
+
+### 8. idea: Text that an agent or downstream system must parse with no human to resolve ambiguity (tool descriptions, error messages, inter-agent instructions, system prompts) benefits from a controlled language such as ASD-STE100: one instruction per sentence, no phrasal verbs, one word per meaning.
+file: `developer/skills/asd-ste100/asd_ste100_upstream.md`
+> This skill borrows that same discipline for a different reader: an **AI agent or a downstream system** that has to parse an English string — an error message, a tool description, an inter-agent instruction, a status report — without a human in the loop to resolve ambiguity. If a maintenance technician can misread "close the valve" as an adjective ("the valve that is near") instead of a command, so can a language model.
+file: `developer/skills/asd-ste100/asd_ste100_upstream.md`
+> **Strict** — procedures, error messages, tool and function descriptions, inter-agent instructions, safety text. Anywhere a wrong reading has a cost. Apply every rule below, including the hard length caps and one-word-one-meaning discipline.
+
+### 9. instance: Rewrite skills guard against meaning drift: an STE rewrite must keep the source's hedges ("may have failed" never becomes "failed") and add no fact; the humanizer's audit step asks whether the rewrite states any fact, name or number not in the source. (unmeasured)
+file: `developer/skills/asd-ste100/asd_ste100_upstream.md`
+>    - **Check modality before you commit to a rewrite.** Hedges ("may", "could", "sometimes", "is likely to") carry the author's confidence, and confidence is content. A shorter sentence that upgrades a hedge to a fact is not a simplification — it is a different claim. This is the most common way a well-intentioned STE rewrite goes wrong, because hedges are exactly what a length cap tempts you to cut.
+>    - Never add a fact the source did not state. A rewrite that reads better because it supplies a cause, a frequency, or a mechanism has stopped being a rewrite.
+file: `developer/skills/humanizer/humanizer_upstream.md`
+> 3. Ask two questions: **"What makes the below so obviously AI generated?"** and **"Does the rewrite state any fact, name, number, date, or citation that isn't in the source?"** Answer briefly. A fabrication is a defect even when it sounds more human than the vague original.
+
+### 10. instance: A skill's output contract depends on its caller: when another agent uses the humanizer as one step of a larger job ("embedded mode") it runs the full draft-audit-final loop internally and returns only the final text; the STE skill defaults to the rewritten text alone. (unmeasured)
+file: `developer/skills/humanizer/humanizer_upstream.md`
+> **Embedded mode.** Another task or agent is using this skill as one step of a larger job (a PR description, a commit message, a doc). Run the loop internally and output only the final text. No draft, no audit bullets, no summary. The caller wants prose, not ceremony.
+file: `developer/skills/asd-ste100/asd_ste100_upstream.md`
+> **Default: the rewritten text, and nothing else.** Most callers want a result they can paste straight into a tool description, an error string, or a prompt.
+
+### 11. instance: Self-review must cover the agent's own edits: after fixing violations, the writing skill requires a second full rule pass over every sentence the agent wrote or rewrote, because a fix for one rule often creates another violation nearby. (unmeasured)
+file: `developer/skills/technical-writing-guide/technical_writing_guide_upstream.md`
+> - Final pass, mandatory: your own rewrite is new text. A rule check against the original sentence does not cover the text that your edit produced. After all edits, take every sentence that you wrote, including every sentence that you rewrote. Run the full rule list against each of these sentences a second time, from the top of this document, as a first-time reader would. A fix for one violation (for example, a semicolon, a merged sentence, a passive verb) often creates a different violation nearby. As a result, a targeted fix to one rule does not replace the full second pass.

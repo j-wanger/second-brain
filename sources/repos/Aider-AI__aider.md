@@ -3,7 +3,8 @@ repo: Aider-AI__aider
 url: https://github.com/Aider-AI/aider
 commit: 5dc9490bb35f9729ef2c95d00a19ccd30c26339c
 studied: 2026-11-16
-files_read: [README.md, benchmark/README.md, aider/website/_posts/2023-07-02-benchmarks.md, aider/website/_posts/2023-12-21-unified-diffs.md, aider/website/_posts/2024-05-22-linting.md, aider/website/_posts/2024-05-22-swe-bench-lite.md, aider/website/_posts/2024-08-14-code-in-json.md, aider/website/_posts/2024-09-26-architect.md, aider/website/_posts/2024-12-21-polyglot.md, aider/website/_posts/2025-01-24-r1-sonnet.md, aider/repomap.py, aider/history.py, aider/linter.py, aider/coders/base_coder.py, aider/coders/chat_chunks.py, aider/coders/editblock_coder.py]
+files_read: [README.md, benchmark/README.md, aider/website/_posts/2023-07-02-benchmarks.md, aider/website/_posts/2023-12-21-unified-diffs.md, aider/website/_posts/2024-05-22-linting.md, aider/website/_posts/2024-05-22-swe-bench-lite.md, aider/website/_posts/2024-08-14-code-in-json.md, aider/website/_posts/2024-09-26-architect.md, aider/website/_posts/2024-12-21-polyglot.md, aider/website/_posts/2025-01-24-r1-sonnet.md, aider/repomap.py, aider/history.py, aider/linter.py, aider/coders/base_coder.py, aider/coders/chat_chunks.py, aider/coders/editblock_coder.py, aider/website/_posts/2023-05-25-ctags.md, aider/website/_posts/2023-10-22-repomap.md, aider/website/_posts/2023-11-06-benchmarks-1106.md, aider/website/_posts/2023-11-06-benchmarks-speed-1106.md, aider/website/_posts/2024-01-25-benchmarks-0125.md, aider/website/_posts/2024-03-08-claude-3.md, aider/website/_posts/2024-04-09-gpt-4-turbo.md, aider/website/_posts/2024-05-13-models-over-time.md, aider/website/_posts/2024-05-24-self-assembly.md, aider/website/_posts/2024-06-02-main-swe-bench.md, aider/website/_posts/2024-07-01-sonnet-not-lazy.md, aider/website/_posts/2024-08-26-sonnet-seems-fine.md, aider/website/_posts/2024-09-12-o1.md, aider/website/_posts/2024-11-21-quantization.md, aider/website/_posts/2024-12-03-qwq.md, aider/website/_posts/2025-05-07-gemini-cost.md, aider/website/_posts/2025-05-08-qwen3.md, aider/website/docs/leaderboards/notes.md, aider/website/docs/leaderboards/refactor.md, aider/website/docs/more/edit-formats.md, aider/website/docs/more/infinite-output.md, aider/website/docs/usage/caching.md, aider/website/docs/usage/conventions.md, aider/website/docs/usage/modes.md, aider/website/docs/usage/watch.md, aider/website/docs/troubleshooting/edit-errors.md, aider/website/docs/troubleshooting/token-limits.md, aider/coders/architect_coder.py, aider/coders/architect_prompts.py, aider/coders/editor_editblock_prompts.py, aider/coders/context_coder.py, aider/coders/context_prompts.py, aider/coders/base_prompts.py, aider/coders/editblock_prompts.py, aider/coders/search_replace.py, aider/prompts.py, aider/reasoning_tags.py, benchmark/prompts.py, benchmark/problem_stats.py, benchmark/benchmark.py]
+deepened: 2026-11-16
 ---
 Terminal pair-programming coding agent that edits a local git repo; its blog posts report many benchmark ablations on edit formats, multi-model setups and repo context, and its code shows concrete context-assembly, compaction and feedback-loop mechanisms.
 
@@ -269,3 +270,181 @@ file: `benchmark/README.md`
 > This is because the benchmarking harness will be
 > taking code written by an LLM
 > and executing it without any human review or supervision!
+
+### 20. finding: Letting Sonnet continue past the 4k output-token limit (multi-response continuation) raised its refactoring-benchmark score from 55.1% to 64.0%.
+file: `aider/website/_posts/2024-07-01-sonnet-not-lazy.md`
+> Sonnet's score on
+> [aider's refactoring benchmark](https://aider.chat/docs/leaderboards/#code-refactoring-leaderboard)
+> jumped from 55.1% up to 64.0%.
+limits: none stated (single model, Claude 3.5 Sonnet; number of runs not given).
+
+### 21. finding: More retry attempts are not monotonic: on 570 SWE Bench problems, GPT-4o alone scored 17.0%, but after adding an Opus fallback GPT-4o's share of the combined 18.9% fell to 15.3%, because "more plausible" incorrect solutions displaced non-plausible correct ones.
+file: `aider/website/_posts/2024-06-02-main-swe-bench.md`
+> GPT-4o accounts for 15.3% of the benchmark score in the table above,
+> but benchmarking with just one attempt of aider with GPT-4o scored 17.0%.
+> When an Opus attempt is allowed after GPT-4o,
+> it may propose some *incorrect* solutions which
+> are "more plausible" than some of GPT-4o's non-plausible solutions.
+file: `aider/website/_posts/2024-06-02-main-swe-bench.md`
+> For these reasons, adding additional attempts is not guaranteed to monotonically
+> increase the number of resolved problems.
+file: `aider/website/_posts/2024-06-02-main-swe-bench.md`
+> Aider correctly resolved 108 out of 570 SWE Bench instances that were benchmarked,
+> or 18.9%.
+limits: 570 problems (the Devin subset), at most two attempts, pass@1, unhinted; the authors say the net effect of extra attempts "usually increases or at least maintains" resolved counts.
+
+### 22. finding: Run-to-run noise on the code-editing benchmark is typically +/- 2% with identical prompts (+/- 1-2% stated for single runs), which bounds what a single run can show.
+file: `aider/website/_posts/2024-08-26-sonnet-seems-fine.md`
+> There is always some variance in benchmark results, typically +/- 2%
+> between runs with identical prompts.
+file: `aider/website/_posts/2024-11-21-quantization.md`
+> These are results from single benchmark runs, so expect normal variance of +/- 1-2%.
+limits: measured via the API on Claude 3.5 Sonnet runs; would not capture changes to Anthropic's web chat; number of runs not given.
+
+### 23. finding: Serving details silently wreck agent quality: Ollama's default 2k context silently drops the oldest messages and drags an otherwise excellent fp16 Qwen model to GPT-3.5 Turbo levels; one buggy provider scored 0.5% with DeepSeek V2.5.
+file: `aider/website/_posts/2024-11-21-quantization.md`
+> defaults to a tiny 2k context window,
+> and silently discards data that exceeds it. Such a small window has
+> catastrophic effects on performance, without throwing obvious hard errors.
+file: `aider/website/_posts/2024-11-21-quantization.md`
+> One provider scored 0.5% on the benchmark with DeepSeek V2.5, a highly capable model.
+file: `aider/website/_posts/2024-11-21-quantization.md`
+> Even an otherwise excellent fp16 quantization falls to GPT-3.5 Turbo levels of performance
+> if run with Ollama's default 2k context window.
+limits: single benchmark runs (+/- 1-2% variance); article revised several times after community feedback, earlier versions used wrong Ollama models and a too-small context.
+
+### 24. finding: A benchmark cost of $6.32 for Gemini 2.5 Pro Preview was wrong because the LLM client library left reasoning tokens out of its token counts; a later model version cost about $37 on the same benchmark.
+file: `aider/website/_posts/2025-05-07-gemini-cost.md`
+> The $6.32 cost reported to run the aider polyglot benchmark on
+> Gemini 2.5 Pro Preview 03-25 was incorrect.
+> The true cost was higher, possibly significantly so.
+file: `aider/website/_posts/2025-05-07-gemini-cost.md`
+> package (used by aider for LLM API connections) was not properly including reasoning tokens in 
+> the token counts it reported.
+file: `aider/website/_posts/2025-05-07-gemini-cost.md`
+> completed the benchmark at a cost of about $37.
+limits: the 03-25 model can no longer be re-run, so the true cost is unknown; the $37 figure is for the newer 05-06 version, given only as "a possibly relevant comparison".
+
+### 25. finding: Edit-format overhead persists in strong reasoning models: o1-preview scored 79.7% returning whole files but 75.2% with search/replace diffs, and both o1 models had trouble conforming to simple text edit formats.
+file: `aider/website/_posts/2024-09-12-o1.md`
+> OpenAI o1-preview scored 79.7% on aider's code editing benchmark,
+file: `aider/website/_posts/2024-09-12-o1.md`
+> Using the diff edit format the o1-preview model had a strong
+> benchmark score of 75.2%.
+file: `aider/website/_posts/2024-09-12-o1.md`
+> The o1-preview model had trouble conforming to aider's diff edit format.
+> The o1-mini model had trouble conforming to both the whole and diff edit formats.
+limits: marked as initial results based on aider v0.56.1-dev; number of runs not stated.
+
+### 26. finding: A second try that shows the failing test output lifts pass rates on the 133-exercise benchmark: the November GPT-4 Turbo went from 53% first try to ~65%, and Claude 3 Opus from 54.1% to 68.4%.
+file: `aider/website/_posts/2023-11-06-benchmarks-1106.md`
+> 53% of the coding exercises correct, without needing to see errors from the test suite. Previous models only get 46-47% of the exercises correct on the first try.
+> - The new model seems to perform similar
+> (~65%) to the old models (63-64%) after their second chance to correct bugs by reviewing test suite error output.
+file: `aider/website/_posts/2024-03-08-claude-3.md`
+> - The new `claude-3-opus-20240229` model got the highest score ever on this benchmark, completing 68.4% of the tasks with two tries.
+> - Its single-try performance was comparable to the latest GPT-4 Turbo model `gpt-4-0125-preview`, at 54.1%.
+file: `aider/website/_posts/2024-03-08-claude-3.md`
+> [133 Exercism Python coding exercises](https://github.com/exercism/python).
+limits: 133 Exercism Python exercises; single runs; gpt-4 results with the diff edit format only.
+
+### 27. idea: Keep the working context small: past about 25k tokens most models get distracted and follow the system prompt less well, so add only the files to be edited and let a repo map supply the surrounding code.
+file: `aider/website/docs/troubleshooting/edit-errors.md`
+> Above about 25k tokens of context, most models start to become distracted and become less likely
+> to conform to their system prompt.
+file: `aider/website/docs/troubleshooting/edit-errors.md`
+> - Don't add too many files to the chat, *just* add the files you think need to be edited.
+
+### 28. technique: In architect mode the editor runs as a fresh coder: empty history, no repo map, no prompt caching, a narrower edit-only system prompt, and the architect's text as its only message.
+file: `aider/coders/architect_coder.py`
+>         kwargs["main_model"] = editor_model
+>         kwargs["edit_format"] = self.main_model.editor_edit_format
+>         kwargs["suggest_shell_commands"] = False
+>         kwargs["map_tokens"] = 0
+>         kwargs["total_cost"] = self.total_cost
+>         kwargs["cache_prompts"] = False
+file: `aider/coders/architect_coder.py`
+>         editor_coder.cur_messages = []
+>         editor_coder.done_messages = []
+file: `aider/coders/architect_prompts.py`
+> The editor engineer will rely solely on your instructions, so make them unambiguous and complete.
+file: `aider/coders/editor_editblock_prompts.py`
+>     main_system = """Act as an expert software developer who edits source code.
+
+### 29. technique: File-selection loop: a "context" mode asks the model only for the files that must be modified, loads exactly those, and re-asks until the set it names equals the set in context or reflections run out; it never returns code.
+file: `aider/coders/context_coder.py`
+>         if mentioned_rel_fnames == current_rel_fnames:
+>             return True
+> 
+>         if self.num_reflections >= self.max_reflections - 1:
+>             return True
+file: `aider/coders/context_prompts.py`
+>     try_again = """I have updated the set of files added to the chat.
+> Review them to decide if this is the correct set of files or if we need to add more or remove files.
+
+### 30. technique: The message carrying file contents is labeled as authoritative over older copies in the history, and the repo map is labeled read-only, so stale or summarized code is not edited.
+file: `aider/coders/base_prompts.py`
+> *Trust this message as the true contents of these files!*
+> Any other messages in the chat may contain outdated versions of the files' contents.
+file: `aider/coders/base_prompts.py`
+>     repo_content_prefix = """Here are summaries of some files present in my git repository.
+> Do not propose changes to these files, treat them as *read-only*.
+
+### 31. technique: Per-model behaviour flags add targeted reminders to the system prompt: "lazy" models get a must-fully-implement reminder, "overeager" models a stay-in-scope reminder.
+file: `aider/coders/base_coder.py`
+>         if self.main_model.lazy:
+>             final_reminders.append(self.gpt_prompts.lazy_prompt)
+>         if self.main_model.overeager:
+>             final_reminders.append(self.gpt_prompts.overeager_prompt)
+file: `aider/coders/base_prompts.py`
+>     overeager_prompt = """Pay careful attention to the scope of the user's request.
+> Do what they ask, but no more.
+
+### 32. technique: Tolerant edit application tries strategies from most literal to most flexible: exact search/replace, git cherry-pick, then diff-match-patch, each with blank-line stripping and relative-indentation preprocessing.
+file: `aider/coders/search_replace.py`
+> editblock_strategies = [
+>     (search_and_replace, all_preprocs),
+>     (git_cherry_pick_osr_onto_o, all_preprocs),
+>     (dmp_lines_apply, all_preprocs),
+> ]
+file: `aider/coders/search_replace.py`
+>     """Try a series of search/replace methods, starting from the most
+>     literal interpretation of search_text. If needed, progress to more
+>     flexible methods, which can accommodate divergence between
+>     search_text and original_text and yet still achieve the desired
+>     edits.
+
+### 33. technique: The history-summary prompt writes the summary in the user's voice, weights recent turns over old ones, keeps function, library and file names, and forbids code blocks and conclusions.
+file: `aider/prompts.py`
+> summarize = """*Briefly* summarize this partial conversation about programming.
+> Include less detail about older parts and more detail about the most recent messages.
+file: `aider/prompts.py`
+> The summary *MUST* include the function names, libraries, packages that are being discussed.
+> The summary *MUST* include the filenames that are being referenced by the assistant inside the ```...``` fenced code blocks!
+> The summaries *MUST NOT* include ```...``` fenced code blocks!
+file: `aider/prompts.py`
+> Phrase the summary with the USER in first person, telling the ASSISTANT about the conversation.
+
+### 34. technique: When the user undoes the agent's last commit, the model is told explicitly that the change was hard-reset and to wait before retrying it.
+file: `aider/prompts.py`
+> undo_command_reply = (
+>     "I did `git reset --hard HEAD~1` to discard the last edits. Please wait for further"
+>     " instructions before attempting that change again. Feel free to ask relevant questions about"
+
+### 35. technique: Benchmark hardening by cross-model difficulty: 7 models each attempted all 697 problems, and only the 225 problems solved by 3 or fewer models were kept.
+file: `aider/website/_posts/2024-12-21-polyglot.md`
+> The new benchmark uses 
+> the 225 problems that were solved by 3 or fewer models.
+file: `aider/website/_posts/2024-12-21-polyglot.md`
+> Exercism provides a total of 697 coding problems in those 6 languages.
+> A set of 7 of today's top coding models each attempted all 697 of
+file: `benchmark/problem_stats.py`
+> HARD_SET_NUM = 3  # Number of models that defines the hard set threshold
+
+### 36. technique: The benchmark harness records failure-mode counters per task beyond pass rate: malformed responses, lazy "..." comments (by regex), syntax and indentation errors, exhausted context windows and test timeouts, and reports percent of cases well formed.
+file: `benchmark/benchmark.py`
+>             pat = r"^[+]? *[#].* [.][.][.] "
+>             # Count the number of lines that match pat in response
+file: `benchmark/benchmark.py`
+>     pct_well_formed = 1.0 - res.num_with_malformed_responses / res.completed_tests
+>     print(f"  percent_cases_well_formed: {pct_well_formed * 100:.1f}")

@@ -3,7 +3,8 @@ repo: javierbrea__eslint-plugin-boundaries
 url: https://github.com/javierbrea/eslint-plugin-boundaries
 commit: 90dfbe037a371e9b2d7be717a0c45ea82f2faf90
 studied: 2026-11-16
-files_read: [README.md, AGENTS.md, CLAUDE.md, test/browser-e2e/CLAUDE.md, .agents/agents/coordinator.md, .agents/agents/architect.md, .agents/agents/architecture-reviewer.md, .agents/agents/coder.md, .agents/agents/reviewer.md, .agents/rules/agents-md.md, .agents/rules/eslint-rule-authoring.md, .agents/rules/mutation-testing.md, .agents/skills/write-plan/SKILL.md, .agents/skills/boundaries-architect/SKILL.md, .agents/skills/review-pr/SKILL.md, packages/eslint-plugin/eslint.config.mjs, .gitignore]
+files_read: [README.md, AGENTS.md, CLAUDE.md, test/browser-e2e/CLAUDE.md, .agents/agents/coordinator.md, .agents/agents/architect.md, .agents/agents/architecture-reviewer.md, .agents/agents/coder.md, .agents/agents/reviewer.md, .agents/rules/agents-md.md, .agents/rules/eslint-rule-authoring.md, .agents/rules/mutation-testing.md, .agents/skills/write-plan/SKILL.md, .agents/skills/boundaries-architect/SKILL.md, .agents/skills/review-pr/SKILL.md, packages/eslint-plugin/eslint.config.mjs, .gitignore, docs/contributing-workflow.md, .agents/skills/create-architectural-decision-record/SKILL.md, .agents/skills/create-issue/SKILL.md, .agents/skills/create-pr/SKILL.md, .agents/skills/documentation-writer/SKILL.md, .agents/skills/release/SKILL.md, .agents/skills/repo-architecture/SKILL.md, .agents/skills/unit-testing/SKILL.md, .agents/skills/writing-style/SKILL.md, .agents/rules/browser-code.md, .agents/rules/changelog-and-versioning.md, .agents/rules/docs-authoring.md, .agents/rules/nx-project-config.md, .agents/rules/social-card.md, .agents/rules/sonar.md, .agents/rules/typescript-conventions.md, .agents/rules/unit-testing.md, packages/config/AGENTS.md, packages/elements/AGENTS.md, packages/eslint-plugin/AGENTS.md, packages/policies/AGENTS.md, packages/website/AGENTS.md, test/browser-e2e/AGENTS.md, examples/typescript/AGENTS.md, .github/workflows/build.yml]
+deepened: 2026-11-16
 ---
 An ESLint plugin that enforces architectural import boundaries in JS/TS codebases; the repo carries a worked agent configuration (tiered AGENTS.md, path-scoped rules, skills and a coordinator/coder/reviewer subagent set) for developing itself.
 
@@ -73,3 +74,43 @@ file: `.agents/skills/boundaries-architect/SKILL.md`
 >    - For a large or unfamiliar codebase, delegate this extraction to a subagent (`Agent`, `general-purpose`) so raw grep/file output doesn't fill your context — ask it to return an aggregated folder-to-folder edge list plus notable violations, not raw file contents.
 file: `.agents/skills/boundaries-architect/SKILL.md`
 >    - Resolve each relative specifier to the folder it lands in, and aggregate to **folder → folder** edges (not file → file — too noisy).
+
+### 8. technique: Agent plan files may live on integration branches only; a CI step fails any push or PR into release or master while files under `.agents/plans` are still tracked.
+file: `.github/workflows/build.yml`
+>       # NOTE: Plans are shared only on integration branches, and removed before they merge into release (write-plan skill)
+>       - name: Check that no plan is committed
+>         if: github.event_name == 'push' || github.base_ref == 'release' || github.base_ref == 'master' || startsWith(github.base_ref, 'release-v')
+file: `.github/workflows/build.yml`
+>           if [ -n "$(git ls-files .agents/plans)" ]; then
+>             echo "Remove these files before merging into $TARGET_BRANCH:"
+>             git ls-files .agents/plans
+>             exit 1
+>           fi
+
+### 9. instance: Skills treat authentication or authorization errors as terminal: stop with no retry loops or alternative shell flows, and return the computed artifact (PR title and body, issue drafts) so a human can file it by hand (unmeasured).
+file: `.agents/skills/create-pr/SKILL.md`
+> - Never enter retry loops with shell commands when authorization or authentication failures are detected.
+> - Treat errors such as `401`, `403`, `Bad credentials`, `Requires authentication`, `Resource not accessible by integration`, `permission denied`, or `not authorized` as terminal for the current automation attempt.
+> - On such failures, stop automation immediately and inform the user that authorization is required.
+> - Always include the computed PR title and full PR description in the response so the user can copy and paste them manually.
+file: `.agents/skills/create-issue/SKILL.md`
+> Treat an authentication or authorization error as terminal: stop, report it, and include the drafted titles and bodies in the response so that they can be filed by hand.
+
+### 10. instance: A multi-phase release skill stops at the end of each phase until a human reports the out-of-band merge, and requires a preview plus explicit confirmation in the same phase before every commit, push, PR, tag, release, comment or branch deletion (unmeasured).
+file: `.agents/skills/release/SKILL.md`
+> The release spans four phases. The first three depend on merges made outside this skill: start at the phase the repository state is in, and stop at the end of each phase until the maintainer says the next merge happened. The fourth closes the release once it is published.
+file: `.agents/skills/release/SKILL.md`
+> - Never commit, push, open a PR, tag, create a release, post a comment or delete a branch without showing a preview and obtaining explicit confirmation in the same phase.
+file: `.agents/skills/release/SKILL.md`
+> 4. **Apply the changes.** Create the branch and make the changes `CONTRIBUTING.md` lists for the preparation. Run `pnpm nx version website <version>` only when the website takes a new version. Show the resulting `git status`, the real `git diff --stat` (excluding `versioned_docs/` content from the detailed diff) and the versions that changed, then ask for explicit confirmation again before committing and pushing: the preview could not include the output of `pnpm nx version website`.
+
+### 11. instance: Under a 100% coverage gate the agent may not delete or alter production code to close a gap; it must present evidence and get user confirmation, and any coverage ignore needs a written justification (unmeasured).
+file: `.agents/skills/unit-testing/SKILL.md`
+> 4. **Prefer adding tests over suppressing coverage.**
+> 5. If uncovered logic appears obsolete, **do not change production code** — present evidence and request user confirmation first.
+file: `.agents/rules/unit-testing.md`
+> The `jest.config.js` of `packages/elements`, `packages/config`, `packages/policies` and `packages/eslint-plugin` sets `coverageThreshold.global` to 100% (branches, functions, lines, statements); a drop below fails the build. Prefer adding tests over suppressing coverage. See the `unit-testing` skill for the workflow to close remaining coverage gaps and for the `istanbul ignore` rules covering genuinely unreachable branches.
+file: `.agents/rules/unit-testing.md`
+> | Removing production code to fix coverage | Present evidence and ask the user first |
+file: `.agents/skills/unit-testing/SKILL.md`
+> 1. **Always include a justification** after the `--` separator.

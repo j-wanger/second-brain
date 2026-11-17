@@ -3,7 +3,8 @@ repo: renovatebot__renovate
 url: https://github.com/renovatebot/renovate
 commit: 0c61367f026d97c02b13e4b407cc4ae8d79d43e9
 studied: 2026-11-16
-files_read: [readme.md, AGENTS.md, CLAUDE.md, .claude/settings.json, tools/agents/hooks/readme.md, tools/agents/hooks/stop-check.ts, tools/agents/hooks/pretooluse-check.ts, tools/agents/hooks/cwdchanged-check.ts, tools/agents/hooks/sessionstart-check.ts, tools/agents/hooks/utils/provision.ts, tools/agents/hooks/utils/output.ts, .github/pull_request_template.md, .github/contributing.md, docs/development/bucket-definitions.md]
+deepened: 2026-11-16
+files_read: [readme.md, AGENTS.md, CLAUDE.md, .claude/settings.json, tools/agents/hooks/readme.md, tools/agents/hooks/stop-check.ts, tools/agents/hooks/pretooluse-check.ts, tools/agents/hooks/cwdchanged-check.ts, tools/agents/hooks/sessionstart-check.ts, tools/agents/hooks/utils/provision.ts, tools/agents/hooks/utils/output.ts, .github/pull_request_template.md, .github/contributing.md, docs/development/bucket-definitions.md, tools/check/test-filter.ts, tools/check/tui.ts, tools/agents/hooks/utils/git.ts, docs/development/issue-labeling.md]
 ---
 Renovate is a large dependency-update bot (not an agent project); what is in scope is how its maintainers harness coding agents working on the repo: Claude Code hooks that provision the environment, deny wrong tools and gate stopping on checks, plus a contribution policy for agent-authored PRs.
 
@@ -67,3 +68,22 @@ file: `docs/development/bucket-definitions.md`
 file: `docs/development/bucket-definitions.md`
 > Research indicates (unsurprisingly?) that using a model like Claude Opus is better than Claude Sonnet - albeit Opus still had ~72% "low confidence" scores - and it might not be worth spending as much as Claude Fable needs.
 limits: informal investigation by one maintainer around 2026-10-21; no sample size, model versions or confidence method stated
+
+### 7. technique: The check runner the stop hook calls prints only failed checks, and for test output keeps failure-marker lines (FAIL, Expected, Received, summaries) while dropping passing-test lines, so the failure text that reaches the agent is mostly signal
+file: `tools/check/tui.ts`
+>     if (!entry || entry.result.success || !entry.result.output.trim()) {
+>       continue;
+>     }
+>     let filteredOutput = entry.result.output;
+>     if (entry.result.name.startsWith('test')) {
+>       const filtered = filterTestOutput(entry.result.output);
+file: `tools/check/test-filter.ts`
+>   for (const line of lines) {
+>     if (line.includes('✓') && !line.includes('failed')) {
+>       capturing = false;
+>       continue;
+>     }
+
+### 8. instance: Maintainers no longer treat "help wanted" as "first PR that solves it gets merged", because LLMs and AI agents have lowered the barrier to contributing (unmeasured)
+file: `docs/development/issue-labeling.md`
+> However, this is not a case of "we'll definitely merge the first PR that solves this", considering the barrier to contribute is considerably lower with widespread access to Large Language Models (LLMs) and AI Agents.
