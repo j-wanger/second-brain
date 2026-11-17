@@ -11,7 +11,7 @@ relations:
   - {to: review-only-the-anomalies, type: overlaps, why: "shared: people asked to approve at volume stop reading; differs: there code clears expected changes and a person reads only the anomalies"}
   - {to: guard-the-boundary-out-of-reach, type: overlaps, why: "shared: the limit sits where the agent cannot switch it off; differs: that one checks each irreversible action, this one replaces per-action checks with a boundary"}
 ---
-Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary contains even a successful injection. It needs both filesystem and network limits.
+Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary can contain even a successful injection. It needs both filesystem and network limits.
 
 ## Implementations
 
@@ -74,3 +74,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 f-b41: arxiv-org-abs-2603-00822 entry marked the case to avoid (verifier b41, log 5693); statement unchanged
 - 2026-11-16 f-b41: gh-resharma-contextcov entry marked the case to avoid (verifier b41, log 5705); statement unchanged
 - 2026-11-16 f-b42: 2606-22721 entry removed (verifier b42, log 5894): it restated the attached finding reviewers-habituate-to-agent-prs; statement unchanged
+- 2026-11-16 p: owner accepted proposal fixed-boundary-over-approvals@b25; statement replaced
