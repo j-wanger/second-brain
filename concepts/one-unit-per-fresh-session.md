@@ -1,0 +1,18 @@
+---
+name: Long work runs as fresh sessions that each finish one listed unit
+aliases: [incremental sessions, feature list loop, initializer and coding sessions]
+kind: process
+parent: persist-state-before-context-loss
+io: {input: "a task longer than one context window", operation: "list small units with done flags once, then loop fresh sessions that orient from the list and finish one unit each", output: "progress that survives every context reset"}
+hubs:
+  - {hub: context-budget, role: primary}
+relations:
+  - {to: generation-unit-size-matters, type: overlaps, why: "shared: the unit of work per step changes the result; differs: here the unit is sized to fit one session and is tracked in an outside list"}
+---
+Applied to work longer than one context window: an outside list of small units with done flags drives a loop of fresh sessions, each orienting from it, finishing one unit. Otherwise it attempts everything at once, or declares done early.
+
+## Implementations
+- notes/items/anthropic-com-engineering-effective-harnesses-for-long-running-agents.md: an initializer writes a 200+ test JSON feature list, init script and progress file; each later fresh session implements one feature, flips its flag and commits; JSON chosen because the model edits it less freely (unmeasured)
+
+## History
+- 2026-11-16 b49: created from Anthropic's long-running harness post; persist-state-before-context-loss is the general case, this adds the unit list and one-unit sessions

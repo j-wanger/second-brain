@@ -14,6 +14,8 @@ When the information an agent needs was never given or the request is ambiguous,
 - give-the-located-target
 - handoff-keeps-words-loses-force
 - parallel-tasks-collide-in-shared-files
+- prompt-makes-asking-expected
+- same-model-swarms-fail-together
 - scope-permission-wording
 - share-full-traces-between-agents
 - single-writer-agents

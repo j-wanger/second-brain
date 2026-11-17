@@ -12,7 +12,6 @@ relations:
 The outside check should return the failing case and why it failed, not only a pass rate. The agent acts more directly on a named error than on a number.
 
 ## Implementations
-
 - notes/items/arxiv-org-abs-2602-16173.md: PAHF shopping uses a deterministic rule checker that names the single wrong attribute after each action
 - notes/items/arxiv-org-abs-2606-13174.md: TellOnce returns the failed rule at delivery for a capped repair; repair alone gave 2.1-5.2 points
 - notes/items/arxiv-org-abs-2507-19457.md: GEPA's metric returns text with each score (compiler errors, failed constraints, which hop missed the evidence) as the main input to reflection
@@ -21,9 +20,10 @@ The outside check should return the failing case and why it failed, not only a p
 - notes/items/arxiv-org-abs-2601-13295.md: send feedback between agents as a checkable artifact (failing test name, command, output), not prose, since unverifiable claims and broken commitments hurt coordination (unmeasured)
 - notes/items/nodejs-org-api-child-process-html-spawning-bat-and-cmd-files-on-windows.md: a failure report names the spawn error code; a bare "exited 1" hid the cause (unmeasured)
 - notes/items/arxiv-org-abs-2402-09171.md: errors fed forward, inferred
-- +11 more like these: notes/items/arxiv-org-abs-2607-03523.md; notes/items/gh-anthropics-sandbox-runtime.md (deny reasons); notes/items/gh-carlrannaberg-claudekit.md (stop checks print the fix); notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md (resume carries check output, inferred); notes/items/gh-algorithmicsuperintelligence-openevolve.md (evaluator stderr, unmeasured); notes/items/gh-infini-ai-lab-hermit.md (full judge return); notes/items/arxiv-org-abs-2410-10762.md (unmeasured); notes/items/aider-chat-docs-usage-lint-test-html.md (lint and test output resent, within 3 reflections); notes/items/blog-aspect-build-bazel-can-write-to-the-source-folder.md (names file and fixing command); notes/items/factory-ai-using-linters-to-direct-agents.md (lint messages name the fix); notes/items/gh-factory-ai-eslint-plugin.md (message never links its rationale; avoid)
+- +12 more like these: notes/items/arxiv-org-abs-2607-03523.md; notes/items/gh-anthropics-sandbox-runtime.md (deny reasons); notes/items/gh-carlrannaberg-claudekit.md (stop checks print the fix); notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md (resume carries check output, inferred); notes/items/gh-algorithmicsuperintelligence-openevolve.md (evaluator stderr, unmeasured); notes/items/gh-infini-ai-lab-hermit.md (full judge return); notes/items/arxiv-org-abs-2410-10762.md (unmeasured); notes/items/aider-chat-docs-usage-lint-test-html.md (lint and test output resent, within 3 reflections); notes/items/blog-aspect-build-bazel-can-write-to-the-source-folder.md (names file and fixing command); notes/items/factory-ai-using-linters-to-direct-agents.md (lint messages name the fix); notes/items/gh-factory-ai-eslint-plugin.md (message never links its rationale; avoid); notes/items/arxiv-org-abs-2304-00385.md (each patch's compile and test result is appended to the conversation instead of resampling many patches from one fixed prompt)
 - notes/items/arxiv-org-abs-2610-10263.md: a resumed sub-agent should carry the failing check output and a narrowed next step, not the same brief (inferred, unmeasured)
 - +2 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2310-06298.md (informative failure output, unmeasured); notes/items/arxiv-org-abs-2503-18666.md (re-plan sent with an empty critique; avoid)
+
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
 - 2026-11-15 s1: overlaps turned into parent (it specifies the content of the external signal); project content moved to consumption layer
@@ -87,3 +87,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b44: hook-messages-never-reached-model (evidence+) attached from the hookify plugin; statement unchanged
 - 2026-11-16 f-b41: arxiv-org-abs-2503-18666 entry marked the case to avoid (verifier b41, log 5645); statement unchanged
 - 2026-11-16 f-b42: 2604-20779 entry removed (verifier b42, log 5878): a tester agent standing in for the inspecting human is independent-verifier; that idea is at its 250-word cap, so the entry is held only in the log; statement unchanged
+- 2026-11-16 b49: Implementations line, repair-feedback-loop-more-fixes, repair-feedback-format-ablation, dynamic-repair-feedback and one-failing-test-in-prompt from ChatRepair; statement unchanged

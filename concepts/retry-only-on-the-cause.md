@@ -30,6 +30,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - notes/items/gh-gotestyourself-gotestsum.md: an exit code from the last attempt alone lets a pass hide the red, and each extra rerun attempt turns more real low-rate failures green (unmeasured)
 - notes/items/gh-kubernetes-community-blob-main-contributors-devel-sig-testing-flaky-tests-md.md: Kubernetes bans automatic test retries inside a job, since they let flakes hide in some jobs and block others; visible whole-job reruns stay allowed (unmeasured)
 - notes/items/gh-nodejs-node-issues-31710.md: a Windows-only path failure is deterministic, so a rerun stays red; a flake record could mark such error codes so nobody files them as flakes (inferred)
+- notes/items/arxiv-org-abs-2409-05001.md: a repair loop that repeats the same code or error is stuck on a wrong plan, so it switches plan instead of patching again
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -106,3 +107,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b46: refined with Kubernetes' flaky-test policy; uncapped-rerun-bot-17-retests (evidence+) attached; statement unchanged
 - 2026-11-16 b46: refined with Node issue 31710; statement unchanged
 - 2026-11-16 f-b41: flake-symptom-hash-skips-rerun (technique) attached from the SAP HANA paper (verifier b41, log 5607); statement unchanged
+- 2026-11-16 b49: Implementations line, switch-plan-on-repeat, repair-strategy-by-error-type and two findings from PairCoder; statement unchanged

@@ -18,6 +18,8 @@ When a model call does work that code, or idle time before the question, could d
 
 ## Also relevant
 - retry-only-on-the-cause
+- same-model-swarms-fail-together
+- tool-interface-is-context
 
 ## History
 - 2026-11-16 s2: created in hub review v2, signed off

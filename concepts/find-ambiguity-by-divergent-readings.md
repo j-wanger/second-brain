@@ -23,8 +23,12 @@ Applied to finding the gap: produce several independent readings of the task, su
 - bound: notes/items/gh-msv-lab-specfix.md: repairing toward the largest cluster can lock in a popular wrong reading; the reference must be the owner's intent or a hidden oracle (unmeasured)
 - notes/items/gh-msv-lab-specfix.md: hand a test designer the inputs where sampled implementations disagree (inferred, untested)
 - notes/items/gh-msv-lab-specfix.md: a cross-model experiment checks that a description repaired with one model also helps another (no number in the note)
+- notes/items/arxiv-org-abs-2404-10100.md: 100 sampled programs and 50 generated tests per task are cross-executed; disagreement among programs marks what the intent leaves open
+- bound: notes/items/arxiv-org-abs-2404-10100.md: pruning candidates hard on one answer lets a single wrong answer delete every correct candidate; rank them instead (unmeasured)
 
 ## History
 - 2026-11-16 b26: created from SpecFix; child of ask-before-acting-when-ambiguous (detection of the specific unknown before asking)
 - 2026-11-16 b26: refined with Orchid; statement unchanged; three findings and a technique attached
 - 2026-11-16 b46: refined with the SpecFix repo; reader-answers-clustered-per-question (technique) and test-clusters-match-symbolic-clusters (evidence+) attached; statement unchanged
+- 2026-11-16 b49: Implementations line and ask-the-most-splitting-test from TiCoder; statement unchanged
+- 2026-11-16 b49: bound line from TiCoder; statement unchanged

@@ -1,0 +1,13 @@
+---
+name: Select candidates by code rules and record a reason string
+kind: technique
+attached_to:
+  - {to: quote-bound-judgment, as: technique}
+---
+Make selection among candidates mostly code: reviewer-approved first, then majority vote among regression-passing ones, with a model only to break ties, and record a fixed reason string for each selection.
+
+## Sources
+- notes/items/arxiv-org-abs-2408-02232.md: inference.py select_patch
+
+## History
+- 2026-11-16 b49: created from SpecRover

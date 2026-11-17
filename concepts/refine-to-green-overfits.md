@@ -17,7 +17,7 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - notes/items/gh-commit-0-commit0.md: the agent's feedback loop runs the same test files the score uses, so the score measures fixing toward visible tests, not correctness (the case to avoid)
 - bound: notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md: harness loops suit output that is disposable or a mechanical translation a test can check (ports, performance search, security scans, research), not lasting code (opinion, unmeasured)
 - notes/items/arxiv-org-abs-2607-19653.md: a coverage-selected set serves speed in the inner loop and only the full suite run later is a soundness claim; selection goes blind where coverage cannot see, such as static files
-- +4 more: notes/items/gh-ace-agent-ace.md (retries until it matches ground truth; avoid, unmeasured); notes/items/arxiv-org-abs-2609-35841.md (planter retries fed the hidden verdict, unmeasured); notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md; notes/items/arxiv-org-abs-2507-16459.md
+- +5 more: notes/items/gh-ace-agent-ace.md (retries until it matches ground truth; avoid, unmeasured); notes/items/arxiv-org-abs-2609-35841.md (planter retries fed the hidden verdict, unmeasured); notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md; notes/items/arxiv-org-abs-2507-16459.md; notes/items/arxiv-org-abs-2304-00385.md
 
 ## History
 - 2026-11-16 b13: created from the SWE-bench test-overfitting study, as a child of self-correction-needs-external-signal (adds that the signal used to stop the loop cannot also judge it)
@@ -38,3 +38,4 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - 2026-11-16 m-b39: restored 1 Implementations lines that a lane collapsed into count lines under the old cap; 2 lane count line(s) merged into one
 - 2026-11-16 m-b39: b40/b41 lane count line folded into the existing count line (+2 to +5, header shortened to '+5 more:' for room); statement unchanged
 - 2026-11-16 f-b40: entry from research-google-pubs-speculative-testing-at-google-with-transition-prediction removed (verifier b40, log 5738): TAP has no loop revising work until a test passes; statement unchanged
+- 2026-11-16 b49: Implementations line and ask-alternatives-after-plausible from ChatRepair; statement unchanged

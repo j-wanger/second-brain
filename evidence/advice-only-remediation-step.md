@@ -1,0 +1,13 @@
+---
+name: A separate step turns a failure into fix advice; the coder starts fresh
+kind: technique
+attached_to:
+  - {to: feedback-names-the-failure, as: technique}
+---
+A separate remediation step sees the code and the failure text (input, expected and observed output) and only says what to fix; the coder then gets that advice with the original prompt and its last answer, no history.
+
+## Sources
+- notes/items/arxiv-org-abs-2402-13521.md: main.py verify_solution
+
+## History
+- 2026-11-16 b49: created from TGen

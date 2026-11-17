@@ -8,6 +8,8 @@ When the agent submits, intercept it once: return its own diff and a short check
 
 ## Sources
 - notes/items/gh-swe-agent-swe-agent-tree-main-tools-review-on-submit-m.md: SWE-agent's review_on_submit_m bundle, default config; no ablation found; the round counter sits in a file inside the agent's sandbox, so the agent could reset it (inferred, not observed)
+- notes/items/arxiv-org-abs-2405-15793.md: the first submit returns the full diff and asks to rerun and delete the reproduction script and revert test files; only a forced submit ends the run
 
 ## History
 - 2026-11-16 b15: created from the SWE-agent review_on_submit_m study
+- 2026-11-16 b49: Sources line from SWE-agent; statement unchanged

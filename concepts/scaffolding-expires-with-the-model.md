@@ -13,7 +13,6 @@ relations:
 An aid added for one model's weakness, such as a periodic reminder or a forced tool, can constrain a stronger model. Record the failure and model each aid addresses, and remove it per model once that failure stops.
 
 ## Implementations
-
 - notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code injected a todo reminder every 5 turns for forgetful models; later models read it as an order, so todo tools were removed on newer models behind an escape flag
 - notes/items/forum-cursor-com-t-what-do-you-think-about-cursor-removing-the-codebase-indexing.md: Cursor removed semantic search once models used grep well, then asked users for request IDs where work got worse, to decide whether it must come back (unmeasured)
 - bound: notes/items/forum-cursor-com-t-what-do-you-think-about-cursor-removing-the-codebase-indexing.md: the removal also dropped a search-only ignore layer users relied on and left grep as the only path, which ran at 100% CPU on one platform; check unofficial uses and keep safety checks on the remaining path (unmeasured)
@@ -22,10 +21,11 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md: d0 cut tools that made thinking choices (plan, join finding, a syntax pre-check the database already did), since each model update meant re-calibrating them; it kept tools that act (unmeasured)
 - notes/items/gh-jameskomo-config-drift-checker.md: keep the check as tripwire
 - notes/items/arxiv-org-abs-2603-29919.md: obsolete rules
-- +3 more like these: notes/items/arxiv-org-abs-2607-10113.md (weaker backbones gain more; graded C, suggestive only); notes/items/arxiv-org-abs-2611-03434.md; notes/items/arxiv-org-abs-2605-10039.md (rule-file compliance 12.8 points apart across models)
+- +5 more like these: notes/items/arxiv-org-abs-2607-10113.md (weaker backbones gain more; graded C, suggestive only); notes/items/arxiv-org-abs-2611-03434.md; notes/items/arxiv-org-abs-2605-10039.md (rule-file compliance 12.8 points apart across models); notes/items/anthropic-com-engineering-effective-harnesses-for-long-running-agents.md (as models improved, sprints, per-sprint evaluation and context resets were removed from the harness; planner and evaluator stayed (unmeasured)); notes/items/anthropic-com-engineering-harness-design-long-running-apps.md (every harness part encodes an assumption about what the model cannot do alone, so test each by removing it when the model changes (unmeasured))
 - notes/items/arxiv-org-abs-2610-32578.md: asks whether a lesson in the harness still does anything after a model upgrade, and retires lessons that no longer move outcomes
 - notes/items/arxiv-org-abs-2610-32578.md: two replays never reached their trigger, so 'did not recur' said nothing about those rules; confirm the trigger was exercised first (unmeasured)
 - notes/items/gh-cyrusagents-cyrus.md: Cyrus removed fixed issue classification, subroutines and a four-retry structured-output loop for five plain skills and one stop hook (unmeasured)
+- notes/items/arxiv-org-abs-2405-15793.md: the authors' current default drops the windowed viewer and lint editor for bash plus a string-replace editor (inferred: the gain moved into the model)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -62,3 +62,6 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 b43: refined with Lessons Outlive Their Failures; rule-text-grew-add-only, replayed-lessons-mostly-inert, replay-rule-absent-vs-present and lesson-register-with-retest-date attached; statement unchanged
 - 2026-11-16 b45: Implementations line from the Cyrus study
 - 2026-11-16 f-b39: line from mariozechner-at-posts-2025-11-30-pi-coding-agent.md removed (verifier b39, log 5503): pi's reversals added features as conditions changed, not an aid removed once a model outgrew it; statement unchanged
+- 2026-11-16 b49: Implementations line from Anthropic's long-running harness post; statement unchanged
+- 2026-11-16 b49: Implementations line, context-anxiety-changed-by-model and harness-removal-kept-planner from Anthropic's harness-design post; statement unchanged
+- 2026-11-16 b49: Implementations line from SWE-agent; statement unchanged
