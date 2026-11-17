@@ -9,5 +9,8 @@ Across 45,564 killed mutants, 45% were killed by implicit checks, mostly null-po
 ## Sources
 - notes/items/st-cs-uni-saarland-de-publications-files-schuler-stvr-2013-pdf.md: Schuler and Zeller, STVR 2013, section 3.5; mature Java suites
 
+- notes/items/arxiv-org-abs-1807-05030.md: in one method all 69 ordinary mutants were killed by crashes, yet removing the whole body went unnoticed
+
 ## History
 - 2026-11-16 b29: created from Schuler and Zeller, STVR 2013
+- 2026-11-16 b54: gained a Sources line from the pseudo-tested methods study

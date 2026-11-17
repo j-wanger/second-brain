@@ -1,0 +1,15 @@
+---
+name: A guides-and-sensors harness lifted the cheaper model and only cost the frontier one
+kind: finding
+attached_to:
+  - {to: pair-guides-with-sensors, as: evidence+}
+  - {to: cost-beside-accuracy, as: evidence+}
+  - {to: select-changes-with-the-deployed-agent, as: evidence+}
+---
+With 10 runs per arm on one task, a harness of guides and sensors took a cheaper model from 3/10 to 10/10 accepted; a frontier model was 10/10 either way but used 11.3M against 1.08M tokens, 19m53s against 6m51s.
+
+## Sources
+- notes/items/martinfowler-com-articles-are-harnesses-worth-the-cost-html.md: Naresh Jain, GPT-6 Luna and Sol; cost $2.679 against $0.406 for Sol; one greenfield task, guides and sensors bundled, authoring cost excluded, author sells the tool
+
+## History
+- 2026-11-16 b54: created from Are Harnesses Worth the Cost?

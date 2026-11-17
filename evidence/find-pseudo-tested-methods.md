@@ -12,8 +12,11 @@ Replace each method's whole body with one type-checked return (empty, null, a co
 - notes/items/gh-stamp-project-pitest-descartes.md: MethodClassification.java rolls up per method: tested, pseudo-tested, partially-tested, not-covered, error; covering test names kept
 - notes/items/arxiv-org-abs-2606-28430.md: Building to the Test stubs a library's state method to a no-op and reruns that part's tests; tests that still pass never exercised the library
 
+- notes/items/arxiv-org-abs-1807-05030.md: the paper's extreme transformations: void bodies emptied, value-returning bodies replaced by constants by type (null, true/false, 0/1, "" and "A", an empty array); getters, setters, hashCode, deprecated and generated methods skipped
+
 ## History
 - 2026-11-16 b28: created, from Descartes
 - 2026-11-16 b28: Sources line added, second line from Descartes (operator set)
 - 2026-11-16 b28: Sources line added, third line from Descartes (per-method roll-up)
 - 2026-11-16 b51: Sources line from Building to the Test; statement unchanged
+- 2026-11-16 b54: gained a Sources line from the pseudo-tested methods study

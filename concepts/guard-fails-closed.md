@@ -155,3 +155,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b51: refined with LivePlan; statement unchanged
 - 2026-11-16 b52: evidence attached from TDD-Agent; statement unchanged
 - 2026-11-16 b52: evidence attached from LibraryDesignBench; statement unchanged
+- 2026-11-16 b54: branch-check-diffs-from-main (technique) attached from Test Double's mutation-testing post; statement unchanged

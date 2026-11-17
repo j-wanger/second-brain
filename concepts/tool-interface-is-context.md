@@ -26,3 +26,5 @@ A tool's name, description, parameters, output and error text are context the ag
 - 2026-11-16 b52: excess-code-blamed-library, fresh-consumer-tests-library and fresh-consumer-design-small-gain attached from LibraryDesignBench; statement unchanged
 - 2026-11-16 b53: refined with Serena; statement unchanged
 - 2026-11-16 b53: refined with Serena; statement unchanged
+- 2026-11-16 b54: tools-say-no-change-made (technique) attached from Live-SWE-agent; statement unchanged
+- 2026-11-16 b54: cite-new-file-lines-only (technique) attached from PR-Agent; statement unchanged

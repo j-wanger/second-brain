@@ -20,6 +20,7 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - notes/items/arxiv-org-abs-2610-31895.md: ImpasseBench gives a blocked coding agent an escalate tool that ends the run and files a ticket, plus an instruction that handing off is acceptable; tool and instruction tested together
 - +6 more like these: notes/items/gh-kkkkhazix-agent-autoloop.md (avoid); notes/items/gh-gepa-ai-gepa.md (isolation by convention; avoid); notes/items/arxiv-org-abs-2604-25850.md (rollback by prompt; avoid); notes/items/gh-openai-openai-agents-python.md (command allowlist on remote mounts, unmeasured); notes/items/arxiv-org-abs-2603-05344.md (planner schema lacks write tools, unmeasured); notes/items/arxiv-org-abs-2605-18583.md (scope by harness and diff check, not text)
 - notes/items/arxiv-org-abs-2606-26978.md: To Run or Not to Run: an execution budget should be enforced by the tool, as a disallowed-tools denylist, not by a prompt line
+- notes/items/martinfowler-com-articles-are-harnesses-worth-the-cost-html.md: the harness only tells the agent to keep test expectations intact; nothing forces it (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -62,3 +63,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-16 b51: not-the-goal-hedge-left-displacement (evidence+) attached from Building to the Test; statement unchanged
 - 2026-11-16 b52: policy-file-alone-stopped-gpt-hacking (evidence-) attached; rewording proposed; statement unchanged
 - 2026-11-16 b52: evidence attached from Gungnir; statement unchanged
+- 2026-11-16 b54: refined with Are Harnesses Worth the Cost?; statement unchanged

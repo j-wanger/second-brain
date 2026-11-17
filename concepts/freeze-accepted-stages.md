@@ -24,3 +24,4 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - 2026-11-16 b39: replay-passed-tests-as-noops and partial-rerun-never-merge-evidence (technique) attached from the Node.js test runner docs; statement unchanged
 - 2026-11-16 b42: refined with the handoff blocker-erosion paper; statement unchanged
 - 2026-11-16 b52: refined with the Cockroach Labs pipeline post; statement unchanged
+- 2026-11-16 b54: intermediate-gold-edits-passed attached from TRAJEVAL; statement unchanged

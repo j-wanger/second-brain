@@ -71,3 +71,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-16 f-b31: refined with Basic Memory (counted line), moved from the dropped technique retrieval-or-answerer-miss (verifier b31, log 4087: an instance moved into evidence for room); statement unchanged
 - 2026-11-16 b39: score-pool-and-delivered-apart (technique) attached from the Kodus recall post; statement unchanged
 - 2026-11-16 b51: decisive-errors-mostly-epistemic and signals-seen-alike-acted-on-unlike (evidence+) attached from Failure as a Process; statement unchanged
+- 2026-11-16 b54: failures-after-reaching-the-code,stage-from-trace-against-patch,unsurviving-edit-count attached from TRAJEVAL; statement unchanged

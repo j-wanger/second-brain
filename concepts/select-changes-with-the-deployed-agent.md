@@ -38,3 +38,5 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-16 b40: cross-model-memory-dropped-more (evidence+) attached from Memory Tax; statement unchanged
 - 2026-11-16 b43: evidence attached from the Claude Code team's code review post; statement unchanged
 - 2026-11-16 b52: evidence attached from Foresight-SWE; statement unchanged
+- 2026-11-16 b54: tool-nudge-hurt-weak-models (evidence+) attached from Live-SWE-agent; statement unchanged
+- 2026-11-16 b54: harness-lifted-cheap-model-only (evidence+) attached from Are Harnesses Worth the Cost?; statement unchanged

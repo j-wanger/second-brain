@@ -93,3 +93,8 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b51: in-loop-oracle-tripled-time (evidence+) attached from Building to the Test; statement unchanged
 - 2026-11-16 b51: browser-tool-raised-cost-not-reliability (evidence+) attached from the reasoning-effort study; statement unchanged
 - 2026-11-16 b52: evidence attached from ParallACT; statement unchanged
+- 2026-11-16 b54: in-task-tools-beat-offline-search (evidence+) attached from Live-SWE-agent; statement unchanged
+- 2026-11-16 b54: harness-lifted-cheap-model-only and cheaper-tier-slower-wall-time (evidence+) attached from Are Harnesses Worth the Cost?; statement unchanged
+- 2026-11-16 b54: effort-beat-addon-harnesses (evidence+) attached from Surge AI's harness benchmark; statement unchanged
+- 2026-11-16 b54: execution-state-layer-raised-resolve (evidence+) attached from Ledger; statement unchanged
+- 2026-11-16 b54: control-died-cheaper (evidence+) attached from Same Model, Different Harness; statement unchanged

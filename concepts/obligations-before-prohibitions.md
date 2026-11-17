@@ -49,3 +49,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-16 f-m-b39: Evil Martians line removed again (verifier m-b39, missed item): f-b35 moved it to guard-fails-closed (log 4834), where it still is; the code merge brought it back
 - 2026-11-16 b51: refined with TDAD; impacted-test-feedback-cut-regressions (evidence+) attached; statement unchanged
 - 2026-11-16 b52: evidence attached from LibraryDesignBench; statement unchanged
+- 2026-11-16 b54: lint-tests-that-check-nothing (technique) attached from eslint-plugin-jest; statement unchanged

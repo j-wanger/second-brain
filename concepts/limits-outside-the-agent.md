@@ -101,3 +101,6 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 f-b46: foreman round-cap line marked as held only in skill text (verifier b46, log 6680); statement unchanged
 - 2026-11-16 b52: refined with the Cockroach Labs pipeline post; review-loop-round-cap attached; statement unchanged
 - 2026-11-16 b52: refined with Cognition's multi-agents-working post; statement unchanged
+- 2026-11-16 b54: allow-reuse-nudge-mediator (technique) attached from Ledger; statement unchanged
+- 2026-11-16 b54: hashed-trace-stall-ladder (technique) attached from Same Model, Different Harness; statement unchanged
+- 2026-11-16 b54: stuck-detector-equality-patterns and nudge-once-then-stop (technique) attached from the OpenHands Software Agent SDK; statement unchanged

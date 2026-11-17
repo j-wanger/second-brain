@@ -27,6 +27,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md: retrieval by an agent reading every session summary works for three sessions, not hundreds (the case to avoid, unmeasured)
 - notes/items/addyosmani-com-blog-audit-your-agent-files.md: only skill names and descriptions load, so an unused skill costs confusion more than tokens (unmeasured)
 - notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: task docs live in separate files listed in the root with one-line descriptions; file:line pointers replace pasted snippets, which go stale (unmeasured)
+- notes/items/aider-chat-2023-10-22-repomap-html.md: aider's repo map shows full text only for files being edited and a signature-only skeleton of the code they call, within a fixed token budget, since the model needs a subsystem's API, not its body (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -71,3 +72,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
 - 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post; statement unchanged
+- 2026-11-16 b54: refined with aider's repository-map post; ranked-signature-repo-map (technique) attached; statement unchanged

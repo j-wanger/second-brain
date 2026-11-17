@@ -19,6 +19,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - search-memory-as-tested-factors
 - search-on-denser-proxy
 - select-changes-with-the-deployed-agent
+- write-tools-during-the-task
 
 ## Also relevant
 - ablation-ladder

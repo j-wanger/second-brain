@@ -20,6 +20,7 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - notes/items/arxiv-org-abs-2603-17104.md: SLUMP: the agent builds the right module mid-session, then the final pipeline bypasses it and reimplements a simpler version (the case to avoid)
 - notes/items/arxiv-org-abs-2603-17104.md: a review check asks whether the final entry point imports the modules the work added (unmeasured)
 - notes/items/arxiv-org-abs-2609-36730.md: LibraryDesignBench: agents building on other agents' code tend to rewrite what exists, so codebases grow; the benchmark asks whether a designed library gets reused
+- notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: open each session on an existing project with the exact test command, claimed to show the agent the suite exists, its size, and to make it add tests (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from Req2Test-Bench; no existing idea prescribes using information already in reach (abstain-when-unsupported covers information never given); fixture-grounded-setup, workspace-held-missing-information and own-prior-tests-raise-retry attached
@@ -36,3 +37,5 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - 2026-11-16 b51: refined with SLUMP (two lines); emergent-spec-lowered-faithfulness, commitments-store-recovered-faithfulness (evidence+) and ast-count-of-module-reuse (technique) attached; statement unchanged
 - 2026-11-16 b52: refined with LibraryDesignBench; four evidence items attached; statement unchanged
 - 2026-11-16 b52: four findings attached from the precedent-or-intent paper; statement unchanged
+- 2026-11-16 b54: refined with Willison's agentic engineering patterns; statement unchanged
+- 2026-11-16 b54: hoard-working-examples (technique) attached from Willison's agentic engineering patterns; statement unchanged

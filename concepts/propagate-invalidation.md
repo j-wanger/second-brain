@@ -15,6 +15,7 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - notes/items/arxiv-org-abs-2605-06125.md: a stop rule of 'tests pass and coverage is fine' can never find a test the change made stale; a signal other than failure must point at dependents (unmeasured)
 - notes/items/gh-2akouwu-reverify.md: any claim whose dependency a tool refuted is marked invalidated; two passes only, so long chains may not settle (inferred)
 - notes/items/gh-newren-git-filter-repo.md: rewriting public history does not delete a leaked value: forks, clones, pull refs and cached pages keep old objects, so only rotating a credential fixes it (unmeasured)
+- notes/items/arxiv-org-abs-2608-00808.md: Ledger records each file read with the change counters at read time; a later edit marks that observation possibly stale or no claim, so the agent stops acting on contents an edit made stale
 
 ## History
 - 2026-11-15 b2: created from STALE as a child of drop-stale-before-exposure
@@ -29,3 +30,4 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - 2026-11-16 b44: refined with the reverify repo; statement unchanged
 - 2026-11-16 b46: refined with git-filter-repo; statement unchanged
 - 2026-11-16 f-b40: typed-versioned-record-names (technique) attached, moved from answers-code-reads-go-through-typed-tools (verifier b40, log 5729); statement unchanged
+- 2026-11-16 b54: refined with Ledger; state-view-rebuilt-each-step (technique) and execution-state-layer-raised-resolve (evidence+) attached; statement unchanged

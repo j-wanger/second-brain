@@ -120,3 +120,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b53: refined with Breunig's six context fixes; statement unchanged
 - 2026-11-16 b53: refined with Breunig's caveat on pruning; statement unchanged
 - 2026-11-16 b53: refined with context-mode; statement unchanged
+- 2026-11-16 b54: half-life-tool-output-view (technique) attached from Same Model, Different Harness; statement unchanged
+- 2026-11-16 b54: bigger-prompt-lost-passes (evidence+) and grow-prompt-after-weak-result (technique) attached from TestPilot; statement unchanged

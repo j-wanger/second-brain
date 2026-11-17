@@ -40,3 +40,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-16 b44: not-logged-distinct-from-empty (technique) attached from agent-trace-integrity; statement unchanged
 - 2026-11-16 b45: Implementations line from the pi-cowboy study; statement unchanged
 - 2026-11-16 b50: refined with TestPrune; statement unchanged
+- 2026-11-16 b54: list-what-was-cut (technique) attached from PR-Agent; statement unchanged

@@ -19,3 +19,4 @@ When an edit's target can be located in advance, give the agent its exact locati
 - 2026-11-16 b52: evidence attached from Foresight-SWE; statement unchanged
 - 2026-11-16 b52: refined and bounded with the boundary-contracts pilot; two findings attached; statement unchanged
 - 2026-11-16 b52: bound added from the boundary-contracts pilot; statement unchanged
+- 2026-11-16 b54: consensus-file-hint-directional attached from TRAJEVAL; statement unchanged

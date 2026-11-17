@@ -176,3 +176,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b53: refined with context-mode; statement unchanged
 - 2026-11-16 b53: refined with TDD Guard; statement unchanged
 - 2026-11-16 b53: bounded with Serena; statement unchanged
+- 2026-11-16 b54: carry-findings-by-stable-id (technique) attached from PR-Agent; statement unchanged

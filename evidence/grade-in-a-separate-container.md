@@ -16,6 +16,8 @@ Upload the grading tests only after the agent stops. Grade in a fresh container 
 - notes/items/gh-scaleapi-swe-bench-pro-os.md: only the diff, applied to a pristine image; names shimmed binaries and planted hooks
 - notes/items/gh-skylenage-ai-swe-ci.md: SWE-CI runs architect, programmer and grader each in a fresh container, copying files with docker cp
 
+- notes/items/martinfowler-com-articles-are-harnesses-worth-the-cost-html.md: 178 acceptance checks with their own fixtures run after the agent stops and are never seen by it; each run starts from a fresh container and agent home
+
 ## History
 - 2026-11-16 b8: created from Harbor
 - 2026-11-16 b16: Sources line from the reward-hacking generalization paper; statement unchanged
@@ -24,3 +26,4 @@ Upload the grading tests only after the agent stops. Grade in a fresh container 
 - 2026-11-16 b21: Sources line from skeptic; statement unchanged
 - 2026-11-16 b23: Sources line from SWE-bench Pro; EvilGenie and one other gloss shortened for room; statement unchanged
 - 2026-11-16 b53: Sources line from the SWE-CI repo
+- 2026-11-16 b54: gained a Sources line from Are Harnesses Worth the Cost?

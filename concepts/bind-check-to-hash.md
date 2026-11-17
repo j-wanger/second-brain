@@ -34,6 +34,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - bound: notes/items/mill-build-org-blog-3-selective-testing-html.md: hash-based selection snapshots break across operating systems, paths and file permissions, so a hash taken on one machine does not carry to another (unmeasured)
 - notes/items/alatas-dev-blog-ai-agents-made-my-personal-github-repo-need-a-merge-queue-html.md: a push to a queued PR drops the queue label and auto-merge, so the new head needs approval again
 - notes/items/news-ycombinator-com-item-id-50366117.md: pin each review to a commit and reuse it after a rebase when an AST diff shows no change (self-report, unmeasured)
+- notes/items/arxiv-org-abs-2608-00808.md: a check rerun with no edit is legitimate but never reusable; reuse a cached result only under an unchanged whole-tree state, never per-file freshness (the note's analogy from Ledger, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -95,3 +96,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b48: refined with the HN agentic-setup thread; statement unchanged
 - 2026-11-16 b52: evidence attached from AgentSWE; statement unchanged
 - 2026-11-16 b52: evidence attached from Cognition's multi-agents-working post; statement unchanged
+- 2026-11-16 b54: refined with Ledger; statement unchanged

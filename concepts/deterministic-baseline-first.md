@@ -124,3 +124,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b51: refined with LivePlan; periodic-advisor-more-regressions (evidence+) and threshold-from-logged-runs (technique) attached; statement unchanged
 - 2026-11-16 b52: evidence attached from AgentSWE; statement unchanged
 - 2026-11-16 b53: refined with Breunig's context-engineering post; statement unchanged
+- 2026-11-16 b54: llm-tests-beat-random-generator-coverage (evidence+) attached from TestPilot; statement unchanged

@@ -24,3 +24,4 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - 2026-11-16 b30: refined with TokenEconomizer; statement widened to cover a controller outside the agent (minimal edit of an unsigned b30 statement); fixed-context-tricks-vary-by-repo, controller-cut-cost-held-pass (evidence+) and learned-context-pays-after-six-tasks (evidence-) attached
 - 2026-11-16 b53: refined with the TokenEconomizer repo; statement unchanged
 - 2026-11-16 b53: refined with Live-SWE-agent; statement unchanged
+- 2026-11-16 b54: harness-gain-vanished-wide-window (evidence+) attached from Same Model, Different Harness; statement unchanged

@@ -148,3 +148,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b53: refined with pi-extensions; statement unchanged
 - 2026-11-16 b53: refined with pi-extensions; statement unchanged
 - 2026-11-16 b53: refined with Serena; statement unchanged
+- 2026-11-16 b54: proof-of-work-log-reruns (technique) attached from Willison's agentic engineering patterns; statement unchanged
+- 2026-11-16 b54: medium-effort-reported-partial-fix (evidence+) attached from Surge AI's harness benchmark; statement unchanged
+- 2026-11-16 b54: agent-reported-mutation-score-off (evidence+) attached from Test Double's mutation-testing post; statement unchanged

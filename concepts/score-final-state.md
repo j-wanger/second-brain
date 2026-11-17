@@ -31,3 +31,4 @@ In a multi-turn run, judge what holds at the end. Crediting a check that passed 
 - 2026-11-16 f-b31: SkillsBench line moved to grade-by-world-evidence (verifier b31, log 4099): 'test the result, not the process' is not end state against a check passed in any turn; statement unchanged
 - 2026-11-16 b52: accepted-witnesses-become-regression-suite and regression-replay-kept-features attached from Gungnir; statement unchanged
 - 2026-11-16 b52: evidence attached from BOBA; statement unchanged
+- 2026-11-16 b54: good-edits-overwritten attached from TRAJEVAL; statement unchanged

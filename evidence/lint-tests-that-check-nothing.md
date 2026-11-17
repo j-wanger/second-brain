@@ -1,0 +1,16 @@
+---
+name: Lint test files for tests that pass without checking anything
+kind: technique
+attached_to:
+  - {to: measure-checker-on-a-panel, as: technique}
+  - {to: obligations-before-prohibitions, as: technique}
+---
+Before running tests, lint them statically for oracle defects: no reachable assertion, assertions under conditionals or catch, matchers referenced but never called, unawaited async assertions, and duplicate titles in one scope.
+
+## Sources
+- notes/items/gh-jest-community-eslint-plugin-jest.md: eslint-plugin-jest core rules; the duplicate-title check is literal, and about half the plugin's rules are style
+- notes/items/gh-jest-community-eslint-plugin-jest.md: expect-expect is a reachability check: each test starts unchecked, is cleared when an assertion call matching configurable globs is found inside it, following helpers, and the rest are reported at program exit
+- notes/items/gh-jest-community-eslint-plugin-jest.md: no-conditional-expect flags assertions inside if, switch, catch, ternaries or logical operators, since a conditional assertion can be skipped and the test pass on the wrong path
+
+## History
+- 2026-11-16 b54: created from eslint-plugin-jest
