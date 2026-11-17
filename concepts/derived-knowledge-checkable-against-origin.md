@@ -31,6 +31,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - notes/items/anthropic-com-engineering-managed-agents.md: the session event log is not the context window; the harness reads positional slices, and compaction applies only on the way into the window, so the log is never replaced (unmeasured)
 - notes/items/gh-anthropics-claude-code-issues-92264.md: a harness's state files (in-flight counters, last-activity time) were wrong after the session settled; read liveness from the transcript, their origin
 - notes/items/gh-yzhao062-agentpile.md: agentpile normalizes many agent-trace datasets into one record and never invents what the source did not record; a config with no execution becomes its own record, not a trajectory with invented steps (unmeasured)
+- notes/items/gh-gastownhall-beads.md: Beads has a cheap model summarize issues closed over 30 or 90 days, keeping a snapshot first (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -85,3 +86,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 b64: run-record-in-its-commit (technique) attached from the datalad run manual; statement unchanged
 - 2026-11-16 b65: refined with the Claude Code idle-session park issue; statement unchanged
 - 2026-11-17 b69: refined with agentpile; statement unchanged
+- 2026-11-17 b72: refined with Beads; statement unchanged

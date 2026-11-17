@@ -13,8 +13,10 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 ## Implementations
 - notes/items/arxiv-org-abs-2601-19287.md: the authors call unrelated changes and reverts in agent PRs "agentic noise"; the note proposes counting diff lines outside the declared file set as a deterministic grade (inferred, untested)
 - notes/items/gh-cryer-agent-eval.md: agent-eval gives a buggy fixture an 'explain, do not edit' task and asserts zero files changed, and caps how many files a change may touch (unmeasured)
+- notes/items/arxiv-org-abs-2610-07261.md: NP-Bench measures scope leakage from git alone by comparing each branch's diff against its declared write scope after the build; 0 of 5 live runs leaked
 
 ## History
 - 2026-11-16 b66: created from the MSR '26 study of review themes on agent-authored PRs; the store held findings on unrequested changes (production-misbehavior-prevalence, divergence-types) and a technique (flag-files-outside-target-paths) but no idea stating them
 - 2026-11-16 b68: refined with agent-eval; statement unchanged
 - 2026-11-17 f-b66: statement and name reworded to what the source states (verifier b66, log 10247): 'a passing task hides them' and 'beside the pass result' were not in this source
+- 2026-11-17 b72: refined with NP-Bench; statement unchanged

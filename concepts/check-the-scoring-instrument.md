@@ -188,3 +188,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b69: refined with the Temporal Python SDK; statement unchanged
 - 2026-11-17 b70: refined with JNose; statement unchanged
 - 2026-11-17 b70: refined with mutest; statement unchanged
+- 2026-11-17 b72: regex-scorer-caused-retracted-effect (evidence+) attached from NP-Bench; statement unchanged
+- 2026-11-17 b72: unequal-arms-broke-sequential-error-rate (evidence+) attached from SPRT-z; statement unchanged

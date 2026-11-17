@@ -68,3 +68,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 f-b60: self-contrast-lesson-extraction detached and dropped (verifier b60, log 9211): it was a rival of contrastive-pair-reflection; statement unchanged
 - 2026-11-16 f-b62: overlaps relation to lesson-states-the-class-not-the-case (verifier b62, log 9530); statement unchanged
 - 2026-11-16 b68: refined with SWE-Factory; statement unchanged
+- 2026-11-17 b72: de-identified-fix-card (technique) attached from MemGovern; statement unchanged

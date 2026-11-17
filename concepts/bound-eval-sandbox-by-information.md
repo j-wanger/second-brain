@@ -27,6 +27,7 @@ Applied to the eval environment: decide what information the question permits an
 - notes/items/gh-microsoft-swe-bench-live.md: SWE-bench-Live forbids future commits and fetching the PR, enforced only by human review of submitted trajectories, while reusing an image built at a later commit may carry later git history (inferred; the case to avoid)
 - notes/items/gh-princeton-pli-hal-harness.md: HAL's Docker runner uses default networking, puts .env secrets in the agent's environment and grades on the host, so it is no contamination boundary (the case to avoid, read from code)
 - notes/items/gh-tiann-hapi.md: peer tools that let an agent read other sessions' context are a contamination path in graded runs; HAPI ships a kill switch for them (unmeasured)
+- notes/items/epho-io-blog-code-review-agent-in-ci.md: two runs were discarded because the reviewer read planted answers through a repo script and through pull request text; the script stays in git history, so isolation covers history depth and task text, not only mounts (inferred)
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -86,3 +87,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-17 b68: refined with SWE-bench-Live; statement unchanged
 - 2026-11-16 b69: refined with the HAL harness repo; statement unchanged
 - 2026-11-17 b69: refined with HAPI; statement unchanged
+- 2026-11-17 b72: refined with the epho CI review post; statement unchanged

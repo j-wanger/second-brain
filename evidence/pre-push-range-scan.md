@@ -13,6 +13,7 @@ For each ref line on the hook's stdin, skip deletes, scan from the merge-base of
 - notes/items/gh-evilmartians-lefthook-issues-1612.md: read every stdin line, require the remote arguments so a hand run does not hang, skip deletes, scan new refs from the remote main; any hit, skip or error exits nonzero (unmeasured)
 - notes/items/gh-evilmartians-lefthook.md: the note's plan: read each stdin ref line, scan from the remote sha (or main when it is zero) to the local sha, skip deletes (inferred)
 - notes/items/gh-thoughtworks-talisman.md: the note's proposed fix: loop over every ref line, skip deletes (a proposal)
+- notes/items/gh-git-bug-git-bug.md: inferred plan
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison
@@ -20,3 +21,4 @@ For each ref line on the hook's stdin, skip deletes, scan from the merge-base of
 - 2026-11-16 b9: Sources line from lefthook #1612
 - 2026-11-16 b45: Sources line from the lefthook study
 - 2026-11-16 f-b47: Sources line from Talisman (verifier b47, log 7002: logged but never written)
+- 2026-11-17 b72: Sources line from git-bug

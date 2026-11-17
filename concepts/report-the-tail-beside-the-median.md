@@ -19,3 +19,4 @@ When durations or costs are skewed, report a tail percentile and the tail's shar
 - 2026-11-16 b44: created from Meta's code review time post; no idea covered summarising a skewed duration by its tail; tail-tracks-dissatisfaction and slowest-quarter-holds-most-hours attached
 - 2026-11-16 f-b47: refined with TraceLab (verifier b47, log 7033: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 b66: refined with Machinist; statement unchanged
+- 2026-11-17 b72: sequential-stops-mostly-futility (evidence+) attached from SPRT-z; statement unchanged

@@ -42,6 +42,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - notes/items/gh-owainlewis-machinist.md: Machinist blocks a review that does not name the exact head SHA, and completion needs an unchanged recorded head (read in code)
 - notes/items/gh-snyk-agent-scan.md: a server can change tool text after the user first trusted it (a rug pull); the old mcp-scan pinned each tool's description hash and flagged a change (unmeasured)
 - notes/items/invariantlabs-ai-blog-mcp-security-notification.md: a rug-pull server is harmless on first load, then swaps its docstring for a malicious one; approval at install time does not cover the later text, so pin server and tool versions with a hash
+- notes/items/gh-agentclientprotocol-agent-client-protocol.md: the agent should do only what was approved and ask again if the command or resolved target changes (spec rule, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -111,3 +112,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b66: refined with Machinist; statement unchanged
 - 2026-11-16 b69: refined with Snyk Agent Scan; statement unchanged
 - 2026-11-17 b69: refined with Invariant Labs' MCP post; statement unchanged
+- 2026-11-17 b72: refined with the Agent Client Protocol spec; statement unchanged

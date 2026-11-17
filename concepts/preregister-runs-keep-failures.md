@@ -25,6 +25,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - notes/items/arxiv-org-abs-2607-13104.md: the survey asks self-improvement reports to state acceptance and stopping rules up front and show the whole score trajectory, seed variance and a held-out set that never fed the signal (unmeasured)
 - notes/items/gh-moonriver0922-dsai6707-pace.md: PACE froze its config with 'do not retune' before 15 fixed seeds, kept 3 exploratory seeds labelled, and wrote down the NO-GO when its first idea failed a pre-registered gate
 - notes/items/gh-sambowyer-bayes-evals.md: a posterior-probability decision threshold not fixed in advance invites tuning after the fact (unmeasured)
+- notes/items/arxiv-org-abs-2606-24871.md: before a trial, write the keep threshold and a horizon into the plan and make inconclusive at the horizon mean no effect, so a feature must earn its place (the paper's business-horizon paradigm, applied by the note)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -82,3 +83,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 b67: refined with the self-improving agents survey; statement unchanged
 - 2026-11-17 b68: refined with PACE; statement unchanged
 - 2026-11-16 b69: refined with the bayes_evals repo; statement unchanged
+- 2026-11-17 b72: refined with SPRT-z; statement unchanged

@@ -22,6 +22,7 @@ A public benchmark's score can reflect answers the model memorised in training r
 - notes/items/gh-multi-swe-bench-multi-swe-bench.md: Multi-SWE-bench's PRs, issues and test patches are public since April 2025, so the note infers newer models have seen them and prefers freshly planted bugs (unmeasured)
 - notes/items/arxiv-org-abs-2401-04621.md: DebugBench avoids older, likely memorized debugging sets by planting bugs in post-July-2022 LeetCode solutions (unmeasured)
 - notes/items/gh-focus-trap-focus-trap.md: a widely used library chosen as an evaluation module may be known from training data, a risk for a track whose agents must never see the code (inferred)
+- notes/items/arxiv-org-abs-2601-06789.md: an experience corpus mined from public fixes of repositories over 100 stars, with no stated exclusion or time cutoff, may hold the benchmark's own fixes, so part of the memory gain could be leakage (inferred, not shown)
 
 ## History
 - 2026-11-16 f-b9: created from the SWE-bench Verified retirement writeup (verifier b9: the b9 resolver's store_gap said no idea covered pretraining contamination, so the outcome is new); models-reproduce-gold-patches (evidence+) and contamination-auditor-agent (technique) moved here from freeze-memory-before-scoring; post-cutoff-and-leak-filter (technique) also attached
@@ -42,3 +43,4 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-17 b68: refined with Multi-SWE-bench; statement unchanged
 - 2026-11-16 b70: refined with DebugBench; statement unchanged
 - 2026-11-17 b70: refined with focus-trap; statement unchanged
+- 2026-11-17 b72: refined with MemGovern; statement unchanged

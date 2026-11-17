@@ -730,3 +730,9 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - feedback-names-the-failure: test the feedback gene AgentCoder's code skipped: previous code, the failing assert and the error, given to the builder after a failed run, against absent (from the AgentCoder repo)
 - passing-code-still-erodes: a roughly 150-line @babel/parser smell check with six rules scoped to test bodies, logged next to mutant kills on every test-designer output (from SNUTS.js)
 - screen-for-discriminative-tasks: once several generations exist, flag planted bugs caught by every variant or by none in the archive for replacement (from Absolute Zero Reasoner)
+- deterministic-baseline-first: keep exact grading (hidden mutants, holdout tests) for T and B; a reference-conditioned model verifier (AUC 81) solves an execution cost na-na does not have.
+- parallel-tasks-collide-in-shared-files: a seat-preflight check of overlapping write scopes between lanes planned together, plus diff-versus-scope after build; worth it only if land records show lane collisions.
+- grade-by-world-evidence: copy the agent-teams completion contract into the pi harness (check on done, exit 2 plus stderr back, capped retries); builders' own tests caught 0 of 18 review findings.
+- untrusted-input-cannot-choose-actions: tester feedback to the builder exposed as a bounded schema (failing test name, expected, actual) after a failed run, against raw tester text, as a one-gene B variant (unmeasured).
+- planted-ground-truth: keep T and B graded by planted bugs and holdout tests; a semantic-match model judge (Code Review Bench) adds variance and cost there. Its only reuse is scoring reviewer variants by recall against the 18 past review findings.
+- wald-two-boundary-stop: put Wald boundaries on the discordant-pair sign test (exact Type I 0.044, power 0.817, 11.4 pairs at no effect vs 23 fixed); worth it only if runs are paid one at a time.

@@ -8,6 +8,8 @@ Match a candidate to a gold finding only in the same file, when fixing one would
 
 ## Sources
 - notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md: ReviewBench matcher.ts (a model matcher in chunks of 10) and methodology 6.2.4; any match still counts for recall
+- notes/items/gh-withmartian-code-review-benchmark.md: its judge lets one candidate match several golden comments, each a true positive, and ignores confidence; the note proposes a one-match cap (effect on rankings not measured)
 
 ## History
 - 2026-11-16 b29: created from the ReviewBench post
+- 2026-11-17 b72: Sources line from Martian's Code Review Bench

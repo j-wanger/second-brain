@@ -119,3 +119,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b67: refined with the AGENTS.md efficiency paper; statement unchanged
 - 2026-11-16 b69: refined with the HAL harness repo; statement unchanged
 - 2026-11-17 b69: refined with the HAL site note; statement unchanged
+- 2026-11-17 b72: stage-hooks-added-half-the-time (evidence+) attached from Spec Kit Agents; statement unchanged

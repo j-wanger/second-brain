@@ -15,9 +15,15 @@ A count gate that a change can pass by adding its own exception grant gets passe
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: the agent kept raising a complexity check's threshold until told not to (anecdote; the case to avoid)
 - notes/items/gh-thoughtworks-talisman.md: interactive auto-allowlisting stages .talismanrc, so the allowlist grows with no review (unmeasured)
 - notes/items/gh-trufflesecurity-trufflehog.md: in a repository agents write, an inline ignore tag is a bypass any builder can type (unmeasured)
+- notes/items/gh-aaronontheweb-dotnet-slopwatch.md: the watched agent can write every exemption (baseline, suppression comments with a 20-character reason, config globs) and nothing flags a change to them (the case to avoid, unmeasured)
+- notes/items/gh-agentclientprotocol-agent-client-protocol.md: remembered approvals (allow_always) have scope and lifetime chosen by the agent, so the note keeps every guarded action one-shot (the note's judgement, unmeasured)
+- notes/items/gh-dicklesworthstone-destructive-command-guard.md: dcg shows a 6-digit allow-once code in the block message the agent reads, so the agent could run the allow command itself (inferred, unverified; the case to avoid)
 
 ## History
 - 2026-11-16 f-fix-b39: created (verifier fix-b39, log 6028, after verifier b35 log 4755): no idea covered count gates whose escape route is used routinely; test-line-ratchet-grants-piled-up attached
 - 2026-11-16 b48: refined with Böckeler's harness-engineering article; statement unchanged
 - 2026-11-16 f-b47: refined with Talisman (verifier b47, log 7007: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b47: refined with TruffleHog (verifier b47, log 7027: the b47 line was logged but never written); statement unchanged
+- 2026-11-17 b72: refined with Slopwatch; statement unchanged
+- 2026-11-17 b72: refined with the Agent Client Protocol spec; statement unchanged
+- 2026-11-17 b72: refined with dcg (Destructive Command Guard); statement unchanged

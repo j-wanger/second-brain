@@ -22,6 +22,7 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - notes/items/arxiv-org-abs-2610-27377.md: REM treats experience memory as control: stored form, recall timing and eviction are separate decisions, each ablated on end-task resolution rather than retrieval accuracy
 - notes/items/gh-xiaowu0162-longmemeval.md: the repo splits a memory system into indexing, retrieval and reading and tests design choices per stage (index expansion, time-aware pruning, chain-of-note)
 - notes/items/gh-tigerless-labs-agent-memory.md: one markdown-per-memory runtime with a rebuildable FTS5 index reports 52.9% on bounded LongMemEval-S against 5.8% with no memory (README claim, unverified; whole system, no split of its operations)
+- notes/items/arxiv-org-abs-2601-06789.md: MemGovern splits retrieval into two agent tools: search returns top-10 previews ranked on the index layer, read returns one full card, so the agent pays only for cards it opens
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -36,3 +37,4 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - 2026-11-16 b59: refined with REM; statement unchanged
 - 2026-11-17 b69: refined with the LongMemEval repo; statement unchanged
 - 2026-11-17 f-fix-b63: longmemeval-memory-runtime-52-9 detached and dropped; its number kept as an unverified Implementations line (verifier fix-b63, log 10352); statement unchanged
+- 2026-11-17 b72: refined with MemGovern; statement unchanged

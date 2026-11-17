@@ -26,6 +26,7 @@ Labels drawn from one compared system's output can favour that system: what only
 - notes/items/arxiv-org-abs-2602-08146.md: mutants written by the tester's own model family may teach it that model's habits rather than real faults, so model-written mutants stay out of the scoring set (inferred, unmeasured)
 - notes/items/arxiv-org-abs-2603-25226.md: a web-testing benchmark scores agent checklists against a gold checklist, so valid tests outside the gold list cannot be scored, as the authors admit (unmeasured)
 - notes/items/arxiv-org-abs-2310-02407.md: BugFarm confirms a planted bug only if an existing test kills it, which biases the bug set toward bugs existing tests already reach (the note's judgement)
+- notes/items/gh-withmartian-code-review-benchmark.md: any fixed gold set is incomplete, so a real bug the annotators missed scores as a false positive; sample unmatched findings first and investigate when several strong tools agree against the gold set (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from BEIR; no idea covered labels pooled from a compared system
@@ -50,3 +51,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-16 b55: refined, Implementations line from AdverTest
 - 2026-11-16 f-b55: refined with the web-testing benchmark's gold-checklist gap (verifier b55, missed item at log 8487); statement unchanged
 - 2026-11-17 b69: refined with BugFarm; statement unchanged
+- 2026-11-17 b72: refined with Martian's Code Review Bench; statement unchanged

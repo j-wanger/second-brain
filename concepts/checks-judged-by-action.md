@@ -42,6 +42,9 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/code-claude-com-docs-en-monitoring-usage.md: hook telemetry names the matcher, not the command, so it cannot say which of several hooks refused; a per-check count needs the guard's own record (the case to avoid)
 - notes/items/rumple-github-io-blog-2026-10-20-asking-llm-for-confidence-html.md: log each checker finding with observable signals and its outcome, confirmed or dropped, so the record gives per-category precision for a model checker (the note's application, unmeasured)
 - notes/items/gh-jhonatanmizu-snuts-js.md: coarse smell rules (any if in the file, any block over 13 statements, titles of two words or fewer) would fire often and mean little on agent tests; scope each rule to test bodies (inferred)
+- notes/items/gh-aaronontheweb-dotnet-slopwatch.md: a generic cheat-pattern catalog checked against one codebase's history mostly flagged intended code, since empty catches were house style; gate only rules with a real failure behind them, keep the rest as report-only counts
+- bound: notes/items/gh-aaronontheweb-dotnet-slopwatch.md: hashing a baselined finding by rule, path and snippet without a count lets a second identical violation in the same file pass (read from code, not run)
+- notes/items/gh-withmartian-code-review-benchmark.md: online review ground truth is what the developer fixed in commits after the bot's review, matched to the bot's findings by model prompts; it misreads valid flags the developer ignored (docs admit)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -113,3 +116,6 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 f-b62: RevMate Implementations line removed (verifier b62, log 9513): the argued acted-on rate is the note author's inference, and the measured rate is already attached as generated-review-comments-rarely-published; statement unchanged
 - 2026-11-17 b70: refined with SNUTS.js; statement unchanged
 - 2026-11-17 f-b63: missing-path-check-mostly-false-alarms detached (verifier b63, log 9859): project measurement, kept only in consumption; statement unchanged
+- 2026-11-17 b72: refined with Slopwatch; statement unchanged
+- 2026-11-17 b72: bound from Slopwatch's baseline hashing, a limit of finding-fingerprint-tuple; statement unchanged
+- 2026-11-17 b72: refined with Martian's Code Review Bench; statement unchanged

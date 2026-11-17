@@ -56,3 +56,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-16 f-m-b47b: lines reordered to fit the cap with every uncounted line at 30 words or fewer (verifier m-b47b; the df40e62 shortest-first reorder had no log or History line): the +8 count line moved into the first 8 so TestHelix and NeurIPS 172912 (33 words each) are counted; RepoComplianceBench and MemSecBench placed after it; text unchanged
 - 2026-11-16 b64: refined with Qiu and Gill's Adversarial Review paper; uncited-critic-confirmed-fabrications (evidence+), critic-disagrees-with-citation-or-concern and uncited-disagreement-downgraded (technique) attached; statement unchanged
 - 2026-11-17 b68: refined with Elephant-Goldfish Model; statement unchanged
+- 2026-11-17 b72: category-questions-answered-with-cited-ranges (technique) attached from Dockerless; statement unchanged
