@@ -11,9 +11,11 @@ Instead of compacting in place, end the session and start a fresh agent from a s
 - notes/items/anthropic-com-engineering-harness-design-long-running-apps.md: needed for one model whose early wrap-up compaction did not cure; dropped one model version later
 - notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: a harness has the agent write a short note about every 90 minutes, clears context, and keeps the environment
 - notes/items/gh-caoshiyi-eat.md: EAT swaps a persistent supervisor session for a fresh one after an expensive turn, with a handover note to read the last three iterations from disk
+- notes/items/gh-parcadei-continuous-claude.md: sessions end often instead of compacting: state is saved to files, the context cleared, and the session restarted with that state reloaded (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's harness-design post
 - 2026-11-16 b53: attached to reset-context-to-break-fixation; Sources line from Breunig's post (periodic reset with a note)
 - 2026-11-16 b53: Sources line from Breunig's post
 - 2026-11-16 b53: Sources line from EAT
+- 2026-11-16 b60: Sources line from Continuous Claude; statement unchanged

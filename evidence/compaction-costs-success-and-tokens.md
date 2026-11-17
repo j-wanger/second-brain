@@ -8,6 +8,8 @@ Against never compacting, compaction lowered task success by 24.7-33.6 points. W
 
 ## Sources
 - notes/items/neurips-cc-virtual-2026-176245.md: tau-bench retail and AppWorld; abstract only
+- conflicts with: compaction-cut-tokens-no-loss
 
 ## History
 - 2026-11-16 b12: created from the instruction-survival compaction study
+- 2026-11-16 b60: conflicts-with line added for compaction-cut-tokens-no-loss (context-rot-lab)

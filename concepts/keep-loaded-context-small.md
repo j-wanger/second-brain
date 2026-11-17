@@ -42,6 +42,10 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - bound: notes/items/arxiv-org-abs-2606-15828.md: cutting rules flagged as already lint-enforced without reading the repo's linter config can remove useful rules no tool enforces (inferred, unmeasured)
 - notes/items/arxiv-org-abs-2607-01456.md: some advice rules pull against each other (Context Bloat against Missing Example), so a linter flagging both sides pushes files longer (unmeasured)
 - notes/items/gh-championswimmer-pi-context-prune.md: each rewrite of earlier context busts the provider prefix cache, so when to prune matters as much as how; a context change is charged its cache misses, not only its tokens (unmeasured)
+- notes/items/gh-humanlayer-12-factor-agents.md: factor 3 says a dense custom event format beats the standard message list for tokens and attention, shown with one screenshot (unmeasured)
+- notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: the worst context failures, in order, are wrong information, missing information, then noise (unmeasured)
+- notes/items/gh-microsoft-playwright-mcp.md: the maintainers tell coding agents to prefer a CLI plus skills over the MCP server, since tool schemas and full page trees crowd the context (unmeasured)
+- notes/items/gh-parcadei-continuous-claude.md: a hook injects a ranked critical and recommended skill list on every prompt, untested (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -142,3 +146,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b59: bound added from the AGENTS.md smells paper; statement unchanged
 - 2026-11-16 b59: refined with the SKILL.md smells paper; statement unchanged
 - 2026-11-16 b59: refined with pi-context-prune; statement unchanged
+- 2026-11-16 b60: refined with 12-Factor Agents; Headroom and nanobot techniques and stale-reads-dominate-read-bytes attached; statement unchanged
+- 2026-11-16 b60: refined with the HumanLayer context-engineering essays; statement unchanged
+- 2026-11-16 b60: refined with Playwright MCP; statement unchanged
+- 2026-11-16 b60: refined with Continuous Claude; statement unchanged

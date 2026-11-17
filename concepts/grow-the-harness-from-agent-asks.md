@@ -17,8 +17,10 @@ Build the harness an agent checks its work with (tools to run and test code, con
 - notes/items/heal-dev-verification-harness.md: engineers asked the coding agent in most sessions what it needed to test its code; ten of fifteen asks over about four weeks were built, from seed data to injected-bug beds (unmeasured)
 - notes/items/heal-dev-verification-harness.md: the harness has three parts: tools (tests, the app on seed data, vendor stand-ins), context (how to boot, what was verified) and rules, chiefly a grader the agent does not control
 - notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: start with a minimal system prompt on the best model and add instructions and examples only for observed failures (guidance, no evaluation)
+- notes/items/gh-garrytan-gbrain.md: the agent logs a one-line friction record when a command, doc or next step confuses it, and a test harness collects these (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from Heal's verification-harness post; no idea held that a harness is grown from the agent's own asks
 - 2026-11-16 b58: refined with Anthropic's context engineering post; statement unchanged
 - 2026-11-16 f-b54: overlaps relation to write-tools-during-the-task added, the reverse side of the b54 partial (verifier b54, log 8072); statement unchanged
+- 2026-11-16 b60: refined with gbrain's friction log; statement unchanged

@@ -12,6 +12,8 @@ Applied to retrieval: key stored lessons to the kind of step the agent is on, su
 
 ## Implementations
 - notes/items/arxiv-org-abs-2602-21611.md: the agent declares a phase and short objective at each phase change; lessons are filtered to that phase and the top-1 by description similarity is injected at the subtask start
+- notes/items/gh-google-research-reasoning-bank.md: memory is keyed by embeddings of past task queries, not lesson content, and the single nearest task's items load at start; the note infers lessons about the wrong thing when tasks look alike but fail differently (the case to avoid, inferred)
 
 ## History
 - 2026-11-16 b58: created from the subtask-level memory paper as a child of memory-index-retrieve-read; it adds the retrieval key (the current step) and timing (step start)
+- 2026-11-16 b60: refined with the ReasoningBank repo study; statement unchanged

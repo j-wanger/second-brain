@@ -39,6 +39,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - notes/items/cursor-com-blog-dynamic-context-discovery.md: one harness over many models gives names up front and bodies in files (tool output, history, skills, tool descriptions) for the agent to search, betting a capable model finds what it needs
 - bound: notes/items/cursor-com-blog-dynamic-context-discovery.md: a history pointer helps only when the agent knows a detail is missing; a forgotten practice does not feel missing, so standing practices belong in the tool that acts (inferred from one drift case)
 - notes/items/docs-continue-dev-reference-deprecated-codebase.md: Continue took embeddings retrieval that pushed snippets into the prompt out of its defaults; in agent mode the model pulls context itself with read, grep, glob and ls tools (product judgement, no published measurement)
+- notes/items/gh-hkuds-nanobot.md: only skill names and descriptions enter the prompt; the agent reads a skill file with read_file when needed (unmeasured)
+- notes/items/gh-openai-skills.md: skills load in three levels: name and description always in context, the body on trigger, references and scripts only when needed (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -93,3 +95,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b59: refined with the AGENTS.md smells paper; statement unchanged
 - 2026-11-16 b59: refined with Cursor's dynamic context discovery post; statement unchanged
 - 2026-11-16 b59: refined with Continue's deprecated @Codebase page; statement unchanged
+- 2026-11-16 b60: refined with gbrain and nanobot; per-turn-memory-pointers attached, per-turn-rule-beat-startup-file attached as evidence-; statement unchanged
+- 2026-11-16 b60: refined with openai/skills; when-to-use-in-description-only attached; statement unchanged

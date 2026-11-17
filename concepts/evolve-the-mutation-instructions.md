@@ -14,7 +14,9 @@ Applied to the proposal step: let the instructions that produce mutations evolve
 - notes/items/arxiv-org-abs-2309-16797.md: Promptbreeder binds a mutation prompt to each unit and mutates it by zero- and first-order hypermutation; earlier methods with one fixed mutation prompt flattened after a few rounds (the authors' account)
 - bound: notes/items/arxiv-org-abs-2309-16797.md: a run takes 1-2k fitness evaluations; where each evaluation is a full agent run, the meta level likely gets too little signal (the note's inference)
 - notes/items/arxiv-org-abs-2408-08435.md: the fixed proposer prompt asks for an "interestingly new" agent in words only, with no novelty measure, so new designs may be rewordings of earlier ones (inferred from the prompt)
+- notes/items/gh-piebald-ai-claude-code-system-prompts.md: a 330-version changelog of prompt edits made after real failures could seed a reflective mutator with edit types such as adding a scope limit or quoting the user (inferred, untested)
 
 ## History
 - 2026-11-16 b29: created from Promptbreeder as a child of search-from-an-archive (adds varying the mutation instruction, not the parent pool)
 - 2026-11-16 b41: refined with ADAS; statement unchanged
+- 2026-11-16 b60: refined with the Claude Code system-prompts corpus; statement unchanged

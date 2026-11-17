@@ -18,6 +18,7 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - notes/items/arxiv-org-abs-2610-34073.md: proposed fix: keep a recovery path, retrieving from raw history alongside memory and reranking jointly (unmeasured)
 - notes/items/gh-championswimmer-pi-context-prune.md: a pruner drops raw tool results from the assembled request, keeps the tool-call blocks, and leaves short summaries ending in refs that a query tool resolves to the original (unmeasured)
 - bound: notes/items/gh-championswimmer-pi-context-prune.md: summaries built from each result's first 2000 characters can miss late evidence such as a failing assertion, and the agent may not query the original back (inferred risk)
+- notes/items/gh-litmeb-raw-rag.md: raw history cut into 256-token windows with 32-token overlap, embedded, with no model extraction or summarizing at ingest
 
 ## History
 - 2026-11-15 b1: created from LongMemEval, partial overlap with derived-knowledge-checkable-against-origin
@@ -38,3 +39,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged
 - 2026-11-16 f-b52: failure-memory-arms-on-retry moved to verbal-reflection-on-failure (verifier b52, log 7864): retry memory, not retrieval; statement unchanged
 - 2026-11-16 b59: refined with pi-context-prune; statement unchanged
+- 2026-11-16 b60: refined with RAW-RAG; raw-windows-beat-extracted-memory and naive-raw-rag-first-in-six-of-seven attached; statement unchanged

@@ -20,6 +20,8 @@ A tool's name, description, parameters, output and error text are context the ag
 - notes/items/gh-oraios-serena.md: its Claude Code context marks built-in Read and Edit FORBIDDEN for code so the new tools get used; a tool can score zero because the agent ignores it, so log use (unmeasured)
 - notes/items/gh-fallow-rs-fallow.md: a static analyzer built for agent callers emits typed JSON, stable finding fingerprints and documented exit codes (unmeasured)
 - notes/items/gh-kucherenko-jscpd.md: a reporter for agents prints one line per clone with path-prefix compression; the docs claim about 79% fewer tokens than the console reporter (vendor claim, unverified)
+- notes/items/gh-microsoft-playwright-mcp.md: pages as a text tree with element refs, not pixels (unmeasured)
+- notes/items/gh-swe-agent-swe-agent.md: failures traced to a human-built interface; one config file holds all context
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -33,3 +35,5 @@ A tool's name, description, parameters, output and error text are context the ag
 - 2026-11-16 f-b49: primary hub moved to agent-misuses-its-tools (accepted f-b49, verifier b49); old primary context-budget kept as also (wasted-model-calls also dropped: one also allowed)
 - 2026-11-16 b57: refined with fallow; statement unchanged
 - 2026-11-16 b57: refined with jscpd; statement unchanged
+- 2026-11-16 b60: refined with Playwright MCP; action-reply-echoes-code and fixed-section-tool-replies attached; statement unchanged
+- 2026-11-16 b60: refined with the SWE-agent repo study; statement unchanged

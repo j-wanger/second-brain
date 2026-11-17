@@ -23,6 +23,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - notes/items/code-claude-com-docs-en-hooks.md: write injected context as facts, not commands; text framed as system commands can trip prompt-injection defenses (unmeasured)
 - notes/items/gh-kenn-io-agentsview.md: a recall skill treats past-session snippets as leads, separates proposals from user acceptance, and grants archived instructions no authority (unmeasured)
 - bound: notes/items/arxiv-org-abs-2610-30571.md: the same ranking has a cost: an instruction file outranks code read as tool output, so agents obey a stale file over the code (the authors' explanation, not tested)
+- notes/items/gh-piebald-ai-claude-code-system-prompts.md: the prompt changelog shows summaries later told to count only real user-role turns as user messages (inferred hardening after failures; no failure data shown)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -41,3 +42,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-16 b43: refined with the Claude Code hooks reference; statement unchanged
 - 2026-11-16 b46: refined with agentsview; recall-block-labelled-historical (technique) attached; statement unchanged
 - 2026-11-16 b52: bounded with the stale instruction files paper; statement unchanged
+- 2026-11-16 b60: refined with the Claude Code system-prompts corpus; statement unchanged

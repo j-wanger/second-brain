@@ -23,6 +23,7 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - notes/items/gh-mem0ai-mem0.md: "when in doubt, extract" suits recall benchmarks where a miss costs more than noise, not context an agent is shaped by (the case to avoid, inferred)
 - notes/items/arxiv-org-abs-2305-16291.md: a rewritten skill keeps its name, old versions pile up on disk, and nothing removes bad skills (the case to avoid)
 - notes/items/gh-sisyphuslabs-dori-superagent.md: each lesson carries an outcome mark (pending, helped, no-effect, harmful, encoded), set by hand (inferred); up to 8 newest pending or helped lessons go above the next brief
+- notes/items/gh-google-research-reasoning-bank.md: the bank has no consolidation, deduplication, decay or pruning and only grows, so it drifts and duplicates (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -60,3 +61,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-16 b52: evidence attached from Skill Dreaming; statement unchanged
 - 2026-11-16 f-b47: refined with dori-superagent (verifier b47, log 6995: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-fix-b51: the note's hedge restored on the dori line, 'set by hand (inferred)' (verifier fix-b51, log 8192); statement unchanged
+- 2026-11-16 b60: refined with the ReasoningBank repo study; statement unchanged

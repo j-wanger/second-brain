@@ -9,6 +9,8 @@ A plugin that re-injects the project's rule file on compaction, resume and deep 
 ## Sources
 - notes/items/gh-anthropics-claude-code-issues-89733.md: seatbelt README; method not given in the note
 - conflicts with: rule-placement-compliance
+- conflicts with: per-turn-rule-beat-startup-file
 
 ## History
 - 2026-11-16 b44: created from Claude Code issue 89733 and the seatbelt plugin; presenting a rule again did not make it obeyed
+- 2026-11-16 b60: conflicts-with line added for per-turn-rule-beat-startup-file (gbrain)

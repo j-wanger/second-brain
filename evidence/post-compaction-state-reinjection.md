@@ -11,6 +11,7 @@ After context compaction, a hook re-injects the workflow step statuses, worktree
 - notes/items/gh-mariomagdy-foreman.md: a session-start hook on startup, resume and compact prints at most 1,500 bytes of run state (each stage's last event, unanswered owner questions, re-arm the monitor)
 - notes/items/gh-mksglu-context-mode.md: context-mode records edits, git ops, errors and decisions per project, builds a resume snapshot before compaction, injects it once after, then marks it consumed
 - notes/items/gh-tillmeier-claude-code-guardrails.md: a SessionStart hook matched on compact feeds the last hand-off section back as additional context, capped at 2,500 characters, with re-check it before acting
+- notes/items/gh-parcadei-continuous-claude.md: after clear or compact, a session-start hook injects the ledger section, pruned on load to the last 10 agent reports
 
 ## History
 - 2026-11-16 b37: created from nirecom agents
@@ -20,3 +21,4 @@ After context compaction, a hook re-injects the workflow step statuses, worktree
 - 2026-11-16 f-b43: hooks-reference Sources line removed (verifier b43, log 6312): the docs give only hook points, not re-injected workflow state; the hook points are now an Implementations line on persist-state-before-context-loss
 - 2026-11-16 b53: Sources line from context-mode
 - 2026-11-16 f-b47: Sources line from claude-code-guardrails (verifier b47, log 7012: logged but never written)
+- 2026-11-16 b60: Sources line from Continuous Claude; statement unchanged

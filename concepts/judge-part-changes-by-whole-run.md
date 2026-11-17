@@ -19,6 +19,7 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - notes/items/arxiv-org-abs-2601-00753.md: a hard size cap forces work splits that each pay fixed CI overhead, so median time per unit can fall while total time rises (the note's inference)
 - notes/items/pureadmin-qub-ac-uk-ws-portalfiles-portal-724967-lean-software-management-bbc-wo.md: a lead time that starts at 'ready' can improve when waiting moves into the unrecorded front end; record the full span when a cap changes (the note's inference)
 - notes/items/gh-jetbrains-research-the-complexity-trap.md: record turns and cost per run with every context change, since a change can cost more through extra turns than it saves in tokens (unmeasured recommendation drawn from the elongation result)
+- notes/items/gh-parcadei-continuous-claude.md: 95% token savings claimed for code summaries, no quality result (avoid)
 ## History
 - 2026-11-16 b31: created from Entire's agentic-search post; no idea covered measuring a part's share of the run before crediting a change to it
 - 2026-11-16 b35: fine-selection-slower-than-run-all (evidence+) attached from the Ekstazi paper; statement unchanged
@@ -36,3 +37,4 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - 2026-11-16 b53: refined with the Complexity Trap repo study; statement unchanged
 - 2026-11-16 b53: refined with context-mode; statement unchanged
 - 2026-11-16 m-b51: reasoning-effort study Implementations line removed: it restated design-prompt-cost-reliability, which the b51 lane also attached here; one outcome per item; statement unchanged
+- 2026-11-16 b60: refined with Continuous Claude; statement unchanged

@@ -16,6 +16,7 @@ Model reviewers and gates check whether code is correct, not whether it should e
 - notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: a separate reviewer agent hunts for faults in the plan before any code; plan rejections are under 10% but the authors call them the most valuable reviews (unmeasured)
 - notes/items/cognition-com-blog-multi-agents-working.md: the coding agent filters reviewer findings against the user's instructions and earlier decisions, which the post says stops looping, disobeying the user and out-of-scope work (unmeasured, prompts unpublished)
 - notes/items/gh-humanlayer-humanlayer.md: because agents write code faster than people review it, work is split into phases that each end in a short file, so a person corrects facts and decisions before code exists (unmeasured)
+- notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: one bad research line leads to thousands of bad code lines, so people review research and plans, not code; a later essay brings back code review (n=1 evidence)
 
 ## History
 - 2026-11-16 b12: created from the 13,671-lines-deleted post; no idea says review misses need (independent-verifier covers who checks, not what)
@@ -24,3 +25,4 @@ Model reviewers and gates check whether code is correct, not whether it should e
 - 2026-11-16 b52: refined with the Cockroach Labs pipeline post; statement unchanged
 - 2026-11-16 b52: refined with Cognition's multi-agents-working post; statement unchanged
 - 2026-11-16 b57: refined with HumanLayer RPI; statement unchanged
+- 2026-11-16 b60: refined with the HumanLayer context-engineering essays; design-sketch-then-slices attached; statement unchanged

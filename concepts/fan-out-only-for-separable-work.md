@@ -23,6 +23,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: an audit rubric keeps a separate context only for large unneeded reads, parallel or blind independent work, or measured tool confusion; an owner, persona, long prompt or fixed steps do not earn one
 - notes/items/red-anthropic-com-2026-property-based-testing.md: 20 parallel per-module agents (unmeasured)
 - notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: sub-agents work in clean windows and return condensed summaries of 1,000 to 2,000 tokens to a lead agent (unmeasured)
+- notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: subagents are for context control, not role-play (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -37,3 +38,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-16 m-b51: Scrouting and SWE-Edit Implementations lines removed: each restated an item the b51 lane also stored as evidence here (investigate-only-scout-handoff, view-edit-helpers-cut-cost-raised-resolve); one outcome per item; statement unchanged
 - 2026-11-16 b58: refined with the Anthropic red team property-based testing post; statement unchanged
 - 2026-11-16 b58: refined with Anthropic's context engineering post; statement unchanged
+- 2026-11-16 b60: refined with the HumanLayer context-engineering essays; statement unchanged
