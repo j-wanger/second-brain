@@ -30,6 +30,7 @@ Report a result per question or task class, not as one combined score. Weights a
 - notes/items/arxiv-org-abs-2401-04621.md: report debugging results split by bug kind (unmeasured)
 - notes/items/arxiv-org-abs-2607-22585.md: report failure-class counts per variant, not only the score, since a change can turn honest stops into false finishes at an equal score (unmeasured)
 - notes/items/gh-winnin-farol.md: farol sums hand-set weights as 100 x (1 - product(1 - w)), combined as if independent; the note refuses such a score at a gate as added noise (unmeasured)
+- sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: an operator health score folds five agent behaviour metrics into one weighted number (30%, 25%, 15% each), renormalising when a metric has no evidence (the case to avoid)
 
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
@@ -78,3 +79,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-17 b79: static-difficulty-bands (technique) attached from the issue-resolution difficulty paper; statement unchanged
 - 2026-11-17 f-b75: verifier b75 (log 11570): agent-versus-human testing PR line removed; pooled-hid-within-repo-agent-effect, attached here, holds the same result; statement unchanged
 - 2026-11-17 b85: refined with farol; statement unchanged
+- 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged

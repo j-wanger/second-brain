@@ -65,6 +65,7 @@ History
 - sources/repos/BerriAI__litellm.md: gateway skills for providers without native support append each requested skill's whole SKILL.md to the system prompt up front, unlike progressive disclosure (unmeasured)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: hook output that would fill an agent's context is cut at the source: a summary or quiet check, or the push piped through tail -n 40 (unmeasured)
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: image tokens scale with dimensions, not encoded bytes, so screenshot width and height limits, not JPEG or WebP compression, cut context (unmeasured)
+- sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: coordination is addressed, threaded mail with no broadcast, since agents given broadcast overuse it and reply-all traffic burns every agent's context (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -207,3 +208,4 @@ History
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
 - 2026-11-17 b90: refined with the chrome-devtools-mcp repo (image size); statement unchanged
 - 2026-11-17 f-b84: causal-one-tool-filter-on-oracle-goal also attached as evidence- (verifier b84, log 12787): a keyword-filtered smaller tool set lost 22 points against all tools; statement unchanged, since it says what is loaded stays small, not that any filter keeps the right part
+- 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; supervisor-checks-stay-out-of-inboxes and contact-policy-gates-inbox (techniques) attached; statement unchanged

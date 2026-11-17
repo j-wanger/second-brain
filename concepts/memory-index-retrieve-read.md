@@ -25,6 +25,7 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - notes/items/arxiv-org-abs-2604-03515.md: scaffold memory ranges from none, static instruction files, model-written rules and a full SQLite session store to a background extract-then-consolidate pipeline with usage ranking and stale pruning
 - notes/items/gh-agentmemoryrepo-agentmemoryrepo.md: describes a periodic 'Dreaming' agent to add patterns and merge duplicates and contradictions, an evolve step, but ships none and gives no rule for resolving contradictions (unmeasured)
 - sources/repos/AgentMemoryRepo__agentmemoryrepo.md: second note; the periodic Dreaming agent is described, adding patterns and merging duplicates, outdated entries and contradictions by checking sources (unmeasured)
+- sources/repos/DylanZSZ__Memory-Collapse-Eval.md: a reliable memory, the authors infer, needs value-sensitive conflict detection, write-time curation, replace or retire updates, bounded dedup and backups together; each tested design had one or two (inferred)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -44,3 +45,4 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - 2026-11-17 b80: refined with the scaffold taxonomy; statement unchanged
 - 2026-11-17 b81: refined with the Agent Memory Repo spec; statement unchanged
 - 2026-11-17 b86: refined with a second AgentMemoryRepo note; statement unchanged
+- 2026-11-17 b92: refined with the Memory-Collapse-Eval repo study; statement unchanged

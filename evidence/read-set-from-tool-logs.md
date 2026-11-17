@@ -8,6 +8,8 @@ Turn each logged read call (path, offset, limit) into per-file line intervals to
 
 ## Sources
 - notes/items/arxiv-org-abs-2602-05892.md: the note's proposal against ContextBench's explore_context tag protocol; whether logs carry enough detail is unchecked
+- sources/repos/EuniAI__ContextBench.md: minisweagent extract.py rebuilds viewed spans from sed -n, cat and grep when the agent emits no context blocks, recording spans only for explicit line ranges
 
 ## History
 - 2026-11-17 b80: created from ContextBench
+- 2026-11-17 b92: Sources line from the ContextBench repo study

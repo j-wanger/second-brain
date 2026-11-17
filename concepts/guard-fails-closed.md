@@ -80,6 +80,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/BretFisher__agent-concurrency.md: pruning is opt-in per workflow, read from a trusted revision; a missing, invalid or changed declaration preserves every run (unmeasured)
 - sources/repos/Agile-V__agentic_agile_v.md: Agile-V's control-matrix hook fails open by default when its CLI is missing and blocks only in strict mode (the case to avoid)
 - sources/repos/Dicklesworthstone__destructive_command_guard.md: the guard never treats elapsed analysis time or an oversized extracted command as proof a command is safe; unverified is kept apart from safe (unmeasured)
+- sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: a supervisor treats an agent missing from its bounded roster snapshot as unknown, never dead, and evidence lost to buffer pressure makes an outcome inconclusive, never successful (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -249,3 +250,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b90: refined with the agent-concurrency repo; statement unchanged
 - 2026-11-17 f-b86: staged-rollout clause cut from the Agile-V line (verifier b86, log 12977): stage 3's fail-closed means policy violations block high-risk tasks, not how the guard behaves when it cannot run its check; statement unchanged
 - 2026-11-17 b91: Implementations line from destructive_command_guard
+- 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged

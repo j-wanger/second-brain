@@ -13,6 +13,7 @@ Applied to retrieve: how the agent runs it (writing its own queries, searching u
 ## Implementations
 - notes/items/letta-com-blog-benchmarking-ai-agent-memory.md: the note infers the gain comes from an iterative, agent-written query loop rather than single-shot retrieval (inferred, not separately measured)
 - notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: Claude Code's model-driven glob, grep and file reads, with no index, beat off-the-shelf retrieval over an indexed codebase by internal vibes and some internal benchmarks, at a latency and token cost (unmeasured)
+- sources/repos/EuniAI__ContextBench.md: one multi-agent system routes all context gathering through a single retrieval agent that turns queries into graph queries and refines and retries for 2-4 loops when context is insufficient (unmeasured)
 
 ## History
 - 2026-11-16 b61: created from Letta's LoCoMo benchmarking post; no idea covered backend versus agent query loop
@@ -21,3 +22,4 @@ Applied to retrieve: how the agent runs it (writing its own queries, searching u
 - 2026-11-16 b63: agents-favour-read-and-keyword-search (evidence+) attached from Sourcegraph's large-codebase post; statement unchanged
 - 2026-11-16 f-b61: first Letta Implementations line removed (verifier b61, log 9373): it restated the measured claim already stored as file-search-agent-locomo-74; statement unchanged
 - 2026-11-17 b72: agentic-card-search-beat-one-shot-rag (evidence+) attached from MemGovern; statement unchanged
+- 2026-11-17 b92: refined with the ContextBench repo study; statement unchanged

@@ -16,9 +16,11 @@ Score memory at several points as facts are added, changed and aged out, not in 
 - notes/items/arxiv-org-abs-2604-20006.md: Memora gives each question memory evidence (must appear) and forgetting evidence (deleted or replaced, must not appear), taken from a simulator's memory trace
 - notes/items/arxiv-org-abs-2605-25535.md: PerMemBench Memory Retention Rate samples 20 checkpoints per fact; presence is judged by an LLM over the top-10 similar entries
 - bound: notes/items/gh-hust-ai-hyz-memoryagentbench.md: a probe whose prompt states the resolution rule (larger serial number wins) measures rule following in one prompt, not whether an agent notices a revision unaided (the note's critique, unmeasured)
+- sources/repos/DylanZSZ__Memory-Collapse-Eval.md: each memory is rebuilt from the first N trajectories at several checkpoints and scored on one identical eval set beside no-memory and raw-trajectory arms
 
 ## History
 - 2026-11-16 s2: created in hub review v2 (signed off); sources taken from its attached evidence
 - 2026-11-16 b30: library-as-time-series-eval (technique) attached from the skill-library lifecycle survey; statement unchanged
 - 2026-11-17 b81: refined with the MemoryAgentBench repo (one line, one bound); statement unchanged
 - 2026-11-17 f-b81: MemoryAgentBench harness line removed (verifier b81, log 12402): it asks every question after all chunks are fed, a single end-of-stream snapshot; statement unchanged
+- 2026-11-17 b92: refined with the Memory-Collapse-Eval repo study; statement unchanged

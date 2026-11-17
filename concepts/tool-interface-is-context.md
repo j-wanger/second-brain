@@ -37,6 +37,8 @@ Implementations
 - sources/repos/BoundaryML__baml.md: proposes giving the agent combinators over tools (sequence, forEach, bind) so it emits a small program per turn instead of one call per loop iteration (unmeasured)
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: design principles: return semantic summaries (LCP was 3.2s, not 50k lines of JSON) and a file path or URI for heavy assets, never the raw stream (unmeasured)
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: AGENTS.md checklist: a description states exact behaviour, an error path still returns the partial results the agent needs, and an identifier is issued only if a tool can resolve it later (unmeasured)
+- sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: a send tool keeps a broadcast flag only for schema compatibility and rejects it with an error telling the agent to address recipients explicitly (unmeasured)
+- sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: tool descriptions read as manuals with semantics, parameters, edge cases, a Do/Don't list, examples, and where to discover valid values such as agent names (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -69,3 +71,5 @@ Implementations
 - 2026-11-17 b90: refined with the BAML repo; overlaps relation to represent-prompt-data-for-the-model added; statement unchanged
 - 2026-11-17 b90: refined with the chrome-devtools-mcp repo (design principles); statement unchanged
 - 2026-11-17 b90: refined with the chrome-devtools-mcp repo (review checklist); statement unchanged
+- 2026-11-17 b92: refined twice with the mcp_agent_mail_rust repo study; statement unchanged
+- 2026-11-17 b92: second line from the same study (tool descriptions as manuals)
