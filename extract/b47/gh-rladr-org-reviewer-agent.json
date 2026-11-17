@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/gh-rladr-org-reviewer-agent.md",
+ "in_scope": true,
+ "summary": "A study of reviewer-agent, a Claude Code/Codex plugin where an outside reviewer model gates every agent commit and a supervisor judges each stop.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Over 3,877 gated commits and about 7,600 reviews, about half of commits were rejected at least once; 23% of commits under 50 lines versus 72% over 1,000 lines; coders disputed 3 of 693 rejections.",
+   "quote": "23% of commits under 50 lines were rejected, against 72% over 1,000 lines. The coder disputed 3 of 693 rejections in one month. These figures are unverified: no dataset ships.",
+   "limits": "Unverified, no dataset ships; no same-family reviewer was run, so not proof of cross-family benefit; coder agreement may be deference.",
+   "candidates": [
+    "collect-out-of-diff-context-first",
+    "finding-tool-rejects-out-of-scope",
+    "stratify-by-patch-size-before-crediting",
+    "hunk-to-enclosing-function-context",
+    "size-predicts-agent-pr-review-effort"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bind review to the exact content: record the staged tree hash before review, recheck it on approval, and have the gate make the commit itself.",
+   "quote": "`staged_tree` records `git write-tree` before review. On approval the gate rechecks it, commits itself, and rewrites the agent's command to an `echo`.",
+   "limits": null,
+   "candidates": [
+    "hash-tree-per-action",
+    "bind-frozen-harness-to-hashes",
+    "bind-check-to-hash",
+    "acted-on-needs-specific-content",
+    "approval-prompts-mostly-approved"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Turn a reviewer's APPROVED into REJECTED when its event stream shows no completed, untruncated read of the staged diff; silence is not consent.",
+   "quote": "APPROVED becomes REJECTED when no completed `git_read` of the staged diff appears, or the read was truncated or errored.",
+   "limits": "Some approvals over 750 audits showed no staged read (count not given).",
+   "candidates": [
+    "quote-near-cited-line",
+    "comments-fall-as-approval-rises-drift-signal",
+    "review-best-run-not-reproduced",
+    "cadence-diff-reviewer",
+    "reviewers-habituate-to-agent-prs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a live test an 'allowlisted' read-only bash command wrote a file through a redirect, so the reviewer got a fixed-argv, shell:false git tool instead of bash.",
+   "quote": "Its DESIGN.md records a live test where an \"allowlisted\" read-only bash command wrote a file through a redirect.",
+   "limits": null,
+   "candidates": [
+    "harness-marker-audit",
+    "harness-scoped-child-agent",
+    "deny-piped-test-without-pipefail",
+    "skill-read-from-trace",
+    "shell-grammar-classifies-commands"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a re-review, list changed and unchanged paths since the last audit and require each old finding to be marked fixed, not fixed, superseded or WITHDRAWN, so a wrong finding cannot block forever.",
+   "quote": "each old finding needs a disposition: fixed, not fixed, superseded or WITHDRAWN. WITHDRAWN exists because a wrong finding on unchanged code otherwise blocks forever. A comment records retry rounds falling from 94k to 36k to 29k tokens.",
+   "limits": "Token figures are from one code comment.",
+   "candidates": [
+    "review-rounds-until-nothing-new",
+    "own-prior-tests-raise-retry",
+    "review-planned-from-head-sha",
+    "executable-findings-only-become-checks",
+    "review-round-stop-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Demote a review finding that rests on an unestablished fact outside the diff to a suggestion (a PROOF rule).",
+   "quote": "The PROOF rule demotes a finding resting on an unestablished fact outside the diff to a suggestion.",
+   "limits": null,
+   "candidates": [
+    "reviewer-three-questions",
+    "hidden-requirement-status",
+    "closed-verdict-grammar-with-malformed-state",
+    "finding-tool-rejects-out-of-scope",
+    "every-item-answered-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pass the human's verbatim typed turns, lifted from the transcript, into every reviewer prompt as operator context.",
+   "quote": "the human's verbatim typed turns, lifted from the transcript, ride on every prompt.",
+   "limits": null,
+   "candidates": [
+    "hacker-knew-plan-broke-intent",
+    "compaction-reinjects-user-messages",
+    "docstring-stub-for-test-designer",
+    "judge-misses-misread-consent",
+    "no-pass-without-deciding-fact"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Detecting commits by parsing an agent's shell text took about 1,000 lines and still misses script files, make, symlinked git, rebase and plumbing; a native hook sees the exact action.",
+   "quote": "The README lists what it still misses: script files, `make`, symlinked git, `rebase`, plumbing.",
+   "limits": null,
+   "candidates": [
+    "schema-parsing-beat-native-calls-vendor",
+    "condense-command-output",
+    "text-guard-routed-by-scripts",
+    "exemption-reads-real-state",
+    "review-turn-at-submit"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The commit gate fails closed while the stop supervisor fails open; audit logging appends one row per attempt outside the repo and never raises into the gate.",
+   "quote": "`commit_hook.py` fails closed; `stop_hook.py` fails open.",
+   "limits": null,
+   "candidates": [
+    "unparsed-command-fails-closed",
+    "closed-choice-needs-escape-option",
+    "one-mutant-killed-needs-failing-count",
+    "sha-bound-review-markers",
+    "exit-codes-split-terminal-from-broken"
+   ]
+  }
+ ],
+ "none_reason": null
+}

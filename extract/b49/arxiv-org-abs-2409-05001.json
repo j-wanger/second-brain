@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2409-05001.md",
+ "in_scope": true,
+ "summary": "PairCoder paper study: a code-generation loop with a deterministic stuck-detector that switches between diverse plans.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Repair loops get stuck when the plan itself is wrong, repeating the same code or error until turns run out; detect the repeat and switch to a different approach.",
+   "quote": "When the plan itself is wrong, the loop repeats the same code or the same error until it runs out of turns.",
+   "limits": null,
+   "candidates": [
+    "plan-as-retrieval-query",
+    "run-health-rates-beside-resolve",
+    "same-file-repeat-stuck-signal",
+    "count-repeat-proposals-by-hash",
+    "feature-switches-with-explain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic stuck-detector: after a failure, compare current code and error string with every earlier attempt under this plan; an exact match switches to the next plan and clears history, with no LLM call.",
+   "quote": "An exact match on either one means the plan is stuck, so the navigator moves to the next plan and clears the history. No LLM makes this call.",
+   "limits": null,
+   "candidates": [
+    "plan-as-retrieval-query",
+    "known-flake-pattern-table",
+    "split-misses-by-trigger-and-detect",
+    "one-hypothesis-then-yield",
+    "exposure-status-per-change"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a short queue of diverse plans: sample many natural-language plans, embed, cluster with k-means++ (k=3), keep the plan nearest each centroid.",
+   "quote": "It embeds them, clusters them with k-means++ (k=3) and keeps the plan nearest each centroid.",
+   "limits": "No ablation against asking for three different plans in one prompt.",
+   "candidates": [
+    "model-clustering-rounds",
+    "exact-failing-run-sets-suffice",
+    "render-failure-as-got-expected",
+    "hacks-spread-between-agents",
+    "interactive-judge-resisted-padding"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label each test run Pass, Runtime Error, Wrong Answer or Time Limit Exceeded, and write a repair strategy fitted to the error type.",
+   "quote": "The run gives one of four labels: Pass, Runtime Error, Wrong Answer, or Time Limit Exceeded.",
+   "limits": "Per-class tailoring not isolated by ablation.",
+   "candidates": [
+    "repair-before-scoring",
+    "strict-parse-typed-error-fallback",
+    "located-hint-beat-resample",
+    "static-reachability-missed-dynamic-loads",
+    "blocker-monitor-ticket-template"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget the loop with a total cap and per-plan caps: 10 coding calls total, at most 3 plans and 5 repairs per plan, falling back to direct generation plus repair.",
+   "quote": "It allows 10 coding calls in total, at most 3 plans and 5 repairs per plan.",
+   "limits": null,
+   "candidates": [
+    "repair-fixes-rarely-applied",
+    "reissue-dropped-turn-capped",
+    "minimise-patch-by-removal",
+    "matched-frozen-agent-baseline",
+    "forecast-then-admit-budget"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With GPT-3.5-Turbo, pass@1 on HumanEval went from 67.7 direct and 78.1 self-debugging to 87.8; CodeContest-test from 6.1 and 11.5 to 15.2.",
+   "quote": "With GPT-3.5-Turbo, pass@1 on HumanEval went from 67.7 (direct) and 78.1 (Self-debugging) to 87.8. On CodeContest-test it went from 6.1 and 11.5 to 15.2.",
+   "limits": "Single-function benchmarks on GPT-3.5-era models.",
+   "candidates": [
+    "minimise-patch-by-removal",
+    "log-links-cut-debugging",
+    "independent-review-beats-self-gates",
+    "resampling-matches-evolution",
+    "matched-frozen-agent-baseline"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: repair matters more than plan switching. Without plan switching HumanEval 81.1 and CodeContest-test 10.9; without repair 74.4 and 9.7.",
+   "quote": "Removing plan switching gives HumanEval 81.1 and CodeContest-test 10.9. Removing repair gives 74.4 and 9.7.",
+   "limits": null,
+   "candidates": [
+    "plan-as-retrieval-query",
+    "hacker-knew-plan-broke-intent",
+    "plan-below-none-skill-above",
+    "existing-tool-precedent-at-plan-time",
+    "five-handoff-erosion-codes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "PairCoder used about 5.3 API calls and 6k tokens per HumanEval problem vs 2.7 calls and 7.7k tokens for self-debugging; at equal attempts resampling got 75.6 vs 87.8.",
+   "quote": "At equal attempts (Table 5), resampling gets 75.6 and PairCoder 87.8.",
+   "limits": null,
+   "candidates": [
+    "resampling-matches-evolution",
+    "substitute-evaluators-pick-worse-repairs",
+    "last-round-offers-only-output-and-done",
+    "matched-frozen-agent-baseline",
+    "peer-cross-validation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Weak public tests cap everything: on CodeContest-test only 21% of runs pass the public tests, and 71% of those pass the hidden ones.",
+   "quote": "On CodeContest-test only 21% of runs pass the public tests, and 71% of those then pass the hidden ones.",
+   "limits": null,
+   "candidates": [
+    "holdout-split-misses-heuristics",
+    "weak-tester-hurts",
+    "visible-test-literals-in-code",
+    "drop-items-reference-tests-miss",
+    "steer-on-visible-score-on-hidden"
+   ]
+  }
+ ]
+}

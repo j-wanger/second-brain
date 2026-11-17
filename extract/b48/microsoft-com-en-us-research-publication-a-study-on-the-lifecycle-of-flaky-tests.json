@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/microsoft-com-en-us-research-publication-a-study-on-the-lifecycle-of-flaky-tests.md",
+ "in_scope": true,
+ "summary": "ICSE 2020 study of the lifecycle of flaky tests at Microsoft: detection by retry, reproducibility, and whether claimed fixes work.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Retry a failed test once at the same code; a pass on retry marks it flaky, files a bug, and suppresses it in a version-controlled file that expires after 30 days.",
+   "quote": "CloudBuild retries a failed test once. A pass on retry marks it flaky and the build continues.",
+   "limits": null,
+   "candidates": [
+    "label-known-and-new-flakes",
+    "retry-only-failed-tests-with-caps",
+    "cleanup-failure-code-to-cause",
+    "stated-flake-and-failing-criteria",
+    "typed-session-handoff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retry-once flake detection has no false positives but many false negatives.",
+   "quote": "retry-once has no false positives but many false negatives.",
+   "limits": "Six proprietary projects, one build system, fixed test order.",
+   "candidates": [
+    "single-run-comparison-error-rates",
+    "solver-refinement-trades-error-types",
+    "permission-classifier-missed-scope-escalation",
+    "place-checks-by-false-positive-bar",
+    "hack-judge-too-few-positives"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Flaky-test count does not predict harm: one project had 1,453 flaky tests and 0.4% of builds hit; another had 176 and 35.7%.",
+   "quote": "ProjD had 1,453 flaky tests and 0.4% of builds hit; ProjE had 176 and 35.7%.",
+   "limits": "Six proprietary projects.",
+   "candidates": [
+    "flaky-tests-also-reveal-faults",
+    "flaky-builds-shipped-more-crashes",
+    "fault-tests-lack-flake-history",
+    "flaky-head-long-tail",
+    "drop-tests-flipping-on-reference"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "500 reruns on the same code and machine setup reproduced a failure for only 17% to 43% of known flaky tests.",
+   "quote": "500 reruns on the same code and machine setup reproduced a failure for only 17% to 43% of known flaky tests.",
+   "limits": null,
+   "candidates": [
+    "retry-known-flakes-on-clean-machine",
+    "rerun-kind-not-count",
+    "non-flaky-label-needs-sized-reruns",
+    "rerun-failures-on-same-code",
+    "flaky-list-from-base-commit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Claimed flaky-test fixes are often inadequate: four tests were fixed twice, and developers rarely reproduce locally, so they guess.",
+   "quote": "four tests were \"fixed\" twice; each first fix was inadequate. Developers rarely reproduce locally, so they guess.",
+   "limits": null,
+   "candidates": [
+    "fix-the-flaky-head",
+    "flake-fixes-add-condition-waits",
+    "flaky-fixes-mostly-test-only",
+    "re-enabling-suppressed-tests-hard",
+    "wait-on-produced-state"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "71% of flaky fixes touched only test code, 12% touched source, 5% deleted the test; Async Wait caused 78%.",
+   "quote": "71% of fixes touched only test code, 12% touched source, 5% deleted the test. Async Wait caused 78%.",
+   "limits": null,
+   "candidates": [
+    "flake-fixes-add-condition-waits",
+    "js-flake-causes-concurrency-led",
+    "wait-on-the-condition-not-time",
+    "flaky-fixes-mostly-test-only",
+    "async-wait-leads-flake-causes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "31% of Async Wait fixes just raised a timeout; bisecting showed four of five sampled fixes had 0 failures at every value tried, so the change was never shown to matter.",
+   "quote": "31% of Async Wait fixes just raised a timeout.",
+   "limits": "Five sampled fixes; 100 runs per value.",
+   "candidates": [
+    "flake-fixes-add-condition-waits",
+    "js-flake-causes-concurrency-led",
+    "wait-on-the-condition-not-time",
+    "wait-on-produced-state",
+    "cheap-baselines-before-crediting-search"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Treat \"fix merged\" or \"issue closed\" as unproven; close a flake record only with evidence sized to its failure rate, since few clean runs prove little for a rare flake.",
+   "quote": "Close a record only with evidence sized to its rate.",
+   "limits": null,
+   "candidates": [
+    "pass-streak-accepts-flake-fix",
+    "auto-close-by-silence",
+    "breaks-repeat-flakes-do-not",
+    "history-filters-dropped-runs",
+    "record-first-failure-before-retry"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Derived from the data: flaky tests' median failure rate was 1.4%; an unfixed such test would pass a 3-run clean check about 57% of the time, a 100-run check about 32%.",
+   "quote": "Were such a test not fixed at all, a 3-run clean check would still pass about 57% of the time on average.",
+   "limits": "Note author's calculation, assumes independent runs.",
+   "candidates": [
+    "pass-streak-accepts-flake-fix",
+    "stated-flake-and-failing-criteria",
+    "test-admission-gate",
+    "read-set-selection-ran-few-tests",
+    "version-in-generator-name"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Rank flaky-test fixes by builds they break, not by number of flaky tests.",
+   "quote": "Rank flake fixes by red legs caused, not by count of flaky files.",
+   "limits": null,
+   "candidates": [
+    "fix-the-flaky-head",
+    "targeted-retries-cut-flaky-red-builds",
+    "rank-failures-by-developer-harm",
+    "rare-flakes-many-failed-builds",
+    "flaky-tests-also-reveal-faults"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Red then green at the same commit proves a flake; red then red does not prove a real fault, so keep it blocking.",
+   "quote": "Red then green proves a flake. Red then red does not prove a real fault",
+   "limits": null,
+   "candidates": [
+    "confirm-failure-by-fingerprint",
+    "grader-invocation-witness",
+    "main-ci-reds-rerun-green",
+    "record-which-rerun-turned-green",
+    "tag-timing-failures-load-bound"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A timing-related failure may not recur on replay; record it as not reproduced in n runs, not as not a bug.",
+   "quote": "Write a miss as \"not reproduced in n runs\", not \"not a bug\".",
+   "limits": null,
+   "candidates": [
+    "replay-fidelity-check",
+    "replay-reproduced-hashes",
+    "neutral-eval-workspace-path",
+    "escape-list-of-missed-tests",
+    "selection-record-honesty-rules"
+   ]
+  }
+ ],
+ "none_reason": null
+}

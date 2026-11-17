@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/gh-thoughtworks-talisman.md",
+ "in_scope": true,
+ "summary": "A study of Talisman, a git-hook secret scanner with checksum-pinned ignores, its pre-push range handling and its bypass paths.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Pin each scanner ignore to a chained sha256 of matching files' paths and contents, so editing one byte or adding a matching file breaks the match and brings the scan back.",
+   "quote": "Editing one byte, or adding a file that matches the glob, breaks the match and brings the scan back.",
+   "limits": null,
+   "candidates": [
+    "local-pattern-provider",
+    "write-command-plus-diff-check",
+    "scan-whole-changed-files",
+    "compound-terms-as-phrases",
+    "hack-judge-names-cheats"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Talisman's detector-level and pattern-level ignores never check the checksum, so those forms never expire; first matching entry wins and entries for deleted files are never reported.",
+   "quote": "Caveat, verified in code: `ignore_detectors` and `allowed_patterns` do not check the checksum. `isEffective` looks only at the filename and the detector name. Those forms never expire.",
+   "limits": "Verified by reading code, not by running.",
+   "candidates": [
+    "dead-entries-in-reasoned-exemption-list",
+    "static-reachability-missed-dynamic-loads",
+    "checksum-caught-replay-mismatch",
+    "pair-moved-tests-by-clone",
+    "defect-ledger-with-review-by"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Talisman's pre-push hook reads only the first stdin line, so pushing several refs checks one; it reads files at HEAD, scanning wrong bytes when the pushed ref is not HEAD.",
+   "quote": "Talisman reads only the first stdin line, so `git push origin a b` checks one ref (verified in `readRefAndSha`).",
+   "limits": "HEAD-read consequence inferred from code, not run.",
+   "candidates": [
+    "prepush-reads-head-not-pushed-refs",
+    "pre-push-range-scan",
+    "prepush-guard-fails-open",
+    "hook-pins-checker-path",
+    "local-hook-is-skippable"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-push hook loops over every stdin ref line, skips deleted refs, diffs new refs from a base, and scans each pushed commit's blobs rather than the working HEAD.",
+   "quote": "Our hook should loop over every line. It should skip a deleted ref, and for a new ref it should call our existing `leak-scan.mjs --base main --tip <local sha>`.",
+   "limits": null,
+   "candidates": [
+    "pre-push-range-scan",
+    "prepush-reads-head-not-pushed-refs",
+    "prepush-guard-fails-open",
+    "hook-pins-checker-path",
+    "local-hook-is-skippable"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detectors run as a chain: filename regexes, then base64 entropy at or above 4.5, hex and card numbers, then phrase regexes; a severity threshold sorts findings into failures or warnings.",
+   "quote": "Second, base64 with entropy at or above 4.5, hex and credit-card numbers. Third, phrase regexes",
+   "limits": null,
+   "candidates": [
+    "masked-failure-reason-signature",
+    "fail-level-on-reported-findings",
+    "scanner-misses-from-silent-skips",
+    "cluster-sampled-programs-by-output",
+    "flake-impact-score-auto-issue"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For credentials, use a short list of fixed prefix patterns (private-key headers, AKIA, ghp_, github_pat_, provider prefixes) rather than entropy rules, which are noisy where configs hold hex digests.",
+   "quote": "A short list of fixed prefixes would cover it cheaply: private-key headers, `AKIA`, `ghp_`, `github_pat_` and provider key prefixes.",
+   "limits": "Noise level inferred, not run.",
+   "candidates": [
+    "local-pattern-provider",
+    "keep-private-values-out-of-context",
+    "scanner-misses-from-silent-skips",
+    "server-scan-coverage-gaps",
+    "timeout-as-normal-result"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A hook that updates itself at run time makes a network call and runs an unreviewed downloaded script, breaking the rule that nothing runs unreviewed.",
+   "quote": "Updating itself at hook time: a push would make a network call and run an unreviewed script from `/tmp`. That breaks the rule that nothing runs unreviewed.",
+   "limits": null,
+   "candidates": [
+    "suspect-link-stamps",
+    "time-based-promotion-promoted-nothing",
+    "network-block-held-hook-ignored",
+    "sort-rules-by-checker",
+    "internal-network-key-gateway"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A guard must not be switchable off silently: a skip file that disables the hook without output hides that nothing was checked; every skip should be printed.",
+   "quote": "A skip file that turns the hook off silently. Our scanner already prints every skip, so keep that.",
+   "limits": null,
+   "candidates": [
+    "deny-piped-test-without-pipefail",
+    "critic-hook-fails-open",
+    "guard-dead-after-strict-reparse",
+    "prepush-reads-head-not-pushed-refs",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Interactive auto-allowlisting that writes and stages the ignore file lets the allowlist grow with no review.",
+   "quote": "Interactive auto-allowlisting that stages `.talismanrc`: the allowlist grows with no review.",
+   "limits": null,
+   "candidates": [
+    "write-command-plus-diff-check",
+    "reflect-then-write-skill-file",
+    "egress-proxy-outside-sandbox",
+    "cache-was-most-of-the-bill",
+    "repeated-votes-reconciled-by-code"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A client-side git hook can be skipped with --no-verify, so it is a floor, not a boundary.",
+   "quote": "`git push --no-verify` skips the hook, so it is a floor, not a boundary.",
+   "limits": null,
+   "candidates": [
+    "local-hook-is-skippable",
+    "guard-the-boundary-out-of-reach",
+    "worktree-hook-never-runs",
+    "pin-every-input-to-a-commit",
+    "check-edit-boundary-on-real-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Install a git hook into the repository's common hooks directory so one hook covers every worktree.",
+   "quote": "Git runs hooks from the common directory, so one hook should cover every worktree (standard git behaviour, not tested here).",
+   "limits": "Not tested.",
+   "candidates": [
+    "worktree-hook-never-runs",
+    "hook-pins-checker-path",
+    "read-only-overlays-on-writable-mounts",
+    "own-the-copy-out",
+    "hook-install-doctor"
+   ]
+  }
+ ],
+ "none_reason": null
+}

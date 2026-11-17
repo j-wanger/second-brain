@@ -1,0 +1,96 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-13258.md",
+ "in_scope": true,
+ "summary": "Notes on MemCoder, a paper giving a coding agent structured memory of past commits plus a refining sub-agent that checks patches with base-vs-patch reproduction tests.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Rewrite each historical commit with an LLM into a six-field record (message, diff, keywords, symptoms, root cause, solution) and embed it for search.",
+   "quote": "An LLM rewrites each historical commit (message plus diff) into a six-field record: raw message, raw diff, keywords, problem description (symptoms), root-cause analysis, and summarized solution.",
+   "limits": null,
+   "candidates": [
+    "memory-index-retrieve-read",
+    "symptom-matching-replay",
+    "raw-value-summary-key"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retrieve a wide candidate set by embedding similarity, let a cross-encoder rerank decide top-k, and restrict retrieval to items dated before the query to block leakage.",
+   "quote": "FAISS returns a wide candidate set by cosine similarity; a cross-encoder reranks it, and only the rerank score decides the final top-k. At test time, retrieval is limited to commits dated before the issue, to block leakage.",
+   "limits": "The date cutoff does not rule out recall from training data (inferred).",
+   "candidates": [
+    "hybrid-retrieval",
+    "benchmark-contamination",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A refining sub-agent writes a minimal reproduction test, runs it on base and patched code, and branches: not failing on base asks for information; fails on both returns failure cases and a debug guide.",
+   "quote": "It writes a minimal reproduction test and runs it on the base code (Phase A) and the patched code (Phase B). It then returns a verification checklist.",
+   "limits": null,
+   "candidates": [
+    "test-admission-gate",
+    "discriminating-tester-lifts-selection",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A tester's reproduction test must fail on the base code and pass on the patch before its feedback counts; when it does not fail on base, the tester says so instead of inventing advice.",
+   "quote": "A tester's reproduction test must fail on base and pass on the patch before its feedback counts. When the test does not fail on base, the tester says so instead of inventing advice.",
+   "limits": "Note's adaptation; the paper's checklist itself is advisory text.",
+   "candidates": [
+    "test-admission-gate",
+    "fixed-note-per-non-evidence-outcome",
+    "abstain-when-unsupported",
+    "weak-tester-hurts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Widen retrieval per call: top_k = 8 on the first call, 8n on the nth, stop within about 3 calls.",
+   "quote": "The retrieval schedule is fixed in the prompt: top_k = 8 on the first call, 8n on the nth call, and stop within about 3 calls.",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With DeepSeek-V3.2 the full system resolves 77.8% (389/500) vs 68.4% (342) without its parts; without the refiner 76.4%, raw commits only 73.0%, without commit retrieval 71.6%.",
+   "quote": "With DeepSeek-V3.2, the full system resolves 77.8% (389/500) against 68.4% (342) with all three parts removed.",
+   "limits": "Each one run, no variance or significance test; refiner effect is 7 of 500 issues; SWE-bench likely in training data.",
+   "candidates": [
+    "memory-can-raise-task-outcomes",
+    "ablation-ladder",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Top-k sweeps on a 200-issue subset show gains flatten above k=8; with a smaller initial k, the agent makes more retrieval calls on its own.",
+   "quote": "Top-k sweeps on a 200-issue subset show gains flattening above k=8. With a smaller initial k, the agent makes more retrieval calls on its own.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "memory-timing-schedule",
+    "equalize-retrieval-scope"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Fixes that pass human review are committed and re-indexed into the memory store at the next sync, so approved work flows back into memory.",
+   "quote": "Fixes that pass a human review are committed and picked up in the next Stage 1. This loop is described but not evaluated.",
+   "limits": "Not evaluated.",
+   "candidates": [
+    "write-provenance-gate",
+    "write-back-queries-and-evidence",
+    "knowledge-moves-between-layers"
+   ]
+  }
+ ],
+ "none_reason": null
+}

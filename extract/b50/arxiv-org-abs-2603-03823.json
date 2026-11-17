@@ -1,0 +1,94 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-03823.md",
+ "in_scope": true,
+ "summary": "Notes on SWE-CI, a benchmark scoring coding agents over many CI rounds toward a future test suite with an architect and programmer agent pair.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A single snapshot test run cannot tell a brittle fix from a clean one; track pass counts across many later change rounds to make maintainability visible.",
+   "quote": "Snapshot benchmarks (one requirement, one patch, one test run) cannot tell a brittle fix from a clean one, because both pass the same tests.",
+   "limits": "All target tests exist from round 0, so rounds approach one fixed suite; the paper does not test the brittle-versus-clean claim directly.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "regressions-cap-long-runs",
+    "chained-tasks-dropped-pass-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An architect agent reads failing-test summaries and tracebacks and writes 1 to 5 requirements (location, description, contract, acceptance), prioritised by most tests unblocked, errors before failures, shared modules first.",
+   "quote": "It writes `requirement.xml` with 1 to 5 items, each with location, description, contract and acceptance. Priority rules: most tests unblocked first, then errors/imports before failures, then shared low-level modules before single-test fixes.",
+   "limits": "Untested against raw test output.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "structured-validation-feedback",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The harness, not the agents, runs the tests; in one mode tests are removed from the programmer's container and the grader's copy is restored afterwards.",
+   "quote": "tests are removed from the programmer's container and restored afterwards in `run.py`; the architect must write a self-contained spec and never mention tests",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "grade-in-a-separate-container",
+    "strip-gold-tests-from-analysis-copy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Grade with the grader's own copy of the tests; if the grader runs a test folder the agent returned, test integrity rests on a prompt line.",
+   "quote": "Test integrity rests on one prompt line. Inferred risk: an agent could edit or delete tests and score higher. Grade with our own copy of the tests.",
+   "limits": "Risk inferred from code, not observed.",
+   "candidates": [
+    "grader-owns-the-tests",
+    "agent-output-is-hostile-at-copy-out",
+    "own-the-copy-out"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 20 models most have a zero-regression rate below 0.25; only two Claude Opus models exceed 0.5, and most gains come in rounds 1-4.",
+   "quote": "Most models have a zero-regression rate below 0.25; only two Claude Opus models exceed 0.5.",
+   "limits": "No repeat runs or confidence intervals; rankings likely noisy (inferred).",
+   "candidates": [
+    "regressions-cap-long-runs",
+    "regression-breakage-sinks-strict-pass",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "15 of 20 models beat the human oracle on Pylint, but all 20 lose on the maintainability index.",
+   "quote": "15 of 20 models beat the human oracle on Pylint, but all 20 lose on MI.",
+   "limits": "MI is a static metric; humans winning may only reflect larger patches.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "tests-pass-structure-fails"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The paper's score is a gamma-weighted mean over rounds, but the shipped scorer computes only gamma=1, a plain average that rewards early speed as much as staying power.",
+   "quote": "The shipped scorer (`benchmark/summarize.py`, `metrics_func`) computes only gamma=1, a plain average.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "paper-pareto-code-scalar"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log the pass count after each round and flag any round where it drops, a deterministic zero-regression signal.",
+   "quote": "We can log the pass count per round and flag any round that drops. This needs no LLM judge.",
+   "limits": null,
+   "candidates": [
+    "pass-set-diff",
+    "regressions-cap-long-runs",
+    "deterministic-baseline-first"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/gh-tillmeier-claude-code-guardrails.md",
+ "in_scope": true,
+ "summary": "A study of claude-code-guardrails, incident-derived Claude Code hooks plus a read-only, schema-forced reviewer that withholds the author's brief.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Guards are added one per real incident and act outside the model's judgment; one incident was a gitleaks hook that exited 1 and never blocked anything.",
+   "quote": "a gitleaks hook exited 1 and never blocked anything. The author wanted guards that act outside the model's judgment, added one per real incident",
+   "limits": null,
+   "candidates": [
+    "scan-error-reads-no-leaks",
+    "deny-list-sandbox-leaked-answer",
+    "guard-dead-after-strict-reparse",
+    "dns-channel-open-under-proxy-block",
+    "uncapped-stop-guard-looped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A PreToolUse guard uses a pure-bash case prefilter that exits in about 11 ms and runs Python parsing only when the payload could match (measured 35.6 ms); blocks with exit 2.",
+   "quote": "A pure-bash `case` prefilter exits in about 11 ms. Python parsing runs only when the payload could match (measured 35.6 ms",
+   "limits": "Called \"habit guards, not sandboxes\".",
+   "candidates": [
+    "check-command-per-subcommand",
+    "equivalent-pattern-prefilter",
+    "two-runs-paired-bootstrap-not-measured",
+    "subcommand-parser-cut-false-blocks",
+    "reviewer-has-no-write-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before compaction a hook appends branch, recent commits, dirty files and plan path to a handoff file; on post-compaction session start the last section is re-injected, capped at 2,500 characters, marked to re-check.",
+   "quote": "feeds the last section back as `additionalContext`, capped at 2,500 characters, with \"re-check it before acting\".",
+   "limits": null,
+   "candidates": [
+    "crash-snapshot-at-next-start",
+    "post-compaction-state-reinjection",
+    "frozen-capped-memory-snapshot",
+    "status-query-start-brief",
+    "scrub-history-abort-if-dirty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record a session baseline (HEAD plus blobs of already-dirty files) write-once per session id, so a compaction re-fire cannot move it; failed lookups go to a visible unverifiable bucket.",
+   "quote": "write-once per session id. A compaction re-fire therefore cannot move the baseline.",
+   "limits": null,
+   "candidates": [
+    "log-compaction-per-run",
+    "typed-session-handoff",
+    "first-call-context-ledger-row",
+    "absent-everything-control",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A reviewer adapter runs the reviewer with read-only tools, without the caller's settings or hooks, forces output through a JSON schema verdict enum, and uses distinct exit codes for no backend versus failed backend.",
+   "quote": "Exit codes: 3 means no backend, and it never substitutes one. 4 means the backend ran but failed, including an envelope with an empty result.",
+   "limits": null,
+   "candidates": [
+    "exit-codes-split-terminal-from-broken",
+    "answers-code-reads-go-through-typed-tools",
+    "reviewer-without-secrets",
+    "verdict-consistency-checks",
+    "proposal-schema-with-evidence-ids"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Withhold the author's intent brief from the reviewer; use it only after review, dropping a finding as intended only after re-reading the source confirms it, and log every drop.",
+   "quote": "The script has no input for author intent.",
+   "limits": null,
+   "candidates": [
+    "done-signal-never-read",
+    "rule-precheck-review-findings",
+    "flag-only-fixable-introduced-bugs",
+    "every-item-answered-check",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under strong bug-free framing, GPT-4o-mini bug detection fell from 97.2% to 3.6%; Claude Opus 4.5 dropped only 6.9 points; redacting the PR description recovered 50% of attacked cases, redacting comments recovered the rest.",
+   "quote": "arXiv 2603.18740 (ICSE 2027) shows GPT-4o-mini falling from 97.2% to 3.6% detection under \"strong bug-free\" framing. Claude Opus 4.5 dropped only 6.9 points.",
+   "limits": "Adversarial framing on mostly weaker models; neutral intent was not the tested condition.",
+   "candidates": [
+    "loaded-description-replaced-looking",
+    "do-less-rules-erode-under-pressure",
+    "spec-guided-oracle-gain-capped",
+    "rival-skill-diverts-use",
+    "json-fine-on-classification"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a 'rejected - do not rebuild' list beside each guard, with the measured reason each rejected approach failed.",
+   "quote": "keeps a \"Rejected - do not rebuild\" list beside each guard, with the measured reason for each rejected approach.",
+   "limits": null,
+   "candidates": [
+    "dedupe-and-log-rejected-proposals",
+    "underpowered-is-no-verdict",
+    "outcome-blind-exclusion-ledger",
+    "safety-mutant-list",
+    "rejected-for-the-stated-reason"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each new regression test is first run against the old code and must fail on its intended assertion.",
+   "quote": "each new test \"was run against the old code first and failed on its intended assertion.\"",
+   "limits": null,
+   "candidates": [
+    "execution-validated-task",
+    "classify-deleted-test-on-parent",
+    "test-admission-gate",
+    "discrimination-gates-coverage-score",
+    "refuse-unnamed-test-removals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Any list a gate reads must be complete or absent: an empty file must not read as clean.",
+   "quote": "\"Complete or absent\" for any list a gate reads. An empty file must not read as \"clean\".",
+   "limits": null,
+   "candidates": [
+    "absent-everything-control",
+    "prepush-reads-head-not-pushed-refs",
+    "named-removal-list-checked-at-end",
+    "must-read-before-write-gate",
+    "grader-verdict-tripwire"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,60 @@
+{
+ "source": "notes/items/aider-chat-2024-09-26-architect-html.md",
+ "in_scope": true,
+ "summary": "A note on Aider's architect/editor mode, which splits code reasoning from edit formatting across two model calls.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Split solving from output formatting: one call reasons about the change with no edit tools, a second call turns its description into edits, since one call must otherwise divide attention between task and format.",
+   "quote": "In one call the model has to split attention between solving the task and obeying the output format.",
+   "limits": "The gain may come mostly from format failures; agents that edit through tool calls may not have the problem (inferred).",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "single-writer-agents",
+    "planner-worker-handoff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On aider's code-editing benchmark, o1-preview solo scored 79.7% and paired with an editor 85.0%; self-pairing raised Sonnet 77.4 to 80.5, GPT-4o 71.4 to 75.2, GPT-4o-mini 55.6 to 60.2.",
+   "quote": "o1-preview solo 79.7%, o1-preview + o1-mini or DeepSeek (whole format) 85.0%.",
+   "limits": "Single runs, no variance; about 133 tasks (inferred), so 1 to 3 point gains may be noise; 2024 models; format-heavy benchmark.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "answers-code-reads-go-through-typed-tools",
+    "parse-failures-not-the-format-gap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the editor call a trimmed context: no conversation history, no repo map, only the files and the planner's text as one message.",
+   "quote": "the editor got no history, no repo map, and one instruction message.",
+   "limits": "Not ablated separately.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "planner-worker-handoff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The planner cannot edit files and is told its instructions must be unambiguous and complete, showing only the changes, because the editor relies solely on them.",
+   "quote": "the architect is told the editor \"will rely solely on your instructions, so make them unambiguous and complete\"",
+   "limits": "No examples given in the prompt.",
+   "candidates": [
+    "planner-worker-handoff",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "In a plan-then-edit split with no feedback from the editor or tests to the planner, errors in the plan go straight into code.",
+   "quote": "The architect gets no feedback from the editor or from tests. Errors in the plan go straight into code.",
+   "limits": "Note author's observation of the design, unmeasured.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "own-unchecked-output-compounds"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,149 @@
+{
+ "source": "notes/items/arxiv-org-abs-2304-05128.md",
+ "in_scope": true,
+ "summary": "Study note on Self-Debugging (ICLR 2024): few-shot prompting LLMs to repair their own code using execution feedback and self-explanation.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A pretrained model with few-shot prompts can repair its own first attempt using execution results; most of the gain comes from running visible tests and reporting pass or fail.",
+   "quote": "Most of the gain comes from just running the visible test and saying pass or fail. Richer messages add 1-3 points and are not always monotone.",
+   "limits": null,
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "ladder-gain-partly-second-attempt",
+    "context-gain-task-prompt-drifted",
+    "same-commit-group-flake-label"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "TransCoder with Codex: 80.4 baseline, 89.3 simple feedback, 91.6 unit-test feedback, 92.5 with explanation; MBPP with GPT-4: 72.8, 78.8, 80.6, 80.4.",
+   "quote": "TransCoder with Codex: 80.4 baseline, 89.3 simple, 91.6 UT, 92.5 UT+Expl. MBPP with GPT-4: 72.8 baseline, 78.8 simple, 80.6 UT, 80.4 UT+Expl.",
+   "limits": "Greedy decoding; single-function 2023-era benchmarks; probable contamination (inferred).",
+   "candidates": [
+    "guards-ablation-voting-backtracking",
+    "hill-climbed-skill-beat-gepa-claim",
+    "discriminating-tester-lifts-selection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Spider (no tests) with Codex, simple feedback gave no gain (81.3 to 81.3) while self-explanation raised it to 84.1.",
+   "quote": "Spider with Codex: 81.3 baseline, 81.3 simple, 84.1 with Expl.",
+   "limits": null,
+   "candidates": [
+    "verifier-logs-raised-skill-gain",
+    "token-cuts-raised-billed-cost",
+    "test-feedback-raised-pass-at-high-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Most successful fixes end within 3 turns, and one turn gives most of the gain, with up to 10 turns allowed.",
+   "quote": "Most successful fixes end within 3 turns, and one turn gives most of the gain (Section 5.2.1).",
+   "limits": null,
+   "candidates": [
+    "count-feedback-rounds",
+    "turn-budget-from-successes",
+    "obvious-fix-recovers-most-loop-gain",
+    "hook-crash-denies-timeout-allows"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without execution, models are overconfident in their own code; Codex with self-judged simple feedback dropped on MBPP from 61.4 to 57.6.",
+   "quote": "Codex with simple self-judged feedback dropped on MBPP, from 61.4 to 57.6. Self-judgment without execution can hurt.",
+   "limits": null,
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "derive-from-raw-not-prior-summaries",
+    "guards-ablation-voting-backtracking",
+    "judges-favor-own-output",
+    "reviewer-with-execution-fewer-false-alarms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Model-simulated execution trace feedback helped some models and hurt others (TransCoder Codex 92.5 to 87.9).",
+   "quote": "It helped some models and hurt others (TransCoder Codex: 92.5 to 87.9).",
+   "limits": null,
+   "candidates": [
+    "fixed-context-tricks-vary-by-repo",
+    "lint-feedback-hurt-open-models",
+    "orchestration-sign-by-model-habit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Debugging the greedy output matched the baseline with 16 samples; debugging from 8 samples beat the baseline with 32 samples.",
+   "quote": "debugging the greedy output matches the baseline with 16 samples. Debugging from 8 samples beats the baseline with 32 samples.",
+   "limits": "Spider only (Figure 6a).",
+   "candidates": [
+    "set-cover-suite-reduction",
+    "structured-output-rerun-equal-or-better",
+    "raw-rag-beat-memory-systems"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "With several samples, drop those failing visible tests, then debug only the program with the most common execution result.",
+   "quote": "Then they pick the program with the most common execution result and debug only that one.",
+   "limits": null,
+   "candidates": [
+    "execution-first-best-of-n",
+    "group-tests-by-failing-run-set",
+    "invoke-skip-branch-pairs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Without tests, the model infers an expected property (column count), runs the query, inspects the first rows, explains the code and judges correctness itself.",
+   "quote": "Spider (text-to-SQL) has no tests: the model infers the expected column count, runs the SQL, sees the first 2 rows, explains, and judges.",
+   "limits": null,
+   "candidates": [
+    "infra-failure-by-column",
+    "trajectory-span-checks",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-debugging fixes are mostly near-misses: output mismatch 62-69 percent of fixes, runtime errors the rest.",
+   "quote": "Output mismatch is 62-69 percent of fixes, and runtime errors are the rest.",
+   "limits": null,
+   "candidates": [
+    "own-unchecked-output-compounds",
+    "self-editor-blind-to-regressions",
+    "gate-reading-flat-while-error-rose",
+    "count-form-failures-apart"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show the repair loop only some tests and grade on hidden ones (MBPP: 1 of 3 visible) so gains are not just overfitting the visible test.",
+   "quote": "MBPP shows 1 of 3 tests and hides 2 for grading.",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "refine-to-green-overfits",
+    "steer-on-visible-score-on-hidden",
+    "visible-composition-tests-mixed",
+    "overfitting-rate"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A plain loop of running visible tests and pasting failures back for a capped number of retries is the control any separate-tester design must beat.",
+   "quote": "If a tester agent cannot beat \"builder plus test output in the loop\", it fails the subtraction test.",
+   "limits": "Note's recommendation; unmeasured.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "ablation-ladder",
+    "refine-to-green-overfits",
+    "retry-known-flakes-on-clean-machine",
+    "known-green-known-red-harness-check",
+    "steer-on-visible-score-on-hidden"
+   ]
+  }
+ ]
+}

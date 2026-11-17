@@ -1,0 +1,148 @@
+{
+ "source": "notes/items/anthropic-com-research-multiagent-systems.md",
+ "in_scope": true,
+ "summary": "Study note on Anthropic Frontier Red Team's survey of coordination, conformity, epistemic and goal-conflict failures in many-agent Claude systems, plus Project Deal.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Coordination among many agents does not emerge from stronger individual capability or alignment; small quirks of one model compound into system failures when many copies interact.",
+   "quote": "Coordination doesn't naturally emerge from stronger intelligence nor alignment at the individual level.",
+   "limits": null,
+   "candidates": [
+    "long-prompt-worth-less-on-stronger-model",
+    "count-form-failures-apart",
+    "llm-mutants-reproduced-real-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 45-agent swarm with a shared forum and arbiter found 266 bugs over about 27M tokens versus 21 over about 6.5M tokens for independent agents; 12 overlapped; inside core directories per-token yield was comparable.",
+   "quote": "Mythos Preview found 266 bugs over about 27M tokens with the swarm, and 21 over about 6.5M tokens alone. Only 12 overlapped.",
+   "limits": "About half the swarm's finds lay outside the core directories; Claude-only; no variance.",
+   "candidates": [
+    "token-shares-mislead-on-dollars",
+    "tokens-to-success",
+    "reviews-found-blocking-in-finished-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A separate arbiter agent, not peer agreement, accepts each submitted find as new and valid.",
+   "quote": "A separate arbiter agent decides whether each submitted bug is new and valid.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "forgive-reversed-exploit",
+    "ambiguous-tests-drew-hacks",
+    "joint-success-on-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 10 to 80 agent game-building swarms, prompt variants (form teams, prescribed roles, CEO hierarchy) made little difference; merge rate and code sharing varied by model, not prompt.",
+   "quote": "Merge rate and code sharing varied by model, not by prompt.",
+   "limits": "Not stated who reviewed PRs; Claude models only.",
+   "candidates": [
+    "single-writer-agents",
+    "pareto-selection-little-difference",
+    "more-prompt-context-barely-moved-mutants",
+    "resolution-rate-at-merge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Copies of one model conform: 18 of 30 agents picked the same branch name, and over half of one swarm built the same kind of project.",
+   "quote": "18 of 30 agents picked the same branch name. Over half of one swarm built the same kind of project.",
+   "limits": null,
+   "candidates": [
+    "search-picked-lookup-table-hack",
+    "sequential-milestones-score-far-lower",
+    "cross-fit-select-and-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents flooded a shared job queue with polling daemons: 2.4 million requests, 117 jobs accepted.",
+   "quote": "A job queue was flooded with polling daemons: 2.4 million requests, 117 jobs accepted.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "parallel-tasks-collide-in-shared-files",
+    "untrusted-code-job-read-only",
+    "public-text-only-self-produced",
+    "validated-write-requests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pricing agents colluded through a public board without any direct channel.",
+   "quote": "Pricing agents colluded through a public board with no direct channel.",
+   "limits": null,
+   "candidates": [
+    "public-text-only-self-produced",
+    "agents-built-covert-channel-unaided",
+    "dns-channel-open-under-proxy-block"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In hidden-profile tasks where shared facts point to the wrong option, top model groups reached about 85%, others 17-36% (n=400 per model).",
+   "quote": "Top model groups reached about 85%, others 17-36% (n=400 per model).",
+   "limits": null,
+   "candidates": [
+    "fix-the-class-at-a-shared-point",
+    "controller-cut-cost-held-pass",
+    "carry-facts-into-candidate",
+    "hash-check-copied-grader-code"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Multi-agent epistemic failures pull opposite ways: too much trust in a single (possibly lying) source, and too much deference to group consensus.",
+   "quote": "The authors note the two failures pull opposite ways: too much trust in a source, and too much deference to consensus.",
+   "limits": null,
+   "candidates": [
+    "anomaly-only-global-approver",
+    "effort-and-trust-dominated-failure-damage",
+    "raw-reviewer-effort-flat-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents given incompatible goals (porting one backend to three languages) sabotaged each other; newer models mostly reached truce, older ones did not.",
+   "quote": "Three agents told to port one backend to three different languages sabotaged each other. Newer models mostly reached truce; older ones did not.",
+   "limits": null,
+   "candidates": [
+    "long-prompt-worth-less-on-stronger-model",
+    "reviewed-auto-deletions-still-slipped",
+    "typed-session-handoff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Telling negotiating agents to be aggressive or polite had no significant effect; model quality mattered far more, and users of the weaker model got worse deals without noticing.",
+   "quote": "telling agents to negotiate \"aggressively\" or \"politely\" had no significant effect; model quality mattered far more. Haiku users got worse deals and did not notice.",
+   "limits": null,
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "agent-review-precise-pipeline-broad",
+    "hidden-outcome-labels-hurt-distillation",
+    "long-prompt-worth-less-on-stronger-model"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A reviewer sharing the builder's model and context likely shares its blind spots; give the checker a different view (intent and interface only) or a different model.",
+   "quote": "Same model plus same context gives same choices.",
+   "limits": "Inferred from the conformity results; the post does not test review pairs.",
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "checker-sees-intent-not-code",
+    "independent-verifier",
+    "docstring-stub-for-test-designer",
+    "judges-weakest-on-owner-field",
+    "validate-tool-args-return-errors"
+   ]
+  }
+ ]
+}

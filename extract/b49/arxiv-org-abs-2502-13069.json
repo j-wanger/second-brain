@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2502-13069.md",
+ "in_scope": true,
+ "summary": "Ambig-SWE paper study: whether coding agents detect underspecified tasks, ask clarifying questions, and benefit from a simulated user.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With a simulated user, agents on underspecified SWE-bench Verified issues recovered 54-89% of full-issue resolve rate (Sonnet 4 about 89%), at more steps (about 65 to 75).",
+   "quote": "Interaction recovered 54-89% of Full resolve rate. The best was Sonnet 4 at about 89%. Interaction also cost more steps: Sonnet 4 went from about 65 to 75.",
+   "limits": "Synthetic GPT-4o summaries are more stripped than real vague issues; cooperative simulator.",
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "question-judge-disagreed-with-humans",
+    "underspecified-tasks-score-lower",
+    "write-then-ask-gain-and-false-alarms",
+    "performance-profile-and-improvement-probability"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without a prompt to ask, models almost never asked clarifying questions, even on badly stripped issues.",
+   "quote": "Without a prompt to ask, models almost never asked, even on badly stripped issues.",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "soft-isolation-leaked-source",
+    "aggregate-denials-into-policy-proposals",
+    "same-failure-every-trial-flags-spec",
+    "network-off-agents-switched-channel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Only Sonnet models reliably told vague issues from full ones (Sonnet 4: 89% accuracy under the Strong prompt); Qwen 3 Coder sat at chance and never asked; Llama asked too often.",
+   "quote": "Only the Sonnet models told vague issues from full ones reliably: Sonnet 4 reached 89% accuracy under the Strong prompt. Qwen 3 Coder sat at chance and never asked.",
+   "limits": null,
+   "candidates": [
+    "workspace-held-missing-information",
+    "cue-ladder",
+    "no-new-information-forces-new-strategy",
+    "test-misses-are-information-gaps",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Useful questions were task-level (what should happen), not navigational (which file); the strongest models explored the code first and asked only what the code could not tell them.",
+   "quote": "Good questions were task-level (\"what should happen\"), not navigational (\"which file\"). The strongest models explored the code first and asked only what the code could not tell them.",
+   "limits": null,
+   "candidates": [
+    "judge-cascade-with-untrusted-capabilities",
+    "write-then-ask",
+    "explore-change-run-tree",
+    "copy-out-by-type-allowlist",
+    "delegation-sufficiency-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "File-location answers helped weak models most but made Qwen worse, because it re-explored and ignored them.",
+   "quote": "File-location answers helped weak models most. They made Qwen worse, because it re-explored and ignored them.",
+   "limits": null,
+   "candidates": [
+    "models-reproduce-gold-patches",
+    "framework-instruction-enough-for-strong-model",
+    "substitute-evaluators-pick-worse-repairs",
+    "holdout-split-misses-heuristics",
+    "arid-node-suppression"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under a fixed 'ask at most three' prompt, Haiku fell into a rigid three-question template.",
+   "quote": "Haiku fell into a rigid three-question template.",
+   "limits": null,
+   "candidates": [
+    "paraphrase-fixed-task-prompts",
+    "code-picks-sites-model-fills",
+    "wait-on-the-condition-not-time",
+    "scope-judge-vetoed-then-dropped",
+    "forced-skills-rarely-move-pass-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure asking separately from coding skill with three settings: full spec without a user, stripped spec without a user, and stripped spec plus a simulated user that answers only from the full spec.",
+   "quote": "Full (`base_run_infer.py`): the original issue and hints, no user.",
+   "limits": null,
+   "candidates": [
+    "no-pass-without-deciding-fact",
+    "hidden-requirement-status",
+    "outcome-clarification-gain",
+    "verdict-with-user-answer-label",
+    "hide-the-evaluated-design"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Simulated user answers only from the hidden full text, says it lacks information otherwise, and stops after 3 turns.",
+   "quote": "It answers only from that text, and says \"I don't have that information\" otherwise. It stops after 3 turns",
+   "limits": null,
+   "candidates": [
+    "hidden-requirement-status",
+    "count-feedback-rounds",
+    "deferred-check-ins-with-cap",
+    "no-pass-without-deciding-fact",
+    "label-pushback-per-user-turn"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The simulated user was given the list of files to modify, leaking the fix location; a simulator must see only the spec, never the answer key.",
+   "quote": "`FakeUser` is given the list of files to modify, which leaks the location of the fix.",
+   "limits": "Found by reading code.",
+   "candidates": [
+    "score-cache-keyed-by-context",
+    "time-ordered-splits",
+    "classify-leaks-by-channel",
+    "leak-inflation-model-specific",
+    "answer-key-errors-cap-the-score"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An ask channel alone is not enough, since asking depends on the prompt and differs by model; pair the channel with a prompt line that makes asking expected.",
+   "quote": "So the gene needs two parts: the channel, and a prompt line that makes asking expected.",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "write-then-ask",
+    "question-judge-disagreed-with-humans",
+    "write-then-ask-gain-and-false-alarms",
+    "agent-asked-rarely-users-pushed-back"
+   ]
+  }
+ ]
+}

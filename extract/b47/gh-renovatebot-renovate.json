@@ -1,0 +1,73 @@
+{
+ "source": "notes/items/gh-renovatebot-renovate.md",
+ "in_scope": true,
+ "summary": "A read-only study of Renovate's rebaseWhen policy and lock file maintenance for keeping many bot branches fresh against a moving base.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When changes merge automatically, refresh each branch against the current base before merging unless something tests the combined result; merging two separately tested updates can break the base.",
+   "quote": "could result in a broken base branch if two updates are merged one after another without testing the new versions together",
+   "limits": null,
+   "candidates": [
+    "merge-queue-kept-throughput",
+    "green-on-main-keeps-queue-head",
+    "count-only-failures-the-change-caused",
+    "prompt-search-null-on-strong-reasoners",
+    "label-mutants-by-differential-outputs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refresh a bot branch by re-applying its edit on the current base and rebuilding derived files from scratch in one fresh commit; never merge generated files.",
+   "quote": "It rebuilds lock files from scratch, runs `postUpgradeTasks` and force-commits one fresh commit. A reused branch that needs any change restarts clean. Generated files are never merged.",
+   "limits": null,
+   "candidates": [
+    "regenerate-to-temp-and-compare",
+    "suite-run-three-outcomes",
+    "render-derived-diff-for-review",
+    "parallel-tasks-collide-in-shared-files",
+    "note-what-the-record-lacks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skip refreshing a bot branch when any commit author other than the bot appears, warning instead of overwriting human edits.",
+   "quote": "Any author other than the bot blocks the refresh; Renovate only warns.",
+   "limits": null,
+   "candidates": [
+    "load-proof-by-hash",
+    "bot-skill-edits-mostly-rejected",
+    "bot-review-comments-mostly-rejected",
+    "memory-fit-for-use",
+    "tournament-overwrites-loser"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hash a branch's inputs as a fingerprint and force a rebuild on mismatch; cache behind/conflict checks by branch and base sha.",
+   "quote": "`process/write.ts` hashes a branch's inputs; a mismatch forces a rebuild.",
+   "limits": null,
+   "candidates": [
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "stop-reuse-at-first-input-mismatch",
+    "confirm-failure-by-fingerprint",
+    "finding-fingerprint-tuple",
+    "cache-restore-lost-to-rebuild"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A failed rebuild never passes silently: under 2 hours old it errors with no pull request, older it opens one with an error comment and status.",
+   "quote": "Under 2 hours old, Renovate errors and opens no pull request. Older, it opens one with an error comment and status.",
+   "limits": null,
+   "candidates": [
+    "crashes-never-forgiven-by-retry",
+    "finding-feedback-links",
+    "named-infra-failure-classes",
+    "admit-rule-into-gate-criteria",
+    "interrupted-tool-call-outcome-unknown"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,147 @@
+{
+ "source": "notes/items/arxiv-org-abs-2507-18755.md",
+ "in_scope": true,
+ "summary": "Study of Meta's agentic program repair system that fixes test failures using in-loop static analysis and test feedback, with post-loop gates.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 123 real test failures, adding test feedback after edits raised a ReAct repair agent from 28.5% to 43.9% SR@1; static analysis alone gave 34.1%; both together 42.3%; iterations rose from 6.8 to 11.8-12.2.",
+   "quote": "plain ReAct scores 28.5%, adding static analysis 34.1%, adding test feedback 43.9%, and both together 42.3% with fewer errors.",
+   "limits": "123 tasks, no confidence intervals or significance tests; 43.9 vs 42.3 is two tasks.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "feedback-names-the-failure",
+    "verifier-logs-raised-skill-gain",
+    "test-feedback-alone-made-agent-timid",
+    "lint-feedback-hurt-open-models"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Feed deterministic signals (test results, static analysis) into the agent loop after each edit; test feedback gives most of the lift.",
+   "quote": "Test failure details after each edit add about 15 points on a single run. Static analysis adds about 6.",
+   "limits": null,
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "feedback-names-the-failure",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Five independent runs raised the test-feedback repair agent's solve rate to 61.0%.",
+   "quote": "Five independent runs raise test-only to 61.0%.",
+   "limits": null,
+   "candidates": [
+    "match-compute-to-difficulty",
+    "weak-tester-hurts",
+    "feedback-raises-gaming"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Search/replace edit format beat unified diff by 23 points.",
+   "quote": "Search/replace beat unified diff by 23 points (Table II).",
+   "limits": null,
+   "candidates": [
+    "edit-format-raised-patch-apply",
+    "search-replace-blocks-code-builds-diff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In production Feb-Apr 2025 the repair agent published 1,589 diffs; reviewers looked at 80%, and 25.5% landed.",
+   "quote": "the agent published 1,589 diffs. Reviewers looked at 80%, and 25.5% of all diffs landed.",
+   "limits": null,
+   "candidates": [
+    "repair-fixes-rarely-applied",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before every evaluation run, re-confirm each benchmark task fails without the reference fix and passes with it.",
+   "quote": "each one is checked to fail without the human fix and pass with it before every run.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "joint-success-on-panel",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rerun a failing test before the agent starts to confirm it really fails, filtering flaky or already-fixed tests.",
+   "quote": "Their fix was deterministic: rerun the test to confirm it fails before the agent starts.",
+   "limits": null,
+   "candidates": [
+    "fix-the-flaky-head",
+    "metadata-filters-abstain-before-agent",
+    "one-mutant-killed-needs-failing-count"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "47 of 100 sampled reviewer comments said the target test was already fixed or flaky.",
+   "quote": "47 of 100 sampled comments said the test was already fixed or flaky.",
+   "limits": null,
+   "candidates": [
+    "fix-the-flaky-head",
+    "metadata-filters-abstain-before-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check whether a repair patch mostly reverts the change that broke the test, a deterministic guard against shortcut fixes.",
+   "quote": "They check whether the patch mostly undoes the change that broke the test.",
+   "limits": null,
+   "candidates": [
+    "green-steps-or-the-agent-cheats",
+    "ratchet-the-check",
+    "repair-agent-weakened-tests-despite-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ship an agent's diff with its run log, validation evidence and original task link so reviewers can check claims.",
+   "quote": "The review diff carries a link to the agent's run log, the validation evidence and the original task.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "quote-bound-judgment"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The repair system's LLM judge flagged 11 acceptable patches out of 57; table precision for the unacceptable class was 0.286 versus a claimed 0.86 in the text.",
+   "quote": "At best the judge throws away many good patches: it flagged 11 acceptable patches out of 57.",
+   "limits": "Text and table disagree.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "quote-bound-judgment",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A benchmark filter dropping fixes that touch test files can reward wrong behaviour: in production the agent often should have fixed the test instead.",
+   "quote": "It drops fixes that touch test files, but in production the agent often should have fixed the test instead (6 comments).",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the edit tool a separate tool-less sub-agent that receives the file, a natural-language instruction and a summarized run history and writes search/replace blocks.",
+   "quote": "`edit` calls a separate sub-agent with no tools. It sees the file, the instruction and a summarized history of the orchestrator's run, and it writes search/replace blocks.",
+   "limits": null,
+   "candidates": [
+    "search-replace-blocks-code-builds-diff",
+    "keep-loaded-context-small"
+   ]
+  }
+ ],
+ "none_reason": null
+}

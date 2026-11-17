@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2503-13657.md",
+ "in_scope": true,
+ "summary": "Study of the MAST paper, a 14-mode taxonomy of multi-agent LLM system failures built from annotated traces, with an LLM annotator and small intervention trials.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Report agent failures by mode (a fixed taxonomy) rather than only an aggregate success rate, so you can see which failure an intervention removed.",
+   "quote": "They wanted a shared, checkable vocabulary of failure modes, so a developer can see which failures an intervention removes instead of reading only one success rate.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "label-first-unrecoverable-step",
+    "taxonomy-checklist-for-judge",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In MAST's annotated multi-agent traces the most common failure modes were step repetition (15.7%), reasoning-action mismatch (13.2%), unaware of stopping conditions (12.4%) and disobeying task spec (11.8%).",
+   "quote": "disobey task spec (11.8%), disobey role spec (1.5%), step repetition (15.7%), loss of history (2.8%), unaware of stopping conditions (12.4%).",
+   "limits": "Over 150 traces from five frameworks; several modes are rare.",
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "action-faults-mostly-fallout",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Verifiers in multi-agent traces mostly checked shallow properties (compiles, no TODOs); a ChatDev chess program passed review while breaking chess rules. Systems with an explicit verifier failed less but still often.",
+   "quote": "Verifiers in the traces mostly checked shallow things: does it compile, are TODOs left. A ChatDev chess program passed review but broke the rules of chess.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "grade-by-world-evidence",
+    "review-checks-correctness-not-need",
+    "overfit-patches-less-covered"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On ChatDev's 32 programming tasks, role and verifier prompt fixes raised success from 25.0% to 34.4%, and a cyclic topology where only the CTO ends the run after reviews pass reached 40.6%; HumanEval moved only 89.6 to 91.5.",
+   "quote": "ChatDev on 32 programming tasks: baseline 25.0%, role and verifier prompt fixes 34.4%, cyclic topology where only the CTO can end the run after reviews pass 40.6%. HumanEval moved only 89.6 to 91.5.",
+   "limits": "32 tasks, single runs reported, success judged loosely.",
+   "candidates": [
+    "independent-verifier",
+    "prompts-gave-most-multi-agent-gain",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On AG2 MathChat (200 GSM-Plus items) a verifier-only-terminates topology gave no significant gain on GPT-4 (p=0.4) but a significant one on GPT-4o (p=0.03); a verification prompt section moved GPT-4 84.75 to 89.75.",
+   "quote": "a verifier-only-terminates topology gave no significant gain on GPT-4 (Wilcoxon p=0.4) but did on GPT-4o (p=0.03).",
+   "limits": "Mixed evidence; effect depends on model.",
+   "candidates": [
+    "independent-verifier",
+    "prompts-gave-most-multi-agent-gain",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give termination authority to the verifier: the builder cannot declare done; a separate reviewer must agree before the run ends, with an iteration cap.",
+   "quote": "the builder cannot declare done; the separate tester must agree, with an iteration cap.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "verifier-blocked-false-done",
+    "done-signal-never-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell the verifier to check task-specific edge cases and the high-level objective, not just whether the code compiles.",
+   "quote": "The +15.6 point ChatDev gain came partly from a verifier told to check task-specific edge cases and the objective, not compilation.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "independent-verifier",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An o1-based LLM annotator labelling MAST failure modes from whole traces reached 94% accuracy and kappa 0.77 against humans, and 0.79 on two unseen systems.",
+   "quote": "Against humans it reached 94% accuracy and kappa 0.77, and 0.79 on two unseen systems.",
+   "limits": "Neural judge over very long traces; notebook truncates traces to about 1 MB.",
+   "candidates": [
+    "taxonomy-checklist-for-judge",
+    "error-analysis-before-evaluators",
+    "quote-bound-judgment"
+   ]
+  }
+ ],
+ "none_reason": null
+}

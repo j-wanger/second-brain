@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md",
+ "in_scope": true,
+ "summary": "A how-to on stopping coding agents from bypassing pre-commit hooks, layering instructions, permission denies, hooks, CI and required merge checks.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Instructions, permission denies and tool hooks only reduce an agent's attempts to skip checks; the result is enforced only by a server-side required check on merge that the agent cannot bypass.",
+   "quote": "local instructions and permissions only reduce attempts, and the repository's merge rules enforce the result.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "restraint-needs-a-missing-permission",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agents can skip git hooks by many routes (--no-verify, -n, SKIP, core.hooksPath, absolute git paths, aliases, scripts, MCP commit tools), so command-pattern denies miss spellings, tools and agents.",
+   "quote": "It names `--no-verify`, `-n`, `SKIP` and `core.hooksPath`, plus absolute git paths, aliases, scripts and MCP commit tools.",
+   "limits": "Unmeasured enumeration; the guide also notes deny patterns reject commit messages that only mention the flag.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "text-guard-routed-by-scripts",
+    "check-command-per-subcommand"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the full check a required status in branch protection, restrict direct pushes and audit bypass accounts; a CI run alone does not block a merge.",
+   "quote": "A CI run alone does not prevent a merge.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prove each guard by planting one failure: commit a known violation on a throwaway branch, confirm the merge is blocked, then fix it.",
+   "quote": "Plant trailing whitespace on a throwaway branch, confirm the merge is blocked, then fix it.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "grade-by-world-evidence",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In a pre-tool hook only exit code 2 blocks; test one allowed and one blocked command before relying on it.",
+   "quote": "Only exit code 2 blocks. Test one allowed and one blocked command before relying on it.",
+   "limits": "The linked example checks only the first word and calls itself not a security boundary.",
+   "candidates": [
+    "guard-fails-closed",
+    "hook-crash-denies-timeout-allows",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stop hook checks changed, staged and untracked files, returns failures with exit 2, and a stop-hook-active guard allows one corrective attempt; the all-files check stays required in CI.",
+   "quote": "A `stop_hook_active` guard allows one corrective attempt. The all-files check stays required in CI.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "limits-outside-the-agent",
+    "block-stop-once-by-host-flag",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep fast changed-file checks local and make the all-files check the required one.",
+   "quote": "The post keeps changed-file checks local and all-files checks required.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "local-selection-orders-ci-decides",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A formatter can change a file and still exit 0, so a check that reads only its exit status misses the change.",
+   "quote": "It warns that a formatter can change a file and still exit 0.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "check-the-scoring-instrument",
+    "verdict-from-exit-code"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A hook that exits 0 on any error suits advice, not a guard.",
+   "quote": "Do not use a fail-open hook as a guard.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed"
+   ]
+  }
+ ],
+ "none_reason": null
+}

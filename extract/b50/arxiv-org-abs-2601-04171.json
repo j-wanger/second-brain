@@ -1,0 +1,134 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-04171.md",
+ "in_scope": true,
+ "summary": "Notes on Agentic Rubrics, a paper where an agent reads the repo to write a weighted rubric that an LLM judge applies to candidate patches for best-of-K selection.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "An agent explores the repository before the change and writes a weighted rubric over fixed axes; an LLM judge scores each item 0 or 1 on the final diff, and the patch score is the weighted mean.",
+   "quote": "An LLM judge (GPT-5, low reasoning) scores each item 0 or 1. The patch score is the weighted mean. The judge sees only the problem statement, the rubric and the final diff.",
+   "limits": null,
+   "candidates": [
+    "judge-per-dimension-with-insufficient-label",
+    "independent-verifier",
+    "benchmark-validity-rubric"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Show a judge the problem, criteria and final output only, never the agent's trajectory, because reasoning traces sway judges.",
+   "quote": "It never sees the trajectory, because earlier work found that reasoning traces sway judges.",
+   "limits": "Cites earlier work; not measured in this paper.",
+   "candidates": [
+    "independent-verifier",
+    "trajectory-span-checks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rubric-based best@16 selection reached 40.6% vs 37.1% for the best baseline on Qwen3-32B and 54.2% vs 50.2% on Qwen3-Coder; oracle is 51.4 and 65.6.",
+   "quote": "Best@16 is 40.6% vs 37.1% for the best baseline on Qwen3-32B, and 54.2% vs 50.2% on Qwen3-Coder. Agentic tests scored only 33.6 and 49.0. Oracle is 51.4 and 65.6",
+   "limits": "About 4 points, one artifact model, a possibly contaminated benchmark, no human labels; no code released.",
+   "candidates": [
+    "execution-first-best-of-n",
+    "independent-verifier",
+    "union-of-checkers-catches-more"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent-written executable tests were the weakest artifact for selecting among candidate patches, scoring 33.6 and 49.0.",
+   "quote": "Agentic tests scored only 33.6 and 49.0.",
+   "limits": null,
+   "candidates": [
+    "golden-tests-beat-self-written",
+    "independent-verifier",
+    "model-tests-rarely-failing-and-correct"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rubric scores separate test-passing from failing patches at ROC-AUC 0.886; where tests pass but the rubric scores low, 54% of objections were real problems and 46% noise.",
+   "quote": "Rubric scores separate test-pass from test-fail patches with ROC-AUC 0.886. When tests pass but the rubric scores low, 54% of the rubric's objections were real problems",
+   "limits": "Both labels came from a GPT-5 judge, not humans.",
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "audit-judge-against-humans",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without repository access, rubric writers produced vaguer criteria and best@16 dropped 4.0 and 1.4 points.",
+   "quote": "Without repo access, rubrics are vaguer and Best@16 drops 4.0 and 1.4 points.",
+   "limits": null,
+   "candidates": [
+    "build-on-what-the-workspace-holds",
+    "reviewer-with-execution-fewer-false-alarms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rubric quality tracks the writer model (Sonnet-4.5 wrote more than 20 items per task, about twice weaker models), while judge strength mattered little (52.6 to 55.0).",
+   "quote": "Rubric quality tracks the model that writes them: Sonnet-4.5 writes more than 20 items per task, about twice what the weaker models write. Judge strength matters little (52.6 to 55.0).",
+   "limits": null,
+   "candidates": [
+    "match-compute-to-difficulty",
+    "self-preference-tracks-quality"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A rubric costs $0.245 per task and grading $0.003 per rollout, $0.29 per task at K=16, against $0.52 for agent-written tests.",
+   "quote": "A rubric costs $0.245 per task and grading costs $0.003 per rollout. The total is $0.29 per task at K=16, against $0.52 for agentic tests.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Repeat grading flipped 2% of items for Sonnet-written rubrics and 9% for Qwen3-32B rubrics; authors credit an instruction to write atomic, self-contained items.",
+   "quote": "Repeat grading flipped 2% of items for Sonnet rubrics and 9% for Qwen3-32B rubrics. The authors credit the \"atomic, self-contained item\" instruction.",
+   "limits": "Attribution to the instruction is the authors' claim, not ablated.",
+   "candidates": [
+    "flakiness-entropy-and-flip-rate",
+    "report-repeat-success",
+    "drop-flaky-items-from-selection-split"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Combining rubric scoring with agent-written tests selected better than either alone.",
+   "quote": "Rubrics plus agentic tests beat either one alone.",
+   "limits": "No numbers given in the note.",
+   "candidates": [
+    "union-of-checkers-catches-more"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Integrity rules such as no test weakening, no off-scope files and no dependency churn can be checked on the diff by code, without a model judge.",
+   "quote": "The Integrity axis (no test weakening, no off-scope files, no dependency churn) can be checked without a model on the diff.",
+   "limits": "Note's inference, not tested in the paper.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "weakened-tests-hide-planted-bug",
+    "diff-filter-scope",
+    "reported-test-edits-against-diff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The rubric's File Change axis penalised even the human ground-truth patches for where they edited.",
+   "quote": "It penalised even the human ground-truth patches for edit location.",
+   "limits": null,
+   "candidates": [
+    "give-the-located-target",
+    "plausible-patches-diverge",
+    "rubric-judge-missed-source-quality"
+   ]
+  }
+ ],
+ "none_reason": null
+}

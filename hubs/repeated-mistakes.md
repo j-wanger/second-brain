@@ -17,8 +17,8 @@ When an agent has failed, been corrected, or solved a similar task before, it re
 
 ## Also relevant
 - checks-judged-by-action
-- pair-guides-with-sensors
 - debug-from-runtime-facts
+- pair-guides-with-sensors
 - reflect-only-on-fixable-failures
 - restraint-needs-a-missing-permission
 - self-correction-needs-external-signal

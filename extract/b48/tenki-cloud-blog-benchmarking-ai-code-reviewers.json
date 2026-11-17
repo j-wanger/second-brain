@@ -1,0 +1,123 @@
+{
+ "source": "notes/items/tenki-cloud-blog-benchmarking-ai-code-reviewers.md",
+ "in_scope": true,
+ "summary": "A note on a vendor's per-bug benchmark of AI code reviewers on 50 replayed bug-fix PRs, with recall and precision per tool.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 50 replayed bug PRs with 122 labelled bugs, reviewer recall and precision varied widely: Tenki 0.69 and 0.30, Devin 0.36 and 0.47, Greptile 0.36 and 0.16, CodeRabbit 0.29 and 0.25, Graphite 0.03 and 0.50.",
+   "quote": "Tenki 0.69 / 0.30 / 0.42; Devin 0.36 / 0.47 / 0.41; Greptile 0.36 / 0.16 / 0.22; CodeRabbit 0.29 / 0.25 / 0.27; Graphite 0.03 / 0.50 / 0.06.",
+   "limits": "Vendor ranks its own reviewer first; one review per tool per PR, no repeats or variance; ground truth descriptions and judge prompts unpublished; reviews from different dates.",
+   "candidates": [
+    "checks-judged-by-action",
+    "agent-review-precise-pipeline-broad",
+    "small-gaps-need-intervals",
+    "union-of-checkers-catches-more"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rescoring the same reviewer comments under a different ground truth and match rule turned one vendor's 82% catch rate into 31 of 50 PRs and 36% of bugs.",
+   "quote": "Tenki rescored the same comments at 31 of 50 PRs and 36% of bugs. Ground truth and match rule decide the ranking.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "planted-ground-truth",
+    "hand-audit-automatic-matcher"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A vendor tends to win its own benchmark, even on the same items; do not choose a reviewer model from vendor rankings.",
+   "quote": "Each vendor wins its own benchmark on the same 50 PRs.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Get real bugs for evaluating reviewers by replaying merged bug-fix PRs in reverse, so the bug is back in the diff, and label each with location, trigger and failure mode.",
+   "quote": "Each fix is \"replayed in reverse so the bug is back in the diff.\"",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "mirror-past-fixes-as-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count a bug caught only when a line-level comment names the faulty code and explains the impact; summary-only mentions, generic test suggestions and wrong-file comments do not count.",
+   "quote": "A bug counts only when a line-level comment names the faulty code and explains the impact.",
+   "limits": "Matching done by a three-judge LLM panel, two of three decide.",
+   "candidates": [
+    "planted-ground-truth",
+    "quote-locates-line",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Precision against a fixed ground truth charges every unmatched comment, including ones that flag real bugs the labels missed, so it understates a reviewer finding unlabelled bugs.",
+   "quote": "Every unmatched comment counts against precision, even one that flags a real bug missing from the ground truth.",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "checks-judged-by-action",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The highest-recall reviewer posted 289 line comments, of which 197 matched no labelled bug.",
+   "quote": "Tenki posted 289 line comments; 197 matched nothing.",
+   "limits": "Unmatched comments may include real bugs missing from ground truth.",
+   "candidates": [
+    "checks-judged-by-action",
+    "review-ensemble-gain-raised-volume"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Report recall and precision apart, not F1: two reviewers under one point apart in F1 had opposite profiles.",
+   "quote": "Tenki and Devin differ by under one point with opposite profiles.",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "recall-precision-for-patches"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score review findings by an acted-on rate: a finding counts as acted on when the next revision of the same item changes the file it names, matched by path, with no model judge.",
+   "quote": "A finding is acted on when the next revision of the same item changes the file it names, matched by path against the diff, with no LLM judge.",
+   "limits": "Proposed, not run; an ignored finding may still be right, so report it as acted-on rate, not precision.",
+   "candidates": [
+    "checks-judged-by-action",
+    "outdated-rate-from-version-control"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Forcing a strict schema output format on a reviewer cut its recall from 0.357 to 0.100.",
+   "quote": "Run 5 found one strict schema cut recall from 0.357 to 0.100",
+   "limits": "One earlier internal run, one schema.",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "strict-schema-cut-finder-recall"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A benchmark with 7 critical bugs is too small to rank reviewers on critical recall.",
+   "quote": "Tenki calls its own 7 critical bugs \"too small to rank.\"",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "small-n-needs-exact-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

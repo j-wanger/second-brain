@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/heal-dev-verification-harness.md",
+ "in_scope": true,
+ "summary": "Vendor post describing how a coding agent's verification harness (tools, context, rules) was grown one agent request at a time after 29 escaped bugs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A verification harness has three parts: tools (tests, app on seed data, vendor stand-ins), context (how to boot, what was verified) and rules, chiefly a grader the agent does not control that re-runs every claim.",
+   "quote": "rules (a grader the agent does not control, \"every claim re-run, not self-reported\")",
+   "limits": null,
+   "candidates": [
+    "harness-scoped-child-agent",
+    "calibration-caught-fake-agent-differences",
+    "feature-off-and-outside-baseline-arms",
+    "absent-everything-control",
+    "harness-parts-moved-cost-not-passes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grow the harness incrementally by asking the agent in sessions what it needs to test its code, and building each ask.",
+   "quote": "Engineers asked Claude Code in most sessions: \"what do you need to test your code?\"",
+   "limits": null,
+   "candidates": [
+    "write-then-ask-gain-and-false-alarms",
+    "stop-gate-fires-on-questions",
+    "agent-asked-rarely-users-pushed-back",
+    "compress-proposed-instructions",
+    "delegation-sufficiency-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Grow a harness one request or escape at a time rather than building a full harness up front.",
+   "quote": "Heal's own harness grew one ask at a time.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "on-request-definition-lookup",
+    "sequential-defect-sample",
+    "closed-choice-needs-escape-option",
+    "harness-component-gains-not-additive",
+    "agents-found-many-containment-leaks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "29 bugs escaped to staging or production in 90 days despite about 4,300 unit tests; cheapest catching check: 10 product running, 6 integration, 5 unit, 2 replay, 6 nothing.",
+   "quote": "Each of the 29 escapes is labelled with the cheapest local check that would have caught it: 10 product running, 6 integration test, 5 unit test, 2 replay, 6 nothing.",
+   "limits": "One company, 90 days.",
+   "candidates": [
+    "three-check-tiers-with-revert",
+    "flaky-tests-hid-product-bugs",
+    "one-test-per-belief",
+    "passing-llm-assertions-weak-kill",
+    "test-line-ratchet-grants-piled-up"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Choose ports and adapters by environment variable so the same binary runs in production and tests; swap the model SDK for a recorded production run instead of mocking the model API at HTTP level.",
+   "quote": "`HEAL_REPLAY=<recording>` swaps the Claude SDK for a recorded production run at no model cost.",
+   "limits": null,
+   "candidates": [
+    "offline-run-refuses-api-key",
+    "replay-passed-tests-as-noops",
+    "replay-recorded-attempts",
+    "private-config-for-agent-cli",
+    "debloaters-dropped-environment-guards"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A dry replay of a recorded run exposed the agent requesting the same refresh 87 times.",
+   "quote": "a dry replay found the agent asking for the same refresh 87 times.",
+   "limits": null,
+   "candidates": [
+    "replayed-guard-over-recorded-calls",
+    "dry-run-rule-over-history",
+    "requested-model-ignored",
+    "replay-trace-behaviour-oracle",
+    "replay-mrr-gain-within-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a bed of injected bugs to check that the end-to-end suite actually detects them.",
+   "quote": "One ask built a bed of injected bugs to check that the end-to-end suite finds them.",
+   "limits": null,
+   "candidates": [
+    "invariants-and-controls-disjoint",
+    "error-analysis-before-evaluators",
+    "clean-context-reviewer-reports",
+    "set-cover-suite-reduction",
+    "three-check-tiers-with-revert"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 21 products, the most common harness addition was a vendor stub (16).",
+   "quote": "Across 21 products the commonest addition was a vendor stub (16).",
+   "limits": null,
+   "candidates": [
+    "stratify-failures-for-proposer",
+    "non-native-harness-often-best",
+    "infrastructure-top-cause-of-red-main",
+    "stub-plus-fetch",
+    "torture-suite-pass-still-gapped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scan a recorded real run for names and paths before committing it as a test fixture.",
+   "quote": "A real run's text can carry names and paths; run the leak scan on it.",
+   "limits": null,
+   "candidates": [
+    "fixture-registry-and-narrow-first-run",
+    "server-scan-coverage-gaps",
+    "near-identical-pair-fixture",
+    "recorded-fixtures-not-model-calls",
+    "deletion-ledger"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent that sees a flaky test pass on retry learns to prefer retrying over fixing; keep a mandatory flake record so the re-run never becomes the fix.",
+   "quote": "Addy warns that an agent that sees a flaky test pass on retry will prefer retrying.",
+   "limits": "Unmeasured warning.",
+   "candidates": [
+    "flake-record-keeps-messages",
+    "record-first-failure-before-retry",
+    "stated-flake-and-failing-criteria",
+    "retry-only-on-the-cause",
+    "reflect-only-on-fixable-failures"
+   ]
+  }
+ ],
+ "none_reason": null
+}

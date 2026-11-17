@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md",
+ "in_scope": true,
+ "summary": "A note on a 2026 opinion post arguing flaky tests cause wrong actions in agent loops, with Kong's agentic flaky-test fixing loop as its one concrete system.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A flaky result costs a human attention but makes an agent act wrongly, since it lacks the habit of discounting known flakes; an agent should see only test results CI stands behind.",
+   "quote": "an agent should never see a test result your CI doesn't stand behind.",
+   "limits": "Opinion; the post measures none of its failure modes, and its 'two-thirds of PRs' is hypothetical arithmetic, not a measurement.",
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "retry-only-on-the-cause",
+    "feedback-names-the-failure",
+    "fix-the-flaky-head"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Flaky tests drive four agent failure modes: phantom fix (crediting an unrelated edit), false revert of a correct change, a non-converging token-burning loop, and learning that rerunning until green is acceptable.",
+   "quote": "the phantom fix (edit unrelated code until the flake passes, then credit the last edit), the false revert (drop a correct change)",
+   "limits": "The post measures none of its four failure modes.",
+   "candidates": [
+    "refine-to-green-overfits",
+    "self-correction-needs-external-signal",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hide known flaky tests from agent feedback, or label them advisory.",
+   "quote": "Hide known flakes from agent feedback, or label them advisory.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "exceptions-retire-by-check",
+    "label-known-and-new-flakes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry with attribution: record that a test failed, then passed on identical code, rather than silently passing.",
+   "quote": "Retry with attribution: record \"failed, then passed on identical code\".",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "retry-only-on-the-cause",
+    "three-outcome-flake-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rerun a failing test on the base commit to separate a failure the diff caused from one already present.",
+   "quote": "Rerun the failing test on the base commit to separate \"your diff broke this\" from \"already broken\".",
+   "limits": null,
+   "candidates": [
+    "small-shards-localize-failures",
+    "count-only-failures-the-change-caused",
+    "flaky-list-from-base-commit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An agent loop fixing flaky tests fixed 12 of 15, each taking 4 to 5 hours (mostly CI wait) and 100k to 200k tokens; 2 were real product bugs; one first fix failed verification.",
+   "quote": "Kong fixed 12 of 15 tests, each taking 4 to 5 hours (mostly CI wait) and 100k to 200k tokens.",
+   "limits": "One company's report, cited secondhand; rerun streak length not given.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "fix-the-flaky-head",
+    "flaky-tests-hid-product-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fix flaky tests with one orchestrator per test, a fresh fixer per attempt forming one hypothesis and passing a summary forward, and a cheap verifier polling CI reruns until a pass streak.",
+   "quote": "A fresh Opus fixer forms one hypothesis, pushes one fix and passes a summary forward.",
+   "limits": "Streak length not given.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "zero-count-bounds-the-rate",
+    "pass-streak-accepts-flake-fix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Let only deterministic checks resume an agent automatically; rerun a failing nondeterministic test once at the same tree, and send a pass to the flake record, never to the agent.",
+   "quote": "Only deterministic checks may resume a builder; today's three checks spawn and time nothing.",
+   "limits": "Note author's proposal, untested.",
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "deterministic-baseline-first",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Quarantined tests keep running and reporting but do not block.",
+   "quote": "Trunk keeps quarantined tests running and reporting, but not blocking.",
+   "limits": "No thresholds given.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "quarantine-still-runs-and-prints"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Allow one rerun only: a second rerun turns a flake record into rerun-until-green.",
+   "quote": "A second rerun. It turns the record into \"rerun until green\".",
+   "limits": "Note author's judgment, unmeasured.",
+   "candidates": [
+    "retry-only-on-the-cause"
+   ]
+  }
+ ],
+ "none_reason": null
+}

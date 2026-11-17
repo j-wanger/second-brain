@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/arxiv-org-abs-2402-16906.md",
+ "in_scope": true,
+ "summary": "LDB paper study: debugging generated code by feeding the model block-level runtime traces of a failing test and asking per-block verdicts.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A model's self-explanation of its code is unreliable because it narrates what it thinks the code does; give it real runtime facts in checkable pieces instead.",
+   "quote": "The model narrates what it thinks the code does, not what it actually did.",
+   "limits": null,
+   "candidates": [
+    "exposure-proof-before-adoption",
+    "outcomes-are-hindsight-for-proposer",
+    "skills-fix-execution-not-logic",
+    "shrink-description-under-router-check",
+    "environment-reference-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Block-level runtime trace: split the function into basic blocks via a control flow graph, run the failing test, record variable values after each block (100 chars each), keep first 5 and last 5 blocks when over 10.",
+   "quote": "when there are more than 10 blocks, it keeps the first 5 and the last 5. A single long block is cut to its first and last 15 lines.",
+   "limits": "Python only, single functions, needs a correct failing visible test.",
+   "candidates": [
+    "facts-from-evidence-shapes",
+    "known-failures-with-retire-when",
+    "freeze-experiment-then-seal",
+    "make-test-pass-disabled-auth",
+    "subcommand-parser-cut-false-blocks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ask the model for a JSON verdict per executed block (block, correct, explanation) against the task intent before it regenerates the code; a parse failure counts as incorrect.",
+   "quote": "The model must return JSON per block, with fields `block`, `correct` and `explanation`. Parsing is forgiving. A parse failure becomes \"incorrect, I don't know why\".",
+   "limits": "The paper did not separate the trace from the per-block verdict.",
+   "candidates": [
+    "lenient-in-strict-out-hook",
+    "verdict-target-evidence-scores",
+    "strongest-verdict-wins",
+    "decision-first-schema-locked-choice",
+    "verdict-from-validated-findings"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On GPT-3.5, LDB reached 82.9 on HumanEval vs 73.8 seed and 81.1 best self-debug; MBPP 76.0 vs 67.6 and 74.4; StarCoder gained almost nothing (39.0 to 39.6).",
+   "quote": "on GPT-3.5 HumanEval, the seed scores 73.8, the best self-debug variant 81.1 and LDB 82.9. MBPP goes 67.6, 74.4, 76.0. StarCoder gains almost nothing (39.0 to 39.6).",
+   "limits": "Gain over best self-debug is 1-2 points on 2023-era models; Python only, single functions.",
+   "candidates": [
+    "resampling-matches-evolution",
+    "blind-retries-of-stalled-agent",
+    "self-rewriting-generation-test",
+    "log-links-cut-debugging",
+    "independent-review-beats-self-gates"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Basic-block trace granularity beat line and function granularity on accuracy, tokens and turns: 82.9 vs 80.5 vs 79.9.",
+   "quote": "Block granularity beat line and function granularity on accuracy, tokens and turns (section 3.6: 82.9 vs 80.5 vs 79.9).",
+   "limits": null,
+   "candidates": [
+    "generation-unit-size-matters",
+    "outcomes-are-hindsight-for-proposer",
+    "replay-real-payloads-through-guard",
+    "hunk-to-enclosing-function-context",
+    "switch-mutants-in-one-build"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LDB gains kept growing over more debugging rounds, while self-debug plateaued after 2-3 rounds.",
+   "quote": "Gains held across more rounds, where self-debug plateaued after 2-3 (section 3.5).",
+   "limits": null,
+   "candidates": [
+    "repair-before-scoring",
+    "audit-loop-exits-from-ledger",
+    "done-signal-never-read",
+    "review-rounds-until-nothing-new",
+    "staged-activation-with-repair-base"
+   ]
+  }
+ ]
+}

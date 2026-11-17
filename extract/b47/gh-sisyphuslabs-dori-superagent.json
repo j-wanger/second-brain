@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/gh-sisyphuslabs-dori-superagent.md",
+ "in_scope": true,
+ "summary": "A study of dori-superagent, a lead-plus-lanes coding-agent harness with an evidence-gated READY state, idle-lane nudges and a head-pinned review-and-merge gate.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "One lead session is the only voice to the person; worker lanes never talk to the human, never merge and never close their own pane; a duty session unblocks lanes and never merges.",
+   "quote": "Lanes get the brief plus a fixed footer (`prompts/lane-footer.md`): set a goal, report milestones with evidence, never talk to the human, never merge, never close your own pane.",
+   "limits": "No measurements of lane success anywhere in the repo.",
+   "candidates": [
+    "generated-docs-held-most-merge-hunks",
+    "question-card-resumes-session",
+    "scan-whole-changed-files",
+    "structured-validation-feedback",
+    "generated-files-drove-lane-conflicts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A lane cannot be marked ready without at least one evidence link and final text, and cannot be closed unless it is in the ready state.",
+   "quote": "`ready()` in `src/harness.ts` refuses without at least one `--evidence` link and final text; `done()` refuses any lane not in `ready`.",
+   "limits": null,
+   "candidates": [
+    "unparsed-command-fails-closed",
+    "severity-capped-without-evidence",
+    "evidence-predicate-judge",
+    "self-checklist-marked-departures-compliant",
+    "closed-verdict-grammar-with-malformed-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Messages to a busy agent pane are queued in an inbox and delivered as one batch when the pane goes idle, so agents do not interrupt each other.",
+   "quote": "a busy pane gets the message queued under `~/.dori/inbox/` and delivered as one batch when idle",
+   "limits": null,
+   "candidates": [
+    "long-tool-calls-hold-most-tool-time",
+    "harness-text-in-user-role",
+    "single-writer-agents",
+    "coordination-talk-fixes-where-not-what",
+    "untrusted-code-job-read-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A duty loop nudges an idle lane at 10 and 20 minutes, escalates to the lead at 40, marks vanished panes lost; a lane reporting waiting is left alone; a stop file is the kill switch.",
+   "quote": "`dutyTick()` nudges an idle lane at 10 and 20 minutes (`NUDGE_MINUTES = [10, 20, 40]`), escalates to the lead at 40, marks a vanished pane `LOST`.",
+   "limits": "Time-based, not feedback-based; unmeasured.",
+   "candidates": [
+    "deferred-check-ins-with-cap",
+    "verdict-from-severity-counts-with-round-cap",
+    "handoff-keeps-words-loses-force",
+    "watchdog-from-agent-events",
+    "single-run-lead-shrank-with-repeats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Merge gate: a fresh reviewer pinned to the PR head SHA must give a CLEAR receipt for that exact head; merge uses match-head-commit so any push after review is refused.",
+   "quote": "The merge uses `gh pr merge --squash --match-head-commit <sha>`, so a push after review is refused.",
+   "limits": null,
+   "candidates": [
+    "approval-names-head-sha",
+    "review-lineage-label",
+    "bind-check-to-hash",
+    "review-planned-from-head-sha",
+    "sha-bound-review-markers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A merge gate treats an empty CI check list as not green: it requires at least one check, all pass or skipping, and at least one pass.",
+   "quote": "`gh pr checks` with at least one check, all `pass` or `skipping`, at least one `pass` (\"an empty check list is never green\")",
+   "limits": null,
+   "candidates": [
+    "skip-nothing-when-skip-list-fails",
+    "empty-selection-is-not-green",
+    "removed-merge-gate-broke-main",
+    "empty-list-nearly-deleted-all",
+    "empty-findings-list-is-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An unattended work loop caps concurrent lanes (3) and starts per run (2), refuses to start under high load or low memory, and turns an item lost twice into a question for the person.",
+   "quote": "starts items with no open question within `--max-lanes 3` and `--max-starts 2`, and refuses to start when load exceeds core count or free memory is under 10%. An item lost twice becomes a question for the person.",
+   "limits": null,
+   "candidates": [
+    "audit-items-by-fitted-parameters",
+    "question-card-resumes-session",
+    "reproduce-flake-under-load",
+    "deliver-before-the-human-acts",
+    "one-item-per-loop-back-pressure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic PR check fails a fix commit touching source without an added or changed test, unless the PR body states a written no-test reason; it refuses if the head moved during checking.",
+   "quote": "It fails a PR whose `fix:` commits touch source with no added or changed test, unless the body has a `No test: <reason>` line.",
+   "limits": null,
+   "candidates": [
+    "hash-bound-doc",
+    "bind-check-to-hash",
+    "tag-timing-failures-load-bound",
+    "test-rebased-head-in-runner",
+    "wait-ends-when-head-moves"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-repo lessons kept as append-only one-line rules with evidence and an outcome mark (pending, helped, no-effect, harmful, encoded); only up to 8 newest pending or helped load; encoded ones leave the prompt.",
+   "quote": "Each lesson carries an outcome mark: pending, helped, no-effect, harmful or encoded. `launch.ts` puts up to 8 newest pending or helped lessons above the next brief for that repo.",
+   "limits": "Outcome marks are set by hand, with no measurement behind them (inferred).",
+   "candidates": [
+    "proposer-cites-discarded-attempts",
+    "bullet-use-counters",
+    "outcome-classed-from-repo-state",
+    "prompt-fixes-kept-under-40-percent",
+    "forced-skills-rarely-move-pass-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A brief names machine-checkable done signals; a watcher re-runs each signal live rather than trusting the claim, refuses on uncommitted or unpushed work, and closes after a 5-minute objection window.",
+   "quote": "A watcher re-runs every signal live and refuses to close on uncommitted or unpushed work. It closes after a 5-minute objection window.",
+   "limits": null,
+   "candidates": [
+    "tag-triggered-snapshot-grading",
+    "fresh-model-done-judge",
+    "regex-audit-for-task-names",
+    "spend-before-the-run",
+    "dry-run-rule-over-history"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Harness logic is tested against fakes of the external tools with a movable clock, so no model is called in tests.",
+   "quote": "Tests: 57 harness tests against a fake herdr/gh with a movable clock (`test/fake.ts`), 253 Dori mode tests. No model is called in tests.",
+   "limits": null,
+   "candidates": [
+    "test-model-output-readers-with-real-shapes",
+    "code-index-tools-raised-resolve",
+    "shared-stored-output-fakes",
+    "evolved-harness-named-benchmark-tasks",
+    "fake-model-server-e2e"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A merge gate whose only merit check is one LLM reviewer emitting a CLEAR/BLOCK line with self-assigned severity is only as strong as that reviewer prompt.",
+   "quote": "The reviewer is one LLM with a CLEAR/BLOCK line. HIGH or MEDIUM severity is self-assigned. It is the \"neural judge at the end\" our posture avoids. The gate is only as strong as that prompt.",
+   "limits": "Note author's assessment; unmeasured.",
+   "candidates": [
+    "severity-capped-without-evidence",
+    "closed-verdict-grammar-with-malformed-state",
+    "removed-merge-gate-broke-main",
+    "harnessed-reviewer-sixth-of-tokens",
+    "independent-review-beats-self-gates"
+   ]
+  }
+ ],
+ "none_reason": null
+}

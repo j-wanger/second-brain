@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/arxiv-org-abs-2506-02954.md",
+ "in_scope": true,
+ "summary": "Study of MutGen, an LLM unit-test generator that feeds surviving mutants back into the prompt to optimise mutation score.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Coverage is a weak proxy for fault detection in generated tests; optimise and judge test suites by mutation score instead.",
+   "quote": "Coverage is a weak proxy for catching faults. The paper cites one suite with 100% coverage and a 4% mutation score (Sec. II-A).",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "mutation-score-beats-coverage-on-real-faults",
+    "criteria-barely-beat-random-on-llm-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed the test generator a deterministic list of surviving mutants (operator, line, mutated statement) after each mutation run, and iterate, growing the suite by union of passing tests.",
+   "quote": "The suite grows by union: each round adds the new passing tests. Then PITest runs again and the survivor list is refreshed. There are four rounds.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "uncovered-lines-feedback",
+    "spec-first-then-mutants-verifier",
+    "search-on-denser-proxy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "MutGen reached mutation scores of 89.5% on HumanEval-Java and 89.1% on Leetcode-Java, against 77.9%/69.9% for plain LLM generation and 69.5%/58.9% for EvoSuite; three repeats ranged 88.0% to 91.1%.",
+   "quote": "mutation score 89.5% on HumanEval-Java (104 subjects) and 89.1% on Leetcode-Java (100 Medium and Hard). Plain LLM generation scored 77.9% and 69.9%; EvoSuite scored 69.5% and 58.9%.",
+   "limits": "One model, small method-level subjects, possible training leakage; gains mix three parts.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "feedback-names-the-failure",
+    "passing-llm-assertions-weak-kill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In MutGen's ablation, intent summarisation of the method mattered most, repair second, and mutation feedback least.",
+   "quote": "The text ranks the parts by impact: summarisation first, repair second, mutation feedback last.",
+   "limits": "Exact ablation numbers only in a figure; unverified.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "ablation-ladder",
+    "docs-instead-of-spec-cut-test-strength"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About half of failing generated tests were repaired (52% and 47%); of 50 unrepairable tests, 74% had wrong oracles.",
+   "quote": "About half the failing tests were repaired (52% and 47%). Of 50 tests that could not be repaired, 74% had wrong oracles.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "unique-kills-add-no-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split failing generated tests into compile errors and assertion failures and give each its own repair prompt.",
+   "quote": "Failing tests split into compile errors and assertion failures, each with its own fix prompt.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "tri-state-gate-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace source comments with a short LLM-written summary of purpose and input format before asking the model to generate tests.",
+   "quote": "The LLM writes a one-to-three-sentence summary of purpose and input format, which replaces the comments",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Instruct the generator to make new tests look very different from existing ones, a one-line diversity nudge.",
+   "quote": "analyse each live mutant, and make the new tests look very different from the existing ones.",
+   "limits": null,
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "oracle-family-ledger"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The shipped MutGen artifact has the mutation-report injection commented out, so the checked-in code does not reproduce the headline condition; patched templates drifted.",
+   "quote": "In the shipped `runeach.sh`, the block that injects the mutation report is commented out.",
+   "limits": "Inferred cause.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "record-harness-version"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2402-13521.md",
+ "in_scope": true,
+ "summary": "TGen paper study: human-written tests in the prompt plus a remediation loop for LLM code generation, with a hidden-test leak found in its code.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Putting human-written tests in the prompt raised GPT-4 correctness: MBPP 69.7% to 82.5%, HumanEval 78.7% to 87.8%, CodeChef 23.0% to 26.1%; Llama 3 gained about twice as much.",
+   "quote": "MBPP went from 69.7% to 82.5% with tests and to 87.7% with remediation. HumanEval went from 78.7% to 87.8% and then 93.3%.",
+   "limits": "Function-level Python and CodeChef problems; single runs; stage 2 is gated on private tests so it is an oracle-selected second attempt.",
+   "candidates": [
+    "test-aware-mutant-generation",
+    "drop-items-reference-tests-miss",
+    "suite-discrimination-condition",
+    "resampling-matches-evolution",
+    "record-and-replay-model-calls"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A remediation loop feeding failing-test advice back raised GPT-4 to 87.7% MBPP and 93.3% HumanEval, but hidden grading tests leaked into its feedback, inflating the gain by an unknown amount.",
+   "quote": "My reading is that the remediation gains (+5.3 and +5.5 points) are inflated by an unknown amount. The prompt-with-tests gain is the cleaner number.",
+   "limits": "Leak-inflated; toy functions; single runs.",
+   "candidates": [
+    "test-admission-gate",
+    "resampling-matches-evolution",
+    "ci-failure-digest",
+    "feedback-names-the-failure",
+    "refine-to-green-overfits"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the shipped code, private-test failures (hidden inputs and expected outputs) reached the remediation agent and coder: 169 stages failed only on private tests, and 39 MBPP problems were fed such a failure.",
+   "quote": "in `azure_epMBPP_report_4Turbo1106.json`, 169 stages failed only on private tests. In 39 problems, the remediation was fed such a failure.",
+   "limits": "HumanEval: 14 stages, 4 problems. Found by reading code and output, contrary to the paper's statement.",
+   "candidates": [
+    "hidden-body-placeholders",
+    "feedback-raises-gaming",
+    "admit-item-only-if-needed",
+    "grader-owns-the-tests",
+    "regression-gate-on-base-passes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Gating later stages on hidden-test results turns them into oracle-selected retries, so they no longer measure the context being tested; holdout tests must never reach the builder's feedback.",
+   "quote": "Do not gate later stages on hidden-test results. That makes the stages oracle-selected retries, not a measure of the context.",
+   "limits": null,
+   "candidates": [
+    "null-and-tamper-agent-floor",
+    "blinded-holdout-replay",
+    "benchmarks-without-holdout",
+    "advisory-selection-before-promotion",
+    "holdout-fixed-before-training"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect holdout leakage deterministically: check that no feedback text sent to the builder contains a holdout input string.",
+   "quote": "Add one deterministic check: no feedback text sent to the builder contains a holdout input string.",
+   "limits": null,
+   "candidates": [
+    "check-command-per-subcommand",
+    "host-canary-outside-mounts",
+    "repo-activated-verify-tool",
+    "nested-vm-sandbox",
+    "protected-regions-in-evolved-text"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding tests to the prompt one at a time mostly helps, but sometimes an added test turns a correct answer wrong, attributed to lost in the middle.",
+   "quote": "Adding tests one at a time mostly helps. Sometimes adding a test turns a correct answer wrong, which they attribute to \"lost in the middle.\"",
+   "limits": null,
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "cost-per-correct-result",
+    "report-score-ceiling",
+    "pass-correct-only-reward-lets-wrong-pass",
+    "oracle-follows-buggy-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For 92% of MBPP and 75% of HumanEval problems, the first test alone gives 100% line coverage of the reference solution, so line coverage cannot grade test design.",
+   "quote": "For 92% of MBPP and 75% of HumanEval problems, the first test alone already gives 100% line coverage of the reference solution.",
+   "limits": "The conclusion about grading test designers is the note's inference.",
+   "candidates": [
+    "assert-removal-moved-mutation-not-coverage",
+    "weak-tester-hurts",
+    "generated-suites-weak-on-real-code",
+    "redundant-test-deletion-lost-coverage",
+    "diff-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repair feedback format: a separate remediation step sees code plus failure text (input, expected, observed) and says only what to fix; the coder gets that advice with the original prompt and its last answer, no history.",
+   "quote": "It sees the code and failure text and only says what to fix. The coder then gets that advice with the original prompt and its last answer, no history.",
+   "limits": null,
+   "candidates": [
+    "cited-cause-full-rewrite-proposals",
+    "delivery-verifier-blocked-spread-hacks",
+    "contrastive-spec-repair",
+    "repair-before-scoring",
+    "test-only-bug-generation-drifts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop a repair loop when the same failing test set repeats twice, with a cap of about 5 tries.",
+   "quote": "The loop stops after 5 tries (`ARBITRARY_LIMIT = 4`, counted from level 1). It also stops when the same failing set repeats (`MEM_MATCH_LIMIT = 2`).",
+   "limits": null,
+   "candidates": [
+    "stop-on-repeated-failure-signature",
+    "tool-failure-streak-escalation",
+    "tool-call-fingerprint-loop-detector",
+    "dedupe-feedback-by-signature",
+    "retry-known-flakes-on-clean-machine"
+   ]
+  }
+ ]
+}

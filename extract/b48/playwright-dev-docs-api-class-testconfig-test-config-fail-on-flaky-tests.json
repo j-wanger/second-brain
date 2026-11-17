@@ -1,0 +1,90 @@
+{
+ "source": "notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md",
+ "in_scope": true,
+ "summary": "A note on Playwright's failOnFlakyTests option and its code: a three-valued per-test outcome, retry scheduling, non-retriable failures and retry isolation.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Derive a three-valued test outcome from its attempts: all expected is pass, all unexpected is fail, any mix is flaky.",
+   "quote": "No unexpected gives `expected`. Only unexpected gives `unexpected`. Any mix gives `flaky`.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "same-commit-group-flake-label",
+    "three-outcome-flake-record"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Retries without a record hide flakes: by default a flaky run exits 0, and users asked for eleven months to see flakes in the verdict.",
+   "quote": "Playwright's default makes a flaky run exit 0. Users needed eleven months of asking to see flakes in the verdict. A re-run with no record is silence.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "preregister-runs-keep-failures",
+    "record-first-failure-before-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mark some failure classes never retried, such as snapshot mismatches; do not rerun a red from a deterministic check, which would turn a real defect into a flake.",
+   "quote": "snapshot mismatches set `shouldNotRetryTest`",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "crashes-never-forgiven-by-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate retries: discard the worker after any failure and retry in a fresh one; an isolated mode runs retries last, one at a time, under an exclusive lock.",
+   "quote": "after any failure, the worker process is thrown away and a fresh one runs the retry",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "three-cause-targeted-retries"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Give 'failed only because flaky' its own exit status or report line; one exit code for both meanings left reporters unable to explain why a run with no failures failed.",
+   "quote": "No separate exit code marks \"failed only because flaky\". CPython's regrtest uses exit code 5 for that case.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "exit-codes-split-terminal-from-broken"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Each extra retry raises the chance that a real intermittent bug passes.",
+   "quote": "Each extra attempt raises the chance a real intermittent bug passes.",
+   "limits": "Stated, not measured.",
+   "candidates": [
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A flaky-test budget by count was requested and closed; a count does not scale with suite size.",
+   "quote": "A commenter noted a count does not scale with suite size.",
+   "limits": "Issue closed for low engagement.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "fix-the-flaky-head"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Turn on failing runs for flaky tests only as a later ratchet, once the recorded flakes are fixed in source and the list is short.",
+   "quote": "Keep `failOnFlakyTests` as the later ratchet. Once recorded files are fixed in source, a \"flaky blocks\" switch can turn on.",
+   "limits": "Note author's proposal.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "fix-the-flaky-head",
+    "score-ratchet-against-base"
+   ]
+  }
+ ],
+ "none_reason": null
+}

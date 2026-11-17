@@ -1,0 +1,102 @@
+{
+ "source": "notes/items/uber-com-blog-flaky-tests-overhaul.md",
+ "in_scope": true,
+ "summary": "A note on Uber's 2024 flaky-test overhaul (Testopedia): per-test identity, retry-based flake detection, a state machine and owner tickets.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Mark a test flaky when it fails once and then passes an identical retry; mark a consistently failing test separately as a real break.",
+   "quote": "A test that fails once and then passes an identical retry is marked flaky.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "retry-only-on-the-cause",
+    "same-commit-group-flake-label"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mark a test unstable if it fails once in the last X runs and stable again after N consecutive passes; use a percentage analyzer for integration tests.",
+   "quote": "marks a test unstable if it fails once in the last X runs, and stable again after N consecutive passes.",
+   "limits": "X and N not given; the 2021 Java post used 100 consecutive passes to return to stable, at thousands of runs a day.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "zero-count-bounds-the-rate",
+    "stated-flake-and-failing-criteria"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Track each test through states (new, stable, unstable, disabled, deleted) with enter and exit actions: entering unstable files a ticket, entering stable or deleted closes it.",
+   "quote": "Entering unstable files a ticket. Entering stable or deleted closes it.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "File one ticket per group of unhealthy tests, grouped by build target to reduce noise, routed to the owning team with a deadline.",
+   "quote": "A workflow engine files one ticket per group of unhealthy tests, grouped by build target, \"to reduce noise\".",
+   "limits": null,
+   "candidates": [
+    "fix-the-flaky-head",
+    "ci-failure-digest"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About 1,000 flaky tests of 600K in Go and 1K of 350K in Java; tickets containing the right information reversed the growth of unstable tests; the 2021 post reports an 85% drop.",
+   "quote": "Stated lesson: tickets \"containing the right information\" reversed the growth of unstable tests.",
+   "limits": "No numbers for the retry reduction; the 85% drop is from the 2021 predecessor post.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "fix-the-flaky-head",
+    "flaky-tests-are-common"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skipping flaky tests in CI, except ones marked critical, accepts the coverage lost while a test is disabled as a deliberate tradeoff.",
+   "quote": "calls the coverage lost while a test is disabled \"a deliberate tradeoff\"",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "fix-the-flaky-head"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep test-result sources apart and tagged: a periodic main-branch run on deliberately constrained machines, and landing-CI results as a second stream.",
+   "quote": "Landing-CI results come in as a second stream, tagged by source.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "stress-rerun-exposed-known-flakes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "At low run volume a pass streak proves little, so open and close flake records on events (fix lands, test deleted, recurrence) rather than on a streak.",
+   "quote": "A test that fails one run in 20 passes 20 runs in a row 36% of the time.",
+   "limits": "Note author's arithmetic and inference, not measured.",
+   "candidates": [
+    "zero-count-bounds-the-rate",
+    "exceptions-retire-by-check",
+    "pass-streak-accepts-flake-fix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before and after a flake fix, reproduce the test alone and under CPU stress, repeated, on the failing OS; a static check can ban timed waits in tests.",
+   "quote": "reproduce one file alone and under CPU stress, repeated, on the failing OS, before and after the fix.",
+   "limits": null,
+   "candidates": [
+    "reproduce-flake-under-load",
+    "wait-on-the-condition-not-time",
+    "small-gaps-need-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

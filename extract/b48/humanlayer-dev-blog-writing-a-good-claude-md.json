@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md",
+ "in_scope": true,
+ "summary": "Blog post on keeping an always-loaded agent instructions file small, checked against the cited IFScale paper and the authors' own repo.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "The one instructions file loaded into every session is the harness's highest-leverage part and should hold only what every task needs.",
+   "quote": "the one file loaded into every session is the harness's highest-leverage part, so it should hold only what every task needs.",
+   "limits": null,
+   "candidates": [
+    "rule-file-layout-no-effect",
+    "admit-after-two-sightings",
+    "flip-only-the-skill",
+    "whole-file-readers-hit-17gb",
+    "delegation-sufficiency-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Adding instructions makes the model neglect all of them slightly more (uniform neglect), not just the new ones.",
+   "quote": "more instructions make the model ignore all of them a little more.",
+   "limits": "Depends on how the wrapper frames the file; observed once to differ by version.",
+   "candidates": [
+    "reproducers-trigger-bug-half-the-time",
+    "compress-proposed-instructions",
+    "edit-before-create",
+    "deletion-tests-cut-pass-rate",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "IFScale: o3-high followed 98.2, 97.8 and 62.8 percent of keyword instructions at 100, 250 and 500; claude-3.7-sonnet 94.8, 72.9 and 52.7 percent.",
+   "quote": "o3-high scored 98.2, 97.8 and 62.8 percent at 100, 250 and 500 instructions. claude-3.7-sonnet scored 94.8, 72.9 and 52.7 percent at the same counts.",
+   "limits": "Keyword-inclusion instructions graded by regex; authors say results may not carry over to complex instructions; no safe count given.",
+   "candidates": [
+    "test-feedback-raised-pass-at-high-cost",
+    "rule-file-layout-no-effect",
+    "per-rule-compliance-falls-with-load",
+    "restore-config-from-trusted-base",
+    "memory-strategy-ranking-flips-by-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In IFScale, primacy bias peaks at 150 to 200 instructions then fades as failure becomes uniform; errors are mostly omissions, not partial compliance.",
+   "quote": "Primacy bias peaks at 150 to 200 instructions, then fades as failure turns uniform. Errors are mostly omissions, not partial compliance.",
+   "limits": "Keyword-inclusion task, 2025 models; the 150 to 200 budget is the post's reading, not the paper's finding.",
+   "candidates": [
+    "loaded-rule-value-peaks-then-falls",
+    "per-rule-compliance-falls-with-load",
+    "uniform-plus-softmax-parent-pick",
+    "freezing-stages-beat-final-check",
+    "permutation-gate-for-factors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Progressive disclosure: keep task docs in separate files listed in the root file with one-line descriptions; use file:line pointers instead of pasted snippets that go stale.",
+   "quote": "task docs live in separate files, listed in the root with one-line descriptions. Use file:line pointers, not pasted snippets, because snippets go stale.",
+   "limits": null,
+   "candidates": [
+    "root-file-with-open-triggers",
+    "removing-correct-pointer-cost-most-tokens",
+    "removed-line-left-agents-guessing",
+    "cross-pointer-with-content",
+    "stale-line-drove-dead-path-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Do not use the agent as a linter: a Stop hook runs formatter and type checks and feeds errors back, skipping during a merge and exiting 2 with output only on failure.",
+   "quote": "a Stop hook runs the formatter and type checks and feeds the errors back.",
+   "limits": null,
+   "candidates": [
+    "verify-at-stop-before-pr",
+    "in-session-loop-removal-raised-breaks",
+    "stop-on-repeated-failure-signature",
+    "block-stop-once-by-host-flag",
+    "one-item-per-loop-back-pressure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check commands print one line on success and full output only on failure.",
+   "quote": "The root `bun run quality` prints one line on success and full output only on failure.",
+   "limits": null,
+   "candidates": [
+    "trim-check-output-to-errors",
+    "model-shaped-test-output",
+    "recall-line-to-raw-output",
+    "save-then-apply-copy-out",
+    "condense-command-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A hook blocks the agent from piping check output into head, tail or grep, so it cannot truncate failures.",
+   "quote": "`.claude/hooks/block-test-output-filtering.sh` blocks piping check output into head, tail or grep.",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "flag-masked-exit-status",
+    "stale-test-command-ran-nothing",
+    "truncate-old-output-with-rerun-marker",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The authors' own root instructions file grew from 88 to 278 lines in about a year; their size bound did not hold for them.",
+   "quote": "The bound did not hold for its own authors.",
+   "limits": "Single repo; growth came from one import commit.",
+   "candidates": [
+    "visible-gap-grows-with-size",
+    "root-file-with-open-triggers",
+    "agent-kept-ledger-grew-fast",
+    "path-shim-command-check",
+    "shared-changelog-conflicts"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A stop hook that blocks on a check that stays red, with no loop guard, can trap the agent; bound the resume.",
+   "quote": "An exit-2 hook on a check that stays red can trap the agent (inferred from the missing loop guard).",
+   "limits": "Inferred, unmeasured.",
+   "candidates": [
+    "uncapped-stop-guard-looped",
+    "block-stop-once-by-host-flag",
+    "stop-hook-gate-with-release",
+    "check-command-per-subcommand",
+    "text-guard-routed-by-scripts"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Conditional instruction blocks are still text the model must judge; a tool that acts is deterministic and preferred.",
+   "quote": "They are still text the model must judge; a tool that acts is deterministic.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "sort-rules-by-checker",
+    "restated-rule-still-broken-without-gate",
+    "search-replace-blocks-code-builds-diff",
+    "no-hint-cases-for-model-downgrade",
+    "saturated-check-carried-no-variance"
+   ]
+  }
+ ],
+ "none_reason": null
+}

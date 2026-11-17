@@ -1,0 +1,93 @@
+{
+ "source": "notes/items/arxiv-org-abs-2507-13499.md",
+ "in_scope": true,
+ "summary": "Study of Meta's MetaMateCR, which turns code review comments into AI patches, with randomized trials on who should see the patch.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In a randomized trial, showing AI patches to everyone raised time in review 5.5% (p=.029) and reviewer page time 6.7%; showing them to authors only, collapsed for reviewers, caused no regression and kept author accept rate (10.71% vs 10.53%).",
+   "quote": "Trial 2 collapsed the patch for reviewers and showed it to authors only. No regression (p=.86, .66, .67). The author accept rate did not drop (10.71% vs 10.53%, p=.75).",
+   "limits": "Human reviewers at Meta; paper has small text/table inconsistencies.",
+   "candidates": [
+    "review-only-the-anomalies",
+    "deliver-before-the-human-acts",
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not hand a machine-made fix to the party who raised the issue to vet unless they ask; showing it to them costs their time (reviewers felt bound to vet it).",
+   "quote": "Feedback said reviewers felt bound to vet the AI patch for their own comment before approving.",
+   "limits": "Transfer to LLM reviewers is inferred.",
+   "candidates": [
+    "review-only-the-anomalies",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate an AI patch on build, lint and tests passing (or explicit reviewer approval) before it is shown; discard failing patches.",
+   "quote": "A patch is shown only if it passes build, lint and tests, or if the reviewer explicitly approves it. Patches that fail checks are discarded silently.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "gate-only-when-checks-pay",
+    "guard-the-boundary-out-of-reach",
+    "only-the-running-reviewer-discriminated"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter review comments with an actionability classifier and generate patches only for actionable ones.",
+   "quote": "Every review comment goes through an actionability classifier (few-shot GPT-4o, F1 0.85 on 240 hand-labeled comments). Actionable comments get a patch.",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "actionability-filter-beat-llm-judge",
+    "delete-only-reflection-filter"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fine-tuned models on internal data beat GPT-4o at review fixes: offline exact match 59.2% vs 63.1% and 68.0%; production ActionableToApplied 10.5% vs 16.1% and 19.75%, gains mostly from knowing internal APIs.",
+   "quote": "ActionableToApplied: GPT-4o 10.5%, SmallLSFT 16.1%, LargeLSFT 19.75%.",
+   "limits": "ShownToApplied last step not significant (p=.054).",
+   "candidates": [
+    "select-changes-with-the-deployed-agent",
+    "harness-tuning-fails-to-transfer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report applied-over-actionable and applied-over-shown as separate denominators to tell bad feedback from filtered feedback.",
+   "quote": "Report applied over actionable and applied over shown separately.",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a safety (guard) metric such as review time beside the goal metric in rollouts, with rollback on regression.",
+   "quote": "Rollouts after the trials were whole-population with safety metrics monitored and rollback on regression.",
+   "limits": null,
+   "candidates": [
+    "obligations-before-prohibitions",
+    "cost-beside-accuracy",
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect acceptance of a suggested patch also by matching copy-pasted content (line number plus exact content), not only an Accept button.",
+   "quote": "they detect copy-pasted patches by line number plus exact content match, because authors often pasted into their IDE.",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "grade-by-world-evidence"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,130 @@
+{
+ "source": "notes/items/arxiv-org-abs-2305-16291.md",
+ "in_scope": true,
+ "summary": "Study note on Voyager, a Minecraft agent that compounds in-context learning with an automatic curriculum, a verified skill library and critic-driven iterative prompting.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Without fine-tuning, an agent can keep improving if what grows is its prompt and a store of verified code it wrote.",
+   "quote": "The only things that can grow are the prompt and a store of code it wrote.",
+   "limits": null,
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "zero-shot-agent-loops-often",
+    "judges-favor-own-output",
+    "training-on-blind-rejects-collapsed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skill library: save code of each task that passes verification, have a model write a description, embed it, and paste the full code of the top-k (default 5) similar skills into later prompts.",
+   "quote": "A task that passes verification has its JavaScript function saved.",
+   "limits": null,
+   "candidates": [
+    "induce-routines-from-successes",
+    "small-always-loaded-layer",
+    "assertion-from-spec-only",
+    "verification-skill-requires-artifact",
+    "explicit-context-per-arm"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A rewritten skill keeps its name while old versions accumulate on disk, and nothing removes bad skills.",
+   "quote": "A rewritten skill keeps the name, and older versions stay on disk as `nameV2.js`.",
+   "limits": null,
+   "candidates": [
+    "note-is-a-bet",
+    "append-only-memory",
+    "small-always-loaded-layer",
+    "before-after-none-skill-eval",
+    "explicit-context-per-arm",
+    "skill-wording-little-effect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each retry rebuilds a fresh two-message prompt from the last code, error, chat log, state, task and critique, instead of carrying a growing transcript.",
+   "quote": "It does not carry a growing transcript.",
+   "limits": null,
+   "candidates": [
+    "bounded-jittered-retry",
+    "bounded-recent-memory",
+    "exit-zero-hides-provider-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A separate critic model call at temperature 0 judges success from the end state and task only, returning JSON with reasoning, success and critique.",
+   "quote": "It sees only the end state (inventory, position, chests) and the task, and it returns JSON with reasoning, success and critique.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "independent-verifier",
+    "report-repeat-success",
+    "step-accuracy-not-loop-success",
+    "no-hint-cases-for-model-downgrade",
+    "separate-call-validates-candidates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After 4 failed rounds the task is marked failed and returned to the curriculum, and placed blocks are given back.",
+   "quote": "After 4 failed rounds the task is marked failed and goes back to the curriculum.",
+   "limits": null,
+   "candidates": [
+    "rescore-earlier-tasks-after-evolving",
+    "search-replace-blocks-code-builds-diff",
+    "deny-and-continue-with-block-cap",
+    "failure-count-curriculum-hurt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An automatic curriculum: a model proposes the next task from the agent's state plus lists of completed and failed tasks.",
+   "quote": "An LLM proposes the next task from the agent's state, plus lists of completed and failed tasks.",
+   "limits": null,
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "coverage-manifest-sweeps-undecided",
+    "typed-session-handoff",
+    "edit-manifest-scored-by-sets"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Voyager got 3.3 times more unique items and tech tree milestones up to 15.3 times faster than ReAct, Reflexion and AutoGPT.",
+   "quote": "The paper reports 3.3 times more unique items and tech tree milestones up to 15.3 times faster than ReAct, Reflexion and AutoGPT.",
+   "limits": "3 seeds; one game.",
+   "candidates": [
+    "sequential-milestones-score-far-lower",
+    "bank-lesson-only-on-turnaround",
+    "checkpoint-at-milestones"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablations: random curriculum 93 percent fewer items; removing self-verification 73 percent fewer, the largest drop among feedback types; no library plateaus; GPT-3.5 for code 5.7 times fewer.",
+   "quote": "Removing self-verification gives 73 percent fewer, the largest drop among feedback types.",
+   "limits": "Every result rests on 3 seeds, so the ablation numbers are noisy.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "rescore-earlier-tasks-after-evolving",
+    "harness-library-ablation",
+    "failure-count-curriculum-hurt",
+    "guards-ablation-voting-backtracking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The model critic misjudged success (not counting spider string as a kill), and the agent hallucinated tasks and called functions that do not exist.",
+   "quote": "The authors list critic misses, such as not counting spider string as a kill.",
+   "limits": null,
+   "candidates": [
+    "steer-evals-to-shared-tasks",
+    "binary-score-search-random",
+    "critic-flips-below-random-on-new-model"
+   ]
+  }
+ ]
+}

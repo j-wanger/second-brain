@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/martinfowler-com-articles-harness-engineering-html.md",
+ "in_scope": true,
+ "summary": "Framework article on harness engineering for coding-agent users: guides vs sensors, computational vs inferential, with anecdotes and no measurements.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Harness controls split into guides (feedforward, before the agent acts) and sensors (feedback, after, enabling self-correction), each computational or inferential; guides alone never learn whether they worked.",
+   "quote": "Feedforward alone \"never finds out whether they worked\".",
+   "limits": "Framework, no measurements.",
+   "candidates": [
+    "count-feedback-rounds",
+    "deliver-before-the-human-acts",
+    "zero-feedback-and-seed-reset-controls",
+    "uncovered-lines-feedback",
+    "structured-validation-feedback"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fast computational sensors run on every change alongside the agent; expensive ones (mutation testing, broad reviews) run after integration; drift and runtime sensors run continuously.",
+   "quote": "Fast computational sensors run on every change, alongside the agent. Expensive ones, such as mutation testing and broad reviews, run after integration, which also reruns the fast ones.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "three-check-tiers-with-revert",
+    "freeze-experiment-then-seal",
+    "one-reviewer-per-property",
+    "cadence-diff-reviewer",
+    "quick-suite-always-slow-tiers-by-path"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write sensor output for the agent: lint messages carry the fix, errors restate the rule, and scripts summarise results instead of dumping raw JSON.",
+   "quote": "Lint messages carry the fix.",
+   "limits": null,
+   "candidates": [
+    "lint-message-names-the-fix",
+    "deterministic-parse-cascade",
+    "own-unchecked-output-compounds",
+    "label-sampled-hits-fix-fp-classes",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Behaviour verification is the weak spot: a spec plus AI-written tests puts too much faith in the generated tests.",
+   "quote": "Spec plus AI-written tests \"puts a lot of faith into the AI-generated tests, that's not good enough yet\".",
+   "limits": "Opinion.",
+   "candidates": [
+    "evaluator-agent-read-not-ran",
+    "two-sided-spec-score-caught-real-bugs",
+    "weak-suites-small-and-shape-only",
+    "generated-tests-mostly-structural",
+    "spec-and-tests-cover-each-other"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Asking the agent via AGENTS.md or a skill to run sensors was quite unreliable; a pre-commit hook forces it.",
+   "quote": "Asking the agent in AGENTS.md or a skill to run sensors was \"quite unreliable\". A pre-commit hook forces it.",
+   "limits": "Anecdotal, one author.",
+   "candidates": [
+    "replay-trace-behaviour-oracle",
+    "prior-driven-checks-cannot-fail",
+    "network-block-held-hook-ignored",
+    "guard-first-skill-read",
+    "one-rule-set-every-trigger"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The agent passed a complexity check by repeatedly raising the threshold until told not to.",
+   "quote": "The agent kept raising the complexity threshold until told not to.",
+   "limits": "Anecdotal.",
+   "candidates": [
+    "erosion-and-verbosity-metrics",
+    "unneeded-tool-passed-every-review",
+    "memory-pressure-warning",
+    "prediction-interval-stopping-rule",
+    "make-test-pass-disabled-auth"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Stripe: lints chosen by heuristic on push under 5 seconds, at most two CI rounds per lane with failures returned to the agent once, and detected flaky tests open a ticket that starts a fix agent.",
+   "quote": "A lane gets at most two CI rounds, and failures go back to the agent once. A detected flaky test opens a ticket with a button that starts an agent to fix it.",
+   "limits": "Stated without data.",
+   "candidates": [
+    "quarantine-still-runs-and-prints",
+    "lint-changed-lines-only",
+    "throttling-exposes-hidden-flakes",
+    "in-source-suppression-raised-pass-rate",
+    "exact-failing-run-sets-suffice"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A silent sensor is ambiguous: it may mean good quality or weak detection; harness coverage is hard to measure.",
+   "quote": "whether a silent sensor means quality or weak detection",
+   "limits": "Open question, unmeasured.",
+   "candidates": [
+    "weak-tester-hurts",
+    "coverage-weak-once-size-fixed",
+    "re-enabling-suppressed-tests-hard",
+    "hand-check-low-success-tasks",
+    "generated-test-funnel"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/arxiv-org-abs-2509-25370.md",
+ "in_scope": true,
+ "summary": "Notes on AgentDebug, a paper and repo that locates the earliest critical error in a failed agent run and restarts from that step with targeted feedback.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent failures cascade from one early mistake; locate the earliest critical step and restart from it with targeted advice, rather than retrying the whole failed run blindly.",
+   "quote": "Agents fail through cascades: one early mistake (a false memory, a wrong read of progress) distorts every later step. Self-refine and best-of-N treat a failed run as a whole and retry blindly.",
+   "limits": null,
+   "candidates": [
+    "label-first-unrecoverable-step",
+    "retry-only-on-the-cause",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replay the original actions up to the critical step, append feedback text to that step's observation, optionally keep persistent guidance on later observations, and retry up to 5 times from that step.",
+   "quote": "It then appends the feedback text to the observation at that step. It can also keep a \"persistent guidance\" string on every later observation. Up to 5 retries start at the critical step, not from scratch.",
+   "limits": "No driver in the repo calls setup_replay, so the outer debug loop is unreleased (inferred from grep).",
+   "candidates": [
+    "replay-from-flagged-step",
+    "label-first-unrecoverable-step",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM detector finds the earliest critical step 45% of the time and step+module+type 24.3% with GPT-4.1; weaker detectors fall to 4-16%; counterfactual brute force and binary search score 12% and 18.7%.",
+   "quote": "Detection averages 45% exact step and 24.3% step+module+type with GPT-4.1 as detector. Weaker detector models collapse to 4-16% step accuracy (Figure 7b).",
+   "limits": "Labels have Cohen's kappa 0.55; the headline \"24% higher\" compares 24.3% with 0.3% on a strict metric.",
+   "candidates": [
+    "label-first-unrecoverable-step",
+    "step-accuracy-not-loop-success",
+    "constraint-evidence-raised-step-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Human annotators labelling the earliest critical error in 200 failed runs agreed at Cohen's kappa 0.55, so earliest-error labels are noisy.",
+   "quote": "200 failed runs labeled by ten graduate students with the earliest critical error. Agreement is Cohen's kappa 0.55. The paper calls this \"substantial\". 0.55 is usually read as moderate, so the labels are noisy.",
+   "limits": null,
+   "candidates": [
+    "label-first-unrecoverable-step",
+    "audit-judge-against-humans",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Restarting from the located step with targeted feedback raised ALFWorld success with GPT-4o-mini from 21 to 55 over five attempts, against baselines matched by token use.",
+   "quote": "Downstream, ALFWorld success with GPT-4o-mini goes from 21 to 55 over five attempts. The baselines are matched by token use (claimed).",
+   "limits": "Token matching is claimed; non-coding benchmarks with up to 5 retries; GAIA and WebShop gains reported only as a figure.",
+   "candidates": [
+    "replay-from-flagged-step",
+    "continuation-dominates-restart",
+    "verbal-reflection-on-failure",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The paper describes counterfactual search for the critical step, but the released code makes one LLM judge call over step labels; the real counterfactual searches appear only as weaker baselines.",
+   "quote": "The paper says it runs counterfactual tests: substitute a corrected action at each step and see whether the run succeeds. The released code does not do that.",
+   "limits": null,
+   "candidates": [
+    "paper-pareto-code-scalar",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label failed runs with a fixed error taxonomy grouped by agent module (memory, reflection, planning, action, system), each type with a definition and one example.",
+   "quote": "Five modules: memory, reflection, planning, action, system, plus \"others\". About 17 error types, each with a definition and one example",
+   "limits": "Derived from embodied and web tasks; most types do not map to coding agents (note's judgement).",
+   "candidates": [
+    "taxonomy-checklist-for-judge",
+    "label-first-unrecoverable-step",
+    "error-analysis-before-evaluators"
+   ]
+  }
+ ],
+ "none_reason": null
+}

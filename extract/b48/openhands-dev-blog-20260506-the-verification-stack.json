@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/openhands-dev-blog-20260506-the-verification-stack.md",
+ "in_scope": true,
+ "summary": "Vendor post on OpenHands' layered verification stack (critic, review agent, QA agent, iterate loop), checked against its public skill code.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Stacked automated checks let an agent fail early, so humans review only changes worth merging.",
+   "quote": "Stacked automated checks let an agent fail early, so humans see only changes worth merging.",
+   "limits": "Vendor claim.",
+   "candidates": [
+    "reviewed-auto-deletions-still-slipped",
+    "gate-membership-by-catches",
+    "wait-ends-when-head-moves",
+    "merge-recheck-head-and-ci-run-floor",
+    "deliver-before-the-human-acts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A small critic trained on traces gave Best@8 +15.9 over Random@8, and early stopping +17.7 with 83% fewer attempts, on SWE-bench.",
+   "quote": "Its abstract reports Best@8 +15.9 over Random@8, and early stopping +17.7 with 83% fewer attempts, on SWE-bench.",
+   "limits": "Gains come from choosing among many runs (inferred); abstract only.",
+   "candidates": [
+    "early-stop-metric-credits-useless-critic",
+    "benchmark-signals-fail-on-real-outcomes",
+    "restart-gain-is-between-task",
+    "trained-verifier-below-pass-at-k",
+    "trained-monitor-chance-within-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reviewer passes a material-finding test: a concrete failure on the current head, who it hurts, and evidence; it does not manufacture feedback, reads CI only from current head, treats PR text as untrusted.",
+   "quote": "It says \"Do not manufacture feedback to avoid approving\", reads CI only from the current head, and treats PR text as untrusted.",
+   "limits": null,
+   "candidates": [
+    "sha-bound-review-markers",
+    "long-context-degrades",
+    "severity-capped-without-evidence",
+    "verify-record-bound-to-tree-fingerprint",
+    "deletion-manifest-for-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A QA agent runs the software rather than the tests; after three failed attempts it switches approach, and after two failed approaches it reports what it could not verify.",
+   "quote": "After three failed attempts it switches approach; after two failed approaches it reports what it could not verify.",
+   "limits": null,
+   "candidates": [
+    "reflect-then-write-skill-file",
+    "unexecutable-hooks-went-unseen",
+    "judges-rarely-find-first-mistake",
+    "verify-on-stop-veto",
+    "extra-verify-stage-mostly-recalibrates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify failed CI logs into branch-related failures and infra flakes (DNS, registry timeouts, runner start-up, rate limits, untouched code); re-run only failed jobs, at most 3 per commit, then treat as real.",
+   "quote": "Flaky ones get `gh run rerun <id> --failed`, at most 3 per SHA, then count as real.",
+   "limits": null,
+   "candidates": [
+    "named-infra-failure-classes",
+    "most-failures-lack-a-symptom",
+    "green-ci-jobs-silently-failed",
+    "main-ci-reds-rerun-green",
+    "mutant-timeout-from-baseline"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Quiet reruns that record nothing keep flakes invisible: a real bug failing half the time passes three reruns 15 times in 16.",
+   "quote": "Iterate records nothing, so flakes stay invisible. A real bug failing half the time gets through 15 times in 16.",
+   "limits": null,
+   "candidates": [
+    "three-reruns-mislabel-flakes",
+    "most-failures-flaky-reruns-cost-time",
+    "reruns-mostly-reconfirmed-real-failures",
+    "retry-only-on-the-cause",
+    "targeted-retries-caught-more-flakes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A verification loop that counts an absent check layer as passing is fail-open; a gate must refuse when CI is missing.",
+   "quote": "That is fail-open. A lane gate must refuse when CI is missing.",
+   "limits": null,
+   "candidates": [
+    "default-fail-evidence-verifier",
+    "margin-aware-gate",
+    "hash-grading-files-at-setup",
+    "report-rendered-from-records",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Key every re-run and verdict on the head commit; do not re-run a superseded commit when a fix push is coming.",
+   "quote": "when a fix push is coming, do not rerun the old SHA.",
+   "limits": null,
+   "candidates": [
+    "superseded-tip-guard",
+    "approval-names-head-sha",
+    "loop-guard-by-commit-title",
+    "prepush-reads-head-not-pushed-refs",
+    "verify-green-claim-at-head-sha"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An orchestration loop held only in prompt text is fragile; polling cadence and stop rules belong in a script.",
+   "quote": "Polling cadence and stop rules belong in the waiter script",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "weak-model-ignored-loaded-prose",
+    "orchestration-realm-blocks-nondeterminism",
+    "sort-rules-by-checker",
+    "guard-rule-triage",
+    "rules-as-checks-beat-missable-prose"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cited paper found a deterministic violation trace beat an LLM critic, 88.3% to 50.3%.",
+   "quote": "A paper run 5 cited found a deterministic violation trace beat an LLM critic, 88.3% to 50.3%.",
+   "limits": "Second-hand citation.",
+   "candidates": [
+    "violation-trace-beat-model-critic",
+    "survival-filter-beat-learned-critic",
+    "critic-flips-below-random-on-new-model",
+    "edit-time-guard-no-gain-over-prose",
+    "abstain-and-validate-raised-repair"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over six months on one repo, 1,000+ automated reviews and a 58% lower mean time to merge were reported.",
+   "quote": "They report 1,000+ reviews, 58% lower mean time to merge, and precision \"approaching human level\".",
+   "limits": "Vendor-reported, one repo, no baseline; precision metric not recomputable.",
+   "candidates": [
+    "auto-memory-mostly-had-better-homes",
+    "long-tool-calls-hold-most-tool-time",
+    "workflow-search-beat-manual",
+    "reviews-found-blocking-in-finished-work",
+    "symptom-matching-replay"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Committed derived files require a refresh step on every fix push and a cleanup on main; not committing them removes both.",
+   "quote": "Committed derived files need a refresh step on every fix push and a cleanup workflow on main.",
+   "limits": null,
+   "candidates": [
+    "write-command-plus-diff-check",
+    "parallel-tasks-collide-in-shared-files",
+    "fix-the-class-at-a-shared-point",
+    "sync-check-after-every-edit-slow",
+    "diff-view-from-two-builds"
+   ]
+  }
+ ],
+ "none_reason": null
+}

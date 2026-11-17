@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2404-10100.md",
+ "in_scope": true,
+ "summary": "TiCoder paper study: test-driven interactive code generation that asks a user about generated tests to prune candidate code.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Rank generated tests by how evenly they split surviving candidate programs, score = min(|pass|,|fail|)/max(|pass|,|fail|), and ask about the top test; each answer prunes candidates.",
+   "quote": "Rank tests by how evenly they split surviving codes: score = min(|pass|,|fail|) / max(|pass|,|fail|)",
+   "limits": null,
+   "candidates": [
+    "fix-the-flaky-head",
+    "discriminating-tester-lifts-selection",
+    "rank-failures-by-developer-harm",
+    "agents-build-what-they-cannot-test",
+    "split-half-rank-agreement"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Disagreement among sampled implementations is a free signal of where the stated intent is ambiguous.",
+   "quote": "Disagreement among samples is a free signal of where the intent is ambiguous.",
+   "limits": null,
+   "candidates": [
+    "cluster-sampled-programs-by-output",
+    "ambiguity-raises-output-disagreement",
+    "ambiguous-tests-drew-hacks",
+    "find-ambiguity-by-divergent-readings",
+    "constraint-violation-top-visible-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Clarify ambiguous intent by showing concrete generated test cases with a yes/no question (pass, fail, undefined) instead of asking prose questions.",
+   "quote": "show the owner one or two concrete example cases with a yes/no question instead of prose questions. The user study says concrete tests made clarifying questions easier to state",
+   "limits": null,
+   "candidates": [
+    "taxonomy-checklist-for-judge",
+    "seeded-ambiguity-must-be-unresolvable",
+    "history-only-for-a-blocking-question",
+    "write-then-ask",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "User study, 15 people: correct evaluation rate rose from 0.40 without TiCoder to 0.84 with Pass/Fail and 0.64 with Output; only Pass/Fail was significant (p=0.001); time did not differ.",
+   "quote": "Correct evaluation rate was 0.40 with no TiCoder, 0.84 with Pass/Fail, 0.64 with Output. Only Pass/Fail was significant (p=0.001). Time did not differ significantly; reported cognitive load dropped.",
+   "limits": "15 participants, within-subject.",
+   "candidates": [
+    "selector-blind-to-resource-files",
+    "suite-discrimination-condition",
+    "rule-based-cleanup-diffs-landed",
+    "coverage-blind-to-correctness",
+    "test-feedback-alone-made-agent-timid"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On MBPP and HumanEval across seven models, the Output variant gained about 45.7 points pass@1 within 5 queries; Pass/Fail stayed within 9 points of it.",
+   "quote": "Benchmarks (MBPP, HumanEval, seven models): about +45.7 points pass@1 within 5 queries for the Output variant.",
+   "limits": "Simulated user is the hidden reference implementation (an upper bound); oracle-mode code shields hidden-test-passing code, possibly inflating numbers.",
+   "candidates": [
+    "no-pass-without-deciding-fact",
+    "test-aware-mutants-raise-yield-not-subtlety",
+    "interactive-setup-agent-doubled-success",
+    "stop-gate-fires-on-questions",
+    "hidden-requirement-status"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For GPT-4-32k on MBPP, one Pass/Fail query (81.56%) beat putting all hidden tests in the prompt (80.88%).",
+   "quote": "For GPT-4-32k on MBPP, one Pass/Fail query (81.56%) beat putting all hidden tests in the prompt (80.88%) (Sec. VIII-C).",
+   "limits": null,
+   "candidates": [
+    "review-tools-union-beats-best",
+    "ask-before-acting-when-ambiguous",
+    "llm-flake-classification-near-chance",
+    "pbt-prompt-doubled-bug-recall",
+    "question-judge-disagreed-with-humans"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hard pruning on one answer is fragile: a single wrong user answer deletes every correct candidate, so feedback should rank candidates, not delete them.",
+   "quote": "The paper shows a wrong user answer deletes every correct candidate (Sec. VI-A). Any feedback gene should rank, not delete.",
+   "limits": null,
+   "candidates": [
+    "rank-failures-by-developer-harm",
+    "pareto-parent-selection",
+    "hard-cap-by-default",
+    "incomplete-candidate-blocks-batch",
+    "agentic-hybrid-skill-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In oracle mode the code never prunes a candidate that passes the hidden validation tests, so correct code is shielded from bad answers by grading data.",
+   "quote": "Correct code is shielded from bad answers by grading data.",
+   "limits": "Inferred from reading code, not run; unverified whether paper runs used this code.",
+   "candidates": [
+    "no-pass-without-deciding-fact",
+    "budget-correction-cut-triage-cost",
+    "hidden-requirement-status",
+    "time-ordered-splits",
+    "deferred-check-ins-with-cap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a test that crashes on a candidate as a precondition violation (undefined), not as a pass or fail, when ranking.",
+   "quote": "Crashes are treated as precondition violations and ignored for ranking.",
+   "limits": null,
+   "candidates": [
+    "diff-references-for-spec-gaps",
+    "planted-bug-needs-spec-test",
+    "flagged-patches-mostly-uncertain",
+    "keep-only-observable-planted-bugs",
+    "catch-needs-assertion-failure"
+   ]
+  }
+ ]
+}

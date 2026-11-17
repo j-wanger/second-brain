@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/news-ycombinator-com-item-id-50422628.md",
+ "in_scope": true,
+ "summary": "HN thread and followed issues on a coding agent's long-lived remote daemon inheriting and sharing the user's SSH agent socket.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A long-lived parent process that captures an identity capability (such as an SSH agent socket) once lets every later child, across sessions, act with the user's credentials; avoid long-lived shared daemons holding identity.",
+   "quote": "The shared pattern: a long-lived parent captures an agent socket once, and every later child signs with the user's keys.",
+   "limits": null,
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "forge-identity-to-test-guard",
+    "egress-proxy-outside-sandbox",
+    "unintended-paths-found-and-fixed",
+    "process-identity-before-signal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two desktop clients on one remote account overwrote each other's forwarded agent; existing sessions then signed through the other machine's agent, or hung.",
+   "quote": "In issue 59694, two desktop clients on one remote account overwrote each other's agent. Existing sessions then signed through the other machine's agent, or hung.",
+   "limits": "Issue reports; default-on forwarding unverified.",
+   "candidates": [
+    "agent-fixed-versus-task-fixed",
+    "two-task-reflection",
+    "split-work-against-reference-oracle",
+    "guarded-process-tree-kill",
+    "pre-push-range-scan"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a container sandbox, unsetting the agent socket variable did nothing until the sandbox daemon restarted, because the daemon captured the socket at start.",
+   "quote": "Unsetting the variable did nothing until the sbx daemon restarted, since the daemon captured the socket at start",
+   "limits": null,
+   "candidates": [
+    "refuse-run-on-escape-surfaces",
+    "egress-proxy-outside-sandbox",
+    "step-saved-with-event-stateless-workers",
+    "process-identity-before-signal",
+    "status-marker-on-settled-event"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Scrubbing a child environment by secret-like name patterns misses capabilities such as an agent socket, which is not a secret string.",
+   "quote": "`SSH_AUTH_SOCK` matches none. The socket is a capability, not a secret string.",
+   "limits": null,
+   "candidates": [
+    "check-command-per-subcommand",
+    "egress-proxy-outside-sandbox",
+    "open-agent-dirs-by-descriptor",
+    "keep-private-values-out-of-context",
+    "judge-cascade-with-untrusted-capabilities"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Never mount the host SSH agent socket into agent run containers; blank it in child environments and probe whether an agent with keys is reachable.",
+   "quote": "Never mount the host agent socket into run containers.",
+   "limits": "Whether an empty value means no agent is unverified.",
+   "candidates": [
+    "misconfigured-containers-escaped",
+    "refuse-run-on-escape-surfaces",
+    "internal-network-key-gateway",
+    "mount-allowlist-outside-agent-reach",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When agents need no network credentials, removing the credential route beats building a credential broker.",
+   "quote": "Our builders need no network credentials, so removal beats brokering.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "internal-network-key-gateway",
+    "credentials-held-by-proxy",
+    "zero-feedback-and-seed-reset-controls",
+    "probe-isolation-with-real-connect",
+    "existing-tool-precedent-at-plan-time"
+   ]
+  }
+ ],
+ "none_reason": null
+}

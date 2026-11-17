@@ -1,0 +1,123 @@
+{
+ "source": "notes/items/arxiv-org-abs-2304-00385.md",
+ "in_scope": true,
+ "summary": "Study note on ChatRepair (ISSTA 2024), conversational program repair that feeds test results back into the next prompt, with feedback and prompt ablations.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "For repair, feed each attempt's test result back into the next prompt instead of resampling many patches from one fixed prompt.",
+   "quote": "The authors wanted to put the test result back into the next prompt, so the model learns from each attempt on the same bug.",
+   "limits": null,
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "feedback-names-the-failure",
+    "send-back-announced-next-step",
+    "fixed-parent-accumulated-feedback",
+    "resampling-matches-evolution"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "ChatRepair produced 114 and 48 correct fixes on Defects4J 1.2 and 2.0, 34 and 23 more than the same model without feedback.",
+   "quote": "114 and 48 correct fixes on Defects4J 1.2 and 2.0, 34 and 23 more than the same model without feedback.",
+   "limits": "Training data leakage: 36% of correct patches were identical to the developer fix.",
+   "candidates": [
+    "benchmark-contamination",
+    "self-review-recovered-none",
+    "two-sided-spec-score-caught-real-bugs",
+    "test-passing-fixes-third-wrong"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dynamic feedback: if the patch fails the same test, send only a short 'still does not fix the original failure'; if a new test fails, send its name, line and error; compile errors send the compiler line.",
+   "quote": "When the patch still fails the original test, the message is only \"It still does not fix the original test failure\", which points back to the initial prompt.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "trim-check-output-to-errors",
+    "dedupe-feedback-by-signature",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Feedback ablation on 80 single-line bugs: bare 'not correct' 58; name plus error 61; plus failing line 62; dynamic 64, at the lowest cost ($0.061 against $0.071).",
+   "quote": "Feedback: bare \"not correct\" 58; name plus error 61; plus failing line 62; dynamic 64, at the lowest cost ($0.061 against $0.071).",
+   "limits": "One run per setting on 80 bugs at temperature 1, differences of 3 to 6 bugs, no significance test; plausible patches counted.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "carry-facts-into-candidate",
+    "removing-correct-pointer-cost-most-tokens",
+    "guards-ablation-voting-backtracking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Initial-prompt ablation: no test info 55; adding the failing line 64; full test body 61 at the highest cost.",
+   "quote": "Initial prompt: no test info 55; plus failing line 64; full test body 61, at the highest cost.",
+   "limits": "One run per setting on 80 bugs, no significance test.",
+   "candidates": [
+    "tokens-track-turns",
+    "pareto-selection-little-difference",
+    "dgm-best-agent-did-not-beat-start"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One few-shot fix example cut average tries from 21.9 to 9.9 with about the same plausible count.",
+   "quote": "1-shot cut average tries from 21.9 to 9.9, with about the same plausible count.",
+   "limits": "One run, 80 bugs.",
+   "candidates": [
+    "few-shot-prior-hurt-strong-reasoner",
+    "joint-cost-search-cuts-cost",
+    "zero-shot-agent-loops-often"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Capping the conversation at 3 exchanges, then restarting from the initial prompt, was best on cost; lengths 5 and 6 kept the count but cost more.",
+   "quote": "Conversation length: 3 was best on cost; 5 and 6 kept the count but cost more.",
+   "limits": "One run, 80 bugs.",
+   "candidates": [
+    "tokens-track-turns",
+    "anti-slop-prompt-shifted-level-not-slope",
+    "dgm-best-agent-did-not-beat-start"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show only one failing test in the prompt even when several fail, to keep the prompt short.",
+   "quote": "Only one failing test is shown, even when several fail, to keep the prompt short.",
+   "limits": null,
+   "candidates": [
+    "late-fix-was-worthless-to-developers",
+    "two-se-gate-passes-real-drops",
+    "failing-prompt-lowers-output-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Once a patch passes all tests, prompt for alternative fixes given the list of passing patches, to bridge the gap between passing tests and correctness.",
+   "quote": "This aims at the gap between passing tests and being correct.",
+   "limits": null,
+   "candidates": [
+    "decouple-tests-from-reference",
+    "swe-bench-passes-leak-or-weak",
+    "removable-lines-in-passing-patches"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Repair fed by the same suite that decides plausibility: correct count stays well below plausible count, so passing the feedback tests overstates correctness.",
+   "quote": "ChatRepair's own correct count is well below its plausible count, and the alternative-patch stage exists to cover that.",
+   "limits": null,
+   "candidates": [
+    "refine-to-green-overfits",
+    "suite-discrimination-condition",
+    "test-passing-fixes-third-wrong",
+    "full-suite-fails-plausible-patches"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2407-01489.md",
+ "in_scope": true,
+ "summary": "Agentless paper study: a fixed localize-repair-validate pipeline with no agent autonomy, compared with SWE-bench agents.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A fixed three-phase pipeline where the LLM never chooses the next action matched or beat mid-2024 open-source agents: 96 of 300 (32.0%) on SWE-bench Lite at $0.70 per issue with GPT-4o.",
+   "quote": "It still matched or beat the open-source agents of mid-2024 on SWE-bench Lite: 96 of 300 (32.0%) at $0.70 per issue with GPT-4o.",
+   "limits": "2024 models; benchmark leakage the authors admit (section 7).",
+   "candidates": [
+    "interactive-setup-agent-doubled-success",
+    "agent-review-precise-pipeline-broad",
+    "rotating-owner-tags-red-cause",
+    "ranked-capped-search-output",
+    "fixer-changed-production-to-pass-test"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Run a no-loop fixed pipeline (one prompt, k samples, select by tests) beside an agentic loop on the same holdout; if it ties, the agent loop has not earned its keep.",
+   "quote": "Run a no-loop builder (one prompt, k samples, select by the tester's tests) beside the agentic builder on the same holdout. If it ties, the agent loop has not earned its keep.",
+   "limits": null,
+   "candidates": [
+    "interactive-setup-agent-doubled-success",
+    "feature-off-and-outside-baseline-arms",
+    "absent-everything-control",
+    "anchored-evaluators-beat-fixed",
+    "agent-fixed-versus-task-fixed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hierarchical localization: rank files from a repo tree, then classes and functions from file skeletons (signatures and comments, no bodies), then edit locations from full code of those elements.",
+   "quote": "The LLM sees a \"skeleton\" of each file (`agentless/util/compress_file.py`): class and function signatures plus module and class comments, with no bodies.",
+   "limits": null,
+   "candidates": [
+    "rule-file-layout-no-effect",
+    "arrival-not-pointer-localization",
+    "diff-filter-scope",
+    "index-gain-split-by-file-count",
+    "minimise-patch-by-removal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Skeleton input beat complete file content on localization accuracy (58.3% vs 53.7%) and cost ($0.02 vs $0.15); skipping the middle step was worse (47.0% at $0.18).",
+   "quote": "Skeleton input beat complete file content on accuracy (58.3% vs 53.7% contains the ground truth) and cost ($0.02 vs $0.15).",
+   "limits": "Large Python repos; may not hold for small modules.",
+   "candidates": [
+    "memory-trades-accuracy-for-cost",
+    "summaries-lost-behavior-signal",
+    "cost-warning-changed-process",
+    "summary-plus-history-pointer",
+    "interface-hints-for-hidden-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generated reproduction tests print one of three states (reproduced, resolved, other); keep one only if it reproduces on original code, normalize by AST, and pick the most common.",
+   "quote": "A test is kept only if it prints \"Issue reproduced\" on the original code. The surviving tests are normalized by AST unparse and comment stripping, and the most common one wins",
+   "limits": null,
+   "candidates": [
+    "output-vote-filter",
+    "verifier-vote-lost-real-bugs",
+    "strict-majority-split-is-ambiguous",
+    "four-cell-test-outcomes",
+    "majority-vote-review-passes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Patch selection: keep patches with fewest regression failures, then those passing the reproduction test, then majority vote over AST-normalized patches.",
+   "quote": "the pipeline keeps patches with the fewest regression failures. Among those, it keeps the ones that pass the reproduction test.",
+   "limits": null,
+   "candidates": [
+    "majority-vote-review-passes",
+    "strict-majority-split-is-ambiguous",
+    "verifier-vote-lost-real-bugs",
+    "pickers-plateau-below-coverage",
+    "benchmark-graders-faulty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Selection ablation: majority vote alone fixed 77 issues, adding regression tests 81, adding the reproduction test 96; the reproduction test bought 15 fixes for $0.25.",
+   "quote": "Selection: majority vote alone fixed 77 issues, adding regression tests 81, adding the reproduction test 96. The reproduction test bought 15 fixes for $0.25.",
+   "limits": null,
+   "candidates": [
+    "strict-majority-split-is-ambiguous",
+    "verifier-vote-lost-real-bugs",
+    "majority-vote-review-passes",
+    "pickers-plateau-below-coverage",
+    "hash-selection-snapshots-break-across-platforms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fixes plateau at about 40 samples; if any sampled patch counted, 126 issues (42%) would be fixed vs 32%, so selection, not generation, is the bottleneck.",
+   "quote": "Fixes plateau at about 40 samples. If any sampled patch counted, the pipeline would fix 126 issues (42%). Selection, not generation, is the bottleneck.",
+   "limits": null,
+   "candidates": [
+    "oracle-best-of-n-inflates",
+    "placebo-arm",
+    "candidate-set-is-the-bottleneck",
+    "many-comparisons-inflate-the-best",
+    "more-prompt-context-barely-moved-mutants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Benchmark hygiene: hand-classify tasks and drop those whose description contains the exact patch, a misleading fix, or too little information.",
+   "quote": "They hand-classified Lite and built Lite-S, which drops issues whose description contains the exact patch, a misleading fix, or too little information",
+   "limits": null,
+   "candidates": [
+    "underspecified-tasks-score-lower",
+    "clean-small-beats-noisy-large",
+    "pattern-monitor-in-reward-cut-hacks",
+    "harness-library-ablation",
+    "nop-oracle-controls-found-nothing"
+   ]
+  }
+ ]
+}

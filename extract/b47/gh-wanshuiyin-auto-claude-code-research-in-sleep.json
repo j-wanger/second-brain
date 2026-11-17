@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/gh-wanshuiyin-auto-claude-code-research-in-sleep.md",
+ "in_scope": true,
+ "summary": "A study of ARIS, an overnight auto-research skill set using cross-family review with typed acceptance gates and done-versus-accepted run state.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Split stop gates: execution gates (exit code, file, counter) the executor may judge; merit gates only a different model family may judge. Same-family agreement counts as one opinion.",
+   "quote": "Type B is merit, which only another model family may judge: \"A loop can DRIVE; it cannot ACQUIT.\" Many same-family agents agreeing counts as one opinion, not a jury.",
+   "limits": "No controlled evaluation; same-family and cross-family review were never compared.",
+   "candidates": [
+    "closed-exit-status-set",
+    "coverage-scoring-for-reviewers",
+    "same-file-repeat-stuck-signal",
+    "cross-family-skeptic-proposes-only",
+    "searched-workflows-model-specific"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Move the stop/continue decision from prose into a tested transition table that rejects same-family reviewer pairs and returns review-unavailable on unknown verdicts, out-of-range scores or missing evidence.",
+   "quote": "An unknown verdict, an out-of-range score or missing evidence returns `review_unavailable`.",
+   "limits": null,
+   "candidates": [
+    "missing-verdict-pauses-not-rejects",
+    "layer-coding-agreed-but-often-undetermined",
+    "withhold-headline-on-missing-pair",
+    "resolve-cited-evidence-paths",
+    "not-applicable-outside-denominator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parse a review by demanding exactly one anchored Score line and one Verdict line, failing closed otherwise.",
+   "quote": "The parse demands exactly one anchored `Score:` line and one `Verdict:` line, and fails closed otherwise.",
+   "limits": null,
+   "candidates": [
+    "closed-verdict-grammar-with-malformed-state",
+    "bounded-judge-retry-then-raise",
+    "gate-passes-only-on-literal-true",
+    "unparsed-command-fails-closed",
+    "unique-line-coverage-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run state as ordered phases: the executor may mark done, only a named reviewer's verdict marks accepted; resume walks to the first unaccepted phase, re-checking work finished before review after a crash or compaction.",
+   "quote": "Resume walks to the first unaccepted phase, so work finished before its review is re-checked after a crash or compaction.",
+   "limits": null,
+   "candidates": [
+    "fresh-model-done-judge",
+    "persist-state-before-context-loss",
+    "probe-backed-critic",
+    "closed-verdict-grammar-with-malformed-state",
+    "handoff-tickets-omit-progress"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Limiting what a reviewer may propose (no speculative hardening or unshown corner cases), not what it looks for: about 10 reviewer rounds discarded only over-defence proposals, and the same reviewer found five real defects.",
+   "quote": "on 2026-08-10, about 10 reviewer rounds discarded only over-defence proposals, and the same reviewer found five real shipped defects.",
+   "limits": "Single observation from one project.",
+   "candidates": [
+    "blocks-without-the-right-target",
+    "two-lane-harness-proposals",
+    "replay-real-payloads-through-guard",
+    "review-verdict-flips-on-rerun",
+    "memory-needs-more-retrieval-rounds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The only reported result is a single 8-hour run: four review rounds, internal score from 5.0 to 7.5, over 20 GPU jobs; no controlled evaluation.",
+   "quote": "Its one number is a single 8-hour run: four review rounds, an internal score from 5.0 to 7.5, and more than 20 GPU jobs.",
+   "limits": "One observed run; not evidence that cross-family review works.",
+   "candidates": [
+    "review-rounds-until-nothing-new",
+    "stale-history-selection-degraded",
+    "cost-instrument-errors",
+    "restarted-prs-merged-slower",
+    "test-writers-union-beats-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A review loop stops at score 6 or more and verdict ready or almost, or after 4 rounds.",
+   "quote": "It stops at score 6 or more AND verdict \"ready\" or \"almost\", or after 4 rounds.",
+   "limits": null,
+   "candidates": [
+    "review-rounds-until-nothing-new",
+    "audit-loop-exits-from-ledger",
+    "done-signal-never-read",
+    "count-feedback-rounds",
+    "verdict-target-evidence-scores"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Timers may wake an agent for outside-world waits but must never re-run a verdict loop or duplicate an existing poller.",
+   "quote": "Timers must never re-run a verdict loop or duplicate an existing poller.",
+   "limits": null,
+   "candidates": [
+    "selection-record-honesty-rules",
+    "timeout-as-normal-result",
+    "selected-tests-passed-full-suite-failed",
+    "verdict-record-rules",
+    "affected-tests-per-edit-full-suite-at-end"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Selecting CI tests by changed path globs was defeated: repo-wide tests forced the globs so wide that any of eleven triggered the full suite.",
+   "quote": "A comment says repo-wide tests forced the globs that wide.",
+   "limits": null,
+   "candidates": [
+    "quick-suite-always-slow-tiers-by-path",
+    "cost-warning-changed-process",
+    "select-by-recorded-file-reads",
+    "read-set-selection-ran-few-tests",
+    "selected-tests-passed-full-suite-failed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sort checks with the question 'Could a dumb script answer this?': yes means an execution gate the executor may judge, no means a merit gate for the other-family reviewer.",
+   "quote": "The gate-type test: \"Could a dumb script answer this?\" It sorts checks the seat may judge from checks for the other-family reviewer.",
+   "limits": null,
+   "candidates": [
+    "sort-rules-by-checker",
+    "delegation-sufficiency-check",
+    "closed-choice-needs-escape-option",
+    "residual-risk-register",
+    "generated-task-solvable-gate"
+   ]
+  }
+ ],
+ "none_reason": null
+}

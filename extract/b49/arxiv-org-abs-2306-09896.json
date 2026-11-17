@@ -1,0 +1,115 @@
+{
+ "source": "notes/items/arxiv-org-abs-2306-09896.md",
+ "in_scope": true,
+ "summary": "Study note on 'Is Self-Repair a Silver Bullet' (ICLR 2024), which compares self-repair with resampling at equal sample budget and varies the feedback source.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge self-repair against plain resampling at the same budget, counting every program and repair drawn; unmatched comparisons overstate repair.",
+   "quote": "compare self-repair and plain resampling at the same budget, then find what limits repair.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "matched-frozen-agent-baseline",
+    "rerun-original-action-baseline",
+    "same-task-peer-ratio"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At equal budget, self-repair gains were modest and not guaranteed: up to about 8% for GPT-4 on APPS, about 10% for CodeLlama on HumanEval, about 3% for GPT-3.5; sometimes worse than resampling.",
+   "quote": "At equal budget, self-repair gains are modest and not guaranteed: up to about 8% for GPT-4 on APPS, up to about 10% for CodeLlama on HumanEval, about 3% for GPT-3.5 on HumanEval.",
+   "limits": "There is no held-out split, so the numbers are optimistic for repair.",
+   "candidates": [
+    "substitute-evaluators-pick-worse-repairs",
+    "resampling-matches-evolution",
+    "ambiguity-raises-output-disagreement"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Diversity beats depth: GPT-4 on APPS with 10 initial programs and 1 repair each gave 1.05x baseline; 2 initial with 10 repairs each gave 0.97x.",
+   "quote": "GPT-4 on APPS: 10 initial programs with 1 repair each gave 1.05x baseline. 2 initial programs with 10 repairs each gave 0.97x.",
+   "limits": null,
+   "candidates": [
+    "match-compute-to-difficulty",
+    "running-beats-reading-the-log",
+    "contrastive-spec-repair",
+    "substitute-evaluators-pick-worse-repairs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Feedback from a stronger model beat both baseline and self-repair at every budget.",
+   "quote": "A stronger feedback model beat both baseline and self-repair at every budget.",
+   "limits": null,
+   "candidates": [
+    "build-on-the-surviving-parent",
+    "matched-frozen-agent-baseline",
+    "cheap-baselines-before-crediting-search",
+    "zero-feedback-and-seed-reset-controls"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Human-written feedback raised GPT-4 repair success from 33.3% to 52.6% (1.58x); interview-level tasks from 19.3% to 45.7%.",
+   "quote": "Human feedback raised GPT-4 repair success from 33.3% to 52.6% (1.58x). Interview-level tasks went from 19.3% to 45.7%.",
+   "limits": "16 participants, 40 failing programs on APPS.",
+   "candidates": [
+    "edit-format-raised-patch-apply",
+    "abstain-and-validate-raised-repair",
+    "localized-skill-edits-fewer-regressions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "GPT-4 feedback was inaccurate in 32 of 80 cases versus 7 of 80 for humans; humans voiced uncertainty 7 times, GPT-4 never.",
+   "quote": "GPT-4 feedback was judged inaccurate in 32 of 80 cases, human feedback in 7 of 80. Humans voiced uncertainty 7 times; GPT-4 never did.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "build-on-the-surviving-parent",
+    "hidden-affordance-cases-unsolved",
+    "restraint-rules-ignored",
+    "scalar-feedback-hurts-transfer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Estimate many budget settings cheaply by building one large repair tree per task and bootstrapping 1,000 sub-trees per setting.",
+   "quote": "they build one large tree per task (N_p = 50, N_f = 25) and bootstrap 1,000 sub-trees per setting.",
+   "limits": null,
+   "candidates": [
+    "match-compute-to-difficulty",
+    "always-loaded-token-budget",
+    "log-compaction-per-run",
+    "probe-reads-back-isolation-settings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strip any code from a failure explanation before passing it to the repair step, so feedback says what is wrong in words, not a patch.",
+   "quote": "`clean_explanation()` strips any code from it.",
+   "limits": null,
+   "candidates": [
+    "localize-the-edit-site",
+    "weak-tester-hurts",
+    "fixed-reproduce-step-overfit-less",
+    "regression-set-by-confirmation"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The same full test suite gave repair feedback and judged correctness, so reported repair gains are optimistic; feedback tests and grading tests must differ.",
+   "quote": "There is no held-out split, so the numbers are optimistic for repair.",
+   "limits": null,
+   "candidates": [
+    "refine-to-green-overfits",
+    "holdout-matches-the-claim",
+    "known-green-known-red-harness-check",
+    "cost-warning-changed-process",
+    "test-feedback-alone-made-agent-timid"
+   ]
+  }
+ ]
+}

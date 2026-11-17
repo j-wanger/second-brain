@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-07900.md",
+ "in_scope": true,
+ "summary": "Notes on an empirical study of whether agent-written throwaway tests raise SWE-bench resolve rates across six models.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Whether an agent writes tests is a model trait: GPT-5.2 wrote tests in 0.6% of tasks, Kimi 97.4%, MiniMax 98.6%, Claude 83%, yet GPT-5.2 still scored 71.8%.",
+   "quote": "Test-writing rate is a model trait: GPT-5.2 wrote tests in 0.6% of tasks, Kimi 97.4%, MiniMax 98.6%, Claude 83%. GPT-5.2 still scores 71.8%, close to the top.",
+   "limits": "File-name-based detection misses inline checks, so rates are likely undercounted (inferred); Python SWE-bench, one bash-only scaffold.",
+   "candidates": [
+    "golden-tests-beat-self-written",
+    "scaffold-cost-depends-on-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Resolved and unresolved tasks write tests at similar rates; unresolved tasks run tests more often (6.52 vs 4.89 runs per task, significant).",
+   "quote": "Resolved and unresolved tasks write tests at similar rates. Unresolved tasks run tests more often (6.52 vs 4.89 runs per task, significant).",
+   "limits": null,
+   "candidates": [
+    "cost-split-by-outcome",
+    "agents-seldom-run-right-regressions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent-written tests contain more prints than assertions for every model, and relational assertions are rare (3-8%), so they act as observation tools, not oracles.",
+   "quote": "Prints outnumber assertions for every model. Assertions are mostly property and exact checks; relational checks are rare (3-8%). So agent tests act as observation tools, not oracles.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "assert-weakest-guaranteed-property",
+    "golden-tests-beat-self-written"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompting agents to write, or not write, tests flipped testing behaviour on 37-75% of tasks, yet about 83% of tasks kept the same outcome; net resolved changes 0, -5, -13, -9, none significant.",
+   "quote": "Interventions flipped testing behaviour on 37-75% of tasks, yet about 83% of tasks kept the same outcome. Net resolved change: GPT-5.2 0, Gemini -5, Kimi -13, DeepSeek -9. None significant.",
+   "limits": "Throwaway scratch tests on Python SWE-bench with one light scaffold; says nothing about tests by a different agent or kept tests; contamination not addressed.",
+   "candidates": [
+    "independent-verifier",
+    "single-harness-changes-shift-outcomes",
+    "golden-tests-beat-self-written"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Discouraging self-tests cut API calls by 35% and 25% and input tokens by 49% and 33%; encouraging GPT-5.2 to test added 20% output tokens.",
+   "quote": "discouraging tests cut API calls by 35% (Kimi) and 25% (DeepSeek) and input tokens by 49% and 33%. Encouraging GPT-5.2 added 20% output tokens.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "scaffold-cost-depends-on-model"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For coding agents, better oracles and sharper validation signals matter more than writing more self-tests.",
+   "quote": "Better oracles and sharper validation signals matter more than more tests.",
+   "limits": "Authors' conclusion; the study does not test an independent tester.",
+   "candidates": [
+    "independent-verifier",
+    "union-of-checkers-catches-more"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify assertions in agent tests by AST into sanity, property, relational and exact checks, and value-revealing prints into kinds, to see whether tests act as oracles.",
+   "quote": "rule-based AST classifiers. Assertions are sorted into sanity, property, relational and exact checks. Prints that reveal values are sorted into value/content, structural summary and exception/status.",
+   "limits": null,
+   "candidates": [
+    "split-kills-explicit-implicit",
+    "dedupe-assertions-by-ast",
+    "weak-suites-small-and-shape-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare agent variants by paired per-task outcomes with exact McNemar tests, and cost with Wilcoxon and bootstrap.",
+   "quote": "Paired per-task comparison with exact McNemar tests on outcomes, Wilcoxon and bootstrap on cost.",
+   "limits": null,
+   "candidates": [
+    "discordant-items-test",
+    "sign-flip-over-items",
+    "small-gaps-need-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

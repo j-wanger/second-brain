@@ -1,0 +1,132 @@
+{
+ "source": "notes/items/anthropic-com-engineering-effective-harnesses-for-long-running-agents.md",
+ "in_scope": true,
+ "summary": "Study note on Anthropic's post and quickstart harness for coding agents that work across many fresh context windows via an initializer, feature list and progress file.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "For a coding agent across many context windows, compaction alone did not reach a working app; failures were one-shotting (building everything at once, running out of context) and premature completion (later sessions declaring done).",
+   "quote": "Compaction alone did not get Opus 4.5 to a working claude.ai clone. Two failures dominated.",
+   "limits": "The post reports no numbers; its evidence is qualitative.",
+   "candidates": [
+    "capture-now-organize-later",
+    "leave-folder-before-removing",
+    "lint-out-done-advice",
+    "overeager-rate-swings-by-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a long task as a loop of fresh-context sessions: an initializer session writes a feature list, init script and progress file once; each later coding session reads them plus git log and works from there.",
+   "quote": "Each iteration builds a fresh SDK client (fresh context) and sends one prompt.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "bound-durable-records",
+    "agent-writable-state-is-attack-surface",
+    "fresh-session-from-gathered-file",
+    "checkpoint-at-milestones",
+    "absent-everything-control"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the task's acceptance list as JSON where each test has a single pass flag the agent may flip; JSON was chosen because the model edits it less freely than Markdown.",
+   "quote": "The post says JSON was chosen because the model edits it less freely than Markdown.",
+   "limits": "Unmeasured design rationale.",
+   "candidates": [
+    "escape-hatch-cuts-cheating",
+    "rule-based-cleanup-diffs-landed",
+    "chained-tasks-dropped-pass-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Start each session with a fixed orientation routine: list the directory, read spec, feature list head, progress file and git log, start the dev server, and re-test passing core features before any new work.",
+   "quote": "It then re-tests one or two passing core features before new work.",
+   "limits": null,
+   "candidates": [
+    "guard-stage-error-or-budget-denies",
+    "change-coupling-from-log",
+    "checkpoint-at-milestones"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Integrity of the agent-edited test list is enforced only by prompt text, and the progress score counts a field the agent sets itself, so progress is the agent's own claim.",
+   "quote": "No code enforces it. `progress.py` just counts `passes == true`. So the progress number is the agent's own claim.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "independent-verifier",
+    "tag-claims-untrusted-facts-harness",
+    "arrival-not-pointer-localization",
+    "self-rewriting-generation-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce a frozen acceptance list in the harness: diff every field except the status flag against a frozen copy, instead of relying on a prompt warning.",
+   "quote": "Let the harness enforce that only `passes` changed, with a diff check of the other fields against the frozen copy.",
+   "limits": "Proposed by the note, not tested.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "deletion-manifest-for-reviewer",
+    "unsourced-constraint-diff",
+    "exact-status-map-reward"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The harness sandboxes the agent, limits file permissions to the project folder, and adds a pre-tool hook with a bash command allowlist parsed by regex.",
+   "quote": "`security.py` adds a PreToolUse hook with a bash command allowlist",
+   "limits": "Note judges regex command scanning weaker than isolation; unmeasured.",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "harness-scoped-child-agent",
+    "freeze-the-evolvable-surface",
+    "deny-piped-test-without-pipefail"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agents grade their own work too positively, so the follow-up design moved verification to a separate evaluator role that tests the running app.",
+   "quote": "agents reliably skew positive when grading their own work.",
+   "limits": "Anecdotal; one design.",
+   "candidates": [
+    "independent-verifier",
+    "restraint-needs-a-missing-permission",
+    "evaluator-agent-read-not-ran",
+    "checks-cluster-on-easy-code",
+    "golden-tests-beat-self-written"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Solo agent run cost $9 and the game did not work; the full planner-generator-evaluator harness cost $200 over 6 hours and the game worked.",
+   "quote": "a solo run cost $9 and the game did not work; the full harness cost $200 over 6 hours and the game worked.",
+   "limits": "One run per condition.",
+   "candidates": [
+    "single-writer-agents",
+    "hacks-spread-between-agents",
+    "shared-seed-world-failed-many-prs",
+    "orchestration-sign-by-model-habit",
+    "evaluator-agent-read-not-ran"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "As models improved, the authors removed sprints, per-sprint evaluation and context resets from the harness, keeping only planner and evaluator.",
+   "quote": "As models improved, the authors removed sprints, per-sprint evaluation and context resets. They kept the planner and the evaluator.",
+   "limits": null,
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "select-changes-with-the-deployed-agent",
+    "learn-the-context-policy",
+    "score-cache-keyed-by-context",
+    "bind-frozen-harness-to-hashes",
+    "reference-ladder-ordering"
+   ]
+  }
+ ]
+}

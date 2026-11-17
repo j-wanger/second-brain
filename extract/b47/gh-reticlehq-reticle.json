@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/gh-reticlehq-reticle.md",
+ "in_scope": true,
+ "summary": "A study of Reticle, which checks a coding agent's 'done' from outside with yes/no/unknown verdicts, plus its flake ledger and CI gating rules.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A verifier reports yes, no or unknown, and unknown never collapses into yes or no, because 'look again' and 'go fix it' are opposite moves; 'could not see' checks run before 'did not happen'.",
+   "quote": "unknown must never collapse into yes or no, because \"look again\" and \"go fix it\" are opposite moves.",
+   "limits": null,
+   "candidates": [
+    "integrity-verdict-beside-outcome",
+    "tri-state-gate-result",
+    "verdict-carries-its-counts",
+    "grader-surfaces-uncertainty",
+    "verifier-runs-gave-no-verdict"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attach a machine ground code beside each verdict's prose so tests compare codes, not wording.",
+   "quote": "Each verdict carries a ground code beside its prose, so tests compare codes, not wording.",
+   "limits": null,
+   "candidates": [
+    "compare-test-writers-at-matched-size",
+    "done-judge-reason-is-next-instruction",
+    "masked-failure-reason-signature",
+    "verdict-from-exit-code",
+    "verdict-from-validated-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make a negative control mandatory for verification.",
+   "quote": "Section 10 makes a negative control mandatory.",
+   "limits": null,
+   "candidates": [
+    "broken-scorer-negative-control",
+    "rejected-for-the-stated-reason",
+    "reference-ladder-ordering",
+    "known-answer-controls-for-oracle",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade a test by mutating the subject: green then red counts as killed; already-red or unapplied mutations are inconclusive and excluded from the count.",
+   "quote": "Green then red is killed. Already red, or a mutation that did not apply, is inconclusive and never counted.",
+   "limits": null,
+   "candidates": [
+    "filter-suite-before-mutation-score",
+    "extreme-mutation-cheap-but-coarse",
+    "check-edit-boundary-on-real-diff",
+    "novelty-decayed-parent-weight",
+    "skip-perfect-parents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A single slow liveness probe on a loaded Windows runner produced false results, so the harness counts its bridge down only after three probe misses in a row and marks such windows inconclusive.",
+   "quote": "The bridge counts as down only after three probe misses in a row, because one slow probe on a loaded Windows runner caused false results.",
+   "limits": null,
+   "candidates": [
+    "tri-state-gate-result",
+    "unlogged-firing-left-probe-inconclusive",
+    "infra-failure-by-column",
+    "property-test-failure-mix",
+    "what-does-not-count-list"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Name each tolerated flake only in one ledger with an issue and expiry (30 days default); fail expired entries only where someone can act; retry a red job once only if listed, keeping every attempt's logs.",
+   "quote": "Each entry needs an issue and an expiry date, 30 days by default.",
+   "limits": "The ledger is empty today; history not seen.",
+   "candidates": [
+    "label-known-and-new-flakes",
+    "exceptions-retire-by-check",
+    "stated-flake-and-failing-criteria",
+    "defect-ledger-with-review-by",
+    "in-run-retry-flake-definition-misses"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Routing expensive CI by changed path and running the full Windows set only on merge queue, main and nightly was justified by measurement: the full set caught nothing extra in the measured window.",
+   "quote": "The cut was justified by measurement: the full set caught nothing extra in the measured window.",
+   "limits": "Window size not stated in the note.",
+   "candidates": [
+    "untrusted-code-job-read-only",
+    "in-source-suppression-raised-pass-rate",
+    "run-by-default-skip-needs-reason",
+    "ci-cancel-only-off-main-with-timeouts",
+    "green-on-main-keeps-queue-head"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At the agent's Stop hook, fail when a changed file's flow lacks a passing run or assertions were weakened or deleted since the last pass; 'nothing checked' is a distinct exit, not failure.",
+   "quote": "It fails when a changed file's flow lacks a passing run, or when assertions were weakened or deleted since the last pass. Exit 2 means nothing was checked, which is not a failure.",
+   "limits": null,
+   "candidates": [
+    "self-written-evidence-passes-fabrication",
+    "uncapped-stop-guard-looped",
+    "stuck-agent-deleted-tests",
+    "stop-gate-fires-on-questions",
+    "block-stop-once-by-host-flag"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A new guard must name the shipped defect it would have caught.",
+   "quote": "`AGENTS.md` rule 13: a new guard names the shipped defect it would have caught.",
+   "limits": null,
+   "candidates": [
+    "regression-set-by-confirmation",
+    "cheapest-component-ladder",
+    "admit-rule-into-gate-criteria",
+    "exposure-status-per-change",
+    "guard-per-failure-harness-growth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Never assert a duration in tests, since it fails only under load and so only in CI.",
+   "quote": "Rule 15: never assert a duration, because it fails only under load, so only in CI.",
+   "limits": null,
+   "candidates": [
+    "repeat-new-tests-before-merge",
+    "flaky-tests-are-common",
+    "check-new-tests-for-flakiness",
+    "tag-timing-failures-load-bound",
+    "stress-rerun-exposed-known-flakes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

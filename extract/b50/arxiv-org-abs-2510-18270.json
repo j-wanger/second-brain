@@ -1,0 +1,115 @@
+{
+ "source": "notes/items/arxiv-org-abs-2510-18270.md",
+ "in_scope": true,
+ "summary": "Notes on TestPrune, a paper selecting a small issue-relevant regression test subset for coding agents and patch selection.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Pick regression tests for an issue: an LLM localizes suspicious functions and test files, coverage maps lines to tests, then greedy set cover keeps the test covering most uncovered suspicious lines, about 9 tests.",
+   "quote": "take the test covering the most uncovered suspicious lines, repeat. Ties over three go to an LLM. Result: about 9 tests.",
+   "limits": "Coverage runs take about two days for 500 instances; Python only.",
+   "candidates": [
+    "set-cover-suite-reduction",
+    "affected-tests-per-edit-full-suite-at-end",
+    "selection-halved-cost-at-high-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The selected subset is about 9 tests instead of about 10,000, runs in 52 s instead of 23m49s, with precision 0.63 and coverage recall 0.71 against BM25's 0.10 and 0.13.",
+   "quote": "about 9 tests instead of about 10,000, and 52 s instead of 23m49s. Precision 0.63, coverage recall 0.71; BM25 scores 0.10 and 0.13.",
+   "limits": "The $0.02 to $0.05 cost counts LLM calls only.",
+   "candidates": [
+    "set-cover-suite-reduction",
+    "selection-halved-cost-at-high-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In Agentless patch selection, replacing its 79.5 filtered tests with the selected subset adds 2.4 to 4.1% relative; with Otter reproduction tests, 9.4 to 12.9%.",
+   "quote": "In Agentless patch selection, swapping its 79.5 filtered tests for TestPrune's adds 2.4 to 4.1% relative; with Otter reproduction tests, 9.4 to 12.9%.",
+   "limits": "Baseline was 79.5 filtered tests, not the full suite; one run each.",
+   "candidates": [
+    "execution-first-best-of-n",
+    "discriminating-tester-lifts-selection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding a run-tests tool with mandatory runs before any edit and after the patch moved SWE-agent on Lite from 170 to 186 resolved and Trae on Verified from 325 to 351, with cost per instance down 23% and 8%.",
+   "quote": "SWE-agent on Lite goes from 170 to 186 resolved, Trae on Verified from 325 to 351. Cost per instance falls 23% and 8%. One run each, Python only.",
+   "limits": "Baseline had no regression-test tool; the treatment bundles the tool, a mandatory before-and-after run and a ban on manual runs, so it does not show a small set beats the full suite. One run each, Python only.",
+   "candidates": [
+    "affected-tests-per-edit-full-suite-at-end",
+    "agents-seldom-run-right-regressions",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a narrow selected test set, agents lost 8 and 17 issues they had solved before: their selected tests all passed, so they stopped exploring.",
+   "quote": "The agents lost 8 and 17 issues they had solved before. Their selected tests all passed, so they stopped exploring (section 5.3.2).",
+   "limits": null,
+   "candidates": [
+    "selected-tests-passed-full-suite-failed",
+    "tests-pass-gate-runs-suite",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A pass on a narrow selected test set is not done: report it as the impact tests passing, and keep the full CI run and the reviewer as the gate.",
+   "quote": "Treating a green narrow set as done. Reports should say \"impact tests passed\", never \"tests pass\". CI and the reviewer stay the gate.",
+   "limits": "Note's recommendation, not tested.",
+   "candidates": [
+    "tool-output-states-its-limits",
+    "selected-tests-passed-full-suite-failed",
+    "full-suite-once-on-merge-commit",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Have a coding agent run the relevant existing tests before its first edit and after each change, not only when it stops.",
+   "quote": "The new part is timing: the builder runs the impact tests before its first edit and after each commit, not only at stop.",
+   "limits": "Effect unmeasured; inferred small (the paper saw 5 to 10% fewer steps).",
+   "candidates": [
+    "affected-tests-per-edit-full-suite-at-end",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not cut tests because their covered lines are covered by another test: a safety test often covers the same lines as a happy-path test.",
+   "quote": "Coverage redundancy as a diet cut criterion. A safety test often covers the same lines as a happy-path test",
+   "limits": "Note's inference, not measured.",
+   "candidates": [
+    "redundant-means-no-unique-kill",
+    "sole-run-files-before-deleting",
+    "coverage-blind-to-correctness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Existing tests serve as usage examples, since models edit a test better than they write one.",
+   "quote": "Section 4.5 adds a second element: existing tests as usage examples, since models edit a test better than they write one.",
+   "limits": "No numbers given in the note.",
+   "candidates": [
+    "build-on-what-the-workspace-holds",
+    "edit-before-create"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the test runner fail when it collects zero tests, so an empty selection is not read as a pass.",
+   "quote": "The paper's runner fails on \"collected 0 items\"",
+   "limits": null,
+   "candidates": [
+    "collected-equals-executed",
+    "missing-selection-input-is-error",
+    "check-the-scoring-instrument"
+   ]
+  }
+ ],
+ "none_reason": null
+}

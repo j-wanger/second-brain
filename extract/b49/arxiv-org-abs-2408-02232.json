@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2408-02232.md",
+ "in_scope": true,
+ "summary": "SpecRover paper study: extracting intended behavior for code locations and an LLM reviewer judging both patch and reproducer test.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Count a generated reproducer test as reproducing only by a deterministic check: it exits non-zero and stderr contains AssertionError.",
+   "quote": "A test counts as reproducing only if it exits non-zero and stderr contains \"AssertionError\"",
+   "limits": "String match is brittle across languages (note's view).",
+   "candidates": [
+    "confirmed-needs-reproduction",
+    "generated-suites-run-but-rarely-discriminate",
+    "four-cell-test-outcomes",
+    "planted-defects-cite-real-failures",
+    "deterministic-mutant-acceptance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the retrieval agent state the intended behavior of each code snippet it sees given the issue, and pass bug locations to the patcher as (code, intended behavior) pairs.",
+   "quote": "Bug locations go to the patcher as pairs of (code, intended behavior)",
+   "limits": "No ablation removes the summaries alone.",
+   "candidates": [
+    "hide-the-evaluated-design",
+    "must-and-must-not-verifiers",
+    "guard-first-skill-read",
+    "rules-need-conditions-patterns-cannot-encode",
+    "prohibition-prompts-left-hacking"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A reviewer returns two separate verdicts, is the patch correct and is the test correct, each 'no' with analysis and advice routed back to the patcher or reproducer, up to 5 rounds.",
+   "quote": "It returns JSON with two separate yes/no verdicts: is the patch correct, and is the test correct. Each \"no\" carries analysis and advice.",
+   "limits": null,
+   "candidates": [
+    "judge-direction-bias",
+    "harness-and-policy-gains-compound",
+    "prompt-only-witness-reviewer",
+    "hack-judge-too-few-positives",
+    "two-hack-detectors-each-missed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the reviewer the test's output on both the original and the patched program as a before-and-after pair.",
+   "quote": "A before-and-after pair is a cheap, high-signal context element (inferred value; the paper does not ablate it).",
+   "limits": "Not ablated.",
+   "candidates": [
+    "same-commit-group-flake-label",
+    "reviewer-with-execution-fewer-false-alarms",
+    "planted-bug-consistency-gates",
+    "execution-validated-task",
+    "comment-tests-overfit-human-fix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make candidate selection mostly deterministic (reviewer-approved, then majority among regression-passing, LLM only to break ties) and record a fixed reason string per selection.",
+   "quote": "the selection reason as a fixed code string (\"reviewer-approved\", \"majority,multiple-pass-regression\"), which is machine-checkable, not prose.",
+   "limits": null,
+   "candidates": [
+    "replayable-selection-decisions",
+    "one-selection-function-for-preview-and-run",
+    "turn-level-opportunity-verifier",
+    "invalidate-scores-by-evaluator-version",
+    "record-why-each-variant-was-tried"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SpecRover with Claude 3.5 Sonnet reached 31.0% on SWE-bench Lite at $0.65 per issue and 19.3% on full SWE-bench.",
+   "quote": "31.0% on SWE-bench Lite at $0.65 per issue, 19.3% on full SWE-bench.",
+   "limits": "Gain over AutoCodeRover mixes a model change with the new agents; no clean ablation.",
+   "candidates": [
+    "impossible-task-canary",
+    "weakened-tests-hide-planted-bug",
+    "witness-audit-refuted-a-third-of-passes",
+    "trained-verifier-below-pass-at-k",
+    "swe-bench-passes-leak-or-weak"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The LLM reviewer's patch decisions on 119 Lite tasks had accuracy 64.7%, precision 50.0%, recall 61.9%; without regression tests precision dropped only to 48.3%. Half its accepted patches were wrong.",
+   "quote": "Reviewer decisions on 119 Lite tasks with a reproducer: accuracy 64.7%, precision 50.0%, recall 61.9% (Table II).",
+   "limits": "Precision compared against other tools' raw pass@1, which flatters it.",
+   "candidates": [
+    "judge-refused-transcripts",
+    "coverage-scoring-for-reviewers",
+    "review-filter-traded-recall",
+    "rule-match-classifier-overcredited",
+    "comment-leak-hid-equivalence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Only 56 of 93 'resolved' patches matched the developer fix semantically; 37 were overfit to the tests.",
+   "quote": "Only 56 of 93 \"resolved\" patches matched the developer fix semantically.",
+   "limits": null,
+   "candidates": [
+    "generated-test-passes-overfit-patches",
+    "overfit-patches-less-covered",
+    "strengthened-tests-reject-passing-patches",
+    "variant-guided-tests-cut-resolved",
+    "refined-passes-mostly-overfit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Function summaries matched the developer's PR title in 71 of 101 inspected cases, judged by hand.",
+   "quote": "Function summaries matched the developer's PR title in 71 of 101 inspected cases, judged by hand.",
+   "limits": "No ablation removes the function summaries alone.",
+   "candidates": [
+    "names-carry-intent",
+    "runtime-evidence-beat-transcript-detector",
+    "step-accuracy-not-loop-success",
+    "injected-bugs-pass-as-historical",
+    "self-edited-context-results"
+   ]
+  }
+ ]
+}

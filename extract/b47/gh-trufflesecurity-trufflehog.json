@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/gh-trufflesecurity-trufflehog.md",
+ "in_scope": true,
+ "summary": "A study of TruffleHog's secret-detection engine, its credential verification, and defects in its git-hook mode.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Verify each credential hit against the provider's API to turn a noisy regex hit into a fact, but withhold verification when several detectors match one chunk so a secret is not sent to the wrong provider.",
+   "quote": "when several detectors match one chunk, verification is withheld, so a secret is not sent to the wrong provider",
+   "limits": null,
+   "candidates": [
+    "volatile-system-prompt-broke-cache",
+    "command-regex-then-model-confirm",
+    "secret-scanners-mostly-false-alarms",
+    "known-flake-pattern-table",
+    "known-wrong-answers-calibrate-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scan commit text (message, author and committer) as its own unit, not only changed files.",
+   "quote": "each commit also yields one chunk holding author email, committer and message",
+   "limits": null,
+   "candidates": [
+    "guard-blind-to-metadata",
+    "scan-whole-changed-files",
+    "allowlisted-commit-identity",
+    "email-push-block-tip-only",
+    "fatal-and-advisory-leak-scan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detector pipeline: decode chunks (base64, UTF-16, escaped unicode, HTML), run an Aho-Corasick keyword pass to pick candidate detectors, then each detector's prefix-anchored regex.",
+   "quote": "An Aho-Corasick keyword pass (`pkg/engine/ahocorasick`) picks candidate detectors. Each detector runs an RE2 regex in `FromData` and optionally verifies over HTTP.",
+   "limits": null,
+   "candidates": [
+    "injection-detectors-bypassed",
+    "compound-terms-as-phrases",
+    "execution-first-best-of-n",
+    "verdict-parser-grew-per-format",
+    "trajectory-classifiers-failed-silently"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "TruffleHog's auto hook mode overrides result filtering after the engine is built, a dead write, so it still reports and fails on unverified results.",
+   "quote": "The hook-mode results override is a dead write. `main.go` parses `--results` and builds the engine before the override runs.",
+   "limits": "Found by reading, not by running (inferred).",
+   "candidates": [
+    "guard-dead-after-strict-reparse",
+    "precondition-held-in-tool-hook",
+    "reviewed-auto-deletions-still-slipped",
+    "deny-and-continue-with-block-cap",
+    "write-command-plus-diff-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At the pre-push stage, TruffleHog's auto hook mode forces an empty HEAD..HEAD range, so it scans only the index, not the commits being pushed.",
+   "quote": "Auto mode forces HEAD..HEAD, so at push time it scans only the index, not the commits being pushed.",
+   "limits": "Found by reading, not by running (inferred).",
+   "candidates": [
+    "pre-push-range-scan",
+    "prepush-guard-fails-open",
+    "prepush-reads-head-not-pushed-refs",
+    "hook-pins-checker-path",
+    "range-scan-silent-scope-gaps"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A filter combination can silently turn a scanning hook into a pass (verification off plus verified-only results passes every push); a skip must never read as clean, and each pattern class needs a planted positive test.",
+   "quote": "TruffleHog shows how a filter can quietly turn a hook into a pass. nana-pi's rule that a skip never reads as clean is the right guard; give each new pattern class a planted positive case.",
+   "limits": null,
+   "candidates": [
+    "verify-on-stop-veto",
+    "label-sampled-hits-fix-fp-classes",
+    "prepush-reads-head-not-pushed-refs",
+    "settings-call-silently-dropped",
+    "pre-push-range-scan"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not verify secrets in a hook: it needs the network, slows each push, and sends found credentials to provider APIs.",
+   "quote": "Verification needs the network, slows each push, and sends found credentials to provider APIs.",
+   "limits": null,
+   "candidates": [
+    "local-pattern-provider",
+    "local-hook-is-skippable",
+    "guard-the-boundary-out-of-reach",
+    "reviewer-without-secrets",
+    "fixed-note-per-non-evidence-outcome"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "In a repo that agents write, an inline ignore tag is a bypass any agent can type.",
+   "quote": "In a public repo that agents write, an inline ignore tag is a bypass any builder can type.",
+   "limits": null,
+   "candidates": [
+    "filters-carry-inline-tests",
+    "merge-tree-pair-replay",
+    "instruction-file-edit-rules",
+    "visible-bypass",
+    "tag-misses-by-construct"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A hook that depends on an optional external binary either blocks or skips in silence.",
+   "quote": "A hook needing an optional binary either blocks or skips in silence.",
+   "limits": null,
+   "candidates": [
+    "stop-hook-gate-with-release",
+    "subcommand-parser-cut-false-blocks",
+    "secret-hook-blocks-mostly-false-alarms",
+    "text-guard-routed-by-scripts",
+    "uncapped-stop-guard-looped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scan whole blobs of changed files rather than only added lines, which also catches a leak an earlier change let through.",
+   "quote": "Keep whole-blob reads rather than added lines only. Whole blobs also catch a leak an earlier land let through",
+   "limits": "Inferred to be the safer default.",
+   "candidates": [
+    "scan-whole-changed-files",
+    "guard-blind-to-metadata",
+    "diff-coverage",
+    "flag-files-outside-target-paths",
+    "diff-filter-scope"
+   ]
+  }
+ ],
+ "none_reason": null
+}

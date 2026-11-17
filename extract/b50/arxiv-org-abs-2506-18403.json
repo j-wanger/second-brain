@@ -1,0 +1,62 @@
+{
+ "source": "notes/items/arxiv-org-abs-2506-18403.md",
+ "in_scope": true,
+ "summary": "Study of the Debugging Decay Index paper, which fits exponential decay to debugging-loop effectiveness and tests a history reset (fresh start) at the decay point.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Debugging effectiveness decays over repeated feedback attempts in one conversation; at some point clearing history and restarting from the original problem beats continuing.",
+   "quote": "Their second aim was to show that a history reset at that point recovers accuracy within the same budget.",
+   "limits": null,
+   "candidates": [
+    "own-unchecked-output-compounds",
+    "spend-before-the-run",
+    "retry-only-on-the-cause",
+    "fresh-from-description-operator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fresh start: after N failed debug attempts, clear all conversation history and restart with only the original problem statement, keeping the total attempt budget fixed.",
+   "quote": "It restarts with the original problem statement only, so no failed code and no error text carry over. The total budget stays at 6 attempts (one initial plus five debug turns).",
+   "limits": null,
+   "candidates": [
+    "fresh-from-description-operator",
+    "own-unchecked-output-compounds",
+    "replay-recorded-attempts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fresh starts on HumanEval raised weak models (llama3.1:8b 72.6 to 82.3, deepseek-coder-v2 84.1 to 92.1, mistral 54.3 to 62.8) but strong models moved only 0.6-3 points, and codestral and devstral got worse at θ=50.",
+   "quote": "The strong models move by 0.6–3 points, which is 1–5 problems. codestral at θ=50 (89.0→88.4) and devstral at θ=50 (94.5→93.9) got worse.",
+   "limits": "HumanEval only, 9 models tested, no seeds, intervals or significance tests.",
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "multi-agent-helped-only-weak-model",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fresh starts used similar or fewer tokens than continuous debugging, for example 108k to 89k on deepseek-coder-v2.",
+   "quote": "Token use was similar or lower, for example 108k→89k on deepseek-coder-v2.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "own-unchecked-output-compounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure debugging stuckness by logging the attempt index at which each task first passes, rather than only pass@1.",
+   "quote": "Logging the attempt index at which each holdout first passes lets us fit the same curve per model and per gene.",
+   "limits": "Owner's proposal, inferred.",
+   "candidates": [
+    "count-feedback-rounds",
+    "first-attempt-and-twin-runs"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -12,8 +12,8 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - check-new-tests-for-flakiness
 - checker-sees-intent-not-code
 - completeness-query-before-work
-- flaky-results-mislead-agents
 - debug-from-runtime-facts
+- flaky-results-mislead-agents
 - grade-by-world-evidence
 - grader-surfaces-uncertainty
 - green-steps-or-the-agent-cheats

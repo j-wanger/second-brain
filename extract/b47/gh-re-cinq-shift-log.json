@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/gh-re-cinq-shift-log.md",
+ "in_scope": true,
+ "summary": "A read-only study of shift-log, a Go CLI that stores the agent conversation behind each commit as a git note and syncs it.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Attach the agent transcript that produced each commit to that commit (git notes with session id, model, token counts), keeping the tree clean and sharing via push and pull.",
+   "quote": "The tool attaches the agent conversation that produced each commit to that commit. It keeps the tree and `git log` clean, and teammates share the notes through normal push and pull.",
+   "limits": null,
+   "candidates": [
+    "summary-plus-link-trailer",
+    "cited-events-and-vote-quorum",
+    "keep-change-trajectory-with-inverses",
+    "judge-marker-forgery-fixed",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store merged records one JSON object per line and fetch into a tracking ref before merging, so a line-sorting union merge keeps every record parseable.",
+   "quote": "store one JSON object per line. Then a `cat_sort_uniq` merge only reorders whole records and stays parseable. Fetch into a tracking ref and merge, as shiftlog does; never fetch straight into the live ref.",
+   "limits": "Indented-JSON breakage inferred from git docs, not run.",
+   "candidates": [
+    "validated-write-requests",
+    "parallel-tasks-collide-in-shared-files",
+    "hash-tree-per-action",
+    "per-check-run-log",
+    "records-in-ci-data-built-on-read"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A pre-push hook that runs its own nested push with --no-verify skips every other pre-push hook, so a leak-scanning hook never sees that push.",
+   "quote": "A nested `git push --no-verify` inside pre-push skips every other pre-push hook. Our leak hook would never see the notes push.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "hook-install-doctor",
+    "path-shim-command-check",
+    "guard-per-failure-harness-growth",
+    "one-compliance-one-violation-test"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The tool automatically pushes full unredacted transcripts and absolute project paths to the remote, where notes are publicly fetchable: an identity and data leak path.",
+   "quote": "shiftlog writes the absolute project path, which carries the home folder name, and full unredacted transcripts. It pushes them automatically.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "guard-blind-to-metadata",
+    "per-commit-walk-not-net-diff",
+    "malware-drove-installed-agent-clis",
+    "canary-secrets-in-agent-container"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Install into shared hook files as a marked start/end section appended beside other hooks, and on removal cut only that section.",
+   "quote": "`internal/git/hooks.go` appends a marked section (`# shiftlog-managed start` / `end`) to four hooks.",
+   "limits": null,
+   "candidates": [
+    "status-signals-labelled-by-source",
+    "hook-install-doctor",
+    "hook-pins-checker-path",
+    "self-checklist-marked-departures-compliant",
+    "worktree-hook-never-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-attach records orphaned by rebase by matching patch-ids, copying rather than deleting, and reporting unmatched ones.",
+   "quote": "The first candidate with a matching patch-id gets `git notes copy -f`. The old note stays; unmatched ones are reported, never deleted.",
+   "limits": "Squash merges are unsupported; per-commit process starts are costly.",
+   "candidates": [
+    "checksum-caught-replay-mismatch",
+    "test-rebased-head-in-runner",
+    "pre-push-range-scan",
+    "first-match-regex-misclassified-failure",
+    "unsaved-exit-status-voided-records"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/heal-dev-benchmark.md",
+ "in_scope": true,
+ "summary": "Vendor benchmark replaying 236 real PRs to compare AI PR reviewers against runtime bug hunting, plus a summary of the companion harness article.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Replaying 236 real PRs, 141 of 202 user-facing defects the PRs introduced were found by no AI reviewer bot (70%); the missed share ranged 58% to 100% per product.",
+   "quote": "Headline: 141 of 202 user-facing defects that replayed PRs introduced were found by no bot (70%). The missed share ranged from 58% (Product B) to 100% (Infisical).",
+   "limits": "Vendor-run; bots on default settings with no brief; LLM judge matching with no agreement figure; bot flags never checked for validity; uneven comparison (whole product vs diff).",
+   "candidates": [
+    "blocks-without-the-right-target",
+    "undetected-mutants-mostly-real",
+    "search-share-overstated-by-label",
+    "swallowed-exception-voided-check",
+    "review-gate-cost-without-defect-count"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stacking default-config AI reviewers added little: on one product 24% alone, 29% with a second, 30% with a third; the other four products gained nothing from a second or third bot.",
+   "quote": "on Product A, cubic alone found 24%, adding Greptile gave 29%, and adding CodeRabbit gave 30%. The other four products gained nothing from a second or third bot.",
+   "limits": "Default-config bots only; runtime-proven defects only; says nothing about briefed reviewers or static issues such as contract drift.",
+   "candidates": [
+    "personal-config-tax",
+    "pooled-model-suites-added-little",
+    "setup-context-past-32k-looped",
+    "verifier-free-harness-edits-gained",
+    "one-restatement-helps-more-do-not"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 1,003 distinct reviewer-bot flags, 654 were in files runtime testing does not exercise (CI config, migrations, scripts, tests), 202 were unverified, and 47 matched runtime-proven defects.",
+   "quote": "of 1,003 distinct bot flags, 654 sat in files Heal does not read (CI config, migrations, scripts, tests), 202 were unverified flags on code Heal tests, and 47 matched Heal.",
+   "limits": "Bot flag validity never checked.",
+   "candidates": [
+    "flag-files-outside-target-paths",
+    "suite-passed-with-guard-removed",
+    "unenforced-test-convention-partial",
+    "harnesses-moving-policy-into-hooks",
+    "reviewer-without-secrets"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Static reading of a diff cannot prove runtime behaviour; extra verification spend goes to running the changed thing on real input, not to another reviewer.",
+   "quote": "Where extra spend goes: into running the changed thing on a real input, not another reader.",
+   "limits": null,
+   "candidates": [
+    "reward-similarity-to-real-bugs",
+    "skills-fix-execution-not-logic",
+    "flag-new-uses-of-removed",
+    "exposure-proof-before-adoption",
+    "diff-references-for-spec-gaps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Proving each candidate defect with a failing test filters heavily: 1,170 candidates to 280 reproduced to 151 filed.",
+   "quote": "Each filed defect carries a failing test. Product A's funnel ran from 1,170 candidates to 280 reproduced to 151 filed.",
+   "limits": "One product, vendor-reported.",
+   "candidates": [
+    "separate-call-validates-candidates",
+    "statement-removal-rediscovered-test-bugs",
+    "metadata-filters-abstain-before-agent",
+    "pareto-parent-selection",
+    "incomplete-candidate-blocks-batch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sort escaped bugs by the cheapest local check that would have caught each; add a fast check only for a class that shows up more than once.",
+   "quote": "Heal sorted its own 29 escaped bugs from 90 days by the cheapest local check that would have caught each.",
+   "limits": null,
+   "candidates": [
+    "replayed-failure-fixture",
+    "calibration-caught-fake-agent-differences",
+    "fault-first-test-generation",
+    "shadow-full-suite-for-selector",
+    "one-gate-two-callers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 29 escaped bugs over 90 days, the cheapest catching check was: 10 product running, 6 integration, 5 unit, 2 replay, 6 none.",
+   "quote": "The split was 10 with the product running, 6 integration, 5 unit, 2 replay, and 6 none.",
+   "limits": "One company's 90 days.",
+   "candidates": [
+    "no-effort-not-cheapest",
+    "three-check-tiers-with-revert",
+    "flaky-tests-hid-product-bugs",
+    "passing-llm-assertions-weak-kill",
+    "docs-disagree-with-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A referee re-runs every check itself instead of trusting the agent's report of its results.",
+   "quote": "a referee re-runs every check instead of trusting the agent's report.",
+   "limits": null,
+   "candidates": [
+    "hand-audit-automatic-matcher",
+    "tests-pass-gate-runs-suite",
+    "hand-label-before-trusting-classifier",
+    "replay-fidelity-check",
+    "final-report-claims-compliance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A replay adapter plays back a recorded model run so harness changes can be tested at no model cost.",
+   "quote": "A replay adapter (`HEAL_REPLAY=<recording>`) plays a recorded model run at $0 cost.",
+   "limits": null,
+   "candidates": [
+    "replay-trace-behaviour-oracle",
+    "effort-laddering",
+    "ci-router-bugs-all-under-tested",
+    "score-cache-keyed-by-context",
+    "replay-code-diff-to-score-test-selector"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents fixed 8 to 10% of real bugs from source alone, but 20 to 28% when the product was running and available to them.",
+   "quote": "agents fixed 8 to 10% of real bugs from source alone. With the product running, they fixed 20 to 28%.",
+   "limits": "Small sample, one model, vendor-reported.",
+   "candidates": [
+    "flaky-tests-hid-product-bugs",
+    "harvest-wrong-outputs-as-bugs",
+    "real-bug-anchor-steered-repair",
+    "test-only-bug-generation-drifts",
+    "llm-mutants-realistic-but-less-valid"
+   ]
+  }
+ ],
+ "none_reason": null
+}

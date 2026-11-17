@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/arxiv-org-abs-2508-21433.md",
+ "in_scope": true,
+ "summary": "Study of a JetBrains paper showing simple observation masking of old tool output matches LLM summarization for coding-agent context management at lower cost.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Simple deterministic masking of old tool outputs manages agent context as well as LLM summarization, at lower cost; complex context machinery is not required.",
+   "quote": "The authors asked whether that extra machinery buys anything over just dropping old tool output.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "deterministic-baseline-first",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Observation masking: keep all reasoning and action messages, keep the task statement, and replace tool outputs older than the last M turns with an explicit placeholder.",
+   "quote": "rewrites older ones to `Old environment output: (K lines omitted)`.",
+   "limits": null,
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "keep-loaded-context-small",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-bench Verified (500 instances, five model setups), masking and summarization both cut cost about 50% versus raw in four of five setups, masking cheapest in four; solve rates within about one point.",
+   "quote": "Masking and summary both cut cost about 50% versus raw in four of five setups. Masking was cheapest in four of five.",
+   "limits": "Exception: Gemini Flash thinking, where masking 36.4% and summary 31.4% both lost to raw 40.4%.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "cost-beside-accuracy",
+    "controller-cut-cost-held-pass",
+    "pruned-waste-kept-solve-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Context management is not free in every setup: on Gemini Flash thinking both masking (36.4%) and summary (31.4%) lost to raw context (40.4%).",
+   "quote": "except Gemini Flash thinking, where masking scored 36.4% and summary 31.4%. Both lost to raw (40.4%) there, so management is not free in every setup.",
+   "limits": null,
+   "candidates": [
+    "learn-the-context-policy",
+    "memory-strategy-ranking-flips-by-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM summaries lengthened runs (Gemini Flash 52 turns with summary vs 44 with masking), possibly by hiding failure signals; summary calls cost up to 7.2% of instance cost with little cache reuse.",
+   "quote": "Gemini Flash averaged 52 turns with summary against 44 with masking. The authors guess summaries hide failure signals; this is untested.",
+   "limits": "Mechanism untested.",
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "summary-plus-history-pointer",
+    "tokens-track-turns"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The masking window is scaffold-specific: reusing SWE-agent's M=10 on OpenHands degraded drastically because OpenHands keeps retry turns; tuned M=58 matched.",
+   "quote": "Reusing SWE-agent's M=10 on OpenHands degraded \"drastically\", because OpenHands keeps retry turns. After tuning (M=58), results matched.",
+   "limits": null,
+   "candidates": [
+    "learn-the-context-policy",
+    "scaffolding-expires-with-the-model",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mask in steps (polling) rather than every turn so the prompt cache is not broken each turn.",
+   "quote": "A `polling` option masks in steps so the prompt cache is not broken every turn.",
+   "limits": null,
+   "candidates": [
+    "prefix-cache-expires-after-idle-gaps",
+    "cache-was-most-of-the-bill",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A hybrid of masking early and summarizing late was 7% cheaper than masking alone on 50 instances with one model; naive hybrid settings made cost worse.",
+   "quote": "It was 7% cheaper than masking alone on a 50-instance slice with one model. Naive hybrid settings made cost worse.",
+   "limits": "50 instances, one model.",
+   "candidates": [
+    "learn-the-context-policy",
+    "threshold-triggered-compression"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Most coding-agent trajectory tokens are tool output (file dumps, test logs), not the agent's reasoning.",
+   "quote": "most of the tokens are tool output (file dumps, test logs), not the agent's reasoning (paper Fig. 1).",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "truncate-old-output-with-rerun-marker"
+   ]
+  }
+ ],
+ "none_reason": null
+}

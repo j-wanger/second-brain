@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/research-google-pubs-de-flake-your-tests-automatically-locating-root-causes-of-f.md",
+ "in_scope": true,
+ "summary": "A note on Google's Flakiness Debugger paper (ICSME 2020), which locates flaky-test root causes by the first divergence between failing and passing traces.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Retrying flaky tests and passing them when one run passes wastes machines and can hide real failures; aim to fix flakes in source instead.",
+   "quote": "The authors say this wastes machines and can hide real failures.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "fix-the-flaky-head"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pair each failing execution trace with the passing trace sharing its longest common prefix, and report the shared lines plus the first differing lines; drop later differences.",
+   "quote": "Each failing execution trace is paired with the passing trace sharing its longest common prefix. The report shows the shared lines and the first differing lines.",
+   "limits": "Needs a tracer, 50 runs per test, a capped trace size; skips tests with flakiness score below 0.1; C++ and Java, short tests only.",
+   "candidates": [
+    "label-first-unrecoverable-step",
+    "localize-the-edit-site"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The first-divergence report was judged useful for 68 of 83 already-fixed historical flaky issues (82%); 11 of the 15 useless reports were tests killed by a time limit.",
+   "quote": "The 82% is 68 of 83 already-fixed historical issues.",
+   "limits": "Pre-selected, already-fixed, short tests; two judges disagreed on 7; on time-limit kills the divergence point was effectively random; the 428 projects are a later adoption count, not the accuracy sample.",
+   "candidates": [
+    "label-first-unrecoverable-step",
+    "wait-on-the-condition-not-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Developers found a ranked list of suspicious lines confusing, so the tool switched to reporting one first divergence point.",
+   "quote": "Developers found the ranked list confusing, so the authors switched to the single first divergence point.",
+   "limits": "An anecdote with no numbers.",
+   "candidates": [
+    "label-first-unrecoverable-step",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Flake notices attached to code review of 8,182 changes were opened 6.12% of the time; developers said the flake was unrelated to their change and fix flakes in set-aside time.",
+   "quote": "Code-review notices on 8,182 changes were opened 6.12% of the time.",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "fix-the-flaky-head"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Root-cause comments posted on 300 existing flake issues preceded 166 fixes.",
+   "quote": "Comments on 300 existing flake issues preceded 166 fixes, with no control group.",
+   "limits": "No control group.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "fix-the-flaky-head"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The first divergence point often marks the symptom; the fix can belong elsewhere, such as a timeout constant.",
+   "quote": "Some reports pointed at the symptom, while the fix belonged elsewhere, such as a timeout constant.",
+   "limits": "No count given.",
+   "candidates": [
+    "localize-the-edit-site",
+    "label-first-unrecoverable-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A green rerun at the same commit gives the failing and passing pair a divergence diff needs; keep the run id and both attempts' logs in the flake record before logs expire.",
+   "quote": "A green re-run at the same commit gives exactly the pass/fail pair FD needed 50 runs to get.",
+   "limits": "Note author's adaptation, not from the paper.",
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "three-outcome-flake-record",
+    "fix-the-flaky-head"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Name the flake type in words in the report, such as 'RPC timing out'; developers asked for it.",
+   "quote": "Developers asked for the flake type in words, such as \"RPC timing out\", and for automatic fixes.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure"
+   ]
+  }
+ ],
+ "none_reason": null
+}

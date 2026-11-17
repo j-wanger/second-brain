@@ -1,0 +1,183 @@
+{
+ "source": "notes/items/anthropic-com-engineering-harness-design-long-running-apps.md",
+ "in_scope": true,
+ "summary": "Study note on Anthropic's planner-generator-evaluator harness for building whole apps autonomously, with sprint contracts, evaluator tuning and removal ablations.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Sonnet 4.5 showed context anxiety, wrapping up work early as it neared its believed context limit; compaction did not cure it, so resets were needed; Opus 4.5 largely removed the behavior.",
+   "quote": "For Sonnet 4.5 compaction did not cure context anxiety, so resets were needed.",
+   "limits": "Qualitative; model-specific and changed between versions.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "cue-once-requirements-lost-in-compaction",
+    "critic-flips-below-random-on-new-model",
+    "self-injected-compaction-summaries"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Every harness component encodes an assumption about what the model cannot do alone; re-test each by removing it whenever the model changes.",
+   "quote": "test each part by removing it when the model changes.",
+   "limits": null,
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "ablation-ladder",
+    "verifier-follows-tool-text",
+    "harness-component-gains-not-additive",
+    "one-component-edit-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have a planner expand a short prompt into an ambitious product spec but avoid fine technical detail, so planner errors do not cascade into implementation.",
+   "quote": "it is told to be ambitious on scope but to avoid fine technical detail, so its errors do not cascade.",
+   "limits": null,
+   "candidates": [
+    "refine-to-green-overfits",
+    "generated-statements-leaked-fix",
+    "hidden-body-placeholders",
+    "gate-reading-flat-while-error-rose"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The evaluator drives the running app through a browser automation tool and checks UI, API and database state, filing bugs, rather than reading code.",
+   "quote": "An evaluator drives the running app through Playwright MCP, checks UI, API and database state, and files bugs.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "evaluator-agent-read-not-ran",
+    "null-and-tamper-agent-floor",
+    "oracle-mutated-state-graded-reference"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluator scores several criteria each with a hard threshold; any score below threshold fails the sprint and returns detailed feedback to the generator.",
+   "quote": "Any score under its threshold fails the sprint and sends detailed feedback back.",
+   "limits": null,
+   "candidates": [
+    "score-ratchet-against-base",
+    "metric-returns-feedback",
+    "performance-profile-and-improvement-probability"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sprint contract: before coding, the generator proposes what done means and how it will be checked; the evaluator reviews and they iterate via files until they agree.",
+   "quote": "Before coding, the generator proposes what \"done\" means and how it will be checked; the evaluator reviews it and they iterate until they agree.",
+   "limits": null,
+   "candidates": [
+    "fixed-shape-task-summary",
+    "bind-frozen-harness-to-hashes",
+    "dry-run-overlay-drift-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An untuned model evaluator found real issues then talked itself into deciding they did not matter, and tested shallowly.",
+   "quote": "Out of the box the evaluator found real issues, then \"talk[ed] itself into deciding they weren't a big deal\", and tested shallowly.",
+   "limits": "Observed qualitatively; no counts.",
+   "candidates": [
+    "test-model-output-readers-with-real-shapes",
+    "failing-runs-spend-more",
+    "survivor-effect-at-check-time",
+    "hacks-through-reachable-scorer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tune a model evaluator by reading its logs, locating where its judgments diverge from a human's, and editing its prompt; repeat.",
+   "quote": "read its logs, find where its judgment diverged from the author's, edit its prompt.",
+   "limits": null,
+   "candidates": [
+    "find-ambiguity-by-divergent-readings",
+    "dont-edit-tests-prompt-ignored",
+    "score-cache-keyed-by-context",
+    "contrastive-spec-repair"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Claim that tuning a standalone skeptical evaluator is far more tractable than making a generator self-critical.",
+   "quote": "The post says tuning a standalone skeptical evaluator is \"far more tractable\" than making a generator self-critical.",
+   "limits": "That claim rests on the author's experience, not a measured comparison.",
+   "candidates": [
+    "independent-verifier",
+    "evaluator-agent-read-not-ran",
+    "judges-favor-own-output",
+    "check-edit-boundary-on-real-diff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retro game maker on Opus 4.5: solo 20 min, $9, play mode unresponsive; full harness 6 h, $200, playable.",
+   "quote": "Retro game maker on Opus 4.5: solo 20 min, $9, and play mode did not respond to input; full harness 6 h, $200, playable.",
+   "limits": "One run per condition; no variance reported.",
+   "candidates": [
+    "blind-spot-grows-with-maker",
+    "tag-claims-untrusted-facts-harness",
+    "self-written-lessons-rarely-change-behavior"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "DAW build on Opus 4.6 with simplified harness took 3 h 50 min and $124.70; three QA passes cost $10.39 total and caught undraggable clips, stubbed recording and missing effect editors.",
+   "quote": "DAW on Opus 4.6 with a simplified harness: 3 h 50 min, $124.70; the three QA passes cost $10.39 in total and caught undraggable clips, stubbed recording and missing effect editors.",
+   "limits": "One run per condition; no variance reported.",
+   "candidates": [
+    "missing-stays-null",
+    "cost-per-correct-result",
+    "targeted-retries-caught-more-flakes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removal ablation on Opus 4.6: sprints dropped; planner kept because without it the generator under-scoped; evaluator reduced to one end-of-run pass, worth it when the task exceeds solo reliability.",
+   "quote": "Planner kept, because without it the generator under-scoped.",
+   "limits": "Single runs; Claude models; taste-heavy apps.",
+   "candidates": [
+    "typed-moves-kept-retention",
+    "evaluator-agent-read-not-ran",
+    "passing-llm-assertions-weak-kill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Context reset: start a fresh agent with a structured handoff instead of compacting in place.",
+   "quote": "A reset starts a fresh agent with a structured handoff; compaction summarizes in place.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "fresh-session-from-gathered-file",
+    "compaction-reinjects-user-messages",
+    "bounded-resume-packet"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents marked features done without running end-to-end tests.",
+   "quote": "It found that agents marked features done without end-to-end tests.",
+   "limits": "Qualitative observation from the earlier post.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "randomize-and-rerun-each-in-ci",
+    "affected-tests-per-edit-full-suite-at-end",
+    "declared-skip-not-early-return"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A bug a tester has filed stays open until a test shows it fixed; the tester cannot later wave it through.",
+   "quote": "If we build one, its \"bug found\" must stay found until a test shows it fixed.",
+   "limits": "Note's recommendation, unmeasured.",
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "entry-propagation-recovery",
+    "stop-gate-fires-on-questions",
+    "check-wording-caused-complaints"
+   ]
+  }
+ ]
+}

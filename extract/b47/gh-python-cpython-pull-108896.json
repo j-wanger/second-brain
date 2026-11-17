@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/gh-python-cpython-pull-108896.md",
+ "in_scope": true,
+ "summary": "A study of CPython's regrtest PR that gives 'failed, then passed on re-run' its own exit code and state, read with its re-run design.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Give 'failed then passed on re-run' its own named outcome beside pass and fail, with fixed precedence so a real failure or cancelled run outranks the flake label.",
+   "quote": "three named outcomes, green, green after re-run, and red, with a fixed precedence. A real failure or a cancelled run outranks the flake label.",
+   "limits": null,
+   "candidates": [
+    "rerun-and-env-change-states",
+    "wrong-fix-failed-the-streak",
+    "rate-filter-hid-test-state-changes",
+    "store-only-proven-flaky-symptoms",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Copy the first attempt's failures into a separate list before the re-run clears them, so a green re-run cannot hide which tests failed first.",
+   "quote": "`TestResults.prepare_rerun` copies the first-run failures into `rerun_bad`. Then it clears `bad` and `env_changed`.",
+   "limits": null,
+   "candidates": [
+    "three-outcome-flake-record",
+    "retry-ten-times-to-label-flakes",
+    "first-attempt-green-rate",
+    "fixed-parent-accumulated-feedback",
+    "small-ci-flake-long-tail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-run failed tests once, in fresh subprocesses with one worker, because re-running in the main process lost the final report when a test crashed or hung.",
+   "quote": "Re-running in the main process lost the final report whenever a test crashed or hung.",
+   "limits": null,
+   "candidates": [
+    "reverse-apply-agent-tests",
+    "repeat-and-shuffle-suite",
+    "rerun-and-env-change-states",
+    "replay-passed-tests-as-noops",
+    "rerun-kind-not-count"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Bound automatic test re-runs to one; repeated retries let a real defect pass by chance.",
+   "quote": "More than one re-run. CPython re-runs once. Repeated retries let a real defect pass by chance.",
+   "limits": null,
+   "candidates": [
+    "deterministic-mutant-acceptance",
+    "defaulting-judge-passed-baselines",
+    "two-se-gate-passes-real-drops",
+    "audit-tasks-by-defect-class",
+    "feedback-raises-gaming"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "CPython's own CI re-runs failures but leaves the strict flag off, so a flaky pass exits 0 and survives only in one run's log: an unrecorded flake.",
+   "quote": "So in CPython's CI a flaky pass exits 0. It survives only in that run's log.",
+   "limits": null,
+   "candidates": [
+    "replay-passed-tests-as-noops",
+    "records-in-ci-data-built-on-read",
+    "rerun-failures-on-same-code",
+    "log-regexes-classified-a-third",
+    "isolation-hides-flakes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each generated test twice before grading; a changed outcome marks the test flaky, which would otherwise read as a false failure.",
+   "quote": "run each generated test file twice before grading. A changed outcome marks a flaky test, which would otherwise read as a false failure.",
+   "limits": "Proposed by the note, not measured.",
+   "candidates": [
+    "filter-suite-before-mutation-score",
+    "check-new-tests-for-flakiness",
+    "drop-tests-flipping-on-reference",
+    "polarity-and-determinism-gate",
+    "dedupe-assertions-by-ast"
+   ]
+  }
+ ],
+ "none_reason": null
+}

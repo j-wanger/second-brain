@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-17037.md",
+ "in_scope": true,
+ "summary": "Notes on Wink (Meta), a production system that detects coding-agent misbehavior mid-run and injects corrective guidance, with prevalence data and an A/B test.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On about 42.9k production coding-agent trajectories: did-not-follow-instructions 16%, tool call failure 14%, unrequested changes 6.6%, loops 5.2%, any misbehavior 29%.",
+   "quote": "On ~42.9k sampled production trajectories: DNF 16%, Tool Call Failure 14%, Unrequested Changes 6.6%, loops 5.2%, any 29%.",
+   "limits": "Labels from LLM classifiers with an 80% precision bar.",
+   "candidates": [
+    "constraint-violation-top-visible-failure",
+    "restraint-needs-a-missing-permission",
+    "repeated-calls-predict-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A newer model (Opus 4.5) cut specification drift versus Sonnet 4.5 but looped more, with tool failures unchanged; newer models do not remove misbehavior.",
+   "quote": "Opus 4.5 cut spec drift versus Sonnet 4.5 but had more loops; tool failures unchanged. Newer models do not remove the problem.",
+   "limits": null,
+   "candidates": [
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every k steps fire an async observer that classifies the trajectory against a misbehavior taxonomy; when its result is ready after an agent action, inject category-specific DOs and DON'Ts as a hidden system reminder, never blocking the loop.",
+   "quote": "After each agent action the harness checks whether an observer result is ready. If so, it injects the guidance inside `<system-reminder>` tags. The user never sees it. The main loop never blocks.",
+   "limits": null,
+   "candidates": [
+    "event-driven-capped-reminders",
+    "enforce-advice-at-action-points",
+    "judge-run-monitors-within-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mid-run correction lowered the misbehavior rate from 18.6% to 15.1% (significant) in a shadow run; in a 15-day A/B, tool failures 5.29% to 5.07%, tokens -5.3%, engineer interventions -4.2%, time -4.3% (not significant).",
+   "quote": "misbehavior rate 18.6% vs 15.1%, significant. A/B: tool call failure rate 5.29% to 5.07%, tokens per session -5.3%, engineer interventions per session -4.2%, execution time -4.3% (not significant).",
+   "limits": "A/B effects are small (about 4-5%).",
+   "candidates": [
+    "event-driven-capped-reminders",
+    "restatement-and-monitor-barely-help",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After an intervention, 91% of runs recovered with one intervention and 79% with several, judged by an LLM over the next 15 steps.",
+   "quote": "91% recovery with one intervention, 79% with several.",
+   "limits": "Judge precision 85.7% on only tens of hand-checked cases; recovered means the misbehavior did not recur, not task success.",
+   "candidates": [
+    "audit-judge-against-humans",
+    "event-driven-capped-reminders"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Recoveries came mostly from loop breaks (39%), restating the task with an updated plan (26%), \"don't overdo it\" (17%) and correct tool arguments (17%); the largest failure was the agent ignoring the guidance (37%).",
+   "quote": "recoveries were mostly loop breaks (39%), restating the original task with an updated plan (26%), \"don't overdo it\" (17%), correct tool arguments (17%). Failures: agent ignored the guidance (37%)",
+   "limits": "Other failures: premature termination 22%, tool or IDE breakage 19%, merge conflicts 11%, false negatives 11%.",
+   "candidates": [
+    "one-restatement-helps-more-do-not",
+    "enforce-advice-at-action-points",
+    "in-session-loop-removal-raised-breaks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Late nudges were often redundant because the agent had already recovered, and spec-drift nudges sometimes made the agent stop and ask the user, adding turns.",
+   "quote": "late nudges were often redundant because the agent had already recovered. Spec-drift nudges sometimes made the agent stop and ask the user, adding turns.",
+   "limits": null,
+   "candidates": [
+    "event-driven-capped-reminders",
+    "stop-gate-fires-on-questions",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fire corrective reminders deterministically on the event itself (same tool call with same arguments 3 times, repeated edits to one file, a tool error not followed by a changed call) instead of an LLM observer.",
+   "quote": "the cheap version is deterministic triggers, not an LLM observer: (a) same tool call with same arguments 3 times",
+   "limits": "Note's inference; untested.",
+   "candidates": [
+    "mechanical-repeat-detection",
+    "event-driven-capped-reminders",
+    "deterministic-baseline-first",
+    "repeated-calls-predict-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a misbehavior taxonomy bottom-up from user-disliked trajectories, then one few-shot binary LLM classifier per category held to an 80% precision bar.",
+   "quote": "one LLM binary classifier per category, few-shot with real user complaints, precision bar 80%",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "taxonomy-checklist-for-judge"
+   ]
+  }
+ ],
+ "none_reason": null
+}

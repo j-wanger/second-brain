@@ -1,0 +1,183 @@
+{
+ "source": "notes/items/anthropic-com-engineering-writing-tools-for-agents.md",
+ "in_scope": true,
+ "summary": "Study note on Anthropic's post on designing agent tools by evaluation, with its tool-evaluation cookbook and SWE-bench minimal scaffold.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Treat a tool's name, description and output shape as context for the agent and tune them by evaluation on held-out tasks while reading transcripts, not by a style guide.",
+   "quote": "treat a tool's name, description and output shape as context, and tune them by evaluation on held-out tasks, reading transcripts.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "agent-output-is-hostile-at-copy-out",
+    "transcript-monitors-miss-cheats",
+    "routing-description-train-split",
+    "validate-copy-out-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate tools on realistic multi-step tasks each with a verifiable outcome; single lookups with the answer spelled out are weak tasks.",
+   "quote": "Build a prototype, then evaluate on realistic multi-step tasks, each with a verifiable outcome.",
+   "limits": null,
+   "candidates": [
+    "multi-agent-helped-only-weak-model",
+    "watched-honeypot-folder",
+    "chained-tasks-dropped-pass-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log accuracy, tool calls, tool errors, tokens and runtime per task; redundant calls signal bad pagination or limits, repeated invalid-parameter errors signal bad descriptions.",
+   "quote": "Redundant calls point to bad pagination or limits; repeated invalid-parameter errors point to bad descriptions.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "tool-descriptions-on-demand-cut-tokens",
+    "normalize-per-task-deviation",
+    "tool-error-circuit-breaker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tools refined by an agent from transcripts beat human-written tools on held-out sets for internal Slack and Asana servers.",
+   "quote": "The post says agent-refined tools beat human-written ones on held-out sets for internal Slack and Asana servers.",
+   "limits": "It gives charts, not numbers in the text.",
+   "candidates": [
+    "searched-designs-beat-hand-designs",
+    "population-evidence-beat-parent-only",
+    "watched-honeypot-folder"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Offer fewer, consolidated tools with distinct purposes rather than many overlapping API-style ones; overlap distracts the agent.",
+   "quote": "Distinct purposes; overlap distracts.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "model-clustering-rounds",
+    "fewer-tools-same-model-faster",
+    "style-prose-worse-than-tool"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tool namespacing as prefix versus suffix changed results, and the better choice differed by model.",
+   "quote": "Prefix versus suffix changed results and differed by model, so test it.",
+   "limits": "No numbers given.",
+   "candidates": [
+    "long-prompt-worth-less-on-stronger-model",
+    "criteria-order-changed-half-the-answers",
+    "check-posterior-ranked-wrong-outputs-better"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Returning names or small 0-indexed IDs instead of UUIDs reduced hallucinations in retrieval.",
+   "quote": "Resolving UUIDs to names or small 0-indexed IDs reduced hallucinations in retrieval.",
+   "limits": "No numbers given.",
+   "candidates": [
+    "short-id-aliasing",
+    "inline-text-cut-file-reads",
+    "scripts-summarize-logs-for-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give tools a response_format enum (concise or detailed); in the example detailed output was 206 tokens versus 72 concise.",
+   "quote": "A `response_format` enum (concise or detailed). Their example: 206 tokens detailed versus 72 concise.",
+   "limits": "Single example.",
+   "candidates": [
+    "test-model-output-readers-with-real-shapes",
+    "judge-missed-identical-repeat",
+    "byte-savings-not-dollar-savings",
+    "json-format-reask-rare"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Paginate, filter and truncate tool output with defaults (Claude Code caps at 25,000 tokens), and when truncating tell the agent what to do next.",
+   "quote": "Claude Code caps a tool response at 25,000 tokens. When truncating, tell the agent what to do next.",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "truncate-old-output-with-rerun-marker",
+    "bounded-resume-packet",
+    "blind-retries-of-stalled-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool errors should be actionable: show the correct input format rather than a traceback or code.",
+   "quote": "Actionable errors: show the correct input format, not a traceback or code.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "review-checks-correctness-not-need",
+    "answers-code-reads-go-through-typed-tools",
+    "probe-text-then-check-behaviour",
+    "skill-judge-failed-own-format",
+    "prompt-search-moves-only-format-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write tool descriptions as if onboarding a new hire, use unambiguous parameter names (user_id not user), and enforce strict input models.",
+   "quote": "Descriptions written like onboarding a new hire; unambiguous parameter names (user_id, not user); strict input models.",
+   "limits": null,
+   "candidates": [
+    "guard-dead-after-strict-reparse",
+    "merge-lessons-keep-exact-names",
+    "parallel-change-steps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the eval agent emit structured summary, feedback and response sections, so its own critique of the tools feeds the next refinement.",
+   "quote": "a system prompt forcing `<summary>`, `<feedback>`, `<response>` sections",
+   "limits": "Useful only if a later step reads it.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "done-judge-reason-is-next-instruction",
+    "structured-validation-feedback",
+    "bounded-correction-rounds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Exact string match grading scored a correct answer wrong: the cookbook sample scored 7/8, the miss being $11,614.72 versus 11614.72.",
+   "quote": "Its sample run scored 7/8; the miss was `$11,614.72` versus `11614.72`, a brittle-grader failure.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "grading-cascade",
+    "fatal-and-advisory-leak-scan",
+    "host-canary-outside-mounts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "File editor tool requires absolute paths (relative broke after cd) and applies an edit only if old_str matches exactly once, otherwise returns an error for retry.",
+   "quote": "The editor requires absolute paths because relative paths broke after `cd`. The edit applies only if `old_str` matches exactly once, else an error and retry.",
+   "limits": null,
+   "candidates": [
+    "trim-check-output-to-errors",
+    "expected-test-names-exactly-once",
+    "bounded-jittered-retry"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent rewriting its own tools without a held-out split overfits; the post itself warns of this.",
+   "quote": "The \"agent rewrites its own tools\" loop without a held-out split overfits. The post itself warns of this.",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "per-step-compaction-loops",
+    "reflect-on-train-select-on-val",
+    "fewer-tools-same-model-faster"
+   ]
+  }
+ ]
+}

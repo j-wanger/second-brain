@@ -1,0 +1,83 @@
+{
+ "source": "notes/items/arxiv-org-abs-2508-14419.md",
+ "in_scope": true,
+ "summary": "Study of a paper feeding Bandit and Pylint findings back to GPT-4o in a hill-climbing loop to improve code quality beyond test correctness.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Hill-climb with static-analysis feedback: each turn the model proposes a revision, accepted only if a deterministic fitness (tests first, weighted findings second) does not get worse; keep working from the best snapshot.",
+   "quote": "The proposal replaces the current snippet only if `fitness(propose) >= fitness(current)`. The model keeps working on the improved snippet, never going back to the original, so earlier fixes stay.",
+   "limits": "Ties accepted and visible tests invite overfitting.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "build-on-the-surviving-parent",
+    "refine-to-green-overfits",
+    "keep-newest-unless-clearly-worse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Insert each static-analysis finding into the code at its line with start/end issue tags, and feed failing test errors into the next prompt.",
+   "quote": "Each chosen finding goes into the code at its line as `<description> <start issue> <code> <end issue>`. When a test fails, its error goes into the next prompt.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "give-the-located-target",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Linter/scanner feedback cut insecure snippets from about 44% to 13-15%, convention findings from about 85% to 11-33%, warnings from about 57% to 11-22%; error findings fell only from about 20% to 14-16%.",
+   "quote": "Insecure snippets fell from about 44% to 13-15%. Convention findings fell from about 85% to 11-33%, and warnings from about 57% to 11-22%.",
+   "limits": "One model (GPT-4o), one benchmark of 470 prompts, no seeds or significance tests.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "count-introduced-static-findings",
+    "lint-feedback-hurt-open-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Showing one finding per turn was clearly worst; three to five per turn was best, and all findings close behind.",
+   "quote": "k = 1 was clearly worst. k = 3 to 5 was best, and \"all\" was close behind.",
+   "limits": "No significance tests on the k comparison.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Most snippets stopped improving by turn 3 or 4; under 10% were still improving at turn 10.",
+   "quote": "Most snippets stopped improving by turn 3 or 4. Under 10% were still improving at turn 10.",
+   "limits": null,
+   "candidates": [
+    "count-feedback-rounds",
+    "obvious-fix-recovers-most-loop-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fix turns also introduced new findings: about 5% of turns added security findings and convention findings often came back.",
+   "quote": "About 5% of turns added security findings, and convention findings came back often.",
+   "limits": null,
+   "candidates": [
+    "count-introduced-static-findings",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tests passed rose about 10 points (36-38% to 46-48%), but failing-test errors were also fed back so the gain cannot be credited to static analysis.",
+   "quote": "Tests passed went up about 10 points (36-38% to 46-48%).",
+   "limits": "Paper does not separate test vs lint signals.",
+   "candidates": [
+    "ablation-ladder",
+    "retry-with-test-output-gain",
+    "self-correction-needs-external-signal"
+   ]
+  }
+ ],
+ "none_reason": null
+}

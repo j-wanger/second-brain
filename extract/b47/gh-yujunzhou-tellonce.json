@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/gh-yujunzhou-tellonce.md",
+ "in_scope": true,
+ "summary": "A study of tellonce, Claude Code Stop hooks that enforce prior corrections, focusing on how the stop-time check runs and fails open.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Two-layer stop-hook loop guard: allow the stop when the agent is already continuing after a block, and skip a rule for the session after 3 consecutive fires, logging the bypass.",
+   "quote": "After 3 in a row (`STREAK_BYPASS`), that rule is skipped for the session and logged as `streak_bypass`.",
+   "limits": null,
+   "candidates": [
+    "visible-bypass",
+    "block-stop-once-by-host-flag",
+    "replay-real-payloads-through-guard",
+    "check-command-per-subcommand",
+    "stop-hook-gate-with-release"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A bypass after repeated fires hides exactly the repeat failure that should be counted.",
+   "quote": "Silent bypass after repeats. It hides exactly the failure we want counted.",
+   "limits": null,
+   "candidates": [
+    "stop-on-repeated-failure-signature",
+    "block-stop-once-by-host-flag",
+    "visible-bypass",
+    "precondition-error-ignored",
+    "cheapest-component-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The shipped deterministic rule check returns an empty list unless a test variable forces a violation, so the hook blocks nothing.",
+   "quote": "`evaluate_rules` returns an empty list unless a test variable forces one violation. So the shipped hook blocks nothing.",
+   "limits": "Read from code, not run.",
+   "candidates": [
+    "skip-nothing-when-skip-list-fails",
+    "precondition-selects-situation",
+    "one-compliance-one-violation-test",
+    "block-stop-once-by-host-flag",
+    "empty-findings-list-is-pass"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A gate before review must not fail open silently (exit 0 on malformed input, missing tool or exception); an error must appear in the report.",
+   "quote": "Silent fail-open at a gate before review. Exit 0 on any error suits an opt-in comfort hook. For our builder checks, an error must appear in the report.",
+   "limits": null,
+   "candidates": [
+    "closed-verdict-grammar-with-malformed-state",
+    "regression-gate-on-base-passes",
+    "tests-pass-gate-runs-suite",
+    "critic-hook-fails-open",
+    "reference-ladder-ordering"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log one JSON line per check run with status, rule ids and latency, to count later which checks earn their place.",
+   "quote": "Every run appends one JSON line to a compliance log: status (pass, block, disabled, streak_bypass), rule ids and latency in ms (`log_check`).",
+   "limits": null,
+   "candidates": [
+    "per-check-run-log",
+    "yield-per-mutation-instruction",
+    "egress-log-as-isolation-evidence",
+    "per-bug-kill-record",
+    "validated-write-requests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A regex scan of the agent's reply prose was unstable and was replaced by a check of a structured JSON entry the agent writes.",
+   "quote": "The header says a regex scan of reply prose was \"unstable\" and was replaced by this structured check.",
+   "limits": null,
+   "candidates": [
+    "structured-output-rerun-equal-or-better",
+    "json-fine-on-classification",
+    "prose-regex-linter-false-positive-tax",
+    "wording-moved-scores-more-than-format",
+    "regex-severity-parser-broke-twice"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A gate that writes its own satisfying entry when the agent's is missing measures nothing; and checking that a self-report log exists verifies ceremony, not compliance.",
+   "quote": "A gate that heals itself. The auto-fallback writes the entry that satisfies its own check, so the gate measures nothing in that case.",
+   "limits": null,
+   "candidates": [
+    "checkpoint-at-milestones",
+    "self-written-evidence-passes-fabrication",
+    "self-edit-removed-grader-markers",
+    "default-fail-evidence-verifier",
+    "entry-propagation-recovery"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A check refuses to run unless it passed validation and review, is pinned to the rule's digest, and returns unknown, never pass, when evidence is absent.",
+   "quote": "It is pinned to the rule's digest. Absent evidence returns `unknown`, never `pass`.",
+   "limits": null,
+   "candidates": [
+    "rule-registry-reappended-after-summary",
+    "ci-failure-digest",
+    "defect-ledger-with-review-by",
+    "norm-record-with-pinned-evidence",
+    "hash-bound-doc"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One rule failed 375 of 465 deliveries, with 333 repairs ping-ponging against two other rules: checks can conflict and drive repair loops.",
+   "quote": "A 2026-10-03 comment records one rule failing 375 of 465 deliveries, with 333 repairs ping-ponging against two other rules.",
+   "limits": "Single code comment; no history to confirm.",
+   "candidates": [
+    "self-inflicted-retry-failures",
+    "substitute-evaluators-pick-worse-repairs",
+    "executors-disagree-on-best-repair",
+    "edit-time-guard-no-gain-over-prose",
+    "two-task-reflection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When conflicting checks exist, run all checks, send every failure in one resume, and stop after it; cap resumes in the launcher, not the builder.",
+   "quote": "Run all checks, send every failure in one resume, and stop after it.",
+   "limits": null,
+   "candidates": [
+    "counterexample-feedback-not-test-code",
+    "dedupe-feedback-by-signature",
+    "recovery-note-after-compaction",
+    "continuation-note-not-resent-prompt",
+    "revert-edit-on-suite-drop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For an agent runtime without a stop event, a wrapper runs the agent as a child, checks its output after exit, records the result and never resumes it.",
+   "quote": "`codex/tellonce_codex/wrapper.py` runs the agent as a child, waits, then checks its stdout. It records the result and never resumes the agent.",
+   "limits": null,
+   "candidates": [
+    "exit-cuts-piped-output",
+    "block-stop-once-by-host-flag",
+    "kill-the-tree-while-the-child-lives",
+    "spend-before-the-run",
+    "results-via-file-not-stdout"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compliance was 55.0% with rules given as text versus 70.1% with checks during execution (cited from the TRACE paper).",
+   "quote": "The earlier paper note cites compliance of 55.0% with rules as text against 70.1% with checks during execution.",
+   "limits": "Cited secondhand from a separate paper note.",
+   "candidates": [
+    "per-rule-compliance-falls-with-load",
+    "style-prose-worse-than-tool",
+    "constraints-stored-outside-summary",
+    "contextcov-headline-circular",
+    "rule-placement-compliance"
+   ]
+  }
+ ],
+ "none_reason": null
+}

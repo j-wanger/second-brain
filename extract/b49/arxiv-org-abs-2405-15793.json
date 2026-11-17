@@ -1,0 +1,163 @@
+{
+ "source": "notes/items/arxiv-org-abs-2405-15793.md",
+ "in_scope": true,
+ "summary": "SWE-agent paper study: agent-computer interface design measured as a lever separate from the model, with ablations on SWE-bench Lite.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "The interface an agent acts through is a measurable lever separate from the model and prompt; interfaces built for humans waste context and hide errors.",
+   "quote": "The paper's claim is that tool design is a lever you can measure, separate from the model and the prompt.",
+   "limits": null,
+   "candidates": [
+    "validate-tool-args-return-errors",
+    "untrusted-input-isolation-patterns",
+    "generation-unit-size-matters",
+    "stamp-attempt-of-budget",
+    "review-agents-skip-design"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SWE-agent's interface reached 18.0% on SWE-bench Lite vs 11.0% for a shell-only agent on GPT-4 Turbo; removing the demonstration gave 16.3%.",
+   "quote": "Headline result: 18.0% on Lite against 11.0% for a shell-only agent on the same model. Removing the demonstration gave 16.3%.",
+   "limits": "300 tasks, single runs, no repeats or significance test; 2024 model.",
+   "candidates": [
+    "anchor-gated-evaluator-replacement",
+    "shell-grammar-classifies-commands",
+    "flag-tests-failing-on-guessed-names",
+    "allowlist-task-metadata",
+    "validate-tool-args-return-errors"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "File viewer window size: 100 lines gave 18.0%, a 30-line window 14.3%, and the whole file 12.7%.",
+   "quote": "Ablation: a 30-line window gave 14.3%, the whole file gave 12.7%, and 100 lines gave 18.0%.",
+   "limits": "Single runs on 300 tasks; some gaps may be noise.",
+   "candidates": [
+    "more-prompt-context-barely-moved-mutants",
+    "review-false-positives-from-missing-context",
+    "shift-ground-truth-and-retest",
+    "view-before-patch-guard",
+    "distractor-probe"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Summarised search (files with counts) gave 18.0%, no search tools 15.7%, and iterative one-hit-at-a-time search 12.0%, worse than no search tools.",
+   "quote": "Ablation: summarised search gave 18.0%, no search tools gave 15.7%, and iterative one-hit-at-a-time search gave 12.0%.",
+   "limits": "Single runs on 300 tasks.",
+   "candidates": [
+    "finding-tool-rejects-out-of-scope",
+    "trigger-difficulty-by-random-search",
+    "pure-function-selection-rules",
+    "faster-search-barely-moved-wall-clock",
+    "check-run-against-own-observations"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Search tools list matching files with counts, not matching lines, and refuse above a cap with 'Please narrow your search.'",
+   "quote": "list matching files with counts, not the matching lines. Above a cap the tool refuses with \"Please narrow your search.\"",
+   "limits": "Cap is 50 in the paper and 100 in the code.",
+   "candidates": [
+    "bounded-tools-with-narrowing-note",
+    "guard-check-config-edits",
+    "hash-bound-doc",
+    "split-enforced-by-the-run-tool",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Edit with a lint guardrail: an edit that introduces a new syntax error is reverted, and the agent sees the error, its proposed edit and the original; pre-existing errors are ignored.",
+   "quote": "On a new flake8 syntax error the edit is reverted. The agent then sees the error, its proposed edit and the original.",
+   "limits": null,
+   "candidates": [
+    "reject-edit-raising-parse-errors",
+    "revert-edit-on-suite-drop",
+    "variant-experiment-with-guardrails",
+    "exit-zero-hides-provider-failure",
+    "turn-limit-wrap-up-then-abort"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Edit ablation: no edit command 10.3%, editing without the linter 15.0%, full design with lint guardrail 18.0%.",
+   "quote": "Ablation: no edit command gave 10.3%, editing without the linter gave 15.0%, and the full design gave 18.0%.",
+   "limits": "Single runs on 300 tasks.",
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "guard-check-config-edits",
+    "variant-experiment-with-guardrails",
+    "lint-feedback-hurt-open-models",
+    "test-feedback-raised-pass-at-high-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Collapse tool observations older than the last five to a one-line stub, always keeping the first observation (the task).",
+   "quote": "Observations older than the last five collapse to a one-line stub.",
+   "limits": null,
+   "candidates": [
+    "threshold-triggered-compression",
+    "truncate-old-output-with-rerun-marker",
+    "plant-only-where-reached",
+    "save-record-in-finally",
+    "harvest-wrong-outputs-as-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Keeping only the last five observations gave 18.0% vs 15.0% with full history.",
+   "quote": "Ablation: full history gave 15.0% and the last five gave 18.0%.",
+   "limits": "300 tasks; 15.0% against 18.0% is 9 tasks, no repeats or significance test.",
+   "candidates": [
+    "edit-site-and-repeat-runs-ablation",
+    "history-dominates-search-hits",
+    "rate-filter-hid-test-state-changes",
+    "check-run-against-own-observations",
+    "matched-frozen-agent-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give explicit feedback for empty output ('Your command ran successfully and did not produce any output.') and a note when long output is clipped.",
+   "quote": "Empty output gets an explicit message: \"Your command ran successfully and did not produce any output.\"",
+   "limits": null,
+   "candidates": [
+    "render-structured-only-message",
+    "cap-persisted-output-head-tail",
+    "obvious-fix-recovers-most-loop-gain",
+    "unlogged-firing-left-probe-inconclusive",
+    "last-round-offers-only-output-and-done"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-submit review gate: intercept the first submit, show the agent its full diff, tell it to re-run and delete its reproduction script and revert test files; only a second forced submit ends the run.",
+   "quote": "The review tool intercepts the first `submit` and shows the agent its full diff. It also tells the agent to re-run its reproduction script, delete it, and revert any test files.",
+   "limits": null,
+   "candidates": [
+    "review-turn-at-submit",
+    "review-best-run-not-reproduced",
+    "strip-rejected-calls-before-replay",
+    "content-free-turn-control",
+    "evidence-gate-raised-resolve"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The authors' current default dropped the windowed viewer and lint editor for bash plus a str_replace editor; with stronger models most of the 2024 interface gain appears to have moved into the model.",
+   "quote": "Inferred: with stronger models, most of the 2024 ACI gain moved into the model.",
+   "limits": "Inferred; mini-swe-agent >74% is a README claim, not verified.",
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "per-rule-compliance-falls-with-load",
+    "loaded-rule-value-peaks-then-falls",
+    "frontier-solves-nest",
+    "weaker-model-exposed-lost-margin"
+   ]
+  }
+ ]
+}

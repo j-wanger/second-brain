@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-uw-syfi-tracelab.md",
+ "in_scope": true,
+ "summary": "A study of TraceLab, a public dataset and analysis tooling of Claude Code and Codex session traces, with time-split results.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across about 4,300 coding-agent sessions, tools took 59.8% of request time and generation 41.0%; for Claude, calls over one minute were 4.9% of calls but 92% of tool time.",
+   "quote": "within one request, tools take 59.8% of time and generation 41.0%. For Claude, calls over one minute are 4.9% of calls but 92% of tool time.",
+   "limits": "One lab's daily use; human-paced, serving-oriented; may not match unattended builders.",
+   "candidates": [
+    "long-tool-calls-hold-most-tool-time",
+    "search-share-overstated-by-label",
+    "distinct-outcome-words",
+    "long-runs-mostly-context-replay",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A one-off read of 40 unattended builder sessions: 14.5 h wall, 6.25 h model (43%), 8.44 h tool (58%), residual about -1%, nearly all tool time bash; test runs roughly 15 to 19%.",
+   "quote": "Result: 14.5 h wall, 6.25 h model (43%), 8.44 h tool (58%), residual about -1%. Nearly all tool time was bash.",
+   "limits": "40 sessions from one setup; command-head grouping is crude and likely wrong for compound commands.",
+   "candidates": [
+    "linear-ci-wait-flat-as-suite-grew",
+    "harness-parts-moved-cost-not-passes",
+    "timed-out-runs-still-passed",
+    "vibe-coding-cost-more-per-kept-line",
+    "selection-caught-all-saved-little"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split agent wall time per turn into model, tool and test time from recorded durations, and report the residual to check the fields still cover wall time.",
+   "quote": "sums generation and tool time per user turn and reports the residual (end-to-end minus both).",
+   "limits": null,
+   "candidates": [
+    "turn-metric-not-portable",
+    "faster-search-barely-moved-wall-clock",
+    "lint-changed-lines-only",
+    "long-tool-calls-hold-most-tool-time",
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report the tail share: calls over one minute as a percentage of calls and of time, which points at where to cut.",
+   "quote": "\"Calls over one minute are X% of calls and Y% of time\" is the number that points at a cut.",
+   "limits": null,
+   "candidates": [
+    "dynamic-selection-time-vs-run-all",
+    "long-tool-calls-hold-most-tool-time",
+    "constraint-share-rose-as-rate-fell",
+    "per-file-context-budgets",
+    "distinct-outcome-words"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep one privacy key list imported by both the sanitizer (to drop keys) and the upload endpoint (as a read-only gate that names offending paths).",
+   "quote": "The sanitizer imports it to drop keys; the upload endpoint imports it as a read-only gate that names offending paths.",
+   "limits": null,
+   "candidates": [
+    "private-config-for-agent-cli",
+    "text-then-nofollow-identity",
+    "internal-network-key-gateway",
+    "grader-verdict-tripwire",
+    "named-removal-list-checked-at-end"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When publishing traces, parse shell commands with a real parser and keep only executable names on a frozen, reviewed allowlist.",
+   "quote": "`scripts/executable_facts.py` parses shell commands with tree-sitter-bash and keeps only names on a frozen, reviewed allowlist.",
+   "limits": null,
+   "candidates": [
+    "shell-grammar-classifies-commands",
+    "reviewer-has-no-write-tools",
+    "unparsed-command-fails-closed",
+    "subcommand-parser-cut-false-blocks",
+    "timestamp-gap-overstates-tool-time"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A trace sanitizer whose default pseudonym seed is a public constant makes pseudonyms repeatable for anyone holding the originals; the seed must be random by default.",
+   "quote": "Their sanitizer's default pseudonym seed is a public constant, with a random seed only as an opt-in flag",
+   "limits": "Inferred.",
+   "candidates": [
+    "flaky-detectors-fell-to-constant",
+    "critic-flips-below-random-on-new-model",
+    "parent-inheritance-beat-seed-reset",
+    "path-shim-valid-first-call",
+    "records-outside-source-keyed-by-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep only scripts and READMEs in the repo; ship data as release assets with SHA256 checksums and gitignore outputs.",
+   "quote": "Data ships as release assets with SHA256 checksums, and outputs are gitignored.",
+   "limits": null,
+   "candidates": [
+    "one-harness-curated-skills-no-gain",
+    "harnesses-ship-weekly",
+    "distractor-skill-cost-points",
+    "tests-own-their-data",
+    "agent-pr-conflicts-often-outside-source"
+   ]
+  }
+ ],
+ "none_reason": null
+}
