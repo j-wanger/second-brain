@@ -15,6 +15,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - grader-surfaces-uncertainty
 - green-steps-or-the-agent-cheats
 - independent-verifier
+- judge-criteria-over-judge-model
 - keep-detectors-out-of-the-objective
 - measure-checker-on-a-panel
 - own-unchecked-output-compounds

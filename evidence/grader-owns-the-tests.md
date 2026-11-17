@@ -17,6 +17,7 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - notes/items/gh-scaleapi-swe-bench-pro-os.md: restores tests, fixtures, mocks and snapshots
 - notes/items/arxiv-org-abs-2512-18552.md: oracle tests restored from a tag
 - notes/items/arxiv-org-abs-2607-27250.md: restores tests to base, runs only the gold test patch
+- notes/items/arxiv-org-abs-2603-03823.md: SWE-CI rdd mode strips tests from the programmer's container and restores the grader's copy; in default tdd mode integrity rests on a prompt line (the case to avoid)
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
@@ -38,3 +39,4 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-16 b30: Sources line from the two-agent context-file ablation; two glosses shortened for room (some detail cut); statement unchanged
 - 2026-11-16 f-b26: verifier b26 (log 3281): the ExecCritic clause on capped failure output, cut unlogged in b26, restored; ImpossibleBench and CoT-monitoring lines reworded for room, content kept; statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-16 b50: Sources line from SWE-CI; statement unchanged

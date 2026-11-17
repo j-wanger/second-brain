@@ -1,0 +1,13 @@
+---
+name: Ask the test generator for tests unlike the existing ones
+kind: technique
+attached_to:
+  - {to: union-of-checkers-catches-more, as: technique}
+---
+When asking for more tests, instruct the generator to make the new tests look very different from the existing ones, so they cover cases the suite misses.
+
+## Sources
+- notes/items/arxiv-org-abs-2506-02954.md: MutGen prompt, one line; not ablated alone (unmeasured)
+
+## History
+- 2026-11-16 b50: created from MutGen

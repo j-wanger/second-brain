@@ -11,7 +11,6 @@ relations:
 Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy.
 
 ## Implementations
-
 - notes/items/arxiv-org-abs-2407-01502.md: AI Agents That Matter plots mean dollar cost against accuracy over five runs and keeps the agents no other beats on both
 - notes/items/arxiv-org-abs-2610-36584.md: Req2Test-Bench reports cost per kill-complete test; cost varied about 30-fold while adequacy did not follow it
 - notes/items/arxiv-org-abs-2607-03691.md: the harness-evolution study scores each release on tokens, turns and tool calls beside resolve rate; a search-tool rewrite kept resolve rate flat while raising tokens 52%
@@ -22,6 +21,8 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - +10 more like these: notes/items/anthropic-com-engineering-building-c-compiler.md; notes/items/harnesstax-github-io.md; notes/items/arxiv-org-abs-2610-03675.md (score per dollar); notes/items/arxiv-org-abs-2610-36114.md (extra work first); notes/items/arxiv-org-abs-2611-07238.md (waste apart from bill); notes/items/gh-maximerobeyns-self-improving-coding-agent.md; notes/items/gh-openai-symphony.md; notes/items/martinfowler-com-articles-rise-test-impact-analysis-html.md (given hardware, run all tests; unmeasured); notes/items/anthropic-com-engineering-building-effective-agents.md (voting scored on efficiency, inferred); notes/items/arxiv-org-abs-2611-09802.md (dead-path calls beside flat pass rate)
 - +1 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2608-28281.md (race a fixed restatement arm)
 - notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md: per-task review gates cost 30 to 120 minutes per PR, with no defect count or token cost (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2602-08316.md: SWE Context Bench: added context can raise cost with no accuracy gain, which a pass rate alone hides
+
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
 - 2026-11-16 b9: run-cost-varies-2x and failing-runs-spend-more (evidence+) attached from the agent token consumption paper; statement unchanged
@@ -83,3 +84,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 f-b39: local-selection-orders-ci-decides (technique) attached, moved from measure-checker-on-a-panel (verifier b39, log 5458); statement unchanged
 - 2026-11-16 f-b39: select-before-merge-revert-after (technique) attached from the Mill post (verifier b39, log 5525); statement unchanged
 - 2026-11-16 f-b41: refined with the speed-for-correctness post, moved from the dropped finding review-gate-cost-without-defect-count (verifier b41, log 5564); statement unchanged
+- 2026-11-16 b50: refined with SWE Context Bench; context-reuse-selection-mattered (evidence+) attached; statement unchanged

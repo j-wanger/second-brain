@@ -22,6 +22,7 @@ Record where each memory entry came from. Accept writes only from trusted source
 - notes/items/gh-nousresearch-hermes-agent.md: the review agent saves only facts grounded in a user message or tool result; a pitfall is a general rule plus one clause of why, no incident narrative; one fact in one store (unmeasured)
 - notes/items/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-we-scaled.md: mined claims carry a provenance tag and count, such as "(seen 2x, unverified)", before a repeating pattern is promoted into a skill (unmeasured)
 - notes/items/gh-open-inspect-background-agents.md: a memory write by the agent stays proposed until a person approves it (unmeasured)
+- notes/items/arxiv-org-abs-2603-13258.md: MemCoder re-indexes only fixes that passed human review into commit memory (described, not evaluated)
 
 ## History
 - 2026-11-15 b3: created from MPBench
@@ -37,3 +38,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-16 b34: Implementations line from the on-call kit; statement unchanged
 - 2026-11-16 b37: refined with Open-Inspect background agents; statement unchanged
 - 2026-11-16 b44: checked-facts-ledger-not-summary attached from the reverify repo; statement unchanged
+- 2026-11-16 b50: refined with MemCoder; statement unchanged

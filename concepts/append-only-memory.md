@@ -13,7 +13,6 @@ relations:
 New facts are added and linked to related old ones; old entries are marked invalid or removed whole, never edited in place. Repeated model rewriting loses value even when fed perfect input.
 
 ## Implementations
-
 - notes/items/arxiv-org-abs-2504-19413.md: Mem0 current code extracts add-only memories linked by ID; Mem0g marks clashing graph edges invalid instead of deleting
 - bound: notes/items/arxiv-org-abs-2508-06433.md: Memp reflect overwrites a procedure in place after failure and slightly beats add-only policies (+0.7, single run, unchecked)
 - notes/items/arxiv-org-abs-2605-06527.md: CUPMem marks items ACTIVE or STALE and archives, never deletes; adds UNKNOWN_CURRENT for an old value that is unsafe with no replacement yet
@@ -21,8 +20,9 @@ New facts are added and linked to related old ones; old entries are marked inval
 - notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0 rewrite backend merges the whole profile in one LLM call per step and trails full context (0.454 vs 0.503), though it beats RAG
 - notes/items/gh-pydantic-pydantic-ai.md: message history is append-only: changed instructions are appended as delta parts, never re-rendered, which keeps the prompt cache intact (unmeasured)
 - bound: notes/items/arxiv-org-abs-2510-04618.md: the authors say concise instructions win on HotPotQA and Game of 24, and an unbounded append-only playbook will crowd the prompt (unmeasured)
-- +6 more like these: notes/items/arxiv-org-abs-2510-04618.md (ACE: playbook grown by deltas code merges; released curator only adds); notes/items/gh-ukgovernmentbeis-inspect-ai.md (score edits kept as history); notes/items/gh-balanov-uncut.md (append-only JSONL session); notes/items/gh-langfuse-langfuse.md (tombstone rows); notes/items/gh-ace-agent-ace.md; notes/items/gh-akitaonrails-ai-memory.md (zero-LLM aging, no hard delete)
+- +7 more like these: notes/items/arxiv-org-abs-2510-04618.md (ACE: playbook grown by deltas code merges; released curator only adds); notes/items/gh-ukgovernmentbeis-inspect-ai.md (score edits kept as history); notes/items/gh-balanov-uncut.md (append-only JSONL session); notes/items/gh-langfuse-langfuse.md (tombstone rows); notes/items/gh-ace-agent-ace.md; notes/items/gh-akitaonrails-ai-memory.md (zero-LLM aging, no hard delete); notes/items/arxiv-org-abs-2509-25140.md (ReasoningBank (append-only JSONL, no dedup or deletion; unbounded, unmeasured))
 - +1 more from lanes b39-b42 (listed without their own line): notes/items/gh-mem0ai-mem0.md (v3 add-only, exact-text hash dedup; gains claimed)
+
 ## History
 - 2026-11-15 b1: created from Mem0
 - 2026-11-15 b2: bounded with Memp; statement unchanged; one weak counterexample where in-place LLM rewrite did marginally better
@@ -43,3 +43,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-16 b40: refined with the mem0 repo (counted line); statement unchanged
 - 2026-11-16 m-b39: restored 1 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 b50: refined with ReasoningBank (counted line); statement unchanged

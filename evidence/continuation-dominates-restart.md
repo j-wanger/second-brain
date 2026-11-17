@@ -8,6 +8,8 @@ Continuing every run gave a higher solve rate at lower mean tokens than restart 
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-35971.md: Table VI and section V; open-weight models, Python SWE-bench-style tasks, transcript-token cost only; replay cannot model a restart that sees new context
+- conflicts with: fresh-start-helped-weak-models
 
 ## History
 - 2026-11-16 b10: created from the continue-or-restart paper
+- 2026-11-16 b50: conflicts-with line added for fresh-start-helped-weak-models (Debugging Decay Index); statement unchanged

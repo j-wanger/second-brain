@@ -1,0 +1,13 @@
+---
+name: A test generator fed surviving mutants beat plain generation and search-based tools
+kind: finding
+attached_to:
+  - {to: feedback-names-the-failure, as: evidence+}
+---
+With surviving mutants listed in its prompt over four rounds, plus an intent summary and repair, a test generator reached mutation scores of 89.5% and 89.1%, against 77.9% and 69.9% for plain generation and 69.5% and 58.9% for EvoSuite.
+
+## Sources
+- notes/items/arxiv-org-abs-2506-02954.md: MutGen Table I, Llama-3.3 70B; three repeats ranged 88.0% to 91.1%; small method-level subjects; gain mixes three parts
+
+## History
+- 2026-11-16 b50: created from MutGen

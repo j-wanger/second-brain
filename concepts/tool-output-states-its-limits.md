@@ -22,6 +22,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md: a search tool truncates before summarizing, so its reported total never exceeds the cap (the case to avoid)
 - +2 more like these: notes/items/gh-letta-ai-letta-code.md (capped reflection input); notes/items/gh-gitleaks-gitleaks-issues-2218.md (diff-limited check, inferred)
 - notes/items/gh-electric-dragon-80000v-pi-cowboy.md: the note proposes naming environment-dependent tests by suffix so a partial test run prints what it skipped; only CI closes the gap (inferred)
+- notes/items/arxiv-org-abs-2510-18270.md: TestPrune: report a narrow selected pass as "impact tests passed", never "tests pass"; CI and the reviewer stay the gate (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -38,3 +39,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-16 b43: evidence attached from the Claude Code agent view docs; statement unchanged
 - 2026-11-16 b44: not-logged-distinct-from-empty (technique) attached from agent-trace-integrity; statement unchanged
 - 2026-11-16 b45: Implementations line from the pi-cowboy study; statement unchanged
+- 2026-11-16 b50: refined with TestPrune; statement unchanged

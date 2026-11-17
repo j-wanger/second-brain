@@ -15,6 +15,7 @@ An agent that conditions on its own earlier output before anything has checked i
 ## Implementations
 - notes/items/gh-commit-0-commit0.md: the baseline fills stubbed files in import-graph order, so each file is written against the agent's own earlier, untested files (the case to avoid)
 - notes/items/letta-com-blog-skill-learning.md: cites earlier work that leaving earlier errors in context makes an agent worse (no numbers in the note)
+- notes/items/arxiv-org-abs-2506-18403.md: Debugging Decay Index: effectiveness of feedback attempts decays within one conversation; a history reset to the original problem at the decay point is tested
 
 ## History
 - 2026-11-16 f-b14: created from evidence/own-earlier-code-order-hurt (b14, Commit0), which verifier b14 judged an item no idea covered (b14 store_gap), wrongly attached to build-on-what-the-workspace-holds
@@ -24,3 +25,4 @@ An agent that conditions on its own earlier output before anything has checked i
 - 2026-11-16 b42: refined with the first-mistake localization preprint; statement unchanged
 - 2026-11-16 b44: fix-plan-review-held-one-round (evidence+) attached from Claude Code issue 78346; statement unchanged
 - 2026-11-16 f-b42: 2609-17930 line removed (verifier b42, log 5969): it restated first-mistake-sticks, already attached; statement unchanged
+- 2026-11-16 b50: refined with the Debugging Decay Index paper; fresh-start-helped-weak-models (evidence+) and fresh-start-at-decay-point (technique) attached; statement unchanged
