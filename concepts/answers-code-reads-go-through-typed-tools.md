@@ -82,3 +82,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 f-b47: refined with auto-claude-code-research-in-sleep (verifier b47, log 7040: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b47: refined with tellonce (verifier b47, log 7053: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b48: overlaps relation to separate-solving-from-formatting removed (verifier b48, log 7215: rival node dropped); architect-editor-split-raised-edit-scores (evidence+) and editor-sees-only-plan-and-files (technique) moved here from it; statement unchanged
+- 2026-11-16 m-b51: edit-helper-cut-format-errors and view-edit-helpers-cut-cost-raised-resolve (evidence+) moved from the dropped separate-solving-from-formatting (b51 lane attached them after the f-b48 drop); statement unchanged

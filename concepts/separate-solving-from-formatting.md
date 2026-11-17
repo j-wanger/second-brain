@@ -19,3 +19,4 @@ One call that must both solve a task and obey a strict output format splits its 
 - 2026-11-16 b48: created from Aider's architect/editor post; overlaps answers-code-reads-go-through-typed-tools, which holds the format-cost evidence for answers code reads but not the split itself
 - 2026-11-16 b51: view-edit-helpers-cut-cost-raised-resolve and edit-helper-cut-format-errors (evidence+) attached from SWE-Edit; statement unchanged
 - 2026-11-16 f-b48: dropped as a rival node (verifier b48, log 7214): answer-in-prose-then-convert already held the split; Aider line moved there as a Sources line; architect-editor-split-raised-edit-scores and editor-sees-only-plan-and-files moved to answers-code-reads-go-through-typed-tools
+- 2026-11-16 m-b51: b51 lane evidence (attached after the f-b48 drop) moved to answers-code-reads-go-through-typed-tools

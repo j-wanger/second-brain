@@ -2,7 +2,7 @@
 name: A guides-and-sensors harness lifted the cheaper model and only cost the frontier one
 kind: finding
 attached_to:
-  - {to: pair-guides-with-sensors, as: evidence+}
+  - {to: enforce-advice-at-action-points, as: evidence+}
   - {to: cost-beside-accuracy, as: evidence+}
   - {to: select-changes-with-the-deployed-agent, as: evidence+}
 ---
@@ -13,3 +13,4 @@ With 10 runs per arm on one task, a harness of guides and sensors took a cheaper
 
 ## History
 - 2026-11-16 b54: created from Are Harnesses Worth the Cost?
+- 2026-11-16 m-b51: pair-guides-with-sensors attachment moved to enforce-advice-at-action-points (the idea was dropped in f-b48 as a rival of enforce-advice-at-action-points; the b54 lane attached it after the drop)

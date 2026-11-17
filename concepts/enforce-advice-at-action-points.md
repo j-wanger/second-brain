@@ -51,6 +51,9 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/gh-ryanalberts-best-of-agent-harnesses-tree-main-skills-rules-to-guards.md: written rules are advice agents break, mostly late in long sessions or after compaction (the author's claim, unmeasured); measure which rules break, guard only those, and prove each guard on real breaks first
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: guides act before the agent acts and sensors after, letting it self-correct; guides alone never find out whether they worked (a framework with no measurements)
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: fast computational sensors run on every change beside the agent, expensive ones (mutation testing, broad review) after integration (unmeasured)
+- notes/items/gh-sverweij-dependency-cruiser.md: dependency-cruiser turns architecture rules kept in heads and wiki pages, where they rot, into data checked on every build that reports named violations (unmeasured)
+- notes/items/martinfowler-com-articles-are-harnesses-worth-the-cost-html.md: the author concludes model tier changes when sensors run, not whether an independent gate is needed: one final gate for a frontier model, sensors throughout for a cheaper one; no final-gate-only arm was run (unmeasured)
+
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
 - 2026-11-15 b3: refined with the always-on agents survey; statement unchanged; a code-only check at the action point
@@ -186,3 +189,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 f-b47: refined with tellonce (verifier b47, log 7049: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b47: refined with rules-to-guards (verifier b47, logs 6977 and 6978: the two logged lines for one item folded into one, never written before); statement unchanged
 - 2026-11-16 f-b48: refined with Böckeler's harness-engineering article (two lines moved from the dropped pair-guides-with-sensors; verifier b48, logs 7101, 7102); statement unchanged
+- 2026-11-16 m-b51: dependency-cruiser and Are Harnesses Worth the Cost? lines moved from the dropped pair-guides-with-sensors (lanes b53, b54 wrote them after the f-b48 drop); failure-mode-names-its-detector (technique) and harness-lifted-cheap-model-only (evidence+) moved here too; statement unchanged

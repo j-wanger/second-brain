@@ -65,3 +65,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 b51: fact-fields-plus-checked-model-notes (technique) attached from Handoff Debt; statement unchanged
 - 2026-11-16 b52: evidence attached from Skill Dreaming; statement unchanged
 - 2026-11-16 f-b47: refined with the shift-log study (verifier b47, log 6940: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 m-b51: validate-examples-against-specs (technique) moved from the dropped pair-guides-with-sensors (b54 lane attached it after the f-b48 drop): guide examples derived from specs are checked against them; statement unchanged

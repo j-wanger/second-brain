@@ -1,4 +1,5 @@
 ---
+merged_into: per-step-tool-reminder-raised-solve
 name: The per-step reminder, not the tool-making instruction, carried the gain
 kind: finding
 attached_to:
@@ -12,3 +13,4 @@ On 50 SWE-bench problems with one model: no tool creation 62.0%, tool-creation p
 
 ## History
 - 2026-11-16 b54: created from Live-SWE-agent
+- 2026-11-16 m-b51: merged into per-step-tool-reminder-raised-solve (same Live-SWE-agent Table 4 finding, already created by b53 from the other note of the same paper)

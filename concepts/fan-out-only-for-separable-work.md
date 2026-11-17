@@ -16,9 +16,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: one customer ran about 2x faster after folding subagents into one loop (vendor claim, no quality or cost numbers)
 - notes/items/cursor-com-blog-scaling-agents.md: with optimistic concurrency and no owner, peer agents took small safe changes and avoided hard tasks (the case to avoid, anecdotal)
-- notes/items/arxiv-org-abs-2608-04804.md: Scrouting: a cheap scout run only investigates and hands the paid fixer a small structured document, aiming at a head start at low cost
 - notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: subagents earn their place by preserving the root agent's context; a few specialists (reviewer, a test runner returning only failures, debugger), not dozens (unmeasured)
-- notes/items/arxiv-org-abs-2604-26102.md: SWE-Edit hands viewing and editing to stateless helper calls with clean context that return compact results, since every file the agent views otherwise stays in its context
 - notes/items/arxiv-org-abs-2610-10263.md: three coding agents spawning sub-agents at will, against the same agents forced sequential; the benefit cases named are complementary parts with clear owners, alternative attempts with selection, independent validation
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: one loop with skills for procedure and tools for hard limits often beats a router over specialist subagents: handoffs lost context, prompts piled up conflicting rules, evals covered parts (unmeasured)
 - notes/items/gh-sisyphuslabs-dori-superagent.md: a lead pane is the only voice to the person; lanes get the brief plus a fixed footer: report milestones with evidence, never talk to the human, never merge (unmeasured)
@@ -33,3 +31,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-16 b52: evidence attached from the Cockroach Labs pipeline post; statement unchanged
 - 2026-11-16 b54: refined with Willison's agentic engineering patterns; statement unchanged
 - 2026-11-16 f-b47: refined with dori-superagent (verifier b47, log 6987: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 m-b51: Scrouting and SWE-Edit Implementations lines removed: each restated an item the b51 lane also stored as evidence here (investigate-only-scout-handoff, view-edit-helpers-cut-cost-raised-resolve); one outcome per item; statement unchanged

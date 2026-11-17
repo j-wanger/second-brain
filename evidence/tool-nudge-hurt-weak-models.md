@@ -1,4 +1,5 @@
 ---
+merged_into: self-tooling-hurt-weak-models
 name: The tool-making nudge hurt weak models
 kind: finding
 attached_to:
@@ -12,3 +13,4 @@ The same per-step tool-creation nudge dropped a nano model from 44% to 14%, beca
 
 ## History
 - 2026-11-16 b54: created from Live-SWE-agent
+- 2026-11-16 m-b51: merged into self-tooling-hurt-weak-models (same Live-SWE-agent Table 5 finding, already created by b53 from the other note of the same paper)
