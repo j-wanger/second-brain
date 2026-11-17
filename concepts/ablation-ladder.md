@@ -29,6 +29,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - notes/items/gh-fallow-rs-fallow.md: a tool's agent install writes instruction files, skills, a tool server and hooks; inside a controlled run that is uncontrolled context that would contaminate an arm comparison (unmeasured)
 - notes/items/kiro-dev-docs-specs-concepts.md: when comparing two formats of the same input, both must hold the same facts, or any gain comes from the facts rather than the format (the note's judgment, unmeasured)
 - notes/items/docker-com-blog-why-microvms-the-architecture-behind-docker-sandboxes.md: a reused sandbox carries packages and history into the next candidate, so each graded run needs a fresh sandbox or the cells are not independent (the note's reasoning, unmeasured)
+- notes/items/gh-othmanadi-planning-with-files.md: planning-with-files' first eval tests check its own files' headings, so they measure the skill obeying itself, not task benefit (the case to avoid)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance

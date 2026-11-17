@@ -27,6 +27,8 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/gh-github-spec-kit.md: analyze, checklist and converge gates are prompts to the same model that wrote the work, and its coverage number is computed by the model, not code (the case to avoid)
 - notes/items/anthropic-com-engineering-claude-code-best-practices.md: a fresh reviewer helps because it has not seen the reasoning, which differs from delegating to get a better answer (vendor judgement, unmeasured)
 - notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: the guide's one anti-pattern: do not file pull requests with agent code you have not reviewed yourself (unmeasured)
+- notes/items/gh-kunchenguid-no-mistakes.md: no-mistakes runs review turns always in fresh context and lets reviewer and fixer be different agents (unmeasured)
+- notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc's native review command refuses focus text, so the host agent cannot steer the reviewer (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion

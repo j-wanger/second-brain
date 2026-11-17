@@ -23,6 +23,7 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - +2 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2408-08435.md; notes/items/arxiv-org-abs-2509-14347.md
 - notes/items/arxiv-org-abs-2306-09896.md: one test suite both feeds repair and judges correctness, with no held-out split (the case to avoid)
 - notes/items/arxiv-org-abs-2610-14161.md: pair each pass metric with a second measure that hardcoding would collapse, such as output variety (the note's inference from one gamed session, unmeasured)
+- notes/items/arxiv-org-abs-2610-40758.md: judge a new rule or memory line on an unseen sibling case, not the case that triggered it; handling the trigger is only the practice pass rate (the note's proposal)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached

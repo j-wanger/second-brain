@@ -1,0 +1,13 @@
+---
+name: A CI failure a green review missed becomes a graded review case
+kind: technique
+attached_to:
+  - {to: measure-checker-on-a-panel, as: technique}
+---
+Freeze review passes into a local corpus replayed against captured gold, and add each CI failure that a green review missed, then fixed in the run, as a false-negative case.
+
+## Sources
+- notes/items/gh-kunchenguid-no-mistakes.md: no-mistakes internal/eval and ci_miss.go
+
+## History
+- 2026-11-16 b62: created, from the no-mistakes repo

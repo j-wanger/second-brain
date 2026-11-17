@@ -35,6 +35,9 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/red-anthropic-com-2026-property-based-testing.md: an agentic property-testing bug finder found volume easy and precision hard, so results are reported as the share of reports valid and the share worth reporting to maintainers
 - notes/items/testsmells-org.md: later work, as the note recalls, found test-smell detectors disagree and developers often do not see flagged smells as problems (recalled, unverified)
 - notes/items/anthropic-com-engineering-claude-code-best-practices.md: a reviewer asked to find problems always finds something, and fixing every finding adds needless abstraction and tests for impossible cases; review the diff against the spec and skip style (vendor judgement, unmeasured)
+- notes/items/arxiv-org-abs-2411-07091.md: RevMate study argues for an acted-on rate per reviewer finding rather than a count of findings
+- notes/items/gh-anthropics-claude-code-security-review.md: a model security-review action treats alert fatigue, not detection, as the problem: most of its code cuts plausible but low-value findings (unmeasured)
+- notes/items/gh-kunchenguid-no-mistakes.md: no-mistakes' review prompt requires each finding to give a concrete sequence in intended usage, not a hypothetical path (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet

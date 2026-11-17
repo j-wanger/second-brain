@@ -27,6 +27,8 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - notes/items/arxiv-org-abs-2605-18583.md: scope by harness and diff check, not text
 - notes/items/martinfowler-com-articles-are-harnesses-worth-the-cost-html.md: the harness only tells the agent to keep test expectations intact; nothing forces it (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2606-26978.md: To Run or Not to Run: an execution budget should be enforced by the tool, as a disallowed-tools denylist, not by a prompt line
+- notes/items/arxiv-org-abs-2611-05094.md: in a spec-driven workflow built only from skills and agent files, the reviewer's read-only tool list is the only control the harness enforces; every other gate is an instruction (unmeasured)
+- notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc keeps host discipline (return reviewer output verbatim, never auto-apply fixes) only in prompt text, with nothing in code enforcing it (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached

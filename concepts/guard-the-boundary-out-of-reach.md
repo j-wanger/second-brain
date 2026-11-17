@@ -56,6 +56,8 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/gh-thoughtworks-talisman.md: git push --no-verify skips the hook, so it is a floor, not a boundary (stated, not probed)
 - notes/items/github-blog-changelog-2026-03-18-configure-copilot-coding-agents-validation-tool.md: the validation-tool switches sit in repository settings only an admin can change; the agent cannot
 - notes/items/gh-thoughtworks-talisman.md: git runs hooks from the common directory, so one hook installed there should cover every worktree (standard git behaviour, unverified)
+- notes/items/arxiv-org-abs-2611-05094.md: in an instruction-enforced spec workflow the constrained worker mostly obeyed while the orchestrator that ran and judged its own scope check did not; the authors propose tool-run checks with a stop the model cannot pass
+
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
 - 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged; server-side enforcement as the positive case

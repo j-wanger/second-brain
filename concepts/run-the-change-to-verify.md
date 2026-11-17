@@ -15,6 +15,7 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - notes/items/heal-dev-benchmark.md: replays 236 real PRs; a runtime hunter drives each product through UI, API and jobs and proves each defect with a failing test, against diff-reading reviewer bots
 - notes/items/arxiv-org-abs-2604-19049.md: Refute-or-Promote's mandatory empirical gate: no candidate bug reaches disclosure without a running test or proof of concept
 - notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: agentic manual testing: since passing tests do not show code works as intended, the agent runs edge cases, curls a dev server or drives a browser, then pins each bug found with a red/green test (unmeasured)
+- notes/items/gh-othmanadi-planning-with-files.md: one end-to-end check that hook-injected text actually reached the model beats many unit tests of the hook scripts (the note's lesson, unmeasured)
 
 ## History
 - 2026-11-16 b48: created from Heal's PR-reviewer benchmark; no idea held that static reading cannot prove runtime behaviour

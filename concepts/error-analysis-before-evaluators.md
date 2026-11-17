@@ -24,6 +24,7 @@ Before building evaluators, read real traces, note the first thing that went wro
 - notes/items/arxiv-org-abs-2604-11641.md: CodeTraceBench labels each failed run by tracing back from the failing test to the first wrong decision, typed from a fixed list; 15% double-labelled
 - +3 more like these: notes/items/arxiv-org-abs-2603-27745.md (unmeasured); notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md; notes/items/arxiv-org-abs-2503-13657.md (MAST: grounded-theory coding of 150+ multi-agent traces into 14 failure modes so an intervention shows which failures it removed)
 - notes/items/gh-dotnet-arcade-blob-main-documentation-build-20analysis-knownissues-md.md: the note proposes grouping a flake report by a normalised first error line, paths and digits stripped, so one cause across files is one class (inferred, unmeasured)
+- notes/items/ghuntley-com-ralph.md: the Ralph operator watches the agent's stream and fixes bad behaviour by tuning the prompt, not by adding machinery (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from evals-skills; no idea in the store covers choosing what to measure

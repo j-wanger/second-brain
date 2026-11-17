@@ -22,6 +22,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - select-changes-with-the-deployed-agent
 - split-proposal-from-credit
 - state-task-rules-in-the-seed
+- weight-parents-by-descendants
 - write-tools-during-the-task
 
 ## Also relevant

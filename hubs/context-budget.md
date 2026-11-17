@@ -17,6 +17,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - reset-context-to-break-fixation
 - scaffolding-expires-with-the-model
 - small-always-loaded-layer
+- unknown-gaps-need-always-loaded-pointers
 
 ## Also relevant
 - consolidate-tools-by-task
