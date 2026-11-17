@@ -39,6 +39,8 @@ The outside check should return the failing case and why it failed, not only a p
 - notes/items/gh-testing-library-jest-dom.md: toHaveFocus's failure message prints the element that does have focus beside the expected one, the kind of message a builder needs from a tester agent (unmeasured)
 - notes/items/gh-vincentkoc-tokenjuice.md: a 1200-character default clamp on compacted test-failure output is, in the note's reading, too tight for a builder that must fix the failure (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2604-24450.md: a tester's findings reach the builder all at once or as the top k only, since many findings may dilute attention (motivated by a correlation, unmeasured)
+- sources/repos/Agile-V__agile_v_skills.md: Agile V's red-team verifier returns expected versus observed behaviour with one failure-taxonomy code, never suggests fixes, and escalates after 3 attempts (unmeasured)
+- sources/repos/Aider-AI__aider.md: aider's code-editing benchmark gives a second try with the first 50 lines of failing test output, never the test source, inside Docker since model code runs unreviewed (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -135,3 +137,5 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b80: refined with jest-dom; statement unchanged
 - 2026-11-17 b83: refined with tokenjuice; statement unchanged
 - 2026-11-17 b84: refined with the reviewer-bot feedback study; statement unchanged
+- 2026-11-17 b87: refined with the Agile V skills repo note; statement unchanged
+- 2026-11-17 b87: refined with the aider repo note; statement unchanged

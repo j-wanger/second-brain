@@ -37,6 +37,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - notes/items/anthropic-com-research-code-execution-with-mcp.md: the MCP client swaps personal data for tokens such as [EMAIL_1] before the model sees it and restores real values when data moves to the next tool (unmeasured)
 - notes/items/anthropic-com-research-code-execution-with-mcp.md: Cloudflare Code Mode runs each snippet in a fresh isolate with no network, reaches tools through bindings, and keeps credentials in the supervisor (unmeasured)
 - notes/items/agent-trace-dev.md: Agent Trace's reference hook stores file:// transcript URLs and raw shell commands in records; home paths carry the username and commands can carry tokens (the case to avoid)
+- sources/repos/AlexITC__expense-tracker.md: the expense tracker runs a code check on branch commit messages beside its model reviewers, flagging any that leak the agent session link or refer to the conversation (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -84,3 +85,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-17 b80: refined with the code-execution-with-MCP post; statement unchanged
 - 2026-11-17 f-b77: verifier b77 (log 11880): mitmproxy line removed; an evidence log capturing a secret is not a private value in an agent's context; moved to egress-log-as-isolation-evidence; statement unchanged
 - 2026-11-17 b83: refined with the Agent Trace spec; pre-push-refuses-other-refs (technique) attached; statement unchanged
+- 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged

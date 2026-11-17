@@ -46,6 +46,7 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/arxiv-org-abs-2604-03551.md: from the conflict-by-size curve the note infers that keeping parallel lane diffs small matters more than counting lanes; the paper does not test this (inferred)
 - notes/items/codeberg-org-mergiraf-mergiraf.md: a clean textual merge can still be wrong, so mergiraf parses the merged file and checks for duplicate keys, the one case where it adds a conflict git would not
 - notes/items/gh-dicklesworthstone-mcp-agent-mail-rust.md: one project rejects worktrees for parallel agents, saying they create reconciliation debt, and coordinates agents in one shared checkout with leased reservations instead (unmeasured)
+- sources/repos/AlexITC__expense-tracker.md: the expense tracker gives each agent feature run its own git worktree so runs go in parallel, and a post-checkout hook copies build output in to avoid cold builds (unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -94,3 +95,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-17 b84: refined with mergiraf; statement unchanged
 - 2026-11-17 b84: refined with MCP Agent Mail; file-reservation-leases (technique) attached; statement unchanged
 - 2026-11-17 f-b82: weave replay line moved to the consumption layer (verifier b82, log 12511): the five refused merges are a project's own land records; statement unchanged
+- 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged

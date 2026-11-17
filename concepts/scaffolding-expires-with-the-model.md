@@ -39,6 +39,7 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - bound: notes/items/ampcode-com-news-todos-are-done.md: a cut justified within one thread says nothing about state that must survive a compaction, session or another agent; that state should come from a tool computed from records (inferred, untested)
 - notes/items/peterp-me-articles-personal-software-factories-are-a-waste-of-time.md: an opinion post argues labs ship model and product together, so a homegrown harness layer gets superseded; the note proposes asking per part whether the host now ships it, and deleting ours (unmeasured)
 - notes/items/peterp-me-articles-personal-software-factories-are-a-waste-of-time.md: a commenter names skill folders the next model could infer; the note keeps a no-skill arm and re-runs against it whenever the pinned model moves (unmeasured)
+- sources/repos/Aider-AI__aider.md: aider keeps per-model flags that add a must-fully-implement reminder for lazy models and a stay-in-scope reminder for overeager ones (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -94,3 +95,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-17 b74: frontier-models-rarely-loop attached as evidence+ from SWE-Protege; statement unchanged
 - 2026-11-17 b82: refined and bounded with Amp's TODOs-are-done post; cut-names-return-trigger (technique) attached; statement unchanged
 - 2026-11-17 b83: refined with the personal-software-factories post; statement unchanged
+- 2026-11-17 b87: refined with the aider repo note; statement unchanged

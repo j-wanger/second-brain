@@ -13,8 +13,10 @@ Applied to a change spread over many sites: finding every site is the hard part,
 ## Implementations
 - notes/items/sourcegraph-com-blog-large-scale-code-changes.md: Batch Changes practice of a saved search that returns zero results when done; the transform is easy, finding and proving every site is hard (unmeasured)
 - bound: notes/items/sourcegraph-com-blog-large-scale-code-changes.md: zero matches proves a token is gone, not that kept behaviour survived, and renames defeat it, so review and CI stay
+- sources/repos/AlexITC__expense-tracker.md: the expense tracker's feature-parity reviewer searches beyond the diff for sibling surfaces of the same concept and flags any not updated, unless the omission is stated (unmeasured)
 
 ## History
 - 2026-11-16 b12: created from Sourcegraph's large-scale changes post, as a child of grade-by-world-evidence (the query's result is world state, not the maker's report)
 - 2026-11-16 b30: recall-ceiling-is-thoroughness (evidence+) attached from the LSP-versus-grep study; statement unchanged
 - 2026-11-16 b40: whole-graph-beat-per-symbol-deletion (evidence+) attached from Google's Sensenmann post; statement unchanged
+- 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
