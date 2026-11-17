@@ -19,6 +19,7 @@ Model reviewers and gates check whether code is correct, not whether it should e
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: one bad research line leads to thousands of bad code lines, so people review research and plans, not code; a later essay brings back code review (n=1 evidence)
 - notes/items/anthropic-com-engineering-redesigning-source-control.md: humans review every agent change for intent, not every line (unmeasured)
 - notes/items/peterp-me-articles-personal-software-factories-are-a-waste-of-time.md: the post argues that with AI the frustration moves to miscommunication and building the wrong thing, which an agent pipeline does not fix (opinion, no data)
+- sources/repos/Fission-AI__OpenSpec.md: review the plan before code, intent first, hunting what is missing (unmeasured)
 
 ## History
 - 2026-11-16 b12: created from the 13,671-lines-deleted post; no idea says review misses need (independent-verifier covers who checks, not what)
@@ -31,3 +32,4 @@ Model reviewers and gates check whether code is correct, not whether it should e
 - 2026-11-16 b64: unrejected-what-if-grew-failing-patch (evidence+) attached from Qiu and Gill's Adversarial Review paper; statement unchanged
 - 2026-11-16 b64: refined with Anthropic's source-control post; over-defensive-review-added-complexity (evidence+) attached; statement unchanged
 - 2026-11-17 b83: refined with the personal-software-factories post; statement unchanged
+- 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study

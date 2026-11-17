@@ -8,6 +8,8 @@ An optional model-judge tier may clear deterministic regex denies, but a failed 
 
 ## Sources
 - notes/items/gh-failproofai-failproofai.md: src/hooks/semantic/combine.ts
+- sources/repos/FailproofAI__failproofai.md: evaluator.ts returns degraded on no transport, timeout, HTTP error, malformed body or an unpinned model, keeping the regex result; every evaluation is logged with per-question probabilities
 
 ## History
 - 2026-11-16 b45: created from the failproofai study
+- 2026-11-17 b93: Sources line added from the failproofai repo study

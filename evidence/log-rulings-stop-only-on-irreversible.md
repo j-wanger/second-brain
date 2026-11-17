@@ -8,6 +8,8 @@ An unattended controller decides ambiguities itself and logs each ruling as what
 
 ## Sources
 - notes/items/gh-obra-superpowers.md: subagent-driven-development skill (unmeasured)
+- sources/repos/Fission-AI__OpenSpec.md: an unattended run's runbook makes the call most consistent with locked decisions, records it as Decided autonomously (review me) with the rationale, and continues; unmeasured
 
 ## History
 - 2026-11-16 b57: created from Superpowers
+- 2026-11-17 b93: Sources line added from the OpenSpec repo study

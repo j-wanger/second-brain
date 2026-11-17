@@ -81,6 +81,8 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/Agile-V__agentic_agile_v.md: Agile-V's control-matrix hook fails open by default when its CLI is missing and blocks only in strict mode (the case to avoid)
 - sources/repos/Dicklesworthstone__destructive_command_guard.md: the guard never treats elapsed analysis time or an oversized extracted command as proof a command is safe; unverified is kept apart from safe (unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: a supervisor treats an agent missing from its bounded roster snapshot as unknown, never dead, and evidence lost to buffer pressure makes an outcome inconclusive, never successful (unmeasured)
+- sources/repos/FailproofAI__failproofai.md: five review rounds tried to stop attackers hiding text past a cap and each next spelling got through, since a bounded view of an unbounded string drops what the attacker picks; a cut now only removes clears
+- sources/repos/FailproofAI__failproofai.md: hook evaluation denies when the evaluator daemon is unreachable or its protocol mismatches, but prompt submission only instructs, so the agent that could fix the guard is not locked out (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -251,3 +253,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 f-b86: staged-rollout clause cut from the Agile-V line (verifier b86, log 12977): stage 3's fail-closed means policy violations block high-risk tasks, not how the guard behaves when it cannot run its check; statement unchanged
 - 2026-11-17 b91: Implementations line from destructive_command_guard
 - 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged
+- 2026-11-17 b93: refined, Implementations line from the failproofai repo study
+- 2026-11-17 b93: refined, Implementations line from the failproofai repo study

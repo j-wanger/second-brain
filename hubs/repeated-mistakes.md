@@ -9,6 +9,7 @@ When an agent has failed, been corrected, or solved a similar task before, it re
 ## Ideas
 - bad-runs-become-regression-cases
 - enforce-advice-at-action-points
+- examples-obey-their-rules
 - feedback-names-the-failure
 - fix-the-class-at-a-shared-point
 - freeze-accepted-stages

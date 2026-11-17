@@ -12,6 +12,7 @@ When stored facts change or disagree, the agent acts on the old, false or wrong-
 - memory-fit-for-use
 - propagate-invalidation
 - state-precedence-between-instruction-files
+- third-party-marker-shows-start-only
 
 ## Also relevant
 - abstain-when-unsupported

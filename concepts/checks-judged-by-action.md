@@ -52,6 +52,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - bound: notes/items/arxiv-org-abs-2412-18531.md: a "resolved" label is a weak usefulness signal when resolving is mandatory, because people resolve to clear the queue; the note grades a reviewer by planted bugs it catches instead (unmeasured)
 - notes/items/arxiv-org-abs-2412-18531.md: a review bot made 3.65 comments per pull request against about 0.3 from humans, many out of scope; the note treats volume as a cost and proposes capping the count or limiting comments to task scope (unmeasured)
 - notes/items/arxiv-org-abs-2604-03196.md: the note proposes grading reviewers by the share of their findings that led to a fix commit, per reviewer model, not by how many they write (unmeasured)
+- sources/repos/EveryInc__compound-engineering-plugin.md: a detector that cannot tell a legitimate token from a fabricated one splits its flags into confidence tiers rather than asserting; its false positives taught the adjudicating agent to skim past true ones (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -140,3 +141,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-17 b83: refined with the Beko review-bot case study; forced-resolution-labels-mostly-resolved (evidence-) attached; statement unchanged
 - 2026-11-17 b83: ai-review-suggestions-adopted-less (evidence+), unadopted-ai-suggestion-reasons (evidence-) and suggestion-adoption-by-closeness (technique) attached from Zhong et al.; statement unchanged
 - 2026-11-17 b83: refined with the MSR '26 code review agents study; statement unchanged
+- 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study

@@ -22,6 +22,8 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - notes/items/arxiv-org-abs-2610-20959.md: one baseline agent with three context switches across 7 models; a technique's sign follows the model's habit, and the strongest models are most often made worse
 - notes/items/arxiv-org-abs-2606-15828.md: an instruction-file smell list counts prevalence and takes its harm claims from vendor docs; whether fixing a smell helps is for runs to show (unmeasured)
 - sources/repos/ASSERT-KTH__agentic-evals-lab.md: an RL trainer serves the policy behind an OpenAI-compatible endpoint so existing coding-agent scaffolds run inside the training loop, rather than hand-built single calls (unmeasured)
+- sources/repos/EveryInc__compound-engineering-plugin.md: a strong model reasons past a misleading instruction and so masks a defensive prompt fix; skill prose is evaluated on weaker hosts too, with guard cases for the opposite failure (unmeasured)
+- sources/repos/FailproofAI__failproofai.md: model enforcement and audit-derived policies start in observe mode, recording what they would decide on live calls while the existing result applies, before being switched to enforce (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Repairs for Whom; partial overlap with record-harness-version
@@ -48,3 +50,5 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-17 b74: spliced-expert-calls-below-baseline attached as evidence+ from SWE-Protege; statement unchanged
 - 2026-11-17 b81: smallest-change-same-conditions-keep-original (technique) attached from Alibaba's skill-up; statement unchanged
 - 2026-11-17 b86: refined with agentic-evals-lab; statement unchanged
+- 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
+- 2026-11-17 b93: refined, Implementations line from the failproofai repo study

@@ -52,6 +52,7 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - sources/repos/CapeOfGoodCode__prepush-ci.md: five agent loops share state only through issues, labels and comments; a shared STATE.md edited by several loops is rejected as shared-state rot (unmeasured)
 - sources/repos/Dicklesworthstone__claude_code_agent_farm.md: agents coordinate through lock files and a JSON work registry held only by the prompt, which gives two stale-lock ages (1 and 2 hours); no code enforces it (unmeasured)
 - sources/repos/DylanZSZ__Memory-Collapse-Eval.md: parallel coding agents each add exactly one plugin file on their own branch against a frozen contract they must not edit, and pass the test gate before a PR (unmeasured)
+- sources/repos/EveryInc__compound-engineering-plugin.md: a separate workspace is an escalation, not the default; shared-checkout workers run under clean baseline, exclusive file ownership, no worker git operations and orchestrator-run verification (unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -107,3 +108,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-17 f-b83: unmerged-agent-prs-conflict-rate dropped (verifier b83, log 12748): a stale-sample rate, not a collision rate between parallel tasks; statement unchanged
 - 2026-11-17 b91: Implementations line from claude_code_agent_farm
 - 2026-11-17 b92: refined with the Memory-Collapse-Eval repo study; statement unchanged
+- 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study

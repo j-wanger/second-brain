@@ -43,6 +43,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/arxiv-org-abs-2511-04824.md: a commit-intent regex over stems such as add, fix and change makes 'states refactoring intent' close to 'contains a refactoring' (the case to avoid, inferred from the code)
 - sources/repos/CUHK-Shenzhen-SE__UTBoost.md: the benchmark's annotations carried labelling errors from defects of its test-log parser; the repo re-collects them with a refined parser (unmeasured in the repo)
 - sources/repos/DylanZSZ__Memory-Collapse-Eval.md: a swallowed write error froze a memory bank and was first read as memory that never self-repairs; the authors now check write-failure counts and audit memory content, since score hides about half the contamination
+- sources/repos/EveryInc__compound-engineering-plugin.md: a watch loop's all-checks-ok, read from one status API that omits approval-gated runs, went green on a pull request whose CI never ran; it now cross-checks a second source (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -210,3 +211,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b83: keyword-severity-score-false-hits (evidence+) attached from the MSR '26 code review agents study; statement unchanged
 - 2026-11-17 b90: refined with the UTBoost repo; statement unchanged
 - 2026-11-17 b92: refined with the Memory-Collapse-Eval repo study; statement unchanged
+- 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study

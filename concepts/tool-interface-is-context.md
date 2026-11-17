@@ -39,6 +39,8 @@ Implementations
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: AGENTS.md checklist: a description states exact behaviour, an error path still returns the partial results the agent needs, and an identifier is issued only if a tool can resolve it later (unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: a send tool keeps a broadcast flag only for schema compatibility and rejects it with an error telling the agent to address recipients explicitly (unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: tool descriptions read as manuals with semantics, parameters, edge cases, a Do/Don't list, examples, and where to discover valid values such as agent names (unmeasured)
+- sources/repos/Fission-AI__OpenSpec.md: in JSON mode the CLI prints exactly one JSON document on stdout, prose goes to stderr, and every problem comes in one envelope with a stable code and a one-sentence fix (unmeasured)
+- sources/repos/Fission-AI__OpenSpec.md: the project's agent guide holds that good human UX is usually good agent UX: clear intent, discoverable state, unambiguous next actions and structured output (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -73,3 +75,5 @@ Implementations
 - 2026-11-17 b90: refined with the chrome-devtools-mcp repo (review checklist); statement unchanged
 - 2026-11-17 b92: refined twice with the mcp_agent_mail_rust repo study; statement unchanged
 - 2026-11-17 b92: second line from the same study (tool descriptions as manuals)
+- 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
+- 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study

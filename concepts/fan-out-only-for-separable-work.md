@@ -35,6 +35,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - notes/items/cognition-com-blog-swe-grep.md: SWE-grep puts code search in a separate small-model subagent that returns only files with line ranges, so the main model never sees the search trail (a context quarantine)
 - notes/items/arxiv-org-abs-2608-00947.md: for work that might overlap, run in sequence; a pre-write admission gate matched plain serial execution with more machinery and a longer critical path (188 s vs 181 s)
 - sources/repos/Ark0N__Codeman.md: a 9-agent planning pipeline (4 parallel analysts, synthesis, verifier, optimizer) was cut to an optional research agent and one planner; the optimizer's output had been ignored anyway (unmeasured)
+- sources/repos/EveryInc__compound-engineering-plugin.md: subagents get file paths, not contents, and bulk evidence goes to a scratch dossier so the orchestrator carries only a gist; passing contents inflates every subagent prompt (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -62,3 +63,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 b84: refined with Claim Plane; statement unchanged
 - 2026-11-17 b88: refined with the Codeman repo; statement unchanged
 - 2026-11-17 f-b84: Claim Plane line removed and static-admission-matched-serial attached as evidence+ instead (verifier b84, log 12820): the line carried a measured result already stored as that finding; statement unchanged
+- 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study

@@ -53,6 +53,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/gh-dequelabs-axe-core.md: axe-core checks return true, false or undefined; undefined becomes 'incomplete' and goes to a person instead of being guessed, to keep false positives out (unmeasured)
 - notes/items/gh-marabesi-smelly-test.md: the smelly-test CLI always exits 0, even on errors, so it cannot serve as a gate without a wrapper (the case to avoid)
 - sources/repos/ControllableModel__SWE-Skills-Bench.md: a run that died at turn 0 scores a valid-looking 0, so any infra error makes the cell invalid and rerun, never scored
+- sources/repos/Fission-AI__OpenSpec.md: a verification skill reports Not verified with a reason for every skipped check and never scores a skipped check as passing (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -167,3 +168,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 b80: refined with axe-core; statement unchanged
 - 2026-11-17 b80: refined with smelly-test; statement unchanged
 - 2026-11-17 b91: Implementations line from SWE-Skills-Bench
+- 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
