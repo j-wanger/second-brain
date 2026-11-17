@@ -8,6 +8,7 @@ hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:
   - {to: small-shards-localize-failures, type: borrows_from, why: "both make a failure point to the part that caused it; that one splits the change, this one contrasts failing and passing runs"}
+  - {to: split-proposal-from-credit, type: overlaps, why: "shared: finding which part moved the outcome; differs: this one contrasts failing and passing runs inside one prompt, that one assigns an end score across stages"}
 ---
 Applied to choosing the edit: locate the part of the skill or prompt behind a failure by contrasting actions in failing and passing runs, and edit only there. Rewrites from whole-run feedback fix one task and break others.
 
@@ -16,3 +17,4 @@ Applied to choosing the edit: locate the part of the skill or prompt behind a fa
 
 ## History
 - 2026-11-16 b27: created from SkillMorph as a child of reflect-only-on-fixable-failures; it adds where in the edited part to change, found by contrast with passing runs
+- 2026-11-16 b55: overlaps relation added to split-proposal-from-credit (new, MIPRO)

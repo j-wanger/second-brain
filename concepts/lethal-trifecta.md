@@ -10,6 +10,7 @@ relations:
   - {to: fixed-boundary-over-approvals, type: overlaps, why: "shared: an injected agent is contained by cutting its way out; differs: that one holds the cut as a fixed boundary instead of per-action approval"}
   - {to: agent-writable-state-is-attack-surface, type: overlaps, why: "shared: text an attacker influences steers the agent; differs: there it persists in state and acts in later sessions, here it acts in the same session through an outbound channel"}
   - {to: write-provenance-gate, type: supports, why: "both treat untrusted text as unable to command the agent"}
+  - {to: untrusted-input-cannot-choose-actions, type: overlaps, why: "shared: models cannot separate instructions from data, so design must hold; differs: this one removes a leg to stop leaks, that one constrains what read input can trigger"}
 ---
 An agent that can read private data, reads content an attacker can influence, and can send data out can be made to leak that data, since models cannot separate instructions from data. Remove one of the three.
 
@@ -40,3 +41,4 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-16 b22: bind-egress-to-binary (technique) attached from OpenShell; statement unchanged
 - 2026-11-16 b23: refined with pipod; Nx line shortened for room, content kept; statement unchanged
 - 2026-11-16 b41: refined with the Claude Code auto mode post; statement unchanged
+- 2026-11-16 b55: overlaps relation added to untrusted-input-cannot-choose-actions (new, design-patterns paper); statement unchanged

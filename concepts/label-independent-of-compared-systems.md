@@ -23,6 +23,7 @@ Labels drawn from one compared system's output can favour that system: what only
 - +4 more like these: notes/items/arxiv-org-abs-2609-35841.md (planter from the tester's lineage, unmeasured); notes/items/gh-scaleapi-swe-bench-pro-os.md (hard subset from model failures; avoid, unmeasured); notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md (replay label from baseline reads; avoid); notes/items/gh-alibaba-aacr-bench.md (labels mostly from scored models; avoid)
 - notes/items/tenki-cloud-blog-benchmarking-ai-code-reviewers.md: each vendor wins its own reviewer benchmark on the same 50 PRs, so neither ranking should choose a reviewer
 - notes/items/tenki-cloud-blog-benchmarking-ai-code-reviewers.md: precision counts every unmatched comment against the reviewer, even one flagging a real bug the ground truth lacks
+- notes/items/arxiv-org-abs-2602-08146.md: mutants written by the tester's own model family may teach it that model's habits rather than real faults, so model-written mutants stay out of the scoring set (inferred, unmeasured)
 
 ## History
 - 2026-11-16 b10: created from BEIR; no idea covered labels pooled from a compared system
@@ -44,3 +45,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-16 p: owner accepted proposal label-independent-of-compared-systems@b25; statement replaced
 - 2026-11-16 b48: refined with Tenki's per-bug reviewer benchmark; statement unchanged
 - 2026-11-16 b48: refined with Tenki's per-bug reviewer benchmark (unlabelled true finds); statement unchanged
+- 2026-11-16 b55: refined, Implementations line from AdverTest

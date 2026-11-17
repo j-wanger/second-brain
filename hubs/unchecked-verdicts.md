@@ -11,6 +11,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - bind-check-to-hash
 - check-new-tests-for-flakiness
 - checker-sees-intent-not-code
+- checker-states-input-domain
 - completeness-query-before-work
 - debug-from-runtime-facts
 - flaky-results-mislead-agents
@@ -20,6 +21,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - grow-the-harness-from-agent-asks
 - independent-verifier
 - judge-criteria-over-judge-model
+- judge-on-executed-outputs
 - keep-detectors-out-of-the-objective
 - measure-checker-on-a-panel
 - own-unchecked-output-compounds
@@ -39,6 +41,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - freeze-accepted-stages
 - hacks-spread-between-agents
 - select-changes-with-the-deployed-agent
+- test-unstated-invariants
 - tool-output-states-its-limits
 
 ## History

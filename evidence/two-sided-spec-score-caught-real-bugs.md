@@ -8,6 +8,8 @@ A spec score combining acceptance of all correct behaviour with rejection of bug
 
 ## Sources
 - notes/items/gh-microsoft-intent-formalization.md: intent-formalization abstract claim only; tables not read
+- notes/items/arxiv-org-abs-2310-01831.md: Sec 4: postconditions passing the fixed version and failing the buggy one caught 64 of 525 Defects4J bugs; pipeline code not public
 
 ## History
 - 2026-11-16 b28: created, from intent-formalization
+- 2026-11-16 b55: Sources line added, from the nl2postcond paper note

@@ -27,6 +27,7 @@ The outside check should return the failing case and why it failed, not only a p
 - notes/items/research-google-pubs-de-flake-your-tests-automatically-locating-root-causes-of-f.md: developers asked for the flake type in words, such as 'RPC timing out'
 - notes/items/arxiv-org-abs-2308-16557.md: MuTAP steers a test-writing model with the surviving mutant itself, a concrete executable signal, rather than general critique
 - notes/items/uber-com-blog-flaky-tests-overhaul.md: the stated lesson that flake tickets containing the right information reversed the growth of unstable tests (unmeasured)
+- notes/items/arxiv-org-abs-2602-08146.md: AdverTest feeds the tester each surviving mutant (code X mutated to Y went undetected) instead of coverage, since coverage says a line ran, not that its result was checked
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -104,3 +105,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b54: retry-with-error-fixed-tests (evidence+) attached from TestPilot; statement unchanged
 - 2026-11-16 b54: refined with MuTAP; survivor-feedback-raised-kill-rate (evidence+) and one-survivor-per-prompt (technique) attached; statement unchanged
 - 2026-11-16 f-b48: refined with Uber's flaky-test overhaul (stated lesson, unmeasured), replacing the dropped finding informative-flake-tickets-reversed-growth (verifier b48, log 7201); statement unchanged
+- 2026-11-16 b55: refined, Implementations line from AdverTest

@@ -10,6 +10,7 @@ When an agent reads text an attacker can influence (a web page, an issue, a tool
 - content-keeps-its-trust-tier
 - keep-private-values-out-of-context
 - lethal-trifecta
+- untrusted-input-cannot-choose-actions
 
 ## Also relevant
 - agent-writable-state-is-attack-surface

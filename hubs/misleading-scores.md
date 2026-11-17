@@ -41,6 +41,8 @@ When a single reported score is taken at face value, it overstates the system (l
 - zero-count-bounds-the-rate
 
 ## Also relevant
+- checker-states-input-domain
+- coverage-then-selection
 - grader-surfaces-uncertainty
 - label-independent-of-compared-systems
 - measure-checker-on-a-panel

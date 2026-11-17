@@ -27,6 +27,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/gh-kornysietsma-tool-gate-hook.md: a deny in one hook can stop the others running, so one hook's log does not prove every call was seen; log at each decision point (unmeasured)
 - notes/items/arxiv-org-abs-2608-04804.md: an exit-code-only gate mislabels reproductions that print their own errors, so test verdicts should come from a runner whose result does not depend on how the script exits
 - notes/items/gh-reticlehq-reticle.md: its spec makes a negative control mandatory (form not given)
+- notes/items/arxiv-org-abs-2509-01494.md: SWR-Bench's evaluate() silently drops instances when the judge fails three times, shrinking the denominator with no warning (the case to avoid)
+- notes/items/arxiv-org-abs-2509-01494.md: the SWR-Bench judge sees the human review thread, so it may favour reviews that sound like it (inferred, unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -162,3 +164,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b52: grader-self-test-on-original-repo (technique) attached; statement unchanged
 - 2026-11-16 b52: evidence attached from Foresight-SWE; statement unchanged
 - 2026-11-16 f-b47: refined with the reticle study (verifier b47, log 6960: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 b55: refined, two Implementations lines from SWR-Bench

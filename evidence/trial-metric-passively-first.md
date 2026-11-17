@@ -8,6 +8,8 @@ Before making a cheap metric a search target, compute it passively on existing r
 
 ## Sources
 - notes/items/gh-stamp-project-pitest-descartes.md: Descartes note's plan for pseudo-tested counts against planted-bug kills (proposed)
+- notes/items/arxiv-org-abs-2410-10628.md: smell counts were never tied to fault detection and human tests show 98.8% Assertion Roulette, so keep them a logged diagnostic and promote only if they predict missed bugs
 
 ## History
 - 2026-11-16 b28: created, from Descartes
+- 2026-11-16 b55: Sources line added, from the test-smell census note

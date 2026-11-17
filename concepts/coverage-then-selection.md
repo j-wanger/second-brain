@@ -1,0 +1,18 @@
+---
+name: More samples raise coverage; the gain ships only through selection
+aliases: [coverage and selection, oracle pick versus deployable picker]
+kind: principle
+parent: null
+hubs:
+  - {hub: wasted-model-calls, role: primary}
+  - {hub: misleading-scores, role: also}
+relations:
+  - {to: match-compute-to-difficulty, type: overlaps, why: "shared: how extra inference compute pays; differs: that one picks the method per task, this one splits any sampling gain into coverage and selection"}
+---
+Extra samples raise coverage, the chance that some sample is right, but the result depends on a selector picking it without the hidden tests. Measure coverage and selection separately; an oracle pick overstates what ships.
+
+## Implementations
+- notes/items/arxiv-org-abs-2502-14382.md: S* treats generation (parallel samples plus debugging) and selection (execution-grounded pairwise picking) as separate stages, because few public tests cannot separate survivors
+
+## History
+- 2026-11-16 b55: created from the S* paper note; no idea split a sampling gain into coverage and selection
