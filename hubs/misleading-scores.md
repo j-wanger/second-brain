@@ -41,7 +41,9 @@ When a single reported score is taken at face value, it overstates the system (l
 - zero-count-bounds-the-rate
 
 ## Also relevant
+- behaviour-coverage-against-intent
 - grader-surfaces-uncertainty
+- judge-grader-on-anchor-not-downstream
 - label-independent-of-compared-systems
 - measure-checker-on-a-panel
 - record-harness-version

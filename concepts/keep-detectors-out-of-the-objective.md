@@ -10,6 +10,7 @@ relations:
   - {to: passing-code-still-erodes, type: supports, why: "a structure measure of passing code stays an alarm, not a target"}
   - {to: self-correction-needs-external-signal, type: bounds, why: "an outside check used as the reward or selection filter can be learned around; keep a separate one that is never optimized"}
   - {to: grade-by-world-evidence, type: supports, why: "only ground truth the agent cannot shape shows when a detector has gone blind"}
+  - {to: judge-grader-on-anchor-not-downstream, type: supports, why: "both keep the check that judges a grader or detector apart from the optimized score"}
   - {to: test-defenses-against-adaptive-attackers, type: overlaps, why: "shared: an optimizer that can query a detector learns around it; differs: there the optimizer is an attacker scoring a defense"}
 ---
 A detector used to watch for misbehavior stays out of the reward and out of selection. Once optimized against, it can stop seeing what it was built to catch; keep it as an alarm checked against held-out ground truth.
@@ -53,3 +54,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
 - 2026-11-16 b43: refined with the Sauron verifier paper; statement unchanged
 - 2026-11-16 f-fix-b39: test-line-ratchet-grants-piled-up detached (verifier fix-b39, log 6028); statement unchanged
+- 2026-11-16 b56: supports relation to judge-grader-on-anchor-not-downstream added; added-detector-cut-tag-hack (evidence-) attached; statement unchanged

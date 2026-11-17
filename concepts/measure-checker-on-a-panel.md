@@ -34,6 +34,9 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/gh-jest-community-eslint-plugin-jest.md: a test that passes structural lint can still have a weak oracle, such as toBeTruthy; lint counts defects beside a mutation kill rate, never in place of it (the note's judgment, unmeasured)
 - notes/items/arxiv-org-abs-1807-05030.md: coverage says a method ran, not that a test would notice if it did nothing; stripping method bodies exposes pseudo-tested methods and weak oracles
 - notes/items/gh-tillmeier-claude-code-guardrails.md: each new test was run against the old code first and failed on its intended assertion, the minimal check below a panel
+- notes/items/arxiv-org-abs-2609-22220.md: the KernelBench checker study scores each checking protocol by the share of 7,384 witnessed mutants it kills, so a patch to the checker is priced, not asserted
+- notes/items/arxiv-org-abs-2610-15964.md: mutation-optimised tests pin incidental details (separators, defaults, exception type), which the note gives as the cause of 4% false alarms on behaviour-preserving rewrites (unmeasured)
+- notes/items/gh-ast-grep-ast-grep.md: each ast-grep lint rule ships a test file of valid code it must not fire on and invalid code it must fire on, plus snapshots (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -176,3 +179,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b54: refined with eslint-plugin-jest; lint-tests-that-check-nothing (technique) attached; statement unchanged
 - 2026-11-16 b54: refined with the pseudo-tested methods study; pseudo-tested-in-every-project, pseudo-tested-mutants-survived and pseudo-tested-signal-partly-acted (evidence+) attached; statement unchanged
 - 2026-11-16 f-b47: refined with claude-code-guardrails (verifier b47, log 7018: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 b56: refined with the KernelBench checker study; findings attached; statement unchanged
+- 2026-11-16 b56: refined with TeSearch; statement unchanged
+- 2026-11-16 b56: refined with ast-grep; statement unchanged

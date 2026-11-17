@@ -8,6 +8,8 @@ Of 31,677 model-written mutants over 10,795 classes, 9,095 built and passed the 
 
 ## Sources
 - notes/items/arxiv-org-abs-2501-12862.md: ACH Table 2
+- notes/items/engineering-fb-com-2025-09-30-security-llms-are-the-key-to-mutation-testing-and-.md: the post repeats the funnel to 571 tests and adds that about 25% of mutants were textually identical to the original, dropped by plain lexical comparison
 
 ## History
 - 2026-11-16 b25: created from ACH
+- 2026-11-16 b56: Sources line from Meta's mutation-testing post; statement unchanged

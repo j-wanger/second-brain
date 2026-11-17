@@ -23,6 +23,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - notes/items/gh-nodejs-node-pull-65562.md: an agent helped triage flaky tests, and every count it posted is re-checkable from the linked reports
 - +6 more like these: notes/items/earendil-com-posts-compaction-in-pi.md (grading reads the raw session file, never the compaction summary, unmeasured); notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md (editor reads unverified LLM trace digests before raw traces, case to avoid); notes/items/gh-langfuse-langfuse.md; notes/items/gh-akitaonrails-ai-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-ark0n-codeman.md (fix in one copy only; avoid)
 - notes/items/gh-re-cinq-shift-log.md: attaches the agent conversation that produced each commit to that commit as git notes, shared through normal push and pull
+- notes/items/arxiv-org-abs-2608-25202.md: names two drifts between spec and code, implementation drift while building and spec decay after later changes; a consistency check finds the disagreement but cannot say which side is wrong (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -66,3 +67,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 b52: evidence attached from Skill Dreaming; statement unchanged
 - 2026-11-16 f-b47: refined with the shift-log study (verifier b47, log 6940: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 m-b51: validate-examples-against-specs (technique) moved from the dropped pair-guides-with-sensors (b54 lane attached it after the f-b48 drop): guide examples derived from specs are checked against them; statement unchanged
+- 2026-11-16 b56: refined with the spec-driven development study; statement unchanged; specs-rarely-reviewed-or-revised attached

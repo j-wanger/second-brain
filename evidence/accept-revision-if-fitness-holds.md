@@ -8,6 +8,8 @@ Each turn the model proposes a revision; it replaces the current version only if
 
 ## Sources
 - notes/items/arxiv-org-abs-2508-14419.md: Algorithm 1; ties are accepted and the tests are visible, which invites overfitting
+- notes/items/arxiv-org-abs-2610-14808.md: Testuary keeps the best passing revision and merges it with the previous phase's suite, so scores cannot fall across phases
 
 ## History
 - 2026-11-16 b50: created from the static-analysis feedback loop paper
+- 2026-11-16 b56: Sources line from Testuary; statement unchanged

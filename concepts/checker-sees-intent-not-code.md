@@ -26,6 +26,9 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/arxiv-org-abs-2610-14161.md: Gungnir keeps the analyst that writes goals apart from the coder that meets them, and lets no model write oracles (unmeasured design)
 - notes/items/testdouble-com-insights-keep-your-coding-agent-on-task-with-mutation-testing.md: do not make mutation score the agent's target when the code may be buggy: survivors against a wrong implementation can push it to lock in the bug (cites an earlier study; not measured here)
 - notes/items/arxiv-org-abs-2308-16557.md: MuTAP repairs a failing assertion by copying the output the code under test returns, so its tests snapshot current code and would pass a bug (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2610-34487.md: a property-test writer that saw a failure narrowed its generator until the failure left the final test; in the torch.fft.ifftshift case only the report kept it (the case to avoid)
+- bound: notes/items/arxiv-org-abs-2610-34487.md: low observability: a documented property the program's output does not reveal cannot be tested from intent alone
+- notes/items/engineering-fb-com-2025-09-30-security-llms-are-the-key-to-mutation-testing-and-.md: the post names the current-code oracle as ACH's central open problem: its hardening tests guard future regressions but cannot catch faults already present, which needs a real oracle
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -61,3 +64,5 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b54: refined with Test Double's mutation-testing post; statement unchanged
 - 2026-11-16 b54: function-body-raised-test-pass-rate (evidence-) attached from TestPilot; it limits only the cost side (pass rate), not the statement's claim, so no rewording proposed; statement unchanged
 - 2026-11-16 b54: refined with MuTAP; statement unchanged
+- 2026-11-16 b56: refined and bounded with the property-test writers study; properties-mostly-from-docs attached; statement unchanged
+- 2026-11-16 b56: refined with Meta's mutation-testing post; statement unchanged

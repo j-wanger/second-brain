@@ -1,0 +1,18 @@
+---
+name: Refine interdependent parts one at a time, callees first
+aliases: [output coupling, callee-before-caller refinement, dependency-order refinement]
+kind: pattern
+parent: null
+hubs:
+  - {hub: self-improvement-stalls, role: primary}
+relations:
+  - {to: localize-the-edit-site, type: overlaps, why: "shared: an edit that fixes one target can break another; differs: here the targets are parts that call each other, and the fix is an order"}
+  - {to: propagate-invalidation, type: borrows_from, why: "uses the recorded dependencies to decide which part may change next"}
+---
+When a loop refines parts that depend on each other, fixing one can break its callers, and the loop oscillates. Change one part at a time, only once the parts it calls pass their tests or are given up.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-15708.md: SpecForge makes an entity's spec eligible for rewriting only if it fails and all its callees are solved or exhausted; one spec changes per edge, and the whole module is regenerated and retested
+
+## History
+- 2026-11-16 b56: created from SpecForge; no idea covered refinement order across dependent parts; statement requires callees to pass tests, since building on unchecked earlier code in dependency order hurt (own-earlier-code-order-hurt)

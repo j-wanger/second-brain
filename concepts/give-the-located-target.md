@@ -13,6 +13,7 @@ When an edit's target can be located in advance, give the agent its exact locati
 - notes/items/arxiv-org-abs-2607-28887.md: on reference deletions, models touched the right file for over 92% of targets but removed the exact line in about half; the authors split misses into not choosing deletion, not finding the site, or not knowing where it ends
 - notes/items/arxiv-org-abs-2611-01265.md: relevance is not edit permission: retrieval says what to read, not which files the agent may change, must change or must leave alone, so each task gets explicit file roles
 - bound: notes/items/arxiv-org-abs-2611-01265.md: a boundary drawn too narrow, or missing a companion file, steered the agent wrong (observed, not counted)
+- notes/items/arxiv-org-abs-2609-37834.md: the best evolved SWE-bench Lite harness ranks files by up to eight issue identifiers and puts the top two source files and top test file in the first message, capped at 4,000 and 3,000 characters
 
 ## History
 - 2026-11-16 f-b33: created (verifier b33, log 4400): exact spans given before any attempt are missing location information, not feedback from a failed check or a check at an action point; exact-spans-beat-delete-instruction moved here
@@ -20,3 +21,4 @@ When an edit's target can be located in advance, give the agent its exact locati
 - 2026-11-16 b52: refined and bounded with the boundary-contracts pilot; two findings attached; statement unchanged
 - 2026-11-16 b52: bound added from the boundary-contracts pilot; statement unchanged
 - 2026-11-16 b54: consensus-file-hint-directional attached from TRAJEVAL; statement unchanged
+- 2026-11-16 b56: refined with the branched harness search paper; statement unchanged

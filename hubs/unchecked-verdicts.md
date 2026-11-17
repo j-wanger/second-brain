@@ -8,7 +8,9 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 
 ## Ideas
 - agree-done-before-work
+- behaviour-coverage-against-intent
 - bind-check-to-hash
+- brief-generators-by-fault-family
 - check-new-tests-for-flakiness
 - checker-sees-intent-not-code
 - completeness-query-before-work
@@ -20,6 +22,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - grow-the-harness-from-agent-asks
 - independent-verifier
 - judge-criteria-over-judge-model
+- judge-grader-on-anchor-not-downstream
 - keep-detectors-out-of-the-objective
 - measure-checker-on-a-panel
 - own-unchecked-output-compounds

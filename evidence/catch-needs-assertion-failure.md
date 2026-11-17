@@ -11,9 +11,11 @@ Count a test as catching a bug, as a kill or a reproduction, only when an assert
 - notes/items/gh-mizchi-mutator.md: mutator's classify.ts counts a test file that fails to load as a kill (the case to avoid)
 - notes/items/gh-stamp-project-pitest-descartes.md: Descartes note: a stub that throws on misuse can look like a kill (inferred)
 - notes/items/gh-betterleaks-betterleaks-issues-347.md: the note's inference: a test ledger records a crashed run as did not run, its own state, not as a kill
+- notes/items/arxiv-org-abs-2610-32548.md: ObligBench: only an assertion failure kills; a crash scores 0
 
 ## History
 - 2026-11-16 b28: created, from the SWT-Bench repo
 - 2026-11-16 b28: Sources line added, from mutator
 - 2026-11-16 b28: Sources line added, from Descartes
 - 2026-11-16 b44: Sources line added from betterleaks issue 347
+- 2026-11-16 b56: Sources line from ObligBench; statement unchanged

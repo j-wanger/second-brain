@@ -23,6 +23,7 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - notes/items/arxiv-org-abs-2509-19349.md: ShinkaEvolve keeps an island archive, samples parents by weight and, when no correct program exists, repairs an incorrect one, reaching circle packing in fewer than 150 evaluations
 - +6 more like these: notes/items/arxiv-org-abs-2410-10762.md; notes/items/arxiv-org-abs-2603-02766.md (top-3 by one score; code default picks only the best; avoid); notes/items/gh-algorithmicsuperintelligence-openevolve.md (island grids, unmeasured); notes/items/gh-human-agent-society-reef.md (archive committed per step); notes/items/gh-microsoft-skillopt.md (no archive); notes/items/gh-proteus-evolve-proteus.md (never deletes)
 - notes/items/arxiv-org-abs-2408-08435.md: agent designs are written as code, so a meta agent searches the design space itself, seeded with seven hand designs (unmeasured as a premise)
+- notes/items/arxiv-org-abs-2609-37834.md: two parallel search branches, each with its own case subset and guidance, keep harnesses that solve what the leader misses, against one trajectory stuck in a local optimum
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine; no hub's problem fits (closest store-fills-with-the-wrong-things); proposal self-improvement-stalls
@@ -62,3 +63,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 f-b26: EvoSkill counted-line entry qualified as the case to avoid (verifier b26, logs 3289-3290): its frontier is a top-3 list by one score and its code default selects only the best; evolved-skills-raised-qa-scores and union-of-cells-covers-more-bugs detached (logs 3295, 3341); GEPA, AlphaEvolve and ShinkaEvolve lines reworded for room, content kept; statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
 - 2026-11-16 b41: refined with ADAS; searched-designs-beat-hand-designs (evidence+) and repair-before-scoring (technique) attached; statement unchanged
+- 2026-11-16 b56: refined with the branched harness search paper; statement unchanged
