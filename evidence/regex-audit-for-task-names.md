@@ -8,6 +8,8 @@ Ban benchmark task names in proposed harness code, and enforce it with a determi
 
 ## Sources
 - notes/items/gh-stanford-iris-lab-meta-harness.md: the skill says never mention task names; the paper used regex audits; the note proposes the regex check as cheaper than trusting the wording
+- sources/repos/THU-Agent__continual-harness-evolution.md: a trusted controller rejects candidate source containing a universal denylist (tests, verifier, solution, task.toml) or per-task forbidden strings before scoring; unmeasured
 
 ## History
 - 2026-11-16 b32: created from the Meta-Harness repo
+- 2026-11-17 b106: Sources line from the continual-harness-evolution repo; statement unchanged

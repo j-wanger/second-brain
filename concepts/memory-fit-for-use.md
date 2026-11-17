@@ -23,6 +23,7 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - notes/items/liao-gg-blog-agents-dont-need-memory.md: transcript-replay memory ranks snippets by similarity, which is not currency, so an old decision and its replacement both surface and the past is treated as true while the code moves on (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a recalled memory is background, true when written; any file, function or flag it names is re-checked to still exist before it is recommended (unmeasured)
 - sources/repos/QoderAI__better-harness.md: memory ranks below current instructions and verified state as a recall lead; a conflict keeps the current source and records stale-or-conflicting rather than merging (unmeasured)
+- sources/repos/TaoZhen1110__MemConflict.md: the benchmark's README splits tests into dynamic (current state after true updates), static (stable facts despite later false contradictions) and conditional (condition-value pairs) conflicts
 
 ## History
 - 2026-11-15 b3: created from MemConflict as the general case of drop-stale-before-exposure, which covers only true updates
@@ -42,3 +43,4 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 f-b96: overlaps relation added to the new idea one-hypothesis-per-quantity (verifier b96, missed item); statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
+- 2026-11-17 b106: refined with the MemConflict repo; statement unchanged

@@ -72,6 +72,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: entries past the memory index's read limit are silently dropped at load, so the write path warns the agent and asks it to compact below a target size (unmeasured)
 - sources/repos/QoderAI__better-harness.md: an instruction-file review treats every line as context cost, healthy at 80 lines or fewer, a finding at 200 or more, with commands and risk rules early (unmeasured)
 - sources/repos/SleepyWithoutCoffee__CATJudge.md: every tool result carries a fresh screenshot, and an option strips all but the latest image from history after each turn (unmeasured)
+- sources/repos/The-PR-Agent__pr-agent.md: PR-Agent's docs say excess context buries the changed lines and quality degrades as context grows, so extra lines are chosen per hunk rather than maximised (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -231,3 +232,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b105: refined with the CATJudge repo study; statement unchanged
+- 2026-11-17 b106: refined with the PR-Agent repo study; statement unchanged

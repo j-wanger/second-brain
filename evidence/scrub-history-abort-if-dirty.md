@@ -15,6 +15,7 @@ Before each cell, remove the fix commits from git history, prune unreachable obj
 - +1 more like these: sources/repos/MSR-Orchard__execcritic.md (history pruned to HEAD with remotes, refs and reflog removed and a check that no unreachable object survived; a wrapper also refuses history-mining commands as a second layer; unmeasured)
 - sources/repos/SWE-bench__SWE-bench.md: docker_utils.py timesafe clone; CHANGELOG #471 fixed git log leakage in environment images
 - sources/repos/SYSUSELab__RepoNorm.md: runner/task_history.py cuts refs and reflogs, prunes, and raises unless reachable objects equal the base's ancestry
+- sources/repos/TransformerOptimus__supercoder-eval.md: the paper text in the repo; refs deletion alone is not enough since git show recovers reachable objects; the harness itself is not released (unmeasured)
 
 ## History
 - 2026-11-16 b17: created from Code Isn't Memory
@@ -25,3 +26,4 @@ Before each cell, remove the fix commits from git history, prune unreachable obj
 - 2026-11-17 f-b98: Sources line from the ExecCritic repo study (verifier b98, log 14270), moved from bound-eval-sandbox-by-information
 - 2026-11-17 b104: Sources line from the SWE-bench repo study
 - 2026-11-17 b104: Sources line from the RepoNorm repo study
+- 2026-11-17 b106: Sources line from the SuperCoder eval repo; statement unchanged

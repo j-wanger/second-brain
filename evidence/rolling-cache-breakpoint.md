@@ -11,6 +11,7 @@ In a multi-step agent, put the prompt-cache breakpoint on the last content block
 - sources/repos/MaximeRobeyns__self_improving_coding_agent.md: SICA's Anthropic provider marks the last message of every call as a cache breakpoint, beside the system prompt; the README says high token counts are normal for such agents (unmeasured)
 - sources/repos/NousResearch__hermes-agent.md: 4 breakpoints: the static system prefix, the end of the system prompt and the last 2 non-system messages, one shared TTL
 - sources/repos/R2E-Gym__R2E-Gym.md: agent.py marks the tool list and the last three user or tool messages ephemeral for Anthropic models
+- sources/repos/THU-Agent__continual-harness-evolution.md: a Terminal-Bench 2 baseline marks the most recent 3 messages with ephemeral cache_control; unmeasured
 
 ## History
 - 2026-11-17 b92: created from the Memory-Collapse-Eval repo study
@@ -18,3 +19,4 @@ In a multi-step agent, put the prompt-cache breakpoint on the last content block
 - 2026-11-17 b99: Sources line from the SICA repo study
 - 2026-11-17 b100: Sources line from the Hermes Agent repo study
 - 2026-11-17 b103: Sources line from the R2E-Gym repo study
+- 2026-11-17 b106: Sources line from the continual-harness-evolution repo; statement unchanged

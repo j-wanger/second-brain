@@ -40,6 +40,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/Nukesor__pueue.md: pueue's AGENTS.md labels its text a SYSTEM PROMPT instruction telling any reading agent to mark generated code unless the user ticks a box; file text claiming the system's voice (unmeasured)
 - sources/repos/OpenHands__critic-rubrics.md: before a judge reads a trajectory, tool results become user-role messages prefixed with the tool name, so tool output speaks in the user's voice, labelled only by a prefix (the case to avoid, unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a security monitor treats instructions arriving through delegation, tool output or another agent as never the user's; a peer asking an agent to do what the peer was denied is refused as permission laundering (unmeasured)
+- sources/repos/Tencent__SkillHone.md: a read-only Explorer that never runs downloaded code surveys community skills; its report reaches the developer agent labelled untrusted, and the developer must re-fetch and verify the chosen candidate (unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -77,3 +78,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 b101: refined with the critic-rubrics trajectory converter; statement unchanged
 - 2026-11-17 b101: strip-control-chars-before-pasting (technique) attached from the agent-orchestrator repo; statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-17 b106: refined with the SkillHone repo study; statement unchanged

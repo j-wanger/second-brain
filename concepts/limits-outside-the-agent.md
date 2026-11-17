@@ -58,6 +58,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/SakanaAI__ShinkaEvolve.md: a run given no generation count must carry a dollar cap; the runner asserts one is set and stops there (unmeasured)
 - sources/repos/SakanaAI__ShinkaEvolve.md: an agent skill runs the search in human-gated batches by default, asking budget and config before each (unmeasured)
 - sources/repos/SkeinRank__claim-plane.md: worker, retry, token, cost and wall-time budgets form a fingerprinted policy the scheduler enforces without consulting the model, so the planner cannot raise its own limits (unmeasured)
+- sources/repos/Tencent__SkillHone.md: the repair prompt asks for five minutes and at most twelve tool calls, and on timeouts adds that more steps are not progress; the five minutes is also a host timeout (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -168,3 +169,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b103: refined with the best-of-Agent-Harnesses repo study; statement unchanged
 - 2026-11-17 b105: refined with the ShinkaEvolve repo study (dollar cap, human-gated batches); statement unchanged
 - 2026-11-17 b105: refined with the Claim Plane repo study; statement unchanged
+- 2026-11-17 b106: refined with the SkillHone repo study; statement unchanged

@@ -8,6 +8,8 @@ Vary the wording of task prompts so an optimizer cannot learn a branch keyed on 
 
 ## Sources
 - notes/items/arxiv-org-abs-2611-03219.md: Appendix B (_TEST_DELIVERABLE_HINTS); observation with no measured size
+- sources/repos/THU-Agent__continual-harness-evolution.md: the README says SWT-bench task wrappers were paraphrased because the identical template could act as a shortcut; no measured size
 
 ## History
 - 2026-11-16 b20: created from the continual harness-evolution paper
+- 2026-11-17 b106: Sources line from the continual-harness-evolution repo; statement unchanged
