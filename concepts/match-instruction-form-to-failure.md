@@ -12,6 +12,8 @@ Pick an instruction's form by the failure it targets: a ban for a discrete actio
 
 ## Implementations
 - notes/items/gh-obra-superpowers.md: Superpowers' positive-instruction redesign drew this rule from 5-rep, one-model wording tests and rewrote its skills from bans to recipes
+- notes/items/gh-langchain-ai-langmem.md: LangMem maps style issues to few-shot examples, conditional or logic errors to explicit rules, multi-step failures to reasoning steps (unmeasured)
 
 ## History
 - 2026-11-16 b57: created from Superpowers; no idea covered how the form of an instruction (ban, recipe, slot) changes whether it works
+- 2026-11-17 b71: refined with LangMem; statement unchanged

@@ -32,6 +32,7 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - notes/items/arxiv-org-abs-2503-09089.md: the LocAgent paper's fixed 'verify, check dependencies, then finish' message on a reply without a tool call is never ablated, so its value is unmeasured
 - notes/items/arxiv-org-abs-2607-13104.md: the survey's update rule keeps a self-edited scaffold patch only if a verifier (tests, regression suite, safety checks) accepts it, else the old scaffold stays (unmeasured)
 - notes/items/arxiv-org-abs-2603-25764.md: outcomes were bimodal and two generic re-prompts did nothing, so re-running an agent on an unchanged brief mostly repeats the miss; a resume hands over the failing check output, not a nudge (inferred, untested by the paper)
+- notes/items/gh-langchain-ai-langmem.md: LangMem's prompt optimizers return every rewrite with no rerun or comparison against the old prompt, and no test checks that optimizing helps (the case to avoid)
 
 ## History
 - 2026-11-15 b1: created from Reflexion; widened with AWM from revising to learning across runs (bad labels corrupt stored lessons); further evidence from Dynamic Cheatsheet, the memory-management study (cleanest: four agents) and SWE-Bench-CL (weak)
@@ -77,3 +78,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-16 b66: refined with the LocAgent paper; statement unchanged
 - 2026-11-16 b67: refined with the self-improving agents survey; statement unchanged
 - 2026-11-17 f-b65: refined with the silent semantic failures preprint (verifier b65, missed item): resume with evidence, not a nudge; statement unchanged
+- 2026-11-17 b71: refined with LangMem; statement unchanged

@@ -23,6 +23,8 @@ New facts are added and linked to related old ones; old entries are marked inval
 - +7 more like these: notes/items/arxiv-org-abs-2510-04618.md (ACE: playbook grown by deltas code merges; released curator only adds); notes/items/gh-ukgovernmentbeis-inspect-ai.md (score edits kept as history); notes/items/gh-balanov-uncut.md (append-only JSONL session); notes/items/gh-langfuse-langfuse.md (tombstone rows); notes/items/gh-ace-agent-ace.md; notes/items/gh-akitaonrails-ai-memory.md (zero-LLM aging, no hard delete); notes/items/arxiv-org-abs-2509-25140.md (ReasoningBank (append-only JSONL, no dedup or deletion; unbounded, unmeasured))
 - +1 more from lanes b39-b42 (listed without their own line): notes/items/gh-mem0ai-mem0.md (v3 add-only, exact-text hash dedup; gains claimed)
 - notes/items/gh-homy-xu-memtrace.md: MemTrace keeps immutable traces in an append-only store; a correction is a new trace with a supersedes link (unmeasured)
+- notes/items/gh-langchain-ai-langmem.md: LangMem's memory manager compresses, patches and deletes memories with no provenance or tombstones (the case to avoid)
+- notes/items/gh-getzep-graphiti.md: Graphiti gives each fact world-time valid and invalid dates, a system-time expiry and source episode ids; supersession sets fields and never deletes (unmeasured here)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -47,3 +49,5 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-16 b50: refined with ReasoningBank (counted line); statement unchanged
 - 2026-11-16 b52: evidence attached from Skill Dreaming; statement unchanged
 - 2026-11-16 b53: refined with MemTrace; statement unchanged
+- 2026-11-17 b71: refined with LangMem; statement unchanged
+- 2026-11-17 b71: refined with Graphiti; statement unchanged

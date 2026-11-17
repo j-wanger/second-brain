@@ -48,6 +48,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - bound: notes/items/arxiv-org-abs-2607-17598.md: on-request disclosure buys context, not capability; it changes cost, and helps accuracy only once the material outgrows what the agent can find by reading or grep
 - notes/items/forum-cursor-com-t-are-my-memories-gone-144057.md: Cursor's agent-requested rule mode keeps a short description in context and loads the rule body only on demand (unmeasured)
 - bound: notes/items/liao-gg-blog-agents-dont-need-memory.md: fetching on request fails for what the agent does not know it lacks: it cannot search for what it does not know is missing (unmeasured)
+- notes/items/gh-badlogic-pi-skills.md: pi-skills folders load only name and description; the body, with its tool-use advice, is read when the agent opens the skill (unmeasured; the repo has no evaluation)
+- notes/items/gh-yamadashy-repomix.md: Repomix's MCP read and grep tools turn a packed repo into an artifact the agent searches on request, not a start-of-session dump (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -111,3 +113,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b63: flat-skill-pack-matched-raw, always-loaded-descriptions-collapsed (evidence+) and disclosure-lost-on-chinese-qa (evidence-) attached and refined with the progressive-disclosure paper; statement unchanged, since it claims no accuracy gain
 - 2026-11-16 b64: refined with the Cursor Memories thread; statement unchanged
 - 2026-11-16 f-b61: bound added from Liao's post (verifier b61, missed): on-request fetch fails for what the agent does not know it lacks; statement unchanged
+- 2026-11-17 b71: refined with pi-skills; statement unchanged
+- 2026-11-17 b71: refined with Repomix; statement unchanged

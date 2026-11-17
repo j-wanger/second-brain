@@ -16,6 +16,7 @@ When needed information was never given or a premise is false, the agent should 
 - notes/items/arxiv-org-abs-2605-06527.md: STALE Premise Resistance asks questions that assume an outdated state; CUPMem extracts the query's presupposed states and blocks stale ones
 - notes/items/arxiv-org-abs-2603-13258.md: MemCoder note: when a reproduction test does not fail on the base code, the tester says so instead of inventing advice (adaptation, unmeasured)
 - bound: notes/items/arxiv-org-abs-2608-29460.md: on well-specified tasks an escalation exit may become a way of giving up; score it on the held-out outcome, not the escalation rate (inferred, untested)
+- notes/items/arxiv-org-abs-2503-18813.md: CaMeL's quarantined parser sets have_enough_information=false rather than guess, which raises an error so a missing value fails loudly
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -27,3 +28,4 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-16 b50: refined with MemCoder; statement unchanged
 - 2026-11-16 b52: escalation-tool-fixed-receipt and escalation-and-policy-cut-test-hacking attached, bound added, from the escalation-channel paper; statement unchanged
 - 2026-11-16 f-b50: MemCoder line removed; repro-test-base-then-patch (technique) attached instead (verifier b50, log 7532); statement unchanged
+- 2026-11-17 b71: refined with CaMeL; statement unchanged

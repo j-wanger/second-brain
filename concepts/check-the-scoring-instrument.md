@@ -38,6 +38,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/gh-temporalio-sdk-python.md: where selection code changes often, use replay as a check rather than the execution model, since forced replay-safety and versioning impose a high tax (unmeasured)
 - notes/items/gh-arieslab-jnose.md: a detector's thresholds, such as Verbose Test at 30 statements, are chosen constants with no measurement; require provenance before copying one into a grader (unmeasured)
 - notes/items/gh-chenyi6758-source-mutest.md: mutest states its scoring rules in code: a timeout counts as killed, harness errors leave the denominator, and a red baseline refuses the run (unmeasured)
+- notes/items/gh-mskelton-eslint-plugin-playwright.md: autofixing agent output before grading would grade the fix, not the agent's work; the linter keeps meaning-changing fixes as suggestions (unmeasured)
+- notes/items/gh-testsmells-testsmelldetector.md: tsDetect's thresholds were tuned on Java projects; copying them imports another corpus's tuning, so chosen thresholds are labelled as chosen (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -188,3 +190,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b69: refined with the Temporal Python SDK; statement unchanged
 - 2026-11-17 b70: refined with JNose; statement unchanged
 - 2026-11-17 b70: refined with mutest; statement unchanged
+- 2026-11-17 b71: refined with eslint-plugin-playwright; statement unchanged
+- 2026-11-17 b71: refined with tsDetect; statement unchanged
