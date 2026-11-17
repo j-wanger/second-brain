@@ -49,6 +49,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: the runner image disables the harness's bundled skills so they cannot enter the trace and confound a single-skill measurement
 
 - sources/repos/HarnessTax__HarnessTax.github.io.md: the post concludes model evaluations should compare one model's cost and success across common harnesses, and treat harness complexity as an empirical trade-off (unmeasured)
+- sources/repos/OpenAutoCoder__live-swe-agent.md: the README argues vendors' own engineered scaffolds confound model and scaffold, so models should be compared in one open minimal scaffold (unmeasured)
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
 - 2026-11-16 b11: refined with Repairs for Whom; overlaps relation to select-changes-with-the-deployed-agent; statement unchanged
@@ -160,3 +161,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b95: reproduction-other-runtime-kept-apart (evidence+) attached from the dsh-harness-evolution repo study; statement unchanged
 - 2026-11-17 b96: refined with the Skill-Use-Bench repo; statement unchanged
 - 2026-11-17 b98: perf-harness-doubled-expert-matches (evidence+) attached from the PerfAgent repo; statement unchanged
+- 2026-11-17 b100: refined with the Live-SWE-agent repo study; statement unchanged

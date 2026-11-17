@@ -9,8 +9,10 @@ In a multi-step agent, put the prompt-cache breakpoint on the last content block
 ## Sources
 - sources/repos/DylanZSZ__Memory-Collapse-Eval.md: bench/backends/anthropic.py and the Sonnet 5 analysis; affects billing only
 - sources/repos/MaximeRobeyns__self_improving_coding_agent.md: SICA's Anthropic provider marks the last message of every call as a cache breakpoint, beside the system prompt; the README says high token counts are normal for such agents (unmeasured)
+- sources/repos/NousResearch__hermes-agent.md: 4 breakpoints: the static system prefix, the end of the system prompt and the last 2 non-system messages, one shared TTL
 
 ## History
 - 2026-11-17 b92: created from the Memory-Collapse-Eval repo study
 - 2026-11-17 f-b92: measured result moved out of the statement to its own finding, system-prefix-cache-left-tail-uncached (verifier b92, log 13655)
 - 2026-11-17 b99: Sources line from the SICA repo study
+- 2026-11-17 b100: Sources line from the Hermes Agent repo study

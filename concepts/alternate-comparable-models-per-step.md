@@ -1,0 +1,17 @@
+---
+name: Switching between comparable models per step can beat either alone
+aliases: [model roulette, per-step model switching]
+kind: pattern
+parent: null
+hubs:
+  - {hub: wasted-model-calls, role: primary}
+relations:
+  - {to: cost-beside-accuracy, type: supports, why: "a mixed run's gain is judged against each model alone at its cost; at matched cost team gains shrink"}
+---
+Switching between two models of similar strength across the steps of one agent run can score above either alone; pairing models far apart in strength lands between them, in score and cost.
+
+## Implementations
+- sources/repos/OpenAgentEval__SWE-ABS.md: a vendored mini-swe-agent post switches GPT-5 and Sonnet 4 at random each step, and alternates them on the full set
+
+## History
+- 2026-11-17 b100: created from the SWE-ABS repo study (vendored mini-swe-agent posts); no idea covered mixing models within one run

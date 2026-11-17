@@ -1,0 +1,14 @@
+---
+name: Deferring tools cut tokens but the deferred ask tool went unused
+kind: finding
+attached_to:
+  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: prompt-makes-asking-expected, as: evidence+}
+---
+Deferring 19 of 27 tools behind a search bridge cut schema size 56% and tokens 7 to 23% per model, accuracy flat (0.923 against 0.916); structured asking fell from 18/18 to 7/18 once the ask tool was deferred.
+
+## Sources
+- sources/repos/NousResearch__hermes-agent.md: core_tool_deferral SUMMARY, 288 live runs, three models, scripted user replies credited; models still asked in plain text, ending the turn
+
+## History
+- 2026-11-17 b100: created from the Hermes Agent repo study

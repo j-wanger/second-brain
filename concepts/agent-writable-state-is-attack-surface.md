@@ -31,6 +31,7 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - sources/repos/Human-Agent-Society__reef.md: a reasoning-bank port refuses learned memory items shaped like a credential or an instruction override, because the stored tree is served to every later session (unmeasured)
 - sources/repos/Human-Agent-Society__reef.md: write the evolved harness tree outside the project the agent works in, since a session can write files there and change what the next session runs (unmeasured)
 - sources/repos/Human-Agent-Society__reef.md: an evolved release touching executable extension code stays inactive until a person activates it, since it runs with the user's privileges; prompt and skill edits publish automatically (unmeasured)
+- sources/repos/NVIDIA__OpenShell.md: a maintenance agent's supervisor assembles the task prompt in memory and sends it on stdin each cycle, never from an agent-writable file; the docs say this is not a security boundary (unmeasured)
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
 - 2026-11-15 b3: refined with MPBench; statement now names every write path, including compaction and skill creation, as part of the surface
@@ -64,3 +65,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-17 b95: refined, Implementations line from the Reef repo study (memory screen)
 - 2026-11-17 b95: refined, Implementations line from the Reef repo study (tree location)
 - 2026-11-17 b95: refined, Implementations line from the Reef repo study (extension activation)
+- 2026-11-17 b100: refined with the OpenShell repo study; statement unchanged

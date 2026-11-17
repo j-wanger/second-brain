@@ -8,6 +8,8 @@ Run the whole suite on the original code and keep the passing tests as the regre
 
 ## Sources
 - notes/items/gh-openautocoder-agentless.md: run_regression_tests.py and select_regression_tests.py; does not use the benchmark's own pass-to-pass list
+- sources/repos/OpenAutoCoder__Agentless.md: select_regression_tests.py asks which tests should not run after the patch
 
 ## History
 - 2026-11-16 b57: created from the Agentless repo study
+- 2026-11-17 b100: Sources line from the Agentless repo study (sources/repos)

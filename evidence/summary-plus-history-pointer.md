@@ -11,7 +11,9 @@ When a conversation is summarized, give the agent a pointer to the full chat his
 - notes/items/cursor-com-blog-dynamic-context-discovery.md: the post itself, mechanism 2; the note saw an agent drift after compaction with such a pointer in context
 
 - sources/repos/Homy-Xu__MemTrace.md: an offloaded trace stays only as a bounded synopsis plus an opaque reference flagged recall-required before relying on it for a code, test or irreversible decision (unmeasured)
+- sources/repos/NousResearch__hermes-agent.md: the summary ends with a footer naming the session search call over archived messages, and demoted tool outputs become one-line stubs with the same pointer
 ## History
 - 2026-11-16 b34: created from the Bugbot post
 - 2026-11-16 b59: Sources line from the dynamic context discovery post itself; statement unchanged
 - 2026-11-17 b95: Sources line from the MemTrace repo study
+- 2026-11-17 b100: Sources line from the Hermes Agent repo study

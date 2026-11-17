@@ -16,6 +16,7 @@ Extra samples raise coverage, the chance that some sample is right, but the resu
 - notes/items/gh-swe-agent-swe-agent.md: the retry loop runs several attempts and has a model chooser pick one or a reviewer score them (unmeasured)
 - notes/items/gh-gersteinlab-locagent.md: LocAgent runs two samples per task by default and merges their ranked locations by rank voting; the ensemble effect is not isolated
 - notes/items/arxiv-org-abs-2604-03515.md: the taxonomy asks that single-attempt and multi-attempt scores be reported separately, since sampling can hide weak single attempts (unmeasured)
+- sources/repos/OpenAutoCoder__Agentless.md: Agentless draws 40 SEARCH/REPLACE candidates per issue (4 location sets, 10 samples each, 1 greedy) and then selects among them with tests and a vote
 
 ## History
 - 2026-11-16 b55: created from the S* paper note; no idea split a sampling gain into coverage and selection
@@ -26,3 +27,4 @@ Extra samples raise coverage, the chance that some sample is right, but the resu
 - 2026-11-17 b80: refined with the scaffold taxonomy; statement unchanged
 - 2026-11-17 b81: refined with the Agent-as-a-Router paper; router-ood-gain-from-grader-cascade (evidence+) attached; statement unchanged
 - 2026-11-17 f-b81: Agent-as-a-Router line removed (verifier b81, log 12307): router-ood-gain-from-grader-cascade already holds the same observation as evidence+; statement unchanged
+- 2026-11-17 b100: refined with the Agentless repo study; statement unchanged

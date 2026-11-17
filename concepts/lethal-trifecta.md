@@ -33,6 +33,7 @@ An agent that can read private data, reads content an attacker can influence, an
 - bound: notes/items/ai-meta-com-blog-practical-ai-agent-security.md: Willison disputed calling untrusted input plus state change "safe", since it can do harm without private data; Meta changed the label to "lower risk"
 - notes/items/ai-meta-com-blog-practical-ai-agent-security.md: Meta's worked configurations each remove one leg: no preloaded session data in the browsing sandbox, untrusted content filtered out of the coder's context by author lineage, email sent only to trusted recipients (unmeasured)
 - sources/repos/GitGuardian__ggshield.md: ggshield scans MCP and unrecognised tool arguments before the call, since they may carry secrets to external servers, and lets a policy service block MCP calls (fails open, unmeasured)
+- sources/repos/NVIDIA__OpenShell.md: OpenShell's RFC 0009 adds egress content middleware that inspects, redacts or blocks request bodies after the destination is allowed, since an allowed connection can carry any payload (unmeasured)
 
 ## History
 - 2026-11-16 b6: created from Willison's lethal trifecta post, partial overlap with agent-writable-state-is-attack-surface; no hub's problem fits (closest agent-changes-what-steers-it); proposal untrusted-input-steers-the-agent
@@ -58,3 +59,4 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-17 b83: refined with Meta's Agents Rule of Two; one-way-capability-switch and audit-each-profile-for-two-of-three (technique) attached; statement unchanged
 - 2026-11-17 f-b83: Implementations line from Meta's agent security post, moved from untrusted-input-isolation-patterns (verifier b83, log 12711); statement unchanged
 - 2026-11-17 b94: refined with the ggshield AI-hook repo note; statement unchanged
+- 2026-11-17 b100: refined with the OpenShell repo study; statement unchanged

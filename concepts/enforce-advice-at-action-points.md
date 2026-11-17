@@ -87,6 +87,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/KentBeck__BPlusTree3.md: critical issues from a code review of agent-written code became a standing system-prompt addition (no panics, tests first, a pre-completion checklist), with no check that sends work back (the case to avoid, unmeasured)
 - sources/repos/MaximeRobeyns__self_improving_coding_agent.md: SICA's asynchronous overseer, ideally another model, reads a summarized call graph, judges progress or looping, picks its next check by time or events, and must notify an agent once before cancelling it (unmeasured)
 - sources/repos/NJU-LINK__CodeTracer.md: a trajectory judge's anti-cheat rules (label only inspected steps, inspect at least 3 spread steps) live only in its prompt, unchecked in code (the case to avoid; unmeasured)
+- sources/repos/NVIDIA__OpenShell.md: a gh wrapper in the agent sandbox enforces the prompt's posting rules: one disposition per PR head SHA, head SHA and payload version in the body, no public post of a reviewer sub-agent failure (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -278,3 +279,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b98: gate-submit-on-budget-used (technique) attached from METR inspect-agents; statement unchanged
 - 2026-11-17 b99: refined with the SICA repo study; statement unchanged
 - 2026-11-17 b99: refined with the CodeTracer repo study (prompt-only judge rules); statement unchanged
+- 2026-11-17 b100: refined with the OpenShell repo study; statement unchanged

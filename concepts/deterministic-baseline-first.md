@@ -52,6 +52,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/Intelligent-CAT-Lab__Agent-Planner.md: LivePlan classifies shell actions into phases by path and command heuristics, not a model, tracking tests created in the run apart from pre-existing ones (unmeasured)
 - sources/repos/K9i-0__ccpocket.md: session rename writes a title entry to the session file directly instead of sending a slash command, since routing a deterministic operation through the model is unreliable (unmeasured)
 - sources/repos/MaximeRobeyns__self_improving_coding_agent.md: SICA's README holds that good tools hand off to code what left-to-right generation does badly: writing diffs, counting, arithmetic, stepping a state machine (unmeasured)
+- sources/repos/OpenAutoCoder__Agentless.md: Agentless's README frames a fixed localize, repair and validate pipeline with no agent autonomy as its approach to issue resolution
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -213,3 +214,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b97: refined with ccpocket; statement unchanged
 - 2026-11-17 b97: five-agent-pipeline-unstable-one-call-enough (evidence+) attached from open-agent-harness; statement unchanged
 - 2026-11-17 b99: refined with the SICA repo study; statement unchanged
+- 2026-11-17 b100: refined with the Agentless repo study; statement unchanged

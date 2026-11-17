@@ -45,6 +45,7 @@ The outside check should return the failing case and why it failed, not only a p
 - sources/repos/DeepSoftwareAnalytics__swe-factory.md: the analysis agent's JSON carries a finish flag and guidance per builder agent; only agents given guidance re-open, with it as a user message (unmeasured)
 - sources/repos/Dicklesworthstone__destructive_command_guard.md: each denial carries typed suggestions (safer alternative, workflow fix, documentation), each with a concrete command (unmeasured)
 - sources/repos/FoundationAgents__AFlow.md: AFlow shows the optimizer 3 sampled failure logs (question, right answer, model output, extracted output), and its test operator feeds the failing case back for up to 3 rewrites
+- sources/repos/OpenAutoCoder__live-swe-agent.md: a reply with zero or several action blocks gets a format error stating that exactly one is required and how many were found (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -149,3 +150,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b91: Implementations line from destructive_command_guard
 - 2026-11-17 b94: refined with the AFlow repo note; statement unchanged
 - 2026-11-17 b98: branch-feedback-on-measured-effect (technique) attached from the PerfAgent repo; statement unchanged
+- 2026-11-17 b100: refined with the Live-SWE-agent repo study; statement unchanged

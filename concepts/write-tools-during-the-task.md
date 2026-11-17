@@ -14,6 +14,8 @@ Instead of searching offline for a better harness, prompt the agent to write sma
 ## Implementations
 - notes/items/arxiv-org-abs-2511-13646.md: Live-SWE-agent adds two prompt blocks to a bash-only loop: a start block telling the agent to write Python tools with informative output, and a per-step reflection nudge; tools die with the task
 - bound: notes/items/arxiv-org-abs-2511-13646.md: nothing carries across tasks, and the scaffold itself never changes; persistence is named as future work
+- sources/repos/OpenAutoCoder__live-swe-agent.md: the repo config asks for task-specific Python command-line tools with informative errors, at least an edit tool, and after each short observation asks whether a new tool would help
 
 ## History
 - 2026-11-16 b54: created from Live-SWE-agent; no idea held that the agent builds its tools inside one task as a rival to offline harness search; partial overlap with grow-the-harness-from-agent-asks
+- 2026-11-17 b100: refined with the Live-SWE-agent repo study; statement unchanged
