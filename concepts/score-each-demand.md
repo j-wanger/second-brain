@@ -29,6 +29,7 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - sources/repos/MiniMax-AI__mini-vela.md: OctoBench's harness has a model judge at temperature 0 mark each checklist item success or fail over assistant text, reasoning and tool calls; reward is the fraction passed, binary reward only when all pass (unmeasured)
 - sources/repos/OpenHands__software-agent-sdk.md: behaviour tests, apart from task tests, check guidelines such as not implementing when asked for advice and not over-verifying, judged by a model with its cost tracked (unmeasured)
 - sources/repos/IcyFeather233__Awesome-LLM-Agent-Trajectory-Analysis.md: the survey calls for failure definitions extended beyond task completion to constraint fulfillment, alignment and safety, and multi-dimensional rather than binary evaluation (position, unmeasured)
+- sources/repos/QoderAI__better-harness.md: names routed-but-not-applied, a skill found and read whose required steps are never performed, and requires trace-level process coverage beside outcome improvement (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from One Skill Too Many; partial overlap with no-weighted-composite-score
@@ -61,3 +62,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-17 b101: refined with the OpenHands software agent SDK behaviour tests; statement unchanged
 - 2026-11-17 f-b95: refined with the trajectory-analysis survey's multi-dimensional failure position (verifier b95, missed item); statement unchanged
 - 2026-11-17 f-b96: skill-use-low-even-when-loaded dropped (verifier b96, log 14084), a duplicate of read-skills-third-of-steps-skipped; statement unchanged
+- 2026-11-17 b103: refined with the better-harness repo study; statement unchanged

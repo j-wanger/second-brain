@@ -88,6 +88,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/MaximeRobeyns__self_improving_coding_agent.md: SICA's asynchronous overseer, ideally another model, reads a summarized call graph, judges progress or looping, picks its next check by time or events, and must notify an agent once before cancelling it (unmeasured)
 - sources/repos/NJU-LINK__CodeTracer.md: a trajectory judge's anti-cheat rules (label only inspected steps, inspect at least 3 spread steps) live only in its prompt, unchecked in code (the case to avoid; unmeasured)
 - sources/repos/NVIDIA__OpenShell.md: a gh wrapper in the agent sandbox enforces the prompt's posting rules: one disposition per PR head SHA, head SHA and payload version in the body, no public post of a reviewer sub-agent failure (unmeasured)
+- sources/repos/QoderAI__better-harness.md: a harness audit counts instruction files only as context entrypoints and judges strength by whether they connect to executable, mechanically enforced feedback (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -280,3 +281,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b99: refined with the SICA repo study; statement unchanged
 - 2026-11-17 b99: refined with the CodeTracer repo study (prompt-only judge rules); statement unchanged
 - 2026-11-17 b100: refined with the OpenShell repo study; statement unchanged
+- 2026-11-17 b103: refined with the better-harness repo study; statement unchanged

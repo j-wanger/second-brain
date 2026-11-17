@@ -39,6 +39,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - sources/repos/GAIR-NLP__OpenSWE.md: OpenSWE's analyser is told the retrieval sub-agent is expensive and to call it only when information needed for the fix is clearly missing (unmeasured)
 - sources/repos/OpenHands__extensions.md: per-file reviewer sub-agents are used only for large diffs (roughly 4+ files or 500+ lines) and are off by default for token cost and timeouts; nothing validates their JSON (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: fork a context-inheriting copy when the intermediate tool output is not worth keeping, judged by whether the output is needed again, not task size; reading the fork mid-flight defeats it (unmeasured)
+- sources/repos/QuantaAlpha__MemGovern.md: memory retrieval can run as a subagent that searches and reads past fixes over several rounds and returns only a compact guidance summary to the coding agent (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -70,3 +71,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 b94: refined with the OpenSWE repo note; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands PR reviewer; statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-17 b103: refined with the MemGovern repo study; statement unchanged

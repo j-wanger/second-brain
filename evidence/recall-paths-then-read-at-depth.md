@@ -9,7 +9,9 @@ Recall returns paths and one-line abstracts, not text; the agent then reads the 
 ## Sources
 - notes/items/gh-tigerless-labs-agent-memory.md: mem recall and mem read --level
 - notes/items/arxiv-org-abs-2601-06789.md: MemGovern splits retrieval into two agent tools: search returns top-10 previews ranked on the index layer, read returns one full card, so the agent pays only for cards it opens
+- sources/repos/QuantaAlpha__MemGovern.md: exp_search returns an ID and an issue preview per candidate; exp_read fetches one full fix experience by ID
 
 ## History
 - 2026-11-16 b61: created from tigerless-labs/agent-memory
 - 2026-11-17 f-b72: verifier b72 (log 11181): Sources line from MemGovern, moved from memory-index-retrieve-read; statement unchanged
+- 2026-11-17 b103: Sources line from the MemGovern repo study

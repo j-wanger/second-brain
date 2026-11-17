@@ -11,7 +11,9 @@ On 102 synthetic tasks over four models, all tools gave 0.83 success at 24,569 t
 ## Sources
 - notes/items/arxiv-org-abs-2606-06284.md: CMTF; the goal state is a hand-written oracle, distractors label themselves, mocks ignore arguments, gold chains align with contracts by construction
 - conflicts with: retrieved-tools-beat-all-tools
+- sources/repos/R-Suresh__ToolChoiceConfusion.md: repo tables/summary_aggregate.tex and results CSVs; the run config lists different models than the results files
 
 ## History
 - 2026-11-17 b84: created from the causal minimal tool filtering paper
 - 2026-11-17 f-b84: also attached as evidence- to keep-loaded-context-small, and a conflicts-with line added for retrieved-tools-beat-all-tools (verifier b84, log 12787): keyword top-5 (0.61) did worse than all tools (0.83), where keyword pre-filtering beat all tools in that item
+- 2026-11-17 b103: Sources line from the ToolChoiceConfusion repo

@@ -70,6 +70,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/NVIDIA__OpenShell.md: the root AGENTS.md warns contributors that it is injected into context on every interaction, and skills live in one harness-neutral directory (unmeasured)
 - sources/repos/OpenHands__extensions.md: prior review discussion and linked issues enter the reviewer prompt in priority order, acceptance criteria first, under a 30000-character cap (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: entries past the memory index's read limit are silently dropped at load, so the write path warns the agent and asks it to compact below a target size (unmeasured)
+- sources/repos/QoderAI__better-harness.md: an instruction-file review treats every line as context cost, healthy at 80 lines or fewer, a finding at 200 or more, with commands and risk rules early (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -227,3 +228,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b101: refined with the OpenHands extensions PR reviewer; statement unchanged
 - 2026-11-17 b101: fewer-registered-skills-cut-always-on-tokens (evidence+) attached from the planning-with-files repo; statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-17 b103: refined with the better-harness repo study; statement unchanged

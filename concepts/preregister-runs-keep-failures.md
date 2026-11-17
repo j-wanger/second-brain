@@ -38,6 +38,8 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - sources/repos/NousResearch__hermes-agent.md: Hermes Agent's A/B harness keeps errored runs at score 0 in the accuracy denominator and answers the agent's plain-text questions with scripted replies, after a run scored without them was discarded (unmeasured)
 - sources/repos/PointFiveLabs__ai-efficiency-benchmark.md: tasks, arms, judges, metrics and decision rules are frozen before any spend, the holdout stays unread until conclusions are frozen, and no system is tuned during the campaign (unmeasured)
 - sources/repos/Qijia-He__agent-budget-control.md: execution verdicts give a crashed sandbox subprocess its own infra_error label, retried or dropped rather than counted against the model (unmeasured)
+- sources/repos/RealLcz__MGM.md: the README shows one evolved node at 210 / 225 on Polyglot without saying which node, model or run, how it was chosen, or any baseline (the case to avoid)
+
 ## History
 - 2026-11-15 b3: created from Ouroboros
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
@@ -108,3 +110,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b100: refined with the Hermes Agent repo study; statement unchanged
 - 2026-11-17 b102: refined with the PointFive context-optimization benchmark; statement unchanged
 - 2026-11-17 b102: refined with the agent-budget-control repo; statement unchanged
+- 2026-11-17 b103: refined with the MGM repo study; statement unchanged

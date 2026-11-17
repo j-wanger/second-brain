@@ -25,6 +25,7 @@ Applied to admitting a new test: run it several times, under load, before it cou
 - notes/items/gh-qodo-ai-qodo-cover.md: Qodo Cover can rerun a passing generated test to reject flaky ones, but the rerun count defaults to 1, so one green run admits it (the case to avoid)
 - notes/items/engineering-fb-com-2020-12-10-developer-tools-probabilistic-flakiness.md: one run against a correct implementation catches a test with pf = 0.05 only 5% of the time; k runs catch it with 1-(0.95)^k (arithmetic, unmeasured)
 - notes/items/arxiv-org-abs-2402-09745.md: a test counts as flaky if it fails in any of k reruns; rerunning a false-failure check k times separates a wrong test from a nondeterministic one (the note's proposal)
+- sources/repos/RyanAlberts__best-of-Agent-Harnesses.md: mining eval tasks from a repository's history keeps a commit only if its hidden tests fail at the parent and pass with the commit twice, since a changing result is flaky (unmeasured)
 
 ## History
 - 2026-11-16 b35: created from the flaky-test survey; no idea covered checking a test for flakiness when it is added; child of measure-checker-on-a-panel (adds: the checker's own nondeterminism, checked at admission)
@@ -40,3 +41,4 @@ Applied to admitting a new test: run it several times, under load, before it cou
 - 2026-11-16 b67: refined with Qodo Cover; statement unchanged
 - 2026-11-17 b71: refined with Meta's flakiness post; statement unchanged
 - 2026-11-17 b78: refined with WEFix; statement unchanged
+- 2026-11-17 b103: refined with the best-of-Agent-Harnesses repo study; statement unchanged

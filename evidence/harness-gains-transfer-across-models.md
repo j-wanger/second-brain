@@ -16,6 +16,7 @@ Harness or prompt changes found with one model also raised others: Claude 3.7 So
 - notes/items/arxiv-org-abs-2505-07270.md: SpecFix descriptions repaired with one model gave +10.48% on other models
 - conflicts with: searched-workflows-model-specific
 - notes/items/arxiv-org-abs-2408-08435.md: ADAS designs found with GPT-3.5 raised Claude Sonnet on ARC (48.3% vs 39.3%) and transferred to GSM8K (69.5% vs 43.6%)
+- conflicts with: harness-swap-moved-scores-secondhand
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine
@@ -26,3 +27,4 @@ Harness or prompt changes found with one model also raised others: Claude 3.7 So
 - 2026-11-16 b26: Sources line from SpecFix; statement unchanged
 - 2026-11-16 b29: conflict with searched-workflows-model-specific listed (AFlow); statement unchanged
 - 2026-11-16 b41: Sources line from ADAS
+- 2026-11-17 b103: conflicts-with line to harness-swap-moved-scores-secondhand, which reports harness rankings uncorrelated across models
