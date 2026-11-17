@@ -51,6 +51,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - sources/repos/OpenHands__extensions.md: an agent PR loop ends only when the verifiers pass on its latest commit, re-requesting bot review after every push, with at most 3 flaky-CI reruns per commit (unmeasured)
 - bound: sources/repos/OthmanAdi__planning-with-files.md: a plain local digest detects a changed plan only while the digest stays trusted; a writer that can replace both forges it, and attested content is still not safe to obey (unmeasured)
 - sources/repos/K9i-0__ccpocket.md: the repo's agent instructions choose verification by the change's scope and risk, and do not repeat a passed check without a new change, failure or open concern (unmeasured)
+- sources/repos/SkeinRank__claim-plane.md: the worker's tree is frozen into an immutable commit before acceptance runs read-only, and only the verified bytes are integrated (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -134,3 +135,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-17 b101: bounded with the planning-with-files attestation doc; statement unchanged
 - 2026-11-17 f-b97: refined with ccpocket's AGENTS.md verification rule (verifier b97, missed item 7); statement unchanged
 - 2026-11-17 f-fix-b95: contrasts relation repointed from carry-verification-across-changes to propagate-invalidation, into which it merged (verifier fix-b95, log 14325); statement unchanged
+- 2026-11-17 b105: refined with the Claim Plane repo study; statement unchanged

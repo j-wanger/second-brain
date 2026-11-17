@@ -56,6 +56,8 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/OpenHands__extensions.md: a review service does intake, checkout and scheduling in code and calls the model only for the review; scans skip heads with red or pending CI and start at most 2 reviews (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: before a command that can destroy uncommitted work, the harness runs git status itself and gives the action classifier that ground truth; the classifier blocks only destructive, hard-to-undo or security-relevant actions (unmeasured)
 - sources/repos/QoderAI__better-harness.md: tests follow 'if a program can decide it, do not make the model guess', e.g. contract tests run every CLI help path under a guard that throws on writes, stdin, child processes and network (unmeasured)
+- sources/repos/SkeinRank__claim-plane.md: agents plan with a model, but write authority between parallel agents is decided by a local model-free check, not agent negotiation or a supervisor model (unmeasured as a premise)
+- sources/repos/SkeinRank__claim-plane.md: the planner's calibration step may only pick among scope regions that repository analysis produced and cannot invent paths or ranges (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -221,3 +223,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b101: refined with the OpenHands PR reviewer skill; statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
+- 2026-11-17 b105: refined with the Claim Plane repo study (model-free admission; calibration limited to code-built candidates); statement unchanged

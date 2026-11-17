@@ -28,6 +28,7 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - sources/repos/CapeOfGoodCode__prepush-ci.md: a missing service must fail the local check, never skip tests, or pull request CI skips unchecked code (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: when many synced memory files vanish from disk at once, sync withholds all shared deletions, reading it as a wiped folder rather than intent (unmeasured)
 - sources/repos/METR__inspect-agents.md: METR's action monitor sets its escalation threshold at 3, below the gap's midpoint, since a false escalation costs one review card and a miss defeats the gate (unmeasured)
+- sources/repos/SprocketLab__slop-code-bench.md: the quality judge must find every occurrence and flag doubtful spans at the lowest of five confidence levels, trading precision for recall (unmeasured)
 
 ## History
 - 2026-11-16 b64: created (partial, overlaps guard-fails-closed) from the DeFlaker study note; no existing idea states the direction-of-approximation choice
@@ -48,3 +49,4 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-17 b101: send-before-recording-delivery (technique) attached from the agent-orchestrator repo; statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 f-b98: the METR inspect-agents Implementations line written (verifier b98, log 14243): the b98 refine had stored only a History line; statement unchanged
+- 2026-11-17 b105: refined with the SlopCodeBench repo study; statement unchanged

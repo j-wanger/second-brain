@@ -26,6 +26,7 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - notes/items/arxiv-org-abs-2610-14808.md: Testuary sends one prompt 25 times, repairs each suite by code and merges them structurally before any agent loop
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: after review findings are verified, one more fresh finder given the verified list looks only for defects not on it, at most 8, and returns nothing rather than padding (unmeasured)
 - sources/repos/QoderAI__better-harness.md: spec review runs at least two different agent CLIs on the same read-only prompt, the lead merges, and acceptance needs no P1 or P2 finding rather than an average score (unmeasured)
+- sources/repos/SongT-50__ccr.md: N reviewers run as separate calls with rotating perspective prompts (security, logic, design) on one model, and a director merges them; consensus comes from the director's own attribution, not a code match (unmeasured)
 
 ## History
 - 2026-11-16 b25: created from SWT-Bench; no idea covered combining complementary checkers (review-tools-union-beats-best had been parked on independent-verifier); test-writers-union-beats-best and review-tools-union-beats-best (evidence+) attached
@@ -50,3 +51,4 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-17 b79: two-analyzers-overlapped-little (evidence+) attached from the design-issues study of AI IDE-built projects; statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
+- 2026-11-17 b105: refined with the ccr repo study; statement unchanged

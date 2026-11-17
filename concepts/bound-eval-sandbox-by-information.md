@@ -43,6 +43,7 @@ Applied to the eval environment: decide what information the question permits an
 - sources/repos/OpenHands__benchmarks.md: ProgramBench offline isolation rests on the prompt and a cleanroom image, not the sandbox, so its README labels results engineering-grade, with a reserved flag to mark future strict runs (unmeasured)
 - sources/repos/SWE-Gym__SWE-Gym.md: SWE-Gym's README warns its task environments hold a git shortcut models can use to reward-hack and tells users to run a git cleanup script first (unmeasured)
 
+- sources/repos/SprocketLab__librarydesignbench.md: the authored library is mounted read-only, and a healthcheck fails the environment if a comparator production library is importable in any other arm (unmeasured)
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
 - 2026-11-16 b13: refined with SpecBench; statement unchanged
@@ -121,3 +122,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-17 b100: refined with the OpenHands benchmarks repo study; statement unchanged
 - 2026-11-17 f-b98: ExecCritic line removed (verifier b98, log 14270): the prune-and-check step is the stored technique scrub-history-abort-if-dirty, where it is now a Sources line; statement unchanged
 - 2026-11-17 b104: refined with the SWE-Gym repo study; statement unchanged
+- 2026-11-17 b105: refined with the LibraryDesignBench repo study; statement unchanged

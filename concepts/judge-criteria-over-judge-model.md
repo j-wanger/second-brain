@@ -13,8 +13,10 @@ Applied to a model judge: in one study, criteria written by a strong model with 
 ## Implementations
 - notes/items/arxiv-org-abs-2601-04171.md: Agentic Rubrics: an agent reads the repository before the change and writes weighted, atomic rubric items; a cheap judge scores each 0 or 1 on the final diff
 - notes/items/gh-withmartian-code-review-benchmark.md: the README says the top 5 review tools rank the same under three judge models (README claim, not checked)
+- sources/repos/SprocketLab__slop-code-bench.md: each code-quality criterion is typed as verbosity or erosion and carries positive and negative indicator examples rendered into the judge prompt (unmeasured)
 
 ## History
 - 2026-11-16 b50: created from Agentic Rubrics as a child of independent-verifier; no idea covered where a model judge's quality comes from
 - 2026-11-16 f-b50: statement hedged to one study, 'atomic' dropped as a cause (verifier b50, log 7483)
 - 2026-11-17 b72: refined with Martian's Code Review Bench; statement unchanged
+- 2026-11-17 b105: refined with the SlopCodeBench repo study; statement unchanged

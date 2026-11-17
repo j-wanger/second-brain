@@ -19,6 +19,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - mix-agent-training-data
 - mutation-reads-the-population
 - optimizer-prompts-omit-measurement
+- pick-proposer-model-by-gain
 - promote-loosely-select-at-the-end
 - refine-callees-before-callers
 - reflect-only-on-fixable-failures

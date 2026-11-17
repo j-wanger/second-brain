@@ -19,6 +19,7 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - notes/items/arxiv-org-abs-2608-00808.md: Ledger records each file read with the change counters at read time; a later edit marks that observation possibly stale or no claim, so the agent stops acting on contents an edit made stale
 - notes/items/arxiv-org-abs-2608-06153.md: GSE argues that a per-trace skill update can break assumptions other skills rely on, so it keeps dependency edges and updates a changed skill's neighbours (unmeasured)
 - sources/repos/HKUDS__nanobot.md: reruns checks whose assumptions changed; carries the rest with diff, contract and reason, labelled inherited (unmeasured)
+- sources/repos/SkeinRank__claim-plane.md: when a producer changes a premise, its consumers are marked stale transitively and only that dependency frontier is repaired (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from STALE as a child of drop-stale-before-exposure
@@ -37,3 +38,4 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - 2026-11-16 f-b56: refined with GSE's dependency-breaking argument, moved from localize-the-edit-site (verifier b56, log 8535); statement unchanged
 - 2026-11-16 b64: cache-version-hashes-paths-and-os (technique) attached from the actions/cache study; statement unchanged
 - 2026-11-17 f-fix-b95: carry-verification-across-changes merged in (verifier fix-b95, log 14325): it restated this idea for verification results; nanobot Implementations line, two aliases and a contrasts relation to bind-check-to-hash moved here; statement unchanged
+- 2026-11-17 b105: refined with the Claim Plane repo study; statement unchanged

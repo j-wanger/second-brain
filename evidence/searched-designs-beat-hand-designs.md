@@ -8,6 +8,8 @@ With GPT-3.5, searched agent designs beat hand designs on held-out tests: DROP F
 
 ## Sources
 - notes/items/arxiv-org-abs-2408-08435.md: ADAS paper sections 4.1-4.2; ARC search used 20 validation questions and 25 iterations; later work questioned the gains (unverified in the note)
+- sources/repos/ShengranHu__ADAS.md: results files; MGSM 53.4% vs 39.0% (LLM Debate) and GSM8K transfer 69.5% vs 34.9%; one search run per domain, best design at generation 4 of 30, later generations 6.8% to 47.4%
 
 ## History
 - 2026-11-16 b41: created from the ADAS paper
+- 2026-11-17 b105: Sources line from the ADAS repo study

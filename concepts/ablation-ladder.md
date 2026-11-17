@@ -53,6 +53,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - sources/repos/RealLcz__MGM.md: the baseline self-improvement strategy is kept on the same task-grounded diagnosis path as the new ones, not special failure-type prompts, so the comparison isolates the strategy (unmeasured)
 - sources/repos/SYSUSELab__RepoNorm.md: RepoNorm's knowledge arms also replace the system and instance prompt templates with a workflow asking for tests and docs, while the baselines keep defaults, so part of the gain may be prompt (the case to avoid)
 
+- sources/repos/SprocketLab__librarydesignbench.md: the no-library floor arm needs a different prompt from the library arms, and the docs say to report that difference beside scores (unmeasured)
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
 - 2026-11-15 b1: refined with MemoryAgentBench; statement unchanged, adds compute-matched arms as a rung
@@ -174,3 +175,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b103: refined with the MGM repo study; statement unchanged
 - 2026-11-17 b104: refined with the RepoNorm repo study; statement unchanged
+- 2026-11-17 b105: refined with the LibraryDesignBench repo study; statement unchanged

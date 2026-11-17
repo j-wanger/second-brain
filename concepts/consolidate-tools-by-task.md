@@ -26,6 +26,7 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - sources/repos/OpenHands__codescout.md: the CodeScout README claims an RL-trained localizer with only a Unix terminal and a finish tool is superior or competitive with 2-18x larger models; numbers are in the paper, not the repo (unmeasured here)
 - bound: sources/repos/QoderAI__better-harness.md: a high configured tool or server count is inventory, not a finding; a large catalog can be healthy when the host loads tools lazily, so remedies follow only demonstrated pressure (unmeasured)
 - sources/repos/R-Suresh__ToolChoiceConfusion.md: names tool choice confusion, plausible but causally unnecessary tools distracting an agent in multi-step tool use; the larger menu raises wrong-tool calls, premature actions and tokens
+- sources/repos/SprocketLab__librarydesignbench.md: the library-author prompt asks for one call per intent that carries the whole task, defaults for the common case and dense examples over prose (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post as a child of tool-interface-is-context
@@ -42,3 +43,4 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - 2026-11-17 b100: refined with the CodeScout repo study; statement unchanged
 - 2026-11-17 b103: bound line from the better-harness repo study; statement unchanged
 - 2026-11-17 b103: refined with the ToolChoiceConfusion repo; tool-menu-hurt-weak-model-not-strong attached as evidence+ and evidence-; statement 'Overlapping tools distract the agent' softened to 'can distract', since the stronger model kept full success with all 100 tools
+- 2026-11-17 b105: refined with the LibraryDesignBench repo study; statement unchanged

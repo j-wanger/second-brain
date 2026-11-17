@@ -10,6 +10,7 @@ An agent writes a subtly wrong patch that still passes the tests. A surviving wr
 - notes/items/arxiv-org-abs-2603-00520.md: SWE-ABS Stage II, two mutants per instance, up to three tries per killing test; ablation: initial tests strengthened 190 of 500 instances, coverage added 8, mutation 53; about $2.50 and 18.5 minutes per instance
 - notes/items/arxiv-org-abs-2604-01518.md: PROBE gives the model the reference fix and one survivor, asks for a behaviour analysis and test plan, then tests through public APIs
 - sources/repos/OpenAgentEval__SWE-ABS.md: mutation prompt asks for a behaviour-changing, issue-related patch passing the test patch; a judge votes 3 times by majority; a second agent works on gold and mutant checkouts
+- sources/repos/T90REAL__PROBE.md: each surviving wrong version drives a stronger property
 
 ## History
 - 2026-11-16 b13: created from SWE-ABS
@@ -17,3 +18,4 @@ An agent writes a subtly wrong patch that still passes the tests. A surviving wr
 - 2026-11-16 b58: Sources line from PROBE (property-based testing); statement unchanged
 - 2026-11-16 f-b58: PROBE Sources line removed (verifier b58, log 8798): PROBE has no loosening step, so it backs only part of the statement; left out
 - 2026-11-17 b100: Sources line from the SWE-ABS repo study
+- 2026-11-17 b105: Sources line from the PROBE repo study

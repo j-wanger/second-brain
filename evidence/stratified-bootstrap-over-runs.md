@@ -10,8 +10,10 @@ For an interval on an aggregate score, resample runs with replacement inside eac
 - notes/items/arxiv-org-abs-2108-13264.md: rliable's StratifiedBootstrap, 50,000 replicates by default; the note warns a task bootstrap over very few tasks gives useless intervals, and keeps the bootstrap for reporting, with an exact paired sign test for selection on paired binary cells
 - notes/items/gh-google-research-rliable.md: StratifiedBootstrap draws runs per task column; task_bootstrap=True also resamples tasks; the note keeps an exact sign test for selection
 - notes/items/gh-metr-eval-analysis-public.md: with only 3 top-level modules, fix them as strata and resample within each (inferred)
+- sources/repos/SprocketLab__librarydesignbench.md: uncertainty.py treats each task as a fixed stratum and each library run as a replicate, so the interval covers reruns of this benchmark, not new tasks
 
 ## History
 - 2026-11-16 b15: created from Deep RL at the Edge of the Statistical Precipice
 - 2026-11-17 b68: Sources line from the rliable repo
 - 2026-11-17 b68: Sources line from METR eval-analysis-public
+- 2026-11-17 b105: Sources line from the LibraryDesignBench repo study

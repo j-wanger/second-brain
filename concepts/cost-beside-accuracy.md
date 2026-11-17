@@ -48,6 +48,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - sources/repos/PointFiveLabs__ai-efficiency-benchmark.md: a pre-registered benchmark judges context-optimization layers by billed cost per successful run, not tokens removed, since cache pricing, added turns re-sending the prefix and cheap early failures mislead token counts (unmeasured as a rule)
 - sources/repos/QoderAI__better-harness.md: token-usage review holds that a long session alone proves no waste, a model-fit claim needs reviewed samples per model in one task family, and missing usage is never zero cost (unmeasured)
 
+- sources/repos/SprocketLab__librarydesignbench.md: each trial is repriced from retained token counts at list prices, so discounts and promotions do not skew arms, with the reported cost kept beside it (unmeasured)
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
 - 2026-11-16 b9: run-cost-varies-2x and failing-runs-spend-more (evidence+) attached from the agent token consumption paper; statement unchanged
@@ -166,3 +167,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b102: refined with the PointFive context-optimization benchmark; statement unchanged
 - 2026-11-17 f-b98: same-tier-turn-penalty detached (verifier b98, log 14275): a reward-shaping penalty does not report cost beside accuracy; statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
+- 2026-11-17 b105: refined with the LibraryDesignBench repo study; statement unchanged

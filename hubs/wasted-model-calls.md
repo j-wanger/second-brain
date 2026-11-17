@@ -33,6 +33,7 @@ When a model call does work that code, or idle time before the question, could d
 - agent-writes-programs-over-tools
 - cap-parallel-agents-at-the-constraint
 - fan-out-only-for-separable-work
+- pick-proposer-model-by-gain
 - retry-only-on-the-cause
 - same-model-swarms-fail-together
 - shortened-context-keeps-next-action

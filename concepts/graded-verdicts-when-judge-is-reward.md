@@ -14,6 +14,8 @@ When a model judge's per-criterion verdicts are an optimization reward, pass/fai
 
 ## Implementations
 - notes/items/arxiv-org-abs-2609-35797.md: proves that any monotone transform keeping the cutoff fixed changes no binary verdict, and that a second threshold forces it to be the identity; tested with GRPO on a small model and a fixed seven-criterion judge
+- sources/repos/SleepyWithoutCoffee__CATJudge.md: a judge used as a reward manager must give a strictly binary PASS or NOT_PASS, with partial pass forbidden (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-17 b82: created from Binarization Flattens the Score Space (arXiv 2609.35797); no idea covered the verdict scale of a judge used as reward
+- 2026-11-17 b105: refined with the CATJudge repo study; statement unchanged
