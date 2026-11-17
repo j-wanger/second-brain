@@ -19,3 +19,8 @@ Applied to stopping a run on a predicted failure: it pays only when the executio
 - 2026-11-17 f-b67: created (verifier b67, log 10509) as a child of gate-only-when-checks-pay: StopLoss's break-even condition is about abandoning runs, not the continue-versus-cold-restart claim of spend-before-the-run; StopLoss line moved here and self-called-impossible-stop-replayed attached
 - 2026-11-17 b77: refined with EarlyEval; four findings and four techniques attached; statement unchanged
 - 2026-11-17 b77: bound line from EarlyEval added
+- notes/items/icml-cc-virtual-2026-80000.md: when grading is cheap and each agent run costly, run the stopping rule over agent replicates, not grading units, so a clear loser drops after a few runs (inferred)
+
+## History
+- 2026-11-17 f-b67: created (verifier b67, log 10509) as a child of gate-only-when-checks-pay: StopLoss's break-even condition is about abandoning runs, not the continue-versus-cold-restart claim of spend-before-the-run; StopLoss line moved here and self-called-impossible-stop-replayed attached
+- 2026-11-17 b78: refined with CELEUS; statement unchanged

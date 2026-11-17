@@ -27,6 +27,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - notes/items/gh-sambowyer-bayes-evals.md: a posterior-probability decision threshold not fixed in advance invites tuning after the fact (unmeasured)
 - notes/items/arxiv-org-abs-2606-24871.md: before a trial, write the keep threshold and a horizon into the plan and make inconclusive at the horizon mean no effect, so a feature must earn its place (the paper's business-horizon paradigm, applied by the note)
 - notes/items/aclanthology-org-p18-1128.md: state the one-sided null hypothesis and alpha in the run ledger before each run (unmeasured)
+- notes/items/swebench-com-bash-only-html.md: a run stopped by a cost or step cap shows only in its exit status, so a scorer that ignores exit status counts it as a plain failure (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -87,3 +88,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b72: refined with SPRT-z; statement unchanged
 - 2026-11-17 b74: lita-polyglot-best-variant-shown attached as evidence+ from Lita; statement unchanged
 - 2026-11-17 b76: refined with the Hitchhiker's Guide to significance testing; statement unchanged
+- 2026-11-17 b78: refined with the SWE-bench Bash Only board; statement unchanged

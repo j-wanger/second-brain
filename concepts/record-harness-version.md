@@ -41,6 +41,9 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/arxiv-org-abs-2608-23670.md: agents use few distinct actions, so a trace corpus collapses into a tiny automaton, which the authors claim the harness shapes more than the model (claim; one-automaton-fit-four-models is the measured part)
 - notes/items/gh-fitchmultz-pi-posthorse.md: a loaded agent extension can change what the model sees silently, so a run's manifest should list loaded extensions and compaction settings (unmeasured)
 - notes/items/arxiv-org-abs-2606-15474.md: the note infers side-by-side champion and variants already control for silent model drift, so the risk is in comparisons across days: record the pinned model version per run and rerun a frozen anchor then (unmeasured)
+- notes/items/gist-github-com-flamerix-ai-c3905705cc4205e5de3011fa2e74efce.md: text the harness injects, such as a post-compaction progress line, is a context element nobody wrote; list it in the run manifest or turn it off so a variant's score is not confounded (unmeasured)
+- notes/items/harborframework-com-docs-trajectory-format.md: pin one version of a fast-moving run-record format; eight versions in about seven months, one breaking, means drift (unmeasured)
+- notes/items/swebench-com-bash-only-html.md: a leaderboard runs every model in one fixed minimal harness (one bash tool, fixed prompt, same caps and images) so scores compare models rather than harnesses
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -137,3 +140,6 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b75: refined with the agent-trace automata paper; one-automaton-fit-four-models attached; statement unchanged
 - 2026-11-17 b75: refined with Posthorse; statement unchanged
 - 2026-11-17 b76: refined with the judge-drift attribution paper; statement unchanged
+- 2026-11-17 b78: refined with the agent_summary gist; status-side-query-sixth-of-spend (evidence+) and count-model-requests-by-source (technique) attached; statement unchanged
+- 2026-11-17 b78: refined with Harbor's ATIF; statement unchanged
+- 2026-11-17 b78: refined with the SWE-bench Bash Only board; statement unchanged

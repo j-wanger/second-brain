@@ -129,3 +129,5 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b75: evidence attached from ExLabel; statement unchanged
 - 2026-11-17 b75: refined with the SERA paper; statement unchanged
 - 2026-11-17 b75: evidence attached from Posthorse; statement unchanged
+- 2026-11-17 b78: cost-over-every-branch (technique) attached from Harbor's ATIF; statement unchanged
+- 2026-11-17 b78: fixed-harness-board-cost-and-calls (evidence+) attached from the SWE-bench Bash Only board; statement unchanged

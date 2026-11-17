@@ -23,3 +23,4 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - 2026-11-16 f-b56: ast-grep line removed (verifier b56, log 8659): a lint tool's rule schema is not agent configuration, and 'instead of silently matching nothing' is not in the source; statement unchanged
 - 2026-11-17 b72: refined with dcg (Destructive Command Guard); statement unchanged
 - 2026-11-17 b73: refined with the agents-contract repo study; statement unchanged; bound on what a config lint shows
+- 2026-11-17 b78: disable-option-never-disabled (evidence-) attached from the agent_summary gist: a well-formed option with no effect passes a form check; statement unchanged, as it does not claim a form check catches every unwired setting

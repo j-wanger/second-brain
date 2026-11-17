@@ -8,6 +8,8 @@ When removing a test's temp folder fails, print the folder, list the entries lef
 
 ## Sources
 - notes/items/gh-nodejs-node-blob-main-test-common-tmpdir-js.md: onexit() in test/common/tmpdir.js; the NFS hint
+- notes/items/nodejs-org-api-fs-html-fsrmpath-options-callback.md: the same helper removes with bounded retries, recursive and force, leaves the folder first, and on failure prints the blocking files and rethrows
 
 ## History
 - 2026-11-16 b37: created from Node test/common/tmpdir.js
+- 2026-11-17 b78: Sources line from the Node fs.rm docs study

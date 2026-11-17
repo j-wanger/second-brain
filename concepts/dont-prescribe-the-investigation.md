@@ -25,3 +25,4 @@ Prescribing how a capable model works a problem (fixed procedures, stages, role 
 - 2026-11-16 f-b61: Components of Agent Memory Implementations line removed (verifier b61, log 9501): it restated the CL-Bench result stored as record-only-failures-cut-memory-gain; statement unchanged
 - 2026-11-17 f-fix-b63: search-strategies-no-difference-mle detached (verifier fix-b63, log 10365): a null effect does not show prescription doing worse; statement unchanged
 - 2026-11-17 b74: refined with Lita; minimal-agent-trails-on-swe-bench attached as evidence-, four-slot-task-brief as technique; statement unchanged, since 'can do worse' already allows the loss
+- 2026-11-17 b78: naming-target-path-hurt-most (evidence+) attached from TESTEVAL; statement unchanged

@@ -234,3 +234,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b75: refined with the agent-versus-human testing PR study; statement unchanged
 - 2026-11-17 b75: evidence attached from ExLabel; statement unchanged
 - 2026-11-17 b76: refined with TRAIL; statement unchanged
+- 2026-11-17 b78: review-bugs-70pct-coupled (evidence+ and evidence-) attached from Google's mutation testing in code review study; statement unchanged
+- 2026-11-17 b78: coverage-high-assertions-wrong (evidence+) attached from TESTEVAL; statement unchanged

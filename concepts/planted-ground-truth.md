@@ -82,3 +82,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-16 b66: refined with the trajectory-analysis survey; statement unchanged
 - 2026-11-17 b69: refined with the LongMemEval repo; statement unchanged
 - 2026-11-17 b75: refined with FastContext; statement unchanged
+- 2026-11-17 b78: plant-bugs-mutation-operators-miss (technique) attached from Google's mutation testing in code review study; statement unchanged

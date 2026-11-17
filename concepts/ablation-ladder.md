@@ -136,3 +136,5 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b70: refined with JTPRO; statement unchanged
 - 2026-11-17 b75: refined with the agent-trace automata paper; statement unchanged
 - 2026-11-17 b76: refined with Small Language Models are the Future of Agentic AI; statement unchanged
+- 2026-11-17 b78: loaded-but-inert-control-arm (technique) attached from the agent_summary gist; statement unchanged
+- 2026-11-17 b78: same-model-untargeted-control (technique) attached from TESTEVAL; statement unchanged
