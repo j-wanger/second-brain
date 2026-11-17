@@ -44,3 +44,4 @@ Score a cleanup on both sides: the bad entry no longer acts as guidance, and eve
 - 2026-11-16 b40: report-then-cut-with-build-gate and pickaxe-label-dead-candidates (technique), agent-dead-code-pass-gate-caught-few and grep-dead-export-false-positives (evidence+) attached from the dead-code slash-command post; statement unchanged
 - 2026-11-16 m-b39: restored 1 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 b50: refined with TestPrune; statement unchanged
+- 2026-11-16 b54: kill-set-diff-base-to-tip (technique) attached from Test Double's mutation-testing post; statement unchanged

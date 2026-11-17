@@ -22,6 +22,8 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - +4 more like these: notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md (unmeasured); notes/items/gh-se2p-pynguin.md (mutant diffs reveal the code; inferred); notes/items/docs-openclaw-ai-help-testing-writing-tests.md (expected values not from the subject); notes/items/gh-mrzoyo-deslop-gpt.md (outside root, unmeasured)
 - notes/items/matklad-github-io-2022-03-26-self-modifying-code-html.md: a check that repairs itself hides signal: an agent rerunning tests accepts whatever the generator wrote, bugs included; keep the generated diff visible (inferred, unmeasured)
 - notes/items/eachlabs-ai-blog-we-timed-our-coding-agents-92-of-the-work-happened-before-code-.md: acceptance criteria are written before code in the team's harness (unmeasured)
+- notes/items/testdouble-com-insights-keep-your-coding-agent-on-task-with-mutation-testing.md: do not make mutation score the agent's target when the code may be buggy: survivors against a wrong implementation can push it to lock in the bug (cites an earlier study; not measured here)
+- notes/items/arxiv-org-abs-2308-16557.md: MuTAP repairs a failing assertion by copying the output the code under test returns, so its tests snapshot current code and would pass a bug (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -48,3 +50,6 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b39: refined with matklad's self-modifying code post; rewrite-expectations-only-on-flag (technique) attached; statement unchanged
 - 2026-11-16 b43: evidence attached from the dynamic-concurrency study; statement unchanged
 - 2026-11-16 b44: refined with the each::labs agent-timing post; statement unchanged
+- 2026-11-16 b54: refined with Test Double's mutation-testing post; statement unchanged
+- 2026-11-16 b54: function-body-raised-test-pass-rate (evidence-) attached from TestPilot; it limits only the cost side (pass rate), not the statement's claim, so no rewording proposed; statement unchanged
+- 2026-11-16 b54: refined with MuTAP; statement unchanged

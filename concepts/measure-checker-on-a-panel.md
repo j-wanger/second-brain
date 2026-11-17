@@ -29,6 +29,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/heal-dev-verification-harness.md: one agent ask built a bed of injected bugs to check that the end-to-end suite finds them (unmeasured)
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: spec plus AI-written tests puts too much faith in the generated tests, so behaviour is the weak spot of a harness (opinion)
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: whether a silent sensor means good quality or weak detection is open, and harness coverage is hard to measure (open question)
+- notes/items/gh-jest-community-eslint-plugin-jest.md: a test that passes structural lint can still have a weak oracle, such as toBeTruthy; lint counts defects beside a mutation kill rate, never in place of it (the note's judgment, unmeasured)
+- notes/items/arxiv-org-abs-1807-05030.md: coverage says a method ran, not that a test would notice if it did nothing; stripping method bodies exposes pseudo-tested methods and weak oracles
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -159,3 +161,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b48: refined with Böckeler's harness-engineering article; statement unchanged
 - 2026-11-16 b48: refined with Böckeler's harness-engineering article (silent sensors); statement unchanged
 - 2026-11-16 b50: refined with MutGen (counted line); statement unchanged
+- 2026-11-16 b54: red-green-phrase (technique) attached from Willison's agentic engineering patterns; statement unchanged
+- 2026-11-16 b54: refined with eslint-plugin-jest; lint-tests-that-check-nothing (technique) attached; statement unchanged
+- 2026-11-16 b54: refined with the pseudo-tested methods study; pseudo-tested-in-every-project, pseudo-tested-mutants-survived and pseudo-tested-signal-partly-acted (evidence+) attached; statement unchanged

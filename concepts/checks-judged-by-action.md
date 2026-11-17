@@ -88,3 +88,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b46: refined with Node issue 31710; statement unchanged
 - 2026-11-16 b48: refined with the HN agentic-setup thread; statement unchanged
 - 2026-11-16 b48: refined with Tenki's per-bug reviewer benchmark; statement unchanged
+- 2026-11-16 b54: pseudo-tested-signal-partly-acted (evidence+) attached from the pseudo-tested methods study; statement unchanged

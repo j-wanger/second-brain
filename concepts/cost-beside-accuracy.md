@@ -89,3 +89,8 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b49: Implementations line, self-repair-modest-at-equal-budget and bootstrap-budget-curves from Is Self-Repair a Silver Bullet; statement unchanged
 - 2026-11-16 b49: Implementations line from Agentless; statement unchanged
 - 2026-11-16 b50: refined with SWE Context Bench; context-reuse-selection-mattered (evidence+) attached; statement unchanged
+- 2026-11-16 b54: in-task-tools-beat-offline-search (evidence+) attached from Live-SWE-agent; statement unchanged
+- 2026-11-16 b54: harness-lifted-cheap-model-only and cheaper-tier-slower-wall-time (evidence+) attached from Are Harnesses Worth the Cost?; statement unchanged
+- 2026-11-16 b54: effort-beat-addon-harnesses (evidence+) attached from Surge AI's harness benchmark; statement unchanged
+- 2026-11-16 b54: execution-state-layer-raised-resolve (evidence+) attached from Ledger; statement unchanged
+- 2026-11-16 b54: control-died-cheaper (evidence+) attached from Same Model, Different Harness; statement unchanged

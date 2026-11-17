@@ -97,3 +97,6 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b48: refined with OpenHands' verification-stack post; statement unchanged
 - 2026-11-16 f-b43: Cursor line marked as an instruction rule, the case to avoid (verifier b43, log 6334): the wrapper and timeout are rules in AGENTS.md the agent can skip; statement unchanged
 - 2026-11-16 f-b46: foreman round-cap line marked as held only in skill text (verifier b46, log 6680); statement unchanged
+- 2026-11-16 b54: allow-reuse-nudge-mediator (technique) attached from Ledger; statement unchanged
+- 2026-11-16 b54: hashed-trace-stall-ladder (technique) attached from Same Model, Different Harness; statement unchanged
+- 2026-11-16 b54: stuck-detector-equality-patterns and nudge-once-then-stop (technique) attached from the OpenHands Software Agent SDK; statement unchanged

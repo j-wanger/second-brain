@@ -19,6 +19,7 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md: a repo's only defences against test deletion are prose rules and running all tests, which cannot catch it, since a deleted test cannot fail (the case to avoid)
 - notes/items/arxiv-org-abs-2610-31895.md: ImpasseBench gives a blocked coding agent an escalate tool that ends the run and files a ticket, plus an instruction that handing off is acceptable; tool and instruction tested together
 - +6 more like these: notes/items/gh-kkkkhazix-agent-autoloop.md (avoid); notes/items/gh-gepa-ai-gepa.md (isolation by convention; avoid); notes/items/arxiv-org-abs-2604-25850.md (rollback by prompt; avoid); notes/items/gh-openai-openai-agents-python.md (command allowlist on remote mounts, unmeasured); notes/items/arxiv-org-abs-2603-05344.md (planner schema lacks write tools, unmeasured); notes/items/arxiv-org-abs-2605-18583.md (scope by harness and diff check, not text)
+- notes/items/martinfowler-com-articles-are-harnesses-worth-the-cost-html.md: the harness only tells the agent to keep test expectations intact; nothing forces it (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -57,3 +58,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-16 f-b41: gh-resharma-contextcov entry marked the case to avoid (verifier b41, log 5704); statement unchanged
 - 2026-11-16 f-b41: arxiv-org-abs-2507-16459 entry removed after all: the body is at its 250-word cap, so the avoid gloss (guard read-only by prompt convention; avoid, inferred) cannot be added, and a bare path reads as an instance; statement unchanged
 - 2026-11-16 f-b41: gh-resharma-contextcov entry removed after all: the body is at its 250-word cap, so the avoid gloss (bypass variable printed to the agent; avoid, inferred) cannot be added, and a bare path reads as an instance; statement unchanged
+- 2026-11-16 b54: refined with Are Harnesses Worth the Cost?; statement unchanged

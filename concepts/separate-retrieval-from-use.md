@@ -70,3 +70,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-16 f-b31: agentskills and 2611-01718 counted-entry glosses restored (verifier b31, logs 4071 and 4075: the b31 refines cut another source's claim for room); GCC, Compliance Trap and MemConflict lines reworded shorter, content kept; statement unchanged
 - 2026-11-16 f-b31: refined with Basic Memory (counted line), moved from the dropped technique retrieval-or-answerer-miss (verifier b31, log 4087: an instance moved into evidence for room); statement unchanged
 - 2026-11-16 b39: score-pool-and-delivered-apart (technique) attached from the Kodus recall post; statement unchanged
+- 2026-11-16 b54: failures-after-reaching-the-code,stage-from-trace-against-patch,unsurviving-edit-count attached from TRAJEVAL; statement unchanged

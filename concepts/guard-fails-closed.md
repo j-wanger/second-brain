@@ -150,3 +150,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b48: refined with the pydevtools pre-commit bypass guide; statement unchanged
 - 2026-11-16 f-b45: gitleaks 2129 shared exit code added as the case to avoid (verifier b45, log 6597), moved from exit-codes-split-terminal-from-broken; statement unchanged
 - 2026-11-16 f-b46: agentsview line removed (verifier b46, log 6639): a provenance-stamping hook guards nothing, so its no-op is not a guard failing open; statement unchanged
+- 2026-11-16 b54: branch-check-diffs-from-main (technique) attached from Test Double's mutation-testing post; statement unchanged

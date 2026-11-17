@@ -25,6 +25,7 @@ The outside check should return the failing case and why it failed, not only a p
 - +2 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2310-06298.md (informative failure output, unmeasured); notes/items/arxiv-org-abs-2503-18666.md (re-plan sent with an empty critique; avoid)
 - notes/items/research-google-pubs-de-flake-your-tests-automatically-locating-root-causes-of-f.md: developers found a ranked list of suspicious lines confusing, so the tool reports one first divergence point instead (anecdote, no numbers)
 - notes/items/research-google-pubs-de-flake-your-tests-automatically-locating-root-causes-of-f.md: developers asked for the flake type in words, such as 'RPC timing out'
+- notes/items/arxiv-org-abs-2308-16557.md: MuTAP steers a test-writing model with the surviving mutant itself, a concrete executable signal, rather than general critique
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -92,3 +93,6 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b48: refined with Google's Flakiness Debugger paper; statement unchanged
 - 2026-11-16 b48: refined with Google's Flakiness Debugger paper (flake type in words); statement unchanged
 - 2026-11-16 b49: Implementations line, repair-feedback-loop-more-fixes, repair-feedback-format-ablation, dynamic-repair-feedback and one-failing-test-in-prompt from ChatRepair; statement unchanged
+- 2026-11-16 b54: diff-scoped-mutation-loop (technique) attached from Test Double's mutation-testing post; statement unchanged
+- 2026-11-16 b54: retry-with-error-fixed-tests (evidence+) attached from TestPilot; statement unchanged
+- 2026-11-16 b54: refined with MuTAP; survivor-feedback-raised-kill-rate (evidence+) and one-survivor-per-prompt (technique) attached; statement unchanged

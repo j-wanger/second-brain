@@ -18,9 +18,11 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: an audit rubric keeps a separate context only for large unneeded reads, parallel or blind independent work, or measured tool confusion; an owner, persona, long prompt or fixed steps do not earn one
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: one customer ran about 2x faster after folding subagents into one loop (vendor claim, no quality or cost numbers)
 - notes/items/cursor-com-blog-scaling-agents.md: with optimistic concurrency and no owner, peer agents took small safe changes and avoided hard tasks (the case to avoid, anecdotal)
+- notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: subagents earn their place by preserving the root agent's context; a few specialists (reviewer, a test runner returning only failures, debugger), not dozens (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
 - 2026-11-16 b43: refined with the fold-subagents post; statement widened from parallel sub-agents to any sub-agent context and the handoff cost added (unsigned, minimal rewording); folded-subagent-fewer-calls attached
 - 2026-11-16 b43: refined with Cursor's scaling-agents post; statement unchanged
 - 2026-11-16 f-b43: guessed-timeout line moved to wait-on-the-condition-not-time (verifier b43, log 6187): a guessed wait says nothing about whether work separates; statement restored to 'on small bounded tasks' and tool confusion added as a keep case (verifier b43, log 6277: the study measured losses only on bounded tasks; the handoff cause was an unmeasured vendor claim); primary hub moved to the accepted work-split-across-agents, wasted-model-calls kept as also (missing-information also dropped, one also allowed)
+- 2026-11-16 b54: refined with Willison's agentic engineering patterns; statement unchanged

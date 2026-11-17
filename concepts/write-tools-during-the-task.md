@@ -1,0 +1,19 @@
+---
+name: A capable model can write its own tools during the task
+aliases: [in-task tool creation, live tool making, on-the-fly scaffold]
+kind: pattern
+parent: null
+hubs:
+  - {hub: self-improvement-stalls, role: primary}
+relations:
+  - {to: grow-the-harness-from-agent-asks, type: overlaps, why: "shared: tools are built as needs appear rather than up front; differs: here the agent writes them itself inside one task, and they are discarded when it ends"}
+  - {to: select-changes-with-the-deployed-agent, type: supports, why: the same tool-making prompt helps strong models and hurts weak ones, so its value belongs to the model that runs it}
+---
+Instead of searching offline for a better harness, prompt the agent to write small task-specific tools while it works, reminding it after each tool result. Whether this helps depends on the model: weak models can loop on tool-making.
+
+## Implementations
+- notes/items/arxiv-org-abs-2511-13646.md: Live-SWE-agent adds two prompt blocks to a bash-only loop: a start block telling the agent to write Python tools with informative output, and a per-step reflection nudge; tools die with the task
+- bound: notes/items/arxiv-org-abs-2511-13646.md: nothing carries across tasks, and the scaffold itself never changes; persistence is named as future work
+
+## History
+- 2026-11-16 b54: created from Live-SWE-agent; no idea held that the agent builds its tools inside one task as a rival to offline harness search; partial overlap with grow-the-harness-from-agent-asks

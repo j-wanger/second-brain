@@ -13,6 +13,8 @@ Reading a change, by a person or a model, cannot show how it behaves when run. S
 
 ## Implementations
 - notes/items/heal-dev-benchmark.md: replays 236 real PRs; a runtime hunter drives each product through UI, API and jobs and proves each defect with a failing test, against diff-reading reviewer bots
+- notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: agentic manual testing: since passing tests do not show code works as intended, the agent runs edge cases, curls a dev server or drives a browser, then pins each bug found with a red/green test (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from Heal's PR-reviewer benchmark; no idea held that static reading cannot prove runtime behaviour
+- 2026-11-16 b54: refined with Willison's agentic engineering patterns; statement unchanged

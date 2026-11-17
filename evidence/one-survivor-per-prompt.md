@@ -1,0 +1,13 @@
+---
+name: Prompt with one surviving mutant and ask for a test that detects it
+kind: technique
+attached_to:
+  - {to: feedback-names-the-failure, as: technique}
+---
+Add one surviving mutant's source to the prompt, say the previous tests cannot detect this change, and ask for a test that does; append the new tests and loop until every mutant dies or no unused survivor remains.
+
+## Sources
+- notes/items/arxiv-org-abs-2308-16557.md: MuTAP augmented_prompt.py, Algorithm 5; it shows code to the test writer
+
+## History
+- 2026-11-16 b54: created from MuTAP

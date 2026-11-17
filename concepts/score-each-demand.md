@@ -29,3 +29,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-16 b40: refined with Uber's AutoClean post; one-reviewer-per-property (technique) and focused-reviewers-beat-one (evidence+) attached; statement unchanged
 - 2026-11-16 b42: refined with the review-constraint test paper (counted line); statement unchanged
 - 2026-11-16 f-b42: 2609-04167 line ("x") removed (verifier b42, log 5958): the measurement is attached as passing-patches-broke-review-constraints; statement unchanged
+- 2026-11-16 b54: failed-runs-dropped-stated-seams (evidence+) attached from Are Harnesses Worth the Cost?; statement unchanged

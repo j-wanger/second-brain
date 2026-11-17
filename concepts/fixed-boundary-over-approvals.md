@@ -27,6 +27,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/gh-clash-sh-clash.md: clash's pre-edit hook answers ask, which stops an unattended agent until a person answers (the case to avoid, unmeasured)
 
 - +5 more from lanes b39-b42 (listed without their own line): notes/items/anthropic-com-engineering-claude-code-auto-mode.md (a judge is not a sandbox); notes/items/arxiv-org-abs-2408-08435.md (exec in the host, avoid); notes/items/arxiv-org-abs-2503-18666.md (per-action stdin approval; avoid); notes/items/arxiv-org-abs-2603-00822.md (exec of model-written checks with user rights; avoid); notes/items/gh-resharma-contextcov.md (exec of model-written checks with user rights; avoid)
+- notes/items/docker-com-blog-why-microvms-the-architecture-behind-docker-sandboxes.md: one microVM per agent sandbox with its own kernel and private Docker daemon, so an agent can build containers without Docker-in-Docker or a host socket mount (vendor post, unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -76,3 +77,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 f-b42: 2606-22721 entry removed (verifier b42, log 5894): it restated the attached finding reviewers-habituate-to-agent-prs; statement unchanged
 - 2026-11-16 p: owner accepted proposal fixed-boundary-over-approvals@b25; statement replaced
 - 2026-11-16 b49: Implementations line from Anthropic's long-running harness post; statement unchanged
+- 2026-11-16 b54: refined with Docker's microVM sandboxes post; statement unchanged

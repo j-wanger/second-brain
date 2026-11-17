@@ -110,3 +110,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post; statement unchanged
 - 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post (uniform neglect); statement unchanged
 - 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post (the authors' own file grew); statement unchanged
+- 2026-11-16 b54: half-life-tool-output-view (technique) attached from Same Model, Different Harness; statement unchanged
+- 2026-11-16 b54: bigger-prompt-lost-passes (evidence+) and grow-prompt-after-weak-result (technique) attached from TestPilot; statement unchanged

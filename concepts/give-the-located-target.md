@@ -14,3 +14,4 @@ When an edit's target can be located in advance, give the agent its exact locati
 
 ## History
 - 2026-11-16 f-b33: created (verifier b33, log 4400): exact spans given before any attempt are missing location information, not feedback from a failed check or a check at an action point; exact-spans-beat-delete-instruction moved here
+- 2026-11-16 b54: consensus-file-hint-directional attached from TRAJEVAL; statement unchanged

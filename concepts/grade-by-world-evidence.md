@@ -129,3 +129,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b48: refined with the pydevtools pre-commit bypass guide; statement unchanged
 - 2026-11-16 b50: refined with Agentic Rubrics (counted line); statement unchanged
 - 2026-11-16 f-b43: 2610-28683 line removed (verifier b43, log 6203): the same item is the attached technique recompute-merge-control-from-platform; statement unchanged
+- 2026-11-16 b54: proof-of-work-log-reruns (technique) attached from Willison's agentic engineering patterns; statement unchanged
+- 2026-11-16 b54: medium-effort-reported-partial-fix (evidence+) attached from Surge AI's harness benchmark; statement unchanged
+- 2026-11-16 b54: agent-reported-mutation-score-off (evidence+) attached from Test Double's mutation-testing post; statement unchanged

@@ -163,3 +163,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post (conditional blocks); statement unchanged
 - 2026-11-16 b48: refined with Böckeler's harness-engineering article; statement unchanged
 - 2026-11-16 f-b43: 2610-28683 count held as an unmeasured Implementations line (verifier b43, log 6208); the finding standing-corrections-mostly-instructions dropped; statement unchanged
+- 2026-11-16 b54: carry-findings-by-stable-id (technique) attached from PR-Agent; statement unchanged

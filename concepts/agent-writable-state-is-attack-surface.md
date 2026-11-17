@@ -24,6 +24,7 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - notes/items/gh-openai-codex.md: much of a coding agent's sandbox code keeps the agent from rewriting .git, its config or the daemon socket that builds the next policy (unmeasured)
 - +2 more like these: notes/items/gh-openhands-openhands.md (host calls the container's agent server over HTTP, never exec); notes/items/gh-trailofbits-coop.md (live mounts expose host .git/config)
 - notes/items/arxiv-org-abs-2611-06545.md: a self-written compaction summary can add permission rules the record lacks, with no attacker; outward acts should read the record at that moment
+- notes/items/docker-com-blog-why-microvms-the-architecture-behind-docker-sandboxes.md: a skills store shared read-write between sandboxes makes them one trust domain, so state leaks between variants that should be isolated (the note's judgment, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -51,3 +52,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-16 b24: reef and openhands glosses shortened for room, content kept
 - 2026-11-16 b25: Sources line on always-protected-write-paths from the Codex Windows sandbox post; statement unchanged
 - 2026-11-16 b43: refined with When Do Summaries Become Instructions?; summaries-add-unsupported-permissions (evidence+ and evidence-: the restriction replay was null, a limit the statement does not deny), false-approval-in-summary-drove-actions and summary-monitors-near-chance attached; statement unchanged
+- 2026-11-16 b54: refined with Docker's microVM sandboxes post; statement unchanged
