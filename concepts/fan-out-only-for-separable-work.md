@@ -13,8 +13,6 @@ relations:
 A sub-agent pays only when the work separates: large reads the caller does not need, complementary parts with clear owners, alternative attempts with selection, independent checking, or measured tool confusion. On small bounded tasks fan-out raises cost and lowers success.
 
 ## Implementations
-
-
 - notes/items/red-anthropic-com-2026-property-based-testing.md: 20 parallel per-module agents (unmeasured)
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: subagents are for context control, not role-play (unmeasured)
 - notes/items/arxiv-org-abs-2504-15228.md: SICA's coder, problem-solver and reasoner sub-agents exist mostly to discard sub-task context on return (unmeasured)
@@ -33,7 +31,6 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - bound: notes/items/arxiv-org-abs-2606-14066.md: savings grow with repo size and time spent exploring before the first edit; small codebases leave little to explore
 - bound: notes/items/arxiv-org-abs-2606-14066.md: telling the solver to trust the explorer's listing and not re-search makes any explorer miss stick; no failure analysis of misses (unmeasured)
 - notes/items/arxiv-org-abs-2605-20251.md: a skill or sub-agent that only passes its input through (Wrapper Workflow) adds a hop and nothing else, a named process defect (the case to avoid)
-
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: an audit rubric keeps a separate context only for large unneeded reads, parallel or blind independent work, or measured tool confusion; an owner, persona, long prompt or fixed steps do not earn one
 - notes/items/cognition-com-blog-swe-grep.md: SWE-grep puts code search in a separate small-model subagent that returns only files with line ranges, so the main model never sees the search trail (a context quarantine)
 - notes/items/arxiv-org-abs-2608-00947.md: for work that might overlap, run in sequence; a pre-write admission gate matched plain serial execution with more machinery and a longer critical path (188 s vs 181 s)

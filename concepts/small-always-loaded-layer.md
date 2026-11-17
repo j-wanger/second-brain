@@ -12,7 +12,6 @@ relations:
 Across sessions, the always-loaded layer holds an index and pointers, not content; the rest is fetched on request, which works only if the agent reliably fetches it.
 
 ## Implementations
-
 - Article: always-loaded memory costs tokens each session; errors spread
 - notes/items/arxiv-org-abs-2310-08560.md: MemGPT keeps external stores reachable only by search; letta-code requires a root MEMORY.md index with char budgets
 - bound: notes/items/arxiv-org-abs-2409-07429.md: AWM workflows exposed as callable actions were rarely used and success fell (3.6 vs 4.8) vs prompt-at-start

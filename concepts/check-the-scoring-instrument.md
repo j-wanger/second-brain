@@ -13,7 +13,6 @@ relations:
 The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Check it with invariants before trusting scores: the graded fraction, a replay that reproduces recorded results, and who wrote each record.
 
 ## Implementations
-
 - notes/items/arxiv-org-abs-2611-04399.md: Silent Instrument Errors: in HAL and tau2-bench archives, ungraded runs scored as failures, doubled cost, grader actions in agent records
 - notes/items/gh-gradle-test-retry-gradle-plugin.md: grade each test-designer suite on correct implementations; if most fail there, blame the harness (inferred)
 - notes/items/agents-md.md: one tool silently drops instruction files past a combined 32 KiB cap, so an arm's context can vanish (documented)

@@ -10,7 +10,6 @@ relations:
 When code consumes an agent's answer (a verdict, a question with options), take it through a tool call with typed fields instead of parsing a text format. Text formats drift: extra sentences, dropped options, abandoned structure.
 
 ## Implementations
-
 - notes/items/claude-com-blog-seeing-like-an-agent.md: a markdown question format failed often; a dedicated question tool with structured fields worked (unmeasured)
 - notes/items/gh-umputun-revmux.md: revmux reads only the schema-flag output object; without a flag, a JSON-only contract and the first decodable object (unmeasured)
 - notes/items/gh-jkeskikangas-pi-verified-goal.md: the verdict parser counts a rejection line anywhere, so a prose mention blocks (the case to avoid)

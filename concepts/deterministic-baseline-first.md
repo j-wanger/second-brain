@@ -39,8 +39,8 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/epho-io-blog-code-review-agent-in-ci.md: do not make a model review a CI pass/fail leg: a same-commit rerun gives a different review, not a flake signal, and a vendor timeout turns main red (unmeasured)
 - notes/items/gh-automazeio-ccpm.md: CCPM's script-first rule answers status, next, blocked and standup with bash over task frontmatter, not the model (unmeasured; two of the scripts read as wrong)
 - notes/items/arxiv-org-abs-2607-09996.md: since model judges' error-type labels are mostly wrong and biased toward reasoning, feed a grader or reflective optimizer deterministic per-item outcomes, not a judge's causal story (the note's inference)
-- notes/items/gh-bubbleptr-awesome-pi.md: a cluster of pi packages puts a small judge model on every tool call, the ecosystem trend in late 2026; known only from README descriptions, the packages were not opened (the case to avoid, unmeasured)
 - notes/items/gh-bubbleptr-awesome-pi.md: live LSP, lint and type-check feedback after edits is listed as a deterministic feedback source, a cheap baseline arm before paying for a separate tester agent (inferred, unmeasured)
+- notes/items/gh-bubbleptr-awesome-pi.md: a cluster of pi packages puts a small judge model on every tool call, the ecosystem trend in late 2026; known only from README descriptions, the packages were not opened (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2605-06353.md: rules checkable by code, such as character limits or capitals, are graded by deterministic checks rather than an LLM judge (unmeasured advice)
 - notes/items/arxiv-org-abs-2606-26924.md: Rel(AI)Build governs agent rules files like packages and CI with deterministic code above the harness rather than more LLM judging (described, not evaluated)
 

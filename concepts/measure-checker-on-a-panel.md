@@ -24,7 +24,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/gh-bekirefeoglu-proof-of-green.md: a passing test run is not evidence the right tests passed; a filtered run that tests nothing still passes (unmeasured)
 - notes/items/gh-jisuzzzz-haechi.md: haechi's mutation check flips one operator or literal at a time on changed lines, masking strings and comments first, and reports survivors (unmeasured)
 - notes/items/gh-trailofbits-claude-code-config.md: an instruction-file line: verify tests catch failures by breaking the code and confirming the test fails (unmeasured)
-
 - +6 more from lanes b39-b42 (listed without their own line): notes/items/mill-build-org-blog-3-selective-testing-html.md (selectors judged as checkers, unmeasured); notes/items/arxiv-org-abs-2509-14347.md (count match is not assertion); notes/items/arxiv-org-abs-2603-00822.md (checks validated only by not crashing; avoid); notes/items/gh-resharma-contextcov.md (checks validated only by not crashing; avoid); notes/items/arxiv-org-abs-2604-04978.md (planted guard actions with expected block/allow, unmeasured); notes/items/arxiv-org-abs-2609-04167.md
 - notes/items/arxiv-org-abs-2507-16459.md: each generated rule check is tested with one compliance and one violation example only (the case to avoid, unmeasured)
 - notes/items/heal-dev-verification-harness.md: one agent ask built a bed of injected bugs to check that the end-to-end suite finds them (unmeasured)
@@ -59,8 +58,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/arxiv-org-abs-2511-00197.md: gold-patch localisation is a poor grader of fixes, since only about 27% of successful patches touch the gold function; grade with hidden tests instead (unmeasured advice)
 - notes/items/arxiv-org-abs-2610-35297.md: the authors note test smells and coverage do not measure fault detection, which argues for scoring a suite by the planted bugs it catches (unmeasured here)
 - notes/items/arxiv-org-abs-2505-08638.md: TRAIL's location and joint accuracy count only recall, so a judge naming extra spans is never penalized and one that sprays many pairs scores higher (inferred from the code, unmeasured)
-- notes/items/arxiv-org-abs-2603-17150.md: Intent Formalization argues only the user can check a spec, so spec quality needs automated proxies (position paper, unmeasured)
 - notes/items/arxiv-org-abs-2607-10277.md: the requirement-oracle pilot scores agreement accuracy only and never checks that an oracle passes the fixed version and fails the buggy one, the measure that shows bug detection (the case to avoid)
+- notes/items/arxiv-org-abs-2603-17150.md: Intent Formalization argues only the user can check a spec, so spec quality needs automated proxies (position paper, unmeasured)
 - notes/items/arxiv-org-abs-2606-05391.md: reviewers stop reading code once tests pass, so test quality decides oversight quality (the note's inference from interviews, no numbers)
 
 ## History

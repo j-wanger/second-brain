@@ -44,7 +44,6 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/anthropic-com-research-code-execution-with-mcp.md: record in each run's manifest whether code mode, tool calls through scripts, was on, so results stay comparable (unmeasured)
 - sources/repos/Adkid-Zephyr__resolution-audit.md: a leaderboard number comes from a (model, scaffold) pair but is read as a model ranking; the package splits it by replication noise and difference-in-differences (unmeasured here)
 
-
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
 - 2026-11-16 b11: refined with Repairs for Whom; overlaps relation to select-changes-with-the-deployed-agent; statement unchanged

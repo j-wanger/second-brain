@@ -14,7 +14,6 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 
 ## Implementations
 - notes/items/gh-yongjip-mergetrain.md: mergetrain skips a path-scoped gate only when the diff from the captured base succeeds and no path matches; an unknown base or failed diff runs every gate (read in code)
-
 - bound: notes/items/arxiv-org-abs-2607-07405.md: gates aimed at task success, not safety, treat a throwing gate as allow and record it
 - notes/items/gh-kensuh-open-agent-harness.md: missing CI at the exact head counts as unverified and blocks the land unless a reason is recorded for that exact head (unmeasured)
 - notes/items/arxiv-org-abs-2604-28031.md: DriftBench's monitor reads an unparseable reply as no violations and cuts the proposal at 3,000 characters (the case to avoid)
@@ -34,15 +33,12 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-kornysietsma-tool-gate-hook.md: a config error turns every call into ask with the error text, loud but never locked out; the note says unattended runs should fail closed instead (unmeasured)
 - notes/items/gh-lemonadesaltbagel-veil.md: one agent CLI ignores a hook's rewritten output when its shape is wrong, so redaction in a hook fails open (the case to avoid; the project's README)
 - notes/items/gh-prateekmedia-pi-hooks.md: a checkpoint error silently disables checkpointing for the session, and a diagnostics timeout reads as clean (the case to avoid; read in code)
-
 - +5 more from lanes b39-b42 (listed without their own line): notes/items/kodus-io-en-ai-code-review-recall.md (limit: fail-open only where a human reads later); notes/items/arxiv-org-abs-2507-16459.md (pass stub and unguarded tools, avoid); notes/items/arxiv-org-abs-2603-00822.md (router parse error drops the rule silently; avoid); notes/items/gh-resharma-contextcov.md (command, reviewer and graph checks pass on their own errors; avoid); notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md (newest-folder fallback when the session ID is missing; avoid, inferred)
 - notes/items/news-ycombinator-com-item-id-50366117.md: a supervisor treats a missing CI check as not passed; on red, a fresh agent gets the failing check names, at most three times (unmeasured)
 - notes/items/openhands-dev-blog-20260506-the-verification-stack.md: the iterate loop counts a check layer the repo lacks as passing, which is fail-open; a gate must refuse when CI is missing (the case to avoid)
 - notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: a hook that exits 0 on any error suits advice, not a guard (unmeasured)
-
 - notes/items/gh-gitleaks-gitleaks-issues-2129.md: the default leak exit code equals the real-error code, so a wrapper cannot tell found from broke (the case to avoid)
 - notes/items/arxiv-org-abs-2608-06701.md: LivePlan's advisor falls back from tagged plan to raw reply to fixed text, which suits advice; a reviewer verdict needs the opposite, failing closed on an unparseable reply (unmeasured)
-
 - notes/items/gh-rladr-org-reviewer-agent.md: the commit hook fails closed while the stop hook fails open
 - notes/items/gh-ryanalberts-best-of-agent-harnesses-tree-main-skills-rules-to-guards.md: the generated hook fails open on internal error, which the note calls right for a convenience hook and wrong for a gate (the note's judgement)
 - notes/items/gh-thoughtworks-talisman.md: the pre-push hook reads only the first stdin line, so a push of two refs checks one (the case to avoid; read in code)
@@ -77,7 +73,6 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/harborframework-com-docs-trajectory-format.md: a trajectory validator accepts version labels v1.0 to v1.8 but checks every file against v1.8, so a mislabelled file passes (the case to avoid; inferred from code, not run)
 - notes/items/arxiv-org-abs-2402-09745.md: a wait helper returns false on timeout instead of throwing, so a wait that cannot confirm its condition passes into the assertion (the case to avoid)
 - notes/items/learn-chatgpt-com-docs-agent-configuration-rules.md: on an invalid rules file the headless codex exec prints the error and exits 1 rather than running on with fewer rules (read in code)
-
 - notes/items/learn-chatgpt-com-docs-hooks.md: Codex tool hooks fail open on a timeout, an unexpected exit code or malformed output, and the tool still runs; its docs call them a guardrail, not an enforcement boundary (the case to avoid)
 - sources/repos/AgentToolkit__toolguard.md: when guard generation fails, ToolGuard ships the stub guard that performs no checks and only logs an error (the case to avoid)
 - sources/repos/Agile-V__agentic_agile_v.md: Agile-V's control-matrix hook fails open by default when its CLI is missing and blocks only in strict mode; its rollout plan reaches fail-closed for high-risk tiers only at stage 3 (the case to avoid)

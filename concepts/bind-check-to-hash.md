@@ -12,7 +12,6 @@ relations:
 Hash what was checked before and after the check, and attach the result to that hash. Any write in between voids the result, so a review cannot approve work that changed under it.
 
 ## Implementations
-
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros fingerprints the staged diff before and after review; any write during review aborts the commit
 - bound: notes/items/gh-bretfisher-agent-concurrency.md: reusing a test result because the source tree matches does not prove equal tests when base, config or toolchain differ (unmeasured)
 - notes/items/gh-dagoste-squadra.md: Squadra snapshots the source around the test run, stores the proved tree by sha256, and review and close check it (unmeasured)
@@ -28,7 +27,6 @@ Hash what was checked before and after the check, and attach the result to that 
 - notes/items/gh-electric-dragon-80000v-pi-cowboy.md: pi-cowboy's pre-commit hook exports the staged index to a ramdisk and runs unit tests there, testing what is committed, not the working tree
 - notes/items/gh-pre-commit-pre-commit.md: a hook fails if it exits non-zero or changed any file, so a fixer that fixed something still fails and the person sees the change
 - bound: notes/items/gh-pre-commit-pre-commit.md: a check whose output is not deterministic, such as one writing a timestamp, turns fail-on-modify into a flake (inferred)
-
 - +8 more like these: notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (approved commit must be the head); notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-strictdoc-project-strictdoc.md (avoid)
 - +2 more from lanes b39-b42 (listed without their own line): notes/items/radicle-xyz-guides-protocol.md (review records revision with verdict); notes/items/vitest-dev-config-experimental.md (file times are no change baseline: clones and copies reset them)
 - bound: notes/items/mill-build-org-blog-3-selective-testing-html.md: hash-based selection snapshots break across operating systems, paths and file permissions, so a hash taken on one machine does not carry to another (unmeasured)

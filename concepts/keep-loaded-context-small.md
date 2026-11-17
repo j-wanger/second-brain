@@ -10,7 +10,6 @@ relations: []
 Whatever is loaded into context on every turn stays small. It costs tokens every time, and its errors spread to everything the agent does.
 
 ## Implementations
-
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros fixed self-review context overflow with a bounded review pack ranked by import-graph centrality (unmeasured)
 - notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code moved self-knowledge from a docs link that pulled in large chunks to a subagent that searches in its own context and returns only the answer
 - notes/items/cognition-ai-blog-dont-build-multi-agents.md: subagents that answer bounded questions and never run in parallel keep investigation out of the main agent's history (unmeasured)

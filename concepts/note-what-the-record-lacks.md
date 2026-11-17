@@ -12,7 +12,6 @@ When a full record already exists, such as git history, rebuild views from it an
 
 ## Implementations
 - notes/items/gh-antoga-agents-contract.md: the note's filter: loaded context should carry what the agent cannot recover by reading the repo; derivable facts at most save turns (inferred)
-
 - notes/items/arxiv-org-abs-2508-00031.md: GCC v2 skill rebuilds context from git show and stores only an intent line and an optional decision note per commit
 - notes/items/arxiv-org-abs-2602-11988.md: repo context files mostly repeat existing docs; generated files helped (+2.7 points) only once the repo's docs were deleted
 - notes/items/gh-itsallcode-openfasttrace.md: OpenFastTrace computes the requirement trace from committed specs and code tags in CI, keeps it as a run artifact and commits nothing derived (unmeasured)
@@ -22,7 +21,6 @@ When a full record already exists, such as git history, rebuild views from it an
 - notes/items/go-dev-wiki-watchflakes.md: stateless; rereads dashboards
 - notes/items/gh-openai-symphony.md: state rebuilt on restart
 - notes/items/gh-changesets-changesets.md: changesets stores no author in a change file; it finds the adding commit with git log --diff-filter=AC --follow
-
 - +8 more like these: notes/items/gh-tencent-skillhone.md (decision records, unmeasured); notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/code-claude-com-docs-en-remote-control.md (owner status line built from tool output, unmeasured); notes/items/blog-aspect-build-bazel-can-write-to-the-source-folder.md (committed derived copies go stale); notes/items/dikrana-dev-blog-agent-memory-revisited.md (rationale in commit and PR text, unmeasured); notes/items/factory-ai-using-linters-to-direct-agents.md (check the invariant, commit no map); notes/items/gh-adamtornhill-code-maat.md; notes/items/gh-strictdoc-project-strictdoc.md (trace views generated into an ignored folder)
 - +2 more from lanes b39-b42 (listed without their own line): notes/items/public-inbox-org-readme-html.md (indexes rebuilt from git, unmeasured); notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md (decisions and why committed for teammates' agents, unmeasured)
 - notes/items/openhands-dev-blog-20260506-the-verification-stack.md: committed PR-only derived files need a refresh step on every fix push and a cleanup workflow on main; not committing them removes both (the note's reading)
@@ -31,7 +29,6 @@ When a full record already exists, such as git history, rebuild views from it an
 - notes/items/gh-tillmeier-claude-code-guardrails.md: keeps a Rejected - do not rebuild list beside each guard, with the measured reason each approach was rejected
 - notes/items/liao-gg-blog-agents-dont-need-memory.md: the guidance prompt says to record only what the code cannot show, rewrite in present tense rather than append, split docs that lose focus and delete finished plans (unmeasured)
 - notes/items/code-claude-com-docs-en-monitoring-usage.md: telemetry is forward-only, so do not stand up a collector to answer what existing transcripts already hold; keep those transcripts past their 30-day default deletion instead
-
 
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key

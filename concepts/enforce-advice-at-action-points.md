@@ -14,7 +14,6 @@ relations:
 An agent that has a correction in memory or prompt often repeats the mistake. Attach the advice to the moments it applies (before an action, on an artifact, at delivery) as a check that can send work back.
 
 ## Implementations
-
 - notes/items/arxiv-org-abs-2606-13174.md: TellOnce compiles user corrections into scoped rules with checks at pre_action, artifact and delivery, and caps repair at three rounds
 - bound: notes/items/arxiv-org-abs-2607-10608.md: a generic 'verify memory before acting' warning cut help and harm about equally; the check must be specific to the advice
 - notes/items/gh-clirimajeti-agent-rules-bench.md: a coding rule becomes a lint check run after each edit and at stop, feeding findings back as the tool result
@@ -30,7 +29,6 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/gh-cyrusagents-cyrus.md: much of Cyrus's orchestrator behaviour still rests on capitalised text rules (CRITICAL, MANDATORY), not tools (the case to avoid, unmeasured)
 - notes/items/gh-eunomia-bpf-actplane.md: the note tags each instruction rule as single action, ordering or freshness, content (a linter) or judgment, to find which can move into tools (unmeasured)
 - notes/items/gh-fullsend-ai-agent-eval-harness.md: the case-generation rule that expected files must reference real files is stated only in the prompt; no code checks it (the case to avoid)
-
 - +8 more from lanes b39-b42 (listed without their own line): notes/items/kiro-dev-blog-software-factory-1000-prs.md (parsing held by the tool, unmeasured); notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md; notes/items/arxiv-org-abs-2503-18666.md; notes/items/arxiv-org-abs-2603-00822.md; notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md (prose MUST rule an agent can skip; avoid); notes/items/addyosmani-com-blog-audit-your-agent-files.md; notes/items/arxiv-org-abs-2605-29442.md (restated rule as tool candidate, inferred); notes/items/arxiv-org-abs-2610-06193.md (route rules by kind)
 - notes/items/linear-app-blog-ci-bottleneck-reworked.md: Linear put the opt-in shared-state test rule into agent skills; no check enforces the opt-in comment (the case to avoid, unmeasured)
 - notes/items/linear-app-now-ci-bottleneck-reworked.md: agent skills updated so generated tests follow the suite constraints by default, with no check behind them (the case to avoid, unmeasured)
@@ -39,13 +37,11 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: no agent as linter; a Stop hook runs formatter, lint and type check, skips during a merge, and exits 2 with output only on failure (unmeasured)
 - notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: conditional instruction blocks are still text the model must judge; a tool that acts is deterministic and preferred (unmeasured)
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: asking the agent in AGENTS.md or a skill to run sensors was quite unreliable; a pre-commit hook forces it (anecdote)
-
 - notes/items/arxiv-org-abs-2610-28683.md: of 45 standing corrections at one company, 35 were held as instructions only, 7 partly and 3 by a mechanism (one coder; counts storage form, not repeats; unmeasured)
 - notes/items/arxiv-org-abs-2607-26777.md: CodeSpec compiles a feature plan, which fades as text over a long run, into scripts the builder must pass before it submits
 - notes/items/gh-mksglu-context-mode.md: context-mode's README claims about 98% tool-routing compliance with hooks against about 60% with rules only; no method or sample given (unmeasured)
 - notes/items/gh-nizos-tdd-guard.md: TDD Guard: prompt rules for test-first did not hold, so a hook checks every file edit and blocks it with a reason naming the next step (unmeasured)
 - bound: notes/items/gh-oraios-serena.md: Serena built per-edit diagnostics and then switched them off by default, since intermediate edits often break code on purpose; a check at every edit can be the wrong moment (unmeasured)
-
 - notes/items/gh-reticlehq-reticle.md: a project rule that each new guard names the shipped defect it would have caught (unmeasured)
 - notes/items/gh-yujunzhou-tellonce.md: after 3 fires in a row a rule is skipped for the session, dropping the check exactly when the mistake repeats (the case to avoid)
 - notes/items/gh-ryanalberts-best-of-agent-harnesses-tree-main-skills-rules-to-guards.md: written rules are advice agents break, mostly late in long sessions or after compaction (the author's claim, unmeasured); measure which rules break, guard only those, and prove each guard on real breaks first

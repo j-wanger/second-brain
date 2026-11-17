@@ -13,7 +13,6 @@ relations:
 Before context is dropped by eviction, compaction or a session end, the agent writes what it must keep to durable storage, so the work can continue from it.
 
 ## Implementations
-
 - bound: notes/items/arxiv-org-abs-2606-04329.md: MPBench: compaction summaries written to memory carry untrusted text unfiltered, and an attacker can push the compaction trigger
 - notes/items/code-claude-com-docs-en-scheduled-tasks.md: a resume drops background tasks and their exit notices can be lost, so a recurring check reconciles state from durable records rather than waiting for notifications (unmeasured)
 - notes/items/cognition-ai-blog-dont-build-multi-agents.md: a fine-tuned compression model condenses history into key details, events and decisions; the vendor calls it hard (unmeasured)

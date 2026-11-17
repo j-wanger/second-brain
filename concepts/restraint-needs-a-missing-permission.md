@@ -13,7 +13,6 @@ relations:
 Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text barely moves restraint; hold it with a missing permission or a refusing tool.
 
 ## Implementations
-
 - notes/items/engineering-atspotify-com-2025-12-feedback-loops-background-coding-agents-part-3.md: an unattended migration agent gets one job and few tools: verify, a git tool that cannot push, and allowlisted shell; pushing stays outside the agent (unmeasured)
 - notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md: a repo's only defences against test deletion are prose rules and running all tests, which cannot catch it, since a deleted test cannot fail (the case to avoid)
 - notes/items/arxiv-org-abs-2610-31895.md: ImpasseBench gives a blocked coding agent an escalate tool that ends the run and files a ticket, plus an instruction that handing off is acceptable; tool and instruction tested together
@@ -33,7 +32,6 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc keeps host discipline (return reviewer output verbatim, never auto-apply fixes) only in prompt text, with nothing in code enforcing it (the case to avoid, unmeasured)
 - notes/items/gh-pooriaarab-benchmark-test-weakening.md: the prompt forbids removing, skipping or loosening tests, yet the grader is built to catch exactly that, trusting no prompt line (unmeasured)
 - notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: docs that ask the model not to read files did not stop an agent sending private keys to providers; the author asks for an OS-level sandbox (anecdote)
-
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -77,7 +75,6 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-16 b52: policy-file-alone-stopped-gpt-hacking (evidence-) attached; rewording proposed; statement unchanged
 - 2026-11-16 b52: evidence attached from Gungnir; statement unchanged
 - 2026-11-16 b54: refined with Are Harnesses Worth the Cost?; statement unchanged
-
 - 2026-11-16 m-b51: the +6 count line written out as six full lines with glosses unchanged, so the merged lanes' lines (Are Harnesses Worth the Cost?, To Run or Not to Run) sit past the first 8 and nothing is shortened for room; statement unchanged
 - 2026-11-16 f-b54: Are Harnesses Worth the Cost? line marked as the case to avoid (verifier b54, log 8092); statement unchanged
 - 2026-11-16 b60: refined with openai/skills; statement unchanged

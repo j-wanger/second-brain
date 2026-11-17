@@ -21,7 +21,6 @@ The best way to spend extra inference compute (parallel samples, search against 
 - notes/items/gh-aaif-goose-goose.md: goose's lead/worker cascade let a strong model plan the first turns, a cheaper one execute, and the strong one return after repeated failures; it was removed about eight months later with no stated reason or measured win
 - notes/items/arxiv-org-abs-2606-22902.md: the authors frame routers as failing from missing information, not weak reasoning, and feed the deciding model per-dimension pass rates from a probing set, information beyond the task text for choosing per task (framing claim)
 
-
 ## History
 - 2026-11-16 b16: created from Snell et al. on test-time compute; no idea covered choosing a compute strategy per task
 - 2026-11-16 b18: strong-plans-cheap-implements and cheap-model-until-stall (technique) attached from FrugalEvo; statement unchanged

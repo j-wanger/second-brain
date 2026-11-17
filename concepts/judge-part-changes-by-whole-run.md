@@ -11,7 +11,6 @@ relations:
 Judge a change to one part of an agent run, such as a tool, by the whole run's time, calls and cost, after measuring that part's share. A big gain in a small share, or one offset elsewhere, moves little.
 
 ## Implementations
-
 - notes/items/gh-mksglu-context-mode.md: context-mode's benchmark covers 21 scenarios over captured fixtures and measures context bytes only, never task outcome (the case to avoid)
 - notes/items/linear-app-blog-ci-bottleneck-reworked.md: Linear measured fixed setup per shard before adding shards; at the old setup cost, eight shards would spend 15-19 runner-minutes on setup alone
 - notes/items/linear-app-now-ci-bottleneck-reworked.md: at 110-140 s of setup per shard, eight shards would spend more time on setup than on tests, so setup cuts came first
@@ -24,7 +23,6 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - notes/items/invariantlabs-ai-blog-mcp-security-notification.md: since one element's text can change how other tools are used, a context element's effect can come through other tools, so credit whole-context variants (the note's inference)
 - notes/items/gh-nodejs-node-issues-66584.md: setting or disabling a compile cache in CI is a one-line change that moves cost silently, so measure it on the affected platform first (unmeasured)
 - notes/items/arxiv-org-abs-2607-02911.md: record steps and cached versus uncached tokens per run, not only total tokens, so a change that looks cheaper per call cannot hide extra recovery steps or cache breaks (the note's rule)
-
 
 ## History
 - 2026-11-16 b31: created from Entire's agentic-search post; no idea covered measuring a part's share of the run before crediting a change to it
