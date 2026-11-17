@@ -20,6 +20,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - notes/items/gh-rtk-ai-rtk.md: an agent-facing note says condensed output is complete and to bypass it only when empty, contradicting the exit code or garbled, possibly hiding the symptom a fix needs (inferred; the case to avoid)
 - bound: notes/items/nx-dev-docs-concepts-sync-generators.md: a freshness check on generated files is honest only when the generator is deterministic across machines; otherwise it flaps, as in Nx's Docker-only drift
 - +7 more like these: notes/items/earendil-com-posts-compaction-in-pi.md (grading reads the raw session file, never the compaction summary, unmeasured); notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md (editor reads unverified LLM trace digests before raw traces, case to avoid); notes/items/gh-langfuse-langfuse.md; notes/items/gh-akitaonrails-ai-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-ark0n-codeman.md (fix in one copy only; avoid); notes/items/arxiv-org-abs-2607-03100.md (judge sees only the recorded trace)
+- notes/items/gh-nodejs-node-pull-65562.md: an agent helped triage flaky tests, and every count it posted is re-checkable from the linked reports
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -55,3 +56,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 f-m-b35: rtk entry unfolded back to its full line (verifier m-b35, log 5372); count +7 to +6; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 2 lane count line(s) merged into one
 - 2026-11-16 m-b39: rtk line (fix lane) moved up to the 8th counted slot and the b39 Nx bound line moved below it (27 words, uncounted); lane count line rebuilt from the fix-lane entries plus b42's 2607-03100, restoring codeman's 'avoid)' lost in the code merge; statement unchanged
+- 2026-11-16 b46: refined with Node PR 65562; statement unchanged

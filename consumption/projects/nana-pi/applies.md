@@ -327,3 +327,36 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - ratchet-the-check: after a builder resume, a diff guard should refuse a diff that deletes a test, adds a skip, deletes a req: marker or edits a check script
 - fresh-check-ledger-before-judge: after any builder resume the launcher reruns the fast checks and decides itself; pi-worker has no stop-time checks today
 - retry-only-on-the-cause: blanket retries would hide nana-pi's deterministic failures (unselected tests, Windows-only path bugs, hung CI waits); retry only where the cause is a known flake
+- guard-fails-closed: the planned pre-push leak hook must fail closed when the scanner is missing, unlike agentsview's fail-open trailer hook
+- installer-never-replaces-foreign-hook: the leak-hook installer should never overwrite an existing hook; on conflict write nothing and print the line to add
+- content-keeps-its-trust-tier: the knowledge lookup trial can adopt the retrieval contract (snippets are leads, cite path and range, retrieved text is never instructions) and measure cited-and-read sources
+- ci-job-time-queue-setup-work: the CI records reader already holds the job objects; printing queue, setup, test step and longest job per run would show the Windows selected-test job as the lane CI critical path
+- gate-audit-line-per-call: nana-gate and the Claude seat hook record no gate events today; each guard could append one journal line per hit (hook, rule, decision, outcome, cut subject) so refusals and overrides become a jq count
+- checks-judged-by-action: the pi gate runs its own Block / Allow once dialog, so it can record the person's answer and count overrides, which a PreToolUse ask hook cannot
+- retry-only-on-the-cause: the rerun of a red main leg is the visible whole-run kind Kubernetes allows; add no retry flag to the test runner, and cap the rerun at one
+- one-issue-per-flake-by-title: a fixed "Flaky test: <file>" title lets the main CI check comment on the existing issue instead of posting one issue per red (inferred design)
+- close-flake-after-quiet-window: a file leaves the flake list after a configured number of clean main runs, not when a fix lands
+- match-known-private-values-first: the leak scanner reads changed blobs and file names but not author, committer, message or trailer fields; one git log --format pass over the pushed range through the existing word counter would cover them
+- keep-private-values-out-of-context: leak-scan's counts-only diagnostics already match the rule that audit lines never print the value
+- post-compaction-state-reinjection: nana-objective runs on every SessionStart source but prints no lane state; one budgeted block from open-lanes could add each open lane's last state and age, pending owner asks and "re-arm the wake"
+- heartbeat-hang-limit-scaled-to-job: a fixed 75 s watchdog killed builds during the locked suite; a per-tool-call heartbeat with a limit of max(2 x expected, floor) would scale to the job
+- three-fixture-shapes-for-flake-labeler: the planned per-file flake labeler can key by file path, leg and commit and replay fail-then-pass, fail-then-fail and same-file-on-another-leg as its cases; suite-record artifacts already pair attempts
+- record-first-failure-before-retry: a re-run green that keeps a land open must always write the flake line, counting fail-then-pass apart from fail-then-fail
+- block-stop-once-by-host-flag: the fast check when a builder stops can copy the shape: check at stop, push back once, raise each finding once; builders commit, so git diff base...HEAD replaces the snapshot
+- flag-new-ci-relaxations: a parsed compare of ci.yml would keep the rerun policy from drifting into continue-on-error, || true or a dropped test step; flag only new relaxations, since three exist by design
+- report-new-mute-entries: flag any lane edit to a checker's own allow or skip lists (gate allowPatterns, leak-scan exceptions, the writing check's word list, a flake record)
+- scan-every-identity-surface: leak-scan reads changed blobs and file names only; one git log format line per range commit plus pushed ref names would cover messages, people and refs in about 10-20 lines
+- verify-cleanup-with-blocking-matcher: a leak remediation runbook should judge a filter-repo rewrite with the identity scan over full history, writing regex:(?i) replace lines kept outside the repo
+- exceptions-retire-by-check: extend WINDOWS_SKIPS into a flake map with platform, outcome, issue and since; an entry naming a missing file fails the suite and an age check replaces trusting the issue link
+- rerun-as-measurement-still-failed: print the main-leg re-run result beside the failure that still counts; refuse re-run to green when the failure output names a file the lane changed
+- pass-on-one-platform-not-another: lane tips no longer run Windows, so raw-path imports pass locally and fail on main; the two-regex scan over a build's diff could run at builder stop, reusing leak-scan's scanCommitRange walk
+- retry-only-on-the-cause: the flake record could mark known deterministic error codes such as ERR_UNSUPPORTED_ESM_URL_SCHEME so a red main leg rerun is not filed as a flake
+- count-flakes-per-run-not-leg: recordMainFlakes keys records by run, job and file, so one main run failing a file on two legs would ask for a fix lane from one event; drop the job from the identity when a real double count appears
+- flake-label-by-cross-pr-failures: MAIN_CI_FLAKE_FIX_COUNT = 2 matches Node's floor of two unrelated changes; about 18 hand-written "failed once" known-bug lines could be swept
+- label-known-and-new-flakes: when a main-leg rerun passes, print whether the file is a known or new flake, with one label and a field rather than two labels
+- rerun-alone-classes-interference: in the fix lane, rerun each top flaky file alone; a pass alone puts it in the interference class
+- generator-output-floor: if any generator still runs on main after generated files leave lanes, refuse output far smaller than the last
+- diagnostics-at-agent-end-follow-up: the builder stop check in pi-worker can take three guards (skip aborted or errored runs, scope to touched files, one follow-up turn), add a resume cap of one and a base comparison, and report not run or timed out, never pass
+- chained-diffs-name-modifying-check: the builder-stop pack can snapshot the worktree before the pack and after each check (git status --porcelain with untracked files plus git diff --binary), fail the check that changed it and hand the diff to the resumed builder
+- declare-trigger-paths-or-always-run: each stop-pack check names its trigger paths or says always; the code map, trace and README checks are always-run
+- bind-check-to-hash: requirements-tree --check reads the committed file with no existence check, so the decision 2 lane needs a guard; the stop pack runs check or render modes, never --write

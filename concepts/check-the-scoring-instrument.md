@@ -24,6 +24,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/arxiv-org-abs-2603-11337.md: RewardHackingAgents' logger misses child-process reads and a fallback injects a perfect-score patch (code read; the case to avoid)
 - +18 more like these: notes/items/gh-qin-sor-agent-context-lab.md (verifier wrote into the workspace it audited); notes/items/arxiv-org-abs-2412-02883.md (text-parsed grading; avoid); notes/items/arxiv-org-abs-2410-00752.md (failed runs dropped; avoid); notes/items/arxiv-org-abs-2507-02825.md; notes/items/gh-facebookresearch-swe-sweep.md; notes/items/arxiv-org-abs-2610-31972.md (replay drift); notes/items/arxiv-org-abs-2611-02676.md; notes/items/ddkang-substack-com-p-swe-bench-verified-is-flawed-despite.md (parser as oracle); notes/items/gh-int128-parallel-test-action.md (drops nested suites); notes/items/gh-langfuse-langfuse.md; notes/items/gh-metr-task-standard.md; notes/items/gh-microsoft-skillopt.md (wording bonus; avoid); notes/items/gh-cooperbench-cooperbench.md (unmeasured); notes/items/gh-evalplus-evalplus.md; notes/items/gh-facebookresearch-testgeneval.md (avoid); notes/items/gh-uiuc-kang-lab-agentic-benchmarks.md (per-grader checklist; checkers broken by live sites); notes/items/engineering-fb-com-2023-10-24-developer-tools-automating-dead-code-cleanup.md (invocations, not mentions); notes/items/gh-ark0n-codeman.md (echoed marker passes; avoid, inferred)
 - +1 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2610-06193.md (unpassable rules inflate violations)
+- notes/items/gh-kornysietsma-tool-gate-hook.md: a deny in one hook can stop the others running, so one hook's log does not prove every call was seen; log at each decision point (unmeasured)
+
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
 - 2026-11-16 b7: regrade-flip-count attached (Li Haoyi's flaky tests post); statement unchanged
@@ -142,3 +144,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 f-b36: Codeman counted gloss marked inferred, as the source does (verifier b36, log 4900); 'code read' on the RewardHackingAgents line confirmed present; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 2 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 b46: refined with tool-gate-hook; statement unchanged

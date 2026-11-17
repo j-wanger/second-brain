@@ -22,6 +22,9 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - +8 more like these: notes/items/arxiv-org-abs-2610-33389.md; notes/items/boundaryml-com-blog-schema-aligned-parsing.md (the text route, hardened: refuse only when two locations name different allowed values); notes/items/alignment-openai-com-scaling-code-verification.md (strict verdict schema in a plugin; core parses free text); notes/items/gh-tintinweb-pi-subagents.md (schema-less children get a text-only plea; avoid, unmeasured); notes/items/gh-alibaba-open-code-review.md (two exclusive verdict tools); notes/items/gh-omnara-ai-omnara.md; notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-kbwo-ccmanager.md (state read by scraping rendered text; avoid, unmeasured)
 - notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: a reviewer-only verdict tool with schema checks would turn a malformed verdict into an in-session retry instead of a lost round (proposed, unmeasured)
 - notes/items/nodejs-org-api-test-html.md: the Node docs say reporter text should not be relied on programmatically; programs read the structured test event stream instead
+- notes/items/gh-mariomagdy-foreman.md: workers end with a fixed STATUS line parsed by one anchored regex, last match wins; a missing line is recorded, not refused (unmeasured)
+- notes/items/gh-mariomagdy-foreman.md: reviewer verdicts reach code through a field holding a model's reading of the report, not a parse of it (the case to avoid; unmeasured)
+
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
 - 2026-11-16 b8: refined with revmux; statement unchanged
@@ -63,3 +66,5 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 f-b37: ccmanager counted entry marked the case to avoid, state read by scraping rendered text (verifier b37, log 5010); the needs-owner transition hook is no longer folded into this idea, logged as a store_gap; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 b46: refined with foreman; statement unchanged
+- 2026-11-16 b46: refined with foreman (reviewer verdict field); statement unchanged

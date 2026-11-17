@@ -8,6 +8,8 @@ Sample N=20 programs from the description, run all on generated inputs, group id
 
 ## Sources
 - notes/items/arxiv-org-abs-2505-07270.md: SpecFix specfix_detect, differential_tester, calculate_entropy
+- notes/items/gh-msv-lab-specfix.md: the artifact repo's evaluator, tester and cluster modules; fixed thresholds suit tiny functions, and output tuples are brittle to formatting
 
 ## History
 - 2026-11-16 b26: created from SpecFix
+- 2026-11-16 b46: Sources line from the SpecFix repo

@@ -26,6 +26,9 @@ Hash what was checked before and after the check, and attach the result to that 
 - bound: notes/items/linear-app-blog-ci-bottleneck-reworked.md: reusing a pass keyed by inputs is unsafe when that run executed only a selected subset, unless the key includes the selection (inferred)
 - notes/items/alatas-dev-blog-ai-agents-made-my-personal-github-repo-need-a-merge-queue-html.md: a merge queue posts green only if main, PR head, label and auto-merge still match the test's start; otherwise a newer run owns the result
 - +11 more from lanes b39-b42 (listed without their own line): notes/items/gh-icyaaaww-dsh-soul.md (check files hashed around each run); notes/items/gh-infini-ai-lab-hermit.md (archive re-hashed before use); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md; notes/items/blog-trailofbits-com-2026-04-01-mutation-testing-for-the-agentic-era.md; notes/items/gh-saphan-ai-proven.md (record, not run); notes/items/rustc-dev-guide-rust-lang-org-tests-ci-html.md (bot refuses a changed head); notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-strictdoc-project-strictdoc.md (avoid); notes/items/public-inbox-org-readme-html.md (hash of an input kept outside the reviewed tree written into the round record, inferred); notes/items/radicle-xyz-guides-protocol.md (review records revision with verdict); notes/items/vitest-dev-config-experimental.md (file times are no change baseline: clones and copies reset them)
+- notes/items/gh-pre-commit-pre-commit.md: a hook fails if it exits non-zero or changed any file, so a fixer that fixed something still fails and the person sees the change
+- bound: notes/items/gh-pre-commit-pre-commit.md: a check whose output is not deterministic, such as one writing a timestamp, turns fail-on-modify into a flake (inferred)
+
 ## History
 - 2026-11-15 b3: created from Ouroboros
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unchecked-verdicts
@@ -70,3 +73,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b40: refined with the Vitest experimental config docs (counted line); statement unchanged
 - 2026-11-16 f-m-b35: second rustc-dev-guide lane gloss (bot refuses a changed head) removed so the one refine is listed once (verifier m-b35, log 5368); count +9 to +8; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 2 lane count line(s) merged into one
+- 2026-11-16 b46: refined and bounded with pre-commit; chained-diffs-name-modifying-check (technique) attached; statement unchanged

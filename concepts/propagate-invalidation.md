@@ -13,6 +13,7 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - notes/items/arxiv-org-abs-2605-06527.md: CUPMem asks which neighbouring domains a change affects, then a judge sets INDIRECT_INVALIDATE, WEAK_CHALLENGE or UNKNOWN_CURRENT; stale items are archived
 - notes/items/arxiv-org-abs-2606-30306.md: always-on survey: decay only downweights, and deletion rarely reaches summaries or embeddings derived from a record; deletion propagation is one of its five invariants
 - notes/items/arxiv-org-abs-2605-06125.md: a stop rule of 'tests pass and coverage is fine' can never find a test the change made stale; a signal other than failure must point at dependents (unmeasured)
+- notes/items/gh-newren-git-filter-repo.md: rewriting public history does not delete a leaked value: forks, clones, pull refs and cached pages keep old objects, so only rotating a credential fixes it (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from STALE as a child of drop-stale-before-exposure
@@ -24,3 +25,4 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - 2026-11-16 b33: refined with TEBench; statement unchanged; agents-miss-stale-tests attached
 - 2026-11-16 b35: failing-tests-deleted-as-obsolete (evidence+) attached from the test-suite evolution study; statement unchanged
 - 2026-11-16 b36: suspect-link-stamps (technique) attached from Doorstop; statement unchanged
+- 2026-11-16 b46: refined with git-filter-repo; statement unchanged
