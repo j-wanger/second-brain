@@ -8,6 +8,8 @@ Score each bug report with a model on obviousness, input reasonableness and main
 
 ## Sources
 - notes/items/arxiv-org-abs-2510-09907.md: scoring.py, paper/score_rubric_final.md
+- notes/items/red-anthropic-com-2026-property-based-testing.md: paper/score_rubric_final.md
 
 ## History
 - 2026-11-16 b55: created, from the agentic PBT paper note
+- 2026-11-16 m-b55: merged in rank-bug-reports-with-separate-judge (b58, the same three-part 0-5 report rubric from score_rubric_final.md, used to rank reports); its Sources line moved here

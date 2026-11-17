@@ -1,4 +1,5 @@
 ---
+merged_into: triage-each-failing-property
 name: Triage a failing property test by repro, realism and claim
 kind: technique
 attached_to:
@@ -11,3 +12,4 @@ For each failing property test, ask: does it reproduce in a standalone script, i
 
 ## History
 - 2026-11-16 b58: created from the Anthropic red team property-based testing post
+- 2026-11-16 m-b55: merged into triage-each-failing-property (b58, the same hypo.md triage rubric, from the Anthropic red team post)

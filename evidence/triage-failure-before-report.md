@@ -1,4 +1,5 @@
 ---
+merged_into: triage-each-failing-property
 name: Triage a failing test in three steps before reporting it
 kind: technique
 attached_to:
@@ -11,3 +12,4 @@ Before reporting a failure as a bug, check that it reproduces, that the input is
 
 ## History
 - 2026-11-16 b56: created from the property-test writers study
+- 2026-11-16 m-b55: merged into triage-each-failing-property (b56, the same hypo.md triage of a failing property test)
