@@ -14,9 +14,11 @@ Applied to a compaction summary: keeping the relevant facts is not keeping the w
 - notes/items/arxiv-org-abs-2610-31710.md: Compact-Bench forks one run at a compaction boundary into full history and summary only; summaries that named the right file and code strings still lost repairs
 - notes/items/arxiv-org-abs-2610-02163.md: summary self-consistency: a summary must not record a state its own next action ignores, which code can check (such as no 'land' next action under a blocking verdict)
 - bound: notes/items/arxiv-org-abs-2610-31710.md: the 8-step continuation budget favours summaries that point straight at the next edit, so the next-action result may partly reflect the budget (stated caveat, unmeasured)
+- notes/items/arxiv-org-abs-2604-03515.md: Gemini CLI runs a probe turn after compaction to check the summary lost nothing; the note judges it an extra model call and judge (unmeasured)
 
 ## History
 - 2026-11-16 b59: created from Compact-Bench as a child of persist-state-before-context-loss; adds what the saved state must hold (decision and next action), with an overlap to handoff-keeps-words-loses-force
 - 2026-11-16 f-b59: bound added from Compact-Bench's stated budget caveat (verifier b59, missed); statement unchanged
 - 2026-11-16 b65: refined with the AutoCompact paper; statement unchanged
 - 2026-11-16 m-b63: merge repair: the union merge had split History in two and left the f-b59 bound line under the first History; bound moved back to Implementations, one History kept
+- 2026-11-17 b80: refined with the scaffold taxonomy; statement unchanged

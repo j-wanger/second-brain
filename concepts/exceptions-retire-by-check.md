@@ -28,6 +28,7 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - +2 more like these: notes/items/factory-ai-using-linters-to-direct-agents.md (rules never retired; avoid); notes/items/slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression.md (ticketed, no checked exit; avoid)
 - notes/items/gh-reticlehq-reticle.md: each flake-ledger entry needs an issue and an expiry (30 days by default); a script fails malformed entries everywhere, expired ones only where someone can act
 - notes/items/gh-thoughtworks-talisman.md: ignore_detectors and allowed_patterns entries check no checksum and never expire (the case to avoid; read in code)
+- notes/items/gh-guidepup-virtual-screen-reader.md: test/wpt-jsdom/to-run.yaml maps each expected failing, timing-out or skipped test file to a status and a one-line reason, with no stated retirement condition
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)
@@ -75,3 +76,4 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 f-m-b47b: lines reordered to fit the cap with every uncounted line at 30 words or fewer (verifier m-b47b; the df40e62 shortest-first reorder had no log or History line): jsdom (32 words) and nodejs-reliability (37) moved into the counted lines; the f-b47 reticle line shortened (own line) to 25 words; text unchanged
 - 2026-11-16 b65: refined with Camunda's flaky test gate; statement unchanged
 - 2026-11-17 f-b65: Camunda line removed (verifier b65, log 10120): it repeats green-rerun-cleared-unfixed-flakes and the technique clear-flake-on-touch-then-clean-runs on this idea; statement unchanged
+- 2026-11-17 b80: refined with virtual-screen-reader; statement unchanged

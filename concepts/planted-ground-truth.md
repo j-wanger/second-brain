@@ -25,6 +25,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - notes/items/gh-icyfeather233-awesome-llm-agent-trajectory-analysis.md: low LLM step-blame accuracy is read as support for grading by hidden planted bugs and feeding optimizers per-case outcomes, not an LLM's story of the failure (partly inferred)
 - notes/items/gh-xiaowu0162-longmemeval.md: the repo's history compiler mixes evidence sessions with ShareGPT, UltraChat and simulated filler and assigns timestamps, so difficulty scales by adding filler
 - notes/items/arxiv-org-abs-2606-14066.md: an explorer trained on file and line F1 against reference-patch ranges suggests scoring whether an agent's cited evidence covers planted fault lines, beside catch rate (inferred, unmeasured)
+- notes/items/arxiv-org-abs-2505-03275.md: RAG-MCP's stress test presents one correct tool schema among N distractors, N from 1 to 11,100, and varies the correct tool's position
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -83,3 +84,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-17 b69: refined with the LongMemEval repo; statement unchanged
 - 2026-11-17 b75: refined with FastContext; statement unchanged
 - 2026-11-17 b78: plant-bugs-mutation-operators-miss (technique) attached from Google's mutation testing in code review study; statement unchanged
+- 2026-11-17 b80: refined with RAG-MCP; statement unchanged

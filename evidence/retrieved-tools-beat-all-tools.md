@@ -1,0 +1,13 @@
+---
+name: Retrieved tools beat all tools in the prompt, in a small underspecified test
+kind: finding
+attached_to:
+  - {to: keep-loaded-context-small, as: evidence+}
+---
+On a web-search subset with one model, accuracy was 43.13% with retrieved tools, 18.20% with keyword pre-filtering and 13.62% with all tools in the prompt, at 1084, 1646 and 2134 prompt tokens; 20 trials per method, pool size unstated.
+
+## Sources
+- notes/items/arxiv-org-abs-2505-03275.md: RAG-MCP Table 1, qwen-max-0125; two different judges named, no intervals, no ablation of k, and 57% still wrong
+
+## History
+- 2026-11-17 b80: created from RAG-MCP

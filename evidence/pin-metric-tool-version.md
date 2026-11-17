@@ -16,6 +16,7 @@ Pin the version of the tool that computes a score when comparing runs, because r
 - notes/items/gh-ethz-spylab-agentdojo.md: a fixed task gets a new benchmark version; old ones stay loadable
 - notes/items/arxiv-org-abs-2603-24755.md: the main repo pins SCB_CHECK_VERSION in its checkpoint driver because rule-set changes make verbosity incomparable
 - notes/items/gh-godagoo-slopcheck-deslop.md: the callable definition and rule-pack version are stamped into every result, and delta refuses to compare across definitions
+- notes/items/gh-testing-library-jest-dom.md: accessible-name results depend on the dom-accessibility-api version, so an upgrade can change grades; pin it if used in grading
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -27,3 +28,4 @@ Pin the version of the tool that computes a score when comparing runs, because r
 - 2026-11-16 b21: Sources line from AgentDojo; statement unchanged
 - 2026-11-16 b51: Sources line from the SlopCodeBench paper; statement unchanged
 - 2026-11-16 b60: Sources line from slopcheck-deslop; statement unchanged
+- 2026-11-17 b80: Sources line from jest-dom

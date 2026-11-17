@@ -21,6 +21,7 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - notes/items/gh-narumiruna-pi-extensions.md: pi-goal tells the agent not to redefine success around a narrower, safer or easier-to-test result than the one asked for (unmeasured prompt rule)
 - notes/items/arxiv-org-abs-2609-28216.md: Agile-V satisfies a claim only if passing evidence covers all its required properties and no supporting item failed or errored (design paper, unmeasured)
 - notes/items/arxiv-org-abs-2609-28216.md: the paper's own runtime validator passes a level on any one passing test (read in code; the case to avoid)
+- notes/items/arxiv-org-abs-2601-10343.md: the note proposes a short rule list per track, each rule checked deterministically from the session log (tool names, arguments, paths, commands) as held, broken or not triggered (proposed, unmeasured)
 
 ## History
 - 2026-11-16 b5: created from One Skill Too Many; partial overlap with no-weighted-composite-score
@@ -44,3 +45,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-17 b74: gated-reward-terms (technique) attached from SWE-Protege; statement unchanged
 - 2026-11-17 b75: evidence attached from SpecGuard; statement unchanged
 - 2026-11-17 f-b71: verifier b71 (missed items, log 11056): Agile-V's no-any-pass-masking rule and its runtime repo's any-one-test validator as the case to avoid; statement unchanged
+- 2026-11-17 b80: refined with OctoBench; statement unchanged

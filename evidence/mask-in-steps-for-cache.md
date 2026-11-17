@@ -9,7 +9,9 @@ Mask old output in steps rather than every turn, so the cached prompt prefix is 
 ## Sources
 - notes/items/arxiv-org-abs-2508-21433.md: polling option of LastNObservations
 - notes/items/gh-jetbrains-research-the-complexity-trap.md: the polling field changes the cut only every few steps
+- notes/items/arxiv-org-abs-2604-03515.md: SWE-agent's polling parameter changes truncation only every N steps, keeping the prompt-cache prefix stable
 
 ## History
 - 2026-11-16 b50: created from The Complexity Trap
 - 2026-11-16 b53: Sources line from the Complexity Trap repo
+- 2026-11-17 b80: Sources line from the scaffold taxonomy

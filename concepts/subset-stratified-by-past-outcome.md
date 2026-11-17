@@ -15,6 +15,8 @@ To estimate a full benchmark's rate from a small subset across reruns, stratify 
 ## Implementations
 - notes/items/arxiv-org-abs-2609-24928.md: 5 to 10% subsets of SWE-bench Verified, groups by exact pass count over prior runs, centroid pick within each group, scored by RMSE across temporal splits
 - bound: notes/items/arxiv-org-abs-2609-24928.md: a representative subset keeps typical items and drops odd ones on purpose, so it does not suit a gate that must catch any failure (unmeasured)
+- notes/items/gh-felipemaiapolo-tinybenchmarks.md: cluster planted bugs by their catch pattern across variants and spread each cluster across anchor, training, promotion and audit splits instead of a random split (inferred, unmeasured)
 
 ## History
 - 2026-11-17 b77: created from the trajectory-aware subset selection paper; no idea covered picking a subset that estimates a full benchmark rate
+- 2026-11-17 b80: refined with the tinyBenchmarks repo; statement unchanged

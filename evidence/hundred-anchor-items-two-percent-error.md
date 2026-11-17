@@ -9,6 +9,8 @@ About 100 items per scenario, chosen from past models' per-item results, estimat
 ## Sources
 - notes/items/arxiv-org-abs-2402-14992.md: tinyBenchmarks section 5; learned from 30 to 395 past models per benchmark
 - conflicts with: item-subsets-raise-variance
+- notes/items/gh-felipemaiapolo-tinybenchmarks.md: README tables, mean absolute error 0.010 to 0.029 across scenarios at 100 items each; HELM Lite's three test models make its error not meaningful
 
 ## History
 - 2026-11-17 b78: created from tinyBenchmarks
+- 2026-11-17 b80: Sources line from the tinyBenchmarks repo

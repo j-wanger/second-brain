@@ -12,7 +12,9 @@ Applied to tools: the same tool given from the first step can hurt, while given 
 
 ## Implementations
 - notes/items/arxiv-org-abs-2503-21557.md: debug-gym unlocks a pdb tool only after the fifth code rewrite, debug(5), beside giving it from step one and not at all (3 runs per cell)
+- notes/items/arxiv-org-abs-2604-03515.md: Prometheus and AutoCodeRover scope tools per phase or graph node, exposing a tool only where it applies (unmeasured)
 
 ## History
 - 2026-11-17 b74: created from debug-gym; memory-timing-schedule covers the same schedule axis for memory only, so this is a partial overlap, not a refinement
 - 2026-11-17 f-b74: verifier b74 (logs 11368, 11369): made a child of memory-timing-schedule, which already holds non-memory exposure schedules; overlaps relation removed on both sides and the statement says only what it adds
+- 2026-11-17 b80: refined with the scaffold taxonomy; statement unchanged

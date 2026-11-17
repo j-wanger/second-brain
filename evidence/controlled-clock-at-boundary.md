@@ -8,6 +8,8 @@ Replace timers, Date, performance, animation frames and idle callbacks with a co
 
 ## Sources
 - notes/items/gh-microsoft-playwright.md: Playwright injected/src/clock.ts and server/clock.ts
+- notes/items/gh-sinonjs-fake-timers.md: createClock owns virtual time moved only by tick, next or runAll; withGlobal injects a clock without hijacking globals; the note keeps fakes inside the test process, never the grader's timestamps and timeouts
 
 ## History
 - 2026-11-17 b75: created from Playwright
+- 2026-11-17 b80: Sources line from sinonjs/fake-timers
