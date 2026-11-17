@@ -156,6 +156,7 @@ elif cmd == 'lane':
 elif cmd == 'merge':
     names = sys.argv[2:]; merged, failed = [], []
     base = sh('git', 'rev-parse', 'HEAD').stdout.strip()
+    resolved_props = []
     touched = {}
     for n in names:
         mb = sh('git', 'merge-base', 'HEAD', f'lane-{n}').stdout.strip()
@@ -174,7 +175,13 @@ elif cmd == 'merge':
                 failed.append({'lane': n, 'why': 'manifest outcome is not complete (lane not closed with clean lint)'}); names.remove(n)
     for n in names:
         r = sh('git', 'merge', '--no-ff', '-q', '-m', f'merge lane {n}' + TRAILER, f'lane-{n}', check=False)
-        if r.returncode: sh('git', 'merge', '--abort', check=False); failed.append({'lane': n, 'why': (r.stdout + r.stderr)[-600:]})
+        if r.returncode:
+            # a hub proposal promoted or rejected by the fix lane while a batch lane edited it: keep the move
+            conf = [l[3:] for l in sh('git', 'status', '--porcelain').stdout.split('\n') if l[:2] in ('UD', 'DU', 'UU', 'AA', 'DD', 'AU', 'UA')]
+            if conf and all(c.startswith('hubs/proposed/') for c in conf):
+                for c in conf: sh('git', 'rm', '-q', '--', c, check=False)
+                sh('git', 'commit', '-q', '--no-edit', check=False); merged.append(n); resolved_props.extend(conf)
+            else: sh('git', 'merge', '--abort', check=False); failed.append({'lane': n, 'why': (r.stdout + r.stderr)[-600:]})
         else: merged.append(n)
     # union merges repeat a line both lanes added: drop exact duplicates under Implementations/Sources (never History)
     deduped = []
@@ -188,11 +195,11 @@ elif cmd == 'merge':
                 seen.add(l)
             out.append(l)
         if changed: open(P(f), 'w').write('\n'.join(out)); deduped.append(f)
-    sb('index'); lint = sb('lint')
+    sb('fitcap'); sb('index'); lint = sb('lint')
     extra = [f'extract/{n}' for n in merged] + ['review']
     h = commit(STORE + extra, 'round: merged ' + ', '.join(merged) + '; INDEX regenerated')
     for n in merged:
         wt = os.path.join(os.path.dirname(ROOT), 'second-brain-lanes', n)
         sh('git', 'worktree', 'remove', '--force', wt, check=False); sh('git', 'branch', '-D', f'lane-{n}', check=False)
-    print(json.dumps({'merged': merged, 'failed': failed, 'base': base, 'commit': h, 'overlap': overlap, 'deduped': deduped, 'lint_ok': lint.returncode == 0, 'lint': errs(lint)}))
+    print(json.dumps({'merged': merged, 'failed': failed, 'base': base, 'promoted_while_edited': resolved_props, 'commit': h, 'overlap': overlap, 'deduped': deduped, 'lint_ok': lint.returncode == 0, 'lint': errs(lint)}))
     sys.exit(0 if not failed else 2)
