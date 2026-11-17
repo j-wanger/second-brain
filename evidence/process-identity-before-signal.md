@@ -3,6 +3,7 @@ name: Check a process's start-time identity before signalling it
 kind: technique
 attached_to:
   - {to: guard-the-boundary-out-of-reach, as: technique}
+  - {to: judge-liveness-by-process-identity, as: technique}
 ---
 Identify a process by its pid plus a start time counted since boot, captured once, so wall-clock changes do not move it. Re-check that identity before every signal or setter, not on reads, so a recycled pid is never killed.
 
@@ -13,3 +14,4 @@ Identify a process by its pid plus a start time counted since boot, captured onc
 ## History
 - 2026-11-16 b36: created from psutil
 - 2026-11-17 b77: Sources line from Raymond Chen on process ID reuse
+- 2026-11-17 f-b85: also attached as technique to the new idea judge-liveness-by-process-identity (verifier b85, missed, log 12869)

@@ -35,6 +35,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - keep-detectors-out-of-the-objective
 - measure-checker-on-a-panel
 - own-unchecked-output-compounds
+- person-reviews-before-model-findings
 - plan-tests-before-test-code
 - plans-open-top-down
 - quote-bound-judgment
@@ -45,6 +46,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - review-only-the-anomalies
 - revise-self-tests-or-code
 - run-the-change-to-verify
+- scope-model-reviewer-to-narrow-checks
 - self-correction-needs-external-signal
 - show-machine-fix-to-who-acts
 - small-diffs-for-review

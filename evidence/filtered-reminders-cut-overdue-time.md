@@ -2,7 +2,7 @@
 name: Reminders filtered by activity and holder cut overdue time further
 kind: finding
 attached_to:
-  - {to: notify-owner-only-when-needed-or-ended, as: evidence+}
+  - {to: remind-holder-of-stalled-work, as: evidence+}
 ---
 In a randomized trial on overdue pull requests, mean completion was 197.2 h with no reminder, 112.6 h with prediction-only reminders, and 77.7 h when reminders also skipped active items and went to the holder.
 
@@ -11,3 +11,4 @@ In a randomized trial on overdue pull requests, mean completion was 197.2 h with
 
 ## History
 - 2026-11-17 b83: created from the Nudge paper
+- 2026-11-17 f-b83: moved from notify-owner-only-when-needed-or-ended to the new idea remind-holder-of-stalled-work (verifier b83, log 12722)

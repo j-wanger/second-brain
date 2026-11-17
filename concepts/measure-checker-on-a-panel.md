@@ -58,8 +58,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/arxiv-org-abs-2511-00197.md: gold-patch localisation is a poor grader of fixes, since only about 27% of successful patches touch the gold function; grade with hidden tests instead (unmeasured advice)
 - notes/items/arxiv-org-abs-2610-35297.md: the authors note test smells and coverage do not measure fault detection, which argues for scoring a suite by the planted bugs it catches (unmeasured here)
 - notes/items/arxiv-org-abs-2505-08638.md: TRAIL's location and joint accuracy count only recall, so a judge naming extra spans is never penalized and one that sprays many pairs scores higher (inferred from the code, unmeasured)
-- notes/items/arxiv-org-abs-2607-10277.md: the requirement-oracle pilot scores agreement accuracy only and never checks that an oracle passes the fixed version and fails the buggy one, the measure that shows bug detection (the case to avoid)
 - notes/items/arxiv-org-abs-2603-17150.md: Intent Formalization argues only the user can check a spec, so spec quality needs automated proxies (position paper, unmeasured)
+- notes/items/arxiv-org-abs-2607-10277.md: the requirement-oracle pilot scores agreement accuracy only and never checks that an oracle passes the fixed version and fails the buggy one, the measure that shows bug detection (the case to avoid)
 - notes/items/arxiv-org-abs-2606-05391.md: reviewers stop reading code once tests pass, so test quality decides oversight quality (the note's inference from interviews, no numbers)
 - sources/repos/BekirEfeoglu__proof-of-green.md: the stop gate checks that a test command passed, not that it tests the changed code, so a narrow test exiting 0 satisfies it (unmeasured)
 - sources/repos/CUHK-Shenzhen-SE__UTBoost.md: the UTBoost repo strengthens a coding benchmark's tests because wrong agent patches pass the thin human-written suites (unmeasured in the repo)
@@ -254,3 +254,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b89: Implementations line from the proof-of-green repo note
 - 2026-11-17 b90: refined with the UTBoost repo; statement unchanged
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
+- 2026-11-17 f-m-b83: the Intent Formalization line put back before the requirement-oracle line, its base position (verifier m-b83, log 13068): the m-b83 repair had moved an in-place reworded base line; no text changed

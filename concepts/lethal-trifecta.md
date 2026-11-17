@@ -31,6 +31,7 @@ An agent that can read private data, reads content an attacker can influence, an
 - notes/items/ai-meta-com-blog-practical-ai-agent-security.md: Meta's Agents Rule of Two: per session hold at most two of untrusted input, access to sensitive systems or data, and changing state or communicating out; it widens the third leg past exfiltration (unmeasured)
 - notes/items/ai-meta-com-blog-practical-ai-agent-security.md: when a task truly needs all three without a fresh context window, it must not run autonomously; it needs human approval or another reliable validation (unmeasured)
 - bound: notes/items/ai-meta-com-blog-practical-ai-agent-security.md: Willison disputed calling untrusted input plus state change "safe", since it can do harm without private data; Meta changed the label to "lower risk"
+- notes/items/ai-meta-com-blog-practical-ai-agent-security.md: Meta's worked configurations each remove one leg: no preloaded session data in the browsing sandbox, untrusted content filtered out of the coder's context by author lineage, email sent only to trusted recipients (unmeasured)
 
 ## History
 - 2026-11-16 b6: created from Willison's lethal trifecta post, partial overlap with agent-writable-state-is-attack-surface; no hub's problem fits (closest agent-changes-what-steers-it); proposal untrusted-input-steers-the-agent
@@ -54,3 +55,4 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-17 b78: refined with microsandbox; statement unchanged
 - 2026-11-17 b78: refined with Willison's sandbox field guide post; statement unchanged
 - 2026-11-17 b83: refined with Meta's Agents Rule of Two; one-way-capability-switch and audit-each-profile-for-two-of-three (technique) attached; statement unchanged
+- 2026-11-17 f-b83: Implementations line from Meta's agent security post, moved from untrusted-input-isolation-patterns (verifier b83, log 12711); statement unchanged

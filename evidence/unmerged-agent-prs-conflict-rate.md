@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b83, log 12748: the source says not to quote 27.67% as a risk rate for parallel lanes; the sample of unmerged PRs measures time against a moving base, not collisions between parallel agents"
 name: About a quarter of unmerged agent pull requests conflicted with their base
 kind: finding
 attached_to:
@@ -11,3 +13,4 @@ Simulated merges of open or closed-unmerged coding-agent pull requests conflicte
 
 ## History
 - 2026-11-17 b83: created from AgenticFlict
+- 2026-11-17 f-b83: dropped (verifier b83, log 12748): the rate measures how long unmerged PRs sat against a moving base, not how parallel agents collide, and the source says not to use it as a risk rate; lint allows no unattached finding

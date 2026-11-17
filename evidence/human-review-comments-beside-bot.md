@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b83, log 12731: the overall change (0.31 to 0.28) was not significant and the source says not to cite it as complacency evidence; it neither supports review-only-the-anomalies nor tests its mechanism"
 name: Human review comments held overall beside a bot, but fell in one project
 kind: finding
 attached_to:
@@ -11,3 +13,4 @@ Beside an LLM review bot averaging 3.65 comments per pull request, human comment
 
 ## History
 - 2026-11-17 b83: created from the Beko review-bot case study
+- 2026-11-17 f-b83: dropped (verifier b83, log 12731): the overall change was not significant, the source warns against citing it as complacency evidence, and review-only-the-anomalies' mechanism (many cheap similar changes) was not what was observed; lint allows no unattached finding

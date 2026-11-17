@@ -3,6 +3,7 @@ name: A pre-write admission gate bought only what serial execution buys
 kind: finding
 attached_to:
   - {to: parallel-tasks-collide-in-shared-files, as: evidence+}
+  - {to: fan-out-only-for-separable-work, as: evidence+}
 ---
 Static pre-write admission raised pair pass from 23.3% to 50.0% and integration from 65.6% to 96.7%, but serialized 96.7% of runs (93.3% of clean pairs) and matched always-serial in every cluster.
 
@@ -11,3 +12,4 @@ Static pre-write admission raised pair pass from 23.3% to 50.0% and integration 
 
 ## History
 - 2026-11-17 b84: created from Claim Plane
+- 2026-11-17 f-b84: attached as evidence+ to fan-out-only-for-separable-work in place of b84's Implementations line there (verifier b84, log 12820)

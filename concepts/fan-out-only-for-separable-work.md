@@ -61,3 +61,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 b81: refined with Cognition's SWE-grep post; bounded-read-only-search-subagent (technique), parallel-calls-cut-search-turns, retrieval-dominated-first-turn and fast-search-subagent-same-solves-less-time (evidence+) attached; statement unchanged
 - 2026-11-17 b84: refined with Claim Plane; statement unchanged
 - 2026-11-17 b88: refined with the Codeman repo; statement unchanged
+- 2026-11-17 f-b84: Claim Plane line removed and static-admission-matched-serial attached as evidence+ instead (verifier b84, log 12820): the line carried a measured result already stored as that finding; statement unchanged

@@ -22,3 +22,4 @@ Applied to tools: the same tool given from the first step can hurt, while given 
 - 2026-11-17 b80: refined with the scaffold taxonomy; statement unchanged
 - 2026-11-17 b84: refined with the causal minimal tool filtering paper; causal-one-tool-filter-on-oracle-goal (evidence+) and expose-next-tool-on-contract-path (technique) attached; statement unchanged
 - 2026-11-17 b90: refined with the Skill or Skip repo; statement unchanged
+- 2026-11-17 f-b84: CMTF line removed (verifier b84, log 12792): the mechanism is already the attached technique expose-next-tool-on-contract-path; statement unchanged

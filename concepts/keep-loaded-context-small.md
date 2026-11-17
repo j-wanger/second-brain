@@ -206,3 +206,4 @@ History
 - 2026-11-17 b89: Implementations line from the litellm repo note
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
 - 2026-11-17 b90: refined with the chrome-devtools-mcp repo (image size); statement unchanged
+- 2026-11-17 f-b84: causal-one-tool-filter-on-oracle-goal also attached as evidence- (verifier b84, log 12787): a keyword-filtered smaller tool set lost 22 points against all tools; statement unchanged, since it says what is loaded stays small, not that any filter keeps the right part

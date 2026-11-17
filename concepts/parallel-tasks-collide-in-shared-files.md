@@ -102,3 +102,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-17 b88: refined with the Codeman repo; statement unchanged
 - 2026-11-17 b88: refined with the weave repo copy; statement unchanged
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
+- 2026-11-17 f-b83: unmerged-agent-prs-conflict-rate dropped (verifier b83, log 12748): a stale-sample rate, not a collision rate between parallel tasks; statement unchanged

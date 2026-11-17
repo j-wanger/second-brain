@@ -141,3 +141,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b87: refined with the Agile V skills repo note; statement unchanged
 - 2026-11-17 b87: refined with the aider repo note; statement unchanged
 - 2026-11-17 b88: refined with the weave repo copy; statement unchanged
+- 2026-11-17 f-b84: reviewer-bot study line removed (verifier b84, log 12764): a top-k cap on findings is not naming the failure, and the paper only motivates it; statement unchanged

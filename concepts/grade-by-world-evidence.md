@@ -61,7 +61,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/gh-eunomia-bpf-agentsight.md: AgentSight observes what an agent did from outside it, with kernel process, file and TLS events, since the agent's own logs can be incomplete, switched off or wrong
 - notes/items/gh-mitmproxy-mitmproxy.md: mitmproxy's allow_hosts only decides interception, so unlisted hosts tunnel through untouched; an option read as a block list leaves egress open unless blocking is checked (read in code, not run)
 - notes/items/arxiv-org-abs-2611-02383.md: a generated instruction file or brief is checked by its claims against the repository, not by section presence, since a checklist rewards filling headings, not true claims (the note's rule)
-- notes/items/arxiv-org-abs-2606-26924.md: phase receipts, trace files and a guardian report all passed code whose tests would not run, so running the tests is the hard gate (the note's reading)
 - sources/repos/2akouwu__reverify.md: second note on reverify; a claim about a binary becomes fact only when a tool returns VERIFIED against the artifact, and a refutation returns the real evidence
 - notes/items/arxiv-org-abs-2601-10343.md: OctoBench judges task success from the transcript and runs no tests, even for implementation items (the case to avoid)
 - sources/repos/Agile-V__agile_v_skills.md: Agile V orders done-evidence as present, structurally complete, sufficient, admissible; no level implies the next, a claim is not a fact because an agent wrote it, and unknown never authorizes a gate (unmeasured)
@@ -221,3 +220,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b88: refined with the Codeman repo; statement unchanged
 - 2026-11-17 b89: Implementations line from agent-trace-integrity repo note
 - 2026-11-17 b89: Implementations line from the proof-of-green repo note
+- 2026-11-17 f-b84: Rel(AI)Build line removed (verifier b84, log 12802): it repeats the attached governed-build-reports-passed-broken-suite plus the idea's own claim; statement unchanged

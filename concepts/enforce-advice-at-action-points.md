@@ -75,7 +75,6 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/arxiv-org-abs-2504-15228.md: SICA's overseer, an LLM on a timer, reads the call graph and events, inlines a notification into a running agent and can cancel it after at least one warning; no taxonomy, effect unmeasured
 - notes/items/arxiv-org-abs-2601-10343.md: from the conflict and turn results, the note reads that a rule which must hold belongs in a tool that fires at the moment, not in instruction-file text (unmeasured)
 - notes/items/gh-alibaba-skill-up.md: skill-up's evolution discipline (triage, smallest change, no-regression acceptance) is prose in a skill that nothing checks, so an agent can skip any rule unseen; the note keeps selection in code (unmeasured)
-- notes/items/arxiv-org-abs-2605-06353.md: a rule said once decays with turn count, while a check at the moment of action needs no memory (the note's inference)
 - notes/items/arxiv-org-abs-2608-11392.md: even intact rule text failed to fire 23-38% of the time on replay, so a check that rule text survived compaction is not a safety audit; enforce at the moment instead
 - sources/repos/Aaronontheweb__dotnet-slopwatch.md: Slopwatch runs as a post-edit hook over git-dirty files and, on a violation, prints a required-action message and exits 2 so the agent sees it at the edit (unmeasured)
 - sources/repos/AgentToolkit__toolguard.md: ToolGuard's README sets deterministic guards run before each tool call against policy appended to the system prompt, which it calls non-deterministic and unscalable (unmeasured)
@@ -263,3 +262,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b88: refined with agents-contract (Lessons section); statement unchanged
 - 2026-11-17 b89: Implementations line from the Boucle repo note
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
+- 2026-11-17 f-b84: format-bans-fell-little-over-turns changed from evidence+ to evidence- (verifier b84, log 12754); statement unchanged: formatting bans that mostly held do not dispute that a correction held only in text is often repeated
+- 2026-11-17 f-b84: SEQUOR line removed (verifier b84, log 12772): it repeats the attached rules-stated-once-decayed-over-50-turns plus the idea's own claim; statement unchanged

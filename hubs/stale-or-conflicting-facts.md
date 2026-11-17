@@ -8,6 +8,7 @@ When stored facts change or disagree, the agent acts on the old, false or wrong-
 
 ## Ideas
 - drop-stale-before-exposure
+- judge-liveness-by-process-identity
 - memory-fit-for-use
 - propagate-invalidation
 - state-precedence-between-instruction-files
