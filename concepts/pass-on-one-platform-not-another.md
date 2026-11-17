@@ -15,6 +15,8 @@ A pass on one platform does not show the code works on another: a wrong form can
 - notes/items/gh-astral-sh-uv-blob-main-github-workflows-setup-dev-drive-ps1.md: a hosted runner image is a platform that changes: GitHub removed the D: drive from one Windows image and restored it a month later; the script probes for it at run time with a fallback
 - notes/items/gh-testing-library-jest-dom.md: toBeVisible under jsdom has no layout, so off-screen, zero-size or covered elements read as visible and a test can pass while a real user sees nothing
 - notes/items/gh-testing-library-user-event.md: a test firing one synthetic event passes against code that breaks in a browser; user-event fires the whole chain, and its maintainers now advise real-browser tests where possible (unmeasured)
+- notes/items/gh-isaacs-node-graceful-fs-blob-main-polyfills-js.md: graceful-fs gates its rename retry to win32 and its test pins only the give-up path, so the retry path runs only on Windows and no test proves it; platform-free helpers run the path everywhere (the case to avoid)
+- notes/items/gh-isaacs-node-graceful-fs-blob-main-polyfills-js.md: an environment variable can force the Windows code path on any machine; the note prefers an injected seam for testing it (unmeasured)
 
 ## History
 - 2026-11-16 b46: created from Node issue 31710; no idea covered a check that passes on the development platform and fails on the target (key-pass-by-environment, a technique on bind-check-to-hash, was the nearest)
@@ -23,3 +25,5 @@ A pass on one platform does not show the code works on another: a wrong form can
 - 2026-11-17 b78: posix-pass-hid-windows-regression (evidence+) attached from Vitest issue 11901; statement unchanged
 - 2026-11-17 b80: refined with jest-dom; statement unchanged
 - 2026-11-17 b80: refined with user-event; statement unchanged
+- 2026-11-17 b82: refined with the graceful-fs rename polyfill study (platform-gated path); statement unchanged
+- 2026-11-17 b82: refined with the graceful-fs rename polyfill study (forcing the platform path); statement unchanged

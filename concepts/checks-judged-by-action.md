@@ -46,6 +46,8 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/gh-withmartian-code-review-benchmark.md: online review ground truth is what the developer fixed in commits after the bot's review, matched to the bot's findings by model prompts; it misreads valid flags the developer ignored (docs admit)
 - notes/items/arxiv-org-abs-2603-11078.md: developers abandon review bots when most comments are noise, so a reviewer is judged on noise beside recall; the note proposes a noise rate beside every catch rate (unmeasured)
 - notes/items/arxiv-org-abs-2602-22124.md: requested, acted-on help beat pushed help, and removing loops alone did not raise solve rate, so tester feedback is scored by whether the builder acted on it (unmeasured proposal)
+- bound: notes/items/arxiv-org-abs-2508-18771.md: addressed is not quality, since a right finding can be rejected; the measure says little about blocking findings, which are addressed by construction (the note's judgement, unmeasured)
+- bound: notes/items/arxiv-org-abs-2510-05450.md: line-touch resolution favours cheap nits and penalises design comments, whose fixes land off the commented line, so optimising a reviewer for it would push it toward nits (the note's judgement, unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -128,3 +130,5 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-17 b78: one-mutant-per-line-suffices (evidence+) attached from Google's mutation testing in code review study; statement unchanged
 - 2026-11-17 f-b72: verifier b72 (logs 11124, 11125): slopwatch lines removed; the history check measured the owner's own repository (now a project applies line) and the count-less hash is a fingerprinting defect, now a Sources line on finding-fingerprint-tuple
 - 2026-11-17 b79: code-only-review-flooded-reports (evidence+) attached from the CAT web-app testing benchmark; statement unchanged
+- 2026-11-17 b82: bounded with the AI code review GitHub Actions study; ai-review-actions-addressed-below-human (evidence+), review-action-rate-varies-by-recipient (evidence-) and untouched-file-means-not-addressed (technique) attached; statement unchanged
+- 2026-11-17 b82: bounded with the Atlassian review comment type study; review-resolution-by-comment-type (evidence+) attached; statement unchanged

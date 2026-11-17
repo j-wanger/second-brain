@@ -40,6 +40,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/gh-testsmells-testsmelldetector.md: tsDetect's thresholds were tuned on Java projects; copying them imports another corpus's tuning, so chosen thresholds are labelled as chosen (unmeasured)
 - notes/items/arxiv-org-abs-2503-14499.md: the METR time horizon paper's statistics code asserts weights sum to 1 and bootstrap levels nest, after a comment that bootstrap code is notorious for being buggy (unmeasured)
 - notes/items/arxiv-org-abs-2601-10343.md: a commit fixing trajectories matched to the wrong checklist landed after the paper was published (the case to avoid)
+- notes/items/arxiv-org-abs-2511-04824.md: a per-entity before-after size delta skips new and deleted classes, so extraction that shrinks one class and grows another hides the net change; measure reduction at repo level (the case to avoid)
+- notes/items/arxiv-org-abs-2511-04824.md: a commit-intent regex over stems such as add, fix and change makes 'states refactoring intent' close to 'contains a refactoring' (the case to avoid, inferred from the code)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -202,3 +204,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b79: unpaginated-fetch-truncated-threads (evidence+) attached from the AIDev dataset paper; statement unchanged
 - 2026-11-17 b80: refined with OctoBench; statement unchanged
 - 2026-11-17 b81: heading-coverage-not-intent (evidence+) attached from the instruction-file template study; statement unchanged
+- 2026-11-17 b82: refined with the agentic refactoring study (per-entity delta); statement unchanged
+- 2026-11-17 b82: refined with the agentic refactoring study (keyword intent regex); statement unchanged

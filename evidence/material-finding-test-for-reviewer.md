@@ -10,7 +10,9 @@ A review agent reports a finding only if it names a concrete failure on the curr
 - notes/items/openhands-dev-blog-20260506-the-verification-stack.md: OpenHands code-review skill after its 2026-09-21 rewrite; unmeasured
 
 - notes/items/gh-the-pr-agent-pr-agent.md: PR-Agent reviewer prompt: each finding needs a concrete problem with a realistic trigger scenario, at most 3 findings, YAML checked by a schema, PR text and tickets named untrusted; unmeasured
+- notes/items/arxiv-org-abs-2606-15689.md: each finding carries a concrete failing input, which the note says makes a blocking finding checkable and turnable into a test (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from OpenHands' verification-stack post
 - 2026-11-16 b54: gained a Sources line from PR-Agent
+- 2026-11-17 b82: Sources line from the LLM code review bake-off

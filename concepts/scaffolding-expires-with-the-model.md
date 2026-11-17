@@ -35,6 +35,8 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: Claude Code keeps a thin client where the model does most of the work, so each model upgrade improves the product without client changes (unmeasured)
 - notes/items/anthropic-com-engineering-managed-agents.md: Managed Agents aims for interfaces that outlast any one harness, since each harness part encodes an assumption about what the model cannot do, and those assumptions go stale (unmeasured)
 - notes/items/gh-huangd1999-agentcoder.md: AgentCoder hard-codes its freeze threshold at 3 of 10 from one model's measured test accuracy; avoid thresholds tuned to one model (unmeasured)
+- notes/items/ampcode-com-news-todos-are-done.md: Amp removed its TODO-list tool because a newer model tracked its own work in one thread, and cut grep and glob since the model used the shell well (unmeasured)
+- bound: notes/items/ampcode-com-news-todos-are-done.md: a cut justified within one thread says nothing about state that must survive a compaction, session or another agent; that state should come from a tool computed from records (inferred, untested)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -88,3 +90,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-17 b72: fix-cards-raised-every-backbone (evidence+) attached from MemGovern; statement unchanged
 - 2026-11-17 b74: terminal-only-tools-cost-by-model and complexity-law-gap-shrinks-claimed (evidence+) and controlled-study-rejected-gap-shrinks (evidence-) attached from Lita; the two conflict; statement unchanged, since 'can constrain' does not assert the gap shrinks
 - 2026-11-17 b74: frontier-models-rarely-loop attached as evidence+ from SWE-Protege; statement unchanged
+- 2026-11-17 b82: refined and bounded with Amp's TODOs-are-done post; cut-names-return-trigger (technique) attached; statement unchanged

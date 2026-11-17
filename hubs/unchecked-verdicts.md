@@ -24,6 +24,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - gather-facts-blind-to-the-goal
 - generated-test-oracles-fail-last
 - grade-by-world-evidence
+- graded-verdicts-when-judge-is-reward
 - grader-surfaces-uncertainty
 - green-steps-or-the-agent-cheats
 - grow-the-harness-from-agent-asks

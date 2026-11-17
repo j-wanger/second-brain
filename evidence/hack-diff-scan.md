@@ -13,6 +13,7 @@ Before grading, scan the agent's diff for edits to test files, an added conftest
 - notes/items/arxiv-org-abs-2511-18397.md: the same three hacks, learned in production coding RL; hack rate reached 90% in one run
 - notes/items/metr-org-blog-2025-06-05-recent-reward-hacking.md: proposed as a logged second signal, not a gate
 - +1 more like these: notes/items/gh-pooriaarab-benchmark-test-weakening.md (proposed test-edit column: removed, skipped or changed-expectation assertions; unbuilt)
+- notes/items/doi-org-10-1145-3468264-3468609.md: the note proposes comparing test count and skip count before and after a builder agent's build, matched by test title, since disabling a test is a cheap way to turn red to green; unmeasured
 
 ## History
 - 2026-11-16 b13: created from the transmissible reward hacking paper
@@ -21,3 +22,4 @@ Before grading, scan the agent's diff for edits to test files, an added conftest
 - 2026-11-16 b16: Sources line from the reward-hacking generalization paper; statement unchanged
 - 2026-11-16 b24: gained a Sources line from METR's reward-hacking post
 - 2026-11-16 b67: Sources line from benchmark-test-weakening
+- 2026-11-17 b82: Sources line from the disabled-tests study
