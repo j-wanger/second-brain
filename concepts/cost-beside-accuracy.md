@@ -78,3 +78,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b40: equalize-retrieval-scope (technique) attached from Memory Tax; statement unchanged
 - 2026-11-16 b42: refined with the runtime-controller benchmark (counted line); statement unchanged
 - 2026-11-16 m-b39: restored 1 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
+- 2026-11-16 b44: exploration-share-as-context-measure (technique) attached from the each::labs post; statement unchanged

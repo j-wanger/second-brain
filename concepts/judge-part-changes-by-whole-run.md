@@ -24,3 +24,5 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - 2026-11-16 b41: refined with the agent PR review-effort paper; statement unchanged
 - 2026-11-16 b40: selected-job-slower-than-sharded-full (evidence+) attached from Google's speculative testing paper; statement unchanged
 - 2026-11-16 b40: queue-arrival-vs-service-rate (technique) attached from Tian Pan's merge-queue post; statement unchanged
+- 2026-11-16 b44: hook-cost-per-firing (evidence+) attached from the rulestack post; statement unchanged
+- 2026-11-16 b44: agent-time-mostly-local-work, tests-dominate-agent-session-time (evidence+) and bucket-agent-time-from-logs (technique) attached from the each::labs post; statement unchanged

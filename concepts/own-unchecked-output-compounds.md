@@ -23,3 +23,4 @@ An agent that conditions on its own earlier output before anything has checked i
 - 2026-11-16 b26: evidence attached from NITR; statement unchanged
 - 2026-11-16 b32: refined with Letta's skill-learning post; statement unchanged
 - 2026-11-16 b42: refined with the first-mistake localization preprint; statement unchanged
+- 2026-11-16 b44: fix-plan-review-held-one-round (evidence+) attached from Claude Code issue 78346; statement unchanged

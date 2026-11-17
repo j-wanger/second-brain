@@ -1,0 +1,13 @@
+---
+name: Disclose every rule change made after seeing evaluation data
+kind: technique
+attached_to:
+  - {to: preregister-runs-keep-failures, as: technique}
+---
+When reporting a checker's accuracy, list every rule change made after seeing evaluation data.
+
+## Sources
+- notes/items/gh-azimuth-labs-git-agent-trace-integrity.md: five such changes disclosed in results/README.md
+
+## History
+- 2026-11-16 b44: created from agent-trace-integrity; readers can discount results tuned on the data scored

@@ -93,3 +93,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 b40: refined with Osmani's agent-file audit post (counted line, bare path for room: score each context component on the failure it claims to prevent, and log process measures, inferred); statement unchanged
 - 2026-11-16 m-b39: restored 1 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: b40 lane count line folded into the existing count line (+22 to +23); statement unchanged
+- 2026-11-16 b44: drop-warm-up-window and randomise-by-interacting-clusters (technique) attached from the NudgeBot paper; statement unchanged

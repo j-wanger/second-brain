@@ -24,6 +24,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/gh-neu-se-llmorpheus.md: trivial mutants nobody acts on (the case to avoid)
 - +7 more like these: notes/items/docs-github-com-en-copilot-concepts-agents-copilot-memory.md (lookup tool, unmeasured); notes/items/arxiv-org-abs-2501-15134.md; notes/items/alignment-openai-com-scaling-code-verification.md (precision over recall; separate training and human-facing verifiers; unmeasured); notes/items/abseil-io-resources-swe-book-html-ch23-html.md (a flaky failure is a spurious page; flake-load arithmetic, unmeasured); notes/items/gh-binwiederhier-ntfy.md (push only a few events, unmeasured); notes/items/cursor-com-blog-building-bugbot.md (per-rule acceptance rate; counts beside it, inferred); notes/items/doi-org-10-1109-icse-seip-2017-16.md (value is clean transitions)
 - +3 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2603-00822.md (one flag in six false, inferred); notes/items/arxiv-org-abs-2607-03316.md (developer replies); notes/items/arxiv-org-abs-2610-06193.md (idle guards cut)
+- notes/items/dropbox-tech-tech-2019-05-athena-our-automated-build-health-management-system.md: inaccurate notifications train people to ignore them, automatic decisions end arguments, and an opaque bot drew doubt that it did anything (the post's lessons, unmeasured)
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
 - 2026-11-16 b12: refined with the secret-detection tools study; secret-scanners-mostly-false-alarms attached; statement unchanged
@@ -69,3 +70,6 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 f-m-b35: ReviewBench entry unfolded back to its full line (verifier m-b35, log 5371); nodejs-reliability and llmorpheus entries written out as full lines with glosses unchanged so the counted line sits past the first 8; count +10 to +7; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 3 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 b44: refined with Dropbox's Athena post; report-failure-after-rerun (technique) attached; statement unchanged
+- 2026-11-16 b44: ration-nudges (technique) attached from the NudgeBot paper; statement unchanged
+- 2026-11-16 b44: ration-push-notifications (technique) attached from Agent of Empires; statement unchanged

@@ -14,6 +14,7 @@ A test that bounds wall-clock time around process launches measures the operatin
 ## Implementations
 - notes/items/gregoryszorc-com-blog-2021-04-06-surprisingly-slow.md: triage each flaky timed test by asking whether its bound measures the code or the operating system; launch costs differ by platform (2021 estimates of 10 to 30 ms per Windows launch, not re-measured) (the note's inference)
 - notes/items/gh-actions-runner-images-issues-8755.md: multi-second disk stalls on a CI host are a plausible cause of timing flakes in spawn and timeout tests (inferred from log gaps, unmeasured)
+- notes/items/gh-actions-runner-images-issues-14096.md: a 4 to 60 s spread for one cold launch means no fixed timeout margin is safe; warm up instead of widening margins (the note's inference)
 
 ## History
 - 2026-11-16 f-b24: created from Szorc's Surprisingly Slow (verifier b24, log 3045): no idea covered a timed test measuring the platform, so new under unattributed-results instead of attaching to tests-own-their-data; take-launches-out-of-timed-window (technique) moved here
@@ -21,3 +22,4 @@ A test that bounds wall-clock time around process launches measures the operatin
 - 2026-11-16 b35: refined with the flaky-test survey; async-wait-leads-flake-causes and flake-fixes-add-condition-waits (evidence+) attached; relation from the new child check-new-tests-for-flakiness; statement unchanged
 - 2026-11-16 b35: refined with the runner-images C: drive issue; windows-runner-disk-gap (evidence+) attached; statement unchanged
 - 2026-11-16 f-b35: flaky-test survey Implementations line removed (verifier b35, log 4809: the condition-wait fix is stored as flake-fixes-add-condition-waits and the run-alone debt clause as isolation-hides-flakes on exceptions-retire-by-check); async-wait-leads-flake-causes moved to the new idea wait-on-the-condition-not-time (log 4795), overlaps relation added on both sides; statement unchanged
+- 2026-11-16 b44: refined with runner-images issue 14096; cold-first-launch-spread (evidence+) and warm-up-launch-measures-itself (technique) attached; bounded by test-under-users-conditions; statement unchanged

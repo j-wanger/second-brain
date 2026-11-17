@@ -70,3 +70,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b40: refined with the Vitest experimental config docs (counted line); statement unchanged
 - 2026-11-16 f-m-b35: second rustc-dev-guide lane gloss (bot refuses a changed head) removed so the one refine is listed once (verifier m-b35, log 5368); count +9 to +8; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 2 lane count line(s) merged into one
+- 2026-11-16 b44: main-green-half-before-merge-queue, merge-queue-wait-near-oracle (evidence+) and speculative-merge-builds (technique) attached from the SubmitQueue paper; statement unchanged

@@ -10,7 +10,9 @@ Keep a deterministic ledger of file changes and check runs, catching runs that e
 ## Sources
 - notes/items/gh-devmortimer-pi-warden.md: src/done.ts; with no judge there is no done-check
 - notes/items/arxiv-org-abs-2610-07289.md: the orchestrator confirms the agent ran the tests last, or reruns them itself
+- notes/items/gh-bekirefeoglu-proof-of-green.md: an append-only, sequence-numbered ledger per session; only test runs whose sequence follows the last edit count
 
 ## History
 - 2026-11-16 b36: created from pi-warden
 - 2026-11-16 b42: source added from the low-latency test-repair agent paper
+- 2026-11-16 b44: Sources line added from proof-of-green

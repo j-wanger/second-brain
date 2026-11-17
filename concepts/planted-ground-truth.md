@@ -69,3 +69,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-16 f-b38: aislop counted entry removed (verifier b38, log 5259): aislop plants nothing; the suggestion is for a project and stays only as its applies line; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 b44: planted-flags-held-half-on-real-runs (evidence-; the statement claims exact scoring on planted items, not transfer, so no rewording proposed) attached from agent-trace-integrity; statement unchanged

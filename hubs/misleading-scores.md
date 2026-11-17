@@ -24,6 +24,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - passing-code-still-erodes
 - preregister-runs-keep-failures
 - report-repeat-success
+- report-the-tail-beside-the-median
 - score-decisions-as-made
 - score-each-demand
 - score-final-state
@@ -31,6 +32,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - small-n-needs-exact-intervals
 - test-defenses-against-adaptive-attackers
 - test-model-output-readers-with-real-shapes
+- test-under-users-conditions
 - trivial-baseline-beside-skewed-scores
 - vary-noise-sources-across-repeats
 - zero-count-bounds-the-rate

@@ -82,3 +82,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 f-m-b35: nodejs child-process entry unfolded back to its full line with the bare exited 1 contrast (verifier m-b35, log 5376); 2402-09171 entry written out as a full line with its gloss unchanged so the counted line sits past the first 8; count +13 to +11; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 3 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 b44: hook-messages-never-reached-model (evidence+) attached from the hookify plugin; statement unchanged

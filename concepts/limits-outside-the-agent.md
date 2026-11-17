@@ -73,3 +73,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 f-b38: claude-code issue 75036, Gemini CLI hooks and aider counted entries written out as full lines with glosses unchanged, so the counted line sits past the first 8; count +17 to +14
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 3 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 b44: restated-claims-trigger-fresh-session attached from the reverify repo; statement unchanged
+- 2026-11-16 b44: ranked-expiring-status-evidence (technique) attached from Agent of Empires; statement unchanged
+- 2026-11-16 b44: fix-rounds-breed-next-findings (evidence+) and one-review-round-then-ship (technique) attached from Claude Code issue 78346; statement unchanged
+- 2026-11-16 b44: standing-order-safeguards (technique) attached from agent-deck; statement unchanged
