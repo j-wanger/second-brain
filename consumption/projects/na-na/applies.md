@@ -556,3 +556,10 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - flake-label-by-cross-pr-failures: call a harness cell noisy only after it flips in two unrelated runs on one platform with one signature (inferred use for sign-test exclusions)
 - temp-index-tree-snapshot: the H track's output manifest could record what an agent left in the worktree as one content-addressed tree through a temp index, about ten git plumbing calls
 - diagnostics-at-agent-end-follow-up: diagnostics after each edit versus at agent end is a ready gene with an exposure timing; node --check or a linter may be the cheaper element
+- check-new-tests-for-flakiness: track T could run each generated test file twice before grading, so a flip reads as flaky rather than a false failure (CPython regrtest study, proposed).
+- grade-by-world-evidence: seat-preflight's report checker could tag each claim Present, Wired, Exercised or Outcome-supported with a score ceiling per tag (Better Harness study, proposed).
+- quote-bound-judgment: every reported failure or verdict links to an evidence row, and every cited row must exist, as a small referential-integrity check (Better Harness study, proposed).
+- inconclusive-mutants-out-of-count: track T keeps already-failing and not-applied mutants out of both numerator and denominator and reports them as their own count (Reticle study, proposed).
+- dedupe-forked-session-events: the H track should dedupe forked sessions by event id and floor records by timestamp, not file time (rules-to-guards study, proposed).
+- grade-by-world-evidence: a brief's Done = signals that the closer re-runs live is a sharper seat-preflight report check: evidence is a re-runnable command, not a link (dori-superagent study, proposed).
+- time-split-with-residual-check: the harness ledger could record model, tool and test seconds and cached versus new tokens per run from the session file (TraceLab study, proposed).
