@@ -13,6 +13,7 @@ export const meta = {
 // v2 (audit s3): gates read exit codes, not agent prose; lanes are closed by main's tools; verifier counts come from
 // the verify files (./sb batch vcount); fix and merge-repair commits are verified like batches; each round's
 // diagnoses are written to review/rounds.jsonl; a token budget guard; a dead verifier stops the run.
+// v4: two independent verifier runs per item, merged by code (wrong if either says wrong); a single run caught ~7/10 planted errors.
 // v3: each round starts by pulling the owner's sign-offs and proposal decisions from the Atlas; accepted proposals are applied by code.
 
 const ROOT = '/Users/jwang/second-brain'
@@ -54,10 +55,10 @@ function startExtract(b) {
 }
 
 // p: {id} for a batch, or {id, commit} for a fix or merge-repair commit
-const verifier = p => agent(p.commit
-  ? `You are the verifier for ${p.id}, commit ${p.commit}. Working directory ${ROOT}. Follow ${ROOT}/VERIFY.md, section "Fix and repair commits". Judge from the diff and the notes. Cite log_line as the line number in ${ROOT}/log.jsonl now. Write only ${ROOT}/review/verify-${p.id}.jsonl. Do not run git commands that change anything.`
-  : `You are the verifier for batch ${p.id}. Working directory ${ROOT}. Follow ${ROOT}/VERIFY.md exactly for batch ${p.id}. Start commit: start_commit in runs/${p.id}.json. End commit: the commit whose subject starts "${p.id}: ingest" (git log --all --format='%H %s'). Read files as of the end commit. Cite log_line as the line number in ${ROOT}/log.jsonl now. Write only ${ROOT}/review/verify-${p.id}.jsonl. Do not run git commands that change anything.`,
-  { label: `verify ${p.id}`, phase: 'Verify', schema: VREPORT })
+const verifier = (p, k) => agent(p.commit
+  ? `You are the verifier for ${p.id}, commit ${p.commit}. Working directory ${ROOT}. Follow ${ROOT}/VERIFY.md, section "Fix and repair commits". Judge from the diff and the notes. Cite log_line as the line number in ${ROOT}/log.jsonl now. Write only ${ROOT}/review/verify-${p.id}.${k}.jsonl (JSON lines as VERIFY.md describes). Do not run git commands that change anything.`
+  : `You are the verifier for batch ${p.id}. Working directory ${ROOT}. Follow ${ROOT}/VERIFY.md exactly for batch ${p.id}. Start commit: start_commit in runs/${p.id}.json. End commit: the commit whose subject starts "${p.id}: ingest" (git log --all --format='%H %s'). Read files as of the end commit. Cite log_line as the line number in ${ROOT}/log.jsonl now. Write only ${ROOT}/review/verify-${p.id}.${k}.jsonl (JSON lines as VERIFY.md describes). Do not run git commands that change anything.`,
+  { label: `verify ${p.id} #${k}`, phase: 'Verify', schema: VREPORT })
 
 const out = { rounds: [], stopReason: null }
 let pending = args.pending || []
@@ -96,11 +97,12 @@ for (let r = 0; r < rounds.length; r++) {
   })())
 
   const fixLane = fixName ? (async () => {
-    const vs = await parallel(pending.map(p => () => verifier(p)))
-    pending.forEach((p, k) => { rec.vreport[p.id] = vs[k] })
-    const dead = pending.filter((p, k) => !vs[k]).map(p => p.id)
-    const vc = await clerk(ROOT, pending.map(p => `${PY} vcount ${p.id}`), `count ${pending.map(p => p.id).join(',')}`)
-    const counts = jsonLines(vc && vc.output).filter(x => x.batch)
+    const vs = await parallel(pending.flatMap(p => [() => verifier(p, 1), () => verifier(p, 2)]))
+    pending.forEach((p, k) => { rec.vreport[p.id] = [vs[2 * k], vs[2 * k + 1]] })
+    const dead = pending.filter((p, k) => !vs[2 * k] && !vs[2 * k + 1]).map(p => p.id)
+    const vc = await clerk(ROOT, pending.flatMap(p => [`${PY} vmerge ${p.id}`, `${PY} vcount ${p.id}`]), `count ${pending.map(p => p.id).join(',')}`)
+    const counts = jsonLines(vc && vc.output).filter(x => x.batch && (x.judged !== undefined || x.missing))
+    rec.agreement = jsonLines(vc && vc.output).filter(x => x.agreement !== undefined).map(x => ({ batch: x.batch, agreement: x.agreement }))
     counts.forEach(c => { rec.vcount[c.batch] = c })
     const missing = pending.map(p => p.id).filter(id => !counts.find(c => c.batch === id && !c.missing))
     if (dead.length || missing.length) rec.verifyProblem = `verifier dead: ${dead.join(', ') || '-'}; no verify file: ${missing.join(', ') || '-'}`
@@ -156,8 +158,8 @@ for (let r = 0; r < rounds.length; r++) {
 
 // last round's verification and fixes, in the main tree
 if (!out.stopReason && pending.length) {
-  const vs = await parallel(pending.map(p => () => verifier(p)))
-  const vc = await clerk(ROOT, pending.map(p => `${PY} vcount ${p.id}`), 'count final')
+  const vs = await parallel(pending.flatMap(p => [() => verifier(p, 1), () => verifier(p, 2)]))
+  const vc = await clerk(ROOT, pending.flatMap(p => [`${PY} vmerge ${p.id}`, `${PY} vcount ${p.id}`]), 'count final')
   const fx = await agent(
     `You apply verifier judgments for ${pending.map(p => p.id).join(', ')}. Working directory ${ROOT}. Follow ${ROOT}/FIX.md exactly, once per name (log lines use batch "f-<name>"). Use ./sb log. Do not run git.`,
     { label: `fix final`, phase: 'Fix', schema: FIXED })

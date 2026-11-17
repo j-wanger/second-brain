@@ -98,6 +98,32 @@ elif cmd == 'pull':  # ./sb batch pull DIR: DIR holds the Atlas database export 
         h = sh('git', 'rev-parse', '--short', 'HEAD').stdout.strip()
     print(json.dumps({'ok': lint.returncode == 0, 'agreed': sum(1 for a in ag.values() if a['state'] == 'agreed'), 'applied': applied, 'hubs_signed': hubs_signed, 'commit': h, 'lint': errs(lint)}))
     sys.exit(0 if lint.returncode == 0 else 1)
+elif cmd == 'vmerge':  # two independent verifier runs -> one verdict file: wrong if either says wrong (audit: one run catches ~7/10)
+    runs = [[json.loads(l) for l in open(P('review', f'verify-{B}.{k}.jsonl')) if l.strip()] for k in (1, 2) if os.path.exists(P('review', f'verify-{B}.{k}.jsonl'))]
+    if not runs: print(json.dumps({'batch': B, 'missing': True})); sys.exit(0)
+    RANK = {'wrong': 2, 'unclear': 1, 'correct': 0}
+    judged, other = {}, []
+    for k, run in enumerate(runs, 1):
+        for v in run:
+            if v.get('action') in ('missed', 'hub') or v.get('log_line') is None: other.append({**v, 'run': k}); continue
+            key = v['log_line']; v = {**v, 'run': k}
+            judged.setdefault(key, []).append(v)
+    out, agree, both = [], 0, 0
+    for key, vs in sorted(judged.items(), key=lambda kv: kv[0]):
+        best = max(vs, key=lambda v: RANK.get(v.get('verdict'), 0))
+        if len(vs) > 1:
+            both += 1; agree += len({v.get('verdict') for v in vs}) == 1
+        out.append({**best, 'runs': len(vs), 'votes': {v['run']: v.get('verdict') for v in vs}})
+    hubs = {}
+    for v in other:
+        if v.get('action') == 'hub': hubs.setdefault(v.get('concept'), []).append(v)
+        else: out.append(v)
+    for c, vs in hubs.items():
+        ok = len(vs) == len(runs) and all(v.get('verdict') == 'accept' for v in vs)
+        out.append({**vs[0], 'verdict': 'accept' if ok else ('unclear' if any(v.get('verdict') == 'accept' for v in vs) else vs[0].get('verdict')), 'votes': [v.get('verdict') for v in vs]})
+    with open(P('review', f'verify-{B}.jsonl'), 'w') as f:
+        for v in out: f.write(json.dumps(v, ensure_ascii=False) + '\n')
+    print(json.dumps({'batch': B, 'runs': len(runs), 'lines_both': both, 'agreement': round(agree / both, 3) if both else None}))
 elif cmd == 'vcount':  # verifier counts computed from the file, not from the verifier's own report
     vf = P('review', f'verify-{B}.jsonl')
     if not os.path.exists(vf): print(json.dumps({'batch': B, 'missing': True})); sys.exit(0)

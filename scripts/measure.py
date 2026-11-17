@@ -18,7 +18,7 @@ for b, xs in by.items():
     ver = collections.Counter(v['verdict'] for v in vl if v.get('action') != 'missed') if vl else None
     vs = f"{ver['correct']}/{ver['wrong']}/{ver['unclear']} +{sum(1 for v in vl if v.get('action') == 'missed')} missed" if ver else '-'
     print(f"{b:6} {len(srcs):4} {planned!s:>7} {c['new']:4} {newi:4} {c['attach']:6} {c['refine']:6} {c['partial']:7} {c['merge']:5} {c['none']:4} {c['hub']:3} {gaps:5} {(newi / len(srcs)) if srcs else 0:8.2f}   {vs}")
-vf = sorted(glob.glob(P('review', 'verify-*.jsonl')))
+vf = sorted(x for x in glob.glob(P('review', 'verify-*.jsonl')) if not re.search(r'\.\d\.jsonl$', x))
 if vf:
     print('verifier failures by kind:', dict(collections.Counter(json.loads(l).get('failure') for f in vf for l in open(f) if l.strip() and json.loads(l)['verdict'] == 'wrong' and json.loads(l).get('action') != 'missed')))
 re_ag = [s for s, a in AG.items() if a.get('state') == 'agreed' and s in C and C[s].statement != a.get('statement')]

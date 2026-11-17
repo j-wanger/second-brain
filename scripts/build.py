@@ -51,7 +51,7 @@ for n in list(nodes.values()):
         edge(n['id'], 'p:' + n['project'], 'part_of', 2)
         for g in n['gov']: edge(n['id'], 'c:' + g['concept'], 'gov_' + (g['status'] or 'met'), 1.5)
 # verifier verdicts (review/verify-*.jsonl): the latest judgment per item is shown on its sheet
-for f in sorted(glob.glob(P('review', 'verify-*.jsonl'))):
+for f in sorted(x for x in glob.glob(P('review', 'verify-*.jsonl')) if not re.search(r'\.\d\.jsonl$', x)):
     for l in open(f):
         if not l.strip(): continue
         v = json.loads(l); n = nodes.get('c:' + str(v.get('concept')))
