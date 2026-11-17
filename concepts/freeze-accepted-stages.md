@@ -18,6 +18,8 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - notes/items/arxiv-org-abs-2608-24569.md: score a handoff or summary artifact separately from the endpoint, since a safe outcome can hide a damaged record later consumers reuse (unmeasured as a practice)
 - notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: stages fire on a label in and write a label out, with send-back edges for a rejected plan, red CI, requested changes or a stall, so only the failing stage reruns (unmeasured)
 - notes/items/arxiv-org-abs-2604-05278.md: Spec Kit Agents: spec, plan and task files can be internally coherent but wrong about the real repo (invented APIs, missing paths), so each stage boundary gets fixed checks outside the agent's own trajectory
+- sources/repos/GAIR-NLP__OpenSWE.md: OpenSWE's test-analysis agent writes guidance per stage agent (Dockerfile, eval script, retrieval) and the manager re-opens only agents given guidance, prefixed with who found the problem (unmeasured)
+- sources/repos/Greenfuze__Spade.md: Spade validates each pipeline phase's store after the run and retries only that phase, up to 10 times, with the errors and a suggestion appended, clearing them on success (unmeasured)
 
 ## History
 - 2026-11-16 f-b15: created from veriker admit-only-what-rederives (verifier b15: recovering a pipeline by freezing accepted work is a different claim from fork-state-per-stage, which isolates stages to measure them); freezing-stages-beat-final-check moved here as evidence+
@@ -29,3 +31,5 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - 2026-11-16 b56: refined with ReProAgent; statement unchanged
 - 2026-11-16 f-b56: ReProAgent line removed (verifier b56, log 8533): its earlier stages are never checked, frozen or retried, so it is not an instance; statement unchanged
 - 2026-11-17 b72: refined with Spec Kit Agents; stage-hooks-discover-and-validate (technique) and stage-validation-beat-discovery (evidence+) attached; statement unchanged
+- 2026-11-17 b94: refined with the OpenSWE repo note; statement unchanged
+- 2026-11-17 b94: refined with the Spade repo note; statement unchanged

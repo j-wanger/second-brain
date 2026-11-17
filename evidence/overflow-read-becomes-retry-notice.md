@@ -8,6 +8,8 @@ When a fresh file read breaks the context budget, replace it with a fixed notice
 
 ## Sources
 - notes/items/gh-hkuds-nanobot.md: context_governance.py; unmeasured
+- sources/repos/HKUDS__nanobot.md: context_governance.py replaces the largest unread read_file results one by one and records the same error for replay
 
 ## History
 - 2026-11-16 b60: created from the nanobot repo study
+- 2026-11-17 b94: Sources line from the nanobot repo note

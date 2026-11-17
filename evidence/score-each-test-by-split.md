@@ -9,7 +9,9 @@ Give each test a sign, +1 if it passes every correct solution, else -1, and a ma
 ## Sources
 - notes/items/arxiv-org-abs-2506-03136.md: CURE tester reward, Eq. 4, optimization/reward.py
 - notes/items/gh-gen-verse-cure.md: repo optimization/reward.py; post_stage swaps means for all-or-nothing kills
+- sources/repos/Gen-Verse__CURE.md: reward.py sign from passing all correct samples, magnitude from wrong-code kill means; needs no ground-truth code
 
 ## History
 - 2026-11-16 b26: created from CURE
 - 2026-11-16 b28: Sources line added, from the CURE repo
+- 2026-11-17 b94: Sources line from the CURE repo note

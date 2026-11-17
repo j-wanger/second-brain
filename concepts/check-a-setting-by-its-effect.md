@@ -14,7 +14,9 @@ A well-formed setting can have no effect, for example an off switch wired as one
 ## Implementations
 - notes/items/gist-github-com-flamerix-ai-c3905705cc4205e5de3011fa2e74efce.md: the authors compare forks per run with no hook, the hook loaded but passive, and the hook active (5 / 5 / 0), and count requests by source
 - notes/items/learn-chatgpt-com-docs-hooks.md: Codex skips a well-formed hook whose hashed declaration changed until someone re-trusts it, and a bypass flag removes the check, so unattended runs need an install check that proves the hook ran (unmeasured)
+- sources/repos/GitGuardian__ggshield.md: whether a post-tool block withholds output from the model depends on the agent; one agent swaps in the block reason, so the hook stopped reporting that case as exposed (unmeasured)
 
 ## History
 - 2026-11-17 f-b78: created (verifier b78, log 11913): b78's store_gap said no idea says to verify a setting by its observed effect, which makes the outcome new; disable-option-never-disabled moved here from check-agent-config-in-code
 - 2026-11-17 f-b85: refined with the Codex hooks study, line moved from check-agent-config-in-code (verifier b85, log 12890); statement unchanged
+- 2026-11-17 b94: refined with the ggshield AI-hook repo note; statement unchanged

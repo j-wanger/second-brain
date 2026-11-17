@@ -79,6 +79,8 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/AlexITC__expense-tracker.md: the expense tracker raises an error when the model stopped at its max-token limit instead of parsing the truncated JSON (unmeasured)
 - sources/repos/BretFisher__agent-concurrency.md: pruning is opt-in per workflow, read from a trusted revision; a missing, invalid or changed declaration preserves every run (unmeasured)
 - sources/repos/Agile-V__agentic_agile_v.md: Agile-V's control-matrix hook fails open by default when its CLI is missing and blocks only in strict mode (the case to avoid)
+- bound: sources/repos/GitGuardian__ggshield.md: ggshield's agent hook allows the action when it cannot scan (no token, server down) and warns through the agent, since agents read a non-zero exit as a block and the user never learns scanning broke (unmeasured)
+- sources/repos/HKUDS__nanobot.md: nanobot's rule: a configured shell sandbox backend that cannot start must fail, not run the command without isolation (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -247,3 +249,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
 - 2026-11-17 b90: refined with the agent-concurrency repo; statement unchanged
 - 2026-11-17 f-b86: staged-rollout clause cut from the Agile-V line (verifier b86, log 12977): stage 3's fail-closed means policy violations block high-risk tasks, not how the guard behaves when it cannot run its check; statement unchanged
+- 2026-11-17 b94: bound from the ggshield AI-hook repo note; statement unchanged
+- 2026-11-17 b94: refined with the nanobot repo note; statement unchanged

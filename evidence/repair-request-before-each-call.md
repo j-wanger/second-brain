@@ -8,6 +8,8 @@ Before each model call, strip malformed tool calls, drop orphan tool results, ba
 
 ## Sources
 - notes/items/gh-hkuds-nanobot.md: context_governance.py; unmeasured
+- sources/repos/HKUDS__nanobot.md: runner.py drops tool calls with a missing or non-string name before execution and saving, retries once with a note, then falls back to a no-tools request; context_governance.py backfills missing results
 
 ## History
 - 2026-11-16 b60: created from the nanobot repo study
+- 2026-11-17 b94: Sources line from the nanobot repo note

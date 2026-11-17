@@ -30,6 +30,7 @@ Report a result per question or task class, not as one combined score. Weights a
 - notes/items/arxiv-org-abs-2401-04621.md: report debugging results split by bug kind (unmeasured)
 - notes/items/arxiv-org-abs-2607-22585.md: report failure-class counts per variant, not only the score, since a change can turn honest stops into false finishes at an equal score (unmeasured)
 - notes/items/gh-winnin-farol.md: farol sums hand-set weights as 100 x (1 - product(1 - w)), combined as if independent; the note refuses such a score at a gate as added noise (unmeasured)
+- sources/repos/FoundryHQ-AI__swe-prbench.md: SWE-PRBench ranks review models by one overall score of hand-set weights, recall 0.4 and precision 0.25 down to a 0.10 excess-plausible penalty (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
@@ -78,3 +79,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-17 b79: static-difficulty-bands (technique) attached from the issue-resolution difficulty paper; statement unchanged
 - 2026-11-17 f-b75: verifier b75 (log 11570): agent-versus-human testing PR line removed; pooled-hid-within-repo-agent-effect, attached here, holds the same result; statement unchanged
 - 2026-11-17 b85: refined with farol; statement unchanged
+- 2026-11-17 b94: refined with the SWE-PRBench repo note; statement unchanged

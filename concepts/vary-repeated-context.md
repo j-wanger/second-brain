@@ -13,6 +13,8 @@ An agent imitates patterns in its own context: a long run of uniform action-obse
 ## Implementations
 - notes/items/manus-im-blog-context-engineering-for-ai-agents-lessons-from-building-manus.md: Manus reports agents copying the rhythm of repeated steps, such as reviewing 20 resumes, and adds controlled variation in serialization and phrasing (practitioner rule, unablated)
 - bound: notes/items/manus-im-blog-context-engineering-for-ai-agents-lessons-from-building-manus.md: variation conflicts with keeping the prompt prefix stable for caching, so it belongs after the stable part (inferred)
+- sources/repos/HKUDS__nanobot.md: nanobot's maintainer notes say anything written into memory, history or prompt inputs is replayed and becomes an example the model imitates, so templates and tool descriptions are reviewed like runtime code (unmeasured)
 
 ## History
 - 2026-11-16 b61: created from Manus's context-engineering post; no idea covered self-imitation from uniform context
+- 2026-11-17 b94: refined with the nanobot repo note; statement unchanged

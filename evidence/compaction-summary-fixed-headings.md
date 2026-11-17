@@ -11,8 +11,10 @@ Write compaction summaries, or the handoff written at compaction, under fixed he
 - notes/items/gh-hkuds-nanobot.md: the consolidator always keeps a working-state handoff (objective, status, results, blockers, next action, identifiers); triggered by token pressure, idle timeout or a command; unmeasured
 - notes/items/gh-parcadei-continuous-claude.md: on an automatic compact a PreCompact hook writes a handoff YAML with fixed keys goal, now, test, done_this_session, blockers, questions, decisions, worked, failed, next, files; unmeasured
 - sources/repos/Arize-ai__phoenix.md: compaction forces a checkpoint tool call with fixed fields (objectives, constraints, decisions, active work, blockers, next steps, exact identifiers), updating the earlier checkpoint; history reloads from the latest one
+- sources/repos/HKUDS__nanobot.md: consolidator_archive.md keeps objective, status, results, blockers, next action and exact identifiers; other facts must pass four SNIP tests
 
 ## History
 - 2026-11-16 b37: created from Omnara
 - 2026-11-16 f-b60: statement widened minimally to the handoff written at compaction and to other field lists ("such as"); nanobot and Continuous Claude Sources lines moved here from the dropped compaction-keeps-working-state-handoff (verifier b60, logs 9231, 9301)
 - 2026-11-17 b88: Sources line from the Phoenix repo; statement unchanged
+- 2026-11-17 b94: Sources line from the nanobot repo note

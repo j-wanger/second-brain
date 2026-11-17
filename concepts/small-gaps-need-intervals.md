@@ -37,6 +37,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - notes/items/gh-alibaba-skill-up.md: skill-up reports a with/without skill delta as a plain difference of means in pass rate, time and tokens, with no significance test (the case to avoid)
 - sources/repos/ANative-Lab__EvoAgentX.md: EvoAgentX's EvoPrompt tutorial reports relative gains on four BIG-Bench Hard tasks, from -6.3% to +43.7%, with model, sample size and runs not stated (the case to avoid)
 - notes/items/swebench-com-bash-only-html.md: many top gaps on the board are one to three points, or 5 to 15 of 500 instances, within paired noise (the note's judgment, unmeasured)
+- sources/repos/FoundryHQ-AI__swe-prbench.md: SWE-PRBench ranks review models on 100 PRs with one judge, the top three within 0.003 of each other, and no spread, though it expects run-to-run variation (the case to avoid)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -143,3 +144,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b81: refined with Alibaba's skill-up; statement unchanged
 - 2026-11-17 b86: refined with EvoAgentX's EvoPrompt table; statement unchanged
 - 2026-11-17 f-fix-b79: refined with the SWE-bench Bash Only note's paired-noise remark (verifier fix-b79, log 12624); paired-split-tied-ranked-models dropped; statement unchanged
+- 2026-11-17 b94: refined with the SWE-PRBench repo note; statement unchanged
