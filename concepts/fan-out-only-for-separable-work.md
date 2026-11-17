@@ -14,17 +14,19 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 
 ## Implementations
 
+
+- notes/items/red-anthropic-com-2026-property-based-testing.md: 20 parallel per-module agents (unmeasured)
+- notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: subagents are for context control, not role-play (unmeasured)
+- notes/items/arxiv-org-abs-2504-15228.md: SICA's coder, problem-solver and reasoner sub-agents exist mostly to discard sub-task context on return (unmeasured)
+- notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: an HN user saw subagents make Codex tasks about ten times slower with worse results (anecdote, unverified)
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: one customer ran about 2x faster after folding subagents into one loop (vendor claim, no quality or cost numbers)
+- notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: sub-agents work in clean windows and return condensed summaries of 1,000 to 2,000 tokens to a lead agent (unmeasured)
 - notes/items/cursor-com-blog-scaling-agents.md: with optimistic concurrency and no owner, peer agents took small safe changes and avoided hard tasks (the case to avoid, anecdotal)
 - notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: subagents earn their place by preserving the root agent's context; a few specialists (reviewer, a test runner returning only failures, debugger), not dozens (unmeasured)
+- notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: one harness split a feature into 10 subtasks and ran them one at a time, and another idles while end-to-end tests run (anecdote; separable work left serial)
 - notes/items/arxiv-org-abs-2610-10263.md: three coding agents spawning sub-agents at will, against the same agents forced sequential; the benefit cases named are complementary parts with clear owners, alternative attempts with selection, independent validation
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: one loop with skills for procedure and tools for hard limits often beats a router over specialist subagents: handoffs lost context, prompts piled up conflicting rules, evals covered parts (unmeasured)
 - notes/items/gh-sisyphuslabs-dori-superagent.md: a lead pane is the only voice to the person; lanes get the brief plus a fixed footer: report milestones with evidence, never talk to the human, never merge (unmeasured)
-- notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: an audit rubric keeps a separate context only for large unneeded reads, parallel or blind independent work, or measured tool confusion; an owner, persona, long prompt or fixed steps do not earn one
-- notes/items/red-anthropic-com-2026-property-based-testing.md: 20 parallel per-module agents (unmeasured)
-- notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: sub-agents work in clean windows and return condensed summaries of 1,000 to 2,000 tokens to a lead agent (unmeasured)
-- notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: subagents are for context control, not role-play (unmeasured)
-- notes/items/arxiv-org-abs-2504-15228.md: SICA's coder, problem-solver and reasoner sub-agents exist mostly to discard sub-task context on return (unmeasured)
 - notes/items/code-claude-com-docs-en-agent-teams.md: agent teams cost more tokens than one session or subagents; the docs fit them to split-lens review, competing hypotheses and separate files, not sequential work or same-file edits (vendor guidance, unmeasured)
 - notes/items/code-claude-com-docs-en-agent-teams.md: teammates self-claim the next unblocked task from a shared list with dependencies under a file lock; dependents unblock when a task completes
 - notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: an HN user saw subagents make Codex tasks about ten times slower with worse results (anecdote, unverified)
@@ -33,6 +35,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - bound: notes/items/arxiv-org-abs-2606-14066.md: telling the solver to trust the explorer's listing and not re-search makes any explorer miss stick; no failure analysis of misses (unmeasured)
 - notes/items/arxiv-org-abs-2605-20251.md: a skill or sub-agent that only passes its input through (Wrapper Workflow) adds a hop and nothing else, a named process defect (the case to avoid)
 
+- notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: an audit rubric keeps a separate context only for large unneeded reads, parallel or blind independent work, or measured tool confusion; an owner, persona, long prompt or fixed steps do not earn one
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
 - 2026-11-16 b43: refined with the fold-subagents post; statement widened from parallel sub-agents to any sub-agent context and the handoff cost added (unsigned, minimal rewording); folded-subagent-fewer-calls attached
@@ -53,3 +56,5 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged
 - 2026-11-17 b75: refined with FastContext; exploration-dominated-solver-tokens and same-model-explorer-raised-resolve attached; statement unchanged
 - 2026-11-17 b76: refined with ProcCtrlBench; statement unchanged
+- 2026-11-17 f-b72: verifier b72 (log 11110): agent-teams self-claim line moved to single-writer-agents; it says nothing about when splitting pays
+- 2026-11-17 f-b73: verifier b73 (missed item): Lynch's serial-execution failure added; statement unchanged

@@ -31,7 +31,6 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - notes/items/arxiv-org-abs-2601-20404.md: the AGENTS.md study measured time and tokens but not correctness, so a faster run may have done less; the note says cost should only break ties where quality holds (unmeasured)
 - notes/items/gh-princeton-pli-hal-harness.md: HAL harness runs every agent through one runner with one cost ledger and reports accuracy next to dollar cost, for a fair leaderboard (unmeasured)
 - notes/items/hal-cs-princeton-edu.md: HAL's site states the problem: accuracy alone cannot tell whether a 2% gain is worth 10x the spend, so every agent is reported as accuracy against dollars
-- notes/items/arxiv-org-abs-2509-25873.md: compare agent arms only under equal budgets; a 50-turn agent against a two-try system, best-of-N runs and best variant per model all inflate the comparison (unmeasured advice)
 - notes/items/arxiv-org-abs-2207-10397.md: sampling about 100 solutions to vote is cheap for short functions but a large cost multiplier when each sample is an agent run costing minutes and dollars (unmeasured)
 - notes/items/arxiv-org-abs-2601-20789.md: SERA's '26x cheaper' compares making training data and training against RL by scaling-law extrapolation, not inference cost, so the headline ratio is not what a deployer pays (the case to avoid)
 
@@ -131,3 +130,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b75: evidence attached from Posthorse; statement unchanged
 - 2026-11-17 b78: cost-over-every-branch (technique) attached from Harbor's ATIF; statement unchanged
 - 2026-11-17 b78: fixed-harness-board-cost-and-calls (evidence+) attached from the SWE-bench Bash Only board; statement unchanged
+- 2026-11-17 f-b74: verifier b74 (log 11332): Lita line removed; it restated lita-win-from-turn-budget and lita-polyglot-best-variant-shown, already attached here

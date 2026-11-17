@@ -11,6 +11,7 @@ relations:
 When a full record already exists, such as git history, rebuild views from it and write notes only for what it cannot show, such as rejected alternatives.
 
 ## Implementations
+- notes/items/gh-antoga-agents-contract.md: the note's filter: loaded context should carry what the agent cannot recover by reading the repo; derivable facts at most save turns (inferred)
 
 - notes/items/arxiv-org-abs-2508-00031.md: GCC v2 skill rebuilds context from git show and stores only an intent line and an optional decision note per commit
 - notes/items/arxiv-org-abs-2602-11988.md: repo context files mostly repeat existing docs; generated files helped (+2.7 points) only once the repo's docs were deleted
@@ -67,3 +68,4 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-16 f-b47: refined with claude-code-guardrails (verifier b47, log 7017: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 b61: refined with Liao's agent-memory post; statement unchanged
 - 2026-11-16 b65: refined with Claude Code's monitoring docs; statement unchanged
+- 2026-11-17 f-b73: verifier b73 (logs 11204, 11205): agents-contract line and contract-changed-only-underivable-rule (evidence+) moved here from the dropped load-only-what-the-agent-cannot-derive; statement unchanged

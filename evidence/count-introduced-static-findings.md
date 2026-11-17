@@ -9,9 +9,10 @@ Measure security regressions deterministically: count static-analysis findings p
 ## Sources
 - notes/items/arxiv-org-abs-2604-20779.md: Semgrep before and after each commit, touched files only
 - notes/items/arxiv-org-abs-2601-20109.md: SonarQube scans of base and merge commits keep only issues flagged new, per KLOC of churn; the note infers the PR's opening base, not the merge parent, can misattribute issues
-- notes/items/arxiv-org-abs-2603-28592.md: Pylint, ESLint and Semgrep before and after on changed production files; an unmatched after-issue counts as introduced only on a changed line, matched by rule and message at a nearby line
+- notes/items/arxiv-org-abs-2603-28592.md: Pylint, ESLint and Semgrep before and after on changed production files; an unmatched after-issue counts as introduced only on a changed line, matched by rule and message at a nearby line; the note would weight correctness and security rules and ignore smells
 
 ## History
 - 2026-11-16 b42: created from SWE-chat
 - 2026-11-16 b66: Sources line added from the post-merge quality study
 - 2026-11-17 b74: Sources line from the AI commit debt study
+- 2026-11-17 f-b74: verifier b74 (log 11426): the 2603.28592 Sources line gains the note's correctness and security weighting, moved from passing-code-still-erodes; statement unchanged

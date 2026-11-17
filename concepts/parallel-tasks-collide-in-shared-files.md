@@ -40,7 +40,7 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/gh-smtg-ai-claude-squad.md: Claude Squad gives each parallel coding agent its own git worktree and detached tmux session, started from a recorded HEAD sha, with a human reviewing each diff (unmeasured)
 - notes/items/gh-yongjip-mergetrain.md: mergetrain merges each enqueued exact SHA into a detached worktree and gates the combined tree before an atomic push, since each branch passed only its own tests (unmeasured)
 - notes/items/arxiv-org-abs-2610-07261.md: NP-Bench: parallel agents each pass their own tests yet the merge is broken, so coordination is graded on the real integrated merge, never on each agent's report
-Implementations
+- notes/items/gh-wedow-ticket.md: field edits run read, sed into a temp file, then move over the original with no locking, so parallel agents can overwrite each other's edits; needs one writer per file or per-run folders (inferred, the case to avoid)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -79,6 +79,6 @@ Implementations
 - 2026-11-16 b69: refined with Claude Squad; statement unchanged
 - 2026-11-17 b71: refined with mergetrain; statement unchanged
 - 2026-11-17 b72: refined with NP-Bench; declared-scope-merge-plan (technique), up-front-scope-plan-cleaned-merges and exact-contract-notice-fixed-migration (evidence+) attached; statement unchanged
-notes/items/gh-wedow-ticket.md: field edits run read, sed into a temp file, then move over the original with no locking, so two parallel agents can overwrite each other's edits; needs one writer per file or per-run folders (inferred, the case to avoid)
 - 2026-11-17 f-b69: Claude Squad line removed (verifier b69, log 10665): separate worktrees with human diff review show neither the merge-conflict failure nor this idea's remedy; statement unchanged
 - 2026-11-17 b75: overlaps relation to concurrent-agents-conflict-through-reads added; statement unchanged
+- 2026-11-17 f-b74: verifier b74 (log 11324): the gh-wedow-ticket line written as a bare line after History moved into ## Implementations, stray heading text removed; statement unchanged

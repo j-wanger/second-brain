@@ -2,7 +2,7 @@
 name: A coding-agent safety stack left task success unchanged
 kind: finding
 attached_to:
-  - {to: fixed-boundary-over-approvals, as: evidence+}
+  - {to: guard-the-boundary-out-of-reach, as: evidence+}
 ---
 A full safety stack (command classifier, immutable files, deterministic guardrails, security prompt) scored 17/20 on LiveCodeBench, the same as the plain harness.
 
@@ -11,3 +11,4 @@ A full safety stack (command classifier, immutable files, deterministic guardrai
 
 ## History
 - 2026-11-17 b73: created from ClayBuddy; the agent ran freely inside the guards
+- 2026-11-17 f-b73: verifier b73 (log 11195): moved from fixed-boundary-over-approvals to guard-the-boundary-out-of-reach; the stack has no human approvals and is per-action checks out of the agent's reach; statement unchanged

@@ -1,4 +1,5 @@
 ---
+status: dropped
 name: Failed agent runs were longer across tasks, without a difficulty control
 kind: finding
 attached_to:
@@ -11,3 +12,4 @@ Pooled across tasks, failed runs were longer than successful ones in all six age
 
 ## History
 - 2026-11-17 b74: created from the trajectory study (2511.00197)
+- 2026-11-17 f-b74: dropped (verifier b74, log 11379): an uncontrolled pooled correlation neither shows nor limits the claim that pooled monitor scores mostly measure difficulty; the pooled gap stays recorded as the case to avoid on judge-run-monitors-within-task (log 11380)

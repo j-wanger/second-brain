@@ -1,4 +1,5 @@
 ---
+status: dropped
 name: A drift probe trained on a model companion's labels did not hold up
 kind: finding
 attached_to:
@@ -11,3 +12,4 @@ A hidden-state linear probe, labelled by the model companion it was compared wit
 
 ## History
 - 2026-11-17 b74: created from the Cognitive Companion paper
+- 2026-11-17 f-b74: dropped (verifier b74, log 11431): no comparison against independent labels was made, so nothing shows label bias; now a case-to-avoid Implementations line on label-independent-of-compared-systems

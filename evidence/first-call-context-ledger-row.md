@@ -9,9 +9,9 @@ For each trial write one ledger row recording first-call context (uncached input
 ## Sources
 - notes/items/harnesstax-github-io.md: harnesstax-replication scripts/first_call.py
 - notes/items/gh-promtengineer-context-rot-lab.md: logs first-prompt tokens, total prompt tokens and cache rate per run, to show what each context element costs
-Sources
+- notes/items/gh-mdalexandre-claude-code-lean-agents.md: measure_subagents.py sums uncached, cache-write and cache-read input on each subagent's first request, dedupes streamed copies by request id, prints median and p90 per agent type
 
 ## History
 - 2026-11-16 b32: created from HarnessTax
 - 2026-11-16 b60: Sources line from context-rot-lab; statement unchanged
-notes/items/gh-mdalexandre-claude-code-lean-agents.md: measure_subagents.py sums uncached, cache-write and cache-read input on each subagent's first request, dedupes streamed copies by request id, prints median and p90 per agent type
+- 2026-11-17 f-b74: verifier b74 (log 11316): the gh-mdalexandre-claude-code-lean-agents line written as a bare line after History moved into ## Sources, stray heading text removed; statement unchanged

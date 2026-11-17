@@ -1,4 +1,5 @@
 ---
+status: dropped
 name: Deterministic status scripts read as wrong, and the validator never failed
 kind: finding
 attached_to:
@@ -12,3 +13,4 @@ Read in code, a project tool's next-task script never marked a task with depende
 
 ## History
 - 2026-11-17 b73: created from the CCPM repo study; deterministic helpers print plausible answers unchecked
+- 2026-11-17 f-b73: dropped (verifier b73, log 11210): guard-fails-closed covers a guard that cannot read its input, and check-the-scoring-instrument covers grading, logging, replay and cost code, not project status helpers; no idea says deterministic helpers need their own tests (store_gap)

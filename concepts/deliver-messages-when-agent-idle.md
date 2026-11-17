@@ -14,7 +14,6 @@ When agents running at once can message each other, hold a message for a busy ag
 - notes/items/gh-sisyphuslabs-dori-superagent.md: send() checks the target pane's state; a busy pane's messages queue in an inbox and flushInbox() delivers them as one batch when idle (unmeasured)
 - notes/items/gh-bloopai-vibe-kanban.md: Vibe Kanban queues one follow-up per session in memory and runs it when the execution ends, but a new message silently replaces the earlier one (the case to avoid)
 - notes/items/gh-tiann-hapi.md: the note proposes the opposite for a tester and builder: steer the running builder mid-turn instead of waiting for the turn to end (unmeasured; HAPI does not test whether steering helps)
-- notes/items/code-claude-com-docs-en-agent-teams.md: one mailbox file per agent; a send counts only once the write to the recipient's file succeeds, malformed entries are reported and removed, and delivery is automatic so the lead never polls
 
 ## History
 - 2026-11-16 b47: created from the dori-superagent study; no idea covered when messages between concurrent agents are delivered; placed under missing-information, the closest hub
@@ -22,3 +21,4 @@ When agents running at once can message each other, hold a message for a busy ag
 - 2026-11-16 b66: refined with Vibe Kanban; statement unchanged
 - 2026-11-17 b69: refined with HAPI; statement unchanged
 - 2026-11-17 b72: refined with Claude Code agent teams docs; statement unchanged
+- 2026-11-17 f-b72: verifier b72 (log 11112): agent-teams mailbox line removed; write-before-counted delivery is not idle-time batching; moved to message-ledger-before-delivery

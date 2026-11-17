@@ -11,6 +11,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - evaluate-some-of-what-the-filter-skips
 - evolve-the-mutation-instructions
 - improve-scaffold-before-weights
+- label-each-text-with-its-role
 - localize-the-edit-site
 - merge-variants-by-behaviour
 - mix-agent-training-data

@@ -35,6 +35,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - measure-checker-on-a-panel
 - own-unchecked-output-compounds
 - plan-tests-before-test-code
+- plans-open-top-down
 - quote-bound-judgment
 - records-out-of-the-agents-reach
 - refine-to-green-overfits

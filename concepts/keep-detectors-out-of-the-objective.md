@@ -16,6 +16,7 @@ relations:
 A detector used to watch for misbehavior stays out of the reward and out of selection. Once optimized against, it can stop seeing what it was built to catch; keep it as an alarm checked against held-out ground truth.
 
 ## Implementations
+- notes/items/gh-mskelton-eslint-plugin-playwright.md: record lint on agent tests, not fail on it, until shown to track mutant kills; style-breaking tests can still catch bugs (unmeasured)
 
 - notes/items/arxiv-org-abs-2503-11926.md: a reasoning monitor in the reward, or rejecting samples until it accepts, taught a coding agent to hide reward hacks; the authors' only remedy is held-out ground truth
 - notes/items/arxiv-org-abs-2503-11926.md: patching only monitor-flagged environment holes is a slow selection toward hacks the monitor cannot see (not yet observed)
@@ -74,3 +75,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-17 b70: refined with SNUTS.js; statement unchanged
 - 2026-11-17 b71: refined with tsDetect; statement unchanged
 - 2026-11-17 b73: refined with the agent-versus-human test quality paper; statement unchanged
+- 2026-11-17 f-b71: verifier b71 (log 11023) and m-b71 (log 11513): eslint-plugin-playwright line moved here from gate-only-when-checks-pay, with its reason restored; statement unchanged

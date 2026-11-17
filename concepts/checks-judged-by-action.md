@@ -43,8 +43,6 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/rumple-github-io-blog-2026-10-20-asking-llm-for-confidence-html.md: log each checker finding with observable signals and its outcome, confirmed or dropped, so the record gives per-category precision for a model checker (the note's application, unmeasured)
 - notes/items/gh-jhonatanmizu-snuts-js.md: coarse smell rules (any if in the file, any block over 13 statements, titles of two words or fewer) would fire often and mean little on agent tests; scope each rule to test bodies (inferred)
 - notes/items/arxiv-org-abs-2605-11495.md: Hedwig counts policy- and agent-initiated check-ins apart; the note: a guard the owner always waves through becomes a cut candidate (unmeasured)
-- notes/items/gh-aaronontheweb-dotnet-slopwatch.md: a generic cheat-pattern catalog checked against one codebase's history mostly flagged intended code, since empty catches were house style; gate only rules with a real failure behind them, keep the rest as report-only counts
-- bound: notes/items/gh-aaronontheweb-dotnet-slopwatch.md: hashing a baselined finding by rule, path and snippet without a count lets a second identical violation in the same file pass (read from code, not run)
 - notes/items/gh-withmartian-code-review-benchmark.md: online review ground truth is what the developer fixed in commits after the bot's review, matched to the bot's findings by model prompts; it misreads valid flags the developer ignored (docs admit)
 - notes/items/arxiv-org-abs-2603-11078.md: developers abandon review bots when most comments are noise, so a reviewer is judged on noise beside recall; the note proposes a noise rate beside every catch rate (unmeasured)
 - notes/items/arxiv-org-abs-2602-22124.md: requested, acted-on help beat pushed help, and removing loops alone did not raise solve rate, so tester feedback is scored by whether the builder acted on it (unmeasured proposal)
@@ -128,3 +126,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-17 b74: scored-finding-match-ladder (technique) attached from the AI commit debt study; statement unchanged
 - 2026-11-17 b75: evidence attached from narc; statement unchanged
 - 2026-11-17 b78: one-mutant-per-line-suffices (evidence+) attached from Google's mutation testing in code review study; statement unchanged
+- 2026-11-17 f-b72: verifier b72 (logs 11124, 11125): slopwatch lines removed; the history check measured the owner's own repository (now a project applies line) and the count-less hash is a fingerprinting defect, now a Sources line on finding-fingerprint-tuple

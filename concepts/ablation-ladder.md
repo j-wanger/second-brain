@@ -36,6 +36,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - notes/items/arxiv-org-abs-2604-19821.md: a free-text model merge of candidates changes many things at once, so no test can credit one element; compose named units instead (unmeasured)
 - notes/items/arxiv-org-abs-2608-23670.md: diffing the directly-follows graphs of a champion and a variant could show whether a change altered behaviour at all before grading (inferred, untested)
 - notes/items/arxiv-org-abs-2506-02153.md: test a cheaper model for a role apart from context changes; changing model and context together breaks attribution (unmeasured)
+- notes/items/gh-yamadashy-repomix.md: a whole-module-packed-at-start arm is the trivial baseline every context-exposure variant must beat (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -138,3 +139,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b76: refined with Small Language Models are the Future of Agentic AI; statement unchanged
 - 2026-11-17 b78: loaded-but-inert-control-arm (technique) attached from the agent_summary gist; statement unchanged
 - 2026-11-17 b78: same-model-untargeted-control (technique) attached from TESTEVAL; statement unchanged
+- 2026-11-17 f-b71: verifier b71 (missed item): Implementations line from the Repomix note; statement unchanged

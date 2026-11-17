@@ -1,4 +1,5 @@
 ---
+status: dropped
 name: Static proxies did not rank agent tests uniformly below human tests
 kind: finding
 attached_to:
@@ -11,3 +12,4 @@ In Python test files, strong assertions were 88.1% for humans against about 85.4
 
 ## History
 - 2026-11-17 b73: created from the agent-versus-human test quality paper
+- 2026-11-17 f-b73: dropped (verifier b73, logs 11253, 11254): an agent-versus-human comparison of static proxies does not test whether a checker scored on one reference is overrated; no idea covers how agent-written tests compare with human ones (store_gap)

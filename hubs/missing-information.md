@@ -22,6 +22,7 @@ When the information an agent needs was never given or the request is ambiguous,
 - share-full-traces-between-agents
 - single-writer-agents
 - surface-unstated-cases-before-done
+- tell-agent-pre-existing-failures
 - test-unstated-invariants
 - tool-output-states-its-limits
 

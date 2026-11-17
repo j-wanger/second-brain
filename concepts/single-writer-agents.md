@@ -28,6 +28,7 @@ When several agents work on one task, only one of them changes the work. Each ac
 - notes/items/cognition-com-blog-multi-agents-working.md: Cognition's 2026 follow-up keeps writes single-threaded; extra agents add judgment, such as review and advice, not actions (unmeasured)
 - notes/items/gh-langchain-ai-langgraph.md: LangGraph applies a step's writes together after all tasks finish, and two tasks writing one single-value key in a step raise an error unless a reducer is declared to merge them (unmeasured)
 - notes/items/gh-automazeio-ccpm.md: CCPM runs one subagent per stream in one shared worktree, kept apart only by prose file assignments, so conflict safety rests on obedience (the case to avoid, unmeasured)
+- notes/items/code-claude-com-docs-en-agent-teams.md: teammates self-claim the next unblocked task from a shared list with dependencies under a file lock; dependents unblock when a task completes
 
 ## History
 - 2026-11-16 b9: created from Cognition's multi-agent posts; no idea covered agents splitting one task; closest hub missing-information (each writer acts on a guess at the others' unstated choices); clean-context-reviewer-reports attached to independent-verifier
@@ -56,3 +57,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-17 b68: refined with LangGraph; statement unchanged
 - 2026-11-17 b73: refined with the CCPM repo study; statement unchanged
 - 2026-11-17 b75: overlaps relation to concurrent-agents-conflict-through-reads added; statement unchanged
+- 2026-11-17 f-b72: verifier b72 (log 11110): agent-teams lock-guarded self-claim line moved here from fan-out-only-for-separable-work; statement unchanged

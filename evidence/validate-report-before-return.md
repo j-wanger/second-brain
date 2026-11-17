@@ -8,8 +8,9 @@ Run a deterministic validator over the agent's report (fields, sort order, links
 
 ## Sources
 - notes/items/gh-zhen-bo-smell-check.md: scripts/validate_report.py (unmeasured)
-- notes/items/gh-disler-claude-code-hooks-mastery.md: a Stop hook checks the newest spec file holds each required heading and on a miss says what to add and not to stop
+- notes/items/gh-disler-claude-code-hooks-mastery.md: a Stop hook checks the newest spec file holds each required heading and on a miss says what to add and not to stop, but it exits 1, so it probably never blocks (see wrong-exit-code-gate-never-blocks)
 
 ## History
 - 2026-11-16 b57: created from smell-check
 - 2026-11-17 b73: Sources line from the hooks-mastery repo study
+- 2026-11-17 f-b73: verifier b73 (log 11218): hooks-mastery Sources line says the hook probably never blocks, as the same note finds; statement unchanged

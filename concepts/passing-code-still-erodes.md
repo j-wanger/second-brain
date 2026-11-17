@@ -37,7 +37,6 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - notes/items/gh-jhonatanmizu-snuts-js.md: SNUTS.js's 15 detectors, each a pure function from syntax tree to line ranges with its own fixture test, suggest a small smell check logged beside the mutant-kill score on every test-designer output (unmeasured)
 - notes/items/arxiv-org-abs-2410-12468.md: measure quality change on the diff itself, since a per-line ratio over a whole touched file barely moves for a 6-line patch in a 700-line file (unmeasured)
 - notes/items/arxiv-org-abs-2601-21276.md: agents duplicating code by meaning is silent technical debt that line and complexity metrics miss and reviewers do not push back on (the authors' framing, unmeasured)
-- notes/items/arxiv-org-abs-2603-28592.md: score each agent run on lint issues introduced on its changed lines as a column beside hidden tests, weighting correctness and security rules and ignoring smells (inferred proposal, unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -84,3 +83,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-17 b74: refined with the agent PR redundancy study; agent-human-pr-metrics-similar attached as evidence-; statement unchanged
 - 2026-11-17 b74: refined with the AI commit debt study; ai-commits-introduced-issues, ai-issues-survive-at-head (evidence+) and ai-commits-net-issue-balance (evidence+ and evidence-: smells fixed about as often as added) attached; statement unchanged
 - 2026-11-17 b75: evidence attached from the agent-versus-human testing PR study; statement unchanged
+- 2026-11-17 f-b74: verifier b74 (log 11426): Implementations line removed; the item is the count-introduced-static-findings technique already attached here

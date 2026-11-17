@@ -36,7 +36,6 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/arxiv-org-abs-2607-22585.md: the authors treat the harness and model pair as the unit, with tokens per solved task, idle turns and failure classes beside pass rate (unmeasured)
 - notes/items/arxiv-org-abs-2609-28216.md: Agile-V lists model, runtime and tool versions as invalidators of a prior check; the note proposes keying stored scores by model, runtime and grader digest (unmeasured)
 - notes/items/epho-io-blog-code-review-agent-in-ci.md: one shared CI review agent instead of each developer's local agent, since local reviews differ by each laptop's memories, skills and credentials (vendor opinion, unmeasured)
-- notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: a practitioner holds that models improved while the harness around them did not, and that benchmarks measure models rather than agents (opinion, unmeasured)
 - notes/items/arxiv-org-abs-2503-21557.md: o1 and o3-mini scored about 10% with a minimal rewrite agent, unusually low, suggesting the minimal agent and prompt rather than the model was the bottleneck (inferred)
 - notes/items/arxiv-org-abs-2608-23670.md: agents use few distinct actions, so a trace corpus collapses into a tiny automaton, which the authors claim the harness shapes more than the model (claim; one-automaton-fit-four-models is the measured part)
 - notes/items/gh-fitchmultz-pi-posthorse.md: a loaded agent extension can change what the model sees silently, so a run's manifest should list loaded extensions and compaction settings (unmeasured)
@@ -143,3 +142,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b78: refined with the agent_summary gist; status-side-query-sixth-of-spend (evidence+) and count-model-requests-by-source (technique) attached; statement unchanged
 - 2026-11-17 b78: refined with Harbor's ATIF; statement unchanged
 - 2026-11-17 b78: refined with the SWE-bench Bash Only board; statement unchanged
+- 2026-11-17 f-b73: verifier b73 (log 11234): Lynch line removed; an opinion that harnesses lag models says nothing about recording harness versions

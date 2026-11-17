@@ -25,6 +25,7 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - notes/items/gh-langchain-ai-deepagents.md: an optional forked subagent replays the parent's compacted history with a preamble saying it is the subagent; without a tool-listing note the model refused to delegate (code comment, unmeasured)
 - notes/items/code-claude-com-docs-en-agent-teams.md: a spawned teammate loads project instructions, MCP servers, skills and the lead's spawn prompt, but not the lead's conversation history
 - bound: notes/items/arxiv-org-abs-2607-00053.md: on escalation to a stronger model, SWE-Router restarts it from the original prompt without the weak model's turns, citing that the weak model's reasoning biases it toward the same mistakes (cited, not measured)
+- notes/items/code-claude-com-docs-en-agent-teams.md: a spawned teammate loads project instructions, MCP servers, skills and the lead's spawn prompt, but not the lead's conversation history (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from Cognition's multi-agent posts (verifier b9: trace sharing is a separate claim from single-writer-agents); the trace-sharing Implementations line and the clean-context bound moved here from single-writer-agents
@@ -42,3 +43,4 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-16 b60: refined with Deep Agents; statement unchanged
 - 2026-11-17 b72: refined with Claude Code agent teams docs; statement unchanged
 - 2026-11-17 b75: refined with SWE-Router (bound); statement unchanged
+- 2026-11-17 f-b72: verifier b72 (log 11111): agent-teams line marked as the case to avoid
