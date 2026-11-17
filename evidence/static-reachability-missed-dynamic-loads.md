@@ -8,6 +8,8 @@ A static import-graph analyzer reported dynamically loaded form modules as dead;
 
 ## Sources
 - notes/items/gitnation-com-contents-dead-code-shouldnt-exist-how-we-removed-28k-lines-of-code.md: Sentry's require.context form loader; one recorded case
+- notes/items/knip-dev-features-production-mode.md: knip's page, citing the same talk secondhand: a human reviewed every removal and auto-fix was skipped, because dynamic loading caused wrong deletions
 
 ## History
 - 2026-11-16 b39: created from the Sentry dead-code talk
+- 2026-11-16 f-b61: Sources line from knip's production-mode page (verifier b61, log 9456); statement unchanged

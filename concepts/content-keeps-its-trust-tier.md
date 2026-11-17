@@ -8,6 +8,7 @@ hubs:
 relations:
   - {to: write-provenance-gate, type: overlaps, why: "shared: content is handled by where it came from; differs: that one gates memory writes and retrieval, this places content in prompt channels by tier"}
   - {to: lethal-trifecta, type: supports, why: keeps attacker-influenced text out of the channels the model treats as instructions}
+  - {to: rule-channel-changes-compliance, type: overlaps, why: "shared: how the agent treats text depends on its channel; differs: that one says a rule from an organizational channel is obeyed more than one from the user"}
 ---
 Content entering an agent's prompt keeps the trust tier of its source and is never promoted: tool, file and web output never speaks in the operator's or user's voice.
 
@@ -43,3 +44,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-16 b46: refined with agentsview; recall-block-labelled-historical (technique) attached; statement unchanged
 - 2026-11-16 b52: bounded with the stale instruction files paper; statement unchanged
 - 2026-11-16 b60: refined with the Claude Code system-prompts corpus; statement unchanged
+- 2026-11-16 f-b59: overlaps relation to the new rule-channel-changes-compliance (verifier b59, log 9127); statement unchanged

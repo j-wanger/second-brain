@@ -1,0 +1,17 @@
+---
+name: Tell the agent each cycle where it stands against its work budget
+aliases: [budget line, budget nudge]
+kind: pattern
+parent: null
+hubs:
+  - {hub: context-budget, role: primary}
+relations:
+  - {to: pull-status-not-pushed-nudges, type: contrasts, why: "both give the agent its runtime standing; that one found status pushed at fixed intervals hurt and a tool the agent pulls helped, while this pushes a budget line every cycle"}
+---
+Tell an agent working under a fixed budget, in each cycle's prompt, where it stands against that budget, such as commands run, fixes suggested and fixes needed.
+
+## Implementations
+- notes/items/arxiv-org-abs-2403-17134.md: RepairAgent's bug-repair loop, which runs within a 40-cycle budget; the per-cycle line is the technique budget-line-each-cycle
+
+## History
+- 2026-11-16 f-fix-b59: created (verifier fix-b59, log 9721; verifier b58, log 8872): budget-line-each-cycle sat on learn-the-context-policy, which both sides called wrong, with a store_gap that no idea covers telling an agent each cycle where it stands against its work budget; PROCESS makes that outcome new

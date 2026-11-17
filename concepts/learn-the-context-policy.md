@@ -18,7 +18,6 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - notes/items/arxiv-org-abs-2610-22732.md: TokenEconomizer: a controller outside the agent learns per repository which facts, tools and turn budget to give, from the agent's own traces, using only levers the CLI exposes
 - notes/items/gh-microsoft-tokeneconomizer.md: the released plugin reads each finished session log and keeps per-repository state, cutting repeated waste without touching the agent
 - bound: notes/items/gh-championswimmer-pi-context-prune.md: model-chosen pruning (the agent calls a prune tool on a prompt heuristic of 8-12 calls) depends on model discipline, and its README calls it less predictable than event-triggered pruning (unmeasured)
-- notes/items/gh-piebald-ai-claude-code-system-prompts.md: lean, capped and short compaction and tool-description variants ship beside the defaults, which the note reads as A/B tests of context policy (inferred)
 
 ## History
 - 2026-11-16 b30: created from Context Language Models
@@ -29,3 +28,4 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - 2026-11-16 f-b53: Live-SWE-agent line removed (verifier b53, log 8031): writing tools within one task is runtime tool creation, held by write-tools-during-the-task, not a learned context policy; per-step-tool-reminder-raised-solve and self-tooling-hurt-weak-models detached (logs 8032, 8034); statement unchanged
 - 2026-11-16 b59: bounded with pi-context-prune; statement unchanged
 - 2026-11-16 b60: refined with the Claude Code system-prompts corpus; middleware-rewrites-tools-per-call attached from Deep Agents; statement unchanged
+- 2026-11-16 f-b60: Claude Code system-prompts Implementations line removed (verifier b60, log 9318): shipping alternative compaction prompts beside a default that stays default is one fixed policy, not a learned one, and the A/B reading was the note's inference; statement unchanged

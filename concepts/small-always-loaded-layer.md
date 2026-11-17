@@ -43,6 +43,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - notes/items/gh-openai-skills.md: skills load in three levels: name and description always in context, the body on trigger, references and scripts only when needed (unmeasured)
 - notes/items/openai-com-index-harness-engineering.md: one large instructions file crowded out the task, rotted and could not be checked; it was replaced by a roughly 100-line map injected at start, with deep docs in a structured tree (self-reported, no control)
 - bound: notes/items/anthropic-com-engineering-advanced-tool-use.md: rules cannot be fetched on request like tools: an agent that forgot a rule never searches for it, and search misses even plain requests; push rules by the event, through a hook or guard (inferred)
+- bound: notes/items/liao-gg-blog-agents-dont-need-memory.md: fetching on request fails for what the agent does not know it lacks: it cannot search for what it does not know is missing (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -102,3 +103,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b61: refined with OpenAI's harness engineering post; statement unchanged
 - 2026-11-16 b61: bound added from Anthropic's advanced tool use post; statement unchanged
 - 2026-11-16 f-b58: 2602.20478 line now says the always-loaded file also holds content (conventions, build commands, checklists, failure modes), a partial instance (verifier b58, log 8897); statement unchanged
+- 2026-11-16 f-b61: bound added from Liao's post (verifier b61, missed): on-request fetch fails for what the agent does not know it lacks; statement unchanged

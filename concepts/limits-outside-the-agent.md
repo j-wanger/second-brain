@@ -31,6 +31,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: an exit-2 Stop hook on a check that stays red, with no loop guard, can trap the agent (inferred; the case to avoid)
 - notes/items/openhands-dev-blog-20260506-the-verification-stack.md: a 420-line prompt with no script tells the agent it is the orchestration loop; polling cadence and stop rules belong in a script (the case to avoid)
 - notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: a scheduled supervisor reruns stuck stages every 30 minutes, and a separate role locks down the workflow if main breaks (unmeasured)
+- notes/items/ghuntley-com-ralph.md: a supervisor outside the agent restarts its pane on context-limit, JSON-parse or shutdown log strings, and after 120 s of log silence, which also fires on a quiet test run (silence trigger is the case to avoid; unmeasured)
 - notes/items/cognition-com-blog-multi-agents-working.md: bot-to-bot autofix can loop forever; the guards are an allowlist and a per-PR spend limit, not judgment (unmeasured)
 - notes/items/gh-sisyphuslabs-dori-superagent.md: the loop caps lanes at 3 and starts at 2, refuses to start when load exceeds core count or free memory is under 10%, and turns an item lost twice into a question for the person
 
@@ -107,3 +108,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b54: stuck-detector-equality-patterns and nudge-once-then-stop (technique) attached from the OpenHands Software Agent SDK; statement unchanged
 - 2026-11-16 f-b47: refined with dori-superagent (verifier b47, log 6993: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b53: reap-agent-processes-by-env-tag dropped (verifier b53, log 7968): process cleanup is not a budget or stop switch; statement unchanged
+- 2026-11-16 f-b62: Ralph supervisor line, moved from the dropped technique restart-on-silence-or-context-errors (verifier b62, log 9597); statement unchanged

@@ -8,7 +8,7 @@ For each tool call, log the raw output size and whether a conditional policy (su
 
 ## Sources
 - notes/items/arxiv-org-abs-2609-11987.md: the paper's recommendation after its failed cap probe
-- notes/items/neurips-cc-virtual-2026-169590.md: the note's design rule: a memory gate logs its reject rate, so a null can show whether the gate does anything
 
 ## History
 - 2026-11-16 b18: created from Harness or Model?
+- 2026-11-16 f-b62: memory-gate Sources line removed (verifier b62, log 9626): a memory gate's reject rate shares the topic but the source does not support logging raw output size and policy firing per tool call; moved to reading-is-a-stage as an Implementations line

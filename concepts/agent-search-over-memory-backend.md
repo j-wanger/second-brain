@@ -11,10 +11,10 @@ relations:
 Applied to retrieve: how the agent runs it (writing its own queries, searching until it can answer) can matter more than the store behind it: graph, vector or files. Compare designs with plain search by the same agent.
 
 ## Implementations
-- notes/items/letta-com-blog-benchmarking-ai-agent-memory.md: an agent with file search it queries repeatedly, ended only by an answer tool, is reported to beat specialised memory stores on long-conversation questions; the post's claim, weakly measured
 - notes/items/letta-com-blog-benchmarking-ai-agent-memory.md: the note infers the gain comes from an iterative, agent-written query loop rather than single-shot retrieval (inferred, not separately measured)
 - notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: Claude Code's model-driven glob, grep and file reads, with no index, beat off-the-shelf retrieval over an indexed codebase by internal vibes and some internal benchmarks, at a latency and token cost (unmeasured)
 
 ## History
 - 2026-11-16 b61: created from Letta's LoCoMo benchmarking post; no idea covered backend versus agent query loop
 - 2026-11-16 b61: refined with the Pragmatic Engineer interview on building Claude Code; statement unchanged
+- 2026-11-16 f-b61: first Letta Implementations line removed (verifier b61, log 9373): it restated the measured claim already stored as file-search-agent-locomo-74; statement unchanged

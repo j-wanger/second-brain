@@ -17,6 +17,7 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 - notes/items/arxiv-org-abs-2603-23231.md: PERMA scores fall between right-after and end-of-history checkpoints; raising retrieval top-k from 10 to 20 hurts memory systems, helps only RAG
 - notes/items/arxiv-org-abs-2605-20926.md: MemConflict scores fall with history length, inserted distractors and the distance between conflicting memories
 - notes/items/neurips-cc-virtual-2026-169590.md: a repair-memory system retrieves rarely, verifies the top candidate with a second model and injects nothing by default, claiming selection and abstention decide whether memory helps
+- notes/items/neurips-cc-virtual-2026-169590.md: the note's design rule: a memory gate that can abstain logs its reject rate, so a null result shows whether the gate does anything (unmeasured)
 
 ## History
 - 2026-11-16 s2: created in hub review v2 (signed off); sources taken from its attached evidence
@@ -29,3 +30,4 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 - 2026-11-16 b30: unopened-distractor-check (technique) attached from LangChain's Evaluating Skills; statement unchanged
 - 2026-11-16 b31: distractor-skill-cost-points (evidence+) attached from the SkillsBench repo; statement unchanged
 - 2026-11-16 b36: repo-context-lowered-review-f1 (evidence+) attached from AACR-Bench; statement unchanged
+- 2026-11-16 f-b62: memory-gate reject-rate line moved here from log-whether-policy-fired (verifier b62, log 9626); statement unchanged

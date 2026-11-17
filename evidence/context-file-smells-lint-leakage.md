@@ -1,10 +1,10 @@
 ---
-name: Most agent context files restated what a tool already enforced
+name: A model flagged most agent context files as restating linter rules
 kind: finding
 attached_to:
   - {to: keep-loaded-context-small, as: evidence+}
 ---
-Across agent context files in 100 repositories, restating what a tool already enforces appeared in 62% of files, found by a model at 93% precision; conflicting instructions were found at only 57% precision.
+In 100 repositories' agent context files, a model flagged 62% as restating linter rules (93% precision on one author's check; linter config never read, recall unmeasured). Conflicting instructions: 57% precision.
 
 ## Sources
 - notes/items/addyosmani-com-blog-audit-your-agent-files.md: the smells paper the post links, sections IV-V, as summarized in the note
@@ -13,3 +13,4 @@ Across agent context files in 100 repositories, restating what a tool already en
 ## History
 - 2026-11-16 b40: created from Osmani's agent-file audit post
 - 2026-11-16 b59: Sources line from the smells paper itself; statement unchanged
+- 2026-11-16 f-b59: name and statement reworded (verifier b59, log 9033): the detector never read the linter config, so 'already enforced' was assumed, not shown

@@ -1,5 +1,6 @@
 ---
 name: Popular skill files nearly all carried advice smells, and kept them
+status: dropped
 kind: finding
 attached_to:
   - {to: hand-notes-hold-what-rarely-changes, as: evidence+}
@@ -11,3 +12,4 @@ Of 238 popular SKILL.md files, 237 had at least one smell taken from grey-litera
 
 ## History
 - 2026-11-16 b59: created from the SKILL.md smells paper
+- 2026-11-16 f-b59: dropped (verifier b59, log 9042): the 142 skills were multi-commit, so they were revised; only blog-derived absence smells persisted, which says nothing about content change rate, so no support for hand-notes-hold-what-rarely-changes, and no other idea fits

@@ -21,6 +21,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - scaffolding-expires-with-the-model
 - small-always-loaded-layer
 - stable-prefix-for-cache
+- state-budget-standing-each-cycle
 - unknown-gaps-need-always-loaded-pointers
 
 ## Also relevant

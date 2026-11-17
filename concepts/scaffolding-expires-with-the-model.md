@@ -9,6 +9,7 @@ relations:
   - {to: exceptions-retire-by-check, type: overlaps, why: "shared: an aid or exception is removed once the failure it answers stops; differs: that idea covers any exception list with a code-checked exit"}
   - {to: note-is-a-bet, type: borrows_from, why: each aid is a bet on a failure; it is retired when that failure stops showing}
   - {to: ablation-ladder, type: supports, why: removing one aid at a time is a ladder run downward}
+  - {to: record-why-each-instruction-exists, type: overlaps, why: "shared: record the failure behind each aid or instruction and retire it once that failure stops; differs: that one keeps reasons where maintainers, not the agent, see them and tests recurrence"}
   - {to: dont-prescribe-the-investigation, type: overlaps, why: "shared: harness structure can hold a model below what it reaches alone; differs: this idea retires aids per model once their failure stops, that one says prescribed procedure underperforms free investigation for the current model"}
 ---
 An aid added for one model's weakness, such as a periodic reminder or a forced tool, can constrain a stronger model. Record the failure and model each aid addresses, and remove it per model once that failure stops.
@@ -29,7 +30,7 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - notes/items/news-ycombinator-com-item-id-50366117.md: many people moved back to defaults as models improved; the top answer dropped all skills and set effort to medium (self-reports)
 - notes/items/arxiv-org-abs-2405-15793.md: the authors' current default drops the windowed viewer and lint editor for bash plus a string-replace editor (inferred: the gain moved into the model)
 - notes/items/anthropic-com-engineering-claude-code-best-practices.md: the vendor retires advice for newer models: ALL CAPS emphasis causes over-application, "loop until done" causes over-work, "think harder" gives way to an effort setting (vendor judgement, unmeasured)
-- notes/items/arxiv-org-abs-2609-20804.md: harness complexity (context management, planning, rich tools) was weighed against model strength and context budget; it paid for a weak model and a small window, and was neutral or harmful for strong models
+- notes/items/arxiv-org-abs-2609-20804.md: harness complexity (context management, planning, rich tools) was weighed against model strength and context budget (results held as managed-context-gain-shrinks-with-window, planning-tool-helped-weak-model-only and full-tools-helped-small-bash-won-large)
 - notes/items/gh-langchain-ai-deepagents.md: version 0.7.0 turned the todo planning tool off by default; the changelog does not say why (unmeasured)
 - notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: Claude Code keeps a thin client where the model does most of the work, so each model upgrade improves the product without client changes (unmeasured)
 
@@ -78,3 +79,5 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 b60: refined with Deep Agents; statement unchanged
 - 2026-11-16 b61: refined with the Pragmatic Engineer interview on building Claude Code; statement unchanged
 - 2026-11-16 b61: overlaps relation added to dont-prescribe-the-investigation (arXiv 2610.35767); statement unchanged
+- 2026-11-16 f-b59: arXiv 2609.20804 Implementations line keeps only the design framing (verifier b59, log 9089): its result clause restated three attached findings, storing them twice
+- 2026-11-16 f-b61: overlaps relation to record-why-each-instruction-exists (verifier b61, log 9413); statement unchanged

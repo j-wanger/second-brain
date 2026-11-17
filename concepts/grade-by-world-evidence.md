@@ -46,7 +46,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/anthropic-com-engineering-claude-code-best-practices.md: ask the agent for evidence of completion, the command plus its output, not a claim such as "all tests pass" (vendor judgement, unmeasured)
 - notes/items/arxiv-org-abs-2610-01023.md: sorts a patch reviewer's inputs into testimony (agent summary, trace), structured but unchecked notes, and grounded checks the pipeline itself ran; only grounded evidence improved catch and over-rejection together
 - notes/items/arxiv-org-abs-2607-28871.md: a repair agent's passing check counts as evidence about the bug only if replay shows it fails on the buggy code; otherwise it shows only that nothing else broke
-- notes/items/gh-openai-codex-plugin-cc.md: a reviewer's self-reported confidence is poorly calibrated, so do not select or gate on it (the note's claim, unmeasured)
 - notes/items/arxiv-org-abs-2606-09863.md: a study of false success claims says high-stakes use needs direct checks of each claim against environment state, not a judge of the transcript
 
 ## History
@@ -171,3 +170,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
 - 2026-11-16 b61: refined with arXiv 2610.01023; statement unchanged
 - 2026-11-16 f-b57: Spec Kit line removed (verifier b57, log 8692): the same converge.md gap check is stored as the technique converge-gaps-append-only on this idea; statement unchanged
+- 2026-11-16 f-b62: codex-plugin-cc confidence line removed (verifier b62, log 9578): the confidence is the reviewer's, not the maker's report on its own work, and b62's store_gap said no idea covers calibration; statement unchanged

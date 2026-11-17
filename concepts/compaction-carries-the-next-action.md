@@ -12,6 +12,8 @@ Applied to a compaction summary: keeping the relevant facts is not keeping the w
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-31710.md: Compact-Bench forks one run at a compaction boundary into full history and summary only; summaries that named the right file and code strings still lost repairs
+- bound: notes/items/arxiv-org-abs-2610-31710.md: the 8-step continuation budget favours summaries that point straight at the next edit, so the next-action result may partly reflect the budget (stated caveat, unmeasured)
 
 ## History
 - 2026-11-16 b59: created from Compact-Bench as a child of persist-state-before-context-loss; adds what the saved state must hold (decision and next action), with an overlap to handoff-keeps-words-loses-force
+- 2026-11-16 f-b59: bound added from Compact-Bench's stated budget caveat (verifier b59, missed); statement unchanged

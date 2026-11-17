@@ -8,8 +8,9 @@ Within each block, run every arm in shuffled order from an identical fresh workd
 
 ## Sources
 - notes/items/arxiv-org-abs-2607-12161.md: runner.py run_block; median gap between runs 10.8 s, inside the cache window, so cache carryover remains
-- notes/items/arxiv-org-abs-2608-01347.md: the sibling repo's runner.py: fresh workdir and fake HOME per arm, seeded random order per block, dollar cap before each block, provider-billed cost and prompt SHA-256 hashes
+- notes/items/arxiv-org-abs-2608-01347.md: the sibling repo's runner.py: fresh workdir and fake HOME per arm, seeded random order per block, dollar cap before each block, provider-billed cost
 
 ## History
 - 2026-11-16 b18: created from Token Reduction Is Not Cost Reduction
 - 2026-11-16 b59: Sources line from the prompt-induced waste benchmark; statement unchanged
+- 2026-11-16 f-b59: arXiv 2608.01347 Sources line no longer credits runner.py with prompt SHA-256 hashes (verifier b59, log 9063): those are in the paper's own Appendix C run ledger, not the sibling repo's runner

@@ -36,7 +36,6 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/testsmells-org.md: later work, as the note recalls, found test-smell detectors disagree and developers often do not see flagged smells as problems (recalled, unverified)
 - notes/items/anthropic-com-engineering-claude-code-best-practices.md: a reviewer asked to find problems always finds something, and fixing every finding adds needless abstraction and tests for impossible cases; review the diff against the spec and skip style (vendor judgement, unmeasured)
 - notes/items/gh-godagoo-slopcheck-deslop.md: the erosion Stop hook always exits 0 and only reports, since a signal that halts work gets disabled (author's rationale, unmeasured)
-- notes/items/arxiv-org-abs-2411-07091.md: RevMate study argues for an acted-on rate per reviewer finding rather than a count of findings
 - notes/items/gh-anthropics-claude-code-security-review.md: a model security-review action treats alert fatigue, not detection, as the problem: most of its code cuts plausible but low-value findings (unmeasured)
 - notes/items/gh-kunchenguid-no-mistakes.md: no-mistakes' review prompt requires each finding to give a concrete sequence in intended usage, not a hypothetical path (unmeasured)
 
@@ -103,3 +102,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b58: refined with the testsmells.org catalogue; statement unchanged
 - 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
 - 2026-11-16 b60: refined with slopcheck-deslop; statement unchanged
+- 2026-11-16 f-b62: RevMate Implementations line removed (verifier b62, log 9513): the argued acted-on rate is the note author's inference, and the measured rate is already attached as generated-review-comments-rarely-published; statement unchanged

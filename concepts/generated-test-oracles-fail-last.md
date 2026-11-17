@@ -7,6 +7,7 @@ hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
   - {to: measure-checker-on-a-panel, type: supports, why: "a generated test can run cleanly yet assert a wrong expected value, so its quality has to be measured, not assumed from it passing"}
+  - {to: repaired-variants-as-differential-oracle, type: overlaps, why: "shared: the expected value is the weak point of model-generated tests; differs: that one takes the oracle from repaired variants that disagree with the program"}
 ---
 Model test generation works better as a pipeline (intent summary, repair, survivor feedback) than one prompt; the authors rank the summary first and survivor feedback last. Most unrepairable generated tests had wrong oracles.
 
@@ -16,3 +17,4 @@ Model test generation works better as a pipeline (intent summary, repair, surviv
 ## History
 - 2026-11-16 f-fix-b51: created (verifier fix-b51, logs 8305, 8307): the f-b50 store_gap said no idea covers how test-generation pipelines are built or where their oracles fail, which makes the outcome new; survivor-feedback-test-generation-scores and unrepairable-generated-tests-wrong-oracles restored and attached here
 - 2026-11-16 f-fix-b55: statement names the three parts the source ranks, intent summary first and survivor feedback last (verifier fix-b55, log 9019)
+- 2026-11-16 f-fix-b59: overlaps relation to the new repaired-variants-as-differential-oracle (verifier fix-b59, log 9672); statement unchanged
