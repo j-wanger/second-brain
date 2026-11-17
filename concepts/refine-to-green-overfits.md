@@ -18,6 +18,7 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - bound: notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md: harness loops suit output that is disposable or a mechanical translation a test can check (ports, performance search, security scans, research), not lasting code (opinion, unmeasured)
 - notes/items/arxiv-org-abs-2607-19653.md: a coverage-selected set serves speed in the inner loop and only the full suite run later is a soundness claim; selection goes blind where coverage cannot see, such as static files
 - +5 more: notes/items/gh-ace-agent-ace.md (retries until it matches ground truth; avoid, unmeasured); notes/items/arxiv-org-abs-2609-35841.md (planter retries fed the hidden verdict, unmeasured); notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md; notes/items/arxiv-org-abs-2507-16459.md; notes/items/arxiv-org-abs-2304-00385.md
+- notes/items/arxiv-org-abs-2608-16742.md: TDD-Agent's repository tests are never visible or runnable during work; they grade afterwards in a per-repo container
 
 ## History
 - 2026-11-16 b13: created from the SWE-bench test-overfitting study, as a child of self-correction-needs-external-signal (adds that the signal used to stop the loop cannot also judge it)
@@ -39,3 +40,6 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - 2026-11-16 m-b39: b40/b41 lane count line folded into the existing count line (+2 to +5, header shortened to '+5 more:' for room); statement unchanged
 - 2026-11-16 f-b40: entry from research-google-pubs-speculative-testing-at-google-with-transition-prediction removed (verifier b40, log 5738): TAP has no loop revising work until a test passes; statement unchanged
 - 2026-11-16 b49: Implementations line and ask-alternatives-after-plausible from ChatRepair; statement unchanged
+- 2026-11-16 b52: refined with TDD-Agent (hidden grading tests); statement unchanged
+- 2026-11-16 b52: built-agents-fit-dev-cases, more-visible-cases-no-better and builder-prompt-priors-moved-scores attached from AgentSWE; statement unchanged
+- 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged

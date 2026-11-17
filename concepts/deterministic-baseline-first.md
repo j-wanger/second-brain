@@ -116,3 +116,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 f-b39: refined with ctxlint loop detection, moved from mechanical-repeat-detection (verifier b39, log 5412); statement unchanged
 - 2026-11-16 f-b39: ctxlint loop-detection line taken back out (body at its 250-word cap); held instead as the technique flag-repeated-commands-in-transcripts; statement unchanged
 - 2026-11-16 b49: fixed-pipeline-matched-agents attached from Agentless; statement unchanged
+- 2026-11-16 b52: evidence attached from AgentSWE; statement unchanged

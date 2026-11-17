@@ -30,3 +30,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-16 b30: each-fixed-context-policy-fails (evidence+) attached from Context Language Models; statement unchanged
 - 2026-11-16 b31: refined with backpass; statement unchanged
 - 2026-11-16 b40: refined with Memory Tax; raw-rag-beat-memory-systems, memory-construction-lost-facts, memory-needs-more-retrieval-rounds and distilled-lessons-below-no-memory (evidence+) and experiential-memory-beat-raw-on-tau2 (evidence-) attached; statement unchanged (signed off; scoping it is left to the owner)
+- 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged

@@ -57,3 +57,5 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-16 f-b41: gh-resharma-contextcov entry marked the case to avoid (verifier b41, log 5704); statement unchanged
 - 2026-11-16 f-b41: arxiv-org-abs-2507-16459 entry removed after all: the body is at its 250-word cap, so the avoid gloss (guard read-only by prompt convention; avoid, inferred) cannot be added, and a bare path reads as an instance; statement unchanged
 - 2026-11-16 f-b41: gh-resharma-contextcov entry removed after all: the body is at its 250-word cap, so the avoid gloss (bypass variable printed to the agent; avoid, inferred) cannot be added, and a bare path reads as an instance; statement unchanged
+- 2026-11-16 b52: policy-file-alone-stopped-gpt-hacking (evidence-) attached; rewording proposed; statement unchanged
+- 2026-11-16 b52: evidence attached from Gungnir; statement unchanged

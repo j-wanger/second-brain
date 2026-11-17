@@ -159,3 +159,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b48: refined with Böckeler's harness-engineering article; statement unchanged
 - 2026-11-16 b48: refined with Böckeler's harness-engineering article (silent sensors); statement unchanged
 - 2026-11-16 b50: refined with MutGen (counted line); statement unchanged
+- 2026-11-16 b52: evidence attached from ParallACT; statement unchanged
+- 2026-11-16 b52: evidence attached from BOBA; statement unchanged

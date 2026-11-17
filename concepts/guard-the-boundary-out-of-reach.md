@@ -142,3 +142,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 f-b44: rulestack hook-edit offer and betterleaks --no-verify lines added (verifier b44, two missed items); statement unchanged
 - 2026-11-16 f-b45: ActPlane bypass line changed from a bound to the case to avoid (verifier b45, log 6563): a guard the agent can route around is the skippable check the idea warns against; statement unchanged
 - 2026-11-16 f-b46: git-filter-repo line marked skippable (verifier b46, log 6704): the same actor disables the refusal with --force; statement unchanged
+- 2026-11-16 b52: scope-check-on-diff-at-stop (technique) attached; statement unchanged

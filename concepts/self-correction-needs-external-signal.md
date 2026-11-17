@@ -57,3 +57,5 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-16 b49: Implementations line and six findings and techniques from Self-Debugging; statement unchanged
 - 2026-11-16 b49: child debug-from-runtime-facts created from LDB; statement unchanged
 - 2026-11-16 b50: refined with Meta's agentic program repair paper (counted line); test-feedback-after-edit-raised-repair attached; statement unchanged
+- 2026-11-16 b52: child revise-self-tests-or-code created from TDD-Agent; statement unchanged
+- 2026-11-16 b52: evidence attached from BOBA; statement unchanged

@@ -14,6 +14,8 @@ When several instruction files load into one context, state which wins on a conf
 - notes/items/docs-claude-com-en-docs-claude-code-memory.md: instruction files from several levels are concatenated without resolving conflicts, and the docs say the agent may pick one arbitrarily; an audit command looks for contradictory instructions (vendor statement, unmeasured; the case to avoid)
 - notes/items/gh-openclaw-openclaw.md: bootstrap files are sorted by a fixed rank map, each with a one-line role statement saying what overrides it (unmeasured)
 - notes/items/gh-anthropics-claude-code-issues-89733.md: a rule findable in context is not one obeyed, and a compaction summary saying a past agreement can outrank the live rule (a commenter's warning, unmeasured)
+- bound: notes/items/arxiv-org-abs-2610-30571.md: a code-wins sentence was tested only where the file is stale; in a planned migration, where the file is right and the code legacy, it may push agents the wrong way (untested)
+- notes/items/arxiv-org-abs-2610-38244.md: to depart from existing code, a rule states the new intent's priority and what it overrides; agents otherwise copy the code (rule harness-loaded, discovery untested)
 
 ## History
 - 2026-11-16 f-b31: created (verifier b31, logs 4039 and 4165): the b31 store_gap said no idea covers conflicting instructions; the Claude Code memory line moved here from memory-fit-for-use and the OpenClaw rank-order entry from content-keeps-its-trust-tier
@@ -21,3 +23,5 @@ When several instruction files load into one context, state which wins on a conf
 - 2026-11-16 b43: refined with ChromiumOS repohooks; statement unchanged
 - 2026-11-16 m-b43: History blocks from two lanes joined after the union merge; the other lane's line moved back up to its section
 - 2026-11-16 f-b43: repohooks line removed (verifier b43, log 6275): a lint hook's per-directory config never enters an agent's context; statement unchanged
+- 2026-11-16 b52: stale-file-beat-code, code-wins-sentence-fixed-stale-docs and report-each-doc-code-inconsistency attached, bound added, from the stale instruction files paper; widening proposed; statement unchanged
+- 2026-11-16 b52: refined with the precedent-or-intent paper; three findings attached; statement unchanged

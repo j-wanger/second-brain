@@ -93,3 +93,5 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 f-b41: refined with the personal-repo merge queue post, moved from approval-names-head-sha (verifier b41, log 5553); statement unchanged
 - 2026-11-16 f-m-b39: count line split back (verifier m-b39, log 6112): the 8 pre-lane entries under "+8 more like these", radicle and vitest as lane entries (public-inbox already removed by f-b40); the f-m-b35 rustc gloss restored; statement unchanged
 - 2026-11-16 b48: refined with the HN agentic-setup thread; statement unchanged
+- 2026-11-16 b52: evidence attached from AgentSWE; statement unchanged
+- 2026-11-16 b52: evidence attached from Cognition's multi-agents-working post; statement unchanged

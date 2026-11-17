@@ -23,6 +23,7 @@ When several agents work on one task, only one of them changes the work. Each ac
 - notes/items/eachlabs-ai-blog-we-timed-our-coding-agents-92-of-the-work-happened-before-code-.md: one writer behind a task lock, read-only exploration in parallel, a separate per-step verifier (unmeasured)
 - notes/items/gh-pre-commit-pre-commit.md: stash-and-restore drops a fixer's conflicting edits (avoid)
 - notes/items/news-ycombinator-com-item-id-50366117.md: an orchestrator runs planner, coder and reviewer, possibly on different vendors; the reviewer is read-only and each scope starts the coder fresh (unmeasured)
+- notes/items/cognition-com-blog-multi-agents-working.md: Cognition's 2026 follow-up keeps writes single-threaded; extra agents add judgment, such as review and advice, not actions (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from Cognition's multi-agent posts; no idea covered agents splitting one task; closest hub missing-information (each writer acts on a guess at the others' unstated choices); clean-context-reviewer-reports attached to independent-verifier
@@ -46,3 +47,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-16 b46: refined with pre-commit; statement unchanged
 - 2026-11-16 b48: refined with the HN agentic-setup thread (neal); statement unchanged
 - 2026-11-16 f-b46: pre-commit line removed (verifier b46, log 6750): a fixer and a person's unstaged changes are not agents, and a restore silently discarding edits is not several agents' choices conflicting; statement unchanged
+- 2026-11-16 b52: refined with Cognition's multi-agents-working post; statement unchanged

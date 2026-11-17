@@ -417,3 +417,7 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - flaky-results-mislead-agents: only deterministic checks may resume a builder; a pass on rerun goes to the flake record, never to the builder
 - zero-count-bounds-the-rate: close a known-bug flake line only with clean runs sized to its rate, or by counting main runs on that leg since the fix
 - orphan-scan-before-removal: a read-only reachability probe over the code map found 7 unreached modules; a basename git grep cleared 5 (children spawned by path, a config imported only by a test), leaving 2 stranded (Sensenmann study).
+- save-test-output-rerun-on-change: one builder preamble line: read a test's saved output again instead of re-running it; re-run only after code or environment changed
+- map-then-reuse-audit: builder preamble has the search-first half; add the end-of-build audit naming the existing helper each new function replaces, and count duplicate-helper findings before and after
+- scope-check-on-diff-at-stop: if code map and requirements tree stay tracked, put them on one fixed protected list checked on the lane diff in the builder-stop check and nana-land
+- grade-by-world-evidence: report checker does not accept a builder's own green run as evidence; require an independent run or named check output

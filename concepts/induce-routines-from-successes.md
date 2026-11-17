@@ -57,3 +57,5 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 b40: distilled-lessons-below-no-memory (evidence-) and experiential-memory-beat-raw-on-tau2 (evidence+) attached from Memory Tax; statement unchanged
 - 2026-11-16 b49: Implementations line and verified-code-skill-library from Voyager; statement unchanged
 - 2026-11-16 b50: refined with ReasoningBank (counted line); failure-lessons-mixed (evidence-) and short-titled-lesson-items (technique) attached; statement unchanged
+- 2026-11-16 b52: evidence attached from the cost-inefficient behaviours paper; statement unchanged
+- 2026-11-16 b52: evidence attached from Skill Dreaming; statement unchanged

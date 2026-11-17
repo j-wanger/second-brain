@@ -26,6 +26,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - notes/items/gh-bekirefeoglu-proof-of-green.md: a regex catalogue of test runners and a 533-line shell-edit parser are an arms race; a harness pinning a few commands avoids parsing (inferred)
 - notes/items/gh-mariomagdy-foreman.md: workers end with a fixed STATUS text line parsed by regex, the text format this idea replaces (the contrasting case; no failure reported; unmeasured)
 - notes/items/gh-mariomagdy-foreman.md: reviewer verdicts reach code through a field holding a model's reading of the report, not a parse of it (the case to avoid; unmeasured)
+- notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: notes between agents carry parseable sentinel markers in text for code to find, the text-format route this idea warns about (unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -76,3 +77,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 f-b39: line from mariozechner-at-posts-2025-11-30-pi-coding-agent.md removed (verifier b39, log 5504): pi has no verdict tool; the proposal is the note author's for a project, already an applies line; statement unchanged
 - 2026-11-16 b48: overlaps relation to separate-solving-from-formatting (Aider architect post); statement unchanged
 - 2026-11-16 f-b46: foreman STATUS line marked the contrasting case (verifier b46, log 6674): a regex-parsed status line is the text format the idea replaces; statement unchanged
+- 2026-11-16 b52: refined with the Cockroach Labs pipeline post; statement unchanged

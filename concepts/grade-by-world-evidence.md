@@ -32,6 +32,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/gh-failproofai-failproofai.md: failproofai's turn-end gates are plain git and gh checks: commit, push, PR, no conflicts and CI green before the agent may stop (unmeasured)
 - notes/items/heal-dev-benchmark.md: a referee re-runs every check instead of trusting the agent's report of its results (unmeasured)
 - notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: a formatter can change a file and still exit 0, so a check that reads only the exit status misses the change
+- notes/items/arxiv-org-abs-2610-14161.md: Gungnir: a green build or rising coverage does not show the generator can now produce a feature; acceptance is an LLM-free replay of that exact capability
+- notes/items/arxiv-org-abs-2611-02207.md: a builder report's 'tests passed' is not accepted as evidence; a claim needs an independent run or named hidden-check output (the note's inference)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -129,3 +131,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b48: refined with the pydevtools pre-commit bypass guide; statement unchanged
 - 2026-11-16 b50: refined with Agentic Rubrics (counted line); statement unchanged
 - 2026-11-16 f-b43: 2610-28683 line removed (verifier b43, log 6203): the same item is the attached technique recompute-merge-control-from-platform; statement unchanged
+- 2026-11-16 b52: hash-test-files-to-detect-tampering (technique) attached; statement unchanged
+- 2026-11-16 b52: evidence attached from AgentSWE; statement unchanged
+- 2026-11-16 b52: refined with Gungnir; witness-replay-acceptance (technique) attached; statement unchanged
+- 2026-11-16 b52: refined with BOBA; green-local-run-barely-predicted-correct attached; statement unchanged
+- 2026-11-16 b52: evidence attached from the Cockroach Labs pipeline post; statement unchanged

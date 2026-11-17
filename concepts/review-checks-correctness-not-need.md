@@ -13,8 +13,12 @@ Model reviewers and gates check whether code is correct, not whether it should e
 
 ## Implementations
 - notes/items/matthiasnehlsen-substack-com-p-13671-lines-deleted.md: four AI reviewers and gates passed every PR of an agent-built tool whose premise was wrong; it was deleted when an upstream change forced a rewrite
+- notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: a separate reviewer agent hunts for faults in the plan before any code; plan rejections are under 10% but the authors call them the most valuable reviews (unmeasured)
+- notes/items/cognition-com-blog-multi-agents-working.md: the coding agent filters reviewer findings against the user's instructions and earlier decisions, which the post says stops looping, disobeying the user and out-of-scope work (unmeasured, prompts unpublished)
 
 ## History
 - 2026-11-16 b12: created from the 13,671-lines-deleted post; no idea says review misses need (independent-verifier covers who checks, not what)
 - 2026-11-16 f-b12: statement scoped to model reviewers and gates (verifier b12: the source shows only AI reviewers and gates missing the premise and calls questioning it the human's job, so 'human or model' was unsupported); plan-time premise check kept
 - 2026-11-16 b44: plan-sanity-gate-polished-false-premises and plan-time-design-review-fewer-rounds (evidence+) attached from Claude Code issue 78346; statement unchanged
+- 2026-11-16 b52: refined with the Cockroach Labs pipeline post; statement unchanged
+- 2026-11-16 b52: refined with Cognition's multi-agents-working post; statement unchanged

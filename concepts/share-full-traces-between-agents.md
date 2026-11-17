@@ -20,6 +20,7 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - notes/items/gh-stanford-iris-lab-meta-harness.md: the optimizer skill forbids delegating to subagents because "constraints get lost" (unmeasured)
 - bound: notes/items/anthropic-com-engineering-multi-agent-research-system.md: the lead sends each subagent a structured brief, not its trace; vague briefs caused duplicated work (unmeasured)
 - notes/items/anthropic-com-engineering-multi-agent-research-system.md: subagents write artifacts to a filesystem and pass back references, so the lead never relays retold content (unmeasured)
+- notes/items/cognition-com-blog-multi-agents-working.md: manager agents without codebase context are over-prescriptive and assume children share their state, and children do not report back unless told to (vendor observation, unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from Cognition's multi-agent posts (verifier b9: trace sharing is a separate claim from single-writer-agents); the trace-sharing Implementations line and the clean-context bound moved here from single-writer-agents
@@ -30,3 +31,5 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-16 b27: refined with SessionFarmer; statement unchanged
 - 2026-11-16 b32: refined with the Meta-Harness repo; statement unchanged
 - 2026-11-16 b41: bounded with Anthropic's multi-agent research post (structured brief, and artifacts passed by reference); delegation-sufficiency-check (technique) attached; statement unchanged
+- 2026-11-16 b52: prior-edit-history-doubled-overwrites (evidence-) attached from ParallACT; separate requests, so outside the statement's one-task scope; statement unchanged
+- 2026-11-16 b52: refined with Cognition's multi-agents-working post; advisor-gets-forked-context attached; statement unchanged

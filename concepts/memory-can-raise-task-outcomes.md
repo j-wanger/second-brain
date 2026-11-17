@@ -17,3 +17,5 @@ Memory an agent keeps across sessions can raise its task outcomes, not only its 
 
 ## History
 - 2026-11-16 f-b31: created (verifier b31, log 4043): the b31 store_gap said no idea covers a whole-system memory gain; cited-memory-raised-merge-rate moved here from note-is-a-bet
+- 2026-11-16 b52: evidence attached from Skill Dreaming; statement unchanged
+- 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged

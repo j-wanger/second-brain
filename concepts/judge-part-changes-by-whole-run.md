@@ -28,3 +28,4 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - 2026-11-16 b44: hook-cost-per-firing (evidence+) attached from the rulestack post; statement unchanged
 - 2026-11-16 b44: agent-time-mostly-local-work, tests-dominate-agent-session-time (evidence+) and bucket-agent-time-from-logs (technique) attached from the each::labs post; statement unchanged
 - 2026-11-16 b48: refined with a note on the BBC Worldwide lean case study; statement unchanged
+- 2026-11-16 b52: codegraph-cut-reads-raised-cost and skipped-waste-saved-its-reasoning-too attached; statement unchanged

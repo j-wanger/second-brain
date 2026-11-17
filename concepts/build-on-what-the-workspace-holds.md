@@ -17,6 +17,7 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - notes/items/builders-ramp-com-post-why-we-built-our-background-agent.md: the agent reads its own harness's source to learn how it behaves rather than guess (unmeasured)
 - notes/items/arxiv-org-abs-2607-03316.md: give a reviewer open issues and the known-bug file so it stops raising redundant and out-of-scope findings (inferred, untested)
 - notes/items/arxiv-org-abs-2510-18270.md: TestPrune hands the agent existing tests as usage examples, since models edit a test better than they write one (unmeasured)
+- notes/items/arxiv-org-abs-2609-36730.md: LibraryDesignBench: agents building on other agents' code tend to rewrite what exists, so codebases grow; the benchmark asks whether a designed library gets reused
 
 ## History
 - 2026-11-16 b9: created from Req2Test-Bench; no existing idea prescribes using information already in reach (abstain-when-unsupported covers information never given); fixture-grounded-setup, workspace-held-missing-information and own-prior-tests-raise-retry attached
@@ -30,3 +31,5 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - 2026-11-16 b34: Implementations line from the Ramp background agent post; statement unchanged
 - 2026-11-16 b42: refined with the review-comment reply study; statement unchanged
 - 2026-11-16 b50: refined with TestPrune; issue-test-subset-by-set-cover (technique) attached; statement unchanged
+- 2026-11-16 b52: refined with LibraryDesignBench; four evidence items attached; statement unchanged
+- 2026-11-16 b52: four findings attached from the precedent-or-intent paper; statement unchanged

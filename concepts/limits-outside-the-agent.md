@@ -30,6 +30,8 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/gh-prateekmedia-pi-hooks.md: a diagnostics hook re-wakes the agent after every run that touched a file, with no loop cap (the case to avoid; inferred from code)
 - notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: an exit-2 Stop hook on a check that stays red, with no loop guard, can trap the agent (inferred; the case to avoid)
 - notes/items/openhands-dev-blog-20260506-the-verification-stack.md: a 420-line prompt with no script tells the agent it is the orchestration loop; polling cadence and stop rules belong in a script (the case to avoid)
+- notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: a scheduled supervisor reruns stuck stages every 30 minutes, and a separate role locks down the workflow if main breaks (unmeasured)
+- notes/items/cognition-com-blog-multi-agents-working.md: bot-to-bot autofix can loop forever; the guards are an allowlist and a per-PR spend limit, not judgment (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -97,3 +99,5 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b48: refined with OpenHands' verification-stack post; statement unchanged
 - 2026-11-16 f-b43: Cursor line marked as an instruction rule, the case to avoid (verifier b43, log 6334): the wrapper and timeout are rules in AGENTS.md the agent can skip; statement unchanged
 - 2026-11-16 f-b46: foreman round-cap line marked as held only in skill text (verifier b46, log 6680); statement unchanged
+- 2026-11-16 b52: refined with the Cockroach Labs pipeline post; review-loop-round-cap attached; statement unchanged
+- 2026-11-16 b52: refined with Cognition's multi-agents-working post; statement unchanged

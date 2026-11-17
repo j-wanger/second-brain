@@ -47,3 +47,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-16 b43: evidence attached from the Claude Code hooks reference; statement unchanged
 - 2026-11-16 b45: Implementations line from dotnet Build Analysis Known Issues; statement unchanged
 - 2026-11-16 b50: refined with MAST (counted line); statement unchanged; mast-failure-mode-shares and annotator agreement attached
+- 2026-11-16 b52: evidence attached from the cost-inefficient behaviours paper; statement unchanged

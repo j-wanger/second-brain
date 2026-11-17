@@ -93,3 +93,6 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 f-m-b39: count line header restored to "+15 more like these" (verifier m-b39, log 6139): no lane b39-b42 added to it, so nothing was merged; statement unchanged
 - 2026-11-16 b50: refined with MutGen (counted line); statement unchanged
+- 2026-11-16 b52: evidence attached from the cost-inefficient behaviours paper; statement unchanged
+- 2026-11-16 b52: evidence attached from LibraryDesignBench; statement unchanged
+- 2026-11-16 b52: evidence attached from AgentSWE; statement unchanged

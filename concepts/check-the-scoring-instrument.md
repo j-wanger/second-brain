@@ -154,3 +154,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b46: refined with tool-gate-hook; statement unchanged
 - 2026-11-16 f-b42: judges-weakest-on-owner-field (evidence+) attached, moved from deterministic-baseline-first (verifier b42, log 5949); statement unchanged
 - 2026-11-16 f-b42: judge-added-disagreement-over-oracle (evidence+) attached, moved from deterministic-baseline-first (verifier b42, log 5869); statement unchanged
+- 2026-11-16 b52: evidence attached from LibraryDesignBench; statement unchanged
+- 2026-11-16 b52: evidence attached from Gungnir; statement unchanged
+- 2026-11-16 b52: grader-self-test-on-original-repo (technique) attached; statement unchanged
+- 2026-11-16 b52: evidence attached from Foresight-SWE; statement unchanged

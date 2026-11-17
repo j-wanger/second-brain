@@ -28,3 +28,4 @@ An agent that conditions on its own earlier output before anything has checked i
 - 2026-11-16 f-b42: 2609-17930 line removed (verifier b42, log 5969): it restated first-mistake-sticks, already attached; statement unchanged
 - 2026-11-16 b48: refined with Aider's architect/editor post; statement unchanged
 - 2026-11-16 b50: refined with the Debugging Decay Index paper; fresh-start-helped-weak-models (evidence+) and fresh-start-at-decay-point (technique) attached; statement unchanged
+- 2026-11-16 b52: four findings and own-work-vs-inherited-failures (technique) attached from BOBA, a controlled test of the cause; rewording proposed; statement unchanged

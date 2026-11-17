@@ -21,3 +21,4 @@ Score how many correction rounds an agent needs before it succeeds (first try, w
 - 2026-11-16 b12: retry-with-test-output-gain (evidence+) attached; statement unchanged
 - 2026-11-16 b43: evidence attached from the Claude Code team's code review post; statement unchanged
 - 2026-11-16 b44: slow-lanes-had-more-build-starts (evidence+) attached from the Meta code review note; statement unchanged
+- 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged

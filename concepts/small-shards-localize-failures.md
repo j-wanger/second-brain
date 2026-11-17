@@ -19,6 +19,7 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - notes/items/ona-com-stories-knip-automation.md: hand-run bulk dead-code cleanups gave big changes that were risky, slow to review and went stale; one finding per automated change replaced them (unmeasured)
 - notes/items/uber-com-us-en-blog-ai-code-cleanup.md: any failed check abandons the generated change before a person sees it, rather than patching it (unmeasured)
 - notes/items/doi-org-10-1145-3302424-3303970.md: batching many changes into one CI run fails more as batches grow and needs someone to split failing batches (unmeasured in the note)
+- notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: changes estimated over 1,000 lines, tests included, are split recursively into sub-issues with a dependency graph (unmeasured)
 
 ## History
 - 2026-11-16 b12: created from Sourcegraph's large-scale changes post (Google SWE book ch. 22); no idea covers splitting one change to attribute failures
@@ -37,3 +38,4 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - 2026-11-16 f-b40: bound line from ona-com-stories-knip-automation removed (verifier b40, log 5722): the bound is the note author's inference about a project's lane costs, held as an applies line; statement unchanged
 - 2026-11-16 f-b40: bound line from tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck removed (verifier b40, log 5796): the scale bound is drawn from a project's landing rate, inferred; the post states no threshold; statement unchanged
 - 2026-11-16 f-b45: Google eng-practices line removed (verifier b45, log 6604): the small-change rule serves review size, not failure attribution; statement unchanged
+- 2026-11-16 b52: refined with the Cockroach Labs pipeline post; statement unchanged

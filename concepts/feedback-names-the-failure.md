@@ -92,3 +92,7 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b48: refined with Google's Flakiness Debugger paper; statement unchanged
 - 2026-11-16 b48: refined with Google's Flakiness Debugger paper (flake type in words); statement unchanged
 - 2026-11-16 b49: Implementations line, repair-feedback-loop-more-fixes, repair-feedback-format-ablation, dynamic-repair-feedback and one-failing-test-in-prompt from ChatRepair; statement unchanged
+- 2026-11-16 b52: named-requirement-still-violated (evidence-) attached from AgentSWE; statement unchanged
+- 2026-11-16 b52: evidence attached from Gungnir; statement unchanged
+- 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged
+- 2026-11-16 b52: evidence attached from BOBA; statement unchanged
