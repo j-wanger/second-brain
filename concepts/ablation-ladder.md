@@ -51,6 +51,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - sources/repos/OpenHands__benchmarks.md: the SkillsBench runner copies task skills to every framework's skill lookup path and records the flag in run metadata, so each result is marked as a skills arm (unmeasured)
 - sources/repos/QoderAI__better-harness.md: skill evaluation holds task, model, tools and permissions fixed and runs no skill, current and candidate arms, tracking time, tokens and side effects so a gain from more resources shows (unmeasured)
 - sources/repos/RealLcz__MGM.md: the baseline self-improvement strategy is kept on the same task-grounded diagnosis path as the new ones, not special failure-type prompts, so the comparison isolates the strategy (unmeasured)
+- sources/repos/SYSUSELab__RepoNorm.md: RepoNorm's knowledge arms also replace the system and instance prompt templates with a workflow asking for tests and docs, while the baselines keep defaults, so part of the gain may be prompt (the case to avoid)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -172,3 +173,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 f-b95: frozen-outcome-predictions detached (verifier b95, log 13972): it scores no ladder; statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b103: refined with the MGM repo study; statement unchanged
+- 2026-11-17 b104: refined with the RepoNorm repo study; statement unchanged

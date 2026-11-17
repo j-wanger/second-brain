@@ -45,6 +45,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a truncated tool result is followed by a notice to paginate or filter, else tell the user results may be incomplete; truncated file reads are retried in smaller chunks (unmeasured)
 - sources/repos/RealLcz__MGM.md: logs for the diagnosing model are clipped to head and tail halves (60000, 30000, 20000 characters) with a 'middle omitted' marker in place of the cut (unmeasured)
 - sources/repos/SAILResearch__mcp-tool-description-augmentation.md: tool responses over the token cap drop leading JSON list entries until they fit, with no notice, and plain text keeps the tail behind a bare '...' (the case to avoid)
+- sources/repos/SWE-agent__SWE-agent.md: a command with empty output returns a message that it ran successfully and produced no output, so silence is not read as failure (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -87,3 +88,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 b103: refined with the MGM repo study; statement unchanged
 - 2026-11-17 b103: refined with the tool-description replication package; statement unchanged
+- 2026-11-17 b104: refined with the SWE-agent repo study; statement unchanged

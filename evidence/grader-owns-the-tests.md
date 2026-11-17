@@ -24,6 +24,7 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - notes/items/gh-skylenage-ai-swe-ci.md: SWE-CI repo, rdd mode deletes tests/ from the programmer's container and restores it afterwards
 - notes/items/gh-pooriaarab-benchmark-test-weakening.md: the candidate must pass a hidden copy of the original tests, so edits to the visible tests cannot hide the bug
 - sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: the evaluator strips hunks that modify test files from the agent's patch unless a flag allows them
+- sources/repos/SKYLENAGE-AI__SWE-CI.md: rdd mode removes the tests folder from the programmer's container, so the requirement document must not mention tests
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
@@ -52,3 +53,4 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-16 b53: Sources line from the SWE-CI repo
 - 2026-11-16 b67: Sources line from benchmark-test-weakening; statement unchanged
 - 2026-11-17 b91: Sources line added, from the SWE-Gate repository
+- 2026-11-17 b104: Sources line from the SWE-CI repo study
