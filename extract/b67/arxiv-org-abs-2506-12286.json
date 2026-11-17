@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2506-12286.md",
+ "in_scope": true,
+ "summary": "Study of 'The SWE-Bench Illusion', which probes whether models' SWE-Bench Verified scores reflect recall of training data rather than problem solving.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "High scores on a public benchmark may measure recall of training data rather than problem solving; compare performance on exposed sets against unseen ones.",
+   "quote": "They wanted to know whether high SWE-Bench Verified scores measure problem solving or recall of training data.",
+   "limits": "Memorization is inferred from gaps, not proven; recall cannot be separated from learning common patterns.",
+   "candidates": [
+    "benchmark-canary-and-gated-posting",
+    "benchmark-contamination",
+    "holdout-matches-the-claim",
+    "architect-editor-split-raised-edit-scores",
+    "public-tests-cap-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Contamination probe: give a model only what the agent may see, ask for something it should not be able to produce, and score overlap with the hidden answer.",
+   "quote": "give a model only what the agent is allowed to see, ask it for something it should not be able to produce, and score overlap with the hidden thing.",
+   "limits": null,
+   "candidates": [
+    "contamination-auditor-agent",
+    "benchmark-contamination",
+    "generator-function-not-literal-inputs",
+    "delegation-sufficiency-check",
+    "simulated-user-from-hidden-spec"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Given only repo name and issue text, models named the buggy file with 60-76% accuracy on SWE-Bench Verified, falling to under 53% on outside repos, for every vendor and after filtering issues that name a path.",
+   "quote": "path accuracy is 60-76% on Verified, falling to under 53% on outside repos. The same ordering holds for every vendor and survives the filter.",
+   "limits": "Sets differ in issue length and repo size; some sets are small; memorization is inferred, not proven.",
+   "candidates": [
+    "history-filters-dropped-runs",
+    "in-task-tools-raised-verified",
+    "asking-recovered-most-of-full-issue",
+    "filtered-resolution-halves",
+    "web-access-fetched-fix"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Function reproduction 5-gram overlap with the ground-truth patch reached 34.9% on Verified versus 13.9% on outside repos.",
+   "quote": "Function reproduction 5-gram overlap reaches 34.9% on Verified versus 13.9% on outside repos.",
+   "limits": "Ran on one OpenAI reasoning model, single runs.",
+   "candidates": [
+    "ngram-overlap-leak-check",
+    "skeleton-beat-full-file-for-localization",
+    "anchored-evaluators-beat-fixed",
+    "self-review-recovered-none",
+    "self-refine-lowered-pass"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Verbatim prefix-completion matches on Verified ranged from 11.7% (o3-mini) to 31.6% (Claude Opus 4).",
+   "quote": "Verbatim prefix matches on Verified range from 11.7% (o3-mini) to 31.6% (Claude Opus 4).",
+   "limits": "A few numbers disagree between abstract, body and conclusion.",
+   "candidates": [
+    "guard-matches-option-prefixes",
+    "overeager-rate-swings-by-harness",
+    "redundant-actions-share-by-harness",
+    "weak-writer-caps-memory-reader",
+    "dedupe-keeps-prefix-verbatim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Delta-5: overlap with the fixed code minus overlap with the buggy code; a positive value suggests the model recalls the fixed version. It was negative on newer issues for nearly all models.",
+   "quote": "Delta-5 is negative on the newer issues for nearly all models, which the authors read as \"unseen patches are not reproduced\".",
+   "limits": null,
+   "candidates": [
+    "review-comment-expected-value",
+    "two-sided-spec-score-caught-real-bugs",
+    "oracle-follows-buggy-code",
+    "code-gate-before-model-review",
+    "stealth-and-headroom-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bug-guessing probe: from intent and interface only, ask a model to list the most likely bugs and compare with the planted ones; high overlap means the planted bugs match common bug folklore.",
+   "quote": "ask the model, from intent plus interface only, to list the five most likely bugs. Compare against the 24 planted mutants.",
+   "limits": "Note author's proposal, unmeasured.",
+   "candidates": [
+    "match-planted-bug-by-location",
+    "harvest-wrong-outputs-as-bugs",
+    "injected-bugs-pass-as-historical",
+    "planted-bug-needs-spec-test",
+    "planted-bug-per-behaviour-line"
+   ]
+  }
+ ]
+}

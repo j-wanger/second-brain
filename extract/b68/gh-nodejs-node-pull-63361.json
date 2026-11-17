@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/gh-nodejs-node-pull-63361.md",
+ "in_scope": true,
+ "summary": "Study of a Node.js PR that deflaked a watch-mode inspector test by waiting on the child's stdout readiness line instead of timers.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Deflake a timing race: arm the listener, then act, then wait on a signal emitted after the needed state, inside a deadline that names the signal.",
+   "quote": "arm the listener, then act, then wait on a signal emitted after the state you need, inside a deadline that names the signal.",
+   "limits": null,
+   "candidates": [
+    "wait-on-the-condition-not-time",
+    "recheck-cancel-at-acceptance",
+    "no-unbounded-waits-unattended",
+    "tool-output-names-next-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One Node test needed four fixes (2022-10, 2022-12, 2023-04, 2026-05); the 2022 retry-style interval deflake itself caused the later race.",
+   "quote": "The 2022 interval was a retry-style deflake, and it caused the 2026 race.",
+   "limits": "One test's history; the fix was validated only by local passes.",
+   "candidates": [
+    "caused-defects-never-deferred",
+    "label-known-and-new-flakes",
+    "retry-missed-persistent-hold",
+    "self-inflicted-retry-failures"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "After the second fix for one failure, plan a class fix; retry loops are a poor deflake because they can create new races.",
+   "quote": "This backs the seat line \"after the second fix for one failure, plan a class fix\". It also argues against retry loops as a deflake.",
+   "limits": null,
+   "candidates": [
+    "three-cause-targeted-retries",
+    "retry-matched-failure-first-attempt-only",
+    "judge-excused-retry-loops",
+    "isolate-retries-in-a-fresh-worker"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A readiness wait with no deadline turns a flake into a silent hang with no named cause.",
+   "quote": "It turns a flake into a silent 120 s hang.",
+   "limits": null,
+   "candidates": [
+    "async-wait-leads-flake-causes",
+    "no-unbounded-waits-unattended",
+    "one-flake-ticket-per-build-target",
+    "explicit-stop-tools-with-goal-id"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "'Passes locally' or CI re-runs cannot prove a deflake; a slowed or repeated run on the failing system is better proof.",
+   "quote": "A slowed or repeated run on the failing system is the better proof.",
+   "limits": null,
+   "candidates": [
+    "prove-flake-fix-with-forcing-delay",
+    "configured-model-not-proof",
+    "generated-test-filter-chain",
+    "two-se-gate-passes-real-drops"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not sweep or lint every fixed sleep preventively; rule on one only after a real-run failure.",
+   "quote": "The rulings need a real-run failure first.",
+   "limits": null,
+   "candidates": [
+    "confirm-job-output-exists",
+    "lint-feedback-hurt-open-models",
+    "lint-message-names-the-fix",
+    "bounded-jittered-retry"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prefer a line or file the code already writes as a test readiness signal over new production code that exists only to emit one.",
+   "quote": "New production code that exists only to emit a test signal. A line or file the code already writes is better.",
+   "limits": null,
+   "candidates": [
+    "checkpoint-at-milestones",
+    "canary-line-made-file-look-injected",
+    "atomic-checked-edit-blocks",
+    "repo-explored-rubric-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In a harness, wait for a container's ready line rather than a fixed sleep before probes run.",
+   "quote": "wait for a container's ready line, not a fixed sleep, before probes run.",
+   "limits": null,
+   "candidates": [
+    "wait-on-the-condition-not-time",
+    "flake-fixes-add-condition-waits",
+    "review-loop-score-verdict-round-cap",
+    "timeout-as-normal-result"
+   ]
+  }
+ ],
+ "none_reason": null
+}

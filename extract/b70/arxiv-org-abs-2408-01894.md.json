@@ -1,0 +1,57 @@
+{
+ "source": "notes/items/arxiv-org-abs-2408-01894.md",
+ "in_scope": true,
+ "summary": "Study note on AutoE2E, an LLM-driven crawler that infers user features to generate feature-level end-to-end tests, with a deterministic regex-grammar feature-coverage benchmark (E2EBench).",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Generated end-to-end tests should each exercise one whole user feature: an ordered chain of essential operations ending in a visible outcome, as human testers write them.",
+   "quote": "A feature is an ordered chain of essential operations that ends in a visible outcome. Feature coverage is the share of ground-truth features that some test exercises.",
+   "limits": null,
+   "candidates": [
+    "assert-weakest-guaranteed-property",
+    "hidden-tests-drive-fault-hook",
+    "clarify-with-a-concrete-test",
+    "shortcut-taxonomy-audit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score test traceability deterministically: instrument components to log IDs, write a regex grammar over those IDs per feature, and match each test's logged step string against the grammars.",
+   "quote": "Each feature is a hand-written regex over those IDs, for example `c2(c4|c3c12)(t15|t16|t17|t18|t19)+c31` for \"add owner\". `coverage.py` matches each test's logged step string against these regexes.",
+   "limits": "Hand grammars are subjective; only two of eight grammar files ship.",
+   "candidates": [
+    "trace-behaviour-features",
+    "spec-audit-changed-a-sixth-of-features",
+    "trace-judge-agreement-85-percent",
+    "judge-matches-code-scores"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "AutoE2E reached mean feature coverage 79%, precision 0.55 and F1 0.62 on eight apps, versus 12% for Crawljax and 9.5% for BrowserGym.",
+   "quote": "Mean feature coverage is 79%, precision 0.55 and F1 0.62. Crawljax reaches 12% and BrowserGym 9.5%. The authors did not measure bug detection or repeat runs.",
+   "limits": "No bug detection or repeat runs measured; baselines not built for this task; paper and code disagree on p.",
+   "candidates": [
+    "trace-behaviour-features",
+    "coverage-then-selection",
+    "criteria-barely-beat-random-on-llm-bugs",
+    "coverup-later-prompt-successes",
+    "generated-test-oracles-fail-last"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Coverage of features or clauses is not fault detection: a test can exercise every step and assert nothing, so keep fault-detection (mutant kill) as the primary test score.",
+   "quote": "Feature coverage is not fault detection. A test can exercise every clause and assert nothing.",
+   "limits": "Note's judgment; unmeasured.",
+   "candidates": [
+    "mutation-score-beats-coverage-on-real-faults",
+    "assert-removal-moved-mutation-not-coverage",
+    "criteria-barely-beat-random-on-llm-bugs",
+    "self-test-quality-rose-over-iterations"
+   ]
+  }
+ ],
+ "none_reason": null
+}

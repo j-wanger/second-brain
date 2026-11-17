@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/gh-leaplabthu-absolute-zero-reasoner.md",
+ "in_scope": true,
+ "summary": "A repo study of Absolute Zero Reasoner, a self-play RL system where one model proposes and solves code tasks verified only by an executor.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Reward a task proposer by learnability: 1 minus the solver's solve rate over 8 samples, with zero for tasks solved never or always and for invalid tasks, so only sometimes-solved tasks score.",
+   "quote": "So only tasks the solver sometimes but not always solves earn positive reward.",
+   "limits": null,
+   "candidates": [
+    "first-run-is-the-score",
+    "exploits-start-mid-run",
+    "deletion-contract-check",
+    "heartbeat-hang-limit-scaled-to-job",
+    "message-ledger-before-delivery"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit an evaluation item set by catch or solve rate across runs and flag items stuck at 0% or 100%, which carry no selection signal (as AZR's non_extremes filter keeps solve rate strictly between 0 and 1).",
+   "quote": "A mutant that every variant catches, or no variant catches, carries no selection signal.",
+   "limits": "Proposed; needs several generations of data first. AZR's shipped default is `all`, not the filter.",
+   "candidates": [
+    "agent-passes-often-carry-no-bug-signal",
+    "pass-fail-pass-across-main-commits",
+    "surprising-pass-trigger",
+    "label-gaps-by-outcomes-over-trials",
+    "carry-forward-hidden-grading"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate model-proposed tasks deterministically: must parse, must not import nondeterministic modules (AST ban), must run without error, and must give the same output when run twice.",
+   "quote": "the code must parse (`ast.parse`), must not import banned modules",
+   "limits": null,
+   "candidates": [
+    "polarity-and-determinism-gate",
+    "repeat-and-shuffle-suite",
+    "validity-gate-before-scoring",
+    "code-review-missed-hollow-deliveries",
+    "input-scale-validity-ceiling"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each agent-written test twice against the same correct implementation; a test with differing results is flaky and should score zero, not count as a catch.",
+   "quote": "A test that gives different results across two runs against the same correct implementation is flaky and should score zero, not count as a catch.",
+   "limits": null,
+   "candidates": [
+    "repeat-runs-cut-unknown-mutants",
+    "most-flakes-never-fail-twice",
+    "red-twice-same-commit-label",
+    "claimed-flake-fixes-often-inadequate",
+    "check-new-tests-for-flakiness"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An AST import ban is not a sandbox; containment belongs at the isolation layer (containers), since a determined program can evade the ban.",
+   "quote": "The executor is not a sandbox. It is a Python process with an AST import ban list, which a determined program can evade.",
+   "limits": null,
+   "candidates": [
+    "probe-isolation-with-real-connect",
+    "isolation-probe-controls",
+    "probe-reads-back-isolation-settings",
+    "environment-reference-hash",
+    "leak-inflation-model-specific"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not let a self-proposed curriculum generate the grading set: it moves the target across generations and invites proposer and solver to agree on easy patterns.",
+   "quote": "A self-proposed curriculum moves the target and invites the proposer and solver to agree on easy patterns.",
+   "limits": null,
+   "candidates": [
+    "fixed-plus-fresh-iteration-set",
+    "agent-refined-tools-beat-hand-written",
+    "anchor-gated-evaluator-replacement",
+    "acceptance-rate-depends-on-review-ui",
+    "validation-overstates-held-out-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Answers for proposed tasks are produced by executing the program, never by the model, and induction tasks hold back hidden inputs to score the solver's program.",
+   "quote": "The executor runs it to get the gold output, so the answer is made by execution, never by the model.",
+   "limits": null,
+   "candidates": [
+    "execution-beat-judge-for-spec-search",
+    "generated-task-solvable-gate",
+    "location-rubric-penalised-reference",
+    "shift-ground-truth-and-retest",
+    "label-free-playbook-gains-vanished"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "AZR conditions new proposals on sampled past valid tasks as references, a running curriculum; its diversity and complexity bonuses ship disabled.",
+   "quote": "New proposals are conditioned on sampled past entries as references (`include_references: True`), which acts as a running curriculum.",
+   "limits": "Unmeasured here; the note says past memories did not help builders in the owner's evidence.",
+   "candidates": [
+    "reviewer-verdicts-as-generator-examples",
+    "examples-raised-adoption-definitions-raised-appreciation",
+    "related-tasks-from-cross-references",
+    "hacks-spread-by-references-and-plans",
+    "failure-count-curriculum-hurt"
+   ]
+  }
+ ]
+}

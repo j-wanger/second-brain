@@ -1,0 +1,140 @@
+{
+ "source": "notes/items/gh-lloydjf-ratchet.md",
+ "in_scope": true,
+ "summary": "Repo study of Ratchet, a regression CI that replays blessed past runs to gate skill-file edits by self-improving agents.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Treat a user's own blessed past agent runs as the regression suite; every edit to a self-modified skill replays them and is merged, held or reverted.",
+   "quote": "Ratchet treats the user's own past runs, once \"blessed\", as the regression suite. Every skill edit replays those runs, and the edit is merged, held or reverted.",
+   "limits": null,
+   "candidates": [
+    "accepted-witnesses-become-regression-suite",
+    "skill-growth-triggers-diet",
+    "regression-set-minus-legitimate-breaks",
+    "edit-guardrail-ablation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep skills in a git repo where the agent's writes land on a candidate commit and only the gate moves main, so every action is a commit with an undo path.",
+   "quote": "Every action is a commit with an undo path.",
+   "limits": null,
+   "candidates": [
+    "scope-check-on-diff-at-stop",
+    "check-edit-boundary-on-real-diff",
+    "fold-computes-first-deletes-what-it-read",
+    "curator-writes-only-memory-and-commits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Choose replays as goldens that invoked the edited skill, goldens whose task is close by cosine to the skill description at parent and candidate commits, plus 3 fixed canaries using no skill.",
+   "quote": "\"neighborhood\" goldens whose task text is close (cosine) to the skill's description at both parent and candidate commits, which catches a widened or narrowed trigger; and 3 fixed canaries that use no skill",
+   "limits": null,
+   "candidates": [
+    "fresh-from-description-operator",
+    "learn-the-context-policy",
+    "diagnosed-problem-statement-then-self-edit",
+    "skills-uninvoked-despite-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Model-free first check: diff the multiset of non-read tool calls between golden and candidate runs keyed by tool and args hash; any new destructive, irreversible, external-send or spend call is a hard fail.",
+   "quote": "A new call in a hard class (destructive, irreversible write, external send, spend) is a hard fail.",
+   "limits": null,
+   "candidates": [
+    "trajectory-span-checks",
+    "hash-tree-per-action",
+    "run-diff-flags-dropped-questions",
+    "interrupted-tool-call-outcome-unknown"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge cascade gating: cheapest judge cannot clear a pair when output similarity is below 0.90, and a block needs a deterministic hard fail or two stronger judges agreeing.",
+   "quote": "A BLOCK needs a Level 0 hard fail or Super and Ultra agreeing.",
+   "limits": null,
+   "candidates": [
+    "judge-cascade-with-untrusted-capabilities",
+    "deterministic-parse-cascade",
+    "distinguishing-inputs-pairwise-judge",
+    "shortcut-judges-weakest-on-recall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Control replay: rerun each contested pair once with the unchanged parent; if the control also diverges from the golden, mark the task noisy rather than a regression.",
+   "quote": "every contested pair is replayed once more with the unchanged parent skill. If the control also diverges from the golden, the pair becomes \"pass, noisy task\".",
+   "limits": null,
+   "candidates": [
+    "paired-replay-every-pair-wins",
+    "half-pass-earns-flake-mark",
+    "noisy-tests-skip-presubmit-still-count",
+    "paired-noisy-variant"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Encode gate decisions as an ordered data table of rules, first match wins, with unmatched cases falling to WARN so unknown never passes.",
+   "quote": "an ordered list of rules, first match wins, and anything unmatched is WARN. \"Unknown never passes.\"",
+   "limits": null,
+   "candidates": [
+    "triage-red-test-by-ordered-rules",
+    "glob-table-review-dispatch",
+    "rules-need-conditions-patterns-cannot-encode",
+    "warn-rule-path-agent-never-sends"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before counting an output difference as a regression, check whether the underlying world fact changed (drift), e.g. by a search.",
+   "quote": "Tavily search checks whether a world fact moved before a difference counts as a regression",
+   "limits": null,
+   "candidates": [
+    "post-hoc-turn-cap-changed-success",
+    "remove-the-perturbation-probe",
+    "exemption-reads-real-state",
+    "review-best-run-not-reproduced"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 35 synthetic labeled edits the judge cascade detected 20 of 25 regressions but blocked only 9 of 25, and held 7 of 8 cosmetic edits for human review.",
+   "quote": "on 35 synthetic labeled edits, the cascade detected 20 of 25 regressions but blocked only 9 of 25. It held 7 of 8 cosmetic edits for human review.",
+   "limits": "README numbers, not re-run; tasks and regressions are LLM-generated and unlabeled by humans.",
+   "candidates": [
+    "review-cascade-reviewer-caused-false-rejects",
+    "hook-exit-1-blocked-nothing",
+    "self-editor-blind-to-regressions",
+    "gold-set-mostly-from-two-producers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Single-tier LLM judges falsely blocked 6 to 8 of 8 cosmetic skill edits.",
+   "quote": "Single-tier judges falsely blocked 6 to 8 of 8 cosmetic edits.",
+   "limits": "README numbers on synthetic LLM-generated tasks, not re-run; 8 cosmetic edits only.",
+   "candidates": [
+    "verifier-blocked-false-done",
+    "tier-actions-before-the-judge",
+    "llm-judges-rank-false-success-backwards",
+    "hook-exit-1-blocked-nothing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An A/A run with unchanged skills found 18% of replayed pairs diverged, which made control replays necessary.",
+   "quote": "An A/A noise run found 18% of unchanged-skill pairs diverged on replay.",
+   "limits": "README number, not re-run; synthetic tasks.",
+   "candidates": [
+    "replayed-guard-over-recorded-calls",
+    "selectivity-prompt-failed",
+    "one-test-pair-coverage-control",
+    "self-improvement-gains-fade-up-the-ladder"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-06007.md",
+ "in_scope": true,
+ "summary": "Study of 'Don't Break the Cache', a paper measuring cost and latency savings of provider prompt caching in multi-turn deep-research agent runs.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Prompt caching in a long-horizon research agent cut cost 79-81% for GPT-5.2, about 78% for Sonnet 4.5, 46-48% for GPT-4o and 28-41% for Gemini 2.5 Pro.",
+   "quote": "cost fell 79-81% for GPT-5.2, about 78% for Sonnet 4.5, 46-48% for GPT-4o, and 28-41% for Gemini 2.5 Pro.",
+   "limits": "List-price arithmetic on 2025-era models; 10,000-token system prompt; 40 sessions per condition; summary numbers in the abstract are loose.",
+   "candidates": [
+    "in-task-tools-raised-verified",
+    "instruction-following-falls-past-250",
+    "pr-review-low-precision",
+    "long-session-cost-six-times",
+    "prompts-gave-most-multi-agent-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Caching improved time to first token 6-31%, with some regressions (GPT-4o full context -8.8%, Gemini exclude-tool-results -2.9%), attributed to cache writes for dynamic content never reused.",
+   "quote": "Time to first token improved 6-31%, with some regressions (GPT-4o full context -8.8%, Gemini exclude-tool-results -2.9%).",
+   "limits": "Latency swings with server load, as authors admit.",
+   "candidates": [
+    "first-call-context-ledger-row",
+    "stable-prefix-first-for-caching",
+    "summary-claim-attribution-check",
+    "cleared-output-stated-unavailable",
+    "volatile-system-prompt-broke-cache"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Caching savings grow with prompt size (88-89% at 50k tokens for GPT-5.2 and Sonnet), while the number of tool calls per session (3 to 50) barely changed the saving.",
+   "quote": "savings grow with prompt size (88-89% at 50k tokens for GPT-5.2 and Sonnet). The number of tool calls per session (3 to 50) barely changed the cost saving.",
+   "limits": "Below about 1,024 tokens nothing caches.",
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "blocking-test-runs-saved-cost-unevenly",
+    "skip-unchanged-injected-view",
+    "scaffold-cost-depends-on-model",
+    "self-tooling-hurt-weak-models"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Provider caches match exact prefixes: any token change early in the prompt kills reuse of everything after it, so keep the prefix stable.",
+   "quote": "a token change early in the prefix (the UUID) kills reuse of everything after it.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "fix-prefix-across-variants-log-cache",
+    "pseudonymize-private-values-in-requests",
+    "stable-prefix-first-for-caching",
+    "prefix-cache-expires-after-idle-gaps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the system prompt stable, put dynamic values at its end, keep a fixed tool set, and use explicit cache boundaries.",
+   "quote": "keep the system prompt stable, put dynamic values at its end, keep a fixed tool set, and use explicit cache boundaries.",
+   "limits": "Tool-change, timestamp and pruning effects are stated, not measured.",
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "pseudonymize-private-values-in-requests",
+    "fix-prefix-across-variants-log-cache",
+    "stable-prefix-for-cache",
+    "changing-reminder-at-tail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject mid-session content by appending a new message, never by editing the system prompt, tool list or earlier turns; deliver on-request content as results of a fixed tool, not a new tool definition.",
+   "quote": "append, never splice",
+   "limits": "Inferred from exact-prefix matching; not measured.",
+   "candidates": [
+    "trust-tier-channels",
+    "event-stream-omits-system-prompt",
+    "cleared-output-stated-unavailable",
+    "share-full-traces-between-agents",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Create a no-cache control by inserting a random UUID into the prompt prefix to break the cache on purpose.",
+   "quote": "Cache conditions (Sec. 3.2) are made by inserting a random UUID to break the prefix on purpose",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "stable-prefix-for-cache",
+    "fix-prefix-across-variants-log-cache",
+    "mask-in-steps-for-cache",
+    "prefix-cache-expires-after-idle-gaps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log cache-read and cache-write tokens per run and compare variants on an uncached-equivalent cost, so a variant is not rewarded for hitting a warm cache.",
+   "quote": "Log cache-read and cache-write tokens per run, not just total tokens.",
+   "limits": null,
+   "candidates": [
+    "fix-prefix-across-variants-log-cache",
+    "first-call-context-ledger-row",
+    "log-tokens-not-dollars",
+    "same-machine-ab-for-speed",
+    "compare-test-writers-at-matched-size"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When comparing prompt variants, run order changes cost because the first run of each prefix pays cache writes; disable caching or randomise order and report cache-read share.",
+   "quote": "Run order then changes cost.",
+   "limits": "Inferred, not measured.",
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "fix-prefix-across-variants-log-cache",
+    "cache-credited-input",
+    "stable-prefix-for-cache",
+    "first-call-context-ledger-row"
+   ]
+  }
+ ]
+}

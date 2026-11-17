@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/gh-qodo-ai-qodo-cover.md",
+ "in_scope": true,
+ "summary": "Repo study of Qodo Cover, an unmaintained open reimplementation of TestGen-LLM that generates unit tests and keeps only those that pass and raise coverage.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Generate candidate tests and keep each only if it builds, passes and adds coverage, rolling back the file otherwise.",
+   "quote": "generate candidate tests, keep only those that build, pass and add coverage.",
+   "limits": null,
+   "candidates": [
+    "generated-test-filter-chain",
+    "refute-pass-with-witness-test",
+    "kill-gated-test-admission",
+    "generated-test-funnel",
+    "gate-model-test-rewrite-by-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed failed candidate tests plus a short LLM summary of each failure's output into the next generation prompt, as a crude reflection step.",
+   "quote": "The failed list is fed into the next generation prompt (`unit_test_generator.py` `check_for_failed_test_runs`), so the loop is a crude reflection step.",
+   "limits": null,
+   "candidates": [
+    "mutation-reads-the-population",
+    "ranked-capped-search-output",
+    "verbal-reflection-on-failure",
+    "generated-test-oracles-fail-last",
+    "trim-by-what-the-next-step-used"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Freshness guard: reject a result file whose modification time is not later than the start of the command that should have produced it, so a stale report cannot count as success.",
+   "quote": "the coverage file's mtime must be later than the test command start, or the result is rejected. This stops a stale report from counting as success.",
+   "limits": null,
+   "candidates": [
+    "scan-guard-counts-visited",
+    "dedupe-forked-session-events",
+    "reject-variant-with-unused-feature",
+    "strict-reward-file-contract",
+    "turn-end-check-cannot-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rerun a passing generated test several times to reject flaky ones.",
+   "quote": "`run_tests_multiple_times` (default 1) reruns a passing test to reject flaky ones.",
+   "limits": "Default is 1 run, so off by default.",
+   "candidates": [
+    "check-new-tests-for-flakiness",
+    "filter-suite-before-mutation-score",
+    "rerun-on-known-good-commit",
+    "rerun-in-fresh-container-flake-check",
+    "flake-symptom-hash-skips-rerun"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record LLM responses and replay them so the agent's integration tests run without API calls.",
+   "quote": "record LLM responses so integration tests replay without API calls.",
+   "limits": null,
+   "candidates": [
+    "regrade-from-recorded-artifacts",
+    "replay-passed-tests-as-noops",
+    "escaped-bugs-most-needed-running-product",
+    "regression-replay-kept-features",
+    "sort-escapes-by-cheapest-catching-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keeping only generated tests that pass on the current code ratifies existing behaviour, bugs included: a test that would expose a bug fails and is discarded.",
+   "quote": "That ratifies existing behaviour, bugs included: a test that would expose a planted bug fails and is thrown away.",
+   "limits": null,
+   "candidates": [
+    "four-cell-test-outcomes",
+    "checker-sees-intent-not-code",
+    "report-unfiltered-pass",
+    "harvest-bugs-from-feature-work",
+    "plan-the-failing-assertion"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Coverage is a weak fitness signal for generated tests: it rises while catching nothing; planted-bug kill rate is stronger.",
+   "quote": "Coverage rises while catching nothing; our planted-bug score is the stronger signal",
+   "limits": "Unmeasured opinion in the note.",
+   "candidates": [
+    "comments-fall-as-approval-rises-drift-signal",
+    "redundant-means-no-unique-kill",
+    "split-survivors-by-reach",
+    "difficulty-band-reward",
+    "planted-bug-needs-spec-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require a structured per-test output with the behaviour tested and the lines or requirement it targets, giving traceability.",
+   "quote": "asking for `test_behavior` and `lines_to_cover` per test gives traceability for free.",
+   "limits": null,
+   "candidates": [
+    "clause-bound-mutants",
+    "unchecked-evidence-raised-false-rejection",
+    "planted-bug-per-behaviour-line",
+    "check-citations-are-brief-lines",
+    "model-output-code-poorly-tested"
+   ]
+  }
+ ]
+}

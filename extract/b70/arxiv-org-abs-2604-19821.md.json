@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-19821.md",
+ "in_scope": true,
+ "summary": "Study note on JTPRO, a GEPA extension that jointly optimizes global instructions and per-tool descriptions for agents with very large tool sets, using typed failure feedback.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Feed the reflector a closed set of typed failure classes per example (missed call, wrong tool, missing/wrong parameters, wrong values) instead of raw traces.",
+   "quote": "The feedback has four fixed failure classes: missed tool call, wrong tool, right tool with missing or wrong parameters, and right parameters with wrong values.",
+   "limits": null,
+   "candidates": [
+    "validation-overstates-held-out-gain",
+    "reflect-on-train-select-on-val",
+    "raw-failures-catch-up-with-clusters",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Optimize two targets jointly, global instructions plus each tool's description, and require the reflector to revise the implicated tool's description after a tool-selection error.",
+   "quote": "The candidate is a pair: global instructions plus every tool schema.",
+   "limits": null,
+   "candidates": [
+    "must-lists-to-plain-descriptions",
+    "offloading-cut-prompt-and-cost",
+    "ground-examples-from-agent-traces",
+    "tool-descriptions-on-demand-cut-tokens"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lift slot conventions repeated across tools (dates, bounds, units) into one canonical global rule and replace per-tool text with a short pointer.",
+   "quote": "It writes one canonical rule for each into the global instructions and swaps the per-tool text for a short pointer.",
+   "limits": null,
+   "candidates": [
+    "embedding-gate-then-model-merge",
+    "block-or-nudge-rules-on-next-action",
+    "instruction-dose-response-probe",
+    "split-repeats-before-diagnosis"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On ToolACE with 1000 tools, o3-mini success went from 51.3 (base) to 58.7 (GEPA) to 64.5 (JTPRO); on a private set GPT-4o mini went 46.5, 54.3, 66.8.",
+   "quote": "On ToolACE with 1000 tools, success with o3-mini goes from 51.3 (base) to 58.7 (GEPA) to 64.5 (JTPRO).",
+   "limits": "Averages over 5-10 runs; no variance, confidence intervals or significance tests; ablation claim unverified.",
+   "candidates": [
+    "reflect-on-train-select-on-val",
+    "bloated-candidates-regressed",
+    "pareto-parent-selection",
+    "pareto-selection-little-difference"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "JTPRO edited 55 of 500 tool descriptions, which grew 16% on average; most edits were format guidance, the rest preferred-for, not-for and cross-reference cues.",
+   "quote": "JTPRO edited 55 of 500 tool descriptions, which grew 16% on average (Appendix D.8).",
+   "limits": null,
+   "candidates": [
+    "tool-description-for-a-new-hire",
+    "mcp-descriptions-mostly-smelly",
+    "tool-descriptions-on-demand-cut-tokens",
+    "code-grounded-descriptions-no-success-gain"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "JTPRO merges draft instructions into the best instructions with an LLM that never deletes a rule, a growing playbook.",
+   "quote": "It never deletes a rule unless the draft contradicts it; the authors call this a \"growing playbook\".",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "regressions-cap-long-runs",
+    "append-only-memory",
+    "label-free-playbook-gains-vanished",
+    "playbook-beat-prompt-optimizer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A free-text LLM merge changes many things at once, so a test cannot assign credit to one element; compose named units instead to keep credit assignment.",
+   "quote": "A merged candidate changes many things at once, so a sign test cannot assign credit to one gene.",
+   "limits": "Note's judgment; unmeasured.",
+   "candidates": [
+    "unread-context-scores-as-absent",
+    "perturb-to-confirm-eval-sees-element",
+    "one-flag-per-context-element",
+    "more-prompt-context-barely-moved-mutants"
+   ]
+  }
+ ],
+ "none_reason": null
+}

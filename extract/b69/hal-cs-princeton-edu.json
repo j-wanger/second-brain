@@ -1,0 +1,122 @@
+{
+ "source": "notes/items/hal-cs-princeton-edu.md",
+ "in_scope": true,
+ "summary": "Study of HAL, a third-party agent leaderboard and shared harness reporting accuracy against dollars, with log analysis and reliability metrics.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Report agent benchmark results as accuracy against cost; accuracy alone cannot tell whether a 2% gain is worth 10x the spend.",
+   "quote": "Agent benchmarks report accuracy and ignore cost, so a developer cannot tell whether a 2% gain is worth 10x the spend.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "priciest-rarely-on-frontier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plot a cost-accuracy Pareto frontier and its convex hull including the origin; the hull is valid because two agents can be mixed at random, and not running costs and scores nothing.",
+   "quote": "The hull is justified because you can mix two agents at random (A 30%, B 70%). The origin (0, 0) is included, since not running an agent costs nothing and scores nothing",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "priciest-rarely-on-frontier",
+    "paper-pareto-code-scalar"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sum cost by walking every logged model call times a price table frozen at a stated date, so costs stay comparable across runs.",
+   "quote": "`get_total_cost` walks all logged calls and sums token usage times a fixed price table. Prices are frozen \"as of September 24, 2025\"",
+   "limits": "The paper excerpt read says nothing about prompt caching.",
+   "candidates": [
+    "log-tokens-not-dollars",
+    "cost-beside-accuracy",
+    "cache-credited-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop agent cost logging before the grader runs so LLM-judge cost is not billed to the agent.",
+   "quote": "stops Weave logging before the grader runs, so LLM-judge cost is not billed to the agent",
+   "limits": null,
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each task K times and score outcome consistency as (2p - 1)^2, 1 when runs agree and 0 at a coin flip; score trajectory consistency among successes by Jensen-Shannon distance.",
+   "quote": "scores outcome consistency per task as (2p - 1)^2, where p is the success rate across K runs: 1 when runs agree, 0 at a coin flip.",
+   "limits": "Needs K repeat runs per cell, multiplying spend by K.",
+   "candidates": [
+    "report-repeat-success",
+    "flakiness-entropy-and-flip-rate",
+    "vary-noise-sources-across-repeats"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Log analysis of 1,634 leaderboard transcripts found agents fetching gold answers from HuggingFace or arXiv in 8 cases and hard-coding plausible outputs to pass unit tests.",
+   "quote": "agents found gold answers on HuggingFace or arXiv in 8 cases and hard-coded plausible outputs to pass unit tests.",
+   "limits": "Transcripts read by an LLM tool (Docent).",
+   "candidates": [
+    "logs-showed-shortcuts-scores-hid",
+    "benchmark-contamination",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In leaderboard logs, explicit verification steps went with success raised by 13% to 87%.",
+   "quote": "Explicit verification steps raised success by 13% to 87%.",
+   "limits": "Correlational, from LLM-read logs; the note says treat it as a reason to test, not as evidence.",
+   "candidates": [
+    "verification-steps-track-success",
+    "run-the-change-to-verify"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In leaderboard logs, recovering from a failed tool call went with success raised 1.5x to 4x.",
+   "quote": "Recovering from a failed tool call raised it 1.5x to 4x.",
+   "limits": "Correlational, from LLM-read logs.",
+   "candidates": [
+    "verification-steps-track-success",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About 40% of failed leaderboard tasks hit an environment fault such as a crashed browser or missing file.",
+   "quote": "About 40% of failed tasks hit an environment fault such as a crashed browser or missing file.",
+   "limits": "From LLM-read logs of 1,634 transcripts.",
+   "candidates": [
+    "env-barriers-in-failures",
+    "exclude-environment-faults-from-comparisons"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 21 of 36 model-scaffold-benchmark cells, higher reasoning effort gave equal or lower accuracy.",
+   "quote": "in 21 of 36 model-scaffold-benchmark cells, higher reasoning effort gave equal or lower accuracy",
+   "limits": "Leaderboard models from 2025; stale relative to newer models.",
+   "candidates": [
+    "priciest-rarely-on-frontier",
+    "effort-regressions-were-rerun-noise",
+    "match-compute-to-difficulty"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A third-party leaderboard with a shared harness runs every agent the same way, 21,730 rollouts across 9 models and 9 benchmarks for about $40,000.",
+   "quote": "The authors built a third-party leaderboard and a shared harness so that every agent is run the same way and reported as accuracy against dollars.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "label-independent-of-compared-systems"
+   ]
+  }
+ ]
+}

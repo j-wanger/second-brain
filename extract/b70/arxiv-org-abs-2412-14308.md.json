@@ -1,0 +1,66 @@
+{
+ "source": "notes/items/arxiv-org-abs-2412-14308.md",
+ "in_scope": true,
+ "summary": "Study note on RLSQM, which trains a small code model with PPO on rewards from a static analyzer of unit-test best practices and smells, without ever running the tests.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Use a static AST analyzer of test methods as an automatic quality signal: count assertions, trivial asserts, calls to the focal method, duplicate asserts, and if/try logic inside tests.",
+   "quote": "Then it walks the AST and counts:",
+   "limits": null,
+   "candidates": [
+    "lint-tests-that-check-nothing",
+    "assertion-roulette-tops-generated-tests",
+    "test-gain-confounded-with-lint-feedback",
+    "one-hop-static-reach-test-baseline"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "RL on static test-quality rewards raised syntax correctness from 83.5% to 99.6% and assertions by up to +23% and focal calls by +18% over base Codex; tests were never compiled or run.",
+   "quote": "base Codex had 83.5% correct syntax, 69% with assertions, and 63% calling the focal method. RLSQM reached 99.6% syntax and up to +23% on assertions and +18% on focal calls.",
+   "limits": "Tests never compiled or run; no pass rate, coverage or bug detection measured.",
+   "candidates": [
+    "test-gain-confounded-with-lint-feedback",
+    "promote-loosely-select-at-the-end",
+    "monitor-pressure-hides-hacks",
+    "judge-grader-on-anchor-not-downstream"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Training on a combined multi-property reward was unstable: about half the optimized properties regressed in many settings.",
+   "quote": "Combined-reward training was unstable; about half the optimized properties regressed in many settings.",
+   "limits": null,
+   "candidates": [
+    "verifier-checks-objective-and-edge-cases",
+    "joint-cost-search-cuts-cost",
+    "monitor-pressure-hides-hacks",
+    "shallow-verifiers-passed-broken-programs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Static test-form metrics should be a secondary report, never the fitness: a test can meet every best-practice property and still catch no bug, so selection on them invites Goodhart.",
+   "quote": "A test can satisfy all five properties and still kill no mutant. Goodhart risk is high under evolutionary selection.",
+   "limits": "Note's judgment; unmeasured.",
+   "candidates": [
+    "continuous-metrics-less-noisy",
+    "search-on-denser-proxy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag tests with zero assertions or no call into the interface under test, so a kill count is not padded by setup-only tests that only crash on mutants.",
+   "quote": "a test with zero assertions or no interface call can still pass and catch nothing. Flag such tests so a kill count is not padded by setup-only tests that crash on mutants.",
+   "limits": "Whether this occurs is unmeasured.",
+   "candidates": [
+    "split-kills-explicit-implicit",
+    "catch-needs-assertion-failure",
+    "one-mutant-killed-needs-failing-count",
+    "assertion-depends-on-code-under-test"
+   ]
+  }
+ ],
+ "none_reason": null
+}

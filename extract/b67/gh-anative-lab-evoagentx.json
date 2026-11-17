@@ -1,0 +1,94 @@
+{
+ "source": "notes/items/gh-anative-lab-evoagentx.md",
+ "in_scope": true,
+ "summary": "Study of EvoAgentX, a Python framework that builds multi-agent workflows and tunes them with plugged-in prompt and workflow optimizers including MAP-Elites.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "MAP-Elites optimizer over discrete knobs: each step samples a random config (20%) or mutates exactly one knob of an archive member; configs are binned into behaviour-metric cells and kept if they beat the cell.",
+   "quote": "Each step either samples a random config (exploration_ratio, default 0.2) or picks a random archive entry and changes exactly one knob to a different value.",
+   "limits": "Each config scored once; no repeat run or significance test.",
+   "candidates": [
+    "search-from-an-archive",
+    "regularize-search-moves",
+    "promote-loosely-select-at-the-end"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the full search history including rejected candidates, each with its parent and how it was made (mutate or random), so later mutation can read failures as well as winners.",
+   "quote": "the part worth copying is logging every rejected candidate with its parent, so reflective mutation can read failures as well as winners.",
+   "limits": null,
+   "candidates": [
+    "mutation-reads-the-population",
+    "note-what-the-record-lacks",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keeping a configuration after one noisy score admits lucky configs when evaluating LLM agents; selection needs repeats or a significance test.",
+   "quote": "MAP-Elites here keeps a config after one noisy score; with LLM agents that admits lucky configs.",
+   "limits": "Note author's critique; not measured.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "many-comparisons-inflate-the-best",
+    "best-of-archive-climbs-on-noise"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Scoring a harness exception as 0.0, the same as a wrong answer, makes a harness crash read as a weak candidate; mark harness errors as void, not failures.",
+   "quote": "Any exception during a run scores 0.0, the same as a wrong answer.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "reflect-only-on-fixable-failures",
+    "crash-read-as-failure",
+    "fault-versus-bad-answer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Credit each prompt node by the mean score of every combination it appeared in, a crude marginal attribution, useful as a diagnostic rather than a selection rule.",
+   "quote": "Each node prompt gets a credit score equal to the mean score of every combination it appeared in",
+   "limits": "Crude; the note would use it only as a diagnostic.",
+   "candidates": [
+    "search-memory-as-tested-factors",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cache scores per (configuration, example) pair so a configuration is never rescored on an example it already has.",
+   "quote": "Scores are cached per (combination, example) pair, so a combination is never rescored on the same example.",
+   "limits": null,
+   "candidates": [
+    "score-cache-keyed-by-context",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reported optimizer gains were 1 to 10 points on 50 validation and 100 test examples per task with no variance or confidence intervals, and MIPRO scored below baseline on MBPP (68 vs 69).",
+   "quote": "Gains are 1 to 10 points with no variance or confidence intervals reported. MIPRO is lower than baseline on MBPP (68 vs 69).",
+   "limits": "One agent system, 100 test examples; numbers may not beat noise.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Letting an LLM rewrite a whole workflow changes many elements at once, so a gain cannot be traced to one element; one-change variants keep credit assignment.",
+   "quote": "LLM rewriting of whole workflows (SEW, AFlow). That changes many genes at once, so a gain cannot be traced to one context element.",
+   "limits": "Note author's critique; unmeasured.",
+   "candidates": [
+    "regularize-search-moves",
+    "localize-the-edit-site",
+    "search-memory-as-tested-factors"
+   ]
+  }
+ ],
+ "none_reason": null
+}

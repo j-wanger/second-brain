@@ -1,0 +1,65 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-00198.md",
+ "in_scope": true,
+ "summary": "BAGEN paper measuring whether LLMs shown a partial trajectory and spend so far can predict whether a task finishes within budget and its remaining cost, with replayed early-stop and estimator-training results.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Feasibility predictions correlate weakly with success (r about 0.35); all 20 model-environment pairs mostly underestimate remaining cost; on failed runs models call the task feasible over 70% of the time after 60% of budget.",
+   "quote": "All 20 model-environment pairs underestimate remaining cost more often than they overestimate it. On failed runs, models still call the task feasible more than 70% of the time after 60% of the budget is spent.",
+   "limits": "Estimation offline on replayed prefixes; working agent never saw the budget. Warehouse probes 50/50 by design.",
+   "candidates": [
+    "limits-outside-the-agent",
+    "judge-run-monitors-within-task",
+    "forecast-then-admit-budget",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cutting a failed trajectory at the model's own first 'impossible' call saved 28.2% to 64.1% of failed-run tokens at a 1.6 to 4.2 point success cost; false aborts reached 14.8% for Qwen3 on Warehouse.",
+   "quote": "This saves 28.2% (Opus) to 64.1% (GPT-5.2) of failed-run tokens, at a reported 1.6 to 4.2 point success cost.",
+   "limits": "Computed on replayed logs against runs already known to fail, not live; false aborts up to 14.8%.",
+   "candidates": [
+    "spend-before-the-run",
+    "limits-outside-the-agent",
+    "trained-stop-monitor-beat-step-count",
+    "failing-runs-spend-more"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Training a 7B budget estimator: SFT lifted feasibility accuracy from 25.5% to about 90%, interval coverage topped out at 47%, RL without SFT collapsed into calling everything impossible, and cross-task transfer kept 17-36% of reward.",
+   "quote": "SFT lifts feasibility accuracy from 25.5% to about 90%. Interval coverage tops out at 47% after SFT+RL. RL without SFT collapses into \"impossible\" for everything. Cross-task transfer keeps 17-36% of in-task reward.",
+   "limits": "Qwen2.5-7B, SFT on 794 Sokoban samples.",
+   "candidates": [
+    "judge-run-monitors-within-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-pass rollout-replay: run the agent unconstrained logging per-turn cost, then replay each logged prefix to a separate estimator offline, so estimation tokens never mix with task tokens and stop rules can be scored before going live.",
+   "quote": "First the agent runs with no budget constraint and every turn's cost is logged. Then each logged prefix is replayed to an estimator, the same model in the main results, with a usage summary.",
+   "limits": null,
+   "candidates": [
+    "dry-run-rule-over-history",
+    "replay-recorded-attempts",
+    "threshold-from-logged-runs",
+    "judge-run-monitors-within-task"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent's own estimate that it will finish is optimistic and recognises failure late, so stop decisions should rest on a deterministic cap or an independent judge, not the agent's claim, unless its false-abort rate is measured.",
+   "quote": "the finding that self-estimates are optimistic argues for a deterministic cap (turns or tokens) and an independent judge, not a builder's own \"nearly done\" claim.",
+   "limits": "Note author's inference from the paper.",
+   "candidates": [
+    "limits-outside-the-agent",
+    "independent-verifier",
+    "grade-by-world-evidence",
+    "spend-before-the-run"
+   ]
+  }
+ ],
+ "none_reason": null
+}

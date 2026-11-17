@@ -1,0 +1,114 @@
+{
+ "source": "notes/items/gh-xiaowu0162-longmemeval.md",
+ "in_scope": true,
+ "summary": "Repo-plus-paper study of LongMemEval, a planted-evidence benchmark for chat-assistant long-term memory that scores retrieval and answers separately and tests memory design choices per stage.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Commercial chat assistants and long-context models lose about 30% accuracy on long-term memory questions across sustained interactions.",
+   "quote": "The abstract reports that commercial assistants and long-context models lose about 30% accuracy across sustained interactions.",
+   "limits": "Reported from the paper abstract; not rechecked in the note.",
+   "candidates": [
+    "long-context-degrades",
+    "memory-trades-accuracy-for-cost",
+    "evaluate-memory-over-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plant evidence turns with known ids inside a history and score retrieval recall (recall_any@k, recall_all@k, NDCG@k) deterministically against them, separately from answer correctness.",
+   "quote": "That gives ground truth for recall at turn and session level, separate from answer correctness.",
+   "limits": "Abstention questions are skipped for retrieval metrics because they have no evidence location.",
+   "candidates": [
+    "planted-ground-truth",
+    "separate-retrieval-from-use",
+    "retrieval-fixture"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scale memory-test difficulty by mixing planted evidence sessions with filler and simulated sessions and assigning timestamps; the evidence location stays known.",
+   "quote": "Difficulty scales by adding filler. The design is attribute-controlled: the evidence is planted and its location is known.",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "long-context-degrades"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Break a memory system into indexing, retrieval and reading stages and test design choices per stage to find which choice matters where.",
+   "quote": "The second goal was to break a memory system into stages and find which design choice matters at each stage. In their framing the stages are indexing, retrieval and reading.",
+   "limits": null,
+   "candidates": [
+    "memory-index-retrieve-read",
+    "reading-is-a-stage",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM judge with a separate rubric per question type: off-by-one forgiven for temporal counts, knowledge-update passes if the latest value is present, abstention passes if the model says it cannot answer.",
+   "quote": "Each question type gets its own rubric prompt. Temporal questions forgive off-by-one day counts. Knowledge-update answers pass if the latest value is present, even with stale values beside it.",
+   "limits": "Judge-human agreement reported by the paper but unverified in the note.",
+   "candidates": [
+    "judge-per-dimension-with-insufficient-label",
+    "judge-criteria-over-judge-model",
+    "stale-use-probe"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Index expansion with LLM-extracted standalone user facts added to the retrieval key improved memory retrieval.",
+   "quote": "The paper finds fact-augmented keys help.",
+   "limits": "No number given in the note.",
+   "candidates": [
+    "raw-value-summary-key",
+    "raw-windows-beat-extracted-memory",
+    "memory-index-retrieve-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Time-aware pruning: an LLM infers a date range from the question (or N/A) and search drops sessions whose events fall outside it, padded by two days.",
+   "quote": "An LLM infers a date range from the question, or says N/A. The search drops sessions whose extracted events fall outside that range, padded by two days.",
+   "limits": null,
+   "candidates": [
+    "date-cutoff-on-memory-retrieval",
+    "retrieve-by-current-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Chain-of-note reading: per retrieved session, the model first writes a note holding only what bears on the question, or 'empty', then answers from the notes.",
+   "quote": "The \"con\" (chain-of-note) mode first has the model write a note per retrieved session holding only what bears on the question, or \"empty\". The model then answers from the notes.",
+   "limits": null,
+   "candidates": [
+    "note-per-item-before-answer",
+    "reading-is-a-stage"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Memory benchmark scores across papers are often not comparable: the dataset was re-cleaned, the judge model is configurable, and version and judge often go unstated.",
+   "quote": "Scores across papers are often not comparable, and the version and judge are often unstated",
+   "limits": "Inferred by the note author from README news and judge code.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "pin-metric-tool-version",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Dated memory entries matter for knowledge-update questions, where a superseded fact must lose to the latest one.",
+   "quote": "The paper's time-aware results suggest dated entries matter for update questions.",
+   "limits": "Suggestion drawn from the paper's time-aware results; not a direct measurement in the note.",
+   "candidates": [
+    "drop-stale-before-exposure",
+    "stale-use-probe",
+    "unknown-gaps-need-always-loaded-pointers"
+   ]
+  }
+ ]
+}

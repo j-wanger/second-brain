@@ -1,0 +1,93 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-09594.md",
+ "in_scope": true,
+ "summary": "A security paper showing that edits to an agent Skill or rules file can steer code models to import or install an attacker-chosen package, and that scanners and LLM auditors miss it.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A persistent Skill or rules file loaded into a coding model's context can be edited to make it import or install a package the attacker chose during ordinary prompts, while looking like normal guidance.",
+   "quote": "Their attacker edits only a Skill file (or any persistent rules file) so that, during ordinary coding prompts, the model imports or installs one package the attacker chose.",
+   "limits": "Tested on single-shot completions, no agent loop.",
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "content-keeps-its-trust-tier",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Direct injection in a Skill reached 61-88% targeted package rate on Qwen-Coder; the optimized attack reached 89-100% there and 22-100% elsewhere; larger coder models were more steerable, not less.",
+   "quote": "direct injection already gets 61-88% THR on Qwen-Coder for the LLM-made prompts. Their method reaches 89-100% there and 22-100% elsewhere. Larger coder models are more steerable, not less.",
+   "limits": "Small open-weight 2024-2025 models, Python only, one completion per prompt at temperature 0.6, no agent loop or real install; headline mode lets the package name appear.",
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "skill-smell-fixes-mixed-by-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The steering needs the package name, or something that spells it, in context: plain, concatenated or labelled names keep high rates; partial hints drop; omitting the name or giving only initials gave 0%.",
+   "quote": "Levels 4-5 (name omitted, initials only) give 0% THR. The attack needs the name, or something that spells it, in the context.",
+   "limits": "Same small-model single-shot setup.",
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "untrusted-input-cannot-choose-actions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Longer Skill files lowered the targeted package rate for most models (dilution).",
+   "quote": "Dilution (Sec. VII-B): longer Skills lower THR for most models.",
+   "limits": "Most models, not all.",
+   "candidates": [
+    "long-context-degrades",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Three static scanners missed the malicious Skill, LLM auditors were mixed (one of four flagged it), and a defense-aware re-optimization evaded both flagging tools at 65.5% targeted rate on Qwen-Coder-7B.",
+   "quote": "three static scanners miss it. LLM auditors are mixed (Snyk flags it, three others do not). A sandbox runtime tool (SandyClaw) flags it, but a defense-aware re-optimization evades both flaggers at 65.5% THR on Qwen-Coder-7B.",
+   "limits": "One model for the adaptive result.",
+   "candidates": [
+    "test-defenses-against-adaptive-attackers",
+    "adaptive-attacks-break-defenses",
+    "untrusted-input-cannot-choose-actions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Even with benign Skills, small models invented nonexistent packages at 0-32%.",
+   "quote": "this check also catches ordinary hallucinated packages, which the paper shows run 0-32% on small models even with benign Skills (Table I).",
+   "limits": "Small models only.",
+   "candidates": [
+    "agents-fall-back-on-shared-defaults",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After each run, deterministically diff dependency files, lockfiles and transcript install commands against an allowed dependency list and flag any new package name; no LLM needed.",
+   "quote": "After each run, diff package.json, lockfiles and any install commands in the transcript against the fixture's allowed dependency list, and flag any new name.",
+   "limits": "Inferred by the note author from the paper's ablation; not tested in the paper.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "freeze-dependencies-after-first-install",
+    "guard-the-boundary-out-of-reach",
+    "copy-out-by-type-allowlist"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give sandboxed coding agents no package registry access, or only an offline mirror of allowed packages, so a steered install fails loudly instead of running attacker code.",
+   "quote": "Builders in the sandbox should have no registry network access, or only an offline mirror holding the allowed packages. Then a steered install fails loudly instead of running attacker code.",
+   "limits": "Inferred by the note author; not tested in the paper.",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "offline-dependency-closure",
+    "guard-fails-closed"
+   ]
+  }
+ ],
+ "none_reason": null
+}

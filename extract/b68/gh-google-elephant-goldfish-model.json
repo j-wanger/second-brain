@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/gh-google-elephant-goldfish-model.md",
+ "in_scope": true,
+ "summary": "Repo study of Google's Elephant-Goldfish Model, a prompt-only plugin for fresh-context design review with a convergence rule.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Review with fresh-context reviewers that see only the document and a reading list, not the drafting session, because a reviewer sharing the author's context shares its blind spots.",
+   "quote": "The problem solved is author bias: a reviewer that shares the author's context shares the author's blind spots.",
+   "limits": null,
+   "candidates": [
+    "path-scoped-reviewer-rules",
+    "union-of-checkers-catches-more",
+    "show-machine-fix-to-who-acts",
+    "fresh-session-from-gathered-file",
+    "render-derived-diff-for-review"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Review-loop convergence: a finding settles only when contested or accepted as risk, not when fixed; a round is clean with no unsettled Blocker/Major; two consecutive clean rounds converge, cap 5, then ask the user.",
+   "quote": "Two consecutive clean rounds converge; the cap is 5.",
+   "limits": "the \"two\" is reasoning, not data; convergence rules are unverified prompt text",
+   "candidates": [
+    "review-fix-loop-carries-open-findings",
+    "review-loop-round-cap",
+    "review-rounds-until-nothing-new",
+    "fix-loop-escalates-to-fresh-stronger",
+    "review-loop-score-verdict-round-cap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A zero-findings exit did not converge in practice because fresh reviewers resample and re-raise contested findings, so EGM replaced it.",
+   "quote": "PR #168 (merged 2026-10-28) replaced a zero-findings exit, because fresh reviewers resample and re-raise contested findings.",
+   "limits": "The PR gives no measured round counts",
+   "candidates": [
+    "unsaved-exit-status-voided-records",
+    "tests-caught-what-agents-missed",
+    "reverse-bug-fix-prs-for-reviewer-eval",
+    "refuse-pass-without-run-evidence",
+    "discriminability-only-items-flat"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a reviewer that failed to run as 'not run', never as zero findings, and mark the round unclean.",
+   "quote": "A reviewer that failed twice is \"not run\", never zero findings, and makes the round unclean.",
+   "limits": null,
+   "candidates": [
+    "fix-plan-review-held-one-round",
+    "coverage-from-the-trace",
+    "empty-findings-list-is-pass",
+    "reviewer-schema-verdict-backend-exit-codes",
+    "asymmetric-bandit-over-mutators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An author contesting a review finding must cite a file the reviewer could read; counter-evidence outside those files goes to the human.",
+   "quote": "A contest must cite a file the reviewer could read; counter-evidence outside those files goes to the human.",
+   "limits": null,
+   "candidates": [
+    "severity-capped-without-evidence",
+    "quote-near-cited-line",
+    "every-item-answered-check",
+    "material-finding-test-for-reviewer",
+    "unproven-finding-demoted-to-suggestion"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the reviewer or agent paraphrase the task first under fixed headings; a wrong paraphrase counts as a finding.",
+   "quote": "makes the reviewer paraphrase first under two fixed headings. A wrong paraphrase is a finding.",
+   "limits": "as a builder gene, value inferred and untested",
+   "candidates": [
+    "compaction-summary-fixed-headings",
+    "re-review-findings-need-disposition",
+    "effective-false-positive",
+    "tool-built-reviewer-prompts",
+    "paraphrase-fixed-task-prompts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Context-isolation marker probe: plant random tokens in every source a subagent must not see (parent prompt, project instructions files), then check its transcript and answers for them.",
+   "quote": "It plants two random `MARKER_` tokens, one in the workspace `CLAUDE.md` and one in the parent prompt, then spawns one reviewer.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "nonce-on-judge-markers",
+    "isolation-probe-controls",
+    "reinject-rules-by-context-depth",
+    "untracked-file-changed-merge-result"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Codex and Antigravity, supposedly fresh reviewer subagents still receive the project AGENTS.md: context isolation leaks on some hosts.",
+   "quote": "Open issue #237: on Codex and Antigravity, \"fresh\" reviewers still receive the project `AGENTS.md`.",
+   "limits": "open issue report, not a measurement",
+   "candidates": [
+    "share-full-traces-between-agents",
+    "agent-email-leaks",
+    "fan-out-only-for-separable-work",
+    "path-scoped-reviewer-rules",
+    "rewrite-scratchpad-not-append"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A confirmation review that covers only the change since the last round avoids the resampling noise that forces repeated full clean rounds.",
+   "quote": "A confirmation round reviews only the change since the last round, which removes the resampling noise that forced EGM to demand two clean rounds.",
+   "limits": null,
+   "candidates": [
+    "review-round-cap-cut-rounds",
+    "review-delta-carry-findings",
+    "review-rounds-until-nothing-new",
+    "review-fix-loop-carries-open-findings",
+    "fix-rounds-breed-next-findings"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A test that only checks scenario files parse pins no behaviour; rules kept as long prompt prose with such tests are unverified.",
+   "quote": "Scenario files whose test checks only their shape. Under the test-diet rule they pin nothing.",
+   "limits": null,
+   "candidates": [
+    "junk-test-patterns",
+    "checks-beat-prompt-and-critic",
+    "test-weakening-false-alarm-rules",
+    "few-written-rules-have-built-in-control",
+    "edit-time-guard-no-gain-over-prose"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Do not add context only to satisfy a reviewer, and do not change a finding's severity when resolving.",
+   "quote": "\"Do not add context only to satisfy a reviewer\" and \"Do not change a severity\".",
+   "limits": null,
+   "candidates": [
+    "finding-tool-rejects-out-of-scope",
+    "severity-capped-without-evidence",
+    "approve-policy-change-by-new-findings",
+    "label-review-comment-severity",
+    "flag-only-fixable-introduced-bugs"
+   ]
+  }
+ ],
+ "none_reason": null
+}

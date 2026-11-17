@@ -1,0 +1,152 @@
+{
+ "source": "notes/items/gh-moonriver0922-dsai6707-pace.md",
+ "in_scope": true,
+ "summary": "Repo study of PACE, a class project on paired-evidence survivor selection in budgeted evolutionary prompt optimization, with its own null-ish results.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "In budgeted evolutionary search, cutting the population on noisy point estimates drops good candidates by luck; remove one only when paired evidence shows another beats it.",
+   "quote": "Survivor selection then cuts the population on noisy point estimates, so a good prompt can be dropped by bad luck.",
+   "limits": null,
+   "candidates": [
+    "population-evidence-beat-parent-only",
+    "population-evidence-fewer-tokens",
+    "evidence-predicate-judge",
+    "weighted-parents-and-bandit-beat-greedy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Eliminate candidate q only if some p costs no more, shares at least 8 scored samples, and its paired bootstrap lower bound exceeds 0; otherwise leave the pair undecided.",
+   "quote": "q is removed if some p costs no more than q, shares at least 8 samples with it (n_min_common), and has L > 0 (epsilon = 0, fixed in advance).",
+   "limits": null,
+   "candidates": [
+    "significant-and-meaningful-win",
+    "cost-breaks-ties-only",
+    "paired-se-gate-on-validation",
+    "exact-sign-flip-no-worse-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log capacity evictions separately from evidence eliminations, and audit false eliminations offline against a full oracle matrix.",
+   "quote": "These forced evictions are logged apart from confidence eliminations.",
+   "limits": null,
+   "candidates": [
+    "shortcut-taxonomy-audit",
+    "smaller-bundle-helped-one-model",
+    "evidence-first-verifier-caught-planted-faults",
+    "diff-ships-with-run-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make arms differ only in the rule under test: same capacity, same budget of 1,280 observations and same eval policy.",
+   "quote": "Both arms share capacity, budget (1,280 observations) and eval policy, so only the survivor rule differs.",
+   "limits": null,
+   "candidates": [
+    "identical-arms-differ-at-temp-zero",
+    "staged-elision-thresholds",
+    "matched-frozen-agent-baseline",
+    "rule-in-the-cache-key"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Freeze the config with 'do not retune' before confirmatory seeds, use 15 fixed seeds, and keep exploratory seeds labelled instead of dropping them.",
+   "quote": "The config is frozen with \"do not retune\" written in it. There are 15 fixed seeds, 3 of them labelled exploratory and kept.",
+   "limits": null,
+   "candidates": [
+    "outcome-grounded-decision-items",
+    "paired-bootstrap-keep-threshold",
+    "freeze-experiment-then-seal",
+    "evaluator-epochs-at-spaced-checkpoints"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A pre-registered go/no-go gate killed the first hypothesis, the NO-GO was written down, and the project pivoted.",
+   "quote": "That idea failed its own pre-registered gate, and the author pivoted to survivor selection",
+   "limits": null,
+   "candidates": [
+    "fact-forcing-gate-unconfirmed",
+    "first-divergence-useful-except-timeouts",
+    "edit-time-guard-no-gain-over-prose",
+    "adversarial-rounds-killed-most-candidates"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Paired-evidence survivor selection gained +1.7 points held-out accuracy, 95% interval [-0.65, +4.05], win/tie/loss 8/4/3, sign-flip p 0.15: not significant.",
+   "quote": "PACE scored +1.7 points held-out accuracy, with a 95% interval of [-0.65, +4.05]. Win/tie/loss was 8/4/3, and the sign-flip p was 0.15.",
+   "limits": "Not significant; one dataset, one 7B model, shared 200-example test set; 15 seeds.",
+   "candidates": [
+    "significant-and-meaningful-win",
+    "sign-flip-over-items",
+    "significance-in-k-of-n-runs",
+    "exact-sign-flip-no-worse-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The exploratory 3-seed mean effect was +4.8, shrinking to +1.7 over 15 seeds: early small-seed effects inflate.",
+   "quote": "The exploratory 3-seed mean was +4.8, so the effect shrank as seeds grew.",
+   "limits": "Single small study.",
+   "candidates": [
+    "seed-spread-on-coding-agent-runs",
+    "sign-flip-over-items",
+    "pin-seed-of-random-tests-in-grading",
+    "shrink-to-replayable-counterexample"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Uncertainty-driven pair racing for eval allocation was about equal to uniform at budgets 640 and 1,280; impact-aware allocation did worse than both.",
+   "quote": "Gate 1 found Racing about equal to Uniform at budgets 640 and 1,280. Impact-aware DICE did worse than both.",
+   "limits": "One small study; transfer is inferred.",
+   "candidates": [
+    "compute-strategy-flips-with-difficulty",
+    "longer-spec-not-better",
+    "self-repair-modest-at-equal-budget",
+    "allocation-ratchet-grew-not-braked"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The cost gate let paired-evidence selection pick slightly costlier prompts, 115.5 vs 112.6 tokens.",
+   "quote": "The cost gate also lets PACE pick slightly costlier prompts (115.5 vs 112.6 tokens).",
+   "limits": null,
+   "candidates": [
+    "significant-gate-still-deletes-costly-safeguards",
+    "cost-breaks-ties-only",
+    "tokens-track-turns",
+    "personal-config-tax"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An isolation or leak test must feed perturbed hidden data into the real run path; perturbing a discarded copy yields a test that cannot fail.",
+   "quote": "an isolation or invariance check must feed the perturbed hidden data into the real run path. Otherwise it is a test that cannot fail.",
+   "limits": "Observed in one repo's test file.",
+   "candidates": [
+    "admit-item-only-if-needed",
+    "canary-isolation-calibration",
+    "isolation-probe-controls",
+    "busy-folder-was-a-leak"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Per-pair percentile bootstrap intervals across many comparisons per generation give only nominal per-pair coverage, with no simultaneous or anytime-valid guarantee.",
+   "quote": "The authors say it has no simultaneous or anytime-valid guarantee, and they test many pairs each generation with no correction.",
+   "limits": null,
+   "candidates": [
+    "clt-interval-undercovers",
+    "small-n-paired-clustered-undercover",
+    "fresh-seed-per-pair",
+    "proposer-reads-score-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

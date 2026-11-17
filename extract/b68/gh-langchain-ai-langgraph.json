@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/gh-langchain-ai-langgraph.md",
+ "in_scope": true,
+ "summary": "Repo study of LangGraph's runtime: Pregel super-steps, per-step checkpoints, pending writes and resumable human interrupts.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Super-step execution: run ready tasks in parallel, then apply all writes at once in a deterministic order; tasks never see each other's writes within a step.",
+   "quote": "applies all writes at once, sorted by task path so the order is deterministic. Nodes never see each other's writes inside a step.",
+   "limits": null,
+   "candidates": [
+    "promote-loosely-select-at-the-end",
+    "batched-reflective-proposals",
+    "sample-then-debug-on-public-tests",
+    "per-change-fragments-compiled-once",
+    "rank-tests-by-failure-type-on-old-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make concurrent writes to a single-value key a loud error unless a reducer is declared to merge them.",
+   "quote": "A `LastValue` channel raises `INVALID_CONCURRENT_GRAPH_UPDATE` if two tasks write it in one step. A reducer channel merges them. This turns a race into a loud error.",
+   "limits": null,
+   "candidates": [
+    "required-merge-check-not-just-ci",
+    "parallel-runs-declared-done-unchecked",
+    "combine-validated-bugs",
+    "shared-changelog-conflicts",
+    "index-built-only-on-declared-demand"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Checkpoint after every step and save finished tasks' outputs as pending writes keyed by a deterministic task id, so resume re-runs only unfinished tasks.",
+   "quote": "the finished task's writes are saved as pending writes keyed by a deterministic task id",
+   "limits": null,
+   "candidates": [
+    "checkpoint-at-milestones",
+    "step-saved-with-event-stateless-workers",
+    "distinct-outcome-words",
+    "stop-reuse-at-first-input-mismatch",
+    "snapshot-before-destructive-action"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Make agent pipelines resumable by keying each stage's output by a hash of run id, stage and input bytes and skipping stages whose output record exists.",
+   "quote": "key each stage (launch, copy-out, grade, ledger) by a hash of (run id, stage, input bytes) and skip stages whose output record exists.",
+   "limits": "passes only once a real run shows the need",
+   "candidates": [
+    "exact-byte-hash-reverified-at-read",
+    "sorted-output-same-bytes",
+    "stage-copy-out-from-manifest",
+    "guard-stage-error-or-budget-denies",
+    "eval-record-keyed-by-prompt-and-pin"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Human-in-the-loop interrupt with a response schema: the answer is validated and stored so replay returns it; an invalid answer saves nothing and the question is re-asked.",
+   "quote": "An optional `response_schema` validates the human answer; an invalid answer saves nothing, so the question can be asked again.",
+   "limits": null,
+   "candidates": [
+    "steer-stalls-with-questions",
+    "memory-replay-caused-idle-loop",
+    "clarify-benchmark-by-deletion",
+    "prompt-only-witness-reviewer",
+    "skip-nothing-when-skip-list-fails"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "If resume re-executes a node from its start, place a pause before any non-idempotent side effect, never after it.",
+   "quote": "If we copy the pause idea, the pause must sit before the side effect, never after.",
+   "limits": null,
+   "candidates": [
+    "predicates-on-pre-and-post-state",
+    "authorized-and-protected-target-oracle",
+    "snapshot-around-side-call",
+    "one-mutant-killed-needs-failing-count",
+    "recovery-note-after-compaction"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Key stored human answers by explicit id, not by call order: if code changes between pause and resume, order-matched answers bind to the wrong question.",
+   "quote": "Answers match interrupts by call order within a node. If code changes between pause and resume, answers bind to the wrong question.",
+   "limits": null,
+   "candidates": [
+    "known-wrong-answers-calibrate-judge",
+    "answer-key-errors-cap-the-score",
+    "criteria-order-changed-half-the-answers",
+    "generous-judge-passed-vague-answers",
+    "flag-tokens-at-zero-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Static breakpoints fire only when state changed since the last interrupt, so a resume does not stop at the same breakpoint forever.",
+   "quote": "`should_interrupt` only fires when some channel changed since the last interrupt (it tracks a special INTERRUPT entry in `versions_seen`), so a resume does not stop at the same breakpoint forever.",
+   "limits": null,
+   "candidates": [
+    "stop-block-needs-progress-since-last",
+    "re-review-findings-need-disposition",
+    "stop-gate-on-unrun-flow-or-weakened-asserts",
+    "stop-reuse-at-first-input-mismatch",
+    "review-delta-carry-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Time travel: read any past checkpoint, edit its state and re-run from it as a fork.",
+   "quote": "Any past checkpoint can be read, edited with `update_state` (`source: update`), and re-run as a fork.",
+   "limits": null,
+   "candidates": [
+    "context-edit-growth-gate",
+    "snapshot-before-destructive-action",
+    "same-agent-runs-plateau-spread",
+    "guard-check-config-edits",
+    "fork-state-per-stage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give multi-agent loops (e.g. builder and tester) an explicit step budget and an out-of-steps status.",
+   "quote": "The useful bit is the explicit step budget and status, not the graph.",
+   "limits": null,
+   "candidates": [
+    "last-round-offers-only-output-and-done",
+    "green-steps-or-the-agent-cheats",
+    "observation-summary-plus-file-link",
+    "tester-without-interface-contract-failed",
+    "tool-eval-on-realistic-multistep-tasks"
+   ]
+  }
+ ],
+ "none_reason": null
+}

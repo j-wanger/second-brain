@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/gh-gitleaks-gitleaks.md",
+ "in_scope": true,
+ "summary": "Repo study of gitleaks, a regex-and-entropy secret scanner, read for keeping known keys out of agent output and ledgers.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When the secrets in an agent sandbox are known in advance, an exact-match scan for each value and its base64, hex and percent encodings is simpler and stronger than pattern scanning.",
+   "quote": "For known values, an exact-match scan is simpler and stronger: search the copied-out tree and the transcript for each known secret value, plus its base64, hex and percent-encoded forms.",
+   "limits": null,
+   "candidates": [
+    "local-pattern-provider",
+    "independent-outbound-leak-guard",
+    "known-issue-pattern-in-open-issue",
+    "canary-scan-with-decoded-views",
+    "secret-detector-chain-with-severity"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decode-then-rescan with bounded depth (gitleaks default 5) so encoded secrets such as base64 output are still caught.",
+   "quote": "the default `--max-decode-depth` is 5",
+   "limits": "pre-encoding one layer is likely enough (inferred)",
+   "candidates": [
+    "decode-then-keyword-then-regex",
+    "repair-ladder-rules-then-model",
+    "independent-outbound-leak-guard",
+    "stderr-noise-read-nothing-passed",
+    "reprompt-until-format-then-parse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail closed at the copy-out step: refuse to write a ledger row or transcript on a secret match, and never echo the secret in the refusal; redact before logging.",
+   "quote": "The copy-out step should refuse to write a ledger row or transcript when a match is found, and the refusal message must not echo the secret.",
+   "limits": null,
+   "candidates": [
+    "pin-fail-closed-edge-with-broken-checker",
+    "must-read-before-write-gate",
+    "extractive-checkpoint-before-compaction",
+    "three-channel-action-audit",
+    "validate-copy-out-paths"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Never honour inline allow markers in agent-written output: the agent controls them, so they are a bypass.",
+   "quote": "The agent writes the output, so an inline allow marker is a bypass the agent controls.",
+   "limits": null,
+   "candidates": [
+    "commit-hook-fails-with-prompt",
+    "visible-bypass",
+    "invariants-and-controls-disjoint",
+    "check-builds-cleanly-not-matches-copy",
+    "flag-tamper-before-success-claim"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An exit scan is a check, not the boundary: split or encrypted keys pass any pattern scan; the real boundary is keeping secrets invisible to the agent or short-lived and scoped.",
+   "quote": "The sandbox design (no secret visible to the agent, or a short-lived scoped key) is the real boundary; the scan is a check at the exit.",
+   "limits": null,
+   "candidates": [
+    "local-pattern-provider",
+    "agent-inherits-ambient-capabilities",
+    "rules-need-conditions-patterns-cannot-encode",
+    "check-crash-goes-to-operator",
+    "boundary-scan-false-success-paths"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Regex-plus-entropy secret rules produce false positives on test fixtures and random-looking ids, turning into allowlist upkeep.",
+   "quote": "Regex plus entropy produces false positives on test fixtures and random-looking ids",
+   "limits": null,
+   "candidates": [
+    "contract-support-halved-test-gain",
+    "secret-prefixes-with-length-floor",
+    "secret-hook-blocks-mostly-false-alarms",
+    "scanner-misses-from-silent-skips",
+    "regex-gate-fires-on-message-text"
+   ]
+  }
+ ],
+ "none_reason": null
+}

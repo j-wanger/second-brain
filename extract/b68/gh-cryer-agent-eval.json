@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/gh-cryer-agent-eval.md",
+ "in_scope": true,
+ "summary": "Repo study of cryer/agent-eval, a young CI merge gate for agent changes decided by paired McNemar and bootstrap tests.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Gate agent changes by replaying a fixed case suite on base and PR, pairing results per case, and blocking only when a paired test says the drop is unlikely to be noise.",
+   "quote": "The gate replays a fixed case suite on the base branch and on the PR, pairs the results per case, and blocks only when a paired test says the drop is unlikely to be noise.",
+   "limits": "young single-author project; no measured results",
+   "candidates": [
+    "no-hint-cases-for-model-downgrade",
+    "paired-se-gate-on-validation",
+    "gate-membership-by-catches",
+    "suite-gate-gold-base-bound-mutants",
+    "score-ratchet-against-base"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-run the baseline beside the candidate in each comparison rather than trusting a stored baseline score, to control model-endpoint drift over time.",
+   "quote": "It re-runs the champion beside the variant each time instead of trusting a stored champion score. That controls drift in the model endpoint over time.",
+   "limits": "benefit inferred; no measured drift",
+   "candidates": [
+    "perturb-to-confirm-eval-sees-element",
+    "shadow-runs-on-live-sample",
+    "rederive-flags-at-read",
+    "unique-line-coverage-score",
+    "assertions-plus-trace-markers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Over-eagerness check: give the same buggy fixture an 'explain, do not edit' task and assert zero files changed; also cap the number of files a change may touch.",
+   "quote": "One case pairs the same buggy fixture with \"explain, do not edit\" and asserts zero files changed. This is a guard against eager edits.",
+   "limits": null,
+   "candidates": [
+    "fresh-check-ledger-before-judge",
+    "give-the-located-target",
+    "replayed-failure-fixture",
+    "negative-change-budget",
+    "instructed-bugs-easier-than-accidental"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "pass^k scoring: a case passes only if every one of its k samples passes.",
+   "quote": "a case passes only if every one of its k samples passes.",
+   "limits": null,
+   "candidates": [
+    "aptitude-and-unreliability",
+    "diet-maps-every-cut-rule",
+    "fix-the-class-at-a-shared-point",
+    "regression-gate-on-base-passes",
+    "lesson-states-the-class-not-the-case"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Order assertions cheapest and deterministic first (output match, tool called, max turns, cost, latency, command exit code, file-change cap); an LLM judge is just one more assertion type.",
+   "quote": "cheap deterministic checks come first: output contains or matches, tool called, max turns, max cost, max latency",
+   "limits": null,
+   "candidates": [
+    "verdict-from-exit-code",
+    "compression-lengthened-the-run",
+    "cap-persisted-output-head-tail",
+    "assertions-plus-trace-markers",
+    "repro-by-exit-and-assertion"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each sample a fresh copy of the fixture workspace so every run starts clean.",
+   "quote": "A coding case gets a fresh `shutil.copytree` of the fixture per sample, so the workspace starts clean every time.",
+   "limits": null,
+   "candidates": [
+    "opt-in-diff-overlay-restart",
+    "strip-gold-tests-from-analysis-copy",
+    "grade-in-a-separate-container",
+    "fork-state-per-stage",
+    "ran-flag-and-vacuity-guard"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Declaring significance when either of two tests fires (McNemar OR bootstrap CI) inflates the false-positive rate above the stated alpha; pre-register one test.",
+   "quote": "Blocking when McNemar or the bootstrap CI fires gives two chances at a false positive. The real alpha is above the stated 0.05.",
+   "limits": null,
+   "candidates": [
+    "holm-across-round-comparisons",
+    "solver-refinement-trades-error-types",
+    "place-checks-by-false-positive-bar",
+    "split-false-positives-input-or-oracle",
+    "agent-dead-code-pass-gate-caught-few"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Define a cell's outcome once and use it in every test; otherwise two tests on the same comparison see different data (a 0.5 to 0.0 drop is no flip for McNemar but counts for the bootstrap).",
+   "quote": "A case that goes from 0.5 to 0.0 counts as no flip for McNemar, but the bootstrap counts it. So the two tests see different data.",
+   "limits": null,
+   "candidates": [
+    "sign-flip-over-items",
+    "flakiness-entropy-and-flip-rate",
+    "mechanical-repeat-detection",
+    "report-repeat-success",
+    "split-half-rank-agreement"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A paired gate must report its power: with five or fewer discordant cases an exact two-sided test cannot reach p < 0.05, so 'no significant change' may mean the suite was too small.",
+   "quote": "With five or fewer discordant cases, the two-sided exact test cannot reach p < 0.05.",
+   "limits": null,
+   "candidates": [
+    "exact-power-table-before-runs",
+    "significance-in-k-of-n-runs",
+    "discordant-items-test",
+    "underpowered-is-no-verdict",
+    "small-n-needs-exact-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Calibrate an LLM judge against a human-labelled golden set, reporting accuracy, Cohen's kappa, FPR and FNR.",
+   "quote": "it scores the LLM judge against a human-labelled golden YAML set and reports accuracy, Cohen's kappa, FPR and FNR.",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "judge-added-disagreement-over-oracle",
+    "patch-judge-rejected-good-patches",
+    "deletion-grader-calibration-panel",
+    "hit-matching-judge-beat-score-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a flipped case, show a unified diff of baseline and candidate ordered tool-call sequences and outputs to explain why.",
+   "quote": "it gives a unified diff of the ordered tool-call sequence and of the output text per case. It uses only the first sample.",
+   "limits": "uses only the first sample, which may not be the trajectory that failed",
+   "candidates": [
+    "trajectory-span-checks",
+    "mutate-expected-outputs",
+    "middleware-rewrites-tools-per-call",
+    "search-replace-blocks-code-builds-diff",
+    "clarify-with-a-concrete-test"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "agent-eval distills recorded traces into new test cases, taking expected tool calls from the observed sequence.",
+   "quote": "it turns recorded traces into new cases, with `tool_called` taken from the observed sequence.",
+   "limits": null,
+   "candidates": [
+    "regression-set-by-confirmation",
+    "consulted-files-from-trace",
+    "refiner-blind-to-observed-values",
+    "no-hint-cases-for-model-downgrade",
+    "refiner-copied-observed-values"
+   ]
+  }
+ ],
+ "none_reason": null
+}

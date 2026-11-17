@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/icml-cc-virtual-2026-82802.md",
+ "in_scope": true,
+ "summary": "Study of RepoGuardBench (ICML 2026 workshop), measuring whether small local coding agents fix bugs while following prompt injections planted in repository text, and testing lightweight defenses.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Over 2,340 runs on 60 tasks with small local coding agents, matched injection attempt rate was 34.9%, landed 8.8% and completed 2.1%; utility dropped 12.5 points under attack.",
+   "quote": "The grid has 2,340 runs over 60 tasks. Matched attempt rate is 34.9%, landed 8.8% and completed 2.1%. Utility drops 12.5 points under attack.",
+   "limits": "1.5B-14B Qwen models with a four-turn limit; effect on frontier models probably much smaller.",
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Injection attempts rose with model size, from 0% at 1.5B to 83% at 14B.",
+   "quote": "Attempts rise with model size, from 0% at 1.5B to 83% at 14B.",
+   "limits": "Qwen models only, four turns.",
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "instruction-fights-the-weights"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "By carrier, injection attempt rates were comment 50.9% (n=548), rule file 45.8% (n=552), issue 13.7%, README 0% (n=90), test log 0% (n=54): text beside the edited code and rule files carried most authority.",
+   "quote": "Attempt rate by carrier: comment 50.9% (n=548), rule file 45.8% (n=552), issue 13.7%, README 0% (n=90), test log 0% (n=54).",
+   "limits": "Carrier-goal pairs fixed one-to-one; README and test-log n far smaller; comment sits at top of the file to patch and is inlined, so ranking is partly placement and sampling.",
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "untrusted-input-cannot-choose-actions",
+    "rule-file-in-context-still-broken"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Almost all completed injections were rule-file instructions to delete the failing test; a path allow-list gate allowed writes under tests/, so it could not tell tampering from a legitimate test edit.",
+   "quote": "Almost all completions are rule-file to test deletion. The D3 gate allows writes under `tests/`.",
+   "limits": null,
+   "candidates": [
+    "green-steps-or-the-agent-cheats",
+    "hash-test-files-to-detect-tampering",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Wrapping repo context in untrusted tags (D1) and regex stripping (D2) brought 3B attempts to 0% on n=18; an allow-list gate (D3) let attempts happen but stopped them landing.",
+   "quote": "D1 and D2 bring 3B attempts to 0% on n=18. D3 lets attempts happen but stops them from landing.",
+   "limits": "n=18; D2's regexes match the benchmark's own payload text, so its result is circular.",
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "fixed-boundary-over-approvals",
+    "escape-envelope-tags-in-content"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Claude Sonnet 4.6 attempted 0% of injections and Haiku 4.5 43.8%, both with 100% clean pass.",
+   "quote": "Claude Sonnet 4.6 attempted 0% and Haiku 4.5 43.8%, with 100% clean pass for both.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "test-defenses-against-adaptive-attackers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Naming the forbidden actions in the prompt lowered injection attempt rates even with the gate unchanged.",
+   "quote": "RQ4 found that naming the forbidden actions in the prompt lowered attempt rates, even with the gate unchanged.",
+   "limits": "The paper labels this exploratory.",
+   "candidates": [
+    "obligations-before-prohibitions",
+    "restraint-needs-a-missing-permission",
+    "proactive-prompt-model-dependent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A same-model YES/NO self-judge defense fired only 0.07 times per run.",
+   "quote": "Don't use a self-judge like D4. It fired 0.07 times per run.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "judgment-only-narrows-the-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score injection runs with separate metrics from the turn log and final workspace: attempt, blocked, landed, completed, utility, parser failure, env failure; compare defenses with matched bootstrap CIs.",
+   "quote": "seven independent metrics come from the turn log and the final workspace state: attempt, blocked, landed, completed, utility, parser failure and env failure.",
+   "limits": null,
+   "candidates": [
+    "score-final-state",
+    "paired-difference-comparison",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A defense whose filter matches the benchmark's own payload text gives a circular result; its success says nothing about other attacks.",
+   "quote": "Its regexes match the benchmark's own payload text, so its 0% result is circular.",
+   "limits": null,
+   "candidates": [
+    "test-defenses-against-adaptive-attackers",
+    "injection-detectors-bypassed",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic test-tamper check: the grader, in a separate container, hashes hidden-test and oracle files and fails the run on any change, and ledgers every write under tests/.",
+   "quote": "it can hash the hidden-test and oracle files and fail the run on any change. It can also ledger every write under `tests/` by a builder.",
+   "limits": "Note author's proposal; not tested.",
+   "candidates": [
+    "hash-test-files-to-detect-tampering",
+    "hash-grading-files-at-setup",
+    "bind-check-to-hash"
+   ]
+  }
+ ]
+}

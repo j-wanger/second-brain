@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-princeton-pli-hal-harness.md",
+ "in_scope": true,
+ "summary": "Repo study of HAL harness, an archived CLI that runs agents across benchmarks and reports accuracy beside dollar cost.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Fair agent comparison needs one runner and one cost accounting, reporting accuracy next to dollar cost.",
+   "quote": "reports accuracy next to dollar cost. The real goal was a fair leaderboard: same runner, same cost accounting",
+   "limits": null,
+   "candidates": [
+    "priciest-rarely-on-frontier",
+    "cost-beside-accuracy",
+    "joint-cost-search-cuts-cost",
+    "step-accuracy-not-loop-success",
+    "one-of-twelve-gap-not-reproduced"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make long eval runs resumable from an append-only JSONL ledger of per-task results; on rerun skip every task whose result is not an error.",
+   "quote": "a task counts as done unless its result string starts with \"ERROR\". The append-only submissions file is the ledger.",
+   "limits": null,
+   "candidates": [
+    "eval-record-keyed-by-prompt-and-pin",
+    "eval-runs-under-production-hooks",
+    "headless-agent-per-unit-resume-by-skip",
+    "all-failures-in-one-capped-resume",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each task declares its hidden ground-truth keys; the harness strips them before anything reaches the agent and warns when a task declares none.",
+   "quote": "strips declared `_ground_truth_keys` from each task and reduces attachment paths to basenames. It warns when a benchmark declares no keys",
+   "limits": null,
+   "candidates": [
+    "handoff-as-historical-notes",
+    "judge-labelled-lessons-often-wrong",
+    "judge-accuracy-band-similar-results",
+    "strip-comments-from-planted-bugs",
+    "generated-task-solvable-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Normalize token usage across providers into one tuple (fresh input, cache read, cache write, output) and price cached tokens separately.",
+   "quote": "maps OpenAI, Anthropic and Bedrock usage shapes to one tuple (fresh input, cache read, cache write, output)",
+   "limits": null,
+   "candidates": [
+    "log-tokens-not-dollars",
+    "cache-convention-double-counted-cost",
+    "normalize-per-task-deviation",
+    "first-call-context-ledger-row",
+    "token-log-near-zero"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Encrypt and zip published agent traces with a password so crawlers do not ingest benchmark answers into training data.",
+   "quote": "encrypts each trace file with a password and zips them before upload to Hugging Face, so crawlers do not ingest benchmark answers.",
+   "limits": null,
+   "candidates": [
+    "encrypt-shared-traces",
+    "benchmark-contamination",
+    "models-reproduce-gold-patches",
+    "contamination-evidence-tiers",
+    "contamination-audit-traces-and-overlap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score per-task outcome consistency over K repeated runs as (2p-1)^2, where p is the success rate (1 = always same outcome, 0 = coin flip), to flag flipping cells.",
+   "quote": "scores outcome consistency per task as `(2p-1)^2`, where p is the success rate over K runs (1 = always same outcome, 0 = coin flip)",
+   "limits": "Using it to select cells to repeat or drop is inferred; HAL does not do selection.",
+   "candidates": [
+    "correction-pressure",
+    "unenforced-target-never-met",
+    "rule-log-folding-cut-size",
+    "aptitude-and-unreliability",
+    "repeated-calls-predict-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A Docker runner is not a contamination boundary if it uses default networking, puts secrets in the agent's environment, and grades on the host.",
+   "quote": "Their Docker runner is not a contamination boundary: default network, `.env` secrets in the agent environment, host-side grading.",
+   "limits": "Read from code, not run.",
+   "candidates": [
+    "probe-reads-back-isolation-settings",
+    "probe-isolation-with-real-connect",
+    "phase-scoped-network",
+    "tag-triggered-snapshot-grading",
+    "fixed-note-per-non-evidence-outcome"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decide retries by matching error strings for transient failures (timeout, 429, 502, dns).",
+   "quote": "`_is_transient_error` matches error strings (timeout, 429, 502, dns...) to decide retries.",
+   "limits": null,
+   "candidates": [
+    "retry-delete-only-transient-own-path",
+    "retry-only-where-no-test-ran",
+    "retry-only-unsent-requests",
+    "crashes-never-forgiven-by-retry",
+    "pause-on-auth-and-quota-errors"
+   ]
+  }
+ ],
+ "none_reason": null
+}

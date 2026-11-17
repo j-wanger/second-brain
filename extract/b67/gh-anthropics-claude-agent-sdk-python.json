@@ -1,0 +1,84 @@
+{
+ "source": "notes/items/gh-anthropics-claude-agent-sdk-python.md",
+ "in_scope": true,
+ "summary": "Study of the Claude Agent SDK for Python, which drives the Claude Code CLI as a subprocess over a JSON control protocol exposing permissions, hooks, subagents and context controls.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Fail-closed launch handshake: after registering guard hooks, refuse to start the run unless the agent runtime confirms the hooks were applied and their fail-closed mode is supported.",
+   "quote": "After `initialize`, the SDK refuses to start if the CLI does not report `hook_on_failure_supported`, or if it reports `hooks_applied: false` (an already-running session that ignored the registrations).",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "check-agent-config-in-code",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the system prompt static and cacheable by moving dynamic sections (working directory, memory, git status) out of it and into the first user message.",
+   "quote": "`SystemPromptPreset.exclude_dynamic_sections` strips working directory, auto-memory and git status from the system prompt and re-injects them into the first user message, so the system prompt stays static and cacheable.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "volatile-system-prompt-broke-cache",
+    "stable-prefix-first-for-caching"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Callback hooks that run in the host process are not a safety boundary, since the runtime can be told to skip them; isolation belongs at the container layer.",
+   "quote": "Relying on callback hooks as the safety boundary. They run in the host process and the CLI can be told to skip them; isolation still belongs at the container layer",
+   "limits": "Note author's judgment; unmeasured.",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "guard-the-boundary-out-of-reach",
+    "network-block-held-hook-ignored"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In graded or isolated runs, set which settings sources load explicitly; leaving it unset lets user-level memory and rules leak into the agent's context and contaminate the experiment.",
+   "quote": "Unset `setting_sources` in any graded run. It lets user-level memory and rules leak into the agent's context, which would contaminate a context experiment.",
+   "limits": "Inferred default behaviour.",
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "bound-eval-sandbox-by-information",
+    "check-agent-config-in-code"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Every run setting (tools, allowed/disallowed tools, max turns, budget, model, permission mode, setting sources) is an explicit argument, giving a full manifest of the run that can be logged.",
+   "quote": "Everything about the run is an explicit argument.",
+   "limits": null,
+   "candidates": [
+    "pin-every-input-to-a-commit",
+    "preregister-runs-keep-failures",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A host-side permission callback answers each tool request with allow (optionally rewriting input or adding rules) or deny (with a message and optional interrupt).",
+   "quote": "`can_use_tool(tool_name, input, context)` returns Allow (optionally with rewritten input or new permission rules) or Deny (with a message and an optional interrupt).",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "judgment-only-narrows-the-guard",
+    "three-outcome-tool-guardrail"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Subagents defined declaratively as a record: description, prompt, tools, disallowed tools, model, skills, memory scope, MCP servers, initial prompt, max turns, permission mode.",
+   "quote": "`AgentDefinition` (`types.py`) is a declarative record: description, prompt, tools, disallowedTools, model, skills, memory scope, mcpServers, initialPrompt, maxTurns, background, effort, permissionMode.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "limits-outside-the-agent"
+   ]
+  }
+ ],
+ "none_reason": null
+}

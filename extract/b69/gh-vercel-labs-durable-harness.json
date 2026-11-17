@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/gh-vercel-labs-durable-harness.md",
+ "in_scope": true,
+ "summary": "Repo study of vercel-labs/durable-harness, which makes coding-agent sessions durable runs on a journaled event log with single-writer fencing and invariant-based conformance checks.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Single-writer fencing over an append-only journal: each entry records the last valid entry its writer saw; on replay it counts only if that matches, so a losing writer's entries are ignored and it stops.",
+   "quote": "Each journal entry records the slot of the newest valid entry its writer saw. On replay an entry counts only if `entry.after === lastValid`",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents",
+    "append-only-memory",
+    "pin-result-to-item-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Commit a tool call's intent before executing it; after a crash only tools marked replay-safe rerun, any other tool returns 'interrupted' to the model instead of running twice.",
+   "quote": "Tools marked `replay: 'safe'` rerun after a crash; any other tool returns `interrupted` to the model.",
+   "limits": null,
+   "candidates": [
+    "interrupted-tool-call-outcome-unknown",
+    "persist-state-before-context-loss",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Durable before visible: each commit is validated and written to the log before it is applied to in-memory state.",
+   "quote": "Commits are validated, written, then applied (\"durable before visible\").",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag every journal entry with its writer id and anchor so a reader can tell a rerun in another process from the first run, rather than one overwriting the other.",
+   "quote": "Each entry carries its writer id (`by`) and anchor**, so a reader can tell a rerun in another process from the first run.",
+   "limits": null,
+   "candidates": [
+    "record-first-failure-before-retry",
+    "save-record-in-finally",
+    "three-outcome-flake-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Crash takeover without heartbeats: on queue redelivery a wake handler judges the newest commit's anchor once (closed writer, passed deadline, dead pid) and either resumes or acks as covered.",
+   "quote": "A `wakeHandler` judges the newest commit's anchor once (closed writer, own redelivered message, passed deadline, dead pid on local) and either resumes or acks as `covered`.",
+   "limits": null,
+   "candidates": [
+    "isolate-the-retry",
+    "crash-snapshot-at-next-start"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A read-only follower reads the journal and never writes, so an observer cannot interfere with or fence the owning writer by construction.",
+   "quote": "a viewer reads the journal and never writes, so it never fences the owner.",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run coding tools in a sandbox, never on the driving machine, and record in each tool result the files it changed so a reopened session can rebuild the workspace.",
+   "quote": "Each tool result records the files it changed (`hw.workspace` details), so a reopened session rebuilds the workspace.",
+   "limits": null,
+   "candidates": [
+    "agent-output-is-hostile-at-copy-out",
+    "seed-workspace-from-committed-head",
+    "return-bound-to-host-records"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Conformance by named invariants: run each harness through basic and recovered scenarios with scripted models and no credentials, chaos-kill inside a non-replayable tool, and return invariant findings as data.",
+   "quote": "A chaos kill lands inside a `replay: 'never'` tool, and a second process recovers. The stock CLI output is judged against ten named invariants (`src/invariants.ts`), and findings come back as data, not throws.",
+   "limits": null,
+   "candidates": [
+    "backend-conformance-suite",
+    "named-infra-failure-classes",
+    "known-green-known-red-harness-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record each known gap as a strict expected failure with owner and reason; when someone fixes it the test fails until the entry is deleted, so the exclusion list cannot go stale.",
+   "quote": "each known gap is an `it.fails` entry with an owner and a reason. When someone fixes it, the test fails until the entry is deleted.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "known-failures-with-retire-when",
+    "baseline-known-violations"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For published benchmark numbers, turn crash drills off and flag and exclude rounds touched by cold starts, stalls or recoveries rather than scoring them as agent failures.",
+   "quote": "crash drills off for published numbers; rounds touched by cold starts, stalls or recoveries are flagged and excluded.",
+   "limits": null,
+   "candidates": [
+    "exclude-environment-faults-from-comparisons",
+    "charge-harness-errors-to-harness",
+    "outcome-blind-exclusion-ledger"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For short, single-shot runs graded afterwards, rerun a crashed run from scratch rather than resume it: rerun is cheaper, and a resumed run is not the same treatment as a clean one.",
+   "quote": "A crashed run is cheaper to rerun from scratch than to resume. Resumption also breaks experiment hygiene: a resumed run is not the same treatment as a clean one.",
+   "limits": "Note author's judgment for short graded experiment runs; durable resume suits long product sessions.",
+   "candidates": [
+    "isolate-the-retry",
+    "zero-graded-tests-is-grading-failure",
+    "score-resumption-after-handoff"
+   ]
+  }
+ ]
+}

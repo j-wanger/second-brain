@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/gh-multi-swe-bench-multi-swe-bench.md",
+ "in_scope": true,
+ "summary": "Repo study of Multi-SWE-bench, a multi-language issue-resolution benchmark with per-repo Docker harnesses and deterministic validity rules.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Admit a task only via deterministic transition rules across base, test-patch and fix runs: fix run reports tests, no pass-to-fail, at least one not-pass-to-pass, no anomalous vanish-then-fail.",
+   "quote": "No test may go from pass on `test` to fail on `fix`. At least one test must go from not-passing to passing.",
+   "limits": null,
+   "candidates": [
+    "regression-gate-on-base-passes",
+    "drop-tasks-unstable-over-reruns",
+    "execution-validate-mined-defect",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bucket tests into p2p, f2p, s2p and n2p (new tests), and count a candidate patch resolved only if every stored test lands in the same bucket again.",
+   "quote": "A model's patch counts as resolved only if its report is valid and every stored p2p, f2p, s2p and n2p test lands in the same bucket again.",
+   "limits": null,
+   "candidates": [
+    "repeat-new-tests-before-merge",
+    "six-run-baseline-subtraction",
+    "regression-gate-on-base-passes",
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store base and test-patch logs once so grading a candidate needs only one container run.",
+   "quote": "Evaluation (`harness/gen_report.py` `gen_eval_reports`) reuses the stored base and test-patch logs.",
+   "limits": null,
+   "candidates": [
+    "fixed-note-per-non-evidence-outcome",
+    "polarity-and-determinism-gate",
+    "six-run-baseline-subtraction",
+    "grader-owns-the-tests"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An environment-building agent drafted per-repo setup scripts, keeping a trace of attempts, and a human kept the final working commands.",
+   "quote": "Inferred: an environment-building agent wrote many of these specs, and a human kept the final working commands.",
+   "limits": "Inferred from prepare.sh traces.",
+   "candidates": [
+    "interactive-setup-agent-doubled-success",
+    "broken-environment-judge-inputs",
+    "checked-agent-code-good-base",
+    "compaction-carries-the-next-action"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A public benchmark built as a byproduct of an RL training-data factory.",
+   "quote": "The benchmark itself is a byproduct of a data factory for training.",
+   "limits": null,
+   "candidates": [
+    "benchmark-canary-and-gated-posting",
+    "encrypt-shared-traces",
+    "benchmark-contamination",
+    "harness-moved-cost-more-than-success"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tasks public since release are likely in model training data, so scores mix memory with skill; freshly planted bugs avoid this.",
+   "quote": "Scores on it would mix memory with skill; our planted bugs avoid this.",
+   "limits": "Inferred.",
+   "candidates": [
+    "benchmark-contamination",
+    "mine-bugs-at-peak-release",
+    "difficulty-from-fixed-panel-miss-rate",
+    "time-ordered-splits"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Parsing test-runner logs with regexes is brittle; when you control the runner, emit a structured JSON report.",
+   "quote": "Log-regex parsing of test runners is brittle. We control our runner, so emit a JSON reporter instead.",
+   "limits": null,
+   "candidates": [
+    "text-log-parsing-misattributes",
+    "condense-command-output",
+    "log-regexes-classified-a-third",
+    "structured-output-rerun-equal-or-better"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Issue tasks in big repos measure repository navigation as much as the capability you intend to test.",
+   "quote": "Big repos like svelte and material-ui measure repo navigation, not the tester-feedback idea we want to test.",
+   "limits": null,
+   "candidates": [
+    "distractor-probe",
+    "semantic-search-gain-on-large-repos",
+    "hoard-working-examples",
+    "outcome-classed-from-repo-state"
+   ]
+  }
+ ],
+ "none_reason": null
+}

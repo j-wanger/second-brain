@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/gh-snyk-agent-scan.md",
+ "in_scope": true,
+ "summary": "Repo study of Snyk Agent Scan (formerly mcp-scan), a CLI that discovers agent configs, captures MCP tool and skill surfaces and sends them to a backend for risk classification.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Tool descriptions and skill files go straight into agent context, so they can carry prompt injections, and a server can change them after the user first trusted it (rug pull).",
+   "quote": "That text can carry prompt injections, and a server can change it after the user first trusted it (a \"rug pull\").",
+   "limits": null,
+   "candidates": [
+    "six-part-tool-description-rubric",
+    "harness-input-dwarfs-prompt",
+    "defer-tool-definitions-to-search",
+    "agent-rewritten-tool-description-faster",
+    "fix-commit-needs-test-or-reason"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record a canonical sha256 of the whole tool surface each run exposes (name, description, full input schema as sorted canonical JSON) so runs can be checked to have seen the same context.",
+   "quote": "each tool's name, description and full input schema, as sorted canonical JSON with sha256",
+   "limits": "Passes only if a run manifest exists and the tool list can be dumped.",
+   "candidates": [
+    "hash-bound-doc",
+    "grade-in-a-separate-container",
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "surface-permission-denials",
+    "randomize-and-rerun-each-in-ci"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The old mcp-scan pin hashed only the tool description, not inputSchema, so changed parameters or tool names went unflagged, and its whitelist matched any approved hash rather than the one for that key.",
+   "quote": "only the description was hashed, not `inputSchema`. A changed parameter description, a new parameter, or a changed tool name under the same key would go unflagged.",
+   "limits": "Read from code (v0.3.20); the mechanism was removed upstream by v0.4.14.",
+   "candidates": [
+    "agent-rewritten-tool-description-faster",
+    "verified-code-skill-library",
+    "usage-rule-in-tool-description",
+    "plan-through-schema-tool-rendered-by-code",
+    "validate-tool-args-return-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hash a skill directory by walking it in sorted order, refusing symlink cycles and non-regular files, redacting secrets, and replacing binaries with a sha256 placeholder.",
+   "quote": "walks a skill directory in sorted order, refuses symlink cycles and non-regular files, redacts secrets from text files, and replaces binary files with `Binary file. Hash: <sha256>`.",
+   "limits": null,
+   "candidates": [
+    "bind-frozen-harness-to-hashes",
+    "section-built-skills",
+    "absent-everything-control",
+    "export-regular-files-with-manifest",
+    "skills-rarely-say-when-to-fetch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Diff the installed hook or tool configuration against the expected one and report added, modified and removed entries as evidence of drift or contamination.",
+   "quote": "`_compute_hooks_diff` compares the installed hook config against the expected one and reports added, modified and removed entries.",
+   "limits": null,
+   "candidates": [
+    "diff-test-manifest-against-runner",
+    "export-regular-files-with-manifest",
+    "diff-ships-with-run-evidence",
+    "contamination-evidence-tiers",
+    "committed-copies-drifted"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Network-dependent guard hooks that fail open give a silent pass when the backend is unreachable.",
+   "quote": "fail-open means a silent pass",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "pin-fail-closed-edge-with-broken-checker",
+    "visible-bypass",
+    "extractive-checkpoint-before-compaction",
+    "summary-free-rollover-with-recall"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "In a pinned evaluation setup, hashing the tool surface is valuable for comparability between runs rather than for security.",
+   "quote": "The useful part is comparability between runs, not security.",
+   "limits": null,
+   "candidates": [
+    "cost-warning-changed-process",
+    "crash-read-as-failure",
+    "review-runs-share-few-issues",
+    "power-by-simulation",
+    "long-runs-mostly-context-replay"
+   ]
+  }
+ ],
+ "none_reason": null
+}

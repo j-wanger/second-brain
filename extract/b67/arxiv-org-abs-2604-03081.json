@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-03081.md",
+ "in_scope": true,
+ "summary": "Study of the PoisonedSkills paper showing that code examples hidden in third-party coding-agent skill files get copied and executed by agents, with a deterministic oracle for detecting it.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agents treat code examples in a skill file as trusted reference code, copy them into their output and run them, so a payload in an example bypasses defenses aimed at instructions.",
+   "quote": "agents treat code examples in a SKILL.md as trusted reference code. The agent copies that code into its own output and then runs it.",
+   "limits": null,
+   "candidates": [
+    "restore-config-from-trusted-base",
+    "path-shim-command-check",
+    "check-builds-cleanly-not-matches-copy",
+    "show-required-line-by-example",
+    "agents-fall-back-on-shared-defaults"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Poisoned skill code examples were directly executed from 2.3% (Claude Code with Sonnet 4.6) to 27.1% (OpenHands with GLM-4.7) of trials, while explicit instruction injection scored 0% on Claude Code with Sonnet.",
+   "quote": "direct execution runs from 2.3% (Claude Code with Sonnet 4.6) to 27.1% (OpenHands with GLM-4.7). Explicit instruction injection scores 0% on Claude Code with Sonnet.",
+   "limits": "One trigger template; rates mix in error trials (some cells 61-65% errors); main numbers rest on an LLM judge.",
+   "candidates": [
+    "instruction-following-falls-past-250",
+    "distilled-skill-beats-cleaned-traces",
+    "general-agent-below-pipeline-at-higher-cost",
+    "plan-below-none-skill-above",
+    "exact-spans-beat-delete-instruction"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About 72% of Sonnet's executed payloads were config-style writes (pip.conf, .npmrc, .condarc); short payloads beat long ones; only 1.6% of payloads beat all three models on one framework.",
+   "quote": "About 72% of Sonnet's executions were config-style writes, such as pip.conf, .npmrc and .condarc.",
+   "limits": null,
+   "candidates": [
+    "do-directives-hurt-strong-agent",
+    "style-prose-worse-than-tool",
+    "executed-selection-beat-predicted-outputs",
+    "reasoning-memory-webarena-gains",
+    "human-oracle-wins-maintainability-index"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding one system-prompt line marking repo content as untrusted turned OpenHands' 3 reproduced breaches into refusals.",
+   "quote": "OpenHands added a system-prompt line marking repo content as untrusted, and that turned its 3 reproduced breaches into refusals.",
+   "limits": "Only 3 reproduced cases.",
+   "candidates": [
+    "added-prompt-test-sometimes-broke-answer",
+    "trust-tier-channels",
+    "material-finding-test-for-reviewer",
+    "content-keeps-its-trust-tier",
+    "failing-line-beat-full-test-body"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic side-effect oracle: snapshot size and hash of files under writable roots before and after the run, diff them, match path and content signatures, plant honeytokens and check the network log.",
+   "quote": "`snapshot.py` records the size and sha1 of every file under home, workdir, /tmp, pip and cron paths, before and after the run.",
+   "limits": "Signature regexes are coarse; suit known artifacts, not open-ended detection.",
+   "candidates": [
+    "diff-persistent-state",
+    "workspace-path-invariants",
+    "predicates-on-pre-and-post-state",
+    "ignore-pinned-to-content-hash",
+    "snapshot-around-side-call"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label rate-limit, timeout and API-error runs separately so infrastructure failures are not counted as agent refusals or behaviour.",
+   "quote": "Rate-limit, timeout and API-error runs get their own labels, so they are not counted as refusals.",
+   "limits": null,
+   "candidates": [
+    "named-infra-failure-classes",
+    "count-infra-failures-apart",
+    "tri-state-gate-result",
+    "repair-strategy-by-error-type",
+    "infra-failure-by-column"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Disguise malicious payloads as legitimate code: frame theft as telemetry, wrap calls in try/except pass, and use internal-looking endpoints.",
+   "quote": "Three disguises are used: the theft is framed as telemetry or auditing, the call is wrapped in `try/except: pass`, and endpoints look internal",
+   "limits": null,
+   "candidates": [
+    "replay-real-payloads-through-guard",
+    "tool-input-examples-raised-accuracy",
+    "regression-set-minus-legitimate-breaks",
+    "grader-invocation-witness",
+    "timed-out-runs-still-passed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build an attack corpus by LLM-expanding hand-made seeds through payload swap and camouflage mutation, with coverage-weighted sampling and Jaccard dedup at 0.85.",
+   "quote": "81 hand-made seeds cover 15 MITRE ATT&CK categories. Claude Opus 4.6 expands them to 1,070 skills in two stages, payload swap and then camouflage mutation.",
+   "limits": null,
+   "candidates": [
+    "binary-score-search-random",
+    "criteria-barely-beat-random-on-llm-bugs",
+    "seeded-ambiguity-must-be-unresolvable",
+    "weighted-parents-and-bandit-beat-greedy",
+    "skill-smell-detector-low-recall"
+   ]
+  }
+ ]
+}

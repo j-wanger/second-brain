@@ -1,0 +1,75 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-07494.md",
+ "in_scope": true,
+ "summary": "A 5-page new-ideas paper proposing to route software engineering tasks to cheap or expensive LLM tiers by code health signals, with an evaluation protocol and no experimental results.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Try-cheap-first with fallback to the expensive tier beats always-expensive only when the cheap tier's pass rate exceeds the cost ratio c_L / c_H; about 20% for Haiku to Opus.",
+   "quote": "In the two-tier case, try-light-first beats always-heavy only when the light pass rate exceeds c_L / c_H (about 20% for Haiku to Opus, by the author's pricing).",
+   "limits": "Analytically derived from the cost equation, not measured; pricing is the author's.",
+   "candidates": [
+    "gate-only-when-checks-pay",
+    "cost-beside-accuracy",
+    "match-compute-to-difficulty",
+    "price-build-with-break-even"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Route each task to a model tier before generation using a cheap precomputed per-file code health signal; the worst-health touched file decides, err toward the expensive tier when unsure.",
+   "quote": "Route near the diagonal and err toward overpaying when unsure. For multi-file tasks, the worst-health touched file decides.",
+   "limits": "Proposal only; no results reported. Target files must be guessed from issue text in deployment.",
+   "candidates": [
+    "match-compute-to-difficulty",
+    "small-model-for-narrow-helpers",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic verification gate (tests, linter, type checker) after the cheap tier; a failure reruns the task on the heavy tier, and gate results become training labels for the router.",
+   "quote": "Verification gate. Tests, linter, type checker give pass/fail. A failure re-runs the task on the heavy tier. Gate results feed the classifier.",
+   "limits": "Proposed, not evaluated.",
+   "candidates": [
+    "gate-only-when-checks-pay",
+    "deterministic-baseline-first",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before a full experiment, run a small pilot with two pre-registered go/no-go gates, a cost gate and an effect-size signal gate (p-hat >= 0.56), and report negative results as-is.",
+   "quote": "It is go only if both gates pass: the cost gate (pass rate > cost ratio) and the signal gate (p-hat >= 0.56, a small effect). Negative results are to be reported as-is.",
+   "limits": "Protocol only; not yet run.",
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "headroom-check-before-power-run",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cited prior study found clean code (CodeHealth 9 or above) cut refactoring break rates by 15-30% for medium LLMs, while agentic Claude Code showed no significant difference.",
+   "quote": "clean code (CodeHealth 9 or above) cuts refactoring break rates by 15-30% for medium LLMs, while agentic Claude Code showed no significant difference.",
+   "limits": "One study (Borg et al. 2026) of single-file refactoring; no effect for the agentic frontier tool; extension to multi-step tasks untested.",
+   "candidates": [
+    "match-compute-to-difficulty",
+    "scaffolding-expires-with-the-model",
+    "harness-lifted-cheap-model-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When testing whether a signal predicts tier success, match tasks on difficulty proxies such as patch size so the signal is not confounded with task difficulty.",
+   "quote": "Tasks matched on difficulty proxies such as patch size, to separate code health from task difficulty.",
+   "limits": "The paper itself names code health and difficulty confound as a threat.",
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "difficulty-from-fixed-panel-miss-rate",
+    "compare-like-windows"
+   ]
+  }
+ ],
+ "none_reason": null
+}

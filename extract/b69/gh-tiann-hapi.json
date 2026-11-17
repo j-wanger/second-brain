@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/gh-tiann-hapi.md",
+ "in_scope": true,
+ "summary": "Repo study of HAPI, a local-first hub and relay for driving wrapped coding agents remotely from a phone.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Remote control of a locally running coding agent from a phone, relaying approval prompts, prompts and steering through a hub (unmeasured).",
+   "quote": "The authors want a person to start an official coding agent on their own machine and keep driving it from a phone.",
+   "limits": null,
+   "candidates": [
+    "ration-push-notifications",
+    "gate-held-on-agent-submitted-approvals",
+    "approval-names-head-sha",
+    "gate-as-local-git-remote",
+    "stacked-merges-left-stale-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When driving an agent over RPC, schema-validate each event line and drop invalid ones, and treat process close as the only lifecycle authority.",
+   "quote": "Process `close` is the only lifecycle authority; a comment records a past double-cleanup bug from also trusting stdout `end`.",
+   "limits": null,
+   "candidates": [
+    "agent-rpc-over-pipes",
+    "event-stream-omits-system-prompt",
+    "approval-needs-a-completed-diff-read",
+    "three-channel-action-audit",
+    "coverage-from-the-trace"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject context by writing a small extension at launch that appends fixed text to the system prompt before the agent starts, keeping injected context outside the repo the agent sees.",
+   "quote": "The extension adds a `hapi_change_title` tool and appends a short \"Session title\" instruction in `before_agent_start`",
+   "limits": "Cleaner than editing AGENTS.md is inferred.",
+   "candidates": [
+    "rules-reinjected-after-compaction-and-spawn",
+    "stable-prefix-for-cache",
+    "harness-scoped-child-agent",
+    "turn-end-check-cannot-block",
+    "reinject-rules-by-context-depth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fire a relayed dialog's cleanup timer before the agent's own timeout, using a 10% margin capped at 5 s and at a quarter of the timeout.",
+   "quote": "A cleanup timer fires slightly before pi's own dialog timeout, using a 10% margin capped at 5 s and at a quarter of the timeout.",
+   "limits": null,
+   "candidates": [
+    "reread-before-injecting",
+    "weaker-model-exposed-lost-margin",
+    "flips-to-reverse-margin",
+    "time-bound-measures-the-platform",
+    "self-routed-effort-matched-random"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Serialize queued prompts and mid-run steer messages by RPC responses rather than lifecycle events.",
+   "quote": "serialize queued prompts and mid-run \"steer\" messages by RPC responses, not by lifecycle events.",
+   "limits": null,
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "content-free-turn-control",
+    "ci-failure-digest",
+    "mirror-only-stuck-redirect",
+    "continue-with-time-left"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A feedback agent could steer a running builder mid-turn instead of waiting for the turn to end.",
+   "quote": "A tester agent could feed a running builder this way instead of waiting for the turn to end.",
+   "limits": "It is unmeasured; HAPI does not test whether steering improves outcomes.",
+   "candidates": [
+    "tester-without-interface-contract-failed",
+    "eval-agent-critiques-tools",
+    "weak-tester-hurts",
+    "reproducer-before-patch",
+    "flaky-results-mislead-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Peer tools that let a session spawn another require a stated remit, stamp a parent link, and can be removed entirely by one environment variable.",
+   "quote": "`spawn_peer` requires a \"remit\" and stamps a parent link.",
+   "limits": null,
+   "candidates": [
+    "spawn-depth-cap-in-control-plane",
+    "paired-peer-transcripts-for-reflector",
+    "supervisor-denied-write-tools",
+    "child-session-limits-held-by-server",
+    "sequential-handoff-beat-parallel-channels"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tools that let an agent read other sessions' context are a contamination path in graded runs.",
+   "quote": "They let an agent read other sessions' context, which is a contamination path for H.",
+   "limits": null,
+   "candidates": [
+    "denied-reads-flag-contamination",
+    "canary-scan-with-decoded-views",
+    "contamination-audit-traces-and-overlap",
+    "contamination-evidence-tiers",
+    "stop-guard-while-run-live"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound an agent's PR follow-through loop: one 30-minute wait window per HEAD, quiet polling that prints only on state change, and explicit stop-and-ask conditions.",
+   "quote": "It runs one 30-minute wait window per HEAD with quiet `gh` polling that prints only on state change, and it lists explicit stop-and-ask conditions.",
+   "limits": "Its cap of 100 auto-fix rounds is judged far above anything a measured loop justifies.",
+   "candidates": [
+    "stop-hook-lint-loop",
+    "stop-on-repeated-failure-signature",
+    "oracle-as-stop-rule-most-displacement",
+    "agents-flooded-job-queue",
+    "limits-outside-the-agent"
+   ]
+  }
+ ],
+ "none_reason": null
+}

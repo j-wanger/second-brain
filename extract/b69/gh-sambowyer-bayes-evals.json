@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/gh-sambowyer-bayes-evals.md",
+ "in_scope": true,
+ "summary": "Repo study of bayes_evals, a small library giving Bayesian intervals and paired comparisons for small binary LLM evals.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Mean plus or minus 1.96 standard errors gives intervals that are too narrow or collapse to zero width when an eval has fewer than a few hundred items; use Bayesian intervals instead.",
+   "quote": "mean plus or minus 1.96 standard errors gives intervals that are too narrow, or that collapse to zero width, when an eval has fewer than a few hundred items.",
+   "limits": "Claims about the paper come from the README and abstract; the paper was not re-read.",
+   "candidates": [
+    "small-n-needs-exact-intervals",
+    "distilled-record-gain-within-noise",
+    "proposer-reads-score-intervals",
+    "small-gaps-need-intervals",
+    "replay-mrr-gain-within-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report a Beta(k+1, n-k+1) credible interval beside each pass count; for 5 of 6 caught this is roughly 0.42 to 0.96, making small-n noise visible.",
+   "quote": "With 6 planted bugs per split, 5 of 6 caught gives roughly 0.42 to 0.96.",
+   "limits": null,
+   "candidates": [
+    "small-n-needs-exact-intervals",
+    "clt-interval-undercovers",
+    "beta-interval-per-rate",
+    "small-n-paired-clustered-undercover",
+    "check-posterior-ranked-wrong-outputs-better"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When variants are evaluated on the same items, compare them paired; treating them as independent throws away the pairing that makes small n workable.",
+   "quote": "Our variants face the same bugs, so treating them as independent throws away the pairing that makes small n workable.",
+   "limits": null,
+   "candidates": [
+    "exact-sign-flip-no-worse-test",
+    "significance-in-k-of-n-runs",
+    "discordant-items-test",
+    "trajectory-length-sign-flips",
+    "skill-smell-fixes-mixed-by-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Paired Bayesian comparison: model the 2x2 both/only-A/only-B/neither table with a Gaussian copula and importance sampling from the prior, reporting P(theta_A > theta_B).",
+   "quote": "For each ordered pair it builds the 2x2 table: S (both right), T (A only), U (B only), V (both wrong).",
+   "limits": "No seed, no tests, no effective sample size diagnostic; weights collapse at large n or sharp gaps; uses concordant cells, so equal discordant counts can rank differently.",
+   "candidates": [
+    "two-runs-paired-bootstrap-not-measured",
+    "paired-difference-comparison",
+    "significance-in-k-of-n-runs",
+    "small-n-paired-clustered-undercover",
+    "compare-within-one-judge-paired"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A Bayesian analog of the sign test, P(p > 0.5) for p ~ Beta(T+1, U+1) over discordant cells, gives a readable probability that a variant is better.",
+   "quote": "A Bayesian analog that uses only discordant cells is P(p > 0.5) for p ~ Beta(T+1, U+1).",
+   "limits": "Inferred numerically close to one minus the one-sided sign-test p-value; adds little decision power.",
+   "candidates": [
+    "discordant-items-test",
+    "self-vs-self-noise-floor",
+    "sign-flip-over-items",
+    "pair-only-identical-setups",
+    "partial-credit-sign-test"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A selection step should be deterministic and replayable; an unseeded stochastic comparator breaks that.",
+   "quote": "It is stochastic without a seed, which breaks a deterministic and replayable selection step.",
+   "limits": null,
+   "candidates": [
+    "replayable-selection-decisions",
+    "message-ledger-before-delivery",
+    "shrink-to-replayable-counterexample",
+    "survival-filter-beat-learned-critic",
+    "regex-trajectory-symbols"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A posterior-probability decision threshold not fixed in advance invites tuning after the fact.",
+   "quote": "A posterior-probability threshold not fixed in advance invites tuning after the fact.",
+   "limits": null,
+   "candidates": [
+    "frozen-decision-point-scenario-eval",
+    "consulted-files-from-trace",
+    "decision-first-schema-locked-choice",
+    "paired-bootstrap-keep-threshold",
+    "decision-accuracy-pair-order"
+   ]
+  }
+ ],
+ "none_reason": null
+}

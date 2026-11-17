@@ -1,0 +1,163 @@
+{
+ "source": "notes/items/arxiv-org-abs-2504-15228.md",
+ "in_scope": true,
+ "summary": "Study of the SICA paper and code, a coding agent that edits its own scaffold code over iterations, selected by benchmark score from an archive.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Self-improving coding agent: the best agent so far edits its own Python scaffold to produce the next agent, with the archive of past results mounted read-only.",
+   "quote": "In SICA the best agent so far edits its own Python code to make the next agent.",
+   "limits": null,
+   "candidates": [
+    "self-edited-scaffold-reported-gain",
+    "keep-newest-unless-clearly-worse",
+    "search-from-an-archive",
+    "dgm-best-agent-did-not-beat-start",
+    "anchored-evaluators-beat-fixed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over 15 self-edit iterations, a 50-problem SWE-Bench Verified subset rose from 0.17 to 0.51 and LiveCodeBench from 0.65 to 0.71, with cost per problem roughly flat; the run cost about $7,000.",
+   "quote": "SWE-Bench Verified subset (50 problems) 0.17 to 0.51 over 15 iterations; LiveCodeBench 0.65 to 0.71; cost per problem roughly flat ($1.91 to $1.70).",
+   "limits": "Single run, no repeated seeds, no ablations; the 5-minute timeout depressed the baseline, so much of the gain is faster editing, not better problem solving.",
+   "candidates": [
+    "in-task-tools-beat-offline-search",
+    "self-edited-scaffold-reported-gain",
+    "linear-ci-wait-flat-as-suite-grew",
+    "view-edit-helpers-cut-cost-raised-resolve",
+    "harness-releases-raise-tokens-not-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On reasoning benchmarks (AIME, GPQA) the self-improvement loop gave little and the system scored below the base reasoning model alone.",
+   "quote": "On AIME and GPQA the loop gave little, and the system scored below o3-mini alone (Section 4.1).",
+   "limits": null,
+   "candidates": [
+    "harness-and-policy-gains-compound",
+    "priciest-rarely-on-frontier",
+    "architect-editor-split-raised-edit-scores",
+    "self-written-skills-below-none",
+    "stronger-model-learned-from-feedback-alone"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In self-improvement, early ideas anchor later ones (path dependency) and bad ideas are expensive.",
+   "quote": "early ideas anchor later ones (path dependency); bad ideas are expensive",
+   "limits": "Stated by authors as a limitation; not quantified.",
+   "candidates": [
+    "gate-only-when-checks-pay",
+    "rule-predicates-with-captured-paths",
+    "self-improvement-gains-fade-up-the-ladder",
+    "real-bug-anchor-steered-repair",
+    "deletion-skill-over-deleted"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select the newest candidate whose mean score reaches the best candidate's lower confidence bound, favouring recent variants within noise of the best.",
+   "quote": "Walk back from the newest iteration and take the first one whose mean is at least the best iteration's lower bound.",
+   "limits": "Uses a normal 95% interval; note suggests an exact binomial interval for small counts.",
+   "candidates": [
+    "keep-newest-unless-clearly-worse",
+    "ported-search-gain-within-noise",
+    "pareto-parent-selection",
+    "best-of-archive-climbs-on-noise",
+    "proposer-reads-score-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a hard gate instead of a weighted utility: a score counts only under a cost and time cap, otherwise zero.",
+   "quote": "it returns the score if cost ≤ $3, time ≤ 300 s and no timeout, else 0.",
+   "limits": null,
+   "candidates": [
+    "state-the-score-rule",
+    "do-less-rules-erode-under-pressure",
+    "no-weighted-composite-score",
+    "hard-cap-by-default",
+    "weights-change-only-printed-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The paper describes a weighted cost-time utility, but the released code selects agents by mean benchmark score only, so cost and time do not drive selection.",
+   "quote": "So in the shipped code cost and time do not drive selection.",
+   "limits": "Note author's reading of the code; the paper's run may have used a different revision.",
+   "candidates": [
+    "paper-gamma-score-code-plain-mean",
+    "paper-counterfactual-code-single-judge",
+    "paper-repair-loop-code-votes",
+    "uniform-plus-softmax-parent-pick",
+    "paper-pareto-code-scalar"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Carry a change log forward every iteration so the self-editing agent reads what earlier iterations tried.",
+   "quote": "`agent_change_log.md` is copied forward every iteration, so the meta-agent reads what earlier iterations tried.",
+   "limits": "SICA itself reports anchoring on early ideas.",
+   "candidates": [
+    "review-delta-carry-findings",
+    "carry-forward-hidden-grading",
+    "vary-only-the-topology",
+    "carry-only-workspace-between-checkpoints",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Append file edits to context as diffs and periodically fold them back into the file view, keeping the prefix stable for the KV cache.",
+   "quote": "File edits are appended as diffs and folded back into the file view periodically, to keep the KV cache warm.",
+   "limits": "Not isolated or measured.",
+   "candidates": [
+    "stable-prefix-for-cache",
+    "fix-prefix-across-variants-log-cache",
+    "stable-prefix-first-for-caching",
+    "forgetting-search-state-beat-parallel",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use sub-agents mainly to discard sub-task context when they return.",
+   "quote": "Sub-agents (coder, problem-solver, reasoner) exist mostly to discard sub-task context on return.",
+   "limits": null,
+   "candidates": [
+    "discard-malformed-output-rerun",
+    "rules-reinjected-after-compaction-and-spawn",
+    "fan-out-only-for-separable-work",
+    "return-bound-to-host-records",
+    "untrusted-input-isolation-patterns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An asynchronous LLM overseer on a timer reads the call graph and events, can inject a notification, and cancels an agent only after at least one warning; it ignores tool errors.",
+   "quote": "can inline a notification into a running agent, and can cancel an agent after at least one warning. Its prompt tells it not to comment on tool errors.",
+   "limits": "Its effect is not measured in the paper; costs tokens every 30-60 s.",
+   "candidates": [
+    "async-observer-injects-guidance",
+    "tool-call-fingerprint-loop-detector",
+    "notify-owner-only-when-needed-or-ended",
+    "preloaded-graph-left-tool-unused",
+    "compile-overseer-inputs-from-cited-turns"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent that writes its own benchmarks mixes the thing scored with the scorer; keep grading separate from what the agent can edit.",
+   "quote": "the agent writes its own benchmarks (Section 4). That mixes the thing scored with the scorer",
+   "limits": null,
+   "candidates": [
+    "harvest-wrong-outputs-as-bugs",
+    "tool-less-edit-subagent",
+    "locked-test-archive-overwritten",
+    "answer-in-prose-then-convert",
+    "broken-scorer-negative-control"
+   ]
+  }
+ ]
+}

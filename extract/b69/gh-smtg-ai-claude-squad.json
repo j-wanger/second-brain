@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/gh-smtg-ai-claude-squad.md",
+ "in_scope": true,
+ "summary": "Repo study of Claude Squad, a Go TUI that runs several terminal coding agents in parallel, each in its own git worktree and tmux session.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Parallel coding agents on one repo, each in its own git worktree plus detached tmux session started from a recorded HEAD sha, managed by a human (unmeasured).",
+   "quote": "One instance = one git worktree + one detached tmux session.",
+   "limits": null,
+   "candidates": [
+    "fresh-clone-for-agent-replay",
+    "probe-conflicts-before-work",
+    "tests-dominate-agent-session-time",
+    "self-spawned-subagents-cost-more-solve-less",
+    "multi-agent-15x-chat-tokens"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record the start commit and diff against it after running `git add -N .` so untracked new files appear, making what the agent changed exact.",
+   "quote": "runs `git add -N .` (so untracked files show) then `git diff <baseCommitSHA>`",
+   "limits": null,
+   "candidates": [
+    "count-only-failures-the-change-caused",
+    "replay-code-diff-to-score-test-selector",
+    "scan-whole-changed-files",
+    "score-ratchet-against-base",
+    "export-regular-files-with-manifest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect an idle or stalled agent deterministically by hashing its output every 500 ms and treating unchanged output as idle.",
+   "quote": "each pane is read with `tmux capture-pane -p -e -J`, SHA-256 hashed and compared with the previous hash",
+   "limits": "Passes only once a real run shows agents stalling silently.",
+   "candidates": [
+    "blind-retries-of-stalled-agent",
+    "match-claimed-counts-to-tool-results",
+    "wrong-note-stalled-until-checked",
+    "index-large-output-return-previews",
+    "split-misses-by-trigger-and-detect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before dropping a worktree, always commit dirty work so nothing is lost on pause or cleanup.",
+   "quote": "dirty work is always committed before the worktree is dropped",
+   "limits": null,
+   "candidates": [
+    "cleanup-spares-unmerged-work",
+    "gate-in-worktree-before-cleanup",
+    "chained-diffs-name-modifying-check",
+    "reverify-in-clean-worktree",
+    "snapshot-before-destructive-action"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Auto-approving permission prompts by matching their text approves without inspecting the command and breaks silently when the agent changes its wording.",
+   "quote": "It approves every prompt whose text matches, with no look at what the command is. It breaks silently when an agent changes its wording.",
+   "limits": null,
+   "candidates": [
+    "approval-prompts-mostly-approved",
+    "approve-policy-change-by-new-findings",
+    "dont-hack-prompts-reduce-not-stop",
+    "compaction-quotes-limits-and-scope",
+    "rewrite-scratchpad-not-append"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Git worktrees separate files, not processes, network or home directory, so they are not isolation for agents.",
+   "quote": "They separate files, not processes, network or home directory.",
+   "limits": null,
+   "candidates": [
+    "probe-isolation-with-real-connect",
+    "isolation-probe-controls",
+    "probe-reads-back-isolation-settings",
+    "fresh-clone-for-agent-replay",
+    "leak-inflation-model-specific"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Drive agents through a structured RPC or event channel rather than screen scraping and keystroke injection with sleeps, which are timing hacks.",
+   "quote": "Keystroke injection with a 100 ms sleep is a timing hack.",
+   "limits": null,
+   "candidates": [
+    "agent-rpc-over-pipes",
+    "screen-scrape-state-detector-churned",
+    "reporter-writes-structured-results",
+    "ranked-expiring-status-evidence",
+    "leakage-denylist-before-critic"
+   ]
+  }
+ ],
+ "none_reason": null
+}

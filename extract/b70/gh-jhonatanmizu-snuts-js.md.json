@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/gh-jhonatanmizu-snuts-js.md",
+ "in_scope": true,
+ "summary": "A repo study of SNUTS.js, a research tool with 15 Babel-based JavaScript test-smell detectors exposed as an HTTP API.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run a small deterministic smell check on every agent-written test file and log the result as a non-gating column next to the mutant-kill score.",
+   "quote": "A tiny `smells(testFile) -> [{rule, line}]` check could run on every test-designer output and be logged next to the mutant-kill score.",
+   "limits": "Passes only as a logged column; as a gate or fitness term it fails until smell counts are shown to relate to kills.",
+   "candidates": [
+    "split-kills-explicit-implicit",
+    "prompt-style-moved-not-removed-smells",
+    "non-gating-writes-off-critical-path",
+    "count-form-failures-apart",
+    "strict-reward-file-contract"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Smell counts should get weight as a gate or fitness term only after a run shows they relate to mutant kills or false failures; most smells likely do not affect bug detection.",
+   "quote": "As a gate or a fitness term it fails until a real run shows that smell counts relate to mutant kills or false failures. Measure first",
+   "limits": "Inferred expected effect is small.",
+   "candidates": [
+    "trial-metric-passively-first",
+    "search-on-denser-proxy",
+    "cost-split-by-outcome",
+    "validate-examples-against-specs",
+    "validate-report-before-return"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Screen a tester agent's tests for smells (assertion in setup, conditional that skips the check) before showing them to the builder, so a bad test does not steer it.",
+   "quote": "the same check can screen a tester agent's tests before they are shown to the builder, so the builder is not steered by a test with an assertion in a setup hook or an `if` that skips the check.",
+   "limits": null,
+   "candidates": [
+    "leakage-denylist-before-critic",
+    "tester-without-interface-contract-failed",
+    "locked-tests-with-diagnosis",
+    "weak-tester-hurts",
+    "surface-unstated-cases-before-done"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Coarse smell rules (any if in the file, any block over 13 statements, titles of two words or fewer) fire often and mean little on agent-written tests; scope rules to test bodies.",
+   "quote": "Conditional logic flags every `if` in the file, including helpers outside tests. Verbose test flags any block over 13 statements, not just test bodies.",
+   "limits": "Inferred.",
+   "candidates": [
+    "contract-support-halved-test-gain",
+    "regex-gate-fires-on-message-text",
+    "path-scoped-reviewer-rules",
+    "place-checks-by-false-positive-bar",
+    "run-noisy-rules-only-on-request"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In a grader, record parse errors, timeouts and size-limit hits as warning data and continue the run, under fixed caps (2000 files, concurrency 8, 1 MB per file, 5 s parse timeout).",
+   "quote": "caps the work with defaults: 2000 files, concurrency 8, 1 MB per file, 5 s parse timeout. Parse failures and timeouts become warning records, not crashes.",
+   "limits": null,
+   "candidates": [
+    "advisory-selection-before-promotion",
+    "send-back-announced-next-step",
+    "exhaustive-guard-conformance-test",
+    "three-outcome-flake-record",
+    "continue-with-time-left"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "SNUTS.js: 15 smell detectors, each a pure function from AST to line ranges, each with its own fixture test.",
+   "quote": "15 detectors, one smell each, each a pure function `ast -> [{startLine, endLine}]`.",
+   "limits": "No published precision or recall in the repo.",
+   "candidates": [
+    "runtime-evidence-beat-transcript-detector",
+    "count-introduced-static-findings",
+    "test-gain-confounded-with-lint-feedback",
+    "test-feedback-after-edit-raised-repair",
+    "reflection-hid-dependencies-from-selection"
+   ]
+  }
+ ]
+}

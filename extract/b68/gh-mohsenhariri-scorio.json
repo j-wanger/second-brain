@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/gh-mohsenhariri-scorio.md",
+ "in_scope": true,
+ "summary": "Repo study of scorio, a library for Bayesian scoring (Bayes@N, Pass^k, TailPass) and ranking of LLMs under few trials.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Pass@k and plain accuracy give point scores without honest error bars and rank models unstably when repeated trials are few.",
+   "quote": "Pass@k and plain accuracy give a point score with no honest error bar, and with few repeated trials they rank models unstably.",
+   "limits": "Authors' motivation; not measured in the note.",
+   "candidates": [
+    "clustered-standard-errors",
+    "unique-coverage-score-tracks-coverage",
+    "tool-metrics-point-to-fixes",
+    "same-task-peer-ratio"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bayes@N: per question add a Dirichlet(+1) pseudo-count plus prior outcomes to category counts and compute posterior mean and sigma in closed form, deterministically.",
+   "quote": "per question, count each category, add a Dirichlet(+1) pseudo-count plus any prior outcomes `R0`, and compute the posterior mean and sigma in closed form.",
+   "limits": null,
+   "candidates": [
+    "small-n-paired-clustered-undercover",
+    "small-n-needs-exact-intervals",
+    "trial-metric-passively-first",
+    "net-change-from-two-tree-counts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report Pass^k (all k trials succeed) beside the success rate to measure consistency across repeats.",
+   "quote": "Pass^k, \"all k trials succeed\" (tau-bench)",
+   "limits": null,
+   "candidates": [
+    "report-repeat-success",
+    "pass-hat-k-estimator",
+    "tokens-to-success",
+    "two-kind-hidden-suites"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rank conservatively by mean plus a low quantile of sigma so uncertain, poorly measured models are penalized.",
+   "quote": "or conservatively by `mu + Phi^-1(q) * sigma` (for example q = 0.05 penalizes uncertain models).",
+   "limits": null,
+   "candidates": [
+    "action-spectrum-fault-localization",
+    "model-output-code-poorly-tested",
+    "same-task-peer-ratio",
+    "item-subsets-raise-variance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "TailPass: report the probability that the mean score over k future attempts clears each threshold, as a profile rather than one number.",
+   "quote": "the probability that the mean score over k future attempts clears each threshold, a profile rather than one number.",
+   "limits": null,
+   "candidates": [
+    "performance-profile-and-improvement-probability",
+    "prediction-interval-stopping-rule",
+    "flake-aware-culprit-search",
+    "unique-line-coverage-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store eval outcomes as one cube of models by questions by trials so all metrics read the same ledger.",
+   "quote": "ranking takes an L x M x N tensor for L models",
+   "limits": null,
+   "candidates": [
+    "label-gaps-by-outcomes-over-trials",
+    "same-failure-every-trial-flags-spec",
+    "pass-hat-k-estimator",
+    "memory-build-pays-back-late"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Thompson ranking: rank by Monte Carlo expected rank from one Beta posterior per model, with a fixed seed.",
+   "quote": "ranks by Monte Carlo expected rank from one Beta posterior per model, with a fixed seed and an exact-tie shortcut.",
+   "limits": null,
+   "candidates": [
+    "small-n-paired-clustered-undercover",
+    "anneal-thompson-toward-greedy",
+    "thompson-parent-from-pooled-clade",
+    "clt-interval-undercovers"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Scoring each model's posterior independently ignores that compared systems face the same items; a paired test is stronger in that design.",
+   "quote": "scorio computes each model's posterior independently (`rank/eval_ranking.py` loops over models), so it ignores that champion and variant face the same bugs.",
+   "limits": "Inferred from reading the loop.",
+   "candidates": [
+    "effective-size-per-comparison",
+    "paired-difference-comparison",
+    "small-n-paired-clustered-undercover",
+    "frontier-solves-nest"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A uniform Dirichlet(+1) prior shrinks scores toward the middle at small N and can hide real differences; report raw counts beside posteriors.",
+   "quote": "The uniform Dirichlet(+1) prior shrinks scores toward the middle when N is small.",
+   "limits": null,
+   "candidates": [
+    "ratio-metric-rewards-splitting",
+    "report-rare-class-miss-rate",
+    "small-n-paired-clustered-undercover",
+    "benefit-and-tax-per-query"
+   ]
+  }
+ ],
+ "none_reason": null
+}

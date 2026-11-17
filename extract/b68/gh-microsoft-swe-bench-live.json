@@ -1,0 +1,140 @@
+{
+ "source": "notes/items/gh-microsoft-swe-bench-live.md",
+ "in_scope": true,
+ "summary": "Repo study of SWE-bench-Live, a monthly-refreshed issue-resolution benchmark with automated environment building and multi-run validation.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Defend against contamination by freshness: tag tasks with creation date and slice scores to tasks newer than a model's training cutoff.",
+   "quote": "`--start-month/--end-month` filter by `created_at`, so a score can be cut to tasks newer than a model's cutoff.",
+   "limits": null,
+   "candidates": [
+    "post-cutoff-and-leak-filter",
+    "date-cutoff-on-memory-retrieval",
+    "benchmark-contamination",
+    "models-reproduce-gold-patches"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A benchmark that keeps growing with monthly new tasks, while frozen splits keep comparisons fair.",
+   "quote": "monthly 50 new Python tasks into `full`; `lite` and `verified` frozen for fair comparison.",
+   "limits": null,
+   "candidates": [
+    "benchmark-canary-and-gated-posting",
+    "regressions-cap-long-runs",
+    "non-native-harness-often-best",
+    "distilled-record-gain-within-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flake filter on the reference solution: run tests with the gold patch in three fresh containers and count a test as passing only if all three pass; drop instances with no fail-to-pass test.",
+   "quote": "A test counts as pass only if all three runs pass.",
+   "limits": null,
+   "candidates": [
+    "four-cell-test-outcomes",
+    "execution-validated-task",
+    "filter-suite-before-mutation-score",
+    "reference-solution-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade a fix two-sided: all fail-to-pass tests must pass and no pass-to-pass test may fail.",
+   "quote": "Resolved means no PASS_TO_PASS failure, no FAIL_TO_PASS failure and all FAIL_TO_PASS passing.",
+   "limits": null,
+   "candidates": [
+    "exact-status-map-reward",
+    "full-partial-no-resolution",
+    "test-admission-gate",
+    "test-writing-injector-gamed-reward"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An LLM agent builds, verifies and organizes each repo into a runnable image with rebuild, test and print commands plus a log parser.",
+   "quote": "an LLM agent sets up, verifies and \"organizes\" each repo into an image with rebuild, test and print commands plus a log parser.",
+   "limits": null,
+   "candidates": [
+    "log-parser-errors-hid-wrong-patches",
+    "log-regexes-classified-a-third",
+    "marker-strings-graded-by-grep",
+    "runtime-evidence-beat-transcript-detector"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Building one image per repo and checking out other commits from it was reported as 98% success with 82% less LLM cost.",
+   "quote": "reported as 98% success with 82% less LLM cost",
+   "limits": "From the repo's Development.md; RepoLaunch code not read or verified.",
+   "candidates": [
+    "context-files-add-cost-not-success",
+    "defer-recheck-to-next-round",
+    "step-accuracy-not-loop-success",
+    "diff-view-from-two-builds"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Benchmark protocol rules enforced only by human review of trajectories, without isolation evidence, are trust-based.",
+   "quote": "protocol rules without isolation evidence are trust-based.",
+   "limits": null,
+   "candidates": [
+    "population-evidence-fewer-tokens",
+    "test-writing-evidence-rules",
+    "egress-log-as-isolation-evidence",
+    "mine-review-comments-into-rules"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Running pre-fix tests once but post-fix tests several times is asymmetric: a flaky test passing once before the fix silently drops out of fail-to-pass; filter both sides.",
+   "quote": "A flaky test that passes once before the fix can drop out of FAIL_TO_PASS silently.",
+   "limits": null,
+   "candidates": [
+    "asymmetric-flake-rule",
+    "check-new-tests-for-flakiness",
+    "execution-validated-task",
+    "metadata-filters-abstain-before-agent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An LLM quality gate that keeps a task if any of three tries approves is a soft filter favouring volume, not a deterministic validator.",
+   "quote": "\"Keep if any of three says fine\" is a soft filter that favors volume.",
+   "limits": null,
+   "candidates": [
+    "single-run-gate-ended-worse",
+    "gate-writes-by-expected-lifespan",
+    "verdict-from-severity-counts-with-round-cap",
+    "promote-loosely-select-at-the-end"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Reusing an image built at a later commit for earlier tasks may carry later git history into the agent's environment, a future-commit leak.",
+   "quote": "an image built at a later commit may carry later git history, which is the \"future commits\" leak their protocol forbids.",
+   "limits": "Inferred; RepoLaunch code not read.",
+   "candidates": [
+    "git-log-found-future-fix",
+    "carry-forward-hidden-grading",
+    "own-unchecked-output-compounds",
+    "git-history-leaked-task-fixes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Splitting test and fix patches by path words misclassifies files such as testing_utils.py; control the split exactly when you can.",
+   "quote": "A file named `testing_utils.py` lands in the test patch",
+   "limits": null,
+   "candidates": [
+    "neutral-eval-workspace-path",
+    "repair-fixes-match-developer-patches",
+    "one-trigger-one-action-rules",
+    "one-test-pair-coverage-control"
+   ]
+  }
+ ],
+ "none_reason": null
+}

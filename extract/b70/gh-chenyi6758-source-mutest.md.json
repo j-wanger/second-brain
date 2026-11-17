@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/gh-chenyi6758-source-mutest.md",
+ "in_scope": true,
+ "summary": "A repo study of mutest, a one-commit Python tool that drives LLM test generation by mutation score instead of line coverage.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "mutest targets mutation score rather than line coverage for LLM test generation; its README example shows 93% line coverage against 70% mutation score.",
+   "quote": "The README's example makes the case: 93% line coverage, 70% mutation score.",
+   "limits": "Single README example, not a study; unmeasured.",
+   "candidates": [
+    "generated-suites-weak-on-real-code",
+    "unique-kills-add-no-coverage",
+    "redundant-test-deletion-lost-coverage",
+    "unique-line-coverage-score",
+    "self-test-quality-rose-over-iterations"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept a generated test only if it passes on the original code and fails on the mutant; re-run only the targeted mutants and recompute the score.",
+   "quote": "It must write one pytest function that passes on the original and fails on the mutant.",
+   "limits": null,
+   "candidates": [
+    "one-mutant-killed-needs-failing-count",
+    "deterministic-mutant-acceptance",
+    "grader-self-test-on-original-repo",
+    "stub-swap-every-listed-test-fails",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "State mutation-grading rules explicitly: a timeout counts as killed, a harness error is excluded from the denominator, and a red baseline voids the run.",
+   "quote": "Exit 0 means survived, nonzero means killed, timeout counts as killed, and harness exceptions count as error and are excluded from the denominator. A red baseline refuses the run",
+   "limits": null,
+   "candidates": [
+    "state-the-score-rule",
+    "inconclusive-mutants-out-of-count",
+    "mutant-timeout-from-baseline",
+    "verdict-target-evidence-scores",
+    "resume-timed-out-agent-for-report"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When swapping mutant files in parallel, bind each worker's workspace to its thread (not a task index) and disable bytecode or module caches so a stale cache cannot run the wrong mutant.",
+   "quote": "because .pyc mtime has one-second granularity and a stale cache could run the wrong mutant",
+   "limits": null,
+   "candidates": [
+    "runner-ignores-workspace-config",
+    "isolate-retries-in-a-fresh-worker",
+    "workspace-clean-of-grader-artifacts",
+    "compile-overseer-inputs-from-cited-turns",
+    "sync-check-after-every-edit-slow"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An LLM judge placed before a deterministic empirical check is redundant: the run decides the same question deterministically and for free.",
+   "quote": "The YES/NO judge is redundant: the run decides the same question deterministically and for free.",
+   "limits": null,
+   "candidates": [
+    "trace-judge-agreement-85-percent",
+    "threshold-wakes-the-agent",
+    "executed-selection-beat-predicted-outputs",
+    "actionability-filter-beat-llm-judge",
+    "dumb-script-test-sorts-gates"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Showing the generator the exact surviving mutant teaches to the test and leaks hidden bugs; survivor feedback should come from training mutants only and describe behaviour, not code diffs.",
+   "quote": "The prompt hands over the exact mutated line. That teaches to the test and would leak holdout bugs in our setup.",
+   "limits": null,
+   "candidates": [
+    "holdout-split-misses-heuristics",
+    "recovery-prompt-did-not-help-gates",
+    "optimizer-copies-training-answers",
+    "benchmarks-without-holdout",
+    "holdout-fixed-before-training"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Discarding a whole generated test file when one test fails wastes good tests; check each generated test individually.",
+   "quote": "One failing generated test deletes every kept test. Per-test checks would be cheaper and less wasteful.",
+   "limits": null,
+   "candidates": [
+    "isolate-retries-in-a-fresh-worker",
+    "all-checkpoints-passed-erosion-varied",
+    "frozen-acceptance-fields-diff",
+    "verifier-follows-tool-text",
+    "typed-failure-kinds-to-coder"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Mutation scores without equivalent-mutant handling have an unknown ceiling, because surviving mutants include equivalent ones.",
+   "quote": "Survivors include equivalent mutants, so the score ceiling is unknown.",
+   "limits": null,
+   "candidates": [
+    "llm-survivors-one-fifth-equivalent",
+    "llm-mutants-realistic-but-less-valid",
+    "survivor-feedback-raised-kill-rate",
+    "kill-surviving-wrong-mutants",
+    "undetected-mutants-mostly-real"
+   ]
+  }
+ ]
+}

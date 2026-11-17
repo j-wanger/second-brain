@@ -1,0 +1,117 @@
+{
+ "source": "notes/items/arxiv-org-abs-2310-02407.md",
+ "in_scope": true,
+ "summary": "Study of BugFarm (SCAM 2025), which uses model attention to pick hard-to-detect locations and an LLM to write confined synthetic bugs, evaluated against learned bug detectors and repair models.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Conventional mutants are easy for learned bug detectors because a bigger edit makes the buggy code look more unlike the original.",
+   "quote": "Mutant generators make bugs that learned bug detectors find easily, because a bigger edit makes the buggy code look more unlike the original.",
+   "limits": null,
+   "candidates": [
+    "natural-mutants-harder-than-seeded",
+    "test-only-bug-generation-drifts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bug-planting pipeline: a deterministic locator picks statements, an LLM writes the bug under a 'change only these lines' rule, and a diff check rejects any mutant whose changes stray outside them, then compile and run tests.",
+   "quote": "a mutant is kept only if every changed line is in the chosen statement set. Then compile and run the project's green tests.",
+   "limits": null,
+   "candidates": [
+    "deterministic-mutant-acceptance",
+    "code-picks-sites-model-fills",
+    "kill-gated-test-admission"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pick mutation sites by model attention: average self-attention, take the bottom 10% least-attended tokens, and choose the top 10% of statements by their share of such tokens.",
+   "quote": "The bottom k=10% of tokens are \"least attended.\"",
+   "limits": "Hardness is relative to the attending model; string matching of tokens inflates common-token statements (inferred from code).",
+   "candidates": [
+    "code-picks-sites-model-fills",
+    "aim-model-at-least-covered"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ask for 3 buggy versions per LLM call with parse tags around each, a cheap way to get variety.",
+   "quote": "The 3-versions-per-call prompt with parse tags is a cheap way to get variety.",
+   "limits": "Hardness rose only modestly.",
+   "candidates": [
+    "repeated-votes-reconciled-by-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "BugFarm generated 1.9M mutants, about 434k confirmed; syntactic validity was 85% against 59-62% for LEAM and muBERT.",
+   "quote": "1.9M mutants, about 434k confirmed. Syntactic validity is 85%, against 59-62% for LEAM and muBERT.",
+   "limits": null,
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "deterministic-mutant-acceptance"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Detectors trained on LEAM or muBERT bugs had a false-negative rate about 23 points higher on BugFarm bugs.",
+   "quote": "Detectors trained on LEAM or muBERT bugs had a false-negative rate about 23 points higher on BugFarm bugs.",
+   "limits": "Measured against learned detectors, not test suites or test-writing agents.",
+   "candidates": [
+    "natural-mutants-harder-than-seeded",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "FitRepair fixed 28-29% of BugFarm bugs against 36% (LEAM) and 49% (muBERT).",
+   "quote": "FitRepair fixed 28-29% of BugFarm bugs, against 36% (LEAM) and 49% (muBERT).",
+   "limits": "Moderate gains; 'harder' not shown on test-writing agents.",
+   "candidates": [
+    "natural-mutants-harder-than-seeded"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM bug generation cost about $0.0004 per mutant and about 9 s per method, but validating 1.9M mutants took about 60,000 CPU core-hours.",
+   "quote": "Cost is about $0.0004 per mutant and about 9 s per method. Validating 1.9M mutants took about 60,000 CPU core-hours.",
+   "limits": null,
+   "candidates": [
+    "synthetic-tasks-cheap-at-scale",
+    "test-aware-mutant-generation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Labelling equivalent mutants among survivors needed 290 person-hours of human labels; 97 raters gave 900 labels on 300 survived mutants and found BugFarm mutants harder to label.",
+   "quote": "They needed 290 person-hours of human labels on survivors.",
+   "limits": null,
+   "candidates": [
+    "llm-survivors-one-fifth-equivalent",
+    "equivalent-pattern-prefilter"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Confirming a planted bug only by an existing test kill biases the bug set toward bugs that existing tests already reach.",
+   "quote": "Their \"confirmed bug\" rule (killed by an existing test) builds in bias toward bugs that existing tests already reach.",
+   "limits": null,
+   "candidates": [
+    "test-only-bug-generation-drifts",
+    "plant-in-test-reached-functions",
+    "plants-disjoint-from-tool-mutants"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Synthetic bug hardness is relative to the model used to target it and to what it was measured against; hardness for learned detectors need not transfer to test writers.",
+   "quote": "BugFarm's hardness is relative to the model it attends with, and it was measured against learned detectors, not test suites.",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "brief-generators-by-fault-family"
+   ]
+  }
+ ]
+}

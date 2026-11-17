@@ -1,0 +1,90 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-18168.md",
+ "in_scope": true,
+ "summary": "Study note on 'All Smoke, No Alarm', which classifies assertion strength in test patches of 33,596 agent-authored PRs and finds most have weak or no oracles.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Of agent-authored test patches, 80.2% had weak oracles and 78.9% had no assertion pattern at all; on new files strong rates ranged from 17.9% (Codex) to 67.0% (Claude Code).",
+   "quote": "80.2% of patches are weak, and 78.9% are W1, meaning no assertion pattern at all.",
+   "limits": "Regex classifier with gaps; diff-only views; 2025 agents, Codex dominates; W1 rate likely inflated (note's inference).",
+   "candidates": [
+    "agent-tests-observe-not-assert",
+    "agent-tests-green-under-no-op-stub",
+    "classify-test-assertions-by-ast",
+    "passing-llm-assertions-weak-kill"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A PR containing test files overstates verification; measure how much a test patch actually asserts.",
+   "quote": "CI gates and reviewers treat \"the PR has test files\" as evidence of verification. The authors want to show that this overstates verification for agent-written PRs",
+   "limits": null,
+   "candidates": [
+    "exploit-agent-before-release",
+    "test-model-output-readers-with-real-shapes",
+    "agents-miss-stale-tests",
+    "flaky-results-mislead-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify test strength with regex families over added diff lines (equality, error, containment, mock, snapshot, existence) and rank files into strong and weak tiers.",
+   "quote": "it takes only the added lines (`+`) of the diff and runs ten regex families",
+   "limits": "86.7% agreement with human labels on 384 patches; single hit promotes whole file; misses common Jest matchers.",
+   "candidates": [
+    "lint-tests-that-check-nothing",
+    "classify-deleted-test-on-parent",
+    "split-kills-explicit-implicit",
+    "force-each-branch-outcome"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "PRs with the strongest oracles had lower raw merge odds (OR 0.63) but higher odds after controls (OR 1.28, CI 1.14-1.44).",
+   "quote": "Raw merge odds for S3 are lower (OR 0.63), but after controls S3 is higher (OR 1.28, CI 1.14-1.44).",
+   "limits": "Observational with large confounds.",
+   "candidates": [
+    "grade-review-by-fix-outcome",
+    "agent-tests-miss-own-changes",
+    "removed-merge-gate-broke-main",
+    "sha-bound-review-markers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Feature tasks produced strong oracles in 18.2% of patches versus 24.9% for test-focused tasks.",
+   "quote": "feature tasks give strong oracles in 18.2% of patches, versus 24.9% for test-focused tasks.",
+   "limits": "Correlational.",
+   "candidates": [
+    "verification-steps-track-success",
+    "verification-skill-requires-artifact",
+    "promote-loosely-select-at-the-end",
+    "shadow-then-rollback"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A syntactic oracle-strength proxy should stay a diagnostic, not a score, because it rewards assertion-shaped text; fault detection measures oracle strength directly.",
+   "quote": "A syntactic proxy would reward assertion-shaped text, which is the Goodhart trap the paper itself names",
+   "limits": "Note's judgment.",
+   "candidates": [
+    "continuous-metrics-less-noisy",
+    "search-on-denser-proxy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "LLM-written test oracles tend to encode the code's actual behavior rather than expected behavior, so derive tests from intent and interface, not the implementation.",
+   "quote": "who found that LLM oracles encode actual behavior rather than expected behavior.",
+   "limits": "Cited from another study; not measured here.",
+   "candidates": [
+    "distinguishing-inputs-pairwise-judge",
+    "invariants-before-reading-code",
+    "bugfix-spec-keeps-unchanged-behavior",
+    "checker-sees-intent-not-code"
+   ]
+  }
+ ],
+ "none_reason": null
+}

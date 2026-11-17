@@ -1,0 +1,94 @@
+{
+ "source": "notes/items/gh-yzhao062-agentpile.md",
+ "in_scope": true,
+ "summary": "Repo study of agentpile, a library that loads many agent-trajectory datasets into one ATIF run record with fidelity, provenance and labelling conventions.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When normalizing agent traces, never invent what the source did not record; a config with no execution becomes its own record rather than a trajectory with invented steps.",
+   "quote": "The second goal is fidelity: never invent what the source did not record.",
+   "limits": null,
+   "candidates": [
+    "note-what-the-record-lacks",
+    "not-logged-distinct-from-empty",
+    "missing-stays-null"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep missing, null and empty distinct with a sentinel; where the schema demands a value the source lacked, store a stand-in and keep the source value beside it; keep unparseable arguments raw.",
+   "quote": "A `MISSING` sentinel keeps \"absent\" apart from null and \"\". Where ATIF demands a value the source lacked, the record stores a stand-in and keeps the source value beside it.",
+   "limits": null,
+   "candidates": [
+    "not-logged-distinct-from-empty",
+    "missing-stays-null",
+    "note-what-the-record-lacks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each label a target kind (run, agent, step, call, span, tool), a value and a label source (expert, LLM judge, benchmark), so deterministic and model verdicts stay separate in one table.",
+   "quote": "gives each label a target kind (run, agent, step, call, span, tool), a value and a `label_source` (expert, LLM judge, benchmark).",
+   "limits": null,
+   "candidates": [
+    "label-independent-of-compared-systems",
+    "audit-judge-against-humans",
+    "first-broken-stage-labeler"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-dataset manifest pins the source revision, check date, license and expected row counts; a full load is checked against the counts, and each run keeps dataset, revision, file and reader version.",
+   "quote": "It holds a pinned Hugging Face revision, a check date, license text and expected row counts. A full load is checked against the counts.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "pin-result-to-item-version",
+    "required-set-from-pinned-source"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Infer nothing at load; derived links come only from named, versioned rules, each edge names the rule that made it, and a rule lacking needed fields yields no edge.",
+   "quote": "Every derived edge names the rule and version that made it. A rule that lacks the fields it needs produces no edge.",
+   "limits": null,
+   "candidates": [
+    "version-in-generator-name",
+    "derived-knowledge-checkable-against-origin",
+    "typed-versioned-record-names"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refuse trace input from an untested format version unless the caller forces it, and then mark the record as untested.",
+   "quote": "OTLP and capture input from an untested instrumentation version raises an error unless the caller passes `allow_untested_version=True`. That flag marks the record `dialect_tested: false`.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "record-harness-version",
+    "test-model-output-readers-with-real-shapes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When reading session transcripts, link subagent files only by a named id, never by position or time, and account for every input line.",
+   "quote": "It links subagent files only by a named id, never by position or time, and accounts for every line in `run.dataset[\"accounting\"]`.",
+   "limits": null,
+   "candidates": [
+    "child-trace-left-out-of-count",
+    "not-logged-distinct-from-empty"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Public agent-trace datasets (TRAIL) hold gold answers and patches, so showing such traces to an agent under test would contaminate it.",
+   "quote": "TRAIL logs hold gold answers and patches.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "freeze-memory-before-scoring",
+    "bound-eval-sandbox-by-information"
+   ]
+  }
+ ]
+}

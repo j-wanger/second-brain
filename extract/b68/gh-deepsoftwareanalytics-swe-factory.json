@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-deepsoftwareanalytics-swe-factory.md",
+ "in_scope": true,
+ "summary": "Repo-plus-paper study of SWE-Factory, an LLM agent pipeline that builds SWE-bench-style environments and grades fail-to-pass by exit code.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Grade an issue fix by the test process exit status before and after the patch, with all four before/after combinations plus a missing-signal class kept separate.",
+   "quote": "Before nonzero and after zero is fail2pass; the other three combinations and a missing marker are separate classes.",
+   "limits": null,
+   "candidates": [
+    "differential-oracle-against-reference",
+    "read-checker-exit-status-directly",
+    "run-only-agent-added-tests",
+    "reproducer-before-patch",
+    "before-after-test-runs-to-reviewer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SWE-Factory: 337 of 671 issues yielded valid instances with GPT-4.1-mini at $0.047 each; the exit-code judge reached F1 0.99 against manual inspection.",
+   "quote": "Paper claims: 337 of 671 issues gave valid instances with GPT-4.1-mini at $0.047 each; the exit-code judge reached F1 0.99 against manual inspection.",
+   "limits": "F1 0.99 is on their filtered data and manual labels, not checked by the note; error-to-pass cases still need manual checks",
+   "candidates": [
+    "generated-tests-reject-valid-fixes",
+    "scaffold-cost-depends-on-model",
+    "generous-judge-passed-vague-answers",
+    "snapshot-records-bloated-session-logs",
+    "closed-exit-status-set"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not grade from a pass/fail marker printed to stdout: code under test writes to the same stream and can print it; take the exit status from the process or container.",
+   "quote": "Do not grade from a marker in stdout. The script and the code under test both write to that stream, so any test can print the marker.",
+   "limits": null,
+   "candidates": [
+    "verdict-from-exit-code",
+    "refuse-pass-without-run-evidence",
+    "run-log-as-git-notes",
+    "reward-counts-word-in-stdout",
+    "results-via-file-not-stdout"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SWE-Factory's grader regex matches the set -x trace line rather than the echoed marker, and its three call sites use disagreeing regexes (one reads a single digit).",
+   "quote": "the judge regex is `echo OMNIGRIL_EXIT_CODE=(\\d+)`, so it matches the `set -x` trace line, not the echoed output.",
+   "limits": "observed by code reading, not run",
+   "candidates": [
+    "code-picks-sites-model-fills",
+    "disagreeing-test-summaries-fail-closed",
+    "rule-lists-in-three-places-drifted",
+    "one-rule-set-every-trigger",
+    "sha-bound-review-markers"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A failing exit status says something failed, not that the target bug was detected: a test that crashes on import fails every mutant, so check tests against correct implementations too.",
+   "quote": "An exit status says \"something failed\", not \"the planted bug was detected\". A test file that crashes on import fails every mutant.",
+   "limits": null,
+   "candidates": [
+    "per-bug-kill-record",
+    "audit-reliably-failed-tasks",
+    "catch-needs-assertion-failure",
+    "one-mutant-killed-needs-failing-count",
+    "check-new-tests-for-flakiness"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A file-level exit code is not a test-level verdict: one unrelated failing test in the target file makes a real fix read as fail-to-fail.",
+   "quote": "One unrelated failing test in the target file makes a real fix read as fail2fail.",
+   "limits": null,
+   "candidates": [
+    "verdict-from-exit-code",
+    "half-pass-earns-flake-mark",
+    "rerun-failures-on-same-code",
+    "stale-test-command-ran-nothing",
+    "one-mutant-killed-needs-failing-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Analyst agent builds and runs, then returns structured JSON with a finish flag and per-agent guidance fields; each guidance field re-opens that writer agent, looping until finish or an iteration cap.",
+   "quote": "The analyst returns JSON with `is_finish` and per-agent `guidance_for_*` fields. Each guidance field re-opens that agent with the analyst's message.",
+   "limits": "ablation is on environment building, not code quality; LLM-decided finish is a model judging from logs",
+   "candidates": [
+    "fixed-field-failure-diagnosis",
+    "prefix-cut-dropped-late-fields",
+    "redact-every-field-by-default",
+    "harness-builds-the-command",
+    "render-structured-only-message"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory pool: give a new task the closest-version successful prior setup from the same repo as a reference example.",
+   "quote": "The next task in the same repo gets the record with the closest version at or below its own (`get_closest_version_info`, random pick among ties) as a reference Dockerfile and eval script.",
+   "limits": "random tie-breaking breaks reproducibility; untested as a context element",
+   "candidates": [
+    "corroborated-success-as-reference",
+    "specforge-solve-and-transfer",
+    "consolidate-into-new-store-version",
+    "test-aware-mutant-generation",
+    "short-titled-lesson-items"
+   ]
+  }
+ ],
+ "none_reason": null
+}

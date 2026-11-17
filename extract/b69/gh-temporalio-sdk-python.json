@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-temporalio-sdk-python.md",
+ "in_scope": true,
+ "summary": "Repo study of the Temporal Python SDK, a durable-execution framework that records side effects in history and replays deterministic workflow code.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Durable execution: record every side effect's result in an event history and rebuild state after a crash by re-running deterministic code against that history.",
+   "quote": "recording every side effect's result in a server-side event history and rebuilding in-memory state by re-running the code against that history.",
+   "limits": null,
+   "candidates": [
+    "bound-durable-records",
+    "drop-events-replay-cannot-reproduce",
+    "step-saved-with-event-stateless-workers",
+    "crash-snapshot-at-next-start",
+    "compaction-entry-points-not-copies"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate deterministic orchestration code from activities: anything touching the world (LLM call, tool call, HTTP) runs as an activity with retries and timeouts whose result is recorded.",
+   "quote": "anything that touches the world (an LLM call, a tool call, an HTTP request) is an activity.",
+   "limits": null,
+   "candidates": [
+    "tool-call-grading-with-matched-baselines",
+    "skill-judge-failed-own-format",
+    "renderer-dropped-tool-calls",
+    "replayed-guard-over-recorded-calls",
+    "trace-behaviour-features"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject time and randomness from the recorded activation (timestamp from history, seed as a job) so replays see the same clock and random numbers.",
+   "quote": "`time()` returns the activation timestamp from history (`self._time_ns`), not the wall clock.",
+   "limits": null,
+   "candidates": [
+    "replay-read-host-clock",
+    "staged-tool-state-replay",
+    "verify-top-memory-or-inject-nothing",
+    "replay-from-flagged-step",
+    "witness-replay-acceptance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replay saved histories against current code as a regression test and fail on any mismatch in decisions.",
+   "quote": "Teams use it as a regression test: \"does the new code still produce the old decisions?\"",
+   "limits": null,
+   "candidates": [
+    "drop-events-replay-cannot-reproduce",
+    "replay-reproduced-hashes",
+    "regrade-from-recorded-artifacts",
+    "replay-fidelity-check",
+    "accepted-witnesses-become-regression-suite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memoize each expensive non-deterministic step in a ledger keyed by (generation, candidate, cell, attempt) and skip keys with results on restart.",
+   "quote": "key it by (generation, candidate, cell, attempt), write its result to the ledger before moving on, and on restart skip any step whose key already has a result.",
+   "limits": "Inferred estimate; passes only once a real run has been lost to a crash.",
+   "candidates": [
+    "reinject-rules-by-context-depth",
+    "harness-losses-from-caps",
+    "all-failures-in-one-capped-resume",
+    "stop-reuse-at-first-input-mismatch",
+    "delete-and-resume-shift-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Version replay-safe code with markers in history so new branches coexist with old histories.",
+   "quote": "`patched()` (around line 1490) lets new code branches coexist with old histories",
+   "limits": null,
+   "candidates": [
+    "fixed-reproduce-step-overfit-less",
+    "assertions-plus-trace-markers",
+    "refuse-pass-without-run-evidence",
+    "dangling-marker-fails-build",
+    "judge-marker-forgery-fixed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Where code changes often, use replay as a check rather than the execution model, because forced replay-safety and versioning impose a high tax.",
+   "quote": "Use replay as a check, not as the execution model.",
+   "limits": null,
+   "candidates": [
+    "execution-check-contained-eroded-handoff",
+    "polarity-and-determinism-gate",
+    "replay-transcripts-across-compaction",
+    "dumb-script-test-sorts-gates",
+    "paired-replay-every-pair-wins"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Temporal's agent-framework integrations wrap model calls as activities for retry and resume (unmeasured).",
+   "quote": "The `contrib` agent integrations wrap model calls as activities.",
+   "limits": null,
+   "candidates": [
+    "bound-durable-records",
+    "cap-persisted-output-head-tail",
+    "hash-tree-per-action",
+    "one-issue-per-flake-by-title",
+    "persist-state-before-context-loss"
+   ]
+  }
+ ],
+ "none_reason": null
+}

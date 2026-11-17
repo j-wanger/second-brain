@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/gh-huangd1999-agentcoder.md",
+ "in_scope": true,
+ "summary": "A repo study of AgentCoder (programmer, interface-only test designer, executor), finding the published code selects and resamples rather than feeding errors back.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "AgentCoder's test designer sees only the signature and docstring, never the code, so its tests are independent of the programmer's bias.",
+   "quote": "it sees only the HumanEval prompt, which is the signature plus docstring, never the code.",
+   "limits": "Unmeasured here.",
+   "candidates": [
+    "basic-edge-large-test-groups",
+    "blind-test-designer-more-accurate",
+    "docstring-stub-for-test-designer",
+    "optimizer-sees-aggregates-only",
+    "no-snapshots-from-test-designer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cross-score N candidate builds against M independent test sets, keep the build passing the most whole sets, and freeze the task above a threshold (5 completions, 10 sets, at least 3 of 10).",
+   "quote": "it runs every one of the 5 completions against every one of the 10 test sets as a whole file. A completion's score is the number of test sets it passes completely.",
+   "limits": "Costs roughly 15x a single pass at their settings (inferred).",
+   "candidates": [
+    "fail-closed-grader-selection",
+    "composer-cites-trajectory-evidence",
+    "fitted-audit-rules-matched-all",
+    "pareto-parent-selection",
+    "cross-fit-select-and-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "AgentCoder's published HumanEval loop never shows failing asserts or tracebacks to the programmer; regeneration resends the identical prompt, so it is selection plus resampling, not repair.",
+   "quote": "No error feedback reaches the programmer in the HumanEval path.** Regeneration resends the identical prompt.",
+   "limits": "Code read, not run; the paper's described loop may differ (unverified). Do not cite the repo as evidence that test feedback helps.",
+   "candidates": [
+    "stronger-feedback-model-helped-repair",
+    "self-repair-modest-at-equal-budget",
+    "self-judged-repair-dropped",
+    "agentcoder-loop-rounds-added-points",
+    "simulated-trace-feedback-hurt"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Scoring a build pass/fail per whole test file lets one wrong assert discard nine good ones and mixes tester error with builder error; grade per assert.",
+   "quote": "A whole-file pass/fail per test set means one wrong assert discards nine good ones. Per-assert grading is the better unit.",
+   "limits": null,
+   "candidates": [
+    "bare-fail-bit-made-wrong-assertions",
+    "tester-without-interface-contract-failed",
+    "locked-test-archive-overwritten",
+    "weak-tester-hurts",
+    "discriminating-tester-lifts-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the test designer emit bare assert lines, each carrying a one-line description of what it checks, for cheap traceability.",
+   "quote": "Each assert carries its own reason string. That gives cheap traceability",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "code-selects-with-reason-string",
+    "check-builds-cleanly-not-matches-copy",
+    "host-canary-outside-mounts",
+    "per-mutator-test-playbook",
+    "assert-negative-space"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A pass/fail gate must not use tests the builder has already seen; the MBPP path pasted the gating asserts into the programmer prompt.",
+   "quote": "Avoid letting the gate use tests the builder has seen; the MBPP path does this.",
+   "limits": null,
+   "candidates": [
+    "holdout-split-misses-heuristics",
+    "harness-defect-and-raw-test-gate",
+    "locked-tests-with-diagnosis",
+    "dual-executable-specs-before-build",
+    "carry-only-workspace-between-checkpoints"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Avoid hard-coded thresholds tuned to one model's measured test accuracy (AgentCoder froze at 3 of 10, citing GPT-3.5 tests as about 67% accurate).",
+   "quote": "The threshold is a hard-coded literal, justified in a comment that GPT-3.5 tests are about 67% accurate.",
+   "limits": null,
+   "candidates": [
+    "harness-tuning-fails-to-transfer",
+    "query-rewriting-lowered-retrieval",
+    "retrieve-token-threshold",
+    "ngram-detector-beat-transformer-on-false-success",
+    "critic-flips-below-random-on-new-model"
+   ]
+  }
+ ]
+}

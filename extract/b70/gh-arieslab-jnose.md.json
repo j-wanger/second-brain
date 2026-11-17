@@ -1,0 +1,72 @@
+{
+ "source": "notes/items/gh-arieslab-jnose.md",
+ "in_scope": true,
+ "summary": "A repo study of JNose, a Java/JUnit test-smell detector with 25 AST-visitor detectors, read for ideas on grading agent-written test quality.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Deterministic test-smell checks (assertion roulette, eager test, duplicated setup) can grade agent-written test design on traceability and modularity, beside the mutant kill score, without an LLM judge.",
+   "quote": "Several JNose smells are direct, deterministic proxies for that: Assertion Roulette (traceability of a failure), Test Code Duplication (recreating instead of reusing setup), Eager Test (one test exercising many functions, so not bounded)",
+   "limits": "Unmeasured; keep it a secondary ledger column until shown to move with kill rate.",
+   "candidates": [
+    "observation-checks-caught-failures",
+    "obligations-before-prohibitions",
+    "trial-metric-passively-first",
+    "blank-comments-before-code-regex",
+    "undetected-mutants-mostly-real"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not select or reward on smell counts before checking them against kill rate: an agent can lower smells by writing fewer, weaker tests (Goodhart risk).",
+   "quote": "Do not use smell counts to select champions before checking them against kill rate. A designer could lower smells by writing fewer, weaker tests. That is a Goodhart risk on a small benchmark.",
+   "limits": null,
+   "candidates": [
+    "search-on-denser-proxy",
+    "test-writing-injector-gamed-reward",
+    "skill-agent-ablations",
+    "verifier-gain-from-context-not-provider",
+    "agent-tests-green-under-no-op-stub"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Expose a smell checker's report to the test-writing agent after its first draft, as feedback, rather than a smell list as advice at start.",
+   "quote": "The \"after an event\" exposure is the more interesting variant, because it gives feedback rather than advice.",
+   "limits": "Proposed, not run.",
+   "candidates": [
+    "mined-question-bank-named-reference",
+    "write-then-ask",
+    "preview-mass-change-diffs",
+    "dispatched-agent-own-worktree",
+    "advisor-gets-forked-context"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Published detector thresholds (Verbose Test at 30 statements, duplication at 3) are chosen constants without measurement; require provenance before copying a threshold into a grader.",
+   "quote": "Verbose Test at 30 statements and duplication at 3 statements are chosen constants with no measurement shown in the code. Our standards would require provenance for any we copy.",
+   "limits": null,
+   "candidates": [
+    "hash-check-copied-grader-code",
+    "grader-self-test-on-original-repo",
+    "keep-change-trajectory-with-inverses",
+    "refiner-copied-observed-values",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "JNose: one AST-visitor class per smell, test file paired to production file by name, one output row per smell instance with line range.",
+   "quote": "Each smell is one class under `core/testsmelldetector/testsmell/smell/` extending `AbstractSmell`.",
+   "limits": "Unmeasured; Assertion Roulette is known to be noisy (from general literature, not checked).",
+   "candidates": [
+    "runtime-evidence-beat-transcript-detector",
+    "count-introduced-static-findings",
+    "test-gain-confounded-with-lint-feedback",
+    "test-feedback-after-edit-raised-repair",
+    "reflection-hid-dependencies-from-selection"
+   ]
+  }
+ ]
+}

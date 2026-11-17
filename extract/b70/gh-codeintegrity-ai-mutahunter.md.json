@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/gh-codeintegrity-ai-mutahunter.md",
+ "in_scope": true,
+ "summary": "A repo study of Mutahunter, an unmaintained LLM-based, language-agnostic mutation testing tool, with code-read checks of its claims.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Prompt an LLM for mutants from a list of real bug families (logic, output, method-call, failure injection, data handling, boundaries, concurrency, security) to widen beyond syntactic operator mutants.",
+   "quote": "lists eight bug families: logic, output, method-call, failure injection, data handling, boundaries, concurrency, security.",
+   "limits": "Not measured; LLM mutants are often equivalent or out of scope.",
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "generated-test-filter-chain",
+    "mutant-productivity-by-operator",
+    "llm-mutants-reproduced-real-bugs",
+    "llm-survivors-one-fifth-equivalent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put deterministic gates between an LLM-proposed mutant and its score: green baseline, original-line match, syntax parse, run under timeout, classify by exit code, and require it to fail at least one oracle test.",
+   "quote": "their pipeline shows the minimum deterministic gates between an LLM proposal and a scored mutant: baseline green, original-line match, syntax parse, run under timeout, classify by exit code.",
+   "limits": null,
+   "candidates": [
+    "pre-write-gates-raised-success",
+    "code-gates-before-rubric-judge",
+    "set-cover-suite-reduction",
+    "parse-and-dedupe-model-mutants",
+    "leakage-denylist-before-critic"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Using a second LLM call to repair malformed output hides generator failures; use a strict schema and count rejects instead.",
+   "quote": "A second LLM call to fix YAML hides generator failures. Use a strict schema and count rejects.",
+   "limits": null,
+   "candidates": [
+    "strict-schema-cut-finder-recall",
+    "discard-malformed-output-rerun",
+    "show-required-line-by-example",
+    "report-patch-applicability-apart",
+    "requirement-with-scenarios-grammar"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Excluding timeouts and crashes from the score denominator makes the score move with test-runner noise.",
+   "quote": "Timeouts and crashes land in an \"unexpected\" bucket that is excluded from the score, so the denominator moves with test-runner noise.",
+   "limits": null,
+   "candidates": [
+    "planned-denominator-strict-variant",
+    "turn-level-opportunity-verifier",
+    "warm-up-launch-measures-itself",
+    "callable-definition-swings-erosion",
+    "noise-band-needs-recovery-and-no-persistence"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Unseeded, unversioned LLM generation of evaluation items makes sets unrepeatable; generate once, freeze and version the set.",
+   "quote": "One file-wide prompt with no seed or record of the prompt version. That makes mutant sets unrepeatable. Generate once, freeze, and version the set",
+   "limits": null,
+   "candidates": [
+    "freeze-experiment-then-seal",
+    "score-cache-keyed-by-context",
+    "invert-fix-real-fault-set",
+    "acceptance-rate-depends-on-review-ui",
+    "freeze-delivery-by-tree-digest"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reading Mutahunter's code showed README-claimed features (AST context, per-block mutant caps) are not wired in, and an uninitialised counter likely crashes the run: read code, not claims.",
+   "quote": "The README overstates the design (AST context, per-block caps). Read code, not claims.",
+   "limits": "One repo, read not run; the crash path is inferred.",
+   "candidates": [
+    "exploration-share-as-context-measure",
+    "properties-mostly-from-docs",
+    "stale-docs-led-failure-ledger",
+    "report-each-doc-code-inconsistency",
+    "exit-code-gate-stripped-real-repros"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Mutating the real source file in place is unsafe for parallel runs and for isolation evidence; grade on copies in a separate environment.",
+   "quote": "Mutating the real file in place. That is unsafe for parallel runs and for isolation evidence",
+   "limits": null,
+   "candidates": [
+    "tag-triggered-snapshot-grading",
+    "copy-out-by-type-allowlist",
+    "hidden-tests-symlinked-back",
+    "carry-forward-hidden-grading",
+    "score-decisions-as-made"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-25525.md",
+ "in_scope": true,
+ "summary": "StopLoss paper training a cheap monitor to predict failing coding-agent runs and stop them early, evaluated by offline replay with cost per retained solve.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An early-stop monitor pays only if the execution it avoids exceeds its own monitoring cost plus the value of successes it wrongly kills.",
+   "quote": "A monitor must beat this inequality: execution avoided must exceed monitoring cost plus the successes it wrongly kills (Section 5.3).",
+   "limits": null,
+   "candidates": [
+    "spend-before-the-run",
+    "gate-only-when-checks-pay",
+    "limits-outside-the-agent",
+    "cost-per-correct-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Train a cheap failure monitor without step annotation: every window of a failed run is ABORT, a passing run's last two steps DELIVER, earlier ones CONTINUE; it sees only the last three action/observation pairs.",
+   "quote": "Labels come only from the final verifier verdict. Every window of a failed run is ABORT. On a passed run the last two steps are DELIVER and earlier steps CONTINUE. No step-level annotation.",
+   "limits": "Needs thousands of outcome-labelled trajectories (4,867 tasks).",
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "trained-stop-monitor-beat-step-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Calibrate the stop threshold on successful runs so at most a target fraction (2, 5 or 10%) of successes would be killed, and score the stop rule by offline replay as cost per retained solve, charging every lost success.",
+   "quote": "The threshold is set on successful calibration runs. Each run's maximum checkpoint score is taken, so at most a target fraction (2, 5 or 10%) of successes would be killed.",
+   "limits": "Threshold did not transfer across benchmarks.",
+   "candidates": [
+    "dry-run-rule-over-history",
+    "cost-per-correct-result",
+    "threshold-from-logged-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The trained monitor's AUC rose from 0.45-0.51 to 0.56-0.62 versus 0.47-0.53 for step count; on Verified with GPT-5.6 Luna cost per retained solve fell 4.5% with 99.0% of successes kept, catching only 5% of failures.",
+   "quote": "Verified/GPT-5.6 Luna: cost per retained solve falls 4.5%, with 99.0% of successes kept. Only 5% of failures are caught.",
+   "limits": "Weak signal; offline replay; on Claude Sonnet 4.6 it caught 0% of failures (+0.2% cost).",
+   "candidates": [
+    "trained-stop-monitor-beat-step-count",
+    "judge-run-monitors-within-task",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The monitor did not carry across model family: on Claude Sonnet 4.6 runs cost changed +0.2% with 0% of failures caught.",
+   "quote": "Verified/Claude Sonnet 4.6: +0.2%, with 0% of failures caught. The monitor does nothing on the other model family.",
+   "limits": null,
+   "candidates": [
+    "select-changes-with-the-deployed-agent",
+    "trained-stop-monitor-beat-step-count"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A threshold calibrated for a 2-10% false-kill target gave 27.8% false kills on SWE-bench Pro (72.2% of successes kept) while cutting cost per solve 24.2%; the threshold did not transfer.",
+   "quote": "The false-kill rate was 27.8% against a nominal 2-10% calibration target. The threshold did not transfer.",
+   "limits": null,
+   "candidates": [
+    "spend-before-the-run",
+    "judge-run-monitors-within-task",
+    "trained-stop-monitor-beat-step-count"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Frontier LLM judges ranked failures better (Claude Opus 5 AUC 0.747) but lost money as stop monitors: Opus 5 raised cost per solve 34.7% and GPT-5.6 Sol 116.8%.",
+   "quote": "Frontier judges ranked better, for example Claude Opus 5 at AUC 0.747. On Verified they mostly lost money: Opus 5 raised cost per solve 34.7%, and GPT-5.6 Sol raised it 116.8%.",
+   "limits": "Offline replay on SWE-bench Verified.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "gate-only-when-checks-pay",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Early-stop savings concentrated in a few runs: three stops gave 65.8% of the avoided cost on Verified/Luna.",
+   "quote": "Savings concentrate in a few runs. Three stops gave 65.8% of the avoided cost on Verified/Luna (Section 5.1).",
+   "limits": null,
+   "candidates": [
+    "spend-before-the-run",
+    "failing-runs-spend-more"
+   ]
+  }
+ ],
+ "none_reason": null
+}

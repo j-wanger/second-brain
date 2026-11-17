@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/gh-swe-agent-swe-rex.md",
+ "in_scope": true,
+ "summary": "Repo study of SWE-ReX, a Python library giving agents one interface for running shell commands in local or cloud sandboxes.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Split sandbox code into a per-platform Deployment that starts a sandbox and returns a Runtime handle with one shared interface, so platform differences stay in one place.",
+   "quote": "A `Deployment` starts a sandbox and hands back a `Runtime`",
+   "limits": null,
+   "candidates": [
+    "backend-conformance-suite",
+    "same-sandbox-for-every-harness",
+    "runtime-evidence-beat-transcript-detector",
+    "denied-reads-flag-contamination",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Capture a command's exit code in a stateful shell by waiting for a fixed PS1 marker and echoing $? between sentinel strings, after a `bash -n` syntax check.",
+   "quote": "the runner waits for the PS1 marker and echoes `$?` between sentinel strings to get the exit code",
+   "limits": "Authors' own comments say \"Bashlex is very buggy\"; brittle layer.",
+   "candidates": [
+    "must-read-before-write-gate",
+    "cheap-prefilter-before-hook-parse",
+    "failures-repeat-across-sessions",
+    "context-injection-failure-fails-run",
+    "deny-piped-test-without-pipefail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Container teardown hygiene: UUID-suffixed names, a fresh per-run auth token, --rm, and a stop that kills then SIGKILLs.",
+   "quote": "unique container names with a UUID suffix, a fresh per-run token, `--rm`, and a kill-then-SIGKILL `stop()` are cheap habits",
+   "limits": null,
+   "candidates": [
+    "single-file-container-egress-proxy",
+    "carry-only-workspace-between-checkpoints",
+    "fixed-note-per-non-evidence-outcome",
+    "most-failures-lack-a-symptom",
+    "flip-only-the-skill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make remote sandbox calls retry-safe with a request ID, a server cache of the last response, and client exponential backoff with jitter.",
+   "quote": "the server caches only the last response for idempotent retries, with exponential backoff and jitter on the client",
+   "limits": "The source says idempotency is not guaranteed with concurrent clients.",
+   "candidates": [
+    "no-unbounded-waits-unattended",
+    "objective-survives-replay",
+    "retry-delete-only-transient-own-path",
+    "docs-as-one-line-directory-index",
+    "unbounded-compaction-retries-filled-disk"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Serialize sandbox exceptions (class, message, traceback) and return them as structured data, since structured failures are easier for an agent to act on than raw logs.",
+   "quote": "Structured failures are easier for a builder to act on than raw logs.",
+   "limits": "Unmeasured; should wait until a run shows agents misreading raw test output.",
+   "candidates": [
+    "structured-validation-feedback",
+    "test-feedback-raised-pass-at-high-cost",
+    "confirm-failure-before-repair",
+    "material-finding-test-for-reviewer",
+    "lint-feedback-hurt-open-models"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Copy results out of a stopped container and grade in a separate one rather than reading them through a server running inside the agent's sandbox.",
+   "quote": "We should copy out with `docker cp` from a stopped container instead of trusting an in-sandbox agent.",
+   "limits": null,
+   "candidates": [
+    "grade-in-a-separate-container",
+    "tag-triggered-snapshot-grading",
+    "sandbox-daemon-kept-captured-socket",
+    "egress-proxy-outside-sandbox",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "SWE-ReX solves reliable stateful shell interaction across sandbox backends, not isolation: ports bind on all interfaces, with no network restriction or resource limits by default (unmeasured).",
+   "quote": "There is no network restriction, no read-only root and no resource limits unless the caller passes `docker_args`.",
+   "limits": null,
+   "candidates": [
+    "probe-isolation-with-real-connect",
+    "probe-reads-back-isolation-settings",
+    "isolation-probe-controls",
+    "environment-reference-hash",
+    "leak-inflation-model-specific"
+   ]
+  }
+ ],
+ "none_reason": null
+}

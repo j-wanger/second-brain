@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-e2b-dev-e2b.md",
+ "in_scope": true,
+ "summary": "Repo study of E2B's client SDKs for cloud agent sandboxes, read as an interface design for a local runner.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "E2B exposes a small sandbox verb set: create with template, envs, network and timeout; run a command returning stdout, stderr and exit code; file read/write/list; kill.",
+   "quote": "`commands.run(cmd, opts)` either waits and returns `{stdout, stderr, exitCode, error}`",
+   "limits": null,
+   "candidates": [
+    "write-every-output-even-empty",
+    "run-log-as-git-notes",
+    "backend-conformance-suite",
+    "results-via-file-not-stdout",
+    "failed-attempt-output-carried-forward"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Declare sandbox network policy (internet access, deny-out rules) as a create-time field, record it with each run, then probe that it held, making isolation checkable evidence.",
+   "quote": "E2B makes network policy a create-time field (`allowInternetAccess`, `denyOut`).",
+   "limits": "recording-and-probing fit is inferred",
+   "candidates": [
+    "isolation-probe-controls",
+    "probe-isolation-with-real-connect",
+    "probe-reads-back-isolation-settings",
+    "phase-scoped-network",
+    "isolation-closed-answer-access"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Set a hard sandbox lifetime at create time rather than bolting on a watchdog, to bound a stuck agent run.",
+   "quote": "A hard sandbox lifetime set at create time, rather than a watchdog bolted on later, is a clean way to bound a stuck agent run.",
+   "limits": null,
+   "candidates": [
+    "multi-source-liveness",
+    "turn-budget-from-successes",
+    "hard-cap-by-default",
+    "stage-copy-out-from-manifest",
+    "mutant-timeout-from-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fork many sandboxes from one warmed snapshot so every variant starts from identical state.",
+   "quote": "`fork({count})` from a warmed sandbox matches our generation design: one prepared workspace, many one-gene variants started from identical state.",
+   "limits": "local equivalence inferred; worth it only if setup time is shown to matter",
+   "candidates": [
+    "fork-state-per-stage",
+    "keep-prompt-cache-warm",
+    "judge-fork-gain-confounded",
+    "fork-at-compaction-boundary",
+    "diff-persistent-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a deterministic ready command before the agent starts, so start-up timing does not add noise to run scoring.",
+   "quote": "A deterministic \"ready\" check before the agent starts avoids timing noise in run scoring.",
+   "limits": null,
+   "candidates": [
+    "bucket-agent-time-from-logs",
+    "memory-timing-schedule",
+    "split-elevated-setup-from-runner",
+    "code-gates-before-rubric-judge",
+    "context-injection-failure-fails-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Surface a non-zero command exit as a structured error carrying the full output.",
+   "quote": "A non-zero exit throws `CommandExitError` carrying the full result.",
+   "limits": "value to an agent as feedback inferred and untested",
+   "candidates": [
+    "stale-test-command-ran-nothing",
+    "exit-code-precedence-over-parsed-results",
+    "context-injection-failure-fails-run",
+    "unparseable-output-is-error-not-zero",
+    "repro-by-exit-and-assertion"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A hosted third-party sandbox exposes hidden test material (holdout tests, planted bugs) to that party; grading secrecy can outweigh its isolation.",
+   "quote": "It needs an API key, sends our hidden planted bugs and holdout tests to a third party, and adds network latency and cost per run.",
+   "limits": null,
+   "candidates": [
+    "offline-dependency-closure",
+    "keep-only-observable-planted-bugs",
+    "harvest-wrong-outputs-as-bugs",
+    "probe-reads-back-isolation-settings",
+    "probe-isolation-with-real-connect"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "E2B's AGENTS.md requires paired SDK changes and forbids hand edits of synced specs, backed by a CI check comparing tracked specs to pinned commits.",
+   "quote": "`AGENTS.md` requires JS and Python SDK changes to stay in step and forbids hand edits of synced specs; a generated-files CI check compares tracked specs to pinned commits.",
+   "limits": null,
+   "candidates": [
+    "required-set-from-pinned-source",
+    "untracked-file-changed-merge-result",
+    "post-merge-regeneration-costs",
+    "compare-within-one-judge-paired",
+    "hand-notes-hold-what-rarely-changes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

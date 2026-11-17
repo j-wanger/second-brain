@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/gh-google-research-rliable.md",
+ "in_scope": true,
+ "summary": "Repo study of rliable, a small library for stratified bootstrap intervals and probability of improvement on few-run benchmarks.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In RL papers comparing algorithms with 3 to 10 seeds per task, point-estimate claims often flip under resampling.",
+   "quote": "RL papers compare algorithms with 3 to 10 seeds per task and report point estimates of mean or median scores. The authors showed those claims often flip under resampling.",
+   "limits": "no flip rate given in the note",
+   "candidates": [
+    "sign-flip-over-items",
+    "flakiness-entropy-and-flip-rate",
+    "memory-papers-skip-raw-baseline",
+    "few-run-rankings-flipped",
+    "exact-sign-flip-no-worse-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stratified bootstrap: resample runs within each task keeping tasks fixed (rerun-with-new-seeds question), or also resample tasks (different-task-draw question); choose the strata to match the generalisation claim.",
+   "quote": "runs-only resampling answers \"what if we reran with new seeds on these tasks\"; task resampling answers \"what if the task set were a different draw from a larger population\".",
+   "limits": null,
+   "candidates": [
+    "stratified-bootstrap-over-runs",
+    "bayesian-bootstrap-promotion-gate",
+    "same-task-peer-ratio",
+    "bootstrap-budget-curves",
+    "agent-fixed-versus-task-fixed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Probability of improvement: per task P(X > Y) from Mann-Whitney U divided by n_x*n_y, ties at one half, averaged over tasks; with binary outcomes it reduces to a count.",
+   "quote": "runs Mann-Whitney U per task, divides U by `n_x * n_y` to get P(X > Y) with ties at one half, and averages over tasks.",
+   "limits": null,
+   "candidates": [
+    "performance-profile-and-improvement-probability",
+    "variant-experiment-with-guardrails",
+    "pass-hat-k-estimator",
+    "agent-fixed-versus-task-fixed",
+    "run-cost-varies-2x"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Any reported gain should carry an interval and the run count, not a single number.",
+   "quote": "a rule that any reported gain carries an interval and the run count, not a single number.",
+   "limits": null,
+   "candidates": [
+    "proposer-reads-score-intervals",
+    "harness-gain-vanished-wide-window",
+    "single-run-lead-shrank-with-repeats",
+    "seed-spread-below-item-interval",
+    "pin-one-metric-definition"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep an exact paired sign test as the selection rule; a percentile bootstrap over a few dozen binary cells is coarse with weak coverage.",
+   "quote": "A percentile bootstrap on 24 binary cells per module is coarse and its coverage at that size is weak (inferred from general bootstrap behavior, not tested here).",
+   "limits": "inferred from general bootstrap behaviour, not tested",
+   "candidates": [
+    "stratified-bootstrap-over-runs",
+    "exact-sign-flip-no-worse-test",
+    "sign-flip-over-items",
+    "discordant-items-test",
+    "paired-bootstrap-keep-threshold"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not use interquartile mean on binary outcomes: trimming 25% of 0/1 values discards signal, not outliers.",
+   "quote": "Our outcomes are binary kills; trimming 25% of 0/1 values throws away signal rather than outliers.",
+   "limits": null,
+   "candidates": [
+    "interquartile-mean-aggregate",
+    "retry-leak-gate",
+    "continuous-metric-raises-snr",
+    "retry-ten-times-to-label-flakes",
+    "guarded-process-tree-kill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Seed every bootstrap resample explicitly and record the seed in the run ledger so intervals are reproducible.",
+   "quote": "seed every resample explicitly and record the seed in the ledger.",
+   "limits": "rliable's random_state bypass is inferred, not verified by running",
+   "candidates": [
+    "seed-each-resample-from-run-seed",
+    "stratified-bootstrap-over-runs",
+    "distilled-record-gain-within-noise",
+    "keep-change-trajectory-with-inverses",
+    "byte-ledger-without-payload"
+   ]
+  }
+ ],
+ "none_reason": null
+}

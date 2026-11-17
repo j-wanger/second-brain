@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-20404.md",
+ "in_scope": true,
+ "summary": "Study of a paper measuring how a root AGENTS.md file affects Codex agent wall-clock time and token use on small real PR tasks, with the note author's re-check of the released data.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With a root AGENTS.md, median agent wall-clock time fell 28.6% (98.6 s to 70.3 s) and median output tokens fell 16.6%; median input and total tokens did not move.",
+   "quote": "Median time fell 28.6% (98.6 s to 70.3 s). Median output tokens fell 16.6%. Both changes were significant. Median input and total tokens did not move (total went up 1.3%)",
+   "limits": "Correctness not measured; one run per task per condition; 10 repos with small PRs; the control arm may have leaked the file through git.",
+   "candidates": [
+    "faster-search-barely-moved-wall-clock",
+    "process-identity-before-signal",
+    "first-call-context-ledger-row",
+    "replay-on-buggy-code-cheap",
+    "cost-instrument-errors"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Re-check of released data: 113 usable pairs; with AGENTS.md faster in 79 and slower in 34 (sign test p < 0.001), fewer output tokens in 76 and more in 37.",
+   "quote": "AGENTS.md was faster in 79 of them and slower in 34 (sign test p < 0.001). It used fewer output tokens in 76 and more in 37.",
+   "limits": "Paper reported 124 pairs; not 124 usable.",
+   "candidates": [
+    "fewer-tools-same-model-faster",
+    "fine-selection-slower-than-run-all",
+    "mechanical-check-only-for-exact-claim",
+    "self-spawned-subagents-cost-more-solve-less",
+    "partial-credit-sign-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the ablation's no-file arm the file was deleted from the working tree but stayed in git HEAD in 113 of 113 runs, so the agent could still read it through git.",
+   "quote": "in every no-file run, the saved diff contains a `deleted: AGENTS.md` hunk (113 of 113).",
+   "limits": "Not checked whether any run actually read it.",
+   "candidates": [
+    "handoff-by-working-tree-and-note",
+    "allowlisted-read-command-wrote-file",
+    "prepush-reads-head-not-pushed-refs",
+    "isolation-closed-answer-access",
+    "temp-index-tree-snapshot"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When ablating a context element, remove it from git history as well as the working tree (or never commit it), and probe after the run that the agent could not find it.",
+   "quote": "Removing a context element must leave no trace that the agent can find with git.",
+   "limits": null,
+   "candidates": [
+    "scrub-history-abort-if-dirty",
+    "rebuild-repo-as-one-commit",
+    "egress-locked-no-push-pod",
+    "per-commit-walk-not-net-diff",
+    "unread-context-scores-as-absent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Record time and token cost beside quality for every comparison cell; cost breaks ties, but a cheaper variant is good only when quality holds.",
+   "quote": "A cheaper gene is only good when its catches hold.",
+   "limits": null,
+   "candidates": [
+    "cost-breaks-ties-only",
+    "cost-beside-accuracy",
+    "report-repeat-success",
+    "whitespace-pad-to-match-length",
+    "run-every-option-not-short-circuit"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tasks written by an LLM from the gold diff can leak the answer into the prompt; fine for cost studies, wrong for scoring correctness.",
+   "quote": "Do not use LLM-written tasks generated from the gold diff. They can leak the answer into the prompt.",
+   "limits": null,
+   "candidates": [
+    "added-prompt-test-sometimes-broke-answer",
+    "answer-key-errors-cap-the-score",
+    "fatal-and-advisory-leak-scan",
+    "generous-judge-passed-vague-answers",
+    "tests-in-prompt-raised-correctness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent wall-clock time has a large spread (std dev about 180 s against a median of 99 s), so one sample per cell is not enough; use paired cells and count-based tests.",
+   "quote": "The spread is large (std dev about 180 s against a median of 99 s).",
+   "limits": null,
+   "candidates": [
+    "faster-search-barely-moved-wall-clock",
+    "more-visible-cases-no-better",
+    "few-visible-examples-for-builders",
+    "time-bound-measures-the-platform",
+    "replay-on-buggy-code-cheap"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An upfront file stating architecture and conventions saves the agent exploration, which is likely where the time and output-token savings come from.",
+   "quote": "the gain comes from stating structure and conventions upfront, which saves exploration.",
+   "limits": "Authors' guess, inferred; not tested.",
+   "candidates": [
+    "precompute-before-the-question",
+    "byte-savings-not-dollar-savings",
+    "example-placement-flipped-adoption",
+    "continue-with-time-left",
+    "on-demand-no-gain-short-skill"
+   ]
+  }
+ ]
+}

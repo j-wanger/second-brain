@@ -1,0 +1,77 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-29088.md",
+ "in_scope": true,
+ "summary": "Study note on MegaBugFix, which fine-tunes a 13B model on real human wrong/accepted submission diffs to inject semantic bugs into Python programs, yielding a 12,629-item bugfix benchmark.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "LLM-injected bug sets like DebugBench have more than half their Python items failing to parse, and some name the bug in a variable or comment; models asked to rewrite often return input unchanged.",
+   "quote": "LLM-injected sets such as DebugBench are larger, but more than half their Python items do not parse. Some even name the bug in a variable or a comment.",
+   "limits": null,
+   "candidates": [
+    "injected-bugs-pass-as-historical",
+    "label-mutants-by-differential-outputs",
+    "recall-leak-survives-prompt",
+    "report-score-ceiling"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Train a bug injector on pairs of one person's accepted and wrong-answer submissions (at least 70% similar), emitting a line diff, so planted bugs mimic real human mistakes.",
+   "quote": "from Project CodeNet they take one user's accepted and wrong-answer submissions to the same task. A pair is kept when the two programs are at least 70% similar (rapidfuzz ratio).",
+   "limits": null,
+   "candidates": [
+    "test-only-bug-generation-drifts",
+    "llm-mutants-realistic-but-less-valid",
+    "route-findings-by-remedy-size",
+    "planted-bug-consistency-gates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept a planted bug only if it parses, differs from the input, is not a duplicate, fails tests, and stays above a similarity floor; sorting characters rejects mere reorders.",
+   "quote": "Samples are dropped if they are duplicate, unparsable, identical to the input, pass all tests, or fall below 80% similarity to the original.",
+   "limits": "Thresholds untested by the authors' admission.",
+   "candidates": [
+    "generated-test-funnel",
+    "natural-mutants-harder-than-seeded",
+    "two-sided-spec-score-caught-real-bugs",
+    "strip-comments-from-planted-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Corruption turned 3,438 programs into 12,629 bugs (3.67 per program, about 63% of samples rejected); bugs averaged 4.28 changed lines and 69.6% of failures were AssertionError.",
+   "quote": "3,438 source programs become 12,629 bugs (3.67 per program, so about 63% of samples are rejected).",
+   "limits": "Bugs are local, about 3 changed lines.",
+   "candidates": [
+    "bank-level-skill-evolution-raised-f1",
+    "chaos-monkey-bug-prompt",
+    "generated-test-funnel",
+    "generators-discard-bug-finding-tests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "13 open models up to 32B scored lower pass@1 on MegaBugFix than on older bugfix sets, and fine-tuning 0.5-1.5B models on it raised their HumanEvalFix and MdEval scores.",
+   "quote": "13 open models up to 32B score lower pass@1 on MegaBugFix than on HumanEvalFix, QuixBugs or MdEval.",
+   "limits": "Difficulty not separated from distribution shift; treat as unverified.",
+   "candidates": [
+    "natural-mutants-harder-than-seeded",
+    "zero-shot-agent-loops-often",
+    "training-on-blind-rejects-collapsed",
+    "survival-filter-beat-learned-critic"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store each planted bug as a unified diff against the correct code with a hash, so bugs are small, reviewable and reproducible and a failing apply is a loud error.",
+   "quote": "store each planted bug as a unified diff against the correct module, with a hash, in the run ledger.",
+   "limits": "Earns its place only if bugs are regenerated or audited often.",
+   "candidates": [
+    "reproducibility-precheck-skips-tester"
+   ]
+  }
+ ],
+ "none_reason": null
+}

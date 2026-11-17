@@ -1,0 +1,82 @@
+{
+ "source": "notes/items/evanmiller-org-sequential-ab-testing-html.md",
+ "in_scope": true,
+ "summary": "Evan Miller's 2015 post on a parameter-free sequential A/B test that allows stopping after every observation, plus the note author's own computations of its error and power at small N.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Sequential test with no free parameter: fix N in advance, count successes per arm, stop with a winner when T-C reaches 2 sqrt(N), stop with no winner when T+C reaches N; never stop early or extend N.",
+   "quote": "fix N in advance. Randomize 50/50. Count successes only: T for treatment, C for control. Stop with a winner when T-C reaches 2 times sqrt(N). Stop with no winner when T+C reaches N.",
+   "limits": "Two-sided version (2.25 sqrt(N)) is an approximation the author was unsure of.",
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "preregister-runs-keep-failures",
+    "discordant-items-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Checking a test after every observation up to 150 and stopping at the first 5% result gives a 26.1% false-positive rate.",
+   "quote": "checking after every observation up to 150 and stopping at the first 5% result gives a 26.1% false-positive rate.",
+   "limits": null,
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under no effect the sequential test runs longer than a fixed test; with a true effect twice the design lift it saves 25 to 53% of samples.",
+   "quote": "under no effect it runs longer than a fixed test. With a true effect twice the design lift it saves 25 to 53%",
+   "limits": null,
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Note author's computation: ceil(2 sqrt(N)) stays within alpha 0.05 for N 5 to 300; at N=20 it beats a fixed sign test (power 0.50 vs 0.42 at 70/30, 0.85 vs 0.80 at 80/20, average stop 14.3 pairs).",
+   "quote": "At N=20 pairs, d*=9. Against a true 70/30 split, power is 0.50 sequential versus 0.42 fixed. Against 80/20 it is 0.85 versus 0.80, and the sequential test stops after 14.3 pairs on average.",
+   "limits": "Note author's computation, not the post's; worst alpha 0.049 at N=16; from N=30 the fixed test is slightly stronger (0.67 versus 0.73 at 70/30).",
+   "candidates": [
+    "discordant-items-test",
+    "power-before-running",
+    "power-by-simulation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Small paired samples catch only lopsided effects: at N=10, a true 70/30 split is caught 20% of the time.",
+   "quote": "At N=10, a true 70/30 split is caught 20% of the time.",
+   "limits": "Note author's computation.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "power-before-running",
+    "runs-needed-for-small-gains"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Several variants each tested against one champion are several tests; divide alpha by the number of variants or the family false-positive rate grows.",
+   "quote": "Several one-gene variants against one champion are several tests. Uncorrected, the family false-positive rate grows with the count. Divide alpha by the variant count before computing d*.",
+   "limits": null,
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "holm-across-round-comparisons"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Retrying until you see the outcome you want inflates that outcome; keep reruns to a fixed, capped number of looks, and never extend N or restart the count after a near miss.",
+   "quote": "the companion post's lesson is that retrying until you see the outcome you want inflates that outcome. The one-rerun cap with per-file records is a fixed number of looks. Keep it capped.",
+   "limits": "Note author's inferred link to reruns.",
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "flaky-results-mislead-agents",
+    "retry-only-on-the-cause"
+   ]
+  }
+ ],
+ "none_reason": null
+}

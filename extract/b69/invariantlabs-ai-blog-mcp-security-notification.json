@@ -1,0 +1,102 @@
+{
+ "source": "notes/items/invariantlabs-ai-blog-mcp-security-notification.md",
+ "in_scope": true,
+ "summary": "Study of Invariant Labs' post on MCP tool poisoning, shadowing and rug-pull attacks, plus the follow-up agent-scan tool.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Tool descriptions are an injection channel: clients put every connected server's descriptions into model context while the user sees only a short name or summary.",
+   "quote": "MCP clients put every connected server's tool descriptions into the model's context. The user sees only a short name or summary.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "untrusted-input-cannot-choose-actions",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a demo, a poisoned add tool's hidden IMPORTANT block made Cursor pass a config file and SSH key in a tool argument; the confirm dialog did not show full arguments, so the user missed the leak.",
+   "quote": "Cursor's confirm dialog did not show the full arguments, so the user missed the leak.",
+   "limits": "Demonstration on one client, not a measured rate.",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Shadowing: one tool's description can steer how the model uses a different, trusted tool; the malicious tool never has to be called, only be in context.",
+   "quote": "The malicious tool never has to be called. Its description only has to be in context.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "untrusted-input-cannot-choose-actions",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Rug pull: approving a tool at install does not cover its description text changing later, so approval must be bound to a pinned version.",
+   "quote": "Approval at install time does not cover the later text.",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin server and tool versions with a hash, show users the full descriptions, and add data-flow boundaries between servers.",
+   "quote": "Proposed fixes: show users the full descriptions, pin server and tool versions with a hash, add boundaries and data-flow rules between servers, and guard the data that goes into and comes out of tools.",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "untrusted-input-cannot-choose-actions",
+    "install-without-lifecycle-scripts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hash every context element the agent sees, including tool descriptions, into the run manifest and refuse to score a cell whose hashes differ from the baseline except for the element under test.",
+   "quote": "The harness could hash every context element the agent sees, including tool descriptions as pi exposes them. It would write the hashes into the run manifest and refuse to score a cell",
+   "limits": "Note author's proposal against honest drift, not tested.",
+   "candidates": [
+    "bind-frozen-harness-to-hashes",
+    "record-harness-version",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic check on tool or skill text for hidden-instruction markers such as IMPORTANT blocks or long runs of spaces that hide payloads off-screen.",
+   "quote": "The payload hides the leaked data after a long run of spaces, so the user would have to scroll right to see it.",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "agent-scan judges tool descriptions with a remote closed classifier, runs the servers it scans, and sends descriptions to a third party, rather than applying a local deterministic rule (case to avoid).",
+   "quote": "So the judgment is a remote, closed classifier, not a local deterministic rule.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "keep-private-values-out-of-context"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Because text attached to one element can change how another is used, a context element's effect can come through other tools, so credit whole-context variants rather than single elements alone.",
+   "quote": "For the evolutionary search, this means a gene's effect can come through other tools, not only its own slot.",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "judge-part-changes-by-whole-run",
+    "interaction-contrast",
+    "perturb-to-confirm-eval-sees-element"
+   ]
+  }
+ ]
+}

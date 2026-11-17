@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-24560.md",
+ "in_scope": true,
+ "summary": "Study of the SMART paper on LLM mutant generation using control-flow chunking, retrieved bug-fix examples and fine-tuning, evaluated on Java real-bug sets.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Narrowing what the model may edit, while it still sees the whole surrounding context, improves generation more than adding retrieved examples.",
+   "quote": "narrowing what the model may edit, while it still sees the whole method, beat adding retrieved examples.",
+   "limits": "Tested only on Java mutant generation.",
+   "candidates": [
+    "dropped-context-tied-skeletons",
+    "more-prompt-context-barely-moved-mutants",
+    "raw-spec-in-context-lowered-pass",
+    "expand-hits-to-whole-units",
+    "revert-edit-on-suite-drop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Chunk a method by control-flow nodes and prompt once per chunk with the whole method as context but 'only mutate these lines', spreading mutants across the code.",
+   "quote": "Instruction, then the whole focal method as context, then \"only mutate these lines: <chunk>\"",
+   "limits": "About 4.6 calls per method.",
+   "candidates": [
+    "grow-mutants-where-suite-is-blind",
+    "diff-scoped-covered-mutants",
+    "extreme-mutation-cheap-but-coarse",
+    "map-tests-to-behaviours-by-model",
+    "arid-node-suppression"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retrieve the nearest real bug-fix pairs as few-shot examples so generated mutants resemble real faults rather than operator flips.",
+   "quote": "The top 6 nearest by Euclidean distance become the few-shot examples.",
+   "limits": "Its extra gain shrinks once chunking is on.",
+   "candidates": [
+    "reviewer-verdicts-as-generator-examples",
+    "real-faults-mostly-coupled-to-mutants",
+    "llm-mutants-realistic-but-less-valid",
+    "more-prompt-context-barely-moved-mutants",
+    "one-example-halved-repair-tries"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SMART's real-bug detection was 92.61% weighted against 57.86% for LLMut, but per-mutant coupling barely moved (54.94% against 53.12% and 52.23%).",
+   "quote": "Real-bug detection is 92.61% weighted, against 57.86% for LLMut. The coupling rate barely moves: 54.94% against 53.12% and 52.23%.",
+   "limits": "Java only; calls per method rise 4.6x and tokens per query 716 to 979, so much of the headline gain likely comes from mutant volume.",
+   "candidates": [
+    "more-prompt-context-barely-moved-mutants",
+    "mutant-generator-swap-barely-moved",
+    "no-test-runs-barely-moved-resolve",
+    "faster-search-barely-moved-wall-clock",
+    "llm-mutants-realistic-but-less-valid"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: chunking gives the largest gain; retrieval helps alone but adds less once chunking is on; fine-tuning lets 7B-14B models reach GPT-4o level.",
+   "quote": "The ablation (Sec 5.5) finds chunking gives the largest gain. RAG helps alone, but its extra benefit shrinks once chunking is on. Fine-tuning is what lets 7B-14B models reach GPT-4o level.",
+   "limits": null,
+   "candidates": [
+    "gain-from-finetuning-not-skipping",
+    "snippet-scores-miss-repo-retrieval",
+    "metadata-prefix-helped-router",
+    "judges-favor-own-output",
+    "query-rewriting-lowered-retrieval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "GPT-4o under the LLMut baseline returned only 13.91% of the requested mutants on Defects4J.",
+   "quote": "GPT-4o under LLMut returns only 13.91% of the requested mutants on Defects4J.",
+   "limits": "Baseline is low partly because the prompt demands N equal to the line count.",
+   "candidates": [
+    "advertest-beat-hits-and-evosuite",
+    "drift-over-answered-turns-rewarded-abstention",
+    "not-the-goal-hedge-left-displacement",
+    "filtered-view-missed-relevant-lines",
+    "trickcatcher-beat-test-generation-baselines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the model emit mutants as JSON before/after pairs so a deterministic pipeline can drop identity and duplicate edits and check the code still loads or compiles.",
+   "quote": "The output format allows a fully deterministic pipeline: parse the JSON, drop identity and duplicate edits, then check the module still loads.",
+   "limits": null,
+   "candidates": [
+    "model-plans-code-compiles-tests",
+    "parse-and-dedupe-model-mutants",
+    "plan-then-validate-names",
+    "gate-model-test-rewrite-by-code",
+    "probe-served-model-backend"
+   ]
+  }
+ ]
+}

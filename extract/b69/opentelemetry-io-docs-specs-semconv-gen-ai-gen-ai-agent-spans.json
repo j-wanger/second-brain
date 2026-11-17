@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/opentelemetry-io-docs-specs-semconv-gen-ai-gen-ai-agent-spans.md",
+ "in_scope": true,
+ "summary": "Study of the OpenTelemetry GenAI agent span conventions (invoke_agent, execute_tool), a vendor-neutral trace vocabulary for agent runs, still in Development status.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "OpenTelemetry GenAI conventions define one vendor-neutral trace tree for agent runs: invoke_agent, chat model calls and execute_tool spans with token usage, which a run ledger can adopt as field names.",
+   "quote": "The authors want one vendor-neutral vocabulary so a backend can render any agent run as the same tree: agent invocation, model calls, tool calls, token use.",
+   "limits": "Whole spec marked Development; names can change.",
+   "candidates": [
+    "trajectory-span-checks",
+    "first-call-context-ledger-row"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Set a conversation id in traces only when one really exists; never invent it.",
+   "quote": "`gen_ai.conversation.id` (only when one really exists, never invented)",
+   "limits": null,
+   "candidates": [
+    "note-what-the-record-lacks",
+    "not-logged-distinct-from-empty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep message and tool content opt-in in traces, with a reference form pointing to external storage so large prompts stay out of the trace.",
+   "quote": "Each also has a `_ref` form, a URI to external storage, so large prompts stay out of the trace.",
+   "limits": null,
+   "candidates": [
+    "observation-summary-plus-file-link",
+    "keep-private-values-out-of-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log skill loads and skill-resource reads as tool spans so an evaluation can separate 'element present but never read' from 'read and did not help'.",
+   "quote": "That separates \"gene present but never read\" from \"gene read and did not help\" in the sign test.",
+   "limits": "Note author's application, untested.",
+   "candidates": [
+    "unread-context-scores-as-absent",
+    "separate-retrieval-from-use",
+    "usage-counts-pick-on-request"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ownership rule for instrumentation: each library emits spans only for operations it actually performs; a framework delegating the model call to an instrumented SDK emits no chat span of its own.",
+   "quote": "a library emits only the operations it actually performs. A framework that delegates the model call to an instrumented SDK must not emit its own `chat` span.",
+   "limits": null,
+   "candidates": [
+    "child-trace-left-out-of-count",
+    "trajectory-span-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Conformance scenarios run each instrumented library against a mock LLM server and list expected violations with reasons, keeping the spec checked deterministically.",
+   "quote": "runs each library against a mock LLM server and lists expected violations with reasons.",
+   "limits": null,
+   "candidates": [
+    "baseline-known-violations",
+    "backend-conformance-suite",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "State explicit token-summing rules: input tokens include cached tokens, with separate cache-read and cache-write breakdowns.",
+   "quote": "The spec states explicit summing rules, for example that input tokens include cached tokens.",
+   "limits": null,
+   "candidates": [
+    "cache-credited-input",
+    "log-tokens-not-dollars"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Model an agent handoff as a tool call span with a child invoke_agent span, making feedback rounds and token cost per round directly countable.",
+   "quote": "\"agent as a tool\" gives a ready shape for the tester-to-builder call: one `execute_tool` span with an `invoke_agent` child. That makes feedback round counts and token cost per round directly countable.",
+   "limits": null,
+   "candidates": [
+    "count-feedback-rounds",
+    "trajectory-span-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Emit a separate plan span only when planning can be told apart from a plain model call.",
+   "quote": "`plan` (INTERNAL, only when planning can be told apart from a plain model call)",
+   "limits": null,
+   "candidates": [
+    "note-what-the-record-lacks"
+   ]
+  }
+ ]
+}

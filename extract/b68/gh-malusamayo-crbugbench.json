@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/gh-malusamayo-crbugbench.md",
+ "in_scope": true,
+ "summary": "Repo study of CRBugBench, 995 Harbor-format tasks testing whether code-review agents detect real latent bugs in PRs, graded by an LLM judge panel.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Benchmark code-review agents on real latent bugs from real PRs, with ground truth from a later fix or a human review comment, instead of planted mutants.",
+   "quote": "They use real latent bugs rather than planted mutants. The ground truth comes from either a later issue and fix, or a human review comment.",
+   "limits": "Source paper not found; claims unverified.",
+   "candidates": [
+    "rescoring-same-reviews-moved-catch-rate",
+    "reviewer-f1-hid-opposite-profiles",
+    "agent-review-precise-pipeline-broad",
+    "high-recall-reviewer-mostly-unmatched"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prove future commits are unreachable in a task repo: delete refs and remotes, expire reflog, repack and prune, then fail the build if total commit objects exceed those reachable from HEAD.",
+   "quote": "it fails the build if `git cat-file --batch-all-objects` counts more commit objects than `git rev-list --count HEAD` reaches. That is a deterministic proof that the future fix is unreachable.",
+   "limits": null,
+   "candidates": [
+    "scrub-history-abort-if-dirty",
+    "rebuild-repo-as-one-commit",
+    "records-outside-source-keyed-by-commit",
+    "cut-at-entry-then-delete-unreachable"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Remove .promisor pack markers before pruning, since git never prunes objects in a partial-clone pack and the future fix would otherwise survive.",
+   "quote": "It removes the `.promisor` pack markers, because git never prunes objects in a partial-clone pack.",
+   "limits": null,
+   "candidates": [
+    "scrub-history-abort-if-dirty",
+    "rebuild-repo-as-one-commit",
+    "git-log-found-future-fix",
+    "finding-fingerprint-tuple"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ship a known-perfect oracle answer with each task and require it to score full marks, to check grading wiring rather than serve as a baseline.",
+   "quote": "It exists only to check that the grading wiring scores 1.0. It is not a baseline.",
+   "limits": null,
+   "candidates": [
+    "oracle-dialogue-below-full-spec",
+    "nop-oracle-controls-found-nothing",
+    "known-green-known-red-harness-check",
+    "reference-solution-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A recall-only review score ignores false alarms, so it favours long scattershot reviews; reviewer scoring should weigh detections against items raised.",
+   "quote": "Detection is not weighed against the number of items raised, so the score favours long, scattershot reviews.",
+   "limits": null,
+   "candidates": [
+    "reviewer-with-execution-fewer-false-alarms",
+    "secret-scanners-mostly-false-alarms",
+    "merged-review-runs-raised-f1",
+    "trace-checker-planted-recall"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Grade reviews with a panel of three LLM judges that see the ground truth and fix diff; reward is the mean of strict yes votes.",
+   "quote": "`test.sh` runs a panel of three LLM judges.",
+   "limits": null,
+   "candidates": [
+    "cross-family-judge-panel",
+    "review-round-cap-cut-rounds",
+    "end-state-equals-goal-state",
+    "judge-accuracy-band-similar-results"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Detectability scores on the fix track are 3 for 8 tasks, 4 for 441 and 5 for 51, suggesting tasks were filtered toward detectable bugs.",
+   "quote": "The scores are 3 for 8 tasks, 4 for 441 and 5 for 51 on the fix track.",
+   "limits": "The filtering inference is the note's own; the detectability scoring method is undocumented.",
+   "candidates": [
+    "adoptions-on-flat-test-scores",
+    "test-only-bug-generation-drifts",
+    "few-tasks-detect-only-huge-effects",
+    "grow-suite-with-discordant-tasks"
+   ]
+  }
+ ],
+ "none_reason": null
+}

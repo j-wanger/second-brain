@@ -1,0 +1,107 @@
+{
+ "source": "notes/items/arxiv-org-abs-2401-04621.md",
+ "in_scope": true,
+ "summary": "Study note on DebugBench, an LLM debugging benchmark built by having GPT-4 plant typed bugs into post-2022 LeetCode solutions, with filters and results by bug kind.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On DebugBench, gpt-4-0613 fixed 75.0% and gpt-3.5 62.1% of bugs, both below humans; logic and multiple bugs were much harder than syntax and reference bugs.",
+   "quote": "gpt-4-0613 fixed 75.0% and gpt-3.5 fixed 62.1%, both below humans. Logic and multiple bugs are much harder than syntax and reference bugs.",
+   "limits": "Zero-shot single prompt; LeetCode problems only.",
+   "candidates": [
+    "natural-mutants-harder-than-seeded",
+    "strengthened-tests-reject-passing-patches",
+    "skills-fix-execution-not-logic",
+    "criteria-barely-beat-random-on-llm-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Runtime feedback such as tracebacks helped models fix syntax and reference bugs but did not help, or hurt, on logic bugs.",
+   "quote": "Runtime feedback (tracebacks) helps on syntax and reference bugs and does not help, or hurts, on logic bugs (Fig. 4).",
+   "limits": null,
+   "candidates": [
+    "skills-fix-execution-not-logic",
+    "shallow-verifiers-passed-broken-programs",
+    "stronger-model-feedback-no-help",
+    "population-block-shifted-proposals",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plant benchmark bugs with one LLM call per (code, named bug type), then keep only variants that fail a test, carry no comment hint, and whose explanation matches the requested type.",
+   "quote": "Each buggy variant must fail at least one test, must carry no comment hint, and its explanation must match the requested type.",
+   "limits": null,
+   "candidates": [
+    "generated-test-funnel",
+    "injected-bugs-pass-as-historical",
+    "typed-failure-kinds-to-coder",
+    "match-planted-bug-by-location"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 3,000 GPT-4-planted bug variants, 79.2% passed the filters; human review of 180 cases found 97.4% valid bugs, 93.2% realistic, 92.1% passing all three checks.",
+   "quote": "79.2% of 3,000 planted variants passed. Three programmers then checked 180 cases. 97.4% had valid bugs, 93.2% looked realistic, and 92.1% passed all three checks (Table 3).",
+   "limits": "Human check on a sample of 180 cases; type labels checked by a model judge.",
+   "candidates": [
+    "criteria-barely-beat-random-on-llm-bugs",
+    "generated-tests-trigger-not-detect",
+    "two-sided-spec-score-caught-real-bugs",
+    "generated-test-funnel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Diff the buggy code against the oracle and strip comments only from changed lines, because the planting model often annotates its own bug and leaks the answer.",
+   "quote": "diffs buggy against oracle and strips comments only from changed lines, because GPT-4 often annotates its own bug.",
+   "limits": null,
+   "candidates": [
+    "strip-comments-from-planted-bugs",
+    "scan-outputs-for-oracle-values",
+    "witness-test-per-planted-bug",
+    "filtered-resolution-halves",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build multi-bug variants deterministically by three-way merging single-bug variants of the same oracle, dropping pairs whose added lines conflict, with no further model call.",
+   "quote": "merges single-bug variants of the same oracle with a three-way `difflib.ndiff` merge, and drops any pair whose added lines conflict. This is deterministic.",
+   "limits": null,
+   "candidates": [
+    "combine-validated-bugs",
+    "bug-recall-falls-with-trigger-difficulty",
+    "tool-eval-on-realistic-multistep-tasks",
+    "prompts-gave-most-multi-agent-gain"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Build debugging benchmarks from material dated after model training cutoffs, since older small sets like Defects4J and QuixBugs are likely memorized.",
+   "quote": "Older sets (Defects4J, QuixBugs) are small, narrow and likely memorized. Their answer was to take post-July-2022 LeetCode solutions",
+   "limits": "Unmeasured: contamination is asserted, not tested.",
+   "candidates": [
+    "post-cutoff-and-leak-filter",
+    "private-or-post-cutoff-tasks",
+    "post-cutoff-passes-mostly-wrong",
+    "models-reproduce-gold-patches",
+    "benchmark-contamination"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Report agent results split by bug kind, since a feedback effect concentrated on easy bugs is averaged away in a single score.",
+   "quote": "If the tester sends only traces, gains may show up only on easy bugs. Score B by bug kind so the effect is not averaged away.",
+   "limits": "Note's inference from Fig. 4; not measured.",
+   "candidates": [
+    "performance-profile-and-improvement-probability",
+    "multi-agent-effect-ranges-by-task",
+    "context-techniques-subadditive",
+    "tokens-to-success"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,60 @@
+{
+ "source": "notes/items/gh-arize-ai-phoenix.md",
+ "in_scope": true,
+ "summary": "Repo study of Arize Phoenix, a self-hosted OpenTelemetry trace viewer with versioned datasets and experiments for LLM apps.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Eval ledger keys: a frozen dataset version, each experiment pinned to one version, each run cell unique on (experiment, example, repetition), with error stored separately from output and score.",
+   "quote": "An `Experiment` pins one `dataset_version_id`. An `ExperimentRun` is unique on (experiment, example, `repetition_number`). It stores output, error, token counts and a trace_id link.",
+   "limits": null,
+   "candidates": [
+    "pin-result-to-item-version",
+    "eval-every-chain-one-change-per-run",
+    "shift-ground-truth-and-retest",
+    "frozen-decision-point-scenario-eval",
+    "monitor-release-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store an eval dataset as an append-only revision log (create, patch, delete with content hash) so every version is a reproducible snapshot.",
+   "quote": "So a dataset is an append-only revision log, and a version is a snapshot.",
+   "limits": null,
+   "candidates": [
+    "pure-decide-over-event-log",
+    "pin-result-to-item-version",
+    "eval-record-keyed-by-prompt-and-pin",
+    "log-compaction-summaries-before-fixing",
+    "verdict-with-user-answer-label"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Phoenix turns bad traced runs into dataset examples linked back to the source span, then re-runs experiments on them: failures become regression test cases.",
+   "quote": "The real problem is \"see what an LLM app did, then turn bad runs into test cases and re-run them.\"",
+   "limits": null,
+   "candidates": [
+    "shadow-then-rollback",
+    "test-filtered-patch-vote",
+    "in-source-suppression-raised-pass-rate",
+    "parse-ladder-keyed-object",
+    "fold-then-fuzzy-quote-check"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Phoenix span filter DSL parses Python expressions with ast and translates an allow-listed subset to SQL instead of eval; costs about 4,000 lines, plain SQL over a small schema is simpler.",
+   "quote": "It does not `eval` the expression.",
+   "limits": "note judges it too large for a small harness",
+   "candidates": [
+    "phase-tag-filter-over-embedding",
+    "issue-test-subset-by-set-cover",
+    "survivor-feedback-test-generation-scores",
+    "spec-by-retrieval-on-both-fronts",
+    "spec-repair-small-overall-gain"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,140 @@
+{
+ "source": "notes/items/gh-metr-eval-analysis-public.md",
+ "in_scope": true,
+ "summary": "Repo study of METR's eval-analysis-public: time-horizon logistic fits with hierarchical bootstrap confidence intervals and task weighting.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Bootstrapping over runs when tasks cluster into families treats near-duplicates as independent and yields falsely tight intervals; resample at the cluster levels.",
+   "quote": "A naive bootstrap over runs would treat 20 near-duplicate tasks as 20 independent facts and give a falsely tight interval.",
+   "limits": null,
+   "candidates": [
+    "stratified-bootstrap-over-runs",
+    "clustered-standard-errors",
+    "harness-package-gain-tight-windows",
+    "exact-sign-flip-no-worse-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hierarchical bootstrap: resample families, then tasks within each sampled family, then runs within each task, asserting each level nests in the one above.",
+   "quote": "resample families with replacement. Within each sampled family copy, resample tasks. Within each task and agent, resample runs.",
+   "limits": null,
+   "candidates": [
+    "stratified-bootstrap-over-runs",
+    "bayesian-bootstrap-promotion-gate",
+    "compare-within-one-judge-paired",
+    "judge-run-monitors-within-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each task equal total weight regardless of run count, and divide by the square root of family size so a family of 9 tasks counts 3 times one task.",
+   "quote": "`invsqrt_task_weight` further divides by the square root of the family size. A family of 9 tasks then counts 3 times one task, not 9 times.",
+   "limits": null,
+   "candidates": [
+    "same-task-peer-ratio",
+    "preamble-times-steps-sets-bill",
+    "funded-candidate-wealth",
+    "pass-hat-k-estimator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Seed each bootstrap iteration as 42 + i so results are reproducible and parallel-safe.",
+   "quote": "Each of 1,000 iterations uses its own seed `42 + i`, so results are reproducible and parallel-safe through joblib.",
+   "limits": null,
+   "candidates": [
+    "seed-each-resample-from-run-seed",
+    "selected-adapter-fell-on-test",
+    "minimal-harness-matched-via-prompts",
+    "one-case-per-generator-call"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Summarize capability as a time horizon: logistic regression of success on log2 human task minutes, reading the minutes where predicted success crosses p.",
+   "quote": "sklearn logistic regression of success on `log2(human_minutes)`, with near-zero regularization",
+   "limits": null,
+   "candidates": [
+    "regression-set-by-confirmation",
+    "transition-prediction-recall-vs-random",
+    "fast-presubmit-predicts-rest",
+    "compaction-summary-plus-recent-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fit fractional scores in a logistic regression by splitting each row into a weighted 0 and a weighted 1, asserting total weight and mean are kept.",
+   "quote": "Fractional scores are handled by splitting each row into a weighted 0 and a weighted 1.",
+   "limits": null,
+   "candidates": [
+    "repo-explored-rubric-judge",
+    "check-ranking-by-order",
+    "uniform-plus-softmax-parent-pick",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Get a trend interval by fitting log horizon against release date on each bootstrap draw and taking the spread of slopes as the doubling-time interval.",
+   "quote": "per bootstrap draw, fit log horizon against release date over the frontier models. The spread of slopes gives the doubling-time interval.",
+   "limits": null,
+   "candidates": [
+    "seed-spread-below-item-interval",
+    "deferred-check-ins-with-cap",
+    "proposer-reads-score-intervals",
+    "analytic-accuracy-interval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard analysis code with inline asserts on invariants (weights sum to 1, levels nest, split keeps the mean) in place of a test suite.",
+   "quote": "The correctness checks are inline asserts on invariants: weights sum to 1, levels nest, and the split keeps the mean.",
+   "limits": null,
+   "candidates": [
+    "guard-stage-error-or-budget-denies",
+    "instruction-fights-the-weights",
+    "obligations-before-prohibitions",
+    "inline-findings-at-their-lines"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Comparing two systems on the same tasks needs paired bootstrap draws; fitting each model separately gives overly wide intervals on the difference.",
+   "quote": "Their bootstrap ignores the pairing between models, because each model is fit on its own. For champion-versus-variant we need paired draws.",
+   "limits": "Inferred by the note, not measured.",
+   "candidates": [
+    "compare-within-one-judge-paired",
+    "search-strategies-no-difference-mle",
+    "harness-pass-rates-indistinguishable",
+    "same-task-peer-ratio"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Bootstrapping over very few top-level units gives near-meaningless intervals; fix those units as strata and resample within them.",
+   "quote": "A bootstrap over 3 units gives intervals that mean little (inferred, standard small-sample bootstrap behaviour).",
+   "limits": "Inferred from standard small-sample bootstrap behaviour.",
+   "candidates": [
+    "stratified-bootstrap-over-runs",
+    "compare-within-one-judge-paired",
+    "small-n-needs-exact-intervals",
+    "transcript-parser-wrong-shape"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Report an effect-size interval beside a paired sign test: the test decides whether a variant wins, the interval tells how big the win is.",
+   "quote": "this tells us how big the win is, which the sign test does not. The sign test stays the selection rule.",
+   "limits": "Inferred; not tested.",
+   "candidates": [
+    "significance-in-k-of-n-runs",
+    "significant-and-meaningful-win",
+    "benefit-and-tax-per-query",
+    "stratify-by-patch-size-before-crediting"
+   ]
+  }
+ ],
+ "none_reason": null
+}
