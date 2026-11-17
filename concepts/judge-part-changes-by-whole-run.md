@@ -25,6 +25,7 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - notes/items/gh-nodejs-node-issues-66584.md: setting or disabling a compile cache in CI is a one-line change that moves cost silently, so measure it on the affected platform first (unmeasured)
 - notes/items/arxiv-org-abs-2607-02911.md: record steps and cached versus uncached tokens per run, not only total tokens, so a change that looks cheaper per call cannot hide extra recovery steps or cache breaks (the note's rule)
 
+
 ## History
 - 2026-11-16 b31: created from Entire's agentic-search post; no idea covered measuring a part's share of the run before crediting a change to it
 - 2026-11-16 b35: fine-selection-slower-than-run-all (evidence+) attached from the Ekstazi paper; statement unchanged
@@ -47,3 +48,4 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - 2026-11-17 b69: refined with Invariant Labs' MCP post; statement unchanged
 - 2026-11-17 b78: refined with Node issue 66584; per-file-cache-slower-under-scanner, cpu-profile-missed-filter-io and packed-cache-saved-few-percent (evidence+) attached; statement unchanged
 - 2026-11-17 b81: refined with CoACT; token-level-compression-raised-steps (evidence+) attached; statement unchanged
+- 2026-11-17 b83: time-only-the-agent-process (technique) attached from the Artificial Analysis index; statement unchanged

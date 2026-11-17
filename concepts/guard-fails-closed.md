@@ -76,6 +76,8 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-hamelsmu-claude-review-loop.md: a review Stop hook approves on any error and after a second missing review, so one failed reviewer run ends the session unreviewed with only a log line (the case to avoid)
 - notes/items/harborframework-com-docs-trajectory-format.md: a trajectory validator accepts version labels v1.0 to v1.8 but checks every file against v1.8, so a mislabelled file passes (the case to avoid; inferred from code, not run)
 - notes/items/arxiv-org-abs-2402-09745.md: a wait helper returns false on timeout instead of throwing, so a wait that cannot confirm its condition passes into the assertion (the case to avoid)
+- notes/items/learn-chatgpt-com-docs-agent-configuration-rules.md: on an invalid rules file the headless codex exec prints the error and exits 1 rather than running on with fewer rules (read in code)
+
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -236,3 +238,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b82: refined with claude-review-loop; stale-hook-counter-failed-open (evidence+) and key-hook-state-to-run (technique) attached; statement unchanged
 - 2026-11-17 f-b78: Harbor validator line, the case to avoid (verifier b78, log 11917), from the dropped validator-ignores-stated-version; statement unchanged
 - 2026-11-17 f-b78: WEFix swallowed-timeout line, the case to avoid (verifier b78, log 11967), moved from wait-on-the-condition-not-time; statement unchanged
+- 2026-11-17 b83: refined with the Codex rules docs; split-only-plain-command-chains (technique) attached; statement unchanged
+- 2026-11-17 b83: refuse-metacharacters-not-escape (technique) attached from Node DEP0190; statement unchanged

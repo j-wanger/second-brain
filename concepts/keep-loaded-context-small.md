@@ -188,3 +188,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b81: refined with Chroma's context-rot repo; statement unchanged
 - 2026-11-17 b81: refined with microsoft/playwright-cli; statement unchanged
 - 2026-11-17 b81: refined with vercel-labs/agent-browser; max-output-flag (technique) attached; statement unchanged
+- 2026-11-17 b83: leave-output-raw-when-saving-small (technique) attached from tokenjuice; statement unchanged

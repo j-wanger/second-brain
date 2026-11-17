@@ -26,3 +26,4 @@ Score how many correction rounds an agent needs before it succeeds (first try, w
 - 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged
 - 2026-11-16 f-b51: app-build study Implementations line removed (verifier b51, log 7718): the technique first-try-repair-rubric already carries it; statement unchanged
 - 2026-11-17 b76: overlaps relation to score-process-from-the-log added; statement unchanged
+- 2026-11-17 b83: re-review-on-every-fix-redundant (evidence+) and feedback-only-on-new-failures (technique) attached from the Beko case study; statement unchanged

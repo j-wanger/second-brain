@@ -34,3 +34,4 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - 2026-11-16 f-b60: Claude Code system-prompts Implementations line removed (verifier b60, log 9318): shipping alternative compaction prompts beside a default that stays default is one fixed policy, not a learned one, and the A/B reading was the note's inference; statement unchanged
 - 2026-11-17 b73: refined with the FlakyGuard paper; statement unchanged
 - 2026-11-17 f-b73: verifier b73 (log 11293): Implementations line removed; model-guided-call-graph-context already carries this source here as a technique
+- 2026-11-17 b83: rank-commands-before-writing-rules (technique) attached from tokenjuice; statement unchanged

@@ -37,6 +37,7 @@ The outside check should return the failing case and why it failed, not only a p
 - notes/items/gh-gmatht-pi-deadloop.md: a loop notice gives generic advice ('Try a fundamentally different strategy', 'Just Do It'); it should say what repeated and how many times (unmeasured, the case to avoid)
 - bound: notes/items/arxiv-org-abs-2103-07189.md: surviving mutants given as test goals to model builders, without human reviewers rejecting change-detector tests, would push test lines up (unmeasured)
 - notes/items/gh-testing-library-jest-dom.md: toHaveFocus's failure message prints the element that does have focus beside the expected one, the kind of message a builder needs from a tester agent (unmeasured)
+- notes/items/gh-vincentkoc-tokenjuice.md: a 1200-character default clamp on compacted test-failure output is, in the note's reading, too tight for a builder that must fix the failure (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -131,3 +132,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b78: refined with Google's mutation testing in code review study; mutant-exposure-raised-tests (evidence+) attached; statement unchanged
 - 2026-11-17 b79: all-missed-lines-at-once (technique) attached from TestForge; statement unchanged
 - 2026-11-17 b80: refined with jest-dom; statement unchanged
+- 2026-11-17 b83: refined with tokenjuice; statement unchanged

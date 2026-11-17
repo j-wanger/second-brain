@@ -48,6 +48,11 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/arxiv-org-abs-2602-22124.md: requested, acted-on help beat pushed help, and removing loops alone did not raise solve rate, so tester feedback is scored by whether the builder acted on it (unmeasured proposal)
 - bound: notes/items/arxiv-org-abs-2508-18771.md: addressed is not quality, since a right finding can be rejected; the measure says little about blocking findings, which are addressed by construction (the note's judgement, unmeasured)
 - bound: notes/items/arxiv-org-abs-2510-05450.md: line-touch resolution favours cheap nits and penalises design comments, whose fixes land off the commented line, so optimising a reviewer for it would push it toward nits (the note's judgement, unmeasured)
+- notes/items/greptile-com-blog-make-llms-shut-up.md: an AI reviewer judged by address rate, the share of its comments the author acted on, found by scanning later commit diffs; a later commit touching the file is coarse proof of action (unmeasured)
+- bound: notes/items/greptile-com-blog-make-llms-shut-up.md: address rate is a precision ratio that filtering raises even when useful comments are lost, so pair it with a miss measure, such as later bugs traced to a suppressed category (the note's caution, unmeasured)
+- bound: notes/items/arxiv-org-abs-2412-18531.md: a "resolved" label is a weak usefulness signal when resolving is mandatory, because people resolve to clear the queue; the note grades a reviewer by planted bugs it catches instead (unmeasured)
+- notes/items/arxiv-org-abs-2412-18531.md: a review bot made 3.65 comments per pull request against about 0.3 from humans, many out of scope; the note treats volume as a cost and proposes capping the count or limiting comments to task scope (unmeasured)
+- notes/items/arxiv-org-abs-2604-03196.md: the note proposes grading reviewers by the share of their findings that led to a fix commit, per reviewer model, not by how many they write (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -132,3 +137,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-17 b79: code-only-review-flooded-reports (evidence+) attached from the CAT web-app testing benchmark; statement unchanged
 - 2026-11-17 b82: bounded with the AI code review GitHub Actions study; ai-review-actions-addressed-below-human (evidence+), review-action-rate-varies-by-recipient (evidence-) and untouched-file-means-not-addressed (technique) attached; statement unchanged
 - 2026-11-17 b82: bounded with the Atlassian review comment type study; review-resolution-by-comment-type (evidence+) attached; statement unchanged
+- 2026-11-17 b83: refined with Greptile; reviewer-comments-mostly-nits, feedback-filter-raised-address-rate (evidence+) and block-comments-like-past-downvotes (technique) attached; statement unchanged
+- 2026-11-17 b83: refined with the Beko review-bot case study; forced-resolution-labels-mostly-resolved (evidence-) attached; statement unchanged
+- 2026-11-17 b83: ai-review-suggestions-adopted-less (evidence+), unadopted-ai-suggestion-reasons (evidence-) and suggestion-adoption-by-closeness (technique) attached from Zhong et al.; statement unchanged
+- 2026-11-17 b83: refined with the MSR '26 code review agents study; statement unchanged

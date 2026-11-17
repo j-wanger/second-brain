@@ -32,6 +32,7 @@ When a full record already exists, such as git history, rebuild views from it an
 - notes/items/liao-gg-blog-agents-dont-need-memory.md: the guidance prompt says to record only what the code cannot show, rewrite in present tense rather than append, split docs that lose focus and delete finished plans (unmeasured)
 - notes/items/code-claude-com-docs-en-monitoring-usage.md: telemetry is forward-only, so do not stand up a collector to answer what existing transcripts already hold; keep those transcripts past their 30-day default deletion instead
 
+
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
 - 2026-11-15 s1: supports relation to derived-knowledge-checkable-against-origin turned into parent; sibling overlap with raw-value-summary-key dropped; project content moved to consumption layer
@@ -69,3 +70,4 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-16 b61: refined with Liao's agent-memory post; statement unchanged
 - 2026-11-16 b65: refined with Claude Code's monitoring docs; statement unchanged
 - 2026-11-17 f-b73: verifier b73 (logs 11204, 11205): agents-contract line and contract-changed-only-underivable-rule (evidence+) moved here from the dropped load-only-what-the-agent-cannot-derive; statement unchanged
+- 2026-11-17 b83: git-notes-attribution-loses-records (evidence+) attached from the Agent Trace spec study; statement unchanged

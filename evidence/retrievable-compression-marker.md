@@ -9,6 +9,8 @@ When output shrinks below half, store the original under a hash and end the outp
 
 ## Sources
 - notes/items/gh-headroomlabs-ai-headroom.md: CCR marker and headroom_retrieve tool; unmeasured
+- notes/items/gh-vincentkoc-tokenjuice.md: tokenjuice stores the raw bytes of every rewrite as an artifact, appends a line citing its id, and offers a command that bypasses compaction for one result (unmeasured)
 
 ## History
 - 2026-11-16 b60: created from the Headroom repo study
+- 2026-11-17 b83: Sources line added from tokenjuice

@@ -28,6 +28,9 @@ An agent that can read private data, reads content an attacker can influence, an
 - notes/items/gh-earendil-works-gondolin.md: sandbox egress defaults to any public host when no allowlist is given, so every use must set one or the outbound channel stays open (the case to avoid)
 - notes/items/gh-superradcompany-microsandbox.md: all guest packets end in a user-space network stack in the host process; default egress denies private ranges, loopback, link-local, cloud metadata and the host, but still allows the whole public internet
 - notes/items/simonwillison-net-2026-jan-6-a-field-guide-to-sandboxes-for-ai.md: a whole workstation VM with default-deny outbound traffic as a practical agent sandbox (a forum poster, not confident it is right)
+- notes/items/ai-meta-com-blog-practical-ai-agent-security.md: Meta's Agents Rule of Two: per session hold at most two of untrusted input, access to sensitive systems or data, and changing state or communicating out; it widens the third leg past exfiltration (unmeasured)
+- notes/items/ai-meta-com-blog-practical-ai-agent-security.md: when a task truly needs all three without a fresh context window, it must not run autonomously; it needs human approval or another reliable validation (unmeasured)
+- bound: notes/items/ai-meta-com-blog-practical-ai-agent-security.md: Willison disputed calling untrusted input plus state change "safe", since it can do harm without private data; Meta changed the label to "lower risk"
 
 ## History
 - 2026-11-16 b6: created from Willison's lethal trifecta post, partial overlap with agent-writable-state-is-attack-surface; no hub's problem fits (closest agent-changes-what-steers-it); proposal untrusted-input-steers-the-agent
@@ -50,3 +53,4 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-16 b63: refined with Gondolin; statement unchanged
 - 2026-11-17 b78: refined with microsandbox; statement unchanged
 - 2026-11-17 b78: refined with Willison's sandbox field guide post; statement unchanged
+- 2026-11-17 b83: refined with Meta's Agents Rule of Two; one-way-capability-switch and audit-each-profile-for-two-of-three (technique) attached; statement unchanged

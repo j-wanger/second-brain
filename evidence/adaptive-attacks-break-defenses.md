@@ -10,6 +10,8 @@ Two prompting defenses went from 1% attack success under a static attack to over
 
 ## Sources
 - notes/items/arxiv-org-abs-2510-09023.md: Section 5 and Appendix G, 12 defenses; numbers recovered from the paper's HTML math
+- notes/items/ai-meta-com-blog-practical-ai-agent-security.md: Willison's summary of the same paper, read secondhand: adaptive attacks beat 12 published defences at over 90% success, and human red-teaming beat all of them
 
 ## History
 - 2026-11-16 b9: created from The Attacker Moves Second
+- 2026-11-17 b83: Sources line added from Meta's Agents Rule of Two post (Willison's response)

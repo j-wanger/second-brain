@@ -205,3 +205,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b77: refined with AgentSight; statement unchanged
 - 2026-11-17 b77: refined with mitmproxy; statement unchanged
 - 2026-11-17 b81: refined with the instruction-file template study; heading-coverage-not-intent and checklist-invents-sections (evidence+) attached; statement unchanged
+- 2026-11-17 b83: unadopted-ai-suggestion-reasons (evidence+) and closed-finding-names-its-hunk (technique) attached from Zhong et al.; statement unchanged
+- 2026-11-17 b83: keyword-severity-score-false-hits (evidence+) attached from the MSR '26 code review agents study; statement unchanged

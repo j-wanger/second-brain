@@ -33,3 +33,4 @@ When tools make many similar changes cheap, human review becomes the binding cos
 - 2026-11-16 b66: refined with Vibe Kanban; statement unchanged
 - 2026-11-17 f-b65: 2610-21144 line keeps only the authors' warning (verifier b65, log 10091): 'block only on material problems' was the owner's ruling, not the source's; statement unchanged
 - 2026-11-17 b82: refined with the GitHub linguist-generated docs study; tag-generated-paths-for-git (technique) and collapsed-lockfile-hid-lines (evidence+) attached; statement unchanged
+- 2026-11-17 b83: human-review-comments-beside-bot (evidence+) attached from the Beko case study; statement unchanged

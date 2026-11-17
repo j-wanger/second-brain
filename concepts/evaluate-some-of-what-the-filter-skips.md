@@ -13,7 +13,9 @@ A filter that decides which candidates get a full evaluation never sees the outc
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-12086.md: EvoAlloc's allocator decides full, partial or no evaluation per candidate in program evolution, and fully evaluates discarded or stopped ones anyway with probability 0.3
+- notes/items/greptile-com-blog-make-llms-shut-up.md: a learned suppression of review-comment categories locks in, since a suppressed category is never shown again and never re-judged; the note proposes a small exploration share (unmeasured)
 
 ## History
 - 2026-11-17 b77: created from EvoAlloc; no idea covered the selective feedback of a filter that skips candidates
 - 2026-11-17 f-b77: verifier b77 (log 11818): EvoAlloc adapt-the-filter line removed; it states a different claim, that a filter policy should adapt as search matures; statement unchanged
+- 2026-11-17 b83: refined with Greptile; statement unchanged

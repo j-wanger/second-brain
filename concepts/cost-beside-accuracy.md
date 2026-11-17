@@ -33,6 +33,8 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - notes/items/hal-cs-princeton-edu.md: HAL's site states the problem: accuracy alone cannot tell whether a 2% gain is worth 10x the spend, so every agent is reported as accuracy against dollars
 - notes/items/arxiv-org-abs-2207-10397.md: sampling about 100 solutions to vote is cheap for short functions but a large cost multiplier when each sample is an agent run costing minutes and dollars (unmeasured)
 - notes/items/arxiv-org-abs-2601-20789.md: SERA's '26x cheaper' compares making training data and training against RL by scaling-law extrapolation, not inference cost, so the headline ratio is not what a deployer pays (the case to avoid)
+- notes/items/peterp-me-articles-personal-software-factories-are-a-waste-of-time.md: a commenter notes nobody measures time and tokens for one task with plain chat against their custom harness; the note proposes three to five tasks run both ways, comparing hours, review rounds and tokens (unmeasured)
+- notes/items/artificialanalysis-ai-agents-coding-agents.md: a public coding agent index ranks a harness, a model and an effort setting together, each with a score, API cost per task and agent wall time per task
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -132,3 +134,5 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b78: fixed-harness-board-cost-and-calls (evidence+) attached from the SWE-bench Bash Only board; statement unchanged
 - 2026-11-17 f-b74: verifier b74 (log 11332): Lita line removed; it restated lita-win-from-turn-budget and lita-polyglot-best-variant-shown, already attached here
 - 2026-11-17 b81: memory-build-time-apart (technique) attached from the MemoryAgentBench repo; statement unchanged
+- 2026-11-17 b83: refined with the personal-software-factories post; statement unchanged
+- 2026-11-17 b83: refined with the Artificial Analysis index; max-effort-no-gain-over-xhigh (evidence+) attached; statement unchanged

@@ -48,6 +48,7 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/arxiv-org-abs-2508-00408.md: ULT counts a generated test correct when it passes on the original function, so the code under test is its own oracle (the case to avoid)
 - notes/items/arxiv-org-abs-2602-05892.md: for a test writer barred from the implementation, any read inside the implementation paths has a precision target of zero, a probe beside isolation evidence (proposed)
 - notes/items/gh-microsoft-playwright-cli.md: a plan, generate, heal loop edits failing tests until they match observed behaviour, and codegen from recorded actions records what the code does, not the intent (the case to avoid, unmeasured)
+- notes/items/nodejs-org-api-deprecations-html-dep0190.md: a test pinning that a launcher passes shell: true asserts the implementation, not the behaviour, and holds the deprecated form in place (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -114,3 +115,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-17 b80: refined with ContextBench; statement unchanged
 - 2026-11-17 b81: refined with microsoft/playwright-cli; statement unchanged
 - 2026-11-17 f-fix-b75: verifier fix-b75 (log 12041): CR-Bench diff-only line removed again (f-b73 recorded its removal, but it was still present) and moved to the new idea diff-only-review-misses-outside-knowledge; statement unchanged
+- 2026-11-17 b83: refined with Node DEP0190; statement unchanged

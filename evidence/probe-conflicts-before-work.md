@@ -8,6 +8,8 @@ Probe for merge conflicts with other parallel worktrees and with freshly fetched
 
 ## Sources
 - notes/items/gh-clash-sh-clash.md: clash checks a file against other worktrees before an agent edits it; fetch-first and same-call rules are the note's (inferred)
+- notes/items/arxiv-org-abs-2604-03551.md: the note proposes dry-running a merge of each lane tip against current main and the other live tips with git merge-tree --write-tree before launching or landing, recording conflicting files; textual conflicts only (unmeasured)
 
 ## History
 - 2026-11-16 b45: created from the clash study
+- 2026-11-17 b83: Sources line added from AgenticFlict

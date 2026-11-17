@@ -8,7 +8,7 @@ hubs:
   - {hub: unattributed-results, role: primary}
 relations: []
 ---
-Applied to one failed run: label the earliest step the run never recovers from, if any, not the first error, with one root cause from a fixed list. Errors the run recovers from, and later symptoms, are not the cause.
+Applied to one failed run: label the earliest step the run never recovers from, not the first error, with one root cause from a fixed list. Errors the run recovers from, and later symptoms, are not the cause.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2602-02475.md: AgentRx names the first unrecoverable step and one of 9 categories per failed trajectory, on a 170-trajectory benchmark with human labels
@@ -28,3 +28,4 @@ Applied to one failed run: label the earliest step the run never recovers from, 
 - 2026-11-16 b66: refined with the trajectory-analysis survey; statement unchanged
 - 2026-11-17 b76: refined with Who&When; statement unchanged
 - 2026-11-17 b79: inject-failure-into-passing-run (technique), whole-trace-read-beat-stepwise (evidence+), judges-name-symptom-not-cause, attribution-falls-with-trace-length and gold-answer-pulled-judge-to-symptom (evidence-) attached from Who&When Pro; statement unchanged
+- 2026-11-17 b83: statement restored to the signed-off text (lint: the Atlas sign-off holds the wording without "if any"); the b42 wording filed as a rewording proposal
