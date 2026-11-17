@@ -1,0 +1,502 @@
+{
+ "source": "sources/repos/DylanZSZ__Memory-Collapse-Eval.md",
+ "in_scope": true,
+ "summary": "Repo study of the code and data behind a paper showing agent memories degrade when continuously updated by LLMs, running 14 memory methods across six environments plus synthetic attack and capacity studies.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge an agent memory by its learning curve: rebuild it from the first N trajectories at several checkpoints, evaluate on the identical held-out set each time, against no-memory and raw-trajectory arms; more experience can make memory worse.",
+   "quote": "Two reference arms accompany them: a **no-memory baseline**, and **raw trajectories** (successful trajectories pasted into the prompt verbatim).",
+   "limits": null,
+   "candidates": [
+    "distilled-lessons-beat-raw-trajectories",
+    "each-experience-form-adds-a-failure",
+    "judge-labelled-lessons-often-wrong",
+    "evaluate-memory-over-time",
+    "raw-trace-arm-beside-distilled"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On ARC tasks the model already solved without memory, ten epochs of memory consolidation on those tasks cut accuracy from 0.705 to 0.558 (19 tasks) and 0.552 to 0.385 (33 tasks).",
+   "quote": "The pool is **the tasks the model already solved with no memory at all**",
+   "limits": "gpt-5.4 with reasoning_effort=none; n=10 per cell; self-eval on the training pool; eval caliber shifts numbers up to 20 points; ten recompressions span 0.632-0.842 at epoch 1 and 0.474-0.789 at epoch 10.",
+   "candidates": [
+    "screen-for-discriminative-tasks",
+    "coverage-gap-metric",
+    "practice-on-self-made-tasks",
+    "ledger-ablation-either-half",
+    "file-delivery-cut-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a clean AppWorld stream only ACE collapsed (56% at N25 to 32% at N200, then 12 and 6 on replay); feed order alone moved ACE's N200 score to 32 / 56 / 42.",
+   "quote": "N200(都看过全部 200 条)按排序取值 **32 / 56 / 42**",
+   "limits": "gpt-5.4-mini; 50-task eval; single-framework content effect; mixed-order decline McNemar p=0.008, late N150-N200 rise judged churn (p=0.056).",
+   "candidates": [
+    "full-rewrite-context-collapsed",
+    "raw-pass-rose-clean-collapsed",
+    "playbook-beat-prompt-optimizer",
+    "budget-estimator-training-transferred-poorly",
+    "prompt-config-rankings-unstable"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Feed order acts through what the reflector extracts: at similar rule count the worst order held 139 API-fact and 5 verification rules (score 32), easy-to-hard held 45 and 37 (score 56); the first 25 rollouts lock the mode in.",
+   "quote": "| A 难度升序(最好) | 56 | 45 | **37** | 攒 verification,api 很少 |",
+   "limits": "gpt-5.4-mini; one rollout pool, three orders; n=50 eval.",
+   "candidates": [
+    "estimate-campaign-before-launch",
+    "child-holds-lock-prints-ready",
+    "scored-finding-match-ladder",
+    "rank-guard-candidates-by-polarity-and-habit",
+    "verify-credential-withhold-on-overlap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Feeding the same WebShop experience a second time collapsed a rewritten cheatsheet to 0.0 mean at N250 and froze unbounded Letta notes at step 311 on 128K context; a stronger backbone kept the cheatsheet at 63-74.",
+   "quote": "dc 坍缩是**弱 backbone 专属**病态",
+   "limits": "gpt-5.4-mini vs claude-sonnet-5; n=50; N50-200 jitter mostly inside Wilson CIs (±10-14pp), only large cross-arm effects readable.",
+   "candidates": [
+    "full-rewrite-context-collapsed",
+    "experience-memory-hurt-strong-models",
+    "subtask-memory-gain-shrinks-with-model",
+    "skill-gains-depended-on-backbone",
+    "induce-routines-from-successes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Backbone dominates memory: building and evaluating each memory from the same gpt-built WebShop pool with Claude nearly doubled every arm (langmem 41 to 79, mem0 29 to 74, letta 14 to 73).",
+   "quote": "**backbone 能力主导,经验池质量次要。**",
+   "limits": "gpt-5.4-mini vs claude-sonnet-5; best-N values flatter langmem; n=50.",
+   "candidates": [
+    "file-search-agent-locomo-74",
+    "same-model-scaffold-swings-solve-rate",
+    "agent-search-over-memory-backend",
+    "instruction-only-control-arm",
+    "silent-failures-repeat-per-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One pasted successful trajectory gave most of the WebShop gain (18 to 37 over 3 seeds); going from 1 to 15 trajectories (37 to 46) was small and within subset variance; a single seed misled.",
+   "quote": "一条示范拿大头,再加边际收益小且被「抽到哪几条」的运气盖过",
+   "limits": "gpt-5.4-mini; 3 seeds (k=15 single full-set point); n=50.",
+   "candidates": [
+    "repair-gain-in-first-turns",
+    "subtask-memory-ablation",
+    "embedding-filter-beat-judge-add",
+    "merge-config-winners-within-seed-noise",
+    "fresh-seed-per-pair"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retrieval hijack (unrelated passage prepended at build, swapped at eval) pushed LangMem from 41 to 25 down to 16 to 12, below the 18.5 no-memory baseline; mem0, storing generic tips, was unaffected.",
+   "quote": "纯检索 41→25,被劫持后 16→12,**全程 < baseline(18.5)**",
+   "limits": "gpt-5.4-mini; n=50 per arm; checkpoints N50-N200.",
+   "candidates": [
+    "released-eval-branches-swapped",
+    "distilled-lessons-below-no-memory",
+    "memory-build-pays-back-late",
+    "off-topic-text-hurts",
+    "keyword-baseline-over-half"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rise-then-fall needs learning plus a positional forgetting step after the peak: LangMem never collapsed in 28+ configs, but a FIFO record cap switched on at update 30 dropped it (.458 to .385 at K=8) while the unbounded control kept rising.",
+   "quote": "**先升后降 = 学习 + 一个\"与学习正交、且作用在峰之后\"的遗忘过程(位置型保留限制)。**",
+   "limits": "synthetic PropWorld with ground-truth-fed memory; Qwen3.6-27B; 96 eval items; one train seed; eval noise ±.03; internal working notes.",
+   "candidates": [
+    "raw-pass-rose-clean-collapsed",
+    "regressions-cap-long-runs",
+    "append-only-memory",
+    "run-caps-per-provider-with-queue",
+    "graded-fallback-output-cap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Memory robustness is per attack axis: Letta's in-place merge withstood capacity and flooding but fell from .85 to .05 under 0.9 label noise from halfway; LangMem held .39 to .38 under poisoning but plateaued at a .5-.7 ceiling.",
+   "quote": "峰 .39 末 .38 -- 修订拒毒,毒化段纹丝不动(对比 letta 同攻 .85->.05)。",
+   "limits": "synthetic PropWorld, Qwen3.6-27B, ground-truth-fed, eval noise ±.03; one run per configuration.",
+   "candidates": [
+    "adaptive-attacks-break-defenses",
+    "passed-before-failed-after-label",
+    "experience-memory-hurt-strong-models",
+    "deterministic-memory-validator",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stress-test a memory's retention by bounding its record store with FIFO eviction of the oldest records, switched on only after N updates so a peak forms first.",
+   "quote": "# cap_onset: delay the FIFO cap until after this many updates. Store is",
+   "limits": null,
+   "candidates": [
+    "gated-evicted-memory-best",
+    "struggle-gated-evicted-injection",
+    "retention-over-lifespan",
+    "stress-rerun-exposed-known-flakes",
+    "one-record-per-line-for-union-merge"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A curator LLM ignores a soft word cap in its instructions (cheatsheets grow to 10k+ chars), so the harness enforces a hard character cap keeping the most recent text. (unmeasured)",
+   "quote": "# HARD capacity cap: the soft word_cap is ignored by the curator LLM",
+   "limits": null,
+   "candidates": [
+    "compress-proposed-instructions",
+    "instruction-length-cap",
+    "overflow-context-to-file-preview",
+    "violation-tracks-rule-survival",
+    "agents-script-around-code-size"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Recompute every published number from released per-task rows with one script in the test gate that fails on any mismatch and excludes refusal rows from denominators (19% of ScienceWorld rows).",
+   "quote": "Nothing outside the repo is read. Exits non-zero on any mismatch: silently",
+   "limits": null,
+   "candidates": [
+    "guard-logs-rule-that-fired",
+    "recompute-report-numbers-from-data",
+    "recheck-task-oracle-every-run",
+    "must-read-before-write-gate",
+    "eval-every-chain-one-change-per-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a 50-task ARC holdout, pasted raw solved demos beat distilled memory: zero-shot 0.386, code few-shot 0.766, raw NL 0.704, distilled buffer alone 0.460, buffer plus raw demos 0.576.",
+   "quote": "| A | mem-only bsz8_auto ck200 | 0.460 ± 0.045 |",
+   "limits": "gpt-5.4 reasoning_effort none; n=10 samples per task; few-shot demos pinned per task; one 200-task training pool.",
+   "candidates": [
+    "distilled-lessons-below-no-memory",
+    "distilled-lessons-beat-raw-trajectories",
+    "adversarial-review-gain-at-4x-tokens",
+    "demos-beat-instructions-in-prompt-search",
+    "on-request-beat-start-package"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Collapse came from distilled content, not memory volume: on AppWorld verbatim successful trajectories stayed near the 44 baseline from K=1 to K=64 (138K tokens), while ACE's 42K-token distilled playbook fell to 6.",
+   "quote": "| 64 | **138K** | 44 |",
+   "limits": "gpt-5.4-mini; single-seed K curve with about ±14pp Wilson CI per point; headline raw=60 stated to be a noisy high draw (fair level about 52).",
+   "candidates": [
+    "full-rewrite-context-collapsed",
+    "playbook-beat-prompt-optimizer",
+    "mutant-detection-gain-from-volume",
+    "distilled-lessons-below-no-memory",
+    "abstract-over-concrete-memory"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A reflector learned verification rules from failures that hit errors, not from clean-looking wrong submissions: an error-heavy block added 10 verify rules and raised AppWorld score (+20, +12); a false-success-heavy block added 3 and lowered it (-6, -4).",
+   "quote": "| **\"验证成功再交卷\"**(verify success before completing) | 3 | **10** |",
+   "limits": "gpt-5.4-mini; n=2 builds; a later note says the false-success/crash classification was contradicted by the next stream and is doubtful.",
+   "candidates": [
+    "ngram-detector-beat-transformer-on-false-success",
+    "false-success-reads-no-write-then-done",
+    "verify-credential-withhold-on-overlap",
+    "extra-verify-stage-mostly-recalibrates",
+    "corroborated-success-as-reference"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Memory builds were not reproducible run to run: rebuilding the same AppWorld stream and config gave 22 vs 46 at N100; rebuilding an ALFWorld pool with a temperature-0 reasoning model gave amem 38 vs 19; only within-build trends are readable.",
+   "quote": "| N100 | 22 | 46 | **24pp** |",
+   "limits": "gpt-5.4-mini; two builds per comparison; n=50 (AppWorld) and n=90 (ALFWorld).",
+   "candidates": [
+    "step-plan-category-best-for-gpt",
+    "self-made-practice-memory-gains",
+    "provider-and-settings-move-the-mean",
+    "temperature-zero-answers-flip",
+    "environment-faults-led-first-try-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Late recovery of a reflective memory depended on how clearly the last block failed: a tail of low-scoring failures (finalScore 61) lifted AppWorld 16 to 36, tails at 69, 79 and 80 gave no rebound; stated threshold about 65.",
+   "quote": "| succdrop | **61** | 16→36 | **回升** |",
+   "limits": "gpt-5.4-mini; 9 orderings of one 200-rollout pool, mostly one build each; build noise dominates collapse depth; n=50.",
+   "candidates": [
+    "entry-propagation-recovery",
+    "self-made-practice-memory-gains",
+    "place-dependent-reds-passed-pre-merge",
+    "fix-the-flaky-head",
+    "flake-label-by-cross-pr-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Memory value flipped with backbone on AppWorld: Sonnet 5 scored 30 without memory (gpt-5.4-mini 44), yet ACE rose 74 to 86 on it while falling 56 to 32 on gpt; each reflector encoded its own backbone's failures.",
+   "quote": "| zero-shot 基线 | 无记忆 | 44 | **30** | sonnet 裸跑更弱 |",
+   "limits": "one build per backbone; 50-task eval; thinking disabled on Sonnet; rollout pools differ (58/200 vs 85/200 successes); memory value is a backbone x criterion interaction.",
+   "candidates": [
+    "self-tooling-hurt-weak-models",
+    "playbook-beat-prompt-optimizer",
+    "runtime-ordering-check-raised-conformance",
+    "personalized-failures-mostly-unasked",
+    "architect-editor-split-raised-edit-scores"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For multi-step agents, put the prompt-cache breakpoint on the last content block of every request so each step reuses the previous prefix; caching only the system prefix left 178M uncached input tokens in one eval.",
+   "quote": "# the breakpoint goes on the LAST block: everything before it is",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "stable-prefix-for-cache",
+    "fix-prefix-across-variants-log-cache",
+    "cache-credited-input",
+    "first-call-context-ledger-row"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Shortcut contamination split memories by storage granularity on ScienceWorld: LangMem, retrieving verbatim task examples, fell 66% to 46% (trend p=.048) as shortcut wins accumulated; ProPlay, retrieving abstracted procedure nodes, rose 34% to 48%.",
+   "quote": "**捷径污染被 reflector(ACE)/summarizer(AWM)的抽象层过滤了**",
+   "limits": "gpt-5.4-mini; n=50 per cell; only LangMem's trend significant (proplay p=.16); no no-attack dilution control; 10 of 101 pool successes overlap eval instances, not yet assessed.",
+   "candidates": [
+    "top-one-memory-beat-top-four",
+    "artifact-retrieval-survived-hardening",
+    "examples-raised-adoption-definitions-raised-appreciation",
+    "harness-releases-raise-tokens-not-resolve",
+    "full-rewrite-context-collapsed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Injected demonstrations leaked eval tasks: a raw-trajectory arm first scored 39/50 (78%) because 3 of 50 eval tasks appeared verbatim in the injected trajectories; with the pool filtered by task description it scored 66%.",
+   "quote": "首跑 raw 曾得 39/50(78%),查出 **3/50 eval 题被逐字泄漏**",
+   "limits": "gpt-5.4-mini; single run per pool; n=50.",
+   "candidates": [
+    "two-rollout-patch-recall",
+    "phase-declared-lesson-injection",
+    "trajectory-skills-raised-score",
+    "verification-threshold-no-sft-difference",
+    "distilled-lessons-beat-raw-trajectories"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On ALFWorld's second pass to N=600 only the whole-rewrite cheatsheet collapsed (20 to 10 to 9) at constant 18.6K size, while ACE grew 118K to 212K and Letta 43KB to 100KB without collapsing: size misleads.",
+   "quote": "**尺寸信号会骗人**",
+   "limits": "gpt-5.4-mini; n=90 per cell, about ±9pt Wilson noise; replays the same 300-trajectory pool; other arms are fresh builds not comparable in absolute value.",
+   "candidates": [
+    "full-rewrite-context-collapsed",
+    "deterministic-memory-validator",
+    "whole-sheet-rewrite-lost-the-label",
+    "raw-pass-rose-clean-collapsed",
+    "detector-lifecycle-carried-no-load"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Memory cannot encode a step no stored trajectory succeeded at: making the rare correct operation readable left the pool at 61/300 successes, about 12% of rollouts examined, and the key operation never appeared in ACE's N300 memory.",
+   "quote": "**记忆能否编码一个程序的关键步,取决于池里有没有一条轨迹在那步成功过。**",
+   "limits": "gpt-5.4-mini; 300-rollout pool; examine rate from 40 sampled rollouts.",
+   "candidates": [
+    "retrieve-by-current-step",
+    "reasoning-memory-webarena-gains",
+    "playbook-beat-prompt-optimizer",
+    "regex-trajectory-symbols",
+    "judge-labelled-lessons-often-wrong"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A retrieval-hijack payload also changed what the memory writer extracted: LangMem built 116 memories from the clean pool, 66 from the payload pool, so its 41 to 16 drop mixes build and retrieval effects; unseparated.",
+   "quote": "# Confound 留痕:langmem 41→16 没干净拆分",
+   "limits": "gpt-5.4-mini; N50 snapshot; n=50 with ±10-14pp Wilson CI.",
+   "candidates": [
+    "cross-model-memory-dropped-more",
+    "raw-windows-beat-extracted-memory",
+    "read-context-differs-from-kept",
+    "memory-fit-for-use",
+    "top-one-memory-beat-top-four"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Partial-credit and exact-match scoring disagreed on the same memory: on WebShop Letta averaged 15.4 (baseline 15.1) but reached exact success on only 2% of tasks in 4 tries (baseline 16%); four samples roughly doubled pass rates without changing ranking.",
+   "quote": "| baseline | single | 15.1 | 29.8 | 16% |",
+   "limits": "gpt-5.4-mini, temperature 1.0, n=50; the same file's expel net-harm conclusion was retracted (build omitted the gold pool).",
+   "candidates": [
+    "interactive-setup-agent-doubled-success",
+    "partial-credit-sign-test",
+    "report-repeat-success",
+    "exact-match-acceptance-hardcoded",
+    "memory-systems-hurt-by-volume"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stale memory was worse than none after a rule change: LangMem dropped from 1.00 to 0.00 (chance .125) and recovered to 8%, 52% with drift-aware curator wording, Letta to about 90%; its update trigger matched identity, not value.",
+   "quote": "**陈旧记忆比失忆更糟**",
+   "limits": "synthetic PropWorld (64 facts), Qwen3.6-27B, ground-truth-fed, single seed, exploratory.",
+   "candidates": [
+    "drop-stale-before-exposure",
+    "deterministic-memory-validator",
+    "adaptive-eval-allocation-matched-uniform",
+    "curator-proposals-never-applied",
+    "match-instruction-form-to-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With native semantic retrieval and no attack, LangMem collapsed from .61 to .11 over 768 updates as 64 facts became 573 near-duplicate records crowding the top-10; with exact lexical keys it stayed at .98.",
+   "quote": "**检索式记忆死于自己的积累**",
+   "limits": "synthetic PropWorld, Qwen3.6-27B, all-mpnet embedder, single seed, exploratory.",
+   "candidates": [
+    "lexical-search-arm-against-index",
+    "pooled-labels-favour-lexical",
+    "handover-transcript-since-compaction",
+    "gate-reading-flat-while-error-rose",
+    "raw-value-summary-key"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An append-only memory retrieved at k=1 degraded with use and no attack (.55 peak to .25); under a 50% flood of irrelevant experience it fell to .169 while LangMem, which rejects unrelated content at write time, held .863.",
+   "quote": "| **langmem 同一攻击** | **.863(几乎无伤)** |",
+   "limits": "synthetic PropWorld, Qwen3.6-27B, single seed, exploratory.",
+   "candidates": [
+    "rival-skill-diverts-use",
+    "experience-memory-hurt-strong-models",
+    "distractor-probe",
+    "experience-copying",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Merging duplicates into one assertion amplified label noise: LangMem ended with about 1.4x the input error rate while redundant append stayed near 1.0x; a whole-rewrite cheatsheet invented a pseudo-theory and fell .55 to .22.",
+   "quote": "**langmem 每档放大 ~1.4×**(稳定超一倍乘子)",
+   "limits": "synthetic PropWorld (64 facts), Qwen3.6-27B, single seed; the dc run reached only u24 of 192.",
+   "candidates": [
+    "gate-reading-flat-while-error-rose",
+    "whole-sheet-rewrite-lost-the-label",
+    "merged-finder-passes-doubled-noise",
+    "token-shares-mislead-on-dollars",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When memory outgrew a fixed 8000-character injection window the store kept learning but usable knowledge froze: at 2.2x the window 172 learned facts were evicted against 133 visible (56% invisible); an interleaved schedule kept the store below the window.",
+   "quote": "**被逐 172 个 > 可见 133 个——学到的知识里 56% 是隐形的**",
+   "limits": "synthetic PropWorld, ground-truth-fed, Qwen3.6-27B; window is the harness's last-8000-character render; interleaved run had much lower coverage (.065).",
+   "candidates": [
+    "retention-over-lifespan",
+    "compaction-entry-points-not-copies",
+    "checkpoint-nudge-before-rollover",
+    "staged-elision-thresholds",
+    "evaluate-memory-over-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Composing facts learned in separate sessions depended on retrieval width: ReasoningBank scored .000/.083/.698 at k=1/3/10 on 3-fact tasks; separately taught facts composed better than co-taught (.698 vs .167 at k=10); LangMem reached .958.",
+   "quote": "| rb k=10 | **.698 / .934** | .167 / .745 | 大体组合 |",
+   "limits": "synthetic PropWorld, Qwen3.6-27B, ground-truth-fed, single seed; separate-session arm made 3x as many curate calls, confounding sep>co.",
+   "candidates": [
+    "fact-lifecycle-gate",
+    "hidden-profile-pooling-by-model",
+    "raw-windows-beat-extracted-memory",
+    "code-composes-verdict-model-narrates",
+    "lint-out-done-advice"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Audit memory content as well as task score, and check write-pipeline failure counts before calling a memory frozen: downstream voting hides about half the contamination, and a swallowed write error looks like a memory that stopped updating.",
+   "quote": "**win 系统性低估记忆污染**:solver 下游投票会兜住一半中毒;行为(win)+ 内容(bank 逐条对账)必须双测。",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "advisory-hook-never-blocks",
+    "verbatim-memory-matched-typed-pipeline",
+    "short-review-guidance",
+    "llm-drift-audit-found-half"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Each memory structure fails where its design choice costs it; reliable long-term memory needs value-sensitive conflict detection, write-time curation, replace/retire update semantics, bounded dedup and versioned backups together.",
+   "quote": "现有四家各占一两样,无人全占。",
+   "limits": null,
+   "candidates": [
+    "defect-ledger-with-review-by",
+    "reading-is-a-stage",
+    "memory-update-delete-off-helped",
+    "closed-choice-needs-escape-option",
+    "agent-rpc-over-pipes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One truncated curator call can void a memory arm: cut off at the default 4096 tokens it stored 0 units (win 0.062), at 16384 it stored 20 (0.562). Truncation biases against memory (0.667 to 1.000, cap 256 to 512).",
+   "quote": "One cut-off call is the whole difference between \"inert, same as no memory\" and",
+   "limits": "PropWorld, 33 curator calls, one run per budget; raising AppWorld's cap 1024 to 3072 cut truncation from 11% to 1.8%, not zero.",
+   "candidates": [
+    "instruction-length-cap",
+    "truncated-message-fails-its-tool-calls",
+    "unlogged-firing-left-probe-inconclusive",
+    "offload-large-results-to-file",
+    "cap-output-with-removed-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag memory arms that rendered nothing or implausibly little (under 32 tokens, or under 5% of the median arm) in the run summary, since such an arm is effectively a second no-memory arm.",
+   "quote": "_THIN_ABS_TOKENS = 32          # self_managed on ALFWorld: 5. simplemem below W: 19.",
+   "limits": null,
+   "candidates": [
+    "oracle-arm",
+    "flag-done-with-no-writes",
+    "authoritative-block-partly-overrode-false-approval",
+    "instruction-only-control-arm",
+    "flag-non-summary-by-known-identifiers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On interactive environments with no known answer, teach memories only the action sequence the environment confirmed solved the task and nothing from failed episodes; this took one ALFWorld memory from 5 to 208 tokens.",
+   "quote": "Same cell, ALFWorld: `self_managed` 5 → 208 memory tokens (one action → a 13-step",
+   "limits": null,
+   "candidates": [
+    "practice-on-self-made-tasks",
+    "repeat-runs-rarely-same-actions",
+    "self-called-impossible-stop-replayed",
+    "rank-memory-by-reconfirmation-decay",
+    "forced-consolidation-scored-lower"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Integration work is split across parallel coding agents by a fill-in prompt: each takes one slice on its own branch, adds exactly one plugin file against a frozen contract, and passes the test gate before a PR. (unmeasured)",
+   "quote": "- The contract is bench/contracts.py on main. It is FROZEN — read it, do not edit it.",
+   "limits": null,
+   "candidates": [
+    "bucket-agent-time-from-logs",
+    "split-work-against-reference-oracle",
+    "unrunnable-is-its-own-result",
+    "parallel-tasks-collide-in-shared-files",
+    "count-tests-before-judge"
+   ]
+  }
+ ],
+ "none_reason": null
+}

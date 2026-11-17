@@ -1,0 +1,228 @@
+{
+ "source": "sources/repos/DevMortimer__pi-warden.md",
+ "in_scope": true,
+ "summary": "A study of pi-warden, a coding-agent supervision extension that holds destructive actions, sends unverified done or cause claims back, and trims tool output, with replay measurements including features that failed gates.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "When a run changed files and no check passed after the latest change, judge the final done claim and send the agent back to run a check or state plainly the work is unverified.",
+   "quote": "If no check exists or can run, say so explicitly instead of presenting the work as done.",
+   "limits": null,
+   "candidates": [
+    "fresh-check-ledger-before-judge",
+    "verify-on-stop-veto",
+    "last-test-run-before-claim",
+    "completion-hook-blocks-done",
+    "bounded-correction-rounds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In field use, after 255 done-check nudges the agent ran a check within its next four messages 182 times (71%); from 2026-10-02 on, 88 of 131 (67%).",
+   "quote": "In 182 of those (71%), the agent's next few calls ran a check. The share is lower after the last report: from 2026-10-02 on it was 88 of 131 (67%).",
+   "limits": "one maintainer, one machine, 41 days; followed-by-a-check does not prove the nudge caused the check; field evidence, not a benchmark.",
+   "candidates": [
+    "loop-agents-declared-done-demos-failed",
+    "done-signal-never-read",
+    "verification-skill-requires-artifact",
+    "checkpoint-nudge-before-rollover",
+    "nudge-once-then-stop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cause-check: an offline regex pre-filter for causal or hand-off wording gates a judge call asking whether the final reply states a cause no tool result checked; if so, one follow-up turn to verify or say it is unverified.",
+   "quote": "When the message states or hands off a cause and no tool result in the run checked it, the agent gets one follow-up turn",
+   "limits": null,
+   "candidates": [
+    "bounded-correction-rounds",
+    "broken-environment-judge-inputs",
+    "count-feedback-rounds",
+    "claim-task-by-lock-commit",
+    "computed-goal-predicate-in-stop-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Runaway guard: check streamed text every 256 characters for repeated paragraphs of 24+ characters or a repeated tail phrase; 4 repeats in a reply or 10 in thinking abort the run, in code only.",
+   "quote": "A block repeated `repeats` (4) times in the reply, or `thinkingRepeats` (10) times in thinking, aborts the run. Code only: nothing is sent anywhere.",
+   "limits": "calibrated on 675 local sessions; thinking legitimately repeats paragraphs up to 7 times, hence a higher threshold.",
+   "candidates": [
+    "tool-call-middleware",
+    "test-agent-loop-beat-zero-shot",
+    "seed-the-loop-with-a-draft",
+    "split-misses-by-trigger-and-detect",
+    "same-model-companion-no-effect"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Calibration over 675 local sessions (2634 text blocks of 300+ chars): an ordinary reply repeats its most repeated paragraph twice at most; the one runaway repeated its block 28 times; thinking repeats up to 7 times legitimately.",
+   "quote": "ordinary reply occurs twice at most; the one runaway repeated its block 28 times. Thinking drafts code and repeats",
+   "limits": "one machine's sessions; one runaway observed.",
+   "candidates": [
+    "stuck-loop-from-failed-repeats",
+    "turn-end-loop-detectors-steer-once",
+    "trajectory-scans-missed-cheating",
+    "rules-outlived-facts-in-compaction",
+    "missing-stays-null"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Excerpt large tool output by format: a judge names the producing tool, a per-format parser keeps exact failing and diagnostic lines, full output is saved to a file named in the excerpt; only the newest result changes, keeping the cache prefix.",
+   "quote": "Only the newest tool result or message is ever changed, before it enters the session, so the prompt cache prefix and all earlier entries stay as they were.",
+   "limits": null,
+   "candidates": [
+    "excerpt-plus-pointer-for-ci-output",
+    "index-large-output-return-previews",
+    "viewer-returns-line-ranges",
+    "collapse-old-observations",
+    "offload-large-results-to-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Collapse repeated runs of 20+ lines (1500+ chars) in a tool result into pointers, but never replace the last 2000 characters, where errors and verdicts usually sit.",
+   "quote": "/** Errors and verdicts usually sit at the end of a result, so the last characters are never replaced. */",
+   "limits": null,
+   "candidates": [
+    "dedupe-keeps-prefix-verbatim",
+    "excerpt-plus-pointer-for-ci-output",
+    "half-life-tool-output-view",
+    "cap-persisted-output-head-tail",
+    "block-filtering-of-check-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure output excerpting by counting how often the agent recalls the saved full text, whole-file versus scoped; a whole-file recall undoes the saving, and a recall rate above about 10% means the threshold is too aggressive.",
+   "quote": "A recall rate above about 10% means `context.confidence` is too low for your work.",
+   "limits": null,
+   "candidates": [
+    "context-management-lost-to-raw-once",
+    "focused-versus-full-prompt",
+    "fixed-minus-buggy-overlap",
+    "same-model-untargeted-control",
+    "index-large-output-return-previews"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After compaction, append a deterministic 2000-char evidence appendix to the next system prompt: failed calls with error lines marked do-not-retry, last passing check and whether code changed since, holds, saved-output paths, task.",
+   "quote": "Do not retry these unchanged.",
+   "limits": null,
+   "candidates": [
+    "verify-on-stop-veto",
+    "last-test-run-before-claim",
+    "fresh-check-ledger-before-judge",
+    "gate-pass-stamped-after-last-invalidator",
+    "post-compaction-state-reinjection"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A cheap code gate deciding whether to spend a judge call should favour recall over precision: a missed ask loses a real warning, while an extra ask only costs money.",
+   "quote": "than precision: a missed ask loses a real warning, an extra ask only costs money.",
+   "limits": null,
+   "candidates": [
+    "issue-tests-filter-patches",
+    "cheap-prefilter-before-hook-parse",
+    "judge-families-lean-opposite-ways",
+    "comment-leak-hid-equivalence",
+    "cheap-model-until-stall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The offline ask gate cut action-judge requests 28,036 to 14,326 (-48.9%) and estimated input tokens 64.2M to 20.5M (-68.1%) while still asking 327 of 338 (96.7%) outcome-changing calls.",
+   "quote": "Acting requests 28,036 to 14,326 (-48.9%); 717 sampled trace requests added; estimated input tokens 64.2M to 20.5M (-68.1%)",
+   "limits": "one machine, 2026-09-25 to 2026-09-30; recall measured against answers from earlier guard releases; 16 of 338 outcome rows resolved only to a command preview.",
+   "candidates": [
+    "stop-threshold-did-not-transfer",
+    "independent-tests-filter-fixes",
+    "stop-monitor-caught-few-failures",
+    "secret-judge-flags-mostly-not-genuine",
+    "review-filter-traded-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cache of action-judge verdicts answered 20 of 13,628 acting requests (0.15%): exact repeats within one session and ten minutes are rare.",
+   "quote": "A cache of verdicts (`action.cacheMinutes`) answered 20 of 13,628 acting requests (0.15%): exact repeats inside one session and ten minutes are rare.",
+   "limits": "one machine's sessions.",
+   "candidates": [
+    "lint-traces-for-mechanical-errors",
+    "caching-saving-grows-with-prompt-size",
+    "skill-judge-failed-own-format",
+    "throttle-repeated-search-calls",
+    "tool-metrics-point-to-fixes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Judge-scored relevance compaction made summaries 4.7 times Pi's size at the median (12,371 vs 2,567 tokens) and held 1 of 34 later re-read files whole; a bounded hybrid held 5 of 34; neither shipped.",
+   "quote": "Summary median 12,371 tokens (p90 17,950) against Pi's 2,567 (p90 5,183): 4.7 times larger at the median.",
+   "limits": "48 compactions in 1,521 sessions on one machine; coverage is a mechanical presence test; head/tail coverage is shallow.",
+   "candidates": [
+    "compaction-quotes-limits-and-scope",
+    "compaction-summary-plus-recent-files",
+    "compaction-entry-points-not-copies",
+    "compaction-lists-what-survives",
+    "log-compaction-summaries-before-fixing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Judging which old tool results to prune scored AUC 0.71; no threshold dropped 30% with at most 10% misses; the closest (0.2) dropped 23.5% with 12.8% missed; results of 12,000+ chars were needed in 10 of 12 cases.",
+   "quote": "The 0.2 cut is the closest at 23.5% dropped and 12.8% missed. The failure has a shape: results of 12,000 characters and over were needed in 10 of 12 cases",
+   "limits": "200 sampled tool results from one machine, one judge; needed is a token-reuse proxy label.",
+   "candidates": [
+    "clear-old-tool-results",
+    "skill-judge-failed-own-format",
+    "undo-prediction-at-chance",
+    "edit-rework-unpredictable",
+    "certifier-cheaper-than-judge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stubbing stale tool results only at cache-cold points saved 0.00% in the median session (10 of 1,042 sessions had a growth point); stubbing at every call lost up to 37.1% (DeepSeek, edited class) from cache rewrites.",
+   "quote": "No class passes:** the median session has no stub at all, so it saves 0.00%.",
+   "limits": "offline replay of one machine's sessions; tokens estimated as characters / 4; costing leans against the feature.",
+   "candidates": [
+    "stable-prefix-for-cache",
+    "caching-latency-gain-with-regressions",
+    "first-call-context-ledger-row",
+    "keep-prompt-cache-warm",
+    "stable-prefix-first-for-caching"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A system-prompt tip about call cost moved tokens 0.5% and turns 0.6% at five repeats (80 runs, p = 1.0), although two repeats had suggested -43% tokens.",
+   "quote": "put the tip's arm and the control arm 0.5% apart on tokens and 0.6% apart on turns, with a paired sign test over the task medians at p = 1.0",
+   "limits": "one model (deepseek/deepseek-flash), 8 tasks, 5 runs per task per arm; one long task dominates token totals.",
+   "candidates": [
+    "repetition-cut-from-one-prompt",
+    "few-tasks-detect-only-huge-effects",
+    "score-decisions-as-made",
+    "instructions-carry-conditional-rules",
+    "property-test-sentence-null-at-ceiling"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 150 paired agent runs the agent without the supervisor broke a project rule in 6 of 150 runs and with it 0 of 150.",
+   "quote": "the agent without pi-warden broke a project rule in **6** of 150 runs. With it: **0** of 150.",
+   "limits": "maintainer's measurements with flash-tier models over four batches; the one batch read showed 0 violations in both cells.",
+   "candidates": [
+    "context-rule-cases-fewer-violations",
+    "drift-reported-as-compliance",
+    "rule-judge-flagged-compliant-answers",
+    "rule-violations-after-compaction",
+    "agent-project-issues-duplication-complexity"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "source": "sources/repos/DeusData__codebase-memory-mcp.md",
+ "in_scope": true,
+ "summary": "Study note on codebase-memory-mcp, a native MCP server indexing a repo into a code knowledge graph exposed to coding agents as read-only query tools, plus hooks, skills and sub-agent profiles.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Graph-query exploration reported 10× lower token use and 2.1× fewer tool calls than file-by-file exploration over a 31-repository study; an earlier five-query comparison gave ~3,400 vs ~412,000 tokens.",
+   "quote": "reports **10× lower token use** and **2.1× fewer tool calls** compared with file-by-file exploration.",
+   "limits": "authors' own preprint, March 2026, scoped to the study's workloads and agent setup; no model, answer-quality result or run count given; the repo's guide warns against universal savings claims.",
+   "candidates": [
+    "code-graph-agent-cheaper-but-less-accurate",
+    "bash-scaffold-matched-graph-tools",
+    "preloaded-graph-left-tool-unused",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 300ms in-process deadline on a context-injecting hook killed it on cold starts, so augmentation appeared in 0/24 real sessions while warm manual runs worked; the default became 2000ms.",
+   "quote": "real sessions (0/24 observed) while manual warm invocations worked. The",
+   "limits": "n=24 observed sessions, no client or model named; a fired deadline was indistinguishable from no matches.",
+   "candidates": [
+    "hook-deadline-killed-augmentation-silently",
+    "per-turn-retrieval-fails-open",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail-open pre-search hook: on text-search tool calls run a cheap index lookup (limit 5) and inject matches as extra context; any error, timeout or odd input exits cleanly with no output, so it never denies a tool call.",
+   "quote": "* Cardinal rule: this NEVER blocks a tool call. Every error, timeout, missing",
+   "limits": null,
+   "candidates": [
+    "advisory-hook-never-blocks",
+    "per-turn-retrieval-fails-open",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Drift reminder: after 3 text searches with no graph-tool call, append one factual line nudging toward the graph; the threshold doubles (3, 6, 12) and any graph call resets the per-session counter.",
+   "quote": "* then doubles (3, 6, 12, ...), and a graph tool call resets the session.",
+   "limits": null,
+   "candidates": [
+    "event-driven-capped-reminders",
+    "deterministic-misbehavior-triggers",
+    "tool-exposure-timing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Under deferred tool loading, mark only the three discovery tools to load upfront (about 4.6K characters of schema) so the agent sees them beside built-in search; the other tools stay deferred.",
+   "quote": "* three schemas upfront (about 4.6K characters) while the rest stay deferred.",
+   "limits": null,
+   "candidates": [
+    "defer-tool-definitions-to-search",
+    "retrieve-tools-by-task-text",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tiered read-only sub-agent profiles with positive tool allowlists; the cheapest tier must label findings provisional and may not make absence or dead-code claims; a clean coverage check is not proof of completeness.",
+   "quote": "\"not proof of completeness. For partial, skipped, excluded, stale, pending, or unknown \"",
+   "limits": null,
+   "candidates": [
+    "tier-claim-strength-by-coverage",
+    "bounded-read-only-search-subagent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "If a child agent cannot reach a tool server, the parent queries and hands over evidence; the child treats the handoff as data and, if evidence is short, returns the exact query the parent should run instead of guessing.",
+   "quote": "\"evidence is insufficient, return the exact search_graph, trace_path, \"",
+   "limits": null,
+   "candidates": [
+    "tier-claim-strength-by-coverage",
+    "harness-scoped-child-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Emit tool output in a compact tree format with field names once in a table header; apply extra prefix abbreviation only if it saves at least 64 bytes and 15%, and check a tokenizer proxy shows no token increase.",
+   "quote": "* Comparing complete renders catches byte wins such as `establishment.` ->",
+   "limits": null,
+   "candidates": [
+    "response-format-switch",
+    "token-level-compression-raised-steps",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure tool-assisted agents on separate axes (answer quality, tool latency and stability, agent token and tool-call savings), from client-side counts over full sessions, because a token saving counts only if answer quality holds.",
+   "quote": "Keep quality scores beside, but separate from, efficiency metrics. A token",
+   "limits": null,
+   "candidates": [
+    "efficiency-report-fields",
+    "byte-savings-not-dollar-savings",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "LLM-as-judge plan with blind randomized A/B, swapped-order position check, source verification of at least 30% of cited symbols, 3 passes taking the median, and grep-first question authoring to avoid favouring the tool. (unmeasured)",
+   "quote": "- **Position-bias check**: a fraction of questions are judged twice with A/B **swapped**; if the",
+   "limits": null,
+   "candidates": [
+    "judge-both-orders",
+    "tag-claims-untrusted-facts-harness"
+   ]
+  }
+ ]
+}

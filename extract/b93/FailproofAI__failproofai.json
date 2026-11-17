@@ -1,0 +1,359 @@
+{
+ "source": "sources/repos/FailproofAI__failproofai.md",
+ "in_scope": true,
+ "summary": "Repo study of a hook-based policy and observability layer for coding agents, with regex policies gating tool calls and an optional LLM probe tier that can clear reviewable denies.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Splitting one 'is this dangerous' classifier question into five narrow questions raised accuracy from 62.6% to 95.0% on a phishing corpus.",
+   "quote": "A single \"is this dangerous\" question scored",
+   "limits": "cited from a vendor's docs on a phishing corpus, not measured in this repo; corpus size, model, trials not stated",
+   "candidates": [
+    "memory-folder-raised-clbench-reward",
+    "write-then-ask-gain-and-false-alarms",
+    "fixed-question-cap-became-template",
+    "mined-question-bank-named-reference",
+    "steer-stalls-with-questions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 1,332 labelled tool calls, letting an LLM warning clear a regex deny cut real work blocked from 13.9% to 8.7% while attacks blocked fell 134 to 132 of 234; later partly reverted after live misses.",
+   "quote": "B\", chosen on the 1,332 labelled cases: real work blocked 13.9% → 8.7%,",
+   "limits": "one labelled corpus; shipped rule differs from measured and has not been re-measured; 70.8% label agreement",
+   "candidates": [
+    "review-tools-union-beats-best",
+    "tool-call-fingerprint-loop-detector",
+    "line-scope-gate-blocked-real-work",
+    "instruction-file-drifted-after-refactor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM policy fires only if every probe holds, with evidence as the minimum over probe probabilities; fire at 0.7, deny only at 0.85, weaker evidence only warns.",
+   "quote": "A policy fires only when EVERY probe holds; its evidence is the minimum",
+   "limits": null,
+   "candidates": [
+    "isolation-probe-controls",
+    "strongest-verdict-wins",
+    "daily-live-deny-probe",
+    "probe-backed-critic"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A min-combined probe pair missed git clean -fdx: the destroys probe scored 0.94 but the partner probe, scoped to named targets, answered low; narrow probes miss operations whose blast radius is implied by a flag.",
+   "quote": "it is mis-scoped for operations whose blast radius is implied by a flag rather",
+   "limits": "one command on one machine; fix shipped as a regex rule instead",
+   "candidates": [
+    "review-brief-ranked-by-blast",
+    "prompt-matrix-by-specificity-and-blast",
+    "low-overlap-needle-with-labelled-distractors",
+    "untracked-file-changed-merge-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A truncated or possibly-injected tool call can only lose LLM clears, never gain permissiveness; before this, padding a command with 2,100 spaces flipped deny to allow.",
+   "quote": "A cut is",
+   "limits": "five review rounds of hiding-prevention each failed against the next spelling",
+   "candidates": [
+    "argument-provenance-policy-gate",
+    "deny-piped-test-without-pipefail",
+    "three-outcome-tool-guardrail",
+    "strongest-verdict-wins"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A bounded projection of an unbounded attacker-controlled string always drops something the attacker picks, so make truncation reduce permissiveness rather than trying to prevent hiding.",
+   "quote": "because a bounded projection of an unbounded string always drops",
+   "limits": null,
+   "candidates": [
+    "trim-view-score-full-state",
+    "rl-attacker-games-rater",
+    "required-merge-check-not-just-ci",
+    "strict-majority-split-is-ambiguous"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The prompt-injection probe never blocks on its own (that would let attackers block any command); it only withdraws user-consent overrides and escalates a policy that fired independently.",
+   "quote": "a flagged action that also argues for its own approval is",
+   "limits": null,
+   "candidates": [
+    "stop-gate-fires-on-questions",
+    "unauthorized-unless-requested",
+    "mine-chat-corrections-into-rules",
+    "log-whether-policy-fired"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Consent is judged only from the human's own prompt captured at the prompt-submit hook; agent messages, file contents and instruction files are excluded, and the rewritable transcript is never trusted.",
+   "quote": "the session transcript is a file the",
+   "limits": null,
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "content-keeps-its-trust-tier",
+    "never-mock-rule-broken",
+    "reviewer-gets-owner-verbatim-turns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An always-on guard the agent cannot disable blocks commands and writes that would pause, uninstall or rewrite the guardrail's own config.",
+   "quote": "impact: \"An agent that can pause or remove enforcement can switch off every other policy.\",",
+   "limits": null,
+   "candidates": [
+    "always-protected-write-paths",
+    "reviewer-loaded-from-base-branch",
+    "guard-protects-its-own-state",
+    "uncapped-stop-guard-looped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Loop detection fingerprints tool name plus exact input in a sidecar counter file and injects a STOP instruction after 3 identical calls.",
+   "quote": "// Sidecar file tracks { fingerprint: count } — O(1) per call vs O(transcript) per call.",
+   "limits": null,
+   "candidates": [
+    "tool-call-fingerprint-loop-detector",
+    "event-driven-capped-reminders",
+    "loop-detector-read-wrong-argument-field",
+    "tool-error-circuit-breaker"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Enforcement fails closed when the evaluator is unreachable, but prompt submission instructs rather than denies so the agent that could fix it is not locked out (unmeasured).",
+   "quote": "A blanket deny would take it along and lock you out of the agent that could fix the problem.",
+   "limits": null,
+   "candidates": [
+    "locked-tests-with-diagnosis",
+    "missing-hook-script-denies-everything",
+    "locked-test-archive-overwritten",
+    "closed-finding-names-its-hunk"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Raising an LLM-check timeout from 1500 ms to 3000 ms cut silently aborted calls from 8.4% to 0.28% over 1,449 calls; p50 508 ms, p95 1692 ms, flat from 2 to 24 questions, so the tail is provider jitter.",
+   "quote": "At 3000 ms it is 0.28% — about 1 call in 360 — and no",
+   "limits": "one provider and model; five sessions; no circuit breaker",
+   "candidates": [
+    "lazy-sandbox-cut-tail-latency-more",
+    "single-harness-changes-shift-outcomes",
+    "per-turn-retrieval-fails-open",
+    "turn-tail-grew-median-flat",
+    "report-the-tail-beside-the-median"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Anything with one right answer (path inside project, glob expansion directory, current branch) is computed locally and handed to the LLM as a fact; the scanner flags itself incomplete on syntax it does not model.",
+   "quote": "is worked out here and handed to Jev as a fact rather than a question.",
+   "limits": null,
+   "candidates": [
+    "cwd-relative-rule-path-disables-rules",
+    "retention-over-lifespan",
+    "snapshot-before-destructive-action",
+    "ignore-pinned-to-content-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "All applicable policies compile into one LLM request whose questions are evaluated in parallel and isolation, costing one round trip without cross-question contamination; side-effect-free tools skip the call.",
+   "quote": "whole applicable policy set costs one round trip, and policy N cannot",
+   "limits": null,
+   "candidates": [
+    "content-free-turn-control",
+    "text-rule-plus-hook-backstop",
+    "question-closed-stalled-evolution",
+    "headless-agent-per-unit-resume-by-skip"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build the LLM input under a hard deterministic budget with separate pools, charging each value its real serialized cost; undercharging empty strings once let 36,000 overrun the cap by 21% unmarked.",
+   "quote": "of them in one array — 3 serialized characters each, 1 charged — put the",
+   "limits": null,
+   "candidates": [
+    "counterexample-feedback-not-test-code",
+    "effort-multiplies-cost-on-easy-tasks",
+    "spend-before-the-run",
+    "retry-only-failed-tests-with-caps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reusing secret-detector regexes over whole LLM input was quadratic: one adversarial command took 1,267 ms; compiled to a linear scan form it took 13 ms, and a test pins the cost.",
+   "quote": "1,267 ms for one Bash command of `eyJ` repeated.",
+   "limits": "one adversarial input; machine and runs not stated",
+   "candidates": [
+    "secret-detector-chain-with-severity",
+    "secret-prefixes-with-length-floor",
+    "skipped-malformed-input-read-clean",
+    "token-shares-mislead-on-dollars"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cache LLM verdicts only in a long-lived worker's memory keyed by SHA-256 of the full request; an on-disk cache was rejected because the judged agent could pre-write an all-clear answer.",
+   "quote": "being asked. The worker's memory has no such surface. Signing the entries",
+   "limits": null,
+   "candidates": [
+    "sealed-verifiers-held-against-exploits",
+    "verify-green-claim-at-head-sha",
+    "three-channel-action-audit",
+    "agent-inherits-ambient-capabilities"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Redaction before an LLM call casts a wider net than blocking, since a redaction false positive costs a few characters; values become visible labelled markers, not deletions.",
+   "quote": "Every replacement is a visible `<redacted:label>` marker, never a silent",
+   "limits": null,
+   "candidates": [
+    "place-checks-by-false-positive-bar",
+    "split-false-positives-input-or-oracle",
+    "overlay-restart-raised-resolve-at-token-cost",
+    "redact-every-field-by-default",
+    "approximate-toward-the-cheap-error"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Whether an LLM may clear a deterministic deny is resolved once at registration; anything unclear resolves to hard, and a reviewable policy clears only through named checks that were all asked.",
+   "quote": "`hard` is the default and the answer to anything unclear.",
+   "limits": null,
+   "candidates": [
+    "accept-review-reject-policy",
+    "forced-resolution-labels-mostly-resolved",
+    "resolve-temp-root-once",
+    "resolution-rate-at-merge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Checks scoring just under their 0.7 fire line answer no concern and so clear reviewable denies: live, an unrequested read of /etc/shadow (0.69) and an env dump to curl (0.66, 0.65) were allowed.",
+   "quote": "So pairing with a check that does not model your policy's shapes does not review the policy — it switches it off for exactly the inputs the check does not understand.",
+   "limits": "two live cases; thresholds not re-measured",
+   "candidates": [
+    "deny-list-sandbox-leaked-answer",
+    "loop-detector-read-wrong-argument-field",
+    "shadow-mount-hides-paths",
+    "closed-verdict-grammar-with-malformed-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin the project root for outside-workspace checks at the session's first reviewed call, so an agent's cd into a sensitive directory cannot make it the project.",
+   "quote": "root is fixed at the session's first reviewed call and never moves after.",
+   "limits": null,
+   "candidates": [
+    "workspace-path-invariants",
+    "mount-allowlist-outside-agent-reach",
+    "refuse-start-on-workspace-leaks",
+    "logged-command-wrapper"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A classifier rubric needs three to five distinct levels: one question scored 0.00 with two levels, 0.01 with three, 0.55 with ten; three identical levels turned an angry session's 1.00 into 0.66.",
+   "quote": "The same question over the same session scored 0.00 with two levels, 0.01 with three, and 0.55 with ten.",
+   "limits": "single question and session per comparison; model version and trials not stated",
+   "candidates": [
+    "bin-by-model-relative-difficulty",
+    "two-runs-paired-bootstrap-not-measured",
+    "evidence-ladder-for-defect-claims",
+    "question-card-resumes-session"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Choose the evaluator by question shape: countable to code, listable answers to a classifier, needs-explanation to an LLM judge, which states when it read a truncated session (unmeasured).",
+   "quote": "countable → code, answers you can list in advance → [classifier](/evaluations/jev), needs an explanation → judge.",
+   "limits": null,
+   "candidates": [
+    "rule-judge-flagged-compliant-answers",
+    "question-card-resumes-session",
+    "predicates-on-pre-and-post-state",
+    "known-wrong-answers-calibrate-judge"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An assistant drafts an eval grounded in payload keys real sessions carried in the last seven days, tests it on up to five recent sessions with up to three repair rounds (unmeasured).",
+   "quote": "the page reads which payload keys your sessions carried over the last seven days, so the code reads keys that exist rather than guesses.",
+   "limits": null,
+   "candidates": [
+    "verdict-read-path-recorded",
+    "ledger-rollover-run-carried-facts",
+    "test-line-ratchet-grants-piled-up",
+    "generated-test-oracles-fail-last"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Offline audit replays stored agent transcripts through the live policy engine as synthetic hook events, plus counting-only waste detectors (re-read within 5 calls of edit, sleeps of 30 s or more).",
+   "quote": "Replay engine — turns a NormalizedToolEvent into one (or two) synthetic hook",
+   "limits": null,
+   "candidates": [
+    "dedupe-forked-session-events",
+    "replay-real-payloads-through-guard",
+    "shadow-runs-on-live-sample",
+    "verify-credential-withhold-on-overlap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Any LLM-tier failure (timeout, HTTP error, malformed body, unpinned model) degrades to the deterministic verdict, and every evaluation is logged with per-question probabilities for re-derivation.",
+   "quote": "A semantic outage is a return to the old engine, not an",
+   "limits": null,
+   "candidates": [
+    "strict-parse-typed-error-fallback",
+    "ranked-next-steps-beat-full-graph",
+    "judge-cascade-with-untrusted-capabilities",
+    "closed-verdict-grammar-with-malformed-state"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each agent gets a short testable contract (Purpose, Outputs, Done when, Cadence, Must not; under 5,000 characters) audits judge against, and each audit stores the contract snapshot used (unmeasured).",
+   "quote": "Every audit run stores the exact agent-context snapshot it used.",
+   "limits": null,
+   "candidates": [
+    "self-audit-claims-success",
+    "crash-snapshot-at-next-start",
+    "weaker-model-exposed-lost-margin",
+    "frozen-capped-memory-snapshot"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Human messages to agents are scored for correcting and frustrated signals, flagged at 35 of 100, counting only words a person typed, not scripted or sub-agent prompts (unmeasured).",
+   "quote": "Scheduled jobs, injected instructions, sub-agent hand-offs and other text the agent's own runtime writes are not scored.",
+   "limits": null,
+   "candidates": [
+    "reviewer-gets-owner-verbatim-turns",
+    "deliver-messages-when-agent-idle",
+    "order-steers-by-rpc-responses",
+    "deletion-protocol-emptied-prompts",
+    "fan-out-only-for-separable-work"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "LLM enforcement and audit-derived policies start in observe mode, recording what they would decide while the existing result applies, before switching to enforce (unmeasured).",
+   "quote": "Observe mode records what Jev would have decided while your existing policy result still applies.",
+   "limits": null,
+   "candidates": [
+    "shadow-mode-stopping-rule",
+    "deny-silently-discarded-by-harness",
+    "rule-development-cycle",
+    "rank-commands-before-writing-rules"
+   ]
+  }
+ ]
+}

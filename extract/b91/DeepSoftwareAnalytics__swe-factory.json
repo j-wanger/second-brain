@@ -1,0 +1,68 @@
+{
+ "source": "sources/repos/DeepSoftwareAnalytics__swe-factory.md",
+ "in_scope": true,
+ "summary": "Study note on SWE-Factory, a pipeline using a multi-agent LLM system to build SWE-bench-style environments (Dockerfile and test script per task) validated by fail-to-pass exit codes.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Multi-agent environment construction on 671 tasks: GPT-4.1-mini reached 50.2% fail-to-pass (337/671) at 0.047 USD and 26.3 min; DeepSeek-v3-0324 42.0%; Kimi-K2 47.8%.",
+   "quote": "| GPT-4.1-mini              | 50.2 (337/671) | 64.8 (435/671)   | 0.047      | 26.3       |",
+   "limits": "three base models, 671 task instances; trials, seeds and whether cost/time are per task not stated; example run uses temperature 0.2 and 10 conversation rounds.",
+   "candidates": [
+    "terminal-bench-tasks-mostly-flawed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fine-tuning on trajectories from 2,809 Python task instances built by the pipeline raised Qwen2.5-Coder-14B-instruct resolve rate from 5.8% to 21.0%.",
+   "quote": "For instance, the resolve rate of the fine-tuned Qwen2.5-Coder-14B-instruct model increased from 5.8% to 21.0%.",
+   "limits": "evaluation benchmark and number of runs not stated; one model given as example.",
+   "candidates": [
+    "training-trajectory-quality-filter",
+    "unverified-trajectories-still-teach",
+    "mix-agent-training-data"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A test-analysis agent reads the run log and returns JSON with a finish flag plus per-agent guidance; the manager re-opens only the agents that got guidance and injects it as a user message, up to a max iteration count.",
+   "quote": "\"is_finish\": true/false,  # Set to true only if all tests have passed successfully. If the target tests were not executed, set to false.",
+   "limits": null,
+   "candidates": [
+    "paper-repair-loop-code-votes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a memory pool of successful environment setups; a new task for the same repo gets the Dockerfile of an exact or closest earlier version offered as an optional reference.",
+   "quote": "f\"I found a Dockerfile from version {reference_version} of this repo that worked well in a similar setup. \"",
+   "limits": null,
+   "candidates": [
+    "corroborated-success-as-reference"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cut test logs over 600 lines to the first and last halves of a 600-line budget with an omission marker before the analysis agent sees them; show the eval script without the test patch to save length.",
+   "quote": "MAX_LINE_NUM = 600",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "head-tail-cut-memory-writer-input",
+    "truncate-with-next-step",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent-written test scripts must echo a fixed exit-code marker; task validity is then judged without an LLM by comparing exit codes before and after the gold patch (fail before, pass after).",
+   "quote": "prev_fail = (prev_exit != 0)",
+   "limits": "README recommends manual checks to filter out error-to-pass cases.",
+   "candidates": [
+    "execution-validated-task",
+    "polarity-and-determinism-gate",
+    "four-cell-test-outcomes"
+   ]
+  }
+ ]
+}

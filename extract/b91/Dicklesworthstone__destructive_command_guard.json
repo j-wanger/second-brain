@@ -1,0 +1,124 @@
+{
+ "source": "sources/repos/Dicklesworthstone__destructive_command_guard.md",
+ "in_scope": true,
+ "summary": "A study of dcg, a Rust pre-tool-use hook for many coding agents that blocks destructive shell commands with explanations and safer alternatives.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "When a guard cannot finish inspecting a command it answers ask, but if the hook payload declares an unattended permission mode (bypassPermissions, dontAsk) it denies, since no human will answer.",
+   "quote": "/// guaranteed to answer a prompt (`bypassPermissions`, `dontAsk`).",
+   "limits": null,
+   "candidates": [
+    "missing-hook-script-denies-everything",
+    "guard-first-skill-read",
+    "agent-proposes-waivers-human-applies",
+    "guard-protects-its-own-state",
+    "guard-stage-error-or-budget-denies"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A guard must never treat running out of analysis time or size as proof that a command is safe; incomplete inspection is distinct from a safe verdict.",
+   "quote": "an oversized extracted command as proof that execution is safe.",
+   "limits": null,
+   "candidates": [
+    "unparsed-command-fails-closed",
+    "guard-stage-error-or-budget-denies",
+    "guard-logs-rule-that-fired",
+    "missing-hook-script-denies-everything",
+    "write-command-plus-diff-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A command guard for agents must classify which parts of a command line execute and which are data; ambiguous spans are treated as executed, accepting false positives over false negatives.",
+   "quote": "2. **False positives over false negatives**: Better to block safe commands than allow dangerous ones",
+   "limits": null,
+   "candidates": [
+    "unwrap-shell-wrappers-before-matching",
+    "requested-model-ignored",
+    "models-breached-rules-guard-held",
+    "hook-install-doctor",
+    "check-command-per-subcommand"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Span classifier: single-quoted strings are data and skipped; arguments after -c/-e of interpreters are inline code and always checked; heredoc bodies escalate to deeper analysis; unknown spans are treated as executed.",
+   "quote": "/// Single-quoted string - no variable substitution possible.",
+   "limits": null,
+   "candidates": [
+    "unwrap-shell-wrappers-before-matching",
+    "rule-carries-its-examples",
+    "git-bypass-blocklist-leaves-routes",
+    "lint-instruction-file",
+    "instruction-file-edit-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check embedded scripts in three tiers: regex trigger, bounded extraction (1MB, 10,000 lines, 10 heredocs, 50ms), then AST matching; inner shell is re-evaluated recursively; extraction failure falls back to a regex scan.",
+   "quote": "Tier 3 recursively extracts inner commands and re-evaluates them through the full pipeline:",
+   "limits": null,
+   "candidates": [
+    "bounded-tools-with-narrowing-note",
+    "reflect-failures-and-successes-apart",
+    "agents-flag-humans-confirm-task-audit",
+    "commit-record-raw-plus-derived-fields",
+    "publish-only-allowlisted-executable-names"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Broad policy relaxations (warn or log for a whole pack or default mode) are raised back to deny for critical rules; only an explicit per-rule override can relax a critical rule.",
+   "quote": "/// override, preserving the existing safeguard against accidental global",
+   "limits": null,
+   "candidates": [
+    "rule-carries-its-examples",
+    "per-file-context-budgets",
+    "present-claim-needs-named-anchor",
+    "atomic-rules-with-verbatim-references",
+    "strongest-verdict-wins"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A denial carries typed suggestions (safer alternative, workflow fix, documentation), each with a concrete command, so the agent gets a next step rather than a bare refusal.",
+   "quote": "\"Use `git reset --soft` or `--mixed` to preserve changes\",",
+   "limits": null,
+   "candidates": [
+    "deny-and-continue-with-block-cap",
+    "three-outcome-tool-guardrail",
+    "block-message-names-next-action",
+    "memory-write-tool-went-missing",
+    "focus-question-per-tool-call"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tightly scoped escape hatch for false positives: each block prints a short code; a human grants a time-limited, by default single-use exception tied to the exact command and working directory (unmeasured).",
+   "quote": "- Preserves safety guarantees (scoped to exact command + cwd).",
+   "limits": null,
+   "candidates": [
+    "typed-approval-subject",
+    "guard-corpus-by-bucket",
+    "label-each-guard-refusal",
+    "check-command-per-subcommand",
+    "path-scoped-reviewer-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing repeated analysis in the hook cut fresh-process median latency for a 300-line Python heredoc from 108.3 to 65.4 ms (history disabled) and 97.7 to 55.7 ms (small history DB).",
+   "quote": "300-line Python median from 108.3 to 65.4 ms with history disabled and from",
+   "limits": "first integrated stage only; motivating report from one loaded eight-core Linux host, not universal timings or a controlled attribution; storage and tail-latency limits remain.",
+   "candidates": [
+    "known-attack-command-blocklist-hook",
+    "archive-transcript-then-advance-watermark",
+    "append-jsonl-not-rewrite-array",
+    "dispatch-hook-nudges-lean-subagent",
+    "deny-piped-test-without-pipefail"
+   ]
+  }
+ ]
+}

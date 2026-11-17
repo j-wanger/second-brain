@@ -1,0 +1,138 @@
+{
+ "source": "sources/repos/DreamFallenFlowers__OpenRQGM.md",
+ "in_scope": true,
+ "summary": "Repo study of an open implementation of the Red Queen Goedel Machine, a self-improving search that co-evolves task agents and their learned evaluators, with anchor-gated evaluator replacement and a coding reconstruction.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A public reconstruction of a co-evolving self-improvement search with GPT-5.5 low and 12,288 validation outcomes scored 163/166 (98.19%) and 160/166 (96.39%) held-out, versus 119/166 (71.69%) reported by the paper; not like-for-like.",
+   "quote": "This is a descriptive result,",
+   "limits": "one random seed; no matched HGM-H, fixed-reviewer or verifier-only control; task split, prompts and harness differ from the paper; possible contamination; 96-98% leaves little headroom; raw run state not committed.",
+   "candidates": [
+    "validation-overstates-held-out-gain",
+    "anchored-evaluators-beat-fixed",
+    "fixed-judge-saturated",
+    "searched-designs-beat-hand-designs",
+    "self-evolving-memory-barely-beat-raw-history"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The 12,288-outcome run grew 285 nodes, made four evaluator replacements across eleven checkpoints and erased 2,182 records; anchor score rose from 70/100 to 82/100, at 447,365,462 blended tokens over 67.18 hours.",
+   "quote": "The archive contained 285 nodes and 12,288 validation records. Eleven declared",
+   "limits": "one seed; establishes the process ran, not the causal benefit of co-evolution; matched fixed-reviewer, verifier-only and HGM-H controls still required.",
+   "candidates": [
+    "continuous-metrics-less-noisy",
+    "cheap-estimator-near-full",
+    "escape-success-log-linear-in-tokens",
+    "one-added-developer-erased-subgroup-speedup",
+    "no-erasure-rankings-froze"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace a learned evaluator only at checkpoints, when a challenger's epsilon lower quantile of Beta(1+S, 1+F) on held-back anchor examples strictly beats the incumbent's; ties keep the incumbent.",
+   "quote": "\"\"\"Ties retain the incumbent, including numerically indistinguishable values.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "anchor-gated-evaluator-replacement",
+    "lexicographic-strategy-adoption",
+    "shadow-challenger-on-disagreements",
+    "rules-as-checks-beat-missable-prose",
+    "accept-rewrite-if-divergence-drops"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When an evaluator changes, invalidate only the cached scores that evaluator produced (tombstoned with checkpoint and reason), keeping cached artifacts so they can be re-scored lazily.",
+   "quote": "record.invalidation_reason = f\"evaluator slot {slot_id} changed\"",
+   "limits": null,
+   "candidates": [
+    "invalidate-scores-by-evaluator-version",
+    "parallel-queues-for-independent-changes",
+    "score-cache-keyed-by-context",
+    "mask-in-steps-for-cache",
+    "propagate-invalidation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate against reward hacking: proposers see a workspace view without validation caches, private anchor examples are never persisted beyond id/version/fingerprint, and an audit fails a run state that serialized them.",
+   "quote": "Private anchors must be loaded by `AnchorProvider` at runtime. They must not be",
+   "limits": null,
+   "candidates": [
+    "hack-judge-names-cheats",
+    "mutant-workers-thread-bound-no-cache",
+    "trim-view-score-full-state",
+    "monitor-pressure-hides-hacks",
+    "state-view-rebuilt-each-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run evolved agent code in a container with no network, read-only root, 256m memory, 0.5 CPU, 64 pids, all capabilities dropped, a non-root user and a 32m noexec tmpfs.",
+   "quote": "\"/tmp:rw,noexec,nosuid,size=32m\",",
+   "limits": null,
+   "candidates": [
+    "hardened-container-flags",
+    "user-space-kernel-grading-container",
+    "harden-grader-against-agent-code",
+    "internal-network-key-gateway",
+    "agent-inherits-ambient-capabilities"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "In self-improvement search, a cached deterministic result re-scored repeatedly is one sample, not many; counting it as independent evidence inflates the best-belief estimate.",
+   "quote": "as separate evidence. Its evaluator transition remains valid state-machine",
+   "limits": null,
+   "candidates": [
+    "bootstrap-budget-curves",
+    "many-comparisons-inflate-the-best",
+    "fixed-judge-saturated",
+    "zero-seed-stalls-greedy",
+    "placebo-arm"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Giving the task agent the public repository tests raised a two-task Python smoke check from 0/2 to 2/2, one attempt per task.",
+   "quote": "check passed 2/2 in one attempt per task. The pre-context check was 0/2. Neither",
+   "limits": "two tasks, one attempt each; not comparable with the paper's 166-task endpoint.",
+   "candidates": [
+    "execution-state-layer-raised-resolve",
+    "mandatory-regression-runs-raised-resolution",
+    "retrieved-skills-below-no-skill",
+    "test-writing-evidence-rules",
+    "agent-tests-miss-own-changes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep evaluator inputs context-safe: drop examples whose exact JSON byte size exceeds a preregistered cap, and pack items into batches bounded by both count and payload bytes.",
+   "quote": "\"\"\"Pack items deterministically without exceeding count or payload limits.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "byte-ledger-without-payload",
+    "tiered-byte-budget-brief",
+    "list-what-was-cut",
+    "merge-overlapping-snippets",
+    "capped-input-recovery-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Track cost per model call from agent usage events as blended tokens (input plus 5 times output) in a separate append-only ledger.",
+   "quote": "same code/config/data/anchor identity. Model-call accounting uses a separate",
+   "limits": null,
+   "candidates": [
+    "log-tokens-not-dollars",
+    "first-call-context-ledger-row",
+    "cache-credited-input",
+    "preamble-times-steps-sets-bill",
+    "normalize-usage-across-providers"
+   ]
+  }
+ ],
+ "none_reason": null
+}

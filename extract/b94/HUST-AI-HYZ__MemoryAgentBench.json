@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/HUST-AI-HYZ__MemoryAgentBench.md",
+ "in_scope": true,
+ "summary": "Repo study of MemoryAgentBench, a harness that evaluates LLM agent memory by feeding long contexts as chunks and then querying; no result numbers in the repo.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge agent memory on four separate competencies (accurate retrieval, test-time learning, long-range understanding, conflict resolution) rather than a single recall score.",
+   "quote": "Four Core Competencies for Evaluation:",
+   "limits": null,
+   "candidates": [
+    "evaluate-memory-over-time",
+    "reading-is-a-stage",
+    "memory-trades-accuracy-for-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject once, query many: split each long context into sentence-preserving token chunks, feed one per turn in memorize mode, save agent state to disk, then ask all that context's questions against it.",
+   "quote": "one long text corresponds to multiple questions, significantly improving evaluation efficiency.",
+   "limits": null,
+   "candidates": [
+    "evaluate-memory-over-time",
+    "memory-build-time-apart"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wrap each memorized document chunk as a timestamped fake dialogue turn in which the assistant acknowledges reading it, so conversational memory systems can ingest documents.",
+   "quote": "The following context is the documents I have read:",
+   "limits": null,
+   "candidates": [
+    "session-file-named-by-timestamp",
+    "memory-ingest-cost-vs-raw-index"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The long-context baseline keeps only the most recent tokens, truncating from the front when accumulated context exceeds context_max_length, with a 50000-token buffer check.",
+   "quote": "buffer_length = 50000",
+   "limits": null,
+   "candidates": [
+    "memory-trades-accuracy-for-cost",
+    "last-five-observations-beat-full-history"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test memory conflict resolution with serially numbered facts; the query prompt says the larger serial number is newer and wins, and to answer only from memory, not world knowledge.",
+   "quote": "Each fact in the knowledge pool is provided with a serial number at the beginning, and the newer fact has larger serial number.",
+   "limits": null,
+   "candidates": [
+    "drop-stale-before-exposure",
+    "evaluate-memory-over-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every memory-agent call returns input tokens, output tokens, memory-construction time and query time, so memory methods are compared on cost and latency as well as accuracy.",
+   "quote": "\"memory_construction_time\": memory_time,",
+   "limits": null,
+   "candidates": [
+    "memory-build-time-apart",
+    "memory-trades-accuracy-for-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a memory agent in an insert mode that writes each chunk straight into archival memory, bypassing the agent's own write decisions, alongside a chat mode that sends chunks as messages.",
+   "quote": "if self.letta_mode == 'insert':",
+   "limits": null,
+   "candidates": [
+    "memory-build-time-apart",
+    "agent-search-over-memory-backend"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Specialise the LLM-judge prompt per question type: forgive off-by-one day counts on temporal questions, accept stale info if the updated answer is present, and check abstention questions are declared unanswerable.",
+   "quote": "do not penalize off-by-one errors for the number of days.",
+   "limits": null,
+   "candidates": [
+    "rubric-per-question-type",
+    "judge-grader-on-anchor-not-downstream"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Strict exact-match scoring marks a correct but prefixed answer (\"label: 43\" vs \"43\") wrong; authors recommend flexible parsing (unmeasured).",
+   "quote": "We recommend flexible parsing when adapting the benchmark to your own pipeline.",
+   "limits": null,
+   "candidates": [
+    "normalized-max-over-gold-scoring",
+    "show-required-line-by-example"
+   ]
+  }
+ ],
+ "none_reason": null
+}

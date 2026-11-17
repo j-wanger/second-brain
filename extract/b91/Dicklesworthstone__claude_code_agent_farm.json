@@ -1,0 +1,85 @@
+{
+ "source": "sources/repos/Dicklesworthstone__claude_code_agent_farm.md",
+ "in_scope": true,
+ "summary": "A study of a Python tmux orchestrator running many coding-agent CLIs on one repo with a shared problem list, pane scraping for status and context, and restart or clear recovery; no measured results.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Parallel agents share one problems file: each claims random chunks by prepending [COMPLETED] to lines before working, and each prompt gets a random instance seed so agents start at different places.",
+   "quote": "mark them as such by prepending the line with [COMPLETED] so we can keep track of which ones have already been processed",
+   "limits": null,
+   "candidates": [
+    "skip-work-already-in-open-changes",
+    "change-coupling-from-log",
+    "single-writer-agents",
+    "cap-parallel-agents-at-the-constraint",
+    "claim-task-by-lock-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Graded recovery per agent: a heartbeat older than 120s means a full restart; context at or below a threshold (default 20%) gets a cheap /clear instead; error or idle states get a full restart.",
+   "quote": "# Low-context can often be resolved with /clear instead of a full restart",
+   "limits": null,
+   "candidates": [
+    "session-supervisor-restarts-and-reaps",
+    "reset-with-structured-handoff",
+    "context-file-labeler-weak-on-abstract",
+    "supervisor-denied-write-tools",
+    "slowdown-factors-low-reliability-implicit-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Read an agent's remaining context by scraping its terminal for the 'Context left until auto-compact' readout, with several fallback regexes.",
+   "quote": "r\"Context left until\\s*auto-compact:\\s*(\\d+)%\",",
+   "limits": null,
+   "candidates": [
+    "screen-scrape-state-detector-churned",
+    "idle-by-unchanged-output-hash",
+    "summary-free-rollover-with-recall",
+    "tool-output-dominates-agent-tokens",
+    "verifier-passed-wrong-terminal-status"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Adaptive idle timeout: 3 times the median agent cycle time, bounded to 30-600 seconds, used only after at least 3 cycles.",
+   "quote": "# Set timeout to 3x median cycle time, but within reasonable bounds",
+   "limits": null,
+   "candidates": [
+    "llm-review-resolution-below-human",
+    "multi-source-liveness",
+    "flaky-root-causes-timing-and-shared-state",
+    "many-failing-suites-skip-retry",
+    "rule-development-cycle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-agent batch size shrinks with remaining work: max(10, remaining lines / agents / 2), capped at the configured chunk size, rewritten into the prompt.",
+   "quote": "# Calculate optimal chunk size: max(10, total_lines / agents / 2)",
+   "limits": null,
+   "candidates": [
+    "stratify-by-patch-size-before-crediting",
+    "forecast-then-admit-budget",
+    "blocker-monitor-ticket-template",
+    "gates-erode-redundant-safeguards",
+    "batch-variance-drives-temperature-zero-drift"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Multi-agent coordination done only in the prompt: agents claim files through lock files and a JSON work registry in a shared directory with stale-lock takeover; the orchestrator does not enforce it (unmeasured).",
+   "quote": "No actual code is needed to effectuate the system; rather, the LLM (particularly Opus 4) is simply smart enough to understand and reliably implement the system autonomously:",
+   "limits": "the prompt gives two stale-lock ages (1 hour and 2 hours); no measurement behind the 20+ agents claim.",
+   "candidates": [
+    "file-reservation-leases",
+    "freeze-the-evolvable-surface",
+    "harness-scoped-child-agent",
+    "soft-isolation-leaked-source",
+    "fix-adds-nearby-counterexamples"
+   ]
+  }
+ ]
+}

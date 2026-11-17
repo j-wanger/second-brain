@@ -1,0 +1,67 @@
+{
+ "source": "sources/repos/ExpertiseModel__MuTAP.md",
+ "in_scope": true,
+ "summary": "Repo study of research code for an LLM unit-test generator that repairs tests and re-prompts with surviving mutants; reports no numbers itself.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Use mutation testing as feedback: each surviving mutant is put in a new prompt beside the original code, telling the model the previous test cannot detect this change and asking for a new test.",
+   "quote": "The pervious test case cannot detect the change in the following code snippet.",
+   "limits": null,
+   "candidates": [
+    "one-survivor-per-prompt",
+    "intent-summary-beat-mutant-feedback",
+    "survivor-list-in-test-prompt",
+    "survivor-triage-allows-unresolved"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-stage syntax repair: re-prompt the model to fix the output up to 3 times while parsing fails, then deterministically cut the output at the reported error line.",
+   "quote": "correct_function, synx_LLMs, synx_split = check_test_oracle_synx(function_to_correct, 3)",
+   "limits": null,
+   "candidates": [
+    "condense-command-output",
+    "reprompt-until-format-then-parse",
+    "dynamic-repair-feedback",
+    "repair-ladder-rules-then-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cheap output-shape retries: resample a completion that is empty or contains no assert, with separate budgets of 2 reruns for each condition, at temperature 0.8.",
+   "quote": "if reruns_no_assert>0 and not re.search('assert', explanation_completion):",
+   "limits": null,
+   "candidates": [
+    "record-marks-own-completion",
+    "exact-match-acceptance-hardcoded",
+    "not-logged-distinct-from-empty",
+    "weak-suites-small-and-shape-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Functional repair runs each generated assertion alone and, when it fails, rewrites the expected value to what the program prints, which assumes the program under test is correct.",
+   "quote": "code_to_test = code +\"\\n\" + \"print(\"+ input.lstrip(' ')+\")\"",
+   "limits": "assumes the program under test is correct",
+   "candidates": [
+    "assertion-depends-on-code-under-test",
+    "mutate-expected-outputs",
+    "unrepairable-generated-tests-wrong-oracles",
+    "plan-the-failing-assertion"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Greedy test minimization: run each assertion against every mutant and keep only assertions killing at least one, ranked by kills, preserving mutation score with fewer assertions.",
+   "quote": "The returned list is sorted in descending order of the number of failed assertions.",
+   "limits": null,
+   "candidates": [
+    "split-kills-explicit-implicit",
+    "random-cuts-lost-quarter-of-kills",
+    "set-cover-suite-reduction",
+    "mutation-shield-ratio"
+   ]
+  }
+ ]
+}

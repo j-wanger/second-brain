@@ -1,0 +1,275 @@
+{
+ "source": "sources/repos/Fission-AI__OpenSpec.md",
+ "in_scope": true,
+ "summary": "Repo study of a spec-driven development framework for coding agents: a CLI engine owning change folders and artifact dependencies, plus generated skills that drive it.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Planning artifacts form a dependency graph; an artifact is done when its output file exists, and ready artifacts are returned in declaration order so the first is what the agent writes next.",
+   "quote": "Detects which artifacts are completed by checking file existence in the change directory.",
+   "limits": null,
+   "candidates": [
+    "ready-list-from-dependency-graph",
+    "rank-ordered-agent-reads",
+    "workspace-clean-of-grader-artifacts",
+    "confirm-job-output-exists"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-artifact instructions are assembled just in time from project context, artifact rules and the template, kept as separate fields rather than prepended to the template.",
+   "quote": "// Extract context and rules as separate fields (not prepended to template)",
+   "limits": null,
+   "candidates": [
+    "escape-envelope-tags-in-content",
+    "forced-skills-rarely-move-pass-rate",
+    "context-injection-failure-fails-run",
+    "linear-ci-wait-flat-as-suite-grew",
+    "capture-now-organize-later"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Injected context and a reference index share a 50KB hard cap; when over, binary search keeps the longest list prefix that fits and adds a warning naming the command that lists the rest.",
+   "quote": "// Budget the real rendering: keep the longest spec-list prefix whose",
+   "limits": null,
+   "candidates": [
+    "hard-cap-by-default",
+    "stable-prefix-for-cache",
+    "tool-output-states-its-limits",
+    "search-lists-files-with-counts"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep user-supplied guidance separate from tool-controlled state in an agent's inputs: guidance is never evidence, never replaces the built-in instruction, never unblocks a blocked state; conflicts are reported.",
+   "quote": "They are not",
+   "limits": null,
+   "candidates": [
+    "short-review-guidance",
+    "status-signals-labelled-by-source",
+    "answer-key-in-separate-file",
+    "exit-codes-split-terminal-from-broken",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent-run verification report must separate not-verified (missing evidence) from passing; a skipped check is never scored as a pass.",
+   "quote": "Never score a skipped check as passing.",
+   "limits": null,
+   "candidates": [
+    "graded-acceptance-levels",
+    "missing-report-means-did-not-run",
+    "retry-counts-only-if-rerun-ran",
+    "required-set-from-pinned-source"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A CLI built for agents emits exactly one JSON document on stdout per invocation, sends prose to stderr, and reports problems in a diagnostic envelope with a stable code and actionable fix (unmeasured).",
+   "quote": "In `--json` mode, stdout carries exactly one JSON document (2-space pretty-printed).",
+   "limits": null,
+   "candidates": [
+    "one-question-then-rewrite-doc",
+    "tool-interface-is-context",
+    "stop-hook-blocks-with-reason",
+    "memory-uptake-by-form"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A skill behaves differently when auto-selected by the agent versus invoked by the user, and never creates project state as a side effect (unmeasured).",
+   "quote": "Stop using OpenSpec and answer the request normally, as you would with no OpenSpec installed.",
+   "limits": null,
+   "candidates": [
+    "predicates-on-pre-and-post-state",
+    "retry-whole-shard-same-config",
+    "bare-mode-for-scripted-runs",
+    "namespacing-effect-differs-by-model"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A multi-hundred-turn autonomous run is driven by a goal plus runbook: each turn re-reads roadmap files over conversation memory, does one coherent unit, and ends with an explicit status block for the goal evaluator (unmeasured).",
+   "quote": "Trust the files over conversation memory;",
+   "limits": null,
+   "candidates": [
+    "reminder-catalog-by-run-mode",
+    "observation-summary-plus-file-link",
+    "explicit-stop-tools-with-goal-id",
+    "one-hypothesis-then-yield"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When an unattended agent hits an unlocked decision, it should decide consistently with locked decisions, log the call under a searchable review marker with rationale, and continue, neither stopping to ask nor deciding silently.",
+   "quote": "Do not stop to ask; do not silently decide either — the",
+   "limits": null,
+   "candidates": [
+    "gate-audit-line-per-call",
+    "heartbeat-hang-limit-scaled-to-job",
+    "deletion-contract-check",
+    "stop-decision-in-tested-transition-table"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each slice gets adversarial plus second-vendor review of spec and plan, then three independent non-editing reviewers after implementation, and only then a serial editing simplify pass (unmeasured).",
+   "quote": "Post-implementation review**, three independent mechanisms in",
+   "limits": null,
+   "candidates": [
+    "extra-verify-stage-mostly-recalibrates",
+    "other-vendor-reviewer-found-after-pass",
+    "second-same-model-reviewer-added-little",
+    "test-pruning-collateral",
+    "agree-done-before-work"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After every slice passed its own reviews, a whole-delta review gauntlet still found 2 P1 and 13 P2 confirmed defects; a 32-agent adversarial workflow gave 25 confirmed findings plus 7 completeness gaps.",
+   "quote": "confirmed findings + 7 completeness gaps — all triaged above.",
+   "limits": "one branch, one run; findings overlap and are not attributed per mechanism; no false-positive rate reported",
+   "candidates": [
+    "rereviews-took-most-reviewer-tokens",
+    "prefix-cache-expires-after-idle-gaps",
+    "cadence-diff-reviewer",
+    "review-delta-carry-findings"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cold-start dogfood: a fresh headless agent given one vague prompt and only --help output discovered the store and created the change in six tool calls; a second vendor's agent also passed.",
+   "quote": "Six tool calls: top-level help → store group help + `store list`",
+   "limits": "one run per journey (n=1 each)",
+   "candidates": [
+    "stateless-subagents",
+    "generous-judge-passed-vague-answers",
+    "test-output-in-start-prompt",
+    "ask-judge-for-borderline-cases",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An error-catalog walk of 55 likely wrong turns on new CLI paths found 9 failures, including JSON-mode errors that printed no JSON document for agents to parse.",
+   "quote": "agents parsing stdout get nothing.",
+   "limits": "one walk on one branch head; full table not committed",
+   "candidates": [
+    "judges-name-symptom-not-cause",
+    "rule-grader-scored-vacuous-and-errors",
+    "lint-doc-routing-front-matter",
+    "guard-dead-after-strict-reparse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repo-supplied text rendered into agent instructions is flattened to one line with control characters removed and capped, and the envelope's own tags are escaped so cloned content cannot forge an authority block.",
+   "quote": "Neutralize the envelope's own tags - opening and closing - in repo-supplied",
+   "limits": null,
+   "candidates": [
+    "escape-envelope-tags-in-content",
+    "repair-batch-capped-marked-untrusted",
+    "capped-workspace-map",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Status output gives the agent exactly one next step as a ready-to-run command, plus allowed edit roots and a constraint to ask before editing any other repository.",
+   "quote": "The one next action for a change, in both the forms the CLI needs.",
+   "limits": null,
+   "candidates": [
+    "verifier-passed-wrong-terminal-status",
+    "audit-file-tree-after-run",
+    "hook-crash-denies-timeout-allows",
+    "count-tests-before-judge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With requirement-level replace semantics, two parallel changes to one requirement lost data: archiving the second silently dropped the first's scenario; proposed fix stores a base fingerprint and blocks on divergence.",
+   "quote": "There is no warning, diff, or conflict indicator—the archive completes successfully, and the source-of-truth spec now omits a shipped scenario.",
+   "limits": "one observed pair; remediation is a plan, not implemented at this commit",
+   "candidates": [
+    "tests-own-their-data",
+    "wrong-fix-failed-the-streak",
+    "score-each-demand",
+    "search-replace-blocks-code-builds-diff"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A thinking-mode agent may read freely but not write; answering design questions is never consent to write, so it names the files and asks yes/no before the first write, and does not ask facts it can verify.",
+   "quote": "Answering design or clarifying questions is never consent to write.",
+   "limits": null,
+   "candidates": [
+    "revise-self-tests-or-code",
+    "write-then-ask",
+    "read-only-tool-builder-on-request",
+    "thinking-did-not-help-clarifying"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent instructions keep one source: duplicated root instruction files drifted so the root became a short pointer, and skills are generated from templates; installed skills still went stale (unmeasured).",
+   "quote": "When teams edit one copy but not the other, the files drift and onboarding assistants see conflicting guidance.",
+   "limits": null,
+   "candidates": [
+    "absent-everything-control",
+    "instruction-file-drifted-after-refactor",
+    "instruction-file-edit-rules",
+    "removing-correct-pointer-cost-most-tokens"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Because agents fumbled formatting when templates sat mid-document, instructions were reordered to put formats and copy-paste templates first with a pre-validation checklist (unmeasured).",
+   "quote": "Agents fumble proposal formatting because the essential Markdown templates and formatting rules are buried mid-document.",
+   "limits": null,
+   "candidates": [
+    "harness-text-in-user-role",
+    "reviewer-without-secrets",
+    "must-hold-rules-first",
+    "pre-action-checklist"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent work is layered goal, roadmap, slice; each slice's spec says what must be true, plan how, result what happened; the result is evidence, never the source of current intent (unmeasured).",
+   "quote": "Do not use it as the source of truth for current intent.",
+   "limits": null,
+   "candidates": [
+    "explicit-stop-tools-with-goal-id",
+    "review-checks-correctness-not-need",
+    "material-finding-test-for-reviewer",
+    "agree-done-before-work"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Good human UX is usually good agent UX: agents need clear intent, discoverable state, unambiguous next actions and structured output.",
+   "quote": "Good human UX is usually good agent UX.",
+   "limits": null,
+   "candidates": [
+    "scope-permission-wording",
+    "tool-output-names-next-action",
+    "assert-next-intent-on-fixed-thread",
+    "shortened-context-keeps-next-action"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Review an agent's plan before code, in the order that lets you stop earliest, and look hardest for what is missing, since the agent faithfully writes only what you said.",
+   "quote": "The AI faithfully writes down what you *said*. Your job is to notice what you *forgot* to say.",
+   "limits": null,
+   "candidates": [
+    "four-questions-before-unattended-run",
+    "review-checks-correctness-not-need",
+    "plan-time-design-review-fewer-rounds",
+    "cluster-every-failure-before-proposing"
+   ]
+  }
+ ]
+}

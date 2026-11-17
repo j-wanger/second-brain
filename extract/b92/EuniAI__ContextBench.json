@@ -1,0 +1,138 @@
+{
+ "source": "sources/repos/EuniAI__ContextBench.md",
+ "in_scope": true,
+ "summary": "Repo study of ContextBench, a benchmark and harness that scores how coding agents retrieve code context during issue resolution against human-annotated gold context, alongside Pass@1.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Evaluate an agent's context retrieval as a process with intermediate gold-context metrics, not only by final task success.",
+   "quote": "ContextBench augments existing end-to-end benchmarks with intermediate gold-context metrics that unbox the issue-resolution process.",
+   "limits": null,
+   "candidates": [
+    "retrieval-coverage-curve-and-redundancy",
+    "plain-agent-matched-heavier-scaffolds-on-retrieval",
+    "retrieval-recall-tracks-pass-loosely",
+    "library-as-time-series-eval",
+    "separate-injection-outcome-metrics"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a 500-instance verified split, coding agents traded recall for precision in context retrieval: file coverage 0.799 at precision 0.346, 0.656 at 0.398, 0.576 at 0.496.",
+   "quote": "LLMs consistently favor **recall over precision**, retrieving broad context at the cost of including irrelevant code.",
+   "limits": "backbone models per agent not stated in this table; repo shows only an excerpt of the full 1,136-task study.",
+   "candidates": [
+    "agent-review-precise-pipeline-broad",
+    "review-filter-traded-recall",
+    "retrieval-fixture",
+    "retrieval-recall-tracks-pass-loosely",
+    "retrieval-coverage-curve-and-redundancy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With one scaffold, backbone choice moved Pass@1 from 36.4% to 53.0% while context F1 stayed in a narrow 0.311 to 0.344 band; the authors read scaffolding as giving only marginal retrieval gains versus model choice.",
+   "quote": "The backbone model choice has a much larger impact than agent architecture.",
+   "limits": "split not stated for the backbone table; no trial counts or seeds; explored-vs-utilized gap asserted without numbers.",
+   "candidates": [
+    "rule-count-mattered-less-than-choice",
+    "model-scaffold-interaction",
+    "same-model-scaffold-swings-solve-rate",
+    "controlled-study-rejected-gap-shrinks",
+    "harness-moved-pass-rate-8-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score retrieval trajectories with per-step cumulative coverage averaged over steps (AUC-Coverage) and redundancy as 1 minus union size over summed per-step view sizes, at file, symbol, span and line granularity.",
+   "quote": "auc_file = sum(s[\"coverage\"][\"file\"] for s in per_step_metrics) / T",
+   "limits": null,
+   "candidates": [
+    "retrieval-coverage-curve-and-redundancy",
+    "union-of-sampled-suites",
+    "files-and-ranges-graded-by-f1",
+    "regret-against-per-task-oracle",
+    "budget-aware-auc"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate explored from utilized context by intercepting the agent at submission and asking for a machine-parseable list of file paths and line ranges used for the patch; only that block counts as final context.",
+   "quote": "**CRITICAL:** Provide ONLY file paths and line ranges (no code snippets, no explanations) within <PATCH_CONTEXT> tags.",
+   "limits": null,
+   "candidates": [
+    "merge-overlapping-snippets",
+    "multi-level-f1-for-localization",
+    "submission-checks-as-tool-output",
+    "stale-if-source-newer-than-generation",
+    "reviewed-paths-coverage-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When an agent emits no explicit context blocks, reconstruct viewed context from its shell commands (sed -n ranges, cat, grep), recording spans only for explicit line ranges to avoid whole-file over-counting.",
+   "quote": "# Safety: only record spans when an explicit line range is present.",
+   "limits": null,
+   "candidates": [
+    "label-needed-context-from-trace-reads",
+    "merge-overlapping-snippets",
+    "shell-grammar-classifies-commands",
+    "files-and-ranges-graded-by-f1",
+    "category-questions-answered-with-cited-ranges"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace tool observations over 10000 characters with a warning to use a narrower command plus the first 5000 characters and an elided-character count.",
+   "quote": "{% if output.output | length < 10000 -%}",
+   "limits": null,
+   "candidates": [
+    "trim-trajectory-for-judge",
+    "truncate-with-next-step",
+    "graded-fallback-output-cap",
+    "head-tail-cut-memory-writer-input",
+    "recall-tool-mostly-uncalled"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one agent's own evaluation log, a version with an added component resolved 70.00% of 50 lite instances at $200.79 versus 56.00% at $367.73 without; a context-retrieval-improved version raised Verified from 33.00% to 38.4%.",
+   "quote": "| 2025-11-06 | Yue Pan     | v1.3(with Athena)    | dcloud347/SWE-bench_verified_lite | 50        | GPT-5 + gpt-4o       | 70.00%        | $200.79  |",
+   "limits": "vendored log, not a ContextBench result; the added component is not described; single runs, no seeds; v1.0 and v1.1 runs by different people.",
+   "candidates": [
+    "commit-memory-ablation",
+    "abstaining-repair-memory-raised-resolution",
+    "augmented-tests-expose-passing-patches",
+    "log-parser-errors-hid-wrong-patches",
+    "action-preserving-compression-cut-tokens"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "One multi-agent system centralises context gathering in a single retrieval agent all other agents call, converting natural-language queries to knowledge-graph queries and refining and retrying for 2-4 loops when context is insufficient. (unmeasured)",
+   "quote": "4. Optionally refines query and retries if context is insufficient",
+   "limits": null,
+   "candidates": [
+    "query-rewriting-lowered-retrieval",
+    "agent-search-over-memory-backend",
+    "flag-speculation-in-reports",
+    "multi-agent-gain-tracks-tokens",
+    "commit-memory-ablation"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Benchmark tasks are filtered to drop those whose issue text already contains the exact patch, a misleading solution, or too little information to solve. (unmeasured)",
+   "quote": "Note: we filter out the problems that contain the exact patch in the problem description, misleading solutions, or do not provide enough information in the original issue description.",
+   "limits": null,
+   "candidates": [
+    "drop-leaky-or-underspecified-tasks",
+    "post-cutoff-and-leak-filter",
+    "filtered-resolution-halves",
+    "swe-bench-passes-leak-or-weak",
+    "more-code-solves-more"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,132 @@
+{
+ "source": "sources/repos/DeepSoftwareAnalytics__SWE-Gate.md",
+ "in_scope": true,
+ "summary": "Study note on SWE-Gate (SWE-IF), a 303-instance benchmark pairing bug fixes with review-derived engineering constraints, with its LLM instance-generation pipeline and deterministic evaluator.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "To test whether a coding agent follows instructions, not just fixes bugs, pair each bug with a review-derived constraint a plausible fix can violate, and grade functional and constraint tests separately.",
+   "quote": "2. **Engineering constraint**: an additional rule that a bug fix must satisfy. Its source must be the PR review suggestion.",
+   "limits": null,
+   "candidates": [
+    "keep-only-separable-constraints",
+    "constraint-violation-top-visible-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept an LLM-generated eval instance only if a three-patch matrix holds in Docker: empty patch fails functional tests, a non-compliant fix passes functional but fails constraint tests, and the gold fix passes both.",
+   "quote": "errors.append(\"noncompliant patch should fail constraint test\")",
+   "limits": null,
+   "candidates": [
+    "polarity-and-determinism-gate",
+    "four-cell-test-outcomes",
+    "collision-truth-table-as-data"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split instance generation into two LLM phases: first the bug-injecting mutant and functional tests, then, only after those validate, the constraint tests, non-compliant fix and gold fix, against a 6-condition target.",
+   "quote": "You complete the constraint half of a SWE-IF instance after the functional half has already passed validation.",
+   "limits": null,
+   "candidates": [
+    "staged-evaluation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strip hunks that modify test files from the agent's patch before grading unless explicitly allowed.",
+   "quote": "help=\"Do not strip model patch hunks that modify test files before evaluation.\",",
+   "limits": null,
+   "candidates": [
+    "hack-diff-scan",
+    "grader-owns-the-tests",
+    "hash-test-files-to-detect-tampering",
+    "records-out-of-the-agents-reach"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Run each model with and without the constraint in the prompt and grade both functional and constraint tests in both conditions, measuring instruction-following against a no-instruction baseline. (unmeasured)",
+   "quote": "Evaluation still runs both functional and constraint tests in both conditions.",
+   "limits": null,
+   "candidates": [
+    "paired-with-without-aid-arms",
+    "rule-and-inverse-grid"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After mechanical validation, an LLM reviewer scores each generated eval instance 1 to 5 against a hard-reject list (leaked oracle, contrived bug, one-sided tests); enforce mode rejects below 4.",
+   "quote": "Set \"accepted\": true only when score is at least 4 and there are no hard-reject reasons.",
+   "limits": null,
+   "candidates": [
+    "review-cascade-code-before-reviewer",
+    "scan-outputs-for-oracle-values"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reject a generated instance when its constraint test or text names any def or class a benchmark patch added to production code, so the oracle cannot depend on a benchmark-invented abstraction.",
+   "quote": "\"bad_instance: constraint test directly references benchmark-created production abstraction(s): \"",
+   "limits": null,
+   "candidates": [
+    "fatal-and-advisory-leak-scan",
+    "drop-leaky-or-underspecified-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rebuild the agent's container without hidden validation artifacts and with git history wiped to one baseline commit, so the agent cannot read hidden tests or diff its way to the injected bug.",
+   "quote": "help=\"Build the agent image without /swe_if hidden validation patches/tests and disable hidden reward evaluation inside the agent container.\",",
+   "limits": null,
+   "candidates": [
+    "rebuild-repo-as-one-commit",
+    "scrub-history-abort-if-dirty",
+    "classify-leaks-by-channel",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the LLM generating eval instances only a whitelisted, sanitized seed summary plus a blacklist of instances already made from that seed, and forbid opening prior run outputs, to prevent copying and near-duplicates.",
+   "quote": "Treat this as a clean generation task. Do not inspect or reuse outputs from previous SWE-IF runs.",
+   "limits": null,
+   "candidates": [
+    "dedupe-examples-keep-shortest"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A hidden constraint given to an agent must state every behaviour its test asserts, as externally observable behaviour without naming implementation; otherwise failures measure guessing, not instruction-following.",
+   "quote": "- Every behavior asserted by the constraint test must be reasonably inferable from `constraint.md`.",
+   "limits": null,
+   "candidates": [
+    "spec-and-tests-cover-each-other",
+    "blind-reimplementation-check",
+    "planted-bug-needs-spec-test"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Eval instances every model failed go to an LLM auditor asking whether benchmark flaws (test narrower than the constraint, hidden requirements) rather than difficulty caused the failures, under a conservative policy. (unmeasured)",
+   "quote": "When in doubt, prefer concluding that the instance is simply difficult rather than recommending revision.",
+   "limits": null,
+   "candidates": [
+    "narrow-and-wide-tests",
+    "agent-auditors-undercount-broken-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scan each agent run's trajectory for infrastructure failure signals (LLM query error, action-format error, 429 rate limit, timeout text) and record exit reason and step count, to tell harness from model failures.",
+   "quote": "if \"RateLimitError\" in history_text or \"429\" in history_text:",
+   "limits": null,
+   "candidates": [
+    "named-infra-failure-classes",
+    "charge-harness-errors-to-harness",
+    "count-infra-failures-apart"
+   ]
+  }
+ ]
+}

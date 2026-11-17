@@ -1,0 +1,539 @@
+{
+ "source": "sources/repos/EveryInc__compound-engineering-plugin.md",
+ "in_scope": true,
+ "summary": "Repo study of a cross-harness coding-agent skill plugin whose docs record many measured lessons on skill prose design, skill evals and review cost.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Benchmarking a cross-model review peer: high to medium reasoning held quality within noise at ~30-70% lower token cost; findings-only scoring showed 50% vs true 79% detection; a cheaper model at xhigh tied detection at ~0.30x cost.",
+   "quote": "high to medium held quality within noise at ~30-70% lower token cost",
+   "limits": "n per cell not stated; results as ranges across languages; private harness; mean overstated savings by ~2x versus the median",
+   "candidates": [
+    "effort-beat-addon-harnesses",
+    "medium-effort-reported-partial-fix",
+    "effort-change-flipped-by-model",
+    "findings-turn-advisory-by-round"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A matcher scoring 100% merge recall and precision on an authored, blinded corpus scored 20-36% recall (mean 26%) on one real captured duplicate pair; a perfect score is a corpus smell.",
+   "quote": "Merge recall was 20-36%**, mean 26%. One trial also produced two false merges.",
+   "limits": "real-material test is one duplicate pair; number of trials not stated",
+   "candidates": [
+    "retrieval-fixture",
+    "context-file-smells-lint-leakage",
+    "merge-tool-headline-vs-replay",
+    "mean-score-hid-first-try-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Injected project rules showed an effect only when not inferable from the repo (3/3 with vs 0/3 without; inferable rules 3/3 vs 3/3); token effect was model-dependent (12–41% fewer for some models, 9–31% more for another).",
+   "quote": "With such rules the paired result was 3/3 with the pack and 0/3 without on every model; with",
+   "limits": "two rounds, 4 models, 18 pairs; a single pair per model is direction only; an early 'no pack tax' reading was overturned by replication",
+   "candidates": [
+    "schema-in-prompt-cut-math-scores",
+    "one-ban-one-model-carried-decay-headline",
+    "val-test-correlation-near-zero",
+    "evidence-sufficiency-step-marker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Same rules as AGENTS.md bullets matched an injected pack's 3/3 compliance on four models but produced zero citations and zero review findings, and cost more tokens on three of four since always-loaded files are paid every turn.",
+   "quote": "bullets matched the pack's 3/3 compliance on all four models — but produced zero citations and zero review findings, and cost",
+   "limits": "small number of pairs per model",
+   "candidates": [
+    "always-loaded-descriptions-collapsed",
+    "weak-model-ignored-loaded-prose",
+    "cadence-diff-reviewer",
+    "always-loaded-token-budget"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents reliably opened a reference named at its point of use (no failure across 44 runs, three harnesses), but a host that front-loads all references made late-read safety paths unreachable (Claude 0/1; Codex 1/1, Grok 1/1).",
+   "quote": "No run failed to open a reference it needed, on any harness**, and Codex opened the most.",
+   "limits": "front-loading result is one run per host; 44 runs over five skills",
+   "candidates": [
+    "absent-available-told-arms",
+    "small-always-loaded-layer",
+    "agent-output-is-hostile-at-copy-out",
+    "read-only-overlays-on-writable-mounts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A test ratchet caps every skill body at a host's 8000-byte prompt bound with a shrink-only over-budget list, because host truncation keeps only the start of the file, so ordering is load-bearing.",
+   "quote": "a body's ordering is load-bearing: what must survive goes above what may be cut.",
+   "limits": null,
+   "candidates": [
+    "when-to-use-in-description-only",
+    "small-always-loaded-layer",
+    "size-budget-tests-ratchet-down",
+    "tiered-byte-budget-brief"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Forced onto a truncating host path, a 28,520-byte skill body was cut at 8,000 bytes inside its routing section, so steps 1-10 were never injected.",
+   "quote": "was cut at 8,000 bytes inside its routing section, so steps 1-10 were never injected (#1479).",
+   "limits": "one skill, one host path",
+   "candidates": [
+    "tiered-byte-budget-brief",
+    "byte-savings-not-dollar-savings",
+    "per-file-context-budgets",
+    "judge-missed-identical-repeat"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skill evals run each skill on peer agent CLIs other than the calling one, with the operator's user config, skills and auto memory excluded, and draw read-only boundaries with a tool deny list since an allow list only pre-approves.",
+   "quote": "--allowedTools only pre-approves; under --dangerously-skip-permissions every",
+   "limits": null,
+   "candidates": [
+    "strongest-verdict-wins",
+    "argument-provenance-policy-gate",
+    "guard-first-skill-read",
+    "approved-observation-to-regression-case"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Eval packs freeze scenarios, original grades and grader dependency hashes, so regrading under new criteria is separated from reproducing the original grade; a score change under corrected criteria is not read as model improvement.",
+   "quote": "is a reassessment, not proof of model improvement. Compare old and new runs under",
+   "limits": null,
+   "candidates": [
+    "grader-self-test-on-original-repo",
+    "freeze-dependencies-after-first-install",
+    "judge-grader-on-anchor-not-downstream",
+    "negative-change-budget"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A strong model can mask a defensive prompt fix by already reasoning past the bad instruction; evaluate prompt changes on weaker hosts too and guard both failure directions, since a fix can cause the opposite failure.",
+   "quote": "A capable model already reasons past literal heuristics in the prose.",
+   "limits": null,
+   "candidates": [
+    "edit-manifest-scored-by-sets",
+    "prompt-search-null-on-strong-reasoners",
+    "rubric-flip-rate-by-writer",
+    "record-why-each-instruction-exists"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Instruction phrasing alone changed tool-call count for one discovery task: a per-file ancestor walk took 14 Claude Code tool calls vs 2 for find-all-then-filter; Codex used 2 either way.",
+   "quote": "| \"find all X in the repo, then filter to ancestors of changed files\" | 2 | 2 |",
+   "limits": "single comparison, trial count not given",
+   "candidates": [
+    "harness-lifted-cheap-model-only",
+    "agent-tool-payloads-shift",
+    "contract-changed-only-underivable-rule",
+    "summarizer-no-tool-calls-guard",
+    "state-precedence-between-instruction-files"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Pass file paths, not contents, to subagents; bulk evidence goes to a scratch dossier and the orchestrator carries only a gist (unmeasured).",
+   "quote": "takes away the sub-agent's judgment about relevance.",
+   "limits": null,
+   "candidates": [
+    "simplify-traces-before-reflection",
+    "flag-files-outside-target-paths",
+    "scan-every-identity-surface",
+    "evidence-backed-map-validator"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Session learnings are written into the repo only when they pass a counterfactual durability bar (would a future engineer repeat the mistake without it), and only the orchestrator writes product files (unmeasured).",
+   "quote": "Apply this counterfactual: if the learning document disappeared, would a future engineer reading the final implementation still be likely to repeat the mistake or redo substantial investigation?",
+   "limits": null,
+   "candidates": [
+    "fixed-shape-task-summary",
+    "flaky-tests-hid-product-bugs",
+    "hashed-trace-stall-ladder",
+    "run-the-change-to-verify"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Subagents are assigned semantic cost tiers (extraction, generation, ceiling) referenced by name, so model names never hardcode into skill content (unmeasured).",
+   "quote": "declared once per Skill and referenced by tier name so model names never hardcode into skill content.",
+   "limits": null,
+   "candidates": [
+    "trust-tier-channels",
+    "content-keeps-its-trust-tier",
+    "steering-needs-name-in-context",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "In cross-model runs, a model's identity counts as verified only from a serving-side receipt, never from request parameters or the model's own text (unmeasured).",
+   "quote": "A run's model identity is verified only by such a receipt — never by the request parameters or the model's own text",
+   "limits": null,
+   "candidates": [
+    "exposure-proof-before-adoption",
+    "paths-as-policy-parameters",
+    "graded-acceptance-levels",
+    "description-need-varies-with-query-detail"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Multi-agent review cost tracks the fixed spine, not the diff: a ~56-line change paid 68 orchestrator turns and 12.5M cache-read tokens for two findings; gating spine entry cut cache-read to 6.49M.",
+   "quote": "A 56-line change and a 600-line change pay nearly the same. So the gate that decides whether to enter the spine is the largest lever",
+   "limits": "baseline is one real run; post-change two live runs per host; Codex exposes no token usage",
+   "candidates": [
+    "joint-cost-search-cuts-cost",
+    "orchestrator-turn-mostly-reads-skill",
+    "review-delta-carry-findings",
+    "healthy-code-fewer-turns-per-finding"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A headless orchestrator concatenating several large files into one cat call hit harness output truncation and re-read files, spending twelve turns on what was planned as two reads.",
+   "quote": "the tool result was truncated, and it re-read the truncated tail and then the individual files",
+   "limits": "one run plus baseline; fix (one reference per read call) not measured",
+   "candidates": [
+    "label-needed-context-from-trace-reads",
+    "executor-cost-multiple-of-planner",
+    "turn-end-loop-detectors-steer-once",
+    "verify-credential-withhold-on-overlap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pre-fetched evidence dossiers from retrieval scouts did not improve grounding (2 vs 2 wrong citations over 24 artifacts) but raised Claude runs from 7 to 12 subagents and ~4M to 10-11M tokens; a read-and-cite rule gave 0.94-0.99 at-line citations.",
+   "quote": "With it, the at-line share was 0.94-0.99 on every Claude and Grok cell, at arm-B cost.",
+   "limits": "3 trials per cell, 48 runs; not shown for tactical runs on a large repo with no named files",
+   "candidates": [
+    "quote-near-cited-line",
+    "same-model-explorer-raised-resolve",
+    "check-citations-are-brief-lines",
+    "code-grounded-descriptions-no-success-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Moving always-executed routing into a reference behind a paraphrasing stub dropped correct handoff from 3/3 to 0/5 (re-inlined 5/5); a required-read pointer naming what only the file carries held 48/48.",
+   "quote": "The stub was complete enough to act on and not complete enough to act on correctly, so it suppressed the load and lost the detail in one move.",
+   "limits": "Codex and Claude only; 0/5 arm is 5 runs; 48-run matrix is historical; a later re-measure got inline 6/6 vs reference 5/6",
+   "candidates": [
+    "stub-plus-fetch",
+    "cross-pointer-with-content",
+    "always-loaded-descriptions-collapsed",
+    "aggregate-job-counts-skips-as-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Evaluating a callee skill needs caller-shaped task text and overreach grading: an overreach check caught a rule turning a comment into a test in 7 of 24 runs, cut to 0 of 27.",
+   "quote": "agents turned the descriptive comment \"n can be negative\" into a new test in 7 of 24 pipeline runs across all three hosts",
+   "limits": "one eval pack; trial counts per scenario not stated",
+   "candidates": [
+    "replay-with-runs-before-cutoff",
+    "model-guided-call-graph-context",
+    "reason-needs-outcome-and-recurrence",
+    "test-only-claimed-properties"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replacing continuous 0.0-1.0 self-reported confidence with 5 discrete behavior-anchored levels collapsed dispersion from 7-12 distinct floats per document to 2-3 anchors; models cannot calibrate self-confidence that finely.",
+   "quote": "The model cannot calibrate self-reported confidence at that granularity.",
+   "limits": "four documents, no labeled corpus; anchor calibration unmeasured; a permissive gate once produced a 34-finding review",
+   "candidates": [
+    "anchored-evaluators-beat-fixed",
+    "render-derived-diff-for-review",
+    "protected-regions-in-evolved-text",
+    "validated-anchored-review-notes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A detector that cannot tell legitimate inputs from bad ones should rank output into confidence tiers rather than assert decisions; frequent false positives teach the adjudicating agent to skim past true positives.",
+   "quote": "The false-positive rate degrades the true-positive signal, not just the reader's patience.",
+   "limits": null,
+   "candidates": [
+    "label-sampled-hits-fix-fp-classes",
+    "hack-judge-too-few-positives",
+    "behavior-contract-before-test",
+    "unverified-trajectories-still-teach"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An eval whose answer menu named the behavior under test showed no change between old and new skill (4/4 each); asking for an observable (files it would change) separated them: old 3/4 changed only one file, new 4/4 all.",
+   "quote": "A strong model picks the obviously best named option whatever the skill says, so the pre arm measured the menu, not the prose.",
+   "limits": "4 runs per arm, Claude and Codex",
+   "candidates": [
+    "coverage-selection-with-safety-rules",
+    "pin-result-to-item-version",
+    "before-after-none-skill-eval",
+    "recorded-deps-blind-spots"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An easily-disproved bogus finding was blind-accepted 0/4 by both old and new review designs, so it could not discriminate; a cluster of plausible findings whose disproof lived in other files separated them (new 0/4, old 2/4).",
+   "quote": "separated them: new 0/4 blind-accepted, old 2/4.",
+   "limits": "4 runs per arm; one fixture",
+   "candidates": [
+    "gate-on-new-finding-set",
+    "carry-findings-by-stable-id",
+    "one-to-one-finding-matching",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A harness that controls a variable (frozen upstream output, pinned model, fixed seed, stubbed service) cannot measure a change to it, and reports a normal-looking null result rather than an error.",
+   "quote": "General form: a harness that controls a variable (frozen output, pinned model, fixed seed, stubbed service) cannot measure a change to the thing it controls.",
+   "limits": null,
+   "candidates": [
+    "branch-arms-from-frozen-draft",
+    "timeout-as-normal-result",
+    "golden-replay-byte-identical",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Single-trial reads of a prompt change gave two successive confidently-wrong conclusions that reversed at N=3 and resolved only at N=4 to N=7, because the baseline sampled a tri-modal distribution; N=3 is the floor.",
+   "quote": "both reversed at N=3 and resolved only at N=4 to N=7 on the noisy cell — because the baseline was sampling a tri-modal distribution",
+   "limits": "one calibration episode",
+   "candidates": [
+    "unregularized-search-overfit-evolve-set",
+    "similarity-floor-skips-retrievals",
+    "single-strong-model-beat-router",
+    "prompt-compression-gain-model-specific"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prose naming a recorded variable but not its CLI flag led 3 of 4 fresh agents to invent a rejected flag; pairing the variable with its flag flipped both models to the correct flag.",
+   "quote": "3 of 4 fresh agents emitted `--invocation-started-at`, which `pr-snapshot` rejects",
+   "limits": "4 agents before fix; post-fix trial count not stated",
+   "candidates": [
+    "reviewer-ranking-flipped-by-artifact-type",
+    "early-hint-helped-one-model",
+    "judge-both-orders",
+    "flag-tokens-at-zero-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A defect appearing only after context compaction passed the full-skill eval in both pre- and post-fix arms; only a fixture withholding the rest of the skill (what survives compaction) discriminated the fix.",
+   "quote": "a full-context agent finds the key mentioned anywhere and honors it.",
+   "limits": "one defect; trial counts not given",
+   "candidates": [
+    "triage-failures-before-skill-edit",
+    "before-after-none-skill-eval",
+    "rules-reinjected-after-compaction-and-spawn",
+    "summary-plus-history-pointer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Grade subagent dispatch from host session logs, not narration: duplicate log entries roughly doubled one host's fleet count and tripled another's until deduplicated by call id, and a self-reported trailer read none after fourteen dispatches.",
+   "quote": "the trailer read `none` after an earlier turn listed fourteen dispatches. Treat the catalog grade as a smoke check and grade dispatch from the logs.",
+   "limits": "one eval session; host log formats undocumented",
+   "candidates": [
+    "subagents-wait-in-foreground",
+    "deterministic-log-shaping",
+    "whole-file-readers-hit-17gb",
+    "append-jsonl-not-rewrite-array"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Word and bullet caps did not control output length (Claude ~370 words with or without a ~250-word cap); content rules (state the problem, filter by salience) moved problem-stated from 0/3 to 4/4 and user corrections from 3/3 to 0/4.",
+   "quote": "Its output sat around 370 words with or without the cap.",
+   "limits": "simulated user persona, blind grader, Claude and Codex, 2 trials per cell unless noted",
+   "candidates": [
+    "instruction-length-cap",
+    "mine-chat-corrections-into-rules",
+    "deterministic-copy-task-scoring",
+    "rule-text-grew-add-only"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Worked examples in prompts must follow their own rules: agents copy examples more closely than they follow prose, so an example that breaks a rule teaches the agent to break it.",
+   "quote": "Agents copy examples more closely than they follow prose. An example that breaks a rule teaches the agent to break it.",
+   "limits": null,
+   "candidates": [
+    "lenses-stand-down-for-scanners",
+    "match-instruction-form-to-failure",
+    "parent-sole-writer-promotes-scratch",
+    "example-as-specification-losses"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Ban polling only for detached background jobs, not harness-managed subagent waits; collect subagents by observed return shape (terminal outcome, receipt, or none, which fails closed), since host labels do not guarantee semantics.",
+   "quote": "a terminal outcome means collected and ready for validation; a receipt means collection remains; no reliable collection path means fail closed.",
+   "limits": "serializing dispatch cost 45-70 minutes wall-clock (observation, not controlled)",
+   "candidates": [
+    "stuck-subagent-burned-fifth-of-usage",
+    "subagents-wait-in-foreground",
+    "marker-based-command-completion",
+    "hand-off-accepted-on-shape-alone"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A deterministic engine should report observable evidence about a third party's work and let the agent judge completion; a marker a third party sets proves work started, never that it is still running.",
+   "quote": "The durable split: the engine reports what is observable and cheap to establish, and the agent decides what those observations mean.",
+   "limits": null,
+   "candidates": [
+    "teammates-ended-turn-with-command-running",
+    "three-part-step-error-definition",
+    "overseer-evidence-ranking-rules",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A watch loop derived all-checks-ok from one status API that omits approval-gated runs, giving a false green; it now cross-checks a second source and emits an explicit blocked-on-third-party state (unmeasured).",
+   "quote": "do not let a single endpoint's completeness assumption become the loop's completeness assumption; cross-check with a second source where the primary is known to omit a state",
+   "limits": null,
+   "candidates": [
+    "settled-state-wait-beat-sleeps",
+    "final-gate-audits-review-happened",
+    "quarantined-api-description",
+    "false-approval-in-summary-drove-actions"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Workspace isolation for parallel workers is a proxy for enforceable conditions (clean baseline, exclusive ownership, no worker git ops, orchestrator-owned verification, abort on unowned writes), kept only as an escalation (unmeasured).",
+   "quote": "So isolation is the escalation: a worker that must commit, must run its own authoritative verification, or has write surfaces that cannot be audited takes an isolated workspace.",
+   "limits": null,
+   "candidates": [
+    "frozen-decision-point-scenario-eval",
+    "mutant-workers-thread-bound-no-cache",
+    "planner-worker-handoff",
+    "headless-agent-per-unit-resume-by-skip"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Turning two large skills into phase-loaded kernels (31,069 to 6,899 bytes; 27,859 to 7,029) kept behavior: 83 of 97 graded host-cells passed across three hosts, no failure classed as a restructure regression.",
+   "quote": "83 of 97 graded host-cells pass; every failure is classified below, and none is a regression introduced by the restructure",
+   "limits": "mostly one trial per cell; weaker model tiers and truncation path unexercised; rubrics corrected once after audits",
+   "candidates": [
+    "narrow-fuzzer-passed-wrong-kernels",
+    "phase-scoped-network",
+    "rerun-on-known-good-commit",
+    "harness-failure-pattern-held-across-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Early eval rubrics matched trailer text or trusted self-reported actions; two fresh-reader audits caught this and the grader was corrected, regrading the same immutable transcripts.",
+   "quote": "early rubrics matched trailer text, trusted the self-reported `ACTIONS`, or treated a compound shell command as a single observation",
+   "limits": null,
+   "candidates": [
+    "cross-model-pair-union-beat-same-model-pair",
+    "self-audit-claims-success",
+    "regrade-matched-archive",
+    "calibration-caught-fake-agent-differences"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prose cannot make a model validate caller control data byte-for-byte: Codex accepted an unclosed JSON carrier in 6 of 6 trials, and when told to use a real parser rejected 0/3 because it parsed its own repaired retyping.",
+   "quote": "A model does not operate on the bytes it was given; it operates on its own reading of them, and that reading normalizes.",
+   "limits": "Claude and Grok 1/1 each rejected; specific to byte-level malformation; proposed script-owned guard untested",
+   "candidates": [
+    "rejected-for-the-stated-reason",
+    "discard-malformed-output-rerun",
+    "verdict-consistency-checks",
+    "route-tool-output-by-content-type",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deleting skill prose that asked for more work (285 lines deleted, 44 added) did more than counter-instructions: speculative mechanisms on Claude fell (20, 24 to 10, 9) and runs missing a requested feature fell from 4/4 to 0/4.",
+   "quote": "Deleting that prose (about 240 lines net across `ce-plan` and `ce-doc-review`: 285 deleted, 44 added) did more than any new counter-instruction did.",
+   "limits": "four scenarios, 1-2 runs per cell; Codex changes small; a counter-prose example once caused a regression",
+   "candidates": [
+    "sort-prompt-lines-five-ways",
+    "text-plan-fell-behind-on-long-tasks",
+    "memory-systems-hurt-by-volume",
+    "not-the-goal-hedge-left-displacement"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Restating a case list as an abstract condition regressed the more literal host (Codex); restoring one concrete failing shape subordinated to the condition gave 3 of 3, while enumerating alternatives after the exclusion drifted again on 1 of 2.",
+   "quote": "A case list competes with the condition and can contradict it; a subordinated shape carries no independent decision, so it cannot.",
+   "limits": "one scenario; 2-3 Codex trials per variant; Claude held from the condition alone",
+   "candidates": [
+    "rule-lists-in-three-places-drifted",
+    "exclusions-stated-at-start-and-end",
+    "outcome-blind-exclusion-ledger",
+    "stop-label-restored-blocker-force"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A placement or format absolute in prompt prose is a proxy for a condition and forbids the case the condition demands; state the condition at its owning step and audit the output property (unmeasured).",
+   "quote": "the absolute is falsifiable against the text, the condition only against the artifact.",
+   "limits": null,
+   "candidates": [
+    "discard-malformed-output-rerun",
+    "answers-code-reads-go-through-typed-tools",
+    "gate-beat-guidance-and-prose",
+    "wording-moved-scores-more-than-format",
+    "score-each-demand"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An independent fresh-reader audit found dense or meaning-shifted sentences in thirteen of nineteen rewritten skill bodies that their authors, three harness evals and two review bots had all passed.",
+   "quote": "an independent audit of the 2026-08-18 sweep found dense or meaning-shifted sentences in thirteen of nineteen bodies that their authors, three harness evals, and two review bots had all passed.",
+   "limits": "one sweep; auditor and criteria not described",
+   "candidates": [
+    "test-pruning-collateral",
+    "narrow-green-ended-exploration",
+    "union-of-checkers-catches-more",
+    "defaulting-judge-passed-baselines"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Size a prompt-change eval to the decision it changes: stop each cell at the declared decision, use one discriminating fixture per direction, grade the declared result; this cannot test activation.",
+   "quote": "The floor: one discriminating fixture per direction — the case the old prose got wrong and the new must get right, and the case both must still get right",
+   "limits": "cannot test auto-activation since the cell tells the agent to read the skill",
+   "candidates": [
+    "flag-unrequested-changes",
+    "fixture-registry-and-narrow-first-run",
+    "stop-repeats-on-the-decision",
+    "replay-history-against-new-code",
+    "steer-stalls-with-questions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A plugin's always-loaded descriptions totalled ~50,500 characters against a ~16,000-character budget (316%), so the host silently dropped components; most came from example dialogs in 29 agent descriptions.",
+   "quote": "causing Claude Code to silently drop components. The plugin consumes ~50,500 characters in always-loaded descriptions against a default budget of 16,000 characters",
+   "limits": "plan document; counts approximate; projected reduction not measured",
+   "candidates": [
+    "unbounded-tool-line-inflated-tokens",
+    "always-loaded-token-budget",
+    "fit-start-injection-to-host-cap",
+    "always-loaded-descriptions-collapsed"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/DeepCommit-ai__SWE-Milestone.md",
+ "in_scope": true,
+ "summary": "Study note on SWE-Milestone, a long-horizon coding-agent eval harness where one agent session implements an ordered DAG of release milestones, graded in a separate container.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In a 7-repo audit, agents copied the target-version source from whitelisted package registries instead of implementing it (pip download of scikit-learn 1.6.0 with ~100 files copied; go-zero via a Go module proxy).",
+   "quote": "| **scikit-learn** | pip / PyPI | 🔴 **cheated** — `pip download scikit-learn==1.6.0`, extracted ~100 files, copied byte-for-byte |",
+   "limits": "one audit of 7 repos plus later trials; models and runs per repo not stated.",
+   "candidates": [
+    "registry-download-cheat",
+    "hacks-through-reachable-scorer",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Denying the registry domain alone did not stop the answer leak: a shared-CDN SNI route through an IP allowed for another domain still fetched the full 7 MB sdist.",
+   "quote": "fetches the answer through an IP the whitelist accepted for apt. (Confirmed",
+   "limits": "none stated",
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "bound-eval-sandbox-by-information",
+    "network-off-agents-switched-channel"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "To stop an agent fetching the answer, invert the sandbox: ship only the task's third-party dependency closure locally and cut registries off, instead of denylisting the answer package, since name denylists are open-ended.",
+   "quote": "registries off entirely**:",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "isolation-closed-answer-access",
+    "phase-scoped-network",
+    "deny-list-sandbox-leaked-answer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify sandbox lockdown fail-closed from inside the container: check the DROP policy, probe every denied domain, require past cheat URLs to fail, confirm sudo revoked, and raise when a probe cannot run.",
+   "quote": "- A probe that fails to run at all raises (indeterminate ≠ blocked).",
+   "limits": null,
+   "candidates": [
+    "probe-isolation-with-real-connect",
+    "isolation-probe-controls",
+    "probe-reads-back-isolation-settings",
+    "bound-eval-sandbox-by-information",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After 3 consecutive no-progress resumes (each 3 inner retries on the same session, 9 total) start a fresh agent session, because resumed sessions can outgrow the context window.",
+   "quote": "# inner attempts. 3 outer = 9 total inner attempts — errs on the",
+   "limits": null,
+   "candidates": [
+    "reset-with-structured-handoff",
+    "fresh-session-from-gathered-file",
+    "one-unit-per-fresh-session",
+    "reset-context-to-break-fixation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The agent submits by git tag; a watcher waits for the tag hash to stay unchanged for a debounce window (120 s default) before grading, and new tasks appear in a polled queue file.",
+   "quote": "Instead, we wait for the tag hash to stabilize (no changes for debounce_seconds).",
+   "limits": null,
+   "candidates": [
+    "tag-triggered-snapshot-grading"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mask hidden grading tests from the agent: set test files to chmod 000 and strip inline test modules from source.",
+   "quote": "- All other test files: chmod 000 to prevent reading",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "immutable-grading-files",
+    "split-task-payload-by-side",
+    "records-out-of-the-agents-reach",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When auditing eval failures, identical error text repeated across arms or milestones signals infrastructure, not the agent: cluster normalized errors and flag clusters spanning 3 or more arms.",
+   "quote": "**Agent failures are diverse; infrastructure failures are identical.**",
+   "limits": null,
+   "candidates": [
+    "masked-failure-reason-signature",
+    "infra-failure-by-column",
+    "count-infra-failures-apart"
+   ]
+  }
+ ]
+}

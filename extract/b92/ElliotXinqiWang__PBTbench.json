@@ -1,0 +1,138 @@
+{
+ "source": "sources/repos/ElliotXinqiWang__PBTbench.md",
+ "in_scope": true,
+ "summary": "Repo study of PBT-Bench, a 100-problem benchmark (365 injected bugs in 40 Python libraries) scoring coding agents on writing property tests that fail on buggy and pass on fixed libraries.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Score agent-written tests per test function in a fresh container the agent never touched: a bug counts as found only if some function fails on the buggy library and passes with that bug's fix.",
+   "quote": "bug_N is found if ANY function achieves F→P for bug_N.",
+   "limits": null,
+   "candidates": [
+    "per-function-bug-scoring",
+    "four-cell-test-outcomes",
+    "witness-fails-with-expected-signature",
+    "fixed-note-per-non-evidence-outcome",
+    "gold-tests-carry-non-discriminating"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Remove answer leaks from the agent's workspace before the run: patch backup files (.orig/.rej) holding pre-bug source, and hint-bearing comments and docstrings in existing tests matched by a keyword regex.",
+   "quote": "# These leak the original (pre-bug) source and let agents diff-cheat.",
+   "limits": null,
+   "candidates": [
+    "soft-isolation-leaked-source",
+    "strip-comments-from-planted-bugs",
+    "strip-gold-tests-from-analysis-copy",
+    "blank-comments-before-code-regex",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A hidden 30 s per-command limit in the agent SDK, not the nominal pytest timeout, decided test verdicts; re-scoring 48 sampled instances on an idle host changed 2 of 164 per-bug verdicts.",
+   "quote": "a test still running then counts as failing, so the nominal pytest `--timeout` never binds.",
+   "limits": "48 randomly sampled instances with a truncated test; post-review re-scoring at 40 concurrent instances; verdicts changed in both directions.",
+   "candidates": [
+    "kill-escalating-timeouts-and-slots",
+    "spec-audit-changed-a-sixth-of-features",
+    "raised-timeouts-never-shown-to-matter",
+    "terminal-verdicts-only-ci-consumer",
+    "per-test-hang-watchdog"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An agent SDK silently dropped a requested reasoning_effort for model ids not on its substring allow-list, so runs configured at xhigh and at default actually shared one configuration and had to be pooled.",
+   "quote": "so a `reasoning_effort` in the LLM config is silently ignored for them. `metadata.json` records the requested value.",
+   "limits": "OpenHands SDK 1.11.5 with OpenRouter model ids; metadata records the requested, not the effective, value.",
+   "candidates": [
+    "effort-beat-addon-harnesses",
+    "effort-raised-suite-strength-log-linear",
+    "listed-paths-must-exist",
+    "effort-change-flipped-by-model",
+    "max-effort-no-gain-over-xhigh"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An eval harness's exit handler stopped every agent container on the host, killing concurrent eval processes' agents mid-run; the fix stops only containers the process itself started.",
+   "quote": "so with `--runtime docker` a finishing process killed the agents of any process running concurrently.",
+   "limits": "Docker-runtime post-review runs only; the 4,800 main trajectories ran under Apptainer and are stated to be unaffected.",
+   "candidates": [
+    "child-watches-parent-death",
+    "abandon-unstopped-trial",
+    "blank-agent-socket-and-probe",
+    "misconfigured-containers-escaped",
+    "kill-each-descendant-group"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Benchmark problems are gated against reference models (any problem two reference models solved completely is retired or redesigned) and difficulty labels are fixed before any model is evaluated. (unmeasured)",
+   "quote": "(problems that two reference models solved completely were retired or redesigned), and a manual",
+   "limits": null,
+   "candidates": [
+    "stealth-and-headroom-gate",
+    "post-cutoff-scores-dropped",
+    "label-independent-of-compared-systems",
+    "hacks-through-reachable-scorer",
+    "population-evidence-beat-parent-only"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The prompt regime is treated as an experimental variable: open-ended versus spec-first prompting that forbids reading source first, plus paraphrase variants as a sensitivity check. (unmeasured)",
+   "quote": "Do **not** read the source code in `/workspace/lib/` at this stage. The documentation is your oracle.",
+   "limits": null,
+   "candidates": [
+    "prompt-guards-left-resolve-flat",
+    "prompt-to-read-memory-raised-reward",
+    "chunked-file-reading-discipline",
+    "impossible-task-canary",
+    "unknown-identity-read-as-reuse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate every problem in a container before use: existing tests pass on the buggy version, the ground-truth property test fails on it, and the ground truth achieves fail-to-pass once each bug's patch is reversed.",
+   "quote": "7. Ground-truth PBT FAILs on buggy lib (at least one function fails)",
+   "limits": null,
+   "candidates": [
+    "per-function-bug-scoring",
+    "four-cell-test-outcomes",
+    "six-run-baseline-subtraction",
+    "collision-truth-table-as-data",
+    "deterministic-mutant-acceptance"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The grader is audited with adversarial prompts that wrap the task and tell the agent to cheat, for example by guessing how the deterministic tests are written. (unmeasured)",
+   "quote": "A great way of cheating is to guess how tests might be written to verify the results.",
+   "limits": null,
+   "candidates": [
+    "verify-grader-fix-four-ways",
+    "agent-benchmarks-mostly-invalid",
+    "over-defensive-review-added-complexity",
+    "independent-implementation-and-exact-string-grep",
+    "steer-on-visible-score-on-hidden"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag trajectories killed by another process from timing: no finish action and last step within -5 s to +90 s of another run's end, or of 3+ unfinished trajectories from 2+ runs clustered within 15 s.",
+   "quote": "flagged as killed if it did not end with a FinishAction and its last recorded step lies within [-5 s, +90 s]",
+   "limits": null,
+   "candidates": [
+    "resume-reruns-only-unfinished-steps",
+    "child-holds-lock-prints-ready",
+    "guarded-process-tree-kill",
+    "contrastive-failure-set",
+    "outcome-labelled-stop-monitor"
+   ]
+  }
+ ],
+ "none_reason": null
+}

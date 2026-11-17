@@ -1,0 +1,85 @@
+{
+ "source": "sources/repos/HarminChee__WitnessGym.md",
+ "in_scope": true,
+ "summary": "Repo study of WitnessGym, a benchmark code release where coding agents write executable bug witnesses, verified differentially on clean vs buggy copies; no scores released.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Verify an agent-written test differentially: copy changed tests into fresh clean and buggy copies; accept only if both build, clean passes, and buggy fails with the configured exit code and failure regex.",
+   "quote": "Build first; a nonzero build or infrastructure outcome is never a witness.",
+   "limits": null,
+   "candidates": [
+    "witness-fails-with-expected-signature",
+    "four-cell-test-outcomes",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit the agent's write scope by snapshotting before and after: reject empty diffs, paths outside allowed roots, deleted tests, and any mutation of the input repositories.",
+   "quote": "Deleting tests is not an acceptable witness",
+   "limits": null,
+   "candidates": [
+    "audit-file-tree-after-run",
+    "flag-unrequested-changes",
+    "test-writer-tool-refuses-outside-test-dirs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent-built benchmark variants are gated by an oracle: injection gets a bounded attempt budget, each transformation one attempt, kept only if the target failure still reproduces; rejected stages are recorded, never claimed.",
+   "quote": "A rejected transformation is recorded, never silently claimed as applied.",
+   "limits": "Preservation of the configured witness only, not a proof of full semantic equivalence.",
+   "candidates": [
+    "fail-to-pass-validates-synthetic-bug",
+    "planted-defects-cite-real-failures",
+    "rerun-matches-recorded-exit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the agent subprocess with a minimal environment plus an explicit allowlist of variable names, a timeout, a 10 MiB output cap and process-group kill; build/test processes do not get the allowlist.",
+   "quote": "The agent process receives a minimal environment plus the explicitly allowed names; the build/test processes do not receive that allowlist.",
+   "limits": null,
+   "candidates": [
+    "agent-inherits-ambient-capabilities",
+    "group-leader-tree-kill",
+    "one-stop-path-escalates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify verification outcomes from exit code and log markers into TIMEOUT, HARNESS_FAIL, NO_TESTS, PASS, COMPILE_ERROR, TEST_FAILURE or OTHER_FAIL, so only semantic test failures count as triggering the bug.",
+   "quote": "the failure is a semantic test failure rather than a compile or harness failure",
+   "limits": null,
+   "candidates": [
+    "exit-status-not-stderr-text",
+    "exit-code-precedence-over-parsed-results",
+    "repair-prompt-per-failure-type"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "System prompt guards against unearned success claims: require a non-empty git diff, cap reproduction runs at 3, and emit final JSON reflecting the actual repository state, not an intended one.",
+   "quote": "Do not claim success based on a hypothetical edit. Only report changes that are present in the repository at the end of the session.",
+   "limits": "Prompt-level instruction only; unmeasured.",
+   "candidates": [
+    "false-done-claims-all-success",
+    "final-report-claims-compliance",
+    "claims-open-until-rescan"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Evaluation withholds the reference witness and oracle regex from the agent and varies only whether an execution-context trace is supplied (NoEC vs WithEC), with verification fixed (unmeasured).",
+   "quote": "Evaluation requests do not include the hidden witness or the oracle regex.",
+   "limits": null,
+   "candidates": [
+    "reference-executable-raised-validity-only",
+    "locate-mutations-on-fix-trace",
+    "spec-raised-monitor-recall"
+   ]
+  }
+ ],
+ "none_reason": null
+}

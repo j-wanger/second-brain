@@ -1,0 +1,162 @@
+{
+ "source": "sources/repos/ControllableModel__SWE-Skills-Bench.md",
+ "in_scope": true,
+ "summary": "Study note on SWE-Skills-Bench, a paired benchmark running coding-agent CLIs with and without a curated SKILL.md on real repos, scored by hidden tests, plus its infra-clean validity gate.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Injecting a matched SKILL.md gave no systematic gain: across 4 agent x model configurations of 980 skill-requirement pairs each, paired deltas ranged from -0.29 to +0.76 pp, all within +/-1pp.",
+   "quote": "All four configurations fall within +/-1pp. **Injecting the skill gives no systematic gain.**",
+   "limits": "one run per cell; skill invoked explicitly by slash command, not discovered; requirements and hidden tests LLM-generated from each SKILL.md; timeouts scored 0; small/cheap models only; near-zero mean averages large two-signed per-cell effects.",
+   "candidates": [
+    "forced-skills-rarely-move-pass-rate",
+    "no-skills-beat-skills-untrained"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Per-cell skill effects were large and two-signed within one skill: add-uint-support moved +75.00 pp on one requirement and -63.10 pp on another (Claude Code x Haiku); most cells showed 0.00 change.",
+   "quote": "add-uint-support,batch8,86.80,23.70,-63.10",
+   "limits": "single trial per cell, so run variance and skill effect are not separated; rows picked by the note author from one configuration, not an author-reported statistic.",
+   "candidates": [
+    "forced-skills-rarely-move-pass-rate",
+    "skill-effect-flips-across-harnesses",
+    "half-followed-skill-worse-than-none",
+    "report-repeat-success"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent eval score is valid only if the harness did not fail: infrastructure errors yield a score of 0 indistinguishable from model failure, so they must be detected, excluded and re-run, never counted.",
+   "quote": "A cell's result is only valid if ZERO infra errors occurred during the run.",
+   "limits": null,
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "count-infra-failures-apart",
+    "named-infra-failure-classes",
+    "tri-state-gate-result",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "One infra-error classifier: regexes over the head of the agent log and eval output, restricted to an allowlist of required binaries to avoid false refusals; timeouts are counted as failures, not re-run.",
+   "quote": "NOTE 'timeout' is deliberately NOT an infra class: by project policy a run that",
+   "limits": null,
+   "candidates": [
+    "named-infra-failure-classes",
+    "zero-graded-tests-is-grading-failure",
+    "suite-run-three-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An audit found 63 cells where the skill slash command failed to resolve, the agent did no work, and the run scored a fake near-0; redirecting stdin from /dev/null made skill resolution reliable (5/5 vs flaky).",
+   "quote": "# resolves reliably (verified 5/5 vs flaky). Essential for skill_mode=one.",
+   "limits": "5 trials for the stdin fix; audit count from one date (2026-07-26); scores were superseded by re-runs.",
+   "candidates": [
+    "infra-deaths-scored-as-zero",
+    "silent-instrument-errors",
+    "zero-graded-tests-is-grading-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "During a sweep, scan the newest transcripts for red flags (unknown slash command, zero assistant turns, no tool calls, API errors, all-empty responses) to separate healthy runs from garbage.",
+   "quote": "- NO-TOOLS    : >0 turns but never called a tool -> likely chatter / no real work",
+   "limits": null,
+   "candidates": [
+    "run-health-rates-beside-resolve",
+    "trajectory-span-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate benchmark tasks from the skill document under a rule not to leak its methods, and generate hidden tests that execute code and validate each acceptance criterion rather than keyword-match.",
+   "quote": "4. **Do not restate or leak** SKILL.md methods, step-by-step guidance, best practices, or implementation patterns.",
+   "limits": null,
+   "candidates": [
+    "spec-and-tests-cover-each-other",
+    "more-hidden-tests-fewer-spurious-passes",
+    "canary-isolation-calibration"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Headless agent runs prepend a fixed instruction forbidding plans or clarifying questions and demanding direct file edits; skill names that collide with built-in commands are installed under an alias.",
+   "quote": "\"Do NOT output a design plan or ask clarifying questions.\\n\"",
+   "limits": null,
+   "candidates": [
+    "agents-rarely-ask-unprompted",
+    "headless-agent-per-unit-resume-by-skip",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Matching a bare \"rate limit\" marker anywhere in the agent log falsely killed 10/17 completed runs in one sweep, because tasks were about rate limiting; only specific quota phrases are matched now.",
+   "quote": "# summaries and were falsely killed (2026-07-24 gf5: 10/17 cells).",
+   "limits": "one sweep on one date (2026-07-24); reported only in a code comment.",
+   "candidates": [
+    "term-list-narrowed-after-false-positives",
+    "lenient-matchers-passed-empty-answers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harness failures hit the skill arm almost exclusively and so biased the with/without-skill comparison: 63 silently scored unknown-command cells flipped the Claude one-vs-none verdict.",
+   "quote": "# were silently scored ~0 and flipped the claude one-vs-none verdict.)",
+   "limits": "verdict flip stated in a code comment without before/after numbers; arm split is the note author's tally of the refused-report list (one row is mode=none); refused reports were re-run.",
+   "candidates": [
+    "infra-deaths-scored-as-zero",
+    "count-infra-failures-apart",
+    "require-the-arm-fired"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put a logging proxy between the agent CLI and the model API that records each request's system prompt, messages and tools, to verify what context the CLI actually sends, such as whether a skill was injected.",
+   "quote": "Sits between Claude Code CLI and api.anthropic.com. Logs each outbound",
+   "limits": null,
+   "candidates": [
+    "request-capture-exposure-check",
+    "exposure-proof-before-adoption",
+    "model-call-bridge-logs-every-call"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate context for a skill A/B: the agent gets a benchmark template config instead of the user's own, only the one bound skill (or none) is copied in, and any .claude directories in the task repo are deleted.",
+   "quote": "# Remove any residual .claude directories in the workspace repo",
+   "limits": null,
+   "candidates": [
+    "explicit-context-per-arm",
+    "canary-isolation-calibration",
+    "contamination-evidence-tiers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When an agent CLI runs a self-hosted model it does not know, declare the context window (default 262144) and output cap (default 32000) explicitly, since without them the CLI cannot trigger auto-compaction.",
+   "quote": "#                explicitly or codex can't trigger auto-compaction for unknown model slugs.",
+   "limits": null,
+   "candidates": [
+    "memory-pressure-warning",
+    "compaction-alone-failed-long-build"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "LLM-generated hidden tests drift back to keyword checks despite a prompt forbidding it: a sampled test checks the agent's work mostly by substrings in source text. (unmeasured)",
+   "quote": "Boundary conditions and error handling must also be validated (e.g., correct behavior when required fields are missing). Simple keyword matching is not acceptable.",
+   "limits": null,
+   "candidates": [
+    "generated-tests-mostly-structural",
+    "junk-test-patterns",
+    "test-writing-evidence-rules",
+    "checker-sees-intent-not-code",
+    "measure-checker-on-a-panel"
+   ]
+  }
+ ]
+}

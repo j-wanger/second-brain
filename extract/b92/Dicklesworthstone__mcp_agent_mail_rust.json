@@ -1,0 +1,307 @@
+{
+ "source": "sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md",
+ "in_scope": true,
+ "summary": "Repo study of an MCP server that lets several coding agents coordinate through addressed threaded mail, advisory file leases and a decision-theoretic supervisor, with SQLite live state and a Git audit archive.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Coordinate multiple agents with addressed, threaded messages instead of broadcast or shared chat; agents given broadcast overuse it, and reply-all traffic wastes every agent's context.",
+   "quote": "Given the option, many agents will overuse broadcast-style messaging. That is the equivalent of default reply-all in email: lots of irrelevant noise and wasted context.",
+   "limits": null,
+   "candidates": [
+    "ack-required-thread-messages",
+    "peer-messages-read-too-late",
+    "file-reservation-leases",
+    "no-log-no-traffic",
+    "mask-tools-not-remove"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a broadcast parameter only for schema compatibility and reject broadcast=true with an error that tells the agent to address recipients explicitly.",
+   "quote": "broadcast=true is intentionally unsupported to prevent agent spam. Address agents explicitly and omit the broadcast flag.",
+   "limits": null,
+   "candidates": [
+    "test-only-claimed-properties",
+    "self-review-recovered-none",
+    "verdict-consistency-checks",
+    "merge-lessons-keep-exact-names",
+    "unrelated-error-flipped-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use advisory file leases rather than locks: agents reserve path globs with a TTL of at least 60 seconds, overlaps are reported as conflicts not waited on, and a pre-commit hook blocks commits on files another agent holds.",
+   "quote": "Agents can temporarily claim files while they work, reservations expire automatically, and stale claims can be reclaimed. That makes the system robust to crashed or reset agents; hard locks would not.",
+   "limits": null,
+   "candidates": [
+    "file-reservation-leases",
+    "claim-task-by-lock-commit",
+    "diff-blind-to-new-files",
+    "dispatch-hook-nudges-lean-subagent",
+    "commit-hook-fails-with-prompt"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Design multi-agent coordination for agent death: identities are semi-persistent and may vanish at any time, with no coordinator agent whose loss breaks the system.",
+   "quote": "Agents die all the time: context windows overflow, sessions crash, memory gets wiped. Any agent can vanish without breaking the system. No ringleader agents, no single points of failure.",
+   "limits": null,
+   "candidates": [
+    "rules-with-owner-only-exit-never-retire",
+    "score-final-state",
+    "rule-gated-fitness",
+    "scaffold-self-improvement-varies-by-task",
+    "system-prompt-cut-no-measurable-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write tool descriptions as structured manuals with semantics, parameters, edge cases, a Do/Don't list and examples, including where to discover valid argument values such as agent names.",
+   "quote": "Agent names are NOT the same as program names or user names.",
+   "limits": null,
+   "candidates": [
+    "lift-shared-slot-rules-to-global",
+    "five-pattern-tool-descriptions",
+    "typed-failure-classes-to-reflector",
+    "scope-check-on-diff-at-stop",
+    "few-canonical-examples-over-edge-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give mutating tools an optional idempotency key: a retry with the same key and arguments replays the original result without a second write; the same key with different arguments returns a conflict error.",
+   "quote": "Reusing the key with different arguments returns",
+   "limits": null,
+   "candidates": [
+    "request-id-idempotent-retry",
+    "confirm-failure-by-fingerprint",
+    "validate-tool-args-return-errors",
+    "precondition-reraise-filter",
+    "rename-retry-destination-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score each agent's health from weighted behaviour metrics (ack discipline 30%, reservation discipline 25%, others 15%); metrics with no evidence are dropped and the remaining weights renormalised instead of scoring zero.",
+   "quote": "| Reservation discipline | 25% |",
+   "limits": null,
+   "candidates": [
+    "score-zero-over-cost-cap",
+    "weights-change-only-printed-score",
+    "paper-gamma-score-code-plain-mean",
+    "uniform-plus-softmax-parent-pick",
+    "benchmark-filter-excluded-test-fixes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Coordination messages are kept out of agents' context windows: stored in a per-project Git archive and pulled on demand through read-only resources and inbox tools. (unmeasured)",
+   "quote": "Messages stored in per-project Git archive, not consuming agent context windows",
+   "limits": null,
+   "candidates": [
+    "ack-required-thread-messages",
+    "rebuildable-db-from-file-archive",
+    "deliver-messages-when-agent-idle",
+    "deleted-context-file-left-in-git-head",
+    "records-outside-source-keyed-by-commit"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Macro tools bundling several calls are recommended for speed and for smaller models, granular tools for control. (unmeasured)",
+   "quote": "**Prefer macros when you want speed** or are on a smaller model",
+   "limits": null,
+   "candidates": [
+    "small-model-for-narrow-helpers",
+    "hide-later-calls-when-scoring",
+    "code-graph-agent-cheaper-but-less-accurate",
+    "improve-scaffold-before-weights",
+    "more-code-solves-more"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stress tests of a multi-agent mail server: 30-agent pipeline 150/150 success, p99 6.8s; 60 threads on a pool of 15 completed 600/600 with 0 timeouts; commit coalescing turned 100 writes into 11 commits (9.1x).",
+   "quote": "| 30-agent message pipeline | PASS | 150/150 success, p99=6.8s, 0 errors |",
+   "limits": "retained results from the original stress campaign, not a verdict for the current release or every workload; heavy stress tests are marked #[ignore] and run explicitly.",
+   "candidates": [
+    "reservations-slowed-at-sixty-agents",
+    "forced-semantic-tool-hurt",
+    "retrieval-diagnostics-diverge-from-success",
+    "score-pool-and-delivered-apart",
+    "three-phase-undoable-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A supervisor chooses interventions on other agents by expected-loss minimisation over a posterior on their state; releasing a live agent's leases costs 100 versus 1 for a dead one, and each decision logs the runner-up's loss.",
+   "quote": "It uses expected-loss decision theory (not hardcoded rules) for",
+   "limits": null,
+   "candidates": [
+    "dynamic-use-edges-for-dead-code",
+    "agent-search-lead-was-photo-captions",
+    "proactive-agents-over-act",
+    "file-reservation-leases",
+    "fixed-reproduce-step-overfit-less"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a supervisor's routine liveness checks out of the monitored agents' mailboxes; only actionable conflict notices go through a bounded delivery budget, so monitoring does not become context noise.",
+   "quote": "Only actionable conflict notifications use this delivery budget/cache.",
+   "limits": null,
+   "candidates": [
+    "review-remerge-diff",
+    "actionability-classifier-before-fix",
+    "per-file-context-budgets",
+    "conflicting-checks-drove-repair-loop",
+    "agents-md-delivery-flat"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Missing evidence never licenses a destructive action: an agent absent from a bounded roster snapshot is not treated as dead, and evidence lost to buffer pressure makes an outcome inconclusive, not successful.",
+   "quote": "absence (including truncation by the population limit)",
+   "limits": null,
+   "candidates": [
+    "count-dropped-trace-events",
+    "snapshot-before-destructive-action",
+    "default-fail-evidence-verifier",
+    "correction-pressure",
+    "evidence-state-caps-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Risk-tier supervisor actions for exploration: advisories explored on 10% of ticks, probes 5%, reservation release never; adapted policy rolls back to the incumbent on regret, calibration, regime or contamination triggers.",
+   "quote": "Self::HighRisk => 0.0,    // never explore",
+   "limits": "core-crate library; no server call site found.",
+   "candidates": [
+    "probe-reads-back-isolation-settings",
+    "defect-risk-calibration",
+    "shadow-challenger-on-disagreements",
+    "explore-then-commit-edits",
+    "lexicographic-strategy-adoption"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A supervisor that learns from agent behaviour treats agents as possibly strategic: spoofed keep-alives and acks without activity count as contamination; one agent may supply at most 20% of a stratum's evidence weight.",
+   "quote": "Performative acknowledgements | Ack without corresponding activity",
+   "limits": "core-crate library; no server call site found.",
+   "candidates": [
+    "behavior-features-carry-outcome-signal",
+    "paired-leaked-control-split",
+    "goal-names-outcome-evidence-threshold",
+    "egress-log-as-isolation-evidence",
+    "count-cheaply-capture-near-cap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label a supervisor's intervention outcomes from execution results, not intent, and censor rather than guess when attribution is ambiguous; a release succeeded only if the released agent was in fact dead.",
+   "quote": "1. **Execution truth, not intent**: Labels consume actual execution results",
+   "limits": null,
+   "candidates": [
+    "strict-majority-split-is-ambiguous",
+    "pickaxe-label-dead-candidates",
+    "session-outcome-label",
+    "counterfactual-rerun-attribution",
+    "no-pass-without-deciding-fact"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Escalate interventions advisory, then probe, then release, with cooldowns and repeat suppression; the high-risk release is never repeated per agent per regime and requires several independent evidence sources.",
+   "quote": "Requires multiple independent evidence sources",
+   "limits": "core-crate library; no server call site found.",
+   "candidates": [
+    "retry-budget-then-escalate",
+    "report-repeat-success",
+    "correction-pressure",
+    "nag-then-stop-on-repeated-call",
+    "forked-recall-probe"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before promoting a new supervisor policy, replay it read-only against historical decision records, reporting same versus changed actions and loss deltas without fabricating counterfactual outcomes.",
+   "quote": "- Counterfactual outcomes are not fabricated. The report carries observed",
+   "limits": null,
+   "candidates": [
+    "replay-cases-where-changed-skills-fired",
+    "replay-with-runs-before-cutoff",
+    "replay-history-against-new-code",
+    "prose-rule-moved-nothing",
+    "hiding-explored-outcomes-hurt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test the supervisor on a deterministic synthetic scenario corpus (silent, flaky, spoofed-liveness, drift, restart agents) replayed without live LLMs, wall-clock reads or randomness.",
+   "quote": "can be replayed deterministically without live LLMs or nondeterministic",
+   "limits": null,
+   "candidates": [
+    "watchdog-on-child-cpu",
+    "inject-clock-and-seed-from-history",
+    "llm-monitor-overhead",
+    "agent-prs-overlap-and-conflict",
+    "faster-search-barely-moved-wall-clock"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Supervisor learning signals are recorded as a side channel on tool dispatch and never change a tool's result; a shadow mode emits metrics without writing. (unmeasured)",
+   "quote": "These are side-channel observations only: tool success is not coupled to ATC persistence.",
+   "limits": null,
+   "candidates": [
+    "side-effect-call-diff-hard-fail",
+    "shadow-mode-stopping-rule",
+    "replay-with-runs-before-cutoff",
+    "shadow-then-rollback",
+    "shadow-mount-hides-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bind identity to the MCP session so it can act as agents it created without a registration token in the model-visible transcript, and refuse acting as another agent without that agent's token.",
+   "quote": "identities it established, so it can act as them without a registration",
+   "limits": null,
+   "candidates": [
+    "handover-transcript-since-compaction",
+    "session-id-commit-trailer",
+    "agents-patch-own-fix-errors",
+    "reread-before-each-write",
+    "view-before-patch-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Summarise threads for agents with a heuristic summary refined by an LLM on bounded input (15 messages, 800 chars each, 8 threads); heuristic action items are appended after the LLM key points, capped at 10.",
+   "quote": "pub const MAX_MESSAGES_FOR_LLM: usize = 15;",
+   "limits": null,
+   "candidates": [
+    "summarizer-saw-capped-tool-results",
+    "capped-input-recovery-record",
+    "compaction-reinjects-user-messages",
+    "rule-registry-reappended-after-summary",
+    "untrusted-input-cannot-choose-actions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each agent sets a contact policy (open, auto, contacts_only, block_all) gating who may message it; others must request contact first, so agents control what enters their inbox.",
+   "quote": "pub const VALID_CONTACT_POLICIES: &[&str] = &[\"open\", \"auto\", \"contacts_only\", \"block_all\"];",
+   "limits": null,
+   "candidates": [
+    "pr-under-prompter-identity",
+    "peer-messages-read-too-late",
+    "show-machine-fix-to-who-acts",
+    "pointer-line-to-tool-help",
+    "agents-tamper-with-own-traces"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,48 @@
+{
+ "source": "sources/repos/DataDog__dd-trace-js.md",
+ "in_scope": true,
+ "summary": "Study note on Datadog's Node.js tracer: LLM-observability instrumentation for agent SDKs, a record/replay harness for LLM tests, and agent-facing repo instructions and skills.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Trace agent runs by merging tracer callbacks into the agent SDK's own lifecycle hooks (pre/post tool use, tool failure, subagent start/stop) instead of reconstructing tool lifecycles by rescanning the event stream.",
+   "quote": "The `hook-indexed` variant models the hook-first approach: SDK hooks provide the",
+   "limits": null,
+   "candidates": [
+    "status-signals-labelled-by-source"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replay recorded provider HTTP through a proxy for LLM and agent tests; cassette names hash the request, and normalizers strip nondeterministic agent text (system reminders, ids, usage) so replay matches.",
+   "quote": "A body that carries a request id, a timestamp, a version string, or generated agent text will not",
+   "limits": null,
+   "candidates": [
+    "replay-recorded-model-run",
+    "record-activities-replay-orchestration"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent instructions require named evidence before calling a failure flaky, pre-existing or unrelated, forbid weakening assertions or raising timeouts, and require reporting the commands actually run. (unmeasured)",
+   "quote": "A passing rerun by itself is evidence of nondeterminism, not proof that the current change is unrelated.",
+   "limits": null,
+   "candidates": [
+    "flaky-mark-earned-by-counted-evidence",
+    "record-first-failure-before-retry",
+    "same-commit-group-flake-label",
+    "flaky-results-mislead-agents"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "One skill set is exposed to several agent harnesses through symlinks, with the per-harness instruction file a one-line pointer to a shared AGENTS.md that routes task types to skills. (unmeasured)",
+   "quote": "Load the relevant repository skill when the task matches:",
+   "limits": null,
+   "candidates": [
+    "skill-effect-flips-across-harnesses",
+    "acting-tool-refreshes-its-rule-block"
+   ]
+  }
+ ]
+}
