@@ -166,3 +166,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study (starting harness)
 - 2026-11-17 b97: task-matched-control-reversed-marker (evidence+) attached from open-agent-harness; statement unchanged
 - 2026-11-17 b100: refined with the OpenHands benchmarks repo study; statement unchanged
+- 2026-11-17 f-b95: frozen-outcome-predictions detached (verifier b95, log 13972): it scores no ladder; statement unchanged

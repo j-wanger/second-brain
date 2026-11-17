@@ -79,3 +79,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-17 b94: refined with the OpenSWE repo note; statement unchanged
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
 - 2026-11-17 b99: refined with the CodeTracer repo study; statement unchanged
+- 2026-11-17 f-b96: learner-built-tool-hurt-acting-agent changed from evidence+ to evidence- (verifier b96, log 14033); the statement does not assert tools beat prose, so no rewording proposed

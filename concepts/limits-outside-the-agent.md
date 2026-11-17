@@ -160,3 +160,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b97: review-loop-ends-on-repeat-class (technique) attached from open-agent-harness; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands QA plugin; statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-17 f-b96: learner-cannot-loosen-own-limits detached (verifier b96, log 14029): not a spend or stop limit; statement unchanged

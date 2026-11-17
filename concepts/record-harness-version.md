@@ -46,7 +46,6 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - sources/repos/BerriAI__litellm.md: each classifier preset keeps its worked examples in full, since a reported accuracy describes that exact text; tuning one preset must not edit another (unmeasured)
 - sources/repos/EveryInc__compound-engineering-plugin.md: a run's model identity counts as verified only by a serving-side receipt, never the request parameters or the model's own text; outputs without one are labelled requested-but-unverified (unmeasured)
 - sources/repos/FailproofAI__failproofai.md: every audit run stores the exact agent-contract snapshot it judged against, so editing the contract never rewrites the basis of earlier findings (unmeasured)
-- sources/repos/JinyiHan99__Skill-Use-Bench.md: the runner image disables the harness's bundled skills so they cannot enter the trace and confound a single-skill measurement
 
 - sources/repos/HarnessTax__HarnessTax.github.io.md: the post concludes model evaluations should compare one model's cost and success across common harnesses, and treat harness complexity as an empirical trade-off (unmeasured)
 - sources/repos/OpenAutoCoder__live-swe-agent.md: the README argues vendors' own engineered scaffolds confound model and scaffold, so models should be compared in one open minimal scaffold (unmeasured)
@@ -163,3 +162,6 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b98: perf-harness-doubled-expert-matches (evidence+) attached from the PerfAgent repo; statement unchanged
 - 2026-11-17 b100: refined with the Live-SWE-agent repo study; statement unchanged
 - 2026-11-17 b101: planning-skill-effect-differs-by-runner (evidence+) attached from the planning-with-files repo; statement unchanged
+- 2026-11-17 f-b95: harness-only-evolution-frozen-small-model (evidence+) attached (verifier b95, log 13956): harness-only changes moved a frozen model's success by up to 79 points
+- 2026-11-17 f-b96: skill-use-low-even-when-loaded dropped (verifier b96, log 14084), a duplicate of skill-use-rank-flips-by-harness; statement unchanged
+- 2026-11-17 f-b96: Skill-Use-Bench bundled-skills line removed (verifier b96, log 14093): disabling bundled skills records no version; held as a Sources line on explicit-context-per-arm; statement unchanged

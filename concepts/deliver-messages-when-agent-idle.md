@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: work-split-across-agents, role: primary}
 relations:
+  - {to: busy-agent-input-steered-or-queued, type: contrasts, why: "that one also steers input into the running turn at a safe point; this one holds every message until the agent is idle"}
   - {to: single-writer-agents, type: overlaps, why: "shared: several agents working at once must not disrupt each other's work; differs: that one limits who changes the work, this one when messages between agents arrive"}
 ---
 When agents running at once can message each other, hold a message for a busy agent and deliver it as one batch once it is idle, so agents do not interrupt each other mid-task.
@@ -27,3 +28,4 @@ When agents running at once can message each other, hold a message for a busy ag
 - 2026-11-17 b85: refined with cmux; statement unchanged
 - 2026-11-17 b97: steer-or-queue-never-drop (technique) attached from ccpocket; statement unchanged
 - 2026-11-17 b101: refined with the agent-orchestrator chat queue; statement unchanged
+- 2026-11-17 f-b97: steer-or-queue-never-drop detached (verifier b97, log 14120): mid-turn steering is the opposite of this idea; it now sits on busy-agent-input-steered-or-queued, with a contrasts relation; statement unchanged

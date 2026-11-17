@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations:
+  - {to: better-contract-over-more-reasoning, type: overlaps, why: "shared: fix a shortfall by the form of the instruction; differs: that one names what to give (output contract, verification step, grounding rules) in place of more reasoning"}
   - {to: restraint-needs-a-missing-permission, type: contrasts, why: "here a text ban held a discrete action, while that idea finds text barely moves restraint that undoes work; both say the form of a rule, not only its content, decides whether it holds"}
 ---
 Pick an instruction's form by the failure it targets: a ban for a discrete action, a recipe for a wrong output shape, a required slot for an omission. A ban on a shape problem can do worse than no guidance.
@@ -29,3 +30,4 @@ Pick an instruction's form by the failure it targets: a ban for a discrete actio
 - 2026-11-17 f-b89: verifier b89 (missed item): Implementations line from the litellm repo note's examples-over-rules half, which b89 dropped; statement unchanged
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands agent-creator skill; statement unchanged
+- 2026-11-17 f-b97: overlaps relation added to the new idea better-contract-over-more-reasoning (verifier b97, missed item 24); statement unchanged

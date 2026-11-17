@@ -1,0 +1,17 @@
+---
+name: Input sent to a busy agent is steered or queued, never dropped
+aliases: [steer or queue, mid-turn input delivery]
+kind: pattern
+parent: null
+hubs:
+  - {hub: work-split-across-agents, role: primary}
+relations:
+  - {to: deliver-messages-when-agent-idle, type: contrasts, why: "that one holds every message until the agent is idle; this one also allows steering input into the running turn at a safe point"}
+---
+Input sent to an agent while it works is either steered into the running turn at a safe point or queued for after the turn, and never dropped, even when a steer fails.
+
+## Implementations
+- sources/repos/K9i-0__ccpocket.md: source of the steer-or-queue-never-drop technique; no separate instance
+
+## History
+- 2026-11-17 f-b97: created (verifier b97, log 14120): steering input into the running turn is what deliver-messages-when-agent-idle forbids, so steer-or-queue-never-drop could not be its technique; new idea under work-split-across-agents with a contrasts relation

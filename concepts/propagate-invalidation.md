@@ -1,11 +1,12 @@
 ---
 name: A change can make dependent facts stale too
-aliases: [indirect invalidation, implicit conflict Type II, unknown-current status]
+aliases: [indirect invalidation, implicit conflict Type II, unknown-current status, inherited evidence, carry checks forward]
 kind: pattern
 parent: drop-stale-before-exposure
 hubs:
   - {hub: stale-or-conflicting-facts, role: primary}
-relations: []
+relations:
+  - {to: bind-check-to-hash, type: contrasts, why: "that idea voids a result on any write in between; this one invalidates only what depends on the change, so a result can carry across an unrelated change"}
 ---
 A change or deletion can invalidate what depends on it: an injury changes the commute; a deleted fact survives in summaries built from it. Record dependencies; mark dependents stale, or unknown when nothing replaces them.
 
@@ -17,6 +18,7 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - notes/items/gh-newren-git-filter-repo.md: rewriting public history does not delete a leaked value: forks, clones, pull refs and cached pages keep old objects, so only rotating a credential fixes it (unmeasured)
 - notes/items/arxiv-org-abs-2608-00808.md: Ledger records each file read with the change counters at read time; a later edit marks that observation possibly stale or no claim, so the agent stops acting on contents an edit made stale
 - notes/items/arxiv-org-abs-2608-06153.md: GSE argues that a per-trace skill update can break assumptions other skills rely on, so it keeps dependency edges and updates a changed skill's neighbours (unmeasured)
+- sources/repos/HKUDS__nanobot.md: reruns checks whose assumptions changed; carries the rest with diff, contract and reason, labelled inherited (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from STALE as a child of drop-stale-before-exposure
@@ -34,3 +36,4 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - 2026-11-16 b54: refined with Ledger; state-view-rebuilt-each-step (technique) and execution-state-layer-raised-resolve (evidence+) attached; statement unchanged
 - 2026-11-16 f-b56: refined with GSE's dependency-breaking argument, moved from localize-the-edit-site (verifier b56, log 8535); statement unchanged
 - 2026-11-16 b64: cache-version-hashes-paths-and-os (technique) attached from the actions/cache study; statement unchanged
+- 2026-11-17 f-fix-b95: carry-verification-across-changes merged in (verifier fix-b95, log 14325): it restated this idea for verification results; nanobot Implementations line, two aliases and a contrasts relation to bind-check-to-hash moved here; statement unchanged

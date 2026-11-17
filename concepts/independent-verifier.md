@@ -235,3 +235,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b99: refined with the foreman repo study (anonymised rating); statement unchanged
 - 2026-11-17 b99: refined with the spec-harness repo study; statement unchanged
 - 2026-11-17 b100: refined with the OpenHands Agent Canvas repo study; statement unchanged
+- 2026-11-17 f-b96: learner-cannot-loosen-own-limits (technique) attached (verifier b96, log 14029); statement unchanged

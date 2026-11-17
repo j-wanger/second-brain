@@ -14,7 +14,6 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - behaviour-coverage-against-intent
 - bind-check-to-hash
 - brief-generators-by-fault-family
-- carry-verification-across-changes
 - check-new-tests-for-flakiness
 - check-properties-over-the-trace
 - checker-sees-intent-not-code

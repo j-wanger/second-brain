@@ -114,3 +114,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 f-b91: Implementations line from dd-trace-js, moved from status-signals-labelled-by-source (verifier b91, log 13530); statement unchanged
 - 2026-11-17 b101: rubric-compiled-to-forced-tool (technique) attached from critic-rubrics; statement unchanged
 - 2026-11-17 b101: refined with the agent-orchestrator model catalog design; statement unchanged
+- 2026-11-17 f-fix-b95: dd-trace-js line removed (verifier fix-b95, log 14292): a tracer reading SDK lifecycle hooks consumes no agent answer, a topic match only; no line elsewhere; statement unchanged

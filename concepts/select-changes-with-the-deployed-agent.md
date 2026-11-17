@@ -53,3 +53,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b93: refined, Implementations line from the failproofai repo study
 - 2026-11-17 b98: search-on-never-solved-tasks (technique) attached from the Self-HPO repo study; statement unchanged
+- 2026-11-17 f-b96: verdict-free-refinement-missed-form-errors (evidence+) attached (verifier b96, log 14055): the gap between two refinement methods was 13.4 points on one model and 1.7 on another; statement unchanged

@@ -8,6 +8,7 @@ When work is split across several agents, their changes conflict or overwrite ea
 
 ## Ideas
 - budget-risk-factors-per-task
+- busy-agent-input-steered-or-queued
 - cap-parallel-agents-at-the-constraint
 - concurrent-agents-conflict-through-reads
 - coordinate-for-agent-death

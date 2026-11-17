@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: stale-or-conflicting-facts, role: primary}
 relations:
+  - {to: one-hypothesis-per-quantity, type: overlaps, why: "shared: a stored claim holds only for its condition; differs: that one sets how finely a learner stores what it does not yet know"}
   - {to: abstain-when-unsupported, type: supports, why: an unresolved conflict is a case to flag rather than answer confidently}
   - {to: append-only-memory, type: supports, why: keeping all versions lets a later check choose among them}
   - {to: state-precedence-between-instruction-files, type: overlaps, why: "both choose among stored guidance that disagrees; that idea covers instruction files loaded together, ranked by stated precedence"}
@@ -38,3 +39,4 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - 2026-11-16 b53: refined with MemTrace; statement unchanged
 - 2026-11-16 b61: refined with Liao's agent-memory post; statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-17 f-b96: overlaps relation added to the new idea one-hypothesis-per-quantity (verifier b96, missed item); statement unchanged

@@ -73,6 +73,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - judge-grader-on-anchor-not-downstream
 - label-independent-of-compared-systems
 - measure-checker-on-a-panel
+- optimizer-prompts-omit-measurement
 - record-harness-version
 - regularize-search-moves
 - required-set-from-pinned-source

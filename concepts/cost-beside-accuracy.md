@@ -162,3 +162,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b99: refined with the Voyager repo study; statement unchanged
 - 2026-11-17 b101: skill-conformance-gain-cost-tokens (evidence+) attached from the planning-with-files repo; statement unchanged
 - 2026-11-17 b102: refined with the PointFive context-optimization benchmark; statement unchanged
+- 2026-11-17 f-b98: same-tier-turn-penalty detached (verifier b98, log 14275): a reward-shaping penalty does not report cost beside accuracy; statement unchanged

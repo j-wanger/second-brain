@@ -2,7 +2,7 @@
 name: Steer mid-turn input or queue it, never drop it
 kind: technique
 attached_to:
-  - {to: deliver-messages-when-agent-idle, as: technique}
+  - {to: busy-agent-input-steered-or-queued, as: technique}
 ---
 Input sent while the agent works is either steered into the running turn at its next safe point without an interrupt, or held in a one-slot queue sent after the turn; a failed steer falls back to the queue.
 
@@ -11,3 +11,4 @@ Input sent while the agent works is either steered into the running turn at its 
 
 ## History
 - 2026-11-17 b97: created from the ccpocket repo study
+- 2026-11-17 f-b97: verifier b97 (log 14120): moved from deliver-messages-when-agent-idle, whose idea forbids mid-turn steering, to the new idea busy-agent-input-steered-or-queued

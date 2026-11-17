@@ -29,3 +29,4 @@ Applied to changes made for a stated purpose, such as a security fix: count one 
 - 2026-11-17 b95: gains-without-planned-repair (evidence+) attached from the dsh-harness-evolution repo study; statement unchanged
 - 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study
 - 2026-11-17 b98: refined with a second LiveCodeBench repo study; statement unchanged
+- 2026-11-17 f-b95: frozen-outcome-predictions (technique) attached (verifier b95, log 13972); statement unchanged

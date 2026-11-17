@@ -29,3 +29,4 @@ When the strict metric is too sparse to reward small changes, optimise a denser 
 - 2026-11-16 f-b58: smell-detector-accuracy-against-own-rules detached and dropped (verifier b58, log 8823); its caution folded into the testsmells bound line; statement unchanged
 - 2026-11-17 b81: finetune-raised-similarity-cut-coverage (evidence-) attached from the instruction-file template study; statement unchanged, no rewording proposed: it shows a misaligned proxy, a nuance, not a correction
 - 2026-11-17 b98: tiered-reward-integrity-zero (technique) attached from the ExecCritic repo; statement unchanged
+- 2026-11-17 f-fix-b95: exact-success-hidden-by-mean changed from evidence+ to evidence- (verifier fix-b95, log 14311); the statement's strict-at-the-end clause is what caught the drop, so no rewording proposed

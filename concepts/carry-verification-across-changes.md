@@ -1,4 +1,5 @@
 ---
+merged_into: propagate-invalidation
 name: Verification carries across a change when its reason still holds
 aliases: [inherited evidence, carry checks forward]
 kind: principle
@@ -15,3 +16,4 @@ Verification can carry across a change without rerunning everything: rerun the c
 
 ## History
 - 2026-11-17 f-b94: created (verifier b94, log 13866): the note states this as an idea, and it contradicts the signed-off bind-check-to-hash rather than carrying it out; replaces the technique carry-evidence-with-its-reason, now dropped
+- 2026-11-17 f-fix-b95: merged into propagate-invalidation (verifier fix-b95, log 14325): that idea and its technique evidence-declares-invalidation-dependencies already say to keep evidence a change did not touch and revalidate what depends on it; the nanobot line, aliases and the contrasts relation to bind-check-to-hash moved there
