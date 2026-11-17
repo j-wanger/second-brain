@@ -8,6 +8,8 @@ attached_to:
 
 ## Sources
 - notes/items/arxiv-org-abs-2302-06527.md: RQ5
+- notes/items/gh-githubnext-testpilot.md: repo study: removing any prompt part raised failures or cut coverage, yet adding the function body sometimes broke a passing test; per-component table unread
 
 ## History
 - 2026-11-16 b54: created from TestPilot
+- 2026-11-16 b57: Sources line from the TestPilot repo study

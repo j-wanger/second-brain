@@ -26,6 +26,11 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/arxiv-org-abs-2610-14161.md: Gungnir keeps the analyst that writes goals apart from the coder that meets them, and lets no model write oracles (unmeasured design)
 - notes/items/testdouble-com-insights-keep-your-coding-agent-on-task-with-mutation-testing.md: do not make mutation score the agent's target when the code may be buggy: survivors against a wrong implementation can push it to lock in the bug (cites an earlier study; not measured here)
 - notes/items/arxiv-org-abs-2308-16557.md: MuTAP repairs a failing assertion by copying the output the code under test returns, so its tests snapshot current code and would pass a bug (the case to avoid, unmeasured)
+- notes/items/gh-dubzzz-fast-check.md: fast-check's test-writing skill warns against a property that reimplements the module's algorithm; such a property is not test design (unmeasured)
+- notes/items/gh-githubnext-testpilot.md: coverage of tests that pass against the real implementation, as a success measure, rewards tests that bless current behaviour, bugs included (unmeasured)
+- notes/items/gh-sohailtsm-requirements-as-the-oracle.md: a test-refinement loop that sees what a buggy service returned rewrites its expectations to the buggy output, which the authors call bug adaptation
+- notes/items/gh-testing-library-dom-testing-library.md: tests that reach into internals break on every refactor and still miss real bugs, so queries touch only what a user can perceive (unmeasured)
+- notes/items/neurips-cc-virtual-2026-171477.md: spec-driven property testing: properties derived from the implementation inherit its choices and test what the code does, not what it should do (abstract only)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -61,3 +66,8 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b54: refined with Test Double's mutation-testing post; statement unchanged
 - 2026-11-16 b54: function-body-raised-test-pass-rate (evidence-) attached from TestPilot; it limits only the cost side (pass rate), not the statement's claim, so no rewording proposed; statement unchanged
 - 2026-11-16 b54: refined with MuTAP; statement unchanged
+- 2026-11-16 b57: refined with fast-check; statement unchanged
+- 2026-11-16 b57: refined with the TestPilot repo study; statement unchanged
+- 2026-11-16 b57: refined with requirements-as-the-oracle; statement unchanged
+- 2026-11-16 b57: refined with DOM Testing Library; statement unchanged
+- 2026-11-16 b57: refined with Spec-Driven PBT; statement unchanged

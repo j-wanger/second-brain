@@ -22,6 +22,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - +1 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2608-28281.md (race a fixed restatement arm)
 - notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md: per-task review gates cost 30 to 120 minutes per PR, with no defect count or token cost (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2306-09896.md: self-repair is judged against resampling at matched pass@k, where k counts every program and repair drawn
+- notes/items/gh-obra-superpowers.md: models assigned by role, with a mid-tier floor for reviewers because cheap models take 2-3x the turns (stated without method or sample)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -98,3 +99,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b54: control-died-cheaper (evidence+) attached from Same Model, Different Harness; statement unchanged
 - 2026-11-16 f-b49: Agentless no-loop-pipeline line removed (verifier b49, log 7358): the note's plan, held as a project applies line; statement unchanged
 - 2026-11-16 f-b50: SWE Context Bench line removed (verifier b50, log 7510): duplicate of the attached finding context-reuse-selection-mattered; statement unchanged
+- 2026-11-16 b57: refined with Superpowers; statement unchanged

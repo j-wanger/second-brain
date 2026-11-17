@@ -18,6 +18,8 @@ A tool's name, description, parameters, output and error text are context the ag
 - notes/items/arxiv-org-abs-2405-15793.md: SWE-agent treats the model as a new kind of user: windowed file viewer, summarised search, lint-guarded edits, explicit empty-output messages
 - notes/items/gh-oraios-serena.md: Serena addresses code by symbol name path (Class/method) backed by language servers, so addresses stay stable across chained edits, instead of line numbers and grep (unmeasured)
 - notes/items/gh-oraios-serena.md: its Claude Code context marks built-in Read and Edit FORBIDDEN for code so the new tools get used; a tool can score zero because the agent ignores it, so log use (unmeasured)
+- notes/items/gh-fallow-rs-fallow.md: a static analyzer built for agent callers emits typed JSON, stable finding fingerprints and documented exit codes (unmeasured)
+- notes/items/gh-kucherenko-jscpd.md: a reporter for agents prints one line per clone with path-prefix compression; the docs claim about 79% fewer tokens than the console reporter (vendor claim, unverified)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -29,3 +31,5 @@ A tool's name, description, parameters, output and error text are context the ag
 - 2026-11-16 b54: tools-say-no-change-made (technique) attached from Live-SWE-agent; statement unchanged
 - 2026-11-16 b54: cite-new-file-lines-only (technique) attached from PR-Agent; statement unchanged
 - 2026-11-16 f-b49: primary hub moved to agent-misuses-its-tools (accepted f-b49, verifier b49); old primary context-budget kept as also (wasted-model-calls also dropped: one also allowed)
+- 2026-11-16 b57: refined with fallow; statement unchanged
+- 2026-11-16 b57: refined with jscpd; statement unchanged

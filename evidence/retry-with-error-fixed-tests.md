@@ -8,6 +8,8 @@ One retry that included the failing generated test and its error message fixed 1
 
 ## Sources
 - notes/items/arxiv-org-abs-2302-06527.md: RetryWithError refiner, RQ5
+- notes/items/gh-githubnext-testpilot.md: repo study; RetryWithError fires only on a failed test and only once
 
 ## History
 - 2026-11-16 b54: created from TestPilot
+- 2026-11-16 b57: Sources line from the TestPilot repo study

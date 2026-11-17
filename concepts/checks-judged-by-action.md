@@ -31,6 +31,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/gh-nodejs-node-issues-31710.md: a general rule on import(variable) would fire on correct code holding URLs in variables, so the check keeps only the two shapes that failed
 - notes/items/news-ycombinator-com-item-id-50366117.md: a reviewer almost always finds something wrong (self-report, unmeasured)
 - notes/items/tenki-cloud-blog-benchmarking-ai-code-reviewers.md: a finding counts as acted on when the item's next revision changes the file it names, matched by path, no model judge (the note's proposal)
+- notes/items/gh-fallow-rs-fallow.md: fallow kept only three review-brief categories with a deterministic signal and cut four as confirmed noise, so its type cannot represent them (unmeasured, no counts given)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -90,3 +91,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b48: refined with Tenki's per-bug reviewer benchmark; statement unchanged
 - 2026-11-16 b54: pseudo-tested-signal-partly-acted (evidence+) attached from the pseudo-tested methods study; statement unchanged
 - 2026-11-16 f-b48: HN 50366117 line: 'whatever it is shown' removed (verifier b48, log 7127); statement unchanged
+- 2026-11-16 b57: refined with fallow; statement unchanged

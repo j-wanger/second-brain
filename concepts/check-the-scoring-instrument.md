@@ -27,6 +27,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/gh-kornysietsma-tool-gate-hook.md: a deny in one hook can stop the others running, so one hook's log does not prove every call was seen; log at each decision point (unmeasured)
 - notes/items/arxiv-org-abs-2608-04804.md: an exit-code-only gate mislabels reproductions that print their own errors, so test verdicts should come from a runner whose result does not depend on how the script exits
 - notes/items/gh-reticlehq-reticle.md: its spec makes a negative control mandatory (form not given)
+- notes/items/gh-openautocoder-agentless.md: a test's printed outcome strings are matched by substring, so one test can print all three at once; the other-patterns check only partly guards it (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -162,3 +163,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b52: grader-self-test-on-original-repo (technique) attached; statement unchanged
 - 2026-11-16 b52: evidence attached from Foresight-SWE; statement unchanged
 - 2026-11-16 f-b47: refined with the reticle study (verifier b47, log 6960: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 b57: refined with the Agentless repo study; statement unchanged

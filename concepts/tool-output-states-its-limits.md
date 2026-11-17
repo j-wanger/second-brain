@@ -24,6 +24,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - notes/items/arxiv-org-abs-2610-32110.md: a verifier is only as good as the text it is given; adding one does not fix misleading tool output (the paper's claim, from the fixed-answer test)
 - notes/items/gh-antfu-dev-container.md: a blocked request returns a stable code, a reason, a fix and whether the fix is host-side, so the agent knows what it cannot fix itself (unmeasured)
 - notes/items/gh-trufflesecurity-trufflehog.md: auto mode forces HEAD..HEAD, so at push time it scans only the index, not the pushed commits, and its pass does not say so (read in code)
+- notes/items/gh-zhen-bo-smell-check.md: an audit skill labels every finding's evidence rank (mechanical, semantic or estimate), so counted facts stay apart from judgment calls (no evaluation of the skill exists)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -45,3 +46,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-16 f-b47: refined with TruffleHog (verifier b47, log 7024: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b50: TestPrune line marked as the note's advice, not TestPrune's practice (verifier b50, log 7478); statement unchanged
 - 2026-11-16 f-m-b47b: lines reordered to fit the cap with every uncounted line at 30 words or fewer (verifier m-b47b; the df40e62 shortest-first reorder had no log or History line): the founding 2610-32110 formatter line counted again, with the +2 count line in the first 8; 2610-32110 verifier, antfu and TruffleHog placed after it; text unchanged
+- 2026-11-16 b57: refined with smell-check; statement unchanged

@@ -8,6 +8,8 @@ Run the deterministic search and call a model only after a stall, such as 25 ite
 
 ## Sources
 - notes/items/gh-se2p-pynguin.md: Pynguin llmosalgorithm.py _StallTracker; configuration.py defaults
+- notes/items/gh-microsoft-codamosa.md: CodaMosa calls a code model after 25 iterations with no new covered goals, injects its tests as seeds, and doubles the plateau length when no model-derived test survived
 
 ## History
 - 2026-11-16 b28: created, from Pynguin
+- 2026-11-16 b57: Sources line from CodaMosa

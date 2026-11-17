@@ -41,6 +41,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/gh-sisyphuslabs-dori-superagent.md: a watcher re-runs every signal live and refuses to close on uncommitted or unpushed work
 - notes/items/gh-trufflesecurity-trufflehog.md: the hook-mode results override is a dead write, so auto hook mode still reports unverified results and fails on them (read in code, not run)
 - notes/items/gh-yujunzhou-tellonce.md: when the agent's log is stale, missing or from another session, the hook writes a synthetic nothing-detected entry itself, which satisfies the gate (the case to avoid)
+- notes/items/gh-fission-ai-openspec.md: validating an agent-written spec's format, then a human review, says nothing about behaviour without a link from its scenarios to tests (unmeasured)
+- notes/items/gh-github-spec-kit.md: the gap check states outright that completion claims are not evidence and compares the code to the spec instead (unmeasured)
+- notes/items/gh-obra-superpowers.md: a fresh implementer per task returns only a status with its report in a file; the reviewer reads brief, report and diff and is told not to trust the report (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -158,3 +161,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 f-b47: refined with TruffleHog (verifier b47, log 7023: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b47: refined with tellonce (verifier b47, log 7054: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b48: the b48 heal-dev-benchmark referee line logged against this idea (verifier b48, log 7077 named grow-the-harness-from-agent-asks); statement unchanged
+- 2026-11-16 b57: refined with OpenSpec; statement unchanged
+- 2026-11-16 b57: refined with Spec Kit; statement unchanged
+- 2026-11-16 b57: refined with Superpowers; statement unchanged

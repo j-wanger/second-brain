@@ -1,0 +1,13 @@
+---
+name: Escape envelope tags inside file content
+kind: technique
+attached_to:
+  - {to: content-keeps-its-trust-tier, as: technique}
+---
+When code assembles an agent's step context as a tagged envelope, escape envelope tags appearing in file content, so a file cannot forge a sibling section such as rules or instructions.
+
+## Sources
+- notes/items/gh-fission-ai-openspec.md: openspec instructions prints task, rules, dependencies (each done or missing) and template tags
+
+## History
+- 2026-11-16 b57: created from OpenSpec

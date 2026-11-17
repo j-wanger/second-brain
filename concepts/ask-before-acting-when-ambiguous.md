@@ -19,6 +19,7 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - notes/items/gh-nicobailon-pi-subagents.md: a blocked child agent calls a supervisor tool with reason need_decision and waits for the parent's reply instead of guessing (unmeasured)
 - notes/items/gh-transluceai-docent.md: Docent's rubric-refinement agent asks the user clarifying questions one at a time and reads the user's labels before each minimal revision (unmeasured)
 - bound: notes/items/gh-gastownhall-gastown.md: a restarted worker with assigned work is told to announce in one line and start without asking, since otherwise it announces itself and waits forever; fits only fully specified tasks (unmeasured)
+- notes/items/kiro-dev-docs-specs-concepts.md: an optional analysis pass over all requirements finds inconsistencies, ambiguities, unstated assumptions and missing edge cases and returns clarifying questions with suggested fixes (mechanism undocumented, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with abstain-when-unsupported
@@ -35,3 +36,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-16 b31: refined with Gas Town (bound); statement unchanged
 - 2026-11-16 b49: child prompt-makes-asking-expected created from Ambig-SWE; three findings and a technique attached; statement unchanged
 - 2026-11-16 b52: evidence attached from Foresight-SWE; statement unchanged
+- 2026-11-16 b57: refined with Kiro specs docs; statement unchanged
