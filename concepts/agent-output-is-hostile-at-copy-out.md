@@ -19,6 +19,7 @@ When the host copies or applies what an agent wrote in its sandbox, treat it all
 - notes/items/docker-com-blog-why-microvms-the-architecture-behind-docker-sandboxes.md: the default direct mode mounts the host folder read-write, and the vendor's docs warn the agent can plant git hooks, Makefile or package.json scripts that later run on the host (the case to avoid)
 - notes/items/gh-apple-container.md: a copy-out call pulls results across the VM boundary without any writable host mount
 - notes/items/gh-betterleaks-betterleaks.md: Betterleaks' git source reads objects in-process and never runs git, hooks or textconv, so a scanned repository cannot run its own programs during the scan (unmeasured)
+- sources/repos/UKGovernmentBEIS__inspect_ai.md: Inspect: reach is not authorization; privileged components treat anything the agent could shape as data (unmeasured)
 
 ## History
 - 2026-11-16 f-b22: created (verifier b22, missed item: Sandcastle, NanoClaw and OpenHands each say the host must treat agent output as hostile at copy-out, and no statement covered it; the five copy-out techniques stay where b21 and b22 put them until their unclear verdicts are settled)
@@ -28,3 +29,4 @@ When the host copies or applies what an agent wrote in its sandbox, treat it all
 - 2026-11-16 b63: refined with apple/container; statement unchanged
 - 2026-11-16 b64: refined with the Betterleaks code study; statement unchanged
 - 2026-11-17 b75: evidence attached from revdiff; statement unchanged
+- 2026-11-17 b107: Implementations line from the Inspect repo; statement unchanged

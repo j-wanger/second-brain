@@ -9,7 +9,9 @@ Detect skill use deterministically from the trace: count only a Skill tool call,
 ## Sources
 - notes/items/arxiv-org-abs-2608-04828.md: benchmark/_scripts/score_trace.py, _detect_skill_content_access
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: score_trace.py also counts reads inside sub-agents; a Glob or ls listing and coincidentally matching behaviour do not count
+- sources/repos/UCSB-NLP-Chang__Skill-Usage.md: check_skill_usage.py counts Skill tool calls and Read calls on skill paths; a separate model judge scores skill-set coverage 1 to 5
 
 ## History
 - 2026-11-16 b33: created from Skill-Use
 - 2026-11-17 b96: Sources line from the Skill-Use-Bench repo
+- 2026-11-17 b107: Sources line from the Skill-Usage repo

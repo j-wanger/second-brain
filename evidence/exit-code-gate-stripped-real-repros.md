@@ -8,6 +8,8 @@ A gate judging reproductions by exit code stripped 174 claims as false, but 56 o
 
 ## Sources
 - notes/items/arxiv-org-abs-2608-04804.md: Scrouting receipts (handoffs_stripped.jsonl), read by the note's author; the reading of the 56 is the note's inference
+- conflicts with: scout-repro-claims-mostly-false
 
 ## History
 - 2026-11-16 b51: created from Scrouting
+- 2026-11-17 b107: conflicts line added; the SuperScout repo reports the 174 as demonstrably false
