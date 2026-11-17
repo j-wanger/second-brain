@@ -8,7 +8,9 @@ Write each usage rule into the description of the tool it governs, such as "do n
 
 ## Sources
 - notes/items/gh-open-inspect-background-agents.md: get-child-status and cancel-child tool text; unmeasured
+- sources/repos/AlexParamonov__pi-subagents-lite.md: pi-subagents-lite: the status tool says not to poll since completions are pushed; the child's message tool forbids routine progress, passing test results and completion summaries; unmeasured
 
 ## History
 - 2026-11-16 b37: created from Open-Inspect background agents
 - 2026-11-16 f-b37: moved from enforce-advice-at-action-points to small-always-loaded-layer, beside place-fact-on-lowest-timely-level (verifier b37, log 5133): a rule in tool text is advice held in context with no check; 'where the action happens' dropped from the statement for the same reason
+- 2026-11-17 b87: refined with a second pi-subagents-lite note; statement unchanged

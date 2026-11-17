@@ -9,7 +9,9 @@ The runner, not the agent, holds the turn limit: at the limit it sends one "wrap
 ## Sources
 - notes/items/gh-tintinweb-pi-subagents.md: pi-subagents' runner steers once at maxTurns and aborts after 5 grace turns; read, not run
 - notes/items/gh-alexparamonov-pi-subagents-lite.md: the runner steers "Wrap up immediately" at the soft limit and hard-aborts after grace turns; read, not run
+- sources/repos/AlexParamonov__pi-subagents-lite.md: second note on the same repo: default grace window is 6 turns after max_turns
 
 ## History
 - 2026-11-16 b15: created from tintinweb/pi-subagents
 - 2026-11-16 b36: Sources line from pi-subagents-lite
+- 2026-11-17 b87: refined with a second pi-subagents-lite note; statement unchanged

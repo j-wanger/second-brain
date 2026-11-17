@@ -14,6 +14,7 @@ Put fixed instructions first, then slow-changing material, then random samples, 
 - notes/items/gh-hkuds-nanobot.md: per-turn facts go on the user message in a block tagged metadata only, not instructions; cache benefit inferred
 - notes/items/arxiv-org-abs-2601-06007.md: stable system prompt, dynamic values at its end, fixed tool set; stated, not measured
 - notes/items/gh-anthropics-claude-agent-sdk-python.md: exclude_dynamic_sections moves working directory, auto-memory and git status from the system prompt into the first user message, keeping the system prompt static and cacheable
+- sources/repos/AlexParamonov__pi-subagents-lite.md: second note on the same repo: the per-agent name tag and instructions follow the shared header, environment and AGENTS.md; inherit mode strips the parent's duplicated scaffolding
 
 ## History
 - 2026-11-16 b18: created from FrugalEvo
@@ -23,3 +24,4 @@ Put fixed instructions first, then slow-changing material, then random samples, 
 - 2026-11-16 b60: Sources line from nanobot; statement unchanged
 - 2026-11-16 b67: Sources line from Don't Break the Cache
 - 2026-11-16 b67: Sources line from the Claude Agent SDK for Python
+- 2026-11-17 b87: refined with a second pi-subagents-lite note; statement unchanged

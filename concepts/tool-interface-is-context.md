@@ -32,6 +32,7 @@ Implementations
 - notes/items/gh-chromedevtools-chrome-devtools-mcp.md: Chrome DevTools MCP's design principles: token-optimized summaries instead of raw JSON, small composable tools, actionable errors, and file paths for heavy assets (unmeasured)
 - notes/items/arxiv-org-abs-2602-20426.md: Trace-Free+ targets descriptions written for humans (vague scope, unstated parameter formats, unnamed upstream dependencies), whose failures grow as more similar tools sit in context
 - notes/items/gh-vercel-labs-agent-browser.md: its evals run agents to check they load the right skill and form valid commands, with an optional 1-5 model judge; a check on tool use, not task outcome (unmeasured)
+- sources/repos/Aider-AI__aider.md: aider's edit-format principles: familiar from training data, simple with no escaping, line numbers or counts, high-level whole blocks, and parsed as flexibly as possible (unmeasured as a set)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -60,3 +61,4 @@ Implementations
 - 2026-11-17 b80: refined with Trace-Free+; statement unchanged
 - 2026-11-17 b81: richer-tool-metadata-under-a-point (evidence-) attached from the enterprise tool-routing paper; statement unchanged, since it claims tuning by evaluation, not that richer text helps
 - 2026-11-17 b81: refined with vercel-labs/agent-browser; ref-tagged-compact-tree and action-returns-snapshot-diff (technique) attached; statement unchanged
+- 2026-11-17 b87: refined with the aider repo note; statement unchanged

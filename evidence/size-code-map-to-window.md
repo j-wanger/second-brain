@@ -8,6 +8,8 @@ Set the code-map budget to the model's input window divided by 8, clamped to 1,0
 
 ## Sources
 - notes/items/gh-aider-ai-aider.md: models.py get_repo_map_tokens and get_ranked_tags_map_uncached; the map is resent every turn, one exposure choice among several (the note's caution)
+- sources/repos/Aider-AI__aider.md: repomap.py: binary search accepts a map within 0.15 relative error; with no files in chat the budget is multiplied by 8, up to the context window minus 4096
 
 ## History
 - 2026-11-17 b73: created from the aider repo study
+- 2026-11-17 b87: refined with the aider repo note; statement unchanged

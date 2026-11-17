@@ -57,6 +57,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/gh-microsoft-playwright-cli.md: browser control through a shell CLI plus skill is claimed more token-efficient than the tool server, which put large schemas and full accessibility trees in context on every call (README claim, unmeasured)
 - notes/items/gh-vercel-labs-agent-browser.md: a browser CLI with a per-session daemon and terse text output is built to cut context cost against tool-server browser drivers, with an eval comparing their context footprint (no numbers in the note)
 - notes/items/gh-dicklesworthstone-mcp-agent-mail-rust.md: agent messaging allows explicit recipients only and rejects broadcast, keeping other agents' chatter out of each window (unmeasured)
+- sources/repos/Agile-V__agile_v_skills.md: Agile V's core skill keeps the orchestrator near 10-15% of context, passes file paths not contents and sizes each task to half the window or less; its quality zones are asserted, not measured (unmeasured)
+- sources/repos/Aider-AI__aider.md: aider's troubleshooting docs say past about 25k tokens most models get distracted and follow the system prompt less, so add only the files to edit (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -190,3 +192,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b81: refined with vercel-labs/agent-browser; max-output-flag (technique) attached; statement unchanged
 - 2026-11-17 b83: leave-output-raw-when-saving-small (technique) attached from tokenjuice; statement unchanged
 - 2026-11-17 b84: refined with MCP Agent Mail; statement unchanged
+- 2026-11-17 b87: refined with the Agile V skills repo note; statement unchanged
+- 2026-11-17 b87: refined with the aider repo note; statement unchanged

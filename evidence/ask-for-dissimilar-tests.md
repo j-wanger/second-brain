@@ -8,6 +8,8 @@ When asking for more tests, instruct the generator to make the new tests look ve
 
 ## Sources
 - notes/items/arxiv-org-abs-2506-02954.md: MutGen prompt, one line; not ablated alone (unmeasured)
+- sources/repos/Amocy-Wang__MUTGEN.md: replication package: the instruction is appended after each surviving mutant listed from the PITest report; no result numbers in the repo
 
 ## History
 - 2026-11-16 b50: created from MutGen
+- 2026-11-17 b87: refined with the MUTGEN repo note; statement unchanged
