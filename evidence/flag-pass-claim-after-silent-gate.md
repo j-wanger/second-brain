@@ -8,6 +8,8 @@ Scan recent transcripts: when a gate command errored or printed nothing and a pa
 
 ## Sources
 - notes/items/gh-yawlabs-ctxlint.md: checks/session/unverified-gate-claimed-clean.ts; the note suggests comparing claims with recorded exit codes instead of a transcript regex
+- sources/repos/YawLabs__ctxlint.md: the deeper repo study reads the same session check; its stated defect is an agent treating a failed or silent gate as a pass (unmeasured)
 
 ## History
 - 2026-11-16 b39: created from ctxlint
+- 2026-11-17 b108: Sources line from the ctxlint repo study

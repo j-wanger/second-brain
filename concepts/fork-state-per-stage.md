@@ -26,6 +26,7 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - notes/items/nodejs-org-api-fs-html-fsrmpath-options-callback.md: a harness that removes a run folder reports a failed cleanup instead of swallowing it, since a leftover folder can contaminate the next run (unmeasured)
 - bound: notes/items/nodejs-org-api-fs-html-fsrmpath-options-callback.md: silent best-effort removal is fine where leftovers do not change a later result (unmeasured)
 - notes/items/arxiv-org-abs-2406-04531.md: grading by exec() in the grader's own process with a signal timeout is Unix-only, can leak state between tests and isolates nothing (the case to avoid)
+- sources/repos/VectorSpaceLab__AgentSWE.md: each hidden case runs on a fresh writable copy of the frozen agent with a fresh runtime folder, and the hidden broker must start at zero calls; per-case broker deltas are recorded (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemSecBench
@@ -44,3 +45,4 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - 2026-11-17 f-m-b67: b68's E2B line restored verbatim (verifier m-b67, log 11017): the m-b67 trim rewrote another source's line and lost the hedge 'is shown to matter'; the 5 words come back from b70's Mutahunter line, the line that pushed the body over, as the verifier suggested ('grade on copies', the note's own harness remark, and two filler words dropped); statement unchanged
 - 2026-11-17 b78: refined with the Node fs.rm docs study; statement unchanged
 - 2026-11-17 b78: refined with TESTEVAL; statement unchanged
+- 2026-11-17 b108: Implementations line from the AgentSWE repo

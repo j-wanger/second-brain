@@ -15,6 +15,7 @@ Paginate, filter and truncate tool output with defaults, such as a 25,000-token 
 - sources/repos/MITIBM-FastCoder__PerfAgent.md: PerfAgent gso.yaml: same 10000-character cut, advising head, grep or a file
 - sources/repos/Qin-sor__agent-context-lab.md: harness/tools.py truncates results over 6000 characters, stating the full length and telling the model to process the full data with run_python
 - sources/repos/SWE-agent__mini-swe-agent.md: swebench.yaml: output of 10000 characters or more keeps the first and last 5000, an elided count and a warning to redirect to a file and search it
+- sources/repos/YanShuo1992__PCE.md: output over 10000 characters shows the first and last 5000, the elided count, and a hint to use head, tail, sed or a narrower pattern
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post
@@ -27,3 +28,4 @@ Paginate, filter and truncate tool output with defaults, such as a 25,000-token 
 - 2026-11-17 b102: Sources line from the agent-context-lab repo note (sources/repos path)
 - 2026-11-17 b104: Sources line from the mini-swe-agent repo study
 - 2026-11-17 f-b100: Sources line from the live-swe-agent repo study (sources/repos) removed (verifier b100, log 14501): notes/items/gh-openautocoder-live-swe-agent.md already cites the same 10,000-character head-and-tail cut from this repository; one design counted once (precedent: verifier b92); statement unchanged
+- 2026-11-17 b108: Sources line from the PCE repo

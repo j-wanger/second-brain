@@ -8,6 +8,8 @@ Make send-and-wait one call that registers the waiter before writing the prompt;
 
 ## Sources
 - sources/repos/Ark0N__Codeman.md: src/web/routes/session-routes.ts (unmeasured)
+- sources/repos/Xpropel__Pi-Remote.md: the agent's send call is fire-and-forget and may emit the message-start event synchronously, so the delivery watch is registered before sending (unmeasured)
 
 ## History
 - 2026-11-17 b88: created from the Codeman repo
+- 2026-11-17 b108: Sources line from the Pi-Remote repo

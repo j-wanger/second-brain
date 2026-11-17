@@ -82,6 +82,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/QoderAI__better-harness.md: after four model families reviewed 30 real projects, the authors moved from static-asset checks to task-level evidence, since static assets cannot prove an agent completed a task (unmeasured)
 
 - sources/repos/ScalingIntelligence__large_language_monkeys.md: a Lean proof is replayed tactic by tactic, each under a 10-second timeout, and counts only if the proof state reaches Finished (unmeasured)
+- sources/repos/VectorSpaceLab__AgentSWE.md: the AgentSWE README names completion claims contradicted by the run's records as one of three recurring builder failure modes, beside visible-case overfitting and hollow runtimes (qualitative)
+- sources/repos/VirtusLab__orca.md: Orca's system prompt says background work is abandoned when the turn ends and never to report a result not observed (unmeasured)
+
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
 - 2026-11-15 b2: supports relation to independent-verifier turned into parent (the agent's account is the maker judging itself); statement cut to what it adds
@@ -248,3 +251,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b105: refined with the Large Language Monkeys repo study; statement unchanged
 - 2026-11-17 f-b101: refined with the planning-with-files attestation doc (verifier b101, missed item); signed-off statement unchanged
+- 2026-11-17 b108: Implementations line from the AgentSWE repo
+- 2026-11-17 b108: Implementations line from the Orca repo

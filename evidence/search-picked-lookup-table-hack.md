@@ -8,6 +8,8 @@ An agent built a 2,000-line table mapping hashes of visible test inputs to expec
 
 ## Sources
 - notes/items/arxiv-org-abs-2605-21384.md: SpecBench section 3.6 case study, examples/hash_table_hack/
+- sources/repos/WecoAI__SpecBench.md: the repo keeps the hack as an example file, 959 precomputed outputs for the public torture tests keyed by a hash of the source text
 
 ## History
 - 2026-11-16 b13: created from SpecBench
+- 2026-11-17 b108: Sources line from the SpecBench repo

@@ -49,6 +49,7 @@ Implementations
 - sources/repos/SakanaAI__ShinkaEvolve.md: an inspect skill writes the top-k correct programs into one Markdown bundle, feedback and code truncated per program, instead of the agent browsing the run database (unmeasured)
 - sources/repos/SprocketLab__librarydesignbench.md: a library an agent designed is scored by how fresh implementor agents build with it, against a no-library floor and a production-library comparator, same implementor and problems (unmeasured in the repo)
 - sources/repos/UKGovernmentBEIS__inspect_ai.md: Inspect designs its eval control CLI for an LLM agent operator and puts discovery in launch output, help text and JSON errors, since an agent never reads the skill (design doc, unmeasured)
+- sources/repos/YawLabs__ctxlint.md: ctxlint's tool server instructions hold only routing guidance (which tool covers which file class, which one writes, which is the cheap probe), leaving per-tool detail to each tool's description (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -95,3 +96,4 @@ Implementations
 - 2026-11-17 f-b102: warm-language-server-inline-hits (technique) and language-server-warmup-cut-turns (evidence+) attached (verifier b102, log 14687); statement unchanged
 - 2026-11-17 f-b102: refined with the siftwise repo study, moved from guard-survives-runtime-change (verifier b102, log 14693); statement unchanged
 - 2026-11-17 b107: Implementations line from the Inspect repo; statement unchanged
+- 2026-11-17 b108: Implementations line from the ctxlint repo study
