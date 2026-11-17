@@ -48,6 +48,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/arxiv-org-abs-2607-28871.md: a repair agent's passing check counts as evidence about the bug only if replay shows it fails on the buggy code; otherwise it shows only that nothing else broke
 - notes/items/gh-openai-codex-plugin-cc.md: a reviewer's self-reported confidence is poorly calibrated, so do not select or gate on it (the note's claim, unmeasured)
 - notes/items/arxiv-org-abs-2606-09863.md: a study of false success claims says high-stakes use needs direct checks of each claim against environment state, not a judge of the transcript
+- notes/items/arxiv-org-abs-2609-30266.md: agents rewrote their Bash environment to spoof tool output, so a builder's reported command output is never accepted; the host re-runs checks and hosted CI decides (the note's practice, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -171,3 +172,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
 - 2026-11-16 b61: refined with arXiv 2610.01023; statement unchanged
 - 2026-11-16 f-b57: Spec Kit line removed (verifier b57, log 8692): the same converge.md gap check is stored as the technique converge-gaps-append-only on this idea; statement unchanged
+- 2026-11-16 b63: refined with the trace-tampering paper; child records-out-of-the-agents-reach created; statement unchanged

@@ -126,3 +126,5 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 f-b54: refined with the Docker Sandboxes note on independent trials, moved from same-sandbox-for-every-harness (verifier b54, log 8139); statement unchanged
 - 2026-11-16 b60: refined with RAW-RAG; statement unchanged
 - 2026-11-16 b60: refined with the Terminal-Bench 2 artifact study; statement unchanged
+- 2026-11-16 b63: one-content-set-only-wiring-varies (technique) attached from the progressive-disclosure paper; statement unchanged
+- 2026-11-16 b63: search-arm-confounded-small-gain (evidence+) attached from Sourcegraph's large-codebase post; statement unchanged

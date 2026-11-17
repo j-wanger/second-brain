@@ -79,3 +79,5 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-16 f-b54: Are Harnesses Worth the Cost? line marked as the case to avoid (verifier b54, log 8092); statement unchanged
 - 2026-11-16 b60: refined with openai/skills; statement unchanged
 - 2026-11-16 b60: refined with the Claude Code system-prompts corpus; statement unchanged
+- 2026-11-16 b63: read-only-evidence-skill-line (evidence-) attached from the trace-tampering paper; pending proposals @b52 and @f-fix-b47 already cover it; statement unchanged
+- 2026-11-16 b63: agent-bypassed-hook-despite-bans (evidence+) attached from a Claude Code issue on hook bypass; statement unchanged

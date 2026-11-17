@@ -51,6 +51,9 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/github-blog-changelog-2026-03-18-configure-copilot-coding-agents-validation-tool.md: a check that cannot run must report so, or a builder reports green on nothing (unmeasured)
 - notes/items/gh-yujunzhou-tellonce.md: rule evaluation returns no violations unless a test variable forces one, so the shipped hook blocks nothing (the case to avoid; read in code)
 - notes/items/gh-yujunzhou-tellonce.md: malformed stdin, a child session, missing jq or any exception exits 0 (the case to avoid)
+- notes/items/gh-nolabs-ai-nono.md: the sandbox refuses to start when the kernel cannot enforce a scope the policy marks mandatory, rather than degrading silently
+- notes/items/gh-smol-machines-smolvm.md: the installer proceeds when the checksum file is missing, and releases are unsigned (the case to avoid, from its own security doc)
+
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
 - 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also
@@ -177,3 +180,6 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 f-b47: refined with tellonce (verifier b47, log 7050: the hook that blocks nothing, logged as a Sources line on replay-real-payloads-through-guard and never written, held here as the case to avoid); statement unchanged
 - 2026-11-16 f-b47: refined with tellonce (verifier b47, log 7051: fail-open on every error, logged on grader-surfaces-uncertainty and never written); statement unchanged
 - 2026-11-16 f-fix-b51: the host exit-code cause removed from the claude-code-guardrails line; the note gives no mechanism (verifier fix-b51, log 8201); statement unchanged
+- 2026-11-16 b63: husky-runner-exits-0-when-hook-missing (evidence+) attached from a Claude Code issue on hook bypass; statement unchanged
+- 2026-11-16 b63: refined with nono; statement unchanged
+- 2026-11-16 b63: refined with smolvm; statement unchanged

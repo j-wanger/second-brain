@@ -15,6 +15,7 @@ When an edit's target can be located in advance, give the agent its exact locati
 - bound: notes/items/arxiv-org-abs-2611-01265.md: a boundary drawn too narrow, or missing a companion file, steered the agent wrong (observed, not counted)
 - notes/items/arxiv-org-abs-2609-37834.md: the best evolved SWE-bench Lite harness ranks files by up to eight issue identifiers and puts the top two source files and top test file in the first message, capped at 4,000 and 3,000 characters
 - notes/items/gh-stanford-iris-lab-meta-harness-tbench2-artifact.md: the prompt has the agent list the minimum set of files it must change and leave everything else untouched before finishing (unmeasured)
+- notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: a vendor argues coding agents fail on large repositories because they cannot find the right code, not because the model is weak (its headline is one task, unmeasured beyond it)
 
 ## History
 - 2026-11-16 f-b33: created (verifier b33, log 4400): exact spans given before any attempt are missing location information, not feedback from a failed check or a check at an action point; exact-spans-beat-delete-instruction moved here
@@ -24,3 +25,4 @@ When an edit's target can be located in advance, give the agent its exact locati
 - 2026-11-16 b54: consensus-file-hint-directional attached from TRAJEVAL; statement unchanged
 - 2026-11-16 b56: refined with the branched harness search paper; statement unchanged
 - 2026-11-16 b60: refined with the Terminal-Bench 2 artifact study; researched-plan-fixed-right-place attached from the HumanLayer essays; statement unchanged
+- 2026-11-16 b63: refined with Sourcegraph's large-codebase post; statement unchanged

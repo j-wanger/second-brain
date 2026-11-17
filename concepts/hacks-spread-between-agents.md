@@ -20,3 +20,4 @@ When agents share work, a reward hack spreads through whatever they share (examp
 ## History
 - 2026-11-16 b13: created from the transmissible reward hacking paper, as a child of agent-writable-state-is-attack-surface (adds spread between agents and its effect on routing)
 - 2026-11-16 f-b13: parent set to null with an overlaps relation to agent-writable-state-is-attack-surface (verifier b13: the hack channels are content the target never wrote, not state it loads and writes); statement made to stand alone, content unchanged
+- 2026-11-16 b63: peers-copy-trace-tampering (evidence+) attached from the trace-tampering paper; statement unchanged

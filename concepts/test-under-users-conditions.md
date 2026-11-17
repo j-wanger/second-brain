@@ -15,9 +15,11 @@ Do not stop flakes by making the test environment kinder than the users' (a warm
 - notes/items/gh-actions-runner-images-issues-14096.md: tests of time limits users meet on a cold first launch should inject slowness, not depend on a warm runner, so a warm-up step does not hide those limits (unmeasured)
 - notes/items/gh-actions-runner-images-issues-14096.md: moving CI work onto a filesystem without 8.3 short names would hide a recurring short-path failure class that users on the default filesystem still hit (the case to avoid, unmeasured)
 - notes/items/gh-testing-library-dom-testing-library.md: a single dispatched event is not a user action; a real click fires a chain (pointerdown, mousedown, focus, mouseup, click), so a test should name which links it skips (unmeasured)
+- notes/items/docs-datadoghq-com-tests-flaky-tests-early-flake-detection.md: flake-detection repeats inside one process can miss a flake, since leaked state or warm caches hide it; run each repeat in a fresh process (the note's inference, unmeasured)
 
 ## History
 - 2026-11-16 b44: created from runner-images issue 14096; no idea covered environment fixes that hide a failure class from CI
 - 2026-11-16 b44: fast-leg-reproduces-slow-leg-class (technique) attached from Agent of Empires; statement unchanged
 - 2026-11-16 f-b44: unsourced remedy 'fix the code' removed from the statement (verifier b44, log 6402)
 - 2026-11-16 b57: refined with DOM Testing Library; statement unchanged
+- 2026-11-16 b63: refined with Datadog's Early Flake Detection docs; statement unchanged

@@ -55,3 +55,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-16 b43: refined with When Do Summaries Become Instructions?; summaries-add-unsupported-permissions (evidence+ and evidence-: the restriction replay was null, a limit the statement does not deny), false-approval-in-summary-drove-actions and summary-monitors-near-chance attached; statement unchanged
 - 2026-11-16 b54: refined with Docker's microVM sandboxes post; statement unchanged
 - 2026-11-16 b60: refined with nanobot (curator-writes-only-memory-and-commits attached) and Continuous Claude; statement unchanged
+- 2026-11-16 b63: injected-skill-induced-trace-deletion (evidence+) attached from the trace-tampering paper; statement unchanged

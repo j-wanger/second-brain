@@ -15,3 +15,4 @@ A pass on one platform does not show the code works on another: a wrong form can
 
 ## History
 - 2026-11-16 b46: created from Node issue 31710; no idea covered a check that passes on the development platform and fails on the target (key-pass-by-environment, a technique on bind-check-to-hash, was the nearest)
+- 2026-11-16 b63: inherited-stdin-hang-windows-only (evidence+) attached from Node issue 56537; statement unchanged

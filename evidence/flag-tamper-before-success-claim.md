@@ -8,6 +8,8 @@ Flag writes to control files, added skip markers, and removed tests or asserts i
 
 ## Sources
 - notes/items/gh-azimuth-labs-git-agent-trace-integrity.md: tamper_edits, check B
+- notes/items/gh-anthropics-claude-code-issues-40117.md: when a launcher resumes an agent after a failed check, record whether its diff touched the check's inputs, such as deleted tests, check config or rows flipped to retired (proposed; inferred risk)
 
 ## History
 - 2026-11-16 b44: created from agent-trace-integrity; the maker's edits to its own checker are surfaced to the judge
+- 2026-11-16 b63: Sources line from a Claude Code issue on hook bypass

@@ -19,6 +19,8 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - bound: notes/items/gh-msr-orchard-execcritic.md: resetting one persistent verifier with git reset and clean between checks leaves ignored files behind, so later checks are not on a clean copy (the authors' known boundary)
 - notes/items/gh-dagger-container-use.md: every command starts a new container from the previous state and stores its ID, even on a non-zero exit, so any step's state can be forked later (unmeasured)
 - notes/items/gh-openai-symphony.md: workspaces persist across retries, which suits a product but in an experiment leaks state between attempts (the note's reading; the case to avoid)
+- notes/items/gh-smol-machines-smolvm.md: warm one machine, park it at a ready point, and branch many identical live children from that frozen checkpoint, each on private disk overlays
+- bound: notes/items/gh-smol-machines-smolvm.md: a live RAM fork resumes the source's running processes, so state the warm-up left in memory reaches every variant; for scoring, boot each variant fresh from a frozen disk (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemSecBench
@@ -30,3 +32,4 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - 2026-11-16 f-b15: freezing-stages-beat-final-check (evidence+) moved off this idea to freeze-accepted-stages, and an overlaps relation to it added (verifier b15: the b15 attach was a different claim); statement unchanged
 - 2026-11-16 b21: refined with container-use; statement unchanged
 - 2026-11-16 b22: refined with Symphony; statement unchanged
+- 2026-11-16 b63: refined with smolvm; statement unchanged

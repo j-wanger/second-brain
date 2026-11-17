@@ -1,0 +1,13 @@
+---
+name: Input information given very late did worse than never giving it
+kind: finding
+attached_to:
+  - {to: missing-fact-value-decays, as: evidence+}
+---
+Missing input information gave pass@3 0.46 at 10% of the budget and 0.36 at 30-50%, then 0.25 at 90%, below never telling (0.33).
+
+## Sources
+- notes/items/arxiv-org-abs-2605-07937.md: section 5; small cells (n=5-28 per dimension)
+
+## History
+- 2026-11-16 b63: created from the clarification-timing paper

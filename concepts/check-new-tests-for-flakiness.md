@@ -33,3 +33,4 @@ Applied to admitting a new test: run it several times, under load, before it cou
 - 2026-11-16 b47: refined with the CPython --fail-rerun pull request; statement unchanged
 - 2026-11-16 b55: refined, Implementations line from the DBMS flakiness note
 - 2026-11-16 b56: refined with TeSearch; statement unchanged
+- 2026-11-16 b63: new-test-flake-check-guard-on-mass-new (technique) and admission-check-misses-outside-flakes (evidence-) attached from Datadog's Early Flake Detection docs; statement unchanged (it claims most, not all)

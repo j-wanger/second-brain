@@ -21,6 +21,7 @@ When an agent fails, check first whether it found the needed information and the
 - notes/items/arxiv-org-abs-2607-10608.md: Compliance Trap scores following a memory apart from the damage done, telling 'ignored' from 'followed and harmful'
 - +15 more like these: notes/items/arxiv-org-abs-2611-01718.md (irrelevant, ignored or mixed use told apart); notes/items/arxiv-org-abs-2607-10113.md (use is not utility); notes/items/arxiv-org-abs-2512-13564.md, notes/items/arxiv-org-abs-2604-14004.md, notes/items/arxiv-org-abs-2607-27080.md (read vs adopted: 76.1% vs 53.7%); notes/items/gh-earendil-works-pi.md (read event log, proposed); notes/items/gh-agentskills-agentskills.md (log whether a skill was read, unmeasured); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md; notes/items/arxiv-org-abs-2608-14036.md (opened items diagnostic, unmeasured); notes/items/arxiv-org-abs-2606-11543.md (skill touches by run third); notes/items/arxiv-org-abs-2610-36114.md (delivery loss); notes/items/gh-akitaonrails-ai-memory.md (retrieval-only evals; avoid); notes/items/gh-anthropics-skills.md (fetch log); notes/items/arxiv-org-abs-2606-00510.md (SR@Invoke vs SR@Skip); notes/items/gh-basicmachines-co-basic-memory.md (retrieval or answerer miss per failure)
 - notes/items/arxiv-org-abs-2611-03223.md: attribute each post-compaction violation to its source: the agent breaks the rule anyway, compaction deleted or weakened it, or it survived and was ignored; each needs a different fix
+- notes/items/arxiv-org-abs-2607-17598.md: one harness's null was explained only by reading trajectories; log which on-request files each run opened, since a null from never-opened material differs from one from used material (inferred)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -74,3 +75,5 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-16 b51: decisive-errors-mostly-epistemic and signals-seen-alike-acted-on-unlike (evidence+) attached from Failure as a Process; statement unchanged
 - 2026-11-16 b54: failures-after-reaching-the-code,stage-from-trace-against-patch,unsurviving-edit-count attached from TRAJEVAL; statement unchanged
 - 2026-11-16 b59: refined with ARCBench; statement unchanged
+- 2026-11-16 b63: refined with the progressive-disclosure paper; statement unchanged
+- 2026-11-16 b63: suggested-files-rarely-opened (evidence+) attached from GitHub's Copilot memory post; statement unchanged

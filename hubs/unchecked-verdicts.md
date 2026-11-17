@@ -31,6 +31,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - own-unchecked-output-compounds
 - plan-tests-before-test-code
 - quote-bound-judgment
+- records-out-of-the-agents-reach
 - refine-to-green-overfits
 - review-checks-correctness-not-need
 - review-only-the-anomalies

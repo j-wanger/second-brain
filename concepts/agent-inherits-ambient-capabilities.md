@@ -15,7 +15,13 @@ An agent's child processes inherit capabilities, not just secrets: an agent sock
 - notes/items/news-ycombinator-com-item-id-50422628.md: a coding agent's long-lived remote daemon kept the SSH agent socket of whichever session started it, so later tool commands, across sessions, signed with the user's keys
 - notes/items/news-ycombinator-com-item-id-50422628.md: the agent's child-environment scrub drops names matching KEY, SECRET or TOKEN; the agent socket variable matches none (the case to avoid)
 - notes/items/news-ycombinator-com-item-id-50422628.md: where agents need no network credentials, removing the route is simpler than a credential broker, which here was about 1,000 lines and still skipped SSH agents (the note's judgement, unmeasured)
+- notes/items/gh-apple-container.md: a persistent dev VM mode mounts the whole home folder read-write, forwards the ssh-agent and grants passwordless sudo, putting every repo and credential in an agent's reach (the case to avoid)
+- notes/items/gh-earendil-works-gondolin.md: the agent loop and its model API key stay on the host while read, write, edit and bash run in a VM; the host env is not forwarded, and paths escaping the workspace throw
+- notes/items/gh-nolabs-ai-nono.md: the default policy denies the agent ~/.ssh, ~/.aws, keychains and browser data
 
 ## History
 - 2026-11-16 b48: created from the HN thread on a desktop agent forwarding the SSH agent; no idea covered capabilities inherited with no visible value
 - 2026-11-16 f-b48: HN 50422628 removal-over-broker line hedged (verifier b48, log 7135): 'where agents need no network credentials'; statement unchanged
+- 2026-11-16 b63: refined with apple/container; statement unchanged
+- 2026-11-16 b63: refined with Gondolin; statement unchanged
+- 2026-11-16 b63: refined with nono; statement unchanged

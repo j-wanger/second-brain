@@ -18,6 +18,7 @@ Applied to a flaky check: the agent treats each result as signal, so it may cred
 - notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: four failure modes: phantom fix (credit an unrelated edit), false revert, a loop that may never converge, and learning that rerunning until green is acceptable (none measured)
 - notes/items/arxiv-org-abs-2611-02207.md: a tester's tests must pass known-correct implementations before they may be sent to a builder as feedback, since false alarms make it break working code (the note's inference)
 - notes/items/arxiv-org-abs-2610-01023.md: the note proposes that a red test enter a review brief or block a merge only if it fails on the change and passes on the base commit (inferred, untested)
+- notes/items/docs-datadoghq-com-tests-flaky-tests-early-flake-detection.md: passing when any repeat passes is a quiet retry to green; a red repeat counts as red (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from Heal's verification-harness post (citing Osmani); no idea said how a flaky outside check misleads an acting agent
@@ -26,3 +27,4 @@ Applied to a flaky check: the agent treats each result as signal, so it may cred
 - 2026-11-16 b48: refined with Tian Pan's flaky-tests post (four failure modes); statement unchanged
 - 2026-11-16 b52: refined with BOBA; phantom-failure-broke-passing-tests attached; statement unchanged
 - 2026-11-16 b61: refined with arXiv 2610.01023; statement unchanged
+- 2026-11-16 b63: refined with Datadog's Early Flake Detection docs; statement unchanged

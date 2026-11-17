@@ -21,3 +21,4 @@ When one failure class recurs across many cases, fix it once at the shared point
 - 2026-11-16 b43: evidence attached from Lam et al. 2020 (flaky-test reruns); statement unchanged
 - 2026-11-16 b44: root-cause-without-location-sweep (technique) attached from Claude Code issue 78346; statement unchanged
 - 2026-11-16 f-b45: BMAD copied-prompt line added (verifier b45, missed, log 6490); statement unchanged
+- 2026-11-16 b63: ignore-stdin-at-the-launcher (technique) attached from Node issue 56537; statement unchanged
