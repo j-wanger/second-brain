@@ -28,6 +28,8 @@ Applied to the eval environment: decide what information the question permits an
 - notes/items/gh-princeton-pli-hal-harness.md: HAL's Docker runner uses default networking, puts .env secrets in the agent's environment and grades on the host, so it is no contamination boundary (the case to avoid, read from code)
 - notes/items/gh-tiann-hapi.md: peer tools that let an agent read other sessions' context are a contamination path in graded runs; HAPI ships a kill switch for them (unmeasured)
 - notes/items/epho-io-blog-code-review-agent-in-ci.md: two runs were discarded because the reviewer read planted answers through a repo script and through pull request text; the script stays in git history, so isolation covers history depth and task text, not only mounts (inferred)
+- notes/items/gh-superradcompany-microsandbox.md: a placeholder secret sent to a non-allowed host becomes a blocked, logged event, isolation evidence of an exfiltration attempt rather than a scan of shell commands (unmeasured; no structured denial log found)
+- notes/items/simonwillison-net-2026-jan-6-a-field-guide-to-sandboxes-for-ai.md: detect contamination by what the agent could reach, not by scanning the shell commands it typed (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -89,3 +91,5 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-17 b69: refined with HAPI; statement unchanged
 - 2026-11-17 b72: refined with the epho CI review post; statement unchanged
 - 2026-11-17 b74: agent-visibility-declared-in-files (technique) attached from debug-gym; statement unchanged
+- 2026-11-17 b78: refined with microsandbox; statement unchanged
+- 2026-11-17 b78: refined with Willison's sandbox field guide post; statement unchanged

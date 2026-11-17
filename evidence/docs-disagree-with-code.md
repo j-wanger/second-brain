@@ -16,6 +16,7 @@ Read against code, tools' docs were wrong: a wiki on its window (60 vs 45 days) 
 - notes/items/nx-dev-docs-concepts-sync-generators.md: CI enforcement documented, skipped in code
 - notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md: README says the commit check flags long subjects; code does not
 - notes/items/arxiv-org-abs-2601-00753.md: the replication package diverges from the paper: a looser plan regex, no temporal split, other ghosting numbers, and a pipeline that cannot run as shipped
+- notes/items/nodejs-org-api-fs-html-fsrmpath-options-callback.md: Node's fs docs say recursive removal retries on failure, yet with maxRetries 0 it retries nothing; on Node 23+ POSIX the default 100 ms delay waits zero seconds (read in source, not run)
 
 ## History
 - 2026-11-16 b8: created from Go's watchflakes
@@ -26,3 +27,4 @@ Read against code, tools' docs were wrong: a wiki on its window (60 vs 45 days) 
 - 2026-11-16 b39: Sources line added from the Nx sync generators docs
 - 2026-11-16 b41: Sources line from the Orca reviewer-gates post
 - 2026-11-16 b41: Sources line from the agent PR review-effort paper
+- 2026-11-17 b78: Sources line from the Node fs.rm docs study

@@ -34,6 +34,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - notes/items/go-dev-s-generatedcode.md: Go defines a generated file as one that can be deleted and regenerated with zero diff; its DO NOT EDIT line is a claim, regenerate-and-diff the evidence (unmeasured)
 - notes/items/gh-gastownhall-beads.md: Beads has a cheap model summarize issues closed over 30 or 90 days, keeping a snapshot first (unmeasured)
 - notes/items/gh-automazeio-ccpm.md: task state kept both in local frontmatter and in issues, synced by hand with neither as origin, drifts (the case to avoid, unmeasured)
+- notes/items/harborframework-com-docs-trajectory-format.md: one interchange record per agent run, converted from each agent's native log after the run by 30 adapters; native entry ids stay in an extra field, pointing back to the source log
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -93,3 +94,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b73: refined with the CCPM repo study; statement unchanged
 - 2026-11-17 b74: store-one-direction-derive-reverse (technique) attached from tk (wedow/ticket); statement unchanged
 - 2026-11-17 b74: evidence-backed-map-validator (technique) attached from RIG; statement unchanged
+- 2026-11-17 b78: refined with Harbor's ATIF; mark-context-changes-in-trajectory (technique) attached; statement unchanged

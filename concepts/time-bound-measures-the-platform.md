@@ -18,6 +18,7 @@ A test that bounds wall-clock time around process launches measures the operatin
 - notes/items/gh-reticlehq-reticle.md: a rule never to assert a duration in a test, because it fails only under load, so only in CI (unmeasured)
 - notes/items/gh-actions-runner-images-issues-7320.md: slow process start on Windows plausibly explains flakes in tests that spawn or time child processes; fix them by removing wall-clock thresholds, not raising timeouts (inferred)
 - notes/items/gh-actions-runner-images-issues-7320.md: keep a per-shard CI time budget report-only, since runner speed swings between days and a hard limit would fail runs for the platform, not the code (unmeasured)
+- notes/items/gh-nodejs-node-pull-64698.md: do not copy a retry test's wall-clock lower and upper bounds into tests on loaded CI runners, where timing asserts are a recurring flake source (unmeasured)
 
 ## History
 - 2026-11-16 f-b24: created from Szorc's Surprisingly Slow (verifier b24, log 3045): no idea covered a timed test measuring the platform, so new under unattributed-results instead of attaching to tests-own-their-data; take-launches-out-of-timed-window (technique) moved here
@@ -31,3 +32,5 @@ A test that bounds wall-clock time around process launches measures the operatin
 - 2026-11-16 b64: refined with runner-images issue 7320; cached-go-test-15x-slower-on-windows and windows-runner-speed-swings (evidence+) attached; statement unchanged
 - 2026-11-16 b64: refined with runner-images issue 7320 (report-only time budget); statement unchanged
 - 2026-11-16 b64: dev-drive-cut-windows-disk-time (evidence+) attached from runner-images issue 7320; statement unchanged
+- 2026-11-17 b78: count-launches-and-io-per-test (technique) attached from Node issue 66584; statement unchanged
+- 2026-11-17 b78: refined with Node PR 64698; statement unchanged

@@ -124,3 +124,5 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b72: stage-hooks-added-half-the-time (evidence+) attached from Spec Kit Agents; statement unchanged
 - 2026-11-17 b74: refined with Lita; lita-polyglot-best-variant-shown and lita-win-from-turn-budget attached; statement unchanged
 - 2026-11-17 b74: refined with CodeT; statement unchanged
+- 2026-11-17 b78: cost-over-every-branch (technique) attached from Harbor's ATIF; statement unchanged
+- 2026-11-17 b78: fixed-harness-board-cost-and-calls (evidence+) attached from the SWE-bench Bash Only board; statement unchanged

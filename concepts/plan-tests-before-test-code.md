@@ -15,3 +15,4 @@ Have a model that writes tests first list its intended tests, each with a catego
 
 ## History
 - 2026-11-16 f-b56: created (verifier b56, log 8629): the b56 store_gap said no idea states planning a test's expected behaviour before writing test code, which makes the outcome new, not an attach to checker-sees-intent-not-code
+- 2026-11-17 b78: conditions-first-small-coverage-gain (evidence+) attached from TESTEVAL; statement unchanged

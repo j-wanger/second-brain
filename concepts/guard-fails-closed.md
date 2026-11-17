@@ -67,6 +67,8 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-agentclientprotocol-agent-client-protocol.md: approval fails closed: an unknown option id, an unknown outcome, a dismissal or a policy decline all mean not approved, and a cancelled request means the agent must not proceed
 - notes/items/gh-dicklesworthstone-destructive-command-guard.md: dcg treats a timeout, an oversized command or an exhausted regex budget as indeterminate, never a clean allow: ask where the client can, otherwise block; an unparseable payload still fails open (the case to avoid)
 - notes/items/gh-disler-claude-code-hooks-mastery.md: a PreToolUse guard blocking rm -rf and .env access exits 0 on every error, so it fails open (the case to avoid)
+- notes/items/gh-vitest-dev-vitest-issues-11901.md: a cleanup fix's fallback, when its rename failed on Windows, quietly ran the old racy delete and was itself the bug; a fallback should fail loudly or leave the old state in place (the case to avoid)
+- notes/items/gist-github-com-flamerix-ai-c3905705cc4205e5de3011fa2e74efce.md: a preload that disables a feature by matching string anchors in a closed binary fails open; on a rename it matches nothing and the behaviour silently returns, so only telemetry by source catches it (the case to avoid)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -215,3 +217,6 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b72: refined with the Agent Client Protocol spec; statement unchanged
 - 2026-11-17 b72: refined with dcg (Destructive Command Guard); statement unchanged
 - 2026-11-17 b73: refined with the hooks-mastery repo study; statement unchanged
+- 2026-11-17 b78: refined with Vitest issue 11901; statement unchanged
+- 2026-11-17 b78: refined with the agent_summary gist; statement unchanged
+- 2026-11-17 b78: validator-ignores-stated-version (evidence+) and closed-records-with-extra-field (technique) attached from Harbor's ATIF; statement unchanged

@@ -30,3 +30,4 @@ When an edit's target can be located in advance, give the agent its exact locati
 - 2026-11-16 b64: refactoring-finds-rose-with-type-and-scope (evidence+) attached from Liu et al.'s LLM refactoring study; statement unchanged
 - 2026-11-16 f-b60: Meta-Harness tbench2 Implementations line removed (verifier b60, log 9336): nothing is located for the agent, which only declares its own minimal file set; statement unchanged
 - 2026-11-16 b67: refined with SMART; statement unchanged
+- 2026-11-17 b78: naming-target-line-helped-strong-models (evidence+ and evidence-: half the models gained little) attached from TESTEVAL; statement unchanged, as it does not claim every model gains

@@ -19,6 +19,7 @@ A test that waits on asynchronous work by sleeping or a fixed timeout fails when
 - notes/items/gh-anthropics-claude-code-issues-92264.md: raising the stall timeout hides the symptom and disables real stall detection (unmeasured)
 - notes/items/gh-e2b-dev-e2b.md: sandbox start gated on a ready command, not a delay (unmeasured)
 - notes/items/gh-nodejs-node-pull-63361.md: a deflake swapped interval and sleep for a listener on a line the fixture already prints; validated locally only
+- notes/items/arxiv-org-abs-2402-09745.md: a wait helper returns false on timeout instead of throwing, so a wait that never resolves passes silently into the assertion (the case to avoid)
 
 ## History
 - 2026-11-16 f-b35: created (verifier b35, log 4795): no idea covered tests that wait on time instead of the produced state; time-bound-measures-the-platform holds only process launches; async-wait-leads-flake-causes moved here
@@ -34,3 +35,5 @@ A test that waits on asynchronous work by sleeping or a fixed timeout fails when
 - 2026-11-16 b68: refined with E2B; statement unchanged
 - 2026-11-17 b68: refined with Node PR 63361; statement unchanged
 - 2026-11-17 f-b65: Claude Code issue 92264 line removed (verifier b65, log 10166): an agent watchdog's stall threshold is liveness detection, not a test waiting on async work; statement unchanged
+- 2026-11-17 b78: child-holds-lock-prints-ready (technique) attached from Node PR 64698; statement unchanged
+- 2026-11-17 b78: refined with WEFix; settled-state-wait-beat-sleeps and most-web-commands-flaky-prone (evidence+) attached; statement unchanged

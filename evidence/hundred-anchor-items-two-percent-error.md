@@ -1,0 +1,14 @@
+---
+name: About 100 anchor items per scenario predicted full scores within 2%
+kind: finding
+attached_to:
+  - {to: anchor-subset-predicts-full-eval, as: evidence+}
+---
+About 100 items per scenario, chosen from past models' per-item results, estimated full-benchmark scores with about 2 percent mean absolute error; most test models stayed under 4 percent.
+
+## Sources
+- notes/items/arxiv-org-abs-2402-14992.md: tinyBenchmarks section 5; learned from 30 to 395 past models per benchmark
+- conflicts with: item-subsets-raise-variance
+
+## History
+- 2026-11-17 b78: created from tinyBenchmarks

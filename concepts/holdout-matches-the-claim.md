@@ -27,6 +27,7 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - notes/items/arxiv-org-abs-2610-40758.md: judge a new rule or memory line on an unseen sibling case, not the case that triggered it; handling the trigger is only the practice pass rate (the note's proposal)
 - notes/items/arxiv-org-abs-2310-02407.md: BugFarm's hardness is relative to the model it targets with and was measured on learned detectors, not test suites, so it supports no claim about test writers (the note's judgement)
 - notes/items/arxiv-org-abs-2405-15842.md: gate settings tuned on a 30% validation split keep only Pareto points on cost against pass@1, which are reported on the 70% test split after checking the splits match within 5% greedy accuracy per model
+- notes/items/arxiv-org-abs-2402-14992.md: do not choose audit or promotion items by discrimination measured on training runs; that fits the yardstick to past variants and breaks the audit split's independence (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
@@ -78,3 +79,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-16 b61: refined with Letta's LoCoMo post; statement unchanged
 - 2026-11-17 b69: refined with BugFarm; statement unchanged
 - 2026-11-17 b72: refined with the code-model cascade paper; statement unchanged
+- 2026-11-17 b78: refined with tinyBenchmarks; statement unchanged

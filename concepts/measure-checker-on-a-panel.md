@@ -229,3 +229,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b74: refined with the SWE-bench Verified patch audit; resolved-patches-touch-other-functions attached; statement unchanged
 - 2026-11-17 b74: refined with the trajectory study (2511.00197); statement unchanged
 - 2026-11-17 f-b70: 2606-18168 line removed (verifier b70, log 10832): it restated the study held as agent-test-patches-mostly-assert-nothing on this idea; statement unchanged
+- 2026-11-17 b78: review-bugs-70pct-coupled (evidence+ and evidence-) attached from Google's mutation testing in code review study; statement unchanged
+- 2026-11-17 b78: coverage-high-assertions-wrong (evidence+) attached from TESTEVAL; statement unchanged

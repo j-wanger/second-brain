@@ -19,6 +19,7 @@ Keep every isolation setting of a run, such as network off or read-only mounts, 
 - notes/items/openai-com-index-securing-our-frontier-model-training-environment.md: per-run DNS probe; proposed
 - notes/items/gh-godagoo-slopcheck-deslop.md: each checkpoint is a fresh headless agent under a clean config directory with no hooks, skills or memory; a three-question contamination probe checks the isolation
 - notes/items/gh-e2b-dev-e2b.md: E2B takes network policy as create-time fields; the note proposes recording them per run as declared isolation, then probing that they held (inferred fit)
+- notes/items/simonwillison-net-2026-jan-6-a-field-guide-to-sandboxes-for-ai.md: each withheld authority becomes one probe: the grader path is absent, egress to a non-API host fails, no credential variables exist (proposed)
 
 ## History
 - 2026-11-16 b11: created from runner-images issue 14326
@@ -34,3 +35,4 @@ Keep every isolation setting of a run, such as network off or read-only mounts, 
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 0 lines counted; six Sources lines shortened
 - 2026-11-16 b60: Sources line from slopcheck-deslop; statement unchanged
 - 2026-11-16 b68: Sources line from E2B
+- 2026-11-17 b78: Sources line from Willison's sandbox field guide post

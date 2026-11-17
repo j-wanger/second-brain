@@ -132,3 +132,5 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 b63: search-arm-confounded-small-gain (evidence+) attached from Sourcegraph's large-codebase post; statement unchanged
 - 2026-11-17 b68: refined with PACE; statement unchanged
 - 2026-11-17 b70: refined with JTPRO; statement unchanged
+- 2026-11-17 b78: loaded-but-inert-control-arm (technique) attached from the agent_summary gist; statement unchanged
+- 2026-11-17 b78: same-model-untargeted-control (technique) attached from TESTEVAL; statement unchanged

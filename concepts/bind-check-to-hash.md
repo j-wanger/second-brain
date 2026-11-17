@@ -119,3 +119,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-17 b71: refined with mergetrain; statement unchanged
 - 2026-11-17 b72: refined with the Agent Client Protocol spec; statement unchanged
 - 2026-11-17 f-b69: Snyk description-only pin line added (verifier b69, log 10675), replacing the dropped finding description-only-pin-missed-schema; statement unchanged
+- 2026-11-17 b78: rename-aside-reclaim-double-winners (evidence+) attached from Vitest issue 11901; statement unchanged

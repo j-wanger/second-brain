@@ -22,6 +22,7 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - notes/items/gh-parcadei-continuous-claude.md: 95% token savings claimed for code summaries, no quality result (avoid)
 - notes/items/openai-com-index-better-prompt-caching-for-gpt-6.md: before building cache breakpoints or prewarming, measure hit rate as cached tokens over total input per run from existing runs (unmeasured)
 - notes/items/invariantlabs-ai-blog-mcp-security-notification.md: since one element's text can change how other tools are used, a context element's effect can come through other tools, so credit whole-context variants (the note's inference)
+- notes/items/gh-nodejs-node-issues-66584.md: setting or disabling a compile cache in CI is a one-line change that moves cost silently, so measure it on the affected platform first (unmeasured)
 
 ## History
 - 2026-11-16 b31: created from Entire's agentic-search post; no idea covered measuring a part's share of the run before crediting a change to it
@@ -43,3 +44,4 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - 2026-11-16 b60: refined with Continuous Claude; statement unchanged
 - 2026-11-16 b66: refined with OpenAI's GPT-6 prompt caching guide; statement unchanged
 - 2026-11-17 b69: refined with Invariant Labs' MCP post; statement unchanged
+- 2026-11-17 b78: refined with Node issue 66584; per-file-cache-slower-under-scanner, cpu-profile-missed-filter-io and packed-cache-saved-few-percent (evidence+) attached; statement unchanged

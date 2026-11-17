@@ -126,3 +126,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-17 b74: refined with CR-Bench; find-missed-round-traded-noise-for-recall and review-comment-three-way-labels attached; statement unchanged
 - 2026-11-17 b74: refined with SWE-Protege; statement unchanged
 - 2026-11-17 b74: scored-finding-match-ladder (technique) attached from the AI commit debt study; statement unchanged
+- 2026-11-17 b78: one-mutant-per-line-suffices (evidence+) attached from Google's mutation testing in code review study; statement unchanged

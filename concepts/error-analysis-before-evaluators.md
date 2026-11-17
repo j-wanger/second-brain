@@ -58,3 +58,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-17 b68: refined with Node PR 63361; statement unchanged
 - 2026-11-17 b73: refined with ClayBuddy; statement unchanged
 - 2026-11-17 b74: refined with the trajectory study (2511.00197); thought-action-result-steps attached; statement unchanged
+- 2026-11-17 b78: failed-ci-logs-showed-no-cleanup-errors (evidence+) attached from the Node fs.rm docs study; statement unchanged

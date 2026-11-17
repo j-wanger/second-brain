@@ -23,6 +23,9 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - notes/items/gh-codeintegrity-ai-mutahunter.md: Mutahunter copies each mutant over the real file and restores it, unsafe for parallel runs and isolation evidence (the case to avoid; unmeasured)
 - bound: notes/items/gh-msr-orchard-execcritic.md: resetting one persistent verifier with git reset and clean between checks leaves ignored files behind, so later checks are not on a clean copy (the authors' known boundary)
 - bound: notes/items/gh-smol-machines-smolvm.md: a live RAM fork resumes the source's running processes, so state the warm-up left in memory reaches every variant; for scoring, boot each variant fresh from a frozen disk (unmeasured)
+- notes/items/nodejs-org-api-fs-html-fsrmpath-options-callback.md: a harness that removes a run folder reports a failed cleanup instead of swallowing it, since a leftover folder can contaminate the next run (unmeasured)
+- bound: notes/items/nodejs-org-api-fs-html-fsrmpath-options-callback.md: silent best-effort removal is fine where leftovers do not change a later result (unmeasured)
+- notes/items/arxiv-org-abs-2406-04531.md: grading by exec() in the grader's own process with a signal timeout is Unix-only, can leak state between tests and isolates nothing (the case to avoid)
 
 ## History
 - 2026-11-15 b3: created from MemSecBench
@@ -39,3 +42,5 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - 2026-11-17 b70: refined with Mutahunter; statement unchanged
 - 2026-11-17 m-b67: b68's E2B line shortened after the union merge put the idea 5 words over the body cap; statement unchanged
 - 2026-11-17 f-m-b67: b68's E2B line restored verbatim (verifier m-b67, log 11017): the m-b67 trim rewrote another source's line and lost the hedge 'is shown to matter'; the 5 words come back from b70's Mutahunter line, the line that pushed the body over, as the verifier suggested ('grade on copies', the note's own harness remark, and two filler words dropped); statement unchanged
+- 2026-11-17 b78: refined with the Node fs.rm docs study; statement unchanged
+- 2026-11-17 b78: refined with TESTEVAL; statement unchanged

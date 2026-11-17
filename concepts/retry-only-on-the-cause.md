@@ -46,6 +46,9 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - notes/items/github-blog-changelog-2026-10-14-github-actions-workflow-lockfiles-in-public-pre.md: a rerun keeps the commit, but floating action tags, runner image and tool versions may resolve anew, so same commit is not same environment (inferred)
 - notes/items/gh-langchain-ai-langgraph.md: a resumed LangGraph node reruns from its start, so a non-idempotent action before the pause, such as a launch or push, repeats; the note puts the pause before the side effect (unmeasured)
 - notes/items/gh-princeton-pli-hal-harness.md: HAL decides retries by matching error strings (timeout, 429, 502, dns), a status-word classifier (unmeasured)
+- notes/items/gh-nodejs-node-pull-61747.md: do not randomize a gating test leg; it breaks the premise that a same-commit rerun repeats the same run, so any order a runner adds is recorded and replayable (unmeasured)
+- notes/items/gh-vitest-dev-vitest-issues-11901.md: do not copy a 60 s rename retry on lock errors; so long a window hides a live holder, the signal worth surfacing (unmeasured)
+- notes/items/nodejs-org-api-fs-html-fsrmpath-options-callback.md: add delete retries to a file only when a recorded failure names that error class, not as a repo-wide sweep no recorded failure asks for (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -143,3 +146,8 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b68: refined with LangGraph; statement unchanged
 - 2026-11-16 b69: refined with the HAL harness repo; statement unchanged
 - 2026-11-17 f-b64: DeFlaker study bound removed (verifier b64, log 9931): it limits one coverage technique, not classifying failures by evidence; moved as a Sources line to label-flake-by-changed-code-coverage; statement unchanged
+- 2026-11-17 b78: open-handle-blocked-rename (evidence+) attached from Node issue 66584; statement unchanged
+- 2026-11-17 b78: refined with Node PR 61747; statement unchanged
+- 2026-11-17 b78: rmsync-retry-skipped-held-file (evidence+) attached from Node PR 64698; statement unchanged
+- 2026-11-17 b78: refined with Vitest issue 11901; rename-retry-cleared-windows-cleanup-flake (evidence+) attached; statement unchanged
+- 2026-11-17 b78: refined with the Node fs.rm docs study; nested-retries-tripled-the-wait (evidence+) attached; statement unchanged

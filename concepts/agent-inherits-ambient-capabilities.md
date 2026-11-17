@@ -19,6 +19,7 @@ An agent's child processes inherit capabilities, not just secrets: an agent sock
 - notes/items/gh-earendil-works-gondolin.md: the agent loop and its model API key stay on the host while read, write, edit and bash run in a VM; the host env is not forwarded, and paths escaping the workspace throw
 - notes/items/gh-nolabs-ai-nono.md: the default policy denies the agent ~/.ssh, ~/.aws, keychains and browser data
 - notes/items/gh-betterleaks-betterleaks.md: two environment variables silently switch on live validation, which sends found secrets to provider APIs; a wrapper should clear them (inferred)
+- notes/items/simonwillison-net-2026-jan-6-a-field-guide-to-sandboxes-for-ai.md: withhold credentials, network and host mounts rather than grant and clean up after (forum comment, unmeasured)
 
 ## History
 - 2026-11-16 b48: created from the HN thread on a desktop agent forwarding the SSH agent; no idea covered capabilities inherited with no visible value
@@ -27,3 +28,4 @@ An agent's child processes inherit capabilities, not just secrets: an agent sock
 - 2026-11-16 b63: refined with Gondolin; statement unchanged
 - 2026-11-16 b63: refined with nono; statement unchanged
 - 2026-11-16 b64: refined with the Betterleaks code study; statement unchanged
+- 2026-11-17 b78: refined with Willison's sandbox field guide post; statement unchanged

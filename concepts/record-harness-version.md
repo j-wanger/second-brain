@@ -38,6 +38,9 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/epho-io-blog-code-review-agent-in-ci.md: one shared CI review agent instead of each developer's local agent, since local reviews differ by each laptop's memories, skills and credentials (vendor opinion, unmeasured)
 - notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: a practitioner holds that models improved while the harness around them did not, and that benchmarks measure models rather than agents (opinion, unmeasured)
 - notes/items/arxiv-org-abs-2503-21557.md: o1 and o3-mini scored about 10% with a minimal rewrite agent, unusually low, suggesting the minimal agent and prompt rather than the model was the bottleneck (inferred)
+- notes/items/gist-github-com-flamerix-ai-c3905705cc4205e5de3011fa2e74efce.md: text the harness injects, such as a post-compaction progress line, is a context element nobody wrote; list it in the run manifest or turn it off so a variant's score is not confounded (unmeasured)
+- notes/items/harborframework-com-docs-trajectory-format.md: pin one version of a fast-moving run-record format; eight versions in about seven months, one breaking, means drift (unmeasured)
+- notes/items/swebench-com-bash-only-html.md: a leaderboard runs every model in one fixed minimal harness (one bash tool, fixed prompt, same caps and images) so scores compare models rather than harnesses
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -131,3 +134,6 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b74: attribute-commits-to-ai-tool (technique) attached from the AI commit debt study; statement unchanged
 - 2026-11-17 f-b67: EvoAgentX score-cache line removed (verifier b67, log 10530): the source never discusses harness or model versions; the missing version was the resolver's critique; statement unchanged
 - 2026-11-17 f-b69: Snyk line removed (verifier b69, log 10679): it restated the rationale of hash-tool-surface-per-run from the same note on this idea; the rationale moved to that technique's Sources line; statement unchanged
+- 2026-11-17 b78: refined with the agent_summary gist; status-side-query-sixth-of-spend (evidence+) and count-model-requests-by-source (technique) attached; statement unchanged
+- 2026-11-17 b78: refined with Harbor's ATIF; statement unchanged
+- 2026-11-17 b78: refined with the SWE-bench Bash Only board; statement unchanged

@@ -34,6 +34,7 @@ The outside check should return the failing case and why it failed, not only a p
 - notes/items/gh-mskelton-eslint-plugin-playwright.md: after the test writer's first lint run, feed the violations back as deterministic feedback at no model cost (unmeasured)
 - notes/items/gh-testsmells-testsmelldetector.md: run a smell detector on the agent's first test draft and hand back the flagged methods (proposed, unmeasured)
 - notes/items/gh-dicklesworthstone-destructive-command-guard.md: dcg returns each block with its reason and a safer alternative, such as stashing first (unmeasured)
+- bound: notes/items/arxiv-org-abs-2103-07189.md: surviving mutants given as test goals to model builders, without human reviewers rejecting change-detector tests, would push test lines up (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -122,3 +123,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b71: refined with tsDetect; statement unchanged
 - 2026-11-17 b72: refined with dcg (Destructive Command Guard); statement unchanged
 - 2026-11-17 b74: test-output-in-start-prompt (technique) attached from debug-gym; statement unchanged
+- 2026-11-17 b78: refined with Google's mutation testing in code review study; mutant-exposure-raised-tests (evidence+) attached; statement unchanged

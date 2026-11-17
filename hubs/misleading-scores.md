@@ -7,6 +7,7 @@ status: agreed
 When a single reported score is taken at face value, it overstates the system (leakage, selection, noise, hindsight) or hides the failures that matter.
 
 ## Ideas
+- anchor-subset-predicts-full-eval
 - benchmark-contamination
 - bound-eval-sandbox-by-information
 - check-the-scoring-instrument
@@ -41,6 +42,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - sequential-test-trades-samples
 - small-gaps-need-intervals
 - small-n-needs-exact-intervals
+- surrogate-scores-cut-eval-labels
 - test-defenses-against-adaptive-attackers
 - test-model-output-readers-with-real-shapes
 - test-under-users-conditions

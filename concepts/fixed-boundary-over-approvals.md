@@ -44,6 +44,8 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/gh-dicklesworthstone-destructive-command-guard.md: dcg's own docs call its command-scanning hook a guardrail, not an enforcement boundary, since the model can write a script to disk to get around it (vendor admission, unmeasured)
 - notes/items/gh-disler-claude-code-hooks-mastery.md: regex guards on rm and .env patterns are easy to bypass and block normal work; the note prefers isolation to scanning shell commands (unmeasured)
 - notes/items/gh-trailofbits-claude-code-config.md: a security firm runs agents in bypass-permissions mode and rests safety on the sandbox or devcontainer; its README calls hooks not a security boundary but structured prompt injection (unmeasured)
+- notes/items/gh-superradcompany-microsandbox.md: each sandbox is a microVM with its own kernel, not a shared-kernel container, reached only through fixed virtio devices; the guest agent can only answer the host (beta, read not run)
+- notes/items/simonwillison-net-2026-jan-6-a-field-guide-to-sandboxes-for-ai.md: choose the isolation layer by threat model; containers share the host kernel, microVMs and gVisor guard against kernel escape, and for honest contamination rather than hostile escape a container is enough (the note's judgment)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -110,3 +112,5 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b72: refined with dcg (Destructive Command Guard); statement unchanged
 - 2026-11-17 b73: refined with the hooks-mastery repo study; statement unchanged
 - 2026-11-17 b73: refined with the Trail of Bits Claude Code config study; statement unchanged
+- 2026-11-17 b78: refined with microsandbox; statement unchanged
+- 2026-11-17 b78: refined with Willison's sandbox field guide post; statement unchanged
