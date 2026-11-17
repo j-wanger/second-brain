@@ -35,6 +35,8 @@ Applied to the eval environment: decide what information the question permits an
 - notes/items/simonwillison-net-2026-jan-6-a-field-guide-to-sandboxes-for-ai.md: detect contamination by what the agent could reach, not by scanning the shell commands it typed (unmeasured)
 - sources/repos/Balanov__uncut.md: README says workspace checks on file tools do not constrain the shell and defers isolation to a disposable container (the case to avoid)
 - sources/repos/DeepCommit-ai__SWE-Milestone.md: instead of an open registry minus the answer package, the agent gets only its repository's third-party dependency closure locally, with registries cut off, since a name denylist misses sibling packages
+- sources/repos/KaiserWhoLearns__ReasoningEffortLLM.md: the corrected environment keeps one base commit with no unreachable object and puts tasks on an internal network whose only exit is a package-registry allowlist proxy (unmeasured here)
+- sources/repos/KaituoZhang__AsynCodeBench.md: the hidden final evaluator is deliberately not a stopping oracle during coding, since repeated hidden evaluation would leak evaluation feedback (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -104,3 +106,7 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-17 b89: Implementations line from the uncut repo note
 - 2026-11-17 b91: Implementations line from SWE-Milestone
 - 2026-11-17 f-b89: verifier b89 (log 13283): uncut line moved to fixed-boundary-over-approvals; uncut is a coding harness, not an eval, and this idea is stated for the eval environment; statement unchanged
+- 2026-11-17 b97: leak-attempt-tiers-from-commands (technique) attached from ReasoningEffortLLM; statement unchanged
+- 2026-11-17 b97: refined with ReasoningEffortLLM; statement unchanged
+- 2026-11-17 b97: refined with AsynCodeBench; statement unchanged
+- 2026-11-17 b97: prereg-then-scan-variant-workspaces (technique) attached from open-agent-harness; statement unchanged

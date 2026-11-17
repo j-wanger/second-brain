@@ -93,3 +93,5 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b78: refined with the SWE-bench Bash Only board; statement unchanged
 - 2026-11-17 b79: refined with the ULT benchmark paper; statement unchanged
 - 2026-11-17 b79: refined with the business-requirements oracle pilot; statement unchanged
+- 2026-11-17 b97: unresolved-scored-as-penalty and rerun-only-invalid-runs (technique) attached from AsynCodeBench; statement unchanged
+- 2026-11-17 b97: prereg-then-scan-variant-workspaces (technique) attached from open-agent-harness; statement unchanged

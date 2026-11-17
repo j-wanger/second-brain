@@ -27,3 +27,4 @@ Defend against injection by construction, not detection: after an agent has read
 - 2026-11-17 f-b72: verifier b72 (log 11148): CaMeL repo Implementations line removed; both its clauses are stored as evidence from the same source (untrusted-input-isolation-patterns, argument-provenance-policy-gate)
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
+- 2026-11-17 b97: prompt-carries-only-checked-identifiers (technique) attached from agent-autoloop; statement unchanged

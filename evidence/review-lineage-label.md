@@ -9,6 +9,8 @@ The reviewer reads a fresh clone with the builder's agent instruction files remo
 
 ## Sources
 - notes/items/gh-kensuh-open-agent-harness.md: read, not run; a canary token proves only file access, as the code's LIMIT string says
+- sources/repos/KenSuh__open-agent-harness.md: second study of the same repo: snapshot.py strips instruction files and folders at any depth and letter case; authors.py gives yes, no or unknown
 
 ## History
 - 2026-11-16 b9: created from open-agent-harness
+- 2026-11-17 b97: Sources line from the open-agent-harness repo study

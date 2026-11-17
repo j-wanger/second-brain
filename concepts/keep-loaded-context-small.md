@@ -64,6 +64,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/CapeOfGoodCode__prepush-ci.md: hook output that would fill an agent's context is cut at the source: a summary or quiet check, or the push piped through tail -n 40 (unmeasured)
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: image tokens scale with dimensions, not encoded bytes, so screenshot width and height limits, not JPEG or WebP compression, cut context (unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: coordination is addressed, threaded mail with no broadcast, since agents given broadcast overuse it and reply-all traffic burns every agent's context (unmeasured)
+- sources/repos/KenSuh__open-agent-harness.md: a session-start hook prints a short entry guide (rule locations, active leases, newest log entries) into each new session, while dispatched workers get nothing (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -210,3 +211,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 f-b88: verifier b88 (log 13186): ChatRepair cloze-marker line copied from below History into ## Implementations (the History copy stays, since History is append-only), stray bare 'Implementations'/'History' lines deleted; statement unchanged
 - 2026-11-17 f-b89: verifier b89 (log 13281): uncut line removed; the note never ties its short prompt to context cost, and AGENTS.md is appended in full; statement unchanged
 - 2026-11-17 f-b89: verifier b89 (log 13325): litellm whole-SKILL.md preload line marked the case to avoid; statement unchanged
+- 2026-11-17 b97: refined with open-agent-harness; instruction-file-under-read-limit (technique), per-chunk-rule-reload-multiplied-tokens and slim-index-cut-diagnosis-tokens (evidence+) attached; statement unchanged

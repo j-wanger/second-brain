@@ -157,3 +157,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b90: refined with the handoff-audit repo; statement unchanged
 - 2026-11-17 b92: refined with the OpenRQGM repo study; statement unchanged
 - 2026-11-17 b94: refined with the WitnessGym repo note; statement unchanged
+- 2026-11-17 b97: task-matched-control-reversed-marker (evidence+) attached from open-agent-harness; statement unchanged

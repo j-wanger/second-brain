@@ -32,6 +32,7 @@ When several agents work on one task, only one of them changes the work. Each ac
 - notes/items/arxiv-org-abs-2607-21656.md: reviewers return findings and a verdict and the builder makes the fix, since the measured harm came from a reviewer forced to replace the code (unmeasured for findings-only review)
 - sources/repos/EveryInc__compound-engineering-plugin.md: only the orchestrator writes product files; first-phase subagents write to per-run scratch only and never touch tracked paths (unmeasured)
 - sources/repos/Fission-AI__OpenSpec.md: after implementation three independent reviewers run in parallel and none edits; only then a serial simplify pass edits, since it changes the working tree (unmeasured)
+- sources/repos/KaituoZhang__AsynCodeBench.md: the online manager never writes to the integrated repository or worker worktrees; it edits a private worktree and the harness validates, commits and fast-forwards each patch (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from Cognition's multi-agent posts; no idea covered agents splitting one task; closest hub missing-information (each writer acts on a guess at the others' unstated choices); clean-context-reviewer-reports attached to independent-verifier
@@ -64,3 +65,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-17 b84: refined with the cross-model code review paper; rewriting-reviewer-never-kept-draft (evidence+) attached; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
+- 2026-11-17 b97: refined with AsynCodeBench; statement unchanged

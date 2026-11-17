@@ -21,6 +21,7 @@ An agent's child processes inherit capabilities, not just secrets: an agent sock
 - notes/items/gh-betterleaks-betterleaks.md: two environment variables silently switch on live validation, which sends found secrets to provider APIs; a wrapper should clear them (inferred)
 - notes/items/simonwillison-net-2026-jan-6-a-field-guide-to-sandboxes-for-ai.md: withhold credentials, network and host mounts rather than grant and clean up after (forum comment, unmeasured)
 - sources/repos/HarminChee__WitnessGym.md: WitnessGym starts the agent with a minimal environment plus an allowlist of variable names, a timeout, a 10 MiB output cap and a process-group kill (unmeasured)
+- sources/repos/KKKKhazix__agent-autoloop.md: the agent's whole interface to its hub is its final message plus an optional receipt block, so it needs no tool, key or connection to the hub (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from the HN thread on a desktop agent forwarding the SSH agent; no idea covered capabilities inherited with no visible value
@@ -31,3 +32,4 @@ An agent's child processes inherit capabilities, not just secrets: an agent sock
 - 2026-11-16 b64: refined with the Betterleaks code study; statement unchanged
 - 2026-11-17 b78: refined with Willison's sandbox field guide post; statement unchanged
 - 2026-11-17 b94: refined with the WitnessGym repo note; statement unchanged
+- 2026-11-17 b97: refined with agent-autoloop; statement unchanged

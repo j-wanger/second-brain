@@ -217,3 +217,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b90: refined with the prepush-ci repo (command guard); statement unchanged
 - 2026-11-17 b90: refined with the prepush-ci repo (ask before init); statement unchanged
 - 2026-11-17 f-b86: Agile-V line removed (verifier b86, log 12981): the gate is text in the agent's own instruction file, with no mechanism shown that the agent cannot skip; statement unchanged
+- 2026-11-17 b97: worktree-escape-hook, deny-pattern-kills-near-control-plane and commit-only-assigned-paths (technique) attached from AsynCodeBench; statement unchanged

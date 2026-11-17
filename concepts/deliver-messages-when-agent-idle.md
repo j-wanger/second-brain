@@ -24,3 +24,4 @@ When agents running at once can message each other, hold a message for a busy ag
 - 2026-11-17 b72: refined with Claude Code agent teams docs; statement unchanged
 - 2026-11-17 f-b72: verifier b72 (log 11112): agent-teams mailbox line removed; write-before-counted delivery is not idle-time batching; moved to message-ledger-before-delivery
 - 2026-11-17 b85: refined with cmux; statement unchanged
+- 2026-11-17 b97: steer-or-queue-never-drop (technique) attached from ccpocket; statement unchanged

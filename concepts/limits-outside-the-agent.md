@@ -150,3 +150,5 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b88: refined with the Codeman repo; no-progress-circuit-breaker, lead-busy-while-team-tasks-open and act-only-on-spawned-sessions (techniques) attached; statement unchanged
 - 2026-11-17 b89: Implementations line from the litellm repo note
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
+- 2026-11-17 b97: hop-count-breaker (technique) attached from agent-autoloop; statement unchanged
+- 2026-11-17 b97: review-loop-ends-on-repeat-class (technique) attached from open-agent-harness; statement unchanged

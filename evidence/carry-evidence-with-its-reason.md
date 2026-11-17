@@ -8,6 +8,8 @@ After a change, rerun the checks whose assumptions it touched or whose relevance
 
 ## Sources
 - sources/repos/HKUDS__nanobot.md: .agent/workflow.md, a maintainer workflow; unmeasured
+- sources/repos/KenSuh__open-agent-harness.md: a verify footer on every brief reruns only checks whose inputs the change touched plus fast structural ones, notes in the ledger why other evidence still holds, and runs heavy suites once at the end (unmeasured)
 
 ## History
 - 2026-11-17 b94: created from the nanobot repo note
+- 2026-11-17 b97: Sources line from the open-agent-harness repo study

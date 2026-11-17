@@ -22,6 +22,7 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 - sources/repos/Agile-V__agile_v_skills.md: Agile V requires every changed line to trace to a requirement or change request and compares the diff with an impact map predicted before the build, justifying each unexpected change (unmeasured)
 - notes/items/arxiv-org-abs-2608-00947.md: compare the real diff with declared files and warn rather than block, since a hard gate on a model's own scope prediction punishes it for finding real work (the note's proposal)
 - sources/repos/Fission-AI__OpenSpec.md: a skill the agent picked itself, without the user naming it, drops out and answers normally, and never creates project setup as a side effect (unmeasured)
+- sources/repos/KenSuh__open-agent-harness.md: path leases refuse an overlapping scope naming the holder; since a lease cannot stop writes elsewhere, finish compares the files actually changed with the scope (unmeasured)
 
 ## History
 - 2026-11-16 b66: created from the MSR '26 study of review themes on agent-authored PRs; the store held findings on unrequested changes (production-misbehavior-prevalence, divergence-types) and a technique (flag-files-outside-target-paths) but no idea stating them
@@ -38,3 +39,4 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 - 2026-11-17 b87: refined with the Agile V skills repo note; statement unchanged
 - 2026-11-17 f-m-b83: b84's Claim Plane line gets back '(the note's proposal)', with 'the' cut before 'declared files' to fit the cap (verifier m-b83, log 13076): '(proposed)' dropped the attribution to the note's author
 - 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
+- 2026-11-17 b97: refined with open-agent-harness; statement unchanged

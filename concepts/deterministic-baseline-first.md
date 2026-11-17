@@ -47,6 +47,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/ChongZZZZ__GEPA_MERGE.md: merged prompts are classified with zero-cost lexical and lineage checks by default; embedding and model-judge checks run only when the cheap ones leave a question open (unmeasured)
 - sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: generated eval instances reach a model quality reviewer, scoring 1 to 5 against a hard-reject list, only after mechanical Docker validation (unmeasured)
 - sources/repos/FailproofAI__failproofai.md: evaluators are chosen by question shape: countable goes to code, answers listable in advance to a classifier, and only what needs an explanation to a model judge (unmeasured)
+- sources/repos/K9i-0__ccpocket.md: session rename writes a title entry to the session file directly instead of sending a slash command, since routing a deterministic operation through the model is unreliable (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -202,3 +203,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 f-m-b83: the awesome-pi small-judge line put back before the awesome-pi LSP line, its base position (verifier m-b83, log 13058): the m-b83 repair had treated an in-place reword of a base line as an appended line; no text changed
 - 2026-11-17 b91: Implementations line from SWE-Gate
 - 2026-11-17 b93: refined, Implementations line from the failproofai repo study
+- 2026-11-17 b97: refined with ccpocket; statement unchanged
+- 2026-11-17 b97: five-agent-pipeline-unstable-one-call-enough (evidence+) attached from open-agent-harness; statement unchanged

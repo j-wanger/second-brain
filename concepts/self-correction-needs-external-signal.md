@@ -36,6 +36,7 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - notes/items/gh-langchain-ai-langmem.md: LangMem's prompt optimizers return every rewrite with no rerun or comparison against the old prompt, and no test checks that optimizing helps (the case to avoid)
 - notes/items/arxiv-org-abs-2503-14713.md: in TestForge's action log, edit and run-tests actions dominate and navigation is rare and early; the authors infer the edit-run loop matters more than dependency analysis (unmeasured)
 - notes/items/arxiv-org-abs-2604-03515.md: Aider's inner loop re-prompts with lint and test errors up to max_reflections, a deterministic generate-test-repair loop with no second agent
+- sources/repos/KangsanKim07__MemoryTransferLearning.md: with no ground truth, runs are labelled success or failure for memory writing by a strict model judge told to distrust agent claims and default to FAIL when unsure (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion; widened with AWM from revising to learning across runs (bad labels corrupt stored lessons); further evidence from Dynamic Cheatsheet, the memory-management study (cleanest: four agents) and SWE-Bench-CL (weak)
@@ -86,3 +87,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-17 b75: contrasts relation to unverified-trajectories-still-teach added (SERA); statement unchanged
 - 2026-11-17 b79: refined with TestForge; test-agent-loop-beat-zero-shot (evidence+) attached; statement unchanged
 - 2026-11-17 b80: refined with the scaffold taxonomy; statement unchanged
+- 2026-11-17 b97: refined with the Memory Transfer Learning code repo; statement unchanged
