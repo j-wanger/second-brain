@@ -1,0 +1,177 @@
+{
+ "source": "notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md",
+ "in_scope": true,
+ "summary": "Study of Anthropic's context-engineering post and the Chroma context-rot report it relies on: finite attention budget, just-in-time retrieval, compaction, notes and sub-agents.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Recall degrades as context grows, so treat context as a finite attention budget and aim for the smallest set of high-signal tokens.",
+   "quote": "Their premise is \"context rot\": recall gets worse as the token count grows, so context is a finite attention budget.",
+   "limits": null,
+   "candidates": [
+    "small-review-budget-recovers-most",
+    "pooled-auc-hides-small-pr-precision",
+    "restated-claims-trigger-fresh-session",
+    "always-loaded-token-budget",
+    "long-context-degrades"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Start with a minimal prompt and add instructions and examples only for failures you observe.",
+   "quote": "Start with a minimal prompt on the best model, then add instructions and examples only for observed failures.",
+   "limits": "Guidance; no evaluation.",
+   "candidates": [
+    "same-failure-every-trial-flags-spec",
+    "content-keeps-its-trust-tier",
+    "scaffold-leaked-benchmark-examples",
+    "pass-fail-minibatch-feedback-hurt",
+    "more-prompt-context-barely-moved-mutants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a few diverse canonical examples instead of a list of edge-case rules.",
+   "quote": "Use a few diverse canonical examples, not a list of edge-case rules.",
+   "limits": null,
+   "candidates": [
+    "declarative-structural-checks",
+    "general-rule-reflection-prompt",
+    "small-n-needs-exact-intervals",
+    "select-cases-by-changed-rules",
+    "consolidate-tools-by-task"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Just-in-time context: hold light identifiers such as file paths and load data with tools when needed, with a hybrid of up-front essentials.",
+   "quote": "the agent holds light identifiers such as file paths and loads data with tools when needed.",
+   "limits": "Runtime exploration is slower and can waste context on dead ends; no data shown for the hybrid.",
+   "candidates": [
+    "grow-the-harness-from-agent-asks",
+    "learn-the-context-policy",
+    "summaries-told-next-context-to-hide",
+    "on-request-definition-lookup",
+    "poka-yoke-tool-arguments"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compaction: near the limit, summarize and restart with the summary plus the five most recently read files; tune the summary for recall first, then precision.",
+   "quote": "summarize near the limit and restart with the summary plus the five most recently read files. Tune the summary for recall first, then precision.",
+   "limits": null,
+   "candidates": [
+    "compaction-entry-points-not-copies",
+    "secret-scanners-mostly-false-alarms",
+    "summary-ranks-below-rebuilt-prompt",
+    "one-hypothesis-then-yield",
+    "spec-clarity-judges-low-recall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Clearing old tool results is the lightest form of compaction.",
+   "quote": "Clearing old tool results is the lightest form.",
+   "limits": null,
+   "candidates": [
+    "pointer-compaction-kept-logs-small",
+    "summary-claim-attribution-check",
+    "parallel-change-steps",
+    "derive-from-raw-not-prior-summaries",
+    "save-record-in-finally"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Structured note-taking: the agent writes a to-do list or notes file outside the window and reads it back after a reset.",
+   "quote": "the agent writes a to-do list or NOTES.md outside the window and reads it back after a reset.",
+   "limits": null,
+   "candidates": [
+    "shape-check-after-decode",
+    "one-unit-per-fresh-session",
+    "grader-verdict-tripwire",
+    "reset-with-structured-handoff",
+    "fresh-from-description-operator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sub-agents work in clean windows and return condensed summaries of 1,000 to 2,000 tokens to a lead agent.",
+   "quote": "workers use clean windows and return condensed summaries of 1,000 to 2,000 tokens to a lead agent.",
+   "limits": null,
+   "candidates": [
+    "oracle-summaries-raised-five-agents",
+    "self-spawned-subagents-cost-more-solve-less",
+    "return-bound-to-host-records",
+    "fan-out-only-for-separable-work",
+    "raw-value-summary-key"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On unnamed internal evals, memory tool plus context editing scored 39% over baseline on agentic search, context editing alone 29%, and context editing cut tokens 84% on a 100-turn web search.",
+   "quote": "On agentic search, memory tool plus context editing scored 39% over baseline and context editing alone 29%. On a 100-turn web search, context editing cut token use by 84%.",
+   "limits": "Unnamed internal product evals; unverified and not reproducible.",
+   "candidates": [
+    "system-prompt-cut-no-measurable-loss",
+    "multi-agent-gain-tracks-tokens",
+    "single-harness-changes-shift-outcomes",
+    "ranked-search-shifted-calls-to-reads",
+    "keyword-baseline-over-half"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 18 models on LongMemEval, focused prompts of about 300 tokens beat full prompts of about 113k for every model.",
+   "quote": "LongMemEval with focused prompts of about 300 tokens against full prompts of about 113k. Every model did better on the focused prompt.",
+   "limits": null,
+   "candidates": [
+    "tokens-track-turns",
+    "longer-trace-not-better",
+    "harness-gains-transfer-across-models",
+    "heavier-frameworks-double-tokens",
+    "community-skills-cost-tokens"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Distractors hurt needle-in-a-haystack recall, and four distractors hurt more than one.",
+   "quote": "Distractors hurt, and four hurt more than one.",
+   "limits": null,
+   "candidates": [
+    "similar-distractors-hurt-picking",
+    "long-context-degrades",
+    "reading-is-a-stage",
+    "unlabelled-flakes-inflated-recall",
+    "workflow-prompt-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Shuffled haystacks beat logically ordered ones for all 18 models.",
+   "quote": "Shuffled haystacks beat logically ordered ones for all 18 models.",
+   "limits": "Synthetic haystacks; surprising, not tested on real context.",
+   "candidates": [
+    "factor-guided-search-results",
+    "human-oracle-wins-maintainability-index",
+    "abstaining-checkers-beat-models-on-their-subset",
+    "llm-flake-classification-near-chance",
+    "leaderboard-top-cannot-be-ordered"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Related-but-wrong context such as neighbouring modules' docs or past memories may act as distractors and hurt; expect leaving it out to win.",
+   "quote": "For T, adding neighbouring modules' docs or past memories may act as distractors.",
+   "limits": "Inferred link; untested.",
+   "candidates": [
+    "long-context-degrades",
+    "similar-distractors-hurt-picking",
+    "experience-copying",
+    "reading-is-a-stage",
+    "raw-spec-in-context-lowered-pass"
+   ]
+  }
+ ],
+ "none_reason": null
+}

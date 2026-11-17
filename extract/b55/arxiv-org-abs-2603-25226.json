@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-25226.md",
+ "in_scope": true,
+ "summary": "WebTestBench paper: computer-use agents must write their own checklist and find defects in AI-built web apps, with an oracle-checklist arm.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Every model stayed below 30% end-to-end F1 at web app testing (GPT-5.1 best, 26.4) with coverage below 70%; given the gold checklist, Claude Sonnet 4.5 reached 49.2 and GPT-5.1 46.8, so choosing what to test is the bottleneck.",
+   "quote": "With the gold checklist, Claude Sonnet 4.5 reaches 49.2 F1 and GPT-5.1 reaches 46.8 (B.5). So for strong models, choosing what to test is the main bottleneck.",
+   "limits": "100 Lovable-generated apps; LLM matching judge",
+   "candidates": [
+    "linear-ci-wait-flat-as-suite-grew",
+    "test-filters-raised-patch-selection",
+    "ci-job-time-queue-setup-work",
+    "joint-retune-after-structure-change",
+    "shared-module-registry-biggest-win"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add an oracle arm that hands the agent the gold checklist, separating 'what to test' from 'can it check'.",
+   "quote": "the detection agent gets the gold checklist. This separates \"what to test\" from \"can it check\".",
+   "limits": null,
+   "candidates": [
+    "oracle-arm",
+    "contamination-auditor-agent",
+    "expressibility-audit-before-spend",
+    "known-answer-controls-for-oracle",
+    "null-and-tamper-agent-floor"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Unstated constraint items (invariants) were rarely listed by test agents but had the highest F1 once listed; content items were worst.",
+   "quote": "Constraint items have low coverage. Once listed, though, they get the highest F1, because a broken invariant gives a clear signal. Content items are worst.",
+   "limits": null,
+   "candidates": [
+    "hand-notes-hold-what-rarely-changes",
+    "find-pseudo-tested-methods",
+    "pooled-controls-inflate-abstention",
+    "well-formed-but-wrong-on-easy-controls",
+    "oracle-invariants"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Models split into aggressive testers (high recall, low precision) and conservative ones, and the split persisted with the gold checklist.",
+   "quote": "Models split into aggressive testers (high recall, low precision) and conservative ones (the reverse). Both splits persist in the oracle setting.",
+   "limits": null,
+   "candidates": [
+    "models-detect-ambiguity-poorly",
+    "secret-scanners-mostly-false-alarms",
+    "comment-leak-hid-equivalence",
+    "agent-review-precise-pipeline-broad",
+    "review-filter-traded-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Test agents show a default-correctness bias: they say Pass when they see no evidence either way.",
+   "quote": "The paper also reports a \"default-correctness bias\": models say Pass when they see no evidence either way.",
+   "limits": "no measured count given in the note",
+   "candidates": [
+    "verify-on-stop-veto",
+    "probe-backed-critic",
+    "verifier-ablation-trace-mattered-most",
+    "verification-evidence-ledger",
+    "verification-skill-requires-artifact"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Live-environment test agents mistake transient rendering delays and async updates for failures, tied to rarely using wait tools; a prompt that calls any deviation a FAIL with no waiting rule pushes toward this.",
+   "quote": "transient rendering delays and async updates \"are easily mistaken\" for failures. Appendix B.4 ties this to low use of `browser_wait_for`. No measured count backs it",
+   "limits": "qualitative, authors' reading of traces; prompt link inferred by note",
+   "candidates": [
+    "wait-on-the-condition-not-time",
+    "flake-fixes-add-condition-waits",
+    "env-barriers-in-failures",
+    "raised-timeouts-never-shown-to-matter",
+    "tag-timing-failures-load-bound"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use the LLM judge only to match predicted items to gold items, never to score; agreement with human matching was Kendall tau 0.785 on 20 apps.",
+   "quote": "The judge does matching only, never scoring. Its agreement with human matching is Kendall tau 0.785 on 20 apps (Table 4).",
+   "limits": "valid tests outside the gold list cannot be scored",
+   "candidates": [
+    "hack-judge-names-cheats",
+    "harnessed-reviewer-sixth-of-tokens",
+    "exact-match-overstates-fabrication",
+    "skill-compression-cut-input",
+    "delivered-memory-rarely-acted-on"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Counting an unmatched gold item as Pass hides omissions inside true negatives.",
+   "quote": "Counting an uncovered item as Pass. That hides omissions inside \"true negatives\".",
+   "limits": "note author's critique",
+   "candidates": [
+    "instruction-errors-mostly-omissions",
+    "count-feedback-rounds",
+    "score-each-demand",
+    "high-recall-reviewer-mostly-unmatched",
+    "continuous-metric-raises-snr"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split testing into a checklist agent that sees only the instruction (no browser) and a detection agent that executes the checklist.",
+   "quote": "The checklist agent sees only the instruction and has no browser.",
+   "limits": null,
+   "candidates": [
+    "eval-agent-critiques-tools",
+    "promote-rule-to-gate-by-rederived-precision",
+    "self-judged-repair-dropped",
+    "tool-less-edit-subagent",
+    "watchdog-from-agent-events"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Browser-agent web testing cost 0.9M to 7.4M tokens per app.",
+   "quote": "They cost millions of tokens per app (Table 2: 0.9M to 7.4M) for a noisy signal",
+   "limits": null,
+   "candidates": [
+    "evaluator-drives-running-app",
+    "token-cuts-raised-billed-cost",
+    "run-cost-varies-2x",
+    "cache-convention-double-counted-cost",
+    "tokens-track-turns"
+   ]
+  }
+ ]
+}

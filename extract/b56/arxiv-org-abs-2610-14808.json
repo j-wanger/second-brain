@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-14808.md",
+ "in_scope": true,
+ "summary": "Paper study of Testuary, which merges many parallel zero-shot test suites deterministically before coverage and mutation agent loops.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "One zero-shot test suite averaged 89.9% branch coverage and 70.4% mutation score; the union of 25 parallel suites reached 98.8% and 83.0%, with most gain in the first five suites.",
+   "quote": "One suite averages 89.9% branch coverage and 70.4% mutation score. The union of 25 suites reaches 98.8% and 83.0%.",
+   "limits": "white-box (model sees source); 45 TestGenEval files; one model; benchmark may be in training data",
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "union-of-cells-covers-more-bugs",
+    "pooled-model-suites-added-little"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Independent zero-shot samples cover different things, so a cheap deterministic merge of parallel runs gives a stronger start than one agent iteratively improving a single weak start.",
+   "quote": "They bet that independent zero-shot suites cover different things, so a deterministic merge beats one agent loop.",
+   "limits": null,
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "fan-out-only-for-separable-work",
+    "ask-for-dissimilar-tests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Merged zero-shot phase alone beat CoverUp (87.6% branch, 68.2% mutation); full pipeline reached 99.9% and 98.6% but used about 6.1M tokens per file versus CoverUp's 1.6M.",
+   "quote": "Phase 1 alone beats CoverUp, which scores 87.6% and 68.2%. The final result is 99.9% and 98.6%.",
+   "limits": "unequal budgets (~4x tokens); white-box; possible contamination",
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "multi-agent-gain-tracks-tokens"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Compare a k-run variant with a single run at equal tokens; otherwise the comparison rewards spend rather than the method.",
+   "quote": "A k-run variant must be compared with a single run at equal tokens. Otherwise the sign test rewards spend, not context.",
+   "limits": null,
+   "candidates": [
+    "tuned-single-agent-beat-scaling-per-token",
+    "multi-agent-gain-tracks-tokens",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repair generated test suites deterministically with no model calls: fix parsing, drop tests comparing source or its hash, strip skip guards, remove breaking imports, drop failing tests, enforce time limit.",
+   "quote": "Repair, six ordered steps with no model calls",
+   "limits": "note gives no ablation of repair",
+   "candidates": [
+    "deterministic-baseline-first",
+    "confirm-failure-before-repair",
+    "metadata-filters-abstain-before-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate agent tools by state: the agent cannot measure until the suite passes, and edits are checked for cheating before they are written.",
+   "quote": "The agent cannot measure until the suite passes. Edits are checked for cheating before they are written.",
+   "limits": "no ablation; benefit unmeasured",
+   "candidates": [
+    "grader-owns-the-tests",
+    "tier-actions-before-the-judge",
+    "refine-to-green-overfits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the best passing revision and merge it with the previous phase's suite so scores cannot fall across phases.",
+   "quote": "The best passing revision is kept, then merged with the previous phase's suite, so scores cannot fall.",
+   "limits": null,
+   "candidates": [
+    "score-ratchet-against-base",
+    "record-only-passing-attempts",
+    "accept-revision-if-fitness-holds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run context compaction only on state change, to keep the prompt cache warm.",
+   "quote": "Compaction runs only on state change, to keep the cache warm.",
+   "limits": null,
+   "candidates": [
+    "send-only-changed-prompt-sections",
+    "stable-prefix-first-for-caching",
+    "volatile-system-prompt-broke-cache"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For parallel identical prompts, send one request first to warm the prompt cache, then run the rest in parallel.",
+   "quote": "One request warms the prompt cache, then the rest run in parallel.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "send-only-changed-prompt-sections"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reduce a merged test suite by ILP to the least-runtime subset preserving every covered line, branch outcome and killed mutant; re-run and restore anything lost.",
+   "quote": "An ILP, solved with PuLP and CBC, keeps the least-runtime subset that preserves every covered line, branch outcome and killed mutant.",
+   "limits": null,
+   "candidates": [
+    "set-cover-suite-reduction",
+    "issue-test-subset-by-set-cover",
+    "reduced-suites-miss-real-failures"
+   ]
+  }
+ ],
+ "none_reason": null
+}

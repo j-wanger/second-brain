@@ -1,0 +1,97 @@
+{
+ "source": "notes/items/gh-fission-ai-openspec.md",
+ "in_scope": true,
+ "summary": "A study of OpenSpec, a spec-driven development CLI where each change carries spec deltas validated deterministically and merged into current specs at archive.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Coding agents drift when requirements live only in chat; keep a small durable written layer of behaviour that human and agent agree on before code and that stays true afterwards.",
+   "quote": "Coding agents drift when requirements live only in chat. The authors wanted a small, durable layer of written behaviour that a human and an agent agree on before code, and that stays true afterwards.",
+   "limits": "unmeasured",
+   "candidates": [
+    "agree-done-before-work",
+    "persist-state-before-context-loss",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For brownfield work, each change carries only a delta (added, modified, removed, renamed requirements) against current specs, folded into the main specs when the change is archived.",
+   "quote": "each change carries only a delta against the current specs. The delta folds into the main specs when the change is archived.",
+   "limits": null,
+   "candidates": [
+    "dead-surface-delta",
+    "agree-done-before-work",
+    "freeze-accepted-stages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate spec deltas deterministically: apply in fixed order, reject conflicts and near-miss headers, and fail a modification that silently drops an existing scenario.",
+   "quote": "A MODIFIED block that drops a scenario the main spec had fails before archive.",
+   "limits": null,
+   "candidates": [
+    "reject-edit-raising-parse-errors",
+    "guard-fails-closed",
+    "selective-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write specs as requirements with SHALL/MUST plus WHEN/THEN scenarios, with lint warnings for long descriptions and scenarios lacking a trigger or outcome.",
+   "quote": "Descriptions over 500 characters warn, and so do scenarios without a trigger or outcome step. `--strict` turns warnings into failures.",
+   "limits": null,
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "write-then-ask-gain-and-false-alarms",
+    "agree-done-before-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic tool assembles each step's context as a tagged envelope, listing dependency files to re-read marked done or missing, and escapes tags in content so files cannot forge sibling tags.",
+   "quote": "Envelope tags in content are escaped so a file cannot forge sibling tags. This deterministic tool decides what the agent sees for each step.",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "versioned-status-envelope",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before writing a new spec, have the agent list existing capabilities and read their requirements, then reuse existing paths instead of creating near-duplicates.",
+   "quote": "reuses existing capability paths rather than inventing near-duplicates.",
+   "limits": null,
+   "candidates": [
+    "edit-before-create",
+    "build-on-what-the-workspace-holds",
+    "orient-and-retest-before-new-work"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Format validation of an AI-written spec is not validation of its truth; without a link from scenarios to tests, a reviewed spec proves nothing about behaviour.",
+   "quote": "OpenSpec checks format, not truth. It has no link from scenarios to tests.",
+   "limits": null,
+   "candidates": [
+    "spec-and-tests-cover-each-other",
+    "checker-blind-to-unencoded-demands",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Trace tests to requirements: one test per scenario tagged with the requirement name, and a deterministic count of requirements with no test.",
+   "quote": "One test per scenario, tagged with the requirement name, gives the owner his \"traceability\" axis for free. A deterministic check can count requirements with no test.",
+   "limits": null,
+   "candidates": [
+    "retired-reference-trace-rule",
+    "requirement-coverage-patch-audit",
+    "dangling-marker-fails-build",
+    "test-declares-its-targets"
+   ]
+  }
+ ],
+ "none_reason": null
+}

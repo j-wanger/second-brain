@@ -1,0 +1,142 @@
+{
+ "source": "notes/items/gh-fallow-rs-fallow.md",
+ "in_scope": true,
+ "summary": "A study of fallow, a Rust structure analyzer for JS/TS that gates PRs on introduced findings and adds diff-risk rules, a capped review brief and stable mutant ids.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Gate a change only on findings it introduced: run the same analysis on the base ref in a temporary worktree, compare finding key sets, and treat matches as inherited, with no baseline file.",
+   "quote": "`fallow audit` fails a pull request only on findings the change introduced, with no baseline file.",
+   "limits": null,
+   "candidates": [
+    "gate-on-new-finding-set",
+    "tag-findings-pre-existing-by-blame",
+    "count-introduced-static-findings",
+    "temp-index-tree-snapshot"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In new-versus-inherited gating, compare metric values for matched complexity findings so a function made worse still gates.",
+   "quote": "Complexity findings that match also compare metric values, so a worse function still counts.",
+   "limits": null,
+   "candidates": [
+    "gate-on-new-finding-set",
+    "erosion-and-verbosity-metrics",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag a change that edits one copy of an existing clone group but leaves its sibling copies untouched.",
+   "quote": "`diverged-clone-sibling` flags a change that edits one copy of a base clone group and leaves its siblings alone",
+   "limits": null,
+   "candidates": [
+    "committed-copies-drifted",
+    "fix-the-class-at-a-shared-point",
+    "pair-moved-tests-by-clone"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministically flag diffs that weaken tests (removed, skipped or focused tests, lowered coverage thresholds) or add suppression comments, as cheap red flags on agent output.",
+   "quote": "`weakened-tests` flags removed, skipped or focused tests and lowered coverage thresholds. `added-suppression` flags new ignore comments.",
+   "limits": null,
+   "candidates": [
+    "flag-new-ci-relaxations",
+    "in-source-suppression-raised-pass-rate",
+    "refuse-unnamed-test-removals",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep only review-signal categories that have a deterministic signal; cut categories found to be noise, even making them unrepresentable in the type system.",
+   "quote": "The authors kept only three categories with a deterministic signal: new cross-zone edge, new public API, new dependency. Four other categories were cut as \"confirmed noise\", and the enum cannot represent them.",
+   "limits": "unmeasured; no counts given for the noise judgement",
+   "candidates": [
+    "judge-eval-by-signal-to-noise",
+    "always-overruled-rule-categories",
+    "gate-only-when-checks-pay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rank structural decisions in a review brief by blast radius and reversibility, and cap the list at about four.",
+   "quote": "The decision surface ranks structural decisions by blast and reversibility and caps them at about four.",
+   "limits": null,
+   "candidates": [
+    "prompt-matrix-by-specificity-and-blast",
+    "review-only-the-anomalies",
+    "short-review-guidance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each mutant a stable id by hashing path, enclosing function text, span relative to that function, operator and replacement, so edits elsewhere do not change it.",
+   "quote": "Mutant ids (`id.rs`) hash the path, the text of the enclosing function, the span relative to that function, the operator and the replacement. An edit elsewhere keeps the id stable.",
+   "limits": null,
+   "candidates": [
+    "hunk-to-enclosing-function-context",
+    "switch-mutants-in-one-build",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Splice mutation switches into the source so one instrumented copy carries every mutant, with changed code as the default scope.",
+   "quote": "splices mutation switches into the original text (`emit.rs`), so one instrumented copy carries every mutant.",
+   "limits": null,
+   "candidates": [
+    "switch-mutants-in-one-build",
+    "scope-mutants-to-pure-logic"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A static analyzer designed for agent callers exposes typed JSON, stable finding fingerprints and documented exit codes.",
+   "quote": "typed JSON, stable finding fingerprints, documented exit codes",
+   "limits": "unmeasured",
+   "candidates": [
+    "tool-interface-is-context",
+    "exit-codes-split-terminal-from-broken",
+    "agent-facing-tool-output"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Use deterministic structural metrics (clone groups, complexity, cycles) computed hidden from the agent to score reuse and modularity, instead of an LLM judge.",
+   "quote": "This answers the \"reusability\" and \"modularity\" questions without an LLM judge.",
+   "limits": "inferred; on small modules the signal may be near zero",
+   "candidates": [
+    "erosion-and-verbosity-metrics",
+    "passing-code-still-erodes",
+    "deterministic-baseline-first",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not use a tool's composite health score as a fitness signal: its weighting is the authors' choice and is not tied to the outcome being selected for.",
+   "quote": "Do not trust the health score (0 to 100) as a fitness signal. Its weighting is the authors' choice and is not tied to bug-catching.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not let a tool install its own agent context (AGENTS.md, skills, MCP server, hooks) inside a controlled agent run; it is uncontrolled context that contaminates comparisons.",
+   "quote": "It writes AGENTS.md, skills, an MCP server and git hooks. That is uncontrolled context and would contaminate a gene comparison.",
+   "limits": null,
+   "candidates": [
+    "agent-facing-tool-output",
+    "absent-everything-control",
+    "eval-runs-under-production-hooks",
+    "bound-eval-sandbox-by-information"
+   ]
+  }
+ ],
+ "none_reason": null
+}

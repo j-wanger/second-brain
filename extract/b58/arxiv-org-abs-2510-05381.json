@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/arxiv-org-abs-2510-05381.md",
+ "in_scope": true,
+ "summary": "Study note on a paper showing input length alone degrades LLM task performance even when the relevant evidence is retrieved perfectly, with a retrieve-then-solve mitigation.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Length alone hurts open models despite retrieval: Llama VarSum fell 59 points at 7,500 essay tokens while retrieval fell 8; with tokens masked out of attention at 30K, Llama HumanEval and VarSum fell 50 points.",
+   "quote": "Llama VarSum fell 59 points at 7,500 essay tokens while retrieval fell 8. Masked at 30K, Llama HumanEval and VarSum fell 50 points",
+   "limits": "Perfect retrieval verified only for two open 7-8B models; no mechanism shown; masked tokens may still shift position ids.",
+   "candidates": [
+    "in-domain-winner-loses-out-of-domain",
+    "overeager-rate-swings-by-harness",
+    "fresh-start-helped-weak-models",
+    "retrieval-diagnostics-diverge-from-success",
+    "process-up-accuracy-down"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Placing evidence directly before the question did not remove the length penalty: open models still lost up to 20 points.",
+   "quote": "Evidence beside the question still lost up to 20 points.",
+   "limits": "Open 7-8B models.",
+   "candidates": [
+    "hack-penalty-prevented-hacking",
+    "evidence-ladder-for-defect-claims",
+    "multi-agent-helped-only-weak-model",
+    "off-topic-text-hurts",
+    "in-domain-winner-loses-out-of-domain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Closed models lose little to pure length: with 30K whitespace padding GPT-4o lost 0 to 7.0 points across tasks and Gemini GSM8K rose 6.2; Claude MMLU fell 67.6 as an outlier.",
+   "quote": "Results, closed models, whitespace at 30K (Table 2): GPT-4o VarSum 0, MMLU -1.0, HumanEval -3.1, GSM8K -7.0. Gemini GSM8K rose 6.2. Claude MMLU fell 67.6, an outlier.",
+   "limits": "Closed models' retrieval not measured; Claude row likely contains a table error; unclear Claude version.",
+   "candidates": [
+    "verifier-vote-lost-real-bugs",
+    "policy-ablation-differs-by-domain",
+    "searched-designs-beat-hand-designs",
+    "harness-gains-transfer-across-models",
+    "multi-agent-helped-only-weak-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retrieve then solve: a first call recites the relevant evidence verbatim, a second call solves from only that evidence plus the question.",
+   "quote": "call one recites the relevant evidence; call two solves from evidence plus question only.",
+   "limits": "Doubles calls; breaks when call one misretrieves.",
+   "candidates": [
+    "separate-solving-from-formatting",
+    "verbatim-memory-matched-typed-pipeline",
+    "first-call-context-ledger-row",
+    "more-code-solves-more",
+    "answer-in-prose-then-convert"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retrieve-then-solve raised Mistral synthetic GSM8K at 26,250 tokens from 35.5 to 66.7, but GPT-4o on RULER QA gained only 2 to 4 points (68.4 to 72.4 at 32K).",
+   "quote": "Mistral synthetic GSM8K at 26,250 tokens went from 35.5 to 66.7 (Table 4). GPT-4o on RULER QA gained 2 to 4 points, best 68.4 to 72.4 at 32K",
+   "limits": "Small gain for a strong model; single-answer tasks.",
+   "candidates": [
+    "setup-context-past-32k-looped",
+    "write-then-ask-gain-and-false-alarms",
+    "personal-config-tax",
+    "oracle-summaries-raised-five-agents",
+    "context-files-add-cost-not-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure always-on context (rule files loaded every session) by byte count and report it beside other status figures, as a measure rather than a gate.",
+   "quote": "count always-on context as toolkit weight.",
+   "limits": "A measure, not a gate.",
+   "candidates": [
+    "count-loaded-tokens-apart",
+    "short-loaded-prose-held",
+    "always-loaded-token-budget",
+    "weak-model-ignored-loaded-prose",
+    "one-component-edit-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Calibrate context experiments by padding a baseline with whitespace to a long variant's token count, separating the length effect from the content effect.",
+   "quote": "Run the current champion once with its context padded by whitespace to match a long gene variant's token count.",
+   "limits": "Worth it as a one-off; fails as a standing control on every variant.",
+   "candidates": [
+    "skill-wording-little-effect",
+    "length-matched-placebo-text",
+    "variant-experiment-with-guardrails",
+    "same-snapshot-replay-arms",
+    "compacted-long-runs-never-passed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Cutting rule text purely for length buys little on strong models; the bigger risk after compaction is lost text, which moving a rule into a tool fixes along with length.",
+   "quote": "The seat's real failure after compaction is lost text, not long text. A rule moved into a tool fixes both; cutting for length alone buys little (inferred).",
+   "limits": "Inferred; paper removes relevance on purpose, so it bounds only the pure-length share of a rule's cost.",
+   "candidates": [
+    "restated-rule-still-broken-without-gate",
+    "multi-agent-helped-only-weak-model",
+    "constraint-text-loss-no-violations",
+    "example-as-specification-losses",
+    "rule-tool-for-semantic-rewrites"
+   ]
+  }
+ ]
+}

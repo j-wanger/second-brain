@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2502-05368.md",
+ "in_scope": true,
+ "summary": "Study notes on Otter (IBM): generating fail-to-pass tests from issue descriptions before the fix, to filter SWE-agent patches.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Have the model plan tests as read/write/modify actions with no code, check every named file and function exists with a deterministic validator, and feed that feedback to a reflect-and-improve call before writing.",
+   "quote": "A deterministic validator checks that every named file and function exists. Then a \"reflect and improve plan\" call sees the validator feedback and may add write or modify actions.",
+   "limits": "One run per setting, greedy decoding, Python only, 2024-era models, no significance test, possible contamination; pipeline code closed.",
+   "candidates": [
+    "rule-as-trigger-predicate-enforcement",
+    "parallel-change-steps",
+    "plan-as-retrieval-query",
+    "submission-checks-as-tool-output",
+    "leakage-denylist-before-critic"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing the planner cost 19.7% (GPT-4o) and 21.4% (Mistral) of tddScore; removing only the reflect loop 6.5% and 7.4%; removing only name validation 12.6% and 14.0%: the deterministic validator is worth about twice the self-reflection.",
+   "quote": "So the deterministic validator is worth about twice the self-reflection.",
+   "limits": "One run per setting, greedy decoding, Python only, 2024-era models, no significance test, possible contamination; pipeline code closed.",
+   "candidates": [
+    "deterministic-memory-validator",
+    "flag-patch-that-reverts-breaking-change",
+    "gate-writes-by-expected-lifespan",
+    "pair-guides-with-sensors",
+    "long-prompt-worth-less-on-stronger-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fail-to-pass rate: zero-shot 18.7%, Otter 31.4%, Otter++ 37.0% (at $0.09 per issue).",
+   "quote": "Zero-shot baseline 18.7%, Otter 31.4%, Otter++ 37.0% fail-to-pass.",
+   "limits": "One run per setting, greedy decoding, Python only, 2024-era models, no significance test, possible contamination; pipeline code closed.",
+   "candidates": [
+    "overfitting-rate",
+    "three-model-union-solved-more",
+    "test-questions-raised-user-verification",
+    "five-way-outcome-split",
+    "pairwise-outcome-conflict-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Five different prompts beat five samples at temperature 1.0: top-1 166 vs 146, oracle 197 vs 173; the pass@5 oracle (44%) exceeded the ranker (37%).",
+   "quote": "Five different prompts beat five samples at temperature 1.0: top-1 166 vs 146, oracle 197 vs 173.",
+   "limits": "One run per setting, greedy decoding, Python only, 2024-era models, no significance test, possible contamination; pipeline code closed.",
+   "candidates": [
+    "weighted-parents-and-bandit-beat-greedy",
+    "cluster-plans-for-diversity",
+    "tuned-single-agent-beat-scaling-per-token",
+    "provider-and-settings-move-the-mean",
+    "temperature-zero-answers-flip"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select among candidate tests by running them on the old code: drop those that pass, prefer assertion failures, then other failures, then errors.",
+   "quote": "It drops tests that pass. It prefers assertion failures, then other failures, then errors, with a fixed prompt order as tie-break.",
+   "limits": "One run per setting, greedy decoding, Python only, 2024-era models, no significance test, possible contamination; pipeline code closed.",
+   "candidates": [
+    "repair-prompt-per-failure-type",
+    "repro-by-exit-and-assertion",
+    "split-kills-explicit-implicit",
+    "ask-the-most-splitting-test",
+    "generated-tests-trigger-not-detect"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tests that failed by assertion were fail-to-pass 57% of the time; tests that errored only 3.7%.",
+   "quote": "Assertion-failure tests are fail-to-pass 57% of the time. Error tests are fail-to-pass 3.7% of the time.",
+   "limits": "One run per setting, greedy decoding, Python only, 2024-era models, no significance test, possible contamination; pipeline code closed.",
+   "candidates": [
+    "tri-state-gate-result",
+    "repair-prompt-per-failure-type",
+    "repro-by-exit-and-assertion",
+    "count-only-failures-the-change-caused",
+    "significant-and-meaningful-win"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Filtering SWE-agent patches with generated tests raised precision to 65-92% at 30-41% recall.",
+   "quote": "Patch filtering raises SWE-agent precision to 65-92% at 30-41% recall (Sec 6.7).",
+   "limits": "One run per setting, greedy decoding, Python only, 2024-era models, no significance test, possible contamination; pipeline code closed.",
+   "candidates": [
+    "independent-tests-filter-fixes",
+    "review-filter-traded-recall",
+    "reviewer-approved-half-wrong",
+    "recall-precision-for-patches",
+    "mandatory-regression-runs-raised-resolution"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The pipeline carries no context forward between stages, which keeps cost at $0.06 per issue on GPT-4o.",
+   "quote": "no stage carries context forward from earlier calls (Sec 4.1, 6.5). That is why it costs $0.06 per issue on GPT-4o.",
+   "limits": null,
+   "candidates": [
+    "freeze-accepted-stages",
+    "model-swaps-moved-review-f1-little",
+    "verbatim-memory-matched-typed-pipeline",
+    "controller-cut-cost-held-pass",
+    "trajectory-skills-raised-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace hallucinated file or function names with the nearest real name by edit distance so the pipeline does not crash.",
+   "quote": "After call 2 they are replaced by the nearest real name by edit distance. This keeps the pipeline from crashing (Appendix E).",
+   "limits": "Silent replacement hides errors that might better be counted (note).",
+   "candidates": [
+    "resolve-named-paths-suggest-renames",
+    "prompts-immutable-by-name",
+    "test-shares-its-librarys-fate",
+    "one-failing-test-in-prompt",
+    "test-feedback-after-edit-raised-repair"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Have the model write whole functions rather than diffs, because training data holds more whole functions.",
+   "quote": "The model writes whole functions, not diffs, because training data holds more whole functions.",
+   "limits": null,
+   "candidates": [
+    "edit-format-raised-patch-apply",
+    "wider-evidence-not-extra-step",
+    "separate-solving-from-formatting",
+    "search-replace-blocks-code-builds-diff",
+    "per-edit-judge-mostly-false-blocks"
+   ]
+  }
+ ]
+}

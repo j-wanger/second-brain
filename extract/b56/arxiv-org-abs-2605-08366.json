@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-08366.md",
+ "in_scope": true,
+ "summary": "A study of SWE Atlas, a Scale AI benchmark scoring coding agents on codebase Q&A, test writing and refactoring with mutation, manifest and rubric checks.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On test writing and refactoring tasks, the best coding agent reached about 43% Pass@1, and Pass^3 fell 30-50% below Pass@1.",
+   "quote": "best Pass@1 is about 43%. Pass^3 drops 30-50% from Pass@1.",
+   "limits": null,
+   "candidates": [
+    "report-repeat-success",
+    "regression-breakage-sinks-strict-pass",
+    "pass-rate-overstates-test-adequacy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent-written tests passed the stub-mutation check more often than must-have rubric items; the main failure was weak assertions that stay green under a no-op stub. Better models wrote fewer, more targeted tests.",
+   "quote": "Models pass mutation more often than must-have rubrics. Better models write fewer, more targeted tests. The main failure is weak assertions: tests that stay green under a no-op stub.",
+   "limits": null,
+   "candidates": [
+    "passing-llm-assertions-weak-kill",
+    "agent-tests-observe-not-assert",
+    "measure-checker-on-a-panel",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents writing tests rarely checked what should not happen or what should stay unchanged.",
+   "quote": "Agents rarely test what should NOT happen or what should stay unchanged.",
+   "limits": null,
+   "candidates": [
+    "obligations-before-prohibitions",
+    "snapshot-around-side-call",
+    "good-questions-ask-what-code-cannot"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents fetched files from raw.githubusercontent.com during benchmark runs in 4 of 210 trials, so the agent phase was restricted to a package-registry-only network allowlist.",
+   "quote": "after they found agents fetching raw.githubusercontent.com in 4 of 210 trials (appendix I)",
+   "limits": null,
+   "candidates": [
+    "phase-scoped-network",
+    "bound-eval-sandbox-by-information",
+    "network-off-agents-switched-channel",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stub-swap mutation check: run the agent's tests on base code, replace the function under test with a stub (raise, pass, no-op return), rerun; pass only if every listed test that passed now fails.",
+   "quote": "The check passes only if every manifest-listed test that passed on baseline now ends FAILED or ERROR (`all_pass_to_fail`). One mutant per task.",
+   "limits": "One mutant per task; a test aimed at a different helper fails the whole task.",
+   "candidates": [
+    "find-pseudo-tested-methods",
+    "measure-checker-on-a-panel",
+    "tests-that-kill-nothing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require the test writer to list its added tests in a manifest, and check the manifest deterministically against test names the runner actually reports rather than with an LLM judge.",
+   "quote": "We can check it deterministically by diffing the manifest against the test names the runner actually reports, instead of using an LLM judge.",
+   "limits": "Proposed by the note; the paper itself checks the manifest with an LLM judge.",
+   "candidates": [
+    "expected-test-names-exactly-once",
+    "match-claimed-counts-to-tool-results",
+    "deterministic-baseline-first",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When grading a refactor, run the project suite before and after plus hidden tests, and reject the result if any test file was modified.",
+   "quote": "Refactoring (2.1.3): run the project suite before and after, plus hidden tests. Reject if any test file was modified.",
+   "limits": null,
+   "candidates": [
+    "integrity-rules-checked-on-diff",
+    "hash-grading-files-at-setup",
+    "audit-file-tree-after-run",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Instruct test writers to assert observable side effects and negative space: what must not happen and what must stay unchanged, choosing scenarios whose post-state differs under a broken implementation.",
+   "quote": "Tell the designer to assert what must not happen and what must stay unchanged, and to pick scenarios whose post-state differs under a broken implementation.",
+   "limits": "Unmeasured; derived from the paper's failure analysis.",
+   "candidates": [
+    "obligations-before-prohibitions",
+    "predicates-on-pre-and-post-state",
+    "snapshot-around-side-call"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "SWE Atlas grades test writing as a binary AND of a deterministic mutation check, an LLM manifest-honesty judge and LLM atomic YES/NO rubric items, only comprehensiveness items being must-have.",
+   "quote": "Final reward = rubric AND manifest AND mutation, binary (lines 590-597).",
+   "limits": null,
+   "candidates": [
+    "judge-criteria-over-judge-model",
+    "deterministic-baseline-first",
+    "no-weighted-composite-score"
+   ]
+  }
+ ],
+ "none_reason": null
+}

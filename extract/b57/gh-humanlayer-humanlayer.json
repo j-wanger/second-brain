@@ -1,0 +1,119 @@
+{
+ "source": "notes/items/gh-humanlayer-humanlayer.md",
+ "in_scope": true,
+ "summary": "A study of HumanLayer's Research-Plan-Implement skill set, which splits agent work into phases that each write a short reviewable file read by a fresh session.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Since agents write code faster than people review it, split work into phases that each end in a short reviewable file, so a person corrects facts and decisions before code exists.",
+   "quote": "split work into phases that each end in a short, reviewable file, so a person corrects facts and decisions before code exists.",
+   "limits": "no eval or benchmark in the repo shows RPI beats a plain session",
+   "candidates": [
+    "agree-done-before-work",
+    "checkpoint-at-milestones",
+    "freeze-accepted-stages",
+    "short-review-guidance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compact by writing a phase artifact and starting a fresh session that reads only that file, instead of summarizing in-session.",
+   "quote": "compaction is a written artifact plus a new context, not an in-session summary.",
+   "limits": "inferred by the note author",
+   "candidates": [
+    "fresh-session-from-gathered-file",
+    "one-unit-per-fresh-session",
+    "reset-with-structured-handoff",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Blind the codebase researcher to the task: a separate step turns the ticket into descriptive questions that do not leak the task, and the researcher may not read the ticket.",
+   "quote": "research must stay objective about the current codebase, not be influenced by what a ticket wants to build.",
+   "limits": "unmeasured",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hand a fresh implementer a two-line prompt pointing at the plan; on a mismatch it stops with an Expected / Found / Why-it-matters block instead of improvising.",
+   "quote": "on mismatch stops with an Expected / Found / Why-it-matters block instead of improvising.",
+   "limits": null,
+   "candidates": [
+    "handoff-keeps-words-loses-force",
+    "planner-worker-handoff",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A reviewer compares the plan file to the git diff and sorts findings into fixed buckets: as planned, deviations, additions not in plan, planned but not done, without judging.",
+   "quote": "sorts findings into four fixed buckets: as planned, deviations, additions not in plan, planned but not done. It is told not to judge.",
+   "limits": null,
+   "candidates": [
+    "planner-worker-handoff",
+    "cadence-diff-reviewer",
+    "reported-test-edits-against-diff",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A hook blocks the agent from piping test or typecheck output through head, grep or tail, so full evidence is seen.",
+   "quote": "blocks piping test or typecheck output into head/grep/tail (exit 2 with a reason).",
+   "limits": null,
+   "candidates": [
+    "block-filtering-of-check-output",
+    "flag-masked-exit-status"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stop hook runs quality and typecheck checks when the agent tries to stop and blocks the stop on failure.",
+   "quote": "`stop-checks.sh` runs quality and typecheck on Stop and blocks the stop on failure.",
+   "limits": null,
+   "candidates": [
+    "verify-at-stop-before-pr",
+    "stop-hook-gate-with-release",
+    "block-stop-once-by-host-flag",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use 2 to 6 grouped research subagents rather than one per question, and do not write detailed prompts on how to search.",
+   "quote": "The research skill says 2 to 6 grouped subagents, not one per question, and \"don't write detailed prompts about how to search.\"",
+   "limits": null,
+   "candidates": [
+    "fan-out-only-for-separable-work",
+    "subagent-count-by-complexity",
+    "match-compute-to-difficulty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Interview discipline: one question per message, rewrite the design doc after each resolved decision, and never let the doc become a log.",
+   "quote": "exactly one question per message; rewrite the doc after each resolved decision; the doc is never a log.",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "write-then-ask"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A large practitioner workflow (about 34k words of skill text, 20+ skills) whose own docs advise using the shortest path that controls the main risk.",
+   "quote": "Their own doc says \"use the shortest path that controls the main risk\".",
+   "limits": "unmeasured",
+   "candidates": [
+    "gate-only-when-checks-pay",
+    "scaffolding-expires-with-the-model",
+    "keep-loaded-context-small"
+   ]
+  }
+ ],
+ "none_reason": null
+}

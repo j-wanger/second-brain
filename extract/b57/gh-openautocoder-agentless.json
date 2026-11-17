@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/gh-openautocoder-agentless.md",
+ "in_scope": true,
+ "summary": "A study of Agentless, a fixed non-agentic localize-repair-validate pipeline for SWE-bench issues with sampling and majority-vote patch selection.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A fixed non-agentic pipeline, where no step loops or chooses its own next action, can resolve issues about as well as tool-using agents for far less money and with more predictability.",
+   "quote": "a fixed, non-agentic pipeline solves SWE-bench issues about as well as tool-using agents, for far less money and with far more predictability.",
+   "limits": "authors' framing; the overfitting claim was not verified",
+   "candidates": [
+    "fixed-pipeline-matched-agents",
+    "fixed-reproduce-step-overfit-less",
+    "sequential-milestones-score-far-lower",
+    "diagnosis-beats-random-requests",
+    "tool-output-names-next-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agentless reports 27.3% on SWE-bench Lite at $0.34 per issue (v1.0), and 40.7% Lite and 50.8% Verified with Claude 3.5 Sonnet.",
+   "quote": "The README reports 27.3% on SWE-bench Lite at $0.34 per issue for v1.0, and 40.7% Lite and 50.8% Verified with Claude 3.5 Sonnet in December 2024.",
+   "limits": "README-reported; claim that it overfits less than agents is unverified",
+   "candidates": [
+    "augmented-tests-expose-passing-patches",
+    "harness-moved-cost-more-than-success",
+    "trained-verifier-below-pass-at-k",
+    "asking-recovered-most-of-full-issue",
+    "scaffold-cost-depends-on-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hierarchical localization: name files from the repo tree, then name elements from a skeleton with signatures kept and bodies elided, then name edit lines from real code.",
+   "quote": "the model sees a \"skeleton\" of those files and names relevant classes, functions and variables.",
+   "limits": null,
+   "candidates": [
+    "hierarchical-localization",
+    "skeleton-beat-full-file-for-localization",
+    "lint-changed-lines-only",
+    "net-change-from-two-tree-counts",
+    "drop-test-entries-from-reachability"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Normalize candidate patches by parsing and unparsing with comments and docstrings stripped so variants differing only in whitespace or comments collapse to one key, then majority-vote.",
+   "quote": "Patches that differ only in whitespace or comments then collapse to one key.",
+   "limits": null,
+   "candidates": [
+    "test-filtered-patch-vote",
+    "test-filters-raised-patch-selection",
+    "code-selects-with-reason-string",
+    "majority-vote-review-passes",
+    "strict-majority-split-is-ambiguous"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate reproduction tests from the issue text with a fixed printed output contract and keep only those that report the issue reproduced on the original code.",
+   "quote": "A test is kept only if, on the original code, its output contains \"Issue reproduced\" and neither of the other strings",
+   "limits": null,
+   "candidates": [
+    "reproduction-test-kept-if-reproduces",
+    "verdict-from-exit-code",
+    "repro-by-exit-and-assertion",
+    "test-model-output-readers-with-real-shapes",
+    "execution-first-best-of-n"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build regression tests by running the suite on the original repo, keeping passing tests, then asking the model which tests the fix should legitimately break and removing them.",
+   "quote": "It runs the whole suite on the original repo and keeps the tests that pass.",
+   "limits": null,
+   "candidates": [
+    "test-filtered-patch-vote",
+    "code-selects-with-reason-string",
+    "execution-first-best-of-n",
+    "pass-set-diff",
+    "augmented-tests-expose-passing-patches"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A validator that silently falls back when no candidate passes hides failure; it should report that no candidate passed.",
+   "quote": "The fallbacks hide failure. When no patch passes the reproduction test, it quietly uses regression-only voting, then votes over all patches.",
+   "limits": "note's critique; unmeasured",
+   "candidates": [
+    "staged-activation-with-repair-base",
+    "defaulting-judge-passed-baselines",
+    "score-each-demand",
+    "review-checks-correctness-not-need",
+    "environment-changed-repro-result"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Majority vote over samples rewards common answers, not correct ones; a shared model blind spot locks in the shared error.",
+   "quote": "Majority vote rewards common answers, not correct ones. With a shared model blind spot, the vote locks in the shared error (inferred).",
+   "limits": "inferred, unmeasured",
+   "candidates": [
+    "pickers-plateau-below-coverage",
+    "strict-majority-split-is-ambiguous",
+    "code-selects-with-reason-string",
+    "grader-mutation-outcome-classes",
+    "verifier-vote-lost-real-bugs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A test output contract matched by substring can be gamed: a test can print every outcome string at once.",
+   "quote": "That is fine for honest runs, but a test can print all three strings, and the \"other_patterns\" check only partly guards against it.",
+   "limits": "unmeasured",
+   "candidates": [
+    "rl-attacker-games-rater",
+    "fixed-note-per-non-evidence-outcome",
+    "interactive-judge-resisted-padding",
+    "host-canary-outside-mounts",
+    "behavior-contract-before-test"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The authors hand-classified benchmark problems and published a filtered subset to measure benchmark quality.",
+   "quote": "They also hand-classified SWE-bench Lite problems and published a filtered subset",
+   "limits": "unmeasured",
+   "candidates": [
+    "benchmark-graders-faulty",
+    "log-regexes-classified-a-third",
+    "private-or-post-cutoff-tasks",
+    "rubric-judge-missed-source-quality",
+    "self-edited-scaffold-reported-gain"
+   ]
+  }
+ ]
+}

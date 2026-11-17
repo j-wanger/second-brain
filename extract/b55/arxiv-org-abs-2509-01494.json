@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/arxiv-org-abs-2509-01494.md",
+ "in_scope": true,
+ "summary": "PR-level code review benchmark (SWR-Bench) with a hit-matching LLM grader, clean-PR false-positive controls, and a multi-run review aggregation study.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 500 changed PRs, the best LLM code reviewer (PR-Review with Gemini-2.5-Pro) reached only 19.4% F1, with low precision driving most of the gap.",
+   "quote": "The best system, PR-Review with Gemini-2.5-Pro, reached F1 19.4%. Low precision drives most of the gap.",
+   "limits": "Python only, 12 SWE-bench repos, Gemini-heavy",
+   "candidates": [
+    "agent-review-precise-pipeline-broad",
+    "raw-reviewer-effort-flat-score",
+    "effort-grew-speculative-review-findings",
+    "matched-only-precision-ignores-volume",
+    "review-ensemble-gain-raised-volume"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM reviewers find functional defects better than evolutionary ones: Logic F1 was 26.2% while no evolutionary change type beat 16.5%.",
+   "quote": "Functional changes are found better: Logic F1 was 26.2%, and no evolutionary type beat 16.5%.",
+   "limits": null,
+   "candidates": [
+    "tests-pass-structure-fails",
+    "human-oracle-wins-maintainability-index",
+    "review-agents-skip-design",
+    "population-block-shifted-proposals",
+    "stated-constraint-cut-functional-passes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a hand study of 100 review false positives, 48% came from missing context and 13% from missing project conventions.",
+   "quote": "In a hand study of 100 false positives, 48% came from missing context and 13% from missing project conventions.",
+   "limits": "100 hand-labelled false positives",
+   "candidates": [
+    "review-false-positives-from-missing-context",
+    "path-scoped-reviewer-rules",
+    "judged-false-positives-often-real",
+    "grep-dead-export-false-positives",
+    "place-checks-by-false-positive-bar"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A hit-matching LLM judge agreed with human pairwise preference (kappa 0.53-0.62) while a 1-10 score judge did not (0.31-0.45).",
+   "quote": "On pairwise preference the hit judge matched humans (kappa 0.53-0.62) and a 1-10 score judge did not (0.31-0.45).",
+   "limits": "the abstract's ~90% agreement is not the kappa number",
+   "candidates": [
+    "anchor-gated-evaluator-replacement",
+    "judge-labelled-lessons-often-wrong",
+    "debloaters-cut-needed-or-kept-bloat",
+    "checker-blind-to-unencoded-demands",
+    "anchored-evaluators-beat-fixed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade free-text output with one LLM call returning schema-constrained JSON: split into numbered points, mark each ground-truth item hit with the point ID, then verify IDs and enums in code, retrying up to three times.",
+   "quote": "One LLM call returns schema-constrained JSON. It splits the review into numbered points, gives each a type and a severity, and marks each ground-truth item hit or not, naming the point that hit it.",
+   "limits": null,
+   "candidates": [
+    "proposal-schema-with-evidence-ids",
+    "structured-output-rerun-equal-or-better",
+    "structured-validation-feedback",
+    "not-applicable-outside-denominator",
+    "review-best-run-not-reproduced"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Include clean items with no defect (size-matched clean PRs) in a reviewer benchmark so any reported finding on them counts as a false positive.",
+   "quote": "and a false-positive measure using clean PRs.",
+   "limits": null,
+   "candidates": [
+    "sort-review-comments-by-response",
+    "benign-twin-holding-the-fix",
+    "solver-refinement-trades-error-types",
+    "outdated-rate-from-version-control",
+    "place-checks-by-false-positive-bar"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep an LLM-extracted label only if three independent extraction runs agree.",
+   "quote": "Gemini-2.5-Pro pulled out \"change-actions\" three times per PR, and a PR stayed only if all three runs agreed.",
+   "limits": null,
+   "candidates": [
+    "majority-vote-review-passes",
+    "repeat-new-tests-before-merge",
+    "layer-on-off-trivial-probe",
+    "verifier-holds-termination",
+    "one-failing-test-in-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Run-to-run variance in LLM review is large: across five runs of one model, only 27 found issues were shared.",
+   "quote": "Across five runs of one model, only 27 found issues were shared.",
+   "limits": null,
+   "candidates": [
+    "same-seed-agent-scores-differ-by-method",
+    "probe-conflicts-before-work",
+    "interleave-arms-in-one-batch",
+    "zero-shot-agent-loops-often",
+    "vary-noise-sources-across-repeats"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Running a reviewer k times and merging reports into 0-3 deduplicated issues raised F1 43.7% and recall 119% (Flash, k=10); Flash at k=5 beat single-pass Pro at lower cost; gains flattened past k=5.",
+   "quote": "With Flash and k=10, F1 rose 43.7% and recall rose 119%. Flash at k=5 beat single-pass Pro at lower cost, and gains flattened past k=5.",
+   "limits": "aggregator caps output at 0-3 issues; the paper does not separate cap from aggregation (inferred by note)",
+   "candidates": [
+    "strong-plans-cheap-implements",
+    "cheap-samples-beat-one-strong",
+    "strong-signal-skip",
+    "cheap-model-until-stall",
+    "repeat-new-tests-before-merge"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The evaluation silently drops instances when the judge fails three times, shrinking the denominator with no warning; grader failures must be counted.",
+   "quote": "`evaluate()` silently drops instances when the judge fails three times. The denominator shrinks with no warning.",
+   "limits": null,
+   "candidates": [
+    "not-applicable-outside-denominator",
+    "green-ci-jobs-silently-failed",
+    "headline-exceeds-own-table",
+    "local-green-official-suite-failed",
+    "retried-count-is-not-flake-count"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A judge that sees the human reference wording may favor outputs that sound like it, leaking ground truth into grading.",
+   "quote": "The judge sees the human review thread. That leaks ground-truth wording and may favor reviews that sound like it (inferred).",
+   "limits": "inferred by the note author, not measured",
+   "candidates": [
+    "judge-labelled-lessons-often-wrong",
+    "strip-comments-from-planted-bugs",
+    "checker-blind-to-unencoded-demands",
+    "location-rubric-penalised-reference",
+    "generated-task-solvable-gate"
+   ]
+  }
+ ]
+}

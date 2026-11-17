@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-11864.md",
+ "in_scope": true,
+ "summary": "Study note on CORE-Bench, a repository-level code retrieval benchmark from issue/PR text, comparing BM25 and embedders and testing agents restricted to labelled file sets.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "At repository level (issue to edit), small general embedders score at or below plain BM25: BM25 13.0/38.8, bge-m3 4.6/18.3 NDCG@10/Recall@100; Qwen3-Embedding-8B reaches 20.3/48.0.",
+   "quote": "BM25 13.0/38.8; bge-m3 4.6/18.3; bge-large-v1.5 13.1/38.6; CodeRankEmbed 12.1/32.9.",
+   "limits": "BM25 has no camelCase/snake_case splitting, so embedding margin is probably overstated; not tested on small markdown stores.",
+   "candidates": [
+    "bm25-beat-most-neural-zero-shot",
+    "reranker-gain-at-300x-latency",
+    "hybrid-retrieval",
+    "reasoning-gain-small-at-cost",
+    "grep-baseline-near-embedding-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Snippet-search scores only moderately predict repository-level retrieval: Qwen3-8B scores 71.7/96.9 on Level 1 but 20.3/48.0 on Level 2.",
+   "quote": "The same Qwen3-8B scores 71.7/96.9 on Level 1. Snippet scores only moderately predict Level 2",
+   "limits": null,
+   "candidates": [
+    "locations-with-intended-behavior",
+    "repo-context-lowered-review-f1",
+    "replay-mrr-gain-within-noise",
+    "survivor-feedback-test-generation-scores",
+    "reasoning-gain-small-at-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM query rewriting lowered retrieval scores: the fine-tuned 8B dropped from 50.2 to 44.4 NDCG@10 on Level 3.",
+   "quote": "LLM query rewriting lowers scores. The fine-tuned 8B drops from 50.2 to 44.4 NDCG@10 on Level 3",
+   "limits": "Transfer to notes inferred.",
+   "candidates": [
+    "reranker-gain-at-300x-latency",
+    "os-guard-beat-tool-layer-guards",
+    "conclusion-first-filter-faster",
+    "fine-selection-slower-than-run-all",
+    "ambiguous-requirements-cut-pass"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In-domain fine-tuning of Qwen3-0.6B on 53K PR queries raised Level 2 retrieval to 26.5/59.4 from 17.0/45.5.",
+   "quote": "Qwen3-0.6B fine-tuned on 53K PR queries: 26.5/59.4.",
+   "limits": "Needs 53K labelled queries and GPUs.",
+   "candidates": [
+    "judges-favor-own-output",
+    "retrieval-fixture",
+    "replay-mrr-gain-within-noise",
+    "in-domain-winner-loses-out-of-domain",
+    "zero-shot-agent-loops-often"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Restricting an agent to edit-site files cut resolve rate from 73.0% to 62.0% (SWE-bench Verified) and 42.0 to 23.3 (Multi-SWE-bench); adding tests, helpers, config and docs recovered most (69.0, 39.5).",
+   "quote": "On SWE-bench Verified the resolve rate is 73.0% with full access, 69.0% with the Level 3 list and 62.0% with the Level 2 list.",
+   "limits": "Partly circular (labels from same agent's reads); no no-context or random-file control; no instance counts.",
+   "candidates": [
+    "asking-recovered-most-of-full-issue",
+    "evidence-gate-raised-resolve",
+    "harvest-bugs-from-feature-work",
+    "harness-releases-raise-tokens-not-resolve",
+    "multi-agent-helped-only-weak-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retrieval recall falls most in large, dense repositories.",
+   "quote": "Recall falls most in large, dense repositories",
+   "limits": null,
+   "candidates": [
+    "in-domain-winner-loses-out-of-domain",
+    "small-review-budget-recovers-most",
+    "agentic-hybrid-skill-search",
+    "agent-review-precise-pipeline-broad",
+    "grep-baseline-near-embedding-recall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label what context a task needs from agent traces: map files read via cat, grep, head and sed onto chunks, then keep or drop each by LLM votes.",
+   "quote": "The files it read with cat, grep, head and sed are mapped onto Level 2 chunks. Three LLM votes (two Qwen, one Claude Sonnet 4.6) keep or drop each chunk.",
+   "limits": "Vote rule and loop budget not stated.",
+   "candidates": [
+    "block-filtering-of-check-output",
+    "keep-core-rules-move-the-rest",
+    "proposer-read-82-files",
+    "test-rebased-head-in-runner",
+    "untrusted-input-isolation-patterns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before adding an embedding arm to a knowledge store, write 20 to 30 real questions each listing the answering note IDs and score the existing BM25 by Recall@10; the embedder must beat it.",
+   "quote": "The check is a file of 20 to 30 real questions, each listing the note IDs that answer it, scored by Recall@10. An embedding arm earns a place only by beating BM25 on that file.",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "note-per-item-before-answer",
+    "date-cutoff-on-memory-retrieval",
+    "eager-load-instruction-added-input",
+    "write-back-queries-and-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Time-filter retrieval evaluation so only chunks present at each query's commit count as candidates.",
+   "quote": "Each query carries a `filtered_corpus_id` list, so only chunks present at that PR's commit count",
+   "limits": null,
+   "candidates": [
+    "count-introduced-static-findings",
+    "memory-needs-more-retrieval-rounds",
+    "random-retrieval-arm",
+    "rag-ties-full-context",
+    "novelty-rejection-before-evaluation"
+   ]
+  }
+ ]
+}

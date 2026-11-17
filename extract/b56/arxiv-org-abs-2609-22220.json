@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-22220.md",
+ "in_scope": true,
+ "summary": "A study of KernelBench-M, which grades GPU-kernel benchmark checkers by mutation analysis with a witnessed denominator and a validity gate.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Measure a checker's quality with mutation analysis so a proposed patch to the checker can be priced rather than asserted: grade the grader.",
+   "quote": "The authors wanted a number for \"how good is this checker\", so that a patch can be priced instead of asserted. Put simply, they grade the grader.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "measure-checker-on-a-panel",
+    "grader-mutation-outcome-classes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Witnessed denominator: count a mutant only if some validity-gated input really kills it; class the rest no_witness (equivalent or oracle-blind) and charge them to no protocol.",
+   "quote": "A mutant counts only if some validity-gated input really kills it. That leaves 7,384. The rest are classed `no_witness` (equivalent or oracle-blind) and charged to no protocol.",
+   "limits": null,
+   "candidates": [
+    "witness-test-per-planted-bug",
+    "keep-only-observable-planted-bugs",
+    "dedupe-bugs-by-behaviour",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validity gate: blocklist any input suite that makes the correct implementation fail and discard its kills.",
+   "quote": "Any input suite that makes the correct kernel fail goes on a blocklist, and its kills are discarded.",
+   "limits": null,
+   "candidates": [
+    "per-check-and-union-kill-score",
+    "standing-gradeability-sweep",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Signed inputs stayed safe up to scale about 100 and falsely failed correct kernels at about 300; same-sign inputs stayed safe past 1000.",
+   "quote": "signed inputs are safe up to scale about 100 and falsely fail correct kernels at about 300. Same-sign inputs stay safe past 1000.",
+   "limits": "GPU floating-point kernels only.",
+   "candidates": [
+    "narrow-fuzzer-passed-wrong-kernels"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The official checker missed 16.9% of witnessed mutants, and misses varied heavily by fault family: 8.7% arithmetic, 27.8% synchronization, 78.6% precision; a pooled rate hides family blindness.",
+   "quote": "The official check misses 16.9%, and the misses depend heavily on family: 8.7% for arithmetic, 27.8% for synchronization, 78.6% for precision.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "narrow-fuzzer-passed-wrong-kernels",
+    "ported-assertions-half-blind"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The kill matrix split a rival checker patch's gain into +4.0 points from inputs and +4.5 from tolerance, and caught a published fuzzer that rejected correct kernels 107 times.",
+   "quote": "The matrix also splits a rival patch's gain into +4.0 points from inputs and +4.5 from tolerance. It caught a published fuzzer that rejected correct kernels 107 times.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "per-check-and-union-kill-score",
+    "narrow-fuzzer-passed-wrong-kernels"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Greedy set cover over the kill matrix reached 98.0% with two inputs per problem; selected on one half of mutants, it scored 94.8% on the held-out half.",
+   "quote": "Greedy set cover over the matrix gives 98.0% with two inputs per problem.",
+   "limits": null,
+   "candidates": [
+    "set-cover-suite-reduction",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Killing 1,154 survivors, input generators scored 21.6% (random fuzz, 107 false kills), 42.9% (naive prompt), 61.0% (fault-family taxonomy plus safe-input ceiling), 57.3% (white-box mutant diffs): family knowledge generalized, concrete faults overfit.",
+   "quote": "The authors' reading is that family-level knowledge generalizes, while concrete faults lead the generator to overfit.",
+   "limits": "Taxonomy rung accumulated more suites per problem; each run sampled once over 30 problems; 61.0% vs 57.3% is weak evidence.",
+   "candidates": [
+    "flag-only-feedback-still-overfits",
+    "refine-to-green-overfits",
+    "taxonomy-checklist-for-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a test or input generator a short fault-family brief: per family, why it survives and what input kills it, plus the hard rule that the correct implementation must still pass.",
+   "quote": "For each family it gives \"why it survives\" and \"what input kills it\", plus the hard rule that the correct implementation must still pass.",
+   "limits": null,
+   "candidates": [
+    "taxonomy-checklist-for-judge",
+    "pre-action-checklist",
+    "second-implementation-differs-on-purpose"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stating the validity limit in the brief cut invalid generated suites to 6%; without a stated limit a generator cannot tell when it has crossed the line.",
+   "quote": "Stating the limit in the brief cut invalid suites to 6%.",
+   "limits": null,
+   "candidates": [
+    "standing-gradeability-sweep",
+    "pass-correct-only-reward-lets-wrong-pass",
+    "measure-checker-on-a-panel"
+   ]
+  }
+ ],
+ "none_reason": null
+}

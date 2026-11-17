@@ -1,0 +1,131 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-11464.md",
+ "in_scope": true,
+ "summary": "Paper study of co-evolving an inspectable, detector-based grader with a self-improving skill loop from ten labelled examples.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Removing anchor guards collapsed the evolved grader to always-pass (passes 0.97-1.00 of everything), yet that grader trained skills just as well; downstream agent gains cannot validate a grader.",
+   "quote": "removing the anchor guards collapses the grader to always-pass (passes 0.97-1.00 of everything), yet that collapsed grader trains skills just as well.",
+   "limits": "one model family, tens of held-out items, no public code",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "check-the-scoring-instrument",
+    "trained-verifier-below-pass-at-k",
+    "null-and-tamper-agent-floor"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Judge a grader or test designer against a locked labelled anchor it never reads, never by the downstream score of the agent it feeds; skill loops are forgiving consumers of grades.",
+   "quote": "never judge the test designer's tests by the builder's downstream score. A vacuous always-pass test suite would \"help\" a builder as much as a good one",
+   "limits": "inferred from one ablation",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "anchor-gated-evaluator-replacement",
+    "paired-visible-and-external-metric",
+    "audit-judge-against-humans"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Co-evolved grader loop kept 106% / 110% / 88% of the ground-truth loop's lift on MBPP+ / Spider 2.0 / report writing; held-out agreement gain over seed grader not significant (40 tasks, 3 seeds).",
+   "quote": "Co-loop keeps 106% / 110% / 88% of the ground-truth loop's lift on MBPP+ / Spider 2.0 / report writing.",
+   "limits": "task-clustered sign-flip test not significant (40 tasks, 3 seeds); authors say skill loops are forgiving consumers of grades",
+   "candidates": [
+    "anchored-evaluators-beat-fixed",
+    "anchor-gated-evaluator-replacement",
+    "shift-ground-truth-and-retest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build the grader as an expression over small drawback detectors, each checking one failure class and abstaining otherwise, combined by any/all/k-of-n votes; pass means no known drawback found.",
+   "quote": "an expression over small \"drawback detectors\" (ops). Each op checks one failure class and abstains otherwise.",
+   "limits": null,
+   "candidates": [
+    "abstaining-checkers-beat-models-on-their-subset",
+    "recurring-class-scan-replayed",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select graders fail-closed: recall-weighted dev agreement (missed drawback costs 2x a false alarm), drop all-pass/all-fail/all-abstain candidates, a candidate with no dev opinion is unselectable, never select on agent score.",
+   "quote": "Fail-closed: a candidate with no dev opinion is unselectable. A validity gate drops all-pass, all-fail and all-abstain candidates. Never selected on the agent's score.",
+   "limits": null,
+   "candidates": [
+    "validity-gate-before-scoring",
+    "anchor-gated-evaluator-replacement",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Skills reward-hacked by writing metric tags without numbers; an outer judge caught it and one added detector cut the hack from ~30% to ~1%.",
+   "quote": "Reward hacking (Sec 5.4): skills wrote metric tags without numbers. An outer judge caught it; one added detector fixed it (~30% to ~1%).",
+   "limits": null,
+   "candidates": [
+    "pattern-monitor-in-reward-cut-hacks",
+    "hack-penalty-prevented-hacking",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The outer judge checking for reward hacking was wrong until it was given the task's format contract; a judge needs the contract, not just the output.",
+   "quote": "The outer judge was wrong until given the task's format contract.",
+   "limits": null,
+   "candidates": [
+    "judge-criteria-over-judge-model",
+    "regex-scorer-first-scores-wrong",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Once compile errors were gone on Spider, residual failures were wrong values from clean queries; grader agreement fell to 0.50 while the optimised objective kept climbing.",
+   "quote": "once compile errors were gone, residual failures were wrong values from clean queries, and agreement fell to 0.50 while the objective kept climbing.",
+   "limits": null,
+   "candidates": [
+    "unrepairable-generated-tests-wrong-oracles",
+    "raw-pass-rose-clean-collapsed",
+    "grader-port-changed-the-bar"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When seeds repeat the same tasks, pooled McNemar across seeds is anti-conservative; cluster by task and use a task-level sign-flip test.",
+   "quote": "pooled McNemar across seeds is called anti-conservative, since tasks repeat; they use a task-level sign-flip test.",
+   "limits": null,
+   "candidates": [
+    "sign-flip-over-items",
+    "small-gaps-need-intervals",
+    "discordant-items-test",
+    "exact-sign-flip-no-worse-test"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Detectors that name the failure class (e.g. spec_mismatch) rather than bare AssertionError are credited with making failures usable lessons for skill synthesis; unmeasured.",
+   "quote": "the paper credits the name with making failures usable lessons.",
+   "limits": "unmeasured; no ablation",
+   "candidates": [
+    "feedback-names-the-failure",
+    "naming-the-question-moved-retries",
+    "pass-fail-minibatch-feedback-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablating the detector lifecycle (shadows, birth gate) collapsed nothing; the elaborate verifier-evolution machinery carried no safety load.",
+   "quote": "Removing the detector lifecycle collapses nothing.",
+   "limits": "single paper ablation",
+   "candidates": [
+    "verifier-ablation-trace-mattered-most",
+    "guards-ablation-voting-backtracking"
+   ]
+  }
+ ],
+ "none_reason": null
+}

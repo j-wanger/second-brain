@@ -1,0 +1,141 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-15964.md",
+ "in_scope": true,
+ "summary": "Paper and code study of TeSearch, which searches for small mutation-strong test suites to gate self-evolving agent rewrites.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A small, mutation-strong generated test suite per module is a cheap, faster keep-or-reject gate for a self-evolving agent's harness rewrites than slow, noisy agent episodes or weak repo tests.",
+   "quote": "The authors generate a small, mutation-strong suite per module and use it as the keep-or-reject gate.",
+   "limits": "40% of behaviour changes still passed; does not replace a reviewer",
+   "candidates": [
+    "gate-only-when-checks-pay",
+    "rewrite-invariance-test-check",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 470 rewrites of eight modules the suite rejected 59.9% of behaviour-changing rewrites vs 25.3% for repo tests, but falsely rejected 4.0% (10 of 253) behaviour-preserving ones vs none; 3.5 s vs 5.9 s.",
+   "quote": "the suite rejected 59.9% of behaviour-changing rewrites; the repo's tests, 25.3%. The suite falsely rejected 4.0% (10 of 253) of behaviour-preserving rewrites; the repo's tests rejected none.",
+   "limits": "synthetic rewrites from one model, eight modules, labels kappa 0.74, one suite per module; gate code not released",
+   "candidates": [
+    "rewrite-invariance-test-check",
+    "gate-only-when-checks-pay",
+    "withheld-hunk-flags-mostly-false"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Mutation-optimised tests pin incidental details (separators, defaults, exception type), so they falsely reject honest behaviour-preserving refactors.",
+   "quote": "Mutation-optimised tests pin incidental details (separators, defaults, exception type), hence the 4% false alarms.",
+   "limits": null,
+   "candidates": [
+    "assert-weakest-guaranteed-property",
+    "rewrite-invariance-test-check",
+    "survivors-split-input-and-assertion"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Searched suites reached quality 0.91 to 0.98 at 29 to 39 tests; best LLM baseline 0.83 to 0.90 at 52 to 67 tests; plain Claude Code 0.891 at 51.6.",
+   "quote": "quality 0.91 to 0.98 at 29 to 39 tests. The best LLM baseline reached 0.83 to 0.90 at 52 to 67 tests; plain Claude Code 0.891 at 51.6.",
+   "limits": "129 TestGenEval Python modules, three models",
+   "candidates": [
+    "mutation-score-also-size-confounded",
+    "effort-raised-suite-strength-log-linear"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dropping the size penalty cost 0.02 to 0.06 quality but grew suites 1.5 to 2.9 times.",
+   "quote": "Dropping the size penalty cost 0.02 to 0.06 quality but grew suites 1.5 to 2.9 times.",
+   "limits": null,
+   "candidates": [
+    "rule-gated-fitness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Test suite size and strength are loosely linked: seed suites of 30 to 37 tests scored 0.44 to 0.71 while suites of 7 and 21 tests scored 1.0; top suites on one module ranged 7 to 87 tests.",
+   "quote": "seed suites of 30 to 37 tests scored 0.44 to 0.71; suites of 7 and 21 tests scored 1.0. On one module, top-quality suites ranged from 7 to 87 tests.",
+   "limits": "two shipped example runs",
+   "candidates": [
+    "mutation-score-also-size-confounded",
+    "docs-instead-of-spec-cut-test-strength"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Quality-gated size pressure: the size penalty stays zero until best quality passes 0.85, then grows; deliver the smallest suite among those tied for best quality.",
+   "quote": "Its size penalty stays zero until the best quality passes 0.85, then grows: quality first, size second",
+   "limits": null,
+   "candidates": [
+    "rule-gated-fitness",
+    "execution-first-best-of-n"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "File candidates into geometric size niches, each with its own Pareto front, so a small suite never competes with a large one.",
+   "quote": "Suites are filed by test count into geometric size niches, each with its own Pareto front, so a small suite never competes with a large one",
+   "limits": null,
+   "candidates": [
+    "pareto-parent-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score mutation kills on passing tests only, since a failing test kills every mutant.",
+   "quote": "Mutation is scored on passing tests only, since a failing test \"kills\" every mutant",
+   "limits": null,
+   "candidates": [
+    "filter-suite-before-mutation-score",
+    "pass-rate-overstates-test-adequacy",
+    "split-kills-explicit-implicit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flake rule: re-run the passing subset once before mutants; if it fails, drop the suite as flaky.",
+   "quote": "before mutants run, the passing subset runs again. If it fails, the suite is dropped as flaky",
+   "limits": null,
+   "candidates": [
+    "asymmetric-flake-rule",
+    "check-new-tests-for-flakiness",
+    "unstable-until-n-consecutive-passes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Search against a small mutant set (60) and score the delivered suite once on about 800 held-out mutants split by function and operator family.",
+   "quote": "Search uses 60 mutants and evaluation about 800, split by function and operator family",
+   "limits": null,
+   "candidates": [
+    "sealed-split-read-once",
+    "regularized-search-gains-in-and-out"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed the generator the module source with inline marks for uncovered lines, surviving mutants and failing tests.",
+   "quote": "The module source carries inline marks: `# <-- NOT COVERED YET`, `# <-- SURVIVING MUTANT: <op>`, `# <-- FAILING`",
+   "limits": "leaks planted bugs if the tester must not see code",
+   "candidates": [
+    "uncovered-lines-feedback",
+    "survivor-feedback-test-generation-scores"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Both example runs found the delivered suite by call 9 of a 50-call budget, which cost 40 to 70 minutes and about 0.6 to 1.0 million tokens per module.",
+   "quote": "Both example runs found the delivered suite by call 9.",
+   "limits": "two example runs; early-stop saving is inferred",
+   "candidates": [
+    "futility-stop-count",
+    "estimate-campaign-before-launch"
+   ]
+  }
+ ],
+ "none_reason": null
+}

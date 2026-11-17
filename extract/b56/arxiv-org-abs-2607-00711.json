@@ -1,0 +1,114 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-00711.md",
+ "in_scope": true,
+ "summary": "A study of ClarifyCodeBench, which deletes facts from complete coding specs and measures whether models ask for the missing facts before coding.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Noticing a missing fact and asking for it before coding is a skill separate from coding, and extra reasoning does not buy it.",
+   "quote": "They claim this skill is separate from coding, and reasoning does not buy it.",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "prompt-makes-asking-expected",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Every model lost 7.8 to 19.8 pass@1 points on specs with deleted facts against the full spec, even with a clarify loop (GPT-5 thinking 52.5 to 41.1).",
+   "quote": "Every model loses 7.8 to 19.8 pass@1 points against the full spec, even with the clarify loop (GPT-5 thinking 52.5 to 41.1).",
+   "limits": "One temperature-0 run, no intervals; the full-spec baseline may have run on a subset of about 80 tasks.",
+   "candidates": [
+    "ambiguous-requirements-cut-pass",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Models asked too few clarifying questions: mean turns ranged from 0.24 (Sonnet 4.5 thinking) to 2.22 (Gemini Flash), most below the needed count.",
+   "quote": "Mean turns run from 0.24 (Sonnet 4.5 thinking) to 2.22 (Gemini Flash). Most models sit below the needed count.",
+   "limits": null,
+   "candidates": [
+    "agents-rarely-ask-unprompted",
+    "prompt-makes-asking-expected",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Thinking did not help clarifying: Sonnet 4.5 with thinking gained 1.2 points on full specs but lost 3.9 on ambiguous ones.",
+   "quote": "Sonnet 4.5 with thinking gains 1.2 points on full specs but loses 3.9 on ambiguous ones.",
+   "limits": "Single run, no intervals.",
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "longer-trace-not-better"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With several missing facts, models found one and stopped asking; the best rate of finding both of two gaps was 0.08, and all three of three near zero.",
+   "quote": "With several gaps, models find one and stop. The best D2-H2 rate is 0.08, and D3-H3 is near zero.",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "find-ambiguity-by-divergent-readings"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Gap types differed in how often models asked about them: units and precision gaps were found often; collection semantics, tie rules and ordering at or below about 17%.",
+   "quote": "Units and precision gaps are found often. Collection semantics, tie rules and ordering are found at or below about 17%.",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "good-questions-ask-what-code-cannot"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Oracle answers given as dialogue still scored a little below the same full requirement given at once.",
+   "quote": "Motivation experiment (Fig 2): oracle Q&A given as dialogue still scores a little below the full requirement given at once.",
+   "limits": "Small difference, single run.",
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "memory-timing-schedule",
+    "three-setting-ask-measurement"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deleting one sentence or sample from a spec flipped correct code to wrong or pushed a model into brute-force code that timed out.",
+   "quote": "one deleted sentence or sample flips correct code to wrong, or pushes a model into brute-force code that times out.",
+   "limits": null,
+   "candidates": [
+    "ambiguous-requirements-cut-pass",
+    "code-models-rarely-ask-on-flawed-specs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a clarification benchmark by deletion only: remove one to three facts from a complete spec, make each removed fact a key question with its ground-truth answer, and have a judge return the fact only when asked a matching question.",
+   "quote": "Annotators remove one to three facts from a complete problem statement. Each removed fact becomes one key question and one ground-truth answer (`qa_pairs`).",
+   "limits": "Matching uses a GPT-4o judge; repo-claimed kappa 0.89 unverified.",
+   "candidates": [
+    "three-setting-ask-measurement",
+    "simulated-user-from-hidden-spec",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the agent a fixed taxonomy of ten gap types and have it state, per type, what the intent fixes and what it leaves open, then ask or test per type rather than 'ask if unclear'.",
+   "quote": "Give it the ten gap types: \"for each, say what the intent fixes and what it leaves open\". Then test the open points.",
+   "limits": "Proposed, unmeasured.",
+   "candidates": [
+    "prompt-makes-asking-expected",
+    "pre-action-checklist",
+    "taxonomy-checklist-for-judge",
+    "find-ambiguity-by-divergent-readings"
+   ]
+  }
+ ],
+ "none_reason": null
+}

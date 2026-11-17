@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/arxiv-org-abs-2510-12702.md",
+ "in_scope": true,
+ "summary": "NL2Contract paper: LLMs infer preconditions plus postconditions from docstrings so a verifier stops reporting false alarms on invalid inputs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Specs or tests written from intent must state the valid input domain; postcondition-only oracles get checked on invalid inputs and raise false alarms on correct code.",
+   "quote": "A verifier hunting for a violation picks invalid inputs, such as `compute_angles(-1, -1, -1)`, and reports false alarms on correct code.",
+   "limits": null,
+   "candidates": [
+    "evidence-first-verifier-caught-planted-faults",
+    "contract-filter-on-generated-inputs",
+    "reviewer-with-execution-fewer-false-alarms",
+    "secret-hook-blocks-mostly-false-alarms",
+    "subcommand-parser-cut-false-blocks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With contracts, verification soundness was 67-81% vs 11.5-13% with postconditions only, though test-set correctness was similar; 76-82% of postcondition-only failures came from invalid inputs.",
+   "quote": "Verification soundness is not: 67-81% with contracts vs 11.5-13% with postconditions only. Most postcondition-only failures, 76-82%, came from invalid inputs.",
+   "limits": "small single-file benchmarks, possible memorisation, immature Python verifier",
+   "candidates": [
+    "contract-filter-on-generated-inputs",
+    "topic-word-scanner-false-alarms",
+    "secret-hook-blocks-mostly-false-alarms",
+    "label-mutants-by-differential-outputs",
+    "subcommand-parser-cut-false-blocks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Even under the reference precondition, contract-prompted postconditions were about 10 points more sound; models split them into many small asserts.",
+   "quote": "Even under the reference precondition, contract-prompted postconditions were about 10 points more sound. The models split them into many small asserts (Section 5.1).",
+   "limits": null,
+   "candidates": [
+    "assert-removal-moved-mutation-not-coverage",
+    "known-answer-controls-for-oracle",
+    "training-on-blind-rejects-collapsed",
+    "judge-fork-gain-confounded",
+    "exact-power-table-before-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Sound-and-kill-all-mutants rates were 13-30% with contracts vs 3-5%; a sound contract let the verifier kill 69-74% of mutants vs about 11-13%.",
+   "quote": "A sound contract let the verifier kill 69-74% of mutants vs about 11-13%.",
+   "limits": "HumanEval+ small benchmark",
+   "candidates": [
+    "mutant-strategy-groups",
+    "clause-bound-mutants",
+    "repeat-runs-cut-unknown-mutants",
+    "test-aware-mutants-raise-yield-not-subtlety",
+    "gate-model-test-rewrite-by-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 31 real bugs, a symbolic verifier with contracts found 14 bugs vs 3-5; a random/search tester gained nothing (7-8 vs 6-9) because it spent budget satisfying preconditions.",
+   "quote": "With Pynguin, a random/search tester, contracts did not help: 7-8 bugs vs 6-9. Pynguin spent its budget satisfying preconditions.",
+   "limits": "31 bugs; Python only",
+   "candidates": [
+    "contract-filter-on-generated-inputs",
+    "effort-multiplies-cost-on-easy-tasks",
+    "contract-test-generator-found-past-bugs",
+    "solo-vs-harness-game-build",
+    "small-review-budget-recovers-most"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Encode preconditions as asserts that re-raise as a different error before calling the target, so invalid inputs are filtered out and only a valid input with wrong output fails.",
+   "quote": "Only a valid input with a wrong output raises `AssertionError`. Invalid inputs are filtered out, not reported.",
+   "limits": null,
+   "candidates": [
+    "joint-success-on-panel",
+    "contract-filter-on-generated-inputs",
+    "label-mutants-by-differential-outputs",
+    "multi-answer-inputs-look-incomplete",
+    "default-fail-evidence-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hide the implementation from the spec writer; grade soundness against the hidden reference implementation and completeness by killing mutants.",
+   "quote": "It never sees the implementation or the reference precondition. The authors use the hidden reference implementation and the hidden precondition only for grading.",
+   "limits": null,
+   "candidates": [
+    "clause-bound-mutants",
+    "kill-selected-mutants-hard-code-literals",
+    "label-mutants-by-differential-outputs",
+    "hidden-body-placeholders",
+    "inconclusive-mutants-out-of-count"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Give a spec or test writer the signatures and docstrings of called helpers and surrounding definitions; without them models invent non-existing code.",
+   "quote": "They say that without this, models \"hallucinate non-existing code\".",
+   "limits": "not ablated in the paper",
+   "candidates": [
+    "self-made-tasks-and-critic-errs",
+    "interface-hints-for-hidden-tests",
+    "summaries-lost-behavior-signal",
+    "on-request-definition-lookup",
+    "hierarchical-localization"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-15708.md",
+ "in_scope": true,
+ "summary": "Paper and code study of SpecForge, a tree search that refines per-function natural-language specs graded by regenerating code and running tests.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Refining interdependent specs one at a time suffers output coupling: fixing one entity breaks another through callers and the shared bundle, so naive refine loops oscillate.",
+   "quote": "Fixing one entity's spec breaks another, because callers depend on callees and because the generator reads the whole spec bundle at once. Naive refine loops then oscillate.",
+   "limits": null,
+   "candidates": [
+    "refine-to-green-overfits",
+    "propagate-invalidation",
+    "localize-the-edit-site"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make an entity eligible for refinement only if it fails and all its callees are solved or exhausted (callee-before-caller); the ablation names this the largest single contributor.",
+   "quote": "an entity is eligible only if unsolved, failing, and all its callees are solved or exhausted. The ablation (Figure 3c) names this the largest single contributor.",
+   "limits": null,
+   "candidates": [
+    "propagate-invalidation",
+    "localize-the-edit-site"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Error-diversified expansion: each of W child refinements sees a different random half of the failing tests, then writes one diagnosis hypothesis before a prescription rewrite.",
+   "quote": "each of the W children sees a different random half of the failing tests. A \"diagnosis\" prompt writes one hypothesis, then a \"prescription\" prompt rewrites the spec",
+   "limits": "smaller gain than ordering",
+   "candidates": [
+    "one-failing-test-in-prompt",
+    "cross-fit-select-and-score",
+    "pass-fail-minibatch-feedback-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With search fixed (GPT-4o), self-generated tests scored 93.2, hidden ground-truth tests 94.8, an LLM-as-judge instead of execution 73.6; lowering test coverage to 0.3 gave 87.5.",
+   "quote": "self-generated tests 93.2, hidden ground-truth tests 94.8, LLM-as-judge in place of execution 73.6. Lowering coverage to 0.3 gives 87.5.",
+   "limits": "one model on one benchmark",
+   "candidates": [
+    "deterministic-baseline-first",
+    "execution-first-best-of-n",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SpecForge reached 88.9 to 94.9% entity solve on DevEval+ (247 entities) across five models, 5.7 points over DocSearch; GEPA and ACE sat at 32 to 77%.",
+   "quote": "88.9 to 94.9% entity solve rate on DevEval+ (20 Python modules, 247 entities, 760 tests) across five models. That is 5.7 points over DocSearch",
+   "limits": "benchmark revised by same authors; DocSearch scores shift 5.6 points across releases; unreplicated",
+   "candidates": [
+    "searched-designs-beat-hand-designs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Giving Cursor and Claude Code a callee-first topological build order (+Topo) gained 6 to 10 points.",
+   "quote": "Cursor and Claude Code +Topo gained 6 to 10 points in Table 1.",
+   "limits": "single benchmark",
+   "candidates": [
+    "propagate-invalidation",
+    "own-earlier-code-order-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Learned specs transferred to Java translation and SWE-Dev new features, beating the benchmark's own PRD 74.5 vs 55.7 on easy tasks.",
+   "quote": "Specs transfer to Java translation and to SWE-Dev new features, where they beat the benchmark's own PRD (74.5 vs 55.7 on easy tasks).",
+   "limits": null,
+   "candidates": [
+    "plan-scope-not-technical-detail",
+    "raw-spec-in-context-lowered-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade a spec by round trip: a frozen, source-blind generator rebuilds code from the spec and the code must pass execution tests.",
+   "quote": "A spec counts as good only if code generated from it passes execution tests.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "grade-review-by-fix-outcome"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate test oracles by having an LLM propose inputs and running the reference implementation for outputs, until branch coverage reaches 0.9, so oracles are correct by construction.",
+   "quote": "an LLM proposes inputs, and outputs come from running the reference. Generation runs until branch coverage reaches 0.9, so oracles are correct by construction.",
+   "limits": "current-code oracles cannot catch faults already present in the reference",
+   "candidates": [
+    "differential-oracle-against-reference",
+    "second-implementation-differs-on-purpose"
+   ]
+  }
+ ],
+ "none_reason": null
+}

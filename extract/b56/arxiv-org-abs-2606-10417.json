@@ -1,0 +1,106 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-10417.md",
+ "in_scope": true,
+ "summary": "A study of a UBC paper proposing behavioural coverage (bFinder): whether each documented behaviour of a method is checked by some test, measured on ten Defects4J libraries.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Grade a test suite against intent as well as implementation: list each documented behaviour and check whether some test validates it. Line coverage and mutation score both miss untested behaviours.",
+   "quote": "Neither asks whether each documented behaviour of a method is actually checked by a test. The authors want a third adequacy measure, \"behavioural coverage\", that grades tests against intent: documentation plus code.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "measure-checker-on-a-panel",
+    "score-each-demand"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On ten Defects4J Java libraries (8,922 methods, 20,729 behaviours), at least 17.5% of expected behaviours were untested, ranging 6.6% to 29.3% per project.",
+   "quote": "At least 17.5% of expected behaviours are untested. Per project the range is 6.6% to 29.3%.",
+   "limits": "Java libraries, one local model, no recall measured, author labelling; gap claims only 71.3% precise.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Generated test suites left more behaviours untested: EvoSuite 20.6% and ASTER 27.1%, on four projects.",
+   "quote": "EvoSuite suites leave 20.6% untested and ASTER suites 27.1%, on four projects.",
+   "limits": "Four projects only.",
+   "candidates": [
+    "pass-rate-overstates-test-adequacy",
+    "weak-suites-small-and-shape-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Line coverage barely predicted behaviour gaps (Spearman 0.112); 38.2% of methods at 100% line coverage still had an untested behaviour.",
+   "quote": "Line coverage barely predicts gaps (Spearman 0.112). 38.2% of methods at 100% line coverage still have a gap.",
+   "limits": null,
+   "candidates": [
+    "criteria-barely-beat-random-on-llm-bugs",
+    "first-test-saturates-line-coverage",
+    "mutation-score-beats-coverage-on-real-faults",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mutation kill score predicted behaviour gaps better than line coverage (Spearman 0.377, R² 0.162), yet 29.6% of methods with a perfect kill score still had a gap.",
+   "quote": "Mutation kill score predicts gaps better (Spearman 0.377, R² 0.162). Still, 29.6% of methods with a perfect kill score have a gap.",
+   "limits": null,
+   "candidates": [
+    "mutation-score-also-size-confounded",
+    "mutation-score-beats-coverage-on-real-faults",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM pipeline's extracted behaviours were 93.1% precise but its gap claims only 71.3%, with no recall measured; the note judges this too noisy to drive grading.",
+   "quote": "Precision is estimated from per-stratum agreement: 93.1% for extraction, 71.3% for gap claims. No recall is measured.",
+   "limits": "Precision from stratified samples of 100; no recall.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "judge-criteria-over-judge-model",
+    "question-judge-disagreed-with-humans"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Untested behaviours fell into six categories by open coding: exceptions, side effects, null or empty inputs, construction and configuration, return-value content, algorithmic logic.",
+   "quote": "Gap categories from open coding: exceptions, side effects, null or empty inputs, construction and configuration, return-value content, algorithmic logic.",
+   "limits": null,
+   "candidates": [
+    "tag-misses-by-construct",
+    "implicit-kills-without-asserts",
+    "test-suite-failure-mix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "bFinder: an LLM extracts one-sentence expected behaviours from a method's Javadoc and code, then for each test (with a dynamic call graph) returns which behaviours it validates; untested behaviours are the set difference.",
+   "quote": "For each test, the LLM sees the test, the method, its docs, the behaviour list and the call-graph nodes. It returns the subset of behaviours that test validates. Untested behaviours are the set difference.",
+   "limits": "Costs 3 to 4 minutes and 6K to 8K tokens per method on one A100; call-graph instrumentation roughly doubles test time.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "coverage-deps-include-mocks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic behavioural coverage: hand-write the intent's behaviours as numbered lines, plant at least one hidden bug per behaviour, and have each test name its behaviour ID so code counts behaviours with zero tests.",
+   "quote": "We could list its behaviours once, by hand, as numbered lines (perhaps 15 to 30 per module). We would then plant at least one hidden bug per behaviour line.",
+   "limits": "Inferred proposal; unmeasured.",
+   "candidates": [
+    "planted-ground-truth",
+    "planted-bug-needs-spec-test",
+    "witness-test-per-planted-bug",
+    "deterministic-baseline-first"
+   ]
+  }
+ ],
+ "none_reason": null
+}

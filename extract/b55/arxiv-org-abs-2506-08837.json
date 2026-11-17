@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2506-08837.md",
+ "in_scope": true,
+ "summary": "Study notes on a multi-org paper giving six design patterns that make LLM agents resist prompt injection by construction, plus case studies.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Defend against prompt injection by construction, not detection: once an agent has read untrusted input, constrain it so that input cannot trigger any consequential action, accepting a utility cost.",
+   "quote": "once an agent has read untrusted input, it must be constrained so that input cannot trigger any consequential action.",
+   "limits": "No measured numbers; all trade-offs qualitative; utility loss unmeasured.",
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "injection-detectors-bypassed",
+    "material-finding-test-for-reviewer",
+    "split-misses-by-trigger-and-detect",
+    "property-test-failure-mix"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prefer application-specific agents with clear trust boundaries over general ones, because injection-safe designs cost utility.",
+   "quote": "The price is utility, so they argue for application-specific agents with clear trust boundaries rather than general ones.",
+   "limits": "No measured numbers; all trade-offs qualitative; utility loss unmeasured.",
+   "candidates": [
+    "agent-red-team-containment",
+    "read-only-by-prompt-verifier-wrote",
+    "effort-and-trust-dominated-failure-damage",
+    "trust-gate-project-skills",
+    "declared-skip-not-early-return"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Action-Selector: the model only maps a request to one predefined tool call, and tool output never returns to the model.",
+   "quote": "Action-Selector: the model only maps a request to one predefined tool call. Tool output never returns to the model.",
+   "limits": "No measured numbers; all trade-offs qualitative; utility loss unmeasured.",
+   "candidates": [
+    "hook-messages-never-reached-model",
+    "untrusted-input-isolation-patterns",
+    "no-hint-cases-for-model-downgrade",
+    "tool-output-names-next-action",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plan-Then-Execute: fix the sequence of tool calls before seeing untrusted data, so data can change parameters but not which actions run.",
+   "quote": "Plan-Then-Execute: the model fixes the sequence of tool calls before it sees untrusted data. Data can change parameters, not which actions run.",
+   "limits": "No measured numbers; all trade-offs qualitative; utility loss unmeasured.",
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "restore-config-from-trusted-base",
+    "trust-tier-channels",
+    "precondition-held-in-tool-hook",
+    "plan-time-design-review-fewer-rounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM Map-Reduce: send each untrusted item to an isolated sub-agent whose output is constrained (a boolean, a number), then aggregate.",
+   "quote": "LLM Map-Reduce: each untrusted item goes to an isolated sub-agent whose output is constrained (a boolean, a number). A reduce step aggregates.",
+   "limits": "No measured numbers; all trade-offs qualitative; utility loss unmeasured.",
+   "candidates": [
+    "json-mode-skipped-reasoning",
+    "summary-monitors-near-chance",
+    "generator-plus-checker",
+    "drift-over-answered-turns-rewarded-abstention",
+    "wording-moved-scores-more-than-format"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dual LLM: a privileged model plans and calls tools but never sees untrusted data; a quarantined model reads it with no tools; plain code passes results between them as symbols.",
+   "quote": "Dual LLM: a privileged model plans and calls tools but never sees untrusted data. A quarantined model reads untrusted data and has no tools.",
+   "limits": "No measured numbers; all trade-offs qualitative; utility loss unmeasured.",
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "quarantine-still-runs-and-prints",
+    "re-enabling-suppressed-tests-hard",
+    "misconfigured-containers-escaped",
+    "retry-only-failed-tests-with-caps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Code-Then-Execute: the model writes a program that calls tools and quarantined models, generalizing plan-then-execute.",
+   "quote": "Code-Then-Execute: the model writes a program that calls tools and quarantined models. This generalizes plan-then-execute",
+   "limits": "No measured numbers; all trade-offs qualitative; utility loss unmeasured.",
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "debug-majority-execution-result",
+    "contrastive-spec-repair",
+    "summaries-of-past-programs-stall",
+    "precondition-held-in-tool-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Context-Minimization: remove a prompt from context after it has been acted on so it cannot steer later steps; a strong form also drops the model's own summary.",
+   "quote": "Context-Minimization: after a prompt has been acted on, it is removed from context so it cannot steer later steps.",
+   "limits": "No measured numbers; all trade-offs qualitative; utility loss unmeasured.",
+   "candidates": [
+    "read-only-overlays-on-writable-mounts",
+    "always-protected-write-paths",
+    "acted-on-needs-specific-content",
+    "remove-finding-only-on-refutation",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For a coding agent, have a quarantined model turn third-party docs or code into a strictly formatted API description, and show the coding agent only that.",
+   "quote": "a quarantined model turns third-party docs or code into a formal API description under strict format rules (for example method names capped at 30 characters). The coding agent sees only that description.",
+   "limits": "The paper calls the utility cost significant: the agent loses prose and examples.",
+   "candidates": [
+    "offline-dependency-closure",
+    "quarantine-pile-doubled",
+    "handoff-checks-for-any-agent",
+    "tool-interface-is-context",
+    "harness-input-dwarfs-prompt"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "User confirmation as a defence suffers from fatigue and stealthy attacks.",
+   "quote": "says confirmation suffers from fatigue and stealthy attacks.",
+   "limits": "No measured numbers; all trade-offs qualitative; utility loss unmeasured.",
+   "candidates": [
+    "comments-fall-as-approval-rises-drift-signal",
+    "rotate-and-audit-approval-streaks",
+    "approval-names-head-sha",
+    "approval-prompts-mostly-approved",
+    "gate-held-on-agent-submitted-approvals"
+   ]
+  }
+ ]
+}

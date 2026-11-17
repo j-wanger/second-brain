@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/arxiv-org-abs-2510-09907.md",
+ "in_scope": true,
+ "summary": "Paper on an agentic property-based testing prompt run as a Claude Code slash command over 933 Python modules, with an LLM rubric to rank bug reports.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Mine test properties only from what the code explicitly claims (docstrings, comments, callers); test nothing else, to keep invented properties out of reports.",
+   "quote": "The key rule is \"only test properties that the code is explicitly claiming to have\", in a docstring, comment or caller.",
+   "limits": null,
+   "candidates": [
+    "secret-hook-blocks-mostly-false-alarms",
+    "checks-cluster-on-easy-code",
+    "reviewer-with-execution-fewer-false-alarms",
+    "subcommand-parser-cut-false-blocks",
+    "topic-word-scanner-false-alarms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the test-writing agent a short catalogue of property kinds: invariants, round trip, inverse, multiple implementations, idempotence or commutativity, confluence, metamorphic relations, no-crash.",
+   "quote": "Step 3 gives a short catalogue of property kinds: invariants, round trip, inverse operations, multiple implementations, idempotence or commutativity, confluence, metamorphic relations, and no-crash on a single entry point.",
+   "limits": null,
+   "candidates": [
+    "property-test-failure-mix",
+    "pbt-prompt-doubled-bug-recall",
+    "classify-test-assertions-by-ast",
+    "survivor-feedback-test-generation-scores",
+    "assert-weakest-guaranteed-property"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ask for input generators that are sound (only inputs the code expects) before complete; 90% complete is enough.",
+   "quote": "Step 4 asks for strategies that are \"sound\" (only inputs the code expects) before \"complete\", and says 90% complete is enough.",
+   "limits": null,
+   "candidates": [
+    "test-dominance-rule",
+    "skipped-malformed-input-read-clean",
+    "completeness-query-before-work",
+    "guard-rule-triage",
+    "survivor-feedback-test-generation-scores"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After each failing test, triage on reproducibility, input legitimacy, whether the property is claimed, and impact; on a false alarm refine the generator; also check passing tests are meaningful.",
+   "quote": "Step 5 is a triage rubric for each failure: reproducibility, input legitimacy (do callers validate first?), whether the property is claimed, and impact.",
+   "limits": null,
+   "candidates": [
+    "subtest-abort-rerun-exited-green",
+    "harvest-wrong-outputs-as-bugs",
+    "workspace-held-missing-information",
+    "label-known-flakes-in-agent-feedback",
+    "catch-needs-assertion-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agentic PBT over 100 packages and 933 modules produced 984 reports for $5,474 ($5.87 per module); of 50 sampled reports 56% were valid bugs and 32% worth reporting; 86% of 15/15-scored reports were valid.",
+   "quote": "Of a sample of 50 reviewed reports, 56% were valid bugs and 32% were worth reporting. Among reports scoring 15/15, 86% were valid.",
+   "limits": "sample of 50, confidence interval 42-70%; inter-rater kappa 0.31; no ablation of prompt parts",
+   "candidates": [
+    "topic-word-scanner-false-alarms",
+    "test-only-bug-generation-drifts",
+    "secret-hook-blocks-mostly-false-alarms",
+    "evidence-first-verifier-caught-planted-faults",
+    "trace-checker-planted-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The main cause of false bug reports was intent ambiguity: the agent assumed a contract the authors never meant.",
+   "quote": "The main false-positive cause (Section 5) is intent ambiguity. The agent assumes a contract the authors never meant",
+   "limits": "qualitative, from 50 sampled reports",
+   "candidates": [
+    "contract-support-halved-test-gain",
+    "path-check-flags-all-false",
+    "permission-classifier-missed-scope-escalation",
+    "judged-false-positives-often-real",
+    "test-check-shortcuts-on-held-out-cases"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a headless agent per module in parallel with a narrow tool allowlist, and skip modules already done so a rerun resumes for free.",
+   "quote": "It adds the venv as a read directory and skips modules already tested, so a run resumes for free.",
+   "limits": null,
+   "candidates": [
+    "approval-needs-a-completed-diff-read",
+    "rerun-alone-classes-interference",
+    "timestamp-gap-overstates-tool-time",
+    "agent-proposes-next-task",
+    "harness-scoped-child-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use an LLM rubric (obviousness, input reasonableness, maintainer defensibility, 0-5 each) only to rank reports for human review, not as the grade.",
+   "quote": "The total is out of 15 and is used to rank reports for humans.",
+   "limits": "inter-rater agreement kappa 0.31",
+   "candidates": [
+    "verdict-target-evidence-scores",
+    "grade-review-by-fix-outcome",
+    "llm-review-resolution-below-human",
+    "weights-change-only-printed-score",
+    "location-rubric-penalised-reference"
+   ]
+  }
+ ]
+}

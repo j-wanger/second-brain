@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/gh-sohailtsm-requirements-as-the-oracle.md",
+ "in_scope": true,
+ "summary": "A study of a course project that generates REST API tests from vague requirements with a small model while trying to stop refinement from copying bugs into the tests.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A test-refinement loop that sees the system's actual output on a buggy system copies the buggy output into the test's expectations (bug adaptation).",
+   "quote": "In RESTestBench's own refinement loop, the LLM sees what the service returned and rewrites its expectations. On a buggy service, it copies the buggy output into the test.",
+   "limits": null,
+   "candidates": [
+    "witness-fails-with-expected-signature",
+    "rewrite-expectations-only-on-flag",
+    "four-cell-test-outcomes",
+    "dedupe-bugs-by-behaviour",
+    "per-function-bug-scoring"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Value copying is real: 12-22% of refinement rounds add an expected literal copied from the trace.",
+   "quote": "B2's value copying is real, though: 12-22% of rounds add a literal copied from the trace (D-77).",
+   "limits": "8B model, REST scenarios",
+   "candidates": [
+    "optimizer-copied-judge-rubric",
+    "trace-debug-kept-gaining-over-rounds",
+    "consulted-files-from-trace",
+    "review-comment-expected-value",
+    "trace-behaviour-features"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the LLM write a JSON plan of actors, steps and checks, and let a deterministic compiler turn it into a test file.",
+   "quote": "The LLM writes a JSON plan of actors, steps and checks. A deterministic compiler turns it into a self-contained pytest file.",
+   "limits": null,
+   "candidates": [
+    "compile-overseer-inputs-from-cited-turns",
+    "results-via-file-not-stdout",
+    "measure-the-diff-not-the-description",
+    "untrusted-input-isolation-patterns",
+    "only-deterministic-checks-resume-the-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "70% of the baseline's raw LLM-written tests fail even on the correct API.",
+   "quote": "Their reason: 70% of the baseline's raw tests fail even on the correct API.",
+   "limits": null,
+   "candidates": [
+    "harness-defect-and-raw-test-gate",
+    "benchmark-graders-faulty",
+    "one-failing-test-in-prompt",
+    "raw-rag-beat-memory-systems",
+    "reward-similarity-to-real-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag each check as meaning (a stated business rule, locked) or format (an unstated detail, changeable only with evidence from the spec).",
+   "quote": "Each check is tagged `meaning` (a business rule, locked) or `format` (an unstated detail such as an exact status code, changeable only with evidence from the spec).",
+   "limits": null,
+   "candidates": [
+    "tag-rules-by-deciding-evidence",
+    "label-task-defect-class",
+    "response-format-switch",
+    "plan-scope-not-technical-detail",
+    "underspecified-tasks-score-lower"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refinement guard in code: the refiner sees only status codes and field names, meaning checks are restored if changed, and a new expected literal equal to an observed response value is blocked.",
+   "quote": "It blocks a new expected literal that equals a value seen in the last responses.",
+   "limits": null,
+   "candidates": [
+    "assert-served-model",
+    "advice-only-remediation-step",
+    "chained-diffs-name-modifying-check",
+    "counterexample-feedback-not-test-code",
+    "guard-dead-after-strict-reparse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate checks against the spec schema before calling the service and drop impossible checks by rule, not by the LLM, so each removal traces to a spec rule.",
+   "quote": "Impossible checks are dropped by rule, not by the LLM, so each removal traces to a spec rule.",
+   "limits": null,
+   "candidates": [
+    "queue-arrival-vs-service-rate",
+    "schema-parsing-beat-native-calls-vendor",
+    "validate-tool-args-return-errors",
+    "spec-and-tests-cover-each-other",
+    "os-guard-beat-tool-layer-guards"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The headline anti-adaptation method did not beat unrestricted refinement: default 13.5, 11.3, 11.3 over 3 repeats versus unrestricted 15.6, judge none 17.0, no precision layer 12.8, strengthen_only 7.1.",
+   "quote": "The default scored 13.5, 11.3 and 11.3 over 3 repeats. Strengthen_only scored 7.1, hidden 11.3, unrestricted 15.6, judge none 17.0, and no precision layer 12.8.",
+   "limits": "FastAPI vague, one run per variant, Llama 3.1 8B 4-bit; most deltas sit inside measured noise",
+   "candidates": [
+    "count-repeat-proposals-by-hash",
+    "named-technique-copied-in-form",
+    "gate-model-test-rewrite-by-code",
+    "anti-slop-prompt-shifted-level-not-slope",
+    "nudge-recovery-rates"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM judge offered a not-my-fault answer (API_BUG) took it in 17 of 17 rounds, and another judge in 36 of 36, so it carried no signal.",
+   "quote": "The judge said API_BUG in 17 of 17 rounds, and B3's judge did the same in 36 of 36 (D-75, D-77).",
+   "limits": "small 8B model",
+   "candidates": [
+    "continuous-metrics-less-noisy",
+    "done-signal-never-read",
+    "leak-inflation-model-specific",
+    "memory-needs-more-retrieval-rounds",
+    "auto-claimed-handoff-hit-wrong-session"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before trusting any score, run reference tests to 100% pass and catch on the harness, and repeat the baseline 3 times to size run-to-run noise.",
+   "quote": "run reference tests to 100% before trusting any score, and repeat the champion 3 times to size the noise before reading single-run deltas.",
+   "limits": null,
+   "candidates": [
+    "repeat-new-tests-before-merge",
+    "reference-solution-run",
+    "filter-suite-before-mutation-score",
+    "repeat-and-shuffle-suite",
+    "known-green-known-red-harness-check"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "27 sweep configurations each run once, with most deltas inside the measured noise (the case to avoid).",
+   "quote": "27 sweep configs on a single run each. Most deltas sit inside the noise the authors measured.",
+   "limits": "unmeasured",
+   "candidates": [
+    "rebuild-repo-as-one-commit",
+    "act-marker-split",
+    "small-gaps-need-intervals",
+    "multi-agent-gain-ends-at-capability",
+    "noise-band-needs-recovery-and-no-persistence"
+   ]
+  }
+ ]
+}

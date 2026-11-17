@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/arxiv-org-abs-2404-10304.md",
+ "in_scope": true,
+ "summary": "Study notes on TrickCatcher (ACL 2025): generating tests that expose tricky bugs in programs that already pass a suite, via program variants, input generators and differential testing.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In a pilot, 40.10% of LLM-written test inputs broke the program's input constraints.",
+   "quote": "Their pilot found 40.10% of LLM-written inputs broke the input constraints.",
+   "limits": null,
+   "candidates": [
+    "contract-filter-on-generated-inputs",
+    "audit-withholding-by-declared-inputs",
+    "property-test-failure-mix",
+    "unknown-diff-runs-the-suite",
+    "split-misses-by-trigger-and-detect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the LLM write a constraint-respecting input generator function instead of literal inputs, then run it to produce inputs, separating constraint reasoning from sampling.",
+   "quote": "The LLM does not write inputs. It writes a Python `sample_one()` function that respects the input constraints",
+   "limits": "Random sampling may catch fewer bugs than targeted edge cases (note's inference).",
+   "candidates": [
+    "unknown-diff-runs-the-suite",
+    "audit-withholding-by-declared-inputs",
+    "multi-answer-inputs-look-incomplete",
+    "intent-summary-replaces-comments",
+    "passing-llm-assertions-weak-kill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate program variants by asking the LLM to repair the program under test against the spec, drop variants that fail the existing suite, and use any disagreeing variant's most common output as the oracle rather than a majority vote.",
+   "quote": "If any variant disagrees, the most common disagreeing output becomes the oracle. They reject majority voting because variants often inherit the PUT's bug.",
+   "limits": "Assumes variants are near-copies of a program that already passes a suite; do not use as a grading oracle (precision 40-60% with gpt-3.5 on harder sets).",
+   "candidates": [
+    "label-mutants-by-differential-outputs",
+    "strict-majority-split-is-ambiguous",
+    "majority-vote-review-passes",
+    "test-filtered-patch-vote",
+    "output-vote-filter"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "TrickCatcher scored F1 41.31 / 42.35 / 51.34 on TrickyBugs C++ / Python / EvalPlus versus 24.95 / 36.20 / 35.76 for the best baseline; with deepseek-v3 on EvalPlus, precision about 91% and F1 about 59.5.",
+   "quote": "F1 of 41.31 / 42.35 / 51.34 on TrickyBugs C++ / Python / EvalPlus. The best baseline scored 24.95 / 36.20 / 35.76.",
+   "limits": "gpt-3.5-turbo; mostly stdin/stdout competition problems; weak baselines on an old model; recall low.",
+   "candidates": [
+    "example-lines-per-tricky-pattern",
+    "test-only-bug-generation-drifts",
+    "passing-rewrites-as-valid-alternatives",
+    "survivor-feedback-test-generation-scores",
+    "swarm-bug-yield-per-token"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run generated tests on known-correct programs and split each false positive into an invalid input or a wrong oracle, since the two causes come from different methods.",
+   "quote": "They split each false positive into two kinds: an invalid input or a wrong oracle.",
+   "limits": null,
+   "candidates": [
+    "unrepairable-generated-tests-wrong-oracles",
+    "pass-correct-only-reward-lets-wrong-pass",
+    "review-comment-expected-value",
+    "revert-edit-on-suite-drop",
+    "output-vote-filter"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On correct programs TrickCatcher had zero invalid-input false positives and up to 16x fewer in total; Differential Prompting's false positives were mostly invalid inputs, direct chat's mostly wrong oracles.",
+   "quote": "TrickCatcher had zero invalid-input false positives and up to 16x fewer in total. Most Differential Prompting false positives came from invalid inputs. Most direct-chat false positives came from wrong oracles.",
+   "limits": "gpt-3.5-turbo; mostly stdin/stdout competition problems; weak baselines on an old model; recall low.",
+   "candidates": [
+    "contract-support-halved-test-gain",
+    "label-mutants-by-differential-outputs",
+    "property-test-failure-mix",
+    "grep-dead-export-false-positives",
+    "path-check-flags-all-false"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "23.2% (TrickyBugs) and 15.0% (EvalPlus) of variants that supplied a correct oracle were themselves buggy; wrong variants still helped.",
+   "quote": "23.2% (TrickyBugs) and 15.0% (EvalPlus) of the variants that supplied a correct oracle were themselves buggy. Wrong variants still helped.",
+   "limits": "gpt-3.5-turbo; mostly stdin/stdout competition problems; weak baselines on an old model; recall low.",
+   "candidates": [
+    "buggy-code-warning-did-not-help",
+    "per-function-bug-scoring",
+    "label-mutants-by-differential-outputs",
+    "oracle-follows-buggy-code",
+    "differential-oracle-against-reference"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Variants generated after seeing the program under test inherited its bugs, which is why majority voting fails: seeing the code anchors the model on its mistakes.",
+   "quote": "They reject majority voting because variants often inherit the PUT's bug.",
+   "limits": "Inferred link to test-designer blindness is the note's.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "assertion-from-spec-only",
+    "clause-bound-mutants",
+    "kill-selected-mutants-hard-code-literals",
+    "contract-test-generator-found-past-bugs"
+   ]
+  }
+ ]
+}

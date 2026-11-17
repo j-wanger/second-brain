@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-37834.md",
+ "in_scope": true,
+ "summary": "A study of a Meta/Duke/UC Davis paper on harness optimization with parallel self-improving branches, development-subset pruning, guidance updates and a router.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A harness search on one fixed development set and one proposal prompt drives a single trajectory into a local optimum; harnesses solving cases the leader misses rank low and are never developed, so keep complementary branches alive.",
+   "quote": "argue this drives one search trajectory into a local optimum, and that harnesses which solve cases the leader misses get ranked low and never developed.",
+   "limits": "Unreplicated single runs.",
+   "candidates": [
+    "search-from-an-archive",
+    "union-of-cells-covers-more-bugs",
+    "pareto-parent-selection",
+    "regularize-search-moves"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each iteration, drop development cases that every frontier harness in every branch solves; give a case to one branch when its frontier solve count beats all others by at least Δ=2.",
+   "quote": "If every frontier harness in every branch solves it, the case is dropped everywhere.",
+   "limits": null,
+   "candidates": [
+    "effective-size-per-comparison",
+    "frontier-solves-nest",
+    "pareto-parent-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a proposer rewrites search guidance, ban case IDs, answers and validation-specific rules, treat each score as evidence about one implementation, and allow a strong claim only when distinct implementations agree across at least two iterations.",
+   "quote": "It treats each score as evidence about one implementation, and allows a strong claim only when distinct implementations agree across at least two iterations.",
+   "limits": null,
+   "candidates": [
+    "evolve-the-mutation-instructions",
+    "scan-learned-text-for-training-specifics",
+    "freeze-memory-before-scoring",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A learned per-input router choosing among branch heads fell below the best single head in two of four settings.",
+   "quote": "It fell below the best single head in two of four settings.",
+   "limits": "Trained on a handful of head-exclusive cases.",
+   "candidates": [
+    "match-compute-to-difficulty",
+    "adaptive-compute-4x-cheaper"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The best discovered Terminal-Bench harness asks for verification exactly once, at the agent's first completion signal, then sets a flag so it never asks again.",
+   "quote": "The best Terminal-Bench 2.0 harness asks for verification exactly once, at the agent's first completion signal, and then sets a flag so it never asks again.",
+   "limits": null,
+   "candidates": [
+    "verify-at-stop-before-pr",
+    "event-driven-capped-reminders",
+    "pair-guides-with-sensors"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The best discovered SWE-bench Lite harness extracts up to eight identifiers from the issue, ranks files by matches, and puts the top two source files and top test file in the first message, capped at 4,000 and 3,000 characters.",
+   "quote": "extracts up to eight identifiers from the issue, ranks files by matches, and inserts the top two source files and the top test file into the first message, capped at 4,000 and 3,000 characters.",
+   "limits": null,
+   "candidates": [
+    "give-the-located-target",
+    "precompute-before-the-question",
+    "hierarchical-localization"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Held-out gains: Math-Gemini 46.0 to 62.0, Math-Sonnet 29.0 to 30.5, Terminal-Bench 2.0 44.8 to 50.0, SWE-bench Lite 63.6 to 66.0, at 1.5x to 2.2x the tokens of Meta-Harness.",
+   "quote": "Math–Gemini 46.0 to 62.0, Math–Sonnet 29.0 to 30.5, Terminal-Bench 2.0 44.8 to 50.0, SWE-bench Lite 63.6 to 66.0.",
+   "limits": "Single runs, no repeats or significance tests; Terminal-Bench gain is three of 58 tasks; Sonnet math gain is three of 200 problems.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "small-n-needs-exact-intervals",
+    "searched-designs-beat-hand-designs",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation on Math-Gemini: neither component 51.0, guidance updates only 50.0, pruning only 54.0, both 62.0.",
+   "quote": "Ablation (Table 3b, Math–Gemini only): neither component 51.0, guidance updates only 50.0, pruning only 54.0, both 62.0.",
+   "limits": "One setting, single runs.",
+   "candidates": [
+    "harness-component-gains-not-additive",
+    "ablation-ladder",
+    "small-gaps-need-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

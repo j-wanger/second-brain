@@ -1,0 +1,68 @@
+{
+ "source": "notes/items/gh-ast-grep-ast-grep.md",
+ "in_scope": true,
+ "summary": "Repo study of ast-grep, a tree-sitter structural search, lint and rewrite tool with an agent-oriented outline command.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Extract a module's public interface deterministically (exported signatures via a structural outline) so a test designer sees the interface without the code, replacing a hand-written interface file.",
+   "quote": "`ast-grep outline --items exports --view signatures` produces exactly that, deterministically, from the module itself. This replaces a hand-written interface file and removes a way to leak code.",
+   "limits": "inferred; signature lines may leak default values; unmeasured",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "interface-hints-for-hidden-tests",
+    "docstring-stub-for-test-designer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect an agent recreating an existing function by matching node-kind shape while ignoring names and literals (signature strictness); needs a size floor and measured false-positive rate.",
+   "quote": "`signature` matches node kinds and ignores text, so two functions with the same shape but different names and literals match. That is a cheap structural-clone detector.",
+   "limits": "small same-shape functions collide; false-positive rate unmeasured",
+   "candidates": [
+    "one-off-duplicate-test-scan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify each lint/check rule with both must-not-fire (valid) and must-fire (invalid) code cases plus snapshots.",
+   "quote": "each rule has a test YAML with `valid` and `invalid` code lists, plus snapshots. A rule is verified by both \"must not fire\" and \"must fire\" cases.",
+   "limits": null,
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the rule schema deny unknown fields so a typo in a rule fails loudly instead of silently doing nothing.",
+   "quote": "The schema denies unknown fields, so a typo in a rule fails loudly.",
+   "limits": null,
+   "candidates": [
+    "unknown-property-throws",
+    "strict-parse-typed-error-fallback"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A tool's input error (e.g. a malformed pattern) must be recorded as a tool failure, not as an empty result.",
+   "quote": "A pattern error must count as a tool failure in the ledger, not as \"no match\".",
+   "limits": "inferred",
+   "candidates": [
+    "not-logged-distinct-from-empty",
+    "killed-run-empty-result-passed",
+    "structured-validation-feedback"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "ast-grep's outline command turns files into a compact list of top-level symbols and signatures with JSON output, apparently aimed at coding agents; unmeasured.",
+   "quote": "Recently the project added an `outline` command, which turns files into a compact list of top-level symbols and signatures.",
+   "limits": "aim at agents is inferred",
+   "candidates": [
+    "on-request-definition-lookup"
+   ]
+  }
+ ],
+ "none_reason": null
+}

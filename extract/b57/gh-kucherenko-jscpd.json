@@ -1,0 +1,74 @@
+{
+ "source": "notes/items/gh-kucherenko-jscpd.md",
+ "in_scope": true,
+ "summary": "A study of jscpd, a deterministic copy/paste detector that gates CI on new clones only and adds agent-facing MCP and token-light reporting.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Whole-tree quality thresholds fail on old violations, so teams switch them off; gate only on violations a change introduces.",
+   "quote": "whole-tree thresholds fail on old clones, so projects switch it off; their answer is gating on new clones only.",
+   "limits": null,
+   "candidates": [
+    "gate-on-new-finding-set",
+    "lint-changed-lines-only",
+    "diff-against-starter-tree"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build the clone baseline from the base ref in a temporary worktree and fail when new clones exceed N.",
+   "quote": "`--baseline-from-ref origin/main` builds the baseline in a temporary worktree of that ref; `--fail-on-new-clones N` exits 1 past N new clones.",
+   "limits": null,
+   "candidates": [
+    "gate-on-new-finding-set",
+    "temp-index-tree-snapshot",
+    "fresh-clone-for-agent-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the agent a tool that checks a code snippet against the project for duplicates before it writes the snippet.",
+   "quote": "an MCP tool that checks a snippet against the project before an agent writes it.",
+   "limits": null,
+   "candidates": [
+    "build-on-what-the-workspace-holds",
+    "edit-before-create",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A token-light reporter for agents prints one line per finding with path-prefix compression; docs claim about 79% fewer tokens than the console reporter.",
+   "quote": "The `ai` reporter prints one line per clone with path-prefix compression; the docs claim about 79% fewer tokens than the console reporter (unverified).",
+   "limits": "vendor claim, unverified",
+   "candidates": [
+    "agent-facing-tool-output",
+    "tool-interface-is-context",
+    "optimized-compression-kept-accuracy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Replace an LLM judgment of reuse versus duplication with a deterministic clone count, but report it first and check it varies and correlates with outcomes before using it as selection pressure or a gate.",
+   "quote": "first measure on existing runs whether the duplication number varies across agents and correlates with anything. Only then promote it to selection pressure or to an agent-facing tool.",
+   "limits": null,
+   "candidates": [
+    "trial-metric-passively-first",
+    "deterministic-baseline-first",
+    "erosion-and-verbosity-metrics",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A hard zero-duplication rule on tests may push agents toward over-abstracted helpers, since some repetition in tests is deliberate.",
+   "quote": "in tests some repetition is deliberate (readable, independent cases). Inferred: a hard zero-clone rule would push agents toward over-abstracted test helpers.",
+   "limits": "inferred, unmeasured",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "tests-own-their-data"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-20478.md",
+ "in_scope": true,
+ "summary": "Study note on a single-developer experience report of three-tier codified context (constitution, specialist agents, retrievable subsystem specs) for Claude Code on a 108k-line codebase.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Three-tier context: an always-loaded constitution file, 19 specialist agent specs, and 34 subsystem specs served on demand by an MCP server, built because one CLAUDE.md stopped being enough.",
+   "quote": "A single CLAUDE.md stopped being enough, and agents repeated domain mistakes. The real problem was to stop re-explaining the same domain knowledge every session.",
+   "limits": "One person, one project, no controls; 'No causal relationships are claimed'.",
+   "candidates": [
+    "always-loaded-token-budget",
+    "count-loaded-tokens-apart",
+    "cap-total-rule-words",
+    "small-always-loaded-layer",
+    "stub-plus-fetch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Trigger tables in the always-loaded file: map 'touching X' to a specialist agent marked MUST invoke, and 'after modifying files in dir Y' to a post-change reviewer.",
+   "quote": "One maps \"touching or researching X\" to an agent marked \"MUST invoke\". The other maps \"after modifying files in dir Y\" to a post-change reviewer.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "skill-trigger-table-in-loaded-file",
+    "declare-trigger-paths-or-always-run",
+    "instruction-file-drifted-after-refactor",
+    "cap-total-rule-words",
+    "cross-pointer-with-content"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Distil symptom-cause-fix tables from debugging sessions into agent specs; write domain knowledge down once it has been explained twice.",
+   "quote": "The central element is a symptom → cause → fix table, distilled from debugging sessions. Each agent was made after a domain kept failing. His rule: \"if you explained it twice, write it down.\"",
+   "limits": "Unmeasured; hand-picked case studies.",
+   "candidates": [
+    "four-field-experience-record",
+    "review-round-stop-rules",
+    "right-file-wrong-layer",
+    "write-then-ask-gain-and-false-alarms",
+    "flake-symptom-hash-skips-rerun"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Context drift hook: at session start, read the last 10 commits and warn when a subsystem's code changed but none of its docs did; also flag a debugging-heavy session as a cue to write a doc.",
+   "quote": "A SessionStart hook reads the last 10 commits. When a subsystem's code changed but none of its docs did, the hook injects a \"CONTEXT DRIFT [HIGH/MEDIUM]\" warning.",
+   "limits": null,
+   "candidates": [
+    "crash-snapshot-at-next-start",
+    "label-flake-by-changed-code-coverage",
+    "restated-claims-trigger-fresh-session",
+    "hook-injection-silent-no-op",
+    "block-stop-once-by-host-flag"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-facing doc retrieval by plain keyword matching against a hand-kept subsystem dictionary, with rare triggers weighted higher, and no embeddings.",
+   "quote": "Retrieval is plain keyword matching. `find_relevant_context` counts substring hits against a hand-kept `SUBSYSTEMS` dict",
+   "limits": "Hand-tuned overlapping trigger lists are maintenance cost, not measured routing.",
+   "candidates": [
+    "keyword-baseline-over-half",
+    "hybrid-retrieval",
+    "compound-terms-as-phrases",
+    "paper-gamma-score-code-plain-mean",
+    "reviewer-bots-missed-most-runtime-defects"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over 283 sessions: 2,801 prompts, 1,197 agent invocations (57% to project specialists) and 1,478 retrieval calls; upkeep took 1-2 hours a week and stale specs were the main failure.",
+   "quote": "Maintenance took 1-2 hours a week; stale specs were the main failure.",
+   "limits": "One developer, one project, no controls, four hand-picked case studies.",
+   "candidates": [
+    "tests-dominate-agent-session-time",
+    "throttling-exposes-hidden-flakes",
+    "rate-filter-hid-test-state-changes",
+    "agent-kept-ledger-grew-fast",
+    "stale-line-drove-dead-path-use"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agents trust documentation absolutely, so injected specs must be generated from or checked against the code, or stale docs plant new bugs.",
+   "quote": "The paper confirms that agents \"trust documentation absolutely.\" Any gene that injects a spec must be generated from or checked against the code under test, or it plants new bugs.",
+   "limits": null,
+   "candidates": [
+    "stale-docs-led-failure-ledger",
+    "stale-use-probe",
+    "llm-drift-audit-found-half",
+    "replayed-failure-fixture",
+    "contract-test-generator-found-past-bugs"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Claim that long, domain-heavy agent specs beat short generic ones (brevity bias); more than half of each specialist spec is embedded domain knowledge.",
+   "quote": "The paper says long, domain-heavy agent specs beat short generic ones, and cites ACE's \"brevity bias.\"",
+   "limits": "Unmeasured in this paper.",
+   "candidates": [
+    "underspecified-tasks-score-lower",
+    "write-then-ask-gain-and-false-alarms",
+    "bm25-beat-most-neural-zero-shot",
+    "plan-scope-not-technical-detail",
+    "seeded-flawed-specs-with-controls"
+   ]
+  }
+ ]
+}

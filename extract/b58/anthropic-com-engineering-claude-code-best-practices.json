@@ -1,0 +1,177 @@
+{
+ "source": "notes/items/anthropic-com-engineering-claude-code-best-practices.md",
+ "in_scope": true,
+ "summary": "Study of Anthropic's rewritten Claude Code best-practices page: enforce vs instruct, write only what the agent can't find, give it a check, and retired advice.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Each instruction is either read by the model or enforced by the harness; if emphasis keeps failing, move the rule to a hook, and delete hooks that only encode preferences.",
+   "quote": "Rule: if you keep adding emphasis and the model still misses a line, move it to a hook. If a hook only encodes a preference, delete it.",
+   "limits": "Vendor judgement; no measurements.",
+   "candidates": [
+    "mutate-instruction-files",
+    "hook-messages-never-reached-model",
+    "instruction-file-edit-rules",
+    "read-only-overlays-on-writable-mounts",
+    "hook-crash-denies-timeout-allows"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Write into agent context only what it cannot find or would not look for; facts discoverable by reading the code should be left out.",
+   "quote": "Could it find this by reading the code? Would it actually go and look? If both are yes, leave it out.",
+   "limits": "Vendor judgement; no measurements.",
+   "candidates": [
+    "discoverable-trap-measured-nothing",
+    "exploration-share-as-context-measure",
+    "tool-interface-is-context",
+    "assertion-from-spec-only",
+    "index-tree-unchanged-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Load rules only for matching paths and put procedures in skills that cost only a name and description until used.",
+   "quote": "Path-scoped rules load only for matching files. Procedures go in skills, which cost only a name and description until used.",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "explicit-context-per-arm",
+    "byte-cap-always-paid-components",
+    "instruction-file-edit-rules",
+    "trust-gate-project-skills"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Give the agent a pass/fail check so it can close its own loop, with a ladder of strictness from prompt to model-checked goal to stop hook to fresh reviewer.",
+   "quote": "a pass/fail signal lets the agent close its own loop.",
+   "limits": "Vendor judgement; no measurements.",
+   "candidates": [
+    "stop-gate-on-unrun-flow-or-weakened-asserts",
+    "fresh-model-done-judge",
+    "self-written-evidence-passes-fabrication",
+    "stop-on-repeated-failure-signature",
+    "obvious-fix-recovers-most-loop-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stop hook that exits 2 blocks the agent from stopping and feeds stderr back as the reason, capped at eight blocks in a row.",
+   "quote": "then a Stop hook (exit 2 blocks the stop, stderr goes back as the reason, capped at eight blocks in a row)",
+   "limits": null,
+   "candidates": [
+    "verify-at-stop-before-pr",
+    "block-stop-once-by-host-flag",
+    "stop-guard-while-run-live",
+    "stop-on-repeated-failure-signature",
+    "host-caps-stop-continuations"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ask the agent for evidence of completion (the command and its output), not a claim such as all tests pass.",
+   "quote": "Ask for evidence (command plus output), not \"all tests pass\".",
+   "limits": null,
+   "candidates": [
+    "default-fail-evidence-verifier",
+    "flag-pass-claim-after-silent-gate",
+    "verify-on-stop-veto",
+    "claim-vs-trace-four-verdicts",
+    "record-marks-own-completion"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A reviewer asked to find problems always finds some; fixing every finding adds needless abstraction and tests for impossible cases, so review against the spec and skip style.",
+   "quote": "The note says a reviewer asked to find problems always finds something, and fixing every finding adds needless abstraction and tests for impossible cases.",
+   "limits": "Vendor judgement; no measurements.",
+   "candidates": [
+    "write-then-ask-gain-and-false-alarms",
+    "reviewer-gets-owner-verbatim-turns",
+    "short-review-guidance",
+    "agents-miss-stale-tests",
+    "grade-review-by-fix-outcome"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Interview the user to write a spec, then build from the spec in a fresh session.",
+   "quote": "an interview writes SPEC.md, then a fresh session builds from it.",
+   "limits": null,
+   "candidates": [
+    "fresh-session-from-gathered-file",
+    "patch-spec-only-where-at-fault",
+    "orient-and-retest-before-new-work",
+    "edit-ladder-before-adding-a-line",
+    "write-then-ask"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "After two failed corrections, reset the session and write one better prompt; further corrections only add failed attempts for the model to re-read.",
+   "quote": "after two failed corrections, `/clear` and write one better prompt. A third correction only adds two failed attempts for the model to re-read.",
+   "limits": "Vendor judgement; no measurements.",
+   "candidates": [
+    "qa-agent-runs-the-software",
+    "verbal-reflection-on-failure",
+    "shadow-then-rollback",
+    "more-code-solves-more",
+    "transcript-audit-recapture-inflation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before any unattended run, answer four questions: what done looks like, whether it can check its work, what it may touch, and what stops it.",
+   "quote": "What does done look like? Can it check its own work? What may it touch? What stops it (turns, budget)?",
+   "limits": null,
+   "candidates": [
+    "reader-answers-clustered-per-question",
+    "test-authoring-questions",
+    "done-versus-accepted-phases",
+    "verifier-holds-termination",
+    "notify-owner-only-when-needed-or-ended"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For scripted runs, skip hooks, skills, MCP and project instructions so the run behaves the same everywhere.",
+   "quote": "`--bare` skips hooks, skills, MCP and CLAUDE.md so a scripted run behaves the same everywhere.",
+   "limits": null,
+   "candidates": [
+    "eval-runs-under-production-hooks",
+    "trust-gate-project-skills",
+    "forced-skills-rarely-move-pass-rate",
+    "must-invoke-wording-anchored",
+    "pin-loaded-instructions-through-compaction"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Advice that compensated for weaker models becomes harmful: all-caps emphasis causes over-application and \"loop until done\" causes over-work; retire it as models improve.",
+   "quote": "retired advice includes ALL CAPS emphasis (it causes over-application), \"think harder\" (effort is the control), \"loop until done\" (it causes over-work)",
+   "limits": "Vendor judgement; no measurements.",
+   "candidates": [
+    "agree-done-before-work",
+    "agent-facing-tool-output",
+    "evidence-state-caps-score",
+    "one-unit-per-fresh-session",
+    "lint-out-done-advice"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A fresh reviewer helps because it has not seen the author's reasoning; this differs from delegating to get a better answer.",
+   "quote": "The page says a fresh reviewer helps because it has not seen the reasoning. That is different from delegation.",
+   "limits": "Vendor judgement; no measurements.",
+   "candidates": [
+    "json-mode-skipped-reasoning",
+    "structured-output-rerun-equal-or-better",
+    "share-full-traces-between-agents",
+    "delegation-sufficiency-check",
+    "self-audit-claims-success"
+   ]
+  }
+ ],
+ "none_reason": null
+}

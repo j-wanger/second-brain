@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/engineering-fb-com-2025-09-30-security-llms-are-the-key-to-mutation-testing-and-.md",
+ "in_scope": true,
+ "summary": "Meta engineering post (plus ACH paper) on concern-driven LLM mutant generation and mutant-killing test generation for compliance hardening.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Write a plain-text concern naming a fault class; an LLM plants a few realistic faults of that kind and tests are generated to kill them, instead of rule-based mutation.",
+   "quote": "write a plain-text \"concern\" (for example, \"messages reach the wrong audience\"), have an LLM plant a few realistic faults of that kind, and generate tests that kill them.",
+   "limits": null,
+   "candidates": [
+    "fault-first-test-generation",
+    "llm-mutants-realistic-but-less-valid"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM equivalence judge alone scored precision 0.79 and recall 0.47; misleading comments drove errors, and stripping comments first raised it to 0.95 and 0.96.",
+   "quote": "Alone it scored precision 0.79 and recall 0.47. Section 5.2 found many \"equivalent\" mutants only added misleading comments. Stripping comments first raised it to 0.95 and 0.96.",
+   "limits": null,
+   "candidates": [
+    "comment-leak-hid-equivalence",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About 25% of LLM mutants were textually identical to the original and were dropped by plain lexical comparison; the judge returned no answer on 13% of mutants.",
+   "quote": "About 25% of mutants were textually identical to the original and were dropped by plain lexical comparison",
+   "limits": "Llama 3.1 70B",
+   "candidates": [
+    "ach-mutant-funnel",
+    "parse-and-dedupe-model-mutants",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Funnel: 31,677 mutants, 9,095 built and passed, 4,660 judged non-equivalent, 571 tests; engineers accepted 73% of tests and 36% were judged privacy-relevant.",
+   "quote": "31,677 mutants, 9,095 built and passed, 4,660 judged non-equivalent, 571 tests produced. Engineers accepted 73% of tests; 36% were judged privacy-relevant (post).",
+   "limits": "73% is human acceptance, not fault detection",
+   "candidates": [
+    "ach-mutant-funnel",
+    "generated-test-funnel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "277 of 571 accepted mutant-killing tests (49%) added no line coverage, so a coverage gate would have discarded them.",
+   "quote": "277 of 571 tests (49%) added no line coverage, so a coverage gate would have thrown them away.",
+   "limits": null,
+   "candidates": [
+    "unique-kills-add-no-coverage",
+    "mutation-score-beats-coverage-on-real-faults"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tests whose oracle is the current code assert what it does now, so they can harden against future regressions but cannot find faults already present; catching tests need a real oracle.",
+   "quote": "A generated test asserts whatever the code does now. So ACH tests can guard against future regressions but cannot find faults already present.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "oracle-follows-buggy-code",
+    "differential-oracle-against-reference"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Admit a generated test only with deterministic assurances: it builds, passes and is not flaky, and kills a mutant no existing test kills; leave relevance and style to human review.",
+   "quote": "it builds, it passes and is not flaky, and it kills a mutant no existing test kills. Relevance and style are left to human review.",
+   "limits": null,
+   "candidates": [
+    "kill-gated-test-admission",
+    "check-new-tests-for-flakiness",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic mutant hygiene: strip comments, drop mutants lexically identical to the original, and require a mutant to fail a reference test while correct implementations pass, instead of an LLM equivalence judge.",
+   "quote": "strip comments, then compare to the original lexically and drop identical ones; then require the mutant to fail at least one test of the reference suite while both correct implementations pass it.",
+   "limits": "inferred proposal, unmeasured as a whole",
+   "candidates": [
+    "comment-leak-hid-equivalence",
+    "parse-and-dedupe-model-mutants",
+    "deterministic-mutant-acceptance"
+   ]
+  }
+ ],
+ "none_reason": null
+}

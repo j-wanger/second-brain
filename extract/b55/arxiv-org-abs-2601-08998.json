@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-08998.md",
+ "in_scope": true,
+ "summary": "Paper measuring flakiness of LLM-amplified tests for SAP HANA, MySQL, SQLite and DuckDB, and whether flakiness in example tests transfers.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "LLM-amplified DBMS tests were flaky at 0.05% to 0.71% per system, slightly above the existing C++ baseline (HANA 0.07%, MySQL 0.61%).",
+   "quote": "Generated tests were flaky at low rates, 0.05% to 0.71% per system. This is slightly above the existing C++ baseline (HANA 0.07%, MySQL 0.61%).",
+   "limits": "30 reruns may miss rare failures; one prompt, two models; small flaky counts",
+   "candidates": [
+    "generated-tests-trigger-not-detect",
+    "flakiness-entropy-and-flip-rate",
+    "overfitting-rate",
+    "check-new-tests-for-flakiness",
+    "suite-discrimination-condition"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 115 labelled flaky generated tests, 63% assumed row order without ORDER BY (all DuckDB) and 10% leaked state via a reused helper with no cleanup.",
+   "quote": "63% assumed row order without ORDER BY. All of these were DuckDB tests.",
+   "limits": "115 labelled tests",
+   "candidates": [
+    "flaky-root-causes-timing-and-shared-state",
+    "root-cause-comments-preceded-fixes",
+    "root-cause-without-location-sweep",
+    "flaky-suite-runs-fail-together",
+    "four-field-experience-record"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A flaky assertion injected into example tests appeared in 69% (GPT-4o) and 78% (Mistral) of generated HANA tests and 42% and 58% of MySQL tests: models copy defects from examples in context.",
+   "quote": "The injected flaky assertion appeared in 69% (GPT-4o) and 78% (Mistral) of HANA tests. It appeared in 42% and 58% of MySQL tests.",
+   "limits": "higher HANA rate attributed to closed code by authors, untested; two systems",
+   "candidates": [
+    "critical-tests-fell-across-models",
+    "pass-and-quality-moved-apart",
+    "caused-defects-never-deferred",
+    "untrusted-input-isolation-patterns",
+    "precompute-before-the-question"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure defect transfer by planting a known bad pattern (a coin-flip assertion) in example tests before generation and counting how often generated tests carry it.",
+   "quote": "The authors inserted a coin-flip assertion, failing half the time, into the existing C++ tests before generation.",
+   "limits": null,
+   "candidates": [
+    "plant-known-deny-before-counting",
+    "prove-a-guard-with-a-planted-failure",
+    "benchmark-contamination",
+    "canary-scan-with-decoded-views",
+    "score-test-on-patch-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect flaky tests by running each test 30 times in a fresh container; a test is flaky if it both passed and failed at least once.",
+   "quote": "Each test ran 30 times in a fresh Docker container with a five-minute timeout. A test counted as flaky if it both passed and failed at least once.",
+   "limits": "30 is an unjustified choice; may miss rare failures",
+   "candidates": [
+    "rerun-as-measurement-still-failed",
+    "filter-suite-before-mutation-score",
+    "check-new-tests-for-flakiness",
+    "rerun-failures-on-same-code",
+    "infra-failure-by-column"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When grading generated tests against implementations, a nondeterministic test looks like a false failure or a lucky catch; rerun and drop mixed-result tests before scoring.",
+   "quote": "A test that sometimes fails on a correct implementation looks like a false failure, or a catch made by luck.",
+   "limits": "inferred by note author",
+   "candidates": [
+    "filter-suite-before-mutation-score",
+    "exclude-incidental-lines-from-kill-rate",
+    "check-new-tests-for-flakiness",
+    "retry-barely-flaky-to-keep-label-honest",
+    "scan-outputs-for-oracle-values"
+   ]
+  }
+ ]
+}

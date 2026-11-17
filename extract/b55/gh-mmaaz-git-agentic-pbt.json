@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/gh-mmaaz-git-agentic-pbt.md",
+ "in_scope": true,
+ "summary": "Repo study of agentic-pbt: one Claude Code slash command that writes Hypothesis property tests, triages failures and writes bug reports, plus a parallel resumable runner.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "The whole agent is one slash-command prompt with no custom loop code; the host's tool loop does the work, about 110 turns per module.",
+   "quote": "The whole agent is one Claude Code slash command, `hypo.md` (about 270 lines). There is no custom loop code.",
+   "limits": null,
+   "candidates": [
+    "code-picks-sites-model-fills",
+    "rules-need-conditions-patterns-cannot-encode",
+    "untracked-file-changed-merge-result",
+    "content-keeps-its-trust-tier",
+    "tuned-single-agent-beat-scaling-per-token"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test only properties the code explicitly claims (docstrings, comments, callers); if none are claimed, exit with a fixed sentence.",
+   "quote": "Evidence rule: \"Only test properties that the code is explicitly claiming to have\", from docstrings, comments, or how callers use it. If none, exit with a fixed sentence.",
+   "limits": null,
+   "candidates": [
+    "rules-with-owner-only-exit-never-retire",
+    "fail-level-on-reported-findings",
+    "exit-zero-hides-provider-failure",
+    "plateau-masks-shared-factors",
+    "show-fix-only-after-checks-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Learn implicit preconditions by reading callers, and make input strategies sound before complete.",
+   "quote": "Input-domain rule: read the callers to learn implicit preconditions. Strategies must be \"sound\" (only inputs the code expects) before \"complete\"; \"90% is good enough\".",
+   "limits": null,
+   "candidates": [
+    "contract-filter-on-generated-inputs",
+    "timeout-as-normal-result",
+    "collect-out-of-diff-context-first",
+    "one-privacy-key-list-two-callers",
+    "skipped-malformed-input-read-clean"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Property catalog for test generation: invariants, round-trip, inverse, two implementations compared, idempotence/commutativity, confluence, metamorphic relations, no-crash.",
+   "quote": "Property catalog in step 3: invariants, round-trip, inverse operations, two implementations compared, idempotence and commutativity, confluence, metamorphic relations, and \"single entry point does not crash\".",
+   "limits": null,
+   "candidates": [
+    "hook-cost-per-firing",
+    "text-rule-plus-hook-backstop",
+    "local-selection-orders-ci-decides",
+    "recorded-fixtures-not-model-calls",
+    "self-check-by-running-and-inspecting"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check that passing tests are meaningful (not trivial inputs, not testing a wrapper), alongside triaging failures for legitimacy and impact.",
+   "quote": "A passing test is also checked for being meaningful (not trivial inputs, not testing a wrapper).",
+   "limits": null,
+   "candidates": [
+    "significant-and-meaningful-win",
+    "last-test-run-before-claim",
+    "path-compare-changed-collected-tests",
+    "empty-check-list-is-not-green",
+    "agents-miss-stale-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a fixed report template and file-name pattern so the runner collects agent output mechanically.",
+   "quote": "The file name pattern `bug_report_*.md` is how `run.py` collects output.",
+   "limits": null,
+   "candidates": [
+    "refuse-out-of-bounds-written-test",
+    "one-issue-per-flake-by-title",
+    "cross-family-skeptic-proposes-only",
+    "fixed-question-cap-became-template",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Runner: per-call worker folder wiped after each call, JSON result logged, a mapping ledger line appended, and done modules skipped so reruns resume.",
+   "quote": "It logs the JSON result per call, moves reports out, copies other files to `aux_files/<id>`, appends `call_mappings.jsonl`, and wipes the worker folder. Already-tested modules are skipped, so a rerun resumes.",
+   "limits": null,
+   "candidates": [
+    "severity-ordered-mutant-skip",
+    "allocation-ratchet-grew-not-braked",
+    "gate-passes-only-on-literal-true",
+    "delete-and-resume-shift-test",
+    "checkpoint-at-milestones"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agentic PBT cost $5,474 total, $5.87 per module and $9.93 per valid bug; 56% of 50 sampled reports were valid; 18 of 21 reports scoring 15/15 were valid; three patches merged.",
+   "quote": "100 packages, 933 modules, 984 reports, $5,474 total, $5.87 per module, $9.93 per valid bug.",
+   "limits": "50 sampled reports; inter-rater kappa 0.31; no ablation of prompt parts",
+   "candidates": [
+    "fail-to-pass-validates-synthetic-bug",
+    "rejected-review-comments-often-valid",
+    "joint-success-on-panel",
+    "test-only-bug-generation-drifts",
+    "generators-discard-bug-finding-tests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agentic PBT used about 2.37 million tokens per module.",
+   "quote": "Cost: about 2.37 million tokens per module.",
+   "limits": null,
+   "candidates": [
+    "run-cost-varies-2x",
+    "first-call-context-ledger-row",
+    "token-cuts-raised-billed-cost",
+    "repair-agent-latency-and-tokens",
+    "cache-convention-double-counted-cost"
+   ]
+  }
+ ]
+}

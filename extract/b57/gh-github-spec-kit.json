@@ -1,0 +1,89 @@
+{
+ "source": "notes/items/gh-github-spec-kit.md",
+ "in_scope": true,
+ "summary": "A study of GitHub Spec Kit, a set of prompt templates that make agents write a structured spec, plan and tasks before code, with LLM-run analysis and converge checks.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Bound open uncertainty in a spec: at most 3 clarification markers, every other gap gets a stated assumption, and clarification asks at most 5 questions one at a time.",
+   "quote": "lets the agent leave at most 3 `[NEEDS CLARIFICATION: question]` markers. Everything else gets a stated assumption. `clarify.md` then asks at most 5 questions, one at a time.",
+   "limits": null,
+   "candidates": [
+    "write-then-ask",
+    "ask-before-acting-when-ambiguous",
+    "prompt-makes-asking-expected",
+    "outcome-clarification-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Complexity tracking: each departure from project principles must name the simpler alternative and say why it was rejected.",
+   "quote": "Each violation of the project's principles must name the simpler alternative and say why it was rejected.",
+   "limits": null,
+   "candidates": [
+    "record-why-each-variant-was-tried",
+    "ablation-ladder",
+    "edit-ladder-before-adding-a-line"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Requirement-quality checklists the authoring agent may not tick itself; only a reviewer can.",
+   "quote": "The agent may not tick its own items. Only a reviewer can.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "self-correction-needs-external-signal",
+    "probe-backed-critic"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Converge step: sort code-vs-spec gaps as missing, partial, contradicts or unrequested, append only new tasks citing their source requirement, never edit spec or code, and leave the file unchanged if nothing remains.",
+   "quote": "It sorts each gap as missing, partial, contradicts or unrequested and grades its severity. It then only appends new tasks that point back to their source",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "edit-ladder-before-adding-a-line",
+    "append-only-memory",
+    "review-checks-correctness-not-need"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Completion claims are not evidence: a gap check must compare the code to the spec rather than trust the agent's report that work is done.",
+   "quote": "The rule \"completion claims are not evidence\" is stated outright.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "fresh-model-done-judge",
+    "default-fail-evidence-verifier",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Gates run as prompt instructions to the same model grade its own output, and model-computed metrics such as coverage are not deterministic checks.",
+   "quote": "Analyze, checklist and converge are all instructions to the same model, which grades its own output. That goes against \"deterministic checks at the boundaries.\"",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "judges-favor-own-output",
+    "self-correction-needs-external-signal",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Spec-first workflow for coding agents: write what and why in a fixed template (user stories, Given/When/Then, numbered requirements, edge cases) before code; no published evaluation shows it improves output.",
+   "quote": "I found no measured result showing that spec-first improves agent output. Star count is not evidence.",
+   "limits": "unmeasured; no published evaluation",
+   "candidates": [
+    "agree-done-before-work",
+    "write-then-ask",
+    "spec-first-then-mutants-verifier"
+   ]
+  }
+ ],
+ "none_reason": null
+}

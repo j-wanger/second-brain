@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/arxiv-org-abs-2502-14382.md",
+ "in_scope": true,
+ "summary": "Study notes on S* (UC Berkeley): test-time scaling for code generation with parallel sampling, execution-feedback debugging and execution-grounded selection.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Test-time scaling for code has two separate problems: coverage (does any sample solve the task) and selection (which sample to pick when hidden tests are unknown).",
+   "quote": "First, coverage: does any of the samples solve the task? Second, selection: which sample do you pick when the hidden tests are unknown?",
+   "limits": null,
+   "candidates": [
+    "batched-reflective-proposals",
+    "bloated-candidates-regressed",
+    "code-selects-with-reason-string",
+    "grow-suite-with-discordant-tasks",
+    "second-critic-before-full-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sample N=16 in parallel, feed each sample's public-test interpreter output back for up to R=2 revision rounds, stopping early once public tests pass.",
+   "quote": "Interpreter output and errors go back to the model for up to R=2 revision rounds. A sample stops early once it passes all public tests.",
+   "limits": "Single run, no variance, no token cost reported, inconsistent headline (85.7% vs 86.7%); competition stdin programs.",
+   "candidates": [
+    "self-debug-test-feedback-gains",
+    "trace-debug-kept-gaining-over-rounds",
+    "self-judged-repair-dropped",
+    "simulated-trace-feedback-hurt",
+    "debug-from-runtime-facts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Feeding back only real public-test results worked best; adding model-generated tests to the debug loop did not help consistently, and gains plateaued after 2-3 rounds.",
+   "quote": "feeding back only public-test results worked best. Adding model-generated tests to the debug loop did not help consistently. Gains plateau after 2-3 rounds.",
+   "limits": "Single run, no variance, no token cost reported, inconsistent headline (85.7% vs 86.7%); competition stdin programs.",
+   "candidates": [
+    "simulated-trace-feedback-hurt",
+    "debug-from-runtime-facts",
+    "debug-majority-execution-result",
+    "self-debug-test-feedback-gains",
+    "gold-refinement-breaks-regressions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select among samples by having the LLM write inputs that distinguish pairs of output groups, running both programs, and judging the actual outputs rather than predicting them.",
+   "quote": "It writes inputs where \"one implementation may fail but the other succeeds\". Both run, and the LLM sees the actual outputs and picks the better one.",
+   "limits": "Pairwise stage grows with the square of the group count; still ends in an LLM judge.",
+   "candidates": [
+    "survivor-triage-allows-unresolved",
+    "adaptive-births-break-per-candidate-tests",
+    "cluster-sampled-programs-by-output",
+    "audit-withholding-by-declared-inputs",
+    "clarify-with-a-concrete-test"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When an LLM must judge code, show it actual execution outputs; never ask it to predict them.",
+   "quote": "It judges real execution results rather than predicting them.",
+   "limits": null,
+   "candidates": [
+    "skill-judge-failed-own-format",
+    "test-clusters-match-symbolic-clusters",
+    "skills-fix-execution-not-logic",
+    "judge-without-agent-prose-missed-less",
+    "generated-tests-trigger-not-detect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Group candidate programs by identical output on generated inputs (inputs only, no expected outputs), dropping error outputs before grouping.",
+   "quote": "An LLM writes test inputs, inputs only, with no expected outputs. Every surviving sample runs on them, and the samples are grouped by identical output.",
+   "limits": null,
+   "candidates": [
+    "cluster-sampled-programs-by-output",
+    "find-ambiguity-by-divergent-readings",
+    "clarify-with-a-concrete-test",
+    "free-observation-then-cluster",
+    "accept-rewrite-if-divergence-drops"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "DeepSeek-R1-Distill-Qwen-32B reached 85.7% on LiveCodeBench with S*, versus 75.8% for majority voting and 70.1% for self-debugging.",
+   "quote": "DeepSeek-R1-Distill-Qwen-32B reaches 85.7% on LiveCodeBench, against 75.8% for majority voting and 70.1% for self-debugging.",
+   "limits": "Single run, no variance, no token cost reported, inconsistent headline (85.7% vs 86.7%); competition stdin programs.",
+   "candidates": [
+    "test-filtered-patch-vote",
+    "guards-ablation-voting-backtracking",
+    "test-filters-raised-patch-selection",
+    "plan-switching-repair-gains",
+    "debug-from-runtime-facts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Selection policies averaged over models: public tests only 53.8%, generated tests with predicted outputs 53.1%, LLM judge 55.6%, adaptive input synthesis 57.5%.",
+   "quote": "Selection policies averaged over models: public tests only 53.8%, generated tests with predicted outputs 53.1%, LLM judge 55.6%, adaptive input synthesis 57.5%.",
+   "limits": "Single run, no variance, no token cost reported, inconsistent headline (85.7% vs 86.7%); competition stdin programs.",
+   "candidates": [
+    "generator-plus-checker",
+    "search-picked-lookup-table-hack",
+    "check-posterior-ranked-wrong-outputs-better",
+    "unrepairable-generated-tests-wrong-oracles",
+    "generated-tests-trigger-not-detect"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-06153.md",
+ "in_scope": true,
+ "summary": "A study of GSE, a method that evolves a coding agent's skill bank as a whole, with a skill relation graph, proposal replay and consolidation.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Appending one skill update per failed trace harms a growing skill bank: an update can break another skill's assumptions, and trace-specific rules overfit and fragment the bank. Optimize the whole bank instead.",
+   "quote": "First, an update can break assumptions another skill relies on. Second, trace-specific updates overfit and fragment the bank into many narrow rules.",
+   "limits": "Ablation evidence small and unreplicated.",
+   "candidates": [
+    "induce-routines-from-successes",
+    "localize-the-edit-site",
+    "search-memory-as-tested-factors",
+    "gates-erode-redundant-safeguards"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Simplify traces before a reflective updater reads them: strip find/grep output, raw file contents and info logs; keep commands, file paths, key error lines and the agent's reasoning.",
+   "quote": "Raw agent traces are stripped of find/grep output, raw file contents and info-level logs. Commands, file paths, key error lines and the agent's reasoning blocks are kept.",
+   "limits": null,
+   "candidates": [
+    "tool-output-dominates-agent-tokens",
+    "verbal-reflection-on-failure",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label each failure as navigation (missed context), reasoning (wrong model of the code) or execution, then choose between a general workflow skill and a reusable problem pattern.",
+   "quote": "The update agent labels each failure as navigation (missed context), reasoning (wrong model of the code) or execution (e.g. found the bug but wrote a generic test).",
+   "limits": null,
+   "candidates": [
+    "reflect-only-on-fixable-failures",
+    "label-first-unrecoverable-step",
+    "skills-fix-execution-not-logic"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each skill proposal names target, operation, content, rationale, expected effect and relation changes; apply it to a temporary bank, replay the originating failure, and drop it if the failure persists.",
+   "quote": "A proposal is applied to a temporary bank and the originating failure is replayed; if it still fails, the proposal is dropped.",
+   "limits": null,
+   "candidates": [
+    "predicted-effect-per-proposal",
+    "replayed-failure-fixture",
+    "localize-the-edit-site"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept a candidate skill bank only if replay on historical cases where the affected skills fired maintains or improves performance.",
+   "quote": "It is accepted only if it \"maintains or improves\" performance. No statistical test is described.",
+   "limits": "No statistical test; on small replay sets this admits noise.",
+   "candidates": [
+    "rescore-earlier-tasks-after-evolving",
+    "small-gaps-need-intervals",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep skills coherent with a skill relation graph (typed dependency, co-usage, conflict edges): when a skill changes, check neighbours and propose consistency edits; cluster proposals and merge each cluster into one general skill.",
+   "quote": "When a skill changes, the agent checks graph neighbours plus metadata-retrieved candidates and writes extra proposals to keep them consistent.",
+   "limits": "Edges are model-judged with no ground truth; ablation gap 4 F1 points without variance.",
+   "candidates": [
+    "propagate-invalidation",
+    "knowledge-moves-between-layers",
+    "skill-effect-flips-across-harnesses"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On bug-revealing test generation (108 Java focal methods, project held out), GSE raised mini-SWE-agent F1 from 0.28 to 0.38 (human skills 0.26, Trace2Skill 0.29) and OpenHands from 0.08 to 0.31.",
+   "quote": "mini-SWE-agent F1 went from 0.28 (base) to 0.38 with GSE; human skills 0.26, Trace2Skill 0.29. OpenHands F1 went 0.08 to 0.31.",
+   "limits": "One run per cell at temperature 0, no seeds, intervals or significance tests.",
+   "candidates": [
+    "trajectory-skills-raised-score",
+    "localized-skill-edits-fewer-regressions",
+    "induce-routines-from-successes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Human-written skills slightly lowered the stronger agent's F1 (0.26 against a 0.28 base).",
+   "quote": "Human-written skills hurt the stronger agent slightly, which matches na-na's finding that added context often does nothing.",
+   "limits": "Single run, no variance.",
+   "candidates": [
+    "tutorial-skills-cost-without-gain",
+    "skills-mostly-change-nothing",
+    "skills-hurt-some-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On false-positive filtering of 500 Go reports, GSE raised OpenHands F1 from 0.37 to 0.70.",
+   "quote": "False-positive filtering on 500 ByteDance Go reports: OpenHands F1 0.37 to 0.70.",
+   "limits": "Single run per cell.",
+   "candidates": [
+    "trajectory-skills-raised-score",
+    "induce-routines-from-successes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing the relation graph or consolidation each dropped test-gen F1 from 0.31 to 0.27; evolution cost about 400K tokens per case and execution tokens rose about 21%.",
+   "quote": "Ablations: removing the graph or consolidation each drops test-gen F1 from 0.31 to 0.27. Evolution cost about 400K tokens per case.",
+   "limits": "About 12 held-out cases per fold; the gap is plausibly noise.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "ablation-ladder",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The best learned skill sorts a defect as value-triggered or state-triggered and routes to a stateless or stateful test-building procedure.",
+   "quote": "It sorts a defect as value-triggered or state-triggered and then routes to a stateless or stateful test-building procedure.",
+   "limits": null,
+   "candidates": [
+    "induce-routines-from-successes",
+    "split-misses-by-trigger-and-detect"
+   ]
+  }
+ ],
+ "none_reason": null
+}

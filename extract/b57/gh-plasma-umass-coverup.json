@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/gh-plasma-umass-coverup.md",
+ "in_scope": true,
+ "summary": "A study of CoverUp, a coverage-guided LLM test generator for Python with a run-and-reprompt loop and an ablation of its context and feedback components.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Coverage-guided loop: target code segments not yet executed, run every proposed test, and re-prompt with the cleaned error or the still-missing lines, up to 3 attempts per segment.",
+   "quote": "Outcomes: error (F) sends the cleaned error back via `error_prompt`; no new coverage (U) sends the still-missing lines via `missing_coverage_prompt`; gain (G) saves the file and stops.",
+   "limits": null,
+   "candidates": [
+    "uncovered-lines-feedback",
+    "segment-id-by-heading-and-text",
+    "cumulative-coverage-floor-diet",
+    "discrimination-gates-coverage-score",
+    "split-survivors-by-reach"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In CoverUp's ablation, full CoverUp reached 60% line+branch coverage versus 34% fully ablated; removing error fixing cost 14 to 37 points, removing code context 7 to 16, removing coverage information at most 2.",
+   "quote": "full CoverUp 60% line+branch overall versus 34% fully ablated. Removing error fixing cost 14 to 37 points. Removing code context (imports plus get_info) cost 7 to 16 points. Removing coverage information cost at most 2 points.",
+   "limits": "gpt-4o, temperature 0, single runs per configuration, no sign test; coverage is the only quality measure, no mutation scores",
+   "candidates": [
+    "policy-ablation-differs-by-domain",
+    "review-guidelines-mattered-most",
+    "harness-library-ablation",
+    "failing-line-beat-full-test-body",
+    "guards-ablation-voting-backtracking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About 40% of CoverUp's successes came on the second or third prompt.",
+   "quote": "About 40% of successes came on the second or third prompt (RQ3).",
+   "limits": "coverage only; single runs",
+   "candidates": [
+    "stacked-default-reviewers-added-little",
+    "harness-losses-from-caps",
+    "anti-slop-prompt-shifted-level-not-slope",
+    "optimizer-copied-judge-rubric",
+    "tokens-track-turns"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "CoverUp reached 60% coverage versus 45% for CodaMosa with gpt-4o, at about $399 for 4 hours of run.",
+   "quote": "Versus CodaMosa (gpt-4o): 60% versus 45%. Cost about $399 for 4 hours of run.",
+   "limits": "coverage only, no bug detection measured",
+   "candidates": [
+    "coverage-blind-to-correctness",
+    "generated-suites-weak-on-real-code",
+    "checked-coverage",
+    "models-detect-ambiguity-poorly",
+    "unregularized-search-overfit-evolve-set"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the model an on-request tool that returns a summarized definition of a named class or function with bodies elided, so it pulls code it needs instead of getting it all up front.",
+   "quote": "The model pulls code it needs instead of getting it all up front.",
+   "limits": null,
+   "candidates": [
+    "on-request-definition-lookup",
+    "grow-the-harness-from-agent-asks",
+    "guard-logs-rule-that-fired",
+    "reviewer-three-questions",
+    "request-capture-exposure-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept a generated test only if it passes in isolation, passes 5 repeated runs as a flakiness check, and gains new coverage; otherwise re-prompt.",
+   "quote": "Each candidate runs in a subprocess under pytest with `--count=5` repetition (flaky check) and pytest-cleanslate isolation.",
+   "limits": null,
+   "candidates": [
+    "generated-test-filter-chain",
+    "check-new-tests-for-flakiness",
+    "generated-test-funnel",
+    "deterministic-mutant-acceptance",
+    "probation-for-new-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each kept test records provenance: what it was asked to cover and what it actually newly covered.",
+   "quote": "each kept test file opens with `# file:`, `# asked:` (lines and branches requested) and `# gained:` (lines and branches actually newly hit).",
+   "limits": null,
+   "candidates": [
+    "coverage-deps-include-mocks",
+    "drop-items-reference-tests-miss",
+    "coverage-scoring-for-reviewers",
+    "audited-fallback-after-holds",
+    "set-cover-suite-reduction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ablation as code: one prompter with one boolean flag per context element or feedback step, everything else fixed.",
+   "quote": "Each one removes one context element or one feedback step.",
+   "limits": null,
+   "candidates": [
+    "absent-everything-control",
+    "pr-under-prompter-identity",
+    "policy-ablation-differs-by-domain",
+    "perturb-to-confirm-eval-sees-element",
+    "fixed-parent-accumulated-feedback"
+   ]
+  }
+ ]
+}

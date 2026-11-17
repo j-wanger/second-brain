@@ -1,0 +1,190 @@
+{
+ "source": "notes/items/arxiv-org-abs-2403-17134.md",
+ "in_scope": true,
+ "summary": "Study of RepairAgent (ICSE 2025): an LLM program-repair agent whose prompt-level state machine gates tools by phase, with an ablation on Defects4J.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An agent given free choice of its context tends to wander in aimless exploration; constraining which tools and sections it sees per phase counters the drift.",
+   "quote": "In early runs a free agent with GPT-3.5 \"frequently got lost in aimless exploration\" (paper, III-C 4). The state machine is their fix for that.",
+   "limits": "Observed on GPT-3.5; a stronger model may drift less (inferred).",
+   "candidates": [
+    "bullet-use-counters",
+    "spec-first-then-mutants-verifier",
+    "eval-agent-critiques-tools",
+    "forced-semantic-tool-hurt",
+    "matched-frozen-agent-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build the prompt from fixed sections (role, goals, guidelines, output format) plus sections rebuilt each cycle (state, tools, gathered information, last command and result), one LLM call per cycle, 40-cycle budget.",
+   "quote": "Role, goals, guidelines and output format stay fixed. State description, available tools, gathered information and last command plus result are rebuilt every cycle.",
+   "limits": null,
+   "candidates": [
+    "last-round-offers-only-output-and-done",
+    "review-guidelines-mattered-most",
+    "eval-agent-critiques-tools",
+    "answers-code-reads-go-through-typed-tools",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Phase state machine (understand, collect, fix) where each state exposes a different tool list and transitions fire when the agent calls hypothesis tools.",
+   "quote": "Each state shows a different tool list, built by `repair_agent/construct_commands_descriptions.py`. Understand gets three tools, collect gets seven, fix gets five.",
+   "limits": null,
+   "candidates": [
+    "consolidate-tools-by-task",
+    "gate-hurt-where-tool-refuses",
+    "tool-metrics-point-to-fixes",
+    "feature-off-and-outside-baseline-arms",
+    "dead-entries-in-reasoned-exemption-list"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The phase restriction is prompt-only: no executor check refuses a tool outside the current state, so it changes what the model is told, not what it may run.",
+   "quote": "The state machine changes what the model is told, not what it may run.",
+   "limits": "Inferred from code reading.",
+   "candidates": [
+    "done-versus-accepted-phases",
+    "split-enforced-by-the-run-tool",
+    "dumb-script-test-sorts-gates",
+    "explore-change-run-tree",
+    "probe-served-model-backend"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show a section, such as the patch format, only after an agent-declared event such as stating a hypothesis.",
+   "quote": "So the patch schema appears only after a hypothesis is stated.",
+   "limits": null,
+   "candidates": [
+    "probe-text-then-check-behaviour",
+    "show-fix-only-after-checks-pass",
+    "verdict-parser-grew-per-format",
+    "edit-ledger-for-proposer",
+    "before-after-test-runs-to-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a hypothesis ledger in the prompt listing earlier hypotheses as refuted and the current one, plus failed fixes.",
+   "quote": "`construct_hypothesises_context` lists earlier hypotheses as \"(Refuted)\" and the last one as \"(Current hypothesis)\".",
+   "limits": null,
+   "candidates": [
+    "known-false-list",
+    "coverage-ledger-of-units",
+    "agent-proposes-next-task",
+    "agent-kept-ledger-grew-fast",
+    "keep-only-separable-constraints"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add a budget line each cycle stating commands executed, fixes suggested and fixes needed.",
+   "quote": "Each cycle adds \"executed N commands, suggested K fixes, need 4 fixes\".",
+   "limits": null,
+   "candidates": [
+    "one-finding-schema",
+    "one-to-one-finding-matching",
+    "detect-acceptance-by-content",
+    "prediction-interval-stopping-rule",
+    "uncovered-lines-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Middleware fuzzy-matches tool names, rejects exact repeat commands, and a fix tool runs tests and reverts on failure.",
+   "quote": "It fuzzy-matches tool names and rejects exact repeat commands (`detect_command_repetition`). `write_fix` runs the tests, reverts on failure, and samples up to 30 variants.",
+   "limits": null,
+   "candidates": [
+    "hand-audit-automatic-matcher",
+    "lint-message-names-the-fix",
+    "retry-matched-failure-first-attempt-only",
+    "write-command-plus-diff-check",
+    "reviewer-has-no-write-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The agent fixed 164 of 835 Defects4J bugs and 13 of 100 GitBug-Java bugs, mostly single-line ones.",
+   "quote": "It fixed 164 of 835 Defects4J bugs and 13 of 100 GitBug-Java bugs, mostly single-line ones.",
+   "limits": null,
+   "candidates": [
+    "seed-spread-below-item-interval",
+    "repair-feedback-format-ablation",
+    "changed-lines-mostly-unrun",
+    "repair-feedback-loop-more-fixes",
+    "llm-mutants-realistic-but-less-valid"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation on 100 bugs: full system 21 correct fixes at $16; without the state machine 14 at $31; without search tools 11 at $28.",
+   "quote": "| No state machine | 14 | $31 |",
+   "limits": "One run per configuration on 100 bugs, no significance test, no repeats, GPT-3.5.",
+   "candidates": [
+    "repair-feedback-format-ablation",
+    "repair-feedback-loop-more-fixes",
+    "gate-beat-guidance-and-prose",
+    "llm-mutants-realistic-but-less-valid",
+    "summarized-search-ablation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reducing memory to a single cycle hurt most: correct fixes fell from 21 to 6 (cost $8).",
+   "quote": "Single-cycle memory hurt most (21 to 6).",
+   "limits": "One run per configuration on 100 bugs, no significance test, GPT-3.5.",
+   "candidates": [
+    "repair-feedback-format-ablation",
+    "targeted-retries-cut-flaky-red-builds",
+    "workflow-prompt-hurt",
+    "cost-per-correct-result",
+    "removing-correct-pointer-cost-most-tokens"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Using realistic rather than perfect fault localization dropped correct fixes from 21 to 16, at $29.",
+   "quote": "| Realistic fault localization | 16 | $29 |",
+   "limits": "One run per configuration on 100 bugs, no significance test, GPT-3.5.",
+   "candidates": [
+    "fault-first-test-generation",
+    "edit-site-and-repeat-runs-ablation",
+    "action-spectrum-fault-localization",
+    "forced-semantic-tool-hurt",
+    "test-passing-fixes-third-wrong"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Phase transitions triggered by string-matching tool results are fragile: a changed result string silently breaks the state switch.",
+   "quote": "Do not copy the string-matching transitions: a changed result string silently breaks a state switch.",
+   "limits": "Design judgement from code.",
+   "candidates": [
+    "read-guard-decisions-from-its-log",
+    "hand-audit-automatic-matcher",
+    "pin-result-to-item-version",
+    "flaky-tests-are-common",
+    "switch-mutants-in-one-build"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Sampling many fix variants against visible tests only fits the visible tests when grading uses hidden tests.",
+   "quote": "Skip the 30-variant sampling: with hidden grading it only fits visible tests.",
+   "limits": "Judgement; unmeasured.",
+   "candidates": [
+    "refine-to-green-overfits",
+    "two-kind-hidden-suites",
+    "steer-on-visible-score-on-hidden",
+    "visible-gap-grows-with-size",
+    "visible-composition-tests-mixed"
+   ]
+  }
+ ],
+ "none_reason": null
+}

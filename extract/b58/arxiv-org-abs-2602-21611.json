@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-21611.md",
+ "in_scope": true,
+ "summary": "Study note on a paper that stores and retrieves coding-agent memory per subtask phase (Analyze, Reproduce, Edit, Verify) instead of per whole episode, evaluated on SWE-bench Verified.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Retrieve memory keyed to the step the agent is on, not to whole-task similarity: similar-looking issues can need different reasoning and different-looking issues can share a step.",
+   "quote": "Their real goal is to make retrieved memory relevant to the step the agent is on right now, not to the task as a whole.",
+   "limits": null,
+   "candidates": [
+    "date-cutoff-on-memory-retrieval",
+    "plan-as-retrieval-query",
+    "evaluate-each-commit",
+    "memory-can-raise-task-outcomes",
+    "rule-blocker-and-comment-dedupe"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent declares its phase category (Analyze, Reproduce, Edit, Verify) and a short objective at each phase change; memory is filtered to that category and the top-1 lesson injected at the subtask start.",
+   "quote": "it filters entries to the current category, then takes the top-1 by cosine similarity of description embeddings. It injects that one experience into the subtask's starting context.",
+   "limits": "A wrong top-1 is \"fatal noise\".",
+   "candidates": [
+    "plan-as-retrieval-query",
+    "memory-timing-schedule",
+    "promote-memory-by-distinct-people",
+    "short-titled-lesson-items",
+    "log-rendered-start-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At each subtask end, an extractor judges success and distils a success pattern or failure-avoidance rule, stripping repo-specific detail such as file paths.",
+   "quote": "It judges success, then distills a success pattern or a failure-avoidance rule. It strips repo-specific detail such as file paths.",
+   "limits": "Extractor grades its own success.",
+   "candidates": [
+    "critic-sees-end-state-only",
+    "short-review-guidance",
+    "rewrite-one-heuristic-per-failure",
+    "refuse-too-broad-guard-patterns",
+    "tag-rules-by-deciding-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Subtask memory raised average Pass@1 across four backbones from 51.4 to 56.0 (+4.7 pp); gains were +5.6, +6.8, +3.9 and +2.3, shrinking as the model got stronger.",
+   "quote": "Pass@1 average across four backbones: vanilla 51.4, subtask memory 56.0, so +4.7 pp.",
+   "limits": "One benchmark and one scaffold; gain falls with model strength; no token, cost or latency reported.",
+   "candidates": [
+    "curated-skills-raised-every-setup",
+    "evidence-gate-raised-resolve",
+    "long-prompt-worth-less-on-stronger-model",
+    "self-made-practice-memory-gains",
+    "removable-lines-in-passing-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Instance-level episode memory (ReasoningBank reproduction) was flat or worse on both Claude models: 52.2 to 51.1 and 63.5 to 63.3.",
+   "quote": "Instance-level memory (a ReasoningBank reproduction) was flat or worse on both Claude models (52.2 to 51.1, and 63.5 to 63.3).",
+   "limits": null,
+   "candidates": [
+    "compare-within-one-judge-paired",
+    "judge-labelled-lessons-often-wrong",
+    "selectivity-prompt-failed",
+    "memory-scoped-per-repo-and-cut",
+    "top-one-memory-beat-top-four"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation on Claude 3.7: phase prompting alone +1.0, no category filter +1.6, raw trajectories instead of abstractions +1.2, full method +3.9.",
+   "quote": "structured phase prompting alone gives +1.0. Removing the category filter gives +1.6. Raw trajectories instead of abstractions give +1.2. The full method gives +3.9.",
+   "limits": "Ablations look like single runs; no variance reported.",
+   "candidates": [
+    "derive-from-raw-not-prior-summaries",
+    "solver-traces-drive-heuristics",
+    "never-larger-than-raw",
+    "misbehavior-classifier-per-category",
+    "spec-phase-found-most-faults"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Online memory trails no memory over the first 200 instances (-1), then gains about +9 to +10 per 100 instances late; the gain concentrates on hard tasks (+8.7 pp).",
+   "quote": "the method trails vanilla over the first 200 instances (-1), then reaches about +9 to +10 per 100 instances late. The gain concentrates on hard tasks (+8.7 pp",
+   "limits": "Small run volumes never reach the dense-memory regime.",
+   "candidates": [
+    "mask-then-summarize-hybrid",
+    "stated-rules-recover-most-gain",
+    "joint-cost-search-cuts-cost",
+    "self-made-practice-memory-gains",
+    "mixed-outcome-subset-inflates-selection"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Decide which memory lessons survive with a deterministic success signal (graded outcomes), not an LLM extractor grading its own success.",
+   "quote": "An LLM extractor that grades its own success. Our planted-bug grades are a deterministic success signal. Use them to decide which lessons survive",
+   "limits": null,
+   "candidates": [
+    "failure-lessons-mixed",
+    "judge-labelled-lessons-often-wrong",
+    "self-correction-needs-external-signal",
+    "note-is-a-bet",
+    "distilled-lessons-below-no-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "With a small lesson pool, replace embedding retrieval with a deterministic phase-tag filter, which is simpler and inspectable.",
+   "quote": "A deterministic tag filter can replace the embedding and keep only the category filter.",
+   "limits": "Inferred: the category filter carries most of the value at small scale.",
+   "candidates": [
+    "reward-similarity-to-real-bugs",
+    "embedding-filter-beat-judge-add",
+    "grep-baseline-near-embedding-recall",
+    "hybrid-retrieval",
+    "compression-lengthened-the-run"
+   ]
+  }
+ ]
+}

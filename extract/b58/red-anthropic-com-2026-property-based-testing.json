@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/red-anthropic-com-2026-property-based-testing.md",
+ "in_scope": true,
+ "summary": "Study of Anthropic red team's agentic property-based testing command that found real bugs in Python libraries, with precision measured by hand sample.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "For a bug-finding agent, generating reports is easy; precision (few false alarms) is the hard part to design for.",
+   "quote": "Volume was easy; precision was the hard part.",
+   "limits": null,
+   "candidates": [
+    "completeness-query-before-work",
+    "secret-scanners-mostly-false-alarms",
+    "evidence-first-verifier-caught-planted-faults",
+    "merged-finder-passes-doubled-noise",
+    "score-checks-on-paired-faulty-clean-runs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Property-based tests give an oracle without known outputs: a property such as a round trip can be checked over many generated inputs without knowing each right answer.",
+   "quote": "a property such as \"output is sorted\" or \"decode(encode(x)) == x\" can be checked over many generated inputs without knowing the right answer for each one.",
+   "limits": null,
+   "candidates": [
+    "generator-plus-checker",
+    "known-answer-controls-for-oracle",
+    "label-mutants-by-differential-outputs",
+    "self-check-by-running-and-inspecting",
+    "scan-outputs-for-oracle-values"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Force a fixed six-item todo list in the agent prompt: analyze, understand, propose properties, write tests, run and triage, report or conclude.",
+   "quote": "The prompt forces a six-item todo list: analyze target, understand it, propose properties, write tests, run and triage, report or conclude.",
+   "limits": null,
+   "candidates": [
+    "checkable-conditions-only",
+    "survivor-list-in-test-prompt",
+    "report-then-cut-with-build-gate",
+    "checks-cluster-on-easy-code",
+    "hack-judge-names-cheats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the agent a short catalogue of property patterns: invariants, round trips, inverses, fast-vs-reference, idempotence/commutativity, confluence, metamorphic relations, does-not-crash.",
+   "quote": "Property proposal gets a short catalogue: invariants, round trips, inverse operations, fast-vs-reference implementations, idempotence and commutativity, confluence, metamorphic relations, and \"does not crash\" for single-entry parsers.",
+   "limits": null,
+   "candidates": [
+    "check-crash-goes-to-operator",
+    "one-item-per-loop-back-pressure",
+    "last-round-offers-only-output-and-done",
+    "hand-notes-hold-what-rarely-changes",
+    "hook-crash-denies-timeout-allows"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Test only properties the code explicitly claims (docstrings, comments, type hints, caller usage); grounding in claims keeps false alarms down.",
+   "quote": "The key grounding rule: \"Only test properties that the code is explicitly claiming to have,\" from docstrings, comments, type hints or how callers use it.",
+   "limits": null,
+   "candidates": [
+    "trace-checker-planted-recall",
+    "blank-comments-before-code-regex",
+    "presence-grounding-flags-paraphrase",
+    "secret-hook-blocks-mostly-false-alarms",
+    "reviewer-with-execution-fewer-false-alarms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate inputs that are sound (only inputs the code expects) before complete; 90% coverage of the domain is good enough, and add no size caps the code does not need.",
+   "quote": "inputs should be \"sound\" (only inputs the code expects) and \"complete\"; prefer sound over complete, \"90% is good enough\".",
+   "limits": null,
+   "candidates": [
+    "generator-plus-checker",
+    "prompt-makes-asking-expected",
+    "advisory-selection-before-promotion",
+    "test-dominance-rule",
+    "multi-answer-inputs-look-incomplete"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Triage each failure: reproducible standalone, realistic input, already prevented by callers, property actually claimed.",
+   "quote": "Triage rubric inside the prompt, for each failure: reproducible in a standalone script? realistic input? do callers already prevent it? is the property actually claimed?",
+   "limits": null,
+   "candidates": [
+    "property-test-failure-mix",
+    "survivor-triage-allows-unresolved",
+    "general-rule-reflection-prompt",
+    "one-reviewer-per-property",
+    "diff-references-for-spec-gaps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After tests pass, check whether the property was really exercised or only trivial inputs or a wrapper.",
+   "quote": "For each pass: was the property really exercised, or only trivial inputs or a wrapper?",
+   "limits": null,
+   "candidates": [
+    "self-check-by-running-and-inspecting",
+    "classify-test-assertions-by-ast",
+    "generator-plus-checker",
+    "conforms-apart-from-tests-ran",
+    "post-exit-check-wrapper"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each target in its own environment and worker directory, invoked headless with a narrow tool allowlist, many workers in parallel.",
+   "quote": "The runner, `run.py`, gives each module its own venv and a worker directory. It calls `claude -p \"/hypo <module>\"` with a narrow tool allowlist",
+   "limits": null,
+   "candidates": [
+    "step-saved-with-event-stateless-workers",
+    "planner-worker-handoff",
+    "return-bound-to-host-records",
+    "half-workers-hit-step-budget",
+    "split-work-against-reference-oracle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rank bug reports with a separate LLM judge scoring 0-5 on obviousness, input reasonableness and maintainer defensibility.",
+   "quote": "`paper/score_rubric_final.md` is a separate LLM judge scoring each report 0-5 on obviousness, input reasonableness and maintainer defensibility (max 15).",
+   "limits": null,
+   "candidates": [
+    "skill-compression-cut-input",
+    "weights-change-only-printed-score",
+    "action-spectrum-fault-localization",
+    "defective-input-answer",
+    "witness-test-per-planted-bug"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across about 100 packages and 984 reports, a 50-report hand sample found 56% valid and 32% worth reporting; top-ranked reports were 86% valid and 81% reportable.",
+   "quote": "In a 50-report hand sample, 56% were valid and 32% were valid and worth reporting. Among the top-scored reports, 86% were valid and 81% were reportable.",
+   "limits": "50-report hand sample plus LLM ranking; no mutant-kill rates.",
+   "candidates": [
+    "survivors-split-input-and-assertion",
+    "hand-audit-automatic-matcher",
+    "generated-tests-reject-valid-fixes",
+    "context-file-smells-lint-leakage",
+    "log-regexes-classified-a-third"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Five bugs were filed upstream; numpy, aws-lambda-powertools and tokenizers fixes were merged, and the dateutil report was ruled intended behavior.",
+   "quote": "Five bugs were filed; numpy, aws-lambda-powertools and tokenizers fixes were merged. The dateutil report was ruled intended behavior.",
+   "limits": null,
+   "candidates": [
+    "mine-bugs-at-peak-release",
+    "intent-statements-matched-pr-titles",
+    "locations-with-intended-behavior",
+    "reverse-bug-fix-prs-for-reviewer-eval",
+    "check-wording-caused-complaints"
+   ]
+  }
+ ],
+ "none_reason": null
+}

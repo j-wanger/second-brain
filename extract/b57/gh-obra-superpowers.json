@@ -1,0 +1,176 @@
+{
+ "source": "notes/items/gh-obra-superpowers.md",
+ "in_scope": true,
+ "summary": "A study of obra/superpowers, a markdown skill library that runs coding agents through spec, plan and subagent-driven development with reviews, fix loops and measured instruction wording.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Give each task a fresh implementer that returns only a status, with its full report in a file; a reviewer reads brief, report and diff and is told not to trust the report.",
+   "quote": "The reviewer reads brief, report and diff and returns spec and quality verdicts; it is told \"Do not trust the report\"",
+   "limits": null,
+   "candidates": [
+    "deletion-manifest-for-reviewer",
+    "surface-permission-denials",
+    "share-full-traces-between-agents",
+    "second-critic-before-full-coverage",
+    "review-lineage-label"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fix loop with escalation: rounds 1-3 resume the same implementer, rounds 4-5 use a fresh one on a stronger model; each round re-reviews only the fix diff, marking findings ADDRESSED or NOT ADDRESSED.",
+   "quote": "Rounds 1-3 resume the implementer; rounds 4-5 use a fresh one on a stronger model. Each round ends with a re-review of the fix diff only, marking findings ADDRESSED or NOT ADDRESSED.",
+   "limits": null,
+   "candidates": [
+    "review-round-cap-cut-rounds",
+    "fix-rounds-breed-next-findings",
+    "review-rounds-until-nothing-new",
+    "review-fix-loop-carries-open-findings",
+    "review-loop-score-verdict-round-cap"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A per-plan progress ledger file survives compaction so the controller does not re-run completed tasks.",
+   "quote": "A per-plan progress.md survives compaction; the cited failure is controllers re-running completed tasks.",
+   "limits": "unmeasured",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "controller-cut-cost-held-pass",
+    "agent-kept-ledger-grew-fast",
+    "model-controllers-near-fixed-restatement",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The controller decides ambiguities itself and logs each ruling with what, why and cost if wrong; only irreversible, security-sensitive or outside actions, or a broken plan, stop it.",
+   "quote": "The controller decides ambiguities and logs `Ruling: what \u2014 why \u2014 cost if wrong`. Only irreversible, security-sensitive or outside actions, or a broken plan, stop it.",
+   "limits": null,
+   "candidates": [
+    "forecast-then-admit-budget",
+    "controller-cut-cost-held-pass",
+    "history-labels-with-temporary-skips",
+    "controller-parts-each-cut-cost",
+    "model-controllers-near-fixed-restatement"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Assign models by role: cheapest for transcription, a mid-tier floor for reviewers because cheap models take 2-3x the turns, strongest for the final review.",
+   "quote": "Cheapest model for transcription; mid tier floor for reviewers (cheap models take 2-3x the turns); strongest for the final review.",
+   "limits": "the 2-3x turn figure is stated without method or sample",
+   "candidates": [
+    "framework-instruction-enough-for-strong-model",
+    "audit-reliably-failed-tasks",
+    "verifier-ensemble-synthetic",
+    "judge-cascade-with-untrusted-capabilities",
+    "failing-runs-spend-more"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every test names the production break it catches; expected values are hand-derived literals; change-detector tests and mirror assertions are treated as bad.",
+   "quote": "\"Every test names the break it catches.\" Expected values must be hand-derived literals. Change-detector tests and mirror assertions are named as bad.",
+   "limits": null,
+   "candidates": [
+    "junk-test-patterns",
+    "visible-test-literals-in-code",
+    "new-test-names-its-failure",
+    "weakening-detector-low-precision",
+    "list-check-weakenings-for-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test a skill like code: RED is a pressured subagent run without the skill, GREEN with it; cheaper micro-tests check wording first with five fresh samples per phrasing.",
+   "quote": "RED is a pressured subagent run without the skill, GREEN with it. Cheaper micro-tests check wording first, five fresh samples per phrasing.",
+   "limits": null,
+   "candidates": [
+    "regex-audit-for-task-names",
+    "flip-only-the-skill",
+    "empty-selection-is-not-green",
+    "cheap-samples-beat-one-strong",
+    "fresh-check-ledger-before-judge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A negative instruction \"don't restate the brief\" gave 4.4 restated values versus 3.6 with no guidance; a positive five-part recipe gave 3.0 with zero variance; adding one nuance clause raised it to 3.8.",
+   "quote": "Telling the agent \"don't restate the brief\" gave 4.4 restated values, worse than no guidance at 3.6. A positive five-part recipe gave 3.0 with zero variance. Adding one nuance clause brought it back to 3.8.",
+   "limits": "Opus only, 5 reps per phrasing; the note calls the n=5 evidence weak and treats it as hypotheses",
+   "candidates": [
+    "place-checks-by-false-positive-bar",
+    "always-on-memory-restated",
+    "verifier-logs-raised-skill-gain",
+    "solver-refinement-trades-error-types",
+    "restated-claims-trigger-fresh-session"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Bans on discrete actions worked: 0/5 against a 3/5 control.",
+   "quote": "Bans on discrete actions worked (0/5 against a 3/5 control).",
+   "limits": "Opus only, 5 reps per phrasing",
+   "candidates": [
+    "flag-only-fixable-introduced-bugs",
+    "strict-whole-rule-match",
+    "tier-actions-before-the-judge",
+    "pruned-waste-kept-solve-rate",
+    "reward-against-same-generation-random"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Match the instruction's form to the failure: a ban for a discipline failure, a recipe for a shape problem, and a required slot for an omission.",
+   "quote": "The rule they drew: match the form to the failure. Use a ban for a discipline failure, a recipe for a shape problem, and a required slot for an omission.",
+   "limits": "drawn from 5-rep, one-model results",
+   "candidates": [
+    "regex-audit-for-task-names",
+    "check-run-against-own-observations",
+    "required-set-from-pinned-source",
+    "instruction-from-correct-working",
+    "shape-check-after-decode"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-inject the bootstrap instructions after a compaction event so they survive context compaction.",
+   "quote": "uses the `context` event and re-injects after `session_compact`.",
+   "limits": null,
+   "candidates": [
+    "compaction-reinjects-user-messages",
+    "rules-reinjected-after-compaction-and-spawn",
+    "post-compaction-state-reinjection",
+    "reinject-rules-by-context-depth",
+    "probe-text-then-check-behaviour"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A forced always-load skill bootstrap is costly: the authors say Codex re-reads SKILL.md about 500 times per long session.",
+   "quote": "The authors themselves say Codex re-reads SKILL.md about 500 times per long session.",
+   "limits": "authors' statement; no method given",
+   "candidates": [
+    "skill-gain-falls-with-realistic-access",
+    "size-budget-tests-ratchet-down",
+    "one-harness-curated-skills-no-gain",
+    "whole-file-readers-hit-17gb",
+    "bootstrap-rank-stability-biased"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Behavior evals run real CLIs in tmux with an LLM actor and LLM verifier plus some deterministic post-checks.",
+   "quote": "real CLIs in tmux, an LLM actor and LLM verifier, some deterministic post-checks",
+   "limits": "not read by the note author; unmeasured",
+   "candidates": [
+    "malware-drove-installed-agent-clis",
+    "verifier-runs-gave-no-verdict",
+    "success-as-observable-conditions",
+    "assertions-plus-trace-markers",
+    "verifier-free-harness-edits-gained"
+   ]
+  }
+ ]
+}

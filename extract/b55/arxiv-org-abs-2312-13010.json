@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/arxiv-org-abs-2312-13010.md",
+ "in_scope": true,
+ "summary": "Study notes on AgentCoder: programmer agent, code-blind test designer agent and script test executor, with a check of how the released code differs from the paper.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Tests from a separate designer that never sees the code were 87.8% accurate against the reference versus 61.0% when the same agent wrote code then tests; line coverage 87.5% vs 72.5%.",
+   "quote": "Test accuracy against the reference solution: 87.8% (separate designer) vs 61.0% (same agent writes code then tests, Table 6). Line coverage of the reference: 87.5% vs 72.5%.",
+   "limits": "Released code differs from the paper (resample-and-vote, no error feedback loop); single-function HumanEval/MBPP with likely contamination; GPT-3.5.",
+   "candidates": [
+    "no-snapshots-from-test-designer",
+    "hidden-body-placeholders",
+    "fresh-session-from-gathered-file",
+    "tool-less-edit-subagent",
+    "docstring-stub-for-test-designer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation on HumanEval: test designer only 64.0, executor with prompt tests only 64.6, both together 79.9 pass@1.",
+   "quote": "Ablation (Table 2): designer only 64.0, executor with prompt tests only 64.6, both 79.9 on HumanEval.",
+   "limits": "Released code differs from the paper (resample-and-vote, no error feedback loop); single-function HumanEval/MBPP with likely contamination; GPT-3.5.",
+   "candidates": [
+    "feedback-raises-gaming",
+    "short-clean-streaks-pass-unfixed-flakes",
+    "docstring-stub-for-test-designer",
+    "find-ambiguity-by-divergent-readings",
+    "no-snapshots-from-test-designer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the test executor a plain script, not an LLM: it runs code plus tests and returns pass or the error text.",
+   "quote": "Test executor: a plain Python script, not an LLM. It runs code plus tests and returns pass, or the error text, to the programmer.",
+   "limits": null,
+   "candidates": [
+    "dumb-script-test-sorts-gates",
+    "consulted-files-from-trace",
+    "sort-rules-by-checker",
+    "first-broken-stage-labeler",
+    "boundary-scan-false-success-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cross-validate k code samples against k independently generated test sets; keep the completion passing the most sets and accept once it passes a threshold (3 of 5), resampling the rest.",
+   "quote": "runs every completion against every test set, keeps the completion that passes the most sets, and freezes the task once it passes 3 or more of 5",
+   "limits": "The 3-of-5 threshold was chosen from one model's measured test accuracy (about 67%) and needs re-measuring per model.",
+   "candidates": [
+    "test-filtered-patch-vote",
+    "code-selects-with-reason-string",
+    "verifier-vote-lost-real-bugs",
+    "majority-vote-review-passes",
+    "test-filters-raised-patch-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the blind test designer write three groups of tests: basic, edge, and large-scale inputs.",
+   "quote": "Its prompt asks for three groups: basic, edge, and large-scale inputs.",
+   "limits": "Large-scale input tests cost runtime and flake under timeouts (per note).",
+   "candidates": [
+    "taxonomy-checklist-for-judge",
+    "test-shares-its-librarys-fate",
+    "survivor-feedback-test-generation-scores",
+    "verifier-checks-objective-and-edge-cases",
+    "snr-predicts-decision-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Iterations 1 to 5 of the test-and-fix loop added about 5 to 9 points.",
+   "quote": "Iterations 1 to 5 add about 5 to 9 points (Table 3).",
+   "limits": "Released code differs from the paper (resample-and-vote, no error feedback loop); single-function HumanEval/MBPP with likely contamination; GPT-3.5.",
+   "candidates": [
+    "test-feedback-after-edit-raised-repair",
+    "wide-samples-beat-deep-repair",
+    "overfitting-rate",
+    "passing-code-still-erodes",
+    "rerun-original-action-baseline"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "AgentCoder used 56.9K tokens per HumanEval run versus 138.2K for MetaGPT role-play.",
+   "quote": "Tokens: 56.9K per HumanEval run vs MetaGPT 138.2K (Table 9).",
+   "limits": "Released code differs from the paper (resample-and-vote, no error feedback loop); single-function HumanEval/MBPP with likely contamination; GPT-3.5.",
+   "candidates": [
+    "heavier-frameworks-double-tokens",
+    "multi-agent-15x-chat-tokens",
+    "mast-failure-mode-shares",
+    "harness-text-in-user-role",
+    "fewer-tools-same-model-faster"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The paper's described loop (test errors fed back to the programmer) is absent from the released code, which does resample-and-vote; reported pass@1 may come from voting.",
+   "quote": "Do not cite the feedback loop as proven. The paper describes it, but the released code does resample-and-vote.",
+   "limits": "Inferred by the note from reading src/.",
+   "candidates": [
+    "paper-counterfactual-code-single-judge",
+    "log-whether-policy-fired",
+    "tag-claims-untrusted-facts-harness",
+    "confirmed-hack-rule",
+    "witness-fails-with-expected-signature"
+   ]
+  }
+ ]
+}

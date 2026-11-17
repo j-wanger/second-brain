@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2310-01831.md",
+ "in_scope": true,
+ "summary": "Study notes on nl2postcond (FSE 2024): scoring LLM-written postconditions from docstrings with a paired correctness and mutant-kill metric.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Score generated specs or tests on two paired axes: correctness on the reference, and power to reject buggy mutants; count power only for correct ones, so a vacuous spec scores zero.",
+   "quote": "a spec can be \"correct\" by saying nothing (`assert True`). So they pair a correctness check with a power check, validated against hand labels.",
+   "limits": null,
+   "candidates": [
+    "suite-discrimination-condition",
+    "one-mutant-killed-needs-failing-count",
+    "gate-model-test-rewrite-by-code",
+    "unique-kills-add-no-coverage",
+    "specificity-from-kill-matrix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a mutant pool from model-written solutions that fail tests plus seeded bugs, keeping only mutants that give a wrong output (not a crash) and only distinct ones.",
+   "quote": "They keep only mutants that give a wrong output (not a crash), and only distinct ones.",
+   "limits": "Excluding crash mutants is right for postconditions, wrong for tests (per note).",
+   "candidates": [
+    "clause-bound-mutants",
+    "dedupe-bugs-by-behaviour",
+    "gate-model-test-rewrite-by-code",
+    "kill-surviving-wrong-mutants",
+    "masked-failure-reason-signature"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each mutant only on its own bug-revealing inputs when checking whether a spec kills it, to keep the kill check cheap.",
+   "quote": "Each mutant runs only on its own buggy-output inputs (`unique_bopi`), which keeps it cheap.",
+   "limits": null,
+   "candidates": [
+    "label-mutants-by-differential-outputs",
+    "redundant-means-no-unique-kill",
+    "per-bug-kill-record",
+    "chaos-monkey-bug-prompt",
+    "implicit-kills-without-asserts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With GPT-4, a prompt asking for one short assert checking one aspect raised accept@1 from 0.63 to 0.77 but lowered mean bug-completeness from 0.85 to 0.52.",
+   "quote": "Simple raises accept@1 from 0.63 to 0.77. It lowers mean completeness from 0.85 to 0.52.",
+   "limits": "Paper's statistics: paired t-tests over 12 configuration pairs, a weak design; only EvalPlus code public.",
+   "candidates": [
+    "passing-llm-assertions-weak-kill",
+    "llm-mutants-realistic-but-less-valid",
+    "test-misses-are-information-gaps",
+    "two-by-two-checker-grid",
+    "weaker-model-exposed-lost-margin"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Showing the reference code made no significant difference to postcondition correctness on EvalPlus (p=0.42) but helped on Defects4J, where docstrings are thin.",
+   "quote": "Adding reference code made no significant difference to correctness on EvalPlus (p=0.42). It did help on Defects4J, where docstrings are thin.",
+   "limits": "Paper's statistics: paired t-tests over 12 configuration pairs, a weak design; only EvalPlus code public.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "find-ambiguity-by-divergent-readings",
+    "assertion-from-spec-only",
+    "docs-instead-of-spec-cut-test-strength",
+    "second-implementation-differs-on-purpose"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Natural mutants (plausible wrong solutions a model wrote) were always harder to kill than artificially seeded bugs.",
+   "quote": "Natural mutants were always harder to kill than artificial ones.",
+   "limits": "Paper's statistics: paired t-tests over 12 configuration pairs, a weak design; only EvalPlus code public.",
+   "candidates": [
+    "dedupe-bugs-by-behaviour",
+    "repeat-runs-cut-unknown-mutants",
+    "passing-llm-assertions-weak-kill",
+    "pooled-controls-inflate-abstention",
+    "label-mutants-by-differential-outputs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 900 hand-labelled postconditions, type checks appeared in 47% but killed 0.27 of mutants; arithmetic-equality checks killed 0.89.",
+   "quote": "Type checks appear in 47% but kill 0.27 of mutants; arithmetic-equality checks kill 0.89.",
+   "limits": null,
+   "candidates": [
+    "test-only-bug-generation-drifts",
+    "passing-llm-assertions-weak-kill",
+    "generated-tests-trigger-not-detect",
+    "repair-prompt-per-failure-type",
+    "unenforced-test-convention-partial"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Correctness false positives were 1.1% with a large test set versus 7% with a small one: a thin correctness oracle misjudges specs.",
+   "quote": "Correctness false positives were 1.1% with EvalPlus's large test set, 7% with HumanEval's small one.",
+   "limits": null,
+   "candidates": [
+    "test-check-shortcuts-on-held-out-cases",
+    "place-checks-by-false-positive-bar",
+    "solver-refinement-trades-error-types",
+    "contract-support-halved-test-gain",
+    "path-scoped-reviewer-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Defects4J, generated postconditions that pass the fixed version and fail the buggy one caught 64 of 525 real bugs.",
+   "quote": "On Defects4J, postconditions that pass the fixed version and fail the buggy one caught 64 of 525 bugs.",
+   "limits": "Defects4J pipeline code not public.",
+   "candidates": [
+    "two-sided-spec-score-caught-real-bugs",
+    "reward-similarity-to-real-bugs",
+    "four-cell-test-outcomes",
+    "per-function-bug-scoring",
+    "deterministic-mutant-acceptance"
+   ]
+  }
+ ]
+}

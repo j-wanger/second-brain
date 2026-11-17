@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-08146.md",
+ "in_scope": true,
+ "summary": "AdverTest paper: a test-writing agent and a mutant-writing agent alternate, with surviving mutants fed back to drive new tests.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Coverage feedback only says a line ran, not that its result was checked; feed test generators the faults their suite misses (surviving mutants) instead.",
+   "quote": "Coverage says a line ran, not that its result was checked. The authors wanted tests that catch real faults.",
+   "limits": null,
+   "candidates": [
+    "intent-summary-beat-mutant-feedback",
+    "survivor-feedback-test-generation-scores",
+    "survivor-list-in-test-prompt",
+    "survivors-on-unrun-or-unchecked-code",
+    "gate-model-test-rewrite-by-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count a mutant killed only if tests fail on it that do not also fail on the reference program, removing flaky or wrong assertions from the kill count.",
+   "quote": "It is killed when `Fail(T, m) \\ Fail(T, P)` is non-empty. Subtracting failures on the reference program removes flaky or wrong assertions from the kill count.",
+   "limits": null,
+   "candidates": [
+    "one-mutant-killed-needs-failing-count",
+    "specificity-from-kill-matrix",
+    "kill-surviving-wrong-mutants",
+    "pass-rate-overstates-test-adequacy",
+    "tests-that-kill-nothing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For each surviving mutant, tell the tester which change went undetected and ask for a new test case.",
+   "quote": "For each surviving mutant, T gets the method plus one line: \"code X was mutated to Y, however, it was not detected ... add a new test case\".",
+   "limits": null,
+   "candidates": [
+    "survivor-list-in-test-prompt",
+    "kill-surviving-wrong-mutants",
+    "agent-closes-one-mutant-gap",
+    "ask-the-most-splitting-test",
+    "scope-mutants-to-pure-logic"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Defer re-checking newly added tests to the next round, batching grading instead of re-checking each test immediately.",
+   "quote": "New tests are not re-checked straight away. Re-checking happens in the next round, which saves the up to 7.29x token cost reported by earlier work.",
+   "limits": null,
+   "candidates": [
+    "forecast-then-admit-budget",
+    "hook-cost-per-firing",
+    "log-tokens-not-dollars",
+    "rubric-cost-below-agent-tests",
+    "batch-variance-drives-temperature-zero-drift"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grow mutants where the suite is blind: ask for 2 more on each surviving line, mutate uncovered lines, and cover lines that are covered but carry no mutant.",
+   "quote": "Survivors are grouped by line, and M is asked for 2 more mutants on each such line, different from the ones listed.",
+   "limits": null,
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "mutant-strategy-groups",
+    "survivors-on-unrun-or-unchecked-code",
+    "survivor-list-in-test-prompt",
+    "llm-survivors-one-fifth-equivalent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 200 Defects4J bugs with DeepSeek-v3.2, AdverTest detected 66.6% vs HITS 61.4% and EvoSuite 44.4% (McNemar p = 0.0026); with GPT-OSS-120B 57.1% vs HITS 33.9%; cost $0.27 to $0.55 per method.",
+   "quote": "Defects4J, 200 bugs, DeepSeek-v3.2: 66.6% of bugs detected. HITS gets 61.4% and EvoSuite 44.4%. A McNemar test on 95 vs 57 discordant bugs gives p = 0.0026.",
+   "limits": "white-box: both agents see source",
+   "candidates": [
+    "bug-free-framing-collapsed-detection",
+    "more-prompt-context-barely-moved-mutants",
+    "test-aware-mutant-generation",
+    "force-each-branch-outcome",
+    "escape-feedback-without-the-diff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation on 50 bugs: full 54%, no loop 26%, survivors hidden 40%, coverage feedback only 34%, rule-based mutants 46%; no significance tests.",
+   "quote": "Ablation on 50 bugs: full 54%, no loop 26%, survivors hidden 40%, coverage feedback only 34%, rule-based MAJOR mutants 46%.",
+   "limits": "50 bugs, one model, no significance test; 54 vs 46 is a 4-bug difference",
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "intent-summary-beat-mutant-feedback",
+    "repair-feedback-format-ablation",
+    "fixed-parent-accumulated-feedback",
+    "survivor-feedback-test-generation-scores"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM mutator piles mutants on a few lines; adding mutants on covered-but-unmutated lines raised detection from 7/12 to 11/12 Python issues.",
+   "quote": "Adding S3 raised detection from 7/12 to 11/12.",
+   "limits": "12 SWE-Rebench issues",
+   "candidates": [
+    "agentic-mutants-spread-models",
+    "llm-survivors-one-fifth-equivalent",
+    "cluster-sampled-programs-by-output",
+    "llm-mutants-realistic-but-less-valid",
+    "model-scaffold-interaction"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Mutants made by the same model family as the tester may teach the tester that model's habits rather than real faults; keep LLM mutants out of the scoring set.",
+   "quote": "M and T share one backbone. Inferred: the tester may learn that model's habits rather than real faults.",
+   "limits": "inferred by note author, not measured",
+   "candidates": [
+    "mutant-generator-swap-barely-moved",
+    "canary-scan-with-decoded-views",
+    "benchmark-contamination",
+    "llm-mutants-reproduced-real-bugs",
+    "generation-unit-size-matters"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repair broken generated tests with deterministic fix rules first, then a bounded number of LLM repair rounds, then drop them.",
+   "quote": "Broken tests first go through 6 deterministic fix rules, then up to 10 LLM repair rounds, then get dropped.",
+   "limits": null,
+   "candidates": [
+    "confirm-failure-before-repair",
+    "metadata-filters-abstain-before-agent",
+    "review-rounds-bounded-by-arithmetic",
+    "review-round-stop-rules",
+    "flag-patch-that-reverts-breaking-change"
+   ]
+  }
+ ]
+}

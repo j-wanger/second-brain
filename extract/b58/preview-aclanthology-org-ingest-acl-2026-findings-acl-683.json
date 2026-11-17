@@ -1,0 +1,177 @@
+{
+ "source": "notes/items/preview-aclanthology-org-ingest-acl-2026-findings-acl-683.md",
+ "in_scope": true,
+ "summary": "Study of PROBE (ACL Findings 2026): property-based test generation strengthened by an adversary writing wrong implementations that pass the current tests.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "LLM-written property-based tests often execute but assert too little; test strength must be an explicit target, not just tests that run.",
+   "quote": "LLM-written property-based tests often run but assert too little, such as type checks or \"output is sorted\" without \"output is a permutation\".",
+   "limits": null,
+   "candidates": [
+    "agent-tests-miss-own-changes",
+    "depth-mutation-score",
+    "classify-test-assertions-by-ast",
+    "pbt-prompt-doubled-bug-recall",
+    "exclude-incidental-lines-from-kill-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Adversarial refinement: an adversary writes up to 3 minimally changed wrong implementations that pass current tests; each survivor goes back to the test writer, who adds a property failing it but passing the real code; at most 3 rounds.",
+   "quote": "the Validator asks for up to 3 \"counter-implementations\": minimally changed versions of the target that are wrong but likely pass the current tests",
+   "limits": null,
+   "candidates": [
+    "test-passing-fixes-third-wrong",
+    "survivor-list-in-test-prompt",
+    "rubric-flags-real-problems-tests-pass",
+    "checker-sees-intent-not-code",
+    "suite-discrimination-condition"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require every proposed property to cite evidence: a docstring, code, a cross-function contract or a maths law.",
+   "quote": "Every property must cite evidence: a docstring, code, a cross-function contract or a maths law.",
+   "limits": null,
+   "candidates": [
+    "severity-capped-without-evidence",
+    "docstring-stub-for-test-designer",
+    "proposer-cites-discarded-attempts",
+    "stats-code-misnames-its-test",
+    "quote-bound-judgment"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Map guard clauses found by AST analysis back to input constraints so input generators skip inputs that only hit error handlers.",
+   "quote": "AST analysis finds guard clauses such as raise and assert. It maps them back to input constraints, so generators skip inputs that only hit error handlers.",
+   "limits": null,
+   "candidates": [
+    "debloaters-dropped-environment-guards",
+    "guard-stage-error-or-budget-denies",
+    "property-test-failure-mix",
+    "contrastive-pair-reflection",
+    "guard-dead-after-strict-reparse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mine nearby functions for inverse pairs, state invariants and relational identities to propose properties.",
+   "quote": "It looks for inverse pairs (encode/decode), state invariants (push/pop) and relational identities (stdev = sqrt(variance)).",
+   "limits": null,
+   "candidates": [
+    "invert-fix-real-fault-set",
+    "rule-and-inverse-grid",
+    "real-faults-mostly-coupled-to-mutants",
+    "factors-from-misordered-pairs",
+    "oracle-invariants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a generated test fails on the real code, classify it as a test-code defect, a property defect or a library bug; library bugs become bug reports.",
+   "quote": "the Validator labels the failure as a test-code defect, a property defect or a library bug. A library bug becomes a bug report.",
+   "limits": null,
+   "candidates": [
+    "witness-test-per-planted-bug",
+    "suite-run-three-outcomes",
+    "test-only-bug-generation-drifts",
+    "pbt-prompt-doubled-bug-recall",
+    "rewrite-from-signature-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 82 functions and 695 mutants, adversarial refinement raised mutation score from 68-72% to 77-78% (4-10 points; RAG alone 1-2) at 2-15 times the cost, e.g. DeepSeek $0.41 to $6.07.",
+   "quote": "mutation score rises from 68-72% for plain models to 77-78% with PROBE. The gain is 4-10 points; RAG alone gives 1-2 points. Cost rises 2-15 times; for example, DeepSeek goes from $0.41 to $6.07.",
+   "limits": "Validity rests on 20 hand-checked tests per tool; main and ablation tables disagree in level; gain partly confounded by subset choice.",
+   "candidates": [
+    "trajectory-skills-raised-score",
+    "effort-raised-suite-strength-log-linear",
+    "harness-library-ablation",
+    "context-files-add-cost-not-success",
+    "isolation-hides-flakes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Claude Code with Sonnet 4.5 scored 70.79% mutation score at $53.57, below the adversarial pipeline's 77-78%.",
+   "quote": "Claude Code with Sonnet 4.5 scored 70.79% for $53.57.",
+   "limits": "Same benchmark; validity rests on 20 hand-checked tests per tool.",
+   "candidates": [
+    "critic-flips-below-random-on-new-model",
+    "self-written-skills-below-none",
+    "architect-editor-split-raised-edit-scores",
+    "two-hack-detectors-each-missed",
+    "plan-below-none-skill-above"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: removing the adversary cost 7.5-11.6% mutation score, on a different function subset where the full system scored 82-84%.",
+   "quote": "The ablation (Table 4) says removing the adversary costs 7.5-11.6%. It uses a different function subset; its full-system scores are 82-84%, not 77%.",
+   "limits": "Different subset from the main table.",
+   "candidates": [
+    "policy-ablation-differs-by-domain",
+    "guards-ablation-voting-backtracking",
+    "abstaining-checkers-beat-models-on-their-subset",
+    "review-guidelines-mattered-most",
+    "verifier-ablation-trace-mattered-most"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The property-testing pipeline produced 56 bug reports, of which 45 were confirmed real bugs.",
+   "quote": "They report 45 confirmed real bugs from 56 reports.",
+   "limits": null,
+   "candidates": [
+    "pbt-prompt-doubled-bug-recall",
+    "property-test-failure-mix",
+    "llm-mutants-reproduced-real-bugs",
+    "confirmed-needs-reproduction",
+    "verifier-vote-lost-real-bugs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Nothing checks an adversary's wrong implementation is really wrong; an equivalent survivor pushes the tester toward a property the correct code also fails, so re-check new properties against correct implementations.",
+   "quote": "Nothing checks that a counter-implementation is really wrong. An equivalent \"wrong\" version that survives would push toward a property the real code also fails.",
+   "limits": "Inferred; not measured.",
+   "candidates": [
+    "pass-correct-only-reward-lets-wrong-pass",
+    "kill-surviving-wrong-mutants",
+    "witness-test-per-planted-bug",
+    "score-each-test-by-split",
+    "review-checks-correctness-not-need"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When the tester must not see the implementation, the adversary must be black-box too, working from intent and interface only, or it leaks the implementation into the tester's context.",
+   "quote": "In T the tester never sees code. A white-box adversary there would leak the implementation into the tester's context. Ours must be black-box, from intent and interface only.",
+   "limits": "Design judgement; unmeasured.",
+   "candidates": [
+    "tester-without-interface-contract-failed",
+    "checker-sees-intent-not-code",
+    "hidden-body-placeholders",
+    "second-implementation-differs-on-purpose",
+    "docstring-stub-for-test-designer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before a tester agent's tests reach the builder, check they reject a few adversary-written wrong builds, to catch a weak tester giving false comfort.",
+   "quote": "Before its tests reach the builder, check that they reject a few adversary-written wrong builds. That catches a weak tester before it hands the builder false comfort.",
+   "limits": "Inferred, untested.",
+   "candidates": [
+    "weak-tester-hurts",
+    "tester-without-interface-contract-failed",
+    "verify-finding-before-severity",
+    "flaky-tests-also-reveal-faults",
+    "check-builds-cleanly-not-matches-copy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

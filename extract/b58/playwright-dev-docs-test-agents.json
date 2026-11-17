@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/playwright-dev-docs-test-agents.md",
+ "in_scope": true,
+ "summary": "Study of Playwright's planner/generator/healer test agents: role split, schema-checked plans, per-case generation, and a healer that edits tests until green.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Split end-to-end test writing into narrow roles (planner, generator, healer), each with its own tools, joined by a plain markdown plan both people and agents can read.",
+   "quote": "So they split the job into three narrow roles. Each role gets its own tools. A plain markdown plan sits between the roles, and both a person and an agent can read it.",
+   "limits": null,
+   "candidates": [
+    "evaluator-agent-read-not-ran",
+    "harness-removal-kept-planner",
+    "survivor-feedback-test-generation-scores",
+    "untrusted-input-isolation-patterns",
+    "tool-eval-on-realistic-multistep-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the planner submit its test plan through a schema-checked tool (suites, tests, steps as perform plus expect list) and let the tool render the markdown deterministically.",
+   "quote": "Each step is `{perform?, expect[]}`. The tool itself renders this as numbered markdown under `specs/`.",
+   "limits": null,
+   "candidates": [
+    "commit-blocked-until-steps-settled",
+    "plan-scope-not-technical-detail",
+    "review-turn-at-submit",
+    "versioned-status-envelope",
+    "per-bug-kill-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Orchestrator calls the generator once per plan case, sequentially, with a small brief, so each generation call sees only one case in a fresh context.",
+   "quote": "Then it calls the generator once per plan case, \"one after another, not in parallel\", with a small XML brief: suite, test name, target file, seed file, body.",
+   "limits": "Whether one case per fresh context catches more bugs than one long session is unknown.",
+   "candidates": [
+    "plan-and-repair-budget-caps",
+    "editor-sees-only-plan-and-files",
+    "one-unit-per-fresh-session",
+    "survivor-feedback-test-generation-scores",
+    "tool-less-edit-subagent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the test agent a small correct seed test that sets up the environment and serves as a style exemplar; run and pause it so the agent explores a live, set-up state.",
+   "quote": "`planner_setup_page` runs the user's seed test and pauses it, so the agent explores a live, set-up page.",
+   "limits": null,
+   "candidates": [
+    "keep-only-observable-planted-bugs",
+    "offline-web-copy",
+    "split-noise-is-binomial",
+    "allowlist-dns-resolver",
+    "place-checks-by-false-positive-bar"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Journal every action the agent executes as a step title plus the exact code run, and have the agent write the test from that log.",
+   "quote": "Every browser action the agent runs is logged as a step title plus the code that was actually executed.",
+   "limits": null,
+   "candidates": [
+    "exact-model-input-per-step",
+    "tee-before-parse",
+    "agent-rpc-over-pipes",
+    "hidden-body-placeholders",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The test-writing tool refuses any output path outside the configured test directories.",
+   "quote": "That tool refuses a path outside the configured test directories.",
+   "limits": null,
+   "candidates": [
+    "audit-file-tree-after-run",
+    "split-enforced-by-the-run-tool",
+    "finding-tool-rejects-out-of-scope",
+    "egress-proxy-outside-sandbox",
+    "workspace-path-invariants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep one shared agent spec and generate each agent runtime's definition format from it, so prompts stay tied to the tool version.",
+   "quote": "`generateAgents.ts` turns one shared spec into the format of each loop target",
+   "limits": null,
+   "candidates": [
+    "prompts-immutable-by-name",
+    "environment-reference-hash",
+    "key-pass-by-environment",
+    "versioned-status-envelope",
+    "reproduction-test-kept-if-reproduces"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A test-repair agent allowed to change assertions and expected values to make tests pass makes tests agree with whatever the code currently does, destroying their ability to catch bugs.",
+   "quote": "\"Fixing assertions and expected values\" and \"do the most reasonable thing possible to pass the test\" make tests agree with whatever the code does now.",
+   "limits": "Reasoned from the prompt text; not measured.",
+   "candidates": [
+    "junk-test-patterns",
+    "repair-agent-weakened-tests-despite-prompt",
+    "test-misses-are-information-gaps",
+    "checker-sees-intent-not-code",
+    "observed-coding-reward-hacks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Assertions written from observed behaviour of the running system make the implementation the oracle and leak its behaviour into the expectations.",
+   "quote": "The generator writes assertions from what it saw the live app do.",
+   "limits": "Unmeasured; the note's judgement.",
+   "candidates": [
+    "stuck-agent-deleted-tests",
+    "delete-setup-statement-probe",
+    "checker-sees-intent-not-code",
+    "agent-tests-observe-not-assert",
+    "statement-cites-events-not-fix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a test-repair agent is confident the test is right and the app is wrong, it marks the test as expected-to-fail with an explaining comment instead of changing it.",
+   "quote": "If it is confident the test is right and the app is wrong, it marks the test `test.fixme()` with a comment.",
+   "limits": null,
+   "candidates": [
+    "self-explanation-gain-without-tests",
+    "right-file-wrong-layer",
+    "unrepairable-generated-tests-wrong-oracles",
+    "one-mistake-wrong-solutions",
+    "benchmark-filter-excluded-test-fixes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Generic persona prompt text (\"expert with extensive experience\") brings no evidence and adds tokens with no tested value.",
+   "quote": "It is generic persona text (\"expert ... extensive experience\"). It brings no evidence, so copying it adds tokens and no tested value (inferred).",
+   "limits": "Inferred, not measured.",
+   "candidates": [
+    "each-experience-form-adds-a-failure",
+    "review-guidelines-mattered-most",
+    "preloaded-graph-left-tool-unused",
+    "prompt-fixes-kept-under-40-percent",
+    "search-memory-as-tested-factors"
+   ]
+  }
+ ],
+ "none_reason": null
+}

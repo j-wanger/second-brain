@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-32548.md",
+ "in_scope": true,
+ "summary": "Paper and code study of BlindSpotEval, a per-construct blind-spot analysis of LLM-generated Java unit tests beyond coverage and mutation score.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Coverage and mutation score are single numbers that hide which required behaviours a suite leaves unchecked; profile adequacy per construct (boundaries, control-flow alternatives, outputs).",
+   "quote": "Branch coverage and mutation score are single numbers. They do not say which required behaviors a test suite leaves unchecked.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "tag-misses-by-construct",
+    "mutation-score-beats-coverage-on-real-faults"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count a mutant killed only when an assertion fails; an uncaught exception or crash is incidental and scores 0; assertions swallowed by a catch are excluded and reported.",
+   "quote": "Only an assertion failure counts as a kill (`killed_by_oracle`). An uncaught exception or crash is `killed_incidentally` and scores 0.",
+   "limits": null,
+   "candidates": [
+    "catch-needs-assertion-failure",
+    "split-kills-explicit-implicit",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score conditionals two-sided: one targeted mutant forces the condition true, one false, and each direction killed earns 0.5, so a one-sided test cannot look complete.",
+   "quote": "A conditional earns 0.5 for each direction killed, so \"any kill\" cannot hide a one-sided test.",
+   "limits": null,
+   "candidates": [
+    "force-each-branch-outcome",
+    "specificity-from-kill-matrix"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM-generated tests met boolean boundaries about 93% of the time but null 34.8%, empty 38.8%, negative 23.8%; catch blocks scored 0.100 and switch default 0.312; gaps held across models and strategies.",
+   "quote": "Boolean boundaries are met about 93% of the time, but null 34.8%, empty 38.8%, negative 23.8%. Catch blocks score 0.100 and switch default 0.312 on CFA.",
+   "limits": "29.3% of call arguments unresolved statically; Java only",
+   "candidates": [
+    "generated-tests-trigger-not-detect",
+    "tag-misses-by-construct",
+    "find-pseudo-tested-methods"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Oracle strength was weakest on collections (0.710), exceptions (0.625) and object fields with a default-constructed mutant (0.325).",
+   "quote": "Oracle strength is weakest on collections (0.710), exceptions (0.625) and object fields when the mutant is a default-constructed object (0.325).",
+   "limits": "some mutants easy by construction inflate kill rates",
+   "candidates": [
+    "passing-llm-assertions-weak-kill",
+    "generated-tests-trigger-not-detect"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Test failure rates by strategy: zero-shot 32.7%, intention-planning 21.5%, mutation-feedback 26.6%, Panta 30.7%; wrong assertions were 623 rows, 15.6% of excluded rows.",
+   "quote": "zero-shot 32.7%, intention-planning 21.5%, mutation-feedback 26.6%, Panta 30.7%.",
+   "limits": "per-strategy numbers exist only for failure rates, not bugs caught; untested whether gap-aimed prompts close gaps",
+   "candidates": [
+    "unrepairable-generated-tests-wrong-oracles",
+    "behavior-contract-before-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Intention planning: before code, have the model write a JSON list of intended tests, each with category (normal, boundary, exception, branch, state), inputs, expected value and rationale.",
+   "quote": "asks first for a JSON list of intended tests, each with a category (normal, boundary, exception, branch, state...), inputs, expected value and rationale.",
+   "limits": "evidence is only fewer broken tests (21.5% vs 32.7%), not more bugs caught",
+   "candidates": [
+    "behavior-contract-before-test",
+    "plan-as-retrieval-query"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag each planted bug once with a construct label (null, empty, negative, bound, catch path, default branch, return field, exception type) and report kills per label as a diagnosis aid.",
+   "quote": "tag each of our 72 planted bugs once, by hand, with a construct label",
+   "limits": "inferred; small per-label counts, diagnosis aid not selection signal",
+   "candidates": [
+    "tag-misses-by-construct",
+    "label-task-defect-class",
+    "error-analysis-before-evaluators"
+   ]
+  }
+ ],
+ "none_reason": null
+}

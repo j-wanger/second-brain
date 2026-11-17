@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/arxiv-org-abs-2406-11695.md",
+ "in_scope": true,
+ "summary": "Study notes on MIPRO (DSPy): optimizing instructions and few-shot demos for every stage of a multi-call LM program scored only on final output.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Optimizing prompts of a multi-stage pipeline scored only end-to-end splits into proposal (finding a few good candidate strings) and credit assignment (which stage's choice moved the score).",
+   "quote": "They split the problem into two parts. The first is proposal: finding a few good candidate strings. The second is credit assignment: working out which stage's choice moved the end score.",
+   "limits": null,
+   "candidates": [
+    "joint-retune-after-structure-change",
+    "prompts-gave-most-multi-agent-gain",
+    "score-pool-and-delivered-apart",
+    "report-score-ceiling",
+    "score-each-test-by-split"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bootstrap few-shot demos: run training inputs through the program and turn traces whose final score passes a threshold into examples for every stage.",
+   "quote": "Traces whose final score passes a threshold become few-shot examples for every stage.",
+   "limits": null,
+   "candidates": [
+    "more-prompt-context-barely-moved-mutants",
+    "joint-cost-search-cuts-cost",
+    "zero-shot-agent-loops-often",
+    "few-shot-method-split-by-model",
+    "few-shot-prior-hurt-strong-reasoner"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ground the instruction proposer with a dataset summary, program summary, bootstrapped demos, past scored instructions and a randomly chosen style tip.",
+   "quote": "Its context holds a dataset summary, a program summary, bootstrapped demos, past scored instructions and a random \"tip\".",
+   "limits": null,
+   "candidates": [
+    "context-management-lost-to-raw-once",
+    "raw-traces-beat-summaries-for-optimizer",
+    "summary-monitors-near-chance",
+    "summaries-told-next-context-to-hide",
+    "self-injected-compaction-summaries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Screen candidates on cheap minibatches, periodically give the best mean minibatch candidate a full evaluation, and let only fully evaluated programs win.",
+   "quote": "Every 5 trials, the combination with the best mean minibatch score gets one full evaluation. That full score goes back into the sampler, and only fully evaluated programs can win.",
+   "limits": "Choosing by mean minibatch score is noisy with no significance test (note).",
+   "candidates": [
+    "staged-evaluation",
+    "optimizer-cost-is-evaluation",
+    "leakage-denylist-before-critic",
+    "validity-gate-before-scoring",
+    "ranked-expiring-status-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate the unchanged default program first and seed it as the baseline the variants are compared against.",
+   "quote": "The unchanged default program is evaluated first and seeded into the sampler as a baseline.",
+   "limits": null,
+   "candidates": [
+    "interleave-arms-in-one-batch",
+    "known-wrong-answers-calibrate-judge",
+    "holm-across-round-comparisons",
+    "write-once-session-baseline",
+    "verify-record-bound-to-tree-fingerprint"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Demo-only optimization beat instruction-only in all tasks but one, and joint instruction-plus-demo optimization won 5 of 7 tasks.",
+   "quote": "Demo-only optimization beats instruction-only in all tasks but one. Joint MIPRO wins 5 of 7.",
+   "limits": "Llama-3-8B task model, GPT-3.5 proposer, QA and classification with short outputs; gains may not carry to multi-turn coding agents.",
+   "candidates": [
+    "few-shot-method-split-by-model",
+    "few-shot-prior-hurt-strong-reasoner",
+    "bm25-beat-most-neural-zero-shot",
+    "context-gain-task-prompt-drifted",
+    "harness-run-profiler-beat-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Instructions mattered most for conditional rules that a few examples cannot show (HotPotQA Conditional).",
+   "quote": "Instructions matter most for conditional rules that a few examples cannot show (HotPotQA Conditional).",
+   "limits": "Llama-3-8B task model, GPT-3.5 proposer, QA and classification with short outputs; gains may not carry to multi-turn coding agents.",
+   "candidates": [
+    "repair-tasks-instructions-first",
+    "conditional-triggers-beat-canary-checks",
+    "real-faults-mostly-coupled-to-mutants",
+    "skill-bodies-mostly-not-rules",
+    "diff-view-from-two-builds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Grounding the proposer helped HotPotQA and HoVer but hurt ScoNe: the best proposal context depends on the task.",
+   "quote": "Grounding helps HotPotQA and HoVer but hurts ScoNe, so the best proposal context depends on the task.",
+   "limits": "Llama-3-8B task model, GPT-3.5 proposer, QA and classification with short outputs; gains may not carry to multi-turn coding agents.",
+   "candidates": [
+    "perturb-to-confirm-eval-sees-element",
+    "policy-ablation-differs-by-domain",
+    "no-weighted-composite-score",
+    "more-prompt-context-barely-moved-mutants",
+    "long-context-degrades"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In importance analysis, demo choice and the random style tip carried the highest importance; the data summary ranked high only for ScoNe.",
+   "quote": "Appendix D: the demo choice and the tip carry the highest importance. The data summary ranks high for ScoNe and low elsewhere.",
+   "limits": "Llama-3-8B task model, GPT-3.5 proposer, QA and classification with short outputs; gains may not carry to multi-turn coding agents.",
+   "candidates": [
+    "harness-component-gains-not-additive",
+    "contrastive-failure-set",
+    "cheapest-component-ladder",
+    "waste-varies-by-task-and-harness",
+    "stall-slot-for-untried-component"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prompt optimizers cannot invent task rules the seed prompt does not state; write such rules into the seed rather than hoping search finds them.",
+   "quote": "Lesson 3 says optimizers cannot invent task rules a seed does not state.",
+   "limits": null,
+   "candidates": [
+    "paraphrase-fixed-task-prompts",
+    "neighbour-text-reversed-a-rule",
+    "zero-feedback-and-seed-reset-controls",
+    "context-injection-failure-fails-run",
+    "curator-gains-by-benchmark"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Meta-optimizing the proposer (MIPRO++) gave mixed results.",
+   "quote": "Lesson 5 says its results were mixed.",
+   "limits": "Llama-3-8B task model, GPT-3.5 proposer, QA and classification with short outputs; gains may not carry to multi-turn coding agents.",
+   "candidates": [
+    "contrastive-feedback-gain-within-noise",
+    "split-repeats-before-diagnosis",
+    "prompt-compression-gain-model-specific",
+    "predicted-effect-per-proposal",
+    "raw-traces-beat-summaries-for-optimizer"
+   ]
+  }
+ ]
+}

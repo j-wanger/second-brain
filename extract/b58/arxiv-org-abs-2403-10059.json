@@ -1,0 +1,177 @@
+{
+ "source": "notes/items/arxiv-org-abs-2403-10059.md",
+ "in_scope": true,
+ "summary": "Study of Repoformer (ICML 2024): selective retrieval for repository-level code completion, with per-task help/harm counts of always-on retrieval.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 455 RepoEval function-completion tasks, retrieval improved 53, left 386 unchanged and worsened 16 for StarCoder-16B; for CodeGen-Mono-16B 25 improved, 407 unchanged, 23 worse.",
+   "quote": "StarCoder-16B: 53 improved, 386 unchanged, 16 worse. CodeGen-Mono-16B: 25 improved, 407 unchanged, 23 worse.",
+   "limits": null,
+   "candidates": [
+    "self-test-prompting-left-outcomes-unchanged",
+    "snapshot-around-side-call",
+    "restatement-and-monitor-barely-help",
+    "hunk-to-enclosing-function-context",
+    "passing-deleted-tests-quarter-lost-coverage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the training data, retrieved cross-file context helped only about 30-35% of cases.",
+   "quote": "In the training data, retrieval helped about 30-35% of cases (Appendix D).",
+   "limits": null,
+   "candidates": [
+    "context-reuse-selection-mattered",
+    "unverified-refinement-needs-good-start",
+    "memory-systems-hurt-by-volume",
+    "verifier-follows-tool-text",
+    "cross-pointer-with-content"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Always-on retrieval mostly changes nothing and sometimes hurts; decide per request whether to retrieve, mainly to save cost and latency.",
+   "quote": "They built a model that decides per request whether to fetch, so it skips useless lookups and their latency.",
+   "limits": null,
+   "candidates": [
+    "date-cutoff-on-memory-retrieval",
+    "hybrid-stack-latency",
+    "memory-trades-accuracy-for-cost",
+    "review-planned-from-head-sha",
+    "hook-cost-per-firing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label retrieval need by contrast: run each task with and without retrieval and label it retrieve if quality rises at all.",
+   "quote": "The label is \"retrieve\" when edit similarity rises at all (T=0).",
+   "limits": "Edit similarity is lexical; authors blame it for poor function-level calibration.",
+   "candidates": [
+    "date-cutoff-on-memory-retrieval",
+    "plan-as-retrieval-query",
+    "failure-record-with-rejected-label",
+    "bayesian-bootstrap-promotion-gate",
+    "contrast-runs-as-edit-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Train the model to emit a retrieve token after the local context and retrieve only when its probability exceeds a threshold (0.2; 0.15 for functions).",
+   "quote": "One forward pass reads the probability of `<cc>`. Above 0.2 (0.15 for functions) the system retrieves and generates with context.",
+   "limits": "Requires fine-tuning; thresholds chosen on the evaluation tasks themselves.",
+   "candidates": [
+    "threshold-triggered-compression",
+    "ngram-overlap-leak-check",
+    "check-posterior-ranked-wrong-outputs-better",
+    "flake-aware-culprit-search",
+    "performance-profile-and-improvement-probability"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Selective retrieval matched always-retrieving in quality: retrieving 75% of the time scored 69.97 edit similarity versus 69.95 always retrieving.",
+   "quote": "Repoformer-1B with threshold selection retrieves 75% of the time and scores 69.97 edit similarity. The same model always retrieving scores 69.95.",
+   "limits": null,
+   "candidates": [
+    "library-as-time-series-eval",
+    "date-cutoff-on-memory-retrieval",
+    "trajectory-search-top1-18pct",
+    "artifact-retrieval-survived-hardening",
+    "verbatim-rag-matches-memory-systems"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Skipping retrieval bought speed: 27-28% speedup with threshold selection, 61-69% with greedy selection at about one point lost; about 25% latency cut as a policy for other models.",
+   "quote": "Skipping buys cost: 27-28% speedup with threshold selection, 61-69% with greedy selection at about one point lost (Table 3).",
+   "limits": null,
+   "candidates": [
+    "hybrid-stack-latency",
+    "substitute-evaluators-pick-worse-repairs",
+    "in-domain-winner-loses-out-of-domain",
+    "retrieval-fixture",
+    "archive-beats-greedy-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Most of the accuracy gain over the base model came from fine-tuning on context, not from skipping retrieval.",
+   "quote": "Most of the accuracy gain over the base model comes from fine-tuning on context, not from skipping.",
+   "limits": null,
+   "candidates": [
+    "memory-trades-accuracy-for-cost",
+    "prompts-gave-most-multi-agent-gain",
+    "survival-filter-beat-learned-critic",
+    "gain-was-answer-form",
+    "training-on-blind-rejects-collapsed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A deterministic floor on the top retrieved chunk's similarity score reached full-retrieval quality with at most 60% of retrievals on most tasks, though it still pays for the trial retrieval.",
+   "quote": "A deterministic floor on the top retrieved chunk's similarity score reached full-retrieval quality with at most 60% of retrievals on most tasks.",
+   "limits": "Code-to-code Jaccard scores; still pays the trial retrieval.",
+   "candidates": [
+    "hybrid-retrieval",
+    "memory-trades-accuracy-for-cost",
+    "three-trial-test-admission",
+    "reading-is-a-stage",
+    "date-cutoff-on-memory-retrieval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-assessed need for retrieval was poorly calibrated on long outputs: uncertainty gates degraded as outputs grew and calibration was poor for long function completions.",
+   "quote": "Uncertainty gates (entropy, lowest token probability) degraded as outputs got longer.",
+   "limits": null,
+   "candidates": [
+    "refuse-promotion-without-noise-estimate",
+    "batch-variance-drives-temperature-zero-drift",
+    "vendor-stub-commonest-harness-addition",
+    "deletion-grader-calibration-panel",
+    "check-posterior-ranked-wrong-outputs-better"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate an optional context aid per task with and without it, counting improved, unchanged and worse, and report the harm count, not only the mean.",
+   "quote": "Run the same tasks with and without the lookup, and count improved, unchanged and worse per task.",
+   "limits": null,
+   "candidates": [
+    "paired-with-without-aid-arms",
+    "count-per-task-when-seeds-share-noise",
+    "report-repeat-success",
+    "mean-gate-passed-one-task-gain",
+    "failure-count-curriculum-hurt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score on-request lookup by abstention precision: when the agent did not look, was it right not to?",
+   "quote": "Also score each on-request gene by abstention precision (Figure 5): when the agent did not look, was it right not to?",
+   "limits": null,
+   "candidates": [
+    "pooled-controls-inflate-abstention",
+    "per-edit-judge-mostly-false-blocks",
+    "on-request-definition-lookup",
+    "llm-reviewer-rule-leaked",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The released eval script has its retrieval branches swapped (generates without context when retrieval is chosen); a PR reporting it was closed unmerged.",
+   "quote": "In `eval_vllm_repoformer.py` lines 87-90 the branches are swapped.",
+   "limits": "Whether the paper's numbers came from this script is unverified.",
+   "candidates": [
+    "judges-favor-own-output",
+    "eval-every-chain-one-change-per-run",
+    "generation-unit-size-matters",
+    "broad-rule-needs-cross-domain-instances",
+    "unchecked-parallel-agents-amplify-errors"
+   ]
+  }
+ ],
+ "none_reason": null
+}

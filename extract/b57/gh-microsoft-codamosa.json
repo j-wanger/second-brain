@@ -1,0 +1,82 @@
+{
+ "source": "notes/items/gh-microsoft-codamosa.md",
+ "in_scope": true,
+ "summary": "A study of CodaMOSA, research code that calls an LLM for tests only when search-based test generation hits a coverage plateau and feeds results back as seeds.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Call the LLM only when a deterministic progress score plateaus (default 25 iterations without new coverage), aim it at the least-covered code, and feed its output back as seeds.",
+   "quote": "ask a code LLM for a test only when the search is stuck, aim it at the least-covered code, and feed what comes back into the search as new seeds.",
+   "limits": null,
+   "candidates": [
+    "model-call-on-search-stall",
+    "deterministic-baseline-first",
+    "survivor-list-in-test-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Back off LLM calls: if no model-derived output survived, double the plateau length so useless calls get rarer.",
+   "quote": "if no LLM-derived test survived into the population, the plateau length doubles. Repeated useless calls get rarer on their own.",
+   "limits": null,
+   "candidates": [
+    "model-call-on-search-stall",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pick targets for the LLM by sampling functions with probability proportional to 1 - covered/total.",
+   "quote": "samples callables with probability proportional to `1 - covered/total`.",
+   "limits": null,
+   "candidates": [
+    "give-the-located-target",
+    "per-function-bug-scoring",
+    "survivor-list-in-test-prompt"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Model output enters only if a deterministic score improves; the model generates but never judges.",
+   "quote": "A model test survives only if it improves the dominance ranking on uncovered goals. The model never judges anything.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "judgment-only-narrows-the-guard",
+    "build-on-the-surviving-parent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministically repair model output into a parseable form and drop trailing unparsable statements, keeping partly understood output.",
+   "quote": "rewrites the completion's AST into the form Pynguin can parse; trailing unparsable statements are dropped (`fixup_result`).",
+   "limits": null,
+   "candidates": [
+    "test-model-output-readers-with-real-shapes",
+    "reject-edit-raising-parse-errors"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 486 Python modules, LLM-on-plateau search had significantly higher coverage than search alone on 173 modules versus 10 worse.",
+   "quote": "on 486 Python modules, CodaMOSA had significantly higher coverage than MOSA on far more modules than it lost on (the abstract cites 173 better versus 10 worse against search alone).",
+   "limits": "recalled from abstract (unverified); coverage only, against weak random search, with a 2022 completion model; not evidence for chat agents",
+   "candidates": [
+    "model-call-on-search-stall",
+    "deterministic-baseline-first",
+    "coverage-blind-to-correctness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log how many model outputs were kept and how many descendants they produced, to credit the model's contribution.",
+   "quote": "It logs how many LLM tests were kept, how many were mutants of them",
+   "limits": null,
+   "candidates": [
+    "attribute-by-run-boundary",
+    "yield-per-mutation-instruction"
+   ]
+  }
+ ],
+ "none_reason": null
+}

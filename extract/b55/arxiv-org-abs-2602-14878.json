@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-14878.md",
+ "in_scope": true,
+ "summary": "Paper defining a six-component quality rubric for MCP tool descriptions, measuring smell prevalence, and testing augmented descriptions on MCP-Universe.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Score tool descriptions on six components (purpose, usage guidelines, limitations, parameter explanation, length/completeness, examples) 1-5; a component below 3 is a smell.",
+   "quote": "A component scoring below 3 is a smell: Unclear Purpose, Missing Usage Guidance, Unstated Limitation, Opaque Parameters, Underspecified or Incomplete, Exemplar Issues.",
+   "limits": "score itself comes from an LLM; length criterion rewards verbosity",
+   "candidates": [
+    "tool-interface-is-context",
+    "rubric-judge-missed-source-quality",
+    "rubric-writer-over-judge-strength",
+    "audit-items-by-fitted-parameters",
+    "benchmark-validity-rubric"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "97.1% of 856 MCP tool descriptions had at least one smell: unstated limitations 89.8%, missing usage guidelines 89.3%, opaque parameters 84.3%, unclear purpose 56%.",
+   "quote": "97.1% of 856 descriptions have at least one smell. Unstated Limitations 89.8%, Missing Usage Guidelines 89.3%, Opaque Parameters 84.3%, Unclear Purpose 56%.",
+   "limits": null,
+   "candidates": [
+    "empty-tool-description-rejected",
+    "tool-descriptions-on-demand-cut-tokens",
+    "usage-rule-in-tool-description",
+    "ignored-guidance-led-nudge-failures",
+    "tool-description-for-a-new-hire"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fully augmented tool descriptions raised success a median 5.85 points and evaluator score 15.12%, but steps rose 67.46%; 13 of 24 runs improved, 4 regressed.",
+   "quote": "Full augmentation: success rate up a median 5.85 points, evaluator score up 15.12%, steps up 67.46%. 13 of 24 runs improved, 4 regressed (16.67%).",
+   "limits": "baselines for three models copied from earlier paper, not re-run; apparently single runs per cell",
+   "candidates": [
+    "coordination-talk-fixes-where-not-what",
+    "verification-steps-track-success",
+    "spec-repair-small-overall-gain",
+    "empty-tool-description-rejected",
+    "tool-descriptions-on-demand-cut-tokens"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No single best set of description components; dropping Examples never caused a significant loss; Purpose plus Guidelines alone beat the full text in one case because a vague Limitations line confused the model.",
+   "quote": "Ablation: no single best component set. Dropping Examples never caused a significant loss.",
+   "limits": "five model-domain pairs",
+   "candidates": [
+    "place-fact-on-lowest-timely-level",
+    "byte-cap-always-paid-components",
+    "skill-bodies-mostly-not-rules",
+    "agent-rewritten-tool-description-faster",
+    "usage-rule-in-tool-description"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Grounding tool descriptions in source code raised faithfulness scores but did not change task success (26 vs 35 solved of 92, not significant).",
+   "quote": "Grounding descriptions in source code raised faithfulness scores but did not change task success (26 vs 35 solved of 92, not significant).",
+   "limits": "not significant",
+   "candidates": [
+    "presence-grounding-flags-paraphrase",
+    "joint-cuts-missed-by-single-ablation",
+    "freeze-safety-text",
+    "empty-tool-description-rejected",
+    "anchored-scorer-cut-variance"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A three-model jury from different families scoring descriptions reached ICC 0.82 to 0.90 across models and weighted kappa 0.72 to 0.89 against humans.",
+   "quote": "Agreement: ICC 0.82 to 0.90 across models; weighted kappa against humans 0.72 to 0.89 (Guidelines and Examples weakest).",
+   "limits": "Guidelines and Examples components weakest",
+   "candidates": [
+    "recall-leak-survives-prompt",
+    "audit-judge-against-humans",
+    "rubric-judge-missed-source-quality",
+    "judge-missed-most-human-flags",
+    "llm-review-resolution-below-human"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ground tool examples and limitations by running generated tasks through an agent and having a separate model extract them from the trace.",
+   "quote": "Examples and Limitations are grounded by running generated tasks through a ReAct agent and having a \"jury\" model extract them from the trace.",
+   "limits": null,
+   "candidates": [
+    "derive-from-raw-not-prior-summaries",
+    "os-guard-beat-tool-layer-guards",
+    "simulated-trace-feedback-hurt",
+    "faster-search-barely-moved-wall-clock",
+    "mutate-task-parameters"
+   ]
+  }
+ ]
+}

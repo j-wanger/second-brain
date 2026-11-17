@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2507-11538.md",
+ "in_scope": true,
+ "summary": "Study note on IFScale, a benchmark measuring how instruction-following adherence decays as the number of simultaneous keyword-inclusion instructions grows from 10 to 500.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Adherence falls as simultaneous instructions grow: gemini-2.5-pro 98.4% at 100, 84.8% at 250, 68.9% at 500; claude-sonnet-4 94.4%, 77.2%, 42.9%; gpt-4.1 95.4%, 74.0%, 48.9%.",
+   "quote": "gemini-2.5-pro scores 98.4% at 100, 84.8% at 250 and 68.9% at 500.",
+   "limits": "Keyword inclusion is not conditional behaviour; all instructions apply to one output at once; models are a year old; accuracy measured only on accepted outputs.",
+   "candidates": [
+    "instruction-following-falls-past-250",
+    "sequential-defect-sample",
+    "memory-strategy-ranking-flips-by-model",
+    "cheap-samples-beat-one-strong",
+    "noise-rises-with-concurrency"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Instruction-density decay has three shapes: reasoning models hold flat then fall past a threshold, mid models fall linearly, small models fall to a 7-15% floor; llama-4-scout scores 54.4% at 50.",
+   "quote": "reasoning models hold flat, then fall past a threshold; mid models fall linearly; small models fall to a 7-15% floor.",
+   "limits": "Keyword-inclusion task only.",
+   "candidates": [
+    "api-scores-move-between-reruns",
+    "json-mode-skipped-reasoning",
+    "framework-instruction-enough-for-strong-model",
+    "effort-raised-suite-strength-log-linear",
+    "three-fixture-shapes-for-flake-labeler"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Primacy bias toward early instructions peaks at 150-200 simultaneous instructions and fades toward a late/early error ratio of 1.0-1.5 past 300, where everything fails evenly.",
+   "quote": "bias toward early instructions peaks at 150-200 instructions. It fades toward a ratio of 1.0-1.5 past 300.",
+   "limits": "Do not reorder by primacy alone past 300 instructions.",
+   "candidates": [
+    "instruction-errors-mostly-omissions",
+    "judge-direction-bias",
+    "single-run-cells-flip-both-ways",
+    "mask-then-summarize-hybrid",
+    "one-unit-per-fresh-session"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under instruction load, models drop instructions (omission) rather than bend them (modification); omission is the dominant failure.",
+   "quote": "under load, models drop instructions rather than bend them.",
+   "limits": null,
+   "candidates": [
+    "instruction-errors-mostly-omissions",
+    "reproduce-flake-under-load",
+    "target-named-failure-classes",
+    "instruction-following-falls-past-250",
+    "state-precedence-between-instruction-files"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Each rule moved out of prompt text into a check that acts at the moment no longer counts toward the simultaneous-instruction load that degrades adherence.",
+   "quote": "Each rule moved into a check that acts at the moment drops out of the density count.",
+   "limits": "Inferred link; the benchmark tests keyword inclusion, not dormant conditional rules.",
+   "candidates": [
+    "harness-input-dwarfs-prompt",
+    "rule-text-grew-add-only",
+    "population-block-shifted-proposals",
+    "triage-doc-lines-after-enforcing",
+    "text-rule-yields-to-authority-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Because omission dominates, write checks that test a required action happened (absence is easy to detect deterministically) rather than checking how it was done.",
+   "quote": "Omission is the dominant failure. Checks should test that a required action happened, such as running the trace check. Absence is easy to detect deterministically.",
+   "limits": null,
+   "candidates": [
+    "checks-cluster-on-easy-code",
+    "no-real-run-could-be-qualified",
+    "statement-cites-events-not-fix",
+    "audited-fallback-after-holds",
+    "skill-read-from-trace"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put the few rules that must always hold first in the first-loaded instruction file, since primacy bias is strongest in the middle density range.",
+   "quote": "Order: the few rules that must always hold go first in the first-loaded file. Primacy matters most in the middle range we probably sit in.",
+   "limits": "Past 300 instructions the bias flattens.",
+   "candidates": [
+    "skill-trigger-table-in-loaded-file",
+    "instruction-file-drifted-after-refactor",
+    "many-loaded-conventions-prose-near-rules",
+    "cap-total-rule-words",
+    "short-loaded-prose-held"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count directive lines in the agent's always-loaded rule files and print the count at session start, as an instruction-density measure used to cut or move rules.",
+   "quote": "A cheap nana-pi step would be a script that counts directive lines in the seat's loaded rule files and prints the count at session start.",
+   "limits": "Passes only if the number is used to cut rules or move them into tools; as a dashboard figure alone it fails.",
+   "candidates": [
+    "frozen-capped-memory-snapshot",
+    "count-loaded-tokens-apart",
+    "rule-file-layout-no-effect",
+    "weak-model-ignored-loaded-prose",
+    "cap-total-rule-words"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "IFScale's harness retries rejected outputs (cheating, refusal, coherence judge under 6) up to 10 times and skips tasks that still fail, so accuracy is scored only on accepted outputs, possibly flattering weak models.",
+   "quote": "A task that still fails is skipped and never scored (`runner.py` `process_model_task`). Inferred: accuracy is measured only on accepted outputs, which may flatter weak models.",
+   "limits": "Inferred from code reading.",
+   "candidates": [
+    "harvest-wrong-outputs-as-bugs",
+    "judge-fork-gain-confounded",
+    "failing-runs-spend-more",
+    "isolation-probe-controls",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dose-response probe: vary how many rule lines are exposed at the start and score adherence with a deterministic grader to measure instruction-density cost on your own rules and models.",
+   "quote": "IFScale's design is a template for a cheap dose-response probe. Vary how many rule lines a gene exposes at the start, then score adherence with a deterministic grader.",
+   "limits": null,
+   "candidates": [
+    "sort-review-comments-by-response",
+    "sort-rules-by-checker",
+    "collapse-old-observations",
+    "zero-losses-still-unresolved",
+    "agents-route-around-stale-rules"
+   ]
+  }
+ ]
+}

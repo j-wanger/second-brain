@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-09123.md",
+ "in_scope": true,
+ "summary": "A study of ReProAgent, a four-stage agent that writes fail-to-pass bug reproduction tests from issue reports on SWT-bench.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In ablation, removing the feedback and review loop cut fail-to-pass rates from 56.9/60.1 to 18.8/22.9, while removing localization, root cause or planning cost much less.",
+   "quote": "full 56.9/60.1. Without localization 47.8/55.9, without root cause 53.3/56.6, without planning 52.2/57.7, without the feedback and review loop 18.8/22.9.",
+   "limits": "Turning the loop off also skips execution, so the drop bundles running the test, deterministic retry and LLM review; one run at temperature 0.7, no variance.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "run-the-change-to-verify",
+    "ablation-ladder",
+    "self-debug-test-feedback-gains"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Feeding the generated reproduction test back to a simple repair loop raised solved issues from 293 to 346 of 800.",
+   "quote": "feeding the reproduction test back to a simple repair loop raised solved issues from 293 to 346 of 800.",
+   "limits": "Single run, Python only.",
+   "candidates": [
+    "test-feedback-after-edit-raised-repair",
+    "weak-tester-hurts",
+    "independent-verifier",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The test-planning stage (trigger, minimal input, expected assertion) added only 2.3 to 4.7 points in ablation.",
+   "quote": "Its measured effect here is small: 2.3 to 4.7 points.",
+   "limits": "Single run, no variance.",
+   "candidates": [
+    "ablation-ladder",
+    "catch-needs-assertion-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before writing a reproduction test, plan the assertion: specify what assertion fails on buggy code and passes on fixed code, describing correct behaviour after the fix, not current behaviour.",
+   "quote": "It also says to describe correct behaviour after the fix, not current behaviour.",
+   "limits": null,
+   "candidates": [
+    "catch-needs-assertion-failure",
+    "four-cell-test-outcomes",
+    "oracle-follows-buggy-code",
+    "agree-done-before-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-tier review gate: if no test ran or all passed, a fixed message sends the agent back with no LLM call; only a failing test reaches the LLM reviewer.",
+   "quote": "If no test ran, or all passed, a fixed message sends the agent back to regenerate, with no LLM call. Only a failing test reaches the LLM reviewer.",
+   "limits": "The LLM reviewer's separate value was never isolated.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "gate-only-when-checks-pay",
+    "judgment-only-narrows-the-guard"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each pipeline stage hands the next a structured artifact (ranked locations, root cause with trigger conditions, test plan) with a confidence score.",
+   "quote": "Each stage hands the next a structured artifact. Localization gives ranked locations with a rationale and a confidence score.",
+   "limits": null,
+   "candidates": [
+    "freeze-accepted-stages",
+    "fixed-field-failure-diagnosis"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Let a test designer run its tests against one correct implementation to flag false failures, while a second correct implementation stays hidden for grading.",
+   "quote": "Our analogue would let the designer run its tests against one correct implementation and see failures, which flags false failures.",
+   "limits": "Inferred by the note; unmeasured.",
+   "candidates": [
+    "second-implementation-differs-on-purpose",
+    "measure-checker-on-a-panel",
+    "checker-sees-intent-not-code"
+   ]
+  }
+ ],
+ "none_reason": null
+}

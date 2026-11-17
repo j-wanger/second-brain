@@ -1,0 +1,106 @@
+{
+ "source": "notes/items/gh-githubnext-testpilot.md",
+ "in_scope": true,
+ "summary": "A study of TestPilot, a research rig testing whether an off-the-shelf LLM can write passing unit tests for npm packages and which prompt parts matter.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Over 25 npm packages and 1,684 functions with gpt-3.5-turbo, LLM-generated tests reached median 70.2% statement and 52.8% branch coverage; median 61.4% of tests had non-trivial assertions.",
+   "quote": "With gpt-3.5-turbo, median statement coverage was 70.2% and branch coverage 52.8%. Median non-trivial-assertion tests were 61.4%.",
+   "limits": "coverage of passing tests only; the study ran no mutation testing",
+   "candidates": [
+    "coverage-blind-to-correctness",
+    "generated-suites-weak-on-real-code",
+    "pass-rate-overstates-test-adequacy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retrying a failing generated test with its error message appended fixed 15.6% of failing tests.",
+   "quote": "Retry-with-error fixed 15.6% of failing tests.",
+   "limits": "measured as passing tests, not bug detection",
+   "candidates": [
+    "one-failing-test-in-prompt",
+    "feedback-names-the-failure",
+    "unrepairable-generated-tests-wrong-oracles"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing any prompt part (snippets, doc comment, signature, body) raised failures or cut coverage, while adding the function body sometimes broke a previously passing test.",
+   "quote": "Removing any prompt part raised failures or cut coverage. Adding the function body sometimes broke a test that had been passing.",
+   "limits": "per-component ablation table not read (unverified)",
+   "candidates": [
+    "added-prompt-test-sometimes-broke-answer",
+    "docstring-stub-for-test-designer",
+    "ablation-ladder",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score assertion quality deterministically: count an assertion as non-trivial only if its value depends on the code under test, catching tests that pass by asserting nothing.",
+   "quote": "A \"non-trivial assertion\" is an assertion whose value depends on the package under test.",
+   "limits": null,
+   "candidates": [
+    "catch-needs-assertion-failure",
+    "classify-test-assertions-by-ast",
+    "junk-test-patterns"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Using coverage of tests that pass against the real implementation as the success measure rewards tests that bless current behaviour, bugs included.",
+   "quote": "Passing against the real implementation rewards tests that bless current behaviour, bugs included.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "coverage-blind-to-correctness",
+    "pass-rate-overstates-test-adequacy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build prompts from small refiners that each add one part, and record each prompt's provenance (parent prompt, test id, refiner) so results can be credited to the part that produced them.",
+   "quote": "Each prompt records provenance: parent prompt, test id, refiner name.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "keep-change-trajectory-with-inverses",
+    "attribute-by-run-boundary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record model responses so a run can be re-graded later without new model calls.",
+   "quote": "records model responses so a run can be re-graded without new model calls.",
+   "limits": null,
+   "candidates": [
+    "regrade-from-recorded-artifacts",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget usage examples in a prompt by grouping near-duplicate snippets and keeping the shortest from each group.",
+   "quote": "When it has too many, it groups near-duplicates and keeps the shortest from each group.",
+   "limits": null,
+   "candidates": [
+    "dedupe-bugs-by-behaviour",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry a failed generated test once, feeding back the failing test and its error.",
+   "quote": "`RetryWithError` fires only on a failed test and only once.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "one-failing-test-in-prompt",
+    "retry-only-on-the-cause"
+   ]
+  }
+ ],
+ "none_reason": null
+}

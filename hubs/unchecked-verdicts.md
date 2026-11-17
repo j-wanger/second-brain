@@ -24,8 +24,8 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - grow-the-harness-from-agent-asks
 - independent-verifier
 - judge-criteria-over-judge-model
-- judge-on-executed-outputs
 - judge-grader-on-anchor-not-downstream
+- judge-on-executed-outputs
 - keep-detectors-out-of-the-objective
 - measure-checker-on-a-panel
 - own-unchecked-output-compounds

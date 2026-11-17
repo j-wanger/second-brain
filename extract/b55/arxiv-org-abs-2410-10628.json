@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/arxiv-org-abs-2410-10628.md",
+ "in_scope": true,
+ "summary": "Study notes on a census of test smells in LLM-generated Java unit tests compared with EvoSuite and human tests, across prompts, context and models.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Assertion Roulette (several unexplained assertions in one test) was the top smell in LLM tests: 38-49% of class-level suites and 93-99% of method-level tests.",
+   "quote": "It hits 38-49% of class-level suites under TsDetect and 93-99% of method-level tests.",
+   "limits": "Java only, pre-agentic single-shot generation; one annotator checked 240 instances; detectors disagree; smells never tied to fault detection.",
+   "candidates": [
+    "generated-tests-trigger-not-detect",
+    "repair-prompt-per-failure-type",
+    "reproduction-test-kept-if-reproduces",
+    "repro-by-exit-and-assertion",
+    "action-spectrum-fault-localization"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt style moved Assertion Roulette from 20.9% (guided ToT) to 54.8% (zero-shot) and Lazy Test from 26% to 74%, but prompting alone did not remove either smell.",
+   "quote": "Prompt style moves Assertion Roulette from 20.9% (guided ToT) to 54.8% (zero-shot). Lazy Test ranges from 26% to 74%.",
+   "limits": "Java only, pre-agentic single-shot generation; one annotator checked 240 instances; detectors disagree; smells never tied to fault detection.",
+   "candidates": [
+    "dont-edit-tests-prompt-ignored",
+    "remove-the-perturbation-probe",
+    "shared-changelog-conflicts",
+    "gate-model-test-rewrite-by-code",
+    "known-wrong-answers-calibrate-judge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At method level, more context barely changed Assertion Roulette (94.8-96.2%), and Dependent Test stayed above 95% at every context level.",
+   "quote": "At method level, more context barely changes Assertion Roulette (94.8-96.2%). Dependent Test stays above 95% at every context level.",
+   "limits": "Only three context levels, so correlations rest on about three points (note).",
+   "candidates": [
+    "rule-reinjection-null-result",
+    "context-files-add-cost-not-success",
+    "repo-context-lowered-review-f1",
+    "headroom-check-before-power-run",
+    "coverage-blind-to-correctness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two mature smell detectors disagreed heavily, by 72.6 points on Magic Number Test, so smell definitions are tool-specific.",
+   "quote": "The two detectors disagree a lot. On Magic Number Test, the gap is 72.6 points.",
+   "limits": "Java only, pre-agentic single-shot generation; one annotator checked 240 instances; detectors disagree; smells never tied to fault detection.",
+   "candidates": [
+    "pin-one-metric-definition",
+    "pin-metric-tool-version",
+    "guard-rule-triage",
+    "agent-fixed-versus-task-fixed",
+    "harness-input-dwarfs-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Kruskal-Wallis found no significant non-linear effect of any attribute (all p >= 0.1).",
+   "quote": "Kruskal-Wallis finds no significant non-linear effect of any attribute (all p >= 0.1).",
+   "limits": "Java only, pre-agentic single-shot generation; one annotator checked 240 instances; detectors disagree; smells never tied to fault detection.",
+   "candidates": [
+    "negotiation-style-prompt-no-effect",
+    "power-by-simulation",
+    "power-before-running",
+    "context-file-smells-lint-leakage",
+    "size-budget-tests-ratchet-down"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not optimize test-smell counts as a selection objective: smells were never tied to fault detection, and human tests show 98.8% Assertion Roulette.",
+   "quote": "The paper never ties smells to fault detection; smell presence \"does not establish harm\". Human tests show 98.8% Assertion Roulette under TsDetect.",
+   "limits": null,
+   "candidates": [
+    "trial-metric-passively-first",
+    "search-on-denser-proxy",
+    "hidden-code-moves-pass-not-adequacy",
+    "keep-detectors-out-of-the-objective",
+    "egress-log-as-isolation-evidence"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "source": "notes/items/gh-dubzzz-fast-check.md",
+ "in_scope": true,
+ "summary": "A study of fast-check, a JS/TS property-based testing library with biased generation, shrinking, seeded replay and a bundled test-writing agent skill.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Make random tests reproducible: when a generated input fails, shrink it greedily to a small counterexample and report a seed plus shrink path that replays the failure exactly.",
+   "quote": "when one fails it shrinks that input to a small counterexample with a seed and path that replay it exactly",
+   "limits": null,
+   "candidates": [
+    "seed-each-resample-from-run-seed",
+    "generator-plus-checker",
+    "shrink-proposer-input-on-overflow"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bias generated numeric inputs toward small values and range edges (min, max, near zero) so property tests hit boundary bugs quickly.",
+   "quote": "numeric ranges are skewed toward small values and the edges (min, max, near zero). This is why it finds boundary bugs fast.",
+   "limits": null,
+   "candidates": [
+    "generator-plus-checker",
+    "property-test-failure-mix",
+    "assert-weakest-guaranteed-property"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When random-input tests are used for grading, pin the seed; a default time-based seed lets the same mutant be killed on one run and survive the next.",
+   "quote": "Default seed is `Date.now()`. A mutant could be killed on one run and survive the next, which breaks the sign test on discordant cells.",
+   "limits": null,
+   "candidates": [
+    "vary-noise-sources-across-repeats",
+    "check-the-scoring-instrument",
+    "one-mutant-killed-needs-failing-count",
+    "seed-each-resample-from-run-seed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guide agents writing property tests with five patterns: input-independent invariants, input-derived invariants, restricted inputs with known outcomes, round-trips/combinations, and comparison with a simpler implementation.",
+   "quote": "five property patterns: invariants independent of input, invariants derived from input, restricted inputs with known outcomes, round-trips/combinations (zip then unzip, gcd*lcm), and comparison with a simpler implementation.",
+   "limits": null,
+   "candidates": [
+    "generator-plus-checker",
+    "invariants-and-controls-disjoint",
+    "property-test-failure-mix",
+    "pbt-prompt-doubled-bug-recall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A test-writing rule for agents: check that each test fails if the behaviour it targets is removed.",
+   "quote": "\"make sure your test breaks if you drop the thing it tests\"",
+   "limits": null,
+   "candidates": [
+    "deletion-sensitive-tests",
+    "test-declares-its-targets",
+    "test-authoring-questions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A property test that reimplements the module's algorithm inside the property is not test design; reviewers should catch agents doing this.",
+   "quote": "The skill itself warns about this. A T agent that writes the algorithm inside the property is not designing tests",
+   "limits": null,
+   "candidates": [
+    "second-implementation-differs-on-purpose",
+    "checker-sees-intent-not-code",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail a property run when too many generated inputs are skipped by preconditions, capping skips at a multiple of the run count.",
+   "quote": "a cap `maxSkipsPerRun * numRuns` fails the run if too many are skipped.",
+   "limits": null,
+   "candidates": [
+    "property-test-failure-mix",
+    "contract-filter-on-generated-inputs",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make async race bugs reproducible by having the test framework control promise resolution order through a scheduler.",
+   "quote": "`fc.scheduler()` (`SchedulerArbitrary.ts`) controls promise resolution order so async races become reproducible.",
+   "limits": null,
+   "candidates": [
+    "js-flake-causes-concurrency-led",
+    "flaky-defect-sits-in-the-test",
+    "wait-on-the-condition-not-time"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A library maintainer ships an agent skill (a 406-line SKILL.md) encoding test-writing guidance as a ready context element.",
+   "quote": "the maintainer ships a Claude-style skill for writing tests.",
+   "limits": "unmeasured",
+   "candidates": [
+    "skill-agent-ablations",
+    "framework-instruction-enough-for-strong-model",
+    "pbt-prompt-doubled-bug-recall"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/testsmells-org.md",
+ "in_scope": true,
+ "summary": "Study of the testsmells.org test-smell catalog and the tsDetect static detector, judged as a possible test-quality metric or agent feedback.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Detect unit-test smells with one-line syntactic rules over the AST (e.g. Assertion Roulette, Conditional Test Logic, Eager Test, Unknown Test, Sleepy Test, Redundant Assertion).",
+   "quote": "The smell types page lists 19 smells, each with a one-line syntactic rule.",
+   "limits": null,
+   "candidates": [
+    "split-misses-by-trigger-and-detect",
+    "scope-mutants-to-pure-logic",
+    "generated-test-filter-chain",
+    "redundant-test-deletion-lost-coverage",
+    "command-regex-then-model-confirm"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Apply severity thresholds to smell rules: Eager Test 4, Assertion Roulette 3, Verbose Test 13, others 0.",
+   "quote": "Eager Test 4, Assertion Roulette 3, Verbose Test 13, others 0.",
+   "limits": null,
+   "candidates": [
+    "isolated-evidence-lanes-lead-reconciles",
+    "verify-finding-before-severity",
+    "declarative-structural-checks",
+    "reverse-apply-agent-tests",
+    "retrain-behind-assertion"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "tsDetect claims precision 85-100%, recall 90-100% and mean F-score 96.5%, but this measures agreement with its own rule definitions, not whether smells harm bug detection.",
+   "quote": "Claimed accuracy (site, from the FSE 2020 tool paper): precision 85-100%, recall 90-100%, mean F-score 96.5%. This measures agreement with the authors' own rule definitions, not whether a smell harms bug detection.",
+   "limits": "Agreement with own definitions only.",
+   "candidates": [
+    "models-detect-ambiguity-poorly",
+    "context-file-smells-lint-leakage",
+    "retrieval-diagnostics-diverge-from-success",
+    "rule-gated-fitness",
+    "recall-ceiling-is-thoroughness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Later work reportedly found test-smell detectors disagree with each other and developers often do not see flagged smells as problems.",
+   "quote": "reported that detectors disagree and that developers often do not see flagged smells as problems (unverified here; not re-read in this session).",
+   "limits": "Recalled, unverified.",
+   "candidates": [
+    "survivor-effect-at-check-time",
+    "self-edited-scaffold-reported-gain",
+    "weakening-detector-low-precision",
+    "reviews-found-blocking-in-finished-work",
+    "probe-conflicts-before-work"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Syntactic test-smell counts are shaped by ease of detection, not bug-catching; optimizing agents on them pushes toward fewer, vaguer tests (e.g. Lazy Test penalizes many tests of one function).",
+   "quote": "Optimizing on them would push agents toward fewer, vaguer tests.",
+   "limits": "Unmeasured judgement.",
+   "candidates": [
+    "test-only-bug-generation-drifts",
+    "catch-needs-assertion-failure",
+    "flaky-rates-differ-by-test-order",
+    "per-function-bug-scoring",
+    "review-agents-found-a-third-of-known-defects"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Before using a proxy quality metric such as smell counts as fitness, measure whether it correlates with the outcome you care about (mutants caught, false failures).",
+   "quote": "First measure it: on existing track T runs, check whether smell flags correlate with mutants caught or with false failures.",
+   "limits": null,
+   "candidates": [
+    "trial-metric-passively-first",
+    "report-patch-applicability-apart",
+    "rubric-judge-missed-source-quality",
+    "vary-noise-sources-across-repeats",
+    "norm-checks-calibrated-on-planted-violations"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a test-smell detector on a tester agent's output before feeding it to the builder, dropping tests that cannot fail (no assertion, empty, tautological).",
+   "quote": "could drop tests that cannot fail (Unknown, Empty, Redundant Assertion). That keeps junk feedback out of the builder's context.",
+   "limits": "Proposal, untested.",
+   "candidates": [
+    "weak-tester-hurts",
+    "test-admission-gate",
+    "tester-without-interface-contract-failed",
+    "checker-sees-intent-not-code",
+    "catch-needs-assertion-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Feedback from a detector on the agent's own first output is more useful than a generic checklist given at start, because it is concrete.",
+   "quote": "The after-event variant is the more interesting gene, because it gives concrete feedback rather than generic advice.",
+   "limits": "Untested hypothesis.",
+   "candidates": [
+    "material-finding-test-for-reviewer",
+    "label-sampled-hits-fix-fp-classes",
+    "eval-agent-critiques-tools",
+    "named-clause-feedback-lifts-compliance",
+    "denial-reason-next-step-lifted-compliance"
+   ]
+  }
+ ],
+ "none_reason": null
+}
