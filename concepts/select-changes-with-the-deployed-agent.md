@@ -20,6 +20,7 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - notes/items/gh-rsi-gear-gear.md: a strong meta agent proposes harness edits from failed trajectories, and each candidate is scored by runs of the cheaper task agent it is for (unmeasured)
 - notes/items/arxiv-org-abs-2610-11007.md: score a rule by its value inside the whole loaded file, not alone; solo value overstates it under dilution (theory)
 - notes/items/arxiv-org-abs-2610-20959.md: one baseline agent with three context switches across 7 models; a technique's sign follows the model's habit, and the strongest models are most often made worse
+- notes/items/arxiv-org-abs-2606-15828.md: an instruction-file smell list counts prevalence and takes its harm claims from vendor docs; whether fixing a smell helps is for runs to show (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Repairs for Whom; partial overlap with record-harness-version
@@ -40,3 +41,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-16 b52: evidence attached from Foresight-SWE; statement unchanged
 - 2026-11-16 b54: tool-nudge-hurt-weak-models (evidence+) attached from Live-SWE-agent; statement unchanged
 - 2026-11-16 b54: harness-lifted-cheap-model-only (evidence+) attached from Are Harnesses Worth the Cost?; statement unchanged
+- 2026-11-16 b59: refined with the AGENTS.md smells paper; statement unchanged

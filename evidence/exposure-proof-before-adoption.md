@@ -8,6 +8,10 @@ Adopt a harness change only if its injected text appears verbatim in a real mode
 
 ## Sources
 - notes/items/gh-huangshengzebluesky-dsh-harness-evolution.md: records.py runtime_evidence: observed changed plugins
+- notes/items/arxiv-org-abs-2608-01347.md: the paper lists evidence that the intended intervention actually activated as a required field
+- notes/items/arxiv-org-abs-2611-04367.md: delivery proven per run by an InstructionsLoaded hook, or by searching the session log for the injected text
 
 ## History
 - 2026-11-16 b21: created from DSH harness evolution
+- 2026-11-16 b59: Sources line from the prompt-induced waste benchmark; statement unchanged
+- 2026-11-16 b59: Sources line from the AGENTS.md wording paper; statement unchanged
