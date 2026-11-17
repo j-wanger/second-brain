@@ -33,3 +33,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-16 b51: viewer-returns-line-ranges (technique) attached from SWE-Edit; statement unchanged
 - 2026-11-16 b51: handoff-view-failure-modes (evidence+) attached from Handoff Debt; statement unchanged
 - 2026-11-16 b51: trajectory-summary-hurt-monitor (evidence+) attached from Fail-Fast, Restart-Smart; statement unchanged
+- 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged

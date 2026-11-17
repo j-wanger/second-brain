@@ -20,3 +20,5 @@ A tool's name, description, parameters, output and error text are context the ag
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
 - 2026-11-16 b49: refined with SWE-agent; aci-beat-shell-only and three ablation findings attached; statement unchanged
+- 2026-11-16 b52: evidence attached from the cost-inefficient behaviours paper; statement unchanged
+- 2026-11-16 b52: excess-code-blamed-library, fresh-consumer-tests-library and fresh-consumer-design-small-gain attached from LibraryDesignBench; statement unchanged

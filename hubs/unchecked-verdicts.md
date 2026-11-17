@@ -28,6 +28,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - refine-to-green-overfits
 - review-checks-correctness-not-need
 - review-only-the-anomalies
+- revise-self-tests-or-code
 - run-the-change-to-verify
 - self-correction-needs-external-signal
 - union-of-checkers-catches-more

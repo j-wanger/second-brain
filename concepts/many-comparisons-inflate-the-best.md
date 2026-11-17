@@ -45,3 +45,4 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-16 b27: more-adaptive-rounds-wider-val-test-gap (evidence+) attached from the batched GEPA paper; statement unchanged
 - 2026-11-16 b27: refined with the batched GEPA paper; statement unchanged
 - 2026-11-16 b32: refined with the Meta-Harness repo (counted line); statement unchanged
+- 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged

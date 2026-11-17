@@ -34,3 +34,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-16 b26: ambiguous-requirements-cut-pass (evidence+) attached from Orchid; find-ambiguity-by-divergent-readings created as a child from SpecFix; statement unchanged
 - 2026-11-16 b31: refined with Gas Town (bound); statement unchanged
 - 2026-11-16 b49: child prompt-makes-asking-expected created from Ambig-SWE; three findings and a technique attached; statement unchanged
+- 2026-11-16 b52: evidence attached from Foresight-SWE; statement unchanged

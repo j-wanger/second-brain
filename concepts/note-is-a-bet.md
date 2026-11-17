@@ -56,3 +56,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-16 f-fix-b35: 2608-14036 line gets back 'should stay', the note's proposal, not a description (verifier fix-b35, log 5352); the other four lines f-b33 reworded cannot be restored from the files at hand
 - 2026-11-16 f-m-b35: the second lane copy of the 2610-11007 bound line removed, kept once (verifier m-b35, log 5384); 2607-10113 'graded B/C' and 2608-03392 'second-hand' hedges confirmed present (verifiers b36 log 4874, b38 log 5240); statement unchanged
 - 2026-11-16 b49: Implementations line from Voyager; statement unchanged
+- 2026-11-16 b52: evidence attached from Skill Dreaming; statement unchanged

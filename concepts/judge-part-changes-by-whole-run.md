@@ -31,3 +31,4 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - 2026-11-16 b48: refined with a note on the BBC Worldwide lean case study; statement unchanged
 - 2026-11-16 b51: edit-helper-alone-raised-cost (evidence+) attached from SWE-Edit; statement unchanged
 - 2026-11-16 b51: refined with the reasoning-effort study; design-prompt-cost-reliability (evidence+) attached; statement unchanged
+- 2026-11-16 b52: codegraph-cut-reads-raised-cost and skipped-waste-saved-its-reasoning-too attached; statement unchanged

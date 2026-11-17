@@ -92,3 +92,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b51: blocking-test-runs-saved-cost-unevenly (evidence+) attached from To Run or Not to Run; statement unchanged
 - 2026-11-16 b51: in-loop-oracle-tripled-time (evidence+) attached from Building to the Test; statement unchanged
 - 2026-11-16 b51: browser-tool-raised-cost-not-reliability (evidence+) attached from the reasoning-effort study; statement unchanged
+- 2026-11-16 b52: evidence attached from ParallACT; statement unchanged

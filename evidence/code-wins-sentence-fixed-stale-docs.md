@@ -1,0 +1,13 @@
+---
+name: One precedence sentence moved choices to the code
+kind: finding
+attached_to:
+  - {to: state-precedence-between-instruction-files, as: evidence+}
+---
+One user-level sentence saying to follow the existing code when docs disagree, and report each inconsistency, moved 91.4% of choices to the code, with no rewrites and tests passing in 160 of 160 runs.
+
+## Sources
+- notes/items/arxiv-org-abs-2610-30571.md: tested only where the file is the stale side; its two parts not separated
+
+## History
+- 2026-11-16 b52: created from the stale instruction files paper

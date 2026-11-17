@@ -18,3 +18,5 @@ Reading a change, by a person or a model, cannot show how it behaves when run. S
 ## History
 - 2026-11-16 b48: created from Heal's PR-reviewer benchmark; no idea held that static reading cannot prove runtime behaviour
 - 2026-11-16 b51: refined with Refute-or-Promote; one-executed-test-beat-unanimous-reviewers (evidence+) and proof-of-concept-measured-itself (evidence-) attached; statement unchanged
+- 2026-11-16 b52: evidence attached from AgentSWE; statement unchanged
+- 2026-11-16 b52: evidence attached from BOBA; statement unchanged

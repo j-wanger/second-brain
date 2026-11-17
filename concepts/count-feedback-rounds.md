@@ -23,3 +23,4 @@ Score how many correction rounds an agent needs before it succeeds (first try, w
 - 2026-11-16 b43: evidence attached from the Claude Code team's code review post; statement unchanged
 - 2026-11-16 b44: slow-lanes-had-more-build-starts (evidence+) attached from the Meta code review note; statement unchanged
 - 2026-11-16 b51: refined with the reasoning-effort study; higher-effort-raised-first-try-perfect, mean-score-hid-first-try-gain (evidence+) and first-try-repair-rubric (technique) attached; statement unchanged
+- 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged

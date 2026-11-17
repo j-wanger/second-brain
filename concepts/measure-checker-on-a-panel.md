@@ -163,3 +163,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b51: adversarial-pipeline-killed-real-bug (evidence+) attached from Refute-or-Promote; statement unchanged
 - 2026-11-16 b51: noop-ablation-exposed-displaced-library (evidence+) attached from Building to the Test; statement unchanged
 - 2026-11-16 b51: test-writing-evidence-rules (technique) attached from CodeSpec; statement unchanged
+- 2026-11-16 b52: evidence attached from ParallACT; statement unchanged
+- 2026-11-16 b52: evidence attached from BOBA; statement unchanged

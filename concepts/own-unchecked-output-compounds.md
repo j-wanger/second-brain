@@ -31,3 +31,4 @@ An agent that conditions on its own earlier output before anything has checked i
 - 2026-11-16 b50: refined with the Debugging Decay Index paper; fresh-start-helped-weak-models (evidence+) and fresh-start-at-decay-point (technique) attached; statement unchanged
 - 2026-11-16 b51: refined with Failure as a Process; failed-runs-kept-repairing-wrong-problem and locked-in-runs-still-solvable (evidence+) attached; statement unchanged
 - 2026-11-16 b51: recovery-router-beat-fixed-policies (evidence+) attached from CodeRescue; statement unchanged
+- 2026-11-16 b52: four findings and own-work-vs-inherited-failures (technique) attached from BOBA, a controlled test of the cause; rewording proposed; statement unchanged

@@ -9,6 +9,8 @@ A reviewer that starts with a clean context, reads only the diff and reasons bac
 
 ## Sources
 - notes/items/cognition-ai-blog-dont-build-multi-agents.md: vendor numbers from the 2026 follow-up, self-reported and unverified; no comparison arm
+- notes/items/cognition-com-blog-multi-agents-working.md: the follow-up post itself; Devin Review on Devin-written PRs, method, false-positive rate and sample size not given
 
 ## History
 - 2026-11-16 b9: created from Cognition's multi-agent posts
+- 2026-11-16 b52: Sources line from Cognition's multi-agents-working post

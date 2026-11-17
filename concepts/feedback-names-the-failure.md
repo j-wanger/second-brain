@@ -94,3 +94,7 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b49: Implementations line, repair-feedback-loop-more-fixes, repair-feedback-format-ablation, dynamic-repair-feedback and one-failing-test-in-prompt from ChatRepair; statement unchanged
 - 2026-11-16 b51: regression-feedback-after-first-edit (technique) attached from TDAD; statement unchanged
 - 2026-11-16 b51: intent-tester-raised-skill-pass, bare-fail-bit-made-wrong-assertions (evidence+) and locked-tests-with-diagnosis (technique) attached from CoEvoSkills; statement unchanged
+- 2026-11-16 b52: named-requirement-still-violated (evidence-) attached from AgentSWE; statement unchanged
+- 2026-11-16 b52: evidence attached from Gungnir; statement unchanged
+- 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged
+- 2026-11-16 b52: evidence attached from BOBA; statement unchanged

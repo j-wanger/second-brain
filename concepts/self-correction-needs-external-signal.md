@@ -61,3 +61,5 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-16 b51: one-shot-self-skills-barely-beat-none (evidence+) attached from CoEvoSkills; statement unchanged
 - 2026-11-16 b51: no-test-runs-barely-moved-resolve (evidence-) attached from To Run or Not to Run; statement unchanged
 - 2026-11-16 b51: stronger-model-feedback-no-help (evidence+) attached from Fail-Fast, Restart-Smart; statement unchanged
+- 2026-11-16 b52: child revise-self-tests-or-code created from TDD-Agent; statement unchanged
+- 2026-11-16 b52: evidence attached from BOBA; statement unchanged

@@ -122,3 +122,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b48: refined with the Microsoft flaky-test lifecycle study; statement unchanged
 - 2026-11-16 b48: refined with the Playwright failOnFlakyTests note; statement unchanged
 - 2026-11-16 b49: Implementations line from Anthropic's harness-design post; statement unchanged
+- 2026-11-16 b52: evidence attached from LibraryDesignBench; statement unchanged

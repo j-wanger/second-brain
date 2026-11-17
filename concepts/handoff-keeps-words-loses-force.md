@@ -17,3 +17,4 @@ Applied to a blocker passed in a summarized handoff: its words can survive while
 
 ## History
 - 2026-11-16 b42: created from the handoff blocker-erosion paper as a child of share-full-traces-between-agents (adds: the blocker's force, not its words, is what a summary loses)
+- 2026-11-16 b52: evidence attached from the Cockroach Labs pipeline post; statement unchanged

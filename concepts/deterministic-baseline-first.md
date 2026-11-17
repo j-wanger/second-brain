@@ -121,3 +121,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b51: prompted-routers-no-better-than-fixed-rule (evidence+) attached from CodeRescue; statement unchanged
 - 2026-11-16 b51: trained-stop-monitor-beat-step-count (evidence+) attached from Fail-Fast, Restart-Smart; statement unchanged
 - 2026-11-16 b51: refined with LivePlan; periodic-advisor-more-regressions (evidence+) and threshold-from-logged-runs (technique) attached; statement unchanged
+- 2026-11-16 b52: evidence attached from AgentSWE; statement unchanged

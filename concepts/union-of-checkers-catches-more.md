@@ -39,3 +39,4 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-16 b50: refined with Agentic Rubrics; rubric-flags-real-problems-tests-pass attached; statement unchanged
 - 2026-11-16 f-b45: security-audit-skill line removed (verifier b45, log 6508): repeated runs of one skill are one method, not checkers built by different methods; statement unchanged
 - 2026-11-16 b51: stratified-context-hunters (technique) and cross-family-critic-caught-approved-fixes (evidence+) attached from Refute-or-Promote; statement unchanged
+- 2026-11-16 b52: escalation-reports-added-detection attached; statement unchanged

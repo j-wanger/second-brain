@@ -16,9 +16,11 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - notes/items/gh-veriker-admit-only-what-rederives.md: the checkpointing arm accepts and freezes each of four chained stages; on resume the failing check's output is passed back (result in freezing-stages-beat-final-check)
 - notes/items/abseil-io-resources-swe-book-html-ch23-html.md: on a broken build, rollback to the last green tree is preferred over fixing forward, and high-confidence culprits are rolled back automatically (unmeasured)
 - notes/items/arxiv-org-abs-2608-24569.md: score a handoff or summary artifact separately from the endpoint, since a safe outcome can hide a damaged record later consumers reuse (unmeasured as a practice)
+- notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: stages fire on a label in and write a label out, with send-back edges for a rejected plan, red CI, requested changes or a stall, so only the failing stage reruns (unmeasured)
 
 ## History
 - 2026-11-16 f-b15: created from veriker admit-only-what-rederives (verifier b15: recovering a pipeline by freezing accepted work is a different claim from fork-state-per-stage, which isolates stages to measure them); freezing-stages-beat-final-check moved here as evidence+
 - 2026-11-16 b32: refined with the Google SWE book ch. 23; statement unchanged
 - 2026-11-16 b39: replay-passed-tests-as-noops and partial-rerun-never-merge-evidence (technique) attached from the Node.js test runner docs; statement unchanged
 - 2026-11-16 b42: refined with the handoff blocker-erosion paper; statement unchanged
+- 2026-11-16 b52: refined with the Cockroach Labs pipeline post; statement unchanged

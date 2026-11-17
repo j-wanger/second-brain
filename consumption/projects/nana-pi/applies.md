@@ -421,3 +421,7 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - find-pseudo-tested-methods: inside running test diets, stub a guarded function by hand and expect the kept safety test to go red; one that stays green does not pin that line (from Building to the Test).
 - cap-consecutive-blocks: a blocking quality nudge gets a consecutive-block cap and then degrades to advisory, never for push or land gates; calibrate its threshold from logged normal runs first (from LivePlan).
 - fix-the-flaky-head: per-file flake view from retained CI records of same-commit reruns: versions observed, versions flaked, last flaked commit, ranked with the denominator; no store, threshold or moving average (from Apple's flaky-test ranking).
+- save-test-output-rerun-on-change: one builder preamble line: read a test's saved output again instead of re-running it; re-run only after code or environment changed
+- map-then-reuse-audit: builder preamble has the search-first half; add the end-of-build audit naming the existing helper each new function replaces, and count duplicate-helper findings before and after
+- scope-check-on-diff-at-stop: if code map and requirements tree stay tracked, put them on one fixed protected list checked on the lane diff in the builder-stop check and nana-land
+- grade-by-world-evidence: report checker does not accept a builder's own green run as evidence; require an independent run or named check output

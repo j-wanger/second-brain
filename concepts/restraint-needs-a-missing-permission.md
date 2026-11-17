@@ -60,3 +60,5 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-16 f-b41: gh-resharma-contextcov entry removed after all: the body is at its 250-word cap, so the avoid gloss (bypass variable printed to the agent; avoid, inferred) cannot be added, and a bare path reads as an instance; statement unchanged
 - 2026-11-16 b51: refined with To Run or Not to Run; prompt-test-budget-ignored (evidence+) attached; statement unchanged
 - 2026-11-16 b51: not-the-goal-hedge-left-displacement (evidence+) attached from Building to the Test; statement unchanged
+- 2026-11-16 b52: policy-file-alone-stopped-gpt-hacking (evidence-) attached; rewording proposed; statement unchanged
+- 2026-11-16 b52: evidence attached from Gungnir; statement unchanged

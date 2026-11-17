@@ -22,6 +22,8 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md: before the agent starts, code runs fetch tools over links in the request to pre-load context (unmeasured)
 - notes/items/gh-balanov-uncut.md: never compacting is a schedule
 - +9 more like these: notes/items/arxiv-org-abs-2608-14036.md (form confounded with timing); notes/items/gh-controllablemodel-swe-skills-bench.md (skill forced at start only); notes/items/arxiv-org-abs-2605-23657.md (leaderboard scores only the told arm, the case to avoid); notes/items/gh-garrytan-g-harness-evals.md (every turn differs from at start, unmeasured); notes/items/gh-illuin-tech-daedalus.md; notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-letta-ai-letta-code.md; notes/items/gh-adamtornhill-code-maat.md
+- notes/items/arxiv-org-abs-2611-00314.md: feedback an agent must poll for is likely read too late; deliver it by the harness after each edit or test run instead (inferred, untested)
+
 ## History
 - 2026-11-15 b2: created from the memory survey, partial overlap with small-always-loaded-layer
 - 2026-11-15 b2: refined with the OpenClaw paper; statement unchanged; first measured case where timing alone, same content, changes the effect
@@ -54,3 +56,4 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 b44: reinject-rules-by-context-depth (technique) attached from Claude Code issue 89733; statement unchanged
 - 2026-11-16 f-m-b39: count line header restored to "+9 more like these" (verifier m-b39, log 6133): no lane b39-b42 added to it, so nothing was merged; statement unchanged
+- 2026-11-16 b52: refined with ParallACT; peer-messages-read-too-late attached; statement unchanged

@@ -73,3 +73,5 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-16 b43: refined with CR-Bench-v2; match-planted-bug-by-location attached; statement unchanged
 - 2026-11-16 b44: planted-flags-held-half-on-real-runs (evidence-; the statement claims exact scoring on planted items, not transfer, so no rewording proposed) attached from agent-trace-integrity; statement unchanged
 - 2026-11-16 f-b43: 2611-02566 line marked the case to avoid (verifier b43, log 6240): defects mined from history and hits judged by a model are not planted items scored exactly; statement unchanged
+- 2026-11-16 b52: plant-convention-classify-by-code (technique) attached; statement unchanged
+- 2026-11-16 b52: evidence attached from Foresight-SWE; statement unchanged

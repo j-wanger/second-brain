@@ -23,3 +23,4 @@ A writer building new notes reads the raw records, not its own earlier summaries
 - 2026-11-16 b20: refined with How Compaction Works in Pi; statement unchanged
 - 2026-11-16 b32: refined with the Meta-Harness repo; statement unchanged
 - 2026-11-16 b43: evidence attached from When Do Summaries Become Instructions?; statement unchanged
+- 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged

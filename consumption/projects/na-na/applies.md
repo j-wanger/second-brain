@@ -596,3 +596,16 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - replay-claim-then-strip: seat and T: replay claimed failing tests at the base implementation and strip or flag the ones that do not behave as claimed; grade 'does this test fail' through a runner, not the script's exit code (from Scrouting).
 - investigate-only-scout-handoff: B gene 'scout handoff at start' (ranked files, one failing repro, dead ends, under about 4 KB) vs absent; expect a small, possibly negative effect (from Scrouting).
 - enforce-advice-at-action-points: B gene: a fixed message on a deterministic event (same command twice, 7 steps in validation, submit with no test run since the last edit); run the fixed-message arm first (from LivePlan).
+- revise-self-tests-or-code: candidate one-sentence failure-prompt gene telling the builder its own tests may be wrong; matched failures argue for keeping a separate tester
+- abstain-when-unsupported: escalation channel for the B builder when a tester's test conflicts with intent; try the policy-file gene first and score on holdout outcome, not escalation rate
+- refine-to-green-overfits: a tester agent that only re-runs visible cases would repeat the overfit; have it write new, structurally different cases from the requirement and log the dev-versus-held-out gap per generation
+- holdout-matches-the-claim: pair each T and B pass metric with a measure hardcoding would collapse; first look for hardcoding in existing outputs before building it
+- state-precedence-between-instruction-files: B gene 'doc/code precedence sentence' at start; needs planted-conflict fixtures in both directions (stale doc, legacy code) and the two halves of the sentence split
+- skill-card-with-maintenance-surface: B gene 'repo-skill card per module at start' naming what else a change must touch (tests, docs, exports), tested against absent
+- build-on-what-the-workspace-holds: name the reuse target by path in the local slice the builder edits; a pointer to an analogous sibling module is weak
+- verbal-reflection-on-failure: B gene 'failure memory after a failed test run' with alleles absent, raw transcript, digest; a lesson allele must beat the raw transcript before promotion
+- memory-timing-schedule: B gene 'tester feedback delivery' with exposures on request (recv) and after an event (harness injects after each edit or test run)
+- list-unnamed-inputs-prompt: context gene 'proactive prompt' at start for B and T, measured on the pinned models since its effect flips by model
+- named-failing-tests-beat-bare-bit: B gene 'failure feedback after event' with levels absent, bare bit, failing test names from the tester (never the holdout); score regressions too
+- test-change-is-its-own-reviewed-commit: a deterministic harness check that refuses a builder run editing tests the tester gave, with the rule sentence as a gene
+- advisor-call-gain-at-lower-cost: B gene 'advisor call' with exposures on request versus at start (a required first consult), since weak builders may not escalate on their own

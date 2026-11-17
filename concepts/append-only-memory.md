@@ -44,3 +44,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-16 m-b39: restored 1 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
 - 2026-11-16 b50: refined with ReasoningBank (counted line); statement unchanged
+- 2026-11-16 b52: evidence attached from Skill Dreaming; statement unchanged
