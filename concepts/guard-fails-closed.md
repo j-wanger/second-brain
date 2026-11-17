@@ -85,6 +85,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/FailproofAI__failproofai.md: hook evaluation denies when the evaluator daemon is unreachable or its protocol mismatches, but prompt submission only instructs, so the agent that could fix the guard is not locked out (unmeasured)
 - bound: sources/repos/GitGuardian__ggshield.md: ggshield's agent hook allows the action when it cannot scan (no token, server down) and warns through the agent, since agents read a non-zero exit as a block and the user never learns scanning broke (unmeasured)
 - sources/repos/HKUDS__nanobot.md: nanobot's rule: a configured shell sandbox backend that cannot start must fail, not run the command without isolation (unmeasured)
+- sources/repos/Infini-AI-Lab__hermit.md: Hermit's preflight checklist tool holds per-action prerequisites in code and resolves every failure mode, such as unparseable facts or an unknown action, to NO-GO (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -259,3 +260,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b93: refined, Implementations line from the failproofai repo study
 - 2026-11-17 b94: bound from the ggshield AI-hook repo note; statement unchanged
 - 2026-11-17 b94: refined with the nanobot repo note; statement unchanged
+- 2026-11-17 b96: refined with the Hermit repo; statement unchanged

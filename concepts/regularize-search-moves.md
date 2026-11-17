@@ -25,6 +25,7 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - notes/items/gh-moonriver0922-dsai6707-pace.md: PACE drops a prompt only if a no-costlier one shares 8+ scored samples with it and beats it on a paired bootstrap lower bound; other pairs stay undecided; held-out gain not significant
 - notes/items/arxiv-org-abs-2511-12884.md: since context files grow by accretion, give the search a mutation operator that deletes a section beside additions (unmeasured)
 - notes/items/arxiv-org-abs-2604-19821.md: JTPRO merges each draft into the best instructions with a model that never deletes a rule unless contradicted, a growing playbook (the case to avoid; unmeasured)
+- sources/repos/Infini-AI-Lab__hermit.md: Hermit's Harness² splits editing into a session for how the agent works and one for what a practitioner knows, and keeps benchmark, grader and score words out of editor prompts (unmeasured)
 
 ## History
 - 2026-11-16 b21: created from RRSI; no idea held constraining a search's moves to keep out-of-distribution gains; hub self-improvement-stalls (noise reported as a gain)
@@ -59,3 +60,4 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-17 b70: refined with Agent READMEs; statement unchanged
 - 2026-11-17 b70: refined with JTPRO; statement unchanged
 - 2026-11-17 b90: reflection-inflates-prompts and plateau-gate-off-collapsed (evidence+), reflection-cap-hurt (evidence-) attached; statement unchanged, no rewording proposed since the cap result sits inside the repo's own seed noise
+- 2026-11-17 b96: refined with the Hermit repo; statement unchanged

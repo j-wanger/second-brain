@@ -60,6 +60,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/Ark0N__Codeman.md: a long skill tells the agent to run the fast path in section 1 and stop, since reading later sections to be thorough turns a ten-second run into minutes (unmeasured)
 - sources/repos/DataDog__dd-trace-js.md: the per-harness instruction file is a one-line pointer to a shared AGENTS.md that routes task types to skills, one skill set symlinked for several harnesses (unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: agent mail lives in a per-project Git archive and is pulled on demand through read-only resources and inbox tools, not held in context (unmeasured)
+- sources/repos/Infini-AI-Lab__hermit.md: Hermit's learner assumes agents given an optional channel back to memory will mostly never use it, so the pushed briefing must carry the load alone (unmeasured)
+- sources/repos/JinyiHan99__Skill-Use-Bench.md: both harnesses expose only each skill's name and description, and the model must read the skill file itself, so discovery is measured with execution
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -138,3 +140,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b88: refined with the Codeman repo; statement unchanged
 - 2026-11-17 b91: Implementations line from dd-trace-js
 - 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged
+- 2026-11-17 b96: refined with the Hermit repo; statement unchanged
+- 2026-11-17 b96: refined with the Skill-Use-Bench repo; statement unchanged

@@ -32,6 +32,7 @@ Report a result per question or task class, not as one combined score. Weights a
 - notes/items/gh-winnin-farol.md: farol sums hand-set weights as 100 x (1 - product(1 - w)), combined as if independent; the note refuses such a score at a gate as added noise (unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: an operator health score folds five agent behaviour metrics into one weighted number (30%, 25%, 15% each), renormalising when a metric has no evidence (the case to avoid)
 - sources/repos/FoundryHQ-AI__swe-prbench.md: SWE-PRBench ranks review models by one overall score of hand-set weights, recall 0.4 and precision 0.25 down to a 0.10 excess-plausible penalty (the case to avoid, unmeasured)
+- sources/repos/JinyiHan99__Skill-Use-Bench.md: an evaluator weights outcome, adherence and process 0.30, 0.50 and 0.20 and passes at 0.70 total with adherence at least 0.6, its default judge keyword matching (the case to avoid)
 
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
@@ -82,3 +83,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-17 b85: refined with farol; statement unchanged
 - 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged
 - 2026-11-17 b94: refined with the SWE-PRBench repo note; statement unchanged
+- 2026-11-17 b96: refined with the Skill-Use-Bench repo (case to avoid); statement unchanged

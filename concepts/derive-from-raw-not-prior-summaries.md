@@ -15,6 +15,7 @@ A writer building new notes reads the raw records, not its own earlier summaries
 - notes/items/arxiv-org-abs-2605-12978.md: memory-collapse study: letting old abstractions condition new ones cut the score 20 points against a writer that saw only raw trajectories
 - notes/items/earendil-com-posts-compaction-in-pi.md: each compaction passes the previous summary into the next summarization, with thinking dropped and tool results cut to 2000 characters (the case to avoid)
 - notes/items/gh-stanford-iris-lab-meta-harness.md: the harness optimizer greps every prior candidate's code, scores and full execution traces as files, not a score or summary
+- sources/repos/JetBrains-Research__the-complexity-trap.md: its LLM-Summary condenses the oldest 21 turns into a checkpoint conditioned on the previous checkpoint and keeps only the latest, a summary built on a summary (the case to avoid; unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the memory-collapse study as a child of derived-knowledge-checkable-against-origin
@@ -26,3 +27,4 @@ A writer building new notes reads the raw records, not its own earlier summaries
 - 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged
 - 2026-11-16 f-b52: lesson-did-not-beat-transcript detached (verifier b52, log 7865): one summary of a raw record says nothing about summaries of summaries; statement unchanged
 - 2026-11-17 b81: never-compact-a-compaction (technique) attached from CliffCompaction; statement unchanged
+- 2026-11-17 b96: refined with the complexity-trap repo (case to avoid); statement unchanged

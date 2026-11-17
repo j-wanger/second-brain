@@ -46,6 +46,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - sources/repos/BerriAI__litellm.md: each classifier preset keeps its worked examples in full, since a reported accuracy describes that exact text; tuning one preset must not edit another (unmeasured)
 - sources/repos/EveryInc__compound-engineering-plugin.md: a run's model identity counts as verified only by a serving-side receipt, never the request parameters or the model's own text; outputs without one are labelled requested-but-unverified (unmeasured)
 - sources/repos/FailproofAI__failproofai.md: every audit run stores the exact agent-contract snapshot it judged against, so editing the contract never rewrites the basis of earlier findings (unmeasured)
+- sources/repos/JinyiHan99__Skill-Use-Bench.md: the runner image disables the harness's bundled skills so they cannot enter the trace and confound a single-skill measurement
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -154,3 +155,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b89: Implementations line from the litellm repo note
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b93: refined, Implementations line from the failproofai repo study
+- 2026-11-17 b96: refined with the Skill-Use-Bench repo; statement unchanged

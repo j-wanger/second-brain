@@ -21,6 +21,7 @@ When the information an agent needs was never given or the request is ambiguous,
 - remind-holder-of-stalled-work
 - same-model-swarms-fail-together
 - scope-permission-wording
+- serve-a-working-default
 - share-full-traces-between-agents
 - single-writer-agents
 - surface-unstated-cases-before-done

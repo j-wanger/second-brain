@@ -11,6 +11,7 @@ Replace every tool observation older than the last few turns with a one-line stu
 - notes/items/arxiv-org-abs-2508-21433.md: SWE-agent LastNObservations, about 50 deterministic lines; M=10 chosen by ablation
 - notes/items/gh-jetbrains-research-the-complexity-trap.md: LastNObservations in history_processors.py, upstream SWE-agent code; tags can force-keep or force-drop one output; n: 10
 - notes/items/gh-swe-agent-swe-agent.md: LastNObservations never removes the first observation; tags force keep or remove; elision breaks prompt caching
+- sources/repos/JetBrains-Research__the-complexity-trap.md: LastNObservations keeps the last 10 observations, replaces older ones with an omitted-line count, never removes the first; polling keeps the cache prefix
 
 ## History
 - 2026-11-16 b49: created from SWE-agent
@@ -18,3 +19,4 @@ Replace every tool observation older than the last few turns with a one-line stu
 - 2026-11-16 b53: Sources line from the Complexity Trap repo
 - 2026-11-16 f-m-b47: 2405-15793 Sources line keeps its window of the last five and the ablation figures (verifier m-b47, log 7537): the merge widened the statement and dropped the source's only number
 - 2026-11-16 b60: Sources line from the SWE-agent repo study; statement unchanged
+- 2026-11-17 b96: Sources line from the complexity-trap repo

@@ -55,6 +55,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/AltSlate-Labs__cascade-blindspot.md: the cascade-blindspot paper argues any metric computed through the verifier inherits its blind spot, so only a small periodic gold-labelled audit sees how often it passes wrong work (unmeasured as a claim)
 - sources/repos/Arize-ai__phoenix.md: an agent-interface benchmark runs every agent on the same image and verifiers but does not verify that the grader rejects incorrect answers (the case to avoid, stated in its README)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: maker and checker are always different loops; the verify loop defaults to reject, reproduces the proof itself and reads test results from the CI platform, not the builder (unmeasured)
+- sources/repos/Infini-AI-Lab__hermit.md: Hermit's verifier-delegate pattern hands a late decision to a sub-agent that never saw the host's reasoning; it re-derives it from raw material and answers in one parseable line (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -220,3 +221,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b88: refined with the Phoenix repo; statement unchanged
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
 - 2026-11-17 f-b84: plan-critic-helped-only-when-stronger and cross-model-review-direction-pass-rates also attached as evidence- (verifier b84, logs 12796, 12810): an independent checker helped only when stronger and hurt a stronger writer; statement unchanged, since it says who should judge, not that any independent judge helps
+- 2026-11-17 b96: refined with the Hermit repo; statement unchanged
