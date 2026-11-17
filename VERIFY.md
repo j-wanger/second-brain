@@ -18,7 +18,7 @@ For every log line with action `new`, `refine`, `partial`, `attach` or `merge`, 
   - `use`: the right item was checked, but the agent decided wrongly (for example `new` where it should refine).
   - `kind`: the item is the wrong kind (a finding or technique stored as an idea, or the reverse).
   - `support`: the source does not support what was written.
-  - `placement`: wrong hub or parent.
+  - `placement`: wrong hub or parent, or a technique's measured result kept on its Sources line instead of its own finding (PROCESS step 3, `attach`).
   - `wording`: a refine changed more than it needed to, or a signed-off statement was reworded without a correction.
   - `layer`: project-specific content in the brain layer.
   - `extraction`: from b7 on, the extractor (`extract/<B>/`) left out or misstated what the resolver needed, so the resolver never saw it.
