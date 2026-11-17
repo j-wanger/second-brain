@@ -43,3 +43,4 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - 2026-11-16 b54: hoard-working-examples (technique) attached from Willison's agentic engineering patterns; statement unchanged
 - 2026-11-16 b55: refined, Implementations line from NL2Contract
 - 2026-11-16 b57: refined with OpenSpec; statement unchanged
+- 2026-11-16 f-b52: local-precedent-count-drove-adoption and open-repos-followed-local-precedent changed to evidence- and agents-shared-defaults-without-precedent dropped (verifier b52, logs 7854, 7859, 7860); rewording proposed; statement unchanged pending sign-off

@@ -108,3 +108,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 f-b48: refined with Uber's flaky-test overhaul (stated lesson, unmeasured), replacing the dropped finding informative-flake-tickets-reversed-growth (verifier b48, log 7201); statement unchanged
 - 2026-11-16 b55: refined, Implementations line from AdverTest
 - 2026-11-16 b56: refined with the evolved-grader paper; statement unchanged
+- 2026-11-16 f-b54: diff-scoped-mutation-loop dropped into survivor-list-in-test-prompt (verifier b54, log 8105); statement unchanged

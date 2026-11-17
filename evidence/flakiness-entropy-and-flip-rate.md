@@ -3,6 +3,7 @@ name: Score flakiness by pass-rate entropy and flip rate within a version
 kind: technique
 attached_to:
   - {to: grader-surfaces-uncertainty, as: technique}
+  - {to: fix-the-flaky-head, as: technique}
 ---
 Within a version (unchanged code, data and config), score each test by its pass-rate entropy and its flip rate between consecutive runs; average across versions and rank tests by the score to choose what to fix.
 
@@ -11,3 +12,4 @@ Within a version (unchanged code, data and config), score each test by its pass-
 
 ## History
 - 2026-11-16 b15: created from Apple's flaky-test ranking paper
+- 2026-11-16 f-b51: attached to fix-the-flaky-head as technique (verifier b51, log 7773): ranking tests by the score to choose fixes is how that idea is carried out

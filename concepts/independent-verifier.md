@@ -16,9 +16,9 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/arxiv-org-abs-2604-19049.md: Refute-or-Promote: an advocate track argues each model-found bug is real while adversarial tracks in fresh contexts try to kill it; it survives only with no code-grounded refutation
 - notes/items/arxiv-org-abs-2607-26777.md: CodeSpec's checks come from the same model and instruction as the builder, so they share its blind spots, and only a prompt line stops the builder weakening them (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2611-01181.md: Foresight-SWE: models fix named defects far more often than they notice them, so the note infers giving identification to a separate tester that names concrete edge cases (inferred)
-- notes/items/cognition-com-blog-multi-agents-working.md: a reviewer sees the code without the spec and a test designer the spec without the code; both remove context to stop shared assumptions (the note's inference)
+- notes/items/cognition-com-blog-multi-agents-working.md: Devin Review starts with a clean context and reads only the diff, rebuilding other context from the code
 - notes/items/gh-skylenage-ai-swe-ci.md: SWE-CI tdd mode grades pytest on the programmer's copied-out code with its tests, so an agent that weakens a test raises its score (the case to avoid; inferred from code)
-- notes/items/gh-sisyphuslabs-dori-superagent.md: the only merit check is one model reviewer with a CLEAR/BLOCK line and self-assigned severity, its pass-wrong-work rate never measured (the case to avoid)
+- notes/items/gh-sisyphuslabs-dori-superagent.md: the only merit check is one model reviewer with a CLEAR/BLOCK line and self-assigned severity, so the gate is only as strong as that prompt (the case to avoid)
 - notes/items/gh-wanshuiyin-auto-claude-code-research-in-sleep.md: the executor may judge execution facts (exit code, file, counter); merit only another model family may judge (no controlled evaluation)
 - notes/items/github-blog-changelog-2026-03-18-configure-copilot-coding-agents-validation-tool.md: the requester cannot approve the pull request and the agent cannot approve, merge or mark ready; pre-handoff checks are early feedback, not the gate
 - notes/items/arxiv-org-abs-2602-07900.md: the authors conclude agent self-testing is a model-dependent process style; better oracles and sharper validation signals matter more than more tests
@@ -26,6 +26,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/gh-github-spec-kit.md: requirement-quality checklists the authoring agent may not tick itself; only a reviewer can (unmeasured)
 - notes/items/gh-github-spec-kit.md: analyze, checklist and converge gates are prompts to the same model that wrote the work, and its coverage number is computed by the model, not code (the case to avoid)
 - notes/items/anthropic-com-engineering-claude-code-best-practices.md: a fresh reviewer helps because it has not seen the reasoning, which differs from delegating to get a better answer (vendor judgement, unmeasured)
+- notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: the guide's one anti-pattern: do not file pull requests with agent code you have not reviewed yourself (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -159,3 +160,6 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b57: refined with Spec Kit; statement unchanged
 - 2026-11-16 b57: refined with Spec Kit; statement unchanged
 - 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
+- 2026-11-16 f-b52: Cognition line cut to the source's own fact (verifier b52, log 7938): the test-designer half described a project design; statement unchanged
+- 2026-11-16 f-b54: refined with Willison's agentic engineering guide (verifier b54, missed item at log 8099): lines past the first 8 are uncounted, so the cap did not block it; statement unchanged
+- 2026-11-16 f-fix-b51: dori line no longer claims the reviewer's error rate was never measured, which the note does not say (verifier fix-b51, log 8194); statement unchanged

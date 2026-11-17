@@ -32,7 +32,7 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/doi-org-10-1145-3302424-3303970.md: skipping merge CI for file-disjoint changes is sound only with a hermetic target graph; when tests read the live repository, disjoint files do not mean independent results (unmeasured)
 - notes/items/gh-changesets-changesets.md: changesets: each contributor writes one uniquely named change file instead of a shared changelog; one later step reads all files, writes the shared outputs and deletes them
 - notes/items/gh-clash-sh-clash.md: clash study: a clean textual merge says nothing about semantic breakage, so CI on the merged result still decides (unmeasured)
-- notes/items/arxiv-org-abs-2611-00314.md: ParallACT: when two agents' requests touch one module, one ordered handoff beat every parallel channel; the note infers serializing such lanes over a lane-to-lane channel
+- notes/items/arxiv-org-abs-2611-00314.md: ParallACT: serialize tasks that touch one module rather than add a channel between agents (inferred)
 - notes/items/gh-renovatebot-renovate.md: the docs warn that two separately tested updates merged one after another can break the base branch, untested together (docs warning, unmeasured)
 - notes/items/gh-tillmeier-claude-code-guardrails.md: a chained git add -A && git commit in a shared checkout swept a parallel session's work into a commit (an observed incident, unmeasured)
 
@@ -66,3 +66,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 b52: refined with ParallACT; sequential-handoff-beat-parallel-channels attached; statement unchanged
 - 2026-11-16 f-b47: refined with Renovate (verifier b47, log 6953: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b47: refined with claude-code-guardrails (verifier b47, missed item: the git add -A incident); statement unchanged
+- 2026-11-16 f-b52: ParallACT line cut to the inferred remedy in general words (verifier b52, log 7884): the measured result is sequential-handoff-beat-parallel-channels, and 'lanes' is a project term; statement unchanged

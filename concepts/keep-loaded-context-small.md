@@ -38,6 +38,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/anthropic-com-engineering-claude-code-best-practices.md: write into the instructions file only what fails two questions: could the agent find it by reading the code, and would it actually look? (vendor judgement, unmeasured)
 - notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: treats context as a finite attention budget because recall worsens as tokens grow, and aims for the smallest set of high-signal tokens (guidance, no evaluation of its own)
 - bound: notes/items/arxiv-org-abs-2510-05381.md: on strong closed models pure length cost little accuracy, so cutting rule text for length alone buys little; the bigger loss after compaction is dropped text (inferred)
+- notes/items/gh-the-pr-agent-pr-agent.md: PR-Agent extends each diff hunk upward to the enclosing function or class signature from the hunk header, at most 10 extra lines, with no parser (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -132,3 +133,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
 - 2026-11-16 b58: refined with Anthropic's context engineering post; statement unchanged
 - 2026-11-16 b58: bound added from the context-length paper note; length-alone-hurt-open-models (evidence+) and closed-models-small-length-penalty (evidence-) attached; statement unchanged
+- 2026-11-16 f-b53: prune-tools-when-cache-idle dropped into prune-unused-tools-with-reaudit (verifier b53, log 8002); statement unchanged
+- 2026-11-16 f-b54: refined with PR-Agent's dynamic hunk context, moved from hunk-to-enclosing-function-context (verifier b54, log 8081); statement unchanged
+- 2026-11-16 f-b54: bigger-prompt-lost-passes dropped (verifier b54, log 8165): a one-shot prompt result whose ablation shows added parts helping; statement unchanged

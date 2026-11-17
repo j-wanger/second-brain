@@ -34,3 +34,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-16 b51: handoff-view-failure-modes (evidence+) attached from Handoff Debt; statement unchanged
 - 2026-11-16 b51: trajectory-summary-hurt-monitor (evidence+) attached from Fail-Fast, Restart-Smart; statement unchanged
 - 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged
+- 2026-11-16 f-b52: failure-memory-arms-on-retry moved to verbal-reflection-on-failure (verifier b52, log 7864): retry memory, not retrieval; statement unchanged

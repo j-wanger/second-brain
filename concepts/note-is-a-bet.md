@@ -22,7 +22,7 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - bound: notes/items/arxiv-org-abs-2610-11007.md: transcripts show compliance and harm of loaded rules but never their gain; deleting the most-ignored rule is blind to value; retire by measured gain (theory)
 - notes/items/gh-mem0ai-mem0.md: "when in doubt, extract" suits recall benchmarks where a miss costs more than noise, not context an agent is shaped by (the case to avoid, inferred)
 - notes/items/arxiv-org-abs-2305-16291.md: a rewritten skill keeps its name, old versions pile up on disk, and nothing removes bad skills (the case to avoid)
-- notes/items/gh-sisyphuslabs-dori-superagent.md: each lesson carries an outcome mark (pending, helped, no-effect, harmful, encoded), set by hand; up to 8 newest pending or helped lessons go above the next brief
+- notes/items/gh-sisyphuslabs-dori-superagent.md: each lesson carries an outcome mark (pending, helped, no-effect, harmful, encoded), set by hand (inferred); up to 8 newest pending or helped lessons go above the next brief
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -59,3 +59,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-16 b49: Implementations line from Voyager; statement unchanged
 - 2026-11-16 b52: evidence attached from Skill Dreaming; statement unchanged
 - 2026-11-16 f-b47: refined with dori-superagent (verifier b47, log 6995: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-fix-b51: the note's hedge restored on the dori line, 'set by hand (inferred)' (verifier fix-b51, log 8192); statement unchanged

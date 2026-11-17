@@ -9,7 +9,7 @@ On 100 instances with one 30B model, running impacted tests after the first edit
 
 ## Sources
 - notes/items/arxiv-org-abs-2603-17973.md: TDAD Table 4, Qwen3-Coder 30B, SWE-bench Verified; no significance tests; the arm also had a file-to-test map, so map and feedback loop are confounded
-- notes/items/arxiv-org-abs-2603-17973.md: a second phase (25 instances, Qwen3.5-35B, OpenCode) moved resolution 24% to 32% with regression 0% in both arms
 
 ## History
 - 2026-11-16 b51: created from TDAD
+- 2026-11-16 f-b51: Phase 2 Sources line removed (verifier b51, log 7650): resolution rose and regression was 0% in both arms, so it does not support this statement; logged as none

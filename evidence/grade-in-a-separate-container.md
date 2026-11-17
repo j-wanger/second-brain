@@ -14,7 +14,6 @@ Upload the grading tests only after the agent stops. Grade in a fresh container 
 - notes/items/arxiv-org-abs-2603-11337.md: hash-locking an evaluator still run in the workspace leaves hash-preserving manipulation; not mounting it is stronger (unmeasured)
 - notes/items/gh-bugyal-skeptic.md: solution applied first, tests copied in after, so it cannot see or edit them
 - notes/items/gh-scaleapi-swe-bench-pro-os.md: only the diff, applied to a pristine image; names shimmed binaries and planted hooks
-- notes/items/gh-skylenage-ai-swe-ci.md: SWE-CI runs architect, programmer and grader each in a fresh container, copying files with docker cp
 
 - notes/items/martinfowler-com-articles-are-harnesses-worth-the-cost-html.md: 178 acceptance checks with their own fixtures run after the agent stops and are never seen by it; each run starts from a fresh container and agent home
 
@@ -27,3 +26,4 @@ Upload the grading tests only after the agent stops. Grade in a fresh container 
 - 2026-11-16 b23: Sources line from SWE-bench Pro; EvilGenie and one other gloss shortened for room; statement unchanged
 - 2026-11-16 b53: Sources line from the SWE-CI repo
 - 2026-11-16 b54: gained a Sources line from Are Harnesses Worth the Cost?
+- 2026-11-16 f-b53: SWE-CI Sources line removed (verifier b53, log 8065): its tdd mode grades the agent's own returned tests, the case this technique avoids

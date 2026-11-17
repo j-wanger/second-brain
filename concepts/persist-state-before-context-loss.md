@@ -75,3 +75,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 b51: refined with SLUMP; commitments-store-recovered-faithfulness (evidence+) and commitments-brief-from-external-store (technique) attached; statement unchanged
 - 2026-11-16 b57: refined with Superpowers; statement unchanged
 - 2026-11-16 b58: refined with Anthropic's context engineering post; statement unchanged
+- 2026-11-16 f-b51: ProjectGuard Implementations line removed (verifier b51, log 7637): the technique commitments-brief-from-external-store already carries it here; statement unchanged

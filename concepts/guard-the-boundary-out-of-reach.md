@@ -162,3 +162,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 f-b47: refined with Talisman (--no-verify) (verifier b47, log 7008: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b47: refined with the Copilot validation-tools changelog (verifier b47, log 7060: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b47: refined with Talisman (verifier b47, log 7009: worktree hook coverage, unverified, held here instead of a Sources line on worktree-hook-never-runs); statement unchanged
+- 2026-11-16 f-fix-b51: marked-section-in-shared-hook dropped (verifier fix-b51; verifier b47, log 6944): not clobbering shared hooks is not an unskippable check before an irreversible action; statement unchanged

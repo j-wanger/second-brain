@@ -42,6 +42,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/kiro-dev-docs-specs-concepts.md: Kiro's docs warn that generated property tests are not proof: a weak property can pass while the behaviour is still wrong (unmeasured)
 - notes/items/preview-aclanthology-org-ingest-acl-2026-findings-acl-683.md: LLM-written property tests often run but assert too little (type checks, "sorted" without "permutation"), so PROBE makes test strength the target, not tests that execute (unmeasured motive)
 - notes/items/preview-aclanthology-org-ingest-acl-2026-findings-acl-683.md: nothing checks that an adversary's wrong version is really wrong; an equivalent survivor would push toward a property the real code also fails, so re-running on correct code is the guard (inferred, unmeasured)
+- notes/items/gh-tillmeier-claude-code-guardrails.md: each new test was run against the old code first and failed on its intended assertion, a one-sided check this idea says overrates a suite (the case to avoid)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -191,3 +192,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b56: refined with ast-grep; statement unchanged
 - 2026-11-16 b57: refined with Kiro specs docs; statement unchanged
 - 2026-11-16 b58: refined with PROBE (property-based testing); adversary-raised-property-mutation-score and adversary-ablation-cost-points (evidence+) attached; statement unchanged
+- 2026-11-16 f-b54: red-green-phrase dropped into test-admission-gate (verifier b54, log 8093): fail-first is the weak check this idea warns overrates a checker; statement unchanged
+- 2026-11-16 f-b54: crash-kills-hid-stripped-body (evidence-) attached, split from implicit-kills-without-asserts (verifier b54, log 8158); statement unchanged
+- 2026-11-16 f-fix-b51: claude-code-guardrails line marked as the case to avoid (verifier fix-b51, log 8203): failing the unfixed state alone is the one-sided check the statement warns about; statement unchanged

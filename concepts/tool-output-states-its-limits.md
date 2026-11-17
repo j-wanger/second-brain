@@ -26,6 +26,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - notes/items/gh-trufflesecurity-trufflehog.md: auto mode forces HEAD..HEAD, so at push time it scans only the index, not the pushed commits, and its pass does not say so (read in code)
 - notes/items/gh-ast-grep-ast-grep.md: agents often write malformed structural patterns, so a pattern error must be recorded as a tool failure, not as no match (the note's inference)
 - notes/items/gh-zhen-bo-smell-check.md: an audit skill labels every finding's evidence rank (mechanical, semantic or estimate), so counted facts stay apart from judgment calls (no evaluation of the skill exists)
+- notes/items/gh-trufflesecurity-trufflehog.md: auto mode forces HEAD..HEAD, so at push time it scans only the index, not the pushed commits (read in code); that its pass does not say so is inferred
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -49,3 +50,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-16 f-m-b47b: lines reordered to fit the cap with every uncounted line at 30 words or fewer (verifier m-b47b; the df40e62 shortest-first reorder had no log or History line): the founding 2610-32110 formatter line counted again, with the +2 count line in the first 8; 2610-32110 verifier, antfu and TruffleHog placed after it; text unchanged
 - 2026-11-16 b56: refined with ast-grep; statement unchanged
 - 2026-11-16 b57: refined with smell-check; statement unchanged
+- 2026-11-16 f-fix-b51: TruffleHog line marks 'its pass does not say so' as inferred (verifier fix-b51, log 8206); statement unchanged

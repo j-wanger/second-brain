@@ -50,3 +50,4 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - 2026-11-16 b52: refined with Skill Dreaming; skill-merge-operations and skill-update-strategy-ablation attached; statement unchanged
 - 2026-11-16 b53: refined with MemTrace; statement unchanged
 - 2026-11-16 b56: refined with the spec-driven development study; statement unchanged
+- 2026-11-16 f-b52: code-wins-sentence-fixed-stale-docs (evidence-) attached (verifier b52, log 7842); rewording proposed; statement unchanged pending sign-off

@@ -28,6 +28,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - notes/items/arxiv-org-abs-2608-25202.md: a spec's gain may come from the human stating intent, not the agent reading it; the proposed arms are spec given, spec written but withheld, and no spec (untested)
 - notes/items/gh-fallow-rs-fallow.md: a tool's agent install writes instruction files, skills, a tool server and hooks; inside a controlled run that is uncontrolled context that would contaminate an arm comparison (unmeasured)
 - notes/items/kiro-dev-docs-specs-concepts.md: when comparing two formats of the same input, both must hold the same facts, or any gain comes from the facts rather than the format (the note's judgment, unmeasured)
+- notes/items/docker-com-blog-why-microvms-the-architecture-behind-docker-sandboxes.md: a reused sandbox carries packages and history into the next candidate, so each graded run needs a fresh sandbox or the cells are not independent (the note's reasoning, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -119,3 +120,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 b56: refined with the spec-driven development study; statement unchanged
 - 2026-11-16 b57: refined with fallow; statement unchanged
 - 2026-11-16 b57: refined with Kiro specs docs; statement unchanged
+- 2026-11-16 f-b54: refined with the Docker Sandboxes note on independent trials, moved from same-sandbox-for-every-harness (verifier b54, log 8139); statement unchanged

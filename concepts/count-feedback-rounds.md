@@ -13,7 +13,6 @@ Score how many correction rounds an agent needs before it succeeds (first try, w
 
 ## Implementations
 - notes/items/arxiv-org-abs-2603-23231.md: PERMA runs the agent against a simulated user that corrects it or stops, capped at 10 turns, and reports success at turn 1 and by turn 2
-- notes/items/arxiv-org-abs-2607-02436.md: an app-build study scores each criterion by whether it works first try or after one symptom-only corrective prompt, since run totals hide first-try reliability
 
 ## History
 - 2026-11-15 b2: created from PERMA
@@ -24,3 +23,4 @@ Score how many correction rounds an agent needs before it succeeds (first try, w
 - 2026-11-16 b44: slow-lanes-had-more-build-starts (evidence+) attached from the Meta code review note; statement unchanged
 - 2026-11-16 b51: refined with the reasoning-effort study; higher-effort-raised-first-try-perfect, mean-score-hid-first-try-gain (evidence+) and first-try-repair-rubric (technique) attached; statement unchanged
 - 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged
+- 2026-11-16 f-b51: app-build study Implementations line removed (verifier b51, log 7718): the technique first-try-repair-rubric already carries it; statement unchanged

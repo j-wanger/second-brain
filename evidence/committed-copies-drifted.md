@@ -9,8 +9,8 @@ Two committed copies of one hook script drifted apart, and a bug fix landed in t
 ## Sources
 - notes/items/gh-blader-taskmaster.md: verified by diff in one repo; the note calls it a small case
 
-- notes/items/gh-openhands-software-agent-sdk.md: a TypeScript client mirroring the Python stuck detector has drifted thresholds (4 and 4 against 3 and 3)
 
 ## History
 - 2026-11-16 b14: created from Taskmaster
 - 2026-11-16 b54: gained a Sources line from the OpenHands Software Agent SDK
+- 2026-11-16 f-b54: OpenHands Sources line removed (verifier b54, log 8149): mirrored thresholds are a different drift; stored as mirrored-detector-thresholds-drifted

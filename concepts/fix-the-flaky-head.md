@@ -19,9 +19,7 @@ Flaky failures concentrate in a few tests. Rank tests by how often they flip and
 - notes/items/uber-com-blog-flaky-tests-overhaul.md: flaky tests are skipped in CI except those marked critical, and the coverage lost while a test is disabled is called a deliberate tradeoff
 - notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: a flaky-test budget by count was requested and closed; a count does not scale with suite size (unmeasured)
 - notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: fail runs on flaky tests only as a later ratchet, once the recorded flakes are fixed (the note's proposal)
-- notes/items/2020-icse-conferences-org-details-icse-2020-software-engineering-in-practice-2-m.md: Apple scores flakiness per test over time with a confidence, to rank what to fix and spot trend changes; the useful output is a ranked worst-first list for one fix lane, not zero
 - notes/items/2020-icse-conferences-org-details-icse-2020-software-engineering-in-practice-2-m.md: rank by flaked-version counts with the denominator shown rather than a fixed flip-rate threshold, which moved 21% between folds (the note's proposal)
-- notes/items/2020-icse-conferences-org-details-icse-2020-software-engineering-in-practice-2-m.md: the abstract's 44% flakiness cut may come from excluding flaky results, which demotes failures rather than fixing them (the case to avoid, inferred)
 
 ## History
 - 2026-11-16 b39: created from GitHub's flaky-builds post; no idea covered which flaky tests to fix; flaky-head-long-tail, small-ci-flake-long-tail and flake-impact-score-auto-issue attached; bounded by the hidden-race point from the post's comments
@@ -36,3 +34,4 @@ Flaky failures concentrate in a few tests. Rank tests by how often they flip and
 - 2026-11-16 f-b46: statement no longer asserts labelled retries contain the rest (unsigned, minimal rewording), since label-only-flake-list-red-normal is attached as evidence- (verifier b46, log 6734)
 - 2026-11-16 b51: refined with Apple's flaky-test ranking paper (three lines); statement unchanged
 - 2026-11-16 f-b48: DeFlake flake-record line moved to flake-record-keeps-messages (verifier b48, log 7173); statement unchanged
+- 2026-11-16 f-b51: Apple ranking line removed and flakiness-entropy-and-flip-rate (technique) attached instead (verifier b51, logs 7773, 7774): the technique already holds the ranking from this note, and the ranked-list-not-zero framing was the note's application to a project; the 44% speculation line removed (verifier b51, log 7776): the method is unverified and b15 already records it; statement unchanged

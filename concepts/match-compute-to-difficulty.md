@@ -27,3 +27,4 @@ The best way to spend extra inference compute (parallel samples, search against 
 - 2026-11-16 b52: refined with the Cockroach Labs pipeline post; statement unchanged
 - 2026-11-16 b52: evidence attached from Cognition's multi-agents-working post; statement unchanged
 - 2026-11-16 b55: overlaps relation added to coverage-then-selection (new, S*)
+- 2026-11-16 f-b51: small-model-helper-enough dropped (verifier b51, log 7687): a bigger helper model adding little does not vary compute by task difficulty; statement unchanged

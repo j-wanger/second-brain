@@ -1,5 +1,5 @@
 ---
-name: Either half of the state layer alone got nearly all the gain
+name: On one model either half of the state layer got nearly all the gain; on another the mediator carried it
 kind: finding
 attached_to:
   - {to: ablation-ladder, as: evidence+}
@@ -11,3 +11,4 @@ For one model, the state view alone resolved 320, the action mediator alone 321,
 
 ## History
 - 2026-11-16 b54: created from Ledger
+- 2026-11-16 f-b54: renamed (verifier b54, log 8122): for the second model the state view alone added 6 of the 26 tasks

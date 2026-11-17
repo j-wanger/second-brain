@@ -1,5 +1,6 @@
 ---
 name: A prescribed design hurt; self-made varied cases helped within noise
+status: dropped
 kind: finding
 attached_to:
   - {to: refine-to-green-overfits, as: evidence+}
@@ -11,3 +12,4 @@ A builder prompt prescribing a design lowered one task from 29.6 to 7.4; one ask
 
 ## History
 - 2026-11-16 b52: created from AgentSWE
+- 2026-11-16 f-b52: dropped (verifier b52, log 7825): the prescribed-design drop is unrelated to overfitting a given test and the Strategy B gain is within noise; kept as an Implementations line on refine-to-green-overfits

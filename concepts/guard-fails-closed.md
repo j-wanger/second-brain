@@ -44,7 +44,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-rladr-org-reviewer-agent.md: the commit hook fails closed while the stop hook fails open
 - notes/items/gh-ryanalberts-best-of-agent-harnesses-tree-main-skills-rules-to-guards.md: the generated hook fails open on internal error, which the note calls right for a convenience hook and wrong for a gate (the note's judgement)
 - notes/items/gh-thoughtworks-talisman.md: the pre-push hook reads only the first stdin line, so a push of two refs checks one (the case to avoid; read in code)
-- notes/items/gh-tillmeier-claude-code-guardrails.md: a gitleaks hook exited 1, which the host reads as non-blocking, and never blocked anything (an incident, unmeasured; the case to avoid)
+- notes/items/gh-tillmeier-claude-code-guardrails.md: a gitleaks hook exited 1 and never blocked anything (an incident, unmeasured; the case to avoid)
 - notes/items/gh-tillmeier-claude-code-guardrails.md: any list a gate reads is complete or absent; an empty file must not read as clean (unmeasured)
 - notes/items/gh-trufflesecurity-trufflehog.md: with verification off every result is unverified, so a hook filtering to verified and unknown results passes every push in silence (the case to avoid)
 - notes/items/gh-trufflesecurity-trufflehog.md: a hook needing an optional binary either blocks or skips in silence; it should block (the note's claim, unmeasured)
@@ -176,3 +176,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 f-b47: refined with the Copilot validation-tools changelog (verifier b47, log 7063: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b47: refined with tellonce (verifier b47, log 7050: the hook that blocks nothing, logged as a Sources line on replay-real-payloads-through-guard and never written, held here as the case to avoid); statement unchanged
 - 2026-11-16 f-b47: refined with tellonce (verifier b47, log 7051: fail-open on every error, logged on grader-surfaces-uncertainty and never written); statement unchanged
+- 2026-11-16 f-fix-b51: the host exit-code cause removed from the claude-code-guardrails line; the note gives no mechanism (verifier fix-b51, log 8201); statement unchanged

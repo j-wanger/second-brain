@@ -28,6 +28,7 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - notes/items/gh-skylenage-ai-swe-ci.md: SWE-CI's released code defines pylint and maintainability-index scorers that nothing calls, so its 'maintainability' is only a pass-count trajectory (the case to avoid)
 - bound: notes/items/gh-sverweij-dependency-cruiser.md: module structure is a weak proxy for correct behaviour; keep a structural score secondary until a run shows it separates good from bad output (unmeasured)
 - bound: notes/items/gh-kucherenko-jscpd.md: in tests some repetition is deliberate, so a hard zero-duplication rule may push agents toward over-abstracted helpers (inferred, unmeasured)
+- notes/items/gh-sverweij-dependency-cruiser.md: module structure is a weak proxy for correct behaviour; keep a structural score secondary until a run shows it separates good from bad output (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -58,3 +59,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-16 b53: refined with the SWE-CI repo; statement unchanged
 - 2026-11-16 b53: bounded with dependency-cruiser; statement unchanged
 - 2026-11-16 b57: bound from jscpd; statement unchanged
+- 2026-11-16 f-b53: dependency-cruiser line no longer a bound (verifier b53, log 8070): the caution agrees with tracking structure beside the pass rate; human-oracle-wins-maintainability-index hedged from the SWE-CI repo (verifier b53, missed item at log 8055); statement unchanged

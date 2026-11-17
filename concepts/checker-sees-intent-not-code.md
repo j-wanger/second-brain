@@ -83,3 +83,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b57: refined with Spec-Driven PBT; statement unchanged
 - 2026-11-16 b58: refined with Playwright's test agents (two lines: the healer and the journal-built generator); statement unchanged
 - 2026-11-16 b58: refined with PROBE (property-based testing); statement unchanged
+- 2026-11-16 f-b51: intent-tester-raised-skill-pass detached (verifier b51, log 7663): no arm gives a tester the code; statement unchanged

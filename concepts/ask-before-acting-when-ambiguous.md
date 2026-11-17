@@ -39,3 +39,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-16 b52: evidence attached from Foresight-SWE; statement unchanged
 - 2026-11-16 b56: refined with ClarifyCodeBench; findings attached; statement unchanged
 - 2026-11-16 b57: refined with Kiro specs docs; statement unchanged
+- 2026-11-16 f-b52: list-unnamed-inputs-prompt moved to surface-unstated-cases-before-done (verifier b52, log 7891): a self-check prompt, not a question raised; statement unchanged

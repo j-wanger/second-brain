@@ -41,7 +41,6 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 
 - notes/items/arxiv-org-abs-2610-28683.md: of 45 standing corrections at one company, 35 were held as instructions only, 7 partly and 3 by a mechanism (one coder; counts storage form, not repeats; unmeasured)
 - notes/items/arxiv-org-abs-2607-26777.md: CodeSpec compiles a feature plan, which fades as text over a long run, into scripts the builder must pass before it submits
-- notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: 'fighting the weights', an instruction that conflicts with training; repetition and all-caps in a system prompt signal it (unmeasured)
 - notes/items/gh-mksglu-context-mode.md: context-mode's README claims about 98% tool-routing compliance with hooks against about 60% with rules only; no method or sample given (unmeasured)
 - notes/items/gh-nizos-tdd-guard.md: TDD Guard: prompt rules for test-first did not hold, so a hook checks every file edit and blocks it with a reason naming the next step (unmeasured)
 - bound: notes/items/gh-oraios-serena.md: Serena built per-edit diagnostics and then switched them off by default, since intermediate edits often break code on purpose; a check at every edit can be the wrong moment (unmeasured)
@@ -198,3 +197,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b58: refined with the testsmells.org catalogue; statement unchanged
 - 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
 - 2026-11-16 b58: refined with IFScale; statement unchanged
+- 2026-11-16 f-b53: Breunig 'fighting the weights' line moved to the new idea instruction-fights-the-weights (verifier b53, log 7944); statement unchanged
+- 2026-11-16 f-m-b51: validate-examples-against-specs (technique) attached, moved from derived-knowledge-checkable-against-origin (verifier m-b51, log 8338); statement unchanged

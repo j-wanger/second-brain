@@ -24,6 +24,7 @@ An agent that can read private data, reads content an attacker can influence, an
 - notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md: a third-party skill is attacker-influenced content that carries code and instructions that can exfiltrate data, so it is not imported into isolated runs (unmeasured)
 - notes/items/gh-pi-pod-pipod.md: empty egress allowlist with policy drop; each credential mapped only to its hosts (unmeasured)
 - notes/items/anthropic-com-engineering-claude-code-auto-mode.md: a server-side probe scans tool outputs for injection and only adds a warning, a detector rather than a removed leg (unmeasured)
+- notes/items/docker-com-blog-why-microvms-the-architecture-behind-docker-sandboxes.md: Docker Sandboxes send all outbound TCP through a host-side proxy, deny by default with a domain allowlist and a policy log; the default allowlist holds broad wildcards (unmeasured)
 
 ## History
 - 2026-11-16 b6: created from Willison's lethal trifecta post, partial overlap with agent-writable-state-is-attack-surface; no hub's problem fits (closest agent-changes-what-steers-it); proposal untrusted-input-steers-the-agent
@@ -42,3 +43,4 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-16 b23: refined with pipod; Nx line shortened for room, content kept; statement unchanged
 - 2026-11-16 b41: refined with the Claude Code auto mode post; statement unchanged
 - 2026-11-16 b55: overlaps relation added to untrusted-input-cannot-choose-actions (new, design-patterns paper); statement unchanged
+- 2026-11-16 f-b54: refined with Docker Sandboxes' egress proxy, moved from egress-proxy-outside-sandbox (verifier b54, log 8136); statement unchanged

@@ -18,10 +18,10 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - bound: notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md: harness loops suit output that is disposable or a mechanical translation a test can check (ports, performance search, security scans, research), not lasting code (opinion, unmeasured)
 - notes/items/arxiv-org-abs-2607-19653.md: a coverage-selected set serves speed in the inner loop and only the full suite run later is a soundness claim; selection goes blind where coverage cannot see, such as static files
 - +5 more: notes/items/gh-ace-agent-ace.md (retries until it matches ground truth; avoid, unmeasured); notes/items/arxiv-org-abs-2609-35841.md (planter retries fed the hidden verdict, unmeasured); notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md; notes/items/arxiv-org-abs-2507-16459.md; notes/items/arxiv-org-abs-2304-00385.md
-- notes/items/arxiv-org-abs-2606-28430.md: Building to the Test: agents given the acceptance checker in their loop built to the checks, not the request
 - notes/items/arxiv-org-abs-2608-16742.md: TDD-Agent's repository tests are never visible or runnable during work; they grade afterwards in a per-repo container
 - notes/items/arxiv-org-abs-2306-09896.md: one test suite both feeds repair and judges correctness, with no held-out split (the case to avoid)
 - notes/items/arxiv-org-abs-2403-17134.md: RepairAgent's fix tool samples up to 30 variants against the visible tests; with hidden grading this only fits the visible tests (judgement, unmeasured)
+- notes/items/arxiv-org-abs-2610-13361.md: AgentSWE's Strategy B has the builder write its own structurally different cases and run the agent end to end instead of fitting the visible ones (gain within noise)
 
 ## History
 - 2026-11-16 b13: created from the SWE-bench test-overfitting study, as a child of self-correction-needs-external-signal (adds that the signal used to stop the loop cannot also judge it)
@@ -49,3 +49,5 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged
 - 2026-11-16 f-b49: refined with the self-repair paper 2306-09896 (the case to avoid), moved from holdout-matches-the-claim (verifier b49, log 7312); statement unchanged
 - 2026-11-16 b58: refined with RepairAgent; statement unchanged
+- 2026-11-16 f-b51: Building to the Test Implementations line removed (verifier b51, log 7707): in-loop-oracle-displaced-work (evidence+) already carries it; statement unchanged
+- 2026-11-16 f-b52: more-visible-cases-no-better moved to few-visible-examples-for-builders and builder-prompt-priors-moved-scores replaced by an Implementations line for self-written held-out cases (verifier b52, logs 7824, 7825); statement unchanged
