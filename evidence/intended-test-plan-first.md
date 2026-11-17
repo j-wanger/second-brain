@@ -3,6 +3,7 @@ name: Write the list of intended tests before any test code
 kind: technique
 attached_to:
   - {to: checker-sees-intent-not-code, as: technique}
+  - {to: plan-tests-before-test-code, as: technique}
 ---
 Before writing test code, have the model write a JSON list of intended tests, each with a category (normal, boundary, exception, branch, state), inputs, expected value and rationale.
 
@@ -11,3 +12,4 @@ Before writing test code, have the model write a JSON list of intended tests, ea
 
 ## History
 - 2026-11-16 b56: created from ObligBench
+- 2026-11-16 f-b56: also attached to the new plan-tests-before-test-code (verifier b56, log 8629)

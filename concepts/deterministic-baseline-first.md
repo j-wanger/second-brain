@@ -22,6 +22,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/gh-microsoft-codamosa.md: model-written tests enter the population only if the same deterministic ranking as every other test says they improve coverage; the model generates and never judges
 - notes/items/arxiv-org-abs-2602-20478.md: agent-facing doc retrieval by plain substring and trigger-word matching against a hand-kept subsystem dictionary, rare triggers weighted higher, no embeddings; the hand-tuned, overlapping trigger lists are a maintenance cost (unmeasured)
 - notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: a model classifier triggers mid-run steering notes, and its README admits the 'broke the brief' mode fires on unfinished work; no code trigger was compared (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2502-05368.md: Otter has the model write whole test functions, not diffs, and code turns the output into the git diff and fixes imports by rule (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -136,3 +137,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b58: refined with Codified Context; statement unchanged
 - 2026-11-16 f-b53: model-steering-trigger-false-fires dropped and kept as an unmeasured case-to-avoid line (verifier b53, log 7951); statement unchanged
 - 2026-11-16 f-b53: loop-guard-rule-judge-backstop dropped into turn-budget-from-successes (verifier b53, log 8003); statement unchanged
+- 2026-11-16 f-b55: refined with Otter's whole-function output turned into a diff by code, moved from generation-unit-size-matters (verifier b55, log 8402); statement unchanged

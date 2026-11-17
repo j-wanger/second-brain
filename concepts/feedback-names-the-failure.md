@@ -27,7 +27,6 @@ The outside check should return the failing case and why it failed, not only a p
 - notes/items/research-google-pubs-de-flake-your-tests-automatically-locating-root-causes-of-f.md: developers asked for the flake type in words, such as 'RPC timing out'
 - notes/items/arxiv-org-abs-2308-16557.md: MuTAP steers a test-writing model with the surviving mutant itself, a concrete executable signal, rather than general critique
 - notes/items/uber-com-blog-flaky-tests-overhaul.md: the stated lesson that flake tickets containing the right information reversed the growth of unstable tests (unmeasured)
-- notes/items/arxiv-org-abs-2602-08146.md: AdverTest feeds the tester each surviving mutant (code X mutated to Y went undetected) instead of coverage, since coverage says a line ran, not that its result was checked
 - notes/items/arxiv-org-abs-2610-11464.md: a detector names the failure class (spec_mismatch) where hidden tests say only AssertionError; the authors credit the name with turning failures into usable skill lessons (unmeasured)
 
 ## History
@@ -109,3 +108,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 b55: refined, Implementations line from AdverTest
 - 2026-11-16 b56: refined with the evolved-grader paper; statement unchanged
 - 2026-11-16 f-b54: diff-scoped-mutation-loop dropped into survivor-list-in-test-prompt (verifier b54, log 8105); statement unchanged
+- 2026-11-16 f-b55: AdverTest line removed (verifier b55, log 8469): the survivor-list-in-test-prompt Sources line already records the same feedback on this idea; statement unchanged

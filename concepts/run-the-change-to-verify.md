@@ -15,6 +15,7 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - notes/items/heal-dev-benchmark.md: replays 236 real PRs; a runtime hunter drives each product through UI, API and jobs and proves each defect with a failing test, against diff-reading reviewer bots
 - notes/items/arxiv-org-abs-2604-19049.md: Refute-or-Promote's mandatory empirical gate: no candidate bug reaches disclosure without a running test or proof of concept
 - notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: agentic manual testing: since passing tests do not show code works as intended, the agent runs edge cases, curls a dev server or drives a browser, then pins each bug found with a red/green test (unmeasured)
+- notes/items/arxiv-org-abs-2502-14382.md: S* picks among candidate programs by running them on inputs the model writes to split them and judging the actual outputs, never predicted ones
 
 ## History
 - 2026-11-16 b48: created from Heal's PR-reviewer benchmark; no idea held that static reading cannot prove runtime behaviour
@@ -24,3 +25,4 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - 2026-11-16 b52: evidence attached from AgentSWE; statement unchanged
 - 2026-11-16 b52: evidence attached from BOBA; statement unchanged
 - 2026-11-16 m-b51: union-merge damage repaired: a second History section and a duplicated created line removed, and the b54 Willison line moved back under Implementations; statement unchanged
+- 2026-11-16 f-b55: refined with S*, moved from the dropped judge-on-executed-outputs with its technique and finding (verifier b55, logs 8409, 8410, 8413); statement unchanged

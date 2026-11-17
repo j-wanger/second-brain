@@ -1,0 +1,17 @@
+---
+name: Plan the intended tests before writing test code
+aliases: [intention planning, test plan first]
+kind: process
+parent: null
+io: {input: "the code or intent under test", operation: "list intended tests, each with a category, inputs and expected value, then write test code from the list", output: "a test suite with fewer broken tests"}
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations: []
+---
+Have a model that writes tests first list its intended tests, each with a category, inputs and expected value, then write the test code. In one study this left fewer broken tests; whether it catches more bugs is unmeasured.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-32548.md: ObligBench's intention-planning prompt asks for a JSON list of intended tests before code; the writers also see the source
+
+## History
+- 2026-11-16 f-b56: created (verifier b56, log 8629): the b56 store_gap said no idea states planning a test's expected behaviour before writing test code, which makes the outcome new, not an attach to checker-sees-intent-not-code

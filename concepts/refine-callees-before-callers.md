@@ -16,3 +16,4 @@ When a loop refines parts that depend on each other, fixing one can break its ca
 
 ## History
 - 2026-11-16 b56: created from SpecForge; no idea covered refinement order across dependent parts; statement requires callees to pass tests, since building on unchecked earlier code in dependency order hurt (own-earlier-code-order-hurt)
+- 2026-11-16 f-b56: specforge-solve-and-transfer (evidence+) attached, carrying the Figure 3c ablation that names callee-before-caller ordering the largest single contributor (verifier b56, log 8600); statement unchanged

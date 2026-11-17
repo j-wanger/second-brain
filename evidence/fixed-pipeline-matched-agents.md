@@ -8,8 +8,8 @@ A three-phase pipeline in which the model never chose the next action (localize,
 
 ## Sources
 - notes/items/arxiv-org-abs-2407-01489.md: 2024 models; the authors admit benchmark leakage
-- notes/items/gh-openautocoder-agentless.md: repo README reports 27.3% on SWE-bench Lite at $0.34 per issue (v1.0), and 40.7% Lite and 50.8% Verified with Claude 3.5 Sonnet; the claim that it overfits less than agents is unverified
 
 ## History
 - 2026-11-16 b49: created from Agentless
 - 2026-11-16 b57: Sources line from the Agentless repo study
+- 2026-11-16 f-b57: Agentless repo Sources line removed (verifier b57, log 8733): the repo note gives other version scores and no agent comparison, so it does not support this statement

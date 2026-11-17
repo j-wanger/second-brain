@@ -32,7 +32,6 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/engineering-fb-com-2025-09-30-security-llms-are-the-key-to-mutation-testing-and-.md: the post names the current-code oracle as ACH's central open problem: its hardening tests guard future regressions but cannot catch faults already present, which needs a real oracle
 - notes/items/gh-dubzzz-fast-check.md: fast-check's test-writing skill warns against a property that reimplements the module's algorithm; such a property is not test design (unmeasured)
 - notes/items/gh-githubnext-testpilot.md: coverage of tests that pass against the real implementation, as a success measure, rewards tests that bless current behaviour, bugs included (unmeasured)
-- notes/items/gh-sohailtsm-requirements-as-the-oracle.md: a test-refinement loop that sees what a buggy service returned rewrites its expectations to the buggy output, which the authors call bug adaptation
 - notes/items/gh-testing-library-dom-testing-library.md: tests that reach into internals break on every refactor and still miss real bugs, so queries touch only what a user can perceive (unmeasured)
 - notes/items/neurips-cc-virtual-2026-171477.md: spec-driven property testing: properties derived from the implementation inherit its choices and test what the code does, not what it should do (abstract only)
 - notes/items/playwright-dev-docs-test-agents.md: Playwright's healer may change assertions and expected values to make a failing test pass, so tests agree with what the code does now (the case to avoid, unmeasured)
@@ -84,3 +83,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b58: refined with Playwright's test agents (two lines: the healer and the journal-built generator); statement unchanged
 - 2026-11-16 b58: refined with PROBE (property-based testing); statement unchanged
 - 2026-11-16 f-b51: intent-tester-raised-skill-pass detached (verifier b51, log 7663): no arm gives a tester the code; statement unchanged
+- 2026-11-16 f-b57: requirements-as-the-oracle line removed (verifier b57, log 8748): the finding refiner-copied-observed-values already carries bug adaptation on this idea; statement unchanged

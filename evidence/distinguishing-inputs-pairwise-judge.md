@@ -2,7 +2,7 @@
 name: "Write inputs that split two programs, run both, judge the outputs"
 kind: technique
 attached_to:
-  - {to: judge-on-executed-outputs, as: technique}
+  - {to: run-the-change-to-verify, as: technique}
 ---
 For each pair of output groups, have the model write inputs where one implementation may fail and the other succeed, run both, and let it judge the actual outputs. The pairwise stage grows with the square of the group count.
 
@@ -11,3 +11,4 @@ For each pair of output groups, have the model write inputs where one implementa
 
 ## History
 - 2026-11-16 b55: created, from the S* paper note
+- 2026-11-16 f-b55: moved to run-the-change-to-verify (verifier b55, log 8409): judge-on-executed-outputs duplicated it and is dropped

@@ -1,0 +1,18 @@
+---
+name: A narrow helper role can run on a smaller model
+aliases: [model size per role, cheap helper model]
+kind: tradeoff
+parent: null
+hubs:
+  - {hub: wasted-model-calls, role: primary}
+relations:
+  - {to: match-compute-to-difficulty, type: overlaps, why: "shared: spend model capacity where the job needs it; differs: that one picks samples, search or revision per task, this one the model size per role"}
+---
+A helper doing one narrow job for a main agent, such as returning the line ranges or edit blocks it asks for, can run on a smaller model than the main agent with little loss. Size models per role.
+
+## Implementations
+- notes/items/arxiv-org-abs-2604-26102.md: SWE-Edit's viewer and editor are stateless calls to GPT-5-mini under a GPT-5 main agent
+- notes/items/gh-obra-superpowers.md: models assigned by role, cheapest for transcription and a mid-tier floor for reviewers because cheap models take 2-3x the turns (stated without method or sample)
+
+## History
+- 2026-11-16 f-fix-b55: created (verifier fix-b55, log 8953): the f-b51 drop of small-model-helper-enough carried the store_gap 'no idea covers sizing the model per helper role', which makes the outcome new; the superpowers line moved here from cost-beside-accuracy (verifier b57, log 8728)

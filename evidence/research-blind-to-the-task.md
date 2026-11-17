@@ -2,7 +2,7 @@
 name: Keep the codebase researcher blind to the task
 kind: technique
 attached_to:
-  - {to: review-checks-correctness-not-need, as: technique}
+  - {to: gather-facts-blind-to-the-goal, as: technique}
 ---
 One step turns the ticket into descriptive questions that do not leak the task; the researcher reads only those questions, never the ticket, without critique, so its findings describe what is rather than what the task wants.
 
@@ -11,3 +11,4 @@ One step turns the ticket into descriptive questions that do not leak the task; 
 
 ## History
 - 2026-11-16 b57: created from HumanLayer RPI
+- 2026-11-16 f-b57: moved from review-checks-correctness-not-need to the new gather-facts-blind-to-the-goal (verifier b57, log 8704)

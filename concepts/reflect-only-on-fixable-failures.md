@@ -20,6 +20,7 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - notes/items/gh-kunchenguid-backpass.md: mistakes caused by the brief or harness are counted apart and never written into project memory (unmeasured)
 - notes/items/gh-nousresearch-hermes-agent.md: the memory reviewer never saves environment failures, negative claims about tools, transient errors or untested failed attempts dressed as a workflow; rules from incident reports, unmeasured
 - notes/items/slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression.md: an agent takes a red X as ground truth; quarantine flaky tests before it sees results, retry with attribution, and rerun on the base commit (quoted advice, unmeasured)
+- notes/items/arxiv-org-abs-2608-06153.md: GSE learns every skill from a failed trace; its best learned skill sorts a defect as value-triggered or state-triggered and routes to a matching test-building procedure
 
 ## History
 - 2026-11-16 b19: created from GEPA-Curator as a child of verbal-reflection-on-failure; it adds which failures reflection should see
@@ -32,3 +33,4 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - 2026-11-16 b31: refined with backpass; statement unchanged
 - 2026-11-16 b31: refined with Hermes Agent; statement unchanged
 - 2026-11-16 b40: refined with Slack's flaky-test post; statement unchanged
+- 2026-11-16 f-b56: refined with GSE, moved from induce-routines-from-successes with its finding bank-level-skill-evolution-raised-f1 (verifier b56, logs 8541-8545); statement unchanged

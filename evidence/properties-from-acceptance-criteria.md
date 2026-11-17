@@ -11,3 +11,4 @@ Extract testable properties from the acceptance criteria and generate property-b
 
 ## History
 - 2026-11-16 b57: created from Kiro specs docs
+- 2026-11-16 f-b57: attach line logged (verifier b57, unlogged file): the b57 commit created this file with no log line

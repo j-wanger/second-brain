@@ -3,7 +3,7 @@ name: "Triage each failing property test before reporting"
 kind: technique
 attached_to:
   - {to: revise-self-tests-or-code, as: technique}
-  - {to: checks-judged-by-action, as: technique}
+  - {to: measure-checker-on-a-panel, as: technique}
 ---
 After each failing test, triage reproducibility, input legitimacy (do callers validate first?), whether the property is claimed, and impact; a false alarm sends the agent back to refine the generator, and passing tests are checked as meaningful.
 
@@ -18,3 +18,4 @@ After each failing test, triage reproducibility, input legitimacy (do callers va
 - 2026-11-16 b55: Sources line added, from the agentic-pbt repo note
 - 2026-11-16 m-b55: merged in triage-failure-before-report (b56, the same hypo.md triage of a failing property test); its Sources line moved here and its attachment to checks-judged-by-action
 - 2026-11-16 m-b55: merged in triage-failure-by-repro-and-claim (b58, the same hypo.md triage rubric, from the Anthropic red team post); its Sources line moved here
+- 2026-11-16 f-b56: attachment to checks-judged-by-action (carried in from triage-failure-before-report) replaced by measure-checker-on-a-panel (verifier b56, log 8635): filtering false alarms before reporting is about a checker rejecting correct work, not retiring checks nobody acts on
