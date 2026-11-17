@@ -42,3 +42,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-17 b79: most-tasks-always-pass-or-fail and weak-effects-show-in-mid-band (evidence+) attached from the issue-resolution difficulty paper; statement unchanged
 - 2026-11-17 f-b76: saturation-bins-unstable detached and dropped (verifier b76, log 11721); statement unchanged
 - 2026-11-17 b88: refined with the Phoenix repo; statement unchanged
+- 2026-11-17 b95: calibrate-tasks-to-solver-band (technique) attached from the Reef repo study; statement unchanged

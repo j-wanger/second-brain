@@ -46,6 +46,8 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - sources/repos/DreamFallenFlowers__OpenRQGM.md: a reconstruction scoring 163/166 held-out against the paper's 119/166 is reported as descriptive only, with no matched control, one seed and possible contamination (unmeasured)
 - sources/repos/HarminChee__WitnessGym.md: WitnessGym varies only whether an execution-context trace is supplied, with verification fixed and the reference witness and oracle withheld from the agent (unmeasured)
 
+- sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: successive method levels also changed train and validation splits, so the labels are not one-feature ablations; publish task identities and partitions with each method (the case to avoid)
+- sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: a strong starting harness is a prior that saves search but shapes later edits; report starting score, increment and prior search cost apart; file or plugin counts are not capacity (unmeasured)
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
 - 2026-11-15 b1: refined with MemoryAgentBench; statement unchanged, adds compute-matched arms as a rung
@@ -157,3 +159,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b90: refined with the handoff-audit repo; statement unchanged
 - 2026-11-17 b92: refined with the OpenRQGM repo study; statement unchanged
 - 2026-11-17 b94: refined with the WitnessGym repo note; statement unchanged
+- 2026-11-17 b95: gains-without-planned-repair (evidence+) attached from the dsh-harness-evolution repo study; statement unchanged
+- 2026-11-17 b95: frozen-outcome-predictions (technique) attached from the dsh-harness-evolution repo study; statement unchanged
+- 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study (method labels)
+- 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study (starting harness)

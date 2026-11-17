@@ -41,6 +41,8 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - sources/repos/DeusData__codebase-memory-mcp.md: the measuring guide reports answer quality, tool latency and agent token and call savings separately, from client counts over full sessions; a saving counts only at the quality bar (unmeasured)
 - sources/repos/DreamFallenFlowers__OpenRQGM.md: cost is metered per model call as blended tokens (input plus 5 times output) in a separate append-only ledger, reported beside held-out scores (unmeasured)
 
+- sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: more complex optimizer loops were not automatically better; cross-round experience delivered no consistent test gain, so added machinery must beat simpler loops (unmeasured)
+- sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: the released harness adds auxiliary review calls and account-fact access, which comparisons must count as extra model calls and information (unmeasured)
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
 - 2026-11-16 b9: run-cost-varies-2x and failing-runs-spend-more (evidence+) attached from the agent token consumption paper; statement unchanged
@@ -148,3 +150,5 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b91: Implementations line from codebase-memory-mcp
 - 2026-11-17 b92: refined with the OpenRQGM repo study; statement unchanged
 - 2026-11-17 f-b87: verifier b87 (log 13108): aider narrow-agency line removed; a design rationale that reports no cost and compares nothing is not an instance; statement unchanged
+- 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study (loop complexity)
+- 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study (auxiliary calls)

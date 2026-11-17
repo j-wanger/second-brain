@@ -15,3 +15,4 @@ Tell an agent working under a fixed budget, in each cycle's prompt, where it sta
 
 ## History
 - 2026-11-16 f-fix-b59: created (verifier fix-b59, log 9721; verifier b58, log 8872): budget-line-each-cycle sat on learn-the-context-policy, which both sides called wrong, with a store_gap that no idea covers telling an agent each cycle where it stands against its work budget; PROCESS makes that outcome new
+- 2026-11-17 b95: reinject-state-every-call (technique) attached from the Reef repo study; statement unchanged

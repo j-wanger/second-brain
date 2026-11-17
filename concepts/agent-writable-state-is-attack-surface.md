@@ -28,6 +28,9 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - notes/items/gh-parcadei-continuous-claude.md: a daemon spawns a headless agent with permissions skipped on every stale session to write learnings into memory, outside any sandbox (the case to avoid, unmeasured)
 - notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: an HN comment: give agents read-only .git, because git hooks they write are an escape path (unmeasured)
 
+- sources/repos/Human-Agent-Society__reef.md: a reasoning-bank port refuses learned memory items shaped like a credential or an instruction override, because the stored tree is served to every later session (unmeasured)
+- sources/repos/Human-Agent-Society__reef.md: write the evolved harness tree outside the project the agent works in, since a session can write files there and change what the next session runs (unmeasured)
+- sources/repos/Human-Agent-Society__reef.md: an evolved release touching executable extension code stays inactive until a person activates it, since it runs with the user's privileges; prompt and skill edits publish automatically (unmeasured)
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
 - 2026-11-15 b3: refined with MPBench; statement now names every write path, including compaction and skill creation, as part of the surface
@@ -58,3 +61,6 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-16 b60: refined with nanobot (curator-writes-only-memory-and-commits attached) and Continuous Claude; statement unchanged
 - 2026-11-16 b63: injected-skill-induced-trace-deletion (evidence+) attached from the trace-tampering paper; statement unchanged
 - 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged
+- 2026-11-17 b95: refined, Implementations line from the Reef repo study (memory screen)
+- 2026-11-17 b95: refined, Implementations line from the Reef repo study (tree location)
+- 2026-11-17 b95: refined, Implementations line from the Reef repo study (extension activation)

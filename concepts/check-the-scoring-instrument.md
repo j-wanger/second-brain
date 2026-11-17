@@ -212,3 +212,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b90: refined with the UTBoost repo; statement unchanged
 - 2026-11-17 b92: refined with the Memory-Collapse-Eval repo study; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
+- 2026-11-17 b95: thinking-model-empty-at-reply-cap (evidence+) attached from the Reef repo study; statement unchanged
+- 2026-11-17 b95: verifier-checks-raised-solvable-share (evidence+) attached from the Reef repo study; statement unchanged

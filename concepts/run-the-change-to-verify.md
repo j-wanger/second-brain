@@ -38,3 +38,4 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - 2026-11-17 b81: refined with vercel-labs/agent-browser; statement unchanged
 - 2026-11-17 f-b75: verifier b75 (log 11589): Jules line no longer cites one project's lost review rounds, which belong in the consumption layer; stated as inference; statement unchanged
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
+- 2026-11-17 b95: self-checking-task-author-more-valid (evidence+) attached from the Reef repo study; statement unchanged

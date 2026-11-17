@@ -33,6 +33,7 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - sources/repos/ANative-Lab__EvoAgentX.md: EvoAgentX's MAP-Elites keeps the best config per cell of binned behaviour features, mutates a random elite, and samples a fresh random config with probability 0.2
 - sources/repos/FoundationAgents__AFlow.md: AFlow's code samples a parent from the top rounds plus round 1 by a uniform-and-softmax mix, so lower-scoring workflows keep a chance
 
+- sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: one selection variant keeps up to three validation-good branches, prefers the less-explored parent, and changes the champion only on a strict validation gain (unmeasured)
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine; no hub's problem fits (closest store-fills-with-the-wrong-things); proposal self-improvement-stalls
 - 2026-11-16 b6: refined with GEPA; statement unchanged; per-instance Pareto selection as a second archive design
@@ -82,3 +83,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-17 f-b76: verifier b76 (log 11693): EvoGit ancestry-as-fitness bound removed; the idea never prescribes pairwise-judge ancestry as fitness; moved to gates-erode-redundant-safeguards; statement unchanged
 - 2026-11-17 b86: refined with the EvoAgentX repo note; statement unchanged
 - 2026-11-17 b94: refined with the AFlow repo note; statement unchanged; shuffle-and-vote-selector created for independent-verifier
+- 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study

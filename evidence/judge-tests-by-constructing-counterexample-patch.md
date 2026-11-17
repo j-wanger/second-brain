@@ -9,5 +9,7 @@ List what the issue requires and what tests enforce, flag tests requiring an API
 ## Sources
 - notes/items/arxiv-org-abs-2610-39417.md: ExLabel core/prompts/test_labeller/eval_system.md
 
+- sources/repos/Human-Agent-Society__reef.md: autoenvscaling checks.py test review flags tests that call a function, flag, path or label the instruction does not name, since a verifier written from one solution fails other correct ones
 ## History
 - 2026-11-17 b75: created from ExLabel
+- 2026-11-17 b95: Sources line from the Reef repo study

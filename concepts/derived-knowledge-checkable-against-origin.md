@@ -114,3 +114,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 f-b83: git-notes-attribution-loses-records attached as evidence- (verifier b83, log 12702); statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
 - 2026-11-17 b94: refined with the OpenSWE repo note; statement unchanged
+- 2026-11-17 b95: demote-context-one-rung-at-a-time (technique) attached from the MemTrace repo study; statement unchanged

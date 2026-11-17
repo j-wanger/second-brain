@@ -57,3 +57,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-16 b64: refined with Qiu and Gill's Adversarial Review paper; uncited-critic-confirmed-fabrications (evidence+), critic-disagrees-with-citation-or-concern and uncited-disagreement-downgraded (technique) attached; statement unchanged
 - 2026-11-17 b68: refined with Elephant-Goldfish Model; statement unchanged
 - 2026-11-17 b72: category-questions-answered-with-cited-ranges (technique) attached from Dockerless; statement unchanged
+- 2026-11-17 b95: isolated-analyst-cites-message (technique) attached from the dsh-harness-evolution repo study; statement unchanged

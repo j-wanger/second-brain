@@ -54,3 +54,4 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-17 b79: refined with the ULT benchmark paper; decontaminated-complex-functions-scored-far-lower (evidence+) and paired-leaked-control-split (technique) attached; statement unchanged
 - 2026-11-17 f-b77: verifier b77 (log 11865): LiveCodeBench line no longer calls run isolation the proof, since isolation cannot show training exposure; statement unchanged
 - 2026-11-17 f-b79: decontaminated-complex-functions-scored-far-lower detached and recorded as a confounded Implementations line (verifier b79, log 12106); statement unchanged
+- 2026-11-17 b95: thirteen-gram-contamination-screen (technique) attached from the Reef repo study; statement unchanged

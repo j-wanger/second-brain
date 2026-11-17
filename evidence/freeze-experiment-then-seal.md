@@ -12,7 +12,9 @@ Snapshot config, task lists, runtime sources and harness API at start and refuse
 - notes/items/arxiv-org-abs-2611-01043.md: the runner stops if the evaluation set's SHA-256 differs from the sealed value and is not in the deviations log, and refuses to overwrite an output
 - notes/items/gh-codeintegrity-ai-mutahunter.md: Mutahunter's unseeded, unversioned file-wide prompt makes mutant sets unrepeatable; generate once, freeze and version the set
 
+- sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: loops/l45.py and loop_policy.py: only the final selected checkpoint may be tested after all decisions; selection is written as validation, never test
 ## History
 - 2026-11-16 b21: created from DSH harness evolution
 - 2026-11-16 b43: Sources line from Dependable Agents Need Hard and Fuzzy Rules; statement unchanged
 - 2026-11-17 b70: Sources line added, from Mutahunter
+- 2026-11-17 b95: Sources line from the dsh-harness-evolution repo study

@@ -31,6 +31,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - notes/items/arxiv-org-abs-2508-00408.md: ULT averages its mutation score only over tasks whose suite passed the baseline step, which hides failing suites; score them as zero or report the failure rate beside it (the case to avoid)
 - notes/items/arxiv-org-abs-2607-10277.md: the requirement-oracle pilot excludes non-compiling oracles from its metrics, which inflates weak models; count output that does not run as a failure (the case to avoid)
 
+- sources/repos/Homy-Xu__MemTrace.md: eval receipts record launcher, provider, container and evaluator failures as infrastructure-or-agent failure, never a model score; reruns and regrades stay distinct provenance (unmeasured)
 ## History
 - 2026-11-15 b3: created from Ouroboros
 - 2026-11-16 s2: hub review v2 applied (signed off): hub misleading-scores
@@ -93,3 +94,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b78: refined with the SWE-bench Bash Only board; statement unchanged
 - 2026-11-17 b79: refined with the ULT benchmark paper; statement unchanged
 - 2026-11-17 b79: refined with the business-requirements oracle pilot; statement unchanged
+- 2026-11-17 b95: refined, Implementations line from the MemTrace repo study

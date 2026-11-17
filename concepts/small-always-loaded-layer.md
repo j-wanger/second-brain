@@ -61,6 +61,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/DataDog__dd-trace-js.md: the per-harness instruction file is a one-line pointer to a shared AGENTS.md that routes task types to skills, one skill set symlinked for several harnesses (unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: agent mail lives in a per-project Git archive and is pulled on demand through read-only resources and inbox tools, not held in context (unmeasured)
 
+- sources/repos/ImprintLab__git-context-controller.md: the README claims about 50 tokens per index entry against about 500 in the earlier version, and about 50 for a summary against about 2500 (stated estimates, unmeasured)
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
 - 2026-11-15 b1: refined from MemGPT; added "fetched on request", since MemGPT shows the other half of the idea (lookup instead of preload) and its limit (weak models stop looking)
@@ -138,3 +139,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b88: refined with the Codeman repo; statement unchanged
 - 2026-11-17 b91: Implementations line from dd-trace-js
 - 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged
+- 2026-11-17 b95: demote-context-one-rung-at-a-time (technique) attached from the MemTrace repo study; statement unchanged
+- 2026-11-17 b95: skill-description-as-retrieval-key (technique) attached from the Reef repo study; statement unchanged
+- 2026-11-17 b95: tiered-memory-readback (technique) attached from the git-context-controller repo study; statement unchanged
+- 2026-11-17 b95: refined, Implementations line from the git-context-controller repo study

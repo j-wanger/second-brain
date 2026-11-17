@@ -21,6 +21,7 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - sources/repos/AlexITC__expense-tracker.md: reviewers run on a cheaper model than the coder, since each scope is tiny (unmeasured)
 - sources/repos/EveryInc__compound-engineering-plugin.md: each subagent gets a named cost tier (extraction, generation, ceiling) declared once per skill, so model names never appear in skill text (unmeasured)
 
+- sources/repos/Human-Agent-Society__reef.md: per-turn gates (risk check before a tool call, stuck checks, skill selection, keep-or-drop pruning of whole blocks) run on a cheap classifier-style model, not a chat model (unmeasured)
 ## History
 - 2026-11-16 f-fix-b55: created (verifier fix-b55, log 8953): the f-b51 drop of small-model-helper-enough carried the store_gap 'no idea covers sizing the model per helper role', which makes the outcome new; the superpowers line moved here from cost-beside-accuracy (verifier b57, log 8728)
 - 2026-11-16 b63: small-model-labels-tool-calls (evidence+) attached from CABRA; statement unchanged
@@ -37,3 +38,4 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - 2026-11-17 b81: fast-search-subagent-same-solves-less-time (evidence+) attached from Cognition's SWE-grep post; statement unchanged
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
+- 2026-11-17 b95: refined, Implementations line from the Reef repo study

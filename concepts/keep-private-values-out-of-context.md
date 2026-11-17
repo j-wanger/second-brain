@@ -90,3 +90,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
 - 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged
 - 2026-11-17 b94: refined with the ggshield AI-hook repo note; statement unchanged; scan-secrets-at-three-hook-points and scan-reads-that-skip-tool-events attached
+- 2026-11-17 b95: keyless-agent-budget-gateway (technique) attached from the Reef repo study; statement unchanged

@@ -88,3 +88,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-17 b80: refined with the tinyBenchmarks repo; statement unchanged
 - 2026-11-17 b82: refined with the flaky failure classifier evaluation; statement unchanged
 - 2026-11-17 b85: refined with farol; statement unchanged
+- 2026-11-17 b95: train-reward-up-heldout-collapsed (evidence+) attached from the Reef repo study; statement unchanged
