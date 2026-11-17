@@ -43,7 +43,6 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 
 - sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: more complex optimizer loops were not automatically better; cross-round experience delivered no consistent test gain, so added machinery must beat simpler loops (unmeasured)
 - sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: the released harness adds auxiliary review calls and account-fact access, which comparisons must count as extra model calls and information (unmeasured)
-- sources/repos/MineDojo__Voyager.md: the FAQ puts about 160 GPT-4 iterations at around 50 USD, and says a weaker model needs skill retrieval top-k of 2 or less to fit its prompt (no breakdown)
 
 - sources/repos/PointFiveLabs__ai-efficiency-benchmark.md: a pre-registered benchmark judges context-optimization layers by billed cost per successful run, not tokens removed, since cache pricing, added turns re-sending the prefix and cheap early failures mislead token counts (unmeasured as a rule)
 ## History
@@ -163,3 +162,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b101: skill-conformance-gain-cost-tokens (evidence+) attached from the planning-with-files repo; statement unchanged
 - 2026-11-17 b102: refined with the PointFive context-optimization benchmark; statement unchanged
 - 2026-11-17 f-b98: same-tier-turn-penalty detached (verifier b98, log 14275): a reward-shaping penalty does not report cost beside accuracy; statement unchanged
+- 2026-11-17 f-b99: Voyager line removed (verifier b99, log 14376): a cost figure with no accuracy and no baseline realizes neither half; statement unchanged

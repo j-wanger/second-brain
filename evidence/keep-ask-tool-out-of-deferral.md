@@ -2,7 +2,7 @@
 name: Never defer the ask-the-user tool behind tool search
 kind: technique
 attached_to:
-  - {to: prompt-makes-asking-expected, as: technique}
+  - {to: small-always-loaded-layer, as: technique}
 ---
 When rarely used tools are replaced by search, describe and call bridge tools over a catalog rebuilt each turn, keep the ask-the-user tool always visible: a catalog stub is not enough for it.
 
@@ -11,3 +11,4 @@ When rarely used tools are replaced by search, describe and call bridge tools ov
 
 ## History
 - 2026-11-17 b100: created from the Hermes Agent repo study
+- 2026-11-17 f-b100: moved from prompt-makes-asking-expected to small-always-loaded-layer (verifier b100, log 14470): which tools stay always loaded is a rule about that layer

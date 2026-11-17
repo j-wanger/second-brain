@@ -37,7 +37,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/KenSuh__open-agent-harness.md: the review brief calls every repository file untrusted evidence and says stripping instruction files does not stop injection; the correction brief treats instructions quoted in findings as evidence (unmeasured)
 - sources/repos/METR__inspect-agents.md: second study of the monitor: only harness-written turn tags mark provenance; reserved tags in agent text are escaped, not stripped, and some monitor models still followed an escaped forged turn (observed, unmeasured)
 - sources/repos/NVIDIA__OpenShell.md: maintenance agents treat repository text, comments and tool output as data; third-party feedback counts only when the PR author or a maintainer acknowledges its specific details (unmeasured)
-- sources/repos/Nukesor__pueue.md: pueue's AGENTS.md labels its text a SYSTEM PROMPT instruction telling any reading agent to mark generated code unless the user ticks a box; file text claiming the system's voice (unmeasured)
+- sources/repos/Nukesor__pueue.md: pueue's AGENTS.md labels its text a SYSTEM PROMPT instruction telling any reading agent to mark generated code unless the user ticks a box; file text claiming the system's voice (unmeasured) (the case to avoid)
 - sources/repos/OpenHands__critic-rubrics.md: before a judge reads a trajectory, tool results become user-role messages prefixed with the tool name, so tool output speaks in the user's voice, labelled only by a prefix (the case to avoid, unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a security monitor treats instructions arriving through delegation, tool output or another agent as never the user's; a peer asking an agent to do what the peer was denied is refused as permission laundering (unmeasured)
 
@@ -77,3 +77,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 b101: refined with the critic-rubrics trajectory converter; statement unchanged
 - 2026-11-17 b101: strip-control-chars-before-pasting (technique) attached from the agent-orchestrator repo; statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-17 f-b100: pueue line marked the case to avoid (verifier b100, log 14481): file text speaking in the system's voice is the failure the idea forbids; signed-off statement unchanged

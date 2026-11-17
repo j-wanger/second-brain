@@ -116,3 +116,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 b101: refined with the agent-orchestrator persistent host; statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 b102: refined with the agent-context-lab repo note; statement unchanged
+- 2026-11-17 f-b101: unforced-resume-gap-compressed (evidence+) attached (verifier b101, log 14606); signed-off statement unchanged

@@ -32,7 +32,6 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - sources/repos/Aider-AI__aider.md: aider keeps older copies of a file in context and labels the newest message the true contents, a label claiming precedence with both in view (the case to avoid, unmeasured)
 
 - sources/repos/Homy-Xu__MemTrace.md: recalled traces are admitted only after a state check: the recorded repository state still matches and no later correction trace supersedes them; a nearby file or symbol is not evidence (unmeasured)
-- sources/repos/NVIDIA__OpenShell.md: a long-lived watcher reads the published payload version at each cycle start and, if newer than its own, stops without writing so the operator relaunches it (unmeasured)
 - sources/repos/OpenHands__extensions.md: a reused review conversation re-fetches mutable PR state before each verdict and ignores earlier findings or verdicts that state no longer supports (unmeasured)
 
 ## History
@@ -66,3 +65,4 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - 2026-11-17 b95: refined, Implementations line from the MemTrace repo study; reject-recall-on-scope-mismatch (technique) attached
 - 2026-11-17 b100: refined with the OpenShell repo study; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands PR reviewer skill; statement unchanged
+- 2026-11-17 f-b100: OpenShell watcher line removed (verifier b100, log 14444): the watcher retires its own outdated instructions, not a superseded fact in memory; now the idea check-own-instructions-current; signed-off statement unchanged

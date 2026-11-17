@@ -54,3 +54,5 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-17 b93: refined, Implementations line from the failproofai repo study
 - 2026-11-17 b98: search-on-never-solved-tasks (technique) attached from the Self-HPO repo study; statement unchanged
 - 2026-11-17 f-b96: verdict-free-refinement-missed-form-errors (evidence+) attached (verifier b96, log 14055): the gap between two refinement methods was 13.4 points on one model and 1.7 on another; statement unchanged
+- 2026-11-17 f-b99: new-skill-version-beat-deployed-on-two-cases dropped (verifier b99, log 14335); signed-off statement unchanged
+- 2026-11-17 f-b101: planning-skill-effect-differs-by-runner (evidence+) attached, moved from record-harness-version (verifier b101, log 14627); signed-off statement unchanged

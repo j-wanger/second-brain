@@ -61,3 +61,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-17 b101: refined with the OpenHands software agent SDK behaviour tests; statement unchanged
 - 2026-11-17 f-b95: refined with the trajectory-analysis survey's multi-dimensional failure position (verifier b95, missed item); statement unchanged
 - 2026-11-17 f-b96: skill-use-low-even-when-loaded dropped (verifier b96, log 14084), a duplicate of read-skills-third-of-steps-skipped; statement unchanged
+- 2026-11-17 f-b99: rebuild-conversation-by-prefix-dedup attached (verifier b99, log 14378); statement unchanged

@@ -66,7 +66,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: coordination is addressed, threaded mail with no broadcast, since agents given broadcast overuse it and reply-all traffic burns every agent's context (unmeasured)
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit's windowed-output pattern makes a tool page its own output with a hard cap and a narrow-or-next-page hint, since asking the agent to request less does not last over long interactions (unmeasured)
 - sources/repos/KenSuh__open-agent-harness.md: a session-start hook prints a short entry guide (rule locations, active leases, newest log entries) into each new session, while dispatched workers get nothing (unmeasured)
-- sources/repos/MiniMax-AI__mini-vela.md: before the judge reads a trajectory, tool outputs over 5000 characters and assistant text over 50000 are cut to head and tail halves with a truncation marker (unmeasured)
 - sources/repos/NVIDIA__OpenShell.md: the root AGENTS.md warns contributors that it is injected into context on every interaction, and skills live in one harness-neutral directory (unmeasured)
 - sources/repos/OpenHands__extensions.md: prior review discussion and linked issues enter the reviewer prompt in priority order, acceptance criteria first, under a 30000-character cap (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: entries past the memory index's read limit are silently dropped at load, so the write path warns the agent and asks it to compact below a target size (unmeasured)
@@ -227,3 +226,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b101: refined with the OpenHands extensions PR reviewer; statement unchanged
 - 2026-11-17 b101: fewer-registered-skills-cut-always-on-tokens (evidence+) attached from the planning-with-files repo; statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-17 f-b99: mini-vela Implementations line removed (verifier b99, log 14380): a cut rule with its own thresholds is a technique, now head-tail-cut-before-judge; signed-off statement unchanged

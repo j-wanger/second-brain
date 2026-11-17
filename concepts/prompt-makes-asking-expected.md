@@ -18,3 +18,5 @@ Applied to getting the question asked: a way to ask is not enough, since agents 
 - 2026-11-16 b63: models-ask-rarely-and-late (evidence+) attached from the clarification-timing paper; statement unchanged
 - 2026-11-17 b91: Implementations line from SWE-Skills-Bench
 - 2026-11-17 f-b91: SWE-Skills-Bench line removed (verifier b91, log 13515): a headless harness that forbids questions by design realizes neither the advice nor the failure
+- 2026-11-17 f-b100: tool-deferral-cut-tokens-lost-asking detached (verifier b100, log 14454); statement unchanged
+- 2026-11-17 f-b100: keep-ask-tool-out-of-deferral moved to small-always-loaded-layer (verifier b100, log 14470); statement unchanged

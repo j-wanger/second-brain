@@ -22,7 +22,7 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - notes/items/openai-com-index-better-prompt-caching-for-gpt-6.md: OpenAI's caching guide lists what breaks the prefix (model, tool names, descriptions, schemas and order, output schema, reasoning effort, verbosity, compaction, earlier content); routing hashes the first tokens, tool definitions included
 - notes/items/manus-im-blog-context-engineering-for-ai-agents-lessons-from-building-manus.md: Manus designs its loop around the KV-cache (no timestamp at the top, append-only context, deterministic JSON, manual cache breakpoints), citing $0.30 against $3 per million input tokens cached versus uncached (practitioner rule, unablated)
 - sources/repos/NousResearch__hermes-agent.md: Hermes Agent's AGENTS.md calls per-conversation caching sacred, with compression the one allowed break; its scorecard rejects compaction that keeps more text but breaks the cache more often
-- sources/repos/OpenHands__software-agent-sdk.md: condensation deliberately breaks the prompt cache, argued cheap when done regularly because each rebuild then stays small; the recent half stays verbatim (design rationale, unmeasured)
+- bound: sources/repos/OpenHands__software-agent-sdk.md: condensation deliberately breaks the prompt cache, argued cheap when done regularly because each rebuild then stays small; the recent half stays verbatim (design rationale, unmeasured)
 
 - sources/repos/Qin-sor__agent-context-lab.md: the study's rule: any prefix rewrite, a volatile system-prompt value or a compaction, pays a cache rebuild, so price cache hits in and compact rarely and fully near the hard limit
 ## History
@@ -42,3 +42,4 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-17 b101: ledger-summary-no-free-text (technique) attached from the planning-with-files repo; statement unchanged
 - 2026-11-17 b101: constant-timestamps-before-injecting (technique) attached from the planning-with-files repo; statement unchanged
 - 2026-11-17 b102: refined with the agent-context-lab repo note; statement unchanged
+- 2026-11-17 f-b101: OpenHands SDK condenser line marked bound (verifier b101, log 14574): condensation breaks the cached prefix by design; statement unchanged

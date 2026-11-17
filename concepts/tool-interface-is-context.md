@@ -29,6 +29,7 @@ A tool's name, description, parameters, output and error text are context the ag
 - notes/items/gh-badlogic-pi-skills.md: pi-skills scripts print plain key: value text and short failure lines that name the next command to run (unmeasured)
 - notes/items/arxiv-org-abs-2602-18914.md: an agent picks a tool from its name, description and schema alone, never the code, so description quality is a measurable cause of wrong or missed selection
 - notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: the model's built-in description says create overwrites while the reference handler errors on an existing file; the docs call both valid, so results can vary with the model's guess unless one behaviour is pinned (inferred, unmeasured)
+- sources/repos/PramodBasavarajMenasi__siftwise.md: tool schemas are kept plain, every parameter described and no anyOf with null, because some clients' schema converters mishandle them (unmeasured)
 Implementations
 - notes/items/arxiv-org-abs-2606-15376.md: the authors attribute a tool-table gain to the list acting as a checklist, a tool's name (list_service_ports) suggesting a check the agent would not otherwise make (unmeasured attribution)
 - notes/items/gh-chromedevtools-chrome-devtools-mcp.md: Chrome DevTools MCP's design principles: token-optimized summaries instead of raw JSON, small composable tools, actionable errors, and file paths for heavy assets (unmeasured)
@@ -82,3 +83,5 @@ Implementations
 - 2026-11-17 f-b90: verifier b90 (log 13358): BAML combinators line moved to the new idea agent-writes-programs-over-tools; statement unchanged
 - 2026-11-17 b99: refined with the RepoPilot repo study; statement unchanged
 - 2026-11-17 b102: refined with the siftwise repo study; statement unchanged
+- 2026-11-17 f-b102: warm-language-server-inline-hits (technique) and language-server-warmup-cut-turns (evidence+) attached (verifier b102, log 14687); statement unchanged
+- 2026-11-17 f-b102: refined with the siftwise repo study, moved from guard-survives-runtime-change (verifier b102, log 14693); statement unchanged

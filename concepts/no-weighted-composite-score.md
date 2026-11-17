@@ -86,3 +86,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-17 b94: refined with the SWE-PRBench repo note; statement unchanged
 - 2026-11-17 b96: refined with the Skill-Use-Bench repo (case to avoid); statement unchanged
 - 2026-11-17 b98: refined with the LiveCodeBench repo study; statement unchanged
+- 2026-11-17 f-b102: multi-domain-halved-first-turn-success dropped (verifier b102, log 14673); signed-off statement unchanged

@@ -41,7 +41,6 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/Intelligent-CAT-Lab__Agent-Planner.md: LivePlan shows the advisor any observation over 5000 characters as its first and last 2500 with a truncated marker between
 - sources/repos/JonathanGabor__evilgenie_inspect.md: bash and python tool output is middle-truncated to 3000 characters, head and tail kept, the budget halved between stdout and stderr when both appear
 - sources/repos/MykytaStel__repopilot.md: each RepoPilot finding given to an agent carries an evidence card with source, scope and a Limits line saying what static evidence cannot prove (unmeasured)
-- sources/repos/MykytaStel__repopilot.md: an MCP tool result over 1 MiB becomes a small in-band error naming how to narrow the call (filters, offset and limit, compact detail), and every result carries the workspace revision (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a truncated tool result is followed by a notice to paginate or filter, else tell the user results may be incomplete; truncated file reads are retried in smaller chunks (unmeasured)
 
 ## History
@@ -83,3 +82,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b99: refined with the RepoPilot repo study (evidence cards); statement unchanged
 - 2026-11-17 b99: refined with the RepoPilot repo study (result bound); statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-17 f-b99: RepoPilot result-bound line removed (verifier b99, log 14406): a specific bound-and-narrow mechanism is a technique, now oversized-result-becomes-narrowing-error; signed-off statement unchanged
+- 2026-11-17 f-b101: patch-cuts-point-to-the-rest (technique) attached, moved from summary-hides-the-gap (verifier b101, log 14538); signed-off statement unchanged
+- 2026-11-17 f-b102: warm-language-server-inline-hits detached, moved to tool-interface-is-context (verifier b102, log 14687); signed-off statement unchanged
+- 2026-11-17 f-b102: estimated-from-truncated-reads attached as evidence-; rewording filed with ./sb propose (verifier b102, log 14735); signed-off statement unchanged

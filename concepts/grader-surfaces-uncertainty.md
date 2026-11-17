@@ -181,3 +181,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 b101: refined with the critic-rubrics trajectory rubric; statement unchanged
 - 2026-11-17 b101: refined with the planning-with-files ledger summary; statement unchanged
 - 2026-11-17 f-b97: per-condition-return-lines detached (verifier b97, log 14161): a worker's report format, not a grader's uncertain label; statement unchanged
+- 2026-11-17 f-b99: cannot-determine-over-speculative-cause (technique) attached (verifier b99, log 14413); signed-off statement unchanged

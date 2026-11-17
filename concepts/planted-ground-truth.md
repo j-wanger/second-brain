@@ -91,3 +91,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-17 b81: low-overlap-needle-with-labelled-distractors (technique) attached from Chroma's context-rot repo; statement unchanged
 - 2026-11-17 b92: refined with the PBT-Bench repo study; statement unchanged
 - 2026-11-17 b98: refined with the Hack-Verifiable Environments repo study; honeypot-files-in-mock-filesystem and readable-source-hides-detection (techniques) attached; statement unchanged
+- 2026-11-17 f-b102: sample-one-noise-type-per-dialogue detached, moved to test-under-users-conditions (verifier b102, log 14676); signed-off statement unchanged

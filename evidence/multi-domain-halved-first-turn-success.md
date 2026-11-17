@@ -1,5 +1,6 @@
 ---
 name: Multi-domain tasks roughly halved memory systems' first-turn success
+status: dropped
 kind: finding
 attached_to:
   - {to: no-weighted-composite-score, as: evidence+}
@@ -11,3 +12,4 @@ Moving from single-domain to multi-domain preference tasks cut first-turn intera
 
 ## History
 - 2026-11-17 b102: created from the PERMA repo
+- 2026-11-17 f-b102: dropped (verifier b102, log 14673): a uniform drop for every system is not a class an average hides, so it does not support no-weighted-composite-score; no stored idea covers it and the source states none

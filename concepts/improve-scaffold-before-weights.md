@@ -15,7 +15,6 @@ When an agent improves itself from its own runs, scaffold edits (prompts, memory
 - notes/items/arxiv-org-abs-2607-13104.md: a survey of self-improving agents models an agent as weights plus scaffold and states this as a design claim (unmeasured)
 - sources/repos/ANative-Lab__EvoAgentX.md: EvoAgentX's SEW serializes a workflow to text (python, yaml, BPMN), has a model rewrite it under a mutation prompt and parses it back, so structure is searched as editable scaffold (unmeasured)
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit trains a harness adapter (instructions, skills, memory, tools, sub-agents) deployed through the host's extension points, leaving the harness and model unchanged (unmeasured)
-- sources/repos/MaximeRobeyns__self_improving_coding_agent.md: SICA's README orders what to change by simplicity, prompts before tools, reasoning structures, agents and then the framework itself (unmeasured)
 
 ## History
 - 2026-11-16 b67: created from the self-improving agents survey; no idea compared improving the scaffold with improving the weights
@@ -24,3 +23,4 @@ When an agent improves itself from its own runs, scaffold edits (prompts, memory
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
 - 2026-11-17 b99: refined with the SICA repo study; statement unchanged
 - 2026-11-17 f-b96: harness-adapter-evolution-officeqa detached (verifier b96, log 14024): the table has no weight-edit arm; statement unchanged
+- 2026-11-17 f-b99: SICA line removed (verifier b99, log 14355): ordering edits within the scaffold by simplicity is not this comparison of scaffold with weights; statement unchanged

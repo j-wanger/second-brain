@@ -1,5 +1,6 @@
 ---
 name: Agents fixed visible failures mostly after a developer pushed back
+status: dropped
 kind: finding
 attached_to:
   - {to: self-correction-needs-external-signal, as: evidence+}
@@ -11,3 +12,4 @@ Of user-visible coding-agent failures with a visible fix, the agent fixed 91.49%
 
 ## History
 - 2026-11-17 b99: created from the misalignment replication repo
+- 2026-11-17 f-b99: dropped (verifier b99, log 14418): the inclusion rule admits only failures surfaced by developer pushback, so the low unprompted self-correction share is built into the sample; it cannot support self-correction-needs-external-signal, and no stored idea fits it

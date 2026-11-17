@@ -2,7 +2,7 @@
 name: Sample one realistic noise type per generated dialogue
 kind: technique
 attached_to:
-  - {to: planted-ground-truth, as: technique}
+  - {to: test-under-users-conditions, as: technique}
 ---
 When generating test dialogues, sample one noise type per conversation: none at 0.25, and at 0.15 each omitted information, a context switch, a briefly contradicted then corrected preference, foreign language, or slang.
 
@@ -11,3 +11,4 @@ When generating test dialogues, sample one noise type per conversation: none at 
 
 ## History
 - 2026-11-17 b102: created from the PERMA repo
+- 2026-11-17 f-b102: moved from planted-ground-truth to test-under-users-conditions (verifier b102, log 14676): sampling realistic noise injects the users' hard conditions into the test; it does not hide labelled items in filler

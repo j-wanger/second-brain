@@ -1,5 +1,6 @@
 ---
 name: A long-reasoning fine-tune fell below its base on tool calling
+status: dropped
 kind: finding
 attached_to:
   - {to: mix-agent-training-data, as: evidence+}
@@ -11,3 +12,4 @@ A 32B model fine-tuned on long reasoning traces scored below its instruct base o
 
 ## History
 - 2026-11-17 b100: created from the SkyThought repo study
+- 2026-11-17 f-b100: dropped (verifier b100, log 14477): a reasoning fine-tune against its base has no mixed-data arm, so it does not support mix-agent-training-data; no stored idea fits and none is stated in the source
