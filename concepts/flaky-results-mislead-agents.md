@@ -23,6 +23,7 @@ Applied to a flaky check: the agent treats each result as signal, so it may cred
 - notes/items/news-ycombinator-com-item-id-50366117.md: with no re-run before repair, a flaky red check starts a fix agent and uses up a fix attempt; re-run first and do not count the re-run as a fix attempt (inferred)
 - notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: a flake costs a human attention but makes an agent act wrongly, since it lacks the shrug that discounts known flakes; an agent should never see a result CI does not stand behind (opinion)
 - notes/items/arxiv-org-abs-2103-02669.md: if a tester agent feeds a builder live results, a flaky test sends the builder chasing noise, so a flakiness screen should gate which tests reach it (inferred, unmeasured)
+- sources/repos/DataDog__dd-trace-js.md: agent instructions require named evidence before calling a failure flaky, pre-existing or unrelated; a passing rerun alone shows nondeterminism, not that the change is unrelated (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from Heal's verification-harness post (citing Osmani); no idea said how a flaky outside check misleads an acting agent
@@ -35,3 +36,4 @@ Applied to a flaky check: the agent treats each result as signal, so it may cred
 - 2026-11-16 b64: refined with Danjou's CI-for-agents post; agent-chased-flake-four-rounds (evidence+) attached; statement unchanged
 - 2026-11-16 b66: refined with Machinist; statement unchanged
 - 2026-11-17 b76: refined with the UI flaky tests study; statement unchanged
+- 2026-11-17 b91: Implementations line from dd-trace-js

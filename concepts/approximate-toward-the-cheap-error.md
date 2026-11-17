@@ -21,6 +21,9 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - notes/items/doi-org-10-1145-3180155-3180164.md: DeFlaker under-approximates coverage on purpose, since a missed hit only yields a false flaky label, while test selection must over-approximate, since a miss skips a test that could catch a bug
 - sources/repos/BerriAI__litellm.md: duplicate-issue triage returns null when in doubt, since a false flag costs more than a miss (unmeasured)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: if a local pass lets CI skip a commit, a missing service fails the check, never skips tests (unmeasured)
+- sources/repos/DevMortimer__pi-warden.md: the code gate deciding whether to spend a judge call favours recall, since a missed ask loses a real warning and an extra ask only costs money (result in ask-gate-halved-judge-calls)
+- sources/repos/Dicklesworthstone__destructive_command_guard.md: a command guard treats any span it cannot classify as executed, accepting blocked safe commands over allowed dangerous ones (unmeasured)
+
 ## History
 - 2026-11-16 b64: created (partial, overlaps guard-fails-closed) from the DeFlaker study note; no existing idea states the direction-of-approximation choice
 - 2026-11-16 b64: fail-open-restore-then-check (technique) attached from the actions/cache study; statement unchanged
@@ -32,3 +35,5 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-17 b84: refined with codebase-memory-mcp; advisory-hook-never-blocks (technique) attached; statement unchanged
 - 2026-11-17 b89: Implementations line from the litellm repo note
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
+- 2026-11-17 b91: Implementations line from pi-warden
+- 2026-11-17 b91: Implementations line from destructive_command_guard

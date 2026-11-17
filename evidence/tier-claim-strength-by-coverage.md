@@ -8,6 +8,8 @@ Give agent prompts claim tiers: a scout makes no absence, all-or-none or complet
 
 ## Sources
 - notes/items/gh-deusdata-codebase-memory-mcp.md: src/cli/agent_profiles.c; a clean coverage result "means no recorded gap, not proof of completeness"; prompt text, unmeasured
+- sources/repos/DeusData__codebase-memory-mcp.md: server-side allowlists list 8 scout tools where the README says seven
 
 ## History
 - 2026-11-17 b84: created from codebase-memory-mcp
+- 2026-11-17 b91: Sources line added, from the codebase-memory-mcp repository

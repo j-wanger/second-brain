@@ -45,6 +45,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/BoundaryML__baml.md: do not ask a model for number semantics (confidence scores, sums, counts), nor for output formats that make it count, such as declared array lengths (unmeasured)
 - sources/repos/BoundaryML__baml.md: syntax errors a parser can repair get no model retry, which adds unbounded latency and cost; a model repair for a semantic error should get only the error and the fields involved (unmeasured)
 - sources/repos/ChongZZZZ__GEPA_MERGE.md: merged prompts are classified with zero-cost lexical and lineage checks by default; embedding and model-judge checks run only when the cheap ones leave a question open (unmeasured)
+- sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: generated eval instances reach a model quality reviewer, scoring 1 to 5 against a hard-reject list, only after mechanical Docker validation (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -198,3 +199,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b90: refined with the GEPA merge repo; statement unchanged
 - 2026-11-17 f-b84: SEQUOR line removed (verifier b84, log 12773): SEQUOR grades with an LLM judge, so the line read as an instance the source does not realize, and the judge-error item is already attached as rule-judge-flagged-compliant-answers; statement unchanged
 - 2026-11-17 f-m-b83: the awesome-pi small-judge line put back before the awesome-pi LSP line, its base position (verifier m-b83, log 13058): the m-b83 repair had treated an in-place reword of a base line as an appended line; no text changed
+- 2026-11-17 b91: Implementations line from SWE-Gate

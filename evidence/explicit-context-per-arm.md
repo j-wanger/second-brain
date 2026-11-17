@@ -9,7 +9,9 @@ Launch each variant with all ambient skills disabled and only that variant's ski
 ## Sources
 - notes/items/gh-agentskills-agentskills.md: pi's no-skills flag plus repeatable skill paths; the note says a probe is needed to confirm skill folders from ancestor directories are also dropped
 - notes/items/gh-benchflow-ai-skillsbench.md: skill exposure is a run-time switch, never baked into the image, with nudge levels off, name, description, full; prompts never name skills
+- sources/repos/ControllableModel__SWE-Skills-Bench.md: a benchmark template config replaces the user's, only the bound skill is copied in, and .claude folders in the task repo are deleted
 
 ## History
 - 2026-11-16 b10: created from the Agent Skills spec
 - 2026-11-16 b31: Sources line from the SkillsBench repo; statement unchanged
+- 2026-11-17 b91: Sources line added, from the SWE-Skills-Bench repository

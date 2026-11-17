@@ -20,6 +20,7 @@ When needed information was never given or a premise is false, the agent should 
 - notes/items/arxiv-org-abs-2610-09159.md: SpecGuard checks a task for a test-description conflict before any agent works on it, because agents given such tasks rarely report it and instead edit tests or hard-code outputs (cited from ImpossibleBench)
 - sources/repos/AlexITC__expense-tracker.md: the expense tracker's agent instructions require a parser that cannot determine a required value to fail loudly rather than store a guessed default (unmeasured)
 - sources/repos/AlexITC__portfolio.md: a personal site's prompt pointing a model at its llms.txt resume tells it to say plainly when something is not evidenced in the file rather than guess (unmeasured)
+- sources/repos/DeusData__codebase-memory-mcp.md: a child agent without tool access gets the parent's evidence as data and, if it is short, returns the exact query the parent should run instead of guessing (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -35,3 +36,4 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-17 b75: refined with SpecGuard; statement unchanged
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
 - 2026-11-17 b87: refined with the portfolio repo note; statement unchanged
+- 2026-11-17 b91: Implementations line from codebase-memory-mcp

@@ -64,6 +64,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/BekirEfeoglu__proof-of-green.md: the stop gate checks that a test command passed, not that it tests the changed code, so a narrow test exiting 0 satisfies it (unmeasured)
 - sources/repos/CUHK-Shenzhen-SE__UTBoost.md: the UTBoost repo strengthens a coding benchmark's tests because wrong agent patches pass the thin human-written suites (unmeasured in the repo)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: the builder deletes or inverts the code serving each spec clause and checks the named test fails, adding an assertion where it does not (unmeasured)
+- sources/repos/ControllableModel__SWE-Skills-Bench.md: the test prompt forbids keyword matching, yet a sampled generated test checks required fields by substrings in source text (unmeasured)
+- sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: instances every model failed go to a model auditor asking whether the test is narrower than the constraint or validates the gold patch instead; doubt counts as difficulty (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -255,3 +257,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b90: refined with the UTBoost repo; statement unchanged
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
 - 2026-11-17 f-m-b83: the Intent Formalization line put back before the requirement-oracle line, its base position (verifier m-b83, log 13068): the m-b83 repair had moved an in-place reworded base line; no text changed
+- 2026-11-17 b91: Implementations line from SWE-Skills-Bench
+- 2026-11-17 b91: Implementations line from SWE-Gate

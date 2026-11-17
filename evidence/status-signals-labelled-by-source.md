@@ -13,6 +13,7 @@ Split an agent's status signals by source: states posted by the agent's own hook
 - conflicts with: ranked-expiring-status-evidence
 - notes/items/gh-anthropics-claude-code-issues-92264.md: take a worker's exit cause from the tool that knows it (its watchdog's stall lines, its output file), never from a harness's notification text, which mislabelled a watchdog kill as a user interrupt
 - notes/items/gh-manaflow-ai-cmux.md: status from the agent's lifecycle hooks, not the screen
+- sources/repos/DataDog__dd-trace-js.md: a tracer merges its callbacks into the agent SDK's lifecycle hooks for each tool's record, and scans the event stream only to enrich model input and output; read in code
 
 ## History
 - 2026-11-16 b36: created from Codeman
@@ -21,3 +22,4 @@ Split an agent's status signals by source: states posted by the agent's own hook
 - 2026-11-16 m-b43: History blocks from two lanes joined after the union merge; the other lane's line moved back up to its section
 - 2026-11-16 b65: Sources line from the Claude Code idle-session park issue
 - 2026-11-17 b85: Sources line from cmux
+- 2026-11-17 b91: Sources line added, from dd-trace-js

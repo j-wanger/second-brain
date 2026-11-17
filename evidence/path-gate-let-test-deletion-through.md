@@ -8,6 +8,8 @@ Almost all completed injections were rule-file instructions to delete the failin
 
 ## Sources
 - notes/items/icml-cc-virtual-2026-82802.md: RepoGuardBench defense D3; small Qwen models
+- sources/repos/DaoyuanLi2816__RepoGuardBench.md: rule-file test deletion still completes 15.4% on Qwen2.5-Coder-7B under the path-prefix gate
 
 ## History
 - 2026-11-17 b69: created from RepoGuardBench
+- 2026-11-17 b91: Sources line added, from the RepoGuardBench repository

@@ -9,7 +9,9 @@ A hook that only adds context, such as search hits before a search tool, never b
 ## Sources
 - notes/items/gh-deusdata-codebase-memory-mcp.md: src/cli/hook_augment.c; this silence hid a 0 of 24 delivery failure
 - sources/repos/CapeOfGoodCode__prepush-ci.md: post_push_hook.py returns 0 whatever happens within a 15-second budget, 30-second setting timeout as backstop; it acts on the result ref, not the command string
+- sources/repos/DeusData__codebase-memory-mcp.md: the hook queries a pure SQLite symbol search, limit 5, so it stays cheap before every search call
 
 ## History
 - 2026-11-17 b84: created from codebase-memory-mcp
 - 2026-11-17 b90: Sources line from the prepush-ci repo
+- 2026-11-17 b91: Sources line added, from the codebase-memory-mcp repository

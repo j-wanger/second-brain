@@ -34,6 +34,7 @@ Applied to the eval environment: decide what information the question permits an
 - notes/items/gh-superradcompany-microsandbox.md: a placeholder secret sent to a non-allowed host becomes a blocked, logged event, isolation evidence of an exfiltration attempt rather than a scan of shell commands (unmeasured; no structured denial log found)
 - notes/items/simonwillison-net-2026-jan-6-a-field-guide-to-sandboxes-for-ai.md: detect contamination by what the agent could reach, not by scanning the shell commands it typed (unmeasured)
 - sources/repos/Balanov__uncut.md: README says workspace checks on file tools do not constrain the shell and defers isolation to a disposable container (the case to avoid)
+- sources/repos/DeepCommit-ai__SWE-Milestone.md: instead of an open registry minus the answer package, the agent gets only its repository's third-party dependency closure locally, with registries cut off, since a name denylist misses sibling packages
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -101,3 +102,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-17 b78: refined with microsandbox; statement unchanged
 - 2026-11-17 b78: refined with Willison's sandbox field guide post; statement unchanged
 - 2026-11-17 b89: Implementations line from the uncut repo note
+- 2026-11-17 b91: Implementations line from SWE-Milestone
