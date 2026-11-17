@@ -40,10 +40,8 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/gh-qodo-ai-qodo-cover.md: Qodo Cover keeps only generated tests that pass on the current code, so a test that would expose a bug fails and is discarded (the case to avoid)
 - notes/items/arxiv-org-abs-2606-18168.md: cites a study finding that model-written oracles encode the code's actual behaviour rather than the expected one (cited, not measured here)
 - notes/items/gh-yamadashy-repomix.md: a leak route: Repomix's signature compression keeps every comment, including those in bodies, and private helper signatures, so it is not an interface-only view (read in code, not run)
-- notes/items/gh-automazeio-ccpm.md: CCPM splits an issue into streams including tests, all from one analysis, so the test stream is not independent of the code (the case to avoid, unmeasured)
 - notes/items/gh-zju-aces-ise-chatunitest.md: ChatUniTest sees the focal method's source and deletes generated tests that fail on the current code, so its tests confirm existing behaviour (the case to avoid)
 - notes/items/kentcdodds-com-blog-testing-implementation-details.md: a separate tester agent should test the builder's work only through its public interface, or it gives false-negative feedback on every refactor (the note's inference, unmeasured)
-- notes/items/arxiv-org-abs-2603-11078.md: reviewer recall dropped where the needed knowledge lived outside the diff (usability, functional suitability), which argues for giving reviewers intent and interface, not just the diff (no numbers in the note)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -100,3 +98,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-17 b73: refined with the testing-implementation-details post; statement unchanged
 - 2026-11-17 b74: refined with CR-Bench; statement unchanged
 - 2026-11-17 f-b70: 2606-18168 line removed (verifier b70, log 10836): it cited arXiv 2410.21136, already this idea's own source; statement unchanged
+- 2026-11-17 f-b73: verifier b73 (log 11215) and b74 (log 11351): CCPM line moved to independent-verifier (shared-plan dependence, not reading the code); the diff-only review line removed, a missing-context failure no idea covers

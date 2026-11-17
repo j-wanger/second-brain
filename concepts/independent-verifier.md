@@ -41,6 +41,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/gh-leaplabthu-absolute-zero-reasoner.md: a self-proposed curriculum must not generate the grading set, since it moves the target and lets proposer and solver agree on easy patterns (unmeasured)
 - notes/items/gh-mdalexandre-claude-code-lean-agents.md: the README warns that a checker told 'I verified this works' will usually confirm, so the producer's verdict is kept out of the checker's input (unmeasured)
 - notes/items/arxiv-org-abs-2207-10397.md: test-agreement selection assumes tests and solutions err independently, yet same-model tests and code share misreadings of the spec, so a confident wrong consensus is possible (inferred; toxicity was higher for weaker models)
+- notes/items/gh-automazeio-ccpm.md: CCPM splits an issue into streams including tests, all from one analysis, so the test stream is not independent of the code (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -191,3 +192,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b72: weak-model-code-and-tests-agreed-wrong (evidence+) attached from the code-model cascade paper; statement unchanged
 - 2026-11-17 b74: refined with claude-code-lean-agents; blind-checker-verdict-contract attached; statement unchanged
 - 2026-11-17 b74: refined with CodeT; statement unchanged
+- 2026-11-17 f-b73: verifier b73 (log 11215): CCPM same-analysis test stream line moved here from checker-sees-intent-not-code as the case to avoid; statement unchanged

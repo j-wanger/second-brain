@@ -23,6 +23,7 @@ Rerun only the failing tests on the same code; a pass and a fail there is a flak
 - notes/items/2020-icse-conferences-org-details-icse-2020-software-engineering-in-practice-2-m.md: count flakes only from same-commit reruns, since real regressions and their fixes also flip across commits
 - notes/items/engineering-fb-com-2020-12-10-developer-tools-probabilistic-flakiness.md: Meta trusts a pass and retries a failure on the same code, with configs and service versions pinned; fail then pass is flaky, an all-fail group is real
 - notes/items/gh-yongjip-mergetrain.md: the note's rule: rerun a red CI job once on the same SHA; if it passes, record a flake on that test and do not send the change back (proposed)
+- notes/items/engineering-fb-com-2020-12-10-developer-tools-probabilistic-flakiness.md: bound: a pass is near-truth only for a test on fixed code; a passing agent run is one draw (the note's limit)
 
 ## History
 - 2026-11-16 b6: created from Google's flaky tests post
@@ -42,3 +43,4 @@ Rerun only the failing tests on the same code; a pass and a fail there is a flak
 - 2026-11-16 b51: Sources line from Apple's flaky-test ranking paper; statement unchanged
 - 2026-11-17 b71: Sources line from Meta's flakiness post
 - 2026-11-17 b71: Sources line from mergetrain
+- 2026-11-17 f-b71: verifier b71 (missed item): a bound line from Meta's post, the limit its note states on trusting a pass; statement unchanged

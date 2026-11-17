@@ -1,5 +1,6 @@
 ---
 name: Keep a written list of mutations never to make
+status: dropped
 kind: technique
 attached_to:
   - {to: planted-ground-truth, as: technique}
@@ -11,3 +12,4 @@ Write down the mutations a catalogue never makes because they are likely equival
 
 ## History
 - 2026-11-17 b71: created from cargo-mutants
+- 2026-11-17 f-b71: dropped (verifier b71, log 11028): equivalent-pattern-prefilter already states the technique; the cargo-mutants line moved there as a Sources line

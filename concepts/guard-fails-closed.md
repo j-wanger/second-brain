@@ -13,6 +13,7 @@ relations:
 Applied to a guard's own failures: when it cannot read or compute what to check (an unreadable range, empty input, input over a cap), it blocks instead of passing. A guard that fails open lets exactly the unusual case through.
 
 ## Implementations
+- notes/items/gh-yongjip-mergetrain.md: mergetrain skips a path-scoped gate only when the diff from the captured base succeeds and no path matches; an unknown base or failed diff runs every gate (read in code)
 
 - bound: notes/items/arxiv-org-abs-2607-07405.md: gates aimed at task success, not safety, treat a throwing gate as allow and record it
 - notes/items/gh-kensuh-open-agent-harness.md: missing CI at the exact head counts as unverified and blocks the land unless a reason is recorded for that exact head (unmeasured)
@@ -62,10 +63,11 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-snyk-agent-scan.md: Snyk's guard hook posts every hook event to a backend with a 60 s timeout and fails open, a silent pass when the backend is unreachable (the case to avoid, read from code)
 - bound: notes/items/gh-acoyfellow-write-judge.md: write-judge lets the edit through on no tests, logged out, offline or API failure; the note judges fail-open fine for a user tool but not inside a measured experiment
 - notes/items/arxiv-org-abs-2609-28216.md: Agile-V's contract denies on resolver errors and unknown records, and reuses a prior check only when every invalidator is known unchanged; unknown coverage never counts (design paper, unmeasured)
-- notes/items/arxiv-org-abs-2609-28216.md: the paper's own runtime repo passes a level on any one passing test and its stop hook returns allow when the CLI is missing (read in code; the case to avoid)
+- notes/items/arxiv-org-abs-2609-28216.md: the paper's own runtime repo's stop hook returns allow when the CLI is missing (read in code; the case to avoid)
 - notes/items/gh-aaronontheweb-dotnet-slopwatch.md: in a git worktree nested in its main repo, Slopwatch reports 0 issues and exits 0 so its hook never blocks, while its stats still count every file (open issue; the case to avoid)
 - notes/items/gh-agentclientprotocol-agent-client-protocol.md: approval fails closed: an unknown option id, an unknown outcome, a dismissal or a policy decline all mean not approved, and a cancelled request means the agent must not proceed
-- notes/items/gh-dicklesworthstone-destructive-command-guard.md: dcg treats a timeout, an oversized command or an exhausted regex budget as indeterminate, never a clean allow: ask where the client can, otherwise block; an unparseable payload still fails open (the case to avoid)
+- notes/items/gh-dicklesworthstone-destructive-command-guard.md: dcg treats a timeout, an oversized command or an exhausted regex budget as indeterminate, never a clean allow: ask where the client can, otherwise block
+- bound: notes/items/gh-dicklesworthstone-destructive-command-guard.md: dcg's unparseable payload fails open by default; the note judges this suits a tool that must never wedge a user's agent, not a guarded action
 - notes/items/gh-disler-claude-code-hooks-mastery.md: a PreToolUse guard blocking rm -rf and .env access exits 0 on every error, so it fails open (the case to avoid)
 
 ## History
@@ -215,3 +217,6 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b72: refined with the Agent Client Protocol spec; statement unchanged
 - 2026-11-17 b72: refined with dcg (Destructive Command Guard); statement unchanged
 - 2026-11-17 b73: refined with the hooks-mastery repo study; statement unchanged
+- 2026-11-17 f-b71: verifier b71 (log 11056): the any-pass validator half of the Agile-V runtime line removed; it is lenient aggregation, now on score-each-demand
+- 2026-11-17 f-b71: verifier b71 (log 11070): mergetrain line moved here from empty-selection-is-not-green; statement unchanged
+- 2026-11-17 f-b72: verifier b72 (log 11134): dcg's fail-open payload default moved from 'case to avoid' to a bound with the condition its source states; statement unchanged

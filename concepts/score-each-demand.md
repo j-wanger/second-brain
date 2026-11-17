@@ -19,6 +19,8 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - notes/items/arxiv-org-abs-2610-31972.md: a prompt optimizer's fitness is zero when any mandatory rule is violated, checked deterministically on each candidate's actual compliance rather than on a sampled batch or a text-coverage judge (result in rule-deletion-passed-sampled-gate)
 - notes/items/uber-com-us-en-blog-ai-code-cleanup.md: in long instruction sets some constraints get buried or conflict and the agent chases passing CI, so each property gets its own reviewer (unmeasured)
 - notes/items/gh-narumiruna-pi-extensions.md: pi-goal tells the agent not to redefine success around a narrower, safer or easier-to-test result than the one asked for (unmeasured prompt rule)
+- notes/items/arxiv-org-abs-2609-28216.md: Agile-V satisfies a claim only if passing evidence covers all its required properties and no supporting item failed or errored (design paper, unmeasured)
+- notes/items/arxiv-org-abs-2609-28216.md: the paper's own runtime validator passes a level on any one passing test (read in code; the case to avoid)
 
 ## History
 - 2026-11-16 b5: created from One Skill Too Many; partial overlap with no-weighted-composite-score
@@ -40,3 +42,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-16 b66: overlaps relation added to flag-unrequested-changes (new from the MSR review-themes study); statement unchanged
 - 2026-11-17 b74: refactor-request-left-health-unchanged (evidence+) and refactor-pass-and-improved-apart (technique) attached from the CodeHealth refactoring study; statement unchanged
 - 2026-11-17 b74: gated-reward-terms (technique) attached from SWE-Protege; statement unchanged
+- 2026-11-17 f-b71: verifier b71 (missed items, log 11056): Agile-V's no-any-pass-masking rule and its runtime repo's any-one-test validator as the case to avoid; statement unchanged

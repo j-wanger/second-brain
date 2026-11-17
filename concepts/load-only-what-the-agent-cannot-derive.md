@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b73 (log 11204): note-what-the-record-lacks and keep-loaded-context-small already state it"
 name: An instruction file pays only for what the agent cannot derive
 aliases: [underivable rules only]
 kind: principle
@@ -15,3 +17,4 @@ Applied to instruction files: expect gains only from what the agent cannot deriv
 
 ## History
 - 2026-11-17 b73: created from the agents-contract repo study as a child of keep-loaded-context-small (adds: which loaded content can pay)
+- 2026-11-17 f-b73: dropped (verifier b73, log 11204): a rival of note-what-the-record-lacks, which was not checked; its source line and finding moved there

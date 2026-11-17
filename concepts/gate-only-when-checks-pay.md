@@ -19,7 +19,6 @@ Applied to gating an expensive check with cheaper ones: it pays only when the ex
 - notes/items/chromium-googlesource-com-chromium-src-main-docs-infra-cq-md.md: CI-only tests run before submit only on request, failure summaries print the footer that enables them, and 'Mega CQ' runs everything for risky changes (unmeasured)
 - notes/items/arxiv-org-abs-2610-15964.md: TeSearch generates a small mutation-strong suite per module as the cheap keep-or-reject gate for a self-evolving agent's harness rewrites, in place of slow, noisy agent episodes
 - notes/items/arxiv-org-abs-2606-24453.md: a belief-tracking controller over noisy critics before an expensive verifier; over a sweep, it, a single public-test gate, or verifying everything each won in a different regime
-- notes/items/gh-mskelton-eslint-plugin-playwright.md: record lint on agent tests instead of failing on it until it is shown to track mutant kills (unmeasured)
 - notes/items/arxiv-org-abs-2607-28871.md: replaying a repair agent's checks on the buggy code cost a median 11 seconds per rollout, 3.3% of wall time, a check cheap enough to run on every rollout ungated (gated and ungated not compared)
 ## History
 - 2026-11-16 b42: created from the Bayesian check-orchestration paper as a child of deterministic-baseline-first (adds: the gate pays only under stated cost and informativeness conditions)
@@ -31,3 +30,4 @@ Applied to gating an expensive check with cheaper ones: it pays only when the ex
 - 2026-11-16 b67: refined with the self-improving agents survey; statement unchanged
 - 2026-11-17 b71: refined with eslint-plugin-playwright; statement unchanged
 - 2026-11-17 b72: refined with the code-model cascade paper; test-gated-cascade-saved-cost and weak-model-code-and-tests-agreed-wrong (evidence+) attached; statement unchanged
+- 2026-11-17 f-b71: verifier b71 (log 11021, 11023) and m-b71 (log 11513): eslint-plugin-playwright line moved to keep-detectors-out-of-the-objective; it keeps a quality signal a column, not a gate

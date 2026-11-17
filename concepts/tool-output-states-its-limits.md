@@ -31,8 +31,8 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - notes/items/gh-gersteinlab-locagent.md: name-based call edges link every imported function sharing a name, so they look like a call graph but are a guess; a graph shown to an agent should say it is approximate (inferred)
 - notes/items/gh-yamadashy-repomix.md: Repomix's pack header tells the model what was included, what was removed and whether compression was applied (unmeasured)
 - notes/items/gh-gastownhall-beads.md: Beads cuts capped injected memories at whole items with a banner saying how many were dropped and how to read the rest, and an unreadable store prints an unavailable banner, so empty and down look different
-Implementations
 - notes/items/arxiv-org-abs-2601-10112.md: a graph pasted into the prompt as 'structured metadata' is treated by agents as authoritative, per the paper (unmeasured)
+- notes/items/gh-wedow-ticket.md: a computed ready list silently hides an item whose dependency points at a missing ticket, with no warning, so a reader takes the list as complete (inferred, the case to avoid)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -60,5 +60,5 @@ Implementations
 - 2026-11-16 b66: refined with the LocAgent repo study; statement unchanged
 - 2026-11-17 b71: refined with Repomix; statement unchanged
 - 2026-11-17 b72: refined with Beads; statement unchanged
-notes/items/gh-wedow-ticket.md: a computed ready list silently hides an item whose dependency points at a missing ticket, with no warning, so a reader takes the list as complete (inferred, the case to avoid)
 - 2026-11-17 b74: refined with RIG; statement unchanged
+- 2026-11-17 f-b74: verifier b74 (log 11325): the gh-wedow-ticket line written as a bare line after History moved into ## Implementations, stray heading text removed; statement unchanged

@@ -738,7 +738,7 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - wald-two-boundary-stop: put Wald boundaries on the discordant-pair sign test (exact Type I 0.044, power 0.817, 11.4 pairs at no effect vs 23 fixed); worth it only if runs are paid one at a time.
 - learn-the-context-policy: test a "tool-output inventory after N tokens" context gene (reminder plus truncate tool) against a prompt-only line, only if builders pass about 50k tool-output tokens (from ClayBuddy)
 - build-on-what-the-workspace-holds: a minimal exported-signature list as a "repo skeleton" gene variant, measured by duplicate definitions a builder adds; not default context while task repos are three small modules (from aider)
-- load-only-what-the-agent-cannot-derive: filter candidate genes in the mutation step for information the builder cannot recover by reading the task repo; genes restating derivable facts are expected to score neutral (from agents-contract)
+- note-what-the-record-lacks: filter candidate genes in the mutation step for information the builder cannot recover by reading the task repo; genes restating derivable facts are expected to score neutral (from agents-contract)
 - baseline-test-status-at-start: a "baseline test status at start" gene, absent vs at start, scored on the builder holdout (from agents-contract)
 - flag-files-outside-target-paths: a scope-fence gene for track B (file-scope list in the builder brief, at start vs absent), graded by diff paths outside the list; keep only if out-of-scope edits drop without losing holdout passes (from CCPM)
 - enforce-advice-at-action-points: a post-edit check gene for track B (lint, type check or one fast test after each edit; absent, every edit, only on failure) via the existing post-edit extension (from claude-code-hooks-mastery)
@@ -761,3 +761,4 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - flag-hidden-instruction-markers: the seat-preflight brief checker could flag <IMPORTANT>-style hidden blocks or long runs of spaces in any tool or skill text a brief injects (from Invariant Labs)
 - read-only-follower: a seat that watches a builder without being able to interfere (from durable-harness)
 - replay-history-against-new-code: re-run the sign test and promotion logic from the ledger's recorded cell results and assert the stored champion matches (from the Temporal Python SDK)
+- freeze-memory-before-scoring: a memory-tool folder surviving between scored cells would carry hints about hidden planted bugs and break the sign test's independence; each cell gets a fresh empty store (from the Claude memory tool docs)

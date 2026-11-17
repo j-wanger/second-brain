@@ -14,7 +14,6 @@ When everything the agent might need competes for a fixed context window, loadin
 - keep-loaded-context-small
 - knowledge-moves-between-layers
 - learn-the-context-policy
-- load-only-what-the-agent-cannot-derive
 - one-unit-per-fresh-session
 - persist-state-before-context-loss
 - pull-status-not-pushed-nudges

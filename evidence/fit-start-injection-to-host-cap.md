@@ -8,8 +8,8 @@ When the host silently cuts injected text past a cap (10,000 characters for hook
 
 ## Sources
 - notes/items/gh-thedotmack-claude-mem.md: ContextBudget.ts drops full narratives, then the last-session summary, the last reply, old sessions, then old observations
-- notes/items/gh-zju-aces-ise-chatunitest.md: render the prompt template and, while over maxPromptTokens, blank the last template variable in order of appearance and render again
 
 ## History
 - 2026-11-16 b61: created from claude-mem
 - 2026-11-17 b73: Sources line from the ChatUniTest repo study
+- 2026-11-17 f-b73: verifier b73 (log 11282): ChatUniTest line removed; it trims its own generation prompt to its own budget, not a start injection under a host cap; now drop-template-parts-to-budget

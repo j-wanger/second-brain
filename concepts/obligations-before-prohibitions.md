@@ -25,7 +25,6 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - notes/items/arxiv-org-abs-2603-17973.md: TDAD: coding agents are scored on whether they resolve the issue, so pass-to-pass regressions are measured as the guard beside resolution
 - notes/items/gh-zhen-bo-smell-check.md: smell-free tests are not tests that catch bugs; a designer could game smell counts while missing bugs, so bugs caught stays the primary score (unmeasured)
 - notes/items/gh-moonriver0922-dsai6707-pace.md: PACE's no-oracle-leak test flips hidden cells in a copy it then discards, so both policy calls see identical state and the test cannot fail (code reading; the case to avoid)
-- notes/items/gh-mskelton-eslint-plugin-playwright.md: lint agent-written tests before mutant grading for no assertion, conditional or vacuous asserts, focused or skipped tests; a vacuous assert kills nothing (unmeasured)
 - notes/items/arxiv-org-abs-2604-05278.md: a 99.7-100% test compatibility metric shows only that existing tests still pass, not that the new feature works (the case to avoid, unmeasured)
 
 ## History
@@ -59,3 +58,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-17 b71: refined with eslint-plugin-playwright; statement unchanged
 - 2026-11-17 b72: refined with Spec Kit Agents; statement unchanged
 - 2026-11-17 b74: loop-shaping-no-accuracy-gain attached as evidence+ from SWE-Protege; statement unchanged
+- 2026-11-17 f-b71: verifier b71 (log 11021): eslint-plugin-playwright line removed; the item is the lint-tests-that-check-nothing technique, where it now sits as a Sources line

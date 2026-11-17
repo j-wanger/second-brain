@@ -10,6 +10,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - build-on-the-surviving-parent
 - evolve-the-mutation-instructions
 - improve-scaffold-before-weights
+- label-each-text-with-its-role
 - localize-the-edit-site
 - merge-variants-by-behaviour
 - mutation-reads-the-population

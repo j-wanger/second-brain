@@ -9,6 +9,8 @@ Experience memory helped models at or below 31% unaided resolution but hurt the 
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-27377.md: REM model sweep, one replicate per model
+- conflicts with: fix-cards-raised-every-backbone
 
 ## History
 - 2026-11-16 b59: created from REM
+- 2026-11-17 f-b72: verifier b72 (log 11176): conflicts-with line to fix-cards-raised-every-backbone, where curated cards raised every backbone; statement unchanged

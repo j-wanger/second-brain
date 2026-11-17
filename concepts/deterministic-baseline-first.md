@@ -35,7 +35,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/arxiv-org-abs-2511-12884.md: start with mechanical context rules whose adherence code can count (unmeasured)
 - notes/items/gh-chenyi6758-source-mutest.md: mutest's optional model judge of each generated test runs before the empirical check that decides the same question deterministically and for free (the case to avoid; unmeasured)
 - notes/items/gh-getzep-graphiti.md: Graphiti's model returns indices of duplicate and contradicted facts from lists it was shown; code bounds-checks them and applies the date rule for the write; a regex guard, not another prompt, fixes future-tense dates (read in code)
-- notes/items/arxiv-org-abs-2606-28436.md: Dockerless needs a reference patch and trails execution on compiled languages; the note judges AUC 81 fit to rank many trajectories in aggregate, not to gate single cases (unmeasured)
+- notes/items/arxiv-org-abs-2606-28436.md: the note judges a model verifier at AUC 81 fit to rank many trajectories in aggregate, not to gate single cases (unmeasured)
 - notes/items/epho-io-blog-code-review-agent-in-ci.md: do not make a model review a CI pass/fail leg: a same-commit rerun gives a different review, not a flake signal, and a vendor timeout turns main red (unmeasured)
 - notes/items/gh-automazeio-ccpm.md: CCPM's script-first rule answers status, next, blocked and standup with bash over task frontmatter, not the model (unmeasured; two of the scripts read as wrong)
 
@@ -175,3 +175,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b74: graph-from-build-metadata (technique) attached from RIG; statement unchanged
 - 2026-11-17 b74: llm-monitor-overhead attached as evidence+ from the Cognitive Companion paper; statement unchanged
 - 2026-11-17 f-b70: the two case studies moved out of the Agent READMEs line into the finding context-rule-cases-fewer-violations (verifier b70, log 10817); statement unchanged
+- 2026-11-17 f-b72: verifier b72 (log 11099): Dockerless line keeps only the note's judgement; the compiled-language half was already stored as evidence
