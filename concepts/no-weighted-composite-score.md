@@ -29,6 +29,7 @@ Report a result per question or task class, not as one combined score. Weights a
 - notes/items/gh-withmartian-code-review-benchmark.md: the default reviewer score is one F-beta with beta 2, a recall-weighted composite, and its Strict, Core and All profiles are nested category scopes, each one score (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2401-04621.md: report debugging results split by bug kind (unmeasured)
 - notes/items/arxiv-org-abs-2607-22585.md: report failure-class counts per variant, not only the score, since a change can turn honest stops into false finishes at an equal score (unmeasured)
+- notes/items/gh-winnin-farol.md: farol sums hand-set weights as 100 x (1 - product(1 - w)), combined as if independent; the note refuses such a score at a gate as added noise (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
@@ -76,3 +77,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-17 b79: per-bug-spread-dwarfed-model-spread (evidence+) attached from the business-requirements oracle pilot; statement unchanged
 - 2026-11-17 b79: static-difficulty-bands (technique) attached from the issue-resolution difficulty paper; statement unchanged
 - 2026-11-17 f-b75: verifier b75 (log 11570): agent-versus-human testing PR line removed; pooled-hid-within-repo-agent-effect, attached here, holds the same result; statement unchanged
+- 2026-11-17 b85: refined with farol; statement unchanged

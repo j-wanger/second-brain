@@ -8,6 +8,8 @@ At startup, find every execution the database still records as running and mark 
 
 ## Sources
 - notes/items/gh-bloopai-vibe-kanban.md: Vibe Kanban cleanup_orphan_executions; the note would mark such rows failed
+- notes/items/gh-nukesor-pueue.md: on restore pueue marks running tasks Killed and pauses any group with queued tasks, so a crash never starts old work unasked
 
 ## History
 - 2026-11-16 b66: created from Vibe Kanban
+- 2026-11-17 b85: Sources line from pueue

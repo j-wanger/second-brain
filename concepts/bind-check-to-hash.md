@@ -47,6 +47,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - notes/items/gh-agentclientprotocol-agent-client-protocol.md: the agent should do only what was approved and ask again if the command or resolved target changes (spec rule, unmeasured)
 - notes/items/gh-snyk-agent-scan.md: an MCP scanner's pin hashed only each tool's description, not its input schema, so a changed parameter or a renamed tool under the same key would go unflagged (the case to avoid; read from code, unmeasured)
 - notes/items/gh-hamelsmu-claude-review-loop.md: the implementer picks which review findings to fix and nobody re-reviews the fixes, so the revision that ships was never reviewed (the case to avoid)
+- notes/items/gh-winnin-farol.md: the review comment job posts only if the pull request still sits at the analyzed commit (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -122,3 +123,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-17 f-b69: Snyk description-only pin line added (verifier b69, log 10675), replacing the dropped finding description-only-pin-missed-schema; statement unchanged
 - 2026-11-17 b78: rename-aside-reclaim-double-winners (evidence+) attached from Vitest issue 11901; statement unchanged
 - 2026-11-17 b82: refined with claude-review-loop; statement unchanged
+- 2026-11-17 b85: refined with farol; statement unchanged

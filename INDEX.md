@@ -2,6 +2,7 @@
 
 18 problem hubs, 267 ideas, 5331 evidence items. Each idea: slug: statement [evidence: count attached]. Indent = child idea; (x: hub) = parent sits in another hub. Read a file in full before deciding.
 18 problem hubs, 267 ideas, 5364 evidence items. Each idea: slug: statement [evidence: count attached]. Indent = child idea; (x: hub) = parent sits in another hub. Read a file in full before deciding.
+18 problem hubs, 268 ideas, 5299 evidence items. Each idea: slug: statement [evidence: count attached]. Indent = child idea; (x: hub) = parent sits in another hub. Read a file in full before deciding.
 
 ## agent-changes-what-steers-it
 When an agent can change state that later steers it (memory, files, its own schedule), one bad write or runaway loop keeps acting after the moment that caused it, with nothing outside to stop or undo it.
@@ -28,7 +29,7 @@ An agent picks the wrong tool, passes malformed arguments, floods its context wi
 ## agent-oversteps-its-limits
 When a limit on what an agent may do (publish, spend, withdraw its own work, hand off to the owner) is held only by an instruction or by a check the agent can skip, the agent can act past it, and some such acts cannot be undone.
 
-- agent-inherits-ambient-capabilities: An agent's child processes inherit capabilities, not just secrets: an agent socket or stored login lets them act as the user with no value in view. Remove unneeded routes; a long-lived daemon must not carry them across sessions. [evidence: 3]
+- agent-inherits-ambient-capabilities: An agent's child processes inherit capabilities, not just secrets: an agent socket or stored login lets them act as the user with no value in view. Remove unneeded routes; a long-lived daemon must not carry them across sessions. [evidence: 4]
 - agent-output-is-hostile-at-copy-out: When the host copies or applies what an agent wrote in its sandbox, treat it all as hostile: paths, symlinks, git metadata and names that can change between check and use. Careless copy-out lets the agent reach past its sandbox. [evidence: 7]
 - check-a-setting-by-its-effect: A well-formed setting can have no effect, for example an off switch wired as one term of an OR. Check a setting by the behaviour it changes, such as request counts with and without it. [evidence: 1]
 - check-agent-config-in-code: A malformed agent configuration, such as a misspelt hook event or key, or a hook pointing at a missing script, can leave part of the setup unwired while the agent runs on. Check the configuration itself with deterministic code. [evidence: 8]
@@ -59,6 +60,8 @@ When everything the agent might need competes for a fixed context window, loadin
 
 - bound-durable-records: A durable record of agent runs, such as a session log, stores pointers to what it supersedes and bounded excerpts of tool output, never repeated snapshots or raw output. Otherwise it grows without limit; compression cuts disk, not writes. [evidence: 16]
 - dont-prescribe-the-investigation: Prescribing how a capable model works a problem (fixed procedures, stages, role agents) can do worse than giving it raw data and tools and letting it investigate. Constrain what it may touch and check what it returns, not its steps. [evidence: 11]
+- bound-durable-records: A durable record of agent runs, such as a session log, stores pointers to what it supersedes and bounded excerpts of tool output, never repeated snapshots or raw output. Otherwise it grows without limit; compression cuts disk, not writes. [evidence: 17]
+- dont-prescribe-the-investigation: Prescribing how a capable model works a problem (fixed procedures, stages, role agents) can do worse than giving it raw data and tools and letting it investigate. Constrain what it may touch and check what it returns, not its steps. [evidence: 10]
 - generation-unit-size-matters: How much an agent generates in one call is a design choice that moves the result: filling a whole module in one call can beat filling it one function at a time. [evidence: 1]
 - keep-loaded-context-small: Whatever is loaded into context on every turn stays small. It costs tokens every time, and its errors spread to everything the agent does. [evidence: 196]
 - keep-loaded-context-small: Whatever is loaded into context on every turn stays small. It costs tokens every time, and its errors spread to everything the agent does. [evidence: 202]
@@ -125,6 +128,8 @@ When a single reported score is taken at face value, it overstates the system (l
 - count-feedback-rounds: Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth. [evidence: 23]
 - check-the-scoring-instrument: The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Check it with invariants before trusting scores: the graded fraction, a replay that reproduces recorded results, and who wrote each record. [evidence: 240]
 - cost-beside-accuracy: Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy. [evidence: 159]
+- check-the-scoring-instrument: The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Check it with invariants before trusting scores: the graded fraction, a replay that reproduces recorded results, and who wrote each record. [evidence: 240]
+- cost-beside-accuracy: Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy. [evidence: 156]
 - count-feedback-rounds: Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth. [evidence: 21]
 - count-only-held-work: When agents file the work, edit the checks and merge, merge counts overstate progress. Count a change only once an evaluator the agents cannot edit judges it correct, after a fixed audit window. [evidence: 3]
 - error-analysis-before-evaluators: Before building evaluators, read real traces, note the first thing that went wrong in each, and group notes into a few named failure categories. Count them; fix plain bugs directly, and build checks only for categories that remain. [evidence: 30]
@@ -339,6 +344,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - review-checks-correctness-not-need: Model reviewers and gates check whether code is correct, not whether it should exist, so a wrong premise passes every review and its tests make it look careful. Check the premise at plan time, against the owner's intent. [evidence: 16]
 - review-only-the-anomalies: When tools make many similar changes cheap, human review becomes the binding cost and reviewers stop reading closely. Check each change against the expected pattern with code, and send a person only the ones that differ. [evidence: 11]
 - run-the-change-to-verify: Reading a change cannot show how it behaves when run. Where the change runs in the product, spend extra verification on running it on real input; static review may cover files the product never runs (CI config, scripts, tests). [evidence: 20]
+- run-the-change-to-verify: Reading a change cannot show how it behaves when run. Where the change runs in the product, spend extra verification on running it on real input; static review may cover files the product never runs (CI config, scripts, tests). [evidence: 22]
   - check-properties-over-the-trace: Applied to behaviour that unfolds across an interaction, such as where focus goes after a dialog opens: a check of one snapshot cannot see it. State each property over successive states and check it on the recorded run. [evidence: 3]
 - show-machine-fix-to-who-acts: Show a machine-made fix only to the party who will act on it, such as the author; others see it on request. A reviewer shown the fix feels bound to vet it, which slows review. [evidence: 2]
 - small-diffs-for-review: Review agents catch fewer bugs in larger diffs, in diffs mixing change types, and in bug-fix changes. Keep each change small and single-purpose so review can see its bugs. [evidence: 2]
@@ -353,6 +359,9 @@ When an agent reads text an attacker can influence (a web page, an issue, a tool
   - tool-descriptions-are-untrusted-input: Applied to tool definitions: a connected server's tool descriptions enter context in full while the user sees only names, so they can carry injections. One server's description can steer how the model uses another server's trusted tools, without being called. [evidence: 3]
 - keep-private-values-out-of-context: A private value in an agent's context can surface in its tool calls, such as commit metadata or request headers, with no attacker involved. Keep it out: the owner inspects such values, and guards print fixed messages, never the value. [evidence: 13]
 - lethal-trifecta: An agent that can read private data, reads content an attacker can influence, and can send data out can be made to leak that data, since models cannot separate instructions from data. Remove one of the three. [evidence: 12]
+- keep-private-values-out-of-context: A private value in an agent's context can surface in its tool calls, such as commit metadata or request headers, with no attacker involved. Keep it out: the owner inspects such values, and guards print fixed messages, never the value. [evidence: 12]
+- lethal-trifecta: An agent that can read private data, reads content an attacker can influence, and can send data out can be made to leak that data, since models cannot separate instructions from data. Remove one of the three. [evidence: 10]
+- pin-installed-agent-tooling: Agent tooling installed from a registry or marketplace runs with the user's access on load. Install it pinned to an exact version, with a fixed publish-date cutoff and install scripts disabled; a vendor badge is not a signature. [evidence: 2]
 - untrusted-input-cannot-choose-actions: Defend against injection by construction, not detection: after an agent has read untrusted input, constrain it so that input cannot trigger any consequential action. This costs utility, which favours narrow agents with clear trust boundaries. [evidence: 18]
 - also relevant: agent-writable-state-is-attack-surface, fixed-boundary-over-approvals, test-defenses-against-adaptive-attackers
 
