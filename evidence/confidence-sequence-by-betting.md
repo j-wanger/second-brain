@@ -9,6 +9,8 @@ For each candidate accuracy on a grid, keep a running product of one-step e-valu
 
 ## Sources
 - notes/items/arxiv-org-abs-2607-17409.md: section 3, grids of 200 or 400 points; validity from Ville's inequality
+- notes/items/icml-cc-virtual-2026-80000.md: CELEUS's EValueCS class, Ville's inequality
 
 ## History
 - 2026-11-17 b76: created from the anytime-valid LLM evaluation paper
+- 2026-11-17 m-b75: Sources line from CELEUS, merged in from betting-confidence-sequence (b78, the same grid confidence sequence by betting, valid by Ville's inequality)

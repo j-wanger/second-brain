@@ -1,4 +1,5 @@
 ---
+merged_into: confidence-sequence-by-betting
 name: Build an anytime-valid interval from hedged bets per candidate mean
 kind: technique
 attached_to:
@@ -11,3 +12,4 @@ For each candidate mean on a grid, run hedged up and down log-wealth bets with c
 
 ## History
 - 2026-11-17 b78: created from CELEUS
+- 2026-11-17 m-b75: merged into confidence-sequence-by-betting (b76, the same grid confidence sequence by betting)

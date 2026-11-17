@@ -1,4 +1,5 @@
 ---
+merged_into: rename-aside-failed-until-retried
 name: A short rename retry cleared a Windows cleanup flake its fallback caused
 kind: finding
 attached_to:
@@ -11,3 +12,4 @@ Parallel cache cleanup failed 3 of 10 Windows runs; in 40 rounds, rename-aside f
 
 ## History
 - 2026-11-17 b78: created from Vitest issue 11901
+- 2026-11-17 m-b75: merged into rename-aside-failed-until-retried (b77, the same Vitest issue 11901 result read through the VS Code note)

@@ -1,4 +1,5 @@
 ---
+merged_into: betting-test-needs-more-wins
 name: An anytime-valid test needs more wins than the exact test at tiny n
 kind: finding
 attached_to:
@@ -11,3 +12,4 @@ The exact one-sided sign test rejects at 5 of 5 wins (p = 0.031), while betting 
 
 ## History
 - 2026-11-17 b77: created from confseq
+- 2026-11-17 m-b75: merged into betting-test-needs-more-wins (b76, the same 5-of-5 versus about 8 wins arithmetic)
