@@ -49,6 +49,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/gh-withmartian-code-review-benchmark.md: a failed judge call is recorded as an error, not as a miss
 - notes/items/arxiv-org-abs-2609-17959.md: no failure report within a test budget does not mean no failure, and a property that never triggered should not count as coverage (the note's reading, unmeasured)
 - notes/items/gh-zju-aces-ise-chatunitest.md: a timeout is counted as success per a comment in the code, which hides hangs; record it as its own outcome (the case to avoid)
+- notes/items/gh-microsoft-vscode-blob-main-src-vs-base-node-pfs-ts.md: VS Code starts the background delete without awaiting it and swallows its errors, so a leaked tree is never reported, and its tests check only that the original path is gone (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -159,3 +160,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 b73: refined with the ChatUniTest repo study; statement unchanged
 - 2026-11-17 b74: blind-checker-verdict-contract (technique) attached from claude-code-lean-agents; statement unchanged
 - 2026-11-17 b75: evidence attached from SpecGuard; statement unchanged
+- 2026-11-17 b77: refined with VS Code pfs.rimraf; statement unchanged

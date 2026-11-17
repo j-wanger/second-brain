@@ -51,6 +51,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 
 ## Also relevant
 - check-the-scoring-instrument
+- evaluate-some-of-what-the-filter-skips
 - feedback-names-the-failure
 - freeze-accepted-stages
 - hacks-spread-between-agents

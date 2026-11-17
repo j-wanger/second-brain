@@ -33,6 +33,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - notes/items/code-claude-com-docs-en-monitoring-usage.md: agent telemetry events carry the user's email and, with tool details on, full commands, so its output stays out of public repositories (unmeasured)
 - notes/items/gh-gitleaks-gitleaks.md: an exit scan is only a check, since split or encrypted keys pass it; no secret visible to the agent, or a short-lived scoped key, is the boundary, and a refusal never echoes the secret (unmeasured)
 - notes/items/gh-yamadashy-repomix.md: Repomix runs a secret scan before packing files into context and drops flagged files (unmeasured)
+- notes/items/gh-mitmproxy-mitmproxy.md: intercepting TLS to the model API would save the API key and full prompts in the flow log; pass that host through, since host plus SNI proves no other egress (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -75,3 +76,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-17 f-b63: agent-coauthored-commits-secret-rate detached (verifier b63, log 9750): the source does not show a value in an agent's context surfacing in its output; statement unchanged
 - 2026-11-17 f-b64: Betterleaks line put in general words (verifier b64, log 9960): committed review texts and session notes were the note's project setup; statement unchanged
 - 2026-11-17 b71: refined with Repomix; statement unchanged
+- 2026-11-17 b77: refined with mitmproxy; statement unchanged

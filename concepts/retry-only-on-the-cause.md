@@ -46,6 +46,8 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - notes/items/github-blog-changelog-2026-10-14-github-actions-workflow-lockfiles-in-public-pre.md: a rerun keeps the commit, but floating action tags, runner image and tool versions may resolve anew, so same commit is not same environment (inferred)
 - notes/items/gh-langchain-ai-langgraph.md: a resumed LangGraph node reruns from its start, so a non-idempotent action before the pause, such as a launch or push, repeats; the note puts the pause before the side effect (unmeasured)
 - notes/items/gh-princeton-pli-hal-harness.md: HAL decides retries by matching error strings (timeout, 429, 502, dns), a status-word classifier (unmeasured)
+- notes/items/devblogs-microsoft-com-oldnewthing-20131018-00-p-2893.md: a Sleep or a longer retry window does not fix a spawn race or a held-handle hang; it only moves the race (unmeasured)
+- notes/items/gh-microsoft-vscode-blob-main-src-vs-base-node-pfs-ts.md: renaming a tree aside does not cure an open handle, since the rename itself fails; whether its fast fallback is acceptable depends on what the rename was for, speed or freeing the name (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -144,3 +146,5 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b69: refined with the HAL harness repo; statement unchanged
 - 2026-11-17 f-b64: DeFlaker study bound removed (verifier b64, log 9931): it limits one coverage technique, not classifying failures by evidence; moved as a Sources line to label-flake-by-changed-code-coverage; statement unchanged
 - 2026-11-17 b75: evidence attached from goose; statement unchanged
+- 2026-11-17 b77: refined with Raymond Chen on redirected handles; statement unchanged
+- 2026-11-17 b77: refined with VS Code pfs.rimraf; two findings and one technique attached; statement unchanged
