@@ -8,6 +8,7 @@ When a model call does work that code, or idle time before the question, could d
 
 ## Ideas
 - answers-code-reads-go-through-typed-tools
+- coverage-then-selection
 - deliver-before-the-human-acts
 - deterministic-baseline-first
 - gate-only-when-checks-pay

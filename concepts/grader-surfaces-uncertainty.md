@@ -36,6 +36,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/gh-python-cpython-pull-108896.md: CPython's own CI turns on --rerun without --fail-rerun, so a fail-then-pass exits 0 and survives only in that run's log (the case to avoid)
 - notes/items/gh-reticlehq-reticle.md: verdicts are yes, no or unknown, and unknown never collapses into yes or no, since look again and go fix it are opposite moves (unmeasured)
 - notes/items/github-blog-changelog-2026-03-18-configure-copilot-coding-agents-validation-tool.md: if a setup step fails, the agent skips the remaining steps and works on in whatever state it has (the case to avoid)
+- notes/items/arxiv-org-abs-2603-25226.md: WebTestBench counts a gold item no prediction matched as Pass, hiding omissions inside true negatives (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -131,3 +132,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 f-b47: refined with the reticle study (verifier b47, log 6958: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b47: refined with the Copilot validation-tools changelog (verifier b47, log 7062: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b49: harness-design count entry moved to the consumption layer, +16 to +15 (verifier b49, log 7244): the note's plan, not the post's practice; statement unchanged
+- 2026-11-16 b55: refined, Implementations line from WebTestBench

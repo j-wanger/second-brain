@@ -4,11 +4,14 @@ aliases: [prompt injection design patterns, dual LLM, plan-then-execute, CaMeL]
 kind: technique
 attached_to:
   - {to: lethal-trifecta, as: technique}
+  - {to: untrusted-input-cannot-choose-actions, as: technique}
 ---
 Once untrusted input is read, it must not trigger consequential actions: fix tool calls before reading it, let a privileged model never see it, have sub-agents return only narrow results such as yes/no, or track taint in generated code.
 
 ## Sources
 - notes/items/simonwillison-net-2025-jun-16-the-lethal-trifecta.md: design-patterns paper (arXiv:2506.08837): action-selector, plan-then-execute, LLM map-reduce, dual LLM, code-then-execute, context-minimization; it accepts general agents are unlikely to get reliable guarantees
+- notes/items/arxiv-org-abs-2506-08837.md: the paper itself, Section 3.1: plan-then-execute, LLM map-reduce with boolean or number outputs, dual LLM with a code orchestrator passing symbols, code-then-execute; no measured numbers
 
 ## History
 - 2026-11-16 b6: created from Willison's lethal trifecta post
+- 2026-11-16 b55: Sources line from the design-patterns paper itself; also attached as technique to untrusted-input-cannot-choose-actions

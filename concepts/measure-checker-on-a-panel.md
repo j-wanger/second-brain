@@ -34,6 +34,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/gh-jest-community-eslint-plugin-jest.md: a test that passes structural lint can still have a weak oracle, such as toBeTruthy; lint counts defects beside a mutation kill rate, never in place of it (the note's judgment, unmeasured)
 - notes/items/arxiv-org-abs-1807-05030.md: coverage says a method ran, not that a test would notice if it did nothing; stripping method bodies exposes pseudo-tested methods and weak oracles
 - notes/items/gh-tillmeier-claude-code-guardrails.md: each new test was run against the old code first and failed on its intended assertion, the minimal check below a panel
+- notes/items/arxiv-org-abs-2310-01831.md: nl2postcond pairs a correctness check on the reference with a mutant-kill power check, counting power only for correct specs, so a vacuous assert True scores zero
+- notes/items/arxiv-org-abs-2510-12702.md: NL2Contract hides the implementation from the spec writer, grades soundness against the hidden reference with a symbolic verifier and completeness by killing every mutant
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -176,3 +178,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b54: refined with eslint-plugin-jest; lint-tests-that-check-nothing (technique) attached; statement unchanged
 - 2026-11-16 b54: refined with the pseudo-tested methods study; pseudo-tested-in-every-project, pseudo-tested-mutants-survived and pseudo-tested-signal-partly-acted (evidence+) attached; statement unchanged
 - 2026-11-16 f-b47: refined with claude-code-guardrails (verifier b47, log 7018: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 b55: refined, Implementations line from nl2postcond (paired accept and reject score)
+- 2026-11-16 b55: refined, Implementations line from NL2Contract

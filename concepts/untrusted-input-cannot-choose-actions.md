@@ -1,0 +1,19 @@
+---
+name: Once untrusted input is read, it cannot choose consequential actions
+aliases: [injection safety by construction, design patterns against prompt injection]
+kind: principle
+parent: null
+hubs:
+  - {hub: untrusted-input-steers-the-agent, role: primary}
+relations:
+  - {to: lethal-trifecta, type: overlaps, why: "shared: models cannot separate instructions from data, so design rather than detection must hold; differs: that one removes a leg to stop leaks, this one constrains what read input can trigger, covering any harmful action"}
+  - {to: test-defenses-against-adaptive-attackers, type: supports, why: "a design that holds when the model is fooled does not depend on detection rates"}
+---
+Defend against injection by construction, not detection: after an agent has read untrusted input, constrain it so that input cannot trigger any consequential action. This costs utility, which favours narrow agents with clear trust boundaries.
+
+## Implementations
+- notes/items/arxiv-org-abs-2506-08837.md: six patterns (action-selector, plan-then-execute, LLM map-reduce, dual LLM, code-then-execute, context-minimization) each limit what a model call sees and what its output can influence
+- notes/items/arxiv-org-abs-2506-08837.md: the authors argue for application-specific agents with clear trust boundaries over general ones, since safe designs cost utility (unmeasured)
+
+## History
+- 2026-11-16 b55: created from the design-patterns paper note; lethal-trifecta covers leaks only (its own bound), and no idea stated the by-construction rule for any consequential action

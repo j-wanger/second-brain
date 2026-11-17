@@ -33,6 +33,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: six fixes named (augmentation, tool loadout, quarantine in a blank-history subagent, pruning, offloading to files, summarization); in DSPy four of them add about 16 lines to a ReAct loop (unmeasured)
 - notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: pruning old turns with a small model breaks prompt caching and adds a model call per turn, a cost for little measured gain (unmeasured)
 - notes/items/gh-mksglu-context-mode.md: 'think in code': the agent writes a script that reads data and prints only a summary, so only stdout enters context (unmeasured)
+- notes/items/arxiv-org-abs-2502-05368.md: Otter's three test-generation stages carry no context forward from earlier calls, keeping cost at $0.06 per issue on GPT-4o (unmeasured as a cause)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -122,3 +123,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b53: refined with context-mode; statement unchanged
 - 2026-11-16 b54: half-life-tool-output-view (technique) attached from Same Model, Different Harness; statement unchanged
 - 2026-11-16 b54: bigger-prompt-lost-passes (evidence+) and grow-prompt-after-weak-result (technique) attached from TestPilot; statement unchanged
+- 2026-11-16 b55: refined, Implementations line from Otter

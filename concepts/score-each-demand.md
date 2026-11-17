@@ -8,6 +8,7 @@ hubs:
 relations:
   - {to: no-weighted-composite-score, type: overlaps, why: "shared: one top-line number hides a part that got worse; differs: here the parts are the demands inside one task, not classes across tasks"}
   - {to: obligations-before-prohibitions, type: supports, why: each demand the agent was given is an obligation scored on its own}
+  - {to: test-unstated-invariants, type: overlaps, why: "shared: requirements silently drop out of what is checked; differs: this one scores stated demands, that one concerns rules the task never states"}
 ---
 A task can pass while specific demands given to the agent, such as a rule or a skill's requirement, are silently dropped. Score each demand as checked in the output, not only whether the task passed.
 
@@ -32,3 +33,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-16 f-b42: 2609-04167 line ("x") removed (verifier b42, log 5958): the measurement is attached as passing-patches-broke-review-constraints; statement unchanged
 - 2026-11-16 b53: refined with pi-extensions; statement unchanged
 - 2026-11-16 b54: failed-runs-dropped-stated-seams (evidence+) attached from Are Harnesses Worth the Cost?; statement unchanged
+- 2026-11-16 b55: overlaps relation added to test-unstated-invariants (new, WebTestBench); statement unchanged

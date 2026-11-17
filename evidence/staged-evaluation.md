@@ -15,6 +15,7 @@ Run each new candidate on a few tasks first; only those above a bar go on to a l
 - notes/items/gh-algorithmicsuperintelligence-openevolve.md: cascade evaluation; stage 1 thresholds 0.5, 0.75 and 0.9 gate stages 2 and 3
 - notes/items/gh-rsi-gear-gear.md: about 8% of tasks (parent failures plus one passing control), then a 40% bridge, then all; ties advance
 - notes/items/gh-tencent-skillhone.md: SkillHone scores validation only past a probe gate; test runs once after selection
+- notes/items/arxiv-org-abs-2406-11695.md: MIPRO scores trials on minibatches; every 5 trials the best mean gets one full evaluation, and only fully evaluated programs can win
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine
@@ -27,3 +28,4 @@ Run each new candidate on a few tasks first; only those above a bar go on to a l
 - 2026-11-16 b24: gained a Sources line from SkillHone
 - 2026-11-16 b24: JevHarness gloss lost its whole-spec-rewrite remark (not about staged scoring) to make room under the body cap
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 3 lines counted (duplicate AlphaEvolve, JevHarness and OpenEvolve lines merged; two shortened)
+- 2026-11-16 b55: Sources line added, from the MIPRO paper note
