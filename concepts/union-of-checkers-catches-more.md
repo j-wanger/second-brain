@@ -45,3 +45,4 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-16 b54: many-same-lineage-reviewers-missed (evidence+) attached from Surge AI's harness benchmark; statement unchanged
 - 2026-11-16 f-b48: refined with OpenHands' verification-stack post (moved from the dropped pair-guides-with-sensors; verifier b48, log 7139); statement unchanged
 - 2026-11-16 b56: refined with Testuary; union-of-sampled-suites attached; statement unchanged
+- 2026-11-17 b79: two-analyzers-overlapped-little (evidence+) attached from the design-issues study of AI IDE-built projects; statement unchanged

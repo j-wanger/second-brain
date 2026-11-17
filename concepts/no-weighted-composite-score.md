@@ -74,3 +74,5 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-17 b75: refined with the agent-versus-human testing PR study; pooled-hid-within-repo-agent-effect attached; statement unchanged
 - 2026-11-17 f-b71: verifier b71 (missed item): Implementations line from the scaffold-effect paper's note; statement unchanged
 - 2026-11-17 f-b72: verifier b72 (log 11161): code-review-benchmark line recorded as the case to avoid; its profiles are nested scopes each scored by one F2, not per-class results
+- 2026-11-17 b79: per-bug-spread-dwarfed-model-spread (evidence+) attached from the business-requirements oracle pilot; statement unchanged
+- 2026-11-17 b79: static-difficulty-bands (technique) attached from the issue-resolution difficulty paper; statement unchanged

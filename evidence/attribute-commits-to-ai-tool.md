@@ -8,6 +8,11 @@ Attribute each commit to the coding tool that made it by rules on actor login, a
 
 ## Sources
 - notes/items/arxiv-org-abs-2603-28592.md: collection/config/tools.py; misses AI commits without explicit trailers
+- notes/items/arxiv-org-abs-2602-00409.md: substring match of agent names in the author or Co-authored-by trailer gave 48,563 agent commits, 100% precise on 500 hand checks
+- notes/items/arxiv-org-abs-2602-09185.md: AIDev finds agent PRs by one signature per agent (branch prefix, bot author, or body footer), searched in time windows to stay under the 1,000-result cap
+- notes/items/arxiv-org-abs-2602-09185.md: a branch prefix alone matched non-agent Copilot PRs, so the account was also required; the Claude footer check claims 99.8% recall on a 160k-PR sample
 
 ## History
 - 2026-11-17 b74: created from the AI commit debt study (2603.28592)
+- 2026-11-17 b79: Sources line from the over-mocking study
+- 2026-11-17 b79: two Sources lines from the AIDev dataset paper

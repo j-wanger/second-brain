@@ -15,9 +15,11 @@ Applied to debugging: give the model what the code actually did, such as variabl
 ## Implementations
 - notes/items/arxiv-org-abs-2402-16906.md: LDB traces one failing visible test, splits execution into basic blocks with values, asks a verdict per block, then regenerates; Python single functions only
 - notes/items/gh-floridsleeves-llmdebugger.md: the released LDB code runs the failing test under python -m trace, prints all locals at block boundaries, and regenerates with the per-block verdict conversation in context
+- notes/items/arxiv-org-abs-2609-00081.md: CAT pushes a fresh screenshot to the testing agent after every turn, keeping only the latest in history, to fight reasoning that explains away visible evidence (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from LDB; self-correction-needs-external-signal is the general case, this adds runtime facts in checkable pieces
 - 2026-11-16 b53: refined with the LDB repo; statement unchanged
 - 2026-11-16 f-b53: runtime-trace-beat-no-debugger dropped as a copy of runtime-trace-repair-gain (verifier b53, log 7974); statement unchanged
 - 2026-11-17 b74: pdb-tool-raised-strong-models (evidence+ and evidence-: hurt GPT-4o), pdb-no-gain-on-simple-functions (evidence-) and debugger-as-persistent-agent-tool (technique) attached from debug-gym; statement unchanged, since it prescribes what to give, not that it always helps
+- 2026-11-17 b79: refined with the CAT web-app testing benchmark; statement unchanged

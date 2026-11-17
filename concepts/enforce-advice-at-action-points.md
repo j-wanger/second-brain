@@ -246,3 +246,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 f-b67: SICA overseer line added (verifier b67, log 10440), moved from the Sources of async-observer-injects-guidance, whose statement it does not support; statement unchanged
 - 2026-11-17 b75: evidence attached from narc; statement unchanged
 - 2026-11-17 b75: evidence attached from revdiff; statement unchanged
+- 2026-11-17 b79: never-mock-rule-broken (evidence+) attached from the over-mocking study; statement unchanged

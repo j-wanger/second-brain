@@ -7,6 +7,7 @@ hubs:
   - {hub: misleading-scores, role: primary}
 relations:
   - {to: give-the-located-target, type: supports, why: "if reading and understanding is the hard part, handing over where the edit goes removes much of the difficulty"}
+  - {to: human-time-is-a-chosen-difficulty-scale, type: overlaps, why: "shared: a size or length proxy is a weak gauge of how hard a task is for an agent; differs: here lines edited, there human time and who set it"}
 ---
 For tool-using coding agents, understanding code, not editing it, is the hard part: lines edited can be a poor gauge of difficulty, and size alone is often scripted around. The measured link to failure is weak so far.
 
@@ -22,3 +23,5 @@ For tool-using coding agents, understanding code, not editing it, is the hard pa
 - 2026-11-17 b68: refined with Multi-SWE-bench; statement unchanged
 - 2026-11-17 m-b67: parallel lanes left two History sections and two statements (b70 and f-b63 rewordings); combined into one statement that keeps f-b63's wording with b70's 'can be a poor gauge'
 - 2026-11-17 b74: unsolved-issues-bigger-gold attached as evidence- from the SWE-bench Verified patch audit; statement unchanged, since 'can be a poor gauge' and 'weak so far' do not assert the disputed part as settled
+- 2026-11-17 b79: overlaps relation added to human-time-is-a-chosen-difficulty-scale (new, from the METR time horizon paper); statement unchanged
+- 2026-11-17 b79: lines-deleted-and-hunks-predicted-failure attached as evidence- from the issue-resolution difficulty paper; statement unchanged, since "can be a poor gauge" does not assert the disputed part as settled

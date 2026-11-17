@@ -138,3 +138,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b77: refined with Raymond Chen on process ID reuse; statement unchanged
 - 2026-11-17 b77: second line from the same post; statement unchanged
 - 2026-11-17 b77: refined with Raymond Chen on redirected handles; statement unchanged
+- 2026-11-17 b79: test-loop-coverage-flat-after-ten (evidence+) attached from TestForge; statement unchanged

@@ -9,10 +9,15 @@ hubs:
 relations:
   - {to: cost-beside-accuracy, type: supports, why: "an adaptive scheme earns its machinery only against random or uniform selection at the same budget"}
 ---
-Choosing the next evaluation item by what it would tell about an agent cuts the items needed early on, but random selection catches up within tens of items. Weigh the machinery against that short window.
+Choosing the next evaluation item by what it would tell about an agent cuts the items needed early on. Whether random selection catches up within tens of items varies by study; weigh the machinery against that.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2604-00594.md: computerized adaptive testing picks the next task by Fisher information with a predicted ability as prior
+- notes/items/arxiv-org-abs-2509-11106.md: Fluid Benchmarking argues an item's value depends on the model's ability, so easy items say nothing about a strong model and informative items sit near its ability (unmeasured rationale)
+- bound: notes/items/arxiv-org-abs-2509-11106.md: adaptive selection saves money only when each item is a model call; when grading every item is cheap and variance comes from run-to-run noise, it saves almost nothing (the note's inference)
+- bound: notes/items/gh-allenai-fluid-benchmarking.md: a 2PL fit needs many subjects per item, and adaptive choice reorders items per subject, which breaks fixed evaluation splits; where grading every item is cheap it saves nothing (the note's reasoning, unmeasured)
 
 ## History
 - 2026-11-17 b76: created from the agentic-benchmark IRT paper; no idea covered adaptive selection of eval items
+- 2026-11-17 b79: refined twice with Fluid Benchmarking; fisher-information-item-selection (technique) and fluid-beat-random-at-100-items (evidence-) attached; statement reworded: random catching up within tens of items is no longer asserted as settled
+- 2026-11-17 b79: refined with the fluid-benchmarking repo (bound line); statement unchanged

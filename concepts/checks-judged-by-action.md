@@ -127,3 +127,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-17 b75: evidence attached from narc; statement unchanged
 - 2026-11-17 b78: one-mutant-per-line-suffices (evidence+) attached from Google's mutation testing in code review study; statement unchanged
 - 2026-11-17 f-b72: verifier b72 (logs 11124, 11125): slopwatch lines removed; the history check measured the owner's own repository (now a project applies line) and the count-less hash is a fingerprinting defect, now a Sources line on finding-fingerprint-tuple
+- 2026-11-17 b79: code-only-review-flooded-reports (evidence+) attached from the CAT web-app testing benchmark; statement unchanged

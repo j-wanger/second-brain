@@ -16,3 +16,4 @@ Two runs with the same outcome can differ a lot in waste and looping. Score proc
 
 ## History
 - 2026-11-17 b76: created from ProcCtrlBench; overlaps count-feedback-rounds on what an outcome hides
+- 2026-11-17 b79: agents-quit-early-or-repeat-failed-action (evidence+) attached from the METR time horizon paper; statement unchanged

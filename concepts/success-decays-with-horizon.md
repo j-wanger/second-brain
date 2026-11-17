@@ -15,3 +15,4 @@ On a task that chains dependent steps, success falls fast as steps are added, of
 
 ## History
 - 2026-11-17 b77: created from the long-horizon degradation paper; no idea covered how success scales with the number of dependent steps
+- 2026-11-17 b79: time-horizon-logistic-fit (technique) and high-reliability-horizon-much-shorter (evidence+) attached from the METR time horizon paper; statement unchanged

@@ -20,3 +20,4 @@ Applied to judging a test suite: list the behaviours its intent documents and ch
 - 2026-11-16 b56: created from Beyond Coverage and Kill Scores; a child of measure-checker-on-a-panel, since it adds a measure against intent rather than against candidates
 - 2026-11-16 b70: refined with AutoE2E; statement unchanged
 - 2026-11-16 b70: bound line added from AutoE2E
+- 2026-11-17 b79: token-mutant-tests-missed-intent-faults (evidence+) attached from the intent-based mutation testing paper; statement unchanged

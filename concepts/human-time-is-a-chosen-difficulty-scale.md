@@ -1,0 +1,17 @@
+---
+name: Human completion time is a chosen, partial scale of task difficulty
+aliases: [human baseline time, task length as difficulty, time horizon scale]
+kind: principle
+parent: null
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: understanding-not-editing-limits-agents, type: overlaps, why: "shared: a size or length proxy is a weak gauge of how hard a task is for an agent; differs: there lines edited, here human time and who set it"}
+---
+Task difficulty measured as human completion time depends on which humans set it, by several-fold, and misses how messy a task is. Label the reference humans as a choice; agent scores on one scale do not carry to another.
+
+## Implementations
+- notes/items/arxiv-org-abs-2503-14499.md: METR rates 170 tasks by skilled-human time and checks the scale against maintainer time and 16 messiness factors
+
+## History
+- 2026-11-17 b79: created from the METR time horizon paper; no idea said a human-time difficulty scale is relative to its reference humans
