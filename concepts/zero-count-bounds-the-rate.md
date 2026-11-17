@@ -26,3 +26,5 @@ Applied to a zero count: no events in n independent trials does not mean no risk
 - 2026-11-16 b18: zero-losses-still-unresolved (evidence+) attached from Re-executing Coding-Agent Evaluations; statement unchanged
 - 2026-11-16 b34: Implementations line from the on-call kit; statement unchanged
 - 2026-11-16 b35: few-reruns-miss-flakes (evidence+) attached from the flaky-test survey; statement unchanged
+- 2026-11-16 b43: evidence attached from Dependable Agents Need Hard and Fuzzy Rules; statement unchanged
+- 2026-11-16 b43: evidence attached from Lam et al. 2020 (flaky-test reruns); statement unchanged

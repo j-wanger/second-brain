@@ -28,3 +28,4 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - 2026-11-16 b35: refined with GitLab's changelog docs; statement unchanged
 - 2026-11-16 b36: instruction-file-drifted-after-refactor (evidence+) attached from the AGENTS.md curator issue; statement unchanged
 - 2026-11-16 b39: refined with ctxlint; resolve-named-paths-suggest-renames (technique) attached; statement unchanged
+- 2026-11-16 b43: evidence attached from Lessons Outlive Their Failures; statement unchanged

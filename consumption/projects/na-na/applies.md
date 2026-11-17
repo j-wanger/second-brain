@@ -529,3 +529,16 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - checks-judged-by-action: count the seat ledger's fixed, known-bug and disputed rate per reviewer model before building any finding filter
 - cost-beside-accuracy: every adaptive gene should race a fixed-reminder arm, the model-free baseline that two of six model controllers lost to
 - clause-bound-mutants: track T could plant constraint mutants from the paper's ten categories (warn once, missing vs empty, idempotence, argument order)
+- checker-sees-intent-not-code: track B's tester agent needs the same interface contract the builder gets, as track T already does
+- grade-by-world-evidence: track H should detect contamination by recomputing from platform records, never from the agent's own log
+- scaffolding-expires-with-the-model: test the seat's standing rules and builder preamble as absent-vs-present variants, and add model and retest date to each rule record; re-run every champion-vs-absent cell when the pinned model changes
+- bound-eval-sandbox-by-information: track H should pin or shift the clock inside the run container so a date-sensitive rule cannot change behaviour between runs
+- required-set-from-pinned-source: track H's cells and planted bugs to score come from the pinned experiment config; a crashed cell is unknown and blocks promotion
+- independent-verifier: score the seat's reviewers and brief checkers on planted known defects matched by file and hunk, with a noise rate beside the hit rate, not by finding count
+- match-compute-to-difficulty: a 'second pass, find what you missed' re-review is one gene variant; log its cost per pass, since the paper reports none
+- ablation-ladder: use same-snapshot replay arms (paired seeds, matched-length neutral filler, count-matched control edit) for after-an-event genes
+- retry-only-on-the-cause: 'fails twice with, passes without' is a three-run attribution rule; a discordant cell could need one confirming rerun before it counts (inferred, untested)
+- measure-checker-on-a-panel: turn the 18 review findings builders' tests missed into fixed cases and score any change to seat-preflight's brief or report checker against them
+- checks-judged-by-action: track B's tester feedback could tag findings pre-existing or introduced by blame against the lane's base; candidate gene 'feedback scope = diff only' versus whole file
+- guard-the-boundary-out-of-reach: any brief or rule file a builder can edit should be read from the base branch, not the change under review
+- retry-only-on-the-cause: rerun only discordant or kill-deciding cells two or three times, each in a fresh container; a cell that both passes and fails is noise (inferred)

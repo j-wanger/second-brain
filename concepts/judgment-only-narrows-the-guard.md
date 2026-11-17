@@ -1,0 +1,18 @@
+---
+name: Model judgment beside a code guard may only narrow what the guard allows
+aliases: [hard and fuzzy rules, fuzzy layer never widens, text supplies facts not authority]
+kind: pattern
+parent: guard-the-boundary-out-of-reach
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+relations:
+  - {to: content-keeps-its-trust-tier, type: overlaps, why: "shared: text never gains authority it did not come with; differs: this governs how a model judgment layer combines with a code guard"}
+  - {to: deterministic-baseline-first, type: supports, why: "exact limits stay in code and the model covers only judgment code cannot state"}
+---
+Applied to adding model judgment beside a code guard: the judgment layer may only narrow what the guard allows, such as turning an action into an approval request, never widen it. Text it reads supplies facts, never authority.
+
+## Implementations
+- notes/items/arxiv-org-abs-2611-01043.md: narrow() can only turn an execution into an approval request; the hard layer checks facts the fuzzy layer extracts against an authoritative source
+
+## History
+- 2026-11-16 b43: created from Dependable Agents Need Hard and Fuzzy Rules; guard-the-boundary-out-of-reach says where a guard runs, not how a model layer may combine with it

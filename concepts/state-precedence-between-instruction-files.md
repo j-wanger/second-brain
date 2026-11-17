@@ -13,6 +13,8 @@ When several instruction files load into one context, state which wins on a conf
 ## Implementations
 - notes/items/docs-claude-com-en-docs-claude-code-memory.md: instruction files from several levels are concatenated without resolving conflicts, and the docs say the agent may pick one arbitrarily; an audit command looks for contradictory instructions (vendor statement, unmeasured; the case to avoid)
 - notes/items/gh-openclaw-openclaw.md: bootstrap files are sorted by a fixed rank map, each with a one-line role statement saying what overrides it (unmeasured)
+- notes/items/chromium-googlesource-com-chromiumos-repohooks-refs-heads-main-blocked-terms-txt.md: per-directory override files resolve by nearest up the tree; the nearest file replaces the others and nothing merges
 
 ## History
 - 2026-11-16 f-b31: created (verifier b31, logs 4039 and 4165): the b31 store_gap said no idea covers conflicting instructions; the Claude Code memory line moved here from memory-fit-for-use and the OpenClaw rank-order entry from content-keeps-its-trust-tier
+- 2026-11-16 b43: refined with ChromiumOS repohooks; statement unchanged

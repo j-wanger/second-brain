@@ -9,6 +9,8 @@ Snapshot config, task lists, runtime sources and harness API at start and refuse
 
 ## Sources
 - notes/items/gh-huangshengzebluesky-dsh-harness-evolution.md: freeze_experiment writes experiment.json; a change needs a new output folder; training-seal.json locks the best
+- notes/items/arxiv-org-abs-2611-01043.md: the runner stops if the evaluation set's SHA-256 differs from the sealed value and is not in the deviations log, and refuses to overwrite an output
 
 ## History
 - 2026-11-16 b21: created from DSH harness evolution
+- 2026-11-16 b43: Sources line from Dependable Agents Need Hard and Fuzzy Rules; statement unchanged

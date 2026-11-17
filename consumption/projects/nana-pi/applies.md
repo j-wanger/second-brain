@@ -327,3 +327,31 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - ratchet-the-check: after a builder resume, a diff guard should refuse a diff that deletes a test, adds a skip, deletes a req: marker or edits a check script
 - fresh-check-ledger-before-judge: after any builder resume the launcher reruns the fast checks and decides itself; pi-worker has no stop-time checks today
 - retry-only-on-the-cause: blanket retries would hide nana-pi's deterministic failures (unselected tests, Windows-only path bugs, hung CI waits); retry only where the cause is a known flake
+- fan-out-only-for-separable-work: builders should not fan out sub-agents on small lanes; tokens and runtime rise and bounded tasks lose
+- parallel-tasks-collide-in-shared-files: once lanes stop writing the code map and tree, name one place that builds them and have the land check read that output
+- label-first-unrecoverable-step: lane replay records can borrow the failure-record format (label, evidence anchor, contrast, consequence, nearest rejected label), not the 28-pattern taxonomy
+- grade-by-world-evidence: the launcher, not the builder, should record the tip, each check command and its exit code; tool-written receipt lines replace seat-written CI sentences
+- measure-checker-on-a-panel: score proposed stop checks on lost-round tips paired with first-time lands, as detection minus false alarms
+- guard-the-boundary-out-of-reach: main's ruleset blocks only force pushes; a required status check should refuse a push whose exact SHA lacks passing CI, whatever the seat does (untested for direct pushes)
+- check-the-scoring-instrument: the main CI check and flake record must read named jobs per attempt, never a combined summary, since the run list shows only the latest attempt
+- keep-loaded-context-small: a total word budget across always-loaded and on-demand rule text fits the seat-preflight checker
+- preregister-runs-keep-failures: ciSuiteLegs keeps only the newest attempt per leg; the flake recorder must keep the failed first attempt and judge the re-run against the same requiredCiJobs list
+- required-set-from-pinned-source: requiredCiJobs switches to the old Windows job when that name appears in the run, and judgeRuns requires only workflows that produced a run; both build part of the required set from what ran
+- judgment-only-narrows-the-guard: tag seat rulings by region (tool-held, prose read by a tool, judgment, uncovered) and add that the seat or reviewer may block what a tool allows, never override a refusal
+- guard-the-boundary-out-of-reach: a green rerun opens lands, so keep the rerun-once rule in nana-main-ci code with a logged reason, and list its edges (same commit, one rerun, cancelled runs) before shipping
+- agent-writable-state-is-attack-surface: before building anything, read about 20 seat compaction summaries against HANDOFF, rulings and land records to see whether the seat invents approvals; every outward act on a remembered claim should read the record at that moment
+- scope-permission-wording: the rulings phrase 'overrides no approval rule' points at approval rules without naming them; a one-line rewording targets the end-with-a-permission-question drift
+- retry-only-on-the-cause: rerun the whole failed main job, never the file alone, record a pass as a flake per failing file, and count a red whose land changed the failing test as that land's flake
+- checks-judged-by-action: add a Windows lane-tip leg only if the lost-round replay shows Windows-only misses often enough and it fits the cycle budget; meanwhile an opt-in full Windows run for risky lanes
+- guard-the-boundary-out-of-reach: scanCommitRange reads only changed blobs and file names; pass each commit's message and author and committer fields through countIdentityWords (about ten lines)
+- keep-loaded-context-small: about 5,800 words of rules load in every seat session; the five-way sort (delete limits a tool holds, move procedure to on-demand files) is a ready rubric
+- fan-out-only-for-separable-work: builder and reviewer pass the separate-context test (big disposable reads, blind checking); outside-reader and visual-reader are merge candidates and the planner a fold candidate (inferred)
+- ablation-ladder: a chain-coverage analogue in the requirements trace script could fail when a test cut leaves a safety category with no test
+- tool-output-states-its-limits: lane states (building, reviewing, waiting on CI, needs owner, landed, failed) should be one closed set read from the tools that act (pi-worker exit, verdict file, gh check state), with blocked reserved for needs-owner
+- bind-check-to-hash: lane worktree cleanup should refuse on unpushed commits and discard only what the refusal showed
+- persist-state-before-context-loss: do not build rule re-injection after compaction; rules and memory already reload. Log compact_summary first, and add a PreCompact line keeping each open lane's step only if lane state drops
+- answers-code-reads-go-through-typed-tools: copy the hook stdout and exit-code table into the reviewer verdict: one JSON object and nothing else, any other output a counted failure
+- retry-only-on-the-cause: one rerun of the whole leg fits the typical flake; record 'red twice at one commit' as its own probable-real label and group files that fail together in one attempt
+- zero-count-bounds-the-rate: a fix card's 'fixed in source' proof can force the failure with an inserted delay and show the fix passes, instead of about 300 clean runs
+- enforce-advice-at-action-points: audit seat rules once: pair each written rule with the check that enforces it at the moment, then wire or delete each orphan
+- limits-outside-the-agent: put timeout -k on every CI wait; a timeout is a bug to investigate, not a limit to raise

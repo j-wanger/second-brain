@@ -1,0 +1,13 @@
+---
+name: Most replayed lessons no longer changed outcomes on a newer model
+kind: finding
+attached_to:
+  - {to: scaffolding-expires-with-the-model, as: evidence+}
+---
+Replaying past failures on a newer model, three of four finished tasks never failed with or without their fix; only one failure recurred, 3/3 without its lint check and 0/2 with it.
+
+## Sources
+- notes/items/arxiv-org-abs-2610-32578.md: three runs per cell; the paper says 3/3 vs 0/2 gives Fisher p of about 0.1; two replays never reached their trigger
+
+## History
+- 2026-11-16 b43: created from Lessons Outlive Their Failures

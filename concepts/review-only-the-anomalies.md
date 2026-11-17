@@ -15,7 +15,9 @@ When tools make many similar changes cheap, human review becomes the binding cos
 - notes/items/abseil-io-resources-swe-book-html-ch22-html.md: Google's large-scale changes: one author can load hundreds of reviewers, so a global approver who knows the change's failure modes runs pattern tooling and reads only odd shards (unmeasured)
 - notes/items/abseil-io-resources-swe-book-html-ch22-html.md: routing shards to their local owners gave only a quick look (observed, no numbers)
 - notes/items/gh-openclaw-openclaw-blob-main-test-test-audit-ledger-md.md: every removal batch carried the same full proof (three test runs, all scans, a fresh review, dozens of CI checks) for about -1,170 of 6.3 million test lines; the note keeps the deliberate fault only for safety lines (inferred, the case to avoid)
+- notes/items/claude-dev-blog-solving-code-review-at-anthropic.md: for each change ask what could go wrong and which check, automated or human, is the right one to catch it; a classifier sets zero to two human approvals (unmeasured)
 
 ## History
 - 2026-11-16 b32: created from the Google SWE book ch. 22; no idea covered review load from cheap mass changes; anomaly-only-global-approver also attached here as technique
 - 2026-11-16 b38: refined with the test-audit ledger; statement unchanged
+- 2026-11-16 b43: refined with the Claude Code team's code review post; reverts-fell-as-agent-prs-doubled attached; statement unchanged

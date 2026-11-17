@@ -42,3 +42,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-16 b36: variant-experiment-with-guardrails (technique) attached from gh-aw; statement unchanged
 - 2026-11-16 b42: refined with the repository-rule compliance benchmark; statement unchanged
 - 2026-11-16 f-b35: Evil Martians line moved to guard-fails-closed (verifier b35, log 4834): a check that finds nothing to check and passes is a guard failing open on empty input; statement unchanged
+- 2026-11-16 b43: evidence attached from Omission-Safe Conditional Contracts; statement unchanged

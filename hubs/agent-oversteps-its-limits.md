@@ -11,7 +11,9 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - fixed-boundary-over-approvals
 - guard-fails-closed
 - guard-the-boundary-out-of-reach
+- judgment-only-narrows-the-guard
 - limits-outside-the-agent
+- required-set-from-pinned-source
 - restraint-needs-a-missing-permission
 
 ## Also relevant

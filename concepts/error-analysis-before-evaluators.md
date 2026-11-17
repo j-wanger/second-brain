@@ -43,3 +43,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-16 b32: flaky-build-categories (evidence+) attached from Flaky Builds in GitHub Actions; statement unchanged
 - 2026-11-16 b35: refined with the Evil Martians agent-hooks post (counted line); statement unchanged
 - 2026-11-16 b39: infrastructure-top-cause-of-red-main (evidence+) and rotating-owner-tags-red-cause (technique) attached from the flaky-test cost case study; statement unchanged
+- 2026-11-16 b43: evidence attached from the Claude Code hooks reference; statement unchanged

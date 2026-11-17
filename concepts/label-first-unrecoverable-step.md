@@ -17,3 +17,4 @@ Applied to one failed run: label the earliest step the run never recovers from, 
 ## History
 - 2026-11-16 b29: created from AgentRx as a child of error-analysis-before-evaluators (adds: the unrecoverable step, not the first error, per run)
 - 2026-11-16 b42: statement reworded minimally ("if any") after failed-runs-end-looking-fine (evidence-): about 43% of failed runs had no single turning point
+- 2026-11-16 b43: evidence attached from the dynamic-concurrency study; statement unchanged

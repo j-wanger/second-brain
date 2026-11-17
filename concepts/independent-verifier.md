@@ -123,3 +123,6 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b38: evidence or technique attached from mu (see b38 log); statement unchanged
 - 2026-11-16 f-b32: 2610-28667 counted-entry gloss gets back 'verify, never repair' (verifier b32, log 4253: the b32 trim dropped another source's separate claim); Ouroboros bound reworded shorter, content kept; statement unchanged
 - 2026-11-16 b39: remove-finding-only-on-refutation (technique) attached from the Kodus recall post; statement unchanged
+- 2026-11-16 b43: evidence attached from the dynamic-concurrency study; statement unchanged
+- 2026-11-16 b43: review-agents-found-a-third-of-known-defects attached from CR-Bench-v2; statement unchanged
+- 2026-11-16 b43: evidence attached from the Claude Code team's code review post; statement unchanged

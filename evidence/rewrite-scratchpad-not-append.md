@@ -8,6 +8,8 @@ Keep a long-running agent's working scratchpad fresh: rewrite it rather than app
 
 ## Sources
 - notes/items/cursor-com-blog-self-driving-codebases.md: "Ensuring freshness"; unmeasured
+- notes/items/cursor-com-blog-scaling-agents.md: scratchpad.md is rewritten, not appended; periodic fresh starts are still needed against drift (unmeasured)
 
 ## History
 - 2026-11-16 b34: created from the self-driving codebases post
+- 2026-11-16 b43: Sources line from Cursor's scaling-agents post; statement unchanged
