@@ -1,0 +1,17 @@
+---
+name: Snapshot the current state before an action that destroys it
+aliases: [before-restore checkpoint, undoable destructive action]
+kind: pattern
+parent: null
+hubs:
+  - {hub: agent-changes-what-steers-it, role: primary}
+relations:
+  - {to: guard-the-boundary-out-of-reach, type: contrasts, why: "that one blocks an irreversible action with a check the actor cannot skip; this one makes the destructive action undoable instead"}
+---
+Before an action that discards current work, such as a restore that resets the branch and cleans files, save a checkpoint of the current state first, so the action itself can be undone.
+
+## Implementations
+- notes/items/gh-prateekmedia-pi-hooks.md: a worktree checkpoint restore first saves a before-restore checkpoint, then resets the branch and cleans new untracked files (read in code; the note flags reset --hard after a branch switch as a risk)
+
+## History
+- 2026-11-16 f-b46: created (verifier b46, log 6742): the resolver's store_gap said no idea covers making a destructive action reversible by snapshotting first, which makes it new; the pi-hooks instance held here as an Implementations line and the technique checkpoint-before-restore dropped, since the idea now states it

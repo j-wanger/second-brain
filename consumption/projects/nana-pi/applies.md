@@ -388,6 +388,5 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - chained-diffs-name-modifying-check: the builder-stop pack can snapshot the worktree before the pack and after each check (git status --porcelain with untracked files plus git diff --binary), fail the check that changed it and hand the diff to the resumed builder
 - declare-trigger-paths-or-always-run: each stop-pack check names its trigger paths or says always; the code map, trace and README checks are always-run
 - bind-check-to-hash: requirements-tree --check reads the committed file with no existence check, so the decision 2 lane needs a guard; the stop pack runs check or render modes, never --write
-- judge-part-changes-by-whole-run: assign test files to shards longest-first from recorded per-file seconds rather than by file count (proposed, Linear CI study).
 - restraint-needs-a-missing-permission: keep the config line that disables a check out of builder-facing failure text; the escape hatch stays with the seat (Nx sync generators study, unobserved).
-- selective-repair: a read-only reachability probe over the code map found 7 unreached modules; a basename git grep cleared 5 (children spawned by path, a config imported only by a test), leaving 2 stranded (Sensenmann study).
+- orphan-scan-before-removal: a read-only reachability probe over the code map found 7 unreached modules; a basename git grep cleared 5 (children spawned by path, a config imported only by a test), leaving 2 stranded (Sensenmann study).

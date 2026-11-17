@@ -9,9 +9,9 @@ Equal agents coordinating through one shared, locked state file held locks too l
 
 ## Sources
 - notes/items/cursor-com-blog-self-driving-codebases.md: first failed design; vendor post
-- notes/items/cursor-com-blog-scaling-agents.md: the earlier post: agents held locks too long, forgot to release them or wrote without them; 20 agents ran at the throughput of 1 to 3 (anecdotal)
 
 ## History
 - 2026-11-16 b34: created from the self-driving codebases post
 - 2026-11-16 f-b34: dropped (verifier b34, log 4613): lock contention on a coordination file is a throughput failure, not conflicting choices in the work, so it does not support single-writer-agents; no idea covers coordination through shared state
 - 2026-11-16 b43: Sources line from Cursor's scaling-agents post; statement unchanged
+- 2026-11-16 f-b43: b43 Sources line removed (verifier b43, log 6326): a Sources line on a dropped item stores the source nowhere; the item stays dropped

@@ -4,7 +4,8 @@ aliases: [concurrent agent pull requests, lane merge conflicts]
 kind: pattern
 parent: null
 hubs:
-  - {hub: missing-information, role: primary}
+  - {hub: work-split-across-agents, role: primary}
+  - {hub: missing-information, role: also}
 relations:
   - {to: single-writer-agents, type: overlaps, why: "shared: parallel writers conflict because each acts without the others' changes; differs: separate tasks on one repository, not several agents on one task"}
   - {to: note-what-the-record-lacks, type: overlaps, why: "shared: derived views such as generated docs are rebuilt, not committed; differs: here the cost of committing them is merge conflicts between parallel changes"}
@@ -25,7 +26,7 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/alatas-dev-blog-ai-agents-made-my-personal-github-repo-need-a-merge-queue-html.md: with up-to-date branches required, each merge moves main and forces a rebase and CI re-run on every other approved PR; the cost is handoff latency (unmeasured)
 - notes/items/tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck.md: agents make writing changes cheap, not landing them; queue entries, retries and breakage add up (vendor synthesis, unmeasured)
 - notes/items/gh-ark0n-codeman.md: many agents share one checkout and rules such as never staging everything compensate; a worktree per lane is sounder (the note's view; the case to avoid, unmeasured)
-- notes/items/arxiv-org-abs-2610-10263.md: once lanes stop writing generated files, one named place builds them and the land check reads that output (inferred from overwrite classes, unmeasured)
+- notes/items/arxiv-org-abs-2610-10263.md: after parallel workers stop writing generated files, one named owner builds them and the merge check reads that output (inferred from overwrite classes, unmeasured)
 - notes/items/doi-org-10-1145-3302424-3303970.md: derived output can clash when its inputs do not, so two cleanly merging changes may collide in a generated file; run derived-output checks on the merged tree (unmeasured)
 - notes/items/doi-org-10-1145-3302424-3303970.md: under a shared-target conflict definition, a file every parallel change rewrites makes every pair conflict, so stop committing it (the note's inference)
 - notes/items/doi-org-10-1145-3302424-3303970.md: skipping merge CI for file-disjoint changes is sound only with a hermetic target graph; when tests read the live repository, disjoint files do not mean independent results (unmeasured)
@@ -58,3 +59,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 f-b39: line from matklad-github-io-2022-03-26-self-modifying-code-html.md removed (verifier b39, log 5510): generating on read is the note author's option for a project; matklad commits generated files; statement unchanged
 - 2026-11-16 f-b40: line from tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck (cut shared generated files) removed (verifier b40, log 5795): the cut is the note's takeaway for a project's repo, held as an applies line; statement unchanged
 - 2026-11-16 f-m-b39: "+1 more" Codeman fold removed (verifier m-b39, missed item): f-m-b35 (log 5397) unfolded it to the full line, also present, so Codeman was listed twice; statement unchanged
+- 2026-11-16 f-b43: 2610-10263 line phrased generally (verifier b43, log 6185): lane and land check are project terms, already in the project applies file; primary hub moved to the accepted work-split-across-agents, missing-information kept as also; statement unchanged

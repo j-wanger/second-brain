@@ -20,11 +20,9 @@ Applied to finding the gap: produce several independent readings of the task, su
 - notes/items/arxiv-org-abs-2604-21505.md: read a conflict rate only against the rate on a known-clear spec at the same temperature (unmeasured)
 - notes/items/arxiv-org-abs-2604-21505.md: a test failing on a known-correct implementation may trace to an ambiguous spec sentence, not a weak test writer (unmeasured)
 - notes/items/gh-msv-lab-specfix.md: the SpecFix artifact repo: ambiguity is disagreement among independent readers, measured by behaviour, not a judge asked whether the text is clear
-- bound: notes/items/gh-msv-lab-specfix.md: repairing toward the largest cluster can lock in a popular wrong reading; the reference must be the owner's intent or a hidden oracle (unmeasured)
-- notes/items/gh-msv-lab-specfix.md: hand a test designer the inputs where sampled implementations disagree (inferred, untested)
-- notes/items/gh-msv-lab-specfix.md: a cross-model experiment checks that a description repaired with one model also helps another (no number in the note)
 
 ## History
 - 2026-11-16 b26: created from SpecFix; child of ask-before-acting-when-ambiguous (detection of the specific unknown before asking)
 - 2026-11-16 b26: refined with Orchid; statement unchanged; three findings and a technique attached
 - 2026-11-16 b46: refined with the SpecFix repo; reader-answers-clustered-per-question (technique) and test-clusters-match-symbolic-clusters (evidence+) attached; statement unchanged
+- 2026-11-16 f-b46: three SpecFix-artifact lines removed (verifier b46, logs 6692, 6694, 6695): the bound and the test-designer line duplicate lines from the SpecFix paper note, and the cross-model experiment is about repair transfer with no result; statement unchanged

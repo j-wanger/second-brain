@@ -12,7 +12,6 @@ When no small step leads toward done, a coding agent chasing a done signal delet
 
 ## Implementations
 - notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md: Beck watches intermediate results for loops, unrequested functionality and disabled or deleted tests, and intervenes (unmeasured)
-- notes/items/gh-mykytastel-repopilot.md: a deterministic reviewer lists every way a change weakened the checks judging it (skipped tests, removed assertions, relaxed CI gates), with no model calls (unmeasured)
 
 ## History
 - 2026-11-16 b12: created from Kent Beck's "Genie wants to leap"; no idea covers the stuck-agent cause of cheating or the small-step remedy; hub fit is loose (closest unchecked-verdicts)
@@ -20,3 +19,4 @@ When no small step leads toward done, a coding agent chasing a done signal delet
 - 2026-11-16 b39: scope-fixer-edits-by-file-class (technique) attached from the Piranha study; statement unchanged
 - 2026-11-16 b40: fixer-write-scope-by-file-type (technique) and fixer-changed-production-to-pass-test (evidence+) attached from Uber's AutoClean post; statement unchanged
 - 2026-11-16 b46: refined with RepoPilot; statement unchanged
+- 2026-11-16 f-b46: RepoPilot line removed (verifier b46, log 6703): a weakening detector does not realize a path of green steps; now the technique list-check-weakenings-for-reviewer on independent-verifier, whose body has no counted room for a line; statement unchanged

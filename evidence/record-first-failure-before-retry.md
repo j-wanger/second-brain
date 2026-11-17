@@ -16,7 +16,9 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - notes/items/gh-mictx-spec-harness.md: runs.jsonl appends every verify attempt while the gate reads only the latest record
 - notes/items/arxiv-org-abs-2610-39241.md: a green re-run must not erase the first attempt's failed files; judge the re-run against the same required list, a missing leg red (inferred)
 - notes/items/gh-gotestyourself-gotestsum.md: every attempt stays in the record, and a rerun report writes one sorted line per rerun test, such as 3 runs, 1 failures
+- notes/items/arxiv-org-abs-2003-11772.md: Travis erased the original result on restart, so the authors needed a live crawler to see restarts at all (the case to avoid)
 - notes/items/gh-mikepenz-action-junit-report.md: check_retries turns a red green and records the failure only in an opt-in table; read in code, a fail-then-pass can vanish (avoid, unverified)
+- notes/items/gh-gotestyourself-gotestsum.md: summaries showed failures while the exit code was 0, and one team said this eroded trust (#423, #281)
 
 ## History
 - 2026-11-16 b9: created from the Gradle test-retry plugin
@@ -32,3 +34,5 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - 2026-11-16 b46: Sources line from action-junit-report
 - 2026-11-16 f-m-b39: line from gh-mictx-spec-harness removed again (verifier m-b39, missed item): f-b37 (log 5069) replaced this line; the code merge left both
 - 2026-11-16 f-m-b39: spec-harness and 2003-11772 Sources lines swapped in order, unchanged, so the counted first 6 lines are the same set as before the duplicate removal and the 150-word cap holds
+- 2026-11-16 f-m-b43: Travis 2003-11772 Sources line restored after the spec-harness line (verifier m-b43, log 6922): there was one copy, so the m-b43 removal deleted the only Travis line
+- 2026-11-16 f-b45: gotestsum #423/#281 trust report added (verifier b45, missed, log 6615); preregister-runs-keep-failures has no counted room; statement unchanged

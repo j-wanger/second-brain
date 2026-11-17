@@ -23,7 +23,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - notes/items/nodejs-org-api-test-html.md: the Node docs say reporter text should not be relied on programmatically; programs read the structured test event stream instead
 - notes/items/gh-azimuth-labs-git-agent-trace-integrity.md: where the report format is controlled, require structured claims (a claim line plus the command or event behind it), not a prose claim finder (inferred)
 - notes/items/gh-bekirefeoglu-proof-of-green.md: a regex catalogue of test runners and a 533-line shell-edit parser are an arms race; a harness pinning a few commands avoids parsing (inferred)
-- notes/items/gh-mariomagdy-foreman.md: workers end with a fixed STATUS line parsed by one anchored regex, last match wins; a missing line is recorded, not refused (unmeasured)
+- notes/items/gh-mariomagdy-foreman.md: workers end with a fixed STATUS text line parsed by regex, the text format this idea replaces (the contrasting case; no failure reported; unmeasured)
 - notes/items/gh-mariomagdy-foreman.md: reviewer verdicts reach code through a field holding a model's reading of the report, not a parse of it (the case to avoid; unmeasured)
 
 ## History
@@ -73,3 +73,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b46: refined with foreman; statement unchanged
 - 2026-11-16 b46: refined with foreman (reviewer verdict field); statement unchanged
 - 2026-11-16 f-b39: line from mariozechner-at-posts-2025-11-30-pi-coding-agent.md removed (verifier b39, log 5504): pi has no verdict tool; the proposal is the note author's for a project, already an applies line; statement unchanged
+- 2026-11-16 f-b46: foreman STATUS line marked the contrasting case (verifier b46, log 6674): a regex-parsed status line is the text format the idea replaces; statement unchanged

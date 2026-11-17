@@ -29,12 +29,12 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-betterleaks-betterleaks-issues-347.md: in a pre-push hook, a malformed ref line or non-hex id exits with the blocking code instead of being skipped (the note's rule, unmeasured)
 - notes/items/gh-gitleaks-gitleaks-issues-2129.md: a log-and-move-on callback swallowed a whole-source failure; skipping one bad item is fine, but a failed source must reach the exit code
 - notes/items/gh-gitleaks-gitleaks-issues-2129.md: in a pre-push check, any ref line that cannot be mapped to a range must block, not skip; a delete line pushes no content and may pass (inferred)
-- notes/items/gh-kenn-io-agentsview.md: the commit hook silently does nothing when its command is missing (the case to avoid; read in code)
 - notes/items/gh-kornysietsma-tool-gate-hook.md: a config error turns every call into ask with the error text, loud but never locked out; the note says unattended runs should fail closed instead (unmeasured)
 - notes/items/gh-lemonadesaltbagel-veil.md: one agent CLI ignores a hook's rewritten output when its shape is wrong, so redaction in a hook fails open (the case to avoid; the project's README)
 - notes/items/gh-prateekmedia-pi-hooks.md: a checkpoint error silently disables checkpointing for the session, and a diagnostics timeout reads as clean (the case to avoid; read in code)
 
 - +5 more from lanes b39-b42 (listed without their own line): notes/items/kodus-io-en-ai-code-review-recall.md (limit: fail-open only where a human reads later); notes/items/arxiv-org-abs-2507-16459.md (pass stub and unguarded tools, avoid); notes/items/arxiv-org-abs-2603-00822.md (router parse error drops the rule silently; avoid); notes/items/gh-resharma-contextcov.md (command, reviewer and graph checks pass on their own errors; avoid); notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md (newest-folder fallback when the session ID is missing; avoid, inferred)
+- notes/items/gh-gitleaks-gitleaks-issues-2129.md: the default leak exit code equals the real-error code, so a wrapper cannot tell found from broke (the case to avoid)
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
 - 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also
@@ -141,3 +141,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 f-b40: entry from stripe-dev-blog-selective-test-execution-at-stripe-fast-ci-for-a-50m-line-ruby-m removed (verifier b40, log 5766): the always-run rule is the note's design for a project's Windows tests, held as an applies line; statement unchanged
 - 2026-11-16 f-b41: arxiv-org-abs-2603-00822 entry marked the case to avoid (verifier b41, log 5689); statement unchanged
 - 2026-11-16 f-b41: gh-resharma-contextcov entry marked the case to avoid (verifier b41, log 5703); statement unchanged
+- 2026-11-16 f-b45: gitleaks 2129 shared exit code added as the case to avoid (verifier b45, log 6597), moved from exit-codes-split-terminal-from-broken; statement unchanged
+- 2026-11-16 f-b46: agentsview line removed (verifier b46, log 6639): a provenance-stamping hook guards nothing, so its no-op is not a guard failing open; statement unchanged

@@ -1,0 +1,18 @@
+---
+name: An unattended agent interrupts its owner only when it needs them or has ended
+aliases: [push notification rules, owner alerts, needs-you events]
+kind: pattern
+parent: null
+hubs:
+  - {hub: missing-information, role: primary}
+relations:
+  - {to: deliver-before-the-human-acts, type: overlaps, why: "shared: both time what reaches a person around when they act; differs: that one bounds the agent's latency, this one picks which events interrupt the owner"}
+---
+An unattended agent should push to its owner only when it needs them or has ended. Dedupe alerts by event id, send none when replaying after a reconnect, and hold 'done' until child work settles.
+
+## Implementations
+- notes/items/gh-k9i-0-ccpocket.md: pushes only needs-you (permission request, question, plan ready), ended and goal-transition events; dedupes by tool-use id; a first snapshot after reconnect never notifies (unmeasured)
+- notes/items/gh-k9i-0-ccpocket.md: a 'done' push is held while background sub-agents run and released after 2 s idle; shells and monitors do not hold it (unmeasured)
+
+## History
+- 2026-11-16 f-b45: created (verifier b45, missed, logs 6629 and 6630): the resolver's store_gap said no idea covers when an unattended agent interrupts its owner, which makes it new; placed in missing-information as the closest hub; hub proposal owner-attention-misspent written

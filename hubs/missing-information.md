@@ -13,14 +13,14 @@ When the information an agent needs was never given or the request is ambiguous,
 - find-ambiguity-by-divergent-readings
 - give-the-located-target
 - handoff-keeps-words-loses-force
-- parallel-tasks-collide-in-shared-files
+- notify-owner-only-when-needed-or-ended
 - scope-permission-wording
 - share-full-traces-between-agents
 - single-writer-agents
 - tool-output-states-its-limits
 
 ## Also relevant
-- fan-out-only-for-separable-work
+- parallel-tasks-collide-in-shared-files
 
 ## History
 - 2026-11-16 s2: created in hub review v2, signed off

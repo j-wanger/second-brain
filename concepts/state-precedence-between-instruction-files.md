@@ -13,7 +13,6 @@ When several instruction files load into one context, state which wins on a conf
 ## Implementations
 - notes/items/docs-claude-com-en-docs-claude-code-memory.md: instruction files from several levels are concatenated without resolving conflicts, and the docs say the agent may pick one arbitrarily; an audit command looks for contradictory instructions (vendor statement, unmeasured; the case to avoid)
 - notes/items/gh-openclaw-openclaw.md: bootstrap files are sorted by a fixed rank map, each with a one-line role statement saying what overrides it (unmeasured)
-- notes/items/chromium-googlesource-com-chromiumos-repohooks-refs-heads-main-blocked-terms-txt.md: per-directory override files resolve by nearest up the tree; the nearest file replaces the others and nothing merges
 - notes/items/gh-anthropics-claude-code-issues-89733.md: a rule findable in context is not one obeyed, and a compaction summary saying a past agreement can outrank the live rule (a commenter's warning, unmeasured)
 
 ## History
@@ -21,3 +20,4 @@ When several instruction files load into one context, state which wins on a conf
 - 2026-11-16 b44: refined with Claude Code issue 89733; statement unchanged
 - 2026-11-16 b43: refined with ChromiumOS repohooks; statement unchanged
 - 2026-11-16 m-b43: History blocks from two lanes joined after the union merge; the other lane's line moved back up to its section
+- 2026-11-16 f-b43: repohooks line removed (verifier b43, log 6275): a lint hook's per-directory config never enters an agent's context; statement unchanged

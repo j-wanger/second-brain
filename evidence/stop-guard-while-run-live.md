@@ -2,7 +2,7 @@
 name: Block session end while an eval run is live, capped by wall clock
 kind: technique
 attached_to:
-  - {to: limits-outside-the-agent, as: technique}
+  - {to: enforce-advice-at-action-points, as: technique}
 ---
 A stop hook blocks the session from ending while the eval run's pidfile (pid plus process-start marker) is live, capped at 180 minutes; it rejects silence detection because quiet is not stuck.
 
@@ -11,3 +11,4 @@ A stop hook blocks the session from ending while the eval run's pidfile (pid plu
 
 ## History
 - 2026-11-16 b45: created from the agent-eval-harness study
+- 2026-11-16 f-b45: moved from limits-outside-the-agent to enforce-advice-at-action-points (verifier b45, log 6585): it keeps the session from ending while a run is live, not a budget or stop switch on self-scheduled work

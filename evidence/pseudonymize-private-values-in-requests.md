@@ -7,7 +7,8 @@ attached_to:
 A local proxy replaces real personal data and secrets with keyed-hash pseudonyms in the original's shape before a request leaves; being deterministic, they keep prompt-cache prefixes byte-stable. Real values return only in local tool calls; network tools get none.
 
 ## Sources
-- notes/items/gh-lemonadesaltbagel-veil.md: veil's token and shell-rehydration modules (read in code); its audit lines name path, kind and token, never the value
+- notes/items/gh-lemonadesaltbagel-veil.md: veil's token and shell-rehydration modules (read in code)
 
 ## History
 - 2026-11-16 b46: created from veil
+- 2026-11-16 f-b46: audit-line clause removed from the Sources line (verifier b46, log 6670): not part of this technique; now an Implementations line on keep-private-values-out-of-context
