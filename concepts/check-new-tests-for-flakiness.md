@@ -21,6 +21,7 @@ Applied to admitting a new test: run it several times, under load, before it cou
 - notes/items/gh-kubernetes-community-blob-main-contributors-devel-sig-testing-flaky-tests-md.md: before a generated test counts a planted bug as caught, run it several times against correct implementations with a timeout; a flip marks a flake, not a catch (the note's proposal, untested)
 - notes/items/gh-python-cpython-pull-108896.md: run each generated test twice before grading; a flip marks it flaky (proposed)
 - notes/items/arxiv-org-abs-2601-08998.md: a nondeterministic generated test graded against implementations looks like a false failure or a lucky catch; rerun and drop mixed-result tests before scoring (inferred)
+- notes/items/arxiv-org-abs-2610-15964.md: before mutants run, the passing subset runs once more; if it fails, the suite is dropped as flaky
 
 ## History
 - 2026-11-16 b35: created from the flaky-test survey; no idea covered checking a test for flakiness when it is added; child of measure-checker-on-a-panel (adds: the checker's own nondeterminism, checked at admission)
@@ -31,3 +32,4 @@ Applied to admitting a new test: run it several times, under load, before it cou
 - 2026-11-16 b46: refined with Kubernetes' flaky-test policy; statement unchanged
 - 2026-11-16 b47: refined with the CPython --fail-rerun pull request; statement unchanged
 - 2026-11-16 b55: refined, Implementations line from the DBMS flakiness note
+- 2026-11-16 b56: refined with TeSearch; statement unchanged

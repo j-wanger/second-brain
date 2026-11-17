@@ -8,6 +8,8 @@ Credit kills only to checks that accept all correct behaviour. Score each such c
 
 ## Sources
 - notes/items/gh-microsoft-intent-formalization.md: FSE'24 run_postcondition_evaluation.py summaryStats
+- notes/items/arxiv-org-abs-2609-22220.md: any input suite that makes the correct kernel fail is blocklisted and its kills discarded
 
 ## History
 - 2026-11-16 b28: created, from intent-formalization
+- 2026-11-16 b56: Sources line from the KernelBench checker study; statement unchanged

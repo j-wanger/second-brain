@@ -11,6 +11,8 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 
 ## Implementations
 - notes/items/gh-redhat-community-ai-tools-harness-eval.md: a deterministic lint for nine assistants' agent configuration asks whether the shipped configuration works; one rule checks that each hook command's script exists (unmeasured)
+- notes/items/gh-ast-grep-ast-grep.md: ast-grep's rule schema denies unknown fields, so a misspelt rule key fails loudly instead of silently matching nothing (unmeasured)
 
 ## History
 - 2026-11-16 f-b47: created (verifier b47, log 6950): the b47 store_gap said no idea states it, which makes it new, not an attach to guard-the-boundary-out-of-reach; near-miss-config-key-check moved here; placed under agent-oversteps-its-limits as closest (an unwired guard leaves a limit unheld); no hub names broken configuration
+- 2026-11-16 b56: refined with ast-grep; statement unchanged

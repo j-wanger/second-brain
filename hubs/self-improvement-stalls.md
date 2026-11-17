@@ -12,6 +12,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - localize-the-edit-site
 - mutation-reads-the-population
 - promote-loosely-select-at-the-end
+- refine-callees-before-callers
 - reflect-only-on-fixable-failures
 - regularize-search-moves
 - rescore-earlier-tasks-after-evolving

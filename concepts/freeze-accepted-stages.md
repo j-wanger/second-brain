@@ -17,6 +17,7 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - notes/items/abseil-io-resources-swe-book-html-ch23-html.md: on a broken build, rollback to the last green tree is preferred over fixing forward, and high-confidence culprits are rolled back automatically (unmeasured)
 - notes/items/arxiv-org-abs-2608-24569.md: score a handoff or summary artifact separately from the endpoint, since a safe outcome can hide a damaged record later consumers reuse (unmeasured as a practice)
 - notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: stages fire on a label in and write a label out, with send-back edges for a rejected plan, red CI, requested changes or a stall, so only the failing stage reruns (unmeasured)
+- notes/items/arxiv-org-abs-2607-09123.md: ReProAgent's fixed chain hands each stage's structured artifact (ranked locations, root cause, test plan, each with a confidence score) to the next; only the last stage loops (unmeasured)
 
 ## History
 - 2026-11-16 f-b15: created from veriker admit-only-what-rederives (verifier b15: recovering a pipeline by freezing accepted work is a different claim from fork-state-per-stage, which isolates stages to measure them); freezing-stages-beat-final-check moved here as evidence+
@@ -25,3 +26,4 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - 2026-11-16 b42: refined with the handoff blocker-erosion paper; statement unchanged
 - 2026-11-16 b52: refined with the Cockroach Labs pipeline post; statement unchanged
 - 2026-11-16 b54: intermediate-gold-edits-passed attached from TRAJEVAL; statement unchanged
+- 2026-11-16 b56: refined with ReProAgent; statement unchanged

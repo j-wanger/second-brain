@@ -22,6 +22,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/gh-wanshuiyin-auto-claude-code-research-in-sleep.md: the executor may judge execution facts (exit code, file, counter); merit only another model family may judge (no controlled evaluation)
 - notes/items/github-blog-changelog-2026-03-18-configure-copilot-coding-agents-validation-tool.md: the requester cannot approve the pull request and the agent cannot approve, merge or mark ready; pre-handoff checks are early feedback, not the gate
 - notes/items/arxiv-org-abs-2602-07900.md: the authors conclude agent self-testing is a model-dependent process style; better oracles and sharper validation signals matter more than more tests
+- notes/items/arxiv-org-abs-2608-25202.md: when one agent writes the spec, the code and the tests, a single misunderstanding spreads to all three; human effort goes to acceptance criteria, not reading code (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -151,3 +152,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 f-b47: refined with auto-claude-code-research-in-sleep (verifier b47, log 7038: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b47: refined with the Copilot validation-tools changelog (verifier b47, log 7066: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b50: refined with the agent self-testing study 2602-07900 (verifier b50, log 7500: the authors' conclusion was logged but never written); statement unchanged
+- 2026-11-16 b56: refined with the spec-driven development study; statement unchanged

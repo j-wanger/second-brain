@@ -14,8 +14,10 @@ Applied to gating an expensive check with cheaper ones: it pays only when the ex
 ## Implementations
 - notes/items/arxiv-org-abs-2606-24453.md: a belief-tracking controller over noisy critics before an expensive verifier; over a sweep, it, a single public-test gate, or verifying everything each won in a different regime
 - notes/items/chromium-googlesource-com-chromium-src-main-docs-infra-cq-md.md: CI-only tests run before submit only on request, failure summaries print the footer that enables them, and 'Mega CQ' runs everything for risky changes (unmeasured)
+- notes/items/arxiv-org-abs-2610-15964.md: TeSearch generates a small mutation-strong suite per module as the cheap keep-or-reject gate for a self-evolving agent's harness rewrites, in place of slow, noisy agent episodes
 
 ## History
 - 2026-11-16 b42: created from the Bayesian check-orchestration paper as a child of deterministic-baseline-first (adds: the gate pays only under stated cost and informativeness conditions)
 - 2026-11-16 f-b43: Chromium CQ opt-in depth line added (verifier b43, missed item); statement unchanged
 - 2026-11-16 b51: checklist-before-oracle-call (technique) attached from CoEvoSkills; statement unchanged
+- 2026-11-16 b56: refined with TeSearch; statement unchanged; generated-suite-as-rewrite-gate attached
