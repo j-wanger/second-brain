@@ -79,6 +79,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/arxiv-org-abs-2608-11392.md: even intact rule text failed to fire 23-38% of the time on replay, so a check that rule text survived compaction is not a safety audit; enforce at the moment instead
 - sources/repos/Aaronontheweb__dotnet-slopwatch.md: Slopwatch runs as a post-edit hook over git-dirty files and, on a violation, prints a required-action message and exits 2 so the agent sees it at the edit (unmeasured)
 - sources/repos/AgentToolkit__toolguard.md: ToolGuard's README sets deterministic guards run before each tool call against policy appended to the system prompt, which it calls non-deterministic and unscalable (unmeasured)
+- sources/repos/Bande-a-Bonnot__Boucle-framework.md: enforce-hooks moves instruction-file rules that decay as context grows and compacts into checks on each tool call; hooks cannot see intent-level rules (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -255,3 +256,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b84: refined with the guardrail survival under self-summarization paper; rule-residues-let-forbidden-action-through (evidence+) attached; statement unchanged
 - 2026-11-17 b86: refined with the Slopwatch repo note; statement unchanged
 - 2026-11-17 b86: refined with the ToolGuard repo note; statement unchanged
+- 2026-11-17 b89: Implementations line from the Boucle repo note

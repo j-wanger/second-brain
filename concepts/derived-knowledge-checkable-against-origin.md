@@ -41,6 +41,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - notes/items/docs-github-com-en-repositories-working-with-files-managing-files-customizing-ho.md: keep one list of generated paths and have every guard read it; a second copy in another config file would drift (unmeasured)
 - notes/items/harborframework-com-docs-trajectory-format.md: one interchange record per agent run, converted from each agent's native log after the run by 30 adapters; one adapter keeps the native entry ids in an extra field, pointing back to the source log
 - notes/items/agent-trace-dev.md: Agent Trace, an open data spec, records per line range whether a human or AI wrote it, with the model ID and a link to the conversation; storage, rebase and merge are left open (unmeasured)
+- sources/repos/BerriAI__litellm.md: AGENTS.md warns harnesses may strip HTML comments from injected copies of the PR template, so read the file from disk before writing a PR body (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -107,3 +108,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b82: refined with the GitHub linguist-generated docs study; regen-all-then-clean-tree (technique) attached; statement unchanged
 - 2026-11-17 f-b78: verifier b78 (log 11914): Harbor line says only one adapter is shown keeping native ids, not all 30; statement unchanged
 - 2026-11-17 b83: refined with the Agent Trace spec; statement unchanged
+- 2026-11-17 b89: Implementations line from the litellm repo note

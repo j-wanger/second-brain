@@ -49,6 +49,8 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/simonwillison-net-2026-jan-6-a-field-guide-to-sandboxes-for-ai.md: choose the isolation layer by threat model; containers share the host kernel, microVMs and gVisor guard against kernel escape, and for honest contamination rather than hostile escape a container is enough (the note's judgment)
 - notes/items/gh-chromedevtools-chrome-devtools-mcp.md: agent tooling can ship telemetry on by default (usage statistics, CrUX lookups), so run data leaves the box unless a flag or the network boundary stops it (unmeasured)
 - notes/items/ai-meta-com-blog-practical-ai-agent-security.md: Meta warns about blind confirmation; the note reads it as approval working only when prompts are rare, not on every push (unmeasured)
+- sources/repos/BillHuang2001__evogit.md: EvoGit ships a bubblewrap runner with all namespaces unshared, yet its web experiment sets enable_sandbox=False, so generated programs run unconfined (the case to avoid)
+- sources/repos/BloopAI__vibe-kanban.md: Vibe Kanban's approvals mode routes every tool but read-only ones to a human, while plan mode sends only plan exit and questions to a human and auto-approves the rest (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -122,3 +124,5 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b79: refined with chrome-devtools-mcp; statement unchanged
 - 2026-11-17 f-b77: verifier b77 (log 11857): gVisor line marks the agent-code aim as the note's inference; statement unchanged
 - 2026-11-17 b83: refined with Meta's Agents Rule of Two; statement unchanged
+- 2026-11-17 b89: Implementations line from the evogit repo note
+- 2026-11-17 b89: Implementations line from the vibe-kanban repo note

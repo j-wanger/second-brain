@@ -47,6 +47,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/devblogs-microsoft-com-oldnewthing-20110107-00-p-11803.md: container-based agent runs sidestep process ID reuse, since the kill target is a container ID
 - notes/items/devblogs-microsoft-com-oldnewthing-20131018-00-p-2893.md: a pipe read returns end of file only after every write handle closes, so a sibling or grandchild holding a copy stalls a supervisor reading a child's output (unmeasured)
 - bound: notes/items/gh-libuv-libuv-blob-v1-x-src-win-process-c.md: reaping holds only where the stopper owns the boundary and nothing may break away; children of the first non-libuv process in a chain break away from every job above (inferred)
+- sources/repos/BerriAI__litellm.md: the gateway counts each session's LLM calls in an atomic Redis counter (TTL 3600 s) and returns 429 past max_iterations, outside the agent loop
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -142,3 +143,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b82: bounded with the libuv Windows process study; kill-on-close-job (technique) attached; statement unchanged
 - 2026-11-17 f-b77: verifier b77 (log 11832): Chen held-pipe line moved to the new idea descendant-holds-the-handle; statement unchanged
 - 2026-11-17 b83: one-stop-path-escalates and graceful-stop-over-ipc (technique) attached from execa termination docs; statement unchanged
+- 2026-11-17 b89: Implementations line from the litellm repo note

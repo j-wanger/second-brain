@@ -8,7 +8,9 @@ On a planted set of 100 runs, a rule-based trace checker had zero false alarms o
 
 ## Sources
 - notes/items/gh-azimuth-labs-git-agent-trace-integrity.md: results/README.md, set D2; five rule changes made after seeing evaluation data are disclosed
+- sources/repos/Azimuth-Labs-Git__agent-trace-integrity.md: results/README.md; tests the authors' own blind-written phrasings, a regression test, not a rate
 
 ## History
 - 2026-11-16 b44: created from agent-trace-integrity; checker scored on planted cases and controls
 - 2026-11-16 f-b44: statement names only sub-type 3 as success-over-failure (verifier b44, log 6449)
+- 2026-11-17 b89: Sources line from the repo note

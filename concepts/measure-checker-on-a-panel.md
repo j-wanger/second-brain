@@ -61,6 +61,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/arxiv-org-abs-2607-10277.md: the requirement-oracle pilot scores agreement accuracy only and never checks that an oracle passes the fixed version and fails the buggy one, the measure that shows bug detection (the case to avoid)
 - notes/items/arxiv-org-abs-2603-17150.md: Intent Formalization argues only the user can check a spec, so spec quality needs automated proxies (position paper, unmeasured)
 - notes/items/arxiv-org-abs-2606-05391.md: reviewers stop reading code once tests pass, so test quality decides oversight quality (the note's inference from interviews, no numbers)
+- sources/repos/BekirEfeoglu__proof-of-green.md: the stop gate checks that a test command passed, not that it tests the changed code, so a narrow test exiting 0 satisfies it (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -248,3 +249,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 f-b75: filtered-training-tasks-raised-resolve detached (verifier b75, log 11583); independent-implementation-and-exact-string-grep attached (log 11579); statement unchanged
 - 2026-11-17 b84: refined with the human oversight interview study; statement unchanged
 - 2026-11-17 f-b79: Intent Formalization line cut to the agenda claim (verifier b79, log 12140): the soundness and completeness definitions are already the mutate-expected-outputs Sources line from the same source; statement unchanged
+- 2026-11-17 b89: Implementations line from the proof-of-green repo note

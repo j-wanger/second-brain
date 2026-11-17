@@ -20,6 +20,7 @@ The best way to spend extra inference compute (parallel samples, search against 
 - notes/items/arxiv-org-abs-2604-07494.md: Triage proposes routing each software task to a model tier by a precomputed code-health score, the worst touched file deciding, erring toward the expensive tier (proposal, no results)
 - notes/items/gh-aaif-goose-goose.md: goose's lead/worker cascade let a strong model plan the first turns, a cheaper one execute, and the strong one return after repeated failures; it was removed about eight months later with no stated reason or measured win
 - notes/items/arxiv-org-abs-2606-22902.md: the authors frame routers as failing from missing information, not weak reasoning, and feed the deciding model per-dimension pass rates from a probing set, information beyond the task text for choosing per task (framing claim)
+- sources/repos/BerriAI__litellm.md: adaptive router Thompson-samples a Beta posterior per request type and model from regex-detected conversation signals; the authors call the update mapping an unvalidated v0 guess
 
 ## History
 - 2026-11-16 b16: created from Snell et al. on test-time compute; no idea covered choosing a compute strategy per task
@@ -43,3 +44,4 @@ The best way to spend extra inference compute (parallel samples, search against 
 - 2026-11-17 b81: regret-against-per-task-oracle (technique) and router-beat-fixed-model-in-distribution (evidence+) attached from the Agent-as-a-Router paper; statement unchanged
 - 2026-11-17 b83: max-effort-no-gain-over-xhigh (evidence+) attached from the Artificial Analysis index; statement unchanged
 - 2026-11-17 f-b81: refined with Agent-as-a-Router (verifier b81, log 12301); router-gained-from-past-pass-rates (evidence+) and single-strong-model-beat-router (evidence-) moved here from route-on-early-turn-evidence (logs 12302, 12305); statement unchanged
+- 2026-11-17 b89: Implementations line from the litellm repo note

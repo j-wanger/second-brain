@@ -8,6 +8,8 @@ Detect fabricated tool output by parsing runner counts the agent quotes, such as
 
 ## Sources
 - notes/items/gh-azimuth-labs-git-agent-trace-integrity.md: verdicts.py check A
+- sources/repos/Azimuth-Labs-Git__agent-trace-integrity.md: verdicts.py check A; truncated or unlogged test output gives insufficient evidence instead of a flag
 
 ## History
 - 2026-11-16 b44: created from agent-trace-integrity; quoted numbers are checked against what the tools printed
+- 2026-11-17 b89: Sources line from the repo note
