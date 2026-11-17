@@ -9,7 +9,9 @@ Ask a pairwise judge twice with the options swapped and average the two. Swappin
 
 ## Sources
 - notes/items/arxiv-org-abs-2404-13076.md: Section 2.5 order bias; the paper averages over both orders
+- sources/repos/ArjunPanickssery__self_recognition.md: experiments.py queries forward and backward orders and averages the same candidate's token probability across both (code, no numbers in text)
 
 ## History
 - 2026-11-16 b4: created from LLM Evaluators Recognize and Favor Their Own Generations
 - 2026-11-16 f4: verifier b4 found "count a flip as no verdict" unsupported (the paper averages both orders); statement fixed and moved from grader-surfaces-uncertainty to independent-verifier, as a way to measure a judge
+- 2026-11-17 b88: Sources line from the paper's code repo; statement unchanged

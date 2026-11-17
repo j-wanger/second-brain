@@ -48,6 +48,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/devblogs-microsoft-com-oldnewthing-20131018-00-p-2893.md: a pipe read returns end of file only after every write handle closes, so a sibling or grandchild holding a copy stalls a supervisor reading a child's output (unmeasured)
 - bound: notes/items/gh-libuv-libuv-blob-v1-x-src-win-process-c.md: reaping holds only where the stopper owns the boundary and nothing may break away; children of the first non-libuv process in a chain break away from every job above (inferred)
 - sources/repos/Aider-AI__aider.md: aider caps automatic reflections (malformed edits, lint and test failures fed back as the next message) at 3 per user request in code
+- sources/repos/Ark0N__Codeman.md: idle timeouts are set by work shape, 3 s solo, 45 s with subagents, 90 s leading a team, since a coordinating lead is legitimately silent (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -144,3 +145,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 f-b77: verifier b77 (log 11832): Chen held-pipe line moved to the new idea descendant-holds-the-handle; statement unchanged
 - 2026-11-17 b83: one-stop-path-escalates and graceful-stop-over-ipc (technique) attached from execa termination docs; statement unchanged
 - 2026-11-17 b87: refined with the aider repo note; statement unchanged
+- 2026-11-17 b88: refined with the Codeman repo; no-progress-circuit-breaker, lead-busy-while-team-tasks-open and act-only-on-spawned-sessions (techniques) attached; statement unchanged

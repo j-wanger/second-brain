@@ -25,6 +25,7 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - notes/items/arxiv-org-abs-2503-13657.md: MAST o1 failure-mode annotator: 94% accuracy, kappa 0.77 against humans, 0.79 on two unseen systems
 - notes/items/gh-cryer-agent-eval.md: agent-eval scores its LLM judge against a human-labelled golden set: accuracy, Cohen's kappa, FPR and FNR
 - sources/repos/AltSlate-Labs__cascade-blindspot.md: cascade-blindspot run_phase0.py: a gold-blinded model verifier routes, and a gold oracle is used only to measure how often it accepts wrong answers
+- sources/repos/Arize-ai__phoenix.md: phoenix-evals validation guide: 100+ examples, about 50/50 pass/fail, accuracy >80%, TPR and TNR both >70%; agreement between labellers is the ceiling (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from pi-Bench as a child of independent-verifier (it measures the checker); STALE's agreement figure added from the store
@@ -48,3 +49,4 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - 2026-11-16 b50: Sources line from MAST; statement unchanged
 - 2026-11-16 b68: Sources line from agent-eval
 - 2026-11-17 b87: refined with the cascade-blindspot repo note; statement unchanged
+- 2026-11-17 b88: Sources line from the Phoenix repo; statement unchanged

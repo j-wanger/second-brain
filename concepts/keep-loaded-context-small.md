@@ -59,6 +59,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/gh-dicklesworthstone-mcp-agent-mail-rust.md: agent messaging allows explicit recipients only and rejects broadcast, keeping other agents' chatter out of each window (unmeasured)
 - sources/repos/Agile-V__agile_v_skills.md: Agile V's core skill keeps the orchestrator near 10-15% of context, passes file paths not contents and sizes each task to half the window or less; its quality zones are asserted, not measured (unmeasured)
 - sources/repos/Aider-AI__aider.md: aider's troubleshooting docs say past about 25k tokens most models get distracted and follow the system prompt less, so add only the files to edit (unmeasured)
+Implementations
+History
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -194,3 +196,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b84: refined with MCP Agent Mail; statement unchanged
 - 2026-11-17 b87: refined with the Agile V skills repo note; statement unchanged
 - 2026-11-17 b87: refined with the aider repo note; statement unchanged
+- sources/repos/Aric3__an-implementation-of-chatrepair.md: the authors drop cloze-style padding markers for deletion fixes, arguing the markers give the repair model extra information that can misdirect it (unmeasured)
+- 2026-11-17 b88: refined with a ChatRepair reimplementation; statement unchanged

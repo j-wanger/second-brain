@@ -8,6 +8,8 @@ A code search tool resolves exact ids, then names, then index chunks, and return
 
 ## Sources
 - notes/items/arxiv-org-abs-2503-09089.md: LocAgent search_code_snippets in plugins/location_tools/repo_ops/repo_ops.py
+- sources/repos/AutoCodeRoverSG__auto-code-rover.md: AST-based search: a class search returns only the signature, and more than 3 matches collapse to file names (unmeasured)
 
 ## History
 - 2026-11-16 b66: created from the LocAgent paper
+- 2026-11-17 b88: Sources line from the AutoCodeRover repo copy; statement unchanged

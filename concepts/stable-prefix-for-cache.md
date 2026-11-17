@@ -19,6 +19,7 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - notes/items/arxiv-org-abs-2601-06007.md: the note infers that mid-session content appended as a new message keeps the cached prefix, while editing the system prompt, tool list or earlier turns breaks it (unmeasured)
 - notes/items/arxiv-org-abs-2609-26779.md: any edit to past context forces a re-prefill at 5-6x the cached price
 - sources/repos/Aider-AI__aider.md: aider assembles each prompt from stable to volatile chunks (system, examples, read-only files, repo map, history, chat files, current turn, reminder) and marks the stable chunks cacheable
+- sources/repos/Arize-ai__phoenix.md: Phoenix attaches cache_control markers to tool definitions and instructions for Anthropic, which needs them explicitly, while OpenAI and Google prefix-cache automatically (unmeasured)
 
 ## History
 - 2026-11-16 b61: created from Manus's context-engineering post; cache techniques sat under keep-loaded-context-small with no idea stating prefix stability
@@ -30,3 +31,4 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-17 b81: refined with CliffCompaction; cliff-compaction-at-threshold (technique) and cliff-compaction-cheaper-same-score (evidence+) attached; statement unchanged
 - 2026-11-17 f-b81: CliffCompaction line cut to the re-prefill cost (verifier b81, log 12320): the threshold trigger is the cliff-compaction-at-threshold technique; cliff-compaction-cheaper-same-score moved to keep-loaded-context-small (log 12327); statement unchanged
 - 2026-11-17 b87: refined with the aider repo note; statement unchanged
+- 2026-11-17 b88: refined with the Phoenix repo; statement unchanged

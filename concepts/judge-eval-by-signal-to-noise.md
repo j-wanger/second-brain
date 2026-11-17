@@ -20,6 +20,7 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - notes/items/gh-anthropics-skills.md: skill-creator's analyzer flags assertions that pass in both arms as non-discriminating, and flags high-variance evals (unmeasured)
 - notes/items/anthropic-com-engineering-multi-agent-research-system.md: evaluation started with about 20 real queries because early effect sizes were large (unmeasured)
 - notes/items/arxiv-org-abs-2602-16763.md: the saturation study recommends larger or harder sets, per-subskill results and confidence intervals, rotating hidden subsets or refreshing pools, and retirement criteria written at design time (unmeasured)
+- sources/repos/Arize-ai__phoenix.md: the phoenix-evals anti-patterns list keeps capability evals at 50-80% pass, since a 100% pass rate gives no signal (unmeasured)
 
 ## History
 - 2026-11-16 b16: created from Signal and Noise, as a child of small-gaps-need-intervals: it adds that the ratio of spread to noise, not noise alone, decides whether an eval can rank
@@ -40,3 +41,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-17 b79: mislabeled-items-rarely-picked (evidence+) attached from Fluid Benchmarking; statement unchanged
 - 2026-11-17 b79: most-tasks-always-pass-or-fail and weak-effects-show-in-mid-band (evidence+) attached from the issue-resolution difficulty paper; statement unchanged
 - 2026-11-17 f-b76: saturation-bins-unstable detached and dropped (verifier b76, log 11721); statement unchanged
+- 2026-11-17 b88: refined with the Phoenix repo; statement unchanged
