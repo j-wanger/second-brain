@@ -7,6 +7,7 @@ status: agreed
 When a model call does work that code, or idle time before the question, could do, you pay more, wait longer and get less predictable results.
 
 ## Ideas
+- adaptive-eval-gain-is-early
 - answers-code-reads-go-through-typed-tools
 - code-structure-sets-agent-cost
 - coverage-then-selection

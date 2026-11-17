@@ -31,6 +31,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - notes/items/arxiv-org-abs-2606-14066.md: FastContext hands repository exploration to a separate read-only conversation that returns only path:line-range citations, keeping raw reads out of the solver's context
 - bound: notes/items/arxiv-org-abs-2606-14066.md: savings grow with repo size and time spent exploring before the first edit; small codebases leave little to explore
 - bound: notes/items/arxiv-org-abs-2606-14066.md: telling the solver to trust the explorer's listing and not re-search makes any explorer miss stick; no failure analysis of misses (unmeasured)
+- notes/items/arxiv-org-abs-2605-20251.md: a skill or sub-agent that only passes its input through (Wrapper Workflow) adds a hop and nothing else, a named process defect (the case to avoid)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -51,3 +52,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 b72: refined with Claude Code agent teams docs; statement unchanged
 - 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged
 - 2026-11-17 b75: refined with FastContext; exploration-dominated-solver-tokens and same-model-explorer-raised-resolve attached; statement unchanged
+- 2026-11-17 b76: refined with ProcCtrlBench; statement unchanged

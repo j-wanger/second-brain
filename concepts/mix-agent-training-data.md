@@ -1,0 +1,19 @@
+---
+name: Fine-tune an agent model on many trajectory sources, not one
+aliases: [mixed agent training data, shared trajectory format]
+kind: pattern
+parent: null
+hubs:
+  - {hub: self-improvement-stalls, role: primary}
+relations:
+  - {to: holdout-matches-the-claim, type: supports, why: "a model trained on one in-domain set can look strong only on that domain; mixing sources aims at the general claim"}
+---
+When fine-tuning a model for agent work, mix trajectories from many datasets rather than only the in-domain one. One shared trajectory format makes mixing cost one converter per dataset plus one per harness.
+
+## Implementations
+- notes/items/arxiv-org-abs-2510-24702.md: Agent Data Protocol converts 13 datasets once into one schema and then once per harness (OpenHands, SWE-agent, AgentLab) for fine-tuning
+- notes/items/arxiv-org-abs-2510-24702.md: its successor format records numbered steps with source, message, reasoning, tool calls with ids, observations linked by source_call_id and per-step token and cost metrics, forbidding extra fields
+- bound: notes/items/arxiv-org-abs-2510-24702.md: the format saving comes from many datasets times many harnesses; with one producer and one consumer a middle format only adds a hop
+
+## History
+- 2026-11-17 b76: created from the Agent Data Protocol paper; no idea covered training agent models on mixed trajectory data

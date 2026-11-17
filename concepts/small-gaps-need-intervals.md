@@ -31,6 +31,8 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - notes/items/gh-mohsenhariri-scorio.md: scorio ranks models from posteriors computed one model at a time, ignoring that compared systems face the same items, so a paired test is stronger (inferred, unmeasured)
 - notes/items/gh-sambowyer-bayes-evals.md: when variants face the same items, comparing them as independent throws away the pairing that makes small n workable (unmeasured)
 - notes/items/gh-allenai-sera.md: running an agent twice under one configuration and measuring line recall between the two patches could flag configurations that make it erratic, as a diagnostic, never a grade (inferred, untested)
+- notes/items/aclanthology-org-p18-1128.md: the paper's recipes treat each system as deterministic; for LLM agents a rerun changes which items succeed, and the paper gives no guidance on run-to-run variance (unmeasured)
+- notes/items/aclanthology-org-p18-1128.md: test items are rarely independent and cross-validation folds overlap, which standard tests ignore; the paper leaves it open and suggests per-fold p-values with replicability analysis (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -131,3 +133,5 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b74: repetition-cut-from-one-prompt attached as evidence+ from the Cognitive Companion paper; statement unchanged
 - 2026-11-17 b75: refined with SERA; statement unchanged
 - 2026-11-17 b75: evidence attached from the SERA paper; statement unchanged
+- 2026-11-17 b76: refined with the Hitchhiker's Guide to significance testing; statement unchanged
+- 2026-11-17 b76: second line from the Hitchhiker's Guide (non-independent items); statement unchanged
