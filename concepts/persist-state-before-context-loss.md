@@ -32,6 +32,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - notes/items/arxiv-org-abs-2603-17104.md: ProjectGuard keeps durable design commitments in an external store outside the context and briefs the agent before each turn across a long session with compaction
 - notes/items/gh-obra-superpowers.md: a per-plan progress ledger file survives compaction, against controllers re-running completed tasks (unmeasured)
 - notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: structured note-taking: the agent writes a to-do list or NOTES.md outside the window and reads it back after a reset (unmeasured)
+- notes/items/gh-othmanadi-planning-with-files.md: planning-with-files keeps plan, findings and progress in files that hooks re-inject at turn start, before tools and after compaction, so the agent need not decide to read them
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")

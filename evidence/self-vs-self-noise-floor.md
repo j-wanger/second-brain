@@ -16,6 +16,7 @@ Before trusting a paired test of a variant, run the current system against itsel
 - notes/items/arxiv-org-abs-2611-01135.md: same-day base-prompt reruns set a +/-.007 noise band
 - notes/items/gh-allenai-signal-and-noise.md: proposed: k champion repeats as noise term; untested
 - notes/items/thinkingmachines-ai-blog-defeating-nondeterminism-in-llm-inference.md: proposed: per-cell flip rate over k unchanged runs
+- notes/items/vercel-com-blog-agents-md-outperforms-skills-in-our-agent-evals.md: three A/A batches set the noise floor before the A/B wording test, judged by Fisher's exact test
 
 ## History
 - 2026-11-16 b8: created from SWE-Skills-Bench

@@ -16,6 +16,7 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 - notes/items/arxiv-org-abs-2507-05257.md: MemoryAgentBench multi-hop conflict resolution solvable at 6K, fails at 32K
 - notes/items/arxiv-org-abs-2603-23231.md: PERMA scores fall between right-after and end-of-history checkpoints; raising retrieval top-k from 10 to 20 hurts memory systems, helps only RAG
 - notes/items/arxiv-org-abs-2605-20926.md: MemConflict scores fall with history length, inserted distractors and the distance between conflicting memories
+- notes/items/neurips-cc-virtual-2026-169590.md: a repair-memory system retrieves rarely, verifies the top candidate with a second model and injects nothing by default, claiming selection and abstention decide whether memory helps
 
 ## History
 - 2026-11-16 s2: created in hub review v2 (signed off); sources taken from its attached evidence

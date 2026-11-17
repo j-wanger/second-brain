@@ -17,6 +17,7 @@ For two systems scored on the same items, test only the discordant items (one ri
 - notes/items/arxiv-org-abs-2610-28667.md: per seeded fault, ties dropped, Holm-corrected
 - notes/items/arxiv-org-abs-2610-10263.md: exact McNemar with Holm across agents on matched sequential and parallel runs
 - notes/items/arxiv-org-abs-2602-07900.md: exact McNemar tests on paired per-task outcomes between prompt variants
+- notes/items/neurips-cc-virtual-2026-169590.md: reports discordant pairs and an exact paired McNemar test on about 90 tasks
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility

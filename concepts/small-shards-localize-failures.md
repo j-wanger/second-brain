@@ -20,6 +20,7 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - notes/items/uber-com-us-en-blog-ai-code-cleanup.md: any failed check abandons the generated change before a person sees it, rather than patching it (unmeasured)
 - notes/items/doi-org-10-1145-3302424-3303970.md: batching many changes into one CI run fails more as batches grow and needs someone to split failing batches (unmeasured in the note)
 - notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: changes estimated over 1,000 lines, tests included, are split recursively into sub-issues with a dependency graph (unmeasured)
+- notes/items/ghuntley-com-ralph.md: the Ralph prompt tells the agent to fix unrelated failing tests as part of its change, which widens its scope (the case to avoid, the note's opinion)
 
 ## History
 - 2026-11-16 b12: created from Sourcegraph's large-scale changes post (Google SWE book ch. 22); no idea covers splitting one change to attribute failures

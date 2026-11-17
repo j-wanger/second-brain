@@ -12,6 +12,7 @@ On 138 repo tasks plus SWE-bench Lite, LLM-generated context files changed succe
 - notes/items/agents-md.md: the AGENTS.md convention page; restates the abstract (no general success gain, over 20% more cost; overviews did not help); read only the abstract
 - notes/items/arxiv-org-abs-2611-01265.md: the boundary-contracts pilot cites Gloaguen et al. 2026 secondhand: context files did not raise task success and raised cost
 - notes/items/arxiv-org-abs-2610-31715.md: the census cites this study: context files did not raise task success and added over 20% cost; repo overviews did not help, rules for non-standard practices were followed (abstract only)
+- notes/items/vercel-com-blog-agents-md-outperforms-skills-in-our-agent-evals.md: cites arXiv 2602.11988 secondhand: context files flat or slightly harmful on Python benchmarks at over 20% more cost
 
 ## History
 - 2026-11-16 b5: created from the AGENTS.md evaluation paper

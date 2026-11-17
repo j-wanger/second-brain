@@ -27,6 +27,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - notes/items/gh-ast-grep-ast-grep.md: agents often write malformed structural patterns, so a pattern error must be recorded as a tool failure, not as no match (the note's inference)
 - notes/items/gh-zhen-bo-smell-check.md: an audit skill labels every finding's evidence rank (mechanical, semantic or estimate), so counted facts stay apart from judgment calls (no evaluation of the skill exists)
 - notes/items/gh-trufflesecurity-trufflehog.md: auto mode forces HEAD..HEAD, so at push time it scans only the index, not the pushed commits (read in code); that its pass does not say so is inferred
+- notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc skips untracked files over 24 KB in reviewer context and labels them as skipped
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier

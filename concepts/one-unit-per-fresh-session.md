@@ -14,6 +14,7 @@ Applied to work longer than one context window: an outside list of small units w
 ## Implementations
 - notes/items/anthropic-com-engineering-effective-harnesses-for-long-running-agents.md: an initializer writes a 200+ test JSON feature list, init script and progress file; each later fresh session implements one feature, flips its flag and commits; JSON chosen because the model edits it less freely (unmeasured)
 - notes/items/gh-humanlayer-12-factor-agents.md: keep each agent to about 3-10 steps, at most about 20, inside a mostly deterministic workflow, since models lose focus as context grows (asserted, unmeasured)
+- notes/items/ghuntley-com-ralph.md: the Ralph loop reruns the agent as a new process each pass, loading the same specs, plan and agent file and working one item, never compacting; a plugin variant re-feeding the prompt through a Stop hook in one session accumulates context instead (inferred from secondary sources)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's long-running harness post; persist-state-before-context-loss is the general case, this adds the unit list and one-unit sessions

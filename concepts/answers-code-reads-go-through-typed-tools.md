@@ -30,6 +30,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - notes/items/gh-yujunzhou-tellonce.md: a regex scan of reply prose, called unstable, was replaced by a structured check (unmeasured)
 - notes/items/arxiv-org-abs-2403-17134.md: RepairAgent switches phase by string-matching fixed tool-result text, so a changed result string silently breaks the state switch (the case to avoid, design judgement)
 - notes/items/gh-humanlayer-12-factor-agents.md: one function returns a typed union keyed by intent and ordinary code decides what to run (unmeasured)
+- notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc's adversarial review returns a strict JSON schema: verdict approve or needs-attention, findings with severity, file, line range, confidence and recommendation, no additional properties
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit

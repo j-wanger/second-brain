@@ -21,6 +21,7 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - bound: notes/items/gh-gastownhall-gastown.md: a restarted worker with assigned work is told to announce in one line and start without asking, since otherwise it announces itself and waits forever; fits only fully specified tasks (unmeasured)
 - notes/items/arxiv-org-abs-2607-00711.md: ClarifyCodeBench claims noticing a missing fact and asking is a skill separate from coding, which reasoning does not buy; each turn must be code or one question
 - notes/items/kiro-dev-docs-specs-concepts.md: an optional analysis pass over all requirements finds inconsistencies, ambiguities, unstated assumptions and missing edge cases and returns clarifying questions with suggested fixes (mechanism undocumented, unmeasured)
+- notes/items/arxiv-org-abs-2602-10525.md: LHAW scores asking by pass-rate gain per question, so question quality, not count, decides the credit
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with abstain-when-unsupported

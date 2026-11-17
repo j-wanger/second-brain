@@ -8,6 +8,7 @@ hubs:
 relations:
   - {to: retry-only-on-the-cause, type: supports, why: "a class fixed at its cause leaves no failure for a retry to hide"}
   - {to: enforce-advice-at-action-points, type: borrows_from, why: "both move a fix from each case to the point every case passes through"}
+  - {to: lesson-states-the-class-not-the-case, type: overlaps, why: "shared: handle the class once instead of each case; differs: that idea is about the text of a learned lesson or rule"}
 ---
 When one failure class recurs across many cases, fix it once at the shared point every case passes through, such as a common helper or runner, instead of case by case, where each fix is re-derived.
 

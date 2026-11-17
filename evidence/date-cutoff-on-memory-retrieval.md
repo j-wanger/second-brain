@@ -9,6 +9,7 @@ At test time, retrieve only memory items dated before the task being solved, so 
 ## Sources
 - notes/items/arxiv-org-abs-2603-13258.md: MemCoder section 3.1; a date cutoff does not rule out recall from training data (inferred)
 - notes/items/gh-litmeb-raw-rag.md: RAW-RAG drops chunks dated after the question, retrieves 128 candidates by cosine similarity and keeps the cross-encoder's top 15
+- notes/items/arxiv-org-abs-2411-07091.md: bugbug review agent passes created_before the patch date in experiment mode so retrieval cannot see later comments (date cutoff only, no rerank)
 
 ## History
 - 2026-11-16 b50: created from MemCoder

@@ -23,6 +23,7 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: open each session on an existing project with the exact test command, claimed to show the agent the suite exists, its size, and to make it add tests (unmeasured)
 - notes/items/arxiv-org-abs-2510-12702.md: NL2Contract adds signatures and docstrings of called functions and surrounding definitions, saying models otherwise invent non-existing code (not ablated)
 - notes/items/gh-fission-ai-openspec.md: before writing a new spec, the agent lists existing capabilities, reads their requirements and reuses existing capability paths rather than inventing near-duplicates (instruction, unmeasured)
+- notes/items/gh-anthropics-claude-code-security-review.md: security reviewer prompt: research the repo's existing security patterns, compare the new code with them, then assess (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from Req2Test-Bench; no existing idea prescribes using information already in reach (abstain-when-unsupported covers information never given); fixture-grounded-setup, workspace-held-missing-information and own-prior-tests-raise-retry attached

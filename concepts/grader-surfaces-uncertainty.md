@@ -38,6 +38,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/github-blog-changelog-2026-03-18-configure-copilot-coding-agents-validation-tool.md: if a setup step fails, the agent skips the remaining steps and works on in whatever state it has (the case to avoid)
 - notes/items/arxiv-org-abs-2603-25226.md: WebTestBench counts a gold item no prediction matched as Pass, hiding omissions inside true negatives (the case to avoid)
 - notes/items/gh-openautocoder-agentless.md: when no patch passes the reproduction test, selection quietly falls back to regression-only voting, then to all patches, instead of reporting that no candidate passed (the case to avoid)
+- notes/items/gh-openai-codex-plugin-cc.md: record a reviewer's infrastructure failure (timeout, crash) as its own outcome rather than a block, or review outages read as builder failures in scores (the note's proposal, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper

@@ -25,6 +25,7 @@ When the information an agent needs was never given or the request is ambiguous,
 
 ## Also relevant
 - parallel-tasks-collide-in-shared-files
+- unknown-gaps-need-always-loaded-pointers
 
 ## History
 - 2026-11-16 s2: created in hub review v2, signed off

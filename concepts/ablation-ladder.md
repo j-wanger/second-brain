@@ -31,6 +31,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - notes/items/docker-com-blog-why-microvms-the-architecture-behind-docker-sandboxes.md: a reused sandbox carries packages and history into the next candidate, so each graded run needs a fresh sandbox or the cells are not independent (the note's reasoning, unmeasured)
 - notes/items/gh-litmeb-raw-rag.md: raw retrieval is the simplest memory, so it is the control arm any richer memory design must beat to stay (unmeasured)
 - notes/items/gh-stanford-iris-lab-meta-harness-tbench2-artifact.md: a searched harness reports 76.4% on Terminal-Bench 2.0 with no ablation, on a strong inherited base, so no single mechanism can be credited (the case to avoid)
+- notes/items/gh-othmanadi-planning-with-files.md: planning-with-files' first eval tests check its own files' headings, so they measure the skill obeying itself, not task benefit (the case to avoid)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance

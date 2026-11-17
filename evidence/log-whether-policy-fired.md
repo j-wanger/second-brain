@@ -8,6 +8,7 @@ For each tool call, log the raw output size and whether a conditional policy (su
 
 ## Sources
 - notes/items/arxiv-org-abs-2609-11987.md: the paper's recommendation after its failed cap probe
+- notes/items/neurips-cc-virtual-2026-169590.md: the note's design rule: a memory gate logs its reject rate, so a null can show whether the gate does anything
 
 ## History
 - 2026-11-16 b18: created from Harness or Model?

@@ -24,6 +24,7 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - notes/items/arxiv-org-abs-2306-09896.md: one test suite both feeds repair and judges correctness, with no held-out split (the case to avoid)
 - notes/items/arxiv-org-abs-2610-14161.md: pair each pass metric with a second measure that hardcoding would collapse, such as output variety (the note's inference from one gamed session, unmeasured)
 - notes/items/letta-com-blog-benchmarking-ai-agent-memory.md: a benchmark prompt carries rules tuned to one dataset, such as date arithmetic from file timestamps, so the comparison partly fits that benchmark (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2610-40758.md: judge a new rule or memory line on an unseen sibling case, not the case that triggered it; handling the trigger is only the practice pass rate (the note's proposal)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached

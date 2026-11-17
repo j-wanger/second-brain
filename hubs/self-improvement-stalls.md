@@ -23,6 +23,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - split-proposal-from-credit
 - state-task-rules-in-the-seed
 - steer-stalls-with-questions
+- weight-parents-by-descendants
 - write-tools-during-the-task
 
 ## Also relevant

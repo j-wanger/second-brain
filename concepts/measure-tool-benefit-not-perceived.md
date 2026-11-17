@@ -1,0 +1,17 @@
+---
+name: Measure whether an AI tool helps; do not ask its users
+aliases: [perceived speedup, self-reported productivity]
+kind: principle
+parent: null
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations:
+  - {to: grade-by-world-evidence, type: supports, why: "a user's or agent's report that a tool helped is a report, not evidence; judge by measured outcomes"}
+---
+Whether an AI tool speeds up its users is measured, not asked: randomize tasks between with and without it, and time them. Users' own sense of benefit can be wrong in sign and survive the experience.
+
+## Implementations
+- notes/items/arxiv-org-abs-2507-09089.md: METR randomized 246 issues between AI-allowed and AI-disallowed for 16 experienced maintainers; the measured slowdown contradicted developers' forecasts and their beliefs afterwards
+
+## History
+- 2026-11-16 b62: created from METR's early-2025 developer RCT; no idea covered judging an AI tool's value by measurement rather than user perception

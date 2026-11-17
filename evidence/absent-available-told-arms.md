@@ -12,6 +12,7 @@ Run three arms: the item absent, available but unmentioned, and the agent told t
 - notes/items/arxiv-org-abs-2604-04323.md: none, curated (agent decides) and forced-load arms; a script counts Skill calls and reads on skill paths per run
 - notes/items/arxiv-org-abs-2608-13568.md: grep only, LSP only, both free, and both plus a prefer-semantic sentence; C vs A shows use, D vs C habit
 - notes/items/blog-langchain-com-evaluating-skills.md: no-skill and skill arms; invoked means a Skill call or any read under the skill's folder
+- notes/items/vercel-com-blog-agents-md-outperforms-skills-in-our-agent-evals.md: the note proposes logging per run whether each on-request item was read; one read in zero runs is absent in effect
 
 ## History
 - 2026-11-16 b8: created from OpenSkillEval

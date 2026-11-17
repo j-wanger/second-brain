@@ -29,6 +29,8 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: the guide's one anti-pattern: do not file pull requests with agent code you have not reviewed yourself (unmeasured)
 - notes/items/arxiv-org-abs-2607-17937.md: a generic self-check ran parsers and spot-checks but never tested the omitted field, since it inherits the generator's incomplete requirement set; the checker needs its own copy of the obligations
 - notes/items/openai-com-index-harness-engineering.md: agents review agents in a loop until satisfied, human review is optional and merge gates are minimal (unmeasured)
+- notes/items/gh-kunchenguid-no-mistakes.md: no-mistakes runs review turns always in fresh context and lets reviewer and fixer be different agents (unmeasured)
+- notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc's native review command refuses focus text, so the host agent cannot steer the reviewer (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
