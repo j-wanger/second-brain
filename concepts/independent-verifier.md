@@ -62,6 +62,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/MarioMagdy__foreman.md: when agents rate other agents' work, who made each piece is hidden, since ratings given with names attached follow the name (unmeasured)
 - sources/repos/MicTx__spec-harness.md: a lane's own report never completes a task; the main session runs the task's verify, and the reviewer has only read tools (unmeasured)
 - sources/repos/OpenHands__OpenHands.md: implementer agents use the verification skills read-only and report mismatches instead of changing the spec; spec maintenance goes in a separate PR and agent context (unmeasured)
+- sources/repos/QoderAI__better-harness.md: after a fix, one fresh read-only subagent given no parent conclusions judges the repair from the locked pre-fix findings and actual outputs, and may not rescan, edit or rescore (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -236,3 +237,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b99: refined with the spec-harness repo study; statement unchanged
 - 2026-11-17 b100: refined with the OpenHands Agent Canvas repo study; statement unchanged
 - 2026-11-17 f-b96: learner-cannot-loosen-own-limits (technique) attached (verifier b96, log 14029); statement unchanged
+- 2026-11-17 b103: refined with the better-harness repo study; statement unchanged

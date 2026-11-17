@@ -13,6 +13,8 @@ Count a user's words as consent to a dangerous action only if they name what mak
 
 ## Implementations
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: an autonomous-action security monitor requires the must-name item to be the parameter that makes the action dangerous, and applies the bar at the step that ships or externalizes the result (unmeasured)
+- sources/repos/QoderAI__better-harness.md: writes to config, specs, scripts, hooks or CI need fresh scoped confirmation; approval does not carry over, and a task authorizes a protected write only when it names the surface (unmeasured)
 
 ## History
 - 2026-11-17 b102: created from the Claude Code system-prompts archive's security-monitor prompt
+- 2026-11-17 b103: refined with the better-harness repo study; statement unchanged

@@ -27,6 +27,7 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - notes/items/arxiv-org-abs-2611-04456.md: a skill edited often may be useful or broken; without task outcomes edit counts do not show value (unmeasured)
 - notes/items/forum-cursor-com-t-are-my-memories-gone-144057.md: Cursor's rules docs advise adding a rule only after the agent makes the same mistake repeatedly (unmeasured)
 - sources/repos/OpenHands__extensions.md: learning from review history drops bot and short comments, keeps only categories with 3 or more similar comments, and treats producing nothing as fine (unmeasured)
+- sources/repos/QoderAI__better-harness.md: a learning-loop pattern counts as recurring only after two independent comparable task episodes with the same reviewed signature, each paired with a negative control (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -70,3 +71,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-17 b95: capped-skeptical-lessons (technique) attached from the dsh-harness-evolution repo study; statement unchanged
 - 2026-11-17 b95: prune-bullets-by-harm-margin (technique) attached from the Reef repo study; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands learn-from-code-review skill; statement unchanged
+- 2026-11-17 b103: refined with the better-harness repo study; statement unchanged

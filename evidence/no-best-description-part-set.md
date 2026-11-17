@@ -8,6 +8,8 @@ Across five model-domain pairs no single set of description parts was best; drop
 
 ## Sources
 - notes/items/arxiv-org-abs-2602-14878.md: component ablation
+- sources/repos/SAILResearch__mcp-tool-description-augmentation.md: McNemar files: dropping examples was not significant in any of 5 domains (web_search 9 vs 4, p=0.2672574931543847); full against best subset not significant either, though a chi-squared file, the wrong test for paired data, flags the subset
 
 ## History
 - 2026-11-16 b55: created, from the MCP tool-description smells note
+- 2026-11-17 b103: Sources line from the tool-description replication package

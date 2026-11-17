@@ -56,6 +56,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/HKUDS__nanobot.md: a scheduled result is saved before delivery, retries resend the saved text without rerunning the model, and a send of unknown outcome is not retried, since the service may have accepted it (unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: a failed liveness probe is recorded as a fact, not a termination signal; a session ends only when runtime and process are both clearly dead and recent activity agrees (unmeasured)
 - sources/repos/Qijia-He__agent-budget-control.md: after a cheap coding agent fails, a trained router picks reflect on the error, replan from scratch or escalate to a stronger model from the problem and its execution feedback, not a fixed cascade order
+- sources/repos/QoderAI__better-harness.md: after a failing check the agent attributes its source before editing; each bounded repair round must test a different hypothesis, and at the bound the case goes to a person (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -167,3 +168,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b97: hold-input-until-limit-reset and usage-limit-resume-capped-per-input (technique) attached from ccpocket; statement unchanged
 - 2026-11-17 b101: refined with the agent-orchestrator architecture doc; statement unchanged
 - 2026-11-17 b102: refined with the agent-budget-control repo; statement unchanged
+- 2026-11-17 b103: refined with the better-harness repo study; statement unchanged

@@ -8,6 +8,8 @@ Label each pull request's task type by a regex for a Conventional Commits title 
 
 ## Sources
 - notes/items/arxiv-org-abs-2602-09185.md: AIDev analysis/classify_pr.py with gpt-4.1-mini; dropped from v4 onward because the data grew too large to classify
+- sources/repos/SAILResearch__AI_Teammates_in_SE3.md: classify_pr.py; regex labels get confidence 10, bodies are cut to 10000 tokens, results checkpointed every 50; unmeasured
 
 ## History
 - 2026-11-17 b79: created from the AIDev dataset paper
+- 2026-11-17 b103: Sources line from the AI Teammates replication notebooks

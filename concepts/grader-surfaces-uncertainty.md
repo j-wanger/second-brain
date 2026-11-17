@@ -59,6 +59,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: the agent queue records infra signals (429s, query and action-format errors, timeouts), exit reason and step count per trajectory (unmeasured)
 - sources/repos/OpenHands__critic-rubrics.md: a trajectory judge flags each failure-taxonomy issue only with specific evidence and, when uncertain, marks it false, so an unsettled case reads as no issue (the contrasting case, unmeasured)
 - sources/repos/OthmanAdi__planning-with-files.md: when a named plan cannot be resolved, a state reader emits a marked unavailable block instead of confident zero counts, which an unattended loop would read as its termination signal (unmeasured)
+- sources/repos/QoderAI__better-harness.md: agent verify loops use pass, fail, unobserved and blocked; missing evidence is never pass, a run judging zero cases fails, and a flaky case counts as unobserved (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -181,3 +182,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 b101: refined with the critic-rubrics trajectory rubric; statement unchanged
 - 2026-11-17 b101: refined with the planning-with-files ledger summary; statement unchanged
 - 2026-11-17 f-b97: per-condition-return-lines detached (verifier b97, log 14161): a worker's report format, not a grader's uncertain label; statement unchanged
+- 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
