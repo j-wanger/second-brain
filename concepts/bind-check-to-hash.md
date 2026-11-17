@@ -39,6 +39,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - notes/items/gh-sisyphuslabs-dori-superagent.md: merges with gh pr merge --match-head-commit <sha>, so a push after review is refused
 - notes/items/arxiv-org-abs-2607-14890.md: 'reviewed', 'tested' and 'done' are agent claims; work advances only on evidence bound to the exact source tree, and the merge re-verifies it against the exact commit with a compare-and-swap
 - notes/items/docs-mergify-com-merge-queue-two-step.md: queue CI tests the true merge target, main plus the queued changes, so it catches two changes that pass alone but break together (vendor claim, unmeasured)
+- notes/items/gh-owainlewis-machinist.md: Machinist blocks a review that does not name the exact head SHA, and completion needs an unchanged recorded head (read in code)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -105,3 +106,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 f-b47: refined with dori-superagent (verifier b47, log 6991: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 b65: refined with the Proof-or-Stop paper; statement unchanged
 - 2026-11-16 b65: refined with Mergify's two-step CI docs; statement unchanged
+- 2026-11-16 b66: refined with Machinist; statement unchanged

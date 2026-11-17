@@ -25,6 +25,7 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - +9 more like these: notes/items/arxiv-org-abs-2608-14036.md (form confounded with timing); notes/items/gh-controllablemodel-swe-skills-bench.md (skill forced at start only); notes/items/arxiv-org-abs-2605-23657.md (leaderboard scores only the told arm, the case to avoid); notes/items/gh-garrytan-g-harness-evals.md (every turn differs from at start, unmeasured); notes/items/gh-illuin-tech-daedalus.md; notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-letta-ai-letta-code.md; notes/items/gh-adamtornhill-code-maat.md
 - notes/items/arxiv-org-abs-2611-00314.md: feedback an agent must poll for is likely read too late; deliver it by the harness after each edit or test run instead (inferred, untested)
 - notes/items/arxiv-org-abs-2403-10059.md: Repoformer decides per completion whether to fetch cross-file context instead of always fetching; the gain is cost and latency, not quality
+- notes/items/openai-com-index-better-prompt-caching-for-gpt-6.md: context injected at start changes the prefix, while context exposed on request or after an event is appended and keeps the shared prefix, so the schedule has a cost side (inferred)
 
 ## History
 - 2026-11-15 b2: created from the memory survey, partial overlap with small-always-loaded-layer
@@ -61,3 +62,4 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-16 b52: refined with ParallACT; peer-messages-read-too-late attached; statement unchanged
 - 2026-11-16 b58: refined with Repoformer; retrieval-need techniques and findings attached; statement unchanged
 - 2026-11-16 b58: overlaps relation to retrieve-by-current-step added; statement unchanged
+- 2026-11-16 b66: refined with OpenAI's GPT-6 prompt caching guide; statement unchanged

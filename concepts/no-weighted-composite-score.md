@@ -23,6 +23,8 @@ Report a result per question or task class, not as one combined score. Weights a
 - notes/items/arxiv-org-abs-2605-08366.md: SWE Atlas makes the reward a binary AND of mutation, manifest and rubric checks, yet reports how often each check passes, which shows rubrics failing more than mutation (unmeasured)
 - notes/items/arxiv-org-abs-2610-32548.md: ObligBench profiles a test suite per construct (boundaries, control-flow alternatives, outputs) because coverage and mutation score do not say which required behaviours go unchecked
 - notes/items/gh-fallow-rs-fallow.md: a tool's 0-100 health score is not a fitness signal, since its weighting is the authors' choice and not tied to the outcome selected for (unmeasured)
+- notes/items/arxiv-org-abs-2604-08455.md: KnowU-Bench keeps three proactive rates apart (acts when it should, stays silent when it should, stops after rejection), since one blended score hides opposite failure profiles
+- notes/items/arxiv-org-abs-2609-32662.md: AsynCodeBench separates whether agents' pieces fit together (arcs resolved) from final test pass rate, which mixes coding skill with integration
 
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
@@ -58,3 +60,5 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-16 b56: refined with SWE Atlas; statement unchanged
 - 2026-11-16 b56: refined with ObligBench; statement unchanged
 - 2026-11-16 b57: refined with fallow; statement unchanged
+- 2026-11-16 b66: refined with KnowU-Bench; statement unchanged
+- 2026-11-16 b66: refined with AsynCodeBench; statement unchanged

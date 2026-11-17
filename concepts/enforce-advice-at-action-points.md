@@ -68,6 +68,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/blog-exe-dev-replace-your-ci.md: post-merge CI reports a break after the agent's context is gone, so a human inherits it; the post moves every check before merge, where the writing agent can act (unmeasured; the company sells VMs)
 - notes/items/arxiv-org-abs-2610-02163.md: since prompt rules did not make the model compact, the harness triggers compaction on an event, such as the first passing targeted test, rather than the model (inferred, untested)
 - notes/items/gh-anthropics-claude-code-issues-100595.md: ending a turn while a started command still runs was measured at 89%, a default behaviour that a prompt rule cannot hold; only a check at exit can (unmeasured remedy)
+- notes/items/gh-anthropics-claude-plugins-official-tree-main-plugins-hookify.md: hookify turns a chat correction into a rule file (name, switch, event, warn or block, pattern, message) that one generic hook evaluates at each matching tool call (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -223,3 +224,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b64: supports relation from merge-gate-placement-by-merge-rate (Anthropic source-control post); statement unchanged
 - 2026-11-16 b65: refined with the AutoCompact paper; statement unchanged
 - 2026-11-16 b65: refined with the Claude Code subagent background-stall issue; statement unchanged
+- 2026-11-16 b66: refined with the hookify repo study (corrections become rule files read by one generic hook); statement unchanged

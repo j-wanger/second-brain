@@ -26,6 +26,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - notes/items/gh-obra-superpowers.md: models assigned by role, with a mid-tier floor for reviewers because cheap models take 2-3x the turns (stated without method or sample)
 - notes/items/arxiv-org-abs-2608-01347.md: the efficiency target is cost per successful task, set by the trajectory (turns, tool calls, retries) that prompt, effort and harness produce together, not token count
 - notes/items/arxiv-org-abs-2608-01347.md: keep task quality as the gate and let billed cost and tool calls only break ties between variants that tie on quality (the note's suggestion, unmeasured)
+- notes/items/openai-com-index-better-prompt-caching-for-gpt-6.md: cache writes cost 1.25x input for 30 minutes and 2.5x for 12 hours, reads 0.1x, so a ledger treating cached tokens as cheap input undercounts write cost
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -109,3 +110,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b64: adversarial-review-gain-at-4x-tokens (evidence+) attached from Qiu and Gill's Adversarial Review paper; statement unchanged
 - 2026-11-16 b64: healthy-code-fewer-turns-per-finding (evidence+) attached from the CodeHealth token-cost study; statement unchanged
 - 2026-11-16 b64: memory-ingest-cost-vs-raw-index (evidence+) attached from the RAW-RAG paper note; statement unchanged
+- 2026-11-16 b66: refined with OpenAI's GPT-6 prompt caching guide; statement unchanged

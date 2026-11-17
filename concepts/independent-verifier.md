@@ -32,6 +32,8 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/gh-kunchenguid-no-mistakes.md: no-mistakes runs review turns always in fresh context and lets reviewer and fixer be different agents (unmeasured)
 - notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc's native review command refuses focus text, so the host agent cannot steer the reviewer (unmeasured)
 - notes/items/arxiv-org-abs-2610-01471.md: never ask the same session to review its work again; each confirmation round is a fresh session scoped to the change
+- notes/items/gh-owainlewis-machinist.md: Machinist jobs run triage, an optional spec, build, then an independent review before the pull request (unmeasured)
+- notes/items/gh-bloopai-vibe-kanban.md: Vibe Kanban's review action resumes the builder's own agent session by default, so the builder reviews its own work (the case to avoid)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -171,3 +173,5 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b59: refined with the context-rot white-box study; statement unchanged
 - 2026-11-16 b61: refined with OpenAI's harness engineering post; statement unchanged
 - 2026-11-16 b65: refined with the cross-model review paper; statement unchanged
+- 2026-11-16 b66: refined with Machinist; statement unchanged
+- 2026-11-16 b66: refined with Vibe Kanban; statement unchanged

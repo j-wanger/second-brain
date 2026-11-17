@@ -43,6 +43,8 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - bound: notes/items/doi-org-10-1145-3180155-3180164.md: classifying a failure by changed-code coverage misses tests affected through file reads (data, ledger, prompt files), so such real failures read as flaky; non-code changes need their own warning (unmeasured)
 - notes/items/arxiv-org-abs-2302-10594.md: using a test's flake history to dismiss its next failure hides regressions, since 38.3% of fault-revealing tests also flaked elsewhere; history-based ignore lists are the paper's central negative result (the case to avoid)
 - notes/items/docs-mergify-com-merge-queue-two-step.md: letting a later passing batch stand in for an earlier failed one it was built on merges past a failure that may be real (the case to avoid)
+- notes/items/gh-owainlewis-machinist.md: review signal IDs include a hash of the comment body, so editing a comment makes a new signal and spends a repair round (the case to avoid)
+- notes/items/github-blog-changelog-2026-10-14-github-actions-workflow-lockfiles-in-public-pre.md: a rerun keeps the commit, but floating action tags, runner image and tool versions may resolve anew, so same commit is not same environment (inferred)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -135,3 +137,5 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b64: vendor-main-failures-mostly-transient (evidence+) attached from Danjou's CI-for-agents post; statement unchanged
 - 2026-11-16 b65: refined with the arXiv version of the Chromium flaky-versus-fault study; statement unchanged
 - 2026-11-16 b65: refined with Mergify's two-step CI docs; statement unchanged
+- 2026-11-16 b66: refined with Machinist; statement unchanged
+- 2026-11-16 b66: refined with the workflow-lockfiles study; statement unchanged

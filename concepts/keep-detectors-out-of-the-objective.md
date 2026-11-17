@@ -29,6 +29,7 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - notes/items/arxiv-org-abs-2610-17724.md: the authors say their verifier, framed as an RL reward, is untested against a policy tuned to fool it (unmeasured)
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: code-quality meters used as fitness can be gamed by models, so hidden-test outcomes, such as a handoff oracle, are safer (unmeasured)
 - notes/items/arxiv-org-abs-2610-21914.md: the authors warn that tuning code to lower agent token cost can drift from what humans find maintainable (unmeasured)
+- notes/items/arxiv-org-abs-2601-20109.md: keep a static quality score a reported column, not a fitness term, until it is shown to track review findings, since gating on smells can push agents to game lint rules (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper; no idea covered optimizing against the detector; monitor-pressure-hides-hacks and cot-monitor-recall attached
@@ -60,3 +61,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-16 b56: supports relation to judge-grader-on-anchor-not-downstream added; added-detector-cut-tag-hack (evidence-) attached; statement unchanged
 - 2026-11-16 b60: refined with the HumanLayer context-engineering essays; statement unchanged
 - 2026-11-16 b64: refined with the CodeHealth token-cost study; statement unchanged
+- 2026-11-16 b66: refined with the post-merge quality study of agent PRs; statement unchanged

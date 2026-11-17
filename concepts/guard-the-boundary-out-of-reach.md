@@ -65,6 +65,8 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/gh-betterleaks-betterleaks.md: an inline allow marker suppresses a scanner finding, and the agent writing the code can add it itself; turn markers off for agent-written code (unmeasured)
 - notes/items/arxiv-org-abs-2607-12428.md: coding agents commit under the user's git identity (12 and 8 of 50 "human-committed" secrets sat in Codex and Claude Code pull requests), so a push gate must cover every push whatever its author
 - notes/items/docs-mergify-com-merge-queue-two-step.md: on a public repository, pushing a branch already publishes it, so a leak scan gates every push, not only the merge
+- notes/items/github-blog-open-source-git-highlights-from-git-2-54.md: a git hook is not a guarantee, since --no-verify skips every hook (inferred from the shared run path, not tested)
+- notes/items/gh-acoyfellow-write-judge.md: write-judge watches only edit and write calls, so sed -i on a test file through the shell passes (the case to avoid)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -180,3 +182,5 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b64: refined with the Betterleaks code study; statement unchanged
 - 2026-11-16 b65: refined with the agent pull-request security-debt paper; statement unchanged
 - 2026-11-16 b65: refined with Mergify's two-step CI docs; statement unchanged
+- 2026-11-16 b66: refined with the Git 2.54 config-hooks study; statement unchanged
+- 2026-11-16 b66: refined with write-judge; statement unchanged

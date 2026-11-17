@@ -14,7 +14,9 @@ Extra samples raise coverage, the chance that some sample is right, but the resu
 ## Implementations
 - notes/items/arxiv-org-abs-2502-14382.md: S* treats generation (parallel samples plus debugging) and selection (execution-grounded pairwise picking) as separate stages, because few public tests cannot separate survivors
 - notes/items/gh-swe-agent-swe-agent.md: the retry loop runs several attempts and has a model chooser pick one or a reviewer score them (unmeasured)
+- notes/items/gh-gersteinlab-locagent.md: LocAgent runs two samples per task by default and merges their ranked locations by rank voting; the ensemble effect is not isolated
 
 ## History
 - 2026-11-16 b55: created from the S* paper note; no idea split a sampling gain into coverage and selection
 - 2026-11-16 b60: refined with the SWE-agent repo study; statement unchanged
+- 2026-11-16 b66: refined with the LocAgent repo study; statement unchanged

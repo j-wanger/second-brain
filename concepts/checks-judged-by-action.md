@@ -41,6 +41,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/gh-kunchenguid-no-mistakes.md: no-mistakes' review prompt requires each finding to give a concrete sequence in intended usage, not a hypothetical path (unmeasured)
 - notes/items/code-claude-com-docs-en-monitoring-usage.md: a deny-only guard shows no prompt, so telemetry never records a human override of it; counting overrides needs the transcript (inferred)
 - notes/items/code-claude-com-docs-en-monitoring-usage.md: hook telemetry names the matcher, not the command, so it cannot say which of several hooks refused; a per-check count needs the guard's own record (the case to avoid)
+- notes/items/rumple-github-io-blog-2026-10-20-asking-llm-for-confidence-html.md: log each checker finding with observable signals and its outcome, confirmed or dropped, so the record gives per-category precision for a model checker (the note's application, unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -108,3 +109,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b63: missing-path-check-mostly-false-alarms (evidence+) attached from GitHub's Copilot memory post; statement unchanged
 - 2026-11-16 b64: chars-per-token-prose-test (technique) attached from the Betterleaks code study; statement unchanged
 - 2026-11-16 b65: refined with Claude Code's monitoring docs (two lines); guard-log-record-shape (technique) attached; statement unchanged
+- 2026-11-16 b66: refined with the post on asking an LLM for confidence; statement unchanged

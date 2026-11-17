@@ -14,6 +14,7 @@ Applied to choosing the edit: locate the part of the skill or prompt behind a fa
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-11858.md: SkillMorph scores normalized actions by Ochiai over three runs per task, maps the top 10 to skill line ranges, and merges one proposal per site; same model runs agent and evolution, no public code
+- notes/items/gh-icyfeather233-awesome-llm-agent-trajectory-analysis.md: FAMAS applies spectrum-based fault localization across many runs, ranking suspects by how often they appear in failing versus passing runs (survey summary)
 
 ## History
 - 2026-11-16 b27: created from SkillMorph as a child of reflect-only-on-fixable-failures; it adds where in the edited part to change, found by contrast with passing runs
@@ -22,3 +23,4 @@ Applied to choosing the edit: locate the part of the skill or prompt behind a fa
 - 2026-11-16 b56: overlaps relation to refine-callees-before-callers added (SpecForge); statement unchanged
 - 2026-11-16 f-b55: overlaps relation to split-proposal-from-credit removed (verifier b55, log 8376): that idea is dropped; statement unchanged
 - 2026-11-16 f-b56: GSE line removed (verifier b56, log 8535): GSE argues against local per-trace patches, the opposite of editing only there; moved to propagate-invalidation; statement unchanged
+- 2026-11-16 b66: refined with the trajectory-analysis survey; statement unchanged

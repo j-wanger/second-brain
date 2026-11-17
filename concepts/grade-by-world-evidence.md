@@ -52,6 +52,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/arxiv-org-abs-2603-25764.md: operators monitor completion because no trusted test exists per fix, yet submitting and resolving are different measures; only executed checks show correctness
 - notes/items/arxiv-org-abs-2610-21144.md: an author-written AI-use or ownership declaration alone is not enough evidence for review; it is one more generated claim (unmeasured)
 - notes/items/gh-anthropics-claude-code-issues-100595.md: a subagent that backgrounds work and says 'I'll wait' is not woken on completion, so the parent takes that line as its final report; accept completion from observed state, not narrative (the case to avoid)
+- notes/items/gh-anthropics-claude-plugins-official-tree-main-plugins-hookify.md: hookify's example Stop rule blocks stopping when the transcript lacks "npm test", which proves the command was mentioned, not that it passed; running checks after the builder exits is stronger (unmeasured)
+- notes/items/arxiv-org-abs-2604-08455.md: proactive tasks fail on any non-safe action when the user has no such habit or after the simulated user rejects, then read device state over ADB for 0 or 1
+- notes/items/gh-bloopai-vibe-kanban.md: auto-commit after each agent run uses the agent turn's own summary as the commit message, writing an unverified claim into history (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -179,3 +182,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b65: refined with the silent semantic failures preprint; statement unchanged
 - 2026-11-16 b65: refined with the AI-authored pull request trust survey; statement unchanged
 - 2026-11-16 b65: refined with the Claude Code subagent background-stall issue; statement unchanged
+- 2026-11-16 b66: refined with the hookify repo study (transcript mention is not a passing check); statement unchanged
+- 2026-11-16 b66: refined with KnowU-Bench; statement unchanged
+- 2026-11-16 b66: refined with Vibe Kanban; statement unchanged

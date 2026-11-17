@@ -12,7 +12,9 @@ When agents running at once can message each other, hold a message for a busy ag
 
 ## Implementations
 - notes/items/gh-sisyphuslabs-dori-superagent.md: send() checks the target pane's state; a busy pane's messages queue in an inbox and flushInbox() delivers them as one batch when idle (unmeasured)
+- notes/items/gh-bloopai-vibe-kanban.md: Vibe Kanban queues one follow-up per session in memory and runs it when the execution ends, but a new message silently replaces the earlier one (the case to avoid)
 
 ## History
 - 2026-11-16 b47: created from the dori-superagent study; no idea covered when messages between concurrent agents are delivered; placed under missing-information, the closest hub
 - 2026-11-16 f-b47: resolved as partial (verifier b47, log 6989): overlaps relation mirrored on single-writer-agents; primary hub moved from missing-information (agents interrupting each other is not missing information) to work-split-across-agents, the closest hub; that hub's sentence does not yet name interruptions
+- 2026-11-16 b66: refined with Vibe Kanban; statement unchanged

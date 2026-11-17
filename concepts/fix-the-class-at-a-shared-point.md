@@ -15,6 +15,7 @@ When one failure class recurs across many cases, fix it once at the shared point
 ## Implementations
 - notes/items/gh-nodejs-node-blob-main-test-common-tmpdir-js.md: Node's shared test temp-folder helper carries one cleanup class across 22 commits (unique folder per test, leave the folder before removal, retries for handle lag, loud failure) instead of each test fixing it (unmeasured)
 - notes/items/gh-bmad-code-org-bmad-method.md: one review prompt copied verbatim into three skills, and another in three drifting variants (the case to avoid, unmeasured)
+- notes/items/github-blog-open-source-git-highlights-from-git-2-54.md: ship one form of a guard, not two behind a version switch, which gives two paths to protect one file (unmeasured)
 
 ## History
 - 2026-11-16 b37: created from Node's test/common/tmpdir.js; no idea covered fixing a recurring class at a shared point
@@ -22,3 +23,4 @@ When one failure class recurs across many cases, fix it once at the shared point
 - 2026-11-16 b44: root-cause-without-location-sweep (technique) attached from Claude Code issue 78346; statement unchanged
 - 2026-11-16 f-b45: BMAD copied-prompt line added (verifier b45, missed, log 6490); statement unchanged
 - 2026-11-16 b63: ignore-stdin-at-the-launcher (technique) attached from Node issue 56537; statement unchanged
+- 2026-11-16 b66: refined with the Git 2.54 config-hooks study; statement unchanged

@@ -22,6 +22,8 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - bound: notes/items/arxiv-org-abs-2404-09952.md: an equivalent planted bug cannot be caught, so exact scoring fails unless survivors are checked for equivalence
 - +9 more like these: notes/items/arxiv-org-abs-2603-23231.md (preferences planted then refined across sessions); notes/items/gh-harbor-framework-terminal-bench-2.md (setup script plants, verifier hash-checks; unmeasured); notes/items/arxiv-org-abs-2504-21798.md (many bugs per environment); notes/items/arxiv-org-abs-2512-18552.md; notes/items/arxiv-org-abs-2510-19898.md; notes/items/gh-facebookresearch-testgeneval.md (no equivalence filter; avoid); notes/items/gh-gair-nlp-openswe.md; notes/items/gh-stryker-mutator-stryker-js.md; notes/items/gh-ethz-spylab-agentdojo.md (placeholders filled per attack, every user task crossed with every injection, unmeasured)
 - notes/items/arxiv-org-abs-2611-02566.md: scores a code reviewer on one defect per change mined from history, with hits labelled by an LLM judge rather than matched exactly (the case to avoid)
+- notes/items/gh-icyfeather233-awesome-llm-agent-trajectory-analysis.md: low LLM step-blame accuracy is read as support for grading by hidden planted bugs and feeding optimizers per-case outcomes, not an LLM's story of the failure (partly inferred)
+
 ## History
 - 2026-11-15 b1: created from LongMemEval
 - 2026-11-15 b1: refined with MemoryAgentBench; added the condition that planting must not hint at the answer
@@ -75,3 +77,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-16 f-b43: 2611-02566 line marked the case to avoid (verifier b43, log 6240): defects mined from history and hits judged by a model are not planted items scored exactly; statement unchanged
 - 2026-11-16 b52: plant-convention-classify-by-code (technique) attached; statement unchanged
 - 2026-11-16 b52: evidence attached from Foresight-SWE; statement unchanged
+- 2026-11-16 b66: refined with the trajectory-analysis survey; statement unchanged
