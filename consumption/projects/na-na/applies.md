@@ -563,3 +563,12 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - dedupe-forked-session-events: the H track should dedupe forked sessions by event id and floor records by timestamp, not file time (rules-to-guards study, proposed).
 - grade-by-world-evidence: a brief's Done = signals that the closer re-runs live is a sharper seat-preflight report check: evidence is a re-runnable command, not a link (dori-superagent study, proposed).
 - time-split-with-residual-check: the harness ledger could record model, tool and test seconds and cached versus new tokens per run from the session file (TraceLab study, proposed).
+- agree-done-before-work: sprint-contract gene for track B: before coding, the builder writes what done means and how it is checked, and the tester accepts or edits it; scored against holdout (from the harness-design post).
+- one-unit-per-fresh-session: orientation-checklist and run-existing-tests-at-start genes for B are cheap to test; multi-window reset machinery waits until a real run shows early stops (from the long-running harness post).
+- feedback-names-the-failure: tester-to-builder turn gets a feedback-format gene (bare still failing / test name, assertion line and error / dynamic) and a history-window gene (last N pairs or reset to the first prompt) (from ChatRepair).
+- freeze-memory-before-scoring: one deterministic string-match pass over feedback logs: no text sent to the builder contains a holdout input string (from TGen's hidden-test leak).
+- same-model-swarms-fail-together: a tester sharing the builder's model and brief likely shares its blind spots; keep the tester's intent-and-interface view and use a different model where cheap (inferred).
+- tool-interface-is-context: test-failure output shape (raw, truncated with a next step, concise or detailed) is a gene for B and T; add tool-call count, tool-error count and tokens in tool results to the H ledger as diagnostics.
+- cost-beside-accuracy: a no-loop builder (one prompt, k samples, select by the tester's tests) runs beside the agentic builder on the same holdout as the subtraction-test control (from Agentless).
+- debug-from-runtime-facts: B gene 'runtime trace of the failing test, after the event', with an on-request trace-tool variant (from LDB; untested for our modules).
+- prompt-makes-asking-expected: if the B builder gets an ask channel, pair it with a prompt line that asking is expected, and keep the question cap a sealed tunable, not a fixed script (from Ambig-SWE).

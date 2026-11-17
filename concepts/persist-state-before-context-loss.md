@@ -66,3 +66,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 b44: refined with Claude Code issue 89733; statement unchanged
 - 2026-11-16 b46: refined with foreman; statement unchanged
 - 2026-11-16 b48: refined with the HN agentic-setup thread; statement unchanged
+- 2026-11-16 b49: child one-unit-per-fresh-session created; statement unchanged

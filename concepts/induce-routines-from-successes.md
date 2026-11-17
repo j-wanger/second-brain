@@ -22,6 +22,7 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - bound: notes/items/arxiv-org-abs-2608-08311.md: Ouroboros pattern register turns recurring failures into error class, root cause and structural fix; its CL-Bench result shows stale lessons and wrong-domain retrieval
 - notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md: the model writes its own successes and mistakes back into the skill; inside scored runs this leaks evaluation results into context (unmeasured)
 - +7 more like these: notes/items/gh-rtk-ai-rtk.md (fail-then-succeed command pairs mined into rules, unmeasured); notes/items/arxiv-org-abs-2509-19349.md (periodic summaries of results become prompt recommendations, unmeasured); notes/items/gh-sentient-agi-evoskill.md (skill folders, not a tuned prompt); notes/items/arxiv-org-abs-2607-10113.md (curated or verified skills beat unverified self-generated ones; write-time abstraction beats read-time summarization; graded survey patterns, second-hand); notes/items/gh-anthropics-skills.md (repeated helper bundled); notes/items/arxiv-org-abs-2504-07952.md (cheatsheet rewritten after each query); notes/items/codescene-com-blog-case-study-refactoring-at-scale-with-agents.md (recipes with failed attempts, unmeasured)
+- notes/items/arxiv-org-abs-2305-16291.md: verified task code becomes a growing skill library, so a black-box model improves without fine-tuning
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with capture-now-organize-later
@@ -53,3 +54,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 f-b32: 2607-10113 counted-entry gloss gets back 'curated or' and 'write-time abstraction beats read-time summarization' (verifier b32, log 4207: the b32 refine dropped another source's separate claim for room); statement unchanged
 - 2026-11-16 f-b32: verifier-logs-raised-skill-gain attached as evidence- (verifier b32, log 4206: failure-informed skills beat success-pattern skills by 6.7 points); the Letta bound line it duplicated removed; statement unchanged
 - 2026-11-16 b40: distilled-lessons-below-no-memory (evidence-) and experiential-memory-beat-raw-on-tau2 (evidence+) attached from Memory Tax; statement unchanged
+- 2026-11-16 b49: Implementations line and verified-code-skill-library from Voyager; statement unchanged

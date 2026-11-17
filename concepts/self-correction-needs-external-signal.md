@@ -9,6 +9,7 @@ hubs:
 relations:
   - {to: verbal-reflection-on-failure, type: supports, why: bounds when reflection helps}
   - {to: induce-routines-from-successes, type: supports, why: induction is only as good as its success label}
+  - {to: debug-from-runtime-facts, type: supports, why: "child: runtime values per executed block are the outside signal for debugging"}
 ---
 When an agent revises or learns from its own runs, the outside check (tests, environment result) also picks what it learns from. Without one it gets worse: it cannot tell when to stop, and wrong success labels poison lessons.
 
@@ -22,6 +23,7 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - notes/items/arxiv-org-abs-2606-04329.md: MPBench false-precedent class: a saved 'we always do X' from a wrong run poisons later runs with no attacker, the honest version of an ungated write
 - notes/items/anthropic-com-engineering-building-effective-agents.md: use an evaluator-optimizer loop only when feedback demonstrably improves output and the evaluator can give meaningful feedback (unmeasured)
 - +8 more like these: notes/items/arxiv-org-abs-2608-03392.md (signal conversion amplifies errors); notes/items/arxiv-org-abs-2604-04323.md (refinement adds no new knowledge, unmeasured); notes/items/gh-carlrannaberg-claudekit.md (self-review gates on the agent's own report; avoid); notes/items/gh-msr-orchard-execcritic.md (hidden-test CHECK never ends repair, unmeasured); notes/items/gh-kayba-ai-agentic-context-engine.md (avoid); notes/items/arxiv-org-abs-2607-10113.md (verifier quality decides what RL learns); notes/items/builders-ramp-com-post-why-we-built-our-background-agent.md (engineer verification tools, unmeasured); notes/items/claude-com-blog-agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-a.md, notes/items/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-we-scaled.md (signal free of irrelevant reds, unmeasured)
+- notes/items/arxiv-org-abs-2304-05128.md: few-shot self-debugging repairs its first attempt from execution results; most gain comes from running visible tests
 
 ## History
 - 2026-11-15 b1: created from Reflexion; widened with AWM from revising to learning across runs (bad labels corrupt stored lessons); further evidence from Dynamic Cheatsheet, the memory-management study (cleanest: four agents) and SWE-Bench-CL (weak)
@@ -51,3 +53,5 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-16 f-b30: claudekit and ExecCritic counted-entry glosses shortened for room (wording only); statement unchanged
 - 2026-11-16 f-b30: harness-library-ablation detached (verifier b30, log 3911): both arms lack a verifier; statement unchanged
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-16 b49: Implementations line and six findings and techniques from Self-Debugging; statement unchanged
+- 2026-11-16 b49: child debug-from-runtime-facts created from LDB; statement unchanged

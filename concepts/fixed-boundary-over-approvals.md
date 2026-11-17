@@ -14,7 +14,6 @@ relations:
 Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary can contain even a successful injection. It needs both filesystem and network limits.
 
 ## Implementations
-
 - notes/items/anthropic-com-engineering-claude-code-sandboxing.md: a coding agent's sandboxed shell uses OS primitives whose limits cover every child process; the vendor reports 84% fewer permission prompts internally, no method given
 - notes/items/anthropic-com-engineering-claude-code-sandboxing.md: without network limits a hijacked agent sends out SSH keys; without filesystem limits it rewrites its sandbox config or startup files and escapes the network limit (unmeasured)
 - bound: notes/items/gh-antfu-dev-container.md: a proxy cage with open egress by default stops token leaks, not data leaks; DNS still resolves outside names; a proxy-ignoring tool fails silently (documented limits)
@@ -23,11 +22,12 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/gh-anthropics-claude-code-action.md: a CI agent gets a tool allowlist with no shell for output; side effects go through narrow comment-posting servers (unmeasured)
 - notes/items/anthropic-com-engineering-claude-code-sandboxing.md: unattended runs cannot approve a new domain, so the allowlist must be fixed and fail closed (inferred)
 - notes/items/gh-perplexityai-space.md: default-deny microVMs
-- +15 more like these: notes/items/gh-antfu-dev-container.md (broker-only egress); notes/items/gh-berriai-litellm.md (host mounts, open network; avoid); notes/items/gh-dagger-container-use.md (prompt-rule confinement; avoid); notes/items/gh-metr-task-standard.md; notes/items/gh-nvidia-openshell.md; notes/items/gh-openai-codex.md; notes/items/gh-trailofbits-claude-code-devcontainer.md (agent-removable firewall; avoid); notes/items/gh-trailofbits-coop.md (VM as blast radius); notes/items/openai-com-index-building-codex-windows-sandbox.md; notes/items/openai-com-index-securing-our-frontier-model-training-environment.md (layered perimeters); notes/items/gh-gastownhall-gastown.md; notes/items/gh-kayba-ai-agentic-context-engine.md; notes/items/dev-to-ji-ai-claude-code-pretooluse-hook-80-of-91-secret-blocks-were-false-alarm.md (text guard; avoid); notes/items/gh-mattpocock-sandcastle.md (filesystem only, network open); notes/items/gh-github-gh-aw.md (writes only through scoped jobs)
+- +16 more like these: notes/items/gh-antfu-dev-container.md (broker-only egress); notes/items/gh-berriai-litellm.md (host mounts, open network; avoid); notes/items/gh-dagger-container-use.md (prompt-rule confinement; avoid); notes/items/gh-metr-task-standard.md; notes/items/gh-nvidia-openshell.md; notes/items/gh-openai-codex.md; notes/items/gh-trailofbits-claude-code-devcontainer.md (agent-removable firewall; avoid); notes/items/gh-trailofbits-coop.md (VM as blast radius); notes/items/openai-com-index-building-codex-windows-sandbox.md; notes/items/openai-com-index-securing-our-frontier-model-training-environment.md (layered perimeters); notes/items/gh-gastownhall-gastown.md; notes/items/gh-kayba-ai-agentic-context-engine.md; notes/items/dev-to-ji-ai-claude-code-pretooluse-hook-80-of-91-secret-blocks-were-false-alarm.md (text guard; avoid); notes/items/gh-mattpocock-sandcastle.md (filesystem only, network open); notes/items/gh-github-gh-aw.md (writes only through scoped jobs); notes/items/anthropic-com-engineering-effective-harnesses-for-long-running-agents.md (SDK sandbox and project-folder file permissions, plus a regex bash allowlist hook the note judges weaker than isolation (unmeasured))
 - notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: pi has no permission prompts and relies on running the agent in a container (unmeasured)
 - notes/items/gh-clash-sh-clash.md: clash's pre-edit hook answers ask, which stops an unattended agent until a person answers (the case to avoid, unmeasured)
 
 - +5 more from lanes b39-b42 (listed without their own line): notes/items/anthropic-com-engineering-claude-code-auto-mode.md (a judge is not a sandbox); notes/items/arxiv-org-abs-2408-08435.md (exec in the host, avoid); notes/items/arxiv-org-abs-2503-18666.md (per-action stdin approval; avoid); notes/items/arxiv-org-abs-2603-00822.md (exec of model-written checks with user rights; avoid); notes/items/gh-resharma-contextcov.md (exec of model-written checks with user rights; avoid)
+
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
 - 2026-11-16 b20: bounded with antfu/dev-container; statement unchanged
@@ -75,3 +75,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 f-b41: gh-resharma-contextcov entry marked the case to avoid (verifier b41, log 5705); statement unchanged
 - 2026-11-16 f-b42: 2606-22721 entry removed (verifier b42, log 5894): it restated the attached finding reviewers-habituate-to-agent-prs; statement unchanged
 - 2026-11-16 p: owner accepted proposal fixed-boundary-over-approvals@b25; statement replaced
+- 2026-11-16 b49: Implementations line from Anthropic's long-running harness post; statement unchanged

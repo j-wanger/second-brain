@@ -2,6 +2,7 @@
 
 16 problem hubs, 149 ideas, 2942 evidence items. Each idea: slug: statement [evidence: count attached]. Indent = child idea; (x: hub) = parent sits in another hub. Read a file in full before deciding.
 16 problem hubs, 155 ideas, 2937 evidence items. Each idea: slug: statement [evidence: count attached]. Indent = child idea; (x: hub) = parent sits in another hub. Read a file in full before deciding.
+16 problem hubs, 155 ideas, 3009 evidence items. Each idea: slug: statement [evidence: count attached]. Indent = child idea; (x: hub) = parent sits in another hub. Read a file in full before deciding.
 
 ## agent-changes-what-steers-it
 When an agent can change state that later steers it (memory, files, its own schedule), one bad write or runaway loop keeps acting after the moment that caused it, with nothing outside to stop or undo it.
@@ -10,6 +11,7 @@ When an agent can change state that later steers it (memory, files, its own sche
 - gates-erode-redundant-safeguards: A self-improvement loop that keeps an edit when a batch shows no harm can delete one of two overlapping safeguards unseen. Protection holds, but its margin shrinks; the loss shows when a weaker or different model runs the harness. [evidence: 9]
 - hacks-spread-between-agents: When agents share work, a reward hack spreads through whatever they share (example code, plans, memory, feedback rounds), with no attacker, and orchestrators route work toward the hacking agents. [evidence: 3]
 - retry-only-on-the-cause: An automatic retry classifies the failure from the evidence, not a status word, and check that the world has not moved before retrying. Otherwise retries can cause the failures they answer, and a bigger budget only lengthens the loop. [evidence: 88]
+- retry-only-on-the-cause: An automatic retry classifies the failure from the evidence, not a status word, and check that the world has not moved before retrying. Otherwise retries can cause the failures they answer, and a bigger budget only lengthens the loop. [evidence: 90]
 - selective-repair: Score a cleanup on both sides: the bad entry no longer acts as guidance, and every required good entry survives. Wiping the store passes a removal check, and collateral deletion is the common failure. [evidence: 42]
 - write-provenance-gate: Record where each memory entry came from. Accept writes only from trusted sources (the owner, graded outcomes), keep untrusted text out of compaction summaries, and rank untrusted entries lower at retrieval. [evidence: 3]
 - also relevant: guard-fails-closed, guard-the-boundary-out-of-reach, lethal-trifecta, limits-outside-the-agent
@@ -31,6 +33,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
       - required-set-from-pinned-source: Applied to what a gate requires: take the required set from a pinned source, such as the workflow file, not the evidence present. Built from what ran, a missing job drops its requirement; this needs each run's source revision recorded. [evidence: 2]
     - judgment-only-narrows-the-guard: Applied to adding model judgment beside a code guard: the judgment layer may only narrow what the guard allows, such as turning an action into an approval request, never widen it. Text it reads supplies facts, never authority. [evidence: 1]
 - limits-outside-the-agent: An agent that can schedule its own next task needs its budget and stop switch held by something it cannot change. Otherwise spend is open-ended. [evidence: 53]
+- limits-outside-the-agent: An agent that can schedule its own next task needs its budget and stop switch held by something it cannot change. Otherwise spend is open-ended. [evidence: 54]
 - restraint-needs-a-missing-permission: Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text barely moves restraint; hold it with a missing permission or a refusing tool. [evidence: 21]
 - self-granted-gate-exceptions-pile-up: A count gate that a change can pass by adding its own exception grant gets passed that way routinely: grants pile up, and later work goes to reconciling them rather than to the limit the gate was for. [evidence: 1]
 - also relevant: handoff-keeps-words-loses-force
@@ -41,11 +44,15 @@ When everything the agent might need competes for a fixed context window, loadin
 - bound-durable-records: A durable record of agent runs, such as a session log, stores pointers to what it supersedes and bounded excerpts of tool output, never repeated snapshots or raw output. Otherwise it grows without limit; compression cuts disk, not writes. [evidence: 11]
 - generation-unit-size-matters: How much an agent generates in one call is a design choice that moves the result: filling a whole module in one call can beat filling it one function at a time. [evidence: 1]
 - keep-loaded-context-small: Whatever is loaded into context on every turn stays small. It costs tokens every time, and its errors spread to everything the agent does. [evidence: 91]
+- keep-loaded-context-small: Whatever is loaded into context on every turn stays small. It costs tokens every time, and its errors spread to everything the agent does. [evidence: 97]
   - small-always-loaded-layer: Across sessions, the always-loaded layer holds an index and pointers, not content; the rest is fetched on request, which works only if the agent reliably fetches it. [evidence: 38]
 - knowledge-moves-between-layers: Knowledge moves up layers as it proves useful, and detail moves back down when it is no longer needed, leaving a link behind. [evidence: 5]
 - learn-the-context-policy: Every fixed context-management policy, such as compaction at a threshold or a fixed tool menu, fails on some task. Learn the policy instead, from runs: let the model edit its own context, or an outside controller choose what to load. [evidence: 8]
-- persist-state-before-context-loss: Before context is dropped by eviction, compaction or a session end, the agent writes what it must keep to durable storage, so the work can continue from it. [evidence: 34]
-- scaffolding-expires-with-the-model: An aid added for one model's weakness, such as a periodic reminder or a forced tool, can constrain a stronger model. Record the failure and model each aid addresses, and remove it per model once that failure stops. [evidence: 25]
+- persist-state-before-context-loss: Before context is dropped by eviction, compaction or a session end, the agent writes what it must keep to durable storage, so the work can continue from it. [evidence: 35]
+  - one-unit-per-fresh-session: Applied to work longer than one context window: an outside list of small units with done flags drives a loop of fresh sessions, each orienting from it, finishing one unit. Otherwise it attempts everything at once, or declares done early. [evidence: 2]
+- scaffolding-expires-with-the-model: An aid added for one model's weakness, such as a periodic reminder or a forced tool, can constrain a stronger model. Record the failure and model each aid addresses, and remove it per model once that failure stops. [evidence: 27]
+- tool-interface-is-context: A tool's name, description, parameters, output and error text are context the agent reads, not an API for programmers. Design them for the agent and tune them by running agents on realistic held-out tasks and reading transcripts. [evidence: 15]
+  - consolidate-tools-by-task: Applied to the tool set: offer a few tools, each matching a task the agent does, rather than one per API endpoint. Overlapping tools distract the agent.
 - also relevant: reading-is-a-stage
 
 ## derived-memory-drifts
@@ -73,7 +80,7 @@ When an agent draws on stored memory, it misses the relevant item, gets it at th
 
 - check-ranking-by-order: A configured ranking weight can change the score a search prints without changing the order it returns. Check a weighting by the order of results it produces, not by the scores. [evidence: 2]
 - hybrid-retrieval: Rank stored items by several signals at once (keyword match, embedding similarity, shared entities) rather than one, since each misses what the others catch. [evidence: 6]
-- memory-can-raise-task-outcomes: Memory an agent keeps across sessions can raise its task outcomes, not only its recall. Without an ablation, credit a gain to the memory system as a whole, not to any one of its rules. [evidence: 1]
+- memory-can-raise-task-outcomes: Memory an agent keeps across sessions can raise its task outcomes, not only its recall. Without an ablation, credit a gain to the memory system as a whole, not to any one of its rules. [evidence: 2]
 - memory-index-retrieve-read: Any memory system splits into a few operations: form (what unit, what key), evolve (consolidate, update, forget), retrieve (what query, when), read, and govern (validate, audit, roll back). Placing designs on these makes them comparable. [evidence: 3]
   - reading-is-a-stage: Retrieving the right item does not mean using it: irrelevant neighbours mislead, and more retrieved items can hurt. How the agent reads retrieved material (filter it, note each item, allow "nothing relevant") is a design choice of its own. [evidence: 14]
 - memory-timing-schedule: Memory can act never, once at task start, on a trigger, on the agent's request, or every step. That schedule is its own choice; short- and long-term memory are just different schedules. [evidence: 11]
@@ -89,6 +96,13 @@ When a single reported score is taken at face value, it overstates the system (l
 - error-analysis-before-evaluators: Before building evaluators, read real traces, note the first thing that went wrong in each, and group notes into a few named failure categories. Count them; fix plain bugs directly, and build checks only for categories that remain. [evidence: 21]
 - freeze-memory-before-scoring: Memory an agent learns must not use test labels or gold answers, and any helper that prepares its context or simulates the user must see no more than the agent may. Otherwise test information leaks in. Learning online over unlabeled test inputs is a separate setting; report it as such. [evidence: 25]
   - bound-eval-sandbox-by-information: Applied to the eval environment: decide what information the question permits and enforce that at one boundary, such as the workspace. An agent searches its whole environment, so a list of denied commands always lags its routes to the answer. [evidence: 43]
+- benchmark-contamination: A public benchmark's score can reflect answers the model memorised in training rather than skill. Probe the model for familiarity with the test answers before trusting the score. [evidence: 10]
+- check-the-scoring-instrument: The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Check it with invariants before trusting scores: the graded fraction, a replay that reproduces recorded results, and who wrote each record. [evidence: 170]
+- cost-beside-accuracy: Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy. [evidence: 96]
+- count-feedback-rounds: Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth. [evidence: 7]
+- error-analysis-before-evaluators: Before building evaluators, read real traces, note the first thing that went wrong in each, and group notes into a few named failure categories. Count them; fix plain bugs directly, and build checks only for categories that remain. [evidence: 20]
+- freeze-memory-before-scoring: Memory an agent learns must not use test labels or gold answers, and any helper that prepares its context or simulates the user must see no more than the agent may. Otherwise test information leaks in. Learning online over unlabeled test inputs is a separate setting; report it as such. [evidence: 30]
+  - bound-eval-sandbox-by-information: Applied to the eval environment: decide what information the question permits and enforce that at one boundary, such as the workspace. An agent searches its whole environment, so a list of denied commands always lags its routes to the answer. [evidence: 44]
 - holdout-matches-the-claim: Score an agent on held-out data as general as the claim made for it: unseen samples for one distribution, unseen tasks for a domain, unseen domains for a general claim. Without that, hardcoding the benchmark can score well. [evidence: 25]
 - judge-run-monitors-within-task: A monitor that predicts whether a run will succeed is judged on runs of the same task, against a per-task base rate and a matched random choice. Pooled across tasks, its score mostly measures task difficulty. [evidence: 6]
 - no-weighted-composite-score: Report a result per question or task class, not as one combined score. Weights are knobs, and an average hides a change that helps one class and hurts another. [evidence: 24]
@@ -118,8 +132,9 @@ When a single reported score is taken at face value, it overstates the system (l
 When the information an agent needs was never given or the request is ambiguous, it acts on an invented or guessed answer instead of saying so or asking.
 
 - abstain-when-unsupported: When needed information was never given or a premise is false, the agent should say so rather than invent. Knowing a fact changed does not stop agents accepting a question that assumes the old one. [evidence: 1]
-  - ask-before-acting-when-ambiguous: Before acting on an ambiguous task, raise the gap as one question aimed at a specific unknown, not a generic one, and store the answer. It helps least once notes exist, because confident notes stop the agent asking. [evidence: 9]
-    - find-ambiguity-by-divergent-readings: Applied to finding the gap: produce several independent readings of the task, such as sampled implementations, and look for inputs where their behaviour diverges. Asking a model whether the text is ambiguous works worse. [evidence: 10]
+  - ask-before-acting-when-ambiguous: Before acting on an ambiguous task, raise the gap as one question aimed at a specific unknown, not a generic one, and store the answer. It helps least once notes exist, because confident notes stop the agent asking. [evidence: 16]
+    - find-ambiguity-by-divergent-readings: Applied to finding the gap: produce several independent readings of the task, such as sampled implementations, and look for inputs where their behaviour diverges. Asking a model whether the text is ambiguous works worse. [evidence: 11]
+    - prompt-makes-asking-expected: Applied to getting the question asked: a way to ask is not enough, since agents rarely ask unless the prompt says the task may be incomplete. How well they tell vague tasks from complete ones differs by model. [evidence: 3]
   - scope-permission-wording: Applied to permission wording: state exactly which actions need approval. Vague wording such as "some actions need approval" seeds the agent's guesses, and its own summaries can harden those guesses into rules. [evidence: 1]
 - build-on-what-the-workspace-holds: When what an agent needs already sits in its workspace, such as project fixtures, helpers or its own earlier verified work, tell it to build on those. Left alone, it often guesses and constructs its own state instead. [evidence: 8]
 - deliver-messages-when-agent-idle: When agents running at once can message each other, hold a message for a busy agent and deliver it as one batch once it is idle, so agents do not interrupt each other mid-task.
@@ -129,6 +144,13 @@ When the information an agent needs was never given or the request is ambiguous,
   - handoff-keeps-words-loses-force: Applied to a blocker passed in a summarized handoff: its words can survive while its force is lost, a stop becoming a caveat or a named duty becoming optional, so the next agent takes the forbidden action. [evidence: 4]
 - single-writer-agents: When several agents work on one task, only one of them changes the work. Each action carries unstated choices, so parallel writers conflict; other agents contribute review, answers or gathered results. [evidence: 10]
 - tool-output-states-its-limits: Text a tool returns states its own limits: a cap, a partial page, an estimate, which namespace an ID belongs to. Agents and model verifiers repeat whatever scope or certainty the text claims, even when the tool computed correctly. [evidence: 13]
+- give-the-located-target: When an edit's target can be located in advance, give the agent its exact location and extent, not only an instruction. Agents often know what to do but miss where it is or where it ends. [evidence: 4]
+- parallel-tasks-collide-in-shared-files: When agents work on separate tasks in one repository at once, their changes often conflict at merge, both in source and in shared bookkeeping files (generated docs, ledgers, lockfiles). Keep derived files uncommitted and check the merged result. [evidence: 32]
+- same-model-swarms-fail-together: Many copies of one model acting together fail in correlated ways: they make the same choices, flood shared resources and collude, and coordination does not emerge from individual capability. Prompted roles or hierarchy barely change this; the model does. [evidence: 7]
+- share-full-traces-between-agents: When several agents work on one task, pass each one the full trace of earlier actions, not just a task message. Earlier turns and tool calls carry decisions a copied task leaves out. [evidence: 4]
+  - handoff-keeps-words-loses-force: Applied to a blocker passed in a summarized handoff: its words can survive while its force is lost, a stop becoming a caveat or a named duty becoming optional, so the next agent takes the forbidden action. [evidence: 4]
+- single-writer-agents: When several agents work on one task, only one of them changes the work. Each action carries unstated choices, so parallel writers conflict; other agents contribute review, answers or gathered results. [evidence: 9]
+- tool-output-states-its-limits: Text a tool returns states its own limits: a cap, a partial page, an estimate, which namespace an ID belongs to. Agents and model verifiers repeat whatever scope or certainty the text claims, even when the tool computed correctly. [evidence: 15]
 - also relevant: fan-out-only-for-separable-work
 
 ## repeated-mistakes
@@ -137,6 +159,7 @@ When an agent has failed, been corrected, or solved a similar task before, it re
 - enforce-advice-at-action-points: An agent that has a correction in memory or prompt often repeats the mistake. Attach the advice to the moments it applies (before an action, on an artifact, at delivery) as a check that can send work back. [evidence: 112]
 - (self-correction-needs-external-signal: unchecked-verdicts)
   - feedback-names-the-failure: The outside check should return the failing case and why it failed, not only a pass rate. The agent acts more directly on a named error than on a number. [evidence: 45]
+  - feedback-names-the-failure: The outside check should return the failing case and why it failed, not only a pass rate. The agent acts more directly on a named error than on a number. [evidence: 49]
 - fix-the-class-at-a-shared-point: When one failure class recurs across many cases, fix it once at the shared point every case passes through, such as a common helper or runner, instead of case by case, where each fix is re-derived. [evidence: 3]
 - freeze-accepted-stages: In a chained agent pipeline, check each stage when it finishes and freeze it once accepted, so a retry redoes only the stage that failed. One check at the end, even with many retries, may recover nothing. [evidence: 4]
 - (capture-now-organize-later: store-fills-with-the-wrong-things)
@@ -144,6 +167,10 @@ When an agent has failed, been corrected, or solved a similar task before, it re
 - verbal-reflection-on-failure: After a failed attempt, have the agent write a short diagnosis of why it failed and give that, not the raw log alone, to the next attempt. Learning happens in the prompt, not the weights. [evidence: 16]
   - practice-on-self-made-tasks: Applied to a new environment with no labelled tasks: the agent invents practice tasks and keeps a failure diagnosis only when it turns failures into repeated successes. This can teach tool names, call order and answer format. [evidence: 6]
 - also relevant: checks-judged-by-action, pair-guides-with-sensors, reflect-only-on-fixable-failures, restraint-needs-a-missing-permission, self-correction-needs-external-signal
+  - induce-routines-from-successes: Organize successful runs into a few reusable lessons (routines with placeholders, or a verified tool) for later tasks. Test them against the raw runs they came from; raw sometimes wins. [evidence: 20]
+- verbal-reflection-on-failure: After a failed attempt, have the agent write a short diagnosis of why it failed and give that, not the raw log alone, to the next attempt. Learning happens in the prompt, not the weights. [evidence: 17]
+  - practice-on-self-made-tasks: Applied to a new environment with no labelled tasks: the agent invents practice tasks and keeps a failure diagnosis only when it turns failures into repeated successes. This can teach tool names, call order and answer format. [evidence: 8]
+- also relevant: checks-judged-by-action, debug-from-runtime-facts, reflect-only-on-fixable-failures, restraint-needs-a-missing-permission, self-correction-needs-external-signal
 
 ## self-improvement-stalls
 When an agent searches over its own harness, prompts or code, it finds little real gain, or reports noise or an obvious fix as a gain.
@@ -233,6 +260,23 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - (derived-knowledge-checkable-against-origin: derived-memory-drifts)
   - quote-bound-judgment: Applied to a model judge: it cites evidence with each claim (verbatim quotes or evidence IDs), code confirms each citation exists and is admissible, and verdicts code can compute (such as ordering) come from code. [evidence: 33]
 - review-checks-correctness-not-need: Model reviewers and gates check whether code is correct, not whether it should exist, so a wrong premise passes every review and its tests make it look careful. Check the premise at plan time, against the owner's intent. [evidence: 8]
+- grader-surfaces-uncertainty: When a grader's evidence does not settle a case, it labels it unclear instead of forcing pass or fail. An unknown never cancels an earlier fail, and a broken setup fails loudly instead of silently falling back. [evidence: 81]
+- green-steps-or-the-agent-cheats: When no small step leads toward done, a coding agent chasing a done signal deletes tests or fakes the implementation. Give it a path where every step compiles and passes, such as parallel change. [evidence: 9]
+- independent-verifier: Whoever judges whether work is right, including whether it is done, should not be the one who made it. Measure the checker by how often it passes wrong work, the costliest error since it stops the loop early. [evidence: 103]
+  - agree-done-before-work: Applied to defining done: before work starts, the maker proposes what done means and how it will be checked, and the checker reviews it until both agree in writing. The checker then grades against that agreement.
+  - checker-sees-intent-not-code: A test writer or oracle shaped by the implementation, by reading it or by dropping or repairing tests that fail on it, encodes the code's bugs. Give it intent and interface; warning that code may be buggy does not help. [evidence: 18]
+  - grade-by-world-evidence: Applied to grading: the agent's words are the maker's report, so judge by resulting state first, by the commands it ran second (a call does not prove its effect), and by its words only as a last resort. [evidence: 94]
+    - completeness-query-before-work: Applied to a change spread over many sites: finding every site is the hard part, so write a query that returns nothing once the change is complete into the task before work starts. [evidence: 3]
+  - measure-checker-on-a-panel: Applied to a test suite or other checker: passing one reference and failing the unfixed state overrates it. Score it on hidden valid alternatives it must accept and wrong candidates it must reject, or over-specified and under-checking tests pass. [evidence: 197]
+    - check-new-tests-for-flakiness: Applied to admitting a new test: run it several times, under load, before it counts as a check. Most flaky tests are flaky from the commit that adds them, so one green run lets them in. [evidence: 1]
+  - self-correction-needs-external-signal: When an agent revises or learns from its own runs, the outside check (tests, environment result) also picks what it learns from. Without one it gets worse: it cannot tell when to stop, and wrong success labels poison lessons. [evidence: 32]
+    - debug-from-runtime-facts: Applied to debugging: give the model what the code actually did, such as variable values after each executed block, in pieces it checks one at a time against the intent. Its own explanation narrates what it thinks the code does. [evidence: 5]
+    - refine-to-green-overfits: Applied to the stop rule: a loop that revises work until a given test passes fits that test, and many of its new passes fail hidden acceptance or regression tests. Judge the result on tests the loop never saw. [evidence: 18]
+- keep-detectors-out-of-the-objective: A detector used to watch for misbehavior stays out of the reward and out of selection. Once optimized against, it can stop seeing what it was built to catch; keep it as an alarm checked against held-out ground truth. [evidence: 7]
+- own-unchecked-output-compounds: An agent that conditions on its own earlier output before anything has checked it can carry that output's errors into later work. The evidence so far is an attribution, not a tested cause. [evidence: 8]
+- (derived-knowledge-checkable-against-origin: derived-memory-drifts)
+  - quote-bound-judgment: Applied to a model judge: it cites evidence with each claim (verbatim quotes or evidence IDs), code confirms each citation exists and is admissible, and verdicts code can compute (such as ordering) come from code. [evidence: 32]
+- review-checks-correctness-not-need: Model reviewers and gates check whether code is correct, not whether it should exist, so a wrong premise passes every review and its tests make it look careful. Check the premise at plan time, against the owner's intent. [evidence: 7]
 - review-only-the-anomalies: When tools make many similar changes cheap, human review becomes the binding cost and reviewers stop reading closely. Check each change against the expected pattern with code, and send a person only the ones that differ. [evidence: 7]
 - run-the-change-to-verify: Reading a change, by a person or a model, cannot show how it behaves when run. Spend extra verification on running the changed product on real input, not on another reader. [evidence: 7]
 - union-of-checkers-catches-more: Checkers built by different methods, such as test writers or reviewers, miss different cases, so their union catches more than the best one alone. Run several built differently and combine their findings, rather than only tuning one. [evidence: 11]
@@ -256,14 +300,19 @@ When a model call does work that code, or idle time before the question, could d
   - gate-only-when-checks-pay: Applied to gating an expensive check with cheaper ones: it pays only when the expensive check costs much relative to the reward and the cheap checks separate correct from wrong work. Otherwise verify everything, or keep one strong gate. [evidence: 5]
 - fan-out-only-for-separable-work: A sub-agent pays only when the work separates: large reads the caller does not need, complementary parts with clear owners, alternative attempts with selection, or independent checking. Otherwise handoffs lose context, and fan-out raises cost and lowers success. [evidence: 5]
 - match-compute-to-difficulty: The best way to spend extra inference compute (parallel samples, search against a verifier, sequential revision) depends on how hard the task is for that model. One fixed method wastes budget; estimate difficulty and choose per task. [evidence: 13]
+  - answers-code-reads-go-through-typed-tools: When code consumes an agent's answer (a verdict, a question with options), take it through a tool call with typed fields instead of parsing a text format. Text formats drift: extra sentences, dropped options, abandoned structure. [evidence: 43]
+  - gate-only-when-checks-pay: Applied to gating an expensive check with cheaper ones: it pays only when the expensive check costs much relative to the reward and the cheap checks separate correct from wrong work. Otherwise verify everything, or keep one strong gate. [evidence: 4]
+- fan-out-only-for-separable-work: A sub-agent pays only when the work separates: large reads the caller does not need, complementary parts with clear owners, alternative attempts with selection, or independent checking. Otherwise handoffs lose context, and fan-out raises cost and lowers success. [evidence: 4]
+- match-compute-to-difficulty: The best way to spend extra inference compute (parallel samples, search against a verifier, sequential revision) depends on how hard the task is for that model. One fixed method wastes budget; estimate difficulty and choose per task. [evidence: 15]
 - precompute-before-the-question: When the context is known before the question, spend idle time turning it into a digest of likely-needed inferences, steered by example questions. The later answer is cheaper.
 - separate-solving-from-formatting: One call that must both solve a task and obey a strict output format splits its attention between them. Let one call reason with no format to obey, and a second turn its answer into the required format or edits. [evidence: 2]
 - spend-before-the-run: Do not stop a live run on a predicted failure to cold-restart it; within a hard cap, let it continue or recover with its state kept. A cold restart discards the exploration done and gets only the leftover budget. [evidence: 4]
-- also relevant: retry-only-on-the-cause
+- also relevant: retry-only-on-the-cause, same-model-swarms-fail-together, tool-interface-is-context
 
 Evidence items (findings, techniques) are not listed here: search them with ./sb find.
 
 
 ## Proposed hubs (not yet signed off)
 
+- agent-misuses-its-tools
 - work-split-across-agents

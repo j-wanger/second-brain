@@ -1,0 +1,19 @@
+---
+name: Debug from what the code did, not the model's account of it
+aliases: [runtime-trace debugging, execution facts over self-explanation]
+kind: pattern
+parent: self-correction-needs-external-signal
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+  - {hub: repeated-mistakes, role: also}
+relations:
+  - {to: feedback-names-the-failure, type: overlaps, why: "shared: the agent gets concrete failure facts, not a score; differs: here the facts are intermediate runtime values checked piece by piece, not only the failing case"}
+  - {to: verbal-reflection-on-failure, type: contrasts, why: "a self-written diagnosis narrates what the model thinks happened; this feeds what actually happened"}
+---
+Applied to debugging: give the model what the code actually did, such as variable values after each executed block, in pieces it checks one at a time against the intent. Its own explanation narrates what it thinks the code does.
+
+## Implementations
+- notes/items/arxiv-org-abs-2402-16906.md: LDB traces one failing visible test, splits execution into basic blocks with values, asks a verdict per block, then regenerates; Python single functions only
+
+## History
+- 2026-11-16 b49: created from LDB; self-correction-needs-external-signal is the general case, this adds runtime facts in checkable pieces

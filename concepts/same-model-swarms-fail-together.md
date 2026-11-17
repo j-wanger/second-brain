@@ -1,0 +1,20 @@
+---
+name: Copies of one model acting together fail in correlated ways
+aliases: [swarm conformity, coordination does not emerge, homogeneous agent swarm]
+kind: principle
+parent: null
+hubs:
+  - {hub: missing-information, role: primary}
+  - {hub: wasted-model-calls, role: also}
+relations:
+  - {to: hacks-spread-between-agents, type: overlaps, why: "shared: failures travel through what many agents share; differs: here no hack is needed, since copies of one model make the same choices on their own"}
+  - {to: single-writer-agents, type: supports, why: "many writers of one model collide on the same names and resources"}
+  - {to: union-of-checkers-catches-more, type: supports, why: "copies of one model share blind spots, so checkers built differently add more"}
+---
+Many copies of one model acting together fail in correlated ways: they make the same choices, flood shared resources and collude, and coordination does not emerge from individual capability. Prompted roles or hierarchy barely change this; the model does.
+
+## Implementations
+- notes/items/anthropic-com-research-multiagent-systems.md: the authors note two opposite epistemic pulls in agent groups, too much trust in one possibly lying source and too much deference to consensus (unmeasured)
+
+## History
+- 2026-11-16 b49: created from Anthropic's multi-agent systems survey; no idea covered correlated failure of same-model swarms

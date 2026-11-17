@@ -7,11 +7,13 @@ status: agreed
 When the agent that did the work, or an unaudited model judge, decides whether it is right, wrong work passes and the loop stops early or learns from it.
 
 ## Ideas
+- agree-done-before-work
 - bind-check-to-hash
 - check-new-tests-for-flakiness
 - checker-sees-intent-not-code
 - completeness-query-before-work
 - flaky-results-mislead-agents
+- debug-from-runtime-facts
 - grade-by-world-evidence
 - grader-surfaces-uncertainty
 - green-steps-or-the-agent-cheats

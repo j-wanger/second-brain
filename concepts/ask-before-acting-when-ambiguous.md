@@ -7,6 +7,7 @@ hubs:
   - {hub: missing-information, role: primary}
 relations:
   - {to: drop-stale-before-exposure, type: contrasts, why: stale confident memory suppresses the question}
+  - {to: prompt-makes-asking-expected, type: supports, why: "child: the prompt must make asking expected before the question gets asked"}
 ---
 Before acting on an ambiguous task, raise the gap as one question aimed at a specific unknown, not a generic one, and store the answer. It helps least once notes exist, because confident notes stop the agent asking.
 
@@ -32,3 +33,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-16 b24: refined with Docent; statement unchanged
 - 2026-11-16 b26: ambiguous-requirements-cut-pass (evidence+) attached from Orchid; find-ambiguity-by-divergent-readings created as a child from SpecFix; statement unchanged
 - 2026-11-16 b31: refined with Gas Town (bound); statement unchanged
+- 2026-11-16 b49: child prompt-makes-asking-expected created from Ambig-SWE; three findings and a technique attached; statement unchanged

@@ -1,0 +1,22 @@
+---
+name: A tool's interface is context for the agent, tuned by evaluation
+aliases: [tool design for agents, agent-computer interface, tools are prompts]
+kind: process
+parent: null
+io: {input: "a prototype tool set and realistic multi-step tasks with verifiable outcomes", operation: "run agents, read transcripts and tool metrics, revise names, descriptions, parameters, outputs and errors, check on held-out tasks", output: "tools the agent calls correctly and cheaply"}
+hubs:
+  - {hub: context-budget, role: primary}
+  - {hub: wasted-model-calls, role: also}
+relations:
+  - {to: tool-output-states-its-limits, type: overlaps, why: "shared: tool output text is read as context and steers the agent; differs: that one covers disclosing limits, this one the whole interface and how to tune it"}
+  - {to: holdout-matches-the-claim, type: borrows_from, why: "tool revisions are checked on held-out tasks so the tools do not overfit the tuning set"}
+---
+A tool's name, description, parameters, output and error text are context the agent reads, not an API for programmers. Design them for the agent and tune them by running agents on realistic held-out tasks and reading transcripts.
+
+## Implementations
+- notes/items/anthropic-com-engineering-writing-tools-for-agents.md: tools are prototyped, evaluated on multi-step tasks, refactored by an agent from pasted transcripts and checked on a held-out set; prefix-versus-suffix namespacing is left to test per model
+- notes/items/arxiv-org-abs-2405-15793.md: SWE-agent treats the model as a new kind of user: windowed file viewer, summarised search, lint-guarded edits, explicit empty-output messages
+
+## History
+- 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
+- 2026-11-16 b49: refined with SWE-agent; aci-beat-shell-only and three ablation findings attached; statement unchanged

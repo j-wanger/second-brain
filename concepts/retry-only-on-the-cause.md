@@ -36,6 +36,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: allow one rerun only; a second turns the flake record into rerun-until-green (the note author's judgment)
 - notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: by default a flaky run exits 0, so retries hid flakes; users asked for eleven months to see them in the verdict (the case to avoid)
 - bound: notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: each extra retry attempt raises the chance a real intermittent bug passes (stated, unmeasured)
+- notes/items/arxiv-org-abs-2409-05001.md: a repair loop that repeats the same code or error is stuck on a wrong plan, so it switches plan instead of patching again
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -118,3 +119,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b48: refined with Tian Pan's flaky-tests post (counted line); statement unchanged
 - 2026-11-16 b48: refined with the Playwright failOnFlakyTests note (counted line); statement unchanged
 - 2026-11-16 b48: bounded with the Playwright failOnFlakyTests note (counted line); statement unchanged
+- 2026-11-16 b49: Implementations line, switch-plan-on-repeat, repair-strategy-by-error-type and two findings from PairCoder; statement unchanged

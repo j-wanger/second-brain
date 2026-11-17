@@ -1,0 +1,13 @@
+---
+name: Truncated tool output tells the agent what to do next
+kind: technique
+attached_to:
+  - {to: tool-output-states-its-limits, as: technique}
+---
+Paginate, filter and truncate tool output with defaults, such as a 25,000-token cap per response, and when truncating tell the agent what to do next.
+
+## Sources
+- notes/items/anthropic-com-engineering-writing-tools-for-agents.md: Claude Code cap cited by the post
+
+## History
+- 2026-11-16 b49: created from Anthropic's writing-tools post

@@ -1,0 +1,17 @@
+---
+name: Agents ask only when the prompt makes asking expected
+aliases: [ask channel is not enough, prompted clarification]
+kind: principle
+parent: ask-before-acting-when-ambiguous
+hubs:
+  - {hub: missing-information, role: primary}
+relations:
+  - {to: restraint-needs-a-missing-permission, type: overlaps, why: "shared: agents rarely stop to hand a decision to a person unprompted; differs: here a prompt line that the task may be incomplete does raise asking, for some models"}
+---
+Applied to getting the question asked: a way to ask is not enough, since agents rarely ask unless the prompt says the task may be incomplete. How well they tell vague tasks from complete ones differs by model.
+
+## Implementations
+- notes/items/arxiv-org-abs-2502-13069.md: the interaction prompt says the issue is incomplete and to ask specific non-code questions first, at most three times; one model also needed a mandatory clarification phase
+
+## History
+- 2026-11-16 b49: created from Ambig-SWE; ask-before-acting-when-ambiguous is the general case, this adds that the prompt must make asking expected
