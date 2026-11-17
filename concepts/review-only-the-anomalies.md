@@ -38,3 +38,4 @@ When tools make many similar changes cheap, human review becomes the binding cos
 - 2026-11-17 b83: human-review-comments-beside-bot (evidence+) attached from the Beko case study; statement unchanged
 - 2026-11-17 b84: refined with mergiraf; statement unchanged
 - 2026-11-17 b85: refined with farol; rank-review-by-static-reach (technique) attached; statement unchanged
+- 2026-11-17 f-b83: human-review-comments-beside-bot dropped (verifier b83, log 12731); statement unchanged

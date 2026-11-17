@@ -7,6 +7,7 @@ hubs:
   - {hub: missing-information, role: primary}
 relations:
   - {to: deliver-before-the-human-acts, type: overlaps, why: "shared: both time what reaches a person around when they act; differs: that one bounds the agent's latency, this one picks which events interrupt the owner"}
+  - {to: remind-holder-of-stalled-work, type: overlaps, why: "shared: interrupt a person only when needed; differs: this one picks which of an unattended agent's events reach its own owner, that one which person a service reminds about stalled work"}
 ---
 An unattended agent should push to its owner only when it needs them or has ended. Dedupe alerts by event id, send none when replaying after a reconnect, and hold 'done' until child work settles.
 
@@ -29,3 +30,4 @@ An unattended agent should push to its owner only when it needs them or has ende
 - 2026-11-17 b83: filtered-reminders-cut-overdue-time and unfiltered-reminders-drew-negative-verdicts (evidence+) and remind-the-holder-once (technique) attached from the Nudge paper; statement unchanged
 - 2026-11-17 b85: refined with cmux (attention categories; done held while background work is pending); statement unchanged
 - 2026-11-17 b85: refined with Pi-Remote; statement unchanged
+- 2026-11-17 f-b83: filtered-reminders-cut-overdue-time, unfiltered-reminders-drew-negative-verdicts and remind-the-holder-once moved to the new idea remind-holder-of-stalled-work (verifier b83, logs 12722, 12723, 12725): a service reminding people about stalled pull requests is not an unattended agent interrupting its owner; statement unchanged

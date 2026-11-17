@@ -209,3 +209,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b82: refined with claude-review-loop; statement unchanged
 - 2026-11-17 f-b75: verifier b75 (log 11587): Jules same-family-critic line is no longer a bound; a same-family critic not being independent is the idea itself, not a case where it fails; statement unchanged
 - 2026-11-17 b86: refined with the ToolGuard repo note; statement unchanged
+- 2026-11-17 f-b84: plan-critic-helped-only-when-stronger and cross-model-review-direction-pass-rates also attached as evidence- (verifier b84, logs 12796, 12810): an independent checker helped only when stronger and hurt a stronger writer; statement unchanged, since it says who should judge, not that any independent judge helps

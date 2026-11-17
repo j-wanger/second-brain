@@ -39,9 +39,8 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/epho-io-blog-code-review-agent-in-ci.md: do not make a model review a CI pass/fail leg: a same-commit rerun gives a different review, not a flake signal, and a vendor timeout turns main red (unmeasured)
 - notes/items/gh-automazeio-ccpm.md: CCPM's script-first rule answers status, next, blocked and standup with bash over task frontmatter, not the model (unmeasured; two of the scripts read as wrong)
 - notes/items/arxiv-org-abs-2607-09996.md: since model judges' error-type labels are mostly wrong and biased toward reasoning, feed a grader or reflective optimizer deterministic per-item outcomes, not a judge's causal story (the note's inference)
-- notes/items/gh-bubbleptr-awesome-pi.md: live LSP, lint and type-check feedback after edits is listed as a deterministic feedback source, a cheap baseline arm before paying for a separate tester agent (inferred, unmeasured)
 - notes/items/gh-bubbleptr-awesome-pi.md: a cluster of pi packages puts a small judge model on every tool call, the ecosystem trend in late 2026; known only from README descriptions, the packages were not opened (the case to avoid, unmeasured)
-- notes/items/arxiv-org-abs-2605-06353.md: rules checkable by code, such as character limits or capitals, are graded by deterministic checks rather than an LLM judge (unmeasured advice)
+- notes/items/gh-bubbleptr-awesome-pi.md: live LSP, lint and type-check feedback after edits is listed as a deterministic feedback source, a cheap baseline arm before paying for a separate tester agent (inferred, unmeasured)
 - notes/items/arxiv-org-abs-2606-26924.md: Rel(AI)Build governs agent rules files like packages and CI with deterministic code above the harness rather than more LLM judging (described, not evaluated)
 
 ## History
@@ -191,3 +190,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b84: refined with SEQUOR; rule-judge-flagged-compliant-answers (evidence+) attached; statement unchanged
 - 2026-11-17 b84: refined with the Rel(AI)Build control plane paper; statement unchanged
 - 2026-11-17 f-b81: awesome-pi line no longer asserts an absent baseline (verifier b81, log 12391): the packages were known only from README descriptions; statement unchanged
+- 2026-11-17 f-b84: SEQUOR line removed (verifier b84, log 12773): SEQUOR grades with an LLM judge, so the line read as an instance the source does not realize, and the judge-error item is already attached as rule-judge-flagged-compliant-answers; statement unchanged
+- 2026-11-17 f-m-b83: the awesome-pi small-judge line put back before the awesome-pi LSP line, its base position (verifier m-b83, log 13058): the m-b83 repair had treated an in-place reword of a base line as an appended line; no text changed

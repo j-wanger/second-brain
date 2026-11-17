@@ -107,3 +107,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b82: refined with the GitHub linguist-generated docs study; regen-all-then-clean-tree (technique) attached; statement unchanged
 - 2026-11-17 f-b78: verifier b78 (log 11914): Harbor line says only one adapter is shown keeping native ids, not all 30; statement unchanged
 - 2026-11-17 b83: refined with the Agent Trace spec; statement unchanged
+- 2026-11-17 f-b83: git-notes-attribution-loses-records attached as evidence- (verifier b83, log 12702); statement unchanged

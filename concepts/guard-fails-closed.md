@@ -75,7 +75,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/learn-chatgpt-com-docs-agent-configuration-rules.md: on an invalid rules file the headless codex exec prints the error and exits 1 rather than running on with fewer rules (read in code)
 - notes/items/learn-chatgpt-com-docs-hooks.md: Codex tool hooks fail open on a timeout, an unexpected exit code or malformed output, and the tool still runs; its docs call them a guardrail, not an enforcement boundary (the case to avoid)
 - sources/repos/AgentToolkit__toolguard.md: when guard generation fails, ToolGuard ships the stub guard that performs no checks and only logs an error (the case to avoid)
-- sources/repos/Agile-V__agentic_agile_v.md: Agile-V's control-matrix hook fails open by default when its CLI is missing and blocks only in strict mode; its rollout plan reaches fail-closed for high-risk tiers only at stage 3 (the case to avoid)
+- sources/repos/Agile-V__agentic_agile_v.md: Agile-V's control-matrix hook fails open by default when its CLI is missing and blocks only in strict mode (the case to avoid)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -241,3 +241,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b85: refined with the Codex hooks study; statement unchanged
 - 2026-11-17 b86: refined with the ToolGuard repo note; statement unchanged
 - 2026-11-17 b86: refined with the Agile-V repo note; statement unchanged
+- 2026-11-17 f-b86: staged-rollout clause cut from the Agile-V line (verifier b86, log 12977): stage 3's fail-closed means policy violations block high-risk tasks, not how the guard behaves when it cannot run its check; statement unchanged

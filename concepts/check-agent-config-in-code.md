@@ -16,8 +16,7 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - notes/items/gh-openai-skills.md: harness metadata sits in a machine-read file out of the agent's text, and a deterministic validator checks the skill frontmatter keys and name format (unmeasured)
 - notes/items/gh-dicklesworthstone-destructive-command-guard.md: dcg's changelog records several blocks that silently became no opinion because the reply used the wrong agent's hook format; pin each runtime's reply format with a test (count not given)
 - bound: notes/items/gh-antoga-agents-contract.md: a required-sections check is only a shape check; a file with plausible empty content passes, so it cannot show the instructions are true or useful (unmeasured)
-- notes/items/learn-chatgpt-com-docs-hooks.md: Codex skips a hook whose hashed declaration changed until someone re-trusts it, and a bypass flag removes the check, so unattended runs need an install check that proves the hook ran (unmeasured)
-- notes/items/learn-chatgpt-com-docs-agent-configuration-rules.md: in Codex one bad rule example fails the parse and drops every user and project rule, deny rules included, leaving only admin policy (the case to avoid; the note prefers the last valid policy)
+- notes/items/learn-chatgpt-com-docs-agent-configuration-rules.md: in Codex's interactive app one bad rule example fails the parse and drops every user and project rule, deny rules included, leaving admin policy and a warning (the case to avoid; the note prefers the last valid policy)
 
 ## History
 - 2026-11-16 f-b47: created (verifier b47, log 6950): the b47 store_gap said no idea states it, which makes it new, not an attach to guard-the-boundary-out-of-reach; near-miss-config-key-check moved here; placed under agent-oversteps-its-limits as closest (an unwired guard leaves a limit unheld); no hub names broken configuration
@@ -32,3 +31,6 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - 2026-11-17 b83: refined with the Codex rules docs; rule-carries-its-examples (technique) attached; statement unchanged
 - 2026-11-17 b85: refined with the Codex hooks study; runtime-neutral-guard-core (technique) attached; statement unchanged
 - 2026-11-17 m-b83: union-merge repair: lanes' lines restored to base-then-appended order and this round's own new line shortened to fit the cap; no source dropped; statement unchanged
+- 2026-11-17 f-b85: runtime-neutral-guard-core dropped (verifier b85, log 12889): an architecture for porting guards, not a check of configuration; statement unchanged
+- 2026-11-17 f-b85: Codex hooks line moved to check-a-setting-by-its-effect (verifier b85, log 12890): the skipped hook is well-formed, and proving it ran is a check by effect; statement unchanged
+- 2026-11-17 f-m-b83: b83's Codex rules line gets back 'interactive app' and 'and a warning' (verifier m-b83, log 13075): without the scope it said Codex in general drops every user rule, which the source contradicts for headless codex exec

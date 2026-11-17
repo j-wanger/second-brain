@@ -2,7 +2,7 @@
 name: Remind only the party holding a stalled item, once, and not while it moves
 kind: technique
 attached_to:
-  - {to: notify-owner-only-when-needed-or-ended, as: technique}
+  - {to: remind-holder-of-stalled-work, as: technique}
 ---
 Send nothing if the item saw any activity (commits, comments, votes) in the last 24 hours. Otherwise name its holder from its state and open threads, preferring the author when both owe an action, and mention them once per item.
 
@@ -11,3 +11,4 @@ Send nothing if the item saw any activity (commits, comments, votes) in the last
 
 ## History
 - 2026-11-17 b83: created from the Nudge paper
+- 2026-11-17 f-b83: moved from notify-owner-only-when-needed-or-ended to the new idea remind-holder-of-stalled-work (verifier b83, log 12725)

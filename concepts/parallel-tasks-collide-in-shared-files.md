@@ -94,3 +94,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-17 b84: refined with mergiraf; statement unchanged
 - 2026-11-17 b84: refined with MCP Agent Mail; file-reservation-leases (technique) attached; statement unchanged
 - 2026-11-17 f-b82: weave replay line moved to the consumption layer (verifier b82, log 12511): the five refused merges are a project's own land records; statement unchanged
+- 2026-11-17 f-b83: unmerged-agent-prs-conflict-rate dropped (verifier b83, log 12748): a stale-sample rate, not a collision rate between parallel tasks; statement unchanged

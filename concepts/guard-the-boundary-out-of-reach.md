@@ -77,7 +77,6 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/gh-superradcompany-microsandbox.md: read-only mounts are enforced on the host side, so the guest cannot remount around them (from the docs, unmeasured)
 - notes/items/gh-dicklesworthstone-mcp-agent-mail-rust.md: commit hooks block paths another agent holds, but --no-verify bypasses them, so the guard is advisory (the case to avoid, unmeasured)
 - sources/repos/Agile-V__agentic_agile_v.md: Agile-V's pre-tool hook on the terminal blocks commands matching a regex denylist (rm -rf /, mkfs, curl piped to sudo) (unmeasured)
-- sources/repos/Agile-V__agentic_agile_v.md: Agile-V's AGENTS.md sets a blocking human-approval gate before any AI-generated hardware design goes to fabrication or production (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -212,3 +211,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b84: refined with MCP Agent Mail; statement unchanged
 - 2026-11-17 b86: refined with the Agile-V repo note (denylist hook); statement unchanged
 - 2026-11-17 b86: refined with the Agile-V repo note (release red line); statement unchanged
+- 2026-11-17 f-b86: Agile-V line removed (verifier b86, log 12981): the gate is text in the agent's own instruction file, with no mechanism shown that the agent cannot skip; statement unchanged

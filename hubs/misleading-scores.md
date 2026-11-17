@@ -36,6 +36,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - open-output-over-multiple-choice
 - pass-on-one-platform-not-another
 - passing-code-still-erodes
+- penalise-each-defect-once
 - preregister-runs-keep-failures
 - pretraining-familiarity-need-not-help
 - report-repeat-success

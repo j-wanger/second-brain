@@ -190,3 +190,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b81: refined with vercel-labs/agent-browser; max-output-flag (technique) attached; statement unchanged
 - 2026-11-17 b83: leave-output-raw-when-saving-small (technique) attached from tokenjuice; statement unchanged
 - 2026-11-17 b84: refined with MCP Agent Mail; statement unchanged
+- 2026-11-17 f-b84: causal-one-tool-filter-on-oracle-goal also attached as evidence- (verifier b84, log 12787): a keyword-filtered smaller tool set lost 22 points against all tools; statement unchanged, since it says what is loaded stays small, not that any filter keeps the right part

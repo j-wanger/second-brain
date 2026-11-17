@@ -13,9 +13,9 @@ Pick an instruction's form by the failure it targets: a ban for a discrete actio
 ## Implementations
 - notes/items/gh-obra-superpowers.md: Superpowers' positive-instruction redesign drew this rule from 5-rep, one-model wording tests and rewrote its skills from bans to recipes
 - notes/items/gh-langchain-ai-langmem.md: LangMem maps style issues to few-shot examples, conditional or logic errors to explicit rules, multi-step failures to reasoning steps (unmeasured)
-- notes/items/learn-chatgpt-com-docs-agent-configuration-rules.md: the note suggests a rule shown to an agent with one positive and one negative example may be easier to follow than the rule in prose (inferred, untested)
 
 ## History
 - 2026-11-16 b57: created from Superpowers; no idea covered how the form of an instruction (ban, recipe, slot) changes whether it works
 - 2026-11-17 b71: refined with LangMem; statement unchanged
 - 2026-11-17 b83: refined with the Codex rules docs; statement unchanged
+- 2026-11-17 f-b83: Codex rules docs line removed (verifier b83, log 12687): the note's untested guess that examples beat prose ties form to no failure type; kept as a consumption-layer line

@@ -18,6 +18,7 @@ When the information an agent needs was never given or the request is ambiguous,
 - missing-fact-value-decays
 - notify-owner-only-when-needed-or-ended
 - prompt-makes-asking-expected
+- remind-holder-of-stalled-work
 - same-model-swarms-fail-together
 - scope-permission-wording
 - share-full-traces-between-agents
@@ -25,6 +26,7 @@ When the information an agent needs was never given or the request is ambiguous,
 - surface-unstated-cases-before-done
 - tell-agent-pre-existing-failures
 - test-unstated-invariants
+- tester-gets-app-description
 - tool-output-states-its-limits
 
 ## Also relevant

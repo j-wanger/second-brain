@@ -85,3 +85,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged
 - 2026-11-17 b81: unattended-agent-leaves-patch-not-push (technique) attached from microsoft/playwright-cli; statement unchanged
 - 2026-11-17 b83: prompting-did-not-cut-reviewer-nits and feedback-filter-raised-address-rate (evidence+) attached from Greptile; statement unchanged
+- 2026-11-17 f-b84: format-bans-fell-little-over-turns attached as evidence- (verifier b84, log 12754): formatting requirements held worse than formatting bans; statement unchanged, since a formatting ban is not restraint that undoes the agent's work, so no rewording proposed
