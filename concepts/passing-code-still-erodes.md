@@ -84,3 +84,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-17 b74: refined with the AI commit debt study; ai-commits-introduced-issues, ai-issues-survive-at-head (evidence+) and ai-commits-net-issue-balance (evidence+ and evidence-: smells fixed about as often as added) attached; statement unchanged
 - 2026-11-17 b75: evidence attached from the agent-versus-human testing PR study; statement unchanged
 - 2026-11-17 f-b74: verifier b74 (log 11426): Implementations line removed; the item is the count-introduced-static-findings technique already attached here
+- 2026-11-17 f-b75: agent-prs-add-tests-skip-cleanup detached and dropped (verifier b75, log 11571): it measures per-PR test edits, not erosion; statement unchanged

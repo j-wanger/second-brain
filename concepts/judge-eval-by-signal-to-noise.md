@@ -37,3 +37,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-17 b74: swe-bench-170-unsolved-by-all attached as evidence+ from the SWE-bench Verified patch audit; statement unchanged
 - 2026-11-17 b75: evidence attached from the SERA paper; statement unchanged
 - 2026-11-17 b76: refined with the benchmark saturation study; statement unchanged
+- 2026-11-17 f-b76: saturation-bins-unstable detached and dropped (verifier b76, log 11721); statement unchanged

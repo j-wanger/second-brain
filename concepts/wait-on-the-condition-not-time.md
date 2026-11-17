@@ -8,7 +8,7 @@ hubs:
 relations:
   - {to: time-bound-measures-the-platform, type: overlaps, why: "shared: assert the event, not elapsed time; differs: there the timed window holds process launches, here any wait on asynchronous work"}
 ---
-A test that waits on asynchronous work by sleeping or a fixed timeout fails when timing shifts, not when the code breaks. Wait on a condition the work produces; a lengthened sleep is the least reliable repair.
+A test that waits on asynchronous work by sleeping or a fixed timeout fails when timing shifts, not when the code breaks. Wait on a condition the work produces; a longer sleep can mask the race, at higher cost.
 
 ## Implementations
 - notes/items/cs-gmu-edu-winglam-publications-2020-lametal20issre-pdf.md: a 'speed up tests' commit removed a sleep and made tests flakier; a flake green on rerun can hide a real race (the case to avoid, inferred)
@@ -21,7 +21,6 @@ A test that waits on asynchronous work by sleeping or a fixed timeout fails when
 - notes/items/gh-nodejs-node-pull-63361.md: a deflake swapped interval and sleep for a listener on a line the fixture already prints; validated locally only
 - bound: notes/items/gh-microsoft-playwright.md: auto-retrying assertions belong only where the system under test is truly asynchronous; in synchronous code retrying hides real ordering bugs (unmeasured)
 - notes/items/arxiv-org-abs-2103-02669.md: the paper says adding or increasing a delay lowers the chance of failure without fixing the cause (unmeasured)
-- notes/items/arxiv-org-abs-2402-09745.md: a wait helper returns false on timeout instead of throwing, so a wait that never resolves passes silently into the assertion (the case to avoid)
 
 ## History
 - 2026-11-16 f-b35: created (verifier b35, log 4795): no idea covered tests that wait on time instead of the produced state; time-bound-measures-the-platform holds only process launches; async-wait-leads-flake-causes moved here
@@ -41,3 +40,5 @@ A test that waits on asynchronous work by sleeping or a fixed timeout fails when
 - 2026-11-17 b76: refined with the UI flaky tests study; statement unchanged
 - 2026-11-17 b78: child-holds-lock-prints-ready (technique) attached from Node PR 64698; statement unchanged
 - 2026-11-17 b78: refined with WEFix; settled-state-wait-beat-sleeps and most-web-commands-flaky-prone (evidence+) attached; statement unchanged
+- 2026-11-17 f-b78: statement reworded (verifier b78, logs 11962, 11963): settled-state-wait-beat-sleeps (evidence-) shows a longer sleep can be the most reliable fix, only far costlier
+- 2026-11-17 f-b78: verifier b78 (log 11967): WEFix swallowed-timeout line moved to guard-fails-closed; a wait that cannot confirm its condition and passes is a fail-open guard; statement unchanged

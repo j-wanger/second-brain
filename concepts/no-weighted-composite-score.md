@@ -28,7 +28,6 @@ Report a result per question or task class, not as one combined score. Weights a
 - notes/items/arxiv-org-abs-2401-04621.md: report debugging results split by bug kind, since feedback that helps only shallow bugs is averaged away in one score (unmeasured)
 - notes/items/gh-withmartian-code-review-benchmark.md: the default reviewer score is one F-beta with beta 2, a recall-weighted composite, and its Strict, Core and All profiles are nested category scopes, each one score (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2401-04621.md: report debugging results split by bug kind (unmeasured)
-- notes/items/arxiv-org-abs-2610-35297.md: compares agent and human PRs within each repository with its own baseline and agent effect; the pooled comparison hid one effect and reversed others, so effects are reported per unit
 - notes/items/arxiv-org-abs-2607-22585.md: report failure-class counts per variant, not only the score, since a change can turn honest stops into false finishes at an equal score (unmeasured)
 
 ## History
@@ -74,3 +73,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-17 b75: refined with the agent-versus-human testing PR study; pooled-hid-within-repo-agent-effect attached; statement unchanged
 - 2026-11-17 f-b71: verifier b71 (missed item): Implementations line from the scaffold-effect paper's note; statement unchanged
 - 2026-11-17 f-b72: verifier b72 (log 11161): code-review-benchmark line recorded as the case to avoid; its profiles are nested scopes each scored by one F2, not per-class results
+- 2026-11-17 f-b75: verifier b75 (log 11570): agent-versus-human testing PR line removed; pooled-hid-within-repo-agent-effect, attached here, holds the same result; statement unchanged

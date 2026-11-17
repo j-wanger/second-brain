@@ -5,7 +5,8 @@ kind: principle
 parent: null
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
-relations: []
+relations:
+  - {to: check-a-setting-by-its-effect, type: overlaps, why: "shared: an agent's setup can be silently unwired; differs: this one catches malformed configuration by form, that one a well-formed setting with no effect"}
 ---
 A malformed agent configuration, such as a misspelt hook event or key, or a hook pointing at a missing script, can leave part of the setup unwired while the agent runs on. Check the configuration itself with deterministic code.
 
@@ -24,3 +25,4 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - 2026-11-17 b72: refined with dcg (Destructive Command Guard); statement unchanged
 - 2026-11-17 b73: refined with the agents-contract repo study; statement unchanged; bound on what a config lint shows
 - 2026-11-17 b78: disable-option-never-disabled (evidence-) attached from the agent_summary gist: a well-formed option with no effect passes a form check; statement unchanged, as it does not claim a form check catches every unwired setting
+- 2026-11-17 f-b78: disable-option-never-disabled detached (verifier b78, log 11913: the evidence- limited nothing the statement claims); overlaps relation to check-a-setting-by-its-effect; statement unchanged

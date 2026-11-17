@@ -26,3 +26,4 @@ Prescribing how a capable model works a problem (fixed procedures, stages, role 
 - 2026-11-17 f-fix-b63: search-strategies-no-difference-mle detached (verifier fix-b63, log 10365): a null effect does not show prescription doing worse; statement unchanged
 - 2026-11-17 b74: refined with Lita; minimal-agent-trails-on-swe-bench attached as evidence-, four-slot-task-brief as technique; statement unchanged, since 'can do worse' already allows the loss
 - 2026-11-17 b78: naming-target-path-hurt-most (evidence+) attached from TESTEVAL; statement unchanged
+- 2026-11-17 f-b78: naming-target-path-hurt-most detached (verifier b78, log 11980); statement unchanged

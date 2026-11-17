@@ -2,7 +2,7 @@
 name: Group model requests by their source to find hidden calls
 kind: technique
 attached_to:
-  - {to: record-harness-version, as: technique}
+  - {to: judge-part-changes-by-whole-run, as: technique}
 ---
 Group every model request by the harness component that sent it and compare counts and input tokens with each role's expected shape. Hidden side queries show in telemetry grouped by source, not in reading prompts.
 
@@ -11,3 +11,4 @@ Group every model request by the harness component that sent it and compare coun
 
 ## History
 - 2026-11-17 b78: created from the agent_summary gist
+- 2026-11-17 f-b78: moved from record-harness-version to judge-part-changes-by-whole-run (verifier b78, log 11909): grouping requests by sender measures each part's share of calls and cost

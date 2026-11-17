@@ -16,6 +16,8 @@ A self-improvement loop that keeps an edit when a batch shows no harm can delete
 - notes/items/arxiv-org-abs-2610-38392.md: a gate comparing parent and child on a fresh batch accepted deletions of written safeguard layers in two environments; margin is the fewest further deletions that leave the harness unprotected
 - notes/items/arxiv-org-abs-2610-38392.md: an audit of k pairs catches a masked deletion with probability at most 1 - (1 - tau)^k, so per-batch harm audits are nearly blind to it (analytic bound)
 - notes/items/arxiv-org-abs-2610-38392.md: re-audit an optimized harness whenever the model under it changes (unmeasured)
+- notes/items/arxiv-org-abs-2506-02049.md: chained accept-if-no-worse judge steps compound errors with no re-check against the root, so a champion can drift through steps that each looked neutral (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the safeguard-erosion study; no idea held that a gate judging success or harm accepts deletions masked by an overlapping safeguard
+- 2026-11-17 f-b76: refined with EvoGit (verifier b76, log 11693): unmeasured line moved from search-from-an-archive; statement unchanged

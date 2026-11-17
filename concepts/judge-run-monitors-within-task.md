@@ -19,3 +19,4 @@ A monitor that predicts whether a run will succeed is judged on runs of the same
 - 2026-11-16 b10: created from the continue-or-restart paper; no idea covered how to score a run-success predictor
 - 2026-11-17 f-b66: undo-prediction-at-chance detached (verifier b66, log 10287); statement unchanged
 - 2026-11-17 b74: refined with the trajectory study (2511.00197); failed-runs-longer-pooled attached; statement unchanged
+- 2026-11-17 f-b75: labelled-trace-classifier-predicted-failure attached (verifier b75, log 11546): a pooled AUROC from the agent-trace automata paper, read against this idea; statement unchanged

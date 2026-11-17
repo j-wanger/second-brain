@@ -46,7 +46,6 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/gh-umputun-revdiff.md: revdiff's loop policy (stop after a review with no annotations, rerun only after files changed) lives in prompt guidelines, not code (the case to avoid, unmeasured)
 - notes/items/devblogs-microsoft-com-oldnewthing-20110107-00-p-11803.md: a stop switch that checks liveness or kills by bare process ID fails in the unsafe direction, possibly killing a stranger's tree, and makes test assertions noisy (unmeasured)
 - notes/items/devblogs-microsoft-com-oldnewthing-20110107-00-p-11803.md: container-based agent runs sidestep process ID reuse, since the kill target is a container ID
-- notes/items/devblogs-microsoft-com-oldnewthing-20131018-00-p-2893.md: a pipe read returns end of file only after every write handle closes, so a sibling or grandchild holding a copy stalls a supervisor reading a child's output (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -138,3 +137,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b77: refined with Raymond Chen on process ID reuse; statement unchanged
 - 2026-11-17 b77: second line from the same post; statement unchanged
 - 2026-11-17 b77: refined with Raymond Chen on redirected handles; statement unchanged
+- 2026-11-17 f-b77: verifier b77 (log 11832): Chen held-pipe line moved to the new idea descendant-holds-the-handle; statement unchanged

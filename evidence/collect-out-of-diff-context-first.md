@@ -3,6 +3,7 @@ name: "Collect a change's callers and peers by code before the reviewer runs"
 kind: technique
 attached_to:
   - {to: deterministic-baseline-first, as: technique}
+  - {to: diff-only-review-misses-outside-knowledge, as: technique}
 ---
 Before any model call, collect a change's callers, callees, importers and peer handlers deterministically, so the reviewer sees context outside the diff.
 
@@ -11,3 +12,4 @@ Before any model call, collect a change's callers, callees, importers and peer h
 
 ## History
 - 2026-11-16 b33: created from the verdict-diagnosis PR review paper
+- 2026-11-17 f-fix-b75: also attached to diff-only-review-misses-outside-knowledge (verifier fix-b75, log 12041)

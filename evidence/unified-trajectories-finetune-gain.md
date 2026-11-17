@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b76 (log 11707): fine-tuned versus untuned bases says nothing about mixing many sources versus one, and no idea covers fine-tuning agent models at all"
 name: Fine-tuning on pooled agent trajectories lifted a base model sharply
 kind: finding
 attached_to:
@@ -11,3 +13,4 @@ Fine-tuning a 32B coding model on about 1.26M trajectories unified from 13 datas
 
 ## History
 - 2026-11-17 b76: created from the Agent Data Protocol paper
+- 2026-11-17 f-b76: dropped (verifier b76, log 11707): evidence+ on mix-agent-training-data removed; the comparison is fine-tuned against untuned bases

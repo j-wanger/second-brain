@@ -37,11 +37,9 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/arxiv-org-abs-2609-28216.md: Agile-V lists model, runtime and tool versions as invalidators of a prior check; the note proposes keying stored scores by model, runtime and grader digest (unmeasured)
 - notes/items/epho-io-blog-code-review-agent-in-ci.md: one shared CI review agent instead of each developer's local agent, since local reviews differ by each laptop's memories, skills and credentials (vendor opinion, unmeasured)
 - notes/items/arxiv-org-abs-2503-21557.md: o1 and o3-mini scored about 10% with a minimal rewrite agent, unusually low, suggesting the minimal agent and prompt rather than the model was the bottleneck (inferred)
-- notes/items/arxiv-org-abs-2608-23670.md: agents use few distinct actions, so a trace corpus collapses into a tiny automaton, which the authors claim the harness shapes more than the model (claim; one-automaton-fit-four-models is the measured part)
 - notes/items/gh-fitchmultz-pi-posthorse.md: a loaded agent extension can change what the model sees silently, so a run's manifest should list loaded extensions and compaction settings (unmeasured)
 - notes/items/arxiv-org-abs-2606-15474.md: the note infers side-by-side champion and variants already control for silent model drift, so the risk is in comparisons across days: record the pinned model version per run and rerun a frozen anchor then (unmeasured)
 - notes/items/gist-github-com-flamerix-ai-c3905705cc4205e5de3011fa2e74efce.md: text the harness injects, such as a post-compaction progress line, is a context element nobody wrote; list it in the run manifest or turn it off so a variant's score is not confounded (unmeasured)
-- notes/items/harborframework-com-docs-trajectory-format.md: pin one version of a fast-moving run-record format; eight versions in about seven months, one breaking, means drift (unmeasured)
 - notes/items/swebench-com-bash-only-html.md: a leaderboard runs every model in one fixed minimal harness (one bash tool, fixed prompt, same caps and images) so scores compare models rather than harnesses
 
 ## History
@@ -143,3 +141,5 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b78: refined with Harbor's ATIF; statement unchanged
 - 2026-11-17 b78: refined with the SWE-bench Bash Only board; statement unchanged
 - 2026-11-17 f-b73: verifier b73 (log 11234): Lynch line removed; an opinion that harnesses lag models says nothing about recording harness versions
+- 2026-11-17 f-b75: verifier b75 (log 11555): agent-trace automata line removed; one-automaton-fit-four-models, attached here, already carries the claim; statement unchanged
+- 2026-11-17 f-b78: verifier b78 (log 11918): Harbor format-pinning line removed; a run-record format version does not change an agent's quality or cost; statement unchanged

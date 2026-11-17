@@ -33,7 +33,6 @@ A private value in an agent's context can surface in its tool calls, such as com
 - notes/items/code-claude-com-docs-en-monitoring-usage.md: agent telemetry events carry the user's email and, with tool details on, full commands, so its output stays out of public repositories (unmeasured)
 - notes/items/gh-gitleaks-gitleaks.md: an exit scan is only a check, since split or encrypted keys pass it; no secret visible to the agent, or a short-lived scoped key, is the boundary, and a refusal never echoes the secret (unmeasured)
 - notes/items/gh-yamadashy-repomix.md: Repomix runs a secret scan before packing files into context and drops flagged files (unmeasured)
-- notes/items/gh-mitmproxy-mitmproxy.md: intercepting TLS to the model API would save the API key and full prompts in the flow log; pass that host through, since host plus SNI proves no other egress (unmeasured)
 - notes/items/gh-superradcompany-microsandbox.md: the guest sees only a placeholder key; a host proxy checks SNI against an allow list and pins the IP before swapping in the real key, and blocks and logs a placeholder sent elsewhere
 
 ## History
@@ -79,3 +78,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-17 b71: refined with Repomix; statement unchanged
 - 2026-11-17 b77: refined with mitmproxy; statement unchanged
 - 2026-11-17 b78: refined with microsandbox (credentials-held-by-proxy matches but is at its word cap); statement unchanged
+- 2026-11-17 f-b77: verifier b77 (log 11880): mitmproxy line removed; an evidence log capturing a secret is not a private value in an agent's context; moved to egress-log-as-isolation-evidence; statement unchanged

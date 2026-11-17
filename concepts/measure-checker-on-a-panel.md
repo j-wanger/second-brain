@@ -238,3 +238,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b78: coverage-high-assertions-wrong (evidence+) attached from TESTEVAL; statement unchanged
 - 2026-11-17 f-b73: verifier b73 (log 11273): Trail of Bits instruction-file line moved here from mutate-owner-confirm-red; statement unchanged
 - 2026-11-17 f-b73: verifier b73 (log 11289): second Dodds line removed; the first already states both failure modes
+- 2026-11-17 f-b75: filtered-training-tasks-raised-resolve detached (verifier b75, log 11583); independent-implementation-and-exact-string-grep attached (log 11579); statement unchanged

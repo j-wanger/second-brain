@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b76 (log 11750): a cost figure neither supports nor limits anchors telling judge drift from system drift; kept as a detail on the idea's Implementations line"
 name: Sampled strong judging plus anchors cost about two thirds of judging all
 kind: finding
 attached_to:
@@ -11,3 +13,4 @@ Scoring every item with a cheap judge, a sampled share with the strong judge, an
 
 ## History
 - 2026-11-17 b76: created from the judge-drift attribution paper
+- 2026-11-17 f-b76: dropped (verifier b76, log 11750); the 0.64 cost moved to the anchors-separate-judge-drift Implementations line

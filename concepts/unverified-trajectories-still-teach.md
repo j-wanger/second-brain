@@ -8,7 +8,7 @@ hubs:
 relations:
   - {to: self-correction-needs-external-signal, type: contrasts, why: "that one says unchecked labels poison what an agent learns from its own runs; here a student fine-tuned on weakly checked teacher runs did about as well"}
 ---
-For a coding agent's fine-tuning data, trajectories kept with weak or no verification taught about as well as strictly filtered ones, at small scale. This says nothing about scorers that select or grade, where a weaker check adds noise.
+For a coding agent's fine-tuning data, trajectories kept with no check taught about as well as ones kept only when a second rollout reproduced the patch (self-agreement, not tested correctness), at small scale. Scorers that grade may differ (inferred).
 
 ## Implementations
 - notes/items/gh-allenai-sera.md: SERA keeps teacher trajectories by patch agreement between two rollouts, with no tests run anywhere
@@ -17,3 +17,5 @@ For a coding agent's fine-tuning data, trajectories kept with weak or no verific
 ## History
 - 2026-11-17 b75: created from SERA; no idea covered how much verification fine-tuning data needs
 - 2026-11-17 b75: evidence attached from the SERA paper; statement unchanged
+- 2026-11-17 f-b75: statement reworded (verifier b75, log 11598): the strictest arm was patch self-agreement, never tested correctness, and the scorer caveat is the note's inference
+- 2026-11-17 f-b75: filtered-training-tasks-raised-resolve attached as evidence- (verifier b75, log 11583); the reworded statement claims only the self-agreement comparison
