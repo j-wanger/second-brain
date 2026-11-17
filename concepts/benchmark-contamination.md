@@ -26,6 +26,7 @@ A public benchmark's score can reflect answers the model memorised in training r
 - notes/items/gh-focus-trap-focus-trap.md: a widely used library chosen as an evaluation module may be known from training data, a risk for an evaluation whose agents must not have seen the code (inferred)
 - notes/items/gh-livecodebench-livecodebench.md: date filtering is post-hoc and statistical and shows nothing about a single run, so per-run isolation evidence stays the proof and dates a second, cheap signal (unmeasured)
 - notes/items/arxiv-org-abs-2508-00408.md: ULT drops a function only when its name appears in a test or assert anywhere in the corpus; a name match misses renamed or paraphrased tests, so it is no proof of absence (unmeasured)
+- notes/items/gh-livecodebench-livecodebench.md: date filtering is post-hoc and statistical and shows nothing about a single run, so dates are a second, cheap signal (unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from the SWE-bench Verified retirement writeup (verifier b9: the b9 resolver's store_gap said no idea covered pretraining contamination, so the outcome is new); models-reproduce-gold-patches (evidence+) and contamination-auditor-agent (technique) moved here from freeze-memory-before-scoring; post-cutoff-and-leak-filter (technique) also attached
@@ -50,3 +51,4 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-17 f-b70: focus-trap line put in general words (verifier b70, log 10870); statement unchanged
 - 2026-11-17 b77: refined with LiveCodeBench; dated-items-cumulative-releases (technique) and post-cutoff-scores-dropped (evidence+) attached; statement unchanged
 - 2026-11-17 b79: refined with the ULT benchmark paper; decontaminated-complex-functions-scored-far-lower (evidence+) and paired-leaked-control-split (technique) attached; statement unchanged
+- 2026-11-17 f-b77: verifier b77 (log 11865): LiveCodeBench line no longer calls run isolation the proof, since isolation cannot show training exposure; statement unchanged

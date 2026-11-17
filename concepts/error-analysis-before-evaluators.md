@@ -65,3 +65,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-17 b76: refined with TRAIL; statement unchanged
 - 2026-11-17 b78: failed-ci-logs-showed-no-cleanup-errors (evidence+) attached from the Node fs.rm docs study; statement unchanged
 - 2026-11-17 b79: refined with the CAT web-app testing benchmark; statement unchanged
+- 2026-11-17 f-b76: trace-errors-mostly-format detached and dropped (verifier b76, log 11685); statement unchanged

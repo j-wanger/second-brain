@@ -156,3 +156,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b78: rmsync-retry-skipped-held-file (evidence+) attached from Node PR 64698; statement unchanged
 - 2026-11-17 b78: refined with Vitest issue 11901; rename-retry-cleared-windows-cleanup-flake (evidence+) attached; statement unchanged
 - 2026-11-17 b78: refined with the Node fs.rm docs study; nested-retries-tripled-the-wait (evidence+) attached; statement unchanged
+- 2026-11-17 f-b78: nested-retries-tripled-the-wait detached (verifier b78, log 11928); statement unchanged

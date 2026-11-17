@@ -88,3 +88,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-17 f-b74: verifier b74 (log 11426): Implementations line removed; the item is the count-introduced-static-findings technique already attached here
 - 2026-11-17 b79: working-agent-projects-carried-design-issues and agent-project-issues-duplication-complexity (evidence+) attached, and a bound line added, from the design-issues study of AI IDE-built projects; statement unchanged
 - 2026-11-17 b80: refined with smelly-test; statement unchanged
+- 2026-11-17 f-b75: agent-prs-add-tests-skip-cleanup detached and dropped (verifier b75, log 11571): it measures per-PR test edits, not erosion; statement unchanged

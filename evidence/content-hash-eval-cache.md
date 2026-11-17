@@ -2,7 +2,7 @@
 name: Key each evaluation by a hash of the candidate and reuse it
 kind: technique
 attached_to:
-  - {to: search-from-an-archive, as: technique}
+  - {to: bind-check-to-hash, as: technique}
 ---
 Store each evaluation under a content hash of the candidate and read it before re-running, so identical variants are scored once and a re-run can be checked against the stored result.
 
@@ -11,3 +11,4 @@ Store each evaluation under a content hash of the candidate and read it before r
 
 ## History
 - 2026-11-17 b76: created from EvoGit
+- 2026-11-17 f-b76: moved from search-from-an-archive to bind-check-to-hash (verifier b76, log 11694): a hash-keyed result cache binds and reuses results by hash

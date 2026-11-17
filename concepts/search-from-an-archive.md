@@ -29,7 +29,6 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - notes/items/gh-anative-lab-evoagentx.md: EvoAgentX's MAP-Elites optimizer samples a random config 20% of the time or changes one knob of an archive member, keeping it if it beats its behaviour-metric cell; each config scored once
 - notes/items/gh-zou-group-textgrad.md: TextGrad prompt tuning climbs greedily, one candidate per step on three-example batches, restoring the old prompt when validation accuracy falls; no archive (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2506-02049.md: EvoGit keeps every version as a git commit, each individual a branch, with an edge only when a judge found the child no worse, so ancestry stands in for quality; no baseline or metric (unmeasured)
-- bound: notes/items/arxiv-org-abs-2506-02049.md: ancestry as fitness is only as good as each binary judge call; errors compound along the chain with no re-check against the root
 - notes/items/arxiv-org-abs-2506-02049.md: every 10 iterations the human's pick is broadcast to all 16 slots, wiping the population's diversity at each checkpoint (the case to avoid)
 
 ## History
@@ -78,3 +77,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-17 b76: refined with EvoGit; statement unchanged
 - 2026-11-17 b76: bound from EvoGit; statement unchanged
 - 2026-11-17 b76: third line from EvoGit (diversity wipe); statement unchanged
+- 2026-11-17 f-b76: verifier b76 (log 11693): EvoGit ancestry-as-fitness bound removed; the idea never prescribes pairwise-judge ancestry as fitness; moved to gates-erode-redundant-safeguards; statement unchanged

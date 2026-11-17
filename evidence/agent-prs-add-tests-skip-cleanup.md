@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b75 (log 11571): per-PR test add, modify and delete odds do not test code eroding across iterations, and no idea states a test-suite maintenance claim"
 name: Agent PRs added tests more and deleted them less, least in cleanup
 kind: finding
 attached_to:
@@ -11,3 +13,4 @@ Within repositories, agent PRs added tests more often (OR 1.50 to 1.58), modifie
 
 ## History
 - 2026-11-17 b75: created from the agent-versus-human testing PR study
+- 2026-11-17 f-b75: dropped (verifier b75, log 11571): evidence+ on passing-code-still-erodes removed, since the study measures per-PR test edits, not suite growth or tangling; no idea covers test-suite maintenance (store_gap)

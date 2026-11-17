@@ -141,3 +141,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b77: refined with Raymond Chen on redirected handles; statement unchanged
 - 2026-11-17 b79: test-loop-coverage-flat-after-ten (evidence+) attached from TestForge; statement unchanged
 - 2026-11-17 b82: bounded with the libuv Windows process study; kill-on-close-job (technique) attached; statement unchanged
+- 2026-11-17 f-b77: verifier b77 (log 11832): Chen held-pipe line moved to the new idea descendant-holds-the-handle; statement unchanged

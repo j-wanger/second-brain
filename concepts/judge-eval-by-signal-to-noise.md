@@ -39,3 +39,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-17 b76: refined with the benchmark saturation study; statement unchanged
 - 2026-11-17 b79: mislabeled-items-rarely-picked (evidence+) attached from Fluid Benchmarking; statement unchanged
 - 2026-11-17 b79: most-tasks-always-pass-or-fail and weak-effects-show-in-mid-band (evidence+) attached from the issue-resolution difficulty paper; statement unchanged
+- 2026-11-17 f-b76: saturation-bins-unstable detached and dropped (verifier b76, log 11721); statement unchanged

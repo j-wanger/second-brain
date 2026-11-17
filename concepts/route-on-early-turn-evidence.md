@@ -19,3 +19,4 @@ Applied to choosing a cheap or strong model: the task text may not show how hard
 ## History
 - 2026-11-17 b75: created from SWE-Router; match-compute-to-difficulty says to estimate difficulty but not from what, and this adds the mechanism
 - 2026-11-17 b81: refined with the Agent-as-a-Router paper; router-gained-from-past-pass-rates (evidence+) and single-strong-model-beat-router (evidence-) attached; statement unchanged, since it already leaves router transfer unsettled
+- 2026-11-17 f-b75: most-agent-failures-sudden attached as evidence- (verifier b75, log 11554); statement unchanged, as it already calls transfer unsettled

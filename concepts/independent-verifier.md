@@ -43,7 +43,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/arxiv-org-abs-2207-10397.md: test-agreement selection assumes tests and solutions err independently, yet same-model tests and code share misreadings of the spec, so a confident wrong consensus is possible (inferred; toxicity was higher for weaker models)
 - notes/items/developers-googleblog-com-en-meet-jules-sharpest-critic-and-most-valuable-ally.md: Jules runs a tool-free critic on the patch and description before submission; it only flags, the actor replans and revises, and the user still reviews (no precision, round or cost figures)
 - notes/items/developers-googleblog-com-en-meet-jules-sharpest-critic-and-most-valuable-ally.md: a Planning Critic reviews plans that skip human approval before any code runs; Google claims a 9.5% cut in task failure rates with no baseline or method (vendor claim, unmeasured)
-- bound: notes/items/developers-googleblog-com-en-meet-jules-sharpest-critic-and-most-valuable-ally.md: a same-family critic cannot stand in for an independent reviewer at the only gate, since same-model judges favour their own output and similar models share mistakes (cited, unmeasured)
+- notes/items/developers-googleblog-com-en-meet-jules-sharpest-critic-and-most-valuable-ally.md: a same-family critic cannot stand in for an independent reviewer at the only gate, since same-model judges favour their own output and similar models share mistakes (cited, unmeasured)
 - notes/items/gh-tranhuuhuy297-narc.md: when the grader's hidden tests run in a separate container, weakening visible tests cannot raise the score, so weakening becomes a signal to count per run rather than a guard to build (unmeasured)
 - notes/items/gh-automazeio-ccpm.md: CCPM splits an issue into streams including tests, all from one analysis, so the test stream is not independent of the code (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2601-10343.md: OctoBench's judge reliability rests on rank stability across three judges; no item-level judge decision was checked against humans (the case to avoid)
@@ -206,3 +206,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b80: refined with OctoBench; statement unchanged
 - 2026-11-17 b82: refined with the weave repo study; statement unchanged
 - 2026-11-17 b82: refined with claude-review-loop; statement unchanged
+- 2026-11-17 f-b75: verifier b75 (log 11587): Jules same-family-critic line is no longer a bound; a same-family critic not being independent is the idea itself, not a case where it fails; statement unchanged

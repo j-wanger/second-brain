@@ -27,3 +27,4 @@ Prescribing how a capable model works a problem (fixed procedures, stages, role 
 - 2026-11-17 b74: refined with Lita; minimal-agent-trails-on-swe-bench attached as evidence-, four-slot-task-brief as technique; statement unchanged, since 'can do worse' already allows the loss
 - 2026-11-17 b78: naming-target-path-hurt-most (evidence+) attached from TESTEVAL; statement unchanged
 - 2026-11-17 b81: step-plan-category-best-for-gpt (evidence-) attached from the AGENTS.md instruction-categories study; statement unchanged, since it says only that prescribing can do worse
+- 2026-11-17 f-b78: naming-target-path-hurt-most detached (verifier b78, log 11980); statement unchanged

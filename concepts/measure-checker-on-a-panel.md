@@ -245,3 +245,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b79: intent-mutation (technique) and intent-mutants-mostly-valid (evidence+) attached from the intent-based mutation testing paper; statement unchanged
 - 2026-11-17 b79: refined with the business-requirements oracle pilot; statement unchanged
 - 2026-11-17 b79: testers-sense-fault-miss-defect (evidence+) attached from the CAT web-app testing benchmark; statement unchanged
+- 2026-11-17 f-b75: filtered-training-tasks-raised-resolve detached (verifier b75, log 11583); independent-implementation-and-exact-string-grep attached (log 11579); statement unchanged

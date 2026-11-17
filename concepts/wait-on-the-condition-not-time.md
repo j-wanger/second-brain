@@ -8,7 +8,7 @@ hubs:
 relations:
   - {to: time-bound-measures-the-platform, type: overlaps, why: "shared: assert the event, not elapsed time; differs: there the timed window holds process launches, here any wait on asynchronous work"}
 ---
-A test that waits on asynchronous work by sleeping or a fixed timeout fails when timing shifts, not when the code breaks. Wait on a condition the work produces; a lengthened sleep is the least reliable repair.
+A test that waits on asynchronous work by sleeping or a fixed timeout fails when timing shifts, not when the code breaks. Wait on a condition the work produces; a longer sleep can mask the race, at higher cost.
 
 ## Implementations
 - notes/items/cs-gmu-edu-winglam-publications-2020-lametal20issre-pdf.md: a 'speed up tests' commit removed a sleep and made tests flakier; a flake green on rerun can hide a real race (the case to avoid, inferred)
@@ -43,3 +43,5 @@ A test that waits on asynchronous work by sleeping or a fixed timeout fails when
 - 2026-11-17 b78: child-holds-lock-prints-ready (technique) attached from Node PR 64698; statement unchanged
 - 2026-11-17 b78: refined with WEFix; settled-state-wait-beat-sleeps and most-web-commands-flaky-prone (evidence+) attached; statement unchanged
 - 2026-11-17 b79: act-then-settle-compact-outcome (technique) attached and a bound line added from chrome-devtools-mcp; statement unchanged
+- 2026-11-17 f-b78: statement reworded (verifier b78, logs 11962, 11963): settled-state-wait-beat-sleeps (evidence-) shows a longer sleep can be the most reliable fix, only far costlier
+- 2026-11-17 f-b78: verifier b78 (log 11967): WEFix swallowed-timeout line moved to guard-fails-closed; a wait that cannot confirm its condition and passes is a fail-open guard; statement unchanged

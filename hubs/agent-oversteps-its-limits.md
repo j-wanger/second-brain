@@ -9,6 +9,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 ## Ideas
 - agent-inherits-ambient-capabilities
 - agent-output-is-hostile-at-copy-out
+- check-a-setting-by-its-effect
 - check-agent-config-in-code
 - fixed-boundary-over-approvals
 - guard-fails-closed

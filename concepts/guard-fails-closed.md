@@ -74,6 +74,8 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-testing-library-jest-dom.md: checkHtmlElement throws a typed error unless the value is an HTML or SVG element from the element's own window, so a wrong argument fails loudly instead of passing
 - notes/items/arxiv-org-abs-2605-08435.md: a committed stop hook runs a linter followed by '|| true', so it costs time on every stop and can never fail (the case to avoid)
 - notes/items/gh-hamelsmu-claude-review-loop.md: a review Stop hook approves on any error and after a second missing review, so one failed reviewer run ends the session unreviewed with only a log line (the case to avoid)
+- notes/items/harborframework-com-docs-trajectory-format.md: a trajectory validator accepts version labels v1.0 to v1.8 but checks every file against v1.8, so a mislabelled file passes (the case to avoid; inferred from code, not run)
+- notes/items/arxiv-org-abs-2402-09745.md: a wait helper returns false on timeout instead of throwing, so a wait that cannot confirm its condition passes into the assertion (the case to avoid)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -232,3 +234,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b80: refined with jest-dom; statement unchanged
 - 2026-11-17 b82: refined with the coding-agent configuration dataset; statement unchanged
 - 2026-11-17 b82: refined with claude-review-loop; stale-hook-counter-failed-open (evidence+) and key-hook-state-to-run (technique) attached; statement unchanged
+- 2026-11-17 f-b78: Harbor validator line, the case to avoid (verifier b78, log 11917), from the dropped validator-ignores-stated-version; statement unchanged
+- 2026-11-17 f-b78: WEFix swallowed-timeout line, the case to avoid (verifier b78, log 11967), moved from wait-on-the-condition-not-time; statement unchanged

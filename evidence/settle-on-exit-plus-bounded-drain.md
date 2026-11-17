@@ -3,6 +3,7 @@ name: Settle a child on exit plus a bounded drain, not end of file
 kind: technique
 attached_to:
   - {to: limits-outside-the-agent, as: technique}
+  - {to: descendant-holds-the-handle, as: technique}
 ---
 A runner reading a child's or container's output through pipes settles on process exit plus a bounded drain, since end of file arrives only after every write handle closes and a stray descendant can hold one.
 
@@ -12,3 +13,4 @@ A runner reading a child's or container's output through pipes settles on proces
 
 ## History
 - 2026-11-17 b77: created from Raymond Chen's post on redirected handles that won't close
+- 2026-11-17 f-b77: also attached to descendant-holds-the-handle (verifier b77, log 11832 names it)

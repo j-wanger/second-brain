@@ -42,7 +42,6 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/gh-yamadashy-repomix.md: a leak route: Repomix's signature compression keeps every comment, including those in bodies, and private helper signatures, so it is not an interface-only view (read in code, not run)
 - notes/items/gh-zju-aces-ise-chatunitest.md: ChatUniTest sees the focal method's source and deletes generated tests that fail on the current code, so its tests confirm existing behaviour (the case to avoid)
 - notes/items/kentcdodds-com-blog-testing-implementation-details.md: a separate tester agent should test the builder's work only through its public interface, or it gives false-negative feedback on every refactor (the note's inference, unmeasured)
-- notes/items/arxiv-org-abs-2603-11078.md: reviewer recall dropped where the needed knowledge lived outside the diff (usability, functional suitability), which argues for giving reviewers intent and interface, not just the diff (no numbers in the note)
 - notes/items/gh-microsoft-playwright.md: Playwright's test-healer prompt tells the agent to fix assertions and expected values until the test passes, or mark it fixme: a tester that weakens tests to go green (the case to avoid)
 - notes/items/arxiv-org-abs-2402-09745.md: a wait oracle that asserts the final values seen in one recording run of the current implementation can encode current behaviour as expected (unmeasured)
 - notes/items/arxiv-org-abs-2503-14713.md: TestForge filters generated tests that fail on the real code before scoring, which assumes the code is correct; the authors admit the oracle problem (the case to avoid)
@@ -114,3 +113,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-17 b79: requirement-oracles-leaned-to-intent (evidence+) and score-oracle-against-intent-and-code (technique) attached from the business-requirements oracle pilot; statement unchanged
 - 2026-11-17 b80: refined with ContextBench; statement unchanged
 - 2026-11-17 b81: refined with microsoft/playwright-cli; statement unchanged
+- 2026-11-17 f-fix-b75: verifier fix-b75 (log 12041): CR-Bench diff-only line removed again (f-b73 recorded its removal, but it was still present) and moved to the new idea diff-only-review-misses-outside-knowledge; statement unchanged

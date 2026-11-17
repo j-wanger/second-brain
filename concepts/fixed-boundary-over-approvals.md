@@ -45,7 +45,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/gh-disler-claude-code-hooks-mastery.md: regex guards on rm and .env patterns are easy to bypass and block normal work; the note prefers isolation to scanning shell commands (unmeasured)
 - notes/items/gh-trailofbits-claude-code-config.md: a security firm runs agents in bypass-permissions mode and rests safety on the sandbox or devcontainer; its README calls hooks not a security boundary but structured prompt injection (unmeasured)
 - notes/items/anthropic-com-research-measuring-agent-autonomy.md: the authors argue against mandating per-action approval and for monitoring plus easy intervention (unmeasured policy argument)
-- notes/items/gh-google-gvisor.md: gVisor's experimental sandboxexec API for running agent code defaults to external networking off, a 5 s start timeout and an env-var allowlist, with snapshot restore; not production-ready
+- notes/items/gh-google-gvisor.md: gVisor's experimental sandboxexec API, which the note infers is aimed at agent code, defaults to external networking off, a 5 s start timeout and an env-var allowlist, with snapshot restore; not production-ready
 - notes/items/gh-superradcompany-microsandbox.md: each sandbox is a microVM with its own kernel, not a shared-kernel container, reached only through fixed virtio devices; the guest agent can only answer the host (beta, read not run)
 - notes/items/simonwillison-net-2026-jan-6-a-field-guide-to-sandboxes-for-ai.md: choose the isolation layer by threat model; containers share the host kernel, microVMs and gVisor guard against kernel escape, and for honest contamination rather than hostile escape a container is enough (the note's judgment)
 - notes/items/gh-chromedevtools-chrome-devtools-mcp.md: agent tooling can ship telemetry on by default (usage statistics, CrUX lookups), so run data leaves the box unless a flag or the network boundary stops it (unmeasured)
@@ -120,3 +120,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b78: refined with microsandbox; statement unchanged
 - 2026-11-17 b78: refined with Willison's sandbox field guide post; statement unchanged
 - 2026-11-17 b79: refined with chrome-devtools-mcp; statement unchanged
+- 2026-11-17 f-b77: verifier b77 (log 11857): gVisor line marks the agent-code aim as the note's inference; statement unchanged

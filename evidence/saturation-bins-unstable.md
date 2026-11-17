@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b76 (log 11721): bin instability of a meta-index says nothing on whether an eval can rank options; recorded on benchmark-saturation-index's Sources line"
 name: Saturation ranks held under parameter changes but bins did not
 kind: finding
 attached_to:
@@ -11,3 +13,4 @@ Changing the saturation index's parameters kept benchmark ranks stable (Spearman
 
 ## History
 - 2026-11-17 b76: created from the benchmark saturation study
+- 2026-11-17 f-b76: dropped (verifier b76, log 11721): evidence+ on judge-eval-by-signal-to-noise removed; the instability moved to the benchmark-saturation-index Sources line

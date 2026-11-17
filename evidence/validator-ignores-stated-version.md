@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b78 (log 11917): inferred from reading code, not an observed result; kept as a case-to-avoid line on guard-fails-closed"
 name: A record validator checked every stated version against the newest model
 kind: finding
 attached_to:
@@ -11,3 +13,4 @@ Read from code: a trajectory validator accepts version labels v1.0 through v1.8 
 
 ## History
 - 2026-11-17 b78: created from Harbor's ATIF
+- 2026-11-17 f-b78: dropped (verifier b78, log 11917): a read-in-code inference is not a finding; moved to guard-fails-closed as a case-to-avoid line
