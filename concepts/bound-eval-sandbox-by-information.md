@@ -103,3 +103,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-17 b78: refined with Willison's sandbox field guide post; statement unchanged
 - 2026-11-17 b89: Implementations line from the uncut repo note
 - 2026-11-17 b91: Implementations line from SWE-Milestone
+- 2026-11-17 f-b89: verifier b89 (log 13283): uncut line moved to fixed-boundary-over-approvals; uncut is a coding harness, not an eval, and this idea is stated for the eval environment; statement unchanged

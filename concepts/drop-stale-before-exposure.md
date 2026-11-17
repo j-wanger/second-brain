@@ -28,6 +28,8 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - notes/items/gh-homy-xu-memtrace.md: MemTrace names two failures after a context refresh, forgetting what is done and recalling evidence that no longer matches changed code (unmeasured)
 - notes/items/arxiv-org-abs-2608-25202.md: keep archived change records out of the agent's working tree, since outdated intent distracts agents (unmeasured)
 - notes/items/gh-xiaowu0162-longmemeval.md: the paper's time-aware results suggest dated memory entries matter for knowledge-update questions (the note's inference)
+- sources/repos/Bande-a-Bonnot__Boucle-framework.md: Boucle's memory ranking keeps superseded and stale entries visible to the agent, down-weighted (x0.3 and x0.7) rather than retired (the case to avoid, unmeasured)
+- sources/repos/Aider-AI__aider.md: aider keeps older copies of a file in context and labels the newest message the true contents, a label claiming precedence with both in view (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from MemoryAgentBench
@@ -55,3 +57,5 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - 2026-11-17 b69: refined with the LongMemEval repo; statement unchanged
 - 2026-11-17 b81: one-place-per-fact-edit-stale (technique) attached from the Agent Memory Repo spec; statement unchanged
 - 2026-11-17 b81: factconsolidation-updates-fail (evidence+) attached from the MemoryAgentBench repo; statement unchanged
+- 2026-11-17 f-b87: verifier b87 (log 13130): aider's 'trust this message as the true contents' line moved here as the case to avoid from the technique mark-latest-file-copy-authoritative, which kept stale copies in view; statement unchanged
+- 2026-11-17 f-b89: verifier b89 (log 13297): Boucle line marked the case to avoid; its ranking keeps superseded entries in view, against retiring them before exposure; statement unchanged

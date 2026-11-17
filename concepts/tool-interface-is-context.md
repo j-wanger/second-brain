@@ -10,6 +10,7 @@ hubs:
 relations:
   - {to: represent-prompt-data-for-the-model, type: overlaps, why: "shared: text the model reads is shaped for the model; differs: this one covers a tool's interface and how to tune it, that one any data or schema placed in the prompt"}
   - {to: tool-output-states-its-limits, type: overlaps, why: "shared: tool output text is read as context and steers the agent; differs: that one covers disclosing limits, this one the whole interface and how to tune it"}
+  - {to: agent-writes-programs-over-tools, type: overlaps, why: "shared: how tools are offered shapes how the agent uses them; differs: that one changes the unit of action from one call to a program over calls"}
   - {to: holdout-matches-the-claim, type: borrows_from, why: "tool revisions are checked on held-out tasks so the tools do not overfit the tuning set"}
 ---
 A tool's name, description, parameters, output and error text are context the agent reads, not an API for programmers. Design them for the agent and tune them by running agents on realistic held-out tasks and reading transcripts.
@@ -34,7 +35,6 @@ Implementations
 - notes/items/arxiv-org-abs-2602-20426.md: Trace-Free+ targets descriptions written for humans (vague scope, unstated parameter formats, unnamed upstream dependencies), whose failures grow as more similar tools sit in context
 - notes/items/gh-vercel-labs-agent-browser.md: its evals run agents to check they load the right skill and form valid commands, with an optional 1-5 model judge; a check on tool use, not task outcome (unmeasured)
 - sources/repos/Aider-AI__aider.md: aider's edit-format principles: familiar from training data, simple with no escaping, line numbers or counts, high-level whole blocks, and parsed as flexibly as possible (unmeasured as a set)
-- sources/repos/BoundaryML__baml.md: proposes giving the agent combinators over tools (sequence, forEach, bind) so it emits a small program per turn instead of one call per loop iteration (unmeasured)
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: design principles: return semantic summaries (LCP was 3.2s, not 50k lines of JSON) and a file path or URI for heavy assets, never the raw stream (unmeasured)
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: AGENTS.md checklist: a description states exact behaviour, an error path still returns the partial results the agent needs, and an identifier is issued only if a tool can resolve it later (unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: a send tool keeps a broadcast flag only for schema compatibility and rejects it with an error telling the agent to address recipients explicitly (unmeasured)
@@ -77,3 +77,4 @@ Implementations
 - 2026-11-17 b92: second line from the same study (tool descriptions as manuals)
 - 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
 - 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
+- 2026-11-17 f-b90: verifier b90 (log 13358): BAML combinators line moved to the new idea agent-writes-programs-over-tools; statement unchanged

@@ -15,6 +15,7 @@ Pick an instruction's form by the failure it targets: a ban for a discrete actio
 - notes/items/gh-langchain-ai-langmem.md: LangMem maps style issues to few-shot examples, conditional or logic errors to explicit rules, multi-step failures to reasoning steps (unmeasured)
 - sources/repos/EveryInc__compound-engineering-plugin.md: a placement absolute such as never put X in the opening is a proxy that forbids the case its condition demands; state the condition at its owning step and audit the output (unmeasured)
 - sources/repos/Fission-AI__OpenSpec.md: agents fumbled proposal formatting while templates sat mid-document, so file formats and copy-paste templates moved first with a pre-validation checklist of common pitfalls (unmeasured)
+- sources/repos/BerriAI__litellm.md: litellm's complexity router says worked boundary examples move an LLM classifier's boundary where more prose rules only restate the taxonomy, though in one sweep swapping the criteria moved accuracy more than any examples block (unmeasured)
 
 ## History
 - 2026-11-16 b57: created from Superpowers; no idea covered how the form of an instruction (ban, recipe, slot) changes whether it works
@@ -23,3 +24,4 @@ Pick an instruction's form by the failure it targets: a ban for a discrete actio
 - 2026-11-17 f-b83: Codex rules docs line removed (verifier b83, log 12687): the note's untested guess that examples beat prose ties form to no failure type; kept as a consumption-layer line
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
+- 2026-11-17 f-b89: verifier b89 (missed item): Implementations line from the litellm repo note's examples-over-rules half, which b89 dropped; statement unchanged

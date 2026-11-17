@@ -10,6 +10,7 @@ relations:
   - {to: lethal-trifecta, type: overlaps, why: "shared: an injected agent is contained by cutting its way out; differs: this one says to hold the cut as a fixed boundary instead of a person approving each action"}
   - {to: review-only-the-anomalies, type: overlaps, why: "shared: people asked to approve at volume stop reading; differs: there code clears expected changes and a person reads only the anomalies"}
   - {to: guard-the-boundary-out-of-reach, type: overlaps, why: "shared: the limit sits where the agent cannot switch it off; differs: that one checks each irreversible action, this one replaces per-action checks with a boundary"}
+  - {to: approval-counts-as-oversight-only-when-tested, type: overlaps, why: "shared: approvals at volume stop being a check; differs: that one keeps the gates and says when an approval counts as oversight, this one replaces approvals with a boundary"}
 ---
 Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary can contain even a successful injection. It needs both filesystem and network limits.
 
@@ -49,12 +50,12 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/simonwillison-net-2026-jan-6-a-field-guide-to-sandboxes-for-ai.md: choose the isolation layer by threat model; containers share the host kernel, microVMs and gVisor guard against kernel escape, and for honest contamination rather than hostile escape a container is enough (the note's judgment)
 - notes/items/gh-chromedevtools-chrome-devtools-mcp.md: agent tooling can ship telemetry on by default (usage statistics, CrUX lookups), so run data leaves the box unless a flag or the network boundary stops it (unmeasured)
 - notes/items/ai-meta-com-blog-practical-ai-agent-security.md: Meta warns about blind confirmation; the note reads it as approval working only when prompts are rare, not on every push (unmeasured)
-- sources/repos/Agile-V__agile_v_skills.md: Agile V's oversight skill counts a human approval as authority evidence only, not effective oversight, unless backed by an independent expectation and a real falsification attempt, and warns more gates can produce less oversight (unmeasured)
 - sources/repos/Arize-ai__phoenix.md: the agent's shell is an in-process virtual shell; mutations still need approval, and the agent-written mutation description is the entire prompt the user reads (unmeasured)
 - sources/repos/BillHuang2001__evogit.md: EvoGit ships a bubblewrap runner with all namespaces unshared, yet its web experiment sets enable_sandbox=False, so generated programs run unconfined (the case to avoid)
-- sources/repos/BloopAI__vibe-kanban.md: Vibe Kanban's approvals mode routes every tool but read-only ones to a human, while plan mode sends only plan exit and questions to a human and auto-approves the rest (unmeasured)
+- sources/repos/BloopAI__vibe-kanban.md: Vibe Kanban's approvals mode routes every tool but read-only ones to a human, while plan mode sends only plan exit and questions to a human and auto-approves the rest (the case to avoid, unmeasured)
 - bound: sources/repos/ChromeDevTools__chrome-devtools-mcp.md: a flag disables every entry point for caller-provided JavaScript, yet the docs say it is not a sandbox, since page scripts and scripts triggered by clicks still run (unmeasured)
 - sources/repos/DreamFallenFlowers__OpenRQGM.md: evolved agent code runs in a container with no network, a read-only root, 256m memory, 0.5 CPU, 64 pids, all capabilities dropped and a non-root user (unmeasured)
+- sources/repos/Balanov__uncut.md: uncut's README says workspace checks on file tools do not constrain what a shell command can reach, and defers untrusted tasks to a disposable container (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -134,3 +135,6 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b89: Implementations line from the vibe-kanban repo note
 - 2026-11-17 b90: bound from the chrome-devtools-mcp repo; statement unchanged
 - 2026-11-17 b92: refined with the OpenRQGM repo study; statement unchanged
+- 2026-11-17 f-b87: verifier b87 (log 13081): Agile V line moved to the new idea approval-counts-as-oversight-only-when-tested (it keeps gates, a different idea); overlaps relation added; statement unchanged
+- 2026-11-17 f-b89: verifier b89 (log 13334): vibe-kanban line marked the case to avoid (approvals mode is the per-action approval this idea replaces); statement unchanged
+- 2026-11-17 f-b89: verifier b89 (log 13283): Implementations line from the uncut repo note, moved from bound-eval-sandbox-by-information (file-tool path checks do not bound an agent with a shell; isolate in a container); statement unchanged

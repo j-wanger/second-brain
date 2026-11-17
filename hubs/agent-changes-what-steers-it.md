@@ -18,6 +18,7 @@ When an agent can change state that later steers it (memory, files, its own sche
 - write-provenance-gate
 
 ## Also relevant
+- govern-agent-config-like-ci
 - guard-fails-closed
 - guard-the-boundary-out-of-reach
 - lethal-trifecta

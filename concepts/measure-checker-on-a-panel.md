@@ -61,7 +61,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/arxiv-org-abs-2603-17150.md: Intent Formalization argues only the user can check a spec, so spec quality needs automated proxies (position paper, unmeasured)
 - notes/items/arxiv-org-abs-2607-10277.md: the requirement-oracle pilot scores agreement accuracy only and never checks that an oracle passes the fixed version and fails the buggy one, the measure that shows bug detection (the case to avoid)
 - notes/items/arxiv-org-abs-2606-05391.md: reviewers stop reading code once tests pass, so test quality decides oversight quality (the note's inference from interviews, no numbers)
-- sources/repos/BekirEfeoglu__proof-of-green.md: the stop gate checks that a test command passed, not that it tests the changed code, so a narrow test exiting 0 satisfies it (unmeasured)
+- sources/repos/BekirEfeoglu__proof-of-green.md: the stop gate checks that a test command passed, not that it tests the changed code, so a narrow test exiting 0 satisfies it (the case to avoid)
 - sources/repos/CUHK-Shenzhen-SE__UTBoost.md: the UTBoost repo strengthens a coding benchmark's tests because wrong agent patches pass the thin human-written suites (unmeasured in the repo)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: the builder deletes or inverts the code serving each spec clause and checks the named test fails, adding an assertion where it does not (unmeasured)
 - sources/repos/ControllableModel__SWE-Skills-Bench.md: the test prompt forbids keyword matching, yet a sampled generated test checks required fields by substrings in source text (unmeasured)
@@ -259,3 +259,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 f-m-b83: the Intent Formalization line put back before the requirement-oracle line, its base position (verifier m-b83, log 13068): the m-b83 repair had moved an in-place reworded base line; no text changed
 - 2026-11-17 b91: Implementations line from SWE-Skills-Bench
 - 2026-11-17 b91: Implementations line from SWE-Gate
+- 2026-11-17 f-b89: verifier b89 (log 13306): proof-of-green stop-gate line marked the case to avoid instead of unmeasured; statement unchanged
+- 2026-11-17 f-b90: verifier b90 (log 13383): prepush-ci line removed and filed as a Sources line on the technique mutate-owner-confirm-red, whose statement it supports; statement unchanged

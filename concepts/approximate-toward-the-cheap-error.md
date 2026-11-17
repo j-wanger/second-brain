@@ -24,6 +24,8 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - sources/repos/DevMortimer__pi-warden.md: the code gate deciding whether to spend a judge call favours recall, since a missed ask loses a real warning and an extra ask only costs money (result in ask-gate-halved-judge-calls)
 - sources/repos/Dicklesworthstone__destructive_command_guard.md: a command guard treats any span it cannot classify as executed, accepting blocked safe commands over allowed dangerous ones (unmeasured)
 
+- sources/repos/BerriAI__litellm.md: triage prompt says null when in doubt: false flags cost a maintainer more than misses (unmeasured)
+- sources/repos/CapeOfGoodCode__prepush-ci.md: a missing service must fail the local check, never skip tests, or pull request CI skips unchecked code (unmeasured)
 ## History
 - 2026-11-16 b64: created (partial, overlaps guard-fails-closed) from the DeFlaker study note; no existing idea states the direction-of-approximation choice
 - 2026-11-16 b64: fail-open-restore-then-check (technique) attached from the actions/cache study; statement unchanged
@@ -37,3 +39,4 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
 - 2026-11-17 b91: Implementations line from pi-warden
 - 2026-11-17 b91: Implementations line from destructive_command_guard
+- 2026-11-17 f-m-b87: verifier m-b87 (log 13500): litellm line again reports a prompt instruction and names the maintainer, and prepush-ci line again carries its 'must' rule and consequence (CI skips unchecked code), both lost in the m-b87 trim; reworded to fit the 250-word cap; statement unchanged

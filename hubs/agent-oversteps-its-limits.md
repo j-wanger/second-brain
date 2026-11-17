@@ -12,8 +12,11 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - bound-guard-cost-on-hostile-input
 - check-a-setting-by-its-effect
 - check-agent-config-in-code
+- delegation-never-raises-authority
 - fixed-boundary-over-approvals
+- govern-agent-config-like-ci
 - guard-fails-closed
+- guard-survives-runtime-change
 - guard-the-boundary-out-of-reach
 - judgment-only-narrows-the-guard
 - limits-outside-the-agent
@@ -21,8 +24,10 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - restraint-needs-a-missing-permission
 - rule-channel-changes-compliance
 - self-granted-gate-exceptions-pile-up
+- tooling-persists-shell-secrets
 
 ## Also relevant
+- approval-counts-as-oversight-only-when-tested
 - handoff-keeps-words-loses-force
 - measure-oversight-in-deployment
 

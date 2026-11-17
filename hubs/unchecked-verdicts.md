@@ -9,6 +9,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 ## Ideas
 - agree-done-before-work
 - anchors-separate-judge-drift
+- approval-counts-as-oversight-only-when-tested
 - approximate-toward-the-cheap-error
 - behaviour-coverage-against-intent
 - bind-check-to-hash
@@ -34,6 +35,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - judge-grader-on-anchor-not-downstream
 - keep-detectors-out-of-the-objective
 - measure-checker-on-a-panel
+- more-findings-dilute-each
 - own-unchecked-output-compounds
 - person-reviews-before-model-findings
 - plan-tests-before-test-code

@@ -26,6 +26,7 @@ When a model call does work that code, or idle time before the question, could d
 - subset-stratified-by-past-outcome
 
 ## Also relevant
+- agent-writes-programs-over-tools
 - cap-parallel-agents-at-the-constraint
 - fan-out-only-for-separable-work
 - retry-only-on-the-cause

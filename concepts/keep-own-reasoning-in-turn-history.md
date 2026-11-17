@@ -1,0 +1,17 @@
+---
+name: Send a reasoning model's earlier reasoning back in its own turn history
+aliases: [reasoning dropped from history, multi-turn reasoning replay]
+kind: principle
+parent: null
+hubs:
+  - {hub: agent-misuses-its-tools, role: primary}
+relations:
+  - {to: share-full-traces-between-agents, type: overlaps, why: "shared: later turns depend on earlier reasoning being passed along; differs: this one is one agent's own history and the format its model expects, that one hand-offs between agents"}
+---
+When a reasoning model works over several turns, send its earlier reasoning back in the history where its format expects it. History stripped of that reasoning can break the model's later tool calls.
+
+## Implementations
+- sources/repos/Chuw1__handoff-audit.md: the audit's runs on gpt-oss-20b send its reasoning back between turns after history without it broke later tool calls
+
+## History
+- 2026-11-17 f-b90: created (verifier b90, log 13428): b90's store_gap said no idea covers a single agent's own turn history, and share-full-traces-between-agents is stated for several agents, so the outcome is new; dropped-reasoning-broke-tool-format moved here as evidence+

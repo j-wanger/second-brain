@@ -1,0 +1,18 @@
+---
+name: A human approval counts as oversight only when it was a real check
+aliases: [authority evidence vs oversight evidence, more gates less oversight]
+kind: principle
+parent: null
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+  - {hub: agent-oversteps-its-limits, role: also}
+relations:
+  - {to: fixed-boundary-over-approvals, type: overlaps, why: "shared: approvals at volume stop being a check; differs: this keeps the gates and says when an approval counts as oversight, that one replaces approvals with a boundary"}
+---
+Count a human approval as oversight only when it rests on an independent prior expectation, resolved surprises and a real attempt to falsify the work; otherwise it only records who authorized it. More gates can mean less oversight.
+
+## Implementations
+- sources/repos/Agile-V__agile_v_skills.md: Agile V's oversight skill counts an approval as authority evidence by default, and as oversight-effectiveness evidence only with an independent expectation, resolved surprises, a falsification attempt and recovery capability; it tracks gate bypass and waiver frequency (unmeasured)
+
+## History
+- 2026-11-17 f-b87: created (verifier b87, log 13081): b87 filed this as an Implementations line on fixed-boundary-over-approvals, but Agile V keeps its gates and states when an approval counts, a different idea; the line moved here, overlaps relation on both sides
