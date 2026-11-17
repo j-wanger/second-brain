@@ -5,12 +5,16 @@ kind: tradeoff
 parent: many-comparisons-inflate-the-best
 hubs:
   - {hub: misleading-scores, role: primary}
-relations: []
+relations:
+  - {to: stop-repeats-on-the-decision, type: overlaps, why: "shared: ending a run of eval trials early by a rule; differs: this idea gives the sample cost of a sequential comparison, that one says the stop target must match the decision"}
 ---
 Applied to looking at a running comparison after every result: a valid sequential stop rule ends early when the true effect is large, but under no effect it runs longer than a fixed-N test.
 
 ## Implementations
 - notes/items/evanmiller-org-sequential-ab-testing-html.md: the post's 2 sqrt(N) rule comes with tables of its sample size against a fixed-N test
+- notes/items/gh-gostevehoward-confseq.md: confseq gives time-uniform confidence sequences and betting e-processes that stay valid at every sample size, for scoring a comparison item by item and stopping early
 
 ## History
 - 2026-11-17 f-b67: created (verifier b67, log 10519) as a child of many-comparisons-inflate-the-best: b67's store_gap said no idea covers the sample cost of sequential versus fixed-N testing, which makes the outcome new; sequential-test-sample-tradeoff moved here
+- 2026-11-17 b77: overlaps relation to stop-repeats-on-the-decision added; statement unchanged
+- 2026-11-17 b77: refined with confseq; betting-martingale-sign-test (technique) and anytime-validity-costs-power-at-tiny-n (evidence+) attached; statement unchanged

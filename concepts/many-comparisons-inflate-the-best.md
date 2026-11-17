@@ -28,6 +28,7 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - notes/items/gh-anative-lab-evoagentx.md: EvoAgentX's MAP-Elites keeps a config after one noisy score, with no repeat or significance test, which the note says admits lucky configs (the case to avoid, unmeasured)
 - notes/items/gh-cryer-agent-eval.md: blocking when either McNemar or a bootstrap interval fires gives two chances at a false positive, so the real alpha exceeds the stated 0.05; keep one pre-registered test (unmeasured)
 - notes/items/gh-moonriver0922-dsai6707-pace.md: PACE tests many pairs each generation with per-pair percentile bootstrap intervals and no correction; the authors note no simultaneous or anytime-valid guarantee
+- notes/items/gh-gostevehoward-confseq.md: e-values multiply across independent batches and can be averaged across variants, a way to carry evidence across rounds instead of rerunning fixed-n tests (inferred; not in the repo)
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility, as a child of small-gaps-need-intervals (adds the many-comparisons mechanism); best-of-archive-climbs-on-noise attached
@@ -60,3 +61,4 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-16 b68: refined with agent-eval; statement unchanged
 - 2026-11-17 b68: refined with PACE; statement unchanged
 - 2026-11-17 b72: wald-two-boundary-stop (technique), sequential-futility-test-kept-error-saved-sample and sequential-sign-test-fewer-pairs (evidence+) attached from SPRT-z; statement unchanged
+- 2026-11-17 b77: refined with confseq; statement unchanged

@@ -24,6 +24,7 @@ A public benchmark's score can reflect answers the model memorised in training r
 - notes/items/gh-focus-trap-focus-trap.md: a widely used library chosen as an evaluation module may be known from training data, a risk for a track whose agents must never see the code (inferred)
 - notes/items/arxiv-org-abs-2601-06789.md: an experience corpus mined from public fixes of repositories over 100 stars, with no stated exclusion or time cutoff, may hold the benchmark's own fixes, so part of the memory gain could be leakage (inferred, not shown)
 - notes/items/gh-focus-trap-focus-trap.md: a widely used library chosen as an evaluation module may be known from training data, a risk for an evaluation whose agents must not have seen the code (inferred)
+- notes/items/gh-livecodebench-livecodebench.md: date filtering is post-hoc and statistical and shows nothing about a single run, so per-run isolation evidence stays the proof and dates a second, cheap signal (unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from the SWE-bench Verified retirement writeup (verifier b9: the b9 resolver's store_gap said no idea covered pretraining contamination, so the outcome is new); models-reproduce-gold-patches (evidence+) and contamination-auditor-agent (technique) moved here from freeze-memory-before-scoring; post-cutoff-and-leak-filter (technique) also attached
@@ -46,3 +47,4 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-17 b70: refined with focus-trap; statement unchanged
 - 2026-11-17 b72: refined with MemGovern; statement unchanged
 - 2026-11-17 f-b70: focus-trap line put in general words (verifier b70, log 10870); statement unchanged
+- 2026-11-17 b77: refined with LiveCodeBench; dated-items-cumulative-releases (technique) and post-cutoff-scores-dropped (evidence+) attached; statement unchanged

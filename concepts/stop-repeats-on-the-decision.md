@@ -1,0 +1,23 @@
+---
+name: Stop adding eval repeats on the quantity the decision uses
+aliases: [early stopping of eval trials, precision stopping, curtailment]
+kind: tradeoff
+parent: small-gaps-need-intervals
+hubs:
+  - {hub: misleading-scores, role: primary}
+  - {hub: wasted-model-calls, role: also}
+relations:
+  - {to: sequential-test-trades-samples, type: overlaps, why: "shared: ending a run of eval trials early by a rule; differs: that idea gives the sample cost of a sequential comparison, this one says the stop target must match the decision"}
+---
+Applied to cutting repeated eval trials: stop on what the result is used for. A score's precision and a comparison's outcome settle at different points, so a rule stopping on one can stop early or late for the other.
+
+## Implementations
+- notes/items/arxiv-org-abs-2608-14425.md: precision stopping per item and per model-task group cuts trials once a score's interval is narrow; the note selects by comparison, not absolute score, so it curtails a sign test instead
+- notes/items/arxiv-org-abs-2608-14425.md: a Beta prior built from the observed rate narrows intervals on the data it conditions on and can stop on lucky streaks (unmeasured; the case to avoid)
+- bound: notes/items/arxiv-org-abs-2608-14425.md: the rule needs exchangeable observations and shuffled item order; unshuffled, stopping correlates with item difficulty
+- notes/items/icml-cc-virtual-2026-74528.md: the stop rule draws Monte Carlo intervals, so the same data can give slightly different stopping points, which hurts audit (unmeasured)
+- bound: notes/items/icml-cc-virtual-2026-74528.md: savings scale with how much the planned budget over-samples; a small grid with binary scores leaves little to cut
+
+## History
+- 2026-11-17 b77: created from the Bayesian optimal-stopping paper, as a child of small-gaps-need-intervals: it adds when to stop adding repeats
+- 2026-11-17 b77: refined with the ICML workshop poster note on the same paper; statement unchanged

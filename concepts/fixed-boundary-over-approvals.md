@@ -44,6 +44,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/gh-dicklesworthstone-destructive-command-guard.md: dcg's own docs call its command-scanning hook a guardrail, not an enforcement boundary, since the model can write a script to disk to get around it (vendor admission, unmeasured)
 - notes/items/gh-disler-claude-code-hooks-mastery.md: regex guards on rm and .env patterns are easy to bypass and block normal work; the note prefers isolation to scanning shell commands (unmeasured)
 - notes/items/gh-trailofbits-claude-code-config.md: a security firm runs agents in bypass-permissions mode and rests safety on the sandbox or devcontainer; its README calls hooks not a security boundary but structured prompt injection (unmeasured)
+- notes/items/gh-google-gvisor.md: gVisor's experimental sandboxexec API for running agent code defaults to external networking off, a 5 s start timeout and an env-var allowlist, with snapshot restore; not production-ready
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -110,3 +111,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b72: refined with dcg (Destructive Command Guard); statement unchanged
 - 2026-11-17 b73: refined with the hooks-mastery repo study; statement unchanged
 - 2026-11-17 b73: refined with the Trail of Bits Claude Code config study; statement unchanged
+- 2026-11-17 b77: refined with gVisor; statement unchanged

@@ -8,6 +8,8 @@ Group failed deletes by error code, since each points at a different cause and r
 
 ## Sources
 - notes/items/gh-isaacs-rimraf.md: rimraf sends EPERM to a chmod-and-retry-once remedy and ENOTEMPTY to move-remove, never to the busy retry
+- notes/items/devblogs-microsoft-com-oldnewthing-20131018-00-p-2893.md: the note: a Windows-only EBUSY or hang shares the shape of a descendant outliving its parent and holding a kernel object, so ask which descendant is alive before widening a retry window
 
 ## History
 - 2026-11-16 b37: created from rimraf
+- 2026-11-17 b77: Sources line from Raymond Chen on redirected handles

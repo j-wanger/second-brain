@@ -41,6 +41,9 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/arxiv-org-abs-2605-11495.md: Hedwig denies an edit with a reason to narrow it and defers to the human after 2 denials per session and file (unmeasured)
 - notes/items/arxiv-org-abs-2604-13759.md: a degradation monitor should stay quiet while work progresses, fire on a deterministic event rather than a periodic model check, and nudge before it kills the run (the note's reading, unmeasured)
 - notes/items/gh-tiann-hapi.md: HAPI's PR follow-through wait window, round cap of 100 and stop conditions live only in AGENTS.md text the agent reads (the case to avoid, unmeasured)
+- notes/items/devblogs-microsoft-com-oldnewthing-20110107-00-p-11803.md: a stop switch that checks liveness or kills by bare process ID fails in the unsafe direction, possibly killing a stranger's tree, and makes test assertions noisy (unmeasured)
+- notes/items/devblogs-microsoft-com-oldnewthing-20110107-00-p-11803.md: container-based agent runs sidestep process ID reuse, since the kill target is a container ID
+- notes/items/devblogs-microsoft-com-oldnewthing-20131018-00-p-2893.md: a pipe read returns end of file only after every write handle closes, so a sibling or grandchild holding a copy stalls a supervisor reading a child's output (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -125,3 +128,6 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b74: base-command-loop-detector (technique) attached from SWE-Protege; statement unchanged
 - 2026-11-17 b74: refined with the Cognitive Companion note; monitor-intervention-modes attached; statement unchanged
 - 2026-11-17 f-b69: HAPI line added (verifier b69, log 10702), replacing the dropped technique bounded-pr-follow-through; statement unchanged
+- 2026-11-17 b77: refined with Raymond Chen on process ID reuse; statement unchanged
+- 2026-11-17 b77: second line from the same post; statement unchanged
+- 2026-11-17 b77: refined with Raymond Chen on redirected handles; statement unchanged

@@ -1,0 +1,13 @@
+---
+name: Rename-aside failed under open handles until a short retry
+kind: finding
+attached_to:
+  - {to: retry-only-on-the-cause, as: evidence+}
+---
+On Windows, renaming a folder aside failed with EPERM in 15 of 40 rounds while another process held a handle; the in-place fallback then threw ENOTEMPTY 10 of 15 times; a short rename retry gave 60 of 60 passes.
+
+## Sources
+- notes/items/gh-microsoft-vscode-blob-main-src-vs-base-node-pfs-ts.md: Vitest issue 11901 on one machine, read beside VS Code's pfs.ts; the retry was 10 tries at 10 ms times the attempt, and the rename always succeeded on the second try
+
+## History
+- 2026-11-17 b77: created from VS Code's pfs.rimraf note

@@ -20,6 +20,7 @@ When a model call does work that code, or idle time before the question, could d
 - provision-sandbox-on-demand
 - small-model-for-narrow-helpers
 - spend-before-the-run
+- subset-stratified-by-past-outcome
 
 ## Also relevant
 - cap-parallel-agents-at-the-constraint
@@ -27,6 +28,7 @@ When a model call does work that code, or idle time before the question, could d
 - retry-only-on-the-cause
 - same-model-swarms-fail-together
 - stable-prefix-for-cache
+- stop-repeats-on-the-decision
 
 ## History
 - 2026-11-16 s2: created in hub review v2, signed off

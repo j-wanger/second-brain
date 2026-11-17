@@ -41,6 +41,8 @@ When a single reported score is taken at face value, it overstates the system (l
 - sequential-test-trades-samples
 - small-gaps-need-intervals
 - small-n-needs-exact-intervals
+- stop-repeats-on-the-decision
+- success-decays-with-horizon
 - test-defenses-against-adaptive-attackers
 - test-model-output-readers-with-real-shapes
 - test-under-users-conditions
@@ -62,6 +64,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - regularize-search-moves
 - required-set-from-pinned-source
 - rescore-earlier-tasks-after-evolving
+- subset-stratified-by-past-outcome
 
 ## History
 - 2026-11-16 s2: created in hub review v2, signed off

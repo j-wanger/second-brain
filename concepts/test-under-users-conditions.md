@@ -18,6 +18,7 @@ Do not stop flakes by making the test environment kinder than the users' (a warm
 - notes/items/docs-datadoghq-com-tests-flaky-tests-early-flake-detection.md: flake-detection repeats inside one process can miss a flake, since leaked state or warm caches hide it; run each repeat in a fresh process (the note's inference, unmeasured)
 - notes/items/gh-actions-runner-images-issues-7320.md: the slow drive's temp path uses the Windows short-name form, which caught a real bug class; moving temp to a faster drive would hide it in CI, so if it moves, keep one test pinning the short path
 - notes/items/gh-focus-trap-focus-trap.md: under jsdom, which lacks layout and native Tab movement, many focus-trap mutants would be invisible; the note would grade in a real browser instead, at higher cost and flakiness (unmeasured)
+- notes/items/gh-astral-sh-uv-blob-main-github-workflows-setup-dev-drive-ps1.md: TEMP on the fast drive hides a real short-path failure (avoid)
 
 ## History
 - 2026-11-16 b44: created from runner-images issue 14096; no idea covered environment fixes that hide a failure class from CI
@@ -27,3 +28,4 @@ Do not stop flakes by making the test environment kinder than the users' (a warm
 - 2026-11-16 b63: refined with Datadog's Early Flake Detection docs; statement unchanged
 - 2026-11-16 b64: refined with runner-images issue 7320; statement unchanged
 - 2026-11-17 f-b70: refined with focus-trap (verifier b70, log 10871), moved from keep-only-observable-planted-bugs; statement unchanged
+- 2026-11-17 b77: refined with uv's setup-dev-drive script; statement unchanged

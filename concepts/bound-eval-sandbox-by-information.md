@@ -28,6 +28,9 @@ Applied to the eval environment: decide what information the question permits an
 - notes/items/gh-princeton-pli-hal-harness.md: HAL's Docker runner uses default networking, puts .env secrets in the agent's environment and grades on the host, so it is no contamination boundary (the case to avoid, read from code)
 - notes/items/gh-tiann-hapi.md: peer tools that let an agent read other sessions' context are a contamination path in graded runs; HAPI ships a kill switch for them (unmeasured)
 - notes/items/epho-io-blog-code-review-agent-in-ci.md: two runs were discarded because the reviewer read planted answers through a repo script and through pull request text; the script stays in git history, so isolation covers history depth and task text, not only mounts (inferred)
+- notes/items/gh-eunomia-bpf-agentsight.md: never mounting hidden grading material, plus allowlisted egress, already proves isolation; tracing access earns its cost only if material must share a filesystem or a real run shows a leak (unmeasured)
+- notes/items/gh-google-gvisor.md: a user-space kernel narrows kernel-escape risk but not leaks through the mounts and network a container is given, which is the realistic exposure in agent evals (partly inferred)
+- notes/items/gh-mitmproxy-mitmproxy.md: an internal network plus a plain proxy logging host and port gives the same no-other-egress evidence as full interception with less code; add body capture only when host names cannot answer a real question (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -89,3 +92,6 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-17 b69: refined with HAPI; statement unchanged
 - 2026-11-17 b72: refined with the epho CI review post; statement unchanged
 - 2026-11-17 b74: agent-visibility-declared-in-files (technique) attached from debug-gym; statement unchanged
+- 2026-11-17 b77: refined with AgentSight; statement unchanged
+- 2026-11-17 b77: refined with gVisor; statement unchanged
+- 2026-11-17 b77: refined with mitmproxy; statement unchanged
