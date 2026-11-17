@@ -7,6 +7,7 @@ hubs:
   - {hub: self-improvement-stalls, role: primary}
   - {hub: misleading-scores, role: also}
 relations:
+  - {to: flat-curve-is-not-convergence, type: overlaps, why: "shared: track regressions on tasks already fixed; differs: that idea fixes early failures as a denominator and diagnoses which loop stage stalled"}
   - {to: holdout-matches-the-claim, type: overlaps, why: "shared: score beyond the set the latest round tuned on; differs: this re-scores sets tuned on in earlier rounds, not unseen ones"}
 ---
 Applied to an agent improved over a sequence of task types: re-score every earlier task set after each later stage. Evolving on a new task can erase earlier gains, most when the task types differ.
@@ -18,3 +19,4 @@ Applied to an agent improved over a sequence of task types: re-score every earli
 - 2026-11-16 b20: created from the continual harness-evolution paper; score-final-state covers turns within one run, not a harness evolved across task types
 - 2026-11-16 b23: refined with RSI-Flow; statement unchanged
 - 2026-11-16 f-b23: verifier b23 (log 2861): RSI-Flow line removed; it reran only one benchmark's failures, uncounted regressions within one task set, not forgetting across task types; moved to count-net-not-apparent-gain; statement unchanged
+- 2026-11-17 b95: overlaps relation to flat-curve-is-not-convergence added; statement unchanged

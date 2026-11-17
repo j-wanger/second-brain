@@ -83,3 +83,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-17 f-b74: verifier b74 (log 11307): memory tool line phrased generally; the cell and sign-test framing moved to the project applies file
 - 2026-11-17 b81: router-ood-gain-from-grader-cascade (evidence+) attached from the Agent-as-a-Router paper; statement unchanged
 - 2026-11-17 b86: refined with the ToolGuard repo note; statement unchanged
+- 2026-11-17 b95: train-only-experience-distiller (technique) attached from the dsh-harness-evolution repo study; statement unchanged

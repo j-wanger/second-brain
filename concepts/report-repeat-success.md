@@ -22,3 +22,4 @@ A mean success rate hides whether an agent solves the same task every time. Run 
 - 2026-11-16 b26: refined with Orchid; statement unchanged
 - 2026-11-16 b43: evidence attached from the dynamic-concurrency study; statement unchanged
 - 2026-11-17 b81: refined with Alibaba's skill-up; statement unchanged
+- 2026-11-17 b95: mean-up-all-trials-down (evidence+) attached from the dsh-harness-evolution repo study; statement unchanged

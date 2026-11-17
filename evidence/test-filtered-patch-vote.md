@@ -10,6 +10,8 @@ Select among sampled patches by keeping those with fewest regression failures, t
 - notes/items/arxiv-org-abs-2407-01489.md: rerank.py majority_voting
 - notes/items/gh-openautocoder-agentless.md: repo study: patches are parsed and unparsed with comments and docstrings stripped before the vote; ties go to the first patch, and with no reproduction pass it falls back to regression-only voting
 
+- sources/repos/IBM__Issue-Test-Localizer.md: src/patch_selection_multi.py: most regression passes first, then a reproduction test verified to fail on the clean repo, then the most frequent whitespace-normalized patch
 ## History
 - 2026-11-16 b49: created from Agentless
 - 2026-11-16 b57: Sources line from the Agentless repo study
+- 2026-11-17 b95: Sources line from the Issue-Test-Localizer repo study

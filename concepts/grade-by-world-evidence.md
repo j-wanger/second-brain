@@ -69,6 +69,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/BekirEfeoglu__proof-of-green.md: proof-of-green's stop gate reads the commands run and their real exit codes, never text the agent wrote; a gate trusting an agent-written VERIFIED line can be faked
 - sources/repos/HarminChee__WitnessGym.md: WitnessGym's agent prompt forbids claiming success from a hypothetical edit and requires the final JSON to match the repository state; the pipeline also rejects an empty diff (unmeasured)
 
+- sources/repos/Human-Agent-Society__reef.md: an agent's rules file says to judge a step by something that differs when the behaviour is right, not by exit zero or a 200, and that sandbox trials always taking the fallback branch show nothing (unmeasured)
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
 - 2026-11-15 b2: supports relation to independent-verifier turned into parent (the agent's account is the maker judging itself); statement cut to what it adds
@@ -223,3 +224,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b89: Implementations line from the proof-of-green repo note
 - 2026-11-17 f-b84: Rel(AI)Build line removed (verifier b84, log 12802): it repeats the attached governed-build-reports-passed-broken-suite plus the idea's own claim; statement unchanged
 - 2026-11-17 b94: refined with the WitnessGym repo note; statement unchanged
+- 2026-11-17 b95: refined, Implementations line from the Reef repo study

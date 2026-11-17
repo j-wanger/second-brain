@@ -23,3 +23,4 @@ Applied to a new environment with no labelled tasks: the agent invents practice 
 - 2026-11-16 b28: solver-traces-drive-heuristics (evidence+) attached; statement unchanged
 - 2026-11-16 b28: merge-lessons-keep-exact-names (technique) attached; statement unchanged
 - 2026-11-16 b28: novelty-by-tool-path-overlap (technique) attached; statement unchanged
+- 2026-11-17 b95: hint-regret-task-curriculum (technique) attached from the Reef repo study; statement unchanged

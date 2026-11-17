@@ -66,3 +66,5 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-16 b60: refined with the ReasoningBank repo study; statement unchanged
 - 2026-11-16 b64: refined with the skill-evolution mining study; skill-keep-or-cut-by-reads-and-edits (technique) attached; statement unchanged
 - 2026-11-16 b64: refined with the Cursor Memories thread; statement unchanged
+- 2026-11-17 b95: capped-skeptical-lessons (technique) attached from the dsh-harness-evolution repo study; statement unchanged
+- 2026-11-17 b95: prune-bullets-by-harm-margin (technique) attached from the Reef repo study; statement unchanged

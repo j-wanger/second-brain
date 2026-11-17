@@ -47,6 +47,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - sources/repos/EveryInc__compound-engineering-plugin.md: a run's model identity counts as verified only by a serving-side receipt, never the request parameters or the model's own text; outputs without one are labelled requested-but-unverified (unmeasured)
 - sources/repos/FailproofAI__failproofai.md: every audit run stores the exact agent-contract snapshot it judged against, so editing the contract never rewrites the basis of earlier findings (unmeasured)
 
+- sources/repos/HarnessTax__HarnessTax.github.io.md: the post concludes model evaluations should compare one model's cost and success across common harnesses, and treat harness complexity as an empirical trade-off (unmeasured)
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
 - 2026-11-16 b11: refined with Repairs for Whom; overlaps relation to select-changes-with-the-deployed-agent; statement unchanged
@@ -154,3 +155,5 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b89: Implementations line from the litellm repo note
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b93: refined, Implementations line from the failproofai repo study
+- 2026-11-17 b95: refined, Implementations line from the HarnessTax site repo
+- 2026-11-17 b95: reproduction-other-runtime-kept-apart (evidence+) attached from the dsh-harness-evolution repo study; statement unchanged

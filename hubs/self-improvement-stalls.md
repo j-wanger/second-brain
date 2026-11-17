@@ -10,6 +10,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - build-on-the-surviving-parent
 - evaluate-some-of-what-the-filter-skips
 - evolve-the-mutation-instructions
+- flat-curve-is-not-convergence
 - improve-scaffold-before-weights
 - label-each-text-with-its-role
 - localize-the-edit-site

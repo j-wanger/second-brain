@@ -86,3 +86,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-17 b75: contrasts relation to unverified-trajectories-still-teach added (SERA); statement unchanged
 - 2026-11-17 b79: refined with TestForge; test-agent-loop-beat-zero-shot (evidence+) attached; statement unchanged
 - 2026-11-17 b80: refined with the scaffold taxonomy; statement unchanged
+- 2026-11-17 b95: scoped-regression-test-tool (technique) attached from the Issue-Test-Localizer repo study; statement unchanged

@@ -18,6 +18,7 @@ When an agent has failed, been corrected, or solved a similar task before, it re
 - match-instruction-form-to-failure
 - practice-on-self-made-tasks
 - reproduce-flake-before-fixing
+- user-reactions-as-labels
 - vary-repeated-context
 - verbal-reflection-on-failure
 

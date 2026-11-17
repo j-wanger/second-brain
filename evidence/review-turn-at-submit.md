@@ -12,8 +12,10 @@ When the agent submits, intercept it once: return its own diff and a short check
 - notes/items/gh-stanford-iris-lab-meta-harness-tbench2-artifact.md: first done returns task, state and checklist
 - notes/items/gh-swe-agent-swe-agent.md: same submit bundle
 
+- sources/repos/IBM__Issue-Test-Localizer.md: tools/swe_agent_config.yaml: the first submit shows the full diff and asks to rerun the regression tests and revert edited test files
 ## History
 - 2026-11-16 b15: created from the SWE-agent review_on_submit_m study
 - 2026-11-16 b49: Sources line from SWE-agent; statement unchanged
 - 2026-11-16 b60: Sources line from the Terminal-Bench 2 artifact study; statement unchanged
 - 2026-11-16 b60: Sources line from the SWE-agent repo study; statement unchanged
+- 2026-11-17 b95: Sources line from the Issue-Test-Localizer repo study

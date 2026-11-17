@@ -15,3 +15,4 @@ An episode's success reward cannot tell a call that helped from one the run surv
 
 ## History
 - 2026-11-17 b90: created from the Skill or Skip repo; no idea covered call-level credit assignment in agent training
+- 2026-11-17 b95: weekly-credit-taught-inaction (evidence-) attached from the Reef repo study; statement unchanged

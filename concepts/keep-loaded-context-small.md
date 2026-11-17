@@ -210,3 +210,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 f-b88: verifier b88 (log 13186): ChatRepair cloze-marker line copied from below History into ## Implementations (the History copy stays, since History is append-only), stray bare 'Implementations'/'History' lines deleted; statement unchanged
 - 2026-11-17 f-b89: verifier b89 (log 13281): uncut line removed; the note never ties its short prompt to context cost, and AGENTS.md is appended in full; statement unchanged
 - 2026-11-17 f-b89: verifier b89 (log 13325): litellm whole-SKILL.md preload line marked the case to avoid; statement unchanged
+- 2026-11-17 b95: context-pressure-on-effective-limit (technique) attached from the MemTrace repo study; statement unchanged

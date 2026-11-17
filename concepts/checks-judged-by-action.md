@@ -54,6 +54,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/arxiv-org-abs-2604-03196.md: the note proposes grading reviewers by the share of their findings that led to a fix commit, per reviewer model, not by how many they write (unmeasured)
 - sources/repos/EveryInc__compound-engineering-plugin.md: a detector that cannot tell a legitimate token from a fabricated one splits its flags into confidence tiers rather than asserting; its false positives taught the adjudicating agent to skim past true ones (unmeasured)
 
+- sources/repos/IcyFeather233__Awesome-LLM-Agent-Trajectory-Analysis.md: the survey calls for judging failure-attribution methods by repair utility rather than attribution accuracy alone (position, unmeasured)
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
 - 2026-11-16 b12: refined with the secret-detection tools study; secret-scanners-mostly-false-alarms attached; statement unchanged
@@ -142,3 +143,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-17 b83: ai-review-suggestions-adopted-less (evidence+), unadopted-ai-suggestion-reasons (evidence-) and suggestion-adoption-by-closeness (technique) attached from Zhong et al.; statement unchanged
 - 2026-11-17 b83: refined with the MSR '26 code review agents study; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
+- 2026-11-17 b95: refined, Implementations line from the trajectory-analysis survey repo

@@ -15,3 +15,4 @@ A loop that edits only an agent's scaffold can gain on multi-step coding tasks y
 
 ## History
 - 2026-11-17 f-b67: created (verifier b67, log 10432): b67's store_gap said no idea covers harness self-improvement helping only on some task types, which makes the outcome new; self-improving-agent-below-base-on-reasoning moved here from cost-beside-accuracy
+- 2026-11-17 b95: harness-only-evolution-frozen-small-model (evidence+) attached from the dsh-harness-evolution repo study; statement unchanged

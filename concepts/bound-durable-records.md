@@ -25,3 +25,4 @@ A durable record of agent runs, such as a session log, stores pointers to what i
 - 2026-11-17 f-b66: refined with Machinist (verifier b66, log 10190; verifier m-b63, log 10409 and missed item): process records moved from public forge comments to a private local store, re-placed here after the merge repair removed the claim from records-outside-source-keyed-by-commit; statement unchanged
 - 2026-11-17 f-fix-b67: Machinist line removed (verifier fix-b67, logs 10993 and 11015): moving a journal to a private store says nothing about pointers or bounded excerpts; re-placed as a project applies line; statement unchanged
 - 2026-11-17 b81: output-folder-byte-cap (technique) attached from microsoft/playwright-cli; statement unchanged
+- 2026-11-17 b95: prune-index-and-expire-worktrees (technique) attached from the git-context-controller repo study; statement unchanged

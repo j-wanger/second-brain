@@ -31,6 +31,7 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - sources/repos/Bande-a-Bonnot__Boucle-framework.md: Boucle's memory ranking keeps superseded and stale entries visible to the agent, down-weighted (x0.3 and x0.7) rather than retired (the case to avoid, unmeasured)
 - sources/repos/Aider-AI__aider.md: aider keeps older copies of a file in context and labels the newest message the true contents, a label claiming precedence with both in view (the case to avoid, unmeasured)
 
+- sources/repos/Homy-Xu__MemTrace.md: recalled traces are admitted only after a state check: the recorded repository state still matches and no later correction trace supersedes them; a nearby file or symbol is not evidence (unmeasured)
 ## History
 - 2026-11-15 b1: created from MemoryAgentBench
 - 2026-11-15 b2: refined with PAHF; statement now says stale memory can be worse than none and allows replace as well as remove
@@ -59,3 +60,4 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - 2026-11-17 b81: factconsolidation-updates-fail (evidence+) attached from the MemoryAgentBench repo; statement unchanged
 - 2026-11-17 f-b87: verifier b87 (log 13130): aider's 'trust this message as the true contents' line moved here as the case to avoid from the technique mark-latest-file-copy-authoritative, which kept stale copies in view; statement unchanged
 - 2026-11-17 f-b89: verifier b89 (log 13297): Boucle line marked the case to avoid; its ranking keeps superseded entries in view, against retiring them before exposure; statement unchanged
+- 2026-11-17 b95: refined, Implementations line from the MemTrace repo study; reject-recall-on-scope-mismatch (technique) attached

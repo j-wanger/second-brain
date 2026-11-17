@@ -69,3 +69,4 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-17 b76: second line from the game-theoretic statistics survey (e-hacking); statement unchanged
 - 2026-11-17 b77: refined with confseq; statement unchanged
 - 2026-11-17 b78: peeked-interval-missed-16-percent (evidence+) attached from CELEUS; statement unchanged
+- 2026-11-17 b95: search-best-overstates-remeasured (evidence+) attached from the Reef repo study; statement unchanged

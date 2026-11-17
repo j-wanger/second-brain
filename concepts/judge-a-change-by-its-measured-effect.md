@@ -17,6 +17,7 @@ Applied to changes made for a stated purpose, such as a security fix: count one 
 - sources/repos/BoundaryML__baml.md: a release-notes prompt forbids treating a passing compile check or a noisy benchmark as proof that a crash is fixed or a release improved (unmeasured)
 - sources/repos/EveryInc__compound-engineering-plugin.md: a harness that freezes upstream output, pins a model, fixes a seed or stubs a service cannot measure a change to that variable, and reports a normal-looking null instead of an error (unmeasured)
 
+- sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: an adopted change does not make its stated cause true, and delivered text experience is not changed behaviour; judge experience by whether it changes the next round's decisions (unmeasured)
 ## History
 - 2026-11-17 f-b64: created (verifier b64, log 9911): b64's store_gap said no idea states that a change made for a motive must show its effect on a measure, which makes the outcome new; security-commits-rarely-cut-scanned-risk moved here from compare-like-windows
 - 2026-11-17 f-fix-b67: the replay-before-enabling line replaced (verifier fix-b67, log 10949): it restated the technique replay-scanner-on-labelled-history from the same note and was the note's plan for its own hook; the line now states what the paper did; statement unchanged
@@ -24,3 +25,5 @@ Applied to changes made for a stated purpose, such as a security fix: count one 
 - 2026-11-17 b82: refined with Amp's TODOs-are-done post; unmeasured-cut-reversed (evidence+) attached; statement unchanged
 - 2026-11-17 b90: refined with the BAML repo; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
+- 2026-11-17 b95: gains-without-planned-repair (evidence+) attached from the dsh-harness-evolution repo study; statement unchanged
+- 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study

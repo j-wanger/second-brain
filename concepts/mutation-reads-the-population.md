@@ -38,3 +38,4 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - 2026-11-16 m-b39: restored 1 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: b41 lane count line folded into the existing count line (+3 to +4); statement unchanged
 - 2026-11-16 b67: refined with EvoAgentX; statement unchanged
+- 2026-11-17 b95: proposer-sees-each-candidates-worst-runs (technique) attached from the Reef repo study; statement unchanged

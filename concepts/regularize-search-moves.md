@@ -26,6 +26,7 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - notes/items/arxiv-org-abs-2511-12884.md: since context files grow by accretion, give the search a mutation operator that deletes a section beside additions (unmeasured)
 - notes/items/arxiv-org-abs-2604-19821.md: JTPRO merges each draft into the best instructions with a model that never deletes a rule unless contradicted, a growing playbook (the case to avoid; unmeasured)
 
+- sources/repos/Human-Agent-Society__reef.md: the compare policy scores candidate and head on the same (task, repeat) pairs and publishes when wins minus losses, or the mean gap, exceed a set margin; floor and none are weaker gates (unmeasured)
 ## History
 - 2026-11-16 b21: created from RRSI; no idea held constraining a search's moves to keep out-of-distribution gains; hub self-improvement-stalls (noise reported as a gain)
 - 2026-11-16 b21: cost-aware-admissibility, prune-set-for-removal, annealed-edit-budget (technique) and regularized-search-gains-in-and-out, unregularized-search-overfit-evolve-set (evidence+) attached at creation
@@ -59,3 +60,6 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-17 b70: refined with Agent READMEs; statement unchanged
 - 2026-11-17 b70: refined with JTPRO; statement unchanged
 - 2026-11-17 b90: reflection-inflates-prompts and plateau-gate-off-collapsed (evidence+), reflection-cap-hurt (evidence-) attached; statement unchanged, no rewording proposed since the cap result sits inside the repo's own seed noise
+- 2026-11-17 b95: next-batch-and-family-guards (technique) attached from the dsh-harness-evolution repo study; statement unchanged
+- 2026-11-17 b95: target-repairs-no-test-gain (evidence+) attached from the dsh-harness-evolution repo study; statement unchanged
+- 2026-11-17 b95: refined, Implementations line from the Reef repo study
