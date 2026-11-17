@@ -29,7 +29,7 @@ class Doc:
     def live(self): return not self.fm.get('status') in ('dropped',) and not self.fm.get('merged_into')
     def lines(self, sec): return self.sections.get(sec, [])
     def sources(self):
-        return sorted(set(re.findall(r'notes/items/[\w.-]+\.md', '\n'.join(sum(self.sections.values(), [])))))
+        return sorted(set(re.findall(r'(?:notes/items|sources/repos)/[\w.-]+\.md', '\n'.join(sum(self.sections.values(), [])))))
 
 def load(kind):
     out, errs = {}, []
@@ -48,7 +48,7 @@ def primary_hub(d):
         if h.get('role') == 'primary': return h.get('hub')
 def also_hubs(d): return [h.get('hub') for h in d.fm.get('hubs') or [] if h.get('role') != 'primary']
 def note_text(path):
-    p = os.path.join(NOTES, path)
+    p = P(path) if path.startswith('sources/') else os.path.join(NOTES, path)  # repo study notes live in the store
     return open(p).read() if os.path.exists(p) else None
 def norm(s): return re.sub(r'\s+', ' ', re.sub(r'[*_`>]', '', s)).strip().lower()
 def agreed():
