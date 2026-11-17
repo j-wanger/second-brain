@@ -37,6 +37,8 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - notes/items/arxiv-org-abs-2608-23670.md: diffing the directly-follows graphs of a champion and a variant could show whether a change altered behaviour at all before grading (inferred, untested)
 - notes/items/arxiv-org-abs-2506-02153.md: test a cheaper model for a role apart from context changes; changing model and context together breaks attribution (unmeasured)
 - notes/items/gh-yamadashy-repomix.md: a whole-module-packed-at-start arm is the trivial baseline every context-exposure variant must beat (unmeasured)
+- notes/items/arxiv-org-abs-2604-03515.md: a source-code taxonomy of 13 coding-agent scaffolds along 12 dimensions, meant for experiments that hold the model fixed and vary one scaffold dimension at a time (no performance data)
+- notes/items/arxiv-org-abs-2605-05716.md: keep the output or answer protocol fixed in the base context, never as an ablated component, since a bundled protocol swamps attribution (the note's rule)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -141,3 +143,5 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b78: same-model-untargeted-control (technique) attached from TESTEVAL; statement unchanged
 - 2026-11-17 f-b71: verifier b71 (missed item): Implementations line from the Repomix note; statement unchanged
 - 2026-11-17 b79: irt-ablation-split-credit (evidence+) attached from Fluid Benchmarking; statement unchanged
+- 2026-11-17 b80: refined with the scaffold taxonomy; statement unchanged
+- 2026-11-17 b80: refined with the prompt-component factorial study; statement unchanged

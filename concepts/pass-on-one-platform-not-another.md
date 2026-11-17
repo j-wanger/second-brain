@@ -13,9 +13,13 @@ A pass on one platform does not show the code works on another: a wrong form can
 ## Implementations
 - notes/items/gh-nodejs-node-issues-31710.md: a raw absolute path is a valid relative URL on macOS and Linux, so path imports pass there and fail only on Windows; one repo lost four rounds to it
 - notes/items/gh-astral-sh-uv-blob-main-github-workflows-setup-dev-drive-ps1.md: a hosted runner image is a platform that changes: GitHub removed the D: drive from one Windows image and restored it a month later; the script probes for it at run time with a fallback
+- notes/items/gh-testing-library-jest-dom.md: toBeVisible under jsdom has no layout, so off-screen, zero-size or covered elements read as visible and a test can pass while a real user sees nothing
+- notes/items/gh-testing-library-user-event.md: a test firing one synthetic event passes against code that breaks in a browser; user-event fires the whole chain, and its maintainers now advise real-browser tests where possible (unmeasured)
 
 ## History
 - 2026-11-16 b46: created from Node issue 31710; no idea covered a check that passes on the development platform and fails on the target (key-pass-by-environment, a technique on bind-check-to-hash, was the nearest)
 - 2026-11-16 b63: inherited-stdin-hang-windows-only (evidence+) attached from Node issue 56537; statement unchanged
 - 2026-11-17 b77: refined with uv's setup-dev-drive script; statement unchanged
 - 2026-11-17 b78: posix-pass-hid-windows-regression (evidence+) attached from Vitest issue 11901; statement unchanged
+- 2026-11-17 b80: refined with jest-dom; statement unchanged
+- 2026-11-17 b80: refined with user-event; statement unchanged

@@ -12,6 +12,8 @@ Whether an AI tool speeds up its users is measured, not asked: randomize tasks b
 
 ## Implementations
 - notes/items/arxiv-org-abs-2507-09089.md: METR randomized 246 issues between AI-allowed and AI-disallowed for 16 experienced maintainers; the measured slowdown contradicted developers' forecasts and their beliefs afterwards
+- notes/items/arxiv-org-abs-2602-14690.md: a census of 2,853 repositories finds context files in 90.6%, but measures presence, not effect; adoption shows what is cheap to write, not what helps (the note's reading)
 
 ## History
 - 2026-11-16 b62: created from METR's early-2025 developer RCT; no idea covered judging an AI tool's value by measurement rather than user perception
+- 2026-11-17 b80: refined with the agent-configuration census; statement unchanged

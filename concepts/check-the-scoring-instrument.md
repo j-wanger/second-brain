@@ -39,6 +39,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/gh-mskelton-eslint-plugin-playwright.md: autofixing agent output before grading would grade the fix, not the agent's work; the linter keeps meaning-changing fixes as suggestions (unmeasured)
 - notes/items/gh-testsmells-testsmelldetector.md: tsDetect's thresholds were tuned on Java projects; copying them imports another corpus's tuning, so chosen thresholds are labelled as chosen (unmeasured)
 - notes/items/arxiv-org-abs-2503-14499.md: the METR time horizon paper's statistics code asserts weights sum to 1 and bootstrap levels nest, after a comment that bootstrap code is notorious for being buggy (unmeasured)
+- notes/items/arxiv-org-abs-2601-10343.md: a commit fixing trajectories matched to the wrong checklist landed after the paper was published (the case to avoid)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -199,3 +200,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b78: shuffler-ran-first-test-first (evidence+) attached from Node PR 61747; statement unchanged
 - 2026-11-17 b79: refined with the METR time horizon paper; statement unchanged
 - 2026-11-17 b79: unpaginated-fetch-truncated-threads (evidence+) attached from the AIDev dataset paper; statement unchanged
+- 2026-11-17 b80: refined with OctoBench; statement unchanged

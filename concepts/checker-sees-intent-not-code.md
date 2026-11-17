@@ -47,6 +47,7 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/arxiv-org-abs-2402-09745.md: a wait oracle that asserts the final values seen in one recording run of the current implementation can encode current behaviour as expected (unmeasured)
 - notes/items/arxiv-org-abs-2503-14713.md: TestForge filters generated tests that fail on the real code before scoring, which assumes the code is correct; the authors admit the oracle problem (the case to avoid)
 - notes/items/arxiv-org-abs-2508-00408.md: ULT counts a generated test correct when it passes on the original function, so the code under test is its own oracle (the case to avoid)
+- notes/items/arxiv-org-abs-2602-05892.md: for a test writer barred from the implementation, any read inside the implementation paths has a precision target of zero, a probe beside isolation evidence (proposed)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -110,3 +111,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-17 b79: refined with TestForge; statement unchanged
 - 2026-11-17 b79: refined with the ULT benchmark paper; statement unchanged
 - 2026-11-17 b79: requirement-oracles-leaned-to-intent (evidence+) and score-oracle-against-intent-and-code (technique) attached from the business-requirements oracle pilot; statement unchanged
+- 2026-11-17 b80: refined with ContextBench; statement unchanged

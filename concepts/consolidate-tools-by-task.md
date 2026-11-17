@@ -19,6 +19,7 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - notes/items/gh-microsoft-playwright-mcp.md: only core tools are exposed by default, capability groups are added by flag, and skill-only tools are hidden from the protocol surface (unmeasured)
 - notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: Claude Code keeps a small tool set and prunes it often, deleting tools and trying new ones (unmeasured)
 - notes/items/gh-chromedevtools-chrome-devtools-mcp.md: the authors added a --slim flag exposing a reduced tool set with plain-text output beside about 20 tool files, which suggests the full set crowds agent context (inferred)
+- notes/items/arxiv-org-abs-2604-03515.md: the 13 scaffolds register 0 to 37 tools, but every autonomous agent covers the same four capability categories: read, search, edit, execute
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post as a child of tool-interface-is-context
@@ -28,3 +29,4 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - 2026-11-16 b60: refined with Playwright MCP; statement unchanged
 - 2026-11-16 b61: refined with the Pragmatic Engineer interview on building Claude Code; statement unchanged
 - 2026-11-17 b79: refined with chrome-devtools-mcp; statement unchanged
+- 2026-11-17 b80: refined with the scaffold taxonomy; statement unchanged

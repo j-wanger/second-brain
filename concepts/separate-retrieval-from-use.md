@@ -23,6 +23,7 @@ When an agent fails, check first whether it found the needed information and the
 - notes/items/arxiv-org-abs-2611-03223.md: attribute each post-compaction violation to its source: the agent breaks the rule anyway, compaction deleted or weakened it, or it survived and was ignored; each needs a different fix
 - notes/items/arxiv-org-abs-2607-17598.md: one harness's null was explained only by reading trajectories; log which on-request files each run opened, since a null from never-opened material differs from one from used material (inferred)
 - notes/items/gh-xiaowu0162-longmemeval.md: the LongMemEval repo scores recall_any@k, recall_all@k and NDCG@k against planted evidence ids deterministically, apart from the judged answer; abstention questions are skipped for retrieval
+- notes/items/arxiv-org-abs-2602-05892.md: ContextBench scores retrieved code regions against expert gold context apart from Pass@k, since an agent can pass by trial and error or fail despite reading the right code
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -82,3 +83,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-17 b69: refined with the LongMemEval repo; statement unchanged
 - 2026-11-17 f-b63: suggested-files-rarely-opened detached (verifier b63, log 9860): project measurement, moved to consumption; statement unchanged
 - 2026-11-17 b74: failed-runs-still-touched-gold-file attached as evidence+ from the trajectory study (2511.00197); statement unchanged
+- 2026-11-17 b80: refined with ContextBench; statement unchanged

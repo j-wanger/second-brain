@@ -37,6 +37,7 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - notes/items/gh-jhonatanmizu-snuts-js.md: smell counts stay a logged column and get no weight as a gate or fitness term until a run shows they relate to mutant kills or false failures (unmeasured)
 - notes/items/gh-testsmells-testsmelldetector.md: smell counts kept a reported metric beside mutants caught; as fitness, Assertion Roulette would likely push agents to add assert messages rather than more assertions (inferred, unmeasured)
 - notes/items/arxiv-org-abs-2607-12068.md: assertion strength and edge-case variety have no shown link to fault detection, so optimizing them would reward literal-stuffing; keep them as diagnostics (unmeasured)
+- notes/items/arxiv-org-abs-2602-05892.md: do not use retrieval scores as fitness; recall tracks success only loosely and the gold set is not minimal, so optimising precision could punish useful exploration (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper; no idea covered optimizing against the detector; monitor-pressure-hides-hacks and cot-monitor-recall attached
@@ -76,3 +77,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-17 b71: refined with tsDetect; statement unchanged
 - 2026-11-17 b73: refined with the agent-versus-human test quality paper; statement unchanged
 - 2026-11-17 f-b71: verifier b71 (log 11023) and m-b71 (log 11513): eslint-plugin-playwright line moved here from gate-only-when-checks-pay, with its reason restored; statement unchanged
+- 2026-11-17 b80: refined with ContextBench; statement unchanged

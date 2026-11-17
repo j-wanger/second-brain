@@ -50,6 +50,8 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/arxiv-org-abs-2609-17959.md: no failure report within a test budget does not mean no failure, and a property that never triggered should not count as coverage (the note's reading, unmeasured)
 - notes/items/gh-zju-aces-ise-chatunitest.md: a timeout is counted as success per a comment in the code, which hides hangs; record it as its own outcome (the case to avoid)
 - notes/items/gh-microsoft-vscode-blob-main-src-vs-base-node-pfs-ts.md: VS Code starts the background delete without awaiting it and swallows its errors, so a leaked tree is never reported, and its tests check only that the original path is gone (the case to avoid)
+- notes/items/gh-dequelabs-axe-core.md: axe-core checks return true, false or undefined; undefined becomes 'incomplete' and goes to a person instead of being guessed, to keep false positives out (unmeasured)
+- notes/items/gh-marabesi-smelly-test.md: the smelly-test CLI always exits 0, even on errors, so it cannot serve as a gate without a wrapper (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -161,3 +163,5 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 b74: blind-checker-verdict-contract (technique) attached from claude-code-lean-agents; statement unchanged
 - 2026-11-17 b75: evidence attached from SpecGuard; statement unchanged
 - 2026-11-17 b77: refined with VS Code pfs.rimraf; statement unchanged
+- 2026-11-17 b80: refined with axe-core; statement unchanged
+- 2026-11-17 b80: refined with smelly-test; statement unchanged

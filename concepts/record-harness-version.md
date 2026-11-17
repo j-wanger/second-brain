@@ -43,6 +43,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/gist-github-com-flamerix-ai-c3905705cc4205e5de3011fa2e74efce.md: text the harness injects, such as a post-compaction progress line, is a context element nobody wrote; list it in the run manifest or turn it off so a variant's score is not confounded (unmeasured)
 - notes/items/harborframework-com-docs-trajectory-format.md: pin one version of a fast-moving run-record format; eight versions in about seven months, one breaking, means drift (unmeasured)
 - notes/items/swebench-com-bash-only-html.md: a leaderboard runs every model in one fixed minimal harness (one bash tool, fixed prompt, same caps and images) so scores compare models rather than harnesses
+- notes/items/anthropic-com-research-code-execution-with-mcp.md: record in each run's manifest whether code mode, tool calls through scripts, was on, so results stay comparable (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -143,3 +144,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b78: refined with Harbor's ATIF; statement unchanged
 - 2026-11-17 b78: refined with the SWE-bench Bash Only board; statement unchanged
 - 2026-11-17 f-b73: verifier b73 (log 11234): Lynch line removed; an opinion that harnesses lag models says nothing about recording harness versions
+- 2026-11-17 b80: refined with the code-execution-with-MCP post; statement unchanged

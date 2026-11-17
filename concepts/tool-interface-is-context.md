@@ -30,6 +30,7 @@ A tool's name, description, parameters, output and error text are context the ag
 Implementations
 - notes/items/arxiv-org-abs-2606-15376.md: the authors attribute a tool-table gain to the list acting as a checklist, a tool's name (list_service_ports) suggesting a check the agent would not otherwise make (unmeasured attribution)
 - notes/items/gh-chromedevtools-chrome-devtools-mcp.md: Chrome DevTools MCP's design principles: token-optimized summaries instead of raw JSON, small composable tools, actionable errors, and file paths for heavy assets (unmeasured)
+- notes/items/arxiv-org-abs-2602-20426.md: Trace-Free+ targets descriptions written for humans (vague scope, unstated parameter formats, unnamed upstream dependencies), whose failures grow as more similar tools sit in context
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -55,3 +56,4 @@ Implementations
 - 2026-11-17 b75: refined with CoAgent; statement unchanged
 - 2026-11-17 b75: evidence attached from the SERA paper; statement unchanged
 - 2026-11-17 b79: refined with chrome-devtools-mcp; address-elements-by-snapshot-uid and events-bucketed-per-navigation (technique) attached; statement unchanged
+- 2026-11-17 b80: refined with Trace-Free+; statement unchanged

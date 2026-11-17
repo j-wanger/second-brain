@@ -9,7 +9,9 @@ Re-inject the full rule block after context compaction, and append it to every s
 ## Sources
 - notes/items/gh-jisuzzzz-haechi.md: hooks/claude/register.ts
 - notes/items/gh-obra-superpowers.md: the pi port re-injects the bootstrap skill after a compaction event; no sub-agent step stated
+- notes/items/arxiv-org-abs-2604-03515.md: Codex CLI reinjects the initial context at a fixed position after compaction; no sub-agent step stated
 
 ## History
 - 2026-11-16 b45: created from the haechi study
 - 2026-11-16 b57: Sources line from Superpowers
+- 2026-11-17 b80: Sources line from the scaffold taxonomy

@@ -53,6 +53,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/gh-mdalexandre-claude-code-lean-agents.md: subagents for bounded jobs drop the inherited project rules file, skills list and tool-server instructions, which are resent every turn; the author frames it as cost, not quality (unmeasured for quality)
 - notes/items/arxiv-org-abs-2506-02049.md: EvoGit's mutating agent sees only the task, file tree, one marked 64-128 line edit window with about 200 lines around it, and linter output, with no memory (unmeasured)
 - notes/items/arxiv-org-abs-2605-20251.md: ProcCtrlBench names Oversized Rules (a big static prompt prefix) and Ghost Context (large stale segments that persist rarely referenced) as process defects detected from logs
+- notes/items/arxiv-org-abs-2604-03515.md: compaction strategies split into prevention, bounding context structurally (per-node message scoping, round caps, single-turn calls), and cure, summarizing at a token threshold (no performance data)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -175,3 +176,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b75: evidence attached from the agent-trace automata paper; statement unchanged
 - 2026-11-17 b76: refined with EvoGit; statement unchanged
 - 2026-11-17 b76: refined with ProcCtrlBench; statement unchanged
+- 2026-11-17 b80: refined with the scaffold taxonomy; statement unchanged
