@@ -21,6 +21,7 @@ When a model call does work that code, or idle time before the question, could d
 - fan-out-only-for-separable-work
 - retry-only-on-the-cause
 - same-model-swarms-fail-together
+- stable-prefix-for-cache
 
 ## History
 - 2026-11-16 s2: created in hub review v2, signed off

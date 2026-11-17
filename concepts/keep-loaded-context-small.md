@@ -46,6 +46,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: the worst context failures, in order, are wrong information, missing information, then noise (unmeasured)
 - notes/items/gh-microsoft-playwright-mcp.md: the maintainers tell coding agents to prefer a CLI plus skills over the MCP server, since tool schemas and full page trees crowd the context (unmeasured)
 - notes/items/gh-parcadei-continuous-claude.md: a hook injects a ranked critical and recommended skill list on every prompt, untested (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2610-31715.md: census of 22,854 popular repos: the median root instruction set is 818 words, p90 3,010 (prevalence and size, not effect)
+- notes/items/anthropic-com-research-components-of-agent-memory.md: the post's keep-injected-context-small advice rests on Claude Code docs (longer files consume more context and reduce adherence; under 200 lines per file), not on its own measurement (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -150,3 +152,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b60: refined with the HumanLayer context-engineering essays; statement unchanged
 - 2026-11-16 b60: refined with Playwright MCP; statement unchanged
 - 2026-11-16 b60: refined with Continuous Claude; statement unchanged
+- 2026-11-16 b61: refined with the AGENTS.md census (arXiv 2610.31715); statement unchanged
+- 2026-11-16 b61: refined with Anthropic's Components of Agent Memory note; statement unchanged

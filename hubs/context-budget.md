@@ -9,19 +9,23 @@ When everything the agent might need competes for a fixed context window, loadin
 ## Ideas
 - bound-durable-records
 - compaction-carries-the-next-action
+- dont-prescribe-the-investigation
 - generation-unit-size-matters
 - keep-loaded-context-small
 - knowledge-moves-between-layers
 - learn-the-context-policy
 - one-unit-per-fresh-session
 - persist-state-before-context-loss
+- pull-status-not-pushed-nudges
 - reset-context-to-break-fixation
 - scaffolding-expires-with-the-model
 - small-always-loaded-layer
+- stable-prefix-for-cache
 
 ## Also relevant
 - consolidate-tools-by-task
 - reading-is-a-stage
+- record-why-each-instruction-exists
 - tool-interface-is-context
 
 ## History

@@ -23,6 +23,7 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - +13 more like these: notes/items/arxiv-org-abs-2608-07645.md; notes/items/arxiv-org-abs-2603-02766.md (avoid); notes/items/arxiv-org-abs-2603-00520.md (inferred); notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md (leftover pytest cache named hidden tests, avoid); notes/items/arxiv-org-abs-2607-26819.md (workspace rebuilt so the fix cannot leak); notes/items/gh-gepa-ai-gepa.md (reflection invites domain facts into evolved text, inferred); notes/items/gh-stryker-mutator-mutation-testing-elements.md (mutation report kept out of agent-visible files); notes/items/arxiv-org-abs-2608-08311.md (prompt forbids benchmark lookup; trajectories audited); notes/items/gh-msr-orchard-execcritic.md (tests frozen without gold labels); notes/items/gh-r2e-gym-r2e-gym.md (issue writer sees fix and hidden tests, avoid); notes/items/arxiv-org-abs-2407-21787.md (unmeasured); notes/items/gh-infini-ai-lab-hermit.md (streaming on test questions, avoid); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md
 - notes/items/arxiv-org-abs-2604-01687.md: CoEvoSkills feeds the hidden oracle's pass/fail bit into skill evolution and stops at reward 1.0 on the verifier that then scores it (the case to avoid, inferred from the README)
 - notes/items/gh-google-research-reasoning-bank.md: lessons mined from evaluation or promotion splits would contaminate scoring, so extraction reads the training split only (unmeasured)
+- notes/items/liao-gg-blog-agents-dont-need-memory.md: if agents write docs during scored runs, later runs read earlier runs' output; the note keeps doc writing outside the scored loop (inferred)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet, with AWM as a second instance
@@ -71,3 +72,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-16 b30: few-memory-cards-did-most-harm (evidence+) attached from MemUse; statement unchanged
 - 2026-11-16 b51: refined with CoEvoSkills; statement unchanged
 - 2026-11-16 b60: refined with the ReasoningBank repo study; statement unchanged
+- 2026-11-16 b61: refined with Liao's agent-memory post; statement unchanged

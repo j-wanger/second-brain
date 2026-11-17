@@ -28,6 +28,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/anthropic-com-engineering-claude-code-best-practices.md: a fresh reviewer helps because it has not seen the reasoning, which differs from delegating to get a better answer (vendor judgement, unmeasured)
 - notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: the guide's one anti-pattern: do not file pull requests with agent code you have not reviewed yourself (unmeasured)
 - notes/items/arxiv-org-abs-2607-17937.md: a generic self-check ran parsers and spot-checks but never tested the omitted field, since it inherits the generator's incomplete requirement set; the checker needs its own copy of the obligations
+- notes/items/openai-com-index-harness-engineering.md: agents review agents in a loop until satisfied, human review is optional and merge gates are minimal (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -165,3 +166,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 f-b54: refined with Willison's agentic engineering guide (verifier b54, missed item at log 8099): lines past the first 8 are uncounted, so the cap did not block it; statement unchanged
 - 2026-11-16 f-fix-b51: dori line no longer claims the reviewer's error rate was never measured, which the note does not say (verifier fix-b51, log 8194); statement unchanged
 - 2026-11-16 b59: refined with the context-rot white-box study; statement unchanged
+- 2026-11-16 b61: refined with OpenAI's harness engineering post; statement unchanged

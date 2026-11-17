@@ -20,6 +20,7 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - notes/items/gh-yawlabs-ctxlint.md: ctxlint checks the paths and commands an agent instruction file names against the repo (unmeasured)
 - notes/items/arxiv-org-abs-2608-25202.md: keep 'what' in a living spec; mark 'how' (names, files, versions) change-scoped, as it decays (unmeasured)
 - notes/items/arxiv-org-abs-2602-20478.md: agents "trust documentation absolutely", so injected specs must be generated from or checked against the code (unmeasured)
+- notes/items/liao-gg-blog-agents-dont-need-memory.md: session memory replaced by agent-maintained Markdown docs (standing rules, a doc catalog, a code map) reviewed in git; the loop becomes consult, build, update (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from matklad's ARCHITECTURE.md as a child of note-what-the-record-lacks; adds rate of change as the test for what a hand note may hold
@@ -34,3 +35,4 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - 2026-11-16 f-b39: ctxlint line limited to what the tool does (verifier b39, log 5408): the claims-over-dates staleness view is the note author's, not ctxlint's; statement unchanged
 - 2026-11-16 b56: refined with the spec-driven development study; specs-full-of-implementation-detail attached; statement unchanged
 - 2026-11-16 b58: refined with Codified Context; doc-drift-warning-at-session-start and codified-context-usage-and-upkeep attached; statement unchanged
+- 2026-11-16 b61: refined with Liao's agent-memory post; statement unchanged

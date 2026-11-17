@@ -17,3 +17,8 @@ An instruction that conflicts with what the model was trained to do is a failure
 ## History
 - 2026-11-16 f-b53: created (verifier b53, log 7944): the b53 store_gap said no idea states why some prompt instructions fail; conflict with training is not the same claim as advice needing a check at action points, so the Implementations line there moved here
 - 2026-11-16 b60: refined with openai/skills; statement unchanged
+- notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: applied to stack choice, Claude Code was built in a stack picked to be on distribution, one the model already knows well (unmeasured)
+
+## History
+- 2026-11-16 f-b53: created (verifier b53, log 7944): the b53 store_gap said no idea states why some prompt instructions fail; conflict with training is not the same claim as advice needing a check at action points, so the Implementations line there moved here
+- 2026-11-16 b61: refined with the Pragmatic Engineer interview on building Claude Code; statement unchanged

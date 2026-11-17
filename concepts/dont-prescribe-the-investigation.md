@@ -1,0 +1,23 @@
+---
+name: Let a capable model investigate instead of prescribing its steps
+aliases: [prescribed-call ratio, simple harness over procedure]
+kind: principle
+parent: null
+hubs:
+  - {hub: context-budget, role: primary}
+relations:
+  - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: harness structure can hold a model below what it reaches alone; differs: that idea retires aids per model once their failure stops, this one says prescribed procedure underperforms free investigation for the current model"}
+  - {to: agent-search-over-memory-backend, type: supports, why: "both find the agent's own search beating a fixed retrieval design"}
+---
+Prescribing how a capable model works a problem (fixed procedures, stages, role agents) can do worse than giving it raw data and tools and letting it investigate. Constrain what it may touch and check what it returns, not its steps.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-35767.md: a coding agent CLI in the case folder with six plain rules (read only this folder, no network or installs, do not modify data, do not guess the source dataset, always write a final report, one hour maximum)
+- bound: notes/items/arxiv-org-abs-2610-35767.md: tested on read-only diagnosis with a single answer; work whose output needs independent acceptance was not tested
+- notes/items/machinelearning-apple-com-research-harness-autonomous-ml-engineering.md: a one-session harness with three small runtime tools (submission, system status, background jobs) and no tree search, subagents or memory hierarchy; the authors put the leverage in the model and its runtime, not scaffolding
+- notes/items/anthropic-com-research-components-of-agent-memory.md: applied to memory writing, prescriptive how-to rules for what to record can suppress useful notes; stating what memory is for works better
+
+## History
+- 2026-11-16 b61: created from arXiv 2610.35767; partial overlap with scaffolding-expires-with-the-model; no hub names harness structure capping a capable model
+- 2026-11-16 b61: refined with Apple's minimal ML-engineering harness paper; statement unchanged
+- 2026-11-16 b61: refined with Anthropic's Components of Agent Memory note; statement unchanged

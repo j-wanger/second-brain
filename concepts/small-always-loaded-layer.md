@@ -41,6 +41,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - notes/items/docs-continue-dev-reference-deprecated-codebase.md: Continue took embeddings retrieval that pushed snippets into the prompt out of its defaults; in agent mode the model pulls context itself with read, grep, glob and ls tools (product judgement, no published measurement)
 - notes/items/gh-hkuds-nanobot.md: only skill names and descriptions enter the prompt; the agent reads a skill file with read_file when needed (unmeasured)
 - notes/items/gh-openai-skills.md: skills load in three levels: name and description always in context, the body on trigger, references and scripts only when needed (unmeasured)
+- notes/items/openai-com-index-harness-engineering.md: one large instructions file crowded out the task, rotted and could not be checked; it was replaced by a roughly 100-line map injected at start, with deep docs in a structured tree (self-reported, no control)
+- bound: notes/items/anthropic-com-engineering-advanced-tool-use.md: rules cannot be fetched on request like tools: an agent that forgot a rule never searches for it, and search misses even plain requests; push rules by the event, through a hook or guard (inferred)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -97,3 +99,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b59: refined with Continue's deprecated @Codebase page; statement unchanged
 - 2026-11-16 b60: refined with gbrain and nanobot; per-turn-memory-pointers attached, per-turn-rule-beat-startup-file attached as evidence-; statement unchanged
 - 2026-11-16 b60: refined with openai/skills; when-to-use-in-description-only attached; statement unchanged
+- 2026-11-16 b61: refined with OpenAI's harness engineering post; statement unchanged
+- 2026-11-16 b61: bound added from Anthropic's advanced tool use post; statement unchanged

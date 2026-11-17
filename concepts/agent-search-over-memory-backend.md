@@ -1,0 +1,20 @@
+---
+name: How the agent searches can matter more than the memory store behind it
+aliases: [agent-driven retrieval, backend matters less]
+kind: principle
+parent: memory-index-retrieve-read
+hubs:
+  - {hub: memory-recall-misses, role: primary}
+relations:
+  - {to: reading-is-a-stage, type: supports, why: "both place the gain in what the agent does with the store, not in the store"}
+---
+Applied to retrieve: how the agent runs it (writing its own queries, searching until it can answer) can matter more than the store behind it: graph, vector or files. Compare designs with plain search by the same agent.
+
+## Implementations
+- notes/items/letta-com-blog-benchmarking-ai-agent-memory.md: an agent with file search it queries repeatedly, ended only by an answer tool, is reported to beat specialised memory stores on long-conversation questions; the post's claim, weakly measured
+- notes/items/letta-com-blog-benchmarking-ai-agent-memory.md: the note infers the gain comes from an iterative, agent-written query loop rather than single-shot retrieval (inferred, not separately measured)
+- notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: Claude Code's model-driven glob, grep and file reads, with no index, beat off-the-shelf retrieval over an indexed codebase by internal vibes and some internal benchmarks, at a latency and token cost (unmeasured)
+
+## History
+- 2026-11-16 b61: created from Letta's LoCoMo benchmarking post; no idea covered backend versus agent query loop
+- 2026-11-16 b61: refined with the Pragmatic Engineer interview on building Claude Code; statement unchanged

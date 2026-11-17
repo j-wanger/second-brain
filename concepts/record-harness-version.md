@@ -28,6 +28,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/arxiv-org-abs-2608-26218.md: holds weights, tasks, window, tools and evaluator fixed and changes one checked-in harness package; "model X scores Y" is underspecified, since the solver is model plus harness
 - notes/items/arxiv-org-abs-2605-15184.md: how context is delivered, inline or as a file the agent must open, is its own variable apart from content, so a result holds only for the harness and delivery path recorded with it
 - notes/items/gh-humanlayer-12-factor-agents.md: frameworks got teams to 70-80% quality and blocked the rest until they owned the prompts, context and loop themselves (position paper, unmeasured)
+- notes/items/arxiv-org-abs-2610-35767.md: the note infers that every harness cap (steps, output tokens, timeouts) must be checked against real-run failures, not set by guess, since caps dropped answers outright (inferred)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -106,3 +107,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b54: refined with Same Model, Different Harness; harness-package-gain-tight-windows (evidence+) attached; statement unchanged
 - 2026-11-16 b58: refined with the grep-vs-vector harness paper; three findings attached; statement unchanged
 - 2026-11-16 b60: refined with 12-Factor Agents; statement unchanged
+- 2026-11-16 b61: refined with arXiv 2610.35767; statement unchanged

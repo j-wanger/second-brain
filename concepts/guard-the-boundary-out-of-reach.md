@@ -58,6 +58,8 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/gh-thoughtworks-talisman.md: git runs hooks from the common directory, so one hook installed there should cover every worktree (standard git behaviour, unverified)
 - notes/items/gh-humanlayer-12-factor-agents.md: the loop breaks for approval between choosing a risky tool and running it, in code the model does not control (unmeasured)
 - notes/items/gh-promtengineer-context-rot-lab.md: grading ran in the agent's own workspace against a fake driver the agent could edit (the case to avoid; not seen to matter at this scale)
+- notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: a commit hook stays advisory, since the agent can pass --no-verify (the case to avoid, unmeasured)
+
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
 - 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged; server-side enforcement as the positive case
@@ -167,3 +169,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 f-fix-b51: marked-section-in-shared-hook dropped (verifier fix-b51; verifier b47, log 6944): not clobbering shared hooks is not an unskippable check before an irreversible action; statement unchanged
 - 2026-11-16 b60: refined with 12-Factor Agents; statement unchanged
 - 2026-11-16 b60: refined with context-rot-lab; statement unchanged
+- 2026-11-16 b61: refined with Willison's quote of Geoffrey Huntley; statement unchanged

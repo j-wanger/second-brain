@@ -10,8 +10,10 @@ Write each check's failure message as a short order that names the exact replace
 - notes/items/gh-factory-ai-eslint-plugin.md: rule messages in the plugin and its post; no measurements reported
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: lint messages carry the fix; dependency-cruiser errors restate the layering rule, and a script summarises mutation results instead of dumping JSON (unmeasured)
 - notes/items/gh-microsoft-playwright-mcp.md: a stale element handle fails with a fixed message to capture a new snapshot, and a malformed target gets an error saying how to fix it (unmeasured)
+- notes/items/openai-com-index-harness-engineering.md: lint error messages are written as remediation instructions for the agent, so the rule reaches it exactly when it breaks it
 
 ## History
 - 2026-11-16 b36: created from Factory's lint plugin
 - 2026-11-16 b48: Sources line added from Böckeler's harness-engineering article
 - 2026-11-16 b60: Sources line from Playwright MCP; statement unchanged
+- 2026-11-16 b61: Sources line added from OpenAI's harness engineering post

@@ -31,6 +31,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/gh-mksglu-context-mode.md: context-mode's 'sandbox' is a child process with a filtered env but full network and passed-through credentials, and its HTTP blocking is a regex; output isolation, not a boundary (the case to avoid)
 - notes/items/docker-com-blog-why-microvms-the-architecture-behind-docker-sandboxes.md: one microVM per agent sandbox with its own kernel and private Docker daemon, so an agent can build containers without Docker-in-Docker or a host socket mount (vendor post, unmeasured)
 - notes/items/arxiv-org-abs-2506-08837.md: the injection design-patterns paper lists user confirmation among general practices and says it suffers from fatigue and stealthy attacks (unmeasured)
+- notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: command permissions are checked by static analysis against allowlists with project, user and company tiers, so allowlisted commands need no approval (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -84,3 +85,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 b53: refined with context-mode; statement unchanged
 - 2026-11-16 b54: refined with Docker's microVM sandboxes post; statement unchanged
 - 2026-11-16 b55: refined, Implementations line from the injection design-patterns paper
+- 2026-11-16 b61: refined with the Pragmatic Engineer interview on building Claude Code; statement unchanged

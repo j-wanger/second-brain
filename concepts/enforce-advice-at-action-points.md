@@ -58,6 +58,11 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/arxiv-org-abs-2507-11538.md: each rule moved from prompt text into a check that acts at the moment drops out of the simultaneous-instruction count that degrades adherence (inferred link; the benchmark tests keyword inclusion, not dormant rules)
 - notes/items/arxiv-org-abs-2611-03223.md: re-state hard rules verbatim right after a compaction event instead of trusting the summary to carry them (the note's inference, untested)
 - notes/items/arxiv-org-abs-2611-04367.md: the best wording of a rule did not carry across models, so must-hold rules move into hooks and guards that act the same for every model (the note's inference)
+- notes/items/openai-com-index-harness-engineering.md: when documentation falls short, the rule is promoted into code: custom linters and structural tests enforce fixed architecture layers (unmeasured)
+- notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: a rule in the always-loaded instructions file drifted, so it moved to a check that delivers it at the moment of violation, in tool output the agent must read, only when it applies
+- notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: Huntley reports compliance went to ten out of ten after the move; no run count, no baseline, no code (anecdote, unmeasured)
+- bound: notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: a check that sends work back must finish in seconds (no slow test suites in a commit hook) and must let the agent stop and report when it cannot fix the error (unmeasured)
+- notes/items/anthropic-com-engineering-advanced-tool-use.md: keep always-on posture loaded and move each rule that binds one action (push, land, post, launch) into that action's guard or launcher, which speaks again at each action and survives compaction (inferred, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -203,3 +208,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 f-m-b51: validate-examples-against-specs (technique) attached, moved from derived-knowledge-checkable-against-origin (verifier m-b51, log 8338); statement unchanged
 - 2026-11-16 b59: refined with ARCBench; statement unchanged
 - 2026-11-16 b59: refined with the AGENTS.md wording paper; statement unchanged
+- 2026-11-16 b61: refined with OpenAI's harness engineering post; statement unchanged
+- 2026-11-16 b61: refined with Willison's quote of Geoffrey Huntley; statement unchanged
+- 2026-11-16 b61: refined with Willison's quote of Geoffrey Huntley; statement unchanged
+- 2026-11-16 b61: bound added from Willison's quote of Geoffrey Huntley; statement unchanged
+- 2026-11-16 b61: refined with Anthropic's advanced tool use post; statement unchanged

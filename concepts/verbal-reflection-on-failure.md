@@ -24,6 +24,7 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: secondhand: one orchestrator per flaky test; each fresh fixer forms one hypothesis and passes a summary forward; a cheap verifier polls CI reruns for a pass streak
 - notes/items/arxiv-org-abs-2610-41433.md: the authors argue a model-written lesson should beat showing the raw record, not merely no memory, before adoption, since it costs an extra call
 - notes/items/gh-caoshiyi-eat.md: EAT: when an agent team stalls, a separate supervisor reads its transcripts, names why it stalled and changes roles, prompts or phases, barred from suggesting any solution; no ablation against fixed teams verified (unmeasured)
+- notes/items/manus-im-blog-context-engineering-for-ai-agents-lessons-from-building-manus.md: failed actions and stack traces stay in the transcript, unsummarized, so the model updates in context and does not repeat them (practitioner rule, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -51,3 +52,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-16 b53: refined with EAT; statement unchanged
 - 2026-11-16 f-b48: tianpan secondhand Kong line removed (verifier b48, log 7193): duplicate of the Kong instance; statement unchanged
 - 2026-11-16 f-b52: failure-memory-arms-on-retry (evidence-) attached, moved from raw-value-summary-key (verifier b52, log 7864); statement unchanged
+- 2026-11-16 b61: refined with Manus's context-engineering post; statement unchanged

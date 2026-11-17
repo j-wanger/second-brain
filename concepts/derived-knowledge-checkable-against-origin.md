@@ -25,6 +25,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - notes/items/gh-re-cinq-shift-log.md: attaches the agent conversation that produced each commit to that commit as git notes, shared through normal push and pull
 - notes/items/arxiv-org-abs-2608-25202.md: names two drifts between spec and code, implementation drift while building and spec decay after later changes; a consistency check finds the disagreement but cannot say which side is wrong (unmeasured)
 - notes/items/gh-garrytan-gbrain.md: skill routing reads each skill's frontmatter triggers; the resolver table is only a readable copy, not the routing source (unmeasured)
+- notes/items/gh-tigerless-labs-agent-memory.md: memory lives as one Markdown file per item; the full-text index is a cache, and a test pins that deleting and rebuilding it works
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -72,3 +73,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 f-b54: mirrored-detector-thresholds-drifted (evidence+) attached, split from committed-copies-drifted (verifier b54, log 8149); statement unchanged
 - 2026-11-16 f-m-b51: validate-examples-against-specs moved to enforce-advice-at-action-points (verifier m-b51, logs 8338, 8342): the m-b51 reading that the examples derive from the specs is not in the source; statement unchanged
 - 2026-11-16 b60: refined with gbrain; summary-over-append-only-timeline attached; statement unchanged
+- 2026-11-16 b61: refined with tigerless-labs/agent-memory; statement unchanged
