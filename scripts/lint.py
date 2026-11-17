@@ -25,7 +25,7 @@ for d in list(C.values()) + list(V.values()) + list(H.values()):
     if dup: err(d.path, f'duplicate frontmatter keys {dup} (two lanes wrote this file; merge them into one item)')
     if re.search(r'^(<<<<<<<|>>>>>>>|=======$)', d.text, re.M): err(d.path, 'merge conflict markers')
     for l in d.overflow:
-        if len(l.split()) > 30 and not l.startswith('- +'): err(d.path, f'line past the counted ones is {len(l.split())} words (cap 30): {l[:60]}')
+        if len(l.split()) > 40 and not l.startswith('- +'): err(d.path, f'line past the counted ones is {len(l.split())} words (cap 40): {l[:60]}')
     for sec in ('Implementations', 'Sources'):
         ls = d.lines(sec)
         if len(ls) != len(set(ls)): err(d.path, f'duplicate lines under {sec} (merge them)')

@@ -13,17 +13,17 @@ relations:
 Text a tool returns states its own limits: a cap, a partial page, an estimate, which namespace an ID belongs to. Agents and model verifiers repeat whatever scope or certainty the text claims, even when the tool computed correctly.
 
 ## Implementations
-- notes/items/arxiv-org-abs-2610-32110.md: in one retrieval system every tool computed the right answer while its formatter claimed a full-text search over a capped one, a capped page as the total, and an unlabelled estimate as exact
-- notes/items/arxiv-org-abs-2610-32110.md: a verifier is only as good as the text it is given; adding one does not fix misleading tool output (the paper's claim, from the fixed-answer test)
-- notes/items/arxiv-org-abs-2610-36114.md: agent frameworks truncate tool output silently by position: one keeps the first 500 characters, another removes the middle over 20k (unmeasured survey; the case to avoid)
-- notes/items/gh-antfu-dev-container.md: a blocked request returns a stable code, a reason, a fix and whether the fix is host-side, so the agent knows what it cannot fix itself (unmeasured)
-- notes/items/gh-swe-agent-mini-swe-agent.md: output over 10,000 characters is cut to its first and last 5,000 with a warning naming head, sed or grep (unmeasured)
-- notes/items/docs-claude-com-en-docs-claude-code-memory.md: on-demand instruction files over a character cap are cut with a note telling the agent to read the rest (unmeasured)
-- notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md: a search tool truncates before summarizing, so its reported total never exceeds the cap (the case to avoid)
-- +2 more like these: notes/items/gh-letta-ai-letta-code.md (capped reflection input); notes/items/gh-gitleaks-gitleaks-issues-2218.md (diff-limited check, inferred)
-- notes/items/gh-electric-dragon-80000v-pi-cowboy.md: the note proposes naming environment-dependent tests by suffix so a partial test run prints what it skipped; only CI closes the gap (inferred)
-- notes/items/arxiv-org-abs-2510-18270.md: TestPrune: report a narrow selected pass as "impact tests passed", never "tests pass"; CI and the reviewer stay the gate (unmeasured)
 
+- notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md: a search tool truncates before summarizing, so its reported total never exceeds the cap (the case to avoid)
+- notes/items/docs-claude-com-en-docs-claude-code-memory.md: on-demand instruction files over a character cap are cut with a note telling the agent to read the rest (unmeasured)
+- notes/items/gh-swe-agent-mini-swe-agent.md: output over 10,000 characters is cut to its first and last 5,000 with a warning naming head, sed or grep (unmeasured)
+- notes/items/arxiv-org-abs-2510-18270.md: TestPrune: report a narrow selected pass as "impact tests passed", never "tests pass"; CI and the reviewer stay the gate (unmeasured)
+- notes/items/gh-electric-dragon-80000v-pi-cowboy.md: the note proposes naming environment-dependent tests by suffix so a partial test run prints what it skipped; only CI closes the gap (inferred)
+- notes/items/arxiv-org-abs-2610-36114.md: agent frameworks truncate tool output silently by position: one keeps the first 500 characters, another removes the middle over 20k (unmeasured survey; the case to avoid)
+- notes/items/arxiv-org-abs-2610-32110.md: a verifier is only as good as the text it is given; adding one does not fix misleading tool output (the paper's claim, from the fixed-answer test)
+- notes/items/gh-antfu-dev-container.md: a blocked request returns a stable code, a reason, a fix and whether the fix is host-side, so the agent knows what it cannot fix itself (unmeasured)
+- notes/items/arxiv-org-abs-2610-32110.md: in one retrieval system every tool computed the right answer while its formatter claimed a full-text search over a capped one, a capped page as the total, and an unlabelled estimate as exact
+- +2 more like these: notes/items/gh-letta-ai-letta-code.md (capped reflection input); notes/items/gh-gitleaks-gitleaks-issues-2218.md (diff-limited check, inferred)
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
 - 2026-11-16 b19: refined with the tool-output delivery-loss paper; statement unchanged

@@ -11,17 +11,17 @@ relations:
 Applied to a model judge: it cites evidence with each claim (verbatim quotes or evidence IDs), code confirms each citation exists and is admissible, and verdicts code can compute (such as ordering) come from code.
 
 ## Implementations
-- notes/items/arxiv-org-abs-2606-13174.md: TellOnce validate_facts rejects a judgment whose quotes are not in the cited event; resolve computes "statement before first action" from event sequence numbers
-- notes/items/arxiv-org-abs-2607-27080.md: MemSecBench gives the judge a per-checkpoint evidence pack; it may cite only admissible evidence IDs, and code gates admissibility, ordering and completeness
-- notes/items/arxiv-org-abs-2610-12289.md: TestHelix's reviewer, blind to repairs, must cite the task text or a repo line for every blocking finding, and the host checks the citations; an uncited finding is only a suggestion
+
 - notes/items/arxiv-org-abs-2607-26819.md: RepoComplianceBench runs a mechanical pass first, then an LLM judge with per-rule rubrics whose answers cite trajectory evidence and fail closed
-- notes/items/gh-umputun-revmux.md: revmux overwrites finding ids and sources in code; synthesis must cite merged ids, and an unknown or double-claimed id is a hard error (unmeasured)
-- notes/items/neurips-cc-virtual-2026-172912.md: check results fed into a judge prompt may anchor it on green, so they are stated as fixed facts and the judge is pointed at what checks cannot read (untested inference)
+- notes/items/arxiv-org-abs-2607-27080.md: MemSecBench gives the judge a per-checkpoint evidence pack; it may cite only admissible evidence IDs, and code gates admissibility, ordering and completeness
+- notes/items/arxiv-org-abs-2606-13174.md: TellOnce validate_facts rejects a judgment whose quotes are not in the cited event; resolve computes "statement before first action" from event sequence numbers
 - notes/items/arxiv-org-abs-2603-03800.md: a model labels 24 trace features through a forced tool call with a quote per feature; no code check of quotes is described
-- +8 more like these: notes/items/arxiv-org-abs-2609-11028.md (labels, not verdicts); notes/items/gh-meridianlabs-ai-inspect-scout.md, notes/items/gh-metr-inspect-agents.md; notes/items/gh-transluceai-docent.md (unfound spans cut); notes/items/gh-saphan-ai-proven.md; notes/items/gh-google-research-harness2.md; notes/items/arxiv-org-abs-2606-07682.md (unfound quotes rejected); notes/items/arxiv-org-abs-2610-07757.md (quotes grounded)
 - notes/items/arxiv-org-abs-2607-03100.md: fail and warning verdicts must cite evidence_refs paths, and a resolver in code downgrades any that do not resolve; resolving checks form only
 - notes/items/arxiv-org-abs-2607-03100.md: against an earlier pipeline differing in several parts, fail precision rose 23.5% to 41.4% and recall fell 72.7% to 38.7% (descriptive, context only)
-
+- notes/items/gh-umputun-revmux.md: revmux overwrites finding ids and sources in code; synthesis must cite merged ids, and an unknown or double-claimed id is a hard error (unmeasured)
+- notes/items/arxiv-org-abs-2610-12289.md: TestHelix's reviewer, blind to repairs, must cite the task text or a repo line for every blocking finding, and the host checks the citations; an uncited finding is only a suggestion
+- notes/items/neurips-cc-virtual-2026-172912.md: check results fed into a judge prompt may anchor it on green, so they are stated as fixed facts and the judge is pointed at what checks cannot read (untested inference)
+- +8 more like these: notes/items/arxiv-org-abs-2609-11028.md (labels, not verdicts); notes/items/gh-meridianlabs-ai-inspect-scout.md, notes/items/gh-metr-inspect-agents.md; notes/items/gh-transluceai-docent.md (unfound spans cut); notes/items/gh-saphan-ai-proven.md; notes/items/gh-google-research-harness2.md; notes/items/arxiv-org-abs-2606-07682.md (unfound quotes rejected); notes/items/arxiv-org-abs-2610-07757.md (quotes grounded)
 ## History
 - 2026-11-15 b3: created from TellOnce as a child of derived-knowledge-checkable-against-origin
 - 2026-11-15 b3: refined with MemSecBench; widened from quotes to any checkable citation (evidence IDs) plus an admissibility gate; name changed from quote to cite

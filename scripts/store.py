@@ -26,7 +26,8 @@ class Doc:
         # "+N more" summary lines list other sources and never count either.
         cnt = lambda ls: [l for l in ls if l.startswith('- +')]
         own = lambda ls: [l for l in ls if not l.startswith('- +')]
-        self.overflow = own(self.lines('Implementations'))[8:] + own(self.lines('Sources'))[6:] + cnt(self.lines('Implementations')) + cnt(self.lines('Sources'))
+        im, so = self.lines('Implementations'), self.lines('Sources')
+        self.overflow = im[8:] + so[6:] + cnt(im[:8]) + cnt(so[:6])  # counted: the first 8 / 6 by position, minus summary lines
         self.body_words = len(body.split('## History')[0].split()) - sum(len(l.split()) for l in self.overflow)
     @property
     def live(self): return not self.fm.get('status') in ('dropped',) and not self.fm.get('merged_into')

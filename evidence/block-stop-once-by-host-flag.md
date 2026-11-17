@@ -7,17 +7,17 @@ attached_to:
 Every stop check passes while the host's stop-hook-active flag is set, so a stop block fires once and the agent's second stop goes through.
 
 ## Sources
-- notes/items/gh-carlrannaberg-claudekit.md: base hook class in one toolkit; read, not run
-- notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md: with the flag set, the wrapper still runs the checks but exits 0 whatever the result, so the agent gets exactly one forced retry
-- notes/items/gh-mictx-spec-harness.md: hooks/claude_stop_guard.py (30 s timeout) blocks only on unfinished tasks or an open decision; read, not run
-- notes/items/gh-bekirefeoglu-proof-of-green.md: blocks once, so an agent that cannot get green can finish by saying why; the note: a nudge, not proof, since a second stop leaves untested code
-- notes/items/gh-cyrusagents-cyrus.md: buildStopHook blocks the first stop on a dirty tree or unpushed commits with a reason; stop_hook_active lets the second through
-- notes/items/gh-mykytastel-repopilot.md: the stop hook reviews since a session baseline, blocks only for weakening signals, passes once the flag is set, and raises each signal once per session
-- notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: a Stop hook checks changed, staged and untracked files and returns failures with exit 2; a stop_hook_active guard allows one corrective attempt
-- notes/items/gh-cyrusagents-cyrus.md: buildStopHook blocks the first stop on a dirty tree or unpushed commits with a reason
-- notes/items/gh-mykytastel-repopilot.md: the stop hook reviews since a session baseline, blocks only for weakening signals and raises each signal once per session
-- notes/items/gh-anthropics-claude-plugins-official.md: hookify's blocking stop rules have no stop_hook_active check, so they can loop (the case to avoid)
 
+- notes/items/gh-carlrannaberg-claudekit.md: base hook class in one toolkit; read, not run
+- notes/items/gh-cyrusagents-cyrus.md: buildStopHook blocks the first stop on a dirty tree or unpushed commits with a reason
+- notes/items/gh-mictx-spec-harness.md: hooks/claude_stop_guard.py (30 s timeout) blocks only on unfinished tasks or an open decision; read, not run
+- notes/items/gh-anthropics-claude-plugins-official.md: hookify's blocking stop rules have no stop_hook_active check, so they can loop (the case to avoid)
+- notes/items/gh-cyrusagents-cyrus.md: buildStopHook blocks the first stop on a dirty tree or unpushed commits with a reason; stop_hook_active lets the second through
+- notes/items/gh-mykytastel-repopilot.md: the stop hook reviews since a session baseline, blocks only for weakening signals and raises each signal once per session
+- notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: a Stop hook checks changed, staged and untracked files and returns failures with exit 2; a stop_hook_active guard allows one corrective attempt
+- notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md: with the flag set, the wrapper still runs the checks but exits 0 whatever the result, so the agent gets exactly one forced retry
+- notes/items/gh-mykytastel-repopilot.md: the stop hook reviews since a session baseline, blocks only for weakening signals, passes once the flag is set, and raises each signal once per session
+- notes/items/gh-bekirefeoglu-proof-of-green.md: blocks once, so an agent that cannot get green can finish by saying why; the note: a nudge, not proof, since a second stop leaves untested code
 ## History
 - 2026-11-16 b14: created from claudekit
 - 2026-11-16 b37: Sources line from spec-harness
