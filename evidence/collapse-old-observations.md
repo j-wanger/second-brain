@@ -4,10 +4,12 @@ kind: technique
 attached_to:
   - {to: keep-loaded-context-small, as: technique}
 ---
-Replace every tool observation older than the last five with a one-line stub saying how many lines were omitted, always keeping the first observation, the task.
+Replace every tool observation older than the last few turns with a one-line stub saying how many lines were omitted, always keeping the task and every reasoning and action message.
 
 ## Sources
 - notes/items/arxiv-org-abs-2405-15793.md: history_processors.py DefaultHistoryProcessor
+- notes/items/arxiv-org-abs-2508-21433.md: SWE-agent LastNObservations, about 50 deterministic lines; M=10 chosen by ablation
 
 ## History
 - 2026-11-16 b49: created from SWE-agent
+- 2026-11-16 m-b47: merged mask-old-observations (b50), the same SWE-agent observation-masking technique seen from a second paper; statement widened from 'last five' to cover both window sizes

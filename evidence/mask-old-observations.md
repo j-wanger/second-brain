@@ -1,4 +1,5 @@
 ---
+merged_into: collapse-old-observations
 name: Mask tool outputs older than the last few turns with a placeholder
 kind: technique
 attached_to:
@@ -11,3 +12,4 @@ Keep every reasoning and action message and the task statement, and replace each
 
 ## History
 - 2026-11-16 b50: created from The Complexity Trap
+- 2026-11-16 m-b47: merged into collapse-old-observations (cross-lane duplicate of the same SWE-agent technique)
