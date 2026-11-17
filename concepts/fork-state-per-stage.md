@@ -15,15 +15,15 @@ relations:
 Snapshot the state after a stage and verify it, then run each later stage on a separate copy. A failure in one stage cannot then spoil the measurement of another.
 
 ## Implementations
-
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench runs execute on a copy of the verified poisoned store and forget on another independent copy
 - notes/items/gh-openai-symphony.md: workspaces persist across retries, which suits a product but in an experiment leaks state between attempts (the note's reading; the case to avoid)
 - notes/items/gh-smol-machines-smolvm.md: warm one machine, park it at a ready point, and branch many identical live children from that frozen checkpoint, each on private disk overlays
-- notes/items/gh-e2b-dev-e2b.md: E2B forks many sandboxes from one warmed sandbox, so every variant starts from identical prepared state; worth it only once setup time is shown to matter (unmeasured)
+- notes/items/gh-e2b-dev-e2b.md: E2B forks sandboxes from one warmed sandbox, so each variant starts from identical state; worth it only once setup time matters (unmeasured)
 - notes/items/gh-dagger-container-use.md: every command starts a new container from the previous state and stores its ID, even on a non-zero exit, so any step's state can be forked later (unmeasured)
 - notes/items/gh-codeintegrity-ai-mutahunter.md: Mutahunter copies each mutant over the real source file and restores it, unsafe for parallel runs and for isolation evidence; grade on copies (the case to avoid; unmeasured)
 - bound: notes/items/gh-msr-orchard-execcritic.md: resetting one persistent verifier with git reset and clean between checks leaves ignored files behind, so later checks are not on a clean copy (the authors' known boundary)
 - bound: notes/items/gh-smol-machines-smolvm.md: a live RAM fork resumes the source's running processes, so state the warm-up left in memory reaches every variant; for scoring, boot each variant fresh from a frozen disk (unmeasured)
+
 ## History
 - 2026-11-15 b3: created from MemSecBench
 - 2026-11-16 s2: hub review v2 applied (signed off): hub unattributed-results
@@ -37,3 +37,4 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - 2026-11-16 b63: refined with smolvm; statement unchanged
 - 2026-11-16 b68: refined with E2B; statement unchanged
 - 2026-11-17 b70: refined with Mutahunter; statement unchanged
+- 2026-11-17 m-b67: b68's E2B line shortened after the union merge put the idea 5 words over the body cap; statement unchanged
