@@ -1,0 +1,63 @@
+{
+ "source": "sources/repos/OpenHands__critic-rubrics.md",
+ "in_scope": true,
+ "summary": "Study of OpenHands critic-rubrics, an LLM-as-judge library that annotates agent trajectories against typed rubrics via a forced function call to supervise a rubric-trained critic model.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Compile a judge rubric into one forced function-call tool: each feature becomes required typed fields (boolean or enum label plus a short rationale of at most 25 words).",
+   "quote": "rationale_description: str = \"Brief evidence/quote (<=25 words) explaining why.\"",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "judge-per-dimension-with-insufficient-label",
+    "evidence-fields-gate-before-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before an LLM judges a trajectory, flatten it: render tool calls as text, turn tool results into user messages prefixed with the tool name, wrap the original system prompt and tools, and tag the last messages.",
+   "quote": "tool role messages: convert to user, prefix with \"EXECUTION RESULT of [name]:\\n\", keep original content",
+   "limits": null,
+   "candidates": [
+    "four-phase-memory-render",
+    "judge-without-agent-prose-missed-less",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge agent trajectories against a fixed failure taxonomy (loop behavior, scope creep, insufficient testing) that separates external infrastructure faults from agent-caused ones, with evidence-required, conservative defaults: when uncertain, mark false.",
+   "quote": "Conservative Defaults: When uncertain, mark FALSE and briefly explain why.",
+   "limits": null,
+   "candidates": [
+    "judge-per-dimension-with-insufficient-label",
+    "quote-bound-judgment",
+    "typed-failure-classes-to-reflector",
+    "zero-shot-agent-loops-often"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a user follow-up exists, use a larger rubric that classifies follow-up timing and type (correction, direction change, clarification) with a mutual-exclusivity tie-break, turning user reactions into a sparse outcome signal for a critic.",
+   "quote": "By default, choose only one among: clarification_or_restatement, correction, direction_change, vcs_update_requests.",
+   "limits": null,
+   "candidates": [
+    "benchmark-signals-fail-on-real-outcomes",
+    "search-on-denser-proxy",
+    "questions-before-change-requests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run judge requests at temperature 0.0 through a batch API, chunked by request count and bytes, to annotate large trace sets.",
+   "quote": "temperature=0.0,",
+   "limits": null,
+   "candidates": [
+    "batch-variance-drives-temperature-zero-drift",
+    "temperature-zero-answers-flip",
+    "identical-arms-differ-at-temp-zero"
+   ]
+  }
+ ]
+}

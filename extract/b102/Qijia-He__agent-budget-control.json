@@ -1,0 +1,92 @@
+{
+ "source": "sources/repos/Qijia-He__agent-budget-control.md",
+ "in_scope": true,
+ "summary": "A research repo training a recovery router that picks reflect, replan or escalate after a cheap coding agent fails, with conformal risk control mapping a cost budget to an operating point.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A learned recovery router with CRC at a 2.56 m$ budget solved 0.717 of held-out problems vs 0.636 for a binary cascade at the same cost; always-escalate solved 0.686 at 7.22 m$; router argmax solved 0.817 at 5.51 m$.",
+   "quote": "| **Ours — CRC (B = 2.56 m$)** | **0.717** | **2.56** |",
+   "limits": "n=360 held-out test examples; GPT-5.4-nano cheap, GPT-5.4 strong; Qwen3.5-4B router; no seeds or trial counts stated.",
+   "candidates": [
+    "recovery-router-beat-fixed-policies",
+    "prompted-routers-no-better-than-fixed-rule",
+    "route-on-early-turn-evidence",
+    "router-ood-gain-from-grader-cascade"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When a cheap agent fails, choose the recovery action (repair with the error, restart from scratch, or escalate to a stronger model) from the failure feedback instead of a fixed cascade order.",
+   "quote": "When a cheap coding agent fails, should it reflect on the error, replan from scratch, or escalate to a stronger model?",
+   "limits": null,
+   "candidates": [
+    "retry-budget-then-escalate",
+    "prompted-routers-no-better-than-fixed-rule",
+    "label-failure-layer-pick-update-kind",
+    "recovery-router-beat-fixed-policies"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget calibration picks the smallest cost penalty λ whose calibration-set mean cost is under budget minus a Hoeffding margin (delta 0.05), scanning λ breakpoints where the argmax of score minus λ·cost changes.",
+   "quote": "return (hi - lo) * math.sqrt(math.log(1 / delta) / (2 * n))",
+   "limits": null,
+   "candidates": [
+    "lambda-cost-knob",
+    "size-penalty-cost-little-quality",
+    "budget-risk-factors-per-task",
+    "matched-only-precision-ignores-volume"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Router training labels are the cheapest action that passed in offline rollouts (costs reflect 2, replan 2, escalate 13); inputs are only failed first attempts, with the problem cut to 6000 chars and stderr capped at 800 or 400.",
+   "quote": "\"\"\"Cheapest action whose verdict==pass. None if oracle_unsolvable.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "router-gain-came-from-handoff",
+    "tokens-to-success",
+    "reflection-beats-rl-rollouts",
+    "survival-filter-beat-learned-critic"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "If a model's output holds no parseable code, the same call is retried with temperature raised by 0.2 per retry, and token usage is summed across retries for cost accounting.",
+   "quote": "_RETRY_TEMP_BUMP = 0.2",
+   "limits": null,
+   "candidates": [
+    "simple-loops-match-complex-agents",
+    "bounded-judge-retry-then-raise",
+    "stamp-attempt-of-budget",
+    "retry-budget-not-a-time-bound"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Escalation to the strong model is a cold restart with the plain prompt and no error context; an informed variant showing the weak model's code and error is kept as an experiment.",
+   "quote": "注意: 不给 error context, 是 cold-restart (跟 propose 同 system prompt).",
+   "limits": null,
+   "candidates": [
+    "weak-primary-cannot-escalate",
+    "value-head-router-after-k-turns",
+    "spend-before-the-run",
+    "escalate-model-on-stall"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Execution verdicts separate infrastructure failures (sandbox subprocess crashed) from model failures, so infra errors are retried or dropped rather than counted against the agent.",
+   "quote": "VERDICT_INFRA_ERROR   = \"infra_error\"",
+   "limits": null,
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "identical-errors-flag-infra",
+    "tri-state-gate-result",
+    "count-infra-failures-apart"
+   ]
+  }
+ ],
+ "none_reason": null
+}

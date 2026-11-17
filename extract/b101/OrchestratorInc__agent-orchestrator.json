@@ -1,0 +1,237 @@
+{
+ "source": "sources/repos/OrchestratorInc__agent-orchestrator.md",
+ "in_scope": true,
+ "summary": "Study of agent-orchestrator, a local daemon that runs a fleet of third-party coding agents in git worktrees, watches their PRs, CI and reviews, and routes feedback to the owning agent.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Push CI failures to the owning agent as one message with failed check names, URL and a sanitized log tail, telling it to use those first and fetch full logs only if needed.",
+   "quote": "Use the included log tail and failure URL first; fetch full CI logs only if you need additional context.",
+   "limits": null,
+   "candidates": [
+    "ci-failure-digest",
+    "feedback-names-the-failure",
+    "ci-log-tail-held-cleanup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deduplicate feedback nudges to agents by content signature per key with an attempt budget; a just-in-time guard re-reads session state so nothing is pasted into a blocked or waiting session, and suppressed nudges re-fire later.",
+   "quote": "session is terminated or awaiting the user (blocked/waiting_input). The",
+   "limits": null,
+   "candidates": [
+    "dedupe-feedback-by-signature",
+    "reread-before-injecting",
+    "deliver-messages-when-agent-idle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Send before persisting a delivered-nudge record, so a persist failure degrades to one extra nudge rather than silently losing a real one.",
+   "quote": "degrades to one extra nudge — preferred over the inverse (persist before",
+   "limits": null,
+   "candidates": [
+    "durable-writes-run-by-the-harness",
+    "dedupe-feedback-by-signature"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Forward review comments to the agent as a numbered list with file:line, author and thread ID, stripping control characters from bodies because comment text is attacker-influenced.",
+   "quote": "Comment bodies are attacker-influenced (anyone who can comment on the",
+   "limits": null,
+   "candidates": [
+    "anchored-review-comments-follow-up",
+    "escape-envelope-tags-in-content",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prompt text or launch flags cannot make an agent with a shell escape read-only; a reviewer agent needs a capability boundary exposing only structured reads and fixed side effects.",
+   "quote": "cannot be made genuinely read-only by prompt text or launch flags.",
+   "limits": null,
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "fixed-boundary-over-approvals",
+    "answers-code-reads-go-through-typed-tools",
+    "allowlisted-read-command-wrote-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a reviewer agent from a private owner-only root with HOME, XDG and TMP redirected, never the checkout as cwd, bound to an immutable content-addressed manifest of exact run IDs, PR URLs and commit SHAs.",
+   "quote": "to be exposed as the TUI's working directory.",
+   "limits": "The ADR says this is an enforceable capability API but not by itself a process sandbox.",
+   "candidates": [
+    "agent-inherits-ambient-capabilities",
+    "guard-the-boundary-out-of-reach",
+    "content-addressed-record-ids",
+    "pin-every-input-to-a-commit"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent session state stores only durable facts and derives display status at read time; a failed liveness probe is never treated as the agent's death (unmeasured).",
+   "quote": "Never treat failed probes as death: A failed probe is a fact, not a termination signal.",
+   "limits": null,
+   "candidates": [
+    "closed-session-state-enum",
+    "note-what-the-record-lacks",
+    "recovery-by-stall-cause"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Messages arriving during an active agent turn are queued and delivered together as one input when the turn completes (unmeasured).",
+   "quote": "Completion claims the waiting messages in enqueue order and sends them as one provider input.",
+   "limits": null,
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "order-steers-by-rpc-responses"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent processes outlive the orchestrator: each provider runs in a detached host one controller attaches to; output while detached replays from a 32 MiB buffer with backpressure, and prompts are journaled, so a daemon restart does not interrupt a turn.",
+   "quote": "At the bound, the host applies backpressure instead of silently losing protocol output.",
+   "limits": null,
+   "candidates": [
+    "descendant-holds-the-handle",
+    "agent-inherits-ambient-capabilities",
+    "run-caps-per-provider-with-queue"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Turn survival across daemon replacement passed end-to-end with real providers only for some harnesses: Claude, OpenCode 1.18.15 and Cursor 2026.08.11 on September 1, Claude and OpenCode on September 8; Cursor rerun blocked by billing, Droid HTTP 402.",
+   "quote": "Fresh September 8 runs passed for Claude and OpenCode.",
+   "limits": "Opt-in E2E with one tool-sleep scenario per provider; run counts not stated; daemon replacement only; no claim for Droid, Kimi, Kimchi, Pi or OMP; other harness tests use a fake ACP provider.",
+   "candidates": [
+    "fake-model-server-e2e",
+    "skill-effect-flips-across-harnesses"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fake-process test coverage must not be reported as vendor end-to-end coverage of an agent integration.",
+   "quote": "Shared fake-process coverage must not be reported as vendor E2E coverage.",
+   "limits": null,
+   "candidates": [
+    "fake-model-server-e2e",
+    "test-model-output-readers-with-real-shapes",
+    "boundary-scan-false-success-paths"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Rendered terminal text is not agent state: approvals and output should come from typed protocol events and replayable provider history, with PTY scrollback kept only for display.",
+   "quote": "PTY scrollback should remain a display/reattachment artifact. It contains redraws, chrome, approval options, and possibly uncommitted chunks, so it must not be parsed into canonical Chat messages.",
+   "limits": null,
+   "candidates": [
+    "screen-scrape-state-detector-churned",
+    "agent-rpc-over-pipes",
+    "thread-as-typed-event-log",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Switching an agent session between controllers as a transaction: freeze input, drain to a turn boundary, checkpoint, close source before attaching target, replay and verify the checkpoint before committing (unmeasured).",
+   "quote": "Close the source, then attach the target. Do not run two writers.",
+   "limits": null,
+   "candidates": [
+    "typed-session-handoff",
+    "freeze-accepted-stages",
+    "fork-state-per-stage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Typed worker-to-orchestrator reports delivered by urgency: needs_input and stuck at once, done after a 5 minute settlement window, others batched up to 1 hour; text capped at 1000 characters.",
+   "quote": "ReportSettlementWindow = 5 * time.Minute",
+   "limits": null,
+   "candidates": [
+    "notify-owner-only-when-needed-or-ended",
+    "ration-nudges",
+    "ready-needs-evidence-link"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Mid-turn steering of an agent with an idempotency key: after an uncertain result the caller recovers by the same client message id instead of resending (unmeasured).",
+   "quote": "Do not invent a new client message id after an uncertain result.",
+   "limits": null,
+   "candidates": [
+    "idempotency-key-replays-or-conflicts",
+    "request-id-idempotent-retry",
+    "order-steers-by-rpc-responses"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A relay agent approving on behalf of an away user may accept low and normal risk approvals only once, never allow-always, and never a high-risk one without the user's yes (unmeasured).",
+   "quote": "Never pick an `allow_always` option: it changes the agent's permissions for good.",
+   "limits": null,
+   "candidates": [
+    "delegation-never-raises-authority",
+    "typed-approval-subject",
+    "fixed-index-approval-form"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A chat front-end agent relays to the project orchestrator rather than planning itself: it never starts workers where a live orchestrator exists, since that orchestrator has more context (unmeasured).",
+   "quote": "Never start a worker yourself in a project that has a live orchestrator. Ask the orchestrator instead.",
+   "limits": null,
+   "candidates": [
+    "scoped-orchestrator-tools",
+    "deliver-messages-when-agent-idle",
+    "unchecked-parallel-agents-amplify-errors"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Model lists come from the agent harness itself in a fixed order of sources, and discovery never starts an interactive agent or provider turn (unmeasured).",
+   "quote": "A small manually refreshed static snapshot when runtime discovery would require starting an interactive agent.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "repair-unoffered-tool-calls"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent filing bug reports keeps the human's observation separate from what it collected, labels its material agent-collected evidence, and marks hypotheses as such (unmeasured).",
+   "quote": "Label hypotheses explicitly; don't present a code-path guess as a confirmed cause.",
+   "limits": null,
+   "candidates": [
+    "replay-reported-bug-to-confirm",
+    "label-session-reported-results",
+    "verdict-ground-code-beside-prose"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Docs split into a human prose layer and a machine-readable contract layer for agents; generated contracts win over prose, and hard rules in AGENTS.md are enforced by tests (unmeasured).",
+   "quote": "generated contracts and their source win for implemented behavior.",
+   "limits": null,
+   "candidates": [
+    "check-agent-config-in-code",
+    "hand-notes-hold-what-rarely-changes",
+    "note-what-the-record-lacks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An internal AI reviewer's approval carries no merge authority: it does not satisfy required or independent reviews or branch protection (unmeasured).",
+   "quote": "An AO approval is not a GitHub approval: it does not satisfy required or independent-account reviews or branch protection, and it does not authorize merging.",
+   "limits": null,
+   "candidates": [
+    "approval-counts-as-oversight-only-when-tested",
+    "judgment-only-narrows-the-guard",
+    "required-merge-check-not-just-ci"
+   ]
+  }
+ ]
+}

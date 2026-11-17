@@ -1,0 +1,152 @@
+{
+ "source": "sources/repos/PrimeFoldTools__Andon.md",
+ "in_scope": true,
+ "summary": "Andon, a set of Claude Code hooks that check agent done-claims against harness-recorded evidence, guard test-status hiding, and manage memory, with a defect ledger and incident reports.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When the agent writes both the claim and the evidence, no content check can separate honest evidence from a self-alibi; the lever is the evidence channel (harness-recorded runs), not the content.",
+   "quote": "No content check can separate an honest entry from a self-alibi when the agent writes both the claim and the evidence",
+   "limits": null,
+   "candidates": [
+    "tag-claims-untrusted-facts-harness",
+    "promote-rule-to-gate-by-rederived-precision",
+    "harness-writes-progress-block",
+    "deterministic-evidence-bundle-before-auditor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stop hook detects done-claims by regex and requires a fresh (15-minute) same-session log entry sharing at least 1 content token with each claim; subjectless claims fall back to same-session freshness.",
+   "quote": "CLAIM_CHECK_FRESH_MIN = 15      # minutes — log entries newer than this count as fresh",
+   "limits": null,
+   "candidates": [
+    "self-written-evidence-passes-fabrication",
+    "fresh-model-done-judge",
+    "one-unit-per-fresh-session",
+    "append-jsonl-not-rewrite-array"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evidence mode credits only passing allowlisted test runs recorded in the harness transcript; backgrounded, timed-out or reinterpreted results are not credited, and any later file edit cancels the credit.",
+   "quote": "credited = False  # the run predates this edit: it no longer proves anything",
+   "limits": null,
+   "candidates": [
+    "verify-on-stop-veto",
+    "harness-writes-progress-block",
+    "regression-feedback-after-first-edit",
+    "compaction-evidence-appendix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A PreToolUse guard denies a test command piped without pipefail or followed by ||, before it runs, and tells the agent how to rerun it so its exit status is honest.",
+   "quote": "piped into anything (`|` or `|&`) with no `set -o pipefail` earlier in the command, or",
+   "limits": null,
+   "candidates": [
+    "verification-evidence-ledger",
+    "read-checker-exit-status-directly",
+    "harness-writes-progress-block",
+    "block-filtering-of-check-output"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replayed over the author's own sessions, the pipe guard would have refused about 1 in 24 Bash calls, each a test run whose status would have been hidden; it ships off by default for that reason.",
+   "quote": "replayed over the author's own sessions it would have refused about 1 in 24 Bash calls, each one a test run whose status would have been hidden.",
+   "limits": "One author's session history; no count of sessions or calls stated.",
+   "candidates": [
+    "stale-test-command-ran-nothing",
+    "block-filtering-of-check-output",
+    "flag-masked-exit-status",
+    "timeout-with-exit-zero-means-held-pipe"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The done-claim detector caught 4 of 13 ordinary done-claims; additive patterns raised it to 11 of 13 with 0 new false fires and 0 lost detections on the accumulated corpus; result-claims stay undetected by design.",
+   "quote": "**Defect:** The claim detector caught 4 of 13 ordinary done-claims.",
+   "limits": "A 13-example reported set plus the repo's own corpus; inputs outside the corpus can still expose regressions.",
+   "candidates": [
+    "regex-claim-finder-half-recall",
+    "agents-wrote-a-fifth-of-context-files",
+    "false-done-claims-all-success",
+    "human-time-is-a-chosen-difficulty-scale"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Three enforcement hooks looked live (configured, green tests, hundreds of log records) but failed 72 times in one session because the execute bit was missing; tests ran them through an interpreter, the harness invoked them directly.",
+   "quote": "The tests were calling the script through a path that couldn't reproduce the production failure.",
+   "limits": "Single incident; exposure duration unknown; whether the gate's autonomous mode was running is not established.",
+   "candidates": [
+    "test-writer-tool-refuses-outside-test-dirs",
+    "unexecutable-hooks-went-unseen",
+    "verdict-read-path-recorded",
+    "replay-real-payloads-through-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mutation-check the guards: apply one textual mutation at a time to the hook and require the test suite to fail, because a blocks test passes trivially against code that blocks everything.",
+   "quote": "A \"blocks\" test passes trivially against code that blocks everything, so a green suite",
+   "limits": null,
+   "candidates": [
+    "one-mutant-killed-needs-failing-count",
+    "guard-per-failure-harness-growth",
+    "flag-hook-reading-wrong-field",
+    "guard-corpus-by-bucket"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A UserPromptSubmit hook injects the project's memory index once per session, capped at 8000 bytes on whole-line boundaries, with a truncation pointer to the file.",
+   "quote": "It injects the index ONCE per session (not every turn — that would waste context).",
+   "limits": null,
+   "candidates": [
+    "weight-sorted-index-under-budget",
+    "frozen-capped-memory-snapshot",
+    "skill-body-byte-ratchet",
+    "tiered-byte-budget-brief"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every active countermeasure carries a review_by date at most 365 days out; a checker in the test suite fails the build when the date passes, so forgotten controls break loudly.",
+   "quote": "review_by date has passed (the todo_or_die pattern: the date is a promise to",
+   "limits": null,
+   "candidates": [
+    "defect-ledger-with-review-by",
+    "test-tier-list-check",
+    "guard-survives-runtime-change",
+    "cited-memory-raised-merge-rate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Ship enforcement gates in warn mode with an env-var escape and promote to block only once tuned; a block-by-default gate that jammed a legitimate turn lost the operator's trust.",
+   "quote": "Default to *warn*; provide an env-var escape; promote to *block* only after it's been tuned. Make every gate advisory until proven.",
+   "limits": null,
+   "candidates": [
+    "reorder-before-deselect",
+    "time-based-promotion-promoted-nothing",
+    "launch-refuses-unconfirmed-guards",
+    "deny-and-continue-with-block-cap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An advisory check flags the memory index for consolidation past 200 lines or 25000 bytes, handing it to a memory-steward role that merges duplicates and prunes dead pointers.",
+   "quote": "Caps (override via env):  MEMORY_LINE_CAP (default 200) · MEMORY_BYTE_CAP (default 25000)",
+   "limits": null,
+   "candidates": [
+    "consolidate-into-new-store-version",
+    "deterministic-memory-validator",
+    "scheduled-sleep-rules-then-capped-proposals",
+    "forced-consolidation-scored-lower"
+   ]
+  }
+ ],
+ "none_reason": null
+}

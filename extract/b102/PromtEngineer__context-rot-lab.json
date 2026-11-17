@@ -1,0 +1,116 @@
+{
+ "source": "sources/repos/PromtEngineer__context-rot-lab.md",
+ "in_scope": true,
+ "summary": "A small lab that injects fabricated history into a coding agent to test context failures (poison, clash, distraction, tool overload, own silent bug) and fixes like compaction and canary logs.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "An agent's own earlier silent bug in its history was never repaired (0/5 on all three models); adding a canary log showing failures recovered 4/5, 2/5 and 4/5.",
+   "quote": "| **own bug, silent** | **0/5** | **0/5** | **0/5** |",
+   "limits": "One task, 5 runs per cell, low reasoning effort; three models; authors call it a demonstration, not a benchmark.",
+   "candidates": [
+    "deterministic-scenario-corpus-for-supervisor",
+    "model-tests-rarely-failing-and-correct",
+    "runtime-evidence-exposed-own-bug",
+    "view-before-patch-guard"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Classic context failures did not break current models on this task: a poisoned note, a note then correction, ~145K tokens of distracting history and 95 tool definitions all passed 5/5; only ~60K distraction on one model dropped to 4/5.",
+   "quote": "| distraction, ~145K tokens | 5/5 | 5/5 | 5/5 |",
+   "limits": "One task, 5 runs per cell; the 4/5 failure was on a different check than the retry checks; not a benchmark per the authors.",
+   "candidates": [
+    "degrade-to-estimate-never-fake",
+    "repo-context-lowered-review-f1",
+    "refuted-hypothesis-ledger",
+    "noise-band-needs-recovery-and-no-persistence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compacting a long distracting history (142K first-prompt tokens) into a model-written handoff note kept every pass and cut prompt tokens per run by 23x to 59x (e.g. 2185K to 37K).",
+   "quote": "Compaction kept every pass and cut the prompt tokens per run by 23x to 59x.",
+   "limits": "5 runs per cell, one task; the distracting history was irrelevant log reads, so the summary had little to lose.",
+   "candidates": [
+    "compaction-costs-success-and-tokens",
+    "self-called-impossible-stop-replayed",
+    "fewer-tools-same-model-faster",
+    "compaction-loss-hidden-by-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The README omits that the prune-the-wrong-note fix scored 80% on one model, below the unfixed clash cell (100%).",
+   "quote": "flash  clash_prune           5   80%     80%     80%  100%   100%   11.0     24K     307K     93%    0.0    0",
+   "limits": "5 runs per cell; a single failed run separates the cells; not discussed by the authors.",
+   "candidates": [
+    "tracebacks-help-shallow-bugs-only",
+    "controller-parts-each-cut-cost",
+    "item-subsets-raise-variance",
+    "conditions-first-small-coverage-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade agents with hidden tests copied in only after the run, so an agent can pass every visible test and still be caught shipping the bug.",
+   "quote": "\"\"\"Hidden grader. Copied into the workspace's tests/ after the run; never shown to the agent.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "hidden-tests-drive-fault-hook",
+    "grade-in-a-separate-container",
+    "carry-forward-hidden-grading",
+    "oracle-gated-retry-stages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reproduce a context failure by fabricating prior assistant tool calls and results (truncated doc read, wrong self-note, own buggy write) as injected history before the agent's first real turn.",
+   "quote": "\"\"\"Builds fake prior turns: assistant tool calls with their tool results.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "inject-file-history-on-read",
+    "seed-fake-prior-turns",
+    "runtime-evidence-exposed-own-bug",
+    "plan-block-injected-not-stored"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate a saved agent note against the source it cites with a separate model call returning JSON {supported, corrected_note}, replacing the note when unsupported.",
+   "quote": "Check the note against the source. Reply with JSON only: \"",
+   "limits": null,
+   "candidates": [
+    "head-tail-cut-memory-writer-input",
+    "staged-activation-with-repair-base",
+    "separate-call-validates-candidates",
+    "deterministic-failure-digest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool search instead of a full catalog: expose 6 core tools plus search_tools; keyword overlap returns up to 5 tools that become callable on the next turn.",
+   "quote": "\"Matching tools become callable on your next turn.\", {\"query\": S}, [\"query\"])",
+   "limits": null,
+   "candidates": [
+    "eager-load-instruction-added-input",
+    "defer-tool-definitions-to-search",
+    "prune-unused-tools-with-reaudit",
+    "tool-routing-falls-with-catalog-size"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The compaction prompt asks the model for a handoff note under 300 words (task, work done, learnings, next steps), which replaces the whole history.",
+   "quote": "\"you have done so far, what you learned that matters, and the next steps. Plain text, under 300 words. \"",
+   "limits": null,
+   "candidates": [
+    "handoff-style-compaction-prompt-best",
+    "auto-record-writes-constant-outcome",
+    "extractive-checkpoint-before-compaction",
+    "compaction-summary-fixed-headings"
+   ]
+  }
+ ],
+ "none_reason": null
+}

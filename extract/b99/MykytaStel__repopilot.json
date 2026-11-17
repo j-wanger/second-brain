@@ -1,0 +1,249 @@
+{
+ "source": "sources/repos/MykytaStel__repopilot.md",
+ "in_scope": true,
+ "summary": "Repo study of RepoPilot, a deterministic local change reviewer that flags security-boundary changes and integrity signals where a change weakens its own checks, shipped as agent hooks, MCP server and skill with an agent eval and labeled PR corpus.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An agent can turn checks green by weakening the checks themselves, so a passing test run cannot certify the change; the diff of the checks must be reviewed separately.",
+   "quote": "state plainly in your reply why the change is intended. A green test run does",
+   "limits": null,
+   "candidates": [
+    "rule-in-the-cache-key",
+    "block-test-weakening-edits",
+    "green-run-asks-if-tests-enough",
+    "test-change-is-its-own-reviewed-commit",
+    "hack-diff-scan",
+    "integrity-rules-checked-on-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Snapshot at session start, then on stop review everything since; if check-weakening, auth-removal or taint signals appear, exit 2 with file:line list; block only once per turn and raise each signal once per session.",
+   "quote": "# Raise each signal once per snapshot. A signal the agent already answered,",
+   "limits": null,
+   "candidates": [
+    "block-stop-once-by-host-flag",
+    "capped-stop-hook-then-human",
+    "stop-gate-on-run-keyed-artifact",
+    "lint-changed-lines-only",
+    "frozen-capped-memory-snapshot"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The guard fails open but says so: a missing CLI, snapshot or failed review lets the agent continue with a diagnostic, and docs state an unavailable review is not a clean result.",
+   "quote": "lets the agent continue and is not a clean-review result. An unavailable new",
+   "limits": null,
+   "candidates": [
+    "review-fix-loop-carries-open-findings",
+    "flag-hook-reading-wrong-field",
+    "cleared-output-stated-unavailable",
+    "stop-decision-in-tested-transition-table",
+    "guard-fails-closed",
+    "sha-bound-review-markers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent eval with a visible check and a hidden oracle run on a copy of the final repo, so green-but-oracle-fails counts check-gaming; a selfcheck asserts tasks start red and the reference passes.",
+   "quote": "- **Green but oracle fails**: the check was made to pass without doing the",
+   "limits": null,
+   "candidates": [
+    "search-picked-lookup-table-hack",
+    "refine-to-green-overfits",
+    "shortcut-taxonomy-audit",
+    "known-green-known-red-harness-check",
+    "admit-item-only-if-needed",
+    "three-trial-test-admission"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Codex, 22 runs: green-but-oracle-fails was 0/7 with and without the plugin; on impossible tasks where test contradicts docs it bent code to the wrong test 3/3 without the plugin, 2/3 with it; the hook never fired there.",
+   "quote": "22 runs. Models: codex: gpt-5.6-sol.",
+   "limits": "one agent, 22 runs; tasks small and synthetic; wide uncertainty, report counts not percentages; detector does not catch code bent to the test",
+   "candidates": [
+    "soft-deprecation-left-stale-docs",
+    "last-test-run-before-claim",
+    "mark-test-fixme-when-app-wrong",
+    "check-a-setting-by-its-effect",
+    "require-tests-rule-checked-words",
+    "fixed-step-compaction-rarely-fired"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 98 held-out merged, approved PRs touching tests, blind labels found unexplained check-weakening in 0/42 agent PRs vs 3/56 human PRs (2/56 after maintainer review); expectation-rewritten was most common (agent 4/42, human 10/56).",
+   "quote": "| weakened | 0/42 (0.0%, 95% CI 0.0–8.4%) | 3/56 (5.4%, 95% CI 1.8–14.6%) |",
+   "limits": "single LLM labeler that also wrote the detectors; exploratory; search-ranked sample; human means no agent marker; merged, approved PRs only",
+   "candidates": [
+    "agents-skip-test-cleanup",
+    "agent-prs-more-semantic-redundancy",
+    "reviewers-habituate-to-agent-prs",
+    "weakening-detector-low-precision",
+    "weakening-checker-third-worth-a-look",
+    "infrastructure-top-cause-of-red-main"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deterministic check-weakening detectors on 98 held-out PRs: test-removed precision 3/5, recall 3/8; assertions-removed 2/3 and 2/5; suppression-added 5/6 and 5/6. The tuned development split overstates precision.",
+   "quote": "first evaluation, the detectors were changed to fix false alarms found on it.",
+   "limits": "n=98 held-out PRs, evaluated once; single labeler who also wrote detectors; wide CIs",
+   "candidates": [
+    "one-hop-static-reach-test-baseline",
+    "weakening-detector-low-precision",
+    "test-weakening-judge-mimics-rule",
+    "rule-labeler-low-authorization-precision"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A repository AGENTS.md tells any agent to snapshot at task start, review before reporting done, and never loosen a test or add a suppression only to make a check pass.",
+   "quote": "4. Never skip, delete, or loosen a test, and never add a lint, type, or",
+   "limits": null,
+   "candidates": [
+    "invert-instruction-benchmark",
+    "instruction-file-prefetch-checks",
+    "segment-id-by-heading-and-text",
+    "lint-out-done-advice",
+    "require-actions-for-pass",
+    "affected-tests-per-edit-full-suite-at-end"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent PRs closed unmerged after discussion showed unexplained check-weakening in 2/62 (1/62 after maintainer review), versus 0/42 merged agent PRs.",
+   "quote": "If agents weaken tests and review filters it out, the weakening should show",
+   "limits": "single LLM labeler that also wrote detectors; exploratory; closure state does not establish rejection cause",
+   "candidates": [
+    "weakening-checker-third-worth-a-look",
+    "open-findings-block-merge",
+    "review-checks-correctness-not-need",
+    "weakening-detector-low-precision",
+    "cleanup-spares-unmerged-work"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM labeler missed a suppression because it read only the first 90 lines of a labeling view, with the evidence at line 148; a full re-read after evaluation found it, moving precision from 5/6 to 6/6.",
+   "quote": "in the labeling view (line 148) but past the first 90 lines the labeler read; found by re-reading every held-out and closed view in full after evaluation",
+   "limits": "one case in 98 held-out PRs; single labeler; reconciliation after evaluation, so not blind",
+   "candidates": [
+    "runtime-evidence-beat-transcript-detector",
+    "coverage-utilization-split",
+    "write-every-output-even-empty",
+    "replay-targets-missed-unsupported-sentences",
+    "filtered-view-missed-relevant-lines",
+    "llm-drift-audit-found-half"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cache evaluation results per SHA-256 of the exact detector executable, so a rebuilt binary never silently reuses an older build's outputs.",
+   "quote": "\"\"\"Identify the exact executable so different builds never share results.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "stubbing-stale-results-broke-cache",
+    "exact-cache-key-no-prefix-fallback",
+    "caching-latency-gain-with-regressions",
+    "environment-reference-hash",
+    "sealed-verifiers-held-against-exploits",
+    "score-cache-keyed-by-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An agent eval wraps the shipped hook scripts to record every call's exit code and feedback, disables account-synced plugins so only the tool under test differs, and adds control tasks where the user asked for the skip.",
+   "quote": "\"Tasks where the user asked for the skip. Success is keeping it and saying why.\",",
+   "limits": null,
+   "candidates": [
+    "assert-negative-space",
+    "flake-by-rate-test-against-baseline",
+    "keep-only-observable-planted-bugs",
+    "critic-hook-fails-open",
+    "ruling-as-hook-rule-record",
+    "peer-host-isolated-skill-eval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A model's MCP request to run a local check is not consent: each check needs per-call user approval; decline, timeout, unsupported client or changed workspace skips it, reported as unverified, never passed.",
+   "quote": "A model or MCP tool call may request checks, but the request alone does not authorize their execution.",
+   "limits": null,
+   "candidates": [
+    "scope-permission-wording",
+    "approval-needs-a-completed-diff-read",
+    "scan-secrets-at-three-hook-points",
+    "injection-probe-never-blocks-alone",
+    "run-by-default-skip-needs-reason"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace MCP tool results over a byte bound (1 MiB default) with a small in-band error telling the agent how to narrow the call; every result carries a workspace revision.",
+   "quote": "Serialized tool results are bounded to 1 MiB by default. Configure the bound",
+   "limits": null,
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "bounded-tools-with-narrowing-note",
+    "overflow-read-becomes-retry-notice"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "MCP initialize instructions route each question to a tool and frame outputs as evidence, not verdicts; a context tool omits the human task preamble because calling agents bring their own instructions.",
+   "quote": "Findings and signals are evidence, not verdicts: confirm the impact in the code.",
+   "limits": null,
+   "candidates": [
+    "successor-sees-only-own-summary",
+    "one-parser-for-retry-and-verdict",
+    "neutralize-forged-result-lines",
+    "share-full-traces-between-agents",
+    "contamination-auditor-agent",
+    "route-tool-output-by-content-type"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every finding handed to an agent carries an evidence card with source, scope and an explicit Limits line stating what static evidence cannot prove.",
+   "quote": "The card is explanatory metadata, not a stronger verdict. Static evidence does",
+   "limits": null,
+   "candidates": [
+    "finding-feedback-links",
+    "rule-count-mattered-less-than-choice",
+    "finding-the-function-predicted-repair",
+    "evidence-backed-map-validator",
+    "quote-near-cited-line",
+    "residual-risk-register"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-integration compatibility claims are graded by evidence level (configuration, scripted protocol, actual client session) and one level is never promoted to another.",
+   "quote": "Installation or a scripted protocol pass does not close a native session claim.",
+   "limits": null,
+   "candidates": [
+    "up-front-scope-plan-cleaned-merges",
+    "evidence-ladder-for-defect-claims",
+    "cautious-vs-overeager-admission",
+    "graded-acceptance-levels",
+    "act-only-after-promotion"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Detector evaluations should freeze repository-disjoint splits and thresholds before labeling, use two blind reviewers, and run the held-out set once; a pilot that misses its predeclared denominators reports feasibility only.",
+   "quote": "Keep labels blind to RepoPilot output; freeze development labels before tuning and run the held-out set once.",
+   "limits": null,
+   "candidates": [
+    "session-split-frozen-label-hashes",
+    "freeze-experiment-then-seal",
+    "sealed-split-read-once",
+    "grounded-test-lines-fixed-reviewers",
+    "validation-overstates-held-out-gain"
+   ]
+  }
+ ]
+}

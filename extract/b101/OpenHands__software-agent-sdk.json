@@ -1,0 +1,121 @@
+{
+ "source": "sources/repos/OpenHands__software-agent-sdk.md",
+ "in_scope": true,
+ "summary": "Study of the OpenHands Python agent SDK: event-sourced agent loop with condensers, security analyzers, stuck detection, critics, sub-agents and an event-sourcing storage benchmark.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Condense context by replacing the older half of events with one LLM summary, keeping the first few events, and record the condensation as a tombstone event in an append-only log.",
+   "quote": "the context window is condensed by replacing the first half of all events with a single summary event.",
+   "limits": null,
+   "candidates": [
+    "compaction-carries-the-next-action",
+    "stateless-harness-wakes-from-session-log",
+    "half-life-tool-output-view",
+    "pure-decide-over-event-log"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Condense context regularly, not only at the limit: it bounds per-call cost and keeps each prompt-cache rebuild cheap, while recursive summaries keep early context and the recent half stays verbatim.",
+   "quote": "condensation destroys the prompt cache, but doing so regularly keeps the cost of rebuilding the prompt cache low.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "staged-elision-thresholds",
+    "history-rewrite-breaks-cache-savings",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Soft vs hard condensation triggers: size limits skip condensation when it would break message structure; an explicit request forces a hard reset summarizing everything, retrying 5 times with event strings shrunk by 0.8.",
+   "quote": "In the latter situation the condenser just returns the view uncondensed.",
+   "limits": null,
+   "candidates": [
+    "staged-elision-thresholds",
+    "learn-the-context-policy",
+    "compaction-carries-the-next-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The summarizer prompt demands a fixed state schema (user context, task IDs and statuses, completed, pending, code state, tests, VCS status) so task tracking survives condensation.",
+   "quote": "When referencing tasks make sure to preserve exact task IDs and statuses.",
+   "limits": null,
+   "candidates": [
+    "compaction-carries-the-next-action",
+    "compaction-lists-what-survives",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Truncate oversized tool output to head and tail around a notice; save the full output to a hash-named file and give its path and the line where the cut starts.",
+   "quote": "The complete output has been saved to",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "offload-large-results-to-file",
+    "list-what-was-cut",
+    "truncate-with-next-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fuse security analyzers by worst-case risk; a crashing analyzer counts as HIGH (fail closed); deterministic rails catch composed shell threats like fetch-to-exec that no single token reveals.",
+   "quote": "If a child analyzer raises an exception, it contributes HIGH (fail-closed, logged). This prevents a broken analyzer from silently degrading safety.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "unparsed-command-fails-closed",
+    "search-tool-rejects-shell-composition"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stuck detection scans the last 20 events since the user's message for repeated action-observation (4), action-error (3), monologue (3) and alternating (6) patterns.",
+   "quote": "MAX_EVENTS_TO_SCAN_FOR_STUCK_DETECTION: int = 20",
+   "limits": null,
+   "candidates": [
+    "stuck-detector-equality-patterns",
+    "nudge-once-then-stop",
+    "vary-repeated-context",
+    "hashed-trace-stall-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 433 SWE-Bench Verified conversations (39,870 events), tool observations were 47.8% of events but 78.0% of storage; full event-log recovery took ~5ms at the median 82 events, under 20ms at 358.",
+   "quote": "ObservationEvents (tool outputs) account for 78% of storage despite being only 48% of events by count.",
+   "limits": "One SWE-Bench Verified run; latency re-executed on one local machine; persist latency sampled from 29 conversations.",
+   "candidates": [
+    "bound-durable-records",
+    "offload-large-results-to-file",
+    "stateless-harness-wakes-from-session-log"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Behavior tests, separate from task tests, check how an agent works (no premature implementation, no over-verification) on real repos pinned before the fix, judged by an LLM with judge cost tracked (unmeasured).",
+   "quote": "Example: Don't implement when asked for advice, don't over-verify, avoid redundant files",
+   "limits": null,
+   "candidates": [
+    "redundant-verification-18x-cost",
+    "bad-runs-become-regression-cases",
+    "run-health-rates-beside-resolve"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A built-in code-explorer sub-agent gets the full terminal tool and is kept read-only only by its prompt, not by tool restriction (unmeasured).",
+   "quote": "Your sole interface is the terminal — use it to run read-only shell commands. You never create, modify, or delete files.",
+   "limits": null,
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "harness-scoped-child-agent",
+    "fixed-boundary-over-approvals"
+   ]
+  }
+ ]
+}

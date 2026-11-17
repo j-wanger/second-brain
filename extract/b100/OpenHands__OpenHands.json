@@ -1,0 +1,82 @@
+{
+ "source": "sources/repos/OpenHands__OpenHands.md",
+ "in_scope": true,
+ "summary": "Repo study of Agent Canvas, a frontend that assembles agent specs and runs coding agents, including the team's own agent verification rules and a weekly agent-run verification report.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Render the sandbox's reachable service URLs, written from the agent's viewpoint, into the system prompt suffix so the agent knows what is reachable without probing.",
+   "quote": "All URLs are written from the agent's point of",
+   "limits": null,
+   "candidates": [
+    "inject-context-by-launch-extension",
+    "probe-reads-back-isolation-settings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a planner sub-agent only glob, grep and a file editor bound to PLAN.md, a prompt saying it cannot execute or change code, no UI-control tool, and its own summarizing condenser (max_size 100, keep_first 6).",
+   "quote": "You are a Planning Agent that can ONLY create plans - you CANNOT execute code or make changes.",
+   "limits": null,
+   "candidates": [
+    "bounded-read-only-search-subagent",
+    "decision-complete-plan",
+    "tool-less-edit-subagent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Implementer agents treat the verification spec (feature maps, expected results, drivers, fixtures) as read-only and report mismatches; spec maintenance goes in a separate PR and separate agent context. Unmeasured.",
+   "quote": "Report a mismatch or missing coverage instead of changing the specification to match the implementation.",
+   "limits": null,
+   "candidates": [
+    "split-spec-and-test-transcription",
+    "immutable-grading-files",
+    "locked-tests-with-diagnosis",
+    "independent-review-beats-self-gates"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Verification rules for agents: setup helpers never count as proof, no mocked LLM responses or intercepted routes to make a live check pass, and a driver gap is fixed in the shared harness, not an untracked one-off script. Unmeasured.",
+   "quote": "Never intercept routes or add mock LLM responses to make a live check pass.",
+   "limits": null,
+   "candidates": [
+    "live-proof-for-critical-verdict",
+    "verification-evidence-ledger",
+    "fix-the-class-at-a-shared-point"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Contributor guidance is split into per-area skills loaded only for relevant work, with the always-loaded AGENTS.md acting as a routing table and forbidden from duplicating the rules. Unmeasured.",
+   "quote": "Detailed contributor knowledge is split into skills so it loads only for relevant work.",
+   "limits": null,
+   "candidates": [
+    "skill-trigger-table-in-loaded-file",
+    "loaded-by-relevance-share",
+    "pin-loaded-instructions-through-compaction"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Some fields and approvals are reserved for humans: agents must not edit the PR HUMAN: section and must not grant themselves a dependency-age exception; on a missing field they stop and ask. Unmeasured.",
+   "quote": "AI agents must not add to, edit, move, or remove it.",
+   "limits": null,
+   "candidates": [
+    "self-granted-gate-exceptions-pile-up"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An agent-run weekly verification pass over a 779-ID feature map recorded observations for 733 IDs: 633 pass-only, 88 existing-known failures, 4 newly filed product failures; 46 blocked-only. Of 1554 checks, original labels kept, no fail relabeled pass.",
+   "quote": "633 pass-only observations, 88 existing-known product failures, 4 newly filed product failures, 0 IDs classified unresolved, and 8 fix assertions.",
+   "limits": "One weekly run on a fork (snapshot 2026-10-17); categories are not complete passes for every branch of an observed ID; blocked branches not counted as passes; no non-agent baseline.",
+   "candidates": [
+    "tri-state-gate-result",
+    "evidence-backed-map-validator",
+    "verification-evidence-ledger"
+   ]
+  }
+ ]
+}

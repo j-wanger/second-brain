@@ -1,0 +1,165 @@
+{
+ "source": "sources/repos/MaximeRobeyns__self_improving_coding_agent.md",
+ "in_scope": true,
+ "summary": "Repo study of SICA, a research coding agent that alternates between running on benchmarks and editing its own code, archiving every version with scores, costs and traces; no numbers in the repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Pick the parent for the next self-edit as the newest agent version whose mean score reaches the best version's lower confidence bound, not simply the best or latest.",
+   "quote": "# Get the lower confidence bound of the best performing agent",
+   "limits": null,
+   "candidates": [
+    "keep-newest-unless-clearly-worse",
+    "pareto-parent-selection",
+    "best-of-archive-climbs-on-noise",
+    "roll-back-to-best-snapshot",
+    "uniform-plus-softmax-parent-pick"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent utility counts a benchmark score only if the run stayed within $3 and 5 minutes and did not time out; any budget violation scores 0.",
+   "quote": "cost_limit: float = 3.0,  # Maximum allowed cost in dollars",
+   "limits": null,
+   "candidates": [
+    "score-zero-over-cost-cap",
+    "budget-aware-auc",
+    "select-before-merge-revert-after",
+    "paper-utility-code-mean-score",
+    "stage-hooks-added-half-the-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An asynchronous LLM overseer, ideally a different model, reads a summarized call graph of running agents, judges progress or looping, schedules its next check, and may cancel an agent only after notifying it once.",
+   "quote": "YOU MUST make at least one attempt to notify the agent of its wrongdoings before issuing a cancellation command.",
+   "limits": null,
+   "candidates": [
+    "distinct-outcome-words",
+    "overseer-evidence-ranking-rules",
+    "aggregate-job-counts-skips-as-failures",
+    "compaction-carries-the-next-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stateless LLM overseer keeps state across checks through a notes_for_next_iteration field it writes and reads back on the next call.",
+   "quote": "description=\"Any notes you wish to leave to your next iteration. This allows you to persist state, observations or hypotheses across iterations\",",
+   "limits": null,
+   "candidates": [
+    "monitor-intervention-modes",
+    "summaries-told-next-context-to-hide",
+    "stateless-harness-wakes-from-session-log",
+    "state-field-coverage",
+    "key-hook-state-to-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject cost budget alerts into the running agent's context at spend ratios 0.50, 0.80, 0.90 and 0.95, and shut the run down when the threshold is reached.",
+   "quote": "thresholds = [0.50, 0.80, 0.90, 0.95]  # 50%, 20%, 10%, 5% remaining",
+   "limits": null,
+   "candidates": [
+    "gate-delegation-out-warn-on-return",
+    "ask-for-files-to-edit-until-stable",
+    "stop-check-scoped-and-timed",
+    "hard-cap-by-default",
+    "plant-in-test-reached-functions",
+    "mandatory-regression-runs-raised-resolution"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build context as a filtered view of a global event bus; older file opens and edits are replaced by a short notice pointing to a live file viewer instead of repeating file contents.",
+   "quote": "Composes a 'view' on the event bus, adhering to context inheritance",
+   "limits": null,
+   "candidates": [
+    "drop-superseded-file-reads",
+    "arrival-not-pointer-localization",
+    "summary-plus-history-pointer",
+    "filtered-view-missed-relevant-lines",
+    "viewer-returns-line-ranges",
+    "stop-on-plan-mismatch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sub-agents declare by flags what they inherit from the parent's context (open files, dialogue, event bus, workdir, logdir); default passes logdir, workdir and open files, not the dialogue, so exploration stays out of the parent.",
+   "quote": "which allows all the exploring to be cut out from extending the context leaving just the result.",
+   "limits": null,
+   "candidates": [
+    "parent-resumes-on-child-result",
+    "rules-reinjected-after-compaction-and-spawn",
+    "parent-sole-writer-promotes-scratch",
+    "govern-agent-config-like-ci"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A cheap model condenses every benchmark trace into a 1-2 paragraph critique given problem, answer and score; the self-improving agent reads the archived critiques instead of raw traces.",
+   "quote": "Keep your analysis concise (no more than 1-2 paragraphs max) but thorough.",
+   "limits": null,
+   "candidates": [
+    "self-improving-agent-below-base-on-reasoning",
+    "scaffold-self-improvement-varies-by-task",
+    "obvious-fix-recovers-most-loop-gain",
+    "eval-agent-critiques-tools",
+    "simplify-traces-before-reflection",
+    "paper-utility-code-mean-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a self-edit as a scripted reasoning structure: study failing and working past features, propose one change that must pass a review committee, implement, test end to end, and log it as pending, judged next iteration.",
+   "quote": "You MUST call the `meta_improvement_review_committee` with the proposed feature and iterate with it until there are no significant reviewer concerns.",
+   "limits": null,
+   "candidates": [
+    "keep-newest-unless-clearly-worse",
+    "search-memory-as-tested-factors",
+    "review-delta-carry-findings",
+    "code-structure-sets-agent-cost",
+    "orchestrator-overrode-its-own-stop-checks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Good tools cover what autoregressive generation is bad at, such as writing diffs, counting, arithmetic or stepping a state machine, by handing that work to code.",
+   "quote": "Good tools will patch a deficiency of LLM generation by handing off computational work to something that is better suited.",
+   "limits": null,
+   "candidates": [
+    "tool-folder-per-group",
+    "keep-frequent-tools-static",
+    "poka-yoke-tool-arguments",
+    "plant-bad-pattern-in-examples",
+    "two-parameter-flake-model",
+    "binary-diff-judge-unknown-is-bad"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When changing an agent, prefer the cheapest layer first: prompts, then tools, then reasoning structures, then agents, then the framework itself.",
+   "quote": "The hierarchy of simplicity from simplest to most involved when it comes to deciding what to work on is: prompts > tools > reasoning structures > agents > the framework itself.",
+   "limits": null,
+   "candidates": [
+    "framework-flakiness-floors",
+    "model-not-harness-decided-injection",
+    "untrusted-repo-line-stopped-reproduced-breaches",
+    "telling-model-its-memory-is-wrong",
+    "improve-scaffold-before-weights",
+    "label-failure-layer-pick-update-kind"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Prompt caching keeps long accumulated agent contexts affordable: a cache breakpoint on the system prompt and the last message of every call, and the docs argue against trimming context aggressively for cost.",
+   "quote": "The upshot is that, unusually high token counts is normal for these agent systems, and you should not seek to cut this down too aggressively as an optimisation.",
+   "limits": null,
+   "candidates": [
+    "rolling-cache-breakpoint",
+    "volatile-system-prompt-broke-cache",
+    "stable-prefix-first-for-caching",
+    "stable-prefix-for-cache"
+   ]
+  }
+ ]
+}

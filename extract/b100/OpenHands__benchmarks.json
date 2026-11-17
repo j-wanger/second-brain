@@ -1,0 +1,113 @@
+{
+ "source": "sources/repos/OpenHands__benchmarks.md",
+ "in_scope": true,
+ "summary": "Repo study of the OpenHands evaluation harness that runs SDK agents across many benchmarks with retries, critic-driven re-attempts, stop-hook verification and context bounding.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A stop hook refuses the agent's finish until its rebuilt binary's output on deterministic probes matches the reference byte-for-byte, feeding the diff back; only exit code 2 blocks.",
+   "quote": "# Stop hook: refuse to let the agent finish if its binary's output on a",
+   "limits": null,
+   "candidates": [
+    "stop-hook-blocks-with-reason",
+    "completion-hook-blocks-done",
+    "capped-stop-hook-then-human"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An earlier gold-comparison stop hook failed open on every run because the gold binary path it needed was never populated, silently turning verification into a pass-through.",
+   "quote": "turning the heavy comparison hook into a pass-through.",
+   "limits": null,
+   "candidates": [
+    "critic-hook-fails-open",
+    "stale-hook-counter-failed-open",
+    "guard-survives-runtime-change",
+    "hook-exit-1-blocked-nothing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Bucketing 352 residual failures showed 68% were reachable by expanding the verification hook's probe set.",
+   "quote": "Bucketing R22's residual 352 failures showed",
+   "limits": "Internal retry runs (R22), not a published evaluation.",
+   "candidates": [
+    "escaped-bugs-most-needed-running-product"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A prominent Step-0 prompt block telling the agent to move the reference binary aside was followed by Sonnet 4.5 in 3 of 3 smoke instances; authors note the prompt route depends on agent compliance, unlike a structural approach.",
+   "quote": "complied 3-for-3 on the smoke set.",
+   "limits": "3 smoke-set instances, one model; depends on agent compliance.",
+   "candidates": [
+    "os-guard-beat-tool-layer-guards",
+    "rule-wording-compliance-by-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound history by keeping the first 2 messages, grouping each tool call with its results as an atomic unit, dropping oldest units past a 500,000-char budget while keeping at least 8 recent units, and inserting an elision notice.",
+   "quote": "The `model.max_history_chars` config field defaults to 500,000 characters and can",
+   "limits": null,
+   "candidates": [
+    "staged-elision-cheapest",
+    "context-management-lost-to-raw-once",
+    "compaction-keeps-evicted-on-disk"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Iterative evaluation reruns only instances a cheap critic (finish plus non-empty patch) marks failed, raises temperature from 0.0 to 0.1 on retries, and keeps the best attempt ranked critic-success, non-error, error.",
+   "quote": "if attempt > 1 and original_temperature == 0.0:",
+   "limits": null,
+   "candidates": [
+    "record-only-passing-attempts",
+    "mixed-outcome-subset-inflates-selection",
+    "oracle-gated-retry-stages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify an infrastructure failure from the exception chain before retrying; only resource-type failures double the container resource factor (capped), and unknown errors default to resource so new modes still escalate.",
+   "quote": "are protocol / model / session errors where more resources won't help.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "suite-run-three-outcomes",
+    "reflect-only-on-fixable-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In unattended runs, when the agent messages the user instead of acting, a scripted reply tells it to continue and never ask for human help; after 2 such replies it is told it may give up via the finish tool.",
+   "quote": "If you want to give up, use the \"finish\" tool to finish the interaction.",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "turn-limit-wrap-up-then-abort",
+    "unattended-mode-turns-ask-to-deny"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make task skills available to any agent framework by copying the task's skills directory to each framework's standard skill lookup path in the image.",
+   "quote": "available to the agent at the standard skill lookup paths for each supported agent framework.",
+   "limits": null,
+   "candidates": [
+    "unopened-distractor-check"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Offline isolation is not enforced by the sandbox but relied on via prompt and cleanroom image, so results are labeled engineering-grade rather than leaderboard-faithful, with a reserved flag to distinguish future strict runs. Unmeasured.",
+   "quote": "Until that lands, treat results as engineering-grade, not",
+   "limits": null,
+   "candidates": [
+    "probe-reads-back-isolation-settings",
+    "probe-isolation-with-real-connect",
+    "phase-scoped-network"
+   ]
+  }
+ ]
+}

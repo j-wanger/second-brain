@@ -1,0 +1,59 @@
+{
+ "source": "sources/repos/MiniMax-AI__mini-vela.md",
+ "in_scope": true,
+ "summary": "Repo study of mini-vela, the OctoBench harness that runs coding-agent scaffolds in Docker, captures model calls through a logging proxy, rebuilds conversations and scores instruction following with a checklist LLM judge.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Capture agent trajectories scaffold-agnostically by pointing the scaffold's API base URL at a logging proxy that writes each request and response to a per-task JSONL file, excluding side-model calls.",
+   "quote": "self.excluded_models = [\"haiku\"]  # 排除 haiku 模型的轨迹记录",
+   "limits": null,
+   "candidates": [
+    "capture-first-model-request",
+    "clamp-session-env-overrides",
+    "model-call-bridge-logs-every-call",
+    "tiered-failure-digest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rebuild one conversation from per-call logs: drop any call whose normalized history (minus cache_control, signature, thinking) is a prefix of a later call, then restore thinking blocks from responses.",
+   "quote": "if normalized_strs[j].startswith(normalized_strs[i]):",
+   "limits": null,
+   "candidates": [
+    "summarizer-no-tool-calls-guard",
+    "fresh-call-per-step-with-state",
+    "editor-sees-only-plan-and-files",
+    "exact-cache-key-no-prefix-fallback",
+    "report-then-cut-with-build-gate",
+    "cache-restore-lost-to-rebuild"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A checklist LLM judge at temperature 0 marks each check success or fail over assistant content, reasoning and tool calls; reward is the fraction passed, binary reward only when all pass.",
+   "quote": "\"binary_reward\": 1 if reward == 1.0 else 0",
+   "limits": null,
+   "candidates": [
+    "instruction-only-checklist-agent",
+    "verifier-free-harness-edits-gained",
+    "alignment-judging-harder-than-clarity",
+    "truncated-message-fails-its-tool-calls",
+    "graded-verdicts-when-judge-is-reward",
+    "llm-judges-rank-false-success-backwards"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before judging, cut tool outputs over 5000 chars and assistant text over 50000 chars to their head and tail halves with a truncation marker.",
+   "quote": "max_tool_content_length = 5000",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "head-tail-cut-memory-writer-input",
+    "truncate-with-next-step",
+    "head-tail-cut-test-log"
+   ]
+  }
+ ]
+}

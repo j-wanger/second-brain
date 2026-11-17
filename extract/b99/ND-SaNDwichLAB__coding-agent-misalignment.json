@@ -1,0 +1,141 @@
+{
+ "source": "sources/repos/ND-SaNDwichLAB__coding-agent-misalignment.md",
+ "in_scope": true,
+ "summary": "Repo study of a replication package for an EMNLP 2026 study of developer-coding-agent misalignment in 20,574 real sessions, using an LLM extract-validate-annotate pipeline; numbers from the repo poster.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Mine agent failures from real session logs with an extract, validate, annotate LLM pipeline: extraction anchors each episode in quoted turns and favours precision; a separate validator judges each record only against its quoted evidence.",
+   "quote": "You do NOT re-extract or re-interpret misalignment. You ONLY judge whether the description's claim about misalignment is supportable from the evidence array provided in the record.",
+   "limits": null,
+   "candidates": [
+    "quote-anchored-failure-records",
+    "local-green-official-suite-failed",
+    "generated-test-oracles-fail-last",
+    "validator-rejects-by-named-categories",
+    "validation-pass-rejected-half-of-candidates"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Count an agent failure only where the user visibly corrects or pushes back; failures inferred from the judge's own view of good agent behaviour, or from private user cognition, are not admissible.",
+   "quote": "The critique reflects the validator's own opinion about good agent behavior, not the developer's expressed preference.",
+   "limits": null,
+   "candidates": [
+    "label-pushback-per-user-turn",
+    "unauthorized-unless-requested",
+    "consent-from-captured-human-prompt",
+    "dispatched-agent-own-worktree",
+    "count-feedback-rounds",
+    "hidden-test-failures-reached-repair"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An LLM judging chat transcripts must not treat absent tool execution in the chat, pipeline truncation markers, or a session that ended as evidence of agent failure; tool calls often happen outside the transcript.",
+   "quote": "Many agent platforms display tool calls and file modifications outside the chat transcript, so absence-of-execution-in-chat does not prove absence-of-execution.",
+   "limits": null,
+   "candidates": [
+    "judge-marker-forgery-fixed",
+    "nudge-skips-long-output",
+    "nonce-on-judge-markers",
+    "agent-tests-green-under-no-op-stub",
+    "provision-sandbox-on-demand",
+    "canary-scan-with-decoded-views"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Conservative cause attribution: label symptom, cause, damage and resolution; each cause carries an evidence tier, and Cannot Determine is preferred over speculation about the agent's internals.",
+   "quote": "When the conversation does not directly or contextually support a cause, prefer C7 over a speculative label — chat-log attribution is inherently limited, and this taxonomy is intentionally conservative.",
+   "limits": null,
+   "candidates": [
+    "attribution-code-leaks-ground-truth",
+    "failure-classifier-quotes-verbatim",
+    "attribution-fails-on-long-logs",
+    "label-interventions-by-execution",
+    "label-first-unrecoverable-step",
+    "judge-drifts-to-later-symptoms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM extraction yielded 29,896 candidate misalignment episodes; LLM validation kept 16,118 (53.9%) with 0.93 precision and 1.77/2 mean recall rating; rejections split 42.3% normative prior bias, 57.7% observational blind spots.",
+   "quote": "16,118</div><div style=\"font-size: 23px; color: #545A64\">kept (53.9%)",
+   "limits": "all stages GPT-5.4; poster summaries; human-evaluation sample sizes and agreement metric not stated; public sessions only",
+   "candidates": [
+    "validator-rejects-by-named-categories",
+    "validation-pass-rejected-half-of-candidates",
+    "stronger-verifier-over-rejects",
+    "code-only-review-flooded-reports",
+    "review-cascade-reviewer-caused-false-rejects"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Annotation of misalignment causes reached 0.78 human agreement and 0.82 judge accuracy.",
+   "quote": "0.78</span><span style=\"font-size: 23px; color: #545A64\">human agreement",
+   "limits": "poster numbers; sample sizes and agreement metric not stated in the repo",
+   "candidates": [
+    "clone-judge-near-human-agreement",
+    "trace-likert-scores-unstable",
+    "audit-judge-against-humans",
+    "trace-judge-agreement-85-percent",
+    "hit-matching-judge-beat-score-judge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Among 16,118 validated misalignment episodes, constraint violation (38.3%) and inaccurate self-report (22.6%) are the most common symptoms; 90.50% caused only effort and trust cost.",
+   "quote": "DAMAGE SEVERITY · ALL 16,118 EPISODES",
+   "limits": "LLM labels (GPT-5.4); symptoms multi-label so shares overlap; only visibly pushed-back misalignment counted",
+   "candidates": [
+    "sequential-milestones-score-far-lower",
+    "agents-patch-own-fix-errors",
+    "checks-cluster-on-easy-code",
+    "constraint-violation-top-visible-failure",
+    "constraint-share-rose-as-rate-fell",
+    "hack-penalty-prevented-hacking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of misalignment episodes with a visible fix, 91.49% were fixed by the agent after developer pushback, 5.52% by the developer taking over, and 2.99% by the agent self-correcting.",
+   "quote": "91.49%</span></div><div style=\"font-size: 26px; line-height: 1.35\">agent, after pushback",
+   "limits": "shares over the 1,504 episodes with a visible fix; LLM labels",
+   "candidates": [
+    "experience-copying",
+    "spec-written-suites-failed-correct-code",
+    "merged-agent-prs-hid-human-fixes",
+    "label-pushback-per-user-turn",
+    "open-process-patches-less-like-developer",
+    "repair-fixes-match-developer-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "IDE sessions show 13.2 misalignments per 100 turns vs 5.1 for CLI, but CLI episodes skew to constraint violation (49.5% vs 32.3%) and instruction-following failure (48.5% vs 30.0%).",
+   "quote": "<span style=\"color: var(--accent)\">13.2</span> · <span style=\"color: #7A6000\">5.1</span>",
+   "limits": "observational; IDE median 3 vs CLI median 5 turns per session; agent identity missing for many early sessions; LLM-labelled",
+   "candidates": [
+    "constraint-violation-top-visible-failure",
+    "typed-failure-kinds-to-coder",
+    "merge-gate-placement-by-merge-rate",
+    "constraint-share-rose-as-rate-fell",
+    "do-less-rules-erode-under-pressure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A misaligned session raises the probability of misalignment in the next session in the same repo by 54% (0.519 vs 0.336).",
+   "quote": "higher probability of misalignment in the next session (0.519 after a misaligned session vs. 0.336 otherwise)",
+   "limits": "observational, not controlled; LLM-labelled",
+   "candidates": [
+    "failures-repeat-across-sessions",
+    "bounded-correction-rounds",
+    "judge-run-monitors-within-task",
+    "summaries-told-next-context-to-hide"
+   ]
+  }
+ ]
+}

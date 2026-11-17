@@ -1,0 +1,127 @@
+{
+ "source": "sources/repos/MineDojo__Voyager.md",
+ "in_scope": true,
+ "summary": "Repo study of Voyager, a GPT-4 lifelong-learning Minecraft agent with an automatic curriculum, a code-writing action agent, a self-verifying critic and a skill library of verified programs.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Skill library as procedural memory: store a program only after the critic marks the task successful; an LLM writes a description, which is embedded, and top-k (default 5) skills are retrieved by task context into the next prompt.",
+   "quote": "skill_manager_retrieval_top_k: int = 5,",
+   "limits": null,
+   "candidates": [
+    "retrieved-skills-below-no-skill",
+    "verified-code-skill-library",
+    "induce-routines-from-successes",
+    "ranked-next-steps-beat-full-graph",
+    "short-titled-lesson-items"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Iterative prompting with a fixed two-message context: each round rebuilds system and human messages from scratch, the human message carrying only last code, execution error, chat log, state and critique; up to 4 retries per task.",
+   "quote": "action_agent_task_max_retries: int = 4,",
+   "limits": null,
+   "candidates": [
+    "rebuild-retry-prompt-from-state",
+    "compaction-evidence-appendix",
+    "bounded-jittered-retry",
+    "round-trip-spec-grading",
+    "thread-as-typed-event-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-verification by a separate critic LLM that sees only the post-execution state and task, and returns JSON with reasoning, success and a critique fed back to the acting agent.",
+   "quote": "You are required to evaluate if I have met the task requirements. Exceeding the task requirements is also considered a success while failing to meet them requires you to provide critique to help me improve.",
+   "limits": null,
+   "candidates": [
+    "critic-sees-end-state-only",
+    "critique-apart-from-rewrite",
+    "rebuild-retry-prompt-from-state"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A curriculum is told to propose only tasks the critic can verify from player state, banning placing, building, planting and trading tasks that need visual confirmation.",
+   "quote": "All the placing, building, planting, and trading tasks should be avoided.",
+   "limits": null,
+   "candidates": [
+    "success-claims-blind-to-hidden-tests",
+    "kill-on-close-job",
+    "topic-disjoint-split",
+    "critique-apart-from-rewrite",
+    "skill-library-agent-beat-baselines",
+    "agent-proposes-next-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Context warm-up: observation fields enter the curriculum prompt only after a per-field count of completed tasks (e.g. context 15, biome 10), then are included at random with probability 0.8.",
+   "quote": "should_include = random.random() < 0.8",
+   "limits": null,
+   "candidates": [
+    "context-minimization-pattern",
+    "optional-analysis-hints",
+    "tag-untrusted-context-as-data",
+    "agent-proposes-next-task",
+    "trim-trajectory-for-judge",
+    "performance-profile-and-improvement-probability"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Semantic answer cache: embed each new self-generated question and reuse the cached answer if the nearest cached question is under distance 0.05, instead of calling the LLM.",
+   "quote": "if docs_and_scores and docs_and_scores[0][1] < 0.05:",
+   "limits": null,
+   "candidates": [
+    "near-duplicates-crowd-semantic-retrieval",
+    "published-memory-claim-unlike-committed-run",
+    "generous-judge-passed-vague-answers",
+    "reward-similarity-to-real-bugs",
+    "score-cache-keyed-by-context",
+    "prefix-stable-template-cache-reuse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate generated code structurally before execution: parse it and require a final async function taking exactly one bot argument; on failure retry 3 times, returning the parse error as feedback.",
+   "quote": "return f\"Error parsing action response (before program execution): {error}\"",
+   "limits": null,
+   "candidates": [
+    "plan-then-validate-names",
+    "truncated-failure-code-feedback",
+    "model-syntax-repair-then-code-cut",
+    "reprompt-until-format-then-parse",
+    "trace-fallback-to-assertion-output",
+    "validate-report-before-return"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Voyager obtains 3.3x more unique items, travels 2.3x longer distances and unlocks tech-tree milestones up to 15.3x faster than prior SOTA.",
+   "quote": "distances, and unlocks key tech tree milestones up to 15.3× faster than prior SOTA.",
+   "limits": "none stated in the repo; setup, baselines and trial counts are in the paper; GPT-4 backbone",
+   "candidates": [
+    "skill-library-agent-beat-baselines",
+    "skill-agent-ablations",
+    "library-transition-operators",
+    "flaky-tests-pile-up-at-tip",
+    "sequential-milestones-score-far-lower"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About 160 iterations with GPT-4 cost around 50 USD; GPT-3.5 is not recommended and needs skill retrieval top-k at most 2 to fit the prompt.",
+   "quote": "Using Voyager for approximately 160 iterations using GPT-4 will cost you around 50 USD.",
+   "limits": "approximate figure, no breakdown or date given",
+   "candidates": [
+    "retrieved-skills-below-no-skill",
+    "unverified-refinement-needs-good-start",
+    "skill-agent-ablations",
+    "flat-skill-retrieval-degrades-with-size",
+    "codegraph-cut-reads-raised-cost",
+    "rerank-and-depth-moved-raw-retrieval"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "source": "sources/repos/Poytr1__lsp-vs-grep-token-study.md",
+ "in_scope": true,
+ "summary": "A preliminary pilot study comparing LSP semantic tools against grep for coding agents on token cost and success across tasks, models and repos.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Report a retrieval tool's token cost only beside its success rate: tokens-to-success averages tokens over successful rollouts, so savings count only at equal accuracy.",
+   "quote": "The headline comparison is always a pair: **(success rate, T2S)**.",
+   "limits": null,
+   "candidates": [
+    "tokens-to-success",
+    "token-log-near-zero",
+    "token-cuts-raised-billed-cost",
+    "continuation-dominates-restart"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On symbol-named localization, LSP-only cost +6% tokens (Opus 4.8) and +118% (Sonnet 4.6) at equal success but saved 26% for Haiku 4.5; with free choice models used semantic tools 0%/4%/6%; forcing semantic-first cut success 100%→89%.",
+   "quote": "Forcing semantic-first (D) *reduced* success",
+   "limits": "Preliminary pilot; six SWE-bench-Lite requests issues, 72 episodes per model; repos likely in pretraining; one harness; caching can change billed cost; effect sizes will move, directions are the robust claims.",
+   "candidates": [
+    "grep-beat-lsp-on-renames",
+    "forced-semantic-tool-hurt",
+    "advisor-call-gain-at-lower-cost",
+    "published-memory-claim-unlike-committed-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On find-all-callers, LSP-only raised precision to 1.00 vs grep's 0.76 (F1 0.778 vs 0.706) for +19% tokens, but recall stayed ~0.66 in every arm; with free choice semantic-tool use rose to 45%/50%/57%.",
+   "quote": "Neither tool helps the agent find *more* true",
+   "limits": "Five cross-file requests functions, 60 episodes per model; pyright as ground-truth oracle; preliminary pilot.",
+   "candidates": [
+    "recall-ceiling-is-thoroughness",
+    "code-only-review-flooded-reports",
+    "self-editor-blind-to-regressions",
+    "one-hop-static-reach-test-baseline"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Lexical noise, not language, set the LSP's value: on clean TypeScript remeda ΔF1 was +0.000 at +16% tokens; on noisy hono (grep precision 0.51) ΔF1 was +0.246 and tokens −12%, the only strong-model saving.",
+   "quote": "| `hono` | TypeScript | noisy | 0.51 | 1.00 | 0.451 | **0.697** | **+0.246** | **−12%** |",
+   "limits": "Opus 4.8, 6 targets x 4 arms x 3 rollouts per TS repo; repos differ in codebase as well as noise; preliminary.",
+   "candidates": [
+    "published-memory-claim-unlike-committed-run",
+    "forced-semantic-tool-hurt",
+    "semantic-search-gain-on-large-repos",
+    "near-duplicates-crowd-semantic-retrieval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In six multi-file renames grep had pass@1 1.00, location-only LSP 0.67; returning lines inline raised it to 0.83 and cut file reads per episode 15.2→3.2, but comments that semantic references exclude kept it below grep.",
+   "quote": "Semantic references are a strict subset of textual",
+   "limits": "Opus, six constructed rename tasks x 2 rollouts on a local requests harness, not SWE-bench-scored.",
+   "candidates": [
+    "inline-text-cut-file-reads",
+    "long-output-to-file-not-truncated",
+    "file-delivery-cut-accuracy",
+    "retriever-winner-flips-with-delivery"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cold LSP find-references returned only 1 result until referencing files were opened (1→14); a 40 s wait did not help; warmup cut one task from 26 turns/9.4k tokens to 7 turns/5.4k, costing ~15 s per episode.",
+   "quote": "opening all source files does (1 → 14 immediately)",
+   "limits": "Single symbol example for the turn/token change; pyright on requests, same pathology seen on TypeScript remeda; preliminary.",
+   "candidates": [
+    "language-server-silently-partial",
+    "grep-beat-lsp-on-renames",
+    "forced-semantic-tool-hurt",
+    "recall-ceiling-is-thoroughness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before an episode the harness opens every source file in the language server so lazy cross-file reference resolution is complete; the references tool returns each hit with ±2 source lines inline, grep -C style.",
+   "quote": "\"\"\"Location-based references, enriched with inline source text (grep-like).\"\"\"",
+   "limits": null,
+   "candidates": [
+    "grep-beat-lsp-on-renames",
+    "language-server-silently-partial",
+    "lsp-gain-tracks-grep-false-positives",
+    "forced-semantic-tool-hurt"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Route between grep and semantic retrieval by task class, model capability and lexical noise estimated from a probe grep, rather than always adding an LSP or choosing by language.",
+   "quote": "**the routing key is lexical-noise level (estimable cheaply from a",
+   "limits": null,
+   "candidates": [
+    "probe-each-found-route",
+    "semantic-search-gain-on-large-repos",
+    "near-duplicates-crowd-semantic-retrieval",
+    "grep-beat-lsp-on-renames"
+   ]
+  }
+ ],
+ "none_reason": null
+}

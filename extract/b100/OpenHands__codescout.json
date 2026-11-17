@@ -1,0 +1,91 @@
+{
+ "source": "sources/repos/OpenHands__codescout.md",
+ "in_scope": true,
+ "summary": "Repo study of CodeScout, RL training code for small models that localize issue-relevant files, classes and functions using only a Unix terminal and a structured finish tool.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "With an effective RL recipe, a code-search agent given only a standard Unix terminal can be trained to strong results, rather than needing specialized tools such as repository graphs.",
+   "quote": "a coding agent equipped with *nothing more* than a standard Unix terminal can be trained to achieve strong results.",
+   "limits": null,
+   "candidates": [
+    "bash-scaffold-matched-graph-tools",
+    "graph-added-little-over-name-search",
+    "trained-agent-narrowed-to-two-tools",
+    "terminal-only-tools-cost-by-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-Bench Verified, Pro and Lite, RL-trained CodeScout models are reported superior or competitive versus 2-18x larger base and post-trained LLMs, sometimes approaching Claude Sonnet.",
+   "quote": "our models consistently achieve superior or competitive performance over **2-18×** larger base and post-trained LLMs",
+   "limits": "Numbers are in the paper, not the repo; README elsewhere says 8-18x larger, inconsistent with 2-18x.",
+   "candidates": [
+    "trained-agent-narrowed-to-two-tools",
+    "bash-scaffold-matched-graph-tools",
+    "localization-gap-shrank-on-fresh-issues"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reward localization RL with the sum of file-level, module-level and function-level F1 between the locations submitted and those parsed from the gold patch.",
+   "quote": "our reward function is the sum of file-level, module-level, and function-level F1 scores.",
+   "limits": null,
+   "candidates": [
+    "multi-level-f1-for-localization",
+    "files-and-ranges-graded-by-f1"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Submit answers through a typed finish tool (file, optional class, optional function) that ends the conversation; rollouts that never call it get zero reward.",
+   "quote": "# NOTE: Hard-coded final message to ensure all rollouts that don't call the custom finish tool have reward == 0",
+   "limits": null,
+   "candidates": [
+    "submit-reminder-with-turn-budget",
+    "strict-reward-file-contract"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require the final turn to contain exactly one tool call and no trailing text, checked on decoded tokens; multiple or parallel calls or extra text give zero reward regardless of correctness.",
+   "quote": "if there are multiple tool calls give 0 reward regardless of correctness",
+   "limits": null,
+   "candidates": [
+    "strict-bracket-line-no-crashes",
+    "discard-malformed-output-rerun",
+    "gated-reward-terms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mask the loss entirely for rollouts that exhaust the turn limit without calling the finish tool, instead of training on them as zero-reward samples.",
+   "quote": "mask loss completely from trajectories that exhausted all steps without calling the custom finish tool",
+   "limits": null,
+   "candidates": [
+    "gated-reward-terms",
+    "pattern-monitor-in-reward-cut-hacks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shape episode length with a turn-count reward of 1.0 only when the trajectory uses a set number of turns (4 for the largest model), added to the F1 reward.",
+   "quote": "maximal_turns: 4",
+   "limits": null,
+   "candidates": [
+    "loop-shaping-no-accuracy-gain",
+    "submit-reminder-with-turn-budget"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The search prompt manages context by forbidding whole-file reads of large files: check size with wc -l, read in 100-line chunks, cap at 5 parallel bash calls and 4 turns. Unmeasured.",
+   "quote": "NEVER read entire large files with `cat` - this will blow up your context window",
+   "limits": null,
+   "candidates": [
+    "chunked-file-reading-discipline",
+    "bounded-read-only-search-subagent"
+   ]
+  }
+ ]
+}

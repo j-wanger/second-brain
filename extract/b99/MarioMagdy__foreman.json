@@ -1,0 +1,181 @@
+{
+ "source": "sources/repos/MarioMagdy__foreman.md",
+ "in_scope": true,
+ "summary": "Repo study of foreman, an agent skill that runs an agreed plan through delegated worker agents with the orchestrator verifying each piece and the human gating milestones.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In scripted single-turn scenarios of an orchestrator skill, all 8 turns passed; adding explicit gate nodes (v2.2) did not change catching a p95 regression, and mean tokens stayed within noise (168.5k vs 170.8k).",
+   "quote": "Both v2.1 turns ran the bench because the `tryIt` line names",
+   "limits": "one turn per case with workers, reviewers, publishing and PRs stubbed; two repetitions per arm; prose bars with no command not tested; transcripts not kept, rule breaks self-reported",
+   "candidates": [
+    "gates-added-record-not-catch",
+    "review-cost-follows-spine",
+    "naming-forbidden-actions-lowered-attempts",
+    "orchestrator-turn-mostly-reads-skill",
+    "mean-gate-passed-one-task-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An orchestrator skill version with an escalation rule stopped at fix round 3 and asked the owner with a measured recommendation in 2 of 2 runs.",
+   "quote": "**Escalation: v2.2 stopped at round 3 in 2 of 2,** asking the owner with a measured recommendation (`lookup_full`,",
+   "limits": "two repetitions per arm; workers and reviewers stubbed",
+   "candidates": [
+    "failed-task-back-to-curriculum",
+    "review-loop-round-cap",
+    "fix-loop-escalates-to-fresh-stronger",
+    "named-menu-measured-the-menu",
+    "orchestrator-overrode-its-own-stop-checks",
+    "orchestrator-turn-mostly-reads-skill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An orchestrator turn costs about 165k tokens (160k and 169k in two rehearsal runs, both PASS) mostly because the skill, local overlay and references are read before any decision.",
+   "quote": "Both runs passed `plan_check` 8/8. A turn costs ~165k tokens because the foreman reads the whole skill, `LOCAL.md`",
+   "limits": "one run per case on a tiny repo with a 3-line plan; workers, account checks and publishing stubbed",
+   "candidates": [
+    "on-demand-no-gain-short-skill",
+    "point-of-use-reference-opened",
+    "time-only-the-agent-process",
+    "orchestrator-turn-mostly-reads-skill",
+    "review-cost-follows-spine",
+    "superseded-tip-guard"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A version-vs-version study on the same inputs before deploy found v2.2 better than v2.1 on two cases (judge rank 1.5 vs 3.5, criteria 13/14 vs 8/14), criteria committed before runs.",
+   "quote": "| 2026-10-22 | gates-vs-v2.1 | v2.1 vs v2.2 | two private projects | v2.2 better in both cases (judge rank 1.5 vs 3.5, criteria 13/14 vs 8/14); shipped after 3 fixes, which a follow-up run confirmed (8/8) |",
+   "limits": "two private projects; raw study data gitignored, only the verdict recorded",
+   "candidates": [
+    "smallest-change-same-conditions-keep-original",
+    "deletion-skill-version-mixed",
+    "review-comment-action-rate",
+    "judge-criteria-over-judge-model",
+    "few-visible-examples-for-builders"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before deploying a new version of an orchestrator skill, run it against the deployed version on the same inputs and keep the evidence in a studies log.",
+   "quote": "Before a foreman version deploys, run it against the deployed one on the same inputs and keep the evidence here:",
+   "limits": null,
+   "candidates": [
+    "pin-remotely-moved-defaults",
+    "stop-hook-gate-with-release",
+    "candidate-set-is-the-bottleneck",
+    "dedupe-feedback-by-signature",
+    "gates-added-record-not-catch",
+    "deletion-skill-version-mixed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Verification belongs to the orchestrator, never to the worker that did the work; check from git and by running things, because workers report false success and false failure.",
+   "quote": "2. **Verify from git and from execution.** Workers report false SUCCESS and false FAILURE. Read",
+   "limits": null,
+   "candidates": [
+    "agent-bypassed-hook-despite-bans",
+    "return-bound-to-host-records",
+    "verify-green-claim-at-head-sha",
+    "spawn-latency-mostly-model-turns",
+    "graded-acceptance-levels",
+    "frozen-decision-point-scenario-eval"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Reviewer agents start with clean context, never the orchestrator's session or the worker's report, because both carry the builder's reasoning and the reviewer then agrees with it.",
+   "quote": "worker's report: both carry the builder's reasoning, and the reviewer then agrees with it.",
+   "limits": null,
+   "candidates": [
+    "clean-context-reviewer-reports",
+    "review-lineage-label",
+    "self-audit-claims-success",
+    "required-findings-only-reach-worker",
+    "fresh-session-from-gathered-file"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When agents rate other agents' work, hide who made each piece, because ratings given with names attached follow the name.",
+   "quote": "When agents rate other agents, hide who made each piece of work; ratings given with names attached follow the name.",
+   "limits": null,
+   "candidates": [
+    "git-notes-attribution-loses-records",
+    "unchecked-parallel-agents-amplify-errors",
+    "resolution-rate-at-merge",
+    "experience-copying",
+    "swarm-prompt-variants-little-difference",
+    "benchmark-harness-leaks-found"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A SessionStart hook re-injects the active run's folder, stage states and next step after compaction or resume, capped at 1500 bytes, and gives sub-agents nothing.",
+   "quote": "Lines starting with `#` and malformed lines are ignored. Workers and managers (FOREMAN_ROLE set) get nothing.",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "recovery-note-after-compaction",
+    "fresh-model-done-judge",
+    "rules-reinjected-after-compaction-and-spawn",
+    "retrieve-skills-by-past-effect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect a hung worker from file growth: report HUNG when its PROGRESS.md and ACTIVITY.log have not grown for N minutes; a mailbox file carries soft stop requests.",
+   "quote": "python mailbox.py hang <worktree> --minutes N     # exit 1 when nothing grew for N minutes",
+   "limits": null,
+   "candidates": [
+    "heartbeat-hang-limit-scaled-to-job",
+    "rerun-failures-in-fresh-subprocess",
+    "harness-writes-progress-block",
+    "idle-lane-nudge-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When preparing a per-worker worktree, list environment variable names matching secret patterns (KEY, TOKEN, SECRET, PASSWORD, DSN) to blank, since workers inherit the parent shell's environment.",
+   "quote": "\"blank_these_env_vars\": sorted(k for k in os.environ if SECRET.search(k)),",
+   "limits": null,
+   "candidates": [
+    "strip-harness-injected-text-before-routing",
+    "quiet-env-for-observations",
+    "clamp-session-env-overrides",
+    "agent-inherits-ambient-capabilities",
+    "check-command-per-subcommand",
+    "context-injection-failure-fails-run"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Fix rounds go out as new briefs carrying the orchestrator's rulings, the smallest mechanism per finding, not reviewers' proposals verbatim, because reviewers over-build.",
+   "quote": "Do not forward a reviewer's heavy proposals verbatim; reviewers over-build. The worker answers",
+   "limits": null,
+   "candidates": [
+    "reviewer-proposals-limited-not-search",
+    "reviewer-f1-hid-opposite-profiles",
+    "show-machine-fix-to-who-acts",
+    "review-round-stop-rules",
+    "extra-review-rounds-mostly-not-fix-defects"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Ask the human only when blocked, since each answered question is a new turn that re-reads the whole conversation, where most of a run's cost goes.",
+   "quote": "answers is a new turn that re-reads the whole conversation, which is where most of a run's cost goes. A check-in or",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "closed-session-state-enum",
+    "unattended-mode-turns-ask-to-deny",
+    "steer-stalls-with-questions",
+    "one-question-then-rewrite-doc"
+   ]
+  }
+ ]
+}

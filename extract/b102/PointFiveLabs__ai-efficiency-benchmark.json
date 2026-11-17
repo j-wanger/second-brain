@@ -1,0 +1,104 @@
+{
+ "source": "sources/repos/PointFiveLabs__ai-efficiency-benchmark.md",
+ "in_scope": true,
+ "summary": "A pre-registered benchmark of context-optimization layers for Claude Code (output compressors, proxies, structural retrieval) measuring billed cost per successful run across 1120 runs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge context-optimization layers by billed cost per successful run, not tokens removed: cache pricing, extra agent turns re-sending the prefix, and cheap early failures make token counts mislead.",
+   "quote": "An agent that receives less context may search",
+   "limits": null,
+   "candidates": [
+    "token-cuts-raised-billed-cost",
+    "optimized-compression-kept-accuracy",
+    "cost-per-correct-result",
+    "token-level-compression-raised-steps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 9-gate compressor cut haiku tool tokens 54% (29,057→13,359) and was cheapest there, but on sonnet/opus it was cost transfer, adding +22–52k cache_read from extra exploration; a headroom proxy inflated cache_read +43–78% and cost +60% on negative controls.",
+   "quote": "yet +22–52k cache_read and +150–240 output",
+   "limits": "1120 runs, 45 tasks; 9gate haiku cost win did not reproduce on holdout; local-BPE token estimates, no thinking tokens; 1-3 tasks per family.",
+   "candidates": [
+    "precompute-before-the-question",
+    "disclosure-savings-grow-with-library",
+    "route-on-early-turn-evidence",
+    "optimized-compression-kept-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Lossy output compression without query awareness broke a pipe (`git ls-files | wc -l` gave 126 instead of 759, 100% reproducible) and raised repeated searches to 36% vs 31% baseline as the agent re-grepped.",
+   "quote": "Its higher repeated-search rate (36%) on count tasks it failed shows the",
+   "limits": "4,827 characterization tool calls; repeat-rate attribution from transcripts of failed count tasks.",
+   "candidates": [
+    "token-level-compression-raised-steps",
+    "bound-durable-records",
+    "compression-lengthened-the-run",
+    "action-preserving-compression-labels"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On structural retrieval fixtures, ast-grep reached recall 1.00 and 81.7% token savings vs rg's 0.50 and 37.6%; BGE embedding rerank rescued rg's recall but added nothing over ast-grep.",
+   "quote": "BGE has nothing to improve once candidates are already structural — it only adds an embed round-trip of latency.",
+   "limits": "Retrieval quality only, no task success or agent loop; offline Python/Go/TS fixtures, top-K=3.",
+   "candidates": [
+    "grep-retrieval-beat-indexed-retrieval",
+    "retrieval-dominated-first-turn",
+    "grep-baseline-near-embedding-recall",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each benchmark run gets a fresh workdir and fake $HOME, an env scrubbed of CLAUDE/ANTHROPIC/RTK vars, project-only settings, a per-block seeded arm order, and a spend cap checked before each run.",
+   "quote": "(user settings, which carry production RTK hooks, never load); workdirs",
+   "limits": null,
+   "candidates": [
+    "shuffle-arms-from-fresh-state",
+    "obvious-fix-recovers-most-loop-gain",
+    "isolate-retries-in-a-fresh-worker",
+    "interleave-arms-in-one-batch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic judge fails a run on forbidden or out-of-scope file edits, a failing test command, or missing answer regexes, and checks counts against a value recomputed from the fresh workdir.",
+   "quote": "return False, \"out_of_scope_edit\"",
+   "limits": null,
+   "candidates": [
+    "resume-reruns-only-unfinished-steps",
+    "judge-distilled-from-execution-labels",
+    "observation-checks-caught-failures",
+    "code-gates-before-rubric-judge"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Cheap component screens for evidence preservation run before paid end-to-end runs; they are necessary but not sufficient, and caught the pipe-corruption class first.",
+   "quote": "Component metrics are necessary screens, not sufficient evidence: a layer",
+   "limits": null,
+   "candidates": [
+    "gate-only-when-checks-pay",
+    "cheap-tier-first-break-even",
+    "validity-gate-before-scoring",
+    "evaluate-each-commit"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The evaluation is pre-registered: tasks, arms, judges, metrics and decision rules are frozen before spend, holdout stays unread until conclusions are frozen, and no tuning is allowed during the campaign.",
+   "quote": "Frozen BEFORE any characterization/holdout spend. Amendments after the first",
+   "limits": null,
+   "candidates": [
+    "session-split-frozen-label-hashes",
+    "gate-receipts-still-prove-claims",
+    "holdout-fixed-before-training",
+    "freeze-experiment-then-seal"
+   ]
+  }
+ ],
+ "none_reason": null
+}

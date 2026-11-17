@@ -1,0 +1,181 @@
+{
+ "source": "sources/repos/Qin-sor__agent-context-lab.md",
+ "in_scope": true,
+ "summary": "Study of a minimal stdlib coding-agent harness used as a lab for context-management ablations on DeepSeek: compaction vs tool-result clearing and constraint survival, a default-FAIL completion verifier, and prompt-cache effects of prefix layout and compaction.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Default summary compaction kept task hard-constraint text in context 8% (compact) / 15% (compact_clear) of the time; a summary prompt demanding constraints be kept verbatim raised this to 83% / 90% at flat token cost.",
+   "quote": "2. **一行 prompt 修复挽回约束保真**：摘要 prompt 显式要求逐条保留硬性约束 → 8%→83%、15%→90%，token 成本持平；",
+   "limits": "deepseek-chat, 5 tasks x 3 constraints x 3 repeats x 2 groups = 90 runs; tasks only 4-7 steps; probe counts only exact unique phrases, so paraphrased-but-kept constraints count as lost; token trigger uses a character-count estimate; authors say extrapolation needs care.",
+   "candidates": [
+    "compaction-dropped-constraint-text",
+    "prompt-fixes-kept-under-40-percent",
+    "constraints-stored-outside-summary",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Despite compaction losing most constraint text, behavioural violation rate was 0%: tasks were only 4-7 steps and constrained actions were mostly done before compaction, so text loss had not yet turned into violations.",
+   "quote": "4. **诚实边界**：行为违规率 0%——任务仅 4-7 步、约束动作多在压缩前已完成，文本丢失尚未传导为行为违规；",
+   "limits": "Authors say longer tasks are needed to observe the transfer from text loss to violations; same 90-run deepseek-chat matrix.",
+   "candidates": [
+    "constraint-text-loss-no-violations",
+    "violation-tracks-rule-survival",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A compaction summary prompt variant that orders the summarizer to keep every hard constraint from the task verbatim, one by one, alongside goal, completed steps, key file paths and findings, and open items.",
+   "quote": "请把下面这段 agent 工作会话历史压缩成简明摘要，保留：任务目标、任务中列出的每一条硬性约束",
+   "limits": null,
+   "candidates": [
+    "compaction-dropped-constraint-text",
+    "compaction-quotes-limits-and-scope",
+    "compaction-analysis-then-sections",
+    "prompt-fixes-kept-under-40-percent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before summarizing, replace old tool results over 150 estimated tokens in place with a placeholder stating their size and telling the model to re-call the tool if needed; keep the last 6 messages untouched.",
+   "quote": "[已清除的工具结果，原约 %d tokens。如需内容请重新调用工具]",
+   "limits": null,
+   "candidates": [
+    "clear-old-tool-results",
+    "truncate-old-output-with-rerun-marker",
+    "staged-elision-cheapest",
+    "compaction-keeps-evicted-on-disk"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When choosing where the kept recent tail starts during compaction, never start it on a tool message, so an assistant tool call is never separated from its tool result.",
+   "quote": "tail 起点不能落在 tool 消息上（不能拆散 assistant tool_calls / tool result 对）。",
+   "limits": null,
+   "candidates": [
+    "repair-unoffered-tool-calls",
+    "clear-old-tool-results",
+    "compaction-keeps-evicted-on-disk"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Clearing tool results before summarizing beat summary-only compaction on every measure: constraint survival 15% vs 8%, mean prompt tokens 12482 vs 13583, compactions 0.9 vs 1.4, by deferring lossy summarization.",
+   "quote": "3. **compact_clear 全面占优**：存活更高、token 最省、压缩次数最少——清工具结果换回上下文余量、推迟了有损摘要；",
+   "limits": "Same 90-run deepseek-chat matrix; tasks 4-7 steps; the later cache experiment found compact_clear raised total input cost once cache hits are priced in.",
+   "candidates": [
+    "staged-elision-cheapest",
+    "clear-old-tool-results",
+    "cliff-compaction-at-threshold",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Truncate tool outputs over 6000 characters, appending a note with the full length and telling the model to process the full data with run_python instead, offloading bulk data to code execution.",
+   "quote": "[输出已截断，共 %d 字符。请改用 run_python 处理全量数据]",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "offload-large-results-to-file",
+    "agent-writes-programs-over-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Default-FAIL verifier on every done call: each evidence check fails unless positively shown, exceptions count as failure, the agent's own claim counts as no evidence; gaps labelled A-D and fed back, up to 2 rejections.",
+   "quote": "default-FAIL：每条证据默认判失败，必须拿到正面证据才能翻转；agent 的完成声明本身不算任何证据；",
+   "limits": null,
+   "candidates": [
+    "default-fail-evidence-verifier",
+    "independent-verifier",
+    "evidence-fields-gate-before-judge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Step pressure induced false completion claims in 3/14 runs (21%), all shipped as success without a verifier; with the verifier 2/2 false claims were caught, 0/12 missed, 0/4 wrongly blocked, but 0/2 were then fixed.",
+   "quote": "3. 诚实边界：压力条件下自我修正 0/2（试点小样本中为 1/1）——被打回时步数预算往往已耗尽，**verifier 的价值是拦截、不是救活**；",
+   "limits": "84 runs, deepseek-chat, 2 repeats per cell; self-correction 0/2 here vs 1/1 in a small pilot; compact_stress condition induced no false claims.",
+   "candidates": [
+    "verifier-blocked-false-done",
+    "independent-verifier",
+    "recovery-prompt-did-not-help-gates",
+    "false-done-claims-all-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "All 4 verifier rejections were class B (wrong content), from one large-log statistics task: a rushed model estimated numbers from truncated read results instead of computing over the full data with run_python.",
+   "quote": "本轮 4 次打回全部为 B 类、全部来自大日志统计任务——赶时间的模型倾向在截断的读取结果上直接估数，而不用 run_python 全量统计；",
+   "limits": "Small sample; all from one task in the 84-run deepseek-chat matrix.",
+   "candidates": [
+    "tool-output-states-its-limits",
+    "default-fail-evidence-verifier",
+    "verifier-blocked-false-done"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The same volatile heartbeat placed in the system prompt gave 21% weighted prefix-cache hit rate; injected as a transient trailing message not persisted to history it gave 90%, about 4x input-cost difference at DeepSeek pricing.",
+   "quote": "1. 同样的信息、只是位置不同：前缀缓存命中率 21% vs 90%；按 DeepSeek 定价（缓存命中价 ≈ 1/10 未命中价）估算，**输入侧成本相差约 4 倍**；",
+   "limits": "3 tasks x 2 variants x 2 repeats, deepseek-chat, context strategy fixed at full; volatile group's hits partly from the unchanged system head and repeated deterministic heartbeats, so 21% is an upper bound for the anti-pattern.",
+   "candidates": [
+    "volatile-system-prompt-broke-cache",
+    "stable-prefix-for-cache",
+    "fix-prefix-across-variants-log-cache"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compaction is a cache break: the first agent call after compaction hit the prefix cache 26% (40 calls) vs 83% for ordinary calls (129); summary requests, resending history in a new layout, hit only 2%–10%.",
+   "quote": "压缩后的第一次 agent 调用命中率 **26%**（40 次），同组平常调用 **83%**（129 次）；摘要请求把整段历史换一种排布重发，命中率只有 2%–10%。",
+   "limits": "60 runs, deepseek-flash with thinking off; tasks 4-7 steps and full never hit the context limit; 10 runs per cell; cost ratios confounded by step-count differences; not directly comparable with deepseek-chat experiments.",
+   "candidates": [
+    "volatile-system-prompt-broke-cache",
+    "history-rewrite-breaks-cache-savings",
+    "stable-prefix-for-cache",
+    "keep-prompt-cache-warm"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On small 4–7 step tasks compaction did not save money: priced at cache-hit rates, compact cost 1.28–1.85x and compact_clear 1.44–3.11x the input cost of keeping full history.",
+   "quote": "按命中价折算，compact 的输入成本是 full 的 **1.28–1.85 倍**，compact_clear 是 1.44–3.11 倍。",
+   "limits": "60 runs, deepseek-flash with thinking off; tasks 4-7 steps and full never hit the context limit; 10 runs per cell; cost ratios confounded by step-count differences; not directly comparable with deepseek-chat experiments.",
+   "candidates": [
+    "history-rewrite-breaks-cache-savings",
+    "stable-prefix-for-cache",
+    "context-management-lost-to-raw-once",
+    "cliff-compaction-at-threshold"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Any operation that rewrites the prompt prefix, such as volatile values in the system prompt or compaction, pays a cache rebuild; so put cache hits in the cost model, compact rarely and fully near the hard limit, and keep volatile data out of the prefix.",
+   "quote": "压缩时机与频率要把缓存命中算进成本模型，接近硬上限前尽量不压、一次压到位，避免频繁小压；这和「易变信息不进前缀」是同一条规则：任何改写前缀的操作，都要付一次缓存重建的钱。",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "cliff-compaction-at-threshold",
+    "history-rewrite-breaks-cache-savings",
+    "keep-prompt-cache-warm"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A len//3 token estimate undercounted Chinese text about 3x, so token-triggered compaction almost never fired on the real API; the fix counts one CJK character per token and 4 ASCII characters per token.",
+   "quote": "（首版用 len//3 对中文低估约 3 倍，导致真实 API 上压缩长期无法触发——",
+   "limits": "Observed in this harness only; no measurement beyond the stated undercount.",
+   "candidates": [
+    "fixed-step-compaction-rarely-fired",
+    "log-compaction-per-run",
+    "count-loaded-tokens-apart"
+   ]
+  }
+ ],
+ "none_reason": null
+}

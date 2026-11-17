@@ -1,0 +1,92 @@
+{
+ "source": "sources/repos/PolarisLiu1__PERMA.md",
+ "in_scope": true,
+ "summary": "PERMA, a benchmark of agent memory systems for persona preferences across single- and multi-domain tasks, with an LLM user simulator and memory-quality judge.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On clean single-domain tasks memory systems trade context size against accuracy: MemOS 0.811 MCQ at 709.1 context tokens, RAG 0.702 at 928.8, Supermemory 0.655 at 94.3, EverMemOS 0.728 at 3230.5 tokens.",
+   "quote": "| MemOS           | 0.811    | 0.83    | 2.27         | 709.1            | 369.1           | 0.842      | 60.7          | 0.548  | 0.801  |",
+   "limits": "None stated in the repo; search-duration units not given; full setup in linked paper.",
+   "candidates": [
+    "memory-systems-differ-in-coverage",
+    "memory-trades-accuracy-for-cost",
+    "coverage-utilization-split",
+    "memory-systems-hurt-by-volume"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Moving from single-domain to multi-domain tasks cuts first-turn interactive success sharply for every memory system, e.g. RAG 0.461→0.204 and MemOS 0.548→0.306.",
+   "quote": "| RAG (BGE-M3)    | 0.682    | 0.849   | 1.78         | 858.1            | 16.5            | 0.745      | 122.6         | 0.204  | 0.561  |",
+   "limits": "None stated; the user simulator is itself an LLM with gold dialogue history visible.",
+   "candidates": [
+    "memory-citations-checked-before-use",
+    "retention-over-lifespan",
+    "point-of-use-memory-judge",
+    "memory-on-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Interactive memory eval uses an LLM user simulator holding the persona's preferences: it gives a 1-3 sentence correction each turn or emits TERMINATE once task and preferences are met; turns-to-terminate is scored.",
+   "quote": "you must output **'TERMINATE'** immediately. NEVER add new requests if the task is already satisfied.",
+   "limits": null,
+   "candidates": [
+    "stop-gate-fires-on-questions",
+    "no-pass-without-deciding-fact",
+    "experienced-users-auto-approve-more",
+    "maintainer-comments-curbed-growth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM judge scores retrieved memory 1-4 on coverage of ground-truth preferences, accuracy including outdated preferences, and noise, ignoring the memory's format.",
+   "quote": "Check for hallucinations (invented preferences) or outdated information (preferences that have since changed).",
+   "limits": null,
+   "candidates": [
+    "memory-systems-differ-in-coverage",
+    "write-curation-resisted-flood",
+    "retrieval-gate-named-rejections",
+    "coverage-utilization-split"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generated dialogues get one sampled noise type per conversation (weight 0.25 none, 0.15 each: omitted info, context switch, temporarily contradicted preference, foreign language, slang) to test memory under realistic input.",
+   "quote": "probabilities = [0.25] + [0.15]*5",
+   "limits": null,
+   "candidates": [
+    "memory-citations-checked-before-use",
+    "robustness-per-attack-axis",
+    "struggle-gated-evicted-injection",
+    "stale-file-beat-code"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Multiple-choice distractors form a 2x2x2 permutation of task completion, preference grounding and confidence, so a wrong pick diagnoses which capability failed.",
+   "quote": "Generate eight options (A-H) that form a permutation over the following binary dimensions:",
+   "limits": null,
+   "candidates": [
+    "open-output-over-multiple-choice",
+    "multi-answer-items-failed-correct-answers",
+    "feedback-raises-gaming",
+    "owner-fault-caught-mocked-test"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Memory is probed at three timeline checkpoints: before relevant preferences exist, right after them, and after unrelated intervening sessions, to expose drift as state accumulates.",
+   "quote": "**Type 3 (Post-Intervention)**: Positioned after a series of sessions containing unrelated topics.",
+   "limits": null,
+   "candidates": [
+    "exposure-checkpoints",
+    "evaluate-memory-over-time",
+    "retrieval-hijack-below-no-memory",
+    "compaction-dropped-rule-agent-deleted-mail"
+   ]
+  }
+ ],
+ "none_reason": null
+}

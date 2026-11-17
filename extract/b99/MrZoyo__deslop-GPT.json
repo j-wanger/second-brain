@@ -1,0 +1,154 @@
+{
+ "source": "sources/repos/MrZoyo__deslop-GPT.md",
+ "in_scope": true,
+ "summary": "Repo study of deslop, an agent skill that audits and on request removes complexity left by repeated coding-agent correction cycles, with a disciplined eval harness for skills.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent correction cycles leave closed justification loops: code justified only by its own tests and tests justified only by that code; neither is independent evidence.",
+   "quote": "If a fallback exists only because a test exercises it, and that test exists only because the fallback was added, neither member is independent evidence.",
+   "limits": null,
+   "candidates": [
+    "idle-timeout-from-median-cycle",
+    "hooks-leave-no-background-holder",
+    "ui-flake-fixes-remove-or-delay",
+    "revise-self-tests-or-code",
+    "unchecked-parallel-agents-amplify-errors",
+    "independent-verifier-caught-more-seeded-faults"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A check adds evidence only if it can fail independently of what it checks; when producer and verifier share information and failure domain, verification is theater.",
+   "quote": "A writer and reader changed together are not independent compatibility evidence.",
+   "limits": null,
+   "candidates": [
+    "checker-independence-questions",
+    "verifier-gain-from-context-not-provider",
+    "checker-states-input-domain",
+    "verifier-ablation-trace-mattered-most",
+    "evidence-first-verifier-caught-planted-faults"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Missing evidence caps confidence instead of licensing action: absent callers cap a finding at MEDIUM, and edit permission does not resolve uncertainty toward deletion.",
+   "quote": "Apply authorization is permission to edit, not permission to resolve uncertainty in favor of deletion.",
+   "limits": null,
+   "candidates": [
+    "deletion-grader-calibration-panel",
+    "harness-gaps-inside-intervals",
+    "tier-claim-strength-by-coverage",
+    "deletion-confidence-gate",
+    "severity-capped-without-evidence",
+    "evidence-state-caps-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A read-only eval gate fingerprints every workspace file with SHA-256 before and after a run, because git status misses in-place edits to untracked files.",
+   "quote": "nothing at all when an untracked file is edited in place. The harness copies",
+   "limits": null,
+   "candidates": [
+    "detect-change-by-content-hash",
+    "hash-test-files-to-detect-tampering",
+    "hash-tree-per-action",
+    "temp-index-tree-snapshot",
+    "chained-diffs-name-modifying-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skill A/B runs refuse to start if an ambient copy of the skill is installed in user or system paths, and order skill vs baseline by deterministic counterbalancing.",
+   "quote": "\"rule\": \"Skill first when case_position + run_index is even; baseline first otherwise.\",",
+   "limits": null,
+   "candidates": [
+    "canary-isolation-calibration",
+    "committed-copies-drifted",
+    "explicit-context-per-arm",
+    "installed-skill-matches-bundled"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade agent cleanup behavior-first, then reduction, then a negative-change gate rejecting new tests, abstractions or LOC growth; pair each deletion case with a preservation counterexample and destructive mutant.",
+   "quote": "Each deletion case receives a `golden_after` overlay and each preservation case a `destructive_mutant` overlay.",
+   "limits": null,
+   "candidates": [
+    "deletion-grader-calibration-panel",
+    "fix-adds-nearby-counterexamples",
+    "deletion-confidence-gate",
+    "negative-change-budget",
+    "agent-prs-add-tests-skip-cleanup"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Claude Code (Haiku 4.5) auto-selected a skill from its description with no explicit invocation, despite a Codex-only no-implicit flag, yet stayed read-only; a no-cleanup question did not trigger it. 3 calls, $0.111.",
+   "quote": "Total: 3 model calls, 8.6–33.7 s each, $0.111 by the CLI's list-price estimate.",
+   "limits": "one run per case, no without-skill baseline, one model, one host; says nothing about cleanup precision or recall",
+   "candidates": [
+    "skill-listing-from-frontmatter-each-turn",
+    "selectivity-prompt-failed",
+    "test-skill-against-cli-help",
+    "skill-code-examples-executed",
+    "seeded-ambiguity-must-be-unresolvable"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A skill revision treating a positive test as a preservation root fixed the one failure: candidate 8/8 vs released 7/8 over 16 calls; the old version had read absent callers as unowned and deleted a needed branch.",
+   "quote": "The sole failure was one v0.3.1 `t02b` run: it treated the lack of a separate caller or document as evidence that the legacy-header branch was unowned, removed the branch and its positive test, and then failed the hidden compatibility contract.",
+   "limits": "four known development fixtures, not held-out; two runs per payload and case; no without-skill baseline; supports a narrow release decision only",
+   "candidates": [
+    "collect-out-of-diff-context-first",
+    "material-finding-test-for-reviewer",
+    "harness-gaps-inside-intervals",
+    "classify-deleted-test-on-parent",
+    "skill-merge-operations",
+    "rank-tests-by-failure-type-on-old-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A narrow skill policy change (192 calls) gave mixed results: focused micro 40/48 to 38/48, mini repos 6/9 to 8/9, evidence edges 14/18 to 15/18; no overall superiority.",
+   "quote": "Results are mixed and do not establish overall superiority.",
+   "limits": "tiny repeated synthetic cases; no statistical significance or real-world generalization; evidence edges not holdout; summary not independently reproducible",
+   "candidates": [
+    "deletion-skill-version-mixed",
+    "decision-sized-prompt-eval",
+    "anchor-subset-predicts-full-eval",
+    "min-over-probes-graded-thresholds",
+    "meta-optimized-proposer-mixed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An early one-run pilot measured 63.1% more total tokens and 16.5% more wall time with the skill loaded than without.",
+   "quote": "The older rc3 micro pilot measured 63.1% more total tokens and 16.5% more wall time with its then-current Skill;",
+   "limits": "one run; does not predict later versions' cost",
+   "candidates": [
+    "time-only-the-agent-process",
+    "on-demand-no-gain-short-skill",
+    "cheaper-tier-slower-wall-time",
+    "agents-md-cut-time-not-total-tokens",
+    "deletion-skill-over-deleted",
+    "first-call-context-ledger-row"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Field trials on real repositories are kept out of skill tuning to avoid overfitting a single case; reference patches are not golden solutions.",
+   "quote": "- The runtime Skill must not be tuned to reproduce one trial's reviewed patch.",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "key-hook-state-to-run",
+    "layer-coding-agreed-but-often-undetermined",
+    "reference-judge-matched-execution-training",
+    "overfitting-rate",
+    "keep-private-values-out-of-context"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "source": "sources/repos/PramodBasavarajMenasi__siftwise.md",
+ "in_scope": true,
+ "summary": "siftwise, an MCP server that selects tests and triages CI failures from a repo's test history, with a replay-based evaluation on real CI data.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Every MCP tool result is capped at 8000 characters of JSON: list items are dropped from the end with a more_<key> count and truncated flag, then strings are shortened to 200, 80, 30 characters.",
+   "quote": "# Every tool result, as JSON text, stays within this many characters.",
+   "limits": null,
+   "candidates": [
+    "log-whether-policy-fired",
+    "undercharged-budget-overran-cap",
+    "repair-request-before-each-call",
+    "search-lists-files-with-counts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent tools fail open and never crash: any exception becomes a result telling the agent to run the full suite; API calls time out at 30 s to stay under clients' tool-call timeouts (Codex: 60 s).",
+   "quote": "an agent tool must answer, not crash",
+   "limits": null,
+   "candidates": [
+    "crash-means-undefined",
+    "summary-free-rollover-with-recall",
+    "summarizer-no-tool-calls-guard",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool results carry an imperative next_step, and triage results are ordered work-first so the agent fixes its own regressions and re-runs flaky tests instead of fixing them.",
+   "quote": "# Work first: what the agent should fix, then what to look at, then what to leave alone.",
+   "limits": null,
+   "candidates": [
+    "tool-output-names-next-action",
+    "compaction-carries-the-next-action",
+    "checked-facts-ledger-not-summary",
+    "rule-tool-for-semantic-rewrites"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Server instructions and tool descriptions state when in the agent's workflow to call each tool (before running tests, before trying to fix), not only what it does.",
+   "quote": "triage_failure before trying to fix anything: fix new_regression failures; flaky ones need a",
+   "limits": null,
+   "candidates": [
+    "empty-tool-description-rejected",
+    "tuned-tool-descriptions-raised-success",
+    "test-tool-descriptions-name-when",
+    "loop-detector-read-wrong-argument-field"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool schemas are kept plain (each parameter described, optional ones as plain JSON types, no anyOf with null) because some MCP clients' schema converters mishandle them.",
+   "quote": "are plain JSON types (no ``anyOf`` with null), which some clients' converters mishandle.",
+   "limits": null,
+   "candidates": [
+    "missing-sentinel-stand-in-beside-source",
+    "retrieve-tools-by-task-text",
+    "represent-prompt-data-for-the-model",
+    "trajectory-format-churned"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Evaluate a predictor by replaying history with no peeking: use only data strictly before each cut-off, so the replayed answer equals what it would have said live.",
+   "quote": "Triaging an old run gives the answer it would have got live.",
+   "limits": null,
+   "candidates": [
+    "pre-failure-features-or-escalate",
+    "offline-validation-on-fresh-trees",
+    "replay-with-runs-before-cutoff",
+    "leakage-denylist-before-critic"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When a system has a safe fallback, report metrics on the cases where it did not fall back, since the fallback catches everything and the all-cases figure flatters it; say unknown rather than guess.",
+   "quote": "suite: a fallback catches everything, so the all-runs figure flatters the selector.",
+   "limits": null,
+   "candidates": [
+    "selector-recall-excludes-fallbacks",
+    "performance-profile-and-improvement-probability",
+    "reading-missed-selection-boundary-bugs",
+    "report-damage-and-rescue-apart"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Triage on substrate: new_regression precision 319/319, pre_existing 2,092/2,092, regression recall 319/406 (78.6%), 5 regressions called flaky; 456 of 3,620 failures (12.6%) got unknown.",
+   "quote": "| Regressions found (recall) | 319 / 406 (78.6%): 62 `unknown` not linked to the change, 20 `unknown` linked but known flaky (\"re-run to tell\"), 5 `flaky` |",
+   "limits": "Proxy labels partly built from the engine's own links; flaky precision mostly by construction; 8 days of history; few episodes, one holding 332 of 406 regressions; the 5 flaky calls judged probable label noise.",
+   "candidates": [
+    "triage-red-test-by-ordered-rules",
+    "tell-agent-pre-existing-failures",
+    "crashes-never-forgiven-by-retry",
+    "plant-convention-classify-by-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replaying rdflib CI, selection caught 2,049 of 2,050 failures (140 of 141 in runs that went selective), but because nearly every module reaches nearly every test, estimated time skipped was only 0.2–0.6%.",
+   "quote": "- **Final: 2,049 of 2,050 failures caught** in the 39 failing PR runs, 140 of 141 in the 18",
+   "limits": "One repo's past CI (39 failing PR runs); failures cluster; time skipped estimated from historical average durations; no live shadow-mode numbers.",
+   "candidates": [
+    "selection-caught-all-saved-little",
+    "ability-prior-saves-early-items",
+    "leave-output-raw-when-saving-small",
+    "static-test-selection-against-run-all"
+   ]
+  }
+ ],
+ "none_reason": null
+}
