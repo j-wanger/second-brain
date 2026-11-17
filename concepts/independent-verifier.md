@@ -34,6 +34,9 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/arxiv-org-abs-2610-01471.md: never ask the same session to review its work again; each confirmation round is a fresh session scoped to the change
 - notes/items/gh-owainlewis-machinist.md: Machinist jobs run triage, an optional spec, build, then an independent review before the pull request (unmeasured)
 - notes/items/gh-bloopai-vibe-kanban.md: Vibe Kanban's review action resumes the builder's own agent session by default, so the builder reviews its own work (the case to avoid)
+- notes/items/gh-pooriaarab-benchmark-test-weakening.md: a test-weakening benchmark treats a green run as either a fix or removed evidence; its grader, not the agent's visible tests, decides which
+- notes/items/arxiv-org-abs-2504-15228.md: SICA mounts its archive read-only but lets the agent write its own benchmarks, mixing the thing scored with the scorer (the case to avoid)
+- notes/items/arxiv-org-abs-2607-13104.md: a survey of self-improving agents calls the critic an attack surface: the proposer must not accept its own change, and an evolving critic may only add tests, with an audit trail (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -175,3 +178,6 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b65: refined with the cross-model review paper; statement unchanged
 - 2026-11-16 b66: refined with Machinist; statement unchanged
 - 2026-11-16 b66: refined with Vibe Kanban; statement unchanged
+- 2026-11-16 b67: refined with the benchmark-test-weakening repo; statement unchanged
+- 2026-11-16 b67: refined with the SICA paper; statement unchanged
+- 2026-11-16 b67: refined with the self-improving agents survey; statement unchanged

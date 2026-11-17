@@ -17,6 +17,7 @@ The best way to spend extra inference compute (parallel samples, search against 
 - notes/items/arxiv-org-abs-2408-03314.md: Snell et al. bin MATH questions by the base model's own pass rate and pick beam search, best-of-N or revision per bin, with the pick cross-validated
 - notes/items/arxiv-org-abs-2607-19338.md: CodeRescue chooses per failure among repair from the error, a different-approach restart and escalation to a stronger model, rather than always escalating (paper withdrawn)
 - notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: a planner model picks the implementation model and escalates to a stronger one when the agent struggles (unmeasured)
+- notes/items/arxiv-org-abs-2604-07494.md: Triage proposes routing each software task to a model tier by a precomputed code-health score, the worst touched file deciding, erring toward the expensive tier (proposal, no results)
 
 ## History
 - 2026-11-16 b16: created from Snell et al. on test-time compute; no idea covered choosing a compute strategy per task
@@ -30,3 +31,4 @@ The best way to spend extra inference compute (parallel samples, search against 
 - 2026-11-16 b55: overlaps relation added to coverage-then-selection (new, S*)
 - 2026-11-16 f-b51: small-model-helper-enough dropped (verifier b51, log 7687): a bigger helper model adding little does not vary compute by task difficulty; statement unchanged
 - 2026-11-16 f-fix-b55: overlaps relation added to the new small-model-for-narrow-helpers (verifier fix-b55, log 8953); statement unchanged
+- 2026-11-16 b67: refined with Triage; statement unchanged

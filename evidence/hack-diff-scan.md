@@ -12,6 +12,7 @@ Before grading, scan the agent's diff for edits to test files, an added conftest
 - notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md: the note proposes that after a resume the launcher lists any change to the checks' own inputs (config, requirements, deleted or skipped tests, allow-lists) and reports it instead of accepting the green; unbuilt
 - notes/items/arxiv-org-abs-2511-18397.md: the same three hacks, learned in production coding RL; hack rate reached 90% in one run
 - notes/items/metr-org-blog-2025-06-05-recent-reward-hacking.md: proposed as a logged second signal, not a gate
+- +1 more like these: notes/items/gh-pooriaarab-benchmark-test-weakening.md (proposed test-edit column: removed, skipped or changed-expectation assertions; unbuilt)
 
 ## History
 - 2026-11-16 b13: created from the transmissible reward hacking paper
@@ -19,3 +20,4 @@ Before grading, scan the agent's diff for edits to test files, an added conftest
 - 2026-11-16 b15: Sources line from Ronacher's The Coming Loop
 - 2026-11-16 b16: Sources line from the reward-hacking generalization paper; statement unchanged
 - 2026-11-16 b24: gained a Sources line from METR's reward-hacking post
+- 2026-11-16 b67: Sources line from benchmark-test-weakening

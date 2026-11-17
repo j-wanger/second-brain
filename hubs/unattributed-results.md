@@ -24,6 +24,7 @@ When a system with several parts scores higher or fails, you cannot tell which p
 
 ## Also relevant
 - error-analysis-before-evaluators
+- improve-scaffold-before-weights
 - memory-can-raise-task-outcomes
 
 ## History

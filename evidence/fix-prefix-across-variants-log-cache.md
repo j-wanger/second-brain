@@ -8,6 +8,8 @@ When comparing context variants, keep the system prompt prefix byte-identical ex
 
 ## Sources
 - notes/items/manus-im-blog-context-engineering-for-ai-agents-lessons-from-building-manus.md: the note author's harness proposal
+- notes/items/arxiv-org-abs-2601-06007.md: the note proposes logging cache-read and cache-write tokens per run and comparing variants also on uncached-equivalent cost
 
 ## History
 - 2026-11-16 b61: created from Manus's context-engineering post
+- 2026-11-16 b67: Sources line from Don't Break the Cache

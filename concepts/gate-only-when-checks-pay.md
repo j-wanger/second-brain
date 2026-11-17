@@ -17,6 +17,7 @@ Applied to gating an expensive check with cheaper ones: it pays only when the ex
 - notes/items/arxiv-org-abs-2610-15964.md: TeSearch generates a small mutation-strong suite per module as the cheap keep-or-reject gate for a self-evolving agent's harness rewrites, in place of slow, noisy agent episodes
 - notes/items/github-blog-changelog-2026-10-14-github-actions-workflow-lockfiles-in-public-pre.md: gh-actions-lock splits an offline coverage check, for commit time, from a network check, for CI (unmeasured)
 - notes/items/arxiv-org-abs-2607-28871.md: replaying a repair agent's checks on the buggy code cost a median 11 seconds per rollout, 3.3% of wall time, a check cheap enough to run on every rollout ungated (gated and ungated not compared)
+- notes/items/arxiv-org-abs-2607-13104.md: the survey lists gating expensive model-based evaluations behind cheap invariant checks as an open problem for resource-limited self-improvement (unmeasured)
 
 ## History
 - 2026-11-16 b42: created from the Bayesian check-orchestration paper as a child of deterministic-baseline-first (adds: the gate pays only under stated cost and informativeness conditions)
@@ -25,3 +26,4 @@ Applied to gating an expensive check with cheaper ones: it pays only when the ex
 - 2026-11-16 b56: refined with TeSearch; statement unchanged; generated-suite-as-rewrite-gate attached
 - 2026-11-16 b66: refined with the workflow-lockfiles study; statement unchanged
 - 2026-11-16 f-b62: Implementations line from arXiv 2607.28871, moved from the dropped finding replay-on-buggy-code-cheap (verifier b62, log 9529); statement unchanged
+- 2026-11-16 b67: refined with the self-improving agents survey; statement unchanged

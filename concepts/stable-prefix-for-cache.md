@@ -14,7 +14,13 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 ## Implementations
 - notes/items/manus-im-blog-context-engineering-for-ai-agents-lessons-from-building-manus.md: Manus designs its loop around the KV-cache (no timestamp at the top, append-only context, deterministic JSON, manual cache breakpoints), citing $0.30 against $3 per million input tokens cached versus uncached (practitioner rule, unablated)
 - notes/items/openai-com-index-better-prompt-caching-for-gpt-6.md: OpenAI's caching guide lists what breaks the prefix (model, tool names, descriptions, schemas and order, output schema, reasoning effort, verbosity, compaction, earlier content); routing hashes the first tokens, tool definitions included
+- notes/items/arxiv-org-abs-2504-15228.md: SICA appends file edits as diffs and periodically folds them back into the file view to keep the KV cache warm (unmeasured)
+- notes/items/arxiv-org-abs-2601-06007.md: Don't Break the Cache breaks the prefix on purpose with a random UUID; a token change early in the prompt killed reuse of everything after it
+- notes/items/arxiv-org-abs-2601-06007.md: the note infers that mid-session content appended as a new message keeps the cached prefix, while editing the system prompt, tool list or earlier turns breaks it (unmeasured)
 
 ## History
 - 2026-11-16 b61: created from Manus's context-engineering post; cache techniques sat under keep-loaded-context-small with no idea stating prefix stability
 - 2026-11-16 b66: refined with OpenAI's GPT-6 prompt caching guide; statement unchanged
+- 2026-11-16 b67: refined with the SICA paper; statement unchanged
+- 2026-11-16 b67: refined with Don't Break the Cache; statement unchanged
+- 2026-11-16 b67: refined with Don't Break the Cache; statement unchanged

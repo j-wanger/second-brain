@@ -12,9 +12,11 @@ Code that consumes model output is a large, weakly tested share of agent harness
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-04921.md: a study of ten agent harnesses and a test generator whose contract rules keep real response shapes and put fakes at the real binding
+- notes/items/gh-qodo-ai-qodo-cover.md: Qodo Cover records real model responses so its integration tests replay them without API calls
 
 ## History
 - 2026-11-16 b42: created from the LLM-dependent harness testing paper as a child of answers-code-reads-go-through-typed-tools (adds: how to test the reading code, with contract-faithful fakes)
 - 2026-11-16 b44: hook-factory-drifted-from-schema (evidence+) and contract-test-per-hook-event (technique) attached from the hookify plugin; statement unchanged
 - 2026-11-16 f-b42: statement corrected and parent removed (verifier b42, log 5981): the source says the code's branches, not its tests, check presence or shape; the idea does not specialise answers-code-reads-go-through-typed-tools
 - 2026-11-16 f-b42: contract-test-generator-found-past-bugs (evidence+) attached (verifier b42, log 5987); statement unchanged by this line
+- 2026-11-16 b67: refined with Qodo Cover; statement unchanged
