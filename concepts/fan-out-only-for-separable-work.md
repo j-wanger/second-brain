@@ -28,6 +28,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - notes/items/code-claude-com-docs-en-agent-teams.md: agent teams cost more tokens than one session or subagents; the docs fit them to split-lens review, competing hypotheses and separate files, not sequential work or same-file edits (vendor guidance, unmeasured)
 - notes/items/code-claude-com-docs-en-agent-teams.md: teammates self-claim the next unblocked task from a shared list with dependencies under a file lock; dependents unblock when a task completes
 - notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: an HN user saw subagents make Codex tasks about ten times slower with worse results (anecdote, unverified)
+- notes/items/arxiv-org-abs-2605-20251.md: a skill or sub-agent that only passes its input through (Wrapper Workflow) adds a hop and nothing else, a named process defect (the case to avoid)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -47,3 +48,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 b72: refined with Claude Code agent teams docs; statement unchanged
 - 2026-11-17 b72: refined with Claude Code agent teams docs; statement unchanged
 - 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged
+- 2026-11-17 b76: refined with ProcCtrlBench; statement unchanged

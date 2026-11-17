@@ -1,0 +1,13 @@
+---
+name: Measure saturation as top-1 versus top-5 gap over its noise
+kind: technique
+attached_to:
+  - {to: judge-eval-by-signal-to-noise, as: technique}
+---
+Take the gap between a leaderboard's top-1 and top-5 scores, divide by the gap's standard error, map it to an index exp(-R^2), and bin it; a high index means the benchmark can no longer tell its best models apart.
+
+## Sources
+- notes/items/arxiv-org-abs-2602-16763.md: Section 2; n_eff = sqrt(n) is a deliberate fudge, and the formula assumes independent binomial scores
+
+## History
+- 2026-11-17 b76: created from the benchmark saturation study

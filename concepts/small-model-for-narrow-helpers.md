@@ -14,6 +14,10 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - notes/items/arxiv-org-abs-2604-26102.md: SWE-Edit's viewer and editor are stateless calls to GPT-5-mini under a GPT-5 main agent
 - notes/items/gh-obra-superpowers.md: models assigned by role, cheapest for transcription and a mid-tier floor for reviewers because cheap models take 2-3x the turns (stated without method or sample)
 - notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: frontier models do grep-level work and the agent never proposes a cheaper or stronger model; the author asks for per-task routing (anecdote)
+- notes/items/arxiv-org-abs-2506-02153.md: a position paper argues most agent calls are narrow, repetitive and format-bound, so small models can take them and large ones keep the open-ended parts (unmeasured; its 40-70% replacement estimates have no method)
+- notes/items/arxiv-org-abs-2506-02153.md: under code agency, where controller code orchestrates and the model fills slots, every call is a small-model candidate; long open-ended coding agents stay with large models (unmeasured)
+- notes/items/arxiv-org-abs-2506-02153.md: a logger on every model and tool call, tagged by role and task, yields training data and makes later model-size questions answerable from real calls (unmeasured)
+- notes/items/arxiv-org-abs-2506-02153.md: the paper claims a 7bn model is 10-30x cheaper to serve than a 70-175bn one and a LoRA fine-tune takes a few GPU-hours (argued, unmeasured)
 
 ## History
 - 2026-11-16 f-fix-b55: created (verifier fix-b55, log 8953): the f-b51 drop of small-model-helper-enough carried the store_gap 'no idea covers sizing the model per helper role', which makes the outcome new; the superpowers line moved here from cost-beside-accuracy (verifier b57, log 8728)
@@ -23,3 +27,7 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - 2026-11-17 f-b65: cheap-reviewer-tier-below-self-review now evidence+ (sizing models per role), not evidence- (verifier b65, log 10053); statement unchanged
 - 2026-11-17 f-b66: small-model-labelled-review-comments detached (verifier b66, log 10246); statement unchanged
 - 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged
+- 2026-11-17 b76: refined with Small Language Models are the Future of Agentic AI; statement unchanged
+- 2026-11-17 b76: second line from the same paper (code agency); statement unchanged
+- 2026-11-17 b76: third line from the same paper (per-call logging); statement unchanged
+- 2026-11-17 b76: fourth line from the same paper (cost claim); statement unchanged

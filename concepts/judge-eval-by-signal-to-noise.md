@@ -19,6 +19,7 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - notes/items/gh-gair-nlp-openswe.md: items every compared variant passes or every variant fails give no discordant cells; keep the band where variants can differ (inferred)
 - notes/items/gh-anthropics-skills.md: skill-creator's analyzer flags assertions that pass in both arms as non-discriminating, and flags high-variance evals (unmeasured)
 - notes/items/anthropic-com-engineering-multi-agent-research-system.md: evaluation started with about 20 real queries because early effect sizes were large (unmeasured)
+- notes/items/arxiv-org-abs-2602-16763.md: the saturation study recommends larger or harder sets, per-subskill results and confidence intervals, rotating hidden subsets or refreshing pools, and retirement criteria written at design time (unmeasured)
 
 ## History
 - 2026-11-16 b16: created from Signal and Noise, as a child of small-gaps-need-intervals: it adds that the ratio of spread to noise, not noise alone, decides whether an eval can rank
@@ -34,3 +35,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-16 f-b41: refined with the multi-agent research system post, moved from the dropped finding twenty-queries-while-effects-large (verifier b41, log 5588); statement unchanged
 - 2026-11-16 b54: partial-credit-sign-test (technique) attached from Same Model, Different Harness; statement unchanged
 - 2026-11-17 b74: swe-bench-170-unsolved-by-all attached as evidence+ from the SWE-bench Verified patch audit; statement unchanged
+- 2026-11-17 b76: refined with the benchmark saturation study; statement unchanged

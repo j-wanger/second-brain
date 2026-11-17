@@ -22,6 +22,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 
 ## Also relevant
 - handoff-keeps-words-loses-force
+- measure-oversight-in-deployment
 
 ## History
 - 2026-11-16 b7: proposed from the Git hook frameworks comparison (hubs/proposed); checked against agent-changes-what-steers-it (state that steers later) and repeated-mistakes (a repeated mistake)

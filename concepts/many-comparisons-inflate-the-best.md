@@ -28,6 +28,9 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - notes/items/gh-anative-lab-evoagentx.md: EvoAgentX's MAP-Elites keeps a config after one noisy score, with no repeat or significance test, which the note says admits lucky configs (the case to avoid, unmeasured)
 - notes/items/gh-cryer-agent-eval.md: blocking when either McNemar or a bootstrap interval fires gives two chances at a false positive, so the real alpha exceeds the stated 0.05; keep one pre-registered test (unmeasured)
 - notes/items/gh-moonriver0922-dsai6707-pace.md: PACE tests many pairs each generation with per-pair percentile bootstrap intervals and no correction; the authors note no simultaneous or anytime-valid guarantee
+- notes/items/aclanthology-org-p18-1128.md: several one-change variants tested against one champion pass by luck more often as their number grows; use Bonferroni per round or one split as screen and another as the single confirmatory test (unmeasured)
+- notes/items/arxiv-org-abs-2210-01948.md: peeking at accumulating data and stopping when it looks good breaks fixed-sample p-values; anytime-valid evidence measures stay valid at any stopping time (survey claim, unmeasured)
+- notes/items/arxiv-org-abs-2210-01948.md: e-hacking: trying many betting strategies or tuning lambda on the same data and reporting the best invalidates the test, so the bet is fixed before the outcome (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility, as a child of small-gaps-need-intervals (adds the many-comparisons mechanism); best-of-archive-climbs-on-noise attached
@@ -60,3 +63,6 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-16 b68: refined with agent-eval; statement unchanged
 - 2026-11-17 b68: refined with PACE; statement unchanged
 - 2026-11-17 b72: wald-two-boundary-stop (technique), sequential-futility-test-kept-error-saved-sample and sequential-sign-test-fewer-pairs (evidence+) attached from SPRT-z; statement unchanged
+- 2026-11-17 b76: refined with the Hitchhiker's Guide to significance testing; statement unchanged
+- 2026-11-17 b76: refined with the game-theoretic statistics survey; statement unchanged
+- 2026-11-17 b76: second line from the game-theoretic statistics survey (e-hacking); statement unchanged

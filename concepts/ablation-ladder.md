@@ -34,6 +34,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - notes/items/gh-othmanadi-planning-with-files.md: planning-with-files' first eval tests check its own files' headings, so they measure the skill obeying itself, not task benefit (the case to avoid)
 - notes/items/gh-moonriver0922-dsai6707-pace.md: both arms share capacity, a budget of 1,280 observations and eval policy, so only the survivor rule differs (unmeasured as a design choice)
 - notes/items/arxiv-org-abs-2604-19821.md: a free-text model merge of candidates changes many things at once, so no test can credit one element; compose named units instead (unmeasured)
+- notes/items/arxiv-org-abs-2506-02153.md: test a cheaper model for a role apart from context changes; changing model and context together breaks attribution (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -132,3 +133,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 b63: search-arm-confounded-small-gain (evidence+) attached from Sourcegraph's large-codebase post; statement unchanged
 - 2026-11-17 b68: refined with PACE; statement unchanged
 - 2026-11-17 b70: refined with JTPRO; statement unchanged
+- 2026-11-17 b76: refined with Small Language Models are the Future of Agentic AI; statement unchanged

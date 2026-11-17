@@ -9,6 +9,8 @@ Wrapping repository context in untrusted tags brought a 3B model's injection att
 
 ## Sources
 - notes/items/icml-cc-virtual-2026-82802.md: RepoGuardBench D1 and D3; the regex-stripping D2 also reached 0% but matched the benchmark's own payload text
+- conflicts with: spotlighting-line-no-effect
 
 ## History
 - 2026-11-17 b69: created from RepoGuardBench
+- 2026-11-17 b76: conflicts-with line added for spotlighting-line-no-effect; statement unchanged

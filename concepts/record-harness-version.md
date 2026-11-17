@@ -38,6 +38,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/epho-io-blog-code-review-agent-in-ci.md: one shared CI review agent instead of each developer's local agent, since local reviews differ by each laptop's memories, skills and credentials (vendor opinion, unmeasured)
 - notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: a practitioner holds that models improved while the harness around them did not, and that benchmarks measure models rather than agents (opinion, unmeasured)
 - notes/items/arxiv-org-abs-2503-21557.md: o1 and o3-mini scored about 10% with a minimal rewrite agent, unusually low, suggesting the minimal agent and prompt rather than the model was the bottleneck (inferred)
+- notes/items/arxiv-org-abs-2606-15474.md: the note infers side-by-side champion and variants already control for silent model drift, so the risk is in comparisons across days: record the pinned model version per run and rerun a frozen anchor then (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -131,3 +132,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b74: attribute-commits-to-ai-tool (technique) attached from the AI commit debt study; statement unchanged
 - 2026-11-17 f-b67: EvoAgentX score-cache line removed (verifier b67, log 10530): the source never discusses harness or model versions; the missing version was the resolver's critique; statement unchanged
 - 2026-11-17 f-b69: Snyk line removed (verifier b69, log 10679): it restated the rationale of hash-tool-surface-per-run from the same note on this idea; the rationale moved to that technique's Sources line; statement unchanged
+- 2026-11-17 b76: refined with the judge-drift attribution paper; statement unchanged

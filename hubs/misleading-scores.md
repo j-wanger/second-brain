@@ -24,6 +24,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - keep-eval-tasks-comparable-in-size
 - keep-refactors-apart-from-fixes
 - many-comparisons-inflate-the-best
+- measure-oversight-in-deployment
 - measure-tool-benefit-not-perceived
 - no-weighted-composite-score
 - obligations-before-prohibitions
@@ -37,6 +38,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - score-decisions-as-made
 - score-each-demand
 - score-final-state
+- score-process-from-the-log
 - score-resumption-after-handoff
 - sequential-test-trades-samples
 - small-gaps-need-intervals
@@ -51,6 +53,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - zero-count-bounds-the-rate
 
 ## Also relevant
+- adaptive-eval-gain-is-early
 - behaviour-coverage-against-intent
 - checker-states-input-domain
 - coverage-then-selection

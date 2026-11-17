@@ -8,6 +8,7 @@ hubs:
 relations:
   - {to: planted-ground-truth, type: overlaps, why: "shared: a simulated user corrects the agent turn by turn; differs: this counts rounds, that one scores how each requirement surfaced (via hidden-requirement-status)"}
   - {to: feedback-names-the-failure, type: supports, why: rounds needed measures how usable each piece of feedback is}
+  - {to: score-process-from-the-log, type: overlaps, why: "shared: a final pass hides how costly the path to it was; differs: this counts correction rounds with a user, that scores waste and loops read from the agent's own log"}
 ---
 Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth.
 
@@ -24,3 +25,4 @@ Score how many correction rounds an agent needs before it succeeds (first try, w
 - 2026-11-16 b51: refined with the reasoning-effort study; higher-effort-raised-first-try-perfect, mean-score-hid-first-try-gain (evidence+) and first-try-repair-rubric (technique) attached; statement unchanged
 - 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged
 - 2026-11-16 f-b51: app-build study Implementations line removed (verifier b51, log 7718): the technique first-try-repair-rubric already carries it; statement unchanged
+- 2026-11-17 b76: overlaps relation to score-process-from-the-log added; statement unchanged

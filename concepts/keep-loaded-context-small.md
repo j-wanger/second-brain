@@ -51,6 +51,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - bound: notes/items/arxiv-org-abs-2510-05381.md: where pure length costs little, removing loaded text only for its length buys little (inferred)
 - notes/items/gh-gastownhall-beads.md: Beads injects every memory into every session, sorted by key, with no ranking, timestamps or evidence that they help (the case to avoid, unmeasured)
 - notes/items/gh-mdalexandre-claude-code-lean-agents.md: subagents for bounded jobs drop the inherited project rules file, skills list and tool-server instructions, which are resent every turn; the author frames it as cost, not quality (unmeasured for quality)
+- notes/items/arxiv-org-abs-2506-02049.md: EvoGit's mutating agent sees only the task, file tree, one marked 64-128 line edit window with about 200 lines around it, and linter output, with no memory (unmeasured)
+- notes/items/arxiv-org-abs-2605-20251.md: ProcCtrlBench names Oversized Rules (a big static prompt prefix) and Ghost Context (large stale segments that persist rarely referenced) as process defects detected from logs
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -169,3 +171,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b74: refined with claude-code-lean-agents; subagent-inherited-context-131k-vs-7k and dispatch-hook-nudges-lean-subagent attached; statement unchanged
 - 2026-11-17 b74: agent-intrinsic-complexity (technique) attached from Lita; statement unchanged
 - 2026-11-17 b74: compressed-graph-json-scored-lower attached as evidence- from RIG (weak: a code comment); statement unchanged, no proposal, since it limits how context is shrunk, not that it stays small
+- 2026-11-17 b76: refined with EvoGit; statement unchanged
+- 2026-11-17 b76: refined with ProcCtrlBench; statement unchanged

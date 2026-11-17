@@ -1,0 +1,20 @@
+---
+name: Measure how people oversee agents in deployment, not only before it
+aliases: [field baseline for autonomy, deployed-traffic measurement]
+kind: process
+parent: null
+io: {input: sampled deployed agent traffic, operation: "label each item into a fixed form with a model validated on human-graded samples, count mechanical signals with plain telemetry, aggregate by cluster", output: a field baseline of autonomy, oversight and risk}
+hubs:
+  - {hub: misleading-scores, role: primary}
+  - {hub: agent-oversteps-its-limits, role: also}
+relations:
+  - {to: check-the-scoring-instrument, type: supports, why: "the field rates are only as good as the labeller that produced them, so it is validated against human grades"}
+  - {to: fixed-boundary-over-approvals, type: supports, why: "field data shows how approval habits shift with experience"}
+---
+Pre-deployment evals do not show how much autonomy people actually give agents or how they oversee them. Measure that from sampled deployed traffic, with model labels checked against human grades and plain telemetry wherever code can count.
+
+## Implementations
+- notes/items/anthropic-com-research-measuring-agent-autonomy.md: about 998k sampled API tool calls and 500k coding-agent sessions labelled into a fixed form, clustered, and checked against staff-graded samples; turn duration, auto-approve and interruption rates come from telemetry
+
+## History
+- 2026-11-17 b76: created from Anthropic's Measuring AI agent autonomy in practice; no idea covered field measurement of oversight

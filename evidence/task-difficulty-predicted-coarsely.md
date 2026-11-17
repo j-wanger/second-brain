@@ -1,0 +1,14 @@
+---
+name: Task difficulty was predictable from task text, coarsely off-benchmark
+kind: finding
+attached_to:
+  - {to: match-compute-to-difficulty, as: evidence+}
+  - {to: match-compute-to-difficulty, as: evidence-}
+---
+Predicting held-out task difficulty on SWE-bench Verified reached AUC 0.841 against a 0.718 baseline and 0.945 oracle; on whole held-out benchmarks it fell to 0.67-0.74 against an oracle of about 0.91.
+
+## Sources
+- notes/items/arxiv-org-abs-2604-00594.md: Tables 2 and 5; SWE-bench Pro rose from 0.656 to 0.763; the authors call the held-out-benchmark result "a coarse first estimate"
+
+## History
+- 2026-11-17 b76: created from the agentic-benchmark IRT paper
