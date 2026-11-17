@@ -14,6 +14,8 @@ Agents acting at once on one live shared system can each succeed yet leave a sta
 ## Implementations
 - notes/items/arxiv-org-abs-2606-15376.md: CoAgent's example: a repair agent lists deployments before a canary exists while a canary agent copies the bad image; both report success and the canary ships the bad image
 - notes/items/arxiv-org-abs-2606-15376.md: an agent that never writes the shared target needs no concurrency control, so a read-only grader or tool builder can run beside writers freely (unmeasured)
+- sources/repos/Dicklesworthstone__claude_code_agent_farm.md: parallel agents claim random chunks of one shared problem list by prepending a done mark to lines, with no lock, so two can claim the same lines (inferred, unmeasured)
 
 ## History
 - 2026-11-17 b75: created from CoAgent; no idea covered read-side conflicts between agents on live shared state
+- 2026-11-17 b91: Implementations line from claude_code_agent_farm

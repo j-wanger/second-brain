@@ -39,6 +39,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - sources/repos/ANative-Lab__EvoAgentX.md: EvoAgentX uses native structured tool calls where the provider supports them and otherwise parses a textual tool_call block from the reply (unmeasured)
 - sources/repos/BoundaryML__baml.md: each prompt is a typed function whose return type is rendered into the prompt and parsed back from free text, so it works without native tool calls (the text route, hardened; unmeasured)
 - bound: sources/repos/BoundaryML__baml.md: constrained decoding with no escape hatch makes the model fill the schema even when the input is wrong or its answer does not fit, trading visible parse errors for hidden quality errors (unmeasured)
+- sources/repos/Dicklesworthstone__claude_code_agent_farm.md: an orchestrator reads each agent's remaining context by scraping its terminal with four fallback regexes (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -107,3 +108,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 b86: refined with EvoAgentX's context manager; statement unchanged
 - 2026-11-17 b90: refined with the BAML repo; statement unchanged
 - 2026-11-17 b90: bound from the BAML structured-outputs post; statement unchanged
+- 2026-11-17 b91: Implementations line from claude_code_agent_farm

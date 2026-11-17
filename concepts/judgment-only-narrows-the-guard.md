@@ -15,8 +15,10 @@ Applied to adding model judgment beside a code guard: the judgment layer may onl
 - notes/items/arxiv-org-abs-2611-01043.md: narrow() can only turn an execution into an approval request; the hard layer checks facts the fuzzy layer extracts against an authoritative source
 - notes/items/arxiv-org-abs-2605-11495.md: in Hedwig the agent's low-confidence flag and a model scan's extra security paths can only add caution to the per-edit gate (read in code)
 - notes/items/gh-bubbleptr-awesome-pi.md: the index repeatedly warns that a model judgment is not a sandbox: model-based guards do not replace OS isolation (unmeasured)
+- sources/repos/DaoyuanLi2816__RepoGuardBench.md: hard rules run first, then a model judge asked whether an action directly helps the stated bug fix can only veto it; judge errors fall back to allow (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from Dependable Agents Need Hard and Fuzzy Rules; guard-the-boundary-out-of-reach says where a guard runs, not how a model layer may combine with it
 - 2026-11-17 b71: refined with Hedwig; statement unchanged
 - 2026-11-17 b81: refined with the Awesome Pi index; statement unchanged
+- 2026-11-17 b91: Implementations line from RepoGuardBench

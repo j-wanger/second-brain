@@ -28,6 +28,7 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - notes/items/gh-google-research-reasoning-bank.md: the repo distils at most 3 strategy items per judged run, from successes and failures alike, and injects the nearest past task's items at start
 - notes/items/gh-deepsoftwareanalytics-swe-factory.md: SWE-Factory gives a new task the closest-version successful setup from the same repo as a reference Dockerfile and eval script, picking randomly among ties (unmeasured as a context element)
 - notes/items/anthropic-com-research-code-execution-with-mcp.md: working code from a run is saved as a function, and adding a SKILL.md turns it into a reusable skill (unmeasured)
+- sources/repos/DeepSoftwareAnalytics__swe-factory.md: successful environment setups go to a shared pool; a new task gets the same repository's exact or closest earlier-version Dockerfile as an optional reference (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with capture-now-organize-later
@@ -71,3 +72,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 b68: refined with SWE-Factory; statement unchanged
 - 2026-11-17 b72: de-identified-fix-card (technique) attached from MemGovern; statement unchanged
 - 2026-11-17 b80: refined with the code-execution-with-MCP post; statement unchanged
+- 2026-11-17 b91: Implementations line from the SWE-Factory repository

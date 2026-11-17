@@ -16,6 +16,8 @@ Keep one catalog of named harness failure classes (rate limit, lost workspace, m
 - notes/items/nullprogram-com-blog-2026-10-31.md: a run whose model never answered is rerun, not failed
 - notes/items/arxiv-org-abs-2603-15401.md: the gate reads only the log's first 300 bytes
 - notes/items/arxiv-org-abs-2606-07682.md: transport errors, refusals and 429s: no label, rerun
+- sources/repos/ControllableModel__SWE-Skills-Bench.md: infra_errors.py regexes over the log head and eval output, required binaries allowlisted after 13 cells were mis-blamed on probe noise
+- sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: the agent queue scans each trajectory for query errors, action-format errors, 429s and timeouts, recording exit reason and step count
 
 ## History
 - 2026-11-16 b8: created from SWE-Skills-Bench
@@ -26,3 +28,5 @@ Keep one catalog of named harness failure classes (rate limit, lost workspace, m
 - 2026-11-16 b24: gained a Sources line from Prospero; two glosses shortened for room, content kept
 - 2026-11-16 b30: Sources line from the SWE-Skills-Bench paper; three glosses shortened for room (some detail cut); statement unchanged
 - 2026-11-16 b33: Sources line added from SWE-Marathon
+- 2026-11-17 b91: Sources line added, from the SWE-Skills-Bench repository
+- 2026-11-17 b91: Sources line added, from the SWE-Gate repository

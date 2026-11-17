@@ -24,6 +24,7 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - notes/items/arxiv-org-abs-2601-10343.md: the note proposes a short rule list per track, each rule checked deterministically from the session log (tool names, arguments, paths, commands) as held, broken or not triggered (proposed, unmeasured)
 - sources/repos/ALEX-nlp__OpenSkillEval.md: completeness checks section content, not headings (unmeasured)
 - notes/items/arxiv-org-abs-2601-10343.md: the note proposes a short rule list, each rule checked deterministically from the session log (tool names, arguments, paths, commands) as held, broken or not triggered (proposed, unmeasured)
+- sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: each model runs with and without the constraint in the prompt, and both functional and constraint tests are graded in both conditions (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from One Skill Too Many; partial overlap with no-weighted-composite-score
@@ -50,3 +51,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-17 b80: refined with OctoBench; statement unchanged
 - 2026-11-17 b86: refined with OpenSkillEval's rubric prompts; statement unchanged
 - 2026-11-17 f-b80: 'per track' removed from the rule-compliance line (verifier b80, log 12239): project vocabulary; statement unchanged
+- 2026-11-17 b91: Implementations line from SWE-Gate

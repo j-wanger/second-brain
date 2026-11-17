@@ -9,7 +9,9 @@ Before matching a guard pattern, split the command as a shell does, unwrap sudo,
 ## Sources
 - notes/items/gh-ryanalberts-best-of-agent-harnesses-tree-main-skills-rules-to-guards.md: _shell_facts and matches in scripts/rules_guard.py; a rule fires when any view matches; unmeasured
 - notes/items/gh-dicklesworthstone-destructive-command-guard.md: dcg normalizes away sudo, env and nohup wrappers, env assignments and absolute paths, and classifies quoted spans such as a commit message as data; ambiguous spans count as executed (unmeasured)
+- sources/repos/Dicklesworthstone__destructive_command_guard.md: context.rs span kinds: interpreter -c and -e arguments are always checked as code, single-quoted strings skipped as data, heredoc bodies escalated
 
 ## History
 - 2026-11-16 b47: created from the rules-to-guards study
 - 2026-11-17 b72: Sources line from dcg
+- 2026-11-17 b91: Sources line added, from the destructive_command_guard repository
