@@ -64,3 +64,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-17 b99: refined with the CodeTracer repo study; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands code-review skill; statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-17 b110: name-unverified-quotes-on-judge-retry (technique) and verbatim-copy-notes-drew-refusals (evidence-) attached from the swe-marathon repo study; statement unchanged, since evidence IDs are already allowed

@@ -33,6 +33,8 @@ When a full record already exists, such as git history, rebuild views from it an
 - sources/repos/EveryInc__compound-engineering-plugin.md: a session learning is written into the repo only if a future engineer reading the final code, tests and docs would still likely repeat the mistake without it (unmeasured)
 
 - sources/repos/ImprintLab__git-context-controller.md: the released skill: the hash points to git truth, intent says why, and a note holds only decisions git cannot capture, such as rejected alternatives (unmeasured)
+- sources/repos/aerovato__operator-memory.md: the shipped preamble prompt tells the agent to record only contracts, invariants and decisions the code does not show, and to rewrite changed truth in place in the present tense (unmeasured)
+
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
 - 2026-11-15 s1: supports relation to derived-knowledge-checkable-against-origin turned into parent; sibling overlap with raw-value-summary-key dropped; project content moved to consumption layer
@@ -75,3 +77,4 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b95: model-writes-only-what-tools-cannot-capture (technique) attached from the MemTrace repo study; statement unchanged
 - 2026-11-17 b95: refined, Implementations line from the git-context-controller repo study; commit-then-index-entry (technique) attached
+- 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged

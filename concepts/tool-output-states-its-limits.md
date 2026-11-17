@@ -101,3 +101,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b107: Implementations line from the Inspect repo; statement unchanged
 - 2026-11-17 b108: Implementations line from the ctxlint repo study
 - 2026-11-17 b109: refined with the smell-check repo study (two lines); statement unchanged
+- 2026-11-17 b110: segment-long-trajectory-mark-incomplete (technique) attached from the swe-marathon repo study; signed-off statement unchanged

@@ -229,3 +229,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b109: refined with the RewardHackingAgents repo study (two case-to-avoid lines); statement unchanged
 - 2026-11-17 b109: refined with the KnowU-Bench repo study; statement unchanged
 - 2026-11-17 b109: refined with the SWRBench repo study; statement unchanged
+- 2026-11-17 b110: hack-suspicion-crossed-with-reward and trial-analysis-separates-failure-causes (technique) attached from the swe-marathon repo study; statement unchanged
+- 2026-11-17 b110: score-axes-apart-with-accepted-alternates and equal-weight-per-system-macro-f1 (technique) attached from the Who&When Pro repo study; statement unchanged

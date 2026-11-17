@@ -130,3 +130,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-17 b106: refined with the SkillHone repo study; statement unchanged
 - 2026-11-17 b107: overlaps relation added to the new close-easier-paths-to-the-goal; statement unchanged
 - 2026-11-17 b108: Implementations line from the PCE repo
+- 2026-11-17 b110: regex-anti-cheat-hit-only-honest-text (evidence+) and lint-verifiers-for-brittle-anti-cheat (technique) attached from the swe-marathon repo study; statement unchanged

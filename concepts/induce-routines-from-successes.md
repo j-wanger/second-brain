@@ -82,3 +82,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-17 b99: refined with the CodeTracer repo study; statement unchanged
 - 2026-11-17 f-b96: learner-built-tool-hurt-acting-agent changed from evidence+ to evidence- (verifier b96, log 14033); the statement does not assert tools beat prose, so no rewording proposed
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
+- 2026-11-17 b110: promote-lesson-seen-in-two-projects (technique) attached from the ECC repo study; statement unchanged

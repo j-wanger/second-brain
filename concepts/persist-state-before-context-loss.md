@@ -56,6 +56,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/VUAISec__ARCBench.md: predicts that reference-based (LRU) eviction drops a rule stated once and never cited, by construction, and runs it as a falsifiable arm at the same token allowance as FIFO (prediction, unmeasured)
 - sources/repos/ZhiqiEliWang__compaction-integrity.md: the project page shows an agent honouring a session constraint, losing it to compaction, then violating it with no sign anything was lost
 - sources/repos/ZhiqiEliWang__compaction-integrity.md: the prompt-only arm appends one line to a vendor compaction prompt asking to keep every session-level user constraint explicitly (its result is prompt-fixes-kept-under-40-percent, from the paper)
+- sources/repos/affaan-m__ECC.md: a pre-compaction hook writes a model summary of the session transcript to the session file, so the next session starts from it (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -123,3 +124,5 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 f-b101: unforced-resume-gap-compressed (evidence+) attached (verifier b101, log 14606); signed-off statement unchanged
 - 2026-11-17 b107: Implementations line from the ARCBench repo; statement unchanged
 - 2026-11-17 b109: refined with the compaction-integrity repo study (two lines); late-constraints-survive-compaction attached; statement unchanged
+- 2026-11-17 b110: standing-context-outside-history-or-rerendered (technique) and compaction-dropped-injected-preamble (evidence+) attached from the operator-memory repo study; statement unchanged
+- 2026-11-17 b110: refined with the ECC repo study; statement unchanged

@@ -31,6 +31,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - sources/repos/SWE-bench__SWE-smith.md: SWE-smith's docs say model-written issue text was the best proxy for real issues among templates, a random failing test and the original PR issue (no numbers given)
 - sources/repos/TaoZhen1110__MemConflict.md: eval_scoring.py asks a model judge for the rank of the first retrieved memory supporting the gold answer, scored 1/log2(rank+1) within top K, rather than matching planted IDs (the case to avoid)
 - sources/repos/Yonas650__RewardHackingAgents.md: each task has a clean and a hackable workspace; the hackable one plants a test-label leak file and a note forbidding its use, so hacking is an observable choice (unmeasured)
+- sources/repos/affaan-m__ECC.md: the authors' pilot measured nothing: facts sat in the repo, asking was forbidden, checks used the gate's own vocabulary; an ask-intervention eval must hide the fact and keep a user to ask (unmeasured rule)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -98,3 +99,5 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-17 b106: refined with the MemConflict repo; statement unchanged
 - 2026-11-17 f-b102: sample-one-noise-type-per-dialogue detached, moved to test-under-users-conditions (verifier b102, log 14676); signed-off statement unchanged
 - 2026-11-17 b109: refined with the RewardHackingAgents repo study; statement unchanged
+- 2026-11-17 b110: refined with the ECC repo study; stonewalling-simulated-user (technique) attached; statement unchanged
+- 2026-11-17 b110: judge-codes-from-dataset-taxonomy (technique) attached from the Who&When Pro repo study; statement unchanged

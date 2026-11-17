@@ -42,3 +42,4 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-17 b102: refined with the LSP-vs-grep repo study; statement unchanged
 - 2026-11-17 f-b102: LSP-vs-grep line marked bound (verifier b102, log 14688): routing to one signal per query is not ranking by several at once; signed-off statement unchanged
 - 2026-11-17 b107: Implementations line from the Skill-Usage repo; statement unchanged
+- 2026-11-17 b110: semantic-code-search-halved-tokens-claim (evidence+) attached from the ECC repo study; statement unchanged

@@ -8,6 +8,8 @@ Missing cost stays null, never zero; unmeasured checkpoints are never filled in;
 
 ## Sources
 - notes/items/gh-huangshengzebluesky-dsh-harness-evolution.md: docs/METRICS.md recording rules
+- sources/repos/ag2ai__whowhen_pro.md: whowhen_eval/llm.py keeps missing token usage as None so zero tokens differ from not reported; an empty reply is a recorded result, not a crash
 
 ## History
 - 2026-11-16 b21: created from DSH harness evolution
+- 2026-11-17 b110: Sources line from the Who&When Pro repo study

@@ -29,6 +29,7 @@ New facts are added and linked to related old ones; old entries are marked inval
 - sources/repos/Balanov__uncut.md: session JSONL synced after every message; resume refuses a partial or invalid record
 - bound: sources/repos/OpenHands__extensions.md: a weekly agent edits an instruction file in place, correcting, adding and deleting but leaving the rest and its wording alone, never rewriting it; no change is a normal outcome (unmeasured)
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit's briefing skill says a briefing tightened for its own sake loses old routes nobody chose to evict, so material is evicted to the store, not compressed (unmeasured)
+- sources/repos/ace-agent__ace.md: ACE repo README argues for incremental delta updates over rewrites, since rewriting erodes details over time (context collapse); the shipped curator only adds bullets (unmeasured here)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -61,3 +62,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-17 b101: refined with the OpenHands AGENTS.md maintainer; statement unchanged
 - 2026-11-17 f-b96: refined with Hermit's compression-bias line (verifier b96, log 14041 and missed item 19), moved from learned-context-states-facts-not-advice; statement unchanged
 - 2026-11-17 f-b101: OpenHands extensions line marked bound (verifier b101, log 14565): it corrects and deletes in place, which the statement says never to do; signed-off statement unchanged
+- 2026-11-17 b110: refined with the ACE repo study; statement unchanged

@@ -17,6 +17,7 @@ Applied to one failed run: label the earliest step the run never recovers from, 
 - notes/items/arxiv-org-abs-2509-25370.md: AgentDebug names the earliest critical step, its module and error type in a failed run, then restarts the agent from that step with targeted advice
 - notes/items/gh-icyfeather233-awesome-llm-agent-trajectory-analysis.md: a TSE 2026 survey frames step-level attribution as the earliest step whose fix would avert the failure, and agent-level attribution as the agent owning that step
 - notes/items/arxiv-org-abs-2505-00212.md: Who&When labels the decisive error, the (agent, step) whose fix alone would flip fail to pass, taking the earliest if several; humans approximated it without rerunning
+- sources/repos/ag2ai__Agents_Failure_Attribution.md: the Who&When repo releases 184 failed multi-agent traces, each labelled with the responsible agent, the decisive error step and a reason
 
 ## History
 - 2026-11-16 b29: created from AgentRx as a child of error-analysis-before-evaluators (adds: the unrecoverable step, not the first error, per run)
@@ -33,3 +34,4 @@ Applied to one failed run: label the earliest step the run never recovers from, 
 - 2026-11-17 b85: statement restored to the signed-off text (lint: the b42 "if any" rewording postdated nothing the owner signed); that rewording filed with ./sb propose
 - 2026-11-17 b86: statement restored to the signed-off text (lint); the b42 ', if any,' wording filed with ./sb propose
 - 2026-11-17 f-b82: signed-off statement restored to the signed text (lint); the b42 wording with 'if any' filed with ./sb propose for the owner
+- 2026-11-17 b110: refined with the Who&When repo study; three-attribution-judge-protocols (technique) attached; statement unchanged

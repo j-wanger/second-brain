@@ -46,6 +46,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - sources/repos/TianyuCodings__S1-Arena.md: S1-Arena poses agent sub-decisions (next tool, task finished) as typed questions every model answers with a probability distribution over options, so accuracy and calibration can be compared (unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: terminal scrollback holds redraws, chrome, approval options and uncommitted chunks, so approvals and messages come from typed protocol events and replayable provider history, with scrollback kept for display (unmeasured)
 - sources/repos/ZJU-ACES-ISE__greprag.md: the repo runs model-written commands with shell=True; the rule that they start with rg lives only in the prompt (the case to avoid, unmeasured)
+- sources/repos/ag2ai__whowhen_pro.md: Who&When Pro instead parses free-text judge replies leniently, never raising, taking the first valid taxonomy code anywhere in the reply and logging parse warnings (the alternative this idea argues against, unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -123,3 +124,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 b106: refined with the S1-Arena repo study; statement unchanged
 - 2026-11-17 f-b101: refined with the agent-orchestrator research doc (verifier b101, missed item); statement unchanged
 - 2026-11-17 b109: refined with the GrepRAG repo study; statement unchanged
+- 2026-11-17 b110: refined with the Who&When Pro repo study; statement unchanged

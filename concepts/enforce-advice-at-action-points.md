@@ -91,6 +91,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/QoderAI__better-harness.md: a harness audit counts instruction files only as context entrypoints and judges strength by whether they connect to executable, mechanically enforced feedback (unmeasured)
 - sources/repos/YujunZhou__tellonce.md: the plugin's README states that memory recalls a correction but nothing makes the agent act on it, and blocks a violating reply at Stop so the agent fixes it in the same turn
 - sources/repos/YujunZhou__tellonce.md: a rule that fires 3 times in a row in a session is auto-bypassed for the rest of it, dropping the check when the mistake repeats (the case to avoid, unmeasured)
+- sources/repos/ace-agent__ace.md: ACE's 80000-token playbook budget is only text in the curator prompt; no code measures or enforces it (the case to avoid, unmeasured)
+- sources/repos/aerovato__operator-memory.md: fixed behavioural tenets sit after all memory files and before warnings, so they are closest to the first user turn (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -285,3 +287,6 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b100: refined with the OpenShell repo study; statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b109: refined with the tellonce repo study (two lines); memory-layer-preferences-still-violated, compiled-preference-checks-cut-violations and rule-creation-fell-after-two-months attached; statement unchanged
+- 2026-11-17 b110: refined with the ACE repo study; statement unchanged
+- 2026-11-17 b110: refined with the operator-memory repo study (tenet placement); statement unchanged
+- 2026-11-17 b110: fact-forcing-first-touch-gate, read-earns-no-search-credit and condense-repeated-denials (technique) attached from the ECC repo study; statement unchanged

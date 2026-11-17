@@ -15,6 +15,7 @@ Run a write that must persist, such as saving a memory, as a command the harness
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: supervisor learning rows are written by the server on tool dispatch, a side channel that never changes the tool's result; a shadow mode emits metrics only (unmeasured)
 - sources/repos/OpenHands__extensions.md: when the agent conversation ends, the wrapper commits leftover changes and opens the PR if the agent did not; no commits posts the answer as an ambiguity report (unmeasured)
 - sources/repos/VirtusLab__orca.md: Orca's flow, not the agent, commits, branches, pushes and opens PRs; agents are told to leave edits uncommitted, and review by another agent is required in code (unmeasured)
+- sources/repos/affaan-m__ECC.md: learning observation moved from a skill to hooks, since the authors say skills fire about 50-80% of the time on the model's judgment and hooks always fire (unmeasured)
 
 ## History
 - 2026-11-17 f-b64: created (verifier b64, log 9938): b64's store_gap said no idea states that durable writes should be harness-run commands rather than model tool calls, which makes the outcome new; memory-write-tool-went-missing moved here from deterministic-baseline-first
@@ -23,3 +24,4 @@ Run a write that must persist, such as saving a memory, as a command the harness
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 f-b102: claude-code-system-prompts line removed: it bounds what a background extractor reads; it does not move a persistent write from a model tool call to the harness (verifier b102, log 14641); statement unchanged
 - 2026-11-17 b108: Implementations line from the Orca repo
+- 2026-11-17 b110: refined with the ECC repo study; statement unchanged
