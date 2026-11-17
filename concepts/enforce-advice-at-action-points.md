@@ -73,6 +73,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/gh-e2b-dev-e2b.md: E2B's AGENTS.md forbids hand edits of synced specs, and a generated-files CI check compares tracked specs to pinned commits (unmeasured)
 - notes/items/gh-arieslab-jnose.md: show the test writer a smell checker's report on its first draft, as feedback after the event rather than a smell list at start (proposed, unmeasured)
 - notes/items/gh-javierbrea-eslint-plugin-boundaries.md: eslint-plugin-boundaries states layering as a checked lint config that its AGENTS.md calls ground truth over prose; the note proposes giving violations as templated lint errors right after each edit (unmeasured)
+- notes/items/go-dev-s-generatedcode.md: a do-not-edit header naming the generator command and source commit puts the rule in the file when it is read, in place of a repeated brief instruction (inferred, untested)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -236,3 +237,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 f-b64: Managed Agents line marked as the note's own proposal (verifier b64, log 9876): the post says compaction on the way into the window loses nothing for good; statement unchanged
 - 2026-11-17 f-b64: all-tests-before-merge-no-daily-tier detached, moved to merge-gate-placement-by-merge-rate (verifier b64, log 9917); statement unchanged
 - 2026-11-17 f-b66: few-rulings-are-one-call-patterns attached as evidence- (verifier b66, log 10181): few rulings fit a per-call pattern check; statement unchanged
+- 2026-11-17 b71: refined with Go's generated-code convention; statement unchanged

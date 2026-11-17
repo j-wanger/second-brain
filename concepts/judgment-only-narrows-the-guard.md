@@ -13,6 +13,8 @@ Applied to adding model judgment beside a code guard: the judgment layer may onl
 
 ## Implementations
 - notes/items/arxiv-org-abs-2611-01043.md: narrow() can only turn an execution into an approval request; the hard layer checks facts the fuzzy layer extracts against an authoritative source
+- notes/items/arxiv-org-abs-2605-11495.md: in Hedwig the agent's low-confidence flag and a model scan's extra security paths can only add caution to the per-edit gate (read in code)
 
 ## History
 - 2026-11-16 b43: created from Dependable Agents Need Hard and Fuzzy Rules; guard-the-boundary-out-of-reach says where a guard runs, not how a model layer may combine with it
+- 2026-11-17 b71: refined with Hedwig; statement unchanged

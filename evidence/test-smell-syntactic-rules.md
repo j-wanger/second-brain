@@ -8,6 +8,8 @@ Walk each test's AST with one-line rules per smell, such as Unknown Test (no ass
 
 ## Sources
 - notes/items/testsmells-org.md: 19 smells on the site, 21 classes in tsDetect; thresholds from DetectionThresholds.java
+- notes/items/gh-testsmells-testsmelldetector.md: tsDetect's 21 detector classes, one AST visitor each, name and shape matching only; Spadini thresholds in Thresholds.kt
 
 ## History
 - 2026-11-16 b58: created from the testsmells.org catalogue and tsDetect
+- 2026-11-17 b71: Sources line from the tsDetect repo

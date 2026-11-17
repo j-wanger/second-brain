@@ -21,6 +21,7 @@ Flaky failures concentrate in a few tests. Rank tests by how often they flip and
 - notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: fail runs on flaky tests only as a later ratchet, once the recorded flakes are fixed (the note's proposal)
 - notes/items/2020-icse-conferences-org-details-icse-2020-software-engineering-in-practice-2-m.md: rank by flaked-version counts with the denominator shown rather than a fixed flip-rate threshold, which moved 21% between folds (the note's proposal)
 - notes/items/julien-danjou-info-blog-your-ci-pipeline-wasnt-built-for-this.md: Google reports that its flake mitigations, failing only after 3 in a row and auto-quarantine, delay real breaks or mask real races (Google's stated experience, unmeasured)
+- notes/items/engineering-fb-com-2020-12-10-developer-tools-probabilistic-flakiness.md: Meta opens a ticket to the owner when a test's flakiness score trends up, and drops tests that degrade badly or stay unfixed from change-based selection (unmeasured)
 
 ## History
 - 2026-11-16 b39: created from GitHub's flaky-builds post; no idea covered which flaky tests to fix; flaky-head-long-tail, small-ci-flake-long-tail and flake-impact-score-auto-issue attached; bounded by the hidden-race point from the post's comments
@@ -40,3 +41,4 @@ Flaky failures concentrate in a few tests. Rank tests by how often they flip and
 - 2026-11-16 b64: flake-masking-delays-real-breaks (evidence+) attached from Danjou's CI-for-agents post; statement unchanged
 - 2026-11-17 f-b64: Zed line removed (verifier b64, log 9970): per-test longer timeouts for slow tests neither rank nor fix flaky tests; statement unchanged
 - 2026-11-17 f-b64: Danjou/Google flake-masking moved from a finding to an unmeasured Implementations line (verifier b64, log 9975); statement unchanged
+- 2026-11-17 b71: refined with Meta's flakiness post; statement unchanged; two-parameter-flake-model attached

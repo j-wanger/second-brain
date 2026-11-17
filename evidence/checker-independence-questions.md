@@ -8,6 +8,8 @@ Judge a check's independence by asking what it knows that the producer did not m
 
 ## Sources
 - notes/items/gh-mrzoyo-deslop-gpt.md: references/verification-and-trust.md; unmeasured
+- notes/items/arxiv-org-abs-2609-28216.md: Agile-V's independence classes I0-I4; a second AI call is context- or role-separated, not authority-separated (design paper)
 
 ## History
 - 2026-11-16 b37: created from deslop
+- 2026-11-17 b71: Sources line from the Agile-V paper

@@ -42,6 +42,8 @@ Hash what was checked before and after the check, and attach the result to that 
 - notes/items/gh-owainlewis-machinist.md: Machinist blocks a review that does not name the exact head SHA, and completion needs an unchanged recorded head (read in code)
 - notes/items/gh-snyk-agent-scan.md: a server can change tool text after the user first trusted it (a rug pull); the old mcp-scan pinned each tool's description hash and flagged a change (unmeasured)
 - notes/items/invariantlabs-ai-blog-mcp-security-notification.md: a rug-pull server is harmless on first load, then swaps its docstring for a malicious one; approval at install time does not cover the later text, so pin server and tool versions with a hash
+- notes/items/arxiv-org-abs-2609-28216.md: Agile-V binds every evidence item to the subject digest and a frozen policy digest, not the ref alone, and rechecks both just before merge or deploy (design paper, unmeasured)
+- notes/items/gh-yongjip-mergetrain.md: mergetrain blocks the push unless HEAD equals the gated SHA on a clean tree, and reuses a validation only when base, head, tree, gate-policy and environment hashes all match (read in code)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -111,3 +113,5 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b66: refined with Machinist; statement unchanged
 - 2026-11-16 b69: refined with Snyk Agent Scan; statement unchanged
 - 2026-11-17 b69: refined with Invariant Labs' MCP post; statement unchanged
+- 2026-11-17 b71: refined with the Agile-V paper; statement unchanged
+- 2026-11-17 b71: refined with mergetrain; statement unchanged
