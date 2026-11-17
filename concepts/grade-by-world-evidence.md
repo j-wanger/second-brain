@@ -34,6 +34,10 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: a formatter can change a file and still exit 0, so a check that reads only the exit status misses the change
 - notes/items/arxiv-org-abs-2610-14161.md: Gungnir: a green build or rising coverage does not show the generator can now produce a feature; acceptance is an LLM-free replay of that exact capability
 - notes/items/arxiv-org-abs-2611-02207.md: a builder report's 'tests passed' is not accepted as evidence; a claim needs an independent run or named hidden-check output (the note's inference)
+- notes/items/gh-caoshiyi-eat.md: EAT records the score from a harness-run eval after every team, whatever the agents claim (unmeasured)
+- notes/items/gh-narumiruna-pi-extensions.md: pi-goal's rules make the current worktree, command output and tests authoritative, and prior conversation, plans and summaries context, not proof; completion is audited requirement by requirement (unmeasured prompt rules)
+- notes/items/gh-narumiruna-pi-extensions.md: pi-goal's complete tool trusts the model's summary, checked only by a regex for admitted unfinished work, and never runs a test (the case to avoid)
+- notes/items/gh-oraios-serena.md: Serena's evaluation has the agent run about 20 tasks with both toolsets and write its own report, with no held-out score (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -140,3 +144,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b52: refined with Gungnir; witness-replay-acceptance (technique) attached; statement unchanged
 - 2026-11-16 b52: refined with BOBA; green-local-run-barely-predicted-correct attached; statement unchanged
 - 2026-11-16 b52: evidence attached from the Cockroach Labs pipeline post; statement unchanged
+- 2026-11-16 b53: refined with EAT; statement unchanged
+- 2026-11-16 b53: refined with pi-extensions; statement unchanged
+- 2026-11-16 b53: refined with pi-extensions; statement unchanged
+- 2026-11-16 b53: refined with Serena; statement unchanged

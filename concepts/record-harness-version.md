@@ -24,6 +24,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/arxiv-org-abs-2608-03392.md: deeper changes harder to attribute and reverse
 - +16 more like these: notes/items/gh-jameskomo-config-drift-checker.md; notes/items/arxiv-org-abs-2610-34491.md (effort pinned per run); notes/items/arxiv-org-abs-2610-37332.md (release is setup); notes/items/gh-human-agent-society-reef.md (rollback-able releases); notes/items/gh-metr-inspect-agents.md; notes/items/gh-openai-symphony.md; notes/items/gh-proteus-evolve-proteus.md; notes/items/gh-trailofbits-claude-code-devcontainer.md (agent CLI unpinned); notes/items/gh-ukgovernmentbeis-inspect-ai.md (commit, packages, limits); notes/items/nullprogram-com-blog-2026-10-31.md (count silent harness repairs); notes/items/arxiv-org-abs-2404-09952.md (frozen grading set); notes/items/thinkingmachines-ai-blog-defeating-nondeterminism-in-llm-inference.md (snapshot id and request time); notes/items/gregoryszorc-com-blog-2021-04-06-surprisingly-slow.md (power state beside timings, unmeasured); notes/items/docs-claude-com-en-docs-claude-code-memory.md (loaded bytes, unmeasured); notes/items/gh-letta-ai-letta.md; notes/items/arxiv-org-abs-2506-02954.md (MutGen's shipped run script has the mutation-report injection commented out, so it does not reproduce the headline condition (the case to avoid))
 - notes/items/arxiv-org-abs-2607-02436.md: the study separates model, reasoning effort, tool and prompt, which model-level leaderboards mix; effort is held as its own recorded setting
+- notes/items/gh-caoshiyi-eat.md: EAT commits every iteration with its score in the message, so each result is tied to the code that produced it (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -98,3 +99,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-16 b52: evidence attached from the cost-inefficient behaviours paper; statement unchanged
 - 2026-11-16 b52: evidence attached from LibraryDesignBench; statement unchanged
 - 2026-11-16 b52: evidence attached from AgentSWE; statement unchanged
+- 2026-11-16 b53: refined with EAT; statement unchanged

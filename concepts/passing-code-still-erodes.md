@@ -25,6 +25,8 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - notes/items/uber-com-us-en-blog-ai-code-cleanup.md: dead code is said to make agent sessions longer and dearer (unmeasured)
 - +1 more from lanes b39-b42 (listed without their own line): notes/items/gitnation-com-contents-dead-code-shouldnt-exist-how-we-removed-28k-lines-of-code.md (dead-code CI gate, unmeasured)
 - notes/items/arxiv-org-abs-2603-24755.md: SlopCodeBench paper: the agent extends its own code across checkpoints from a black-box spec, scored on code shape beside correctness
+- notes/items/gh-skylenage-ai-swe-ci.md: SWE-CI's released code defines pylint and maintainability-index scorers that nothing calls, so its 'maintainability' is only a pass-count trajectory (the case to avoid)
+- bound: notes/items/gh-sverweij-dependency-cruiser.md: module structure is a weak proxy for correct behaviour; keep a structural score secondary until a run shows it separates good from bad output (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -52,3 +54,5 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 b50: refined with SWE-CI (counted line); human-oracle-wins-maintainability-index attached; statement unchanged
 - 2026-11-16 b51: refined with the SlopCodeBench paper; Sources lines on five attached items; statement unchanged
+- 2026-11-16 b53: refined with the SWE-CI repo; statement unchanged
+- 2026-11-16 b53: bounded with dependency-cruiser; statement unchanged

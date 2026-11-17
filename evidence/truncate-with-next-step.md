@@ -8,6 +8,8 @@ Paginate, filter and truncate tool output with defaults, such as a 25,000-token 
 
 ## Sources
 - notes/items/anthropic-com-engineering-writing-tools-for-agents.md: Claude Code cap cited by the post
+- notes/items/gh-openautocoder-live-swe-agent.md: Live-SWE-agent cuts output over 10,000 characters to head and tail and suggests building a viewer tool
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post
+- 2026-11-16 b53: Sources line from Live-SWE-agent

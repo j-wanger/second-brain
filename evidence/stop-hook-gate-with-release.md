@@ -9,6 +9,8 @@ A stop hook blocks an agent session from ending while its gates are unmet or sta
 
 ## Sources
 - notes/items/gh-kensuh-open-agent-harness.md: a 183-line hook in one harness; read, not run (unmeasured)
+- notes/items/gh-keyboardsamurai-mutagate.md: mutagate blocks Stop per target at most 2 rounds, then warns and allows; agent-caused errors block once, infrastructure errors never block
 
 ## History
 - 2026-11-16 b9: created from open-agent-harness
+- 2026-11-16 b53: Sources line from mutagate

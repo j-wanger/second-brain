@@ -28,6 +28,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 
 - +5 more from lanes b39-b42 (listed without their own line): notes/items/anthropic-com-engineering-claude-code-auto-mode.md (a judge is not a sandbox); notes/items/arxiv-org-abs-2408-08435.md (exec in the host, avoid); notes/items/arxiv-org-abs-2503-18666.md (per-action stdin approval; avoid); notes/items/arxiv-org-abs-2603-00822.md (exec of model-written checks with user rights; avoid); notes/items/gh-resharma-contextcov.md (exec of model-written checks with user rights; avoid)
 - notes/items/arxiv-org-abs-2611-01265.md: keep an enforced protected-file list fixed and short (generated files, files no task may change), since a wrongly drawn per-task boundary costs rounds (inferred)
+- notes/items/gh-mksglu-context-mode.md: context-mode's 'sandbox' is a child process with a filtered env but full network and passed-through credentials, and its HTTP blocking is a regex; output isolation, not a boundary (the case to avoid)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -78,3 +79,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 p: owner accepted proposal fixed-boundary-over-approvals@b25; statement replaced
 - 2026-11-16 b49: Implementations line from Anthropic's long-running harness post; statement unchanged
 - 2026-11-16 b52: refined with the boundary-contracts pilot; statement unchanged
+- 2026-11-16 b53: refined with context-mode; statement unchanged

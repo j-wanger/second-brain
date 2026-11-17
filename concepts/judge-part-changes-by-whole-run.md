@@ -17,6 +17,8 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - notes/items/arxiv-org-abs-2601-00753.md: a hard size cap forces work splits that each pay fixed CI overhead, so median time per unit can fall while total time rises (the note's inference)
 - notes/items/pureadmin-qub-ac-uk-ws-portalfiles-portal-724967-lean-software-management-bbc-wo.md: a lead time that starts at 'ready' can improve when waiting moves into the unrecorded front end; record the full span when a cap changes (the note's inference)
 - notes/items/arxiv-org-abs-2607-02436.md: a design prompt is judged by first-try reliability across the run, not only by the visual quality it was added for
+- notes/items/gh-jetbrains-research-the-complexity-trap.md: record turns and cost per run with every context change, since a change can cost more through extra turns than it saves in tokens (unmeasured recommendation drawn from the elongation result)
+- notes/items/gh-mksglu-context-mode.md: context-mode's benchmark covers 21 scenarios over captured fixtures and measures context bytes only, never task outcome (the case to avoid)
 
 ## History
 - 2026-11-16 b31: created from Entire's agentic-search post; no idea covered measuring a part's share of the run before crediting a change to it
@@ -32,3 +34,5 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - 2026-11-16 b51: edit-helper-alone-raised-cost (evidence+) attached from SWE-Edit; statement unchanged
 - 2026-11-16 b51: refined with the reasoning-effort study; design-prompt-cost-reliability (evidence+) attached; statement unchanged
 - 2026-11-16 b52: codegraph-cut-reads-raised-cost and skipped-waste-saved-its-reasoning-too attached; statement unchanged
+- 2026-11-16 b53: refined with the Complexity Trap repo study; statement unchanged
+- 2026-11-16 b53: refined with context-mode; statement unchanged

@@ -1,0 +1,18 @@
+---
+name: Reset the context, not compact it, when a run fixates
+aliases: [context inertia, reset with a note]
+kind: pattern
+parent: persist-state-before-context-loss
+hubs:
+  - {hub: context-budget, role: primary}
+relations:
+  - {to: learn-the-context-policy, type: contrasts, why: "compaction, a fixed policy, keeps the fixation; here the fix is a deliberate full reset rather than a better choice of what to keep"}
+---
+Applied to a run fixated on a hypothesis or subtask past its use: clear the context and restart from a short note, keeping the environment. Compaction does not cure this; it keeps the in-progress work driving the fixation.
+
+## Implementations
+- notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: context inertia named as a failure of long runs; his companion post says compaction preserves the in-progress work that drives the fixation (unmeasured)
+- notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: watch context near 200K tokens and reset when the agent flails, a rule of thumb (unmeasured)
+
+## History
+- 2026-11-16 b53: created from Breunig's context-engineering post; persist-state-before-context-loss is the general case, this adds the trigger (fixation) and why compaction fails it

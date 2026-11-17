@@ -41,6 +41,10 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 
 - notes/items/arxiv-org-abs-2610-28683.md: of 45 standing corrections at one company, 35 were held as instructions only, 7 partly and 3 by a mechanism (one coder; counts storage form, not repeats; unmeasured)
 - notes/items/arxiv-org-abs-2607-26777.md: CodeSpec compiles a feature plan, which fades as text over a long run, into scripts the builder must pass before it submits
+- notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: 'fighting the weights', an instruction that conflicts with training; repetition and all-caps in a system prompt signal it (unmeasured)
+- notes/items/gh-mksglu-context-mode.md: context-mode's README claims about 98% tool-routing compliance with hooks against about 60% with rules only; no method or sample given (unmeasured)
+- notes/items/gh-nizos-tdd-guard.md: TDD Guard: prompt rules for test-first did not hold, so a hook checks every file edit and blocks it with a reason naming the next step (unmeasured)
+- bound: notes/items/gh-oraios-serena.md: Serena built per-edit diagnostics and then switched them off by default, since intermediate edits often break code on purpose; a check at every edit can be the wrong moment (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -168,3 +172,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b51: tdd-prompt-raised-regressions (evidence+) attached from TDAD; statement unchanged
 - 2026-11-16 b51: refined with CodeSpec; text-plan-fell-behind-on-long-tasks and executable-specs-raised-feature-pass (evidence+) attached; statement unchanged
 - 2026-11-16 b51: rule-triggered-advice-raised-resolve (evidence+), block-or-nudge-rules-on-next-action and cap-consecutive-blocks (technique) attached from LivePlan; statement unchanged
+- 2026-11-16 b53: refined with Breunig's context-engineering post; statement unchanged
+- 2026-11-16 b53: refined with context-mode; statement unchanged
+- 2026-11-16 b53: refined with TDD Guard; statement unchanged
+- 2026-11-16 b53: bounded with Serena; statement unchanged

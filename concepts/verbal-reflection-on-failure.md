@@ -23,6 +23,7 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - notes/items/gh-kayba-ai-agentic-context-engine.md: an agent, evaluate, reflect, update, deduplicate pipeline learns a persistent rule store from traces without fine-tuning; the reflector writes error, root cause, correct approach and key insight (unmeasured)
 - notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: secondhand: one orchestrator per flaky test; each fresh fixer forms one hypothesis and passes a summary forward; a cheap verifier polls CI reruns for a pass streak
 - notes/items/arxiv-org-abs-2610-41433.md: the authors argue a model-written lesson should beat showing the raw record, not merely no memory, before adoption, since it costs an extra call
+- notes/items/gh-caoshiyi-eat.md: EAT: when an agent team stalls, a separate supervisor reads its transcripts, names why it stalled and changes roles, prompts or phases, barred from suggesting any solution; no ablation against fixed teams verified (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -47,3 +48,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-16 f-b41: agent-rewritten-tool-description-faster (evidence+) attached, moved from practice-on-self-made-tasks (verifier b41, log 5587); statement unchanged
 - 2026-11-16 b48: refined with Tian Pan's flaky-tests post; statement unchanged
 - 2026-11-16 b52: lesson-did-not-beat-transcript (evidence-) attached and Implementations line from the failure-memory study; rewording proposed; statement unchanged
+- 2026-11-16 b53: refined with EAT; statement unchanged

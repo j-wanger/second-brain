@@ -29,6 +29,10 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: the one file loaded into every session is the harness's highest-leverage part, so it holds only what every task needs (unmeasured)
 - notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: more instructions make the model ignore all of them a little more (uniform neglect); the framing that blames depends on the wrapper version (unmeasured)
 - notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: the authors' own root instructions file grew from 88 to 278 lines in about a year, after one import commit (the case to avoid)
+- notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: four ways long context fails, a bad fact kept referenced, base knowledge crowded out, extraneous material shaping output, and conflicting tools or instructions (unmeasured)
+- notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: six fixes named (augmentation, tool loadout, quarantine in a blank-history subagent, pruning, offloading to files, summarization); in DSPy four of them add about 16 lines to a ReAct loop (unmeasured)
+- notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: pruning old turns with a small model breaks prompt caching and adds a model call per turn, a cost for little measured gain (unmeasured)
+- notes/items/gh-mksglu-context-mode.md: 'think in code': the agent writes a script that reads data and prints only a summary, so only stdout enters context (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -112,3 +116,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post (the authors' own file grew); statement unchanged
 - 2026-11-16 b51: short-skill-raised-resolution (evidence+) attached from TDAD; statement unchanged
 - 2026-11-16 b52: evidence attached from the Cockroach Labs pipeline post; statement unchanged
+- 2026-11-16 b53: refined with Breunig's context-engineering post; statement unchanged
+- 2026-11-16 b53: refined with Breunig's six context fixes; statement unchanged
+- 2026-11-16 b53: refined with Breunig's caveat on pruning; statement unchanged
+- 2026-11-16 b53: refined with context-mode; statement unchanged

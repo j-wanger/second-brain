@@ -16,9 +16,13 @@ A tool's name, description, parameters, output and error text are context the ag
 ## Implementations
 - notes/items/anthropic-com-engineering-writing-tools-for-agents.md: tools are prototyped, evaluated on multi-step tasks, refactored by an agent from pasted transcripts and checked on a held-out set; prefix-versus-suffix namespacing is left to test per model
 - notes/items/arxiv-org-abs-2405-15793.md: SWE-agent treats the model as a new kind of user: windowed file viewer, summarised search, lint-guarded edits, explicit empty-output messages
+- notes/items/gh-oraios-serena.md: Serena addresses code by symbol name path (Class/method) backed by language servers, so addresses stay stable across chained edits, instead of line numbers and grep (unmeasured)
+- notes/items/gh-oraios-serena.md: its Claude Code context marks built-in Read and Edit FORBIDDEN for code so the new tools get used; a tool can score zero because the agent ignores it, so log use (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
 - 2026-11-16 b49: refined with SWE-agent; aci-beat-shell-only and three ablation findings attached; statement unchanged
 - 2026-11-16 b52: evidence attached from the cost-inefficient behaviours paper; statement unchanged
 - 2026-11-16 b52: excess-code-blamed-library, fresh-consumer-tests-library and fresh-consumer-design-small-gain attached from LibraryDesignBench; statement unchanged
+- 2026-11-16 b53: refined with Serena; statement unchanged
+- 2026-11-16 b53: refined with Serena; statement unchanged

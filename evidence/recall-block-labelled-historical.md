@@ -8,6 +8,8 @@ Open each block of recalled past-session text with a label saying it is historic
 
 ## Sources
 - notes/items/gh-kenn-io-agentsview.md: agentsview's recall context builder (read in code; unmeasured)
+- notes/items/gh-homy-xu-memtrace.md: MemTrace labels each restored block CURRENT or HISTORICAL_OR_MIXED, flags old sources for revalidation, wraps it in untrusted-data markers and fits a token budget (unmeasured)
 
 ## History
 - 2026-11-16 b46: created from agentsview
+- 2026-11-16 b53: Sources line from MemTrace

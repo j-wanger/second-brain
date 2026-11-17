@@ -15,6 +15,7 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - notes/items/arxiv-org-abs-2610-11647.md: co-installed rival skills left task completion unchanged (+1.9) while fidelity on the installed skill's exclusive requirements fell 5.6 points; a near-copy skill led the agent to commit despite a git ban, and both runs passed
 - notes/items/arxiv-org-abs-2610-31972.md: a prompt optimizer's fitness is zero when any mandatory rule is violated, checked deterministically on each candidate's actual compliance rather than on a sampled batch or a text-coverage judge (result in rule-deletion-passed-sampled-gate)
 - notes/items/uber-com-us-en-blog-ai-code-cleanup.md: in long instruction sets some constraints get buried or conflict and the agent chases passing CI, so each property gets its own reviewer (unmeasured)
+- notes/items/gh-narumiruna-pi-extensions.md: pi-goal tells the agent not to redefine success around a narrower, safer or easier-to-test result than the one asked for (unmeasured prompt rule)
 
 ## History
 - 2026-11-16 b5: created from One Skill Too Many; partial overlap with no-weighted-composite-score
@@ -29,3 +30,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-16 b40: refined with Uber's AutoClean post; one-reviewer-per-property (technique) and focused-reviewers-beat-one (evidence+) attached; statement unchanged
 - 2026-11-16 b42: refined with the review-constraint test paper (counted line); statement unchanged
 - 2026-11-16 f-b42: 2609-04167 line ("x") removed (verifier b42, log 5958): the measurement is attached as passing-patches-broke-review-constraints; statement unchanged
+- 2026-11-16 b53: refined with pi-extensions; statement unchanged

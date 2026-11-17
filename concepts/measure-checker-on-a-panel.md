@@ -29,6 +29,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/heal-dev-verification-harness.md: one agent ask built a bed of injected bugs to check that the end-to-end suite finds them (unmeasured)
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: spec plus AI-written tests puts too much faith in the generated tests, so behaviour is the weak spot of a harness (opinion)
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: whether a silent sensor means good quality or weak detection is open, and harness coverage is hard to measure (open question)
+- notes/items/gh-keyboardsamurai-mutagate.md: mutagate blocks an agent's done until its tests kill enough mutants of the target file and feeds survivors back while it works; effectiveness against no gate is out of scope (unmeasured)
+- notes/items/gh-sverweij-dependency-cruiser.md: rule regexes are easy to get subtly wrong, so pin each check rule with one tiny fixture that must fail (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -165,3 +167,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b51: test-writing-evidence-rules (technique) attached from CodeSpec; statement unchanged
 - 2026-11-16 b52: evidence attached from ParallACT; statement unchanged
 - 2026-11-16 b52: evidence attached from BOBA; statement unchanged
+- 2026-11-16 b53: refined with mutagate; statement unchanged
+- 2026-11-16 b53: refined with dependency-cruiser; statement unchanged

@@ -16,7 +16,9 @@ Steer an agent with guides that act before it acts (instructions, examples) and 
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: two axes, guides versus sensors and computational (tests, linters; seconds) versus inferential (review agents, judges; slower, non-deterministic); a framework with no measurements
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: fast computational sensors run on every change beside the agent, expensive ones (mutation testing, broad review) after integration, drift and runtime sensors continuously (unmeasured)
 - notes/items/openhands-dev-blog-20260506-the-verification-stack.md: stacked sensors (a trained critic before push, a review agent, a QA agent, an iterate loop) let the agent fail early so humans see only changes worth merging (vendor claim)
+- notes/items/gh-sverweij-dependency-cruiser.md: dependency-cruiser turns architecture rules kept in heads and wiki pages, where they rot, into data checked on every build that reports named violations (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from Böckeler's harness-engineering article; no idea split harness controls into guides and sensors
 - 2026-11-16 b48: refined with OpenHands' verification-stack post; statement unchanged
+- 2026-11-16 b53: refined with dependency-cruiser; statement unchanged

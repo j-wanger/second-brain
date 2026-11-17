@@ -17,6 +17,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/arxiv-org-abs-2607-26777.md: CodeSpec's checks come from the same model and instruction as the builder, so they share its blind spots, and only a prompt line stops the builder weakening them (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2611-01181.md: Foresight-SWE: models fix named defects far more often than they notice them, so the note infers giving identification to a separate tester that names concrete edge cases (inferred)
 - notes/items/cognition-com-blog-multi-agents-working.md: a reviewer sees the code without the spec and a test designer the spec without the code; both remove context to stop shared assumptions (the note's inference)
+- notes/items/gh-skylenage-ai-swe-ci.md: SWE-CI tdd mode grades pytest on the programmer's copied-out code with its tests, so an agent that weakens a test raises its score (the case to avoid; inferred from code)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -141,3 +142,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b52: evidence attached from BOBA; statement unchanged
 - 2026-11-16 b52: evidence attached from the Cockroach Labs pipeline post; statement unchanged
 - 2026-11-16 b52: refined with Cognition's multi-agents-working post; statement unchanged
+- 2026-11-16 b53: refined with the SWE-CI repo; statement unchanged
