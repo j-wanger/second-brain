@@ -30,6 +30,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - consolidate-tools-by-task
 - reading-is-a-stage
 - record-why-each-instruction-exists
+- represent-prompt-data-for-the-model
 - tool-interface-is-context
 
 ## History

@@ -77,6 +77,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/AgentToolkit__toolguard.md: when guard generation fails, ToolGuard ships the stub guard that performs no checks and only logs an error (the case to avoid)
 - sources/repos/Agile-V__agentic_agile_v.md: Agile-V's control-matrix hook fails open by default when its CLI is missing and blocks only in strict mode; its rollout plan reaches fail-closed for high-risk tiers only at stage 3 (the case to avoid)
 - sources/repos/AlexITC__expense-tracker.md: the expense tracker raises an error when the model stopped at its max-token limit instead of parsing the truncated JSON (unmeasured)
+- sources/repos/BretFisher__agent-concurrency.md: pruning is opt-in per workflow, read from a trusted revision; a missing, invalid or changed declaration preserves every run (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -243,3 +244,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b86: refined with the ToolGuard repo note; statement unchanged
 - 2026-11-17 b86: refined with the Agile-V repo note; statement unchanged
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
+- 2026-11-17 b90: refined with the agent-concurrency repo; statement unchanged

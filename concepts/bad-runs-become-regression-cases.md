@@ -13,8 +13,10 @@ Turn real runs of an agent or LLM app that went wrong into test cases, and re-ru
 ## Implementations
 - notes/items/gh-arize-ai-phoenix.md: Phoenix copies chosen trace spans into versioned dataset examples linked back to the span, and runs experiments over a pinned dataset version (unmeasured)
 - sources/repos/Agile-V__agile_v_skills.md: Agile V turns a recurring failure into a control only after it passes held-out variants of the failure and valid tasks it must not block; the agent may propose but not activate it for its own task (unmeasured)
+- sources/repos/BoundaryML__baml.md: every LLM call is recorded and queryable with SQL, and a failing call's raw reply can be replayed through the parser as an offline test (unmeasured)
 
 ## History
 - 2026-11-17 f-b68: created (verifier b68, missed item at log 10541): b68's store_gap said no idea states that failed production runs should become regression cases, which makes the outcome new
 - 2026-11-17 b81: fix-adds-nearby-counterexamples and approved-observation-to-regression-case (technique) attached from Alibaba's skill-up; statement unchanged
 - 2026-11-17 b87: refined with the Agile V skills repo note; statement unchanged
+- 2026-11-17 b90: refined with the BAML repo; statement unchanged

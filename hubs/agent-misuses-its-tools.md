@@ -9,6 +9,7 @@ An agent picks the wrong tool, passes malformed arguments, floods its context wi
 ## Ideas
 - consolidate-tools-by-task
 - repair-unoffered-tool-calls
+- represent-prompt-data-for-the-model
 - tool-exposure-timing
 - tool-interface-is-context
 

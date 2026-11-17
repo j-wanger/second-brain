@@ -37,6 +37,8 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - notes/items/arxiv-org-abs-2601-23254.md: GrepRAG runs model-written rg commands with shell=True (the case to avoid); the note builds the rg argument list from model-chosen keywords only, as the paper's distilled variant does
 - notes/items/gh-hamelsmu-claude-review-loop.md: rather than parsing one verdict word out of review prose, have the reviewer write its verdict as its own one-field file (the note's inference; enforcing the shape unverified)
 - sources/repos/ANative-Lab__EvoAgentX.md: EvoAgentX uses native structured tool calls where the provider supports them and otherwise parses a textual tool_call block from the reply (unmeasured)
+- sources/repos/BoundaryML__baml.md: each prompt is a typed function whose return type is rendered into the prompt and parsed back from free text, so it works without native tool calls (the text route, hardened; unmeasured)
+- bound: sources/repos/BoundaryML__baml.md: constrained decoding with no escape hatch makes the model fill the schema even when the input is wrong or its answer does not fit, trading visible parse errors for hidden quality errors (unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -103,3 +105,5 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 b81: strict-bracket-line-no-crashes (evidence-) attached from the progressive-disclosure skills report; statement unchanged and no rewording proposed, since the zero count is inferred, not reported
 - 2026-11-17 b82: refined with claude-review-loop; statement unchanged
 - 2026-11-17 b86: refined with EvoAgentX's context manager; statement unchanged
+- 2026-11-17 b90: refined with the BAML repo; statement unchanged
+- 2026-11-17 b90: bound from the BAML structured-outputs post; statement unchanged

@@ -19,6 +19,7 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - notes/items/developers-googleblog-com-en-meet-jules-sharpest-critic-and-most-valuable-ally.md: a tool-free, patch-only critic cannot see failures from tests outside the change, repo-wide readers or another platform (observed in one project's lost review rounds, uncounted)
 - notes/items/gh-vercel-labs-agent-browser.md: a dogfood skill runs exploratory QA on the running app in init, auth, orient, explore and document steps and writes a report with screenshots and repro steps per issue (unmeasured)
 - notes/items/developers-googleblog-com-en-meet-jules-sharpest-critic-and-most-valuable-ally.md: a tool-free, patch-only critic cannot see failures from tests outside the change, repo-wide readers or another platform (inferred)
+- sources/repos/CapeOfGoodCode__prepush-ci.md: an attack loop installs the change as users will and tries 5 to 8 user states (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from Heal's PR-reviewer benchmark; no idea held that static reading cannot prove runtime behaviour
@@ -36,3 +37,4 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - 2026-11-17 b75: refined with the Jules critic post; label-findings-patch-visible attached; statement unchanged
 - 2026-11-17 b81: refined with vercel-labs/agent-browser; statement unchanged
 - 2026-11-17 f-b75: verifier b75 (log 11589): Jules line no longer cites one project's lost review rounds, which belong in the consumption layer; stated as inference; statement unchanged
+- 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged

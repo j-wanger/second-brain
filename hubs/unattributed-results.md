@@ -10,6 +10,7 @@ When a system with several parts scores higher or fails, you cannot tell which p
 - ablation-ladder
 - attribute-by-run-boundary
 - compare-like-windows
+- credit-calls-not-episodes
 - fix-the-flaky-head
 - flaky-defect-sits-in-the-test
 - fork-state-per-stage

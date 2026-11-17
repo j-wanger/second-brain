@@ -19,6 +19,7 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - notes/items/arxiv-org-abs-2606-06284.md: narrowing visible tools or selected tests on hand-declared contracts fails silently by over-filtering when a contract is wrong, so a full fallback stays behind it (the note's reading, unmeasured)
 - notes/items/gh-deusdata-codebase-memory-mcp.md: a test selector picks tests from static reach plus per-test coverage and runs all tests when evidence is missing (unmeasured)
 - sources/repos/BerriAI__litellm.md: duplicate-issue triage prompt says when in doubt return null, since a false flag costs a maintainer more than a missed one (unmeasured)
+- sources/repos/CapeOfGoodCode__prepush-ci.md: when a local check lets CI skip a commit, a missing service must fail the check, never skip tests, or CI skips unchecked code (unmeasured)
 
 ## History
 - 2026-11-16 b64: created (partial, overlaps guard-fails-closed) from the DeFlaker study note; no existing idea states the direction-of-approximation choice
@@ -30,3 +31,4 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-17 b84: refined with the causal minimal tool filtering paper; statement unchanged
 - 2026-11-17 b84: refined with codebase-memory-mcp; advisory-hook-never-blocks (technique) attached; statement unchanged
 - 2026-11-17 b89: Implementations line from the litellm repo note
+- 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged

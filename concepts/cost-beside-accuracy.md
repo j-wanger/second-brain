@@ -38,6 +38,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - notes/items/gh-deusdata-codebase-memory-mcp.md: a README quotes 10x fewer tokens and leaves out the quality drop, so a token-savings claim is not accepted without the quality result beside it (the case to avoid)
 - sources/repos/Aider-AI__aider.md: aider keeps its agency narrow, with no RAG, web search or unilateral code execution, to avoid long delays, high token cost and repeated user review of wrong solutions (unmeasured)
 - sources/repos/AlexITC__portfolio.md: the reviewer-gates post reports 30 to 120 minutes per gated PR over 50+ PRs, judged satisfying with no defect count or ungated comparison; gates are skipped for prototypes (the case to avoid, unmeasured)
+- sources/repos/BoundaryML__baml.md: the prompt optimizer takes a weight for accuracy against prompt tokens, completion tokens or latency, so cost is part of the objective (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -142,3 +143,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b84: refined with codebase-memory-mcp; code-graph-agent-cheaper-but-less-accurate (evidence+) attached; statement unchanged
 - 2026-11-17 b87: refined with the aider repo note; statement unchanged
 - 2026-11-17 b87: refined with the portfolio repo note; statement unchanged
+- 2026-11-17 b90: refined with the BAML repo; statement unchanged

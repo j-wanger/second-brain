@@ -8,6 +8,8 @@ Restore one snapshot and rerun with paired seeds across arms: original, the targ
 
 ## Sources
 - notes/items/arxiv-org-abs-2611-06545.md: four reruns per arm; exact sign test on per-source rates
+- sources/repos/Chuw1__handoff-audit.md: the repo's replay harness; all arms of one sample share one successor seed, with a true-claim and a no-compaction arm
 
 ## History
 - 2026-11-16 b43: created from When Do Summaries Become Instructions?
+- 2026-11-17 b90: Sources line from the handoff-audit repo

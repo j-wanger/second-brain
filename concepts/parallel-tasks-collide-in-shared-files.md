@@ -49,6 +49,7 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - sources/repos/AlexITC__expense-tracker.md: the expense tracker gives each agent feature run its own git worktree so runs go in parallel, and a post-checkout hook copies build output in to avoid cold builds (unmeasured)
 - sources/repos/Ark0N__Codeman.md: CLAUDE.md tells agents sharing one checkout to check the branch right before committing and stage explicit paths, never git add -A (same repo as the note line above, unmeasured)
 - sources/repos/Ataraxy-Labs__weave.md: entity claims in a CRDT layer are advisory, not enforced, and crashed agents' claims are not reaped, so the claim only coordinates cooperating agents (unmeasured)
+- sources/repos/CapeOfGoodCode__prepush-ci.md: five agent loops share state only through issues, labels and comments; a shared STATE.md edited by several loops is rejected as shared-state rot (unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -100,3 +101,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
 - 2026-11-17 b88: refined with the Codeman repo; statement unchanged
 - 2026-11-17 b88: refined with the weave repo copy; statement unchanged
+- 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged

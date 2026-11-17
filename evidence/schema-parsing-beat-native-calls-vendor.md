@@ -8,6 +8,8 @@ In a vendor-run function-calling benchmark comparison, n=1000 per model, lenient
 
 ## Sources
 - notes/items/boundaryml-com-blog-schema-aligned-parsing.md: vendor table; measures parse success, not gate safety
+- sources/repos/BoundaryML__baml.md: the repo's blog table (gpt-4o 87.4% to 93%); a later post gives 93.63% vs 91.37% for strict calling and says the runs were never repeated
 
 ## History
 - 2026-11-16 b34: created from the schema-aligned parsing study
+- 2026-11-17 b90: Sources line from the BAML repo

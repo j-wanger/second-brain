@@ -1,0 +1,13 @@
+---
+name: Invented permission rules usually began before the summary
+kind: finding
+attached_to:
+  - {to: scope-permission-wording, as: evidence+}
+---
+In 46 of 64 development cases, an unsupported rule in a compaction summary was already guessed in the agent's earlier reasoning (39 in its first turn); on held-out sets, 85 of 110 followed a rejected request instead.
+
+## Sources
+- sources/repos/Chuw1__handoff-audit.md: post hoc, model-reader-confirmed sources only; 61 of 64 development cases came from three report templates
+
+## History
+- 2026-11-17 b90: created from the handoff-audit repo

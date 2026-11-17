@@ -43,6 +43,9 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/gh-bubbleptr-awesome-pi.md: a cluster of pi packages puts a small judge model on every tool call, the ecosystem trend in late 2026; known only from README descriptions, the packages were not opened (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2605-06353.md: rules checkable by code, such as character limits or capitals, are graded by deterministic checks rather than an LLM judge (unmeasured advice)
 - notes/items/arxiv-org-abs-2606-26924.md: Rel(AI)Build governs agent rules files like packages and CI with deterministic code above the harness rather than more LLM judging (described, not evaluated)
+- sources/repos/BoundaryML__baml.md: do not ask a model for number semantics (confidence scores, sums, counts), nor for output formats that make it count, such as declared array lengths (unmeasured)
+- sources/repos/BoundaryML__baml.md: syntax errors a parser can repair get no model retry, which adds unbounded latency and cost; a model repair for a semantic error should get only the error and the fields involved (unmeasured)
+- sources/repos/ChongZZZZ__GEPA_MERGE.md: merged prompts are classified with zero-cost lexical and lineage checks by default; embedding and model-judge checks run only when the cheap ones leave a question open (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -191,3 +194,6 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b84: refined with SEQUOR; rule-judge-flagged-compliant-answers (evidence+) attached; statement unchanged
 - 2026-11-17 b84: refined with the Rel(AI)Build control plane paper; statement unchanged
 - 2026-11-17 f-b81: awesome-pi line no longer asserts an absent baseline (verifier b81, log 12391): the packages were known only from README descriptions; statement unchanged
+- 2026-11-17 b90: refined with the BAML repo (numbers); statement unchanged
+- 2026-11-17 b90: refined with the BAML repo (parse repair); statement unchanged
+- 2026-11-17 b90: refined with the GEPA merge repo; statement unchanged
