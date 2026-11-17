@@ -24,6 +24,7 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: tool categories can be switched off by flag, and a slim mode exposes 3 tools (navigate, evaluate, screenshot) with one-line descriptions for basic tasks (unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: macro tools bundling several calls (start session, reserve-work-release) are recommended for speed and smaller models, granular tools for control (unmeasured)
 - sources/repos/OpenHands__codescout.md: the CodeScout README claims an RL-trained localizer with only a Unix terminal and a finish tool is superior or competitive with 2-18x larger models; numbers are in the paper, not the repo (unmeasured here)
+- sources/repos/SprocketLab__librarydesignbench.md: the library-author prompt asks for one call per intent that carries the whole task, defaults for the common case and dense examples over prose (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post as a child of tool-interface-is-context
@@ -38,3 +39,4 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - 2026-11-17 b90: refined with the chrome-devtools-mcp repo; statement unchanged
 - 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged
 - 2026-11-17 b100: refined with the CodeScout repo study; statement unchanged
+- 2026-11-17 b105: refined with the LibraryDesignBench repo study; statement unchanged

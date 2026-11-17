@@ -49,6 +49,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: successive method levels also changed train and validation splits, so the labels are not one-feature ablations; publish task identities and partitions with each method (the case to avoid)
 - sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: a strong starting harness is a prior that saves search but shapes later edits; report starting score, increment and prior search cost apart; file or plugin counts are not capacity (unmeasured)
 - sources/repos/OpenHands__benchmarks.md: the SkillsBench runner copies task skills to every framework's skill lookup path and records the flag in run metadata, so each result is marked as a skills arm (unmeasured)
+- sources/repos/SprocketLab__librarydesignbench.md: the no-library floor arm needs a different prompt from the library arms, and the docs say to report that difference beside scores (unmeasured)
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
 - 2026-11-15 b1: refined with MemoryAgentBench; statement unchanged, adds compute-matched arms as a rung
@@ -167,3 +168,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b97: task-matched-control-reversed-marker (evidence+) attached from open-agent-harness; statement unchanged
 - 2026-11-17 b100: refined with the OpenHands benchmarks repo study; statement unchanged
 - 2026-11-17 f-b95: frozen-outcome-predictions detached (verifier b95, log 13972): it scores no ladder; statement unchanged
+- 2026-11-17 b105: refined with the LibraryDesignBench repo study; statement unchanged

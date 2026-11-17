@@ -24,6 +24,7 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 - sources/repos/Fission-AI__OpenSpec.md: a skill the agent picked itself, without the user naming it, drops out and answers normally, and never creates project setup as a side effect (unmeasured)
 - sources/repos/KenSuh__open-agent-harness.md: path leases refuse an overlapping scope naming the holder; since a lease cannot stop writes elsewhere, finish compares the files actually changed with the scope (unmeasured)
 - sources/repos/MicTx__spec-harness.md: ADR 0007 replaces parsing shell commands with an acceptance audit of the repository diff against the task boundary, unexplained paths becoming review findings (unmeasured)
+- sources/repos/SkeinRank__claim-plane.md: the verifier parses the integrated commit's zero-context diff and flags every changed path outside the admitted scope as an undeclared change (unmeasured)
 
 ## History
 - 2026-11-16 b66: created from the MSR '26 study of review themes on agent-authored PRs; the store held findings on unrequested changes (production-misbehavior-prevalence, divergence-types) and a technique (flag-files-outside-target-paths) but no idea stating them
@@ -42,3 +43,4 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 - 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
 - 2026-11-17 b97: refined with open-agent-harness; statement unchanged
 - 2026-11-17 b99: refined with the spec-harness repo study; statement unchanged
+- 2026-11-17 b105: refined with the Claim Plane repo study; statement unchanged

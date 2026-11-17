@@ -45,6 +45,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/DylanZSZ__Memory-Collapse-Eval.md: a swallowed write error froze a memory bank and was first read as memory that never self-repairs; the authors now check write-failure counts and audit memory content, since score hides about half the contamination
 - sources/repos/EveryInc__compound-engineering-plugin.md: a watch loop's all-checks-ok, read from one status API that omits approval-gated runs, went green on a pull request whose CI never ran; it now cross-checks a second source (the case to avoid, unmeasured)
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: a run that exits 0 but leaves an empty trace or missing metadata is relabelled a silent failure (rc 90); each run gets a fresh non-root container
+- sources/repos/SohailTSM__Requirements-as-the-Oracle.md: hand-written reference plans run through the executor before any model is scored, so a later failure points at the model side (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -218,3 +219,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b96: refined with the Skill-Use-Bench repo; statement unchanged
 - 2026-11-17 b98: grader-timeouts-move-pass-rate (evidence+) attached from the LiveCodeBench repo study; statement unchanged
 - 2026-11-17 b98: first-timed-run-cut-caching-hacks (evidence+) attached from the PerfAgent repo; statement unchanged
+- 2026-11-17 b105: refined with the Requirements-as-the-Oracle repo study; harness-skipped-service-exited-ok attached; statement unchanged

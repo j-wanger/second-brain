@@ -57,6 +57,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/DreamFallenFlowers__OpenRQGM.md: evolved agent code runs in a container with no network, a read-only root, 256m memory, 0.5 CPU, 64 pids, all capabilities dropped and a non-root user (unmeasured)
 - sources/repos/Balanov__uncut.md: uncut's README says workspace checks on file tools do not constrain what a shell command can reach, and defers untrusted tasks to a disposable container (unmeasured)
 - sources/repos/NovaSky-AI__SkyThought.md: SkyThought runs model-generated code under a reliability guard that nulls os.kill and os.system, and its docstring says it is not a security sandbox (unmeasured)
+- sources/repos/ShengranHu__ADAS.md: model-written agent code runs through a bare exec in the host, with only a README warning and no sandbox (the case to avoid)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -140,3 +141,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 f-b89: verifier b89 (log 13334): vibe-kanban line marked the case to avoid (approvals mode is the per-action approval this idea replaces); statement unchanged
 - 2026-11-17 f-b89: verifier b89 (log 13283): Implementations line from the uncut repo note, moved from bound-eval-sandbox-by-information (file-tool path checks do not bound an agent with a shell; isolate in a container); statement unchanged
 - 2026-11-17 b100: refined with the SkyThought repo study; statement unchanged
+- 2026-11-17 b105: refined with the ADAS repo study; statement unchanged

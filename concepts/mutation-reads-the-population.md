@@ -20,6 +20,7 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - notes/items/gh-stanford-iris-lab-meta-harness.md: the proposer reads a per-candidate ledger (hypothesis, changes, per-task scores, delta) to avoid repeats (unmeasured)
 - +4 more like these: notes/items/gh-sakanaai-shinkaevolve.md (archive samples and top-k as inspirations, unmeasured); notes/items/letta-com-blog-skill-learning.md (every prior candidate's report and eval output, unmeasured); notes/items/gh-letta-ai-letta-code.md (N candidates read prior attempts' reports from disk, unmeasured); notes/items/arxiv-org-abs-2408-08435.md (whole archive in the prompt, unmeasured)
 - notes/items/gh-anative-lab-evoagentx.md: EvoAgentX keeps the full search history, rejected candidates included, each with its parent and how it was made; the note proposes letting mutation read those failures (unmeasured)
+- sources/repos/ShengranHu__ADAS.md: every generation pastes the whole scored archive into the meta agent's prompt, then two reflection turns check the design's novelty against the archive and its implementation mistakes (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from PCE as a child of search-from-an-archive; it adds what the proposer reads, not how parents are drawn
@@ -39,3 +40,4 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - 2026-11-16 m-b39: b41 lane count line folded into the existing count line (+3 to +4); statement unchanged
 - 2026-11-16 b67: refined with EvoAgentX; statement unchanged
 - 2026-11-17 b95: proposer-sees-each-candidates-worst-runs (technique) attached from the Reef repo study; statement unchanged
+- 2026-11-17 b105: refined with the ADAS repo study; statement unchanged

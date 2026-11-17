@@ -3,6 +3,7 @@ name: Weighted parent sampling and a model bandit beat simpler search
 kind: finding
 attached_to:
   - {to: search-from-an-archive, as: evidence+}
+  - {to: pick-proposer-model-by-gain, as: evidence+}
 ---
 In one evolutionary code search, weighted parent sampling beat hill-climbing, which plateaued early, and beat random search; a bandit choosing the proposer model beat one model and a uniform ensemble.
 
@@ -11,3 +12,4 @@ In one evolutionary code search, weighted parent sampling beat hill-climbing, wh
 
 ## History
 - 2026-11-16 b16: created from ShinkaEvolve
+- 2026-11-17 b105: also attached to the new idea pick-proposer-model-by-gain, which covers choosing among proposer models

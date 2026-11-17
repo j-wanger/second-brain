@@ -43,6 +43,8 @@ Implementations
 - sources/repos/Fission-AI__OpenSpec.md: the project's agent guide holds that good human UX is usually good agent UX: clear intent, discoverable state, unambiguous next actions and structured output (unmeasured)
 - sources/repos/MykytaStel__repopilot.md: RepoPilot's MCP initialize instructions route each question to a tool and call findings evidence, not verdicts; its context tool drops the human task preamble since calling agents bring their own (unmeasured)
 - sources/repos/PramodBasavarajMenasi__siftwise.md: the server instructions and tool descriptions say when in the workflow to call each tool, such as before running tests or before trying to fix (unmeasured)
+- sources/repos/SakanaAI__ShinkaEvolve.md: an inspect skill writes the top-k correct programs into one Markdown bundle, feedback and code truncated per program, instead of the agent browsing the run database (unmeasured)
+- sources/repos/SprocketLab__librarydesignbench.md: a library an agent designed is scored by how fresh implementor agents build with it, against a no-library floor and a production-library comparator, same implementor and problems (unmeasured in the repo)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -82,3 +84,5 @@ Implementations
 - 2026-11-17 f-b90: verifier b90 (log 13358): BAML combinators line moved to the new idea agent-writes-programs-over-tools; statement unchanged
 - 2026-11-17 b99: refined with the RepoPilot repo study; statement unchanged
 - 2026-11-17 b102: refined with the siftwise repo study; statement unchanged
+- 2026-11-17 b105: refined with the ShinkaEvolve repo study; statement unchanged
+- 2026-11-17 b105: refined with the LibraryDesignBench repo study; statement unchanged

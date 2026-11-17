@@ -39,6 +39,9 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - notes/items/arxiv-org-abs-2601-21276.md: agents duplicating code by meaning is silent technical debt that line and complexity metrics miss and reviewers do not push back on (the authors' framing, unmeasured)
 - bound: notes/items/arxiv-org-abs-2604-06373.md: a pilot on generated projects under 1k lines gave almost no design findings, so the signal may need larger projects to appear (pilot, unquantified)
 - notes/items/gh-marabesi-smelly-test.md: log a deterministic test-smell count (conditional logic, sleeps) per generated test file beside mutant kill rate, which stays the primary grade, since smells link weakly to defects (proposed)
+- sources/repos/SprocketLab__librarydesignbench.md: each trial scores pass rate squared times the mean of four static size ratios against the reference, each capped at 1.0, so passing dominates and only code no longer than the reference earns full simplicity (unmeasured)
+- sources/repos/SprocketLab__slop-code-bench.md: per checkpoint the harness records complexity mass, the share of mass in functions above complexity 10, and churn as lines added plus removed over the previous total (unmeasured in the repo)
+- sources/repos/SprocketLab__slop-code-bench.md: an anti_slop prompt listing gotchas (abnormal defensive try/catch, casts, single-use variables, trivial wrappers) runs as one arm beside just-solve and plan-first prompts (unmeasured in the repo)
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -89,3 +92,5 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-17 b79: working-agent-projects-carried-design-issues and agent-project-issues-duplication-complexity (evidence+) attached, and a bound line added, from the design-issues study of AI IDE-built projects; statement unchanged
 - 2026-11-17 b80: refined with smelly-test; statement unchanged
 - 2026-11-17 f-b75: agent-prs-add-tests-skip-cleanup detached and dropped (verifier b75, log 11571): it measures per-PR test edits, not erosion; statement unchanged
+- 2026-11-17 b105: refined with the LibraryDesignBench repo study; statement unchanged
+- 2026-11-17 b105: refined with the SlopCodeBench repo study (structure metrics; anti-slop prompt arm); statement unchanged

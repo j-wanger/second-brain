@@ -52,6 +52,7 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - sources/repos/Amocy-Wang__MUTGEN.md: MUTGEN's assertion-repair prompt lets the model change only the assertion name or parameters to match the failure message, fitting the test to the code's observed output (the case to avoid, unmeasured)
 - sources/repos/ExpertiseModel__MuTAP.md: the repo's functional repair runs each failing assertion's input on the program and rewrites the expected value to what it prints, so the tests encode the current code (the case to avoid, unmeasured)
 - sources/repos/Agile-V__agile_v_skills.md: Agile V's red-team verifier designs test vectors from requirements only, never from implementation, and a regression test pins that phrase in the skill (unmeasured)
+- sources/repos/SleepyWithoutCoffee__CATJudge.md: the reference document the judge tests against is written by an agent from the source code, told to base every claim on the actual code (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -124,3 +125,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-17 f-b87: verifier b87 (missed item): Implementations line from the Agile V skills repo note, whose design-from-requirements half b87 dropped; statement unchanged
 - 2026-11-17 b98: refined with the ExecCritic repo study; statement unchanged
 - 2026-11-17 f-b98: ExecCritic line removed (verifier b98, log 14269): the claim is test-admission-gate's statement, where it is now a Sources line; statement unchanged
+- 2026-11-17 b105: refined with the CATJudge repo study; statement unchanged

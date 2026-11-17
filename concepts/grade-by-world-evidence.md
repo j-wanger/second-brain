@@ -78,6 +78,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/OrchestratorInc__agent-orchestrator.md: a bug-triage agent keeps the human report apart from what it found, labels its material agent-collected evidence, and marks hypotheses as unconfirmed (unmeasured)
 
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a coordinator treats a worker's summary as what it intended, not what it did, and checks the actual diff before relaying success (unmeasured)
+- sources/repos/ScalingIntelligence__large_language_monkeys.md: a Lean proof is replayed tactic by tactic, each under a 10-second timeout, and counts only if the proof state reaches Finished (unmeasured)
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
 - 2026-11-15 b2: supports relation to independent-verifier turned into parent (the agent's account is the maker judging itself); statement cut to what it adds
@@ -241,3 +242,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 f-b97: ccpocket line marked the case to avoid (verifier b97, log 14125): showing completion from the agent's own record is the maker's-report grading this idea warns against; statement unchanged
 - 2026-11-17 f-b97: per-condition-return-lines (technique) attached (verifier b97, log 14161); statement unchanged
+- 2026-11-17 b105: refined with the Large Language Monkeys repo study; statement unchanged

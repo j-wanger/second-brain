@@ -42,6 +42,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - sources/repos/Dicklesworthstone__claude_code_agent_farm.md: an orchestrator reads each agent's remaining context by scraping its terminal with four fallback regexes (the case to avoid, unmeasured)
 - sources/repos/DataDog__dd-trace-js.md: a tracer takes each tool's lifecycle from the agent SDK's typed hooks instead of reconstructing it from the event stream, which it scans only for model input and output (unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: model catalogs come from the agent's machine-readable command or structured protocol first, a static snapshot next, free text last; discovery never starts an interactive agent (unmeasured)
+- sources/repos/SongT-50__ccr.md: each reviewer finding must be one pipe-delimited text line, parsed by regex for merging (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -115,3 +116,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 b101: rubric-compiled-to-forced-tool (technique) attached from critic-rubrics; statement unchanged
 - 2026-11-17 b101: refined with the agent-orchestrator model catalog design; statement unchanged
 - 2026-11-17 f-fix-b95: dd-trace-js line removed (verifier fix-b95, log 14292): a tracer reading SDK lifecycle hooks consumes no agent answer, a topic match only; no line elsewhere; statement unchanged
+- 2026-11-17 b105: refined with the ccr repo study; statement unchanged

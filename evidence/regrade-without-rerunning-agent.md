@@ -8,6 +8,8 @@ When grading failed but the agent's work survived, replay only the grader on tha
 
 ## Sources
 - notes/items/arxiv-org-abs-2609-36730.md: outcomes.py reverify and rerun outcomes
+- sources/repos/SprocketLab__librarydesignbench.md: outcomes.py; a stop at a cost or turn limit counts as a fair finished outcome, not a fault
 
 ## History
 - 2026-11-16 b52: created from LibraryDesignBench
+- 2026-11-17 b105: Sources line from the LibraryDesignBench repo study
