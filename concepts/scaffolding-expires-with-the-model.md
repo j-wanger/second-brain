@@ -9,6 +9,7 @@ relations:
   - {to: exceptions-retire-by-check, type: overlaps, why: "shared: an aid or exception is removed once the failure it answers stops; differs: that idea covers any exception list with a code-checked exit"}
   - {to: note-is-a-bet, type: borrows_from, why: each aid is a bet on a failure; it is retired when that failure stops showing}
   - {to: ablation-ladder, type: supports, why: removing one aid at a time is a ladder run downward}
+  - {to: dont-prescribe-the-investigation, type: overlaps, why: "shared: harness structure can hold a model below what it reaches alone; differs: this idea retires aids per model once their failure stops, that one says prescribed procedure underperforms free investigation for the current model"}
 ---
 An aid added for one model's weakness, such as a periodic reminder or a forced tool, can constrain a stronger model. Record the failure and model each aid addresses, and remove it per model once that failure stops.
 
@@ -28,6 +29,7 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - notes/items/news-ycombinator-com-item-id-50366117.md: many people moved back to defaults as models improved; the top answer dropped all skills and set effort to medium (self-reports)
 - notes/items/arxiv-org-abs-2405-15793.md: the authors' current default drops the windowed viewer and lint editor for bash plus a string-replace editor (inferred: the gain moved into the model)
 - notes/items/anthropic-com-engineering-claude-code-best-practices.md: the vendor retires advice for newer models: ALL CAPS emphasis causes over-application, "loop until done" causes over-work, "think harder" gives way to an effort setting (vendor judgement, unmeasured)
+- notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: Claude Code keeps a thin client where the model does most of the work, so each model upgrade improves the product without client changes (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -70,3 +72,5 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 b49: Implementations line from SWE-agent; statement unchanged
 - 2026-11-16 f-b49: effective-harnesses count entry removed, +5 to +4 (verifier b49, log 7229): held as a Sources line on harness-removal-kept-planner; statement unchanged
 - 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
+- 2026-11-16 b61: refined with the Pragmatic Engineer interview on building Claude Code; statement unchanged
+- 2026-11-16 b61: overlaps relation added to dont-prescribe-the-investigation (arXiv 2610.35767); statement unchanged

@@ -19,6 +19,7 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - notes/items/gh-basicmachines-co-basic-memory.md: recall is filtered by repository metadata so one checkout never sees another branch's notes, keeping memories to the query's condition (unmeasured)
 - notes/items/gh-openclaw-openclaw.md: user directives are dated and marked active or superseded, superseded in place rather than appending a contradiction (unmeasured)
 - notes/items/gh-homy-xu-memtrace.md: MemTrace stamps each memory with a content hash of the workspace it came from and restores it only at that revision, or labels it historical; no results published (unmeasured)
+- notes/items/liao-gg-blog-agents-dont-need-memory.md: transcript-replay memory ranks snippets by similarity, which is not currency, so an old decision and its replacement both surface and the past is treated as true while the code moves on (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemConflict as the general case of drop-stale-before-exposure, which covers only true updates
@@ -34,3 +35,4 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - 2026-11-16 b40: ground-dates-record-old-and-new (technique) attached from the mem0 repo; statement unchanged
 - 2026-11-16 b44: stamp-status-with-launch-generation (technique) attached from agent-deck; statement unchanged
 - 2026-11-16 b53: refined with MemTrace; statement unchanged
+- 2026-11-16 b61: refined with Liao's agent-memory post; statement unchanged

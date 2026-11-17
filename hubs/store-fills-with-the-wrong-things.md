@@ -12,6 +12,7 @@ When an agent curates its own memory, the store fills with one-offs and unproven
 - exceptions-retire-by-check
 - gate-writes-by-expected-lifespan
 - note-is-a-bet
+- record-why-each-instruction-exists
 
 ## Also relevant
 - induce-routines-from-successes

@@ -18,6 +18,7 @@ Recording and organizing are separate jobs done at separate times. Capture cheap
 - notes/items/arxiv-org-abs-2605-12978.md: memory-collapse study: one-shot consolidation of the whole pool kept value; streaming updates lost it
 - notes/items/gh-pydantic-pydantic-ai.md: repo agent docs hold rules mined afterwards from PR review comments, each with a stable ID and a "rule, reason" form (unmeasured)
 - notes/items/gh-affaan-m-ecc.md: hooks watch tool calls and a background model writes per-project instincts with confidence 0.3-0.9, later clustered into skills (unmeasured)
+- bound: notes/items/liao-gg-blog-agents-dont-need-memory.md: the working agent writes the docs while it still holds the full context, with no background curator, on the view that a later pass has lost that context (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -30,3 +31,4 @@ Recording and organizing are separate jobs done at separate times. Capture cheap
 - 2026-11-16 b21: free-observation-then-cluster (technique) attached from dsh-soul; statement unchanged
 - 2026-11-16 b31: forked-review-agent (technique) attached from Hermes Agent; statement unchanged
 - 2026-11-16 b35: sort-memory-to-its-source (technique) attached from Agent Memory, Revisited; statement unchanged
+- 2026-11-16 b61: bound added from Liao's agent-memory post; statement unchanged

@@ -35,6 +35,7 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/arxiv-org-abs-2611-00314.md: ParallACT: serialize tasks that touch one module rather than add a channel between agents (inferred)
 - notes/items/gh-renovatebot-renovate.md: the docs warn that two separately tested updates merged one after another can break the base branch, untested together (docs warning, unmeasured)
 - notes/items/gh-tillmeier-claude-code-guardrails.md: a chained git add -A && git commit in a shared checkout swept a parallel session's work into a commit (an observed incident, unmeasured)
+- notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: about five parallel agent instances, each in its own checkout, each starting in plan mode until the plan one-shots the implementation (unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -67,3 +68,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 f-b47: refined with Renovate (verifier b47, log 6953: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b47: refined with claude-code-guardrails (verifier b47, missed item: the git add -A incident); statement unchanged
 - 2026-11-16 f-b52: ParallACT line cut to the inferred remedy in general words (verifier b52, log 7884): the measured result is sequential-handoff-beat-parallel-channels, and 'lanes' is a project term; statement unchanged
+- 2026-11-16 b61: refined with the Pragmatic Engineer interview on building Claude Code; statement unchanged

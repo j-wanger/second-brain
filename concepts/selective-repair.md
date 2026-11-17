@@ -22,6 +22,7 @@ Score a cleanup on both sides: the bad entry no longer acts as guidance, and eve
 - +3 more like these: notes/items/engineering-fb-com-2023-10-24-developer-tools-automating-dead-code-cleanup.md (accept false negatives over false-positive deletions); notes/items/engineering-fb-com-2023-10-24-developer-tools-automating-dead-code-cleanup.md (use metrics block deletion; no use makes only a candidate); notes/items/gh-adamtornhill-code-maat.md
 - +2 more from lanes b39-b42 (listed without their own line): notes/items/testing-googleblog-com-2023-04-sensenmann-code-deletion-at-scale-html.md; notes/items/uber-com-us-en-blog-ai-code-cleanup.md
 - notes/items/arxiv-org-abs-2510-18270.md: TestPrune note: cutting tests by coverage overlap would delete safety tests sharing a happy-path test's lines (inferred)
+- notes/items/knip-dev-features-production-mode.md: static reachability does not show use: entry points launched dynamically (hooks named in config, scripts spawned by path, extensions listed in a manifest) are invisible, so a raw dead-code run proposes wrong deletions (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemSecBench
@@ -45,3 +46,4 @@ Score a cleanup on both sides: the bad entry no longer acts as guidance, and eve
 - 2026-11-16 m-b39: restored 1 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 b50: refined with TestPrune; statement unchanged
 - 2026-11-16 b54: kill-set-diff-base-to-tip (technique) attached from Test Double's mutation-testing post; statement unchanged
+- 2026-11-16 b61: refined with knip's production mode docs; statement unchanged
