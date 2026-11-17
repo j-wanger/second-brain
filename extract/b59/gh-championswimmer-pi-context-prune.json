@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/gh-championswimmer-pi-context-prune.md",
+ "in_scope": true,
+ "summary": "pi extension that prunes raw tool results from the assembled context, replacing them with summaries plus refs recoverable through a query tool, designed around prompt-cache cost.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Prune tool results only: drop raw toolResult messages from the assembled request, keep the assistant tool-call blocks, replace with short summaries carrying refs, and recover originals on request via a query tool.",
+   "quote": "on pi's `context` event, `src/pruner.ts` drops every `toolResult` message whose id is in the index. Assistant tool-call blocks stay, so the model still sees what it called, just not the raw answer.",
+   "limits": "No measurement of whether pruned sessions do better or worse work.",
+   "candidates": [
+    "same-run-reference-baseline",
+    "truncate-old-output-with-rerun-marker",
+    "checked-facts-ledger-not-summary",
+    "summary-claim-attribution-check",
+    "small-gaps-need-intervals",
+    "knowledge-moves-between-layers",
+    "write-provenance-gate",
+    "derive-from-raw-not-prior-summaries"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Each rewrite of earlier context busts the provider prefix cache, so when to prune matters as much as how; a context change should be charged its cache misses, not just its tokens.",
+   "quote": "each rewrite of earlier context busts the prefix cache, so the real question is when to prune, not only how.",
+   "limits": null,
+   "candidates": [
+    "volatile-system-prompt-broke-cache",
+    "compaction-reinjects-user-messages",
+    "per-step-compaction-loops",
+    "rules-reinjected-after-compaction-and-spawn",
+    "keep-loaded-context-small",
+    "persist-state-before-context-loss",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put changing reminders (e.g. a count) at the end of the last tool result so only the final message changes and the cached prefix survives.",
+   "quote": "a `<pruner-note>` count is appended to the last tool result (`src/reminder.ts`) so only the final message changes and the cached prefix survives.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "mask-in-steps-for-cache",
+    "prefix-cache-expires-after-idle-gaps",
+    "dynamic-selection-time-vs-run-all",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Size guard: skip a prune when the summary is longer than the raw text it replaces, and advance a frontier so the range is not retried forever.",
+   "quote": "skips the prune when the summary is longer than the raw text it would replace, and still advances a \"frontier\" (`src/frontier.ts`) so the same range is not retried forever.",
+   "limits": null,
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "check-the-scoring-instrument",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A summarizer fed only the first 2000 characters of each tool result can miss late evidence such as a failing assertion, and the agent may not think to query it back.",
+   "quote": "A planted bug's evidence often sits late in a test log; the summarizer never sees it.",
+   "limits": "Inferred risk, not measured.",
+   "candidates": [
+    "mask-then-summarize-hybrid",
+    "cap-output-with-removed-count",
+    "prefix-cut-dropped-late-fields",
+    "truncate-with-next-step",
+    "learn-the-context-policy",
+    "keep-loaded-context-small",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Model-chosen pruning (agent calls a prune tool on a prompt heuristic) depends on model discipline and is less predictable than event-triggered pruning.",
+   "quote": "It puts a prompt-tuned judgment (\"8-12 calls\") inside the agent and depends on model discipline; the README itself calls it less predictable.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "context-cut-at-trigger",
+    "memory-pressure-warning",
+    "context-techniques-subadditive",
+    "bind-check-to-hash",
+    "enforce-advice-at-action-points",
+    "persist-state-before-context-loss"
+   ]
+  }
+ ],
+ "none_reason": null
+}

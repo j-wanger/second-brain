@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-20804.md",
+ "in_scope": true,
+ "summary": "An ablation study of coding-harness components (context management tiers, planning tool, tool set vs bash only) across four models, budgets and two benchmarks.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Managed context beat no management most when the window was small: SWE-Bench gap 35.7 points at 32k falling to 2.7 at 128k, nearly all from avoiding overflow (78.7% vs 8.7%).",
+   "quote": "On SWE-Bench the gap falls from 35.7 points at 32k to 2.7 points at 128k. Nearly all of the gain comes from avoiding overflow.",
+   "limits": "One run per setting; two model families.",
+   "candidates": [
+    "setup-context-past-32k-looped",
+    "lower-wip-shorter-lead-time-one-team",
+    "flake-aware-beat-bisection",
+    "skill-boundaries-beat-steps",
+    "restart-gain-is-between-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Success was similar across managed-context tiers; staged elision-then-summarization was cheapest in 7 of 8 panels and had the lowest peak context.",
+   "quote": "T4 is cheapest in 7 of 8 panels and has the lowest peak context.",
+   "limits": "One run per setting.",
+   "candidates": [
+    "masking-matched-summary-at-lower-cost",
+    "no-effort-not-cheapest",
+    "short-repair-conversation-cheapest",
+    "repair-feedback-format-ablation",
+    "optimized-compression-kept-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Staged context management: elide stale tool observations from 0.6 of the usable window, summarize only above 0.85, keep the preamble and a recent window (0.3 of budget, at least two turns) verbatim.",
+   "quote": "Elision starts at 0.6 of the usable window. Summarization runs only above 0.85. The preamble and a recent window stay verbatim.",
+   "limits": "Thresholds are one fixed policy, untested elsewhere.",
+   "candidates": [
+    "collapse-old-observations",
+    "restated-claims-trigger-fresh-session",
+    "last-five-observations-beat-full-history",
+    "bounded-recent-memory",
+    "compile-overseer-inputs-from-cited-turns"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A recall tool for elided content went uncalled in 36 of 64 settings, and elision-plus-recall averaged -0.36 points against elision alone.",
+   "quote": "36 of 64 settings never called `recall_event`. T2 averaged -0.36 points against T1.",
+   "limits": "One run per setting.",
+   "candidates": [
+    "preloaded-graph-left-tool-unused",
+    "independent-tests-filter-fixes",
+    "mask-then-summarize-hybrid",
+    "typed-moves-kept-retention",
+    "best-of-archive-climbs-on-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A planning tool added 11.6 and 4.5 points on a 30B model at higher cost, but on stronger models cut cost about 30% while changing success by -2.0 and -0.4 points.",
+   "quote": "on the 30B model, planning added 11.6 points on SWE-Bench and 4.5 on Terminal-Bench, at higher cost.",
+   "limits": "Planning ablation ran only at one setting (T4, 128k).",
+   "candidates": [
+    "orchestration-sign-by-model-habit",
+    "harness-moved-cost-more-than-success",
+    "long-prompt-worth-less-on-stronger-model",
+    "view-edit-helpers-cut-cost-raised-resolve",
+    "runtime-rules-blocked-unsafe-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A full tool set helped a 30B model by 15.0 and 10.1 points, but on a 550B model bash only was better by 3.6 and 5.6 points and 53% and 30% cheaper; Mistral was split.",
+   "quote": "On the 550B model, bash only was better by 3.6 and 5.6 points, and cost 53% and 30% less.",
+   "limits": "Tool variant bundles tools, prompts, state and diagnostics; one setting; one run; Terminal-Bench low power.",
+   "candidates": [
+    "high-snr-subsets-decide-better",
+    "scope-text-gain-vanished-at-scale",
+    "harness-lifted-cheap-model-only",
+    "forked-review-agent",
+    "skeleton-beat-full-file-for-localization"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Harness complexity (context management, planning, rich tools) pays off for weaker models and small context budgets, and can be neutral or harmful for strong models with large windows.",
+   "quote": "The real question was where harness complexity pays off, given a model's strength and its context budget.",
+   "limits": "Two model families; one run per setting.",
+   "candidates": [
+    "bug-free-framing-collapsed-detection",
+    "seed-context-pilot",
+    "bullet-use-counters",
+    "harness-package-gain-tight-windows",
+    "clean-small-beats-noisy-large"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare harness variants with two-sided exact McNemar tests on paired task outcomes, with Benjamini-Hochberg correction at FDR 0.05.",
+   "quote": "two-sided exact McNemar tests on paired task outcomes, with Benjamini-Hochberg correction at FDR 0.05.",
+   "limits": null,
+   "candidates": [
+    "discordant-items-test",
+    "holm-across-round-comparisons",
+    "ordered-sign-test-ladder",
+    "flake-by-rate-test-against-baseline",
+    "sign-flip-over-items"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject the current plan block before each turn without storing it in history, maintained through an update_plan tool.",
+   "quote": "A plan block is injected before each turn and is not stored in history.",
+   "limits": null,
+   "candidates": [
+    "cadence-diff-reviewer",
+    "ruling-as-hook-rule-record",
+    "shadow-full-suite-for-selector",
+    "coordination-talk-fixes-where-not-what",
+    "plan-time-design-review-fewer-rounds"
+   ]
+  }
+ ],
+ "none_reason": null
+}

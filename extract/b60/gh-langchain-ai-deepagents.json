@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/gh-langchain-ai-deepagents.md",
+ "in_scope": true,
+ "summary": "Repo study of LangChain Deep Agents, a middleware harness inspired by Claude Code (subagents, offload, compaction, skills, rubric loop, harness optimization).",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Package harness behaviours as ordered middleware that can change the tool list and system prompt before each model call, which plain tools cannot.",
+   "quote": "Middleware can change the tool list and system prompt before each model call; plain tools cannot.",
+   "limits": null,
+   "candidates": [
+    "harness-component-gains-not-additive",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Deep Agents removed its todo/planning tool from defaults in 0.7.0 without stating why.",
+   "quote": "`TodoListMiddleware` and `write_todos` are no longer on by default.",
+   "limits": "Reason not stated in the changelog line; no measurement.",
+   "candidates": [
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Subagents get isolated context: they see only the task description and return only a final message; the caller is told to put full detail in the prompt and state exactly what to return.",
+   "quote": "\"Put full detail in the prompt and state exactly what it should return.\"",
+   "limits": null,
+   "candidates": [
+    "stateless-subagents",
+    "fan-out-only-for-separable-work",
+    "tester-without-interface-contract-failed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate the delegation schema and reject invented keys: models put instructions under the wrong key and the run silently succeeded.",
+   "quote": "A schema validator rejects invented keys (models put instructions under `prompt` and left a label in `description`, and the run silently \"succeeded\").",
+   "limits": null,
+   "candidates": [
+    "validate-tool-args-return-errors",
+    "near-miss-config-key-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Forked subagents replay the parent's compacted history plus a preamble stating 'you are that subagent'; without a tool-listing note the model refused to delegate.",
+   "quote": "a code comment calls one tool-listing note \"load-bearing\" because without it the model refused to delegate.",
+   "limits": "Code-comment observation, unmeasured.",
+   "candidates": [
+    "forked-review-agent",
+    "stateless-subagents",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Offload tool results over 20,000 tokens (human messages over 50,000) to files, replacing them with a path plus a head-and-tail preview.",
+   "quote": "tool results over 20,000 tokens (4 chars per token estimate) and human messages over 50,000 are written to `/large_tool_results/` and replaced with a path plus a head-and-tail preview.",
+   "limits": null,
+   "candidates": [
+    "overflow-context-to-file-preview",
+    "threshold-triggered-compression",
+    "bound-durable-records"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compact at 85% of the window keeping the last 10%, save evicted messages to a file the agent can re-read, with a cheaper first stage that truncates old tool-call arguments.",
+   "quote": "trigger at 85% of the context window, keep the last 10%; evicted messages are saved as markdown at `/conversation_history/{session_id}.md` so the agent can re-read them.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "compaction-entry-points-not-copies",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On stop, a separate grader agent checks the transcript against a rubric, treats it as untrusted, fails any criterion it cannot positively confirm, and injects per-criterion gaps for revision.",
+   "quote": "The grader prompt says to treat the transcript as untrusted and to fail any criterion it cannot positively confirm.",
+   "limits": "An LLM judge; the note rejects it as a grader.",
+   "candidates": [
+    "independent-verifier",
+    "grade-by-world-evidence",
+    "judge-criteria-over-judge-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Harness optimization: an outer agent edits harness surfaces, the inner agent runs on train and holdout splits hidden from the proposer, and a change is kept only if combined passes strictly rise.",
+   "quote": "a change is kept only if `train.passed + holdout.passed` strictly rises. Holdout and scorecard live in a private folder the proposer cannot see.",
+   "limits": "The note infers the strictly-rises rule on small splits will accept noise and mixes train into acceptance (not measured).",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "holdout-split-misses-heuristics",
+    "small-gaps-need-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,167 @@
+{
+ "source": "notes/items/gh-tigerless-labs-agent-memory.md",
+ "in_scope": true,
+ "summary": "Repo study of tigerless-labs/agent-memory, a plain-Markdown long-term memory runtime with FTS5 recall, handle-constrained distillation and a scheduled consolidation layer.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Keep memory as one Markdown file per item, with the search index only a rebuildable cache; a test pins that deleting the index and rebuilding works.",
+   "quote": "SQLite FTS5 under `.index/` is a cache; `rm -rf .index && mem rebuild` is pinned by a test",
+   "limits": null,
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "code-index-tools-raised-resolve",
+    "flag-unseen-failure-lines",
+    "ranked-capped-search-output",
+    "simple-loops-match-complex-agents",
+    "unenforced-test-convention-partial"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At session start inject only a weight-sorted one-line-per-memory index (name, path, abstract), cut at an 8 KB budget and 120 lines with a weight floor of 0.75; bodies are read on demand.",
+   "quote": "Session-start injection of a byte prefix of `MEMORY.md`, one line per memory (`- [name](path) \u2014 abstract`), sorted by weight, cut at an 8 KB budget and 120 lines, with a weight floor of 0.75 for inclusion.",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "log-rendered-start-context",
+    "tiered-byte-budget-brief",
+    "deliver-before-the-human-acts",
+    "record-only-passing-attempts",
+    "memory-index-retrieve-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Recall returns paths and one-line abstracts, not text; the agent then reads at a chosen depth (abstract, outline, full, or raw trace).",
+   "quote": "It returns paths and one-line abstracts, not text. The agent then reads at a chosen depth: abstract, outline, full, or raw trace",
+   "limits": null,
+   "candidates": [
+    "raw-value-summary-key",
+    "small-always-loaded-layer",
+    "allow-reuse-nudge-mediator",
+    "review-lineage-label",
+    "spec-clarity-judges-low-recall",
+    "spawn-depth-cap-in-control-plane",
+    "agent-review-precise-pipeline-broad"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rank recall by BM25 relevance times weight times recency (180-day half-life, 0.25 floor), filtering eligibility (active, in scope, valid at a date) before ranking, optionally fused with vectors by RRF (k=60).",
+   "quote": "final score = relevance x weight x recency, recency a 180-day half-life with a 0.25 floor",
+   "limits": "No ablation of these constants is shown; they are tunables without provenance.",
+   "candidates": [
+    "hybrid-retrieval",
+    "memory-fit-for-use",
+    "check-ranking-by-order",
+    "grader-fixes-kept-the-ranking",
+    "split-half-rank-agreement",
+    "bootstrap-rank-stability-biased",
+    "agentic-hybrid-skill-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reads never write the memory files: recalls go to an access log, and weights are settled later in a batch, not at read time.",
+   "quote": "Reads never write truth files: recalls and reads go to an access log in the index; weights are settled later in batch",
+   "limits": null,
+   "candidates": [
+    "capture-now-organize-later",
+    "scan-error-reads-no-leaks",
+    "untrusted-code-job-read-only",
+    "absent-available-told-arms",
+    "worktree-hook-never-runs",
+    "installed-skills-opened-half-the-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Constrain model-driven memory writes: the distiller sees a sheet of existing handles and each operation may only name one of them, so a steered model can at worst add a new file.",
+   "quote": "an operation (new, supersede, update, skip) may only name a handle from that sheet, so a steered model can at worst add a new file.",
+   "limits": null,
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "write-provenance-gate",
+    "selection-record-honesty-rules",
+    "edit-ladder-before-adding-a-line",
+    "stateless-subagents",
+    "delta-ops-merged-by-code",
+    "skill-merge-operations"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Archive the full transcript append-only before distilling, and advance a per-session watermark only after a batch settles, so a missed hook costs latency, not data.",
+   "quote": "A per-session watermark advances only after a batch settles, so a missed hook costs latency, not data.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "derive-from-raw-not-prior-summaries",
+    "lesson-did-not-beat-transcript",
+    "capture-first-model-request",
+    "checksum-caught-replay-mismatch",
+    "hybrid-stack-latency",
+    "failure-memory-arms-on-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scheduled consolidation ('sleep') after 24 h and 3 sessions: rule-only upkeep first (weights, links, exact duplicates), then capped model-judged proposals; each run writes a report and one git commit, and physical deletion is human-only.",
+   "quote": "Every sleep writes a dream report and one git commit. Physical deletion is human-only.",
+   "limits": null,
+   "candidates": [
+    "capture-now-organize-later",
+    "snapshot-before-destructive-action",
+    "retained-proposals-task-specific",
+    "forced-consolidation-scored-lower",
+    "curator-proposals-never-applied",
+    "model-tier-never-loosens-on-failure",
+    "rule-deletion-passed-sampled-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retire by use: weights rise per read (+0.5, capped at 3) and decay after 30 idle days (-0.1); deletion is proposed only for items never recalled and at the weight floor.",
+   "quote": "delete when never recalled and at the weight floor",
+   "limits": "Constants have no shown ablation.",
+   "candidates": [
+    "note-is-a-bet",
+    "constraints-recalled-yet-broken",
+    "exposure-status-per-change",
+    "retire-unused-skills-by-age",
+    "recall-block-labelled-historical",
+    "defect-ledger-with-review-by"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Borrow judgement by launching the host CLI headless with a 3-tool MCP surface and the host's own tools and memory switched off; the library itself has no LLM client.",
+   "quote": "Judgement is borrowed by launching the host CLI headless, with a 3-tool MCP surface (`recall`, `read`, `submit_operations`) and the host's own tools and memory switched off.",
+   "limits": null,
+   "candidates": [
+    "consolidate-tools-by-task",
+    "feature-off-and-outside-baseline-arms",
+    "refuse-run-on-escape-surfaces",
+    "promote-memory-by-distinct-people",
+    "freeze-the-evolvable-surface",
+    "return-bound-to-host-records"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On LongMemEval-S (12 sessions per episode, 120 episodes, Haiku 4.5 host, Sonnet judge) the system scored 52.9% vs 35.8% for a competitor and 5.8% with no memory.",
+   "quote": "LongMemEval-S, bounded to 12 sessions per episode, 120 episodes, Haiku 4.5 host, Sonnet judge: 52.9% vs 35.8% for a competitor and 5.8% with no memory",
+   "limits": "Raw experiments not in the clone, unverified; LLM judge; attributes nothing to read vs write.",
+   "candidates": [
+    "memory-can-raise-task-outcomes",
+    "ablation-ladder",
+    "long-context-degrades",
+    "memory-trades-accuracy-for-cost",
+    "raw-rag-beat-memory-systems",
+    "verbatim-rag-matches-memory-systems",
+    "memory-timing-schedule"
+   ]
+  }
+ ]
+}

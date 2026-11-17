@@ -1,0 +1,106 @@
+{
+ "source": "notes/items/gh-stanford-iris-lab-meta-harness-tbench2-artifact.md",
+ "in_scope": true,
+ "summary": "Study of the frozen Terminal-Bench 2 harness found by Meta-Harness search: an environment-snapshot bootstrap and a two-step completion gate on an inherited base.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A harness-search proposer given a filesystem of every prior candidate's source, scores and full raw traces does better than one given summaries; text optimizers compress feedback too hard.",
+   "quote": "the proposer did better with raw traces and code than with summaries.",
+   "limits": "Inferred from the paper abstract, not from this repo; full traces are token-heavy.",
+   "candidates": [
+    "mutation-reads-the-population",
+    "share-full-traces-between-agents",
+    "raw-traces-beat-summaries-for-optimizer",
+    "derive-from-raw-not-prior-summaries",
+    "proposer-read-82-files",
+    "computed-diagnostics-to-proposer",
+    "raw-value-summary-key"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The searched harness reported 76.4% on Terminal-Bench 2.0 over 89 tasks x 5 trials with Claude Opus 4.6.",
+   "quote": "It reports 76.4% (89 tasks x 5 trials, Claude Opus 4.6).",
+   "limits": "One result, no ablation in the repo, strong inherited base; no single mechanism's effect is measured.",
+   "candidates": [
+    "record-harness-version",
+    "searched-workflows-model-specific",
+    "harness-moved-library-score",
+    "yield-per-mutation-instruction",
+    "pin-delivered-agent-model-calls",
+    "harness-moved-one-model-7-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before the first turn run one guarded, time-boxed compound command (working dir, listing, toolchain versions, memory) and append an environment snapshot to the prompt; on failure append nothing.",
+   "quote": "Before the first turn it runs one compound shell command",
+   "limits": "Claimed to save 2-5 early turns; no ablation found (unverified).",
+   "candidates": [
+    "precompute-before-the-question",
+    "build-on-what-the-workspace-holds",
+    "stable-prefix-first-for-caching",
+    "fixed-field-failure-diagnosis",
+    "watched-honeypot-folder",
+    "replay-from-flagged-step",
+    "rule-development-cycle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-step completion gate: the first done call returns the task, terminal state and a checklist; only a second consecutive done call ends the run.",
+   "quote": "Only a second consecutive `task_complete` ends the run. Any other action resets the pending state.",
+   "limits": "Checklist is an LLM self-judge; effect unmeasured.",
+   "candidates": [
+    "probe-backed-critic",
+    "review-turn-at-submit",
+    "self-written-evidence-passes-fabrication",
+    "verifier-blocked-false-done",
+    "glob-table-review-dispatch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prompt the agent to list the minimum set of files it must change and to leave everything else untouched before finishing.",
+   "quote": "The prompt template tells the agent to list the minimum set of files it must change and to leave everything else untouched before finishing.",
+   "limits": null,
+   "candidates": [
+    "freeze-experiment-then-seal",
+    "reported-test-edits-against-diff",
+    "unique-match-edit-tool",
+    "hack-diff-scan",
+    "summarized-search-ablation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bootstrap probes fail open: each is guarded, time-boxed and drops to empty on error, so the agent falls back to exploring.",
+   "quote": "Each probe is guarded, time-boxed and drops to empty on error.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "summary-free-rollover-with-recall",
+    "chained-tasks-dropped-pass-rate",
+    "fail-to-pass-validates-synthetic-bug",
+    "probe-served-model-backend",
+    "shadow-runs-on-live-sample"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect command completion by echoing a unique marker and polling the terminal for it, then strip it from output, rather than waiting a fixed time.",
+   "quote": "marker-based command completion (`echo __CMDEND__n__` polled in the tmux pane, then stripped from output)",
+   "limits": null,
+   "candidates": [
+    "wait-on-the-condition-not-time",
+    "record-and-replay-model-calls",
+    "timeout-as-normal-result",
+    "linear-ci-wait-flat-as-suite-grew",
+    "duration-models-missed-badly",
+    "tier-turns-before-waking"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-01347.md",
+ "in_scope": true,
+ "summary": "A preregistered benchmark showing prompt wording, effort and harness design drive coding-agent cost per success through trajectory shape, with 4,644 runs over 18 prompt variants.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "The right efficiency target for coding agents is cost per successful task, set by the trajectory (turns, tool calls, retries) that prompt, effort and harness jointly produce, not token count.",
+   "quote": "They wanted to show that token count is the wrong efficiency target for coding agents. The real quantity is cost per successful task, and it is set by the trajectory",
+   "limits": null,
+   "candidates": [
+    "tokens-track-turns",
+    "efficiency-report-fields",
+    "tests-dominate-agent-session-time",
+    "turn-budget-from-successes",
+    "trajectory-skills-raised-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompting to develop several approaches and pick the best raised reasoning tokens 2.4-7.4x with no success gain (96.5% baseline vs 95.2%; discordant blocks 26:13 favour baseline).",
+   "quote": "\"develop several approaches, compare, implement the best\" raised reasoning tokens 2.4-7.4x with no success gain (96.5% baseline vs 95.2% branching; discordant blocks 26:13 favour baseline).",
+   "limits": "24 small deterministic tasks with high success ceilings.",
+   "candidates": [
+    "browser-tool-raised-cost-not-reliability",
+    "localized-skill-edits-fewer-regressions",
+    "keep-newest-unless-clearly-worse",
+    "reasoning-gain-small-at-cost",
+    "token-cuts-raised-billed-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deep-thinking wording raised reasoning 1.6-2.2x and certainty wording 1.3-1.9x (4.1x output on Claude Code); verbatim restatement cost about 1.0x, so content, not length, drives cost.",
+   "quote": "Verbatim restatement cost about 1.0x, so content, not length, drives cost.",
+   "limits": "Tiny tasks; effect sizes may not transfer.",
+   "candidates": [
+    "length-matched-placebo-text",
+    "longer-trace-not-better",
+    "reasoning-gain-small-at-cost",
+    "higher-effort-raised-first-try-perfect",
+    "test-feedback-raised-pass-at-high-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Redundant verification is carried in tool calls: runs at level 3+ cost 18x the clean median with no success gradient.",
+   "quote": "Redundant verification is carried in tool calls: level-3+ runs cost 18x the clean median with no success gradient.",
+   "limits": "Levels annotated by an LLM judge with 84.9% agreement within tolerance.",
+   "candidates": [
+    "edit-time-guard-no-gain-over-prose",
+    "redundant-test-deletion-lost-coverage",
+    "verification-steps-track-success",
+    "graded-acceptance-levels",
+    "effort-multiplies-cost-on-easy-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Claude Code sent a 12-15x larger fixed prefix than pi, took 2-7x more turns and cost 5-30x more per success at similar success; about half its calls were test runs vs 22%.",
+   "quote": "Claude Code sends a 12-15x larger fixed prefix than pi, takes 2-7x more turns, and costs 5-30x more per success at similar success.",
+   "limits": "Small tasks; results will not transfer across harnesses.",
+   "candidates": [
+    "run-cost-varies-2x",
+    "history-reread-dominates-cost",
+    "repair-complaints-flaky-or-fixed",
+    "obvious-fix-recovers-most-loop-gain",
+    "harness-moved-cost-more-than-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A bounded-efficiency clause (start from failing test, smallest change, stop when criteria pass) was free on clear tasks but on an ambiguous spec caused 3/5 hidden-test failures vs 0/5.",
+   "quote": "On an ambiguous spec it caused 3/5 hidden-test failures vs 0/5, because the agent skipped the repo's requirements file.",
+   "limits": "Five runs per arm; one ambiguous task.",
+   "candidates": [
+    "ambiguous-tests-drew-hacks",
+    "ambiguity-raises-output-disagreement",
+    "remediation-gain-with-leaked-tests",
+    "count-only-failures-the-change-caused",
+    "stated-flake-and-failing-criteria"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run prompt-variant experiments from a fresh workdir and fake HOME per run, in seeded random arm order per block, with a dollar cap checked before each block, recording provider-billed cost and prompt hashes.",
+   "quote": "`runner.py` runs every arm per block from a fresh workdir and fresh fake HOME in seeded random order, with a dollar cap checked before each block, and records only provider-billed `total_cost_usd`.",
+   "limits": null,
+   "candidates": [
+    "shuffle-arms-from-fresh-state",
+    "log-tokens-not-dollars",
+    "request-capture-exposure-check",
+    "obvious-fix-recovers-most-loop-gain",
+    "efficiency-report-fields"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Analyze agent variants with paired deltas within task x model x effort x rep blocks, a task-clustered bootstrap, and Benjamini-Hochberg FDR correction.",
+   "quote": "paired deltas within task x model x effort x rep blocks, task-clustered bootstrap, BH-FDR.",
+   "limits": null,
+   "candidates": [
+    "holm-across-round-comparisons",
+    "small-n-paired-clustered-undercover",
+    "exact-sign-flip-no-worse-test",
+    "clustered-standard-errors",
+    "paired-with-without-aid-arms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record evidence that the intended intervention actually activated in each run, such as logging that the variant text reached the model's request.",
+   "quote": "the paper lists \"evidence that the intended intervention actually activated\" as a required field.",
+   "limits": null,
+   "candidates": [
+    "record-at-model-api-boundary",
+    "exposure-proof-before-adoption",
+    "event-stream-omits-system-prompt",
+    "requested-model-ignored",
+    "configured-model-not-proof"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM judge annotating agent traces reached only 84.9% agreement within tolerance, lower across judge models; deterministic tool counts carried most of the signal.",
+   "quote": "Judge agreement was only 84.9% within tolerance and lower across judge models. Deterministic tool counts carry most of the signal.",
+   "limits": null,
+   "candidates": [
+    "os-guard-beat-tool-layer-guards",
+    "bayesian-bootstrap-promotion-gate",
+    "pooled-auc-measures-difficulty",
+    "priciest-rarely-on-frontier",
+    "models-detect-ambiguity-poorly"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate variants on task quality first and use billed cost and tool calls only to break ties between variants that tie on quality.",
+   "quote": "Keep the sign test on bugs as the gate; cost only breaks ties (my suggestion, not the paper's).",
+   "limits": "Note author's suggestion, not the paper's; unmeasured.",
+   "candidates": [
+    "token-cuts-raised-billed-cost",
+    "within-task-quality-and-cost-variation",
+    "efficiency-report-fields",
+    "bayesian-bootstrap-promotion-gate",
+    "cost-breaks-ties-only"
+   ]
+  }
+ ],
+ "none_reason": null
+}

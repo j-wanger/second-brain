@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-01456.md",
+ "in_scope": true,
+ "summary": "Empirical study of 238 SKILL.md files: component taxonomy, 26 grey-literature smells, hybrid detector, smell persistence, and a paired injected-vs-removed smell study on 16 tasks.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Removing the 'No Validation Step' smell from skills improved pass@1 in every one of 4 models (+0.06 to +0.31); other smell removals were mixed in sign, and most task pairs tied.",
+   "quote": "Only \"No Validation Step\" improves in every model when removed (+0.06 to +0.31; best case 5 tasks better, 0 worse). The other smells are mixed in sign.",
+   "limits": "16 SWE tasks from SkillsBench v1.1, 5 smells, LLM-rewritten variants; in replication package, not arXiv v2.",
+   "candidates": [
+    "partial-credit-sign-test",
+    "peer-cross-validation",
+    "harness-moved-pass-rate-8-points",
+    "locked-in-runs-still-solvable",
+    "harness-removal-kept-planner"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing the Missing Decision Tree smell from skills hurt pass@1 in 2 of 4 models; fixing a best-practice smell can make agents worse.",
+   "quote": "Missing Decision Tree removal hurt in 2 of 4 models.",
+   "limits": "16 tasks; most deltas inside noise.",
+   "candidates": [
+    "hidden-outcome-labels-hurt-distillation",
+    "function-body-raised-test-pass-rate",
+    "mutate-owner-confirm-red",
+    "extra-optimization-round-hurt",
+    "fixer-changed-production-to-pass-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 238 popular SKILL.md files, 237 had at least one grey-literature smell (mean 10.5); Rationalization Loophole appeared in 94%; smells were almost never removed across commits.",
+   "quote": "Prevalence: 237 of 238 files have at least one smell, with a mean of 10.5. Rationalization Loophole appears in 94%.",
+   "limits": "Smells are absence checks against grey-literature consensus, not measured outcomes.",
+   "candidates": [
+    "context-file-smells-lint-leakage",
+    "hacking-recurs-in-persistent-context",
+    "js-flake-causes-concurrency-led",
+    "single-run-cells-flip-both-ways",
+    "test-dominance-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM skill-smell detector reached weighted F1 of 0.79 and 0.61 for two models over 5 seeds, but per-smell 'yes' recall could be as low as 0.29.",
+   "quote": "The package's benchmark JSONs show a weighted F1 of 0.79 for muse-glimmer and 0.61 for laguna, averaged over 5 seeds against the 238-file hand labels.",
+   "limits": "Weighted over yes and no; model-dependent; paper HTML drops the F1 numbers.",
+   "candidates": [
+    "runtime-evidence-beat-transcript-detector",
+    "llm-flake-classification-near-chance",
+    "models-detect-ambiguity-poorly",
+    "rule-match-classifier-overcredited",
+    "one-hop-static-reach-test-baseline"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Best-practice lists for agent instructions, built by majority vote over blogs, encode popularity not evidence; some rules pull against each other, so a linter enforcing both pushes files longer.",
+   "quote": "A linter that flags both sides will push context toward longer files.",
+   "limits": null,
+   "candidates": [
+    "edit-time-guard-no-gain-over-prose",
+    "rules-need-conditions-patterns-cannot-encode",
+    "verifier-vote-lost-real-bugs",
+    "test-filtered-patch-vote",
+    "dispatched-agent-own-worktree"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 238 SKILL.md files the backbone sections were Task (74%), Introduction (64%) and References (57%); 'when to fetch more' context appeared in only 2.9%.",
+   "quote": "The backbone is Task (74%), Introduction (64%) and References (57%).",
+   "limits": "Hand-coded by two authors; 238 files from high-star repos.",
+   "candidates": [
+    "context-file-smells-lint-leakage",
+    "skill-gains-depended-on-backbone",
+    "stub-plus-fetch",
+    "hacking-recurs-in-persistent-context",
+    "size-budget-tests-ratchet-down"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lint skill files with cheap static checks only: body over 5,000 words, name over 64 chars, description over 1,024 chars, XML tags in description, backslash paths (strip code first).",
+   "quote": "Five static checks live in `rq3/scripts/rq3_static_classifier.py`: body over 5,000 words, name over 64 chars, description over 1,024 chars, XML tags in the description, and backslash paths.",
+   "limits": "Note author judges low value unless real files hit the limits.",
+   "candidates": [
+    "per-file-context-budgets",
+    "skill-files-bloated-in-audit",
+    "strip-code-from-feedback",
+    "inline-findings-at-their-lines",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Constrain an instruction-optimizing mutator to 'add or remove component C' from a fixed component vocabulary, rather than free-text edits, to make proposals narrower and auditable.",
+   "quote": "A GEPA-style mutator could propose genes as \"add or remove component C\". That is narrower and more auditable than free-text edits (inferred benefit, untested).",
+   "limits": "Inferred benefit, untested.",
+   "candidates": [
+    "stall-slot-for-untried-component",
+    "one-change-per-variant",
+    "population-block-shifted-proposals",
+    "metric-returns-feedback",
+    "edit-ladder-before-adding-a-line"
+   ]
+  }
+ ],
+ "none_reason": null
+}

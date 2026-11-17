@@ -1,0 +1,100 @@
+{
+ "source": "notes/items/gh-humanlayer-12-factor-agents.md",
+ "in_scope": true,
+ "summary": "Repo study of 12-Factor Agents, an unmeasured position paper with workshop code arguing teams should own small agent patterns (prompts, context, control flow) directly.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Frameworks get agents to 70-80% quality then block further progress; own the prompts, context and loop directly as ordinary software.",
+   "quote": "found that agent frameworks got them to 70-80% quality and then blocked the last stretch. To push further they had to reverse-engineer the framework's prompts and loop.",
+   "limits": "Position paper; no benchmark, ablation or number shows any factor improves outcomes.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the agent's whole state as a list of typed events serialized into one message; derive execution state (e.g. awaiting approval) from the last event, so threads are forkable and resumable.",
+   "quote": "The agent's whole state is a list of `{type, data}` events.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "pure-decide-over-event-log",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A dense custom context format beats the standard message list for tokens and attention.",
+   "quote": "Factor 3 says a dense custom event format beats the standard message list for tokens and attention, but it only shows one screenshot.",
+   "limits": "Only one screenshot as support; unmeasured.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat tool calls as structured outputs: one function returns a typed union keyed by intent, and ordinary code decides what to run.",
+   "quote": "It returns a typed union keyed by `intent`, and ordinary code decides what to do with it.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Separate tool selection from execution so a risky intent can pause for approval before it runs.",
+   "quote": "The key point is the pause between choosing a tool and running it",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "scope-permission-wording"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Append caught errors to context compactly, remove them once resolved, and escalate to a human after about three consecutive errors.",
+   "quote": "a consecutive-error counter escalates to a human after about three failures. Factor 3 also suggests removing errors from the context once they are resolved.",
+   "limits": "The repo calls ~3 attempts a heuristic; unmeasured.",
+   "candidates": [
+    "tool-error-circuit-breaker",
+    "stop-on-repeated-failure-signature",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep agents small and focused (about 3-10 steps, at most about 20) inside a mostly deterministic workflow, because models lose focus as context grows.",
+   "quote": "Keep each agent to about 3-10 steps, or at most about 20, inside a mostly deterministic workflow. The stated reason is that models lose focus as context grows.",
+   "limits": "The repo asserts this and does not measure it.",
+   "candidates": [
+    "one-unit-per-fresh-session",
+    "keep-loaded-context-small",
+    "fan-out-only-for-separable-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-fetch: if the model will very likely call a tool, call it deterministically, put the result in context, and remove the tool from the model's choices.",
+   "quote": "If the model will very likely call tool X, the code calls X deterministically and puts the result in the thread. The tool is then removed from the model's choices.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "precompute-before-the-question",
+    "deterministic-baseline-first",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Unit-test prompts by asserting the expected next intent on a fixed thread.",
+   "quote": "so a fixed thread is checked for the expected next intent",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "probe-text-then-check-behaviour"
+   ]
+  }
+ ],
+ "none_reason": null
+}

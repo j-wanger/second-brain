@@ -1,0 +1,146 @@
+{
+ "source": "notes/items/gh-litmeb-raw-rag.md",
+ "in_scope": true,
+ "summary": "Study of the RAW-RAG repo, a naive raw-window RAG baseline and fair harness showing it matches or beats complex agentic memory systems on long-conversation memory benchmarks.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On MemoryAgentBench with GPT-4o-mini, raw-window memory scored 48.32 against LLM-extracted atomic facts 28.70, summaries 42.51 and graph links 42.54; removing the reranker gave 44.40.",
+   "quote": "On MemoryAgentBench with GPT-4o-mini: raw 48.32, atomic facts 28.70, summary 42.51, graph 42.54; no rerank 44.40",
+   "limits": "Paper numbers from the README, not reproduced; conversation QA benchmarks only, transfer to coding agents unverified.",
+   "candidates": [
+    "derive-from-raw-not-prior-summaries",
+    "raw-value-summary-key",
+    "raw-rag-beat-memory-systems",
+    "experiential-memory-beat-raw-on-tau2",
+    "memory-construction-lost-facts",
+    "distilled-lessons-below-no-memory"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retrieving only the top-1 window instead of a deeper reranked set lost 11.73 points; more depth is not always better, so retrieval depth becomes a tunable.",
+   "quote": "top-1 only loses 11.73 points",
+   "limits": "Paper numbers, not reproduced; note says more depth is not always better.",
+   "candidates": [
+    "cross-model-memory-dropped-more",
+    "memory-trades-accuracy-for-cost",
+    "widening-retrieval-per-call",
+    "equalize-retrieval-scope",
+    "date-cutoff-on-memory-retrieval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Naive RAG over raw history ranked first in six of seven benchmark-reader settings against large agentic memory systems, with margins of 0.13 to 5.53 points.",
+   "quote": "Headline: first in six of seven benchmark-reader settings, margins 0.13 to 5.53 points.",
+   "limits": "Margins over the best baseline are small (often under 1 point) and judged by LLM judges; all benchmarks are conversation QA.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "memory-papers-skip-raw-baseline",
+    "memory-null-within-run-spread",
+    "simple-loops-match-complex-agents",
+    "raw-rag-beat-memory-systems",
+    "memory-trades-accuracy-for-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Disabling the memory system's update and delete operations improved its accuracy.",
+   "quote": "Disabling Mem0's UPDATE/DELETE improved its accuracy.",
+   "limits": "No numbers given in the note; README claim.",
+   "candidates": [
+    "append-only-memory",
+    "skill-update-strategy-ablation",
+    "memory-index-retrieve-read",
+    "deterministic-memory-validator",
+    "skill-merge-operations",
+    "failing-prompt-lowers-output-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An independent team reproduced the LoCoMo result within 0.4 points.",
+   "quote": "An outside team (GoodMem) reproduced LoCoMo within 0.4 points",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "related-tasks-from-cross-references",
+    "environment-changed-repro-result",
+    "gold-tests-carry-non-discriminating",
+    "regex-trajectory-symbols",
+    "grep-baseline-near-embedding-recall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter retrieved memory by date: drop any chunk dated after the question, a deterministic guard against future-information leakage in evaluation.",
+   "quote": "A date filter drops chunks whose turns are dated after the question",
+   "limits": null,
+   "candidates": [
+    "post-cutoff-and-leak-filter",
+    "date-cutoff-on-memory-retrieval",
+    "private-or-post-cutoff-tasks",
+    "same-information-reflection-arm",
+    "ground-dates-record-old-and-new"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store raw history as overlapping token windows with no LLM extraction or summarizing at ingest, retrieve many candidates by embedding, then rerank with a cross-encoder to a small set.",
+   "quote": "No LLM extraction or summarizing at ingest.",
+   "limits": null,
+   "candidates": [
+    "date-cutoff-on-memory-retrieval",
+    "summary-free-rollover-with-recall",
+    "refuse-incomplete-lessons",
+    "recall-line-to-raw-output",
+    "summary-plus-history-pointer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Expand retrieved windows back to whole units (whole turns) before showing them, and optionally order them by time when state changes matter.",
+   "quote": "selected windows are expanded back to whole turns for display, optionally sorted by time (MEME)",
+   "limits": null,
+   "candidates": [
+    "memory-index-retrieve-read",
+    "reading-is-a-stage",
+    "minimise-patch-by-removal",
+    "raw-spec-in-context-lowered-pass",
+    "memory-needs-more-retrieval-rounds",
+    "tournament-overwrites-loser",
+    "whole-module-beat-per-function"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Run the simplest memory (raw retrieval) as a control arm; any richer memory design must beat it to stay.",
+   "quote": "it is the simplest memory that exists, so any richer memory gene must beat it to stay.",
+   "limits": null,
+   "candidates": [
+    "memory-papers-skip-raw-baseline",
+    "deterministic-baseline-first",
+    "trivial-baseline-beside-skewed-scores",
+    "searched-designs-beat-hand-designs",
+    "absent-everything-control",
+    "trained-stop-monitor-beat-step-count",
+    "paired-replay-every-pair-wins"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Transforming memory before the agent sees it (summarizing, distilling, extracting facts) loses relations and dependency paths that raw records keep.",
+   "quote": "the paper's ablation shows transformed memory loses relations and dependency paths.",
+   "limits": null,
+   "candidates": [
+    "same-information-reflection-arm",
+    "derive-from-raw-not-prior-summaries",
+    "commit-record-raw-plus-derived-fields",
+    "raw-value-summary-key",
+    "handoff-keeps-words-loses-force"
+   ]
+  }
+ ],
+ "none_reason": null
+}

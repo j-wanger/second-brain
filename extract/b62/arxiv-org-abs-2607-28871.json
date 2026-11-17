@@ -1,0 +1,119 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-28871.md",
+ "in_scope": true,
+ "summary": "Study of arXiv 2607.28871: measures, by cross-state replay, how often repair agents' passing validation actually tests the reported bug, and whether bug-contrast feedback helps.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A passing check is evidence about a bug only if it fails on the buggy code; agents' passes often show only that nothing else broke.",
+   "quote": "The authors ask whether that pass is evidence about the reported bug at all, or just evidence that nothing else broke.",
+   "limits": null,
+   "candidates": [
+    "gold-tests-carry-non-discriminating",
+    "test-admission-gate",
+    "four-cell-test-outcomes",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify each agent validation event by replaying it in fresh containers on buggy code plus test patch, the candidate, and gold fix plus test patch; roles come from outcomes (fail-on-bug and pass-on-gold is bug-discriminating).",
+   "quote": "Each event runs in a fresh container on three states. B is buggy code plus the test patch. S is the captured candidate. G is the gold fix plus the test patch.",
+   "limits": null,
+   "candidates": [
+    "four-cell-test-outcomes",
+    "gold-tests-carry-non-discriminating",
+    "witness-fails-with-expected-signature",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Drop a validation event as flaky when replaying it on the captured candidate state does not reproduce the captured result.",
+   "quote": "If S disagrees with the captured result, the event is flaky and dropped.",
+   "limits": null,
+   "candidates": [
+    "check-new-tests-for-flakiness",
+    "flaky-results-mislead-agents",
+    "debug-majority-execution-result"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "46.0% of repair agents' comparable passing validations carried no bug signal; baseline evidence-inadequate closure (submitting with no bug-discriminating pass) was 23.8%, over 110 tasks and 643 rollouts.",
+   "quote": "46.0% of comparable passes carry no bug signal. Baseline EIC is 23.8%.",
+   "limits": "One model family, Python only.",
+   "candidates": [
+    "gold-tests-carry-non-discriminating",
+    "agents-seldom-run-right-regressions",
+    "model-tests-rarely-failing-and-correct"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Live bug-contrast feedback (telling the agent whether its check also passes on buggy code) cut evidence-inadequate closure 7.8 points vs a length-matched reminder (CI -12.9 to -2.7), but repair success moved only +0.5 points.",
+   "quote": "Feedback versus reminder cut EIC by 7.8 points (CI -12.9 to -2.7) and raised bug-discriminating evidence by 7.4 points. Repair success did not move (+0.5 points).",
+   "limits": "Effects sat below the authors' prespecified 10-point bar, came from one model family and Python only.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "self-correction-needs-external-signal",
+    "witness-fails-with-expected-signature"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About a third of the feedback gain came from a length-matched reminder alone, and on a second model the reminder did all the work.",
+   "quote": "About a third of the gain came from the reminder alone. On a second model the reminder did all the work.",
+   "limits": null,
+   "candidates": [
+    "placebo-arm",
+    "length-matched-placebo-text",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare any feedback intervention against an attention-matched placebo (same-length static reminder), not only against the baseline.",
+   "quote": "Gene search method: always run an attention-matched placebo gene beside a feedback gene.",
+   "limits": null,
+   "candidates": [
+    "placebo-arm",
+    "length-matched-placebo-text",
+    "cheap-baselines-before-crediting-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a plan-execute-verify scaffold, baseline evidence-inadequate closure was already 8.3%, versus 23.8% without.",
+   "quote": "With a plan-execute-verify scaffold, baseline EIC was already 8.3%.",
+   "limits": null,
+   "candidates": [
+    "model-scaffold-interaction",
+    "evidence-gate-raised-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replaying the agent's checks on buggy code cost a median 11 seconds per rollout, 3.3% of wall time.",
+   "quote": "B-replay cost a median 11 seconds per rollout, 3.3% of wall time.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "gate-only-when-checks-pay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify a claim that tests cover a fix by applying only the test diff to the base commit and running it: at least one new test must fail on base; one that passes there is regression-only. No gold fix needed.",
+   "quote": "a claim \"tests cover the fix\" needs at least one test that fails on base. No gold fix is needed for this half, which is the cheap half.",
+   "limits": "Inferred application; works best on fix-style tasks.",
+   "candidates": [
+    "test-admission-gate",
+    "replay-claim-then-strip",
+    "score-ratchet-against-base",
+    "grade-by-world-evidence"
+   ]
+  }
+ ],
+ "none_reason": null
+}

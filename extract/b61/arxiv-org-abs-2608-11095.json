@@ -1,0 +1,153 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-11095.md",
+ "in_scope": true,
+ "summary": "Study of arXiv 2608.11095 on why agent instruction files only grow (field study of 1,867 repos) and a controlled test of per-instruction maintainer comments that curb the growth.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent instruction files only grow because an instruction's reason is cheap to write when added and costly to rebuild later, so nobody dares delete old lines.",
+   "quote": "An instruction's reason is cheap to write when added and costly to rebuild later, so nobody dares delete old lines.",
+   "limits": null,
+   "candidates": [
+    "note-is-a-bet",
+    "exceptions-retire-by-check",
+    "compress-proposed-instructions",
+    "path-scan-for-stale-lines-noisy",
+    "passing-deleted-tests-quarter-lost-coverage",
+    "test-line-ratchet-grants-piled-up",
+    "flag-files-outside-target-paths"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 1,867 repos, instruction count grows +226% over a file's life (+4.9 net per commit); 77.3% of deletions come from wholesale rewrites or moves, files regrow from 59.5% to 91.5% within 10 commits, and deletion hazard falls with age.",
+   "quote": "Count grows +226% over a file's life, +4.9 net instructions per commit. 77.3% of instruction deaths come from a wholesale rewrite (half the file at once) or a move to a sibling file.",
+   "limits": "Multi-author hazard fit is exploratory.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "exceptions-retire-by-check",
+    "compress-proposed-instructions",
+    "unneeded-tool-passed-every-review",
+    "agent-dead-code-pass-gate-caught-few",
+    "path-scan-for-stale-lines-noisy",
+    "list-what-was-cut"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each instruction a stable ID and a maintainer-only comment frozen at write time (round, quoted failure, recurrence count, approaches tried, replaced text), stripped before the executor sees it; delete lines whose failure kept recurring, or duplicates.",
+   "quote": "The comment schema holds the round, the quoted failure and how many rounds it recurred, approaches tried and falsified, and the verbatim text of any line replaced.",
+   "limits": "Only the commented arm got the deletion rule, so comment and rule cannot be separated.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "note-is-a-bet",
+    "verification-evidence-ledger",
+    "repo-activated-verify-tool",
+    "context-imports-silently-dropped",
+    "incident-origin-gap-fix-fields",
+    "marked-flakes-fixed-within-weeks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With maintainer comments, excess prompt size was 5.8% vs +60.4% without at 15 steps (552 histories), and +1.4% vs +211.3% at 51 steps (184 worlds, one seed), at equal satisfaction.",
+   "quote": "At 15 steps, excess size was +60.4% without comments and 5.8% with them, at equal satisfaction (552 histories). At 51 steps it was +211.3% against +1.4% (184 worlds, one seed).",
+   "limits": "Minimum sets of two or three instructions, one small model in both roles, mechanically checkable constraints; 51-step result one seed.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "keep-loaded-context-small",
+    "noticed-conflict-still-followed-file",
+    "diff-blind-to-new-files",
+    "guard-per-failure-harness-growth",
+    "hand-kept-flake-list-grows",
+    "resume-timed-out-agent-for-report"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablations: comment-shaped noise did nothing, a narrative without outcomes did worst (+70.0%), and dropping the recurrence count cost 37% of the gain.",
+   "quote": "Comment-shaped noise did nothing; a narrative without outcomes did worst (+70.0%); dropping the recurrence count cost 37% of the gain (Table 10).",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "split-repeats-before-diagnosis",
+    "half-followed-skill-worse-than-none",
+    "same-snapshot-replay-arms",
+    "author-narrative-after-own-trace",
+    "removed-line-left-agents-guessing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stronger maintainer models grew prompts more when they had no comments.",
+   "quote": "Stronger maintainers grew prompts more without comments (Table 9).",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "long-prompt-worth-less-on-stronger-model",
+    "instruction-following-falls-past-250",
+    "more-code-solves-more",
+    "evidence-gate-raised-resolve",
+    "instruction-errors-mostly-omissions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Showing the reason comments to the executor raised excess size by 28.6 points and bought no correctness.",
+   "quote": "Showing comments to the executor raised excess size by 28.6 points and bought no correctness (C.6).",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "count-loaded-tokens-apart",
+    "pin-loaded-instructions-through-compaction",
+    "short-loaded-prose-held",
+    "admit-after-two-sightings",
+    "cross-pointer-with-content"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The deletion protocol emptied 12.1% of prompts, against 2.4% without comments, and scored worse on those worlds, so a person belongs in the deletion path.",
+   "quote": "The protocol emptied 12.1% of prompts, against 2.4% without comments, and scored worse on those worlds (C.5).",
+   "limits": null,
+   "candidates": [
+    "selective-repair",
+    "restraint-needs-a-missing-permission",
+    "approval-names-head-sha",
+    "comments-fall-as-approval-rises-drift-signal",
+    "gate-held-on-agent-submitted-approvals",
+    "reviewers-habituate-to-agent-prs",
+    "approval-needs-a-completed-diff-read"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The 23.1% WildIFEval gain rested on one LLM judge; a second judge gave 7.8 points, not 11.6.",
+   "quote": "The 23.1% WildIFEval gain used one LLM judge. A second judge gave 7.8 points, not 11.6.",
+   "limits": "Seeded noise comments stated their own falsification, so the gain is flattered (inferred).",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "check-the-scoring-instrument",
+    "pin-every-input-to-a-commit",
+    "skill-judge-failed-own-format",
+    "actionability-filter-beat-llm-judge",
+    "stratified-bootstrap-over-runs",
+    "write-tools-during-the-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test instruction-file maintenance by inverting an instruction-following benchmark: its instructions become the known minimum set, its verifiers hidden checks, and the maintainer sees only vague complaints.",
+   "quote": "IFEval items are inverted: the item's instructions become the known minimum set, and its verifiers become hidden checks.",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "procedural-bug-transforms",
+    "mutate-instruction-files",
+    "zero-weight-trivial-claims",
+    "verifier-follows-tool-text",
+    "wip-limits-from-the-scarcest-role"
+   ]
+  }
+ ]
+}

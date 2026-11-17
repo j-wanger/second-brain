@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/gh-google-research-reasoning-bank.md",
+ "in_scope": true,
+ "summary": "Repo study of ReasoningBank (ICLR 2026), agent memory distilled from both successful and failed trajectories, with memory-aware test-time scaling.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent memory should hold short, generalizable reasoning strategies distilled from both successes and failures, not raw trajectories or only successful routines.",
+   "quote": "The authors wanted memory that also learns from failures and holds short reasoning strategies rather than action scripts.",
+   "limits": null,
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "induce-routines-from-successes",
+    "failure-lessons-mixed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "ReasoningBank raised WebArena success (flash 40.5 to 48.8, pro 46.7 to 53.9, Claude-3.7 41.7 to 46.3) and SWE-Bench-Verified (flash 34.2 to 38.8, pro 54.0 to 57.4); steps dropped about 1-3.",
+   "quote": "WebArena success: Gemini-2.5-flash 40.5 to 48.8, Gemini-2.5-pro 46.7 to 53.9, Claude-3.7 41.7 to 46.3.",
+   "limits": "Gains are 4-8 points on web tasks and about 4 points on SWE-Bench with modest models; released SWE path may not be the exact code run for the paper.",
+   "candidates": [
+    "memory-can-raise-task-outcomes",
+    "distilled-lessons-beat-raw-trajectories",
+    "failure-lessons-mixed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding failed trajectories lifted ReasoningBank on Shopping from 46.5 to 49.7 but hurt Agent Workflow Memory from 44.4 to 42.2.",
+   "quote": "On Shopping, adding failed trajectories lifts ReasoningBank from 46.5 to 49.7, but hurts AWM (44.4 to 42.2).",
+   "limits": "Single split (Shopping).",
+   "candidates": [
+    "failure-lessons-mixed",
+    "verbal-reflection-on-failure",
+    "induce-routines-from-successes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM success judge with no ground truth agreed with ground truth 72.7% on Shopping; simulated judges at 70-90% accuracy gave similar results, and ground truth did best.",
+   "quote": "The paper reports this judge agreed with ground truth 72.7% of the time on Shopping. Simulated judges at 70-90% accuracy gave similar results, and ground truth did best.",
+   "limits": null,
+   "candidates": [
+    "judge-labelled-lessons-often-wrong",
+    "independent-verifier",
+    "earliest-error-labels-moderate-agreement"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Extract at most 3 memory items per task with separate success and failure prompts, in a fixed Title/Description/Content schema, forbidding task-specific websites, queries or strings.",
+   "quote": "Each extracts at most 3 items in a fixed Markdown schema of Title, Description and Content (1-3 sentences). The prompts forbid specific websites, queries or strings.",
+   "limits": null,
+   "candidates": [
+    "short-titled-lesson-items",
+    "induce-routines-from-successes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retrieve memory by embedding similarity of the current task to past task queries (not memory content), take the single nearest past task (k=1), and inject its items at start.",
+   "quote": "compares it against cached embeddings of *past task queries*, not of the memory items. `select_memory(n=1)` takes the single most similar past task and writes all of its memory items (up to 3) into a text file.",
+   "limits": "The note infers query-keyed retrieval returns lessons about the wrong thing when tasks look alike but fail differently; k ablation not read.",
+   "candidates": [
+    "memory-index-retrieve-read",
+    "top-one-memory-beat-top-four",
+    "memory-fit-for-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject memory items with an instruction to explicitly discuss, at each step, whether to use each item.",
+   "quote": "\"In each step, please first explicitly discuss if you want to use each memory item or not.\"",
+   "limits": "Not ablated in the paper (inferred).",
+   "candidates": [
+    "note-per-item-before-answer",
+    "memory-fit-for-use",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory-aware test-time scaling: give the extractor several trajectories of the same task and ask for self-contrast (what successes share, what failures got wrong), up to 5 items.",
+   "quote": "It asks for \"self-contrast\": what the successes share and what the failures got wrong, with at most 5 items.",
+   "limits": null,
+   "candidates": [
+    "memory-test-time-scaling-cost",
+    "failure-lessons-mixed",
+    "localize-the-edit-site"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An append-only memory bank with no consolidation, deduplication, decay or pruning drifts and duplicates; a frozen, versioned lesson set keeps results reproducible.",
+   "quote": "It drifts and duplicates. For a gene we want a frozen, versioned lesson set per generation, so that results stay reproducible",
+   "limits": "Unmeasured claim by the note author.",
+   "candidates": [
+    "append-only-memory",
+    "note-is-a-bet",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Lessons mined from evaluation or promotion splits contaminate scoring; extraction must read the training split only.",
+   "quote": "Lessons mined from audit or promotion splits would contaminate scoring. Extraction must read the training split only.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "holdout-matches-the-claim"
+   ]
+  }
+ ],
+ "none_reason": null
+}

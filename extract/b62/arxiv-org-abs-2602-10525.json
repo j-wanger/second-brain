@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-10525.md",
+ "in_scope": true,
+ "summary": "Study of LHAW (arXiv 2602.10525): a method to make long-horizon agent tasks controllably underspecified and measure whether agents notice gaps and ask well.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Make underspecified task variants by extracting short prompt spans, scoring each on criticality and guessability (0, 0.5, 1), ranking by criticality × (1 − guessability), and deleting, vaguifying or genericizing one or two top segments.",
+   "quote": "Priority is criticality × (1 − guessability) (`synthetic/core.py`).",
+   "limits": "The segment list is LLM-generated, so it bounds what can be found.",
+   "candidates": [
+    "find-ambiguity-by-divergent-readings",
+    "ask-before-acting-when-ambiguous",
+    "simulated-user-from-hidden-spec"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label each underspecified variant from observed outcomes over several trials: all fail is outcome-critical, all pass is benign, mixed is divergent, not from an LLM's guess about ambiguity.",
+   "quote": "All trials fail means outcome-critical. All trials pass means benign. Mixed results mean divergent.",
+   "limits": "An LLM judge still splits off cases where the agent consistently solves a different valid task.",
+   "candidates": [
+    "find-ambiguity-by-divergent-readings",
+    "report-repeat-success",
+    "grade-by-world-evidence",
+    "benign-runs-drift-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Simulate the user with an ask_user tool backed by an LLM that holds the full original prompt and the removed values and answers only about the removed segments.",
+   "quote": "That LLM holds the full original prompt and the list of removed values. It answers only about the removed segments.",
+   "limits": null,
+   "candidates": [
+    "simulated-user-from-hidden-spec",
+    "three-setting-ask-measurement",
+    "simulated-user-saw-fix-location"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing task information dropped pass@3 from 0.96 to 0.44 on MCP-Atlas; an ask tool recovered part of it (to 0.73), and the loss sat almost entirely in outcome-critical variants.",
+   "quote": "Removal drops pass@3 sharply, for example 0.96 to 0.44 on MCP-Atlas. The ask tool recovers part of the loss (to 0.73). The loss sits almost entirely in outcome-critical variants.",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "abstain-when-unsupported",
+    "write-then-ask-gain-and-false-alarms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "GPT-5.2 asked in 97% of MCP-Atlas trials but had the lowest gain per question; a stricter user persona halved question count and raised gain per question.",
+   "quote": "GPT-5.2 asks in 97% of MCP-Atlas trials but has the lowest gain per question. A stricter persona halves the question count and raises gain per question.",
+   "limits": "The cost of asking is a persona sentence in the prompt, not a quantified cost; the paper says it does not quantify interaction cost. Effect is model-specific.",
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "prompt-makes-asking-expected",
+    "fixed-question-cap-became-template",
+    "agents-rarely-ask-unprompted"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Score an agent's clarifying questions by pass-rate gain per question, not by how often it asks; question quality, not count, decides the gain.",
+   "quote": "LHAW shows that question quality, not just count, decides gain.",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "good-questions-ask-what-code-cannot",
+    "three-setting-ask-measurement"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On LHAW, plain CodeAct beat Reflexion and Plan-and-Execute scaffolds overall.",
+   "quote": "Plain CodeAct beats Reflexion and Plan-and-Execute overall.",
+   "limits": null,
+   "candidates": [
+    "model-scaffold-interaction",
+    "cost-beside-accuracy",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Find which parts of a task brief carry weight by removing one segment at a time, rerunning the agent a few times, and labelling each segment by outcome.",
+   "quote": "Remove one segment at a time and run the builder a few times. Label each segment by outcome: outcome-critical, divergent or benign.",
+   "limits": "Inferred application; costs many runs (about 30 for a 10-segment brief at 3 trials).",
+   "candidates": [
+    "ablation-ladder",
+    "find-ambiguity-by-divergent-readings",
+    "skill-agent-ablations"
+   ]
+  }
+ ],
+ "none_reason": null
+}

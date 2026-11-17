@@ -1,0 +1,113 @@
+{
+ "source": "notes/items/gh-anthropics-claude-code-security-review.md",
+ "in_scope": true,
+ "summary": "Repo study of anthropics/claude-code-security-review, a GitHub Action whose code mostly cuts low-value security findings from a model's PR review.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "The hard problem in model security review is alert fatigue, not detection: most effort goes into cutting plausible but low-value findings.",
+   "quote": "The real problem is alert fatigue, not detection. A model asked to find vulnerabilities in a PR diff produces many plausible but low-value findings.",
+   "limits": null,
+   "candidates": [
+    "review-false-positives-from-missing-context",
+    "judged-false-positives-often-real",
+    "place-checks-by-false-positive-bar"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a deterministic regex pass over each model finding to drop known-noise categories before any model filter, recording the stage and reason for each drop.",
+   "quote": "Each drop records a reason and `filter_stage: \"hard_rules\"`, and counts go into `exclusion_breakdown`.",
+   "limits": "Regex on free text can drop a real finding that merely mentions a phrase; no measured miss rate.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "deterministic-fixers-before-agent-fixers",
+    "regex-gate-fires-on-message-text"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep excluded findings in the results with their filter stage, reason and justification instead of deleting them.",
+   "quote": "Excluded findings are not deleted. They go into the results JSON with their stage, reason and justification (`excluded_findings_details`).",
+   "limits": null,
+   "candidates": [
+    "raw-findings-kept-before-grouping",
+    "outcome-blind-exclusion-ledger",
+    "list-what-was-cut"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge each surviving finding in its own model call with the whole file and a list of precedents ('X is not a problem because Y'); if the call fails, keep the finding.",
+   "quote": "A failed call keeps the finding (fail-open toward recall).",
+   "limits": "One API call per finding plus a whole file; nothing in the repo measures whether it helps.",
+   "candidates": [
+    "judge-error-becomes-block",
+    "review-filter-traded-recall",
+    "human-only-precedent-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "State the exclusion list twice in the review prompt, at the start and at the end.",
+   "quote": "explicit exclusion lists stated twice (start and end)",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "reinject-rules-by-context-depth",
+    "turn-end-check-cannot-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the reviewer first research the repo's existing security patterns, then compare the new code with them, then assess.",
+   "quote": "a three-phase method (research the repo's existing security patterns, compare the new code with them, then assess)",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "build-on-what-the-workspace-holds",
+    "review-false-positives-from-missing-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the prompt is too long, retry without the diff and tell the agent to explore the files itself.",
+   "quote": "If the prompt is too long, it retries without the diff and tells the agent to explore the files itself.",
+   "limits": null,
+   "candidates": [
+    "clean-context-reviewer-reports",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Exclusion rules kept in three places (scan prompt, regexes, filter prompt) had already drifted apart.",
+   "quote": "Exclusions live in three places: the scan prompt, the regexes and the filter prompt. They have already drifted",
+   "limits": null,
+   "candidates": [
+    "one-selection-function-for-preview-and-run",
+    "one-gate-two-callers"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Security-review action ships exclusion lists and an eval harness with no labelled ground truth or precision/recall code, so its filters are unmeasured.",
+   "quote": "It has no labeled ground truth and no precision or recall code. It is a harness for running the tool, not a scorer",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "planted-ground-truth",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The action runs once per PR by default and warns that re-runs raise false positives.",
+   "quote": "`action.yml` runs once per PR unless `run-every-commit` is set, and warns that re-runs raise false positives.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "review-round-stop-rules"
+   ]
+  }
+ ],
+ "none_reason": null
+}

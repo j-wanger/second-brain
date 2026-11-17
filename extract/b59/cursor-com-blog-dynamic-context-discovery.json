@@ -1,0 +1,177 @@
+{
+ "source": "notes/items/cursor-com-blog-dynamic-context-discovery.md",
+ "in_scope": true,
+ "summary": "Cursor blog post on dynamic context discovery: offloading tool output, history, skills and tool descriptions to files the agent searches, with token-saving numbers.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Give the agent names up front and bodies in files; a capable model finds what it needs, cutting tokens and contradictory context over long runs.",
+   "quote": "The bet: a capable model finds what it needs if it gets names up front and bodies in files.",
+   "limits": "Quality judged by A/B proxies, not graded task success.",
+   "candidates": [
+    "ranked-signature-repo-map",
+    "log-rendered-start-context",
+    "throttle-repeated-search-calls",
+    "count-loaded-tokens-apart",
+    "small-always-loaded-layer",
+    "record-harness-version",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write long shell and MCP results to a file instead of truncating; the agent tails and reads more as needed.",
+   "quote": "Long shell and MCP results go to a file, not truncated. The agent runs `tail`, then reads more.",
+   "limits": "Claimed fewer needless summarizations, no number.",
+   "candidates": [
+    "truncate-with-next-step",
+    "nudge-skips-long-output",
+    "results-via-file-not-stdout",
+    "bounded-resume-packet",
+    "tool-output-states-its-limits",
+    "write-tools-during-the-task",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After summarization, give the agent a path to the full chat history file so it can search for details the summary dropped.",
+   "quote": "After summarization, the agent gets a path to the chat history file and can search it for details the summary dropped.",
+   "limits": null,
+   "candidates": [
+    "byte-size-misreads-context-depth",
+    "rules-reinjected-after-compaction-and-spawn",
+    "recovery-note-after-compaction",
+    "handover-transcript-since-compaction",
+    "check-the-scoring-instrument",
+    "persist-state-before-context-loss",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Syncing MCP tool descriptions to per-server folders with only names static cut total tokens 46.9%, but only in runs that called an MCP tool, with high variance by installed servers.",
+   "quote": "In an A/B test, total tokens fell 46.9%, but only in runs that called an MCP tool, with high variance by number of installed servers.",
+   "limits": "MCP-calling runs only; all-layer production result was 7%.",
+   "candidates": [
+    "tool-descriptions-on-demand-cut-tokens",
+    "tool-metrics-point-to-fixes",
+    "empty-tool-description-rejected",
+    "spec-repair-small-overall-gain",
+    "small-always-loaded-layer",
+    "tool-interface-is-context",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Offloading built-in tools cut static tool-description tokens 60%; replacing must-lists cut about 66% of the system prompt; all layers cut user token cost 7% \"without reducing agent quality\".",
+   "quote": "All layers together cut user token cost 7% \"without reducing agent quality\". Quality was judged by A/B proxies (tokens, cost, latency, tool-call errors, usage), not by graded task success.",
+   "limits": "Quality judged by proxies, not graded task success.",
+   "candidates": [
+    "empty-tool-description-rejected",
+    "tool-descriptions-on-demand-cut-tokens",
+    "efficiency-win-needs-both-pass",
+    "tool-metrics-point-to-fixes",
+    "keep-loaded-context-small",
+    "small-always-loaded-layer",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When ask_question was hidden behind discovery, models hallucinated calls to it, so it was kept static: do not hide an element without a name stub.",
+   "quote": "and `ask_question`, because models hallucinated calls to it when hidden.",
+   "limits": null,
+   "candidates": [
+    "stub-plus-fetch",
+    "render-structured-only-message",
+    "collapse-old-observations",
+    "answers-code-reads-go-through-typed-tools",
+    "small-always-loaded-layer",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep static only high-frequency tools and those a product flow needs; offload the rest to discovery.",
+   "quote": "They kept static the high-frequency tools (read, search, edit, shell), tools a product flow needs, and `ask_question`",
+   "limits": null,
+   "candidates": [
+    "debloaters-cut-needed-or-kept-bloat",
+    "run-the-change-to-verify",
+    "selective-repair",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace \"DO NOT / must / Important\" lists in the system prompt with plain descriptions of tool behaviour.",
+   "quote": "They cut about 66% of the system prompt by replacing \"DO NOT / must / Important\" lists with plain descriptions of tool behaviour.",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "report-repeat-success",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A history pointer helps only when the agent knows a detail is missing; a forgotten practice does not feel missing, so standing practices belong in the tool that acts, not in recoverable text.",
+   "quote": "a history pointer helps only when the agent knows a detail is missing. The post itself says \"if the agent knows that it needs more details\". A forgotten practice does not feel missing.",
+   "limits": "Inferred from one observed drift case.",
+   "candidates": [
+    "tool-description-for-a-new-hire",
+    "summary-free-rollover-with-recall",
+    "exposure-audit-of-scored-components",
+    "tool-interface-is-context",
+    "learn-the-context-policy",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Observed: an agent drifted off priority after compaction even though a pointer to the full transcript was in its context.",
+   "quote": "So the seat drifted off priority after compaction while the history pointer was in its context.",
+   "limits": "One case, unmeasured.",
+   "candidates": [
+    "compaction-entry-points-not-copies",
+    "summary-plus-history-pointer",
+    "pointer-compaction-kept-logs-small",
+    "log-compaction-summaries-before-fixing",
+    "bound-durable-records",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "One folder per tool group (per MCP server) rather than a flat tool-search index, so a group's tools read as a unit searchable with rg or jq.",
+   "quote": "A footnote: folders beat a flat tool-search index because a server's tools read as a unit, searchable with `rg` or `jq`.",
+   "limits": "Claim in a footnote, no number.",
+   "candidates": [
+    "code-index-tools-raised-resolve",
+    "record-harness-version",
+    "independent-verifier",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "From run traces, count how often each context element is used; rarely used ones become on-request candidates, keeping a one-line name stub at start.",
+   "quote": "From training-run traces, count how often each element is read or used. Rarely used elements become \"on request\" candidates, with a one-line name stub kept at start.",
+   "limits": "Note's own proposal, unmeasured.",
+   "candidates": [
+    "no-skills-beat-skills-untrained",
+    "log-rendered-start-context",
+    "tag-rules-by-deciding-evidence",
+    "mine-review-comments-into-rules",
+    "memory-timing-schedule",
+    "keep-loaded-context-small",
+    "record-harness-version",
+    "deterministic-baseline-first",
+    "small-always-loaded-layer"
+   ]
+  }
+ ],
+ "none_reason": null
+}

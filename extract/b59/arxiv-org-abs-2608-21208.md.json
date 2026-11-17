@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-21208.md",
+ "in_scope": true,
+ "summary": "A small study of whether a spec written by one agent product works when another consumes it, in an Oracle-to-PostgreSQL migration, with rewrite, compression and retrieval arms.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Spec portability across agents is directional: Gemini consuming Kiro's spec collapsed (Token F1 0.035, SQL validity 2.33%, AST similarity 0.015); the one repeated configuration matched.",
+   "quote": "Gemini consuming Kiro's spec collapsed: Token F1 0.035, SQL validity 2.33%, AST similarity 0.015. This was the only configuration repeated, and the repeat matched.",
+   "limits": "Mostly single runs, no confidence intervals or tests; tables internally odd, possibly hand-assembled.",
+   "candidates": [
+    "prompt-compression-gain-model-specific",
+    "debug-one-beat-many-samples",
+    "fewer-tools-same-model-faster",
+    "abstaining-checkers-beat-models-on-their-subset",
+    "hand-audit-automatic-matcher"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A longer spec did not give better code: Kiro's spec was about 1,597 lines and Gemini's about 193, yet the longer spec did not produce the best output.",
+   "quote": "Kiro's spec was about 1,597 lines and Gemini's about 193 lines. The longer spec did not give the best code.",
+   "limits": "Single runs; text/AST similarity metrics.",
+   "candidates": [
+    "longer-trace-not-better",
+    "weak-suites-small-and-shape-only",
+    "spec-guided-oracle-gain-capped",
+    "model-output-code-poorly-tested",
+    "step-accuracy-not-loop-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Having the consuming agent rewrite a foreign spec into its own form first recovered most loss for Gemini (F1 0.68, validity 43.6%) but hurt Copilot (validity 14.1%).",
+   "quote": "Gemini rewriting Kiro's spec into its own form first recovered most of the loss (F1 0.68, validity 43.6%). The same rewrite hurt Copilot (validity 14.1%).",
+   "limits": "Single runs; effect flips by agent.",
+   "candidates": [
+    "candidate-set-is-the-bottleneck",
+    "commitments-store-recovered-faithfulness",
+    "self-review-recovered-none",
+    "first-mistake-sticks",
+    "hidden-outcome-labels-hurt-distillation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compressing a foreign spec gave no general gain; giving agents only retrieval access to the spec won no metric but was the only strategy on both agents' Pareto fronts.",
+   "quote": "Compression gave no general gain.",
+   "limits": "Two agents, two metrics: a weak robustness claim.",
+   "candidates": [
+    "early-stop-metric-credits-useless-critic",
+    "judges-agree-direction-not-level",
+    "prompt-compression-gain-model-specific",
+    "pareto-parent-selection",
+    "benign-runs-drift-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure cross-agent spec compatibility per metric as C(i to j) = Q(agent j, spec from i) / (Q(agent j, own spec) + epsilon), reported per direction since it is asymmetric.",
+   "quote": "It is directional: C(i to j) is not equal to C(j to i).",
+   "limits": null,
+   "candidates": [
+    "early-stop-metric-credits-useless-critic",
+    "asymmetric-bandit-over-mutators",
+    "turn-metric-not-portable",
+    "pin-one-metric-definition",
+    "platform-fixes-mostly-cross-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep one structured spec as semantic blocks (rules, dependencies, decisions, open questions) and give each agent only the blocks its current object needs, selected by dependency links rather than text similarity.",
+   "quote": "Give each agent only the blocks its current object needs, picked by dependency links rather than text similarity. Untested.",
+   "limits": "Untested proposal.",
+   "candidates": [
+    "status-query-start-brief",
+    "hybrid-retrieval",
+    "parse-ladder-keyed-object",
+    "spec-first-then-mutants-verifier",
+    "overseer-evidence-ranking-rules"
+   ]
+  }
+ ],
+ "none_reason": null
+}

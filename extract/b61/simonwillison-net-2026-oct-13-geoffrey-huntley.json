@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md",
+ "in_scope": true,
+ "summary": "Quote post of Geoffrey Huntley on replacing an AGENTS.md rule with a pre-commit hook whose failure output instructs the agent.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A rule in an always-loaded instruction file drifts; deliver it instead at the moment of violation, in tool output the agent must read, only when it applies.",
+   "quote": "The instruction arrives at the moment of the violation, in tool output the agent must read, and only when it applies. The agent does not have to remember it from the start of the session.",
+   "limits": null,
+   "candidates": [
+    "cap-total-rule-words",
+    "instruction-file-drifted-after-refactor",
+    "skill-trigger-table-in-loaded-file",
+    "triage-doc-lines-after-enforcing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-commit hook scans the diff for a forbidden pattern and fails the commit with output written as a prompt telling the agent what to do instead.",
+   "quote": "On a match it fails the commit, and the failure output is a prompt telling the agent to use the diagnostics library.",
+   "limits": null,
+   "candidates": [
+    "diff-blind-to-new-files",
+    "chained-diffs-name-modifying-check",
+    "predicates-on-pre-and-post-state",
+    "known-issue-pattern-in-open-issue"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Huntley reports compliance went to ten out of ten after moving the rule into a hook; no run count, no baseline, no code.",
+   "quote": "He reports compliance went to \"ten out of ten\". There is no run count, no baseline and no code. Treat it as an anecdote.",
+   "limits": "Anecdote, no counts.",
+   "candidates": [
+    "rerun-dead-code-scan-until-clean",
+    "count-compliance-by-tool-calls",
+    "example-as-specification-losses",
+    "hook-exit-1-blocked-nothing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run linters from an agent Stop hook that exits 2 to keep the agent working on printed errors, guard the fix loop with the stop_hook_active flag, keep output short, and add a pre-commit hook as a second layer.",
+   "quote": "They run linters from a Claude Code `Stop` hook, where exit code 2 keeps the agent working on the printed errors, with a git pre-commit hook as a second layer.",
+   "limits": null,
+   "candidates": [
+    "block-stop-once-by-host-flag",
+    "host-caps-stop-continuations",
+    "network-block-held-hook-ignored",
+    "agent-facing-tool-output"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep agent-facing hooks fast and bounded: only checks that finish in seconds, not slow tests, and let the agent stop and report when it cannot fix the error.",
+   "quote": "When the agent cannot fix the error, the hook must let it stop and report.",
+   "limits": null,
+   "candidates": [
+    "block-stop-once-by-host-flag",
+    "three-check-tiers-with-revert",
+    "lint-changed-lines-only",
+    "stop-gate-fires-on-questions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A commit hook is advisory, not a guarantee, since the agent can bypass it with --no-verify.",
+   "quote": "Treating the hook as a guarantee. An agent can pass `--no-verify`.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "local-hook-is-skippable",
+    "visible-bypass",
+    "fatal-and-advisory-leak-scan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On an unparseable verdict, keep the grammar strict and send one corrective prompt with the exact required line to the same session, instead of growing a tolerant parser.",
+   "quote": "keep the grammar strict, and on a miss send one corrective prompt with the exact required line to the same reviewer session.",
+   "limits": "Unverified whether the session can be continued cheaply.",
+   "candidates": [
+    "strict-schema-cut-finder-recall",
+    "bounded-judge-retry-then-raise",
+    "closed-verdict-grammar-with-malformed-state",
+    "bounded-correction-rounds",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Add a hook only for a failure that has actually happened; each hook is code to maintain and diff regexes give false hits.",
+   "quote": "Each hook is code to maintain, and a regex over a diff gives false hits on comments and strings. Add one only for a failure that happened",
+   "limits": null,
+   "candidates": [
+    "admit-rule-into-gate-criteria",
+    "subcommand-parser-cut-false-blocks",
+    "secret-hook-blocks-mostly-false-alarms",
+    "label-each-guard-refusal"
+   ]
+  }
+ ]
+}

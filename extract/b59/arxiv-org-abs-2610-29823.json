@@ -1,0 +1,162 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-29823.md",
+ "in_scope": true,
+ "summary": "Paper (MemoryTax) comparing designed memory stores (Mem0, Zep, BM25) against coding agents searching a raw conversation file, with full cost accounting.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With a strong model (Opus 5.5), coding agents searching the raw history file beat designed memory: Pi 99%, Codex 98%, Claude Code 97%, full context 95%, Mem0 95%, BM25 90%, Zep 87%.",
+   "quote": "with Opus 5.5, Pi 99%, Codex 98%, Claude Code 97%, full context 95%, Mem0 95%, BM25 90%, Zep 87%",
+   "limits": "One LoCoMo conversation (419 turns, 152 questions), one run per cell, lenient GPT-4o-mini judge, photo-caption confound; author says search-versus-read-all stays open.",
+   "candidates": [
+    "memory-papers-skip-raw-baseline",
+    "verbatim-memory-matched-typed-pipeline",
+    "raw-rag-beat-memory-systems",
+    "experiential-memory-beat-raw-on-tau2",
+    "ablation-ladder",
+    "raw-value-summary-key",
+    "derived-knowledge-checkable-against-origin",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a weak model (GPT-4o-mini), Mem0 leads at 78% and agentic search over the raw file collapses (Codex 28%, Claude Code 29%), mostly because agents answer without opening the file.",
+   "quote": "With GPT-4o-mini, Mem0 leads (78%) and the agents collapse (Codex 28%, Claude Code 29%), mostly because they answer without opening the file.",
+   "limits": "One conversation, one run per cell.",
+   "candidates": [
+    "location-answers-helped-weak-models",
+    "memory-strategy-ranking-flips-by-model",
+    "exploration-share-as-context-measure",
+    "give-the-located-target",
+    "scaffolding-expires-with-the-model",
+    "cost-beside-accuracy",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Memory tax: Mem0's build alone cost more than a whole full-context rollout ($25.88 vs $17.84 on Opus) and pays back only after 372 to 596 questions on the same history.",
+   "quote": "Mem0's build alone costs more than a whole full-context rollout ($25.88 vs $17.84 on Opus). It pays back only after 372 to 596 questions on the same history.",
+   "limits": "Single conversation; list prices, no cache discounts in agent cost.",
+   "candidates": [
+    "memory-trades-accuracy-for-cost",
+    "learned-context-pays-after-six-tasks",
+    "rag-ties-full-context",
+    "history-reread-dominates-cost",
+    "keep-loaded-context-small",
+    "learn-the-context-policy",
+    "append-only-memory",
+    "memory-index-retrieve-read"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Writer caps reader: a Zep store written by GPT-4o-mini scores 43-45% for every reader, one written by Opus 66-87%; a strong reader cannot recover what a weak writer dropped.",
+   "quote": "A Zep store written by GPT-4o-mini scores 43-45% for every reader; one written by Opus scores 66-87%. A strong reader cannot recover what a weak writer dropped.",
+   "limits": "One conversation, one run per cell.",
+   "candidates": [
+    "rubric-writer-over-judge-strength",
+    "cross-model-memory-dropped-more",
+    "checked-facts-ledger-not-summary",
+    "judge-criteria-over-judge-model",
+    "select-changes-with-the-deployed-agent",
+    "write-provenance-gate",
+    "derive-from-raw-not-prior-summaries",
+    "evaluate-memory-over-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pi on Opus scored 99% for $6.95 per rollout, reading about 10,000 input tokens per question against 28,900 for full context.",
+   "quote": "Pi on Opus scores 99% for $6.95 per rollout, reading about 10,000 input tokens per question against 28,900 for full context.",
+   "limits": "One conversation, one run per cell.",
+   "candidates": [
+    "full-rewrite-context-collapsed",
+    "ranked-search-shifted-calls-to-reads",
+    "memory-trades-accuracy-for-cost",
+    "rag-ties-full-context",
+    "append-only-memory",
+    "judge-part-changes-by-whole-run",
+    "keep-loaded-context-small",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Confound: six of Pi's seven wins over full context came from photo turns whose captions memory methods lacked; on the 88 non-photo questions Pi scored 100% and others 99%.",
+   "quote": "Six of Pi's seven wins over full context come from photo turns. On the 88 non-photo questions, Pi 100%, others 99%. The author concedes the search-versus-read-all question stays open.",
+   "limits": "Limits the agent-search advantage; author concedes the question stays open.",
+   "candidates": [
+    "joint-cost-search-cuts-cost",
+    "code-picks-sites-model-fills",
+    "agentic-hybrid-skill-search",
+    "length-matched-placebo-text",
+    "cost-beside-accuracy",
+    "deterministic-baseline-first",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Price the build of any precomputed context element (summaries, memory stores) together with the rollouts, and state the break-even number of uses.",
+   "quote": "price the build of any context element (summaries, memory stores) together with the rollout, and state the break-even count.",
+   "limits": null,
+   "candidates": [
+    "flag-tokens-at-zero-cost",
+    "cache-credited-input",
+    "geometric-mean-cost-ratio",
+    "trajectory-rewritten-every-step",
+    "check-the-scoring-instrument",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before scoring a provided context element, log whether the agent actually read it; an element never read scores as absent.",
+   "quote": "Log whether the agent read the context file it was given, before scoring the gene. A gene that is never read scores as absent.",
+   "limits": "Note's inference, not tested.",
+   "candidates": [
+    "probe-text-then-check-behaviour",
+    "map-then-reuse-audit",
+    "absent-available-told-arms",
+    "log-compaction-per-run",
+    "separate-retrieval-from-use",
+    "build-on-what-the-workspace-holds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolated eval harness: fresh container per task holding only the needed file, egress limited to the model endpoint via a proxy on the docker bridge, fresh key per run, turn and time caps.",
+   "quote": "Fresh container per task, workspace holding only the needed file, egress limited to one model endpoint via a proxy on the docker bridge, fresh key per run",
+   "limits": null,
+   "candidates": [
+    "flip-only-the-skill",
+    "effort-raises-answer-lookup",
+    "carry-only-workspace-between-checkpoints",
+    "paired-with-without-aid-arms",
+    "ablation-ladder",
+    "bound-eval-sandbox-by-information",
+    "consolidate-tools-by-task"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Deleting failed or answerless trials and rerunning them hides failure rates; count failed runs in the score.",
+   "quote": "deleting failed trials and rerunning hides failure rates. na-na should count failed runs.",
+   "limits": null,
+   "candidates": [
+    "group-failures-by-first-line",
+    "failure-history-mostly-flakes",
+    "rate-filter-hid-test-state-changes",
+    "few-run-rankings-flipped",
+    "error-analysis-before-evaluators",
+    "small-gaps-need-intervals",
+    "exceptions-retire-by-check",
+    "zero-count-bounds-the-rate",
+    "report-repeat-success"
+   ]
+  }
+ ],
+ "none_reason": null
+}

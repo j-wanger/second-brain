@@ -1,0 +1,129 @@
+{
+ "source": "notes/items/gh-othmanadi-planning-with-files.md",
+ "in_scope": true,
+ "summary": "A repo study of planning-with-files, a skill that keeps agent working state in three markdown files and re-injects them via lifecycle hooks.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Keep working state in plan, findings and progress files and have hooks re-inject them into context every turn and after compaction, so the agent need not decide to read them.",
+   "quote": "use hooks so the files return to context without the agent deciding to read them",
+   "limits": null,
+   "candidates": [
+    "rules-reinjected-after-compaction-and-spawn",
+    "persist-state-before-context-loss",
+    "cadence-diff-reviewer",
+    "reinject-rules-by-context-depth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject a bounded view of the plan (first lines of plan, last lines of progress); a smart mode sends goal, next step and the whole active phase because head-N misses the active phase in long plans.",
+   "quote": "An opt-in smart mode sends Goal, Next Step, Current Phase, the whole in-progress phase and the last three decisions, since head-N misses the active phase in long plans.",
+   "limits": null,
+   "candidates": [
+    "plan-sanity-gate-polished-false-premises",
+    "compaction-summary-fixed-headings",
+    "harness-writes-progress-block",
+    "reprompt-objective-at-idle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skip re-injecting the pre-tool plan view when it has not changed this session, to save per-call tokens.",
+   "quote": "Since v3.24 the pre-tool view is skipped when it has not changed this session.",
+   "limits": null,
+   "candidates": [
+    "mid-run-correction-small-gains",
+    "cap-output-with-removed-count",
+    "standing-order-safeguards",
+    "existing-tool-precedent-at-plan-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stop-blocking hook blocks again only if a progress ledger grew since the last block and a persisted block counter is under 20; otherwise it allows the stop, avoiding endless blocking.",
+   "quote": "a persisted block counter is under 20, and the run ledger grew since the last block",
+   "limits": null,
+   "candidates": [
+    "stop-hook-gate-with-release",
+    "block-stop-once-by-host-flag",
+    "lenient-in-strict-out-hook",
+    "stop-block-for-hand-off"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Resume after a kill at half done: stage-2 turns were 5.0 with the skill, 8.3 with a one-paragraph keep-state-in-notes instruction, 13.3 native, three trials per arm.",
+   "quote": "Stage-2 turns: pwf 5.0, a one-paragraph \"keep state in ./notes/\" instruction 8.3, native 13.3, three trials per arm.",
+   "limits": "Author-run; the 5.0 included transcript replay no longer default; file-only path not re-measured; raw runs unpublished, unverified.",
+   "candidates": [
+    "fixture-grounded-setup",
+    "done-versus-accepted-phases",
+    "keep-core-rules-move-the-rest",
+    "post-compaction-state-reinjection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A one-paragraph state-file instruction engaged in 8 of 8 unforced runs, while the heavier skill engaged in 5 of 8.",
+   "quote": "The one-paragraph arm engaged in 8 of 8 unforced runs; pwf engaged in 5 of 8.",
+   "limits": "Author-run, raw runs not published, unverified.",
+   "candidates": [
+    "fixture-grounded-setup",
+    "typed-moves-kept-retention",
+    "heavier-frameworks-double-tokens",
+    "stale-line-drove-dead-path-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Eval tests that check the skill's own output file headings only measure the skill obeying itself, not task benefit.",
+   "quote": "Tests 1 to 3 check the files' headings, so they measure the skill obeying itself.",
+   "limits": null,
+   "candidates": [
+    "reporter-writes-structured-results",
+    "hand-off-accepted-on-shape-alone",
+    "before-after-none-skill-eval",
+    "canary-isolation-calibration",
+    "own-unchecked-output-compounds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Despite about 28,000 lines of tests, hooks failed silently: a Stop hook never fired on macOS or Linux, a nudge went to the user not the model, and timeouts dropped the plan silently.",
+   "quote": "That weight did not stop silent failures, per their changelog. The Stop hook never fired on macOS or Linux (v3.8.0). The progress nudge went to the user, never the model (v3.16.0).",
+   "limits": "From the project's changelog.",
+   "candidates": [
+    "hook-cost-per-firing",
+    "retry-flag-never-set",
+    "unexecutable-hooks-went-unseen",
+    "hook-exit-1-blocked-nothing"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "One end-to-end check that hook-injected text actually reached the model beats many unit tests of the hook scripts.",
+   "quote": "Lesson: one end-to-end check that the hook text reached the model beats many unit tests.",
+   "limits": null,
+   "candidates": [
+    "exposure-proof-before-adoption",
+    "hook-messages-never-reached-model",
+    "three-check-tiers-with-revert",
+    "text-guard-routed-by-scripts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Per-tool-call plan injection costs about 90 tokens per tool call plus 330 per turn; the authors dropped it in autonomous mode.",
+   "quote": "Per-tool injection by default: about 90 tokens per tool call plus 330 per turn. They dropped it themselves in autonomous mode.",
+   "limits": null,
+   "candidates": [
+    "preamble-times-steps-sets-bill",
+    "pause-on-no-progress-counts",
+    "tokens-track-turns",
+    "plan-switching-at-equal-attempts"
+   ]
+  }
+ ],
+ "none_reason": null
+}

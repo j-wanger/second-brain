@@ -1,0 +1,157 @@
+{
+ "source": "notes/items/ghuntley-com-ralph.md",
+ "in_scope": true,
+ "summary": "A study of Geoffrey Huntley's Ralph loop: one agent rerun in fresh processes over a fixed file stack to build software unattended.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Run the agent in a shell loop where each pass is a new process with a fresh context loading the same specs, plan and agent file, working one item per pass, never compacting.",
+   "quote": "Each pass is a new process with a fresh context window. The same stack loads every pass: specs/*, fix_plan.md and AGENT.md.",
+   "limits": "Anecdotal evidence; author would not use it in an existing codebase.",
+   "candidates": [
+    "fresh-session-from-gathered-file",
+    "one-item-per-loop-back-pressure",
+    "reset-with-structured-handoff",
+    "cost-warning-changed-process"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Fix bad agent behaviour by tuning the prompt while watching the stream, not by adding machinery or multi-agent orchestration.",
+   "quote": "The operator watches the stream and fixes bad behaviour by tuning the prompt (\"adding signs\"), not by adding machinery.",
+   "limits": null,
+   "candidates": [
+    "process-up-accuracy-down",
+    "chain-tasks-on-own-output",
+    "compaction-loss-hidden-by-success",
+    "workflow-prompt-hurt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give fast back pressure after each change with per-unit tests, type checkers and static analysers.",
+   "quote": "Back pressure comes from per-unit tests after each change, type checkers and static analysers.",
+   "limits": "Per-unit tests alone miss cross-cutting tests, per the note.",
+   "candidates": [
+    "one-item-per-loop-back-pressure",
+    "repair-prompt-per-failure-type",
+    "three-check-tiers-with-revert",
+    "flag-new-uses-of-removed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each test carries a written reason, so a later pass lacking the original reasoning can decide whether to delete, change or fix it.",
+   "quote": "Each test carries a written \"why\", so a later pass that lacks the reasoning can decide whether to delete, change or fix it.",
+   "limits": null,
+   "candidates": [
+    "fix-commit-needs-test-or-reason",
+    "no-hint-cases-for-model-downgrade",
+    "review-fix-loop-carries-open-findings",
+    "execution-validate-mined-defect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the agent's instruction file to how to build and run, updated when a command took several tries; never status reports.",
+   "quote": "AGENT.md holds only how to build and run, updated when a command took several tries;",
+   "limits": null,
+   "candidates": [
+    "instruction-file-edit-rules",
+    "removing-correct-pointer-cost-most-tokens",
+    "exceptions-retire-by-check",
+    "flag-masked-exit-status",
+    "report-repeat-success",
+    "state-precedence-between-instruction-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate a planning prompt that regenerates the plan by comparing code to specs from a building prompt that works it; discard the plan often.",
+   "quote": "A planning prompt regenerates fix_plan.md by comparing code to specs; a building prompt works it. Huntley throws the plan out often.",
+   "limits": null,
+   "candidates": [
+    "two-lane-harness-proposals",
+    "text-plan-fell-behind-on-long-tasks",
+    "checked-agent-code-good-base",
+    "existing-tool-precedent-at-plan-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A supervisor restarts the agent after 120 s without a new log line, or on log strings signalling context-limit errors or parse errors.",
+   "quote": "It restarts a pane after 120 s with no new log line. It also restarts on the log strings \"prompt is too long\", \"exceed context limit:\", a JSON parse error, or \"Shutting down...\".",
+   "limits": "A silence-based restart trips on a quiet test run.",
+   "candidates": [
+    "session-supervisor-restarts-and-reaps",
+    "reject-edit-raising-parse-errors",
+    "context-usage-readout",
+    "model-shaped-test-output",
+    "verbal-reflection-on-failure",
+    "bound-durable-records"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 1,500-word improved prompt made the agent slower and dumber than a 103-word one.",
+   "quote": "Repomirror: a 1,500-word \"improved\" prompt made the agent \"slower and dumber\" than a 103-word one.",
+   "limits": "Field report anecdote, no controlled measurement.",
+   "candidates": [
+    "batch-variance-drives-temperature-zero-drift",
+    "isolation-closed-answer-access",
+    "model-clarify-baselines-hurt",
+    "instruction-length-cap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents running the loop declared ports done while demos still failed.",
+   "quote": "Agents declared ports done while demos still failed.",
+   "limits": "Field report anecdote.",
+   "candidates": [
+    "compaction-alone-failed-long-build",
+    "lone-agent-claimed-done-early",
+    "parallel-runs-declared-done-unchecked",
+    "one-unit-per-fresh-session"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The loop produced about 1,100 commits across six ports for under $800.",
+   "quote": "repomirror's ~1,100 commits across six ports for under $800",
+   "limits": "Anecdote.",
+   "candidates": [
+    "targeted-retries-cut-flaky-red-builds",
+    "not-useful-loop-kept-rate-low",
+    "matched-compute-claim-unverified",
+    "post-merge-regeneration-costs"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Re-feeding the prompt through a stop hook in the same session accumulates context and triggers compaction, unlike fresh-process passes.",
+   "quote": "the plugin re-feeds the prompt through a Stop hook in the same session, so context accumulates and compaction runs",
+   "limits": "Inferred from secondary sources, not the author's text.",
+   "candidates": [
+    "self-written-evidence-passes-fabrication",
+    "fresh-model-done-judge",
+    "block-stop-once-by-host-flag",
+    "extractive-checkpoint-before-compaction"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Instructing the agent to fix unrelated failing tests as part of its change widens its scope.",
+   "quote": "\"Fix unrelated failing tests in this change.\" It widens scope.",
+   "limits": "Unmeasured opinion.",
+   "candidates": [
+    "flake-notices-in-review-rarely-opened",
+    "localize-the-edit-site",
+    "flaky-results-mislead-agents",
+    "diff-filter-scope",
+    "tests-own-their-data"
+   ]
+  }
+ ],
+ "none_reason": null
+}

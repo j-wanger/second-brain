@@ -1,0 +1,93 @@
+{
+ "source": "notes/items/arxiv-org-abs-2510-21614.md",
+ "in_scope": true,
+ "summary": "A study of the Huxley-Godel Machine paper and code: self-improving coding agents whose parents are chosen by pooled descendant (clade) results.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An agent's own benchmark score is a weak predictor of how good its self-modified descendants will be; choose which agent to modify by its lineage's results.",
+   "quote": "The authors argue that score is a weak guide to how good an agent's descendants will be. They call this the metaproductivity-performance mismatch.",
+   "limits": null,
+   "candidates": [
+    "self-edit-removed-grader-markers",
+    "select-changes-with-the-deployed-agent",
+    "score-test-on-patch-panel",
+    "skill-judge-failed-own-format"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Estimate a node's clade value by pooling all 0/1 task results of the node and its descendants, then pick the parent to expand by Thompson sampling over Beta(1+successes, 1+failures).",
+   "quote": "Thompson sampling over Beta(1+successes, 1+failures) built from the pooled clade results.",
+   "limits": "Pooling weights a clade by eval volume, so heavily evaluated lineages dominate.",
+   "candidates": [
+    "beta-interval-per-rate",
+    "pass-hat-k-estimator",
+    "uniform-plus-softmax-parent-pick",
+    "derived-value-loses-estimate-label",
+    "small-n-needs-exact-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate one task at a time, choosing which agent gets the next task by Thompson sampling over its own results, so weak agents stop getting tasks early.",
+   "quote": "Weak agents stop getting tasks early, with no fixed per-agent eval batch.",
+   "limits": "Breaks paired designs where all arms must see the same tasks.",
+   "candidates": [
+    "weighted-parents-and-bandit-beat-greedy",
+    "tool-eval-on-realistic-multistep-tasks",
+    "handover-transcript-since-compaction",
+    "prompt-makes-asking-expected"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Expand the tree when n_task_evals ** 0.6 >= number of nodes, otherwise evaluate, so the tree grows sublinearly with evaluation budget.",
+   "quote": "Expand when `n_task_evals ** 0.6 >= number of nodes`. Otherwise evaluate.",
+   "limits": null,
+   "candidates": [
+    "hunk-to-enclosing-function-context",
+    "per-test-hang-watchdog",
+    "neutral-eval-workspace-path",
+    "bootstrap-budget-curves"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Estimated clade metaproductivity correlated with empirical at 0.51 to 0.87, against 0.27 to 0.44 for baseline selection signals.",
+   "quote": "Estimated CMP correlated with empirical CMP at 0.51 to 0.87, against 0.27 to 0.44 for the baselines (Table 1).",
+   "limits": "Single runs.",
+   "candidates": [
+    "author-difficulty-moderate",
+    "rubric-selection-beat-agent-tests",
+    "signals-seen-alike-acted-on-unlike",
+    "always-loaded-token-budget"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With 800 evals, SWE-bench Verified-60: HGM 56.7% in 517 hours, DGM 53.3% in 1231 hours, SICA 50.0%; Polyglot 30.5% vs 27.1% vs 25.4%; 2.4x to 6.9x faster.",
+   "quote": "SWE-bench Verified-60: HGM 56.7% in 517 hours, DGM 53.3% in 1231 hours, SICA 50.0%.",
+   "limits": "Single runs, no confidence intervals, possible benchmark overfitting, about $5,000 total.",
+   "candidates": [
+    "archive-beats-greedy-search",
+    "comparative-diagnosis-beat-single-failure",
+    "self-edited-scaffold-reported-gain",
+    "dgm-best-agent-did-not-beat-start"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Create a child by picking a parent's failed task or fixed theme, having a diagnose model write a problem statement, then letting the parent edit its own code.",
+   "quote": "A diagnose model writes a problem statement, and the parent then edits its own code.",
+   "limits": null,
+   "candidates": [
+    "self-routed-effort-matched-random",
+    "fresh-start-at-decay-point",
+    "search-replace-beat-unified-diff",
+    "blind-reimplementation-check"
+   ]
+  }
+ ],
+ "none_reason": null
+}

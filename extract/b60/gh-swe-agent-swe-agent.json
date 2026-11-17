@@ -1,0 +1,183 @@
+{
+ "source": "notes/items/gh-swe-agent-swe-agent.md",
+ "in_scope": true,
+ "summary": "Study of SWE-agent's agent-computer interface: model-designed tools, history elision and staged submit, with paper ablations on SWE-bench Lite.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An agent's failures come largely from its interface, not only the model; design tools and observations for the model rather than reusing human shell tools.",
+   "quote": "The authors argued that an LM agent's failures come largely from its interface, not only from the model.",
+   "limits": null,
+   "candidates": [
+    "aci-beat-shell-only",
+    "validate-tool-args-return-errors",
+    "tool-interface-is-context",
+    "haskell-agent-libraries-below-none",
+    "tester-without-interface-contract-failed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-bench Lite with GPT-4 Turbo, removing lint-on-edit dropped resolve rate from 18.0% to 15.0, and removing the edit tool dropped it to 10.3.",
+   "quote": "base 18.0%): edit without linting 15.0; no edit tool 10.3",
+   "limits": "Single runs on 300 instances; differences are 5 to 23 instances with no significance test; 2024 model.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "lint-feedback-hurt-open-models",
+    "rules-as-checks-beat-missable-prose",
+    "one-shot-lint-block",
+    "guard-check-config-edits",
+    "tell-agent-checks-run-automatically"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Iterative search scored 12.0, worse than no search tool at 15.7, against 18.0 for summarized search: a bad tool can cost more than a missing one.",
+   "quote": "iterative search 12.0, which is worse than no search tool at 15.7",
+   "limits": "Single runs on 300 instances, no significance test, GPT-4 Turbo.",
+   "candidates": [
+    "tool-interface-is-context",
+    "six-hundred-skills-hurt-agents",
+    "haskell-agent-libraries-below-none",
+    "aci-beat-shell-only",
+    "agents-rarely-ask-unprompted",
+    "judge-without-agent-prose-missed-less"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "File view window of 100 lines (18.0) beat a 30-line window (14.3) and the full file (12.7).",
+   "quote": "a 30-line window 14.3 and the full file 12.7 against 100 lines",
+   "limits": "Single runs on 300 instances, no significance test, GPT-4 Turbo.",
+   "candidates": [
+    "file-window-size-ablation",
+    "library-as-time-series-eval",
+    "viewer-returns-line-ranges",
+    "filtered-view-missed-relevant-lines",
+    "size-budget-tests-ratchet-down"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Keeping only the last 5 observations (18.0) beat full history (15.0); removing the demonstration gave 16.3.",
+   "quote": "full history 15.0 against the last 5 observations; no demonstration 16.3.",
+   "limits": "Single runs; elision breaks prompt caching; long-context models may not need it.",
+   "candidates": [
+    "collapse-old-observations",
+    "harness-run-profiler-beat-prompt",
+    "check-run-against-own-observations",
+    "last-five-observations-beat-full-history",
+    "matched-frozen-agent-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lint-guarded edit: lint before and after, keep only new errors; on a new error revert the edit and show the would-be window, the original, and a do-not-repeat line.",
+   "quote": "On a new error it reverts the edit and shows the window as it would have looked, the original window, and the line \"DO NOT re-run the same failed edit command.\"",
+   "limits": null,
+   "candidates": [
+    "lint-feedback-hurt-open-models",
+    "three-check-tiers-with-revert",
+    "flaky-results-mislead-agents",
+    "judge-error-becomes-block",
+    "revert-edit-on-suite-drop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Staged submit: the first submit prints a review checklist with the full diff; only a second call emits the patch.",
+   "quote": "The first `submit` does not submit. It prints a review checklist with the full diff embedded",
+   "limits": null,
+   "candidates": [
+    "probe-backed-critic",
+    "review-turn-at-submit",
+    "done-versus-accepted-phases",
+    "pre-action-checklist",
+    "chained-diffs-name-modifying-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Windowed file viewer shows a fixed window with path, total lines, omitted counts and line numbers; a state command injects open file and working directory after every action.",
+   "quote": "A `state_command` (`_state`) runs after every action and injects the open file and working directory into the next observation.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "exact-model-input-per-step",
+    "ground-dates-record-old-and-new",
+    "rules-reinjected-after-compaction-and-spawn",
+    "snapshot-before-destructive-action",
+    "async-observer-injects-guidance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace all but the last n observations with an omitted-lines stub, never removing the first observation; tags can force keep or remove.",
+   "quote": "It never removes the first observation.",
+   "limits": "Elision breaks prompt caching; modern long-context models often do not need it.",
+   "candidates": [
+    "threshold-triggered-compression",
+    "context-management-lost-to-raw-once",
+    "truncate-old-output-with-rerun-marker",
+    "masking-matched-summary-at-lower-cost",
+    "collapse-old-observations"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a malformed action, blocklisted command or syntax error, re-ask with an error template up to 3 times and drop the failed turns from history.",
+   "quote": "Those failed turns are dropped from the history.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "retry-barely-flaky-to-keep-label-honest",
+    "search-replace-blocks-code-builds-diff",
+    "masking-window-per-scaffold",
+    "collapse-old-observations",
+    "recoveries-split-by-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Set environment variables that disable pagers and progress bars so observations do not flood with noise.",
+   "quote": "env variables that kill pagers and progress bars stop observations from flooding with noise.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "no-unbounded-waits-unattended",
+    "mutate-instruction-files",
+    "checkpoint-at-milestones",
+    "shell-grammar-classifies-commands",
+    "checklist-before-oracle-call"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The authors moved to a bash-only agent of about 100 lines that they say matches the full interface's performance: scaffolding that helped 2024 models may not earn its keep now.",
+   "quote": "a bash-only agent of about 100 lines that the authors say matches SWE-agent's performance.",
+   "limits": "Authors' claim; not re-measured in the note.",
+   "candidates": [
+    "headroom-check-before-power-run",
+    "validate-target-before-agent-work",
+    "fix-backlog-before-blocking",
+    "done-judge-reason-is-next-instruction",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Run several attempts and have an LM chooser or reviewer pick or score one.",
+   "quote": "It runs several attempts and has an LM preselector or chooser pick one, or a reviewer score them.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "rubric-selection-beat-agent-tests",
+    "record-only-passing-attempts",
+    "harness-gains-transfer-across-models",
+    "early-stop-metric-credits-useless-critic",
+    "many-comparisons-inflate-the-best"
+   ]
+  }
+ ],
+ "none_reason": null
+}

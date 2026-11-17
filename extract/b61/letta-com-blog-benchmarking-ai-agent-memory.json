@@ -1,0 +1,109 @@
+{
+ "source": "notes/items/letta-com-blog-benchmarking-ai-agent-memory.md",
+ "in_scope": true,
+ "summary": "Study of Letta's vendor blog post claiming an agent with file tools beats specialised memory stores on LoCoMo, checked against its committed benchmark code.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "GPT-4o mini with file tools and minimal prompt tuning scored 74.0% on LoCoMo, above Mem0's reported best (graph variant) of 68.5%.",
+   "quote": "The post says GPT-4o mini, with file tools and minimal prompt tuning, scored 74.0% on LoCoMo. Mem0's own reported best, its graph variant, scored 68.5%.",
+   "limits": "Post and code disagree on tools (code uses semantic file search, not grep); Mem0 number from Mem0's paper, setup unstated; adversarial questions excluded; LLM judge accepts hedged answers; one run, no variance; vendor dispute.",
+   "candidates": [
+    "memory-can-raise-task-outcomes",
+    "small-gaps-need-intervals",
+    "failure-memory-cured-inaction",
+    "compound-terms-as-phrases",
+    "answer-prompt-beat-memory-system",
+    "feature-off-and-outside-baseline-arms",
+    "hardened-container-flags"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Memory quality depends mostly on how well the agent uses its tools and manages its context, much less on the retrieval backend (graph or vector).",
+   "quote": "memory quality depends on how well the agent uses its tools and manages its context, and much less on the retrieval backend, whether graph or vector.",
+   "limits": "Evidence weak: one run, post/code mismatch, vendor dispute.",
+   "candidates": [
+    "memory-index-retrieve-read",
+    "reading-is-a-stage",
+    "experiential-memory-beat-raw-on-tau2",
+    "matched-frozen-agent-baseline",
+    "validated-use-renews-memory",
+    "retrieval-fixture",
+    "memory-trades-accuracy-for-cost"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An iterative loop where the agent writes its own queries and chooses how many to run beats single-shot retrieval.",
+   "quote": "what the post really shows is that an iterative, agent-written query loop beats single-shot retrieval.",
+   "limits": "Inferred by the note author; not separately measured.",
+   "candidates": [
+    "learn-the-context-policy",
+    "one-shot-self-skills-barely-beat-none",
+    "retrieval-fixture",
+    "summarized-search-ablation",
+    "distilled-lessons-below-no-memory",
+    "agentic-hybrid-skill-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce tool-call order with deterministic tool rules: the first call must be search, the agent may keep searching, and the run ends only through an answer tool.",
+   "quote": "tool rules force the first call to be `search_files` (InitToolRule). The agent may keep searching (ContinueToolRule), and the run ends when it calls `answer_question` (TerminalToolRule).",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "tool-interface-is-context",
+    "cadence-diff-reviewer",
+    "grading-cascade",
+    "model-call-on-search-stall",
+    "ranked-search-shifted-calls-to-reads",
+    "staged-tool-state-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store memory one file per conversation session with the session timestamp in the file name, so the agent can resolve relative dates and recency with no metadata store.",
+   "quote": "`_chunk_by_session_with_timestamp` writes one file per conversation session, and each file name carries the session timestamp.",
+   "limits": null,
+   "candidates": [
+    "memory-fit-for-use",
+    "ground-dates-record-old-and-new",
+    "resolve-named-paths-suggest-renames",
+    "memory-null-within-run-spread",
+    "drop-stale-before-exposure",
+    "log-all-and-mine-for-repeats"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The published claim did not match the committed run: the post names four file tools (incl. grep) but the code gives only semantic search and answer tools; grading counts hedged answers containing the gold as correct and drops adversarial questions.",
+   "quote": "Hedged answers count as correct when they contain the gold answer.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "record-harness-version",
+    "more-code-solves-more",
+    "private-or-post-cutoff-tasks",
+    "schema-parsing-beat-native-calls-vendor",
+    "published-scores-above-reruns",
+    "cross-model-review-near-chance"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Per-benchmark prompt rules (such as date arithmetic for one dataset) overfit that benchmark and contaminate a comparison if left unlabelled.",
+   "quote": "That is overfitting to one benchmark, and it would contaminate a gene comparison if it went in unlabelled.",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "reflect-on-train-select-on-val",
+    "judge-fork-gain-confounded",
+    "retained-proposals-task-specific",
+    "evolved-harness-named-benchmark-tasks",
+    "benchmarks-without-holdout"
+   ]
+  }
+ ]
+}

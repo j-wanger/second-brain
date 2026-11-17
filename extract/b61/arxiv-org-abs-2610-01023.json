@@ -1,0 +1,175 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-01023.md",
+ "in_scope": true,
+ "summary": "Paper note on what evidence lets weak LLM reviewers audit strong coding agents' patches, with a deployable test-generation cascade.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Coding agents fail mostly by omission: 76 of 101 defects in 154 GPT-5.4 SWE-bench traces were a missing branch or check.",
+   "quote": "Coding agents mostly fail by omission: a missing branch or check (76 of 101 defects in 154 GPT-5.4 SWE-bench traces).",
+   "limits": null,
+   "candidates": [
+    "coordination-failure-causes",
+    "concurrent-run-failure-classes",
+    "not-applicable-outside-denominator",
+    "unchecked-parallel-agents-amplify-errors"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Patch-only review by weak models accepts almost everything; the 8B reviewer accepted 9/9 omission defects.",
+   "quote": "patch-only review accepts almost everything (8B accepts 9/9 omissions).",
+   "limits": null,
+   "candidates": [
+    "only-the-running-reviewer-discriminated",
+    "accept-review-reject-policy",
+    "reviewer-proposals-limited-not-search",
+    "done-versus-accepted-phases"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Structured but unchecked evidence (hunks, coverage, risk notes, LLM missing-item lists) raised catch and false rejection together: GPT-4.1 catch 0.91, over-rejection 0.86.",
+   "quote": "Structured evidence raises catch and false rejection together (GPT-4.1: catch 0.91, over-rejection 0.86 on design).",
+   "limits": null,
+   "candidates": [
+    "constraint-evidence-raised-step-accuracy",
+    "withheld-hunk-flags-mostly-false",
+    "skill-judge-failed-own-format",
+    "solver-refinement-trades-error-types"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Give a reviewer grounded evidence (checks the pipeline itself ran) rather than agent testimony or unchecked structured notes; testimony and unchecked notes raise false rejection.",
+   "quote": "Evidence classes (Sec. 3): testimony (agent summary, trace, in-trace test output); structured but unchecked (changed hunks, requirement coverage, heuristic risk notes, LLM \"what is missing\" items); grounded (a check the pipeline itself ran).",
+   "limits": null,
+   "candidates": [
+    "author-narrative-after-own-trace",
+    "graded-fallback-output-cap",
+    "diff-ships-with-run-evidence",
+    "retrieval-gate-named-rejections"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With official test results in two fixed lines, five of six reviewers improved both catch and over-rejection; two got all 122 held-out traces right.",
+   "quote": "With official test results in two fixed lines (\"FAIL_TO_PASS execution passed...\"), five of six reviewers improve both rates; two get all 122 held-out traces right.",
+   "limits": "Close to circular: reviewer is shown the official result and told to reject on failure; shows reading a decisive signal, not finding one.",
+   "candidates": [
+    "borrowed-numbers-failed-recheck",
+    "passing-patches-kept-code-to-delete",
+    "review-only-the-anomalies",
+    "vary-only-the-topology"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Empty-section control: keep the brief's section headings but empty their content, to show that content rather than format drives a gain.",
+   "quote": "An empty-section control shows content, not format, drives gains.",
+   "limits": null,
+   "candidates": [
+    "derive-variant-then-unit-diff",
+    "hand-off-accepted-on-shape-alone",
+    "instruction-only-control-arm",
+    "count-form-failures-apart"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reviewer model size did not predict review quality: Qwen3-235B caught 0.28 on unchecked evidence, below the 8B model's 0.70.",
+   "quote": "Size does not predict quality (Qwen3-235B caught 0.28 on unchecked evidence, below 8B's 0.70).",
+   "limits": null,
+   "candidates": [
+    "longer-trace-not-better",
+    "batch-variance-drives-temperature-zero-drift",
+    "reviewer-with-execution-fewer-false-alarms",
+    "verifier-gain-from-context-not-provider"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Residual reviewer errors are reading errors: rationale says tests failed while cited line says passed; Qwen-2.5-72B did this in 173 of 198 over-rejections despite a prompt saying execution evidence is decisive.",
+   "quote": "Qwen-2.5-72B did this in 173 of 198 audited over-rejections, despite a prompt telling it execution evidence is decisive.",
+   "limits": null,
+   "candidates": [
+    "decisive-errors-mostly-epistemic",
+    "quote-near-cited-line",
+    "failed-notice-did-nothing",
+    "ach-mutant-funnel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cascade: reject empty diffs, reject static errors only if the patch caused them, generate a test kept only if it fails on the unpatched repo for a behavioral reason, then send the rest to a cheap reviewer that may abstain.",
+   "quote": "Stage 2 generates a test, keeps it only if it fails on the unpatched repo for a behavioral reason, then rejects if it still fails on the patch.",
+   "limits": null,
+   "candidates": [
+    "deterministic-parse-cascade",
+    "execution-validated-task",
+    "dynamic-repair-feedback",
+    "submission-checks-as-tool-output"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The cascade held out: coverage 0.89, catch 0.76, over-rejection 0.66; a failing kept test rejects with precision 0.82, a passing one accepts with precision 0.30; the reviewer stage caused 19 of 21 false rejections.",
+   "quote": "Held-out results: coverage 0.89, catch 0.76, over-rejection 0.66. A failing kept test rejects with precision 0.82; a passing one accepts with precision 0.30. The reviewer stage caused 19 of 21 false rejections.",
+   "limits": "The cascade's 0.66 over-rejection is not deployable; reviewers 8B to GPT-4.1 on Python SWE-bench.",
+   "candidates": [
+    "stronger-verifier-over-rejects",
+    "training-on-blind-rejects-collapsed",
+    "validation-pass-rejected-half-of-candidates",
+    "contract-filter-on-generated-inputs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One unrelated execution error in the evidence made the reviewer reject 4 of 5 correct patches.",
+   "quote": "One unrelated execution error made the reviewer reject 4 of 5 correct patches.",
+   "limits": null,
+   "candidates": [
+    "divergence-types",
+    "show-fix-only-after-checks-pass",
+    "post-cutoff-passes-mostly-wrong",
+    "self-review-recovered-none"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Attribute a test failure before a reviewer sees it: count a red test only if it fails on the change and passes on the base commit.",
+   "quote": "A red test enters a brief or blocks a land only if it fails on the tip and passes on the lane's base.",
+   "limits": "Inferred by the note author, not tested by the paper.",
+   "candidates": [
+    "test-admission-gate",
+    "red-twice-same-commit-label",
+    "classify-deleted-test-on-parent",
+    "fixed-note-per-non-evidence-outcome"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM probe generation was bottlenecked by test quality; harness repair moved decisions only from 13 to 16 of 32.",
+   "quote": "Test quality was the bottleneck, and harness repair moved decisions only from 13 to 16 of 32.",
+   "limits": null,
+   "candidates": [
+    "weak-tester-hurts",
+    "step-accuracy-not-loop-success",
+    "no-test-runs-barely-moved-resolve",
+    "pareto-search-raised-quality-cut-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require each verdict to cite evidence, then check deterministically that each citation is a verbatim line of the brief and flag a rejection that cites only passing lines.",
+   "quote": "Each citation must be a verbatim line from the brief, and a SEND-BACK citing only passing lines gets flagged.",
+   "limits": "Inferred, not tested by the paper.",
+   "candidates": [
+    "quote-bound-judgment",
+    "planted-defects-cite-real-failures",
+    "quote-near-cited-line",
+    "cite-new-file-lines-only"
+   ]
+  }
+ ]
+}

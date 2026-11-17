@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/openai-com-index-harness-engineering.md",
+ "in_scope": true,
+ "summary": "Study of OpenAI's harness-engineering post on building a product with Codex and no hand-written code: AGENTS.md as a map, docs as system of record, rules promoted into linters, agent-legible environments, ExecPlans.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "One large instruction file fails: it crowds out the task, too much guidance becomes non-guidance, it rots, and it cannot be checked; replace it with a roughly 100-line map injected at start and deep docs on request.",
+   "quote": "One big `AGENTS.md` failed four ways: it crowds out the task, \"too much guidance becomes non-guidance\", it rots, and it cannot be checked mechanically.",
+   "limits": "Self-reported, no controlled comparison.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "keep-loaded-context-small",
+    "references-as-containing-symbols",
+    "memory-timing-schedule",
+    "grepable-file-to-test-map",
+    "recovery-note-after-compaction",
+    "fresh-session-from-gathered-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Linters and CI check docs are current, cross-linked and well formed, and a recurring doc-gardening agent compares docs to code behaviour and opens fix-up PRs.",
+   "quote": "A recurring \"doc-gardening\" agent compares docs to code behaviour and opens fix-up PRs.",
+   "limits": null,
+   "candidates": [
+    "hand-notes-hold-what-rarely-changes",
+    "derived-knowledge-checkable-against-origin",
+    "hash-bound-doc",
+    "triage-doc-lines-after-enforcing",
+    "retire-doc-lines-by-failure-log",
+    "rules-as-checks-beat-missable-prose",
+    "memory-citations-checked-before-use"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When documentation falls short, promote the rule into code: custom linters and structural tests enforce architecture layers.",
+   "quote": "When documentation falls short, we promote the rule into code.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "deterministic-baseline-first",
+    "chain-rewrites-to-fixed-point",
+    "declarative-structural-checks",
+    "generated-tests-mostly-structural",
+    "tests-pass-structure-fails",
+    "loading-probe-tokens"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write lint error messages as remediation instructions for the agent, so the rule reaches it exactly when it breaks it.",
+   "quote": "**Lint error messages are written as remediation instructions for the agent**, so the rule reaches the agent exactly when it breaks it.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "enforce-advice-at-action-points",
+    "lint-message-names-the-fix",
+    "tools-say-no-change-made",
+    "harness-text-in-user-role",
+    "decouple-tests-from-reference",
+    "judge-error-becomes-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the app legible to the agent: each worktree boots its own app with DevTools, logs, metrics and traces the agent can query.",
+   "quote": "Each worktree boots its own app, with Chrome DevTools, logs, metrics and traces the agent can query.",
+   "limits": null,
+   "candidates": [
+    "grow-the-harness-from-agent-asks",
+    "run-the-change-to-verify",
+    "reverify-in-clean-worktree",
+    "fatal-and-advisory-leak-scan",
+    "contamination-audit-traces-and-overlap",
+    "cleanup-spares-unmerged-work",
+    "handoff-view-failure-modes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agents review agents in a loop until satisfied, with human review optional and minimal merge gates.",
+   "quote": "Agents review agents until satisfied (a Ralph Wiggum loop). Human review is optional, and merge gates are minimal.",
+   "limits": "Depends on high throughput and cheap corrections; unmeasured.",
+   "candidates": [
+    "independent-verifier",
+    "review-agents-skip-design",
+    "agents-flag-humans-confirm-task-audit",
+    "label-review-comment-severity",
+    "probation-for-new-checks",
+    "model-tier-never-loosens-on-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Garbage collection: write golden principles into the repo and run background agent tasks that scan for deviations, update quality grades and open small refactor PRs.",
+   "quote": "Background Codex tasks scan for deviations, update quality grades and open small refactor PRs.",
+   "limits": null,
+   "candidates": [
+    "passing-code-still-erodes",
+    "unknown-diff-runs-the-suite",
+    "agent-prs-overlap-and-conflict",
+    "golden-tests-beat-self-written",
+    "verify-at-stop-before-pr",
+    "weakening-detector-low-precision"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a self-contained living execution plan with a progress checklist and decision log, written so work can restart from the plan alone.",
+   "quote": "it must be possible to restart from the plan alone.",
+   "limits": "Claim of more than seven hours of work from one prompt is unmeasured.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "one-unit-per-fresh-session",
+    "reset-context-to-break-fixation",
+    "rubric-flip-rate-by-writer",
+    "read-guard-decisions-from-its-log",
+    "plan-switching-repair-gains",
+    "fresh-from-description-operator"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "With agents writing all code, the scarce resource became human attention, and early progress was slow because the environment was underspecified.",
+   "quote": "The scarce resource was human attention. Early progress was slow because \"the environment was underspecified\".",
+   "limits": "All figures self-reported, no controlled comparison.",
+   "candidates": [
+    "review-only-the-anomalies",
+    "human-only-precedent-log",
+    "batch-invariant-kernels",
+    "flaky-cost-lands-on-attention",
+    "test-model-output-readers-with-real-shapes"
+   ]
+  }
+ ]
+}

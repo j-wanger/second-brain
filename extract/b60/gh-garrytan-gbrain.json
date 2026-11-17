@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/gh-garrytan-gbrain.md",
+ "in_scope": true,
+ "summary": "Repo study of gbrain, a personal agent knowledge brain, focusing on how it gets agents to consult the store (per-turn rule, pointer injection, pressure notice, page shape).",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A rule placed beside every user turn via a hook was followed in 80 of 80 trials; the same rule only in a startup instruction file was followed 0 of 80; tool list alone 2 of 99.",
+   "quote": "The block alone in a startup file was followed in 0 of 80 trials (OpenClaw and Hermes each). The rule beside each turn was followed in 80 of 80. The tool list alone gave 2 of 99.",
+   "limits": "Authors' own numbers; no raw eval data in the repo, unverified. Measured on chat bots deciding whether to call a tool, not on coding agents writing tests.",
+   "candidates": [
+    "rule-placement-compliance",
+    "enforce-advice-at-action-points",
+    "per-turn-reinjection-cost"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When a rule is exposed matters more than its wording: re-exposing a short rule beside each turn beats stating it once at session start.",
+   "quote": "Their strongest result is about when a rule is exposed, not what it says",
+   "limits": "Direction is a hypothesis outside chat-bot tool-call decisions.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "memory-timing-schedule",
+    "rule-placement-compliance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject at most 3 pointers per turn (name, slug, one-line synopsis) to relevant memory pages, telling the agent to open the page before relying on details, instead of pasting content.",
+   "quote": "inject at most 3 pointers (`DEFAULT_MAX_POINTERS = 3`). Each pointer is a name, slug and one-line synopsis with \"use get_page before relying on details.\"",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "keep-loaded-context-small",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run per-turn memory retrieval under a hard timeout (1500 ms) that fails open, so a slow memory store never breaks a turn; suppress pointers already named in the turn.",
+   "quote": "The whole step has a 1500 ms timeout and fails open, so a slow brain never breaks a turn.",
+   "limits": null,
+   "candidates": [
+    "hook-shim-fails-open-when-missing",
+    "critic-hook-fails-open"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At 80% context fill, add one notice telling the agent to save what matters to memory before compaction, at most once per compaction segment.",
+   "quote": "At 80% of the window it adds one notice telling the agent to save what matters with `remember` before compaction. It fires at most once per compaction segment.",
+   "limits": "No measured effect reported.",
+   "candidates": [
+    "memory-pressure-warning",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shape each memory page as a rewritten current summary on top and an append-only, sourced timeline below that is never edited.",
+   "quote": "The top is a current summary that gets rewritten. The bottom is an append-only, sourced timeline that is never edited.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "append-only-memory",
+    "derived-knowledge-checkable-against-origin",
+    "rewrite-scratchpad-not-append"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill routing uses each skill's frontmatter trigger phrases as the real signal, with a resolver table kept only as a readable copy.",
+   "quote": "Each skill's frontmatter `triggers:` is the real routing signal; the table is a readable copy.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "skill-trigger-table-in-loaded-file",
+    "routing-description-train-split"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the agent log a one-line friction record when a command, doc or next step confuses it, giving the harness a signal on instruction gaps.",
+   "quote": "tells the agent to run `gbrain friction log` when a command, doc or next step confuses it, and also to log \"delight.\"",
+   "limits": "gbrain shows no measured effect.",
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "stale-docs-led-failure-ledger"
+   ]
+  }
+ ],
+ "none_reason": null
+}

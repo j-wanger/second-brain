@@ -1,0 +1,170 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-03517.md",
+ "in_scope": true,
+ "summary": "Paper (Ask, Don't Equip) arguing GPU-kernel optimizing agents need direction via short answer-free questions at decision points, not pre-digested context, with a computed Stop-hook goal predicate.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A stalled agent lacks direction (a hypothesis about where the remaining gap is), not information; a short answer-free question at a decision point supplies it better than pre-loaded tools, docs and lessons.",
+   "quote": "The authors claim the missing input is direction, meaning a hypothesis about where the remaining gap is. A short question at the right moment supplies it.",
+   "limits": "One run per arm, expert human steerer, one operator family.",
+   "candidates": [
+    "on-request-definition-lookup",
+    "decision-point-off-shadow-active",
+    "send-back-announced-next-step",
+    "frozen-decision-point-scenario-eval",
+    "small-always-loaded-layer",
+    "deterministic-baseline-first",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put the goal in a Stop hook as a computed predicate: unmet clauses send the agent back; it must hold for every scenario, not an aggregate, and must be computed, not model-judged.",
+   "quote": "The goal is a predicate installed as a Claude Code Stop hook. When the agent tries to stop, unmet clauses send it back.",
+   "limits": null,
+   "candidates": [
+    "stop-on-repeated-failure-signature",
+    "warn-rule-path-agent-never-sends",
+    "explicit-stop-tools-with-goal-id",
+    "grader-surfaces-uncertainty",
+    "retry-only-on-the-cause",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The one time a model judge ran the Stop hook, it accepted a false \"done\".",
+   "quote": "The one time a model judge ran the hook, it accepted a false \"done\".",
+   "limits": "Single occurrence.",
+   "candidates": [
+    "verifier-no-false-accepts",
+    "tests-passed-claim-raised-false-accepts",
+    "self-written-evidence-passes-fabrication",
+    "false-accept-claim-panel",
+    "measure-checker-on-a-panel",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Steering questions carry no answer, demand a measurement with stock tools, move the agent to another layer or challenge a claimed limit, cost tens of tokens; ask at start, plateau, claimed limit or completion, suspicious win, explained-away correctness break.",
+   "quote": "Good questions carry no answer. They demand a measurement with stock tools. They move the agent to another layer, or challenge a claimed limit. They cost tens of tokens.",
+   "limits": null,
+   "candidates": [
+    "taxonomy-checklist-for-judge",
+    "witness-replay-acceptance",
+    "answer-in-prose-then-convert",
+    "obvious-fix-recovers-most-loop-gain",
+    "label-first-unrecoverable-step",
+    "grade-by-world-evidence",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fan out subagents one per hypothesis; each returns the hypothesis and its measurement, not a patch.",
+   "quote": "Subagents fan out one per hypothesis and return a hypothesis plus its measurement, not a patch.",
+   "limits": null,
+   "candidates": [
+    "record-only-passing-attempts",
+    "unparseable-output-is-error-not-zero",
+    "deterministic-mutant-acceptance",
+    "grade-by-world-evidence",
+    "self-correction-needs-external-signal",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The equipped agent (37% of prompt reference material, lever menu, memory file) plateaued at 0.48-0.50x FA3 after 133 steps ($660); its memory recorded a false \"DEFINITIVE\" limit that fresh sessions inherited without the reasoning.",
+   "quote": "It plateaued at 0.48-0.50x FA3 after 133 steps ($660). Its memory recorded a false \"DEFINITIVE\" register wall, and fresh sessions inherited the verdict without the reasoning.",
+   "limits": "One run per arm, different front-ends.",
+   "candidates": [
+    "write-back-queries-and-evidence",
+    "verbatim-memory-matched-typed-pipeline",
+    "measure-forward-transfer",
+    "date-cutoff-on-memory-retrieval",
+    "memory-index-retrieve-read",
+    "raw-value-summary-key",
+    "ablation-ladder",
+    "memory-fit-for-use",
+    "memory-can-raise-task-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the equipped run, 36 of 37 rewrite branches seeded from one step.",
+   "quote": "36 of 37 rewrite branches seeded from one step.",
+   "limits": "One run.",
+   "candidates": [
+    "fresh-from-description-operator",
+    "weighted-parents-and-bandit-beat-greedy",
+    "fixed-parent-accumulated-feedback",
+    "parent-inheritance-beat-seed-reset",
+    "search-from-an-archive",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The question-steered agent reached 1.13x FA3 on the same evaluator; every large gain followed a layer-moving or limit-rejecting question, none an information-supplying one.",
+   "quote": "Steered agent reached 1.13x FA3 on the same evaluator. Every large gain followed a layer-moving or limit-rejecting question, none an information-supplying one.",
+   "limits": "One run per arm, expert human steerer vs no human, one author labeling messages; human-free bank arm not run.",
+   "candidates": [
+    "model-steering-trigger-false-fires",
+    "workspace-held-missing-information",
+    "deterministic-baseline-first",
+    "guard-the-boundary-out-of-reach",
+    "green-steps-or-the-agent-cheats",
+    "abstain-when-unsupported"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The Stop hook returned the agent to work 59 times, and the agent asserted limits 126 times.",
+   "quote": "The Stop hook returned the agent to work 59 times. The agent asserted limits 126 times.",
+   "limits": "One run.",
+   "candidates": [
+    "uncapped-stop-guard-looped",
+    "self-written-evidence-passes-fabrication",
+    "verifier-blocked-false-done",
+    "critic-hook-fails-open",
+    "limits-outside-the-agent",
+    "guard-fails-closed",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An evolution lineage climbed from 0.29 to 0.78 then stalled; one human question about whole-call profiling found host copies and closed the rest.",
+   "quote": "Evolution climbed 0.29 to 0.78 then stalled. A human question about whole-call profiling found host copies and closed the rest.",
+   "limits": "One run.",
+   "candidates": [
+    "cheap-model-until-stall",
+    "weighted-parents-and-bandit-beat-greedy",
+    "embedding-filter-beat-judge-add",
+    "zero-seed-stalls-greedy",
+    "match-compute-to-difficulty",
+    "search-from-an-archive",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A question bank mined after the fact overfit: in the first draft 21 of 48 questions named the reference.",
+   "quote": "Their first draft overfit (21 of 48 named the reference).",
+   "limits": null,
+   "candidates": [
+    "fatal-and-advisory-leak-scan",
+    "admit-item-only-if-needed",
+    "retry-leak-gate",
+    "classify-leaks-by-channel",
+    "bound-eval-sandbox-by-information",
+    "planted-ground-truth",
+    "feedback-names-the-failure"
+   ]
+  }
+ ],
+ "none_reason": null
+}

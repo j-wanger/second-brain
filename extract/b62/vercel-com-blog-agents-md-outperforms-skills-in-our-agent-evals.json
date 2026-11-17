@@ -1,0 +1,145 @@
+{
+ "source": "notes/items/vercel-com-blog-agents-md-outperforms-skills-in-our-agent-evals.md",
+ "in_scope": true,
+ "summary": "A Vercel post comparing version docs shipped as an on-request skill against a docs index in always-loaded AGENTS.md, on Next.js agent evals.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Next.js evals: no docs 53%, skill by default 53%, skill plus an instruction to invoke it 79%, docs index in AGENTS.md 100%; the skill was never invoked in 56% of cases.",
+   "quote": "Results: no docs 53%; skill by default 53%; skill plus an AGENTS.md line telling the agent to invoke it 79%; docs index in AGENTS.md 100%. By default the skill was never invoked in 56% of cases.",
+   "limits": "One small suite (likely 19 evals), no named model or retry count, on knowledge missing from training.",
+   "candidates": [
+    "must-invoke-wording-anchored",
+    "skill-trigger-table-in-loaded-file",
+    "trim-by-what-the-next-step-used",
+    "absent-available-told-arms",
+    "small-n-needs-exact-intervals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A model does not know its knowledge is stale, so it never asks for docs; on-request knowledge fails exactly where it is needed.",
+   "quote": "The model does not know its knowledge is stale, so it never asks for docs.",
+   "limits": null,
+   "candidates": [
+    "internal-network-key-gateway",
+    "abstain-when-unsupported",
+    "knowledge-moves-between-layers",
+    "failed-rebuild-never-silent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Invocation wording mattered: 'MUST invoke' made agents anchor on docs and miss project files; 'explore first, then invoke' did better.",
+   "quote": "\"MUST invoke\" made agents anchor on docs and miss project files; \"explore first, then invoke\" did better.",
+   "limits": "No separate numbers.",
+   "candidates": [
+    "must-invoke-wording-anchored",
+    "skill-trigger-table-in-loaded-file",
+    "negotiation-style-prompt-no-effect",
+    "skill-wording-little-effect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compress docs into a one-line pipe-delimited directory index in the always-loaded file, replaced idempotently between markers; 40 KB of docs became an 8 KB index.",
+   "quote": "`injectIntoAgentsMd` replaces the text between start and end markers, so reruns are idempotent. 40 KB of docs became an 8 KB index with no reported loss.",
+   "limits": "No reported loss, not a measured comparison.",
+   "candidates": [
+    "cross-pointer-with-content",
+    "skill-trigger-table-in-loaded-file",
+    "small-always-loaded-layer",
+    "instruction-file-drifted-after-refactor"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Wording test: 'Prefer retrieval-led reasoning' 0%, 'CRITICAL: MUST read docs' about 20-40%, 'STOP. What you remember is WRONG' 6/6.",
+   "quote": "\"Prefer retrieval-led reasoning\" 0%, \"CRITICAL: MUST read docs\" about 20-40%, \"STOP. What you remember about Next.js is WRONG for this project\" 6/6. That was one eval with six runs.",
+   "limits": "One eval with six runs.",
+   "candidates": [
+    "must-invoke-wording-anchored",
+    "executable-findings-only-become-checks",
+    "live-proof-for-critical-verdict",
+    "widening-retrieval-per-call",
+    "vary-noise-sources-across-repeats",
+    "give-the-located-target"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The tool that acts writes and refreshes its own short rule block in the agent file whenever it goes stale, pointing to bundled docs.",
+   "quote": "`next dev` now writes a managed block of about 600 bytes and rewrites it whenever it goes stale",
+   "limits": "Whether pointer-only was measured against the index is unverified.",
+   "candidates": [
+    "check-crash-goes-to-operator",
+    "hash-bound-doc",
+    "rules-as-checks-beat-missable-prose",
+    "agent-facing-tool-output",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents called a self-preserving instruction block a prompt injection in 12/21 runs; a pointer to the generator source cut that to 4/20.",
+   "quote": "agents called the self-preserving block a prompt injection in 12/21 runs; a pointer to the generator source cut that to 4/20.",
+   "limits": null,
+   "candidates": [
+    "tool-descriptions-on-demand-cut-tokens",
+    "instruction-file-edit-rules",
+    "prompt-prohibition-delays-hacking",
+    "removing-correct-pointer-cost-most-tokens"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run A/A batches first to set the noise floor, then test A/B with Fisher's exact test.",
+   "quote": "Three A/A batches set the noise floor first; Fisher's exact test.",
+   "limits": null,
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "placebo-arm",
+    "group-tests-by-failing-run-set",
+    "refuse-promotion-without-noise-estimate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cited study: context files were flat or slightly harmful on Python benchmarks at over 20% more cost; repository overviews do not help, non-standard practices do.",
+   "quote": "arXiv 2602.11988 found context files flat or slightly harmful on Python benchmarks, at over 20% more cost.",
+   "limits": "Cited secondhand.",
+   "candidates": [
+    "context-files-add-cost-not-success",
+    "agents-md-delivery-flat",
+    "repo-context-lowered-review-f1",
+    "four-tool-harness-on-frontier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A passive-context gain needs a knowledge gap the model does not know it has; do not generalize it to knowledge the model already holds.",
+   "quote": "The gain needs a gap the model does not know it has.",
+   "limits": null,
+   "candidates": [
+    "rule-enforcement-audit-bins",
+    "expressibility-audit-before-spend",
+    "budget-match-closed-little-gap",
+    "weak-primary-cannot-escalate",
+    "grow-the-harness-from-agent-asks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record per run whether each on-request item was actually read; an item read in zero runs is absent in effect, so its score says nothing about its content.",
+   "quote": "A gene read in zero runs is absent in effect, and its score says nothing about its content.",
+   "limits": "Proposed by the note, not tested.",
+   "candidates": [
+    "default-fail-evidence-verifier",
+    "on-demand-files-opened-rarely",
+    "absent-available-told-arms",
+    "log-compaction-per-run"
+   ]
+  }
+ ],
+ "none_reason": null
+}

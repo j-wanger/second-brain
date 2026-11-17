@@ -1,0 +1,145 @@
+{
+ "source": "notes/items/gh-parcadei-continuous-claude.md",
+ "in_scope": true,
+ "summary": "Study of Continuous Claude v3, a Claude Code config pack built around saving state to handoff files and restarting sessions instead of compacting, plus memory and skill hooks; nothing measured.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "End sessions often instead of compacting: save working state to files, clear, and restart with the state reloaded.",
+   "quote": "The authors want sessions to end often (\"compound, don't compact\"): save state to files, clear, and restart with that state reloaded.",
+   "limits": "No measurement that this improves outcomes.",
+   "candidates": [
+    "reset-with-structured-handoff",
+    "one-unit-per-fresh-session",
+    "fresh-model-done-judge",
+    "persist-state-before-context-loss",
+    "fresh-session-from-gathered-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Handoff between sessions as a fixed-key schema: goal, now, test, done, blockers, questions, decisions, worked, failed, next, files.",
+   "quote": "The handoff has fixed keys: `goal`, `now`, `test`, `done_this_session`, `blockers`, `questions`, `decisions`, `worked`, `failed`, `next`, `files`.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "receiver-restates-handoff",
+    "reset-with-structured-handoff",
+    "proposal-schema-with-evidence-ids",
+    "fact-fields-plus-checked-model-notes",
+    "raw-trace-best-handoff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On automatic compaction, a hook builds the handoff from the transcript by code with no model call, and appends edited files and build pass/fail counts to a ledger.",
+   "quote": "Their PreCompact path builds the handoff from the transcript by code, with no model call.",
+   "limits": "The hook cannot block the compact.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "extractive-checkpoint-before-compaction",
+    "failure-memory-arms-on-retry",
+    "summaries-add-unsupported-permissions",
+    "checked-facts-ledger-not-summary",
+    "handover-transcript-since-compaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On clear or compact, a session-start hook injects the ledger section; the ledger is pruned on load, keeping the last 10 agent reports.",
+   "quote": "The ledger is pruned on load: it drops \"Session Ended\" lines and keeps the last 10 agent reports.",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "reset-with-structured-handoff",
+    "reinject-rules-by-context-depth",
+    "write-once-session-baseline",
+    "recovery-note-after-compaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag each session handoff with a four-level outcome label and nag at start about unmarked ones.",
+   "quote": "Each handoff can carry SUCCEEDED, PARTIAL_PLUS, PARTIAL_MINUS or FAILED",
+   "limits": null,
+   "candidates": [
+    "snapshot-records-bloated-session-logs",
+    "hidden-outcome-labels-hurt-distillation",
+    "records-in-ci-data-built-on-read",
+    "atomic-session-registry-with-owner-pid",
+    "population-block"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Auto-generated handoffs always write the same outcome and decision; fixed values look like data but carry no information.",
+   "quote": "These look like data but carry no information.",
+   "limits": "Read from code, not run.",
+   "candidates": [
+    "tool-output-states-its-limits",
+    "note-what-the-record-lacks",
+    "difficulty-band-reward",
+    "scan-outputs-for-oracle-values",
+    "test-misses-are-information-gaps",
+    "strip-comments-from-planted-bugs",
+    "record-and-replay-model-calls"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The transcript parser expects tool fields at the top level of each line while the real format nests them, so auto-handoffs likely capture few or no tools, files or errors.",
+   "quote": "`TranscriptEntry` expects `tool_name` and `tool_input` at the top level of each JSONL line. Claude Code nests `tool_use` blocks inside `message.content`.",
+   "limits": "Inferred from code; not run to confirm.",
+   "candidates": [
+    "test-model-output-readers-with-real-shapes",
+    "three-fixture-shapes-for-flake-labeler",
+    "replay-recorded-model-run",
+    "transcript-audit-recapture-inflation",
+    "planted-defects-cite-real-failures"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A daemon spawns a headless agent with permissions skipped on every stale session to extract learnings into memory.",
+   "quote": "it spawns `claude -p --model sonnet --dangerously-skip-permissions --max-turns 15` to read the transcript's thinking blocks and store \"learnings\" with embeddings.",
+   "limits": "Non-deterministic extractor outside any sandbox; unmeasured.",
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "write-provenance-gate",
+    "fixed-shape-task-summary",
+    "auto-claimed-handoff-hit-wrong-session",
+    "frozen-capped-memory-snapshot",
+    "sort-memory-to-its-source",
+    "memory-pressure-warning"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Hooks swap full file reads for AST and call-graph summaries; the claimed token saving is a token count, not a quality result.",
+   "quote": "The \"95% token savings\" figure for code summaries is a token count, not a quality result.",
+   "limits": "Token count only, no quality measurement.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "save-test-output-rerun-on-change",
+    "derive-from-raw-not-prior-summaries",
+    "verified-code-skill-library",
+    "history-reread-dominates-cost",
+    "oracle-summaries-raised-five-agents"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A hook injects a ranked skill list on every prompt, untested noise in always-loaded context.",
+   "quote": "The hook injects a ranked \"CRITICAL / RECOMMENDED\" skill list on every prompt.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "rules-reinjected-after-compaction-and-spawn",
+    "reinject-rules-by-context-depth",
+    "sort-prompt-lines-five-ways",
+    "plant-in-test-reached-functions",
+    "no-skill-arm-had-skills"
+   ]
+  }
+ ],
+ "none_reason": null
+}

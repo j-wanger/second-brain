@@ -1,0 +1,106 @@
+{
+ "source": "notes/items/manus-im-blog-context-engineering-for-ai-agents-lessons-from-building-manus.md",
+ "in_scope": true,
+ "summary": "Study of the Manus context-engineering post: six practitioner rules for long agent loops (KV-cache stability, tool masking, files as memory, recitation, keeping errors, avoiding few-shot rhythm), none ablated.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Design long agent loops around the KV-cache: keep the prompt prefix byte-stable, context append-only and serialization deterministic; cached input cost $0.30 versus $3 per million tokens on Claude Sonnet.",
+   "quote": "Keep the prompt prefix byte-stable (no timestamp at the top), make context append-only, serialize JSON deterministically, place cache breakpoints by hand where the provider needs them.",
+   "limits": "No published ablation; reported production experience; local patterns, not universal truths.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "stable-prefix-first-for-caching",
+    "volatile-system-prompt-broke-cache",
+    "cheap-stage-then-reasoning-on-flags",
+    "prefix-cache-expires-after-idle-gaps",
+    "mask-in-steps-for-cache"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mask tools instead of removing them mid-task: constrain decoding with response prefill (auto, required, specified modes) and shared tool-name prefixes to restrict the agent to a tool group.",
+   "quote": "Do not add or remove tool definitions mid-task; that breaks the cache and leaves earlier calls pointing at undefined tools.",
+   "limits": "No ablation; needs prefill control from the provider.",
+   "candidates": [
+    "tool-interface-is-context",
+    "consolidate-tools-by-task",
+    "json-mode-skipped-reasoning",
+    "mask-in-steps-for-cache",
+    "newer-model-shifted-misbehavior",
+    "guard-rule-triage"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Use the file system as unlimited external memory and compress only reversibly: drop a page body but keep its URL, drop a document but keep its path.",
+   "quote": "Compress only in ways that can be undone: drop a page body but keep its URL, drop a document but keep its path.",
+   "limits": "No ablation.",
+   "candidates": [
+    "raw-value-summary-key",
+    "derived-knowledge-checkable-against-origin",
+    "threshold-triggered-compression",
+    "cross-pointer-with-content",
+    "excerpt-plus-pointer-for-ci-output",
+    "archive-remove-smoke-test-config",
+    "fold-check-before-keeping"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Recitation: the agent keeps and rewrites a todo.md as it goes, pushing the plan to the end of context where the model attends most.",
+   "quote": "The agent keeps a `todo.md` and rewrites it as it goes, which pushes the plan to the end of the context where the model attends most.",
+   "limits": "No ablation.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "judge-error-becomes-block",
+    "delta-ops-merged-by-code",
+    "rewrite-one-heuristic-per-failure",
+    "reminder-catalog-by-run-mode"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep failed actions and stack traces in the transcript so the model updates and does not repeat them.",
+   "quote": "Leave failed actions and stack traces in the transcript so the model updates and does not repeat them.",
+   "limits": "No ablation.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "enforce-advice-at-action-points",
+    "failures-repeat-across-sessions",
+    "repeat-runs-rarely-same-actions",
+    "score-cache-keyed-by-context",
+    "agreement-held-by-next-actions",
+    "replay-from-flagged-step"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Uniform repeated action-observation pairs make the agent copy the rhythm; add small controlled variation in templates and phrasing.",
+   "quote": "Uniform repeated action and observation pairs make the agent copy the rhythm (their example: reviewing 20 resumes).",
+   "limits": "No ablation; variation conflicts with cache stability.",
+   "candidates": [
+    "confirm-job-output-exists",
+    "advisor-gets-forked-context",
+    "flag-new-uses-of-removed",
+    "agent-proposes-next-task",
+    "partial-credit-sign-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When comparing context variants, keep the system prompt prefix byte-identical except the part under test and log cached-input tokens, so a variant does not also change cache cost.",
+   "quote": "keep the system prompt prefix byte-identical across variants except the gene under test.",
+   "limits": "Note author's proposal.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "ablation-ladder",
+    "stable-prefix-first-for-caching",
+    "cache-credited-input",
+    "mask-in-steps-for-cache",
+    "shuffle-arms-from-fresh-state",
+    "history-reread-dominates-cost"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "source": "notes/items/arxiv-org-abs-2411-07091.md",
+ "in_scope": true,
+ "summary": "Study of RevMate (arXiv 2411.07091): live user study of LLM-generated code review comments at Mozilla and Ubisoft, plus notes on the evolved bugbug review agent.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In a live review tool, expert reviewers published 8.1% (Mozilla) and 7.2% (Ubisoft) of generated review comments; 23% and 28.3% were accepted or rated a useful tip, across 59 reviewers and 587 patches.",
+   "quote": "Acceptance 8.1% at Mozilla and 7.2% at Ubisoft. \"Appreciation\" (accepted plus \"useful tip\") 23% and 28.3%.",
+   "limits": "Acceptance rate depends on the review UI: at Ubisoft 34% of comments were never evaluated, while Mozilla forced full evaluation.",
+   "candidates": [
+    "llm-review-resolution-below-human",
+    "bot-review-comments-mostly-rejected",
+    "review-comment-action-rate",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At Mozilla, rejected generated review comments were mostly trivial (35%) or incorrect (33%), even after a fresh-context LLM judge filtered them.",
+   "quote": "Rejections: trivial 35% and incorrect 33% at Mozilla. At Ubisoft 34% were seen but never evaluated.",
+   "limits": "The paper never measures how much the LLM filter removed or wrongly removed.",
+   "candidates": [
+    "bot-review-comments-mostly-rejected",
+    "actionability-filter-beat-llm-judge",
+    "review-filter-traded-recall",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retrieving similar past human comments as examples raised publication of generated review comments (8.9% vs 5.3%, p=.011); retrieving code definitions raised appreciation (29.9% vs 19.9% and 32.2% vs 24.5%).",
+   "quote": "Example arm wins on acceptance (Ubisoft 8.9% vs 5.3%, p=.011). Code arm wins on appreciation (29.9% vs 19.9% and 32.2% vs 24.5%).",
+   "limits": null,
+   "candidates": [
+    "example-placement-flipped-adoption",
+    "context-selection-raised-fix-rate",
+    "review-false-positives-from-missing-context",
+    "mine-review-comments-into-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Refactoring review comments were accepted at 18.2% and 18.6%, functional ones at 4.8% and 5.2%, yet about 80% of generated output was functional.",
+   "quote": "Refactoring comments were accepted at 18.2% and 18.6%. Functional comments were accepted at 4.8% and 5.2%. Yet about 80% of output was functional.",
+   "limits": "Categories came from k-means plus LLM labelling with moderate agreement with human labels (kappa .45), so the split is noisy.",
+   "candidates": [
+    "bot-review-comments-mostly-rejected",
+    "review-comment-action-rate",
+    "llm-review-resolution-below-human"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Accepted generated review comments led to code revisions as often as human comments: 73.9% vs 73.2% at chunk level, on 69 Ubisoft comments.",
+   "quote": "Accepted generated comments led to revisions as often as human ones: 73.9% vs 73.2% at chunk level, on 69 Ubisoft comments.",
+   "limits": "Measured on 69 Ubisoft comments only.",
+   "candidates": [
+    "grade-review-by-fix-outcome",
+    "review-comment-action-rate",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 119 accepted generated review comments, 82 were published unedited and 25 shortened; median reviewer time was 43 s per patch.",
+   "quote": "Median time was 43 s per patch. Of 119 accepted comments, 82 went out unedited and 25 were shortened.",
+   "limits": null,
+   "candidates": [
+    "review-comment-action-rate",
+    "review-only-the-anomalies"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An open-source codebase likely in pretraining data (Mozilla) gave no advantage over a closed one (Ubisoft) for generated review comments.",
+   "quote": "They also tested whether an open-source codebase (Mozilla, likely in pretraining data) gets an advantage over a closed one (Ubisoft). It did not (p from .279 to .986).",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Close the review loop with stored reviewer verdicts: feed past approved generated comments back as few-shot examples, and retrieve similar rejected suggestions as negative examples for the finding filter.",
+   "quote": "`suggestion_filtering/agent.py` pulls similar REJECTED suggestions from `SuggestionsFeedbackDB` (`database.py`, actions APPROVE/REJECT/IGNORE) as negative examples for the filter.",
+   "limits": "Unmeasured in the note.",
+   "candidates": [
+    "mine-review-comments-into-rules",
+    "rejected-for-the-stated-reason",
+    "induce-routines-from-successes",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When evaluating a retrieval-backed agent on historical tasks, restrict retrieval to artifacts created before the task's date so future items cannot leak into the evaluation.",
+   "quote": "`created_before=patch.date_created` in experiment mode stops retrieval leaking future comments into an evaluation.",
+   "limits": null,
+   "candidates": [
+    "date-cutoff-on-memory-retrieval",
+    "freeze-memory-before-scoring",
+    "leakage-denylist-before-critic",
+    "benchmark-contamination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Review-agent system prompt sets an 80% confidence floor, bans hedge words such as maybe and consider, and orders priority security, function, performance, then style.",
+   "quote": "The system prompt in `prompts.py` sets an 80% confidence floor, bans hedge words (\"maybe\", \"consider\"), and orders priority as security, then function, then performance, then style.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "deletion-confidence-gate",
+    "finding-versus-lead-bar",
+    "place-checks-by-false-positive-bar"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Judge a reviewer by how often its findings are acted on, not by how many findings it produces.",
+   "quote": "It argues for measuring \"acted-on rate\" per reviewer finding, not counting findings.",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "review-comment-action-rate",
+    "grade-review-by-fix-outcome"
+   ]
+  }
+ ],
+ "none_reason": null
+}

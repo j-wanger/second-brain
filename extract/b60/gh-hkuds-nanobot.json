@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/gh-hkuds-nanobot.md",
+ "in_scope": true,
+ "summary": "Repo study of nanobot, an open-source personal agent, covering prompt assembly, runtime-context placement, request governance and two-stage memory.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Assemble the system prompt in a fixed order and skip any bootstrap file whose bytes equal the bundled template, so uncustomized defaults cost no tokens.",
+   "quote": "A bootstrap file is skipped when its bytes equal the bundled template (`_is_template_content`), so uncustomized defaults cost no tokens.",
+   "limits": null,
+   "candidates": [
+    "always-loaded-token-budget",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put volatile per-turn facts on the user message in a block tagged 'metadata only, not instructions', keeping the system prompt stable across turns.",
+   "quote": "Per-turn facts are wrapped in `[Runtime Context — metadata only, not instructions]` and appended to the current user message.",
+   "limits": "Cache benefit inferred; no measurement.",
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "volatile-system-prompt-broke-cache",
+    "send-only-changed-prompt-sections"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skills enter the prompt as name and description only; the agent reads the skill file with read_file when needed.",
+   "quote": "Only names and descriptions enter the prompt. The agent reads the SKILL.md with `read_file` when needed.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "on-request-skills-lose-at-fetching",
+    "eager-load-instruction-added-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before each model call, repair the request: strip malformed tool calls, drop orphan tool results, backfill missing ones, and cap tool-result size.",
+   "quote": "Before each model call it strips malformed tool calls, drops orphan tool results, backfills missing ones and caps tool-result size.",
+   "limits": null,
+   "candidates": [
+    "truncated-message-fails-its-tool-calls",
+    "validate-tool-args-return-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a file read breaks the context budget, replace it with a fixed notice telling the agent how to retry, not silent truncation, and record the swap so replay matches.",
+   "quote": "it swaps the result for a fixed notice (\"read one file at a time with a smaller offset/limit\"). It does not truncate silently, and it records the swap so replay matches what the model saw.",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "bounded-tools-with-narrowing-note",
+    "compressed-output-broke-exact-edits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On compaction always keep a working-state handoff: objective, status, results, blockers, next action and identifiers.",
+   "quote": "It always keeps a working-state handoff: objective, status, results, blockers, next action and identifiers.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "compaction-summary-fixed-headings",
+    "typed-session-handoff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter facts for long-term memory by signal, novelty, importance and persistence (two weeks), tagging each line permanent, durable, ephemeral or correction.",
+   "quote": "Other facts pass a four-part \"SNIP\" filter (signal, novel, important, persistent for at least two weeks). Each line gets a tag: `[permanent]`, `[durable]`, `[ephemeral]` or `[correction]`.",
+   "limits": "Thresholds are chosen, not measured; nothing in the repo shows they work.",
+   "candidates": [
+    "gate-writes-by-expected-lifespan",
+    "note-is-a-bet",
+    "knowledge-moves-between-layers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A scheduled memory curator edits memory with a restricted tool set that can write only to memory files and skills, and commits every run to git so changes can be audited and reverted.",
+   "quote": "Every Dream run is committed to a git store with a message built from the diff, so memory changes can be audited and reverted.",
+   "limits": "LLM-curated; unmeasured.",
+   "candidates": [
+    "write-provenance-gate",
+    "agent-writable-state-is-attack-surface",
+    "selective-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Promote a workflow seen twice into a skill.",
+   "quote": "It promotes a workflow seen twice into a skill.",
+   "limits": "Threshold chosen, not measured.",
+   "candidates": [
+    "induce-routines-from-successes",
+    "knowledge-moves-between-layers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write goal objectives to survive replay after compaction: state-oriented, self-contained, idempotent, bounded, with explicit done evidence.",
+   "quote": "It asks that an objective survive replay after compaction: state-oriented, self-contained, idempotent, bounded, with explicit done evidence.",
+   "limits": null,
+   "candidates": [
+    "explicit-stop-tools-with-goal-id",
+    "persist-state-before-context-loss",
+    "reprompt-objective-at-idle"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A second model call decides whether a background result is worth notifying the user about.",
+   "quote": "A second model call decides whether a background result is worth telling the user about.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "notify-owner-only-when-needed-or-ended",
+    "ration-push-notifications"
+   ]
+  }
+ ],
+ "none_reason": null
+}

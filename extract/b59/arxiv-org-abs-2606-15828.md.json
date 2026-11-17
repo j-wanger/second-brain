@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-15828.md",
+ "in_scope": true,
+ "summary": "A taxonomy and prevalence study of six configuration smells in AGENTS.md/CLAUDE.md files, with heuristic and LLM detectors but no outcome data.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Rarely needed procedures in an agent instruction file should be exposed on request rather than loaded every session (Skill Leakage); a grey-literature belief nobody has measured.",
+   "quote": "The paper claims rarely-used procedures belong \"on request\", not \"at start\". Nobody has measured it.",
+   "limits": "Unmeasured; harm claims come from vendor docs and blog posts, not runs.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "instruction-file-edit-rules",
+    "view-before-patch-guard",
+    "skill-trigger-table-in-loaded-file",
+    "on-demand-files-opened-rarely"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across the top-100 starred repos with a root AGENTS.md or CLAUDE.md, 91 of 100 files had at least one of six smells; Lint Leakage had 62 heuristic hits at 93% precision.",
+   "quote": "91 of 100 files had at least one smell.",
+   "limits": "Prevalence only, zero outcome data; precision checked by one author; recall never measured; Bloat and Init hits unchecked.",
+   "candidates": [
+    "context-file-smells-lint-leakage",
+    "generated-checks-one-in-six-wrong",
+    "auto-memory-mostly-had-better-homes",
+    "symptom-matching-replay",
+    "strengthened-tests-reject-passing-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Association mining over smells: Conflicting Instructions plus Skill Leakage implies Context Bloat with lift 1.81; long instruction files tend to carry contradictions.",
+   "quote": "Conflicting + Skill implies Bloat with lift 1.81. Long files tend to carry contradictions.",
+   "limits": "Co-occurrence in 100 files, not causal.",
+   "candidates": [
+    "context-file-smells-lint-leakage",
+    "instruction-following-falls-past-250",
+    "context-files-add-cost-not-success",
+    "agent-pr-conflicts-often-outside-source",
+    "state-precedence-between-instruction-files"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM detector for conflicting instructions in agent config files reached only 57% precision with recall unmeasured, too noisy to use as a gate.",
+   "quote": "Conflicting Instructions sits at 57% precision with recall unknown, which is noise at a gate.",
+   "limits": "One author's manual check; single model (gemini-3.1-flash-lite) at temperature 0.",
+   "candidates": [
+    "context-file-smells-lint-leakage",
+    "models-detect-ambiguity-poorly",
+    "self-editor-blind-to-regressions",
+    "agent-pr-conflicts-often-outside-source",
+    "regex-claim-finder-half-recall"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A rule flagged as duplicating the linter must be checked against the repo's actual linter config; otherwise useful rules no tool enforces get flagged and removing them could hurt.",
+   "quote": "Lint Leakage without reading the real linter config will flag useful rules (like `any` bans) that no tool enforces. Removing those could hurt.",
+   "limits": "Inferred from the method and a sample of hits.",
+   "candidates": [
+    "sort-rules-by-checker",
+    "instruction-file-edit-rules",
+    "reported-test-edits-against-diff",
+    "in-session-loop-removal-raised-breaks",
+    "rules-as-checks-beat-missable-prose"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect blind references in instruction files deterministically: a regex over backticked paths that flags any path mention with no clause saying when or why to read it.",
+   "quote": "a path or file mention with no accompanying clause saying when or why to read it (Blind Reference), which a regex over backticked paths can find;",
+   "limits": "Proposed, not built or measured.",
+   "candidates": [
+    "path-scan-for-stale-lines-noisy",
+    "path-check-flags-all-false",
+    "hash-test-files-to-detect-tampering",
+    "skill-read-from-trace",
+    "root-file-with-open-triggers"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Smell catalogues for agent instruction files measure prevalence, not harm; a line threshold or smell list from vendor docs is not evidence that the smell degrades agent work.",
+   "quote": "Its numbers are prevalence, and its harm claims come from vendor docs.",
+   "limits": null,
+   "candidates": [
+    "state-precedence-between-instruction-files",
+    "ranked-capped-search-output",
+    "history-dominates-search-hits",
+    "lesson-adds-work-on-unrelated-tasks",
+    "instruction-file-drifted-after-refactor"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mining 383 PRs touching AGENTS.md/CLAUDE.md in top repos found 17 with real discussion and only 2 discussing a smell; instruction files are rarely reviewed.",
+   "quote": "383 PRs touching those files gave 17 with real discussion, and only 2 discussed a smell.",
+   "limits": "Top-100 starred application repos, January 2026.",
+   "candidates": [
+    "instruction-only-control-arm",
+    "open-repos-followed-local-precedent",
+    "changed-lines-mostly-unrun",
+    "state-precedence-between-instruction-files",
+    "mine-review-comments-into-rules"
+   ]
+  }
+ ],
+ "none_reason": null
+}

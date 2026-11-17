@@ -1,0 +1,120 @@
+{
+ "source": "notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md",
+ "in_scope": true,
+ "summary": "Repo study of HumanLayer's context-engineering essays: frequent intentional compaction, research-plan-implement phases, a later retreat to human design review, and SlopCodeBench runs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "The worst context-window failures, in order, are wrong information, then missing information, then noise.",
+   "quote": "the worst window failures, in order, are wrong information, missing information, then noise.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "drop-stale-before-exposure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Frequent intentional compaction: keep window use around 40-60%, split work into research, plan, implement phases, each starting fresh from the previous phase's artifact, compacting status into the plan after each verified phase.",
+   "quote": "keep window use around 40-60%. Split work into Research, then Plan, then Implement. Each phase starts fresh and reads only the previous phase's markdown artifact.",
+   "limits": "The 40-60% utilization target has no stated measurement; skipped for about 40% of work.",
+   "candidates": [
+    "one-unit-per-fresh-session",
+    "persist-state-before-context-loss",
+    "reset-with-structured-handoff"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Use subagents for context control, not role-play.",
+   "quote": "Subagents are for context control, not role-play.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "fan-out-only-for-separable-work",
+    "stateless-subagents"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Errors compound upstream: one bad research line leads to thousands of bad code lines, so review research and plans rather than code.",
+   "quote": "one bad research line leads to thousands of bad code lines, so humans review research and plans, not code.",
+   "limits": "Evidence is one BAML bug, n=1, unblinded; later essay walks this back.",
+   "candidates": [
+    "own-unchecked-output-compounds",
+    "plan-sanity-gate-polished-false-premises"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One anecdote: a plan made with prior research fixed a BAML bug in the right place; a plan without research did not.",
+   "quote": "a plan made with research fixed it in the right place, and a plan without research did not. That is n=1, unblinded.",
+   "limits": "n=1, unblinded.",
+   "candidates": [
+    "own-unchecked-output-compounds",
+    "collect-out-of-diff-context-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After months of running coding agents unattended ('lights-off'), codebase quality decayed and the team rewrote from scratch, reinstating human design and code review.",
+   "quote": "after running \"lights-off\" for months, codebase quality decayed and they rewrote from scratch, so humans must review design and code again.",
+   "limits": "Anecdotal.",
+   "candidates": [
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Pass/fail rewards do not penalize poor structure, so agents optimized on them produce degrading designs.",
+   "quote": "pass/fail RL rewards do not punish poor structure.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "tests-pass-structure-fails"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before code, write a program design (call-stack trees, file-tree diffs, key signatures), then have the agent build one to three end-to-end vertical slices before a check.",
+   "quote": "Program design means call-stack trees, file-tree diffs and key signatures, written before code. Vertical slices: the agent builds one to three end-to-end slices, then a human checks before more code.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "plan-time-design-review-fewer-rounds",
+    "small-shards-localize-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SlopCodeBench (36 problems, 196 checkpoints) strict pass rates were 12-16% across frontier models; medium effort beat XHigh for two of three models at 2-4x lower cost.",
+   "quote": "Strict pass rates are 12-16% across frontier models. Medium effort beat XHigh for two of three models at 2-4x lower cost; the author notes single runs cannot rule out noise.",
+   "limits": "One run per setting; single runs cannot rule out noise.",
+   "candidates": [
+    "effort-regressions-were-rerun-noise",
+    "effort-changes-model-habit",
+    "match-compute-to-difficulty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score maintainability with a handoff oracle: a strong model builds early checkpoints, a weak model makes the final change, and its success scores how changeable the code was.",
+   "quote": "a strong model builds checkpoints 1-7, a weak model builds checkpoint 8. The weak model's success scores how changeable the strong model's code was.",
+   "limits": "A proposal, not yet run.",
+   "candidates": [
+    "score-resumption-after-handoff",
+    "passing-code-still-erodes",
+    "weaker-model-exposed-lost-margin"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Code quality meters used as fitness can be gamed by models; hidden-test outcomes are safer.",
+   "quote": "The author says models can game them. Hidden-test outcomes, including the handoff oracle, are safer.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "cheating-strategies-by-model"
+   ]
+  }
+ ],
+ "none_reason": null
+}

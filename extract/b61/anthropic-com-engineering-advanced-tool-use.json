@@ -1,0 +1,106 @@
+{
+ "source": "notes/items/anthropic-com-engineering-advanced-tool-use.md",
+ "in_scope": true,
+ "summary": "Note on Anthropic's Tool Search Tool and tool use examples, with an outside retrieval test by Arcade.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Agents wired to several MCP servers spend 55K to 134K tokens on tool definitions before reading the request.",
+   "quote": "Agents wired to several MCP servers spend 55K to 134K tokens on tool definitions before reading the request, and pick wrongly among similar names.",
+   "limits": null,
+   "candidates": [
+    "harness-input-dwarfs-prompt",
+    "event-stream-omits-system-prompt",
+    "agent-refined-tools-beat-hand-written",
+    "restore-config-from-trusted-base",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Defer loading tool definitions out of the prompt prefix and let the agent search them by name and description, keeping the 3-5 most-used tools loaded and listing categories in the system prompt.",
+   "quote": "Guidance: keep the 3-5 most-used tools loaded and list tool categories in the system prompt. Skip it under 10 tools or 10K tokens.",
+   "limits": "Skip under 10 tools or 10K tokens.",
+   "candidates": [
+    "tool-interface-is-context",
+    "harness-input-dwarfs-prompt",
+    "event-stream-omits-system-prompt",
+    "agent-rewritten-tool-description-faster",
+    "learn-the-context-policy",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tool search cut overhead from about 77K to 8.7K tokens; MCP-eval accuracy rose 49% to 74% on Opus 4 and 79.5% to 88.1% on Opus 4.5.",
+   "quote": "Reported numbers: overhead drops from about 77K to 8.7K tokens. MCP-eval accuracy rose from 49% to 74% on Opus 4 and from 79.5% to 88.1% on Opus 4.5.",
+   "limits": "No task count, no variance, no released eval; shorter context and fewer choices change together.",
+   "candidates": [
+    "joint-cost-search-cuts-cost",
+    "ranked-search-shifted-calls-to-reads",
+    "matched-compute-claim-unverified",
+    "optimized-compression-kept-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding 1-5 sample calls per tool raised complex-parameter accuracy from 72% to 90% in internal tests.",
+   "quote": "Tool Use Examples (`input_examples`, 1-5 sample calls per tool) raised complex-parameter accuracy from 72% to 90% in internal tests.",
+   "limits": "Vendor internal test.",
+   "candidates": [
+    "tool-metrics-point-to-fixes",
+    "lost-context-shows-as-extra-work",
+    "constraint-evidence-raised-step-accuracy",
+    "in-task-tools-raised-verified"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Outside test with 4,027 tools on 25 tasks: regex search found the right tool in 14 of 25 and BM25 in 16 of 25; misses included plain actions like Gmail send.",
+   "quote": "Regex found the right tool in 14 of 25 and BM25 in 16 of 25. Misses included plain actions such as Gmail send.",
+   "limits": "Retrieval only, 25 tasks.",
+   "candidates": [
+    "feature-off-and-outside-baseline-arms",
+    "agentic-hybrid-skill-search",
+    "tool-eval-on-realistic-multistep-tasks",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not make rule delivery depend on the agent choosing to search: an agent that forgot a rule never searches for it, so rules must be pushed by the event through a hook or guard.",
+   "quote": "Do not make rule delivery depend on the seat choosing to search. Arcade shows search misses even plain requests, and a seat that forgot a rule never searches for it (inferred).",
+   "limits": "Inferred.",
+   "candidates": [
+    "replay-real-payloads-through-guard",
+    "guard-replay-labels-from-own-matcher",
+    "visible-bypass",
+    "unwired-rule-drifted"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep always-on posture loaded and move rules that bind one action into that action's guard or launcher, which speaks again at each action and survives compaction.",
+   "quote": "A ruling that binds one action, such as push, land, issue post or launch, would then live in that action's guard or launcher.",
+   "limits": "Inferred; unmeasured.",
+   "candidates": [
+    "keep-core-rules-move-the-rest",
+    "pin-loaded-instructions-through-compaction",
+    "bind-run-ids-outside-tool-args",
+    "short-loaded-prose-held"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show the exact required output line in one to three concrete examples in the prompt rather than only describing it, alongside a strict parser.",
+   "quote": "the reviewer prompt should show the exact verdict line in one to three concrete examples, not only describe it (inferred transfer).",
+   "limits": "Inferred transfer; examples only lower reject rate.",
+   "candidates": [
+    "reprompt-until-format-then-parse",
+    "strict-schema-cut-finder-recall",
+    "bounded-judge-retry-then-raise",
+    "boundary-contract-cut-extra-edits"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-04367.md",
+ "in_scope": true,
+ "summary": "Paper testing whether the wording style of one AGENTS.md/CLAUDE.md rule changes coding-agent compliance across harnesses and models.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Compliance by rule wording (Prescriptive/Explanatory/Conditional/Prohibitive): opus-5 78.0/77.2/64.2/70.7; sonnet-5 71.6/49.4/35.6/17.3; gpt-oss 6.7/20.4/0.8/0.4; Qwen3-Coder under 1.5 everywhere.",
+   "quote": "opus-5 78.0/77.2/64.2/70.7; sonnet-5 71.6/49.4/35.6/17.3; gpt-oss 6.7/20.4/0.8/0.4; Qwen3-Coder under 1.5 everywhere.",
+   "limits": "One sentence per style (style confounded with text); Conditional drops \"every\"; one trivial rule; single headless runs; no compaction.",
+   "candidates": [
+    "rule-file-in-context-still-broken",
+    "rule-text-grew-add-only",
+    "rule-file-layout-no-effect",
+    "instruction-bullets-as-rule-ids",
+    "enforce-advice-at-action-points",
+    "scaffolding-expires-with-the-model",
+    "keep-loaded-context-small",
+    "state-precedence-between-instruction-files"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The best rule wording did not carry across models, so must-hold rules belong in hooks and guards that act the same for every model.",
+   "quote": "The best style did not carry across models. One more reason to move must-hold rules into hooks and guards, which act the same for every model.",
+   "limits": "One rule, 86 tasks, four arms.",
+   "candidates": [
+    "harnesses-moving-policy-into-hooks",
+    "atomic-rules-with-verbatim-references",
+    "reinject-rules-by-context-depth",
+    "enforce-advice-at-action-points",
+    "quote-bound-judgment",
+    "memory-timing-schedule",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "State a rule as a direct order with its scope in the object (\"before every push, run X\"), not a leading if-clause; avoid double negatives.",
+   "quote": "state a rule as a direct order with its scope in the object (\"before every push, run X\"), not as a leading if-clause. Avoid double negatives.",
+   "limits": "Plain \"never X\" not tested; Conditional gap may come from dropping \"every\".",
+   "candidates": [
+    "rule-tool-for-semantic-rewrites",
+    "fail-needs-direct-evidence",
+    "deterministic-baseline-first",
+    "measure-checker-on-a-panel",
+    "obligations-before-prohibitions",
+    "vary-noise-sources-across-repeats"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding a \"because\" rationale to the rule gained nothing on opus-5 and cost 22 points on sonnet-5.",
+   "quote": "Adding a \"because\" gained nothing on opus-5. It cost 22 points on sonnet-5.",
+   "limits": "One sentence per style.",
+   "candidates": [
+    "instruction-errors-mostly-omissions",
+    "self-explanation-gain-without-tests",
+    "new-test-names-its-failure",
+    "per-rule-compliance-falls-with-load",
+    "score-each-demand",
+    "verbal-reflection-on-failure",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Anecdote: a canary sentence asking the agent to emit a token made Claude treat the whole CLAUDE.md as an injection and refuse the rule too.",
+   "quote": "a canary sentence asking the agent to emit a token made Claude treat the whole CLAUDE.md as an injection and refuse the rule too.",
+   "limits": "Anecdote; no rate given.",
+   "candidates": [
+    "injection-detectors-bypassed",
+    "rule-reinjection-null-result",
+    "lenses-stand-down-for-scanners",
+    "event-stream-omits-system-prompt",
+    "test-defenses-against-adaptive-attackers",
+    "enforce-advice-at-action-points",
+    "deterministic-baseline-first",
+    "state-precedence-between-instruction-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Commit injected context files as the baseline so they never show in the agent's diff.",
+   "quote": "the injected file is committed as the baseline so it never shows in the agent's diff.",
+   "limits": null,
+   "candidates": [
+    "context-injection-failure-fails-run",
+    "absent-everything-control",
+    "reminder-catalog-by-run-mode",
+    "overflow-context-to-file-preview",
+    "guard-fails-closed",
+    "ablation-ladder",
+    "keep-loaded-context-small",
+    "own-unchecked-output-compounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify each run's outcome (instructions not loaded, no work) into named classes before judging compliance.",
+   "quote": "`classify()` sorts failed sessions into named classes before judging compliance, such as `failed_instructions_not_loaded` and `failed_no_work`.",
+   "limits": null,
+   "candidates": [
+    "zero-graded-tests-is-grading-failure",
+    "replay-fidelity-check",
+    "classify-deleted-test-on-parent",
+    "classify-repeats-before-comparing",
+    "grader-surfaces-uncertainty",
+    "check-the-scoring-instrument",
+    "propagate-invalidation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record per-run delivery evidence that the injected instructions reached the agent (a load hook, or searching the session log for the injected text).",
+   "quote": "Delivery is proven by an `InstructionsLoaded` hook.",
+   "limits": null,
+   "candidates": [
+    "pin-loaded-instructions-through-compaction",
+    "agents-md-delivery-flat",
+    "point-of-use-memory-judge",
+    "summaries-told-next-context-to-hide",
+    "persist-state-before-context-loss",
+    "keep-loaded-context-small",
+    "quote-bound-judgment"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade compliance with a deterministic AST check of a code-shape marker on changed functions, not a say-this-token request.",
+   "quote": "an AST parse marks functions holding an added diff line and checks the token after the header colon.",
+   "limits": null,
+   "candidates": [
+    "violation-trace-beat-model-critic",
+    "rule-file-layout-no-effect",
+    "on-request-definition-lookup",
+    "grader-verdict-tripwire",
+    "deterministic-baseline-first",
+    "feedback-names-the-failure",
+    "enforce-advice-at-action-points",
+    "keep-loaded-context-small",
+    "small-always-loaded-layer"
+   ]
+  }
+ ],
+ "none_reason": null
+}

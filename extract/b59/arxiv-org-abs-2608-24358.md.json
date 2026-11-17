@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-24358.md",
+ "in_scope": true,
+ "summary": "A 58,000-run SWE-bench study of mid-run model switches, comparing what the incoming model sees of the outgoing model's trajectory (raw, summaries, or dropped).",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When work passes between models, the handoff interface (what crosses the boundary) is a design variable separate from routing, which only picks the next model.",
+   "quote": "Their underlying claim is that the handoff interface, meaning what crosses the model boundary, is a design variable of its own. It is separate from routing, which only picks the next model.",
+   "limits": null,
+   "candidates": [
+    "reset-with-structured-handoff",
+    "context-anxiety-changed-by-model",
+    "one-packet-many-lenses",
+    "qa-pass-small-share-caught-stubs",
+    "verifier-passed-wrong-terminal-status"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Escalating from a weak to strong model with the raw trajectory passed 69.2% at $1.61, dominated by the strong model alone (79.2% at $0.72); dropping the trajectory scored 72.4%.",
+   "quote": "Claude escalation with Raw: pass 69.2% at $1.61. HC alone gets 79.2% at $0.72, and abort-then-fresh-HC gets 79.2% at $0.90, so Raw is dominated. Traj-drop gets 72.4%.",
+   "limits": "One episode per config; dollar numbers depend on cache pricing and effort settings; Bash-only scaffold.",
+   "candidates": [
+    "multi-agent-helped-only-weak-model",
+    "weak-tester-hurts",
+    "few-shot-prior-hurt-strong-reasoner",
+    "masked-skill-check",
+    "trajectory-skills-raised-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For GPT escalation, passing only the working tree and a fixed note (Traj-drop) scored 79.7% versus 67.5% with the raw inherited trajectory.",
+   "quote": "For GPT, escalation with Traj-drop gets 79.7%, against 67.5% for Raw.",
+   "limits": "One episode per config.",
+   "candidates": [
+    "raw-trace-arm-beside-distilled",
+    "prompted-routers-no-better-than-fixed-rule",
+    "checked-agent-code-good-base",
+    "policy-file-alone-stopped-gpt-hacking",
+    "suite-leaves-clean-tree"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On downshift to a weaker model the raw trajectory helps: Claude Raw 65.6% vs Traj-drop 60.9%, GPT Raw 81.0% vs 75.4%; the best handoff level flips with who wrote it.",
+   "quote": "Downshift goes the other way. Claude Raw gets 65.6% at $0.51 against 60.9% for Traj-drop, and GPT Raw gets 81.0% against 75.4%.",
+   "limits": "One episode per config; hard-task cells small.",
+   "candidates": [
+    "rubric-writer-over-judge-strength",
+    "raw-trace-best-handoff",
+    "loaded-rule-value-peaks-then-falls",
+    "harness-gains-transfer-across-models",
+    "prompted-routers-no-better-than-fixed-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Raw escalation raises each strong-model step's cost through long inherited context while step count stays about the same; trajectory-dropping downshift makes the weak model take more steps rebuilding context.",
+   "quote": "Raw escalation makes each strong-model step cost more, because of the long inherited context. The number of steps stays about the same.",
+   "limits": null,
+   "candidates": [
+    "preamble-times-steps-sets-bill",
+    "trajectory-rewritten-every-step",
+    "guarded-trajectory-constraints",
+    "multi-agent-helped-only-weak-model",
+    "trajectory-summary-hurt-monitor"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Telling the receiving model that a different model did the prior work raised pass rate only from 69.3% to 70.5%, dominated by compaction and trajectory dropping.",
+   "quote": "Telling the receiver \"a different model did this\" raised pass rate only from 69.3% to 70.5%.",
+   "limits": null,
+   "candidates": [
+    "context-anxiety-changed-by-model",
+    "edit-site-and-repeat-runs-ablation",
+    "rate-filter-hid-test-state-changes",
+    "test-questions-raised-user-verification",
+    "prior-edit-history-doubled-overwrites"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When requirements arrive late (Lost-in-Conversation), escalation wins because the receiver first sees the full spec; on BrowseComp escalation nearly closes the quality gap but saves no money.",
+   "quote": "On BrowseComp, escalation nearly closes the quality gap but saves no money.",
+   "limits": null,
+   "candidates": [
+    "summary-plus-history-pointer",
+    "prefix-cache-expires-after-idle-gaps",
+    "editor-sees-only-plan-and-files",
+    "share-full-traces-between-agents",
+    "agent-closes-one-mutant-gap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a variant fires only after an event (e.g. a model switch), compare variants only on tasks where the event occurred under every variant, avoiding survivor bias from easy tasks finishing early.",
+   "quote": "Every comparison uses only the tasks that switched under all four interfaces (Sec. 3.3). This avoids a survivor bias where easy tasks finish before the switch.",
+   "limits": null,
+   "candidates": [
+    "switch-plan-on-repeat",
+    "provider-errors-rose-by-time-of-day",
+    "stratify-by-patch-size-before-crediting",
+    "same-machine-ab-for-speed",
+    "compare-test-writers-at-matched-size"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hand off by keeping the working tree and passing only system prompt, task and a fixed line: a previous agent worked on this; its file changes remain; continue solving.",
+   "quote": "\"A previous agent worked on this task. Any file changes it made are still in the working tree. Continue solving the task.\"",
+   "limits": null,
+   "candidates": [
+    "handoff-events-one-writer-per-file",
+    "one-line-on-success-full-on-failure",
+    "hand-off-accepted-on-shape-alone",
+    "instruction-from-correct-working",
+    "stop-block-for-hand-off"
+   ]
+  }
+ ],
+ "none_reason": null
+}

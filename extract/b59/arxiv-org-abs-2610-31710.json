@@ -1,0 +1,160 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-31710.md",
+ "in_scope": true,
+ "summary": "Paper (Compact-Bench) isolating the cost of one context compaction step for coding agents via paired full-history versus summary-only continuations, plus detail-retention tracks.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A compaction summary can keep the relevant facts yet lose the working progress (the decision made and the next action), so the agent fails to finish.",
+   "quote": "Their main claim is that keeping the relevant facts is not the same as keeping the working progress. A summary can name the right file and the right code strings and the agent still fails to finish.",
+   "limits": null,
+   "candidates": [
+    "compaction-summary-fixed-headings",
+    "checked-facts-ledger-not-summary",
+    "agreement-held-by-next-actions",
+    "compaction-dropped-rule-agent-deleted-mail",
+    "persist-state-before-context-loss",
+    "write-provenance-gate",
+    "handoff-keeps-words-loses-force",
+    "reset-context-to-break-fixation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Paired fork at a compaction boundary: freeze history and workspace snapshot, continue once with full history and once with summary only, same step budget, judged by repo tests; label preserved, damaged, rescued, unsolved.",
+   "quote": "Phase A runs an agent for up to 10 steps and freezes the history H and a working-tree snapshot. PRE continues from H; POST continues from only the summary S.",
+   "limits": null,
+   "candidates": [
+    "same-snapshot-replay-arms",
+    "advisor-gets-forked-context",
+    "same-agent-runs-plateau-spread",
+    "summary-plus-history-pointer",
+    "ablation-ladder",
+    "share-full-traces-between-agents",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report damage and rescue counts separately rather than a net rate, so gains on some cases do not hide losses on others.",
+   "quote": "never a net rate, so gains on some cases don't hide losses on others.",
+   "limits": null,
+   "candidates": [
+    "discordant-items-test",
+    "applied-over-actionable-and-shown",
+    "count-per-task-when-seeds-share-noise",
+    "score-task-and-unnamed-defects-apart",
+    "small-gaps-need-intervals",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 14 summarizer backbones, stable compaction damage ranged from 5% to 64% of 22 PRE-pass repairs.",
+   "quote": "across 14 summarizer backbones, stable damage ranges from 5% to 64% of 22 PRE-pass repairs.",
+   "limits": "n=22 cells, wide Wilson intervals; one continuation agent (Kimi-K3, thinking off); Chinese prompts; 8-step budget favours summaries pointing at the next edit.",
+   "candidates": [
+    "summaries-lost-behavior-signal",
+    "mask-then-summarize-hybrid",
+    "effort-and-trust-dominated-failure-damage",
+    "harm-not-noncompliance-retires-rule",
+    "raw-value-summary-key",
+    "learn-the-context-policy",
+    "count-feedback-rounds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With the summarizer fixed, the compaction prompt alone moved POST passes from 16/22 to 19/22; a short first-person handoff note (Kimi Code prompt) preserved the most repairs.",
+   "quote": "With the summarizer fixed, the prompt alone moves POST passes from 16/22 to 19/22. The Kimi Code prompt (a short first-person handoff note \"so you can seamlessly continue\") preserves the most repairs.",
+   "limits": "n=22, one continuation agent, 8-step budget.",
+   "candidates": [
+    "summary-monitors-near-chance",
+    "compaction-dropped-constraint-text",
+    "compaction-summary-fixed-headings",
+    "paraphrase-fixed-task-prompts",
+    "agent-writable-state-is-attack-surface",
+    "persist-state-before-context-loss",
+    "reset-context-to-break-fixation",
+    "score-resumption-after-handoff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The Claude Code nine-section compaction prompt retained the most details (15.0%) but not the most repairs: detail recall did not predict task preservation.",
+   "quote": "The Claude Code nine-section prompt retains the most details (15.0%) but not the most repairs.",
+   "limits": "Detail retention and task preservation measured on different datasets.",
+   "candidates": [
+    "turns-tokens-did-not-predict-success",
+    "summary-free-rollover-with-recall",
+    "step-accuracy-not-loop-success",
+    "compaction-costs-success-and-tokens",
+    "cost-beside-accuracy",
+    "learn-the-context-policy",
+    "open-output-over-multiple-choice",
+    "knowledge-moves-between-layers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM compaction summaries kept at most 16% of recurring details (paths, SHAs, IDs); regex extraction kept 79.1%.",
+   "quote": "LLM summaries keep at most 16% of recurring details; regex extraction keeps 79.1%.",
+   "limits": "Recall measured as case-sensitive substring match; not tied to task completion.",
+   "candidates": [
+    "first-broken-stage-labeler",
+    "disagreeing-test-summaries-fail-closed",
+    "structured-output-rerun-equal-or-better",
+    "separate-retrieval-from-use",
+    "grader-surfaces-uncertainty",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In damaged cases the summary kept the target file and up to 5/5 gold-patch tokens, but the continuing agent searched broadly and never made the edit; it lost the decision and next action.",
+   "quote": "the summary kept the target file and up to 5/5 gold-patch tokens, but the POST agent searched broadly and never made the edit. It lost the decision \"split must become rsplit\" and the next action.",
+   "limits": null,
+   "candidates": [
+    "agreement-held-by-next-actions",
+    "compaction-dropped-rule-agent-deleted-mail",
+    "persist-state-before-context-loss",
+    "limits-outside-the-agent",
+    "enforce-advice-at-action-points",
+    "deliver-before-the-human-acts",
+    "handoff-keeps-words-loses-force"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic summary check: flag a file the history shows as written that appears in the summary near a pending-work phrase (state-time disorder).",
+   "quote": "a \"state-time disorder\" flag: a file the history shows as written appears in the summary near a pending-work phrase.",
+   "limits": null,
+   "candidates": [
+    "agent-proposes-next-task",
+    "distinct-outcome-words",
+    "exact-match-acceptance-hardcoded",
+    "settle-pending-edit-before-cut",
+    "practice-on-self-made-tasks",
+    "grader-surfaces-uncertainty",
+    "holdout-matches-the-claim",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hybrid compaction: append regex-extracted paths and IDs to the LLM narrative summary.",
+   "quote": "Append regex-extracted paths and IDs to the summary. That is untested for task completion in the paper",
+   "limits": "Untested for task completion.",
+   "candidates": [
+    "log-compaction-summaries-before-fixing",
+    "extractive-checkpoint-before-compaction",
+    "rules-reinjected-after-compaction-and-spawn",
+    "compaction-entry-points-not-copies",
+    "error-analysis-before-evaluators",
+    "persist-state-before-context-loss",
+    "raw-value-summary-key"
+   ]
+  }
+ ],
+ "none_reason": null
+}

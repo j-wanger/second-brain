@@ -1,0 +1,126 @@
+{
+ "source": "notes/items/gh-kunchenguid-no-mistakes.md",
+ "in_scope": true,
+ "summary": "Repo study of kunchenguid/no-mistakes, a Go CLI that gates pushes through a git remote running a fixed review, test and lint pipeline in a fresh worktree.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Make the gate a local git remote whose post-receive hook runs checks in a disposable worktree, with core.hookspath pinned so subprocesses cannot disable it; the branch reaches the real remote only after all steps pass.",
+   "quote": "installs a post-receive hook, pins `core.hookspath` so subprocesses cannot disable it, and adds a remote named `no-mistakes`",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "local-hook-is-skippable",
+    "pre-push-range-scan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each review finding carries an action (auto-fix, ask-user, no-op); a missing action defaults to ask-user so unclassified findings fail closed to a human.",
+   "quote": "A missing action defaults to `ask-user`, so an unclassified finding fails closed to a human.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "one-finding-schema",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify a review finding by its remedy, not its topic: if the smallest honest fix adds state, a schema, retry machinery or a subsystem, route it to the human.",
+   "quote": "If the smallest honest fix would add state, a schema, retry machinery or a subsystem, the finding is `ask-user` even when the defect looks mechanical.",
+   "limits": null,
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "agent-proposes-waivers-human-applies"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report a defect class once and list every sibling site in that finding; one finding per site let the same class be rediscovered one site per round.",
+   "quote": "The comment says one-finding-per-site let the same class be rediscovered one site per round.",
+   "limits": "Observation from the authors' runs, unquantified.",
+   "candidates": [
+    "fix-the-class-at-a-shared-point",
+    "completeness-query-before-work",
+    "label-task-defect-class"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add a simplification review pass that lists every component a change introduced and flags those the stated intent does not need, with removal as the remedy.",
+   "quote": "The comment cites a 13-round review spiral where each fix hardened an unneeded path.",
+   "limits": null,
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "unneeded-tool-passed-every-review",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require reviewers to return the list of paths they reviewed; a changed file missing from it counts as unreviewed and parks the run, so silence never counts as clean.",
+   "quote": "A changed file the reviewer omits is treated as unreviewed and parks the run; silence never counts as clean.",
+   "limits": null,
+   "candidates": [
+    "coverage-from-the-trace",
+    "empty-findings-list-is-pass",
+    "guard-fails-closed",
+    "approval-needs-a-completed-diff-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record intent provenance: explicit user intent is acceptance criteria, intent inferred from a transcript is only a hint.",
+   "quote": "an explicit `--intent` is acceptance criteria; one inferred from a transcript is only a hint.",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "agree-done-before-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mark a test scenario live only when it ran against the real product; otherwise report it as untested with a reason.",
+   "quote": "`TestScenario.Live` is true only when the scenario ran against the real product; otherwise it is reported \"untested\" with a reason",
+   "limits": null,
+   "candidates": [
+    "run-the-change-to-verify",
+    "tool-output-states-its-limits",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Turn review misses into eval cases: freeze review passes into a corpus replayed against gold, and auto-ingest a CI failure a green review missed as false-negative gold.",
+   "quote": "`ci_miss.go` auto-ingests a CI failure that a green review missed, then fixed in-run, as false-negative gold.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "measure-checker-on-a-panel",
+    "recurring-class-scan-replayed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run review turns always in fresh context, with reviewer and fixer allowed to be different agents.",
+   "quote": "Reviewer and fixer can be different agents; review turns are always fresh",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "independent-review-beats-self-gates"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Review prompt requires a finding to give a concrete sequence in intended usage, not a hypothetical path.",
+   "quote": "A finding needs a concrete sequence in intended usage, not a hypothetical path.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "finding-versus-lead-bar",
+    "remove-finding-only-on-refutation"
+   ]
+  }
+ ],
+ "none_reason": null
+}

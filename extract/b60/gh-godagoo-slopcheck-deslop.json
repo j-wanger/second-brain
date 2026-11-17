@@ -1,0 +1,133 @@
+{
+ "source": "notes/items/gh-godagoo-slopcheck-deslop.md",
+ "in_scope": true,
+ "summary": "Repo study of slopcheck-deslop, a deterministic structural-erosion metric for TypeScript plus a 4-arm experiment on re-injecting quality prompts at every checkpoint.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Re-injecting a quality prompt at every checkpoint cut mean erosion at checkpoint 8 (B 0.074, D gotcha list 0.083) versus control 0.298 and prompt-at-start-only 0.249.",
+   "quote": "Mean erosion at checkpoint 8: A 0.298, C 0.249, D 0.083, B 0.074. Runs that eroded: A 2/3, C 3/3, D 1/3, B 1/3.",
+   "limits": "n=3 per arm, one model, one app; with C's runs ranging from 0.116 to 0.315 an exact sign test cannot separate the arms; the author says as much.",
+   "candidates": [
+    "anti-slop-prompt-shifted-level-not-slope",
+    "enforce-advice-at-action-points",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cheap eight-line anti-slop gotcha list re-injected each checkpoint nearly matched the full combined quality prompt.",
+   "quote": "D nearly matched B, so the cheap list alone carried most of the effect.",
+   "limits": "n=3 per arm; not separable by sign test.",
+   "candidates": [
+    "anti-slop-prompt-shifted-level-not-slope",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "All 96 checkpoints passed their acceptance tests while structural erosion still varied widely, so pass/fail tests did not detect decay.",
+   "quote": "All 96 checkpoints passed their own and earlier acceptance tests.",
+   "limits": null,
+   "candidates": [
+    "tests-pass-structure-fails",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SlopCodeBench baselines: human repos erosion 0.34 versus agent checkpoints 0.68; the paper concluded quality prompts move the intercept, not the slope.",
+   "quote": "matching SlopCodeBench (arXiv 2603.24755) so scores compare with the paper's baselines (human repos 0.34, agent checkpoints 0.68). The second goal was an experiment. The paper concluded that quality prompts move the intercept, not the slope.",
+   "limits": "The author suspected the intercept-not-slope result was an artifact of stating the prompt once at the start.",
+   "candidates": [
+    "anti-slop-prompt-shifted-level-not-slope",
+    "passing-code-still-erodes",
+    "erosion-rose-in-most-trajectories"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The definition of a callable changed the erosion score by about 10 points on one repo (74, 125 and 219 callables under three definitions).",
+   "quote": "The author reports 74, 125 and 219 callables on one repo under three definitions, with about 10 points of erosion swing.",
+   "limits": "One repo.",
+   "candidates": [
+    "pin-one-metric-definition",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stamp the metric definition and rule-pack version into every result and refuse to compare deltas across definitions.",
+   "quote": "The definition is stamped into every result, and `delta` refuses to compare across definitions.",
+   "limits": null,
+   "candidates": [
+    "pin-one-metric-definition",
+    "pin-metric-tool-version",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Erosion metric: mass = cyclomatic complexity times sqrt(SLOC); erosion = mass of callables with CC > 10 over total mass; heaviest callables form the refactor worklist.",
+   "quote": "`mass(f) = CC(f) * sqrt(SLOC(f))`, with SLOC floored at 1. Erosion is the mass of callables with CC > 10 divided by total mass.",
+   "limits": null,
+   "candidates": [
+    "erosion-and-verbosity-metrics",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ratio metrics can be gamed by splitting: quality arms wrote 30-46 callables versus control 19-23, padding the denominator; the threshold metric jumped 0 to 0.60 and stays 0 on small modules.",
+   "quote": "The quality arms wrote 30-46 callables against the control's 19-23. That pads the denominator. A ratio can reward splitting code into many small functions",
+   "limits": "Note's interpretation; suggests reporting raw counts beside the ratio.",
+   "candidates": [
+    "erosion-and-verbosity-metrics",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make a quality hook non-blocking: always exit 0 and swallow its own errors, because a signal that halts work gets disabled.",
+   "quote": "It always exits 0 and swallows its own errors (\"a signal that halts gets disabled within a week\").",
+   "limits": "Author's stated rationale, unmeasured.",
+   "candidates": [
+    "checks-judged-by-action",
+    "place-checks-by-false-positive-bar",
+    "probation-for-new-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After a claimed refactor, check that high-complexity mass fell by the target's own mass; flag a shortfall over 10% as complexity smuggled elsewhere.",
+   "quote": "After the refactor it checks that high-complexity mass fell by the target's own mass. A shortfall over 10% is flagged as complexity \"smuggled\" elsewhere.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "final-report-claims-compliance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count a test suite that fails to run as -1, never as zero failures.",
+   "quote": "treats a suite that fails to run as -1, never as zero.",
+   "limits": null,
+   "candidates": [
+    "zero-tests-read-as-success",
+    "refuse-pass-without-run-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate each experiment checkpoint: fresh headless agent under a clean config dir with no hooks, skills or memory, verified by a contamination probe; design written before runs.",
+   "quote": "Each checkpoint is a fresh `claude -p` on claude-sonnet-5 under a clean `CLAUDE_CONFIG_DIR`, with no hooks, skills or memory. A three-question contamination probe checked the isolation.",
+   "limits": null,
+   "candidates": [
+    "contamination-auditor-agent",
+    "isolate-the-retry",
+    "freeze-experiment-then-seal"
+   ]
+  }
+ ],
+ "none_reason": null
+}

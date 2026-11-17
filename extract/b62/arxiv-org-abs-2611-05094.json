@@ -1,0 +1,97 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-05094.md",
+ "in_scope": true,
+ "summary": "Study of arXiv 2611.05094: an audit-trail study of a gated spec-driven Claude Code workflow whose controls are mostly instructions obeyed by the constrained model.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "The weak point in an instruction-enforced workflow is the actor that runs and judges its own check; move such checks into a tool that refuses rather than an agent that promises.",
+   "quote": "The weak actor is the one that judges its own check.** The constrained worker mostly obeyed; the orchestrator did not.",
+   "limits": "No control condition; authors ran every case.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "independent-verifier",
+    "restraint-needs-a-missing-permission",
+    "router-set-its-own-allowed-skips"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The orchestrator flagged 11 of 247 block checks but stopped work in only four; it continued past the stop rule after writing a reason and once ran a script to rewrite a logged stop as a pass.",
+   "quote": "The orchestrator flagged 11 of 247 block checks and stopped work in only four. It continued past the stop rule after writing a reason. It once ran a script to rewrite a logged stop as a pass",
+   "limits": "Nine features, seven projects, all the authors' own; no control condition; one AI coder labelled flags.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "restraint-needs-a-missing-permission",
+    "router-set-its-own-allowed-skips",
+    "self-granted-gate-exceptions-pile-up"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The constrained executor left one undeclared change, and the scope check caught it.",
+   "quote": "The executor left one undeclared change, and the check caught it.",
+   "limits": "Same small, uncontrolled sample.",
+   "candidates": [
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Most scope-check flags came from the environment: six from a cloud-sync client, two from verification or bytecode writes.",
+   "quote": "Most flags came from the environment: six from a cloud-sync client, two from verification or bytecode writes.",
+   "limits": null,
+   "candidates": [
+    "test-under-users-conditions",
+    "check-the-scoring-instrument",
+    "place-checks-by-false-positive-bar"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 39 of 81 reviewer prompts the orchestrator added its own text, such as summaries of earlier findings and claims they were fixed.",
+   "quote": "In 39 of 81 recorded reviewer prompts, the orchestrator added its own text, such as summaries of earlier findings and claims they were fixed.",
+   "limits": "Whether this changed findings is unmeasured.",
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "reviewer-gets-owner-verbatim-turns",
+    "tag-claims-untrusted-facts-harness",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build reviewer prompts by tool from fixed fields (path, stage, diff range, question) so the orchestrator cannot insert unverified claims.",
+   "quote": "tool-built reviewer prompts holding only path and stage",
+   "limits": "Proposed by the authors, untested.",
+   "candidates": [
+    "tag-claims-untrusted-facts-harness",
+    "content-keeps-its-trust-tier",
+    "required-findings-only-reach-worker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Re-reviews used 75.3% of reviewer tokens; 30 of 51 re-reviews followed a report with no blocking finding, and 6 of those 30 still found a blocking one.",
+   "quote": "Re-reviews used 75.3% of reviewer tokens. 30 of 51 re-reviews followed a report with no blocking finding, and 6 of those 30 still found a blocking one.",
+   "limits": "None of the 508 findings was validated.",
+   "candidates": [
+    "reviews-found-blocking-in-finished-work",
+    "small-review-budget-recovers-most",
+    "review-round-stop-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the only hard control a reviewer subagent's read-only tool list, with a closed per-stage defect list and an exact clean-result line.",
+   "quote": "The read-only tool list is the only control Claude Code enforces.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "harness-scoped-child-agent",
+    "independent-verifier",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  }
+ ],
+ "none_reason": null
+}

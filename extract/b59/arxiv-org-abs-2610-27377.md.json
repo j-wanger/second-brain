@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-27377.md",
+ "in_scope": true,
+ "summary": "REM: an ablation study treating coding-agent experience memory as three control decisions (stored form, recall timing, eviction), on SWE-ContextBench Lite.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Experience memory for agents fails at control, not retrieval: decide separately the stored form, when to recall, and when to evict, and judge each by end-task outcome.",
+   "quote": "Retrieval cannot see the running agent, so it cannot decide whether the agent needs a past experience, at what point, or for how long.",
+   "limits": null,
+   "candidates": [
+    "each-experience-form-adds-a-failure",
+    "date-cutoff-on-memory-retrieval",
+    "trajectory-search-top1-18pct",
+    "memory-index-retrieve-read",
+    "each-fixed-context-policy-fails"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Structured experience memory resolved 27.6% vs 24.9% without memory, ahead in all three replicates but not significant (20 vs 12 discordant), with cost down 17%.",
+   "quote": "REM resolved 27.6% against 24.9% with no memory, ahead in all three replicates. The paired difference was not significant (20 vs 12 discordant runs). Cost fell 17%.",
+   "limits": "Not significant at n=99; all related trajectories from the same repository as their task, flattering reuse.",
+   "candidates": [
+    "commit-memory-ablation",
+    "raw-trace-best-handoff",
+    "distilled-skill-beats-cleaned-traces",
+    "self-spawned-subagents-cost-more-solve-less",
+    "each-experience-form-adds-a-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Start-of-run summaries and raw past trajectories did not move resolution, even oracle ones (22-24 of 99 against 23).",
+   "quote": "Start-of-run summaries and raw trajectories did not move resolution, even oracle ones (22-24 of 99 against 23).",
+   "limits": "n=99; most conditions run once.",
+   "candidates": [
+    "derive-from-raw-not-prior-summaries",
+    "raw-traces-beat-summaries-for-optimizer",
+    "oracle-summaries-raised-five-agents",
+    "ten-run-spread-coding-agent",
+    "distilled-lessons-below-no-memory"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stored form carried most of the memory gain: the phased document alone resolved 26.9%, and the struggle-gated record added only 0.7 points.",
+   "quote": "The phased document alone resolved 26.9%. The gated record adds only 0.7 points, so the stored form carries most of the gain (Table 3).",
+   "limits": "Not significant; n=99.",
+   "candidates": [
+    "tdd-harness-carried-headline-gain",
+    "memory-helps-only-with-headroom",
+    "abstract-over-concrete-memory",
+    "failure-memory-arms-on-retry",
+    "best-of-archive-climbs-on-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Injecting a detailed memory record eagerly resolved 25.3%, gated on struggle then pinned 24.9%, gated then evicted 27.6%; gating and eviction mainly stop it doing harm.",
+   "quote": "Eager injection resolved 25.3%, struggle-gated then pinned 24.9%, and struggle-gated then evicted 27.6%.",
+   "limits": "n=99; small differences.",
+   "candidates": [
+    "memory-helps-only-with-headroom",
+    "memory-systems-hurt-by-volume",
+    "retention-over-lifespan",
+    "few-memory-cards-did-most-harm",
+    "evaluate-memory-over-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents used 69% of identifiers from a phased memory document, 46-52% from a prose summary and 27% from a raw trajectory: organization mattered more than size.",
+   "quote": "Uptake: agents referenced 69% of identifiers in the phased document, 46-52% in a prose summary and 27% in a raw trajectory (Table 2).",
+   "limits": null,
+   "candidates": [
+    "trajectory-summary-hurt-monitor",
+    "raw-trace-arm-beside-distilled",
+    "distilled-lessons-beat-raw-trajectories",
+    "derived-knowledge-checkable-against-origin",
+    "first-broken-stage-labeler"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Experience memory helped models at or below 31% unaided resolution but hurt the two above 47% under every condition; Opus 4.8 fell from 47.5% to 39.4%.",
+   "quote": "It hurt the two models above 47% under every condition, for example Opus 4.8 fell from 47.5% to 39.4%.",
+   "limits": "One replicate per model.",
+   "candidates": [
+    "critic-flips-below-random-on-new-model",
+    "memory-systems-hurt-by-volume",
+    "simulated-trace-feedback-hurt",
+    "judged-harm-rate-always-zero",
+    "location-answers-helped-weak-models"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store a past trajectory by dropping tool results, extracting typed fields with one LLM call, and rendering deterministically into a four-phase document (localize, understand, fix, verify) of about 270 tokens.",
+   "quote": "A deterministic renderer lays them out as a four-phase document (localize, understand, fix, verify) of about 270 tokens.",
+   "limits": null,
+   "candidates": [
+    "four-field-experience-record",
+    "verify-grader-fix-four-ways",
+    "store-produced-and-delivered",
+    "render-derived-diff-for-review",
+    "first-call-tokens-by-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject the detailed memory only in the turn after the first real failed validation, ignoring test-file edits, then remove it from context while keeping the agent's reply.",
+   "quote": "It is injected only in the turn after the first real failed validation. Edits to test files are filtered out, so the agent's own test-writing does not count as struggle.",
+   "limits": null,
+   "candidates": [
+    "judge-error-becomes-block",
+    "archive-remove-smoke-test-config",
+    "post-compaction-state-reinjection",
+    "lint-changed-lines-only",
+    "rules-reinjected-after-compaction-and-spawn"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure whether an agent used injected context by listing identifiers in it and checking which appear in the agent's text or tool inputs, minus those a paired no-memory run surfaced.",
+   "quote": "It then checks which ones appear in the agent's own text or tool inputs, minus those a paired no-memory run also surfaced.",
+   "limits": null,
+   "candidates": [
+    "stale-use-probe",
+    "entry-propagation-recovery",
+    "fence-longer-than-any-run",
+    "memory-replay-caused-idle-loop",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An extraction schema discovered by an LLM-judged meta-loop matched a hand-written one (68.7% vs 66.7% match@1).",
+   "quote": "The discovered schema matched the hand-written one (68.7% vs 66.7% match@1).",
+   "limits": null,
+   "candidates": [
+    "intent-statements-matched-pr-titles",
+    "resolved-patches-overfit-tests",
+    "fitted-audit-rules-matched-all",
+    "judges-weakest-on-owner-field",
+    "step-accuracy-not-loop-success"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,67 @@
+{
+ "source": "notes/items/knip-dev-features-production-mode.md",
+ "in_scope": true,
+ "summary": "Note on knip's production mode, which finds code kept alive only by tests, and Sentry's dead-code removal using it.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run reachability analysis with test and tooling entry points excluded, so code kept alive only by tests shows as unused.",
+   "quote": "Production mode drops test and tooling entry points, so code kept alive only by tests shows up as unused.",
+   "limits": null,
+   "candidates": [
+    "drop-test-entries-from-reachability",
+    "test-shares-its-librarys-fate",
+    "tests-as-reachability-entries",
+    "rerun-dead-code-scan-until-clean"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Sentry reported production mode found over two-thirds of 28,000 removed lines, counting tests deleted with the code; they kept a human on every removal and skipped auto-fix because dynamic loading caused wrong deletions.",
+   "quote": "this mode found \"over two-thirds\" of the 28,000 lines they removed, counting the tests deleted with the code. They kept a human on every removal and skipped `--fix`, because dynamic loading caused wrong deletions.",
+   "limits": "Secondhand from a talk page.",
+   "candidates": [
+    "reviewed-auto-deletions-still-slipped",
+    "static-reachability-missed-dynamic-loads",
+    "drop-test-entries-from-reachability",
+    "reachability-cleanup-removed-28k-lines"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not read static reachability as use: entry points launched dynamically (hooks, spawned scripts, config-named extensions) are invisible, so raw dead-code runs mislead and auto-deletion is unsafe.",
+   "quote": "Do not read reachable as used. 166 of 234 tests spawn processes, edges knip cannot see, and reachability says nothing about whether a seat runs a command.",
+   "limits": null,
+   "candidates": [
+    "static-reachability-missed-dynamic-loads",
+    "tests-as-reachability-entries",
+    "dead-surface-delta",
+    "drop-test-entries-from-reachability"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a list of exports referenced only by tests as a deterministic starting list for a test diet, instead of reading every test file.",
+   "quote": "A diet lane can start from that list instead of reading 234 test files.",
+   "limits": "Inferred; approximation by regex, not knip.",
+   "candidates": [
+    "exploration-share-as-context-measure",
+    "confirm-failure-before-repair",
+    "sole-run-files-before-deleting",
+    "diet-maps-every-cut-rule"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Code reached only by a builder's own tests is dead surface, a cheap deterministic measure of agent-built code.",
+   "quote": "For na-na: code reached only by a builder's own tests is dead surface, a cheap deterministic count for track B.",
+   "limits": "Proposal, unmeasured.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "independent-verifier-caught-more-seeded-faults",
+    "off-machine-dead-mans-switch",
+    "deterministic-fixers-before-agent-fixers"
+   ]
+  }
+ ]
+}

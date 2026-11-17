@@ -1,0 +1,149 @@
+{
+ "source": "notes/items/liao-gg-blog-agents-dont-need-memory.md",
+ "in_scope": true,
+ "summary": "Study of Kevin Liao's post and operator-memory repo arguing agents need agent-maintained, git-reviewed docs loaded deterministically rather than transcript-replay memory; no evaluation.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Transcript-replay memory (embed session snippets, inject top-k each prompt) fails: similarity is not currency so old and replacing decisions both surface, snippets lose motivation, the past is treated as truth as code moves, and the store cannot be audited.",
+   "quote": "Similarity is not currency, so an old decision and its replacement both surface.",
+   "limits": "Opinion; no data.",
+   "candidates": [
+    "drop-stale-before-exposure",
+    "raw-value-summary-key",
+    "status-query-start-brief",
+    "verbatim-check-on-proposed-facts",
+    "date-cutoff-on-memory-retrieval",
+    "liveness-as-pure-functions",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Replace session memory with agent-maintained Markdown docs reviewed in git, and change the loop to consult before building and update after.",
+   "quote": "His answer is agent-maintained Markdown docs that people review in git. The loop changes from \"prompt, build, forget\" to \"prompt, consult, build, update\".",
+   "limits": "No evidence; author says the right test (long-horizon SWE benchmark) is too costly.",
+   "candidates": [
+    "note-what-the-record-lacks",
+    "derived-knowledge-checkable-against-origin",
+    "network-off-agents-switched-channel",
+    "list-checks-not-reviewed",
+    "memory-citations-checked-before-use",
+    "allowlisted-read-command-wrote-file",
+    "top-one-memory-beat-top-four"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build the session preamble deterministically from docs in sorted order with no ranking or embeddings, so the same disk state gives the same preamble; on a render error, abort visibly.",
+   "quote": "It has no ranking and no embeddings, so the same disk state gives the same preamble.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "guard-fails-closed",
+    "agent-facing-tool-output",
+    "dry-run-overlay-drift-check",
+    "preamble-times-steps-sets-bill",
+    "persist-state-before-context-loss",
+    "windows-runner-disk-gap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each index document routing front matter (description, read_if) and lint for missing or empty fields and for shared docs pointing at private paths.",
+   "quote": "Each index document needs YAML front matter with `description` and `read_if`.",
+   "limits": "Catalog prose 'Read If' lines are not linted.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "check-agent-config-in-code",
+    "rules-as-checks-beat-missable-prose",
+    "triage-doc-lines-after-enforcing",
+    "judge-fork-gain-confounded",
+    "in-session-loop-removal-raised-breaks",
+    "enforcement-table-per-event"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Docs record only what the code cannot show, are rewritten in present tense rather than appended to, split when they lose focus, and plans are deleted when done.",
+   "quote": "It says to record only what the code cannot show and to rewrite in present tense rather than append.",
+   "limits": null,
+   "candidates": [
+    "note-what-the-record-lacks",
+    "append-only-memory",
+    "rewrite-scratchpad-not-append",
+    "verdict-record-rules",
+    "one-survivor-per-prompt",
+    "contrastive-spec-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The working agent writes the docs while it still holds the full context, rather than a background curator writing them later.",
+   "quote": "The working agent writes the docs while it still holds the full context. No background curator writes them.",
+   "limits": null,
+   "candidates": [
+    "capture-now-organize-later",
+    "drop-fix-if-change-moved",
+    "delta-ops-merged-by-code",
+    "tag-triggered-snapshot-grading",
+    "bullet-use-counters"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Three doc partitions (user, private project, shared committed) with a stated conflict order Private > User > Shared.",
+   "quote": "Conflicts resolve as Private > User > Shared.",
+   "limits": null,
+   "candidates": [
+    "state-precedence-between-instruction-files",
+    "report-each-doc-code-inconsistency",
+    "stale-file-beat-code",
+    "noticed-conflict-still-followed-file",
+    "instruction-stacks-change-between-releases"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In practice the agent does not keep the docs up on its own: the author often has to ask it by hand to create, rewrite or trim docs.",
+   "quote": "The post admits he often has to ask the agent by hand to create, rewrite or trim docs.",
+   "limits": "Anecdotal, single author.",
+   "candidates": [
+    "capture-now-organize-later",
+    "agents-rarely-ask-unprompted",
+    "checks-cluster-on-easy-code",
+    "agents-cannot-predict-own-cost",
+    "handoffs-overclaimed-results",
+    "retry-barely-flaky-to-keep-label-honest"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Standard memory benchmarks (LoCoMo, LongMemEval) test retrieval of trivia; the right test of agent memory is a long-horizon software task benchmark.",
+   "quote": "The author answered that memory benchmarks (LoCoMo, LongMemEval and others) test retrieval of trivia.",
+   "limits": null,
+   "candidates": [
+    "memory-can-raise-task-outcomes",
+    "evaluate-memory-over-time",
+    "keyword-baseline-over-half",
+    "date-cutoff-on-memory-retrieval",
+    "write-provenance-gate",
+    "plan-as-retrieval-query"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "If agents write docs during a scored run, later runs see output from earlier ones, contaminating splits; keep doc writing outside the scored loop.",
+   "quote": "If agents write docs during a scored run, later generations see output from earlier ones.",
+   "limits": "Note author's inference.",
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "exact-match-grader-failed-format",
+    "verbatim-rag-matches-memory-systems",
+    "frozen-capped-memory-snapshot",
+    "distilled-skill-beats-cleaned-traces",
+    "selection-view-eligibility"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "source": "notes/items/gh-headroomlabs-ai-headroom.md",
+ "in_scope": true,
+ "summary": "Repo study of Headroom, a tool-output compression layer for coding agents (content routing, log compression, reversible compression, stale-read removal).",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Route each tool output to a compressor by content type: JSON arrays, code (AST), logs, and prose each get their own compressor.",
+   "quote": "JSON arrays go to SmartCrusher, code to an AST compressor, logs to the log compressor, prose to a small Hugging Face model (Kompress-v2-base).",
+   "limits": null,
+   "candidates": [
+    "agent-facing-tool-output",
+    "tool-interface-is-context",
+    "threshold-triggered-compression"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic log compression: score lines by level, keep first and last errors, failures, deduped warnings, whole stack traces, summary lines and a context window; short logs pass untouched.",
+   "quote": "It keeps the first and last errors, failures, deduplicated warnings, whole stack traces (with per-language end rules for Python, JS, Java, Go, Rust, .NET), summary lines and a context window around each.",
+   "limits": "Shaping could hide the exact assertion text a tester needs (inferred).",
+   "candidates": [
+    "model-shaped-test-output",
+    "feedback-names-the-failure",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deduplicate log lines by keeping text before the first ':' or '=' verbatim and normalizing digits, hex and paths only after it; an earlier normalizer merged distinct errors.",
+   "quote": "keep everything before the first `:` or `=` verbatim and normalize digits, hex and paths only after it. A comment records why: the old normalizer merged distinct errors.",
+   "limits": null,
+   "candidates": [
+    "model-shaped-test-output",
+    "dedupe-and-log-rejected-proposals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Choose how many items to keep adaptively: all if 8 or fewer, the simhash group count if 3 or fewer groups, else the knee of the unique-bigram curve, raised 20% if the kept subset is too redundant.",
+   "quote": "keep all when there are 8 or fewer items; when simhash finds 3 or fewer unique groups, keep that many; otherwise find the knee of the cumulative unique-bigram curve (Kneedle)",
+   "limits": null,
+   "candidates": [
+    "threshold-triggered-compression",
+    "compressed-output-broke-exact-edits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reversible compression: store the original under a hash and end the output with a marker naming what was dropped, so the agent can judge relevance and retrieve it via a tool.",
+   "quote": "The descriptor names what was omitted, so the agent can judge relevance before fetching.",
+   "limits": null,
+   "candidates": [
+    "list-what-was-cut",
+    "tool-output-states-its-limits",
+    "compression-lengthened-the-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In Headroom's measured traffic, 67% of file-Read bytes were stale (file later edited) and 12% superseded (re-read).",
+   "quote": "Their measured traffic: 67% of Read bytes stale, 12% superseded.",
+   "limits": "Their own traffic, unverified for other harnesses.",
+   "candidates": [
+    "inline-text-cut-file-reads",
+    "long-runs-mostly-context-replay",
+    "drop-stale-before-exposure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace a file Read in context with a marker once the file is edited later (stale) or read again (superseded).",
+   "quote": "replaces a file Read with a marker once that file is edited later (stale) or read again (superseded).",
+   "limits": null,
+   "candidates": [
+    "inline-text-cut-file-reads",
+    "drop-stale-before-exposure",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a tool call and its tool result the same compression decision, otherwise the provider rejects the replay.",
+   "quote": "a tool call and its tool result always get the same compression decision, else the provider rejects the replay.",
+   "limits": null,
+   "candidates": [
+    "truncated-message-fails-its-tool-calls"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect error loops and re-fetch loops (collapse command variants, count repeats) in failed sessions and weight them above one-off failures when writing corrections into instruction files.",
+   "quote": "`loops.py` detects error loops and re-fetch loops (`head -50` then `head -100`) and weights them above one-off failures.",
+   "limits": "The correction writer is an LLM; unmeasured.",
+   "candidates": [
+    "stuck-loop-from-failed-repeats",
+    "enforce-advice-at-action-points",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Output shaping for a test-running agent must keep every failing test's name and assertion message, or it can hide what the agent needs.",
+   "quote": "aggressive log shaping could hide the exact assertion text a tester needs. Any shaping gene must keep every failing test's name and assertion message.",
+   "limits": "Inferred risk, unmeasured.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "compressed-output-broke-exact-edits",
+    "model-shaped-test-output"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,61 @@
+{
+ "source": "notes/items/docs-continue-dev-reference-deprecated-codebase.md",
+ "in_scope": true,
+ "summary": "Continue's deprecated @Codebase docs page and source: embeddings push-retrieval removed from defaults in favour of agent-driven read/grep tools, with leftover code and stale docs.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Continue moved from pushing embeddings-retrieved snippets into the prompt to letting the agent pull context itself with read, grep, glob and ls tools; no measurement was published.",
+   "quote": "In agent mode the model pulls context itself with read, grep, glob and ls tools, rules files and MCP servers.",
+   "limits": "Product judgement without published measurement.",
+   "candidates": [
+    "retrieval-fixture",
+    "rag-ties-full-context",
+    "verbatim-rag-matches-memory-systems",
+    "separate-retrieval-from-use",
+    "tool-interface-is-context",
+    "keep-loaded-context-small",
+    "hybrid-retrieval",
+    "consolidate-tools-by-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build an index only on demand: consumers declare which index types they depend on, so nothing is built unless a configured consumer names it.",
+   "quote": "`core/indexing/CodebaseIndexer.ts` (around line 169) builds only the index types that loaded providers declare in `dependsOnIndexing`.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Soft deprecation left about 10,600 lines of retrieval code and tests in place, and the preserved legacy docs page now states wrong defaults that contradict the code.",
+   "quote": "Continue removed the feature from defaults and docs but kept about 10,600 lines and their tests. Eleven months later the kept page states wrong defaults.",
+   "limits": "One project; observation, not measurement.",
+   "candidates": [
+    "code-wins-sentence-fixed-stale-docs",
+    "stale-docs-led-failure-ledger",
+    "state-precedence-between-instruction-files",
+    "obligations-before-prohibitions",
+    "hand-notes-hold-what-rarely-changes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test a plain lexical search arm (rg over the same notes) against an index-based lookup; if rg matches, cut the index.",
+   "quote": "The trial should run the same questions through `nana-knowledge query` and through `rg` over the same notes. If `rg` matches it, the FTS5 index fails the subtraction test and can be cut.",
+   "limits": "Proposed, not run.",
+   "candidates": [
+    "grep-baseline-near-embedding-recall",
+    "keyword-baseline-over-half",
+    "headroom-index-inflated-by-low-baseline",
+    "feature-off-and-outside-baseline-arms",
+    "deterministic-baseline-first",
+    "no-weighted-composite-score"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,158 @@
+{
+ "source": "notes/items/anthropic-com-research-components-of-agent-memory.md",
+ "in_scope": true,
+ "summary": "Note on Anthropic's post on layered agent memory and offline consolidation (dreaming), with CL-Bench and wiki results.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent memory has four layers: searchable transcripts, agent-written notes, linked representations, and a small injected context loaded every session; the top layer holds only what every session needs.",
+   "quote": "Four layers, bottom to top: transcripts (searchable log), memory notes (files the agent writes), representations (linked wiki pages), and injected context (loaded into every session, kept small).",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "keep-loaded-context-small",
+    "memory-replay-caused-idle-loop",
+    "rule-enforcement-audit-bins",
+    "knowledge-moves-between-layers",
+    "grow-the-harness-from-agent-asks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Offline consolidation pass reads the memory store plus session transcripts and writes a new store version without modifying input, merging duplicates, fixing stale entries and repairing links.",
+   "quote": "The input is never modified, so each dream is a reviewable version (Dreams docs). It merges duplicates, fixes stale entries, repairs links",
+   "limits": "A dream never sees the source, so it cannot verify truth.",
+   "candidates": [
+    "append-only-memory",
+    "cache-credited-input",
+    "pin-result-to-item-version",
+    "forced-consolidation-scored-lower",
+    "capture-now-organize-later"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a persistent memory folder and the correct answer shown after each question, mean reward rose 0.655 to 0.838 (Opus 5.5), 0.564 to 0.828 (Opus 5), 0.330 to 0.364 (Sonnet 4.6).",
+   "quote": "Mean reward rose 0.655 to 0.838 (Opus 5.5), 0.564 to 0.828 (Opus 5), 0.330 to 0.364 (Sonnet 4.6). The chart covers 30 questions per the alt text.",
+   "limits": "30 questions; lookup task, not coding agents.",
+   "candidates": [
+    "reward-similarity-to-real-bugs",
+    "pickers-plateau-below-coverage",
+    "critic-flips-below-random-on-new-model",
+    "memory-strategy-ranking-flips-by-model",
+    "precompute-before-the-question"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Telling the model what memory is for but not how worked best; a 'record only failures' rule cut the gain by 0.234 for Opus 5 and 0.150 for Opus 4.7.",
+   "quote": "telling the model what memory is for, but not how, worked best. A \"record only failures\" rule cut the gain by 0.234 for Opus 5 and 0.150 for Opus 4.7.",
+   "limits": null,
+   "candidates": [
+    "replay-on-past-failures-predicts-best",
+    "flakes-share-of-master-failures",
+    "flaky-builds-shipped-more-crashes",
+    "newer-model-shifted-misbehavior"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Sonnet 4.6 often skipped reading memory; prompting it to read before answering raised it to 0.641.",
+   "quote": "Sonnet 4.6 often skipped reading memory; prompting it to read before answering took it to 0.641.",
+   "limits": "Model-dependent.",
+   "candidates": [
+    "note-per-item-before-answer",
+    "json-mode-skipped-reasoning",
+    "read-skills-third-of-steps-skipped",
+    "write-back-queries-and-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Memory salience varies by model: Sonnet 3.7 wrote 413 files for one Pokemon badge; Fable 5 wrote about 10 for four.",
+   "quote": "Sonnet 3.7 wrote 413 files for one Pokemon badge; Fable 5 wrote about 10 for four.",
+   "limits": null,
+   "candidates": [
+    "waste-varies-by-task-and-harness",
+    "auto-memory-mostly-had-better-homes",
+    "run-cost-varies-2x",
+    "memory-strategy-ranking-flips-by-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One wrong memory note stalled a run until consolidation fixed it against the transcript.",
+   "quote": "Correction: one wrong note stalled a run until a dream fixed it against the transcript.",
+   "limits": null,
+   "candidates": [
+    "forced-consolidation-scored-lower",
+    "blind-retries-of-stalled-agent",
+    "judge-labelled-lessons-often-wrong",
+    "experience-copying"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Wiki plus search scored 61% versus search alone 53% on a 420M-token corpus; one legal wiki grew to 1.77 times its source.",
+   "quote": "wiki plus search scored 61% versus search alone 53% on a 420M-token corpus. One legal wiki grew to 1.77 times its source.",
+   "limits": null,
+   "candidates": [
+    "docs-disagree-with-code",
+    "unregularized-search-overfit-evolve-set",
+    "cheap-estimator-near-full",
+    "harness-and-policy-gains-compound"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents sharing one memory table kept 41 of 57 facts; one agent per contract kept 57 of 57.",
+   "quote": "agents sharing one table kept 41 of 57 facts. One agent per contract kept 57 of 57.",
+   "limits": null,
+   "candidates": [
+    "memory-construction-lost-facts",
+    "trap-strength-precheck",
+    "memory-citations-checked-before-use",
+    "one-test-per-belief",
+    "raw-value-summary-key",
+    "memory-can-raise-task-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Knowledge-wiki pattern: one writer path per source, a resolver pass before consolidation, read-only query sessions, and a usage pass over query transcripts that roughly halved reading cost.",
+   "quote": "adds one writer path per source, a resolver pass before the dream, read-only query sessions, and a usage dream over query transcripts that roughly halved reading cost.",
+   "limits": null,
+   "candidates": [
+    "linear-ci-wait-flat-as-suite-grew",
+    "deny-list-sandbox-leaked-answer",
+    "dry-run-rule-over-history",
+    "emergent-spec-lowered-faithfulness"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prescriptive memory-writing procedures can suppress useful notes; state the purpose of memory rather than how to write it.",
+   "quote": "Prescriptive memory-writing procedures. The \"record only failures\" result suggests long how-to rules can suppress useful notes.",
+   "limits": null,
+   "candidates": [
+    "gate-writes-by-expected-lifespan",
+    "plan-as-retrieval-query",
+    "ground-dates-record-old-and-new",
+    "knowledge-moves-between-layers"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Claude Code guidance: longer instruction files consume more context and reduce adherence; target under 200 lines per CLAUDE.md (unmeasured in the post).",
+   "quote": "\"Longer files consume more context and reduce adherence\"; target under 200 lines per CLAUDE.md",
+   "limits": "The post itself does not measure it.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "state-precedence-between-instruction-files",
+    "rule-reinjection-null-result",
+    "one-flake-ticket-per-build-target",
+    "one-unit-per-fresh-session"
+   ]
+  }
+ ]
+}

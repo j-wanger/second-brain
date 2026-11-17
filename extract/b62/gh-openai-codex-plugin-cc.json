@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/gh-openai-codex-plugin-cc.md",
+ "in_scope": true,
+ "summary": "Repo study of openai/codex-plugin-cc, a Claude Code plugin that runs Codex as a read-only second-model reviewer via commands, a subagent and an optional Stop hook.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Size-gate reviewer context: inline the diff when the change touches at most 2 files and at most 256 KB, otherwise give a short summary and let the reviewer fetch the diff with read-only git commands.",
+   "quote": "If the change touches at most 2 files and the diff is at most 256 KB, the diff is inlined. Otherwise the reviewer gets a short summary plus the instruction to collect the diff itself",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "clean-context-reviewer-reports",
+    "keep-loaded-context-small",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On the host agent's Stop event, a second model verifies edits from repo state (not the agent's claims) and must answer with a first line ALLOW or BLOCK; any other outcome blocks the stop.",
+   "quote": "Anything other than ALLOW blocks the stop: empty output, a bad first line, invalid JSON, a nonzero exit, or the 15-minute timeout. It fails closed.",
+   "limits": "Off by default; unmeasured.",
+   "candidates": [
+    "guard-fails-closed",
+    "stop-hook-gate-with-release",
+    "independent-verifier",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Record a reviewer's infrastructure failure as its own outcome rather than as a block, or review outages read as builder failures in scores.",
+   "quote": "na-na's harness should record \"reviewer failed\" as its own outcome rather than as a block. Otherwise review outages read as builder failures in the scores.",
+   "limits": null,
+   "candidates": [
+    "closed-verdict-grammar-with-malformed-state",
+    "suite-run-three-outcomes",
+    "judge-error-becomes-block",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Constrain reviewer output to a strict JSON schema: closed verdict enum, and per finding severity, file, line range, confidence and recommendation, with no additional properties.",
+   "quote": "The schema: verdict `approve` or `needs-attention`. Each finding has severity, file, line_start, line_end, confidence 0 to 1, and a recommendation. `additionalProperties: false` throughout.",
+   "limits": null,
+   "candidates": [
+    "reviewer-schema-verdict-backend-exit-codes",
+    "answers-code-reads-go-through-typed-tools",
+    "one-finding-schema"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Adversarial review prompt in tagged blocks: attack-surface list, a material-only finding bar, grounding rules (no invented files or lines, mark inferences), and calibration preferring one strong finding over several weak ones.",
+   "quote": "calibration (\"prefer one strong finding over several weak ones\")",
+   "limits": "The repo has no evals; unmeasured.",
+   "candidates": [
+    "finding-versus-lead-bar",
+    "remove-finding-only-on-refutation",
+    "quote-bound-judgment"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Native review command refuses focus text so the host cannot steer the reviewer.",
+   "quote": "It refuses focus text (`validateNativeReviewRequest`), so it cannot be steered.",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "independent-verifier",
+    "reviewer-gets-owner-verbatim-turns"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Host-side reviewer discipline (return output verbatim, never auto-apply fixes) lives only in prompt text, with nothing in code enforcing it.",
+   "quote": "Host-side discipline lives in prompt text, not code.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not select or gate on a model's self-reported confidence; it is poorly calibrated.",
+   "quote": "Model confidence is poorly calibrated, so na-na should not select on it.",
+   "limits": "Stated, not measured in the source.",
+   "candidates": [
+    "deletion-confidence-gate",
+    "severity-capped-without-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Second-model review plugin is precedent for a cross-lineage reviewer but has no measurement of review quality; tests cover plumbing against a fake reviewer.",
+   "quote": "It is precedent for mechanism, not evidence that the reviewer works.",
+   "limits": null,
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Large untracked files over 24 KB are skipped and labelled as skipped in reviewer context.",
+   "quote": "Untracked files over 24 KB are skipped and labelled as skipped.",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "list-what-was-cut"
+   ]
+  }
+ ],
+ "none_reason": null
+}

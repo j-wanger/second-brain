@@ -1,0 +1,133 @@
+{
+ "source": "notes/items/gh-piebald-ai-claude-code-system-prompts.md",
+ "in_scope": true,
+ "summary": "Study of an extracted, versioned corpus of Claude Code's prompt pieces, focusing on compaction prompt variants and failure-driven prompt edits.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Compaction prompt framing: the summary replaces the conversation, list exactly what the next window still carries, and keep only pointers for detail that can be fetched again.",
+   "quote": "Detail you can fetch again needs only a pointer to it.",
+   "limits": "The lean variant is not the default; no evidence it wins.",
+   "candidates": [
+    "agent-kept-ledger-grew-fast",
+    "summary-free-rollover-with-recall",
+    "knowledge-moves-between-layers",
+    "persist-state-before-context-loss",
+    "checked-facts-ledger-not-summary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compaction must quote the user's limits exactly, keep the scope of any permission, and name the next step in the user's words.",
+   "quote": "It asks to quote the user's limits exactly, keep the scope of any permission, and name the next step in the user's words.",
+   "limits": null,
+   "candidates": [
+    "handoff-keeps-words-loses-force",
+    "compaction-reinjects-user-messages",
+    "unsourced-constraint-diff",
+    "constraints-stored-outside-summary",
+    "persist-state-before-context-loss",
+    "prompt-fixes-kept-under-40-percent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For tool results cleared from context, the summarizer states only that the call was made and the output is unavailable, never guessing content.",
+   "quote": "tells the summarizer to say only \"call made, may have had effects, output not available\" for cleared results, and never guess their content.",
+   "limits": null,
+   "candidates": [
+    "note-what-the-record-lacks",
+    "tool-output-states-its-limits",
+    "abstaining-mechanical-checker",
+    "removed-line-left-agents-guessing",
+    "index-large-output-return-previews",
+    "expected-test-names-exactly-once",
+    "status-signals-labelled-by-source"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prefix the summarizer with a no-tool-calls guard, because a tool call wastes its only turn.",
+   "quote": "a no-tool-calls prefix, because a tool call wastes the summarizer's only turn.",
+   "limits": null,
+   "candidates": [
+    "mask-then-summarize-hybrid",
+    "per-turn-reinjection-cost",
+    "summaries-lost-behavior-signal",
+    "supervisor-denied-write-tools",
+    "reentrant-turns-cost-without-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Default compaction: a chronological analysis block, then a sectioned summary of requests, decisions, files, code, errors, feedback, with security constraints verbatim.",
+   "quote": "It asks for a chronological `<analysis>` block, then a sectioned summary (requests, decisions, files, code, errors, user feedback, security constraints preserved verbatim).",
+   "limits": null,
+   "candidates": [
+    "constraints-stored-outside-summary",
+    "unsourced-constraint-diff",
+    "compaction-reinjects-user-messages",
+    "compaction-dropped-constraint-text",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A read-only sub-agent is enforced both by prompt and by removing write tools; the prompt alone is not the guard.",
+   "quote": "It enforces read-only behaviour by prompt plus a removed tool set",
+   "limits": null,
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "reviewer-has-no-write-tools",
+    "more-prompt-context-barely-moved-mutants",
+    "tool-description-for-a-new-hire",
+    "harness-scoped-child-agent",
+    "hide-tools-the-client-has"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Prompt history shows hardening after failures: summaries had to count only real user-role turns as user messages and keep security constraints verbatim.",
+   "quote": "summaries later had to count only real user-role turns as user messages (around line 1915), and keep security constraints verbatim (around line 2652).",
+   "limits": "Changelog lines inferred to be model-written; no failure data shown.",
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "fix-the-class-at-a-shared-point",
+    "harness-text-in-user-role",
+    "trust-tier-channels",
+    "skill-files-bloated-in-audit",
+    "summaries-lengthened-agent-runs",
+    "self-injected-compaction-summaries"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A vendor ships several compaction and tool-description variants side by side (lean, capped, short), suggesting A/B testing of context policy.",
+   "quote": "Inferred: Anthropic is A/B testing compaction prompts.",
+   "limits": "Inferred; presence of a variant is not evidence it wins.",
+   "candidates": [
+    "learn-the-context-policy",
+    "summary-monitors-near-chance",
+    "isolation-hides-flakes",
+    "log-compaction-summaries-before-fixing",
+    "flake-record-keeps-messages"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A record of prompt edits made in response to real failures can seed a reflective mutator with edit types such as adding a scope limit or quoting the user verbatim.",
+   "quote": "A GEPA-style reflective mutator could be seeded with these edit types",
+   "limits": "Inferred value; untested.",
+   "candidates": [
+    "evolve-the-mutation-instructions",
+    "verbal-reflection-on-failure",
+    "cheap-baselines-before-crediting-search",
+    "keep-only-separable-constraints",
+    "edit-manifest-scored-by-sets",
+    "recurring-class-scan-replayed",
+    "formatter-audit-prompt"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,126 @@
+{
+ "source": "notes/items/gh-thedotmack-claude-mem.md",
+ "in_scope": true,
+ "summary": "Repo study of claude-mem, a Claude Code memory plugin that records tool calls via hooks, compresses them with an observer model and injects history at session start; one read-gate cost eval.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A second observer model watches the working session, writes structured observation records (type, title, facts, files) and a short history is injected at the next session start; benefit to later work is unmeasured.",
+   "quote": "claude-mem records what the agent did, compresses it with a second model, and injects a short history at the next session start.",
+   "limits": "I found no eval of the core claim: that injected memory makes later sessions do better work.",
+   "candidates": [
+    "capture-now-organize-later",
+    "memory-can-raise-task-outcomes",
+    "crash-snapshot-at-next-start",
+    "frozen-capped-memory-snapshot",
+    "log-rendered-start-context",
+    "auto-claimed-handoff-hit-wrong-session",
+    "reminder-catalog-by-run-mode"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Truncate long tool fields before giving them to the memory writer: cap at 16,000 characters, keep 60% head and 30% tail, and insert an explicit elided marker.",
+   "quote": "Tool fields are cut to 16,000 characters, keeping 60% head and 30% tail with an explicit elided marker.",
+   "limits": null,
+   "candidates": [
+    "bound-durable-records",
+    "tool-output-states-its-limits",
+    "cap-persisted-output-head-tail",
+    "truncate-with-next-step",
+    "excerpt-plus-pointer-for-ci-output",
+    "truncate-old-output-with-rerun-marker",
+    "half-life-tool-output-view"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fit session-start injection to the host's silent output cap (10,000 characters) by rendering, measuring and dropping whole items in a fixed priority order until it fits, rather than letting the host truncate to a stub.",
+   "quote": "Claude Code shows hook stdout only up to 10,000 characters; past that the model silently gets a stub. So the builder renders, measures, and drops whole items in a fixed order until it fits",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "guard-fails-closed",
+    "proposer-sees-last-rejection",
+    "tiered-byte-budget-brief",
+    "list-what-was-cut",
+    "per-file-context-budgets",
+    "always-loaded-token-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Recall by progressive disclosure: a compact search index (about 50-100 tokens a hit), a timeline of neighbours, then full records by ID (500-1,000 tokens each) only on request.",
+   "quote": "MCP tools `search` (compact index, about 50-100 tokens a hit), `timeline` (neighbours of a hit) and `get_observations` (full records by ID, 500-1,000 tokens each).",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "raw-value-summary-key",
+    "recall-line-to-raw-output",
+    "root-file-with-open-triggers",
+    "index-large-output-return-previews",
+    "post-compaction-state-reinjection",
+    "typed-versioned-record-names"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attach past memory to the action it concerns: when the agent reads a file, a pre-read hook injects that file's prior observation timeline as context.",
+   "quote": "If a file has prior observations, it adds that file's observation timeline as context.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "memory-timing-schedule",
+    "size-budget-tests-ratchet-down",
+    "reinject-rules-by-context-depth",
+    "cache-was-most-of-the-bill",
+    "derive-from-raw-not-prior-summaries",
+    "seed-context-pilot"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Denying whole-file reads at 32 KB or more cut cost on a 49 KB file by 38% (Sonnet) and 30% (Opus), all answers correct; under the deny size 0-1%; with no size floor Opus cost 20% more.",
+   "quote": "on a 49 KB file, gate ON cost 38% less on Sonnet and 30% less on Opus, with all answers and edits correct, 3 and 2 runs per case. Under the deny size the difference was 0-1%.",
+   "limits": "3 and 2 runs per case; measures token cost of one gate, not task quality.",
+   "candidates": [
+    "judge-part-changes-by-whole-run",
+    "keep-loaded-context-small",
+    "token-cuts-raised-billed-cost",
+    "random-cuts-lost-quarter-of-kills",
+    "secret-prefixes-with-length-floor",
+    "cost-aware-admissibility",
+    "deterministic-memory-validator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rank memories by reinforcement: keep up to ten re-confirmation dates per item and score with ACT-R power-law decay (exponent 0.5), so often re-confirmed notes beat merely recent ones.",
+   "quote": "keeps up to ten \"re-confirmed on\" dates per observation and scores them with ACT-R power-law decay (exponent 0.5), so often re-confirmed notes beat merely recent ones.",
+   "limits": "No ablation reported.",
+   "candidates": [
+    "note-is-a-bet",
+    "ground-dates-record-old-and-new",
+    "flakiness-entropy-and-flip-rate",
+    "fit-attempt-decay-curve",
+    "replay-read-host-clock",
+    "copy-out-by-type-allowlist"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare two arms differing in one switch, with isolated data dirs, seeded state and deterministic graders, and require the arm to have actually fired in at least 2 of 3 runs so a dormant arm cannot pass vacuously.",
+   "quote": "a \"the arm actually fired in at least 2 of 3 runs\" verdict so a dormant arm cannot pass vacuously.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "ablation-ladder",
+    "log-whether-policy-fired",
+    "log-compaction-per-run",
+    "log-compaction-summaries-before-fixing",
+    "scan-outputs-for-oracle-values",
+    "exposure-audit-of-scored-components"
+   ]
+  }
+ ]
+}

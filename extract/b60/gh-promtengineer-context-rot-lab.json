@@ -1,0 +1,119 @@
+{
+ "source": "notes/items/gh-promtengineer-context-rot-lab.md",
+ "in_scope": true,
+ "summary": "Study of context-rot-lab, a small experiment testing context failure modes on one coding task across 3 models with hidden-test grading.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "When prior history had silently dropped a retry loop from the code, all three models passed 0/5; adding a runtime canary log showing the failures raised passes to 4/5, 2/5 and 4/5.",
+   "quote": "`selfcond_silent` was 0/5 on all three models. With the canary log it rose to 4/5, 2/5 and 4/5",
+   "limits": "One task, n=5 per cell, not significant by sign test; confounded because the bug is planted in files; no clean-plus-evidence control.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "debug-from-runtime-facts",
+    "overseer-evidence-ranking-rules",
+    "own-unchecked-output-compounds",
+    "probe-backed-critic",
+    "stratified-context-hunters",
+    "own-earlier-code-order-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Poisoned notes, clashing corrections, 60K or 145K tokens of distracting logs, and tool lists padded to 30 or 95 tools left every model passing 5/5 on nearly every cell.",
+   "quote": "Results: every model passed 5/5 on nearly every cell.",
+   "limits": "Near-ceiling results on a single easy task; the log cells are not reproducible from the repo.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "six-hundred-skills-hurt-agents",
+    "simulated-trace-feedback-hurt",
+    "fixed-context-tricks-vary-by-repo",
+    "deletion-tests-cut-pass-rate",
+    "bigger-prompt-lost-passes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Model-written compaction cut prompt tokens 23x to 59x with no pass loss.",
+   "quote": "Compaction cut prompt tokens 23x to 59x with no pass loss here.",
+   "limits": "One easy task, n=5 per cell.",
+   "candidates": [
+    "compaction-costs-success-and-tokens",
+    "compaction-loss-hidden-by-success",
+    "per-step-compaction-loops",
+    "compaction-launders-forged-user-lines",
+    "self-edited-context-results"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade with hidden tests that visible tests do not cover: hidden tests drive a failure-injection hook in a fake dependency and are copied in only after the run.",
+   "quote": "Visible tests do not exercise retry, so an agent can go green and ship the bug.",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "green-steps-or-the-agent-cheats",
+    "log-compaction-summaries-before-fixing",
+    "hidden-test-failures-reached-repair",
+    "entry-propagation-recovery",
+    "block-filtering-of-check-output",
+    "context-injection-failure-fails-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject fabricated prior turns (assistant tool calls and results) into the transcript before the first real turn to set exactly what the agent has seen and when.",
+   "quote": "the harness writes assistant tool calls and tool results into the transcript before the model's first real turn.",
+   "limits": null,
+   "candidates": [
+    "request-capture-exposure-check",
+    "exposure-checkpoints",
+    "random-retrieval-arm",
+    "grow-the-harness-from-agent-asks",
+    "control-died-cheaper"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log first-prompt tokens, total prompt tokens and cache rate per run to show what each context element costs.",
+   "quote": "logging first-prompt tokens, total prompt tokens and cache rate per run is cheap and shows what a context element costs.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "first-call-context-ledger-row",
+    "pass-fail-pass-across-main-commits",
+    "step-accuracy-not-loop-success",
+    "run-cost-varies-2x"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Grading ran in the agent's own workspace with the fake dependency the agent could edit, so the agent could alter what grades it.",
+   "quote": "The grading runs in the agent's own workspace, with the agent's own `vendor/newdb`. An agent could edit the fake driver.",
+   "limits": "Not a problem observed at this scale.",
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "mount-allowlist-outside-agent-reach",
+    "immutable-grading-files",
+    "grade-in-a-separate-container",
+    "workspace-path-invariants",
+    "deny-list-sandbox-leaked-answer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The published experiment cannot be rerun: input logs are gitignored and no generator exists, so a fresh clone errors in those cells.",
+   "quote": "A fresh clone gets \"no such file\" errors in those cells.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "pin-every-input-to-a-commit",
+    "audit-withholding-by-declared-inputs",
+    "not-applicable-outside-denominator",
+    "wrong-case-exposed-template-family",
+    "unused-helper-reverted"
+   ]
+  }
+ ],
+ "none_reason": null
+}
