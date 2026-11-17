@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/aclanthology-org-p18-1128.md",
+ "in_scope": true,
+ "summary": "ACL 2018 paper giving a recipe for choosing a significance test when comparing two NLP systems on one test set, with a survey of test use in ACL 2017 papers.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Survey of ACL 2017: 63 of 180 experimental long papers ran a significance test; 21 did not name it; 6 of 42 naming it used a wrong one; 3 of 110 multi-dataset papers corrected for multiple comparisons.",
+   "quote": "The survey found 63 of 180 experimental ACL 2017 long papers ran a significance test. Of those, 21 did not name the test and 6 of 42 that named it used a wrong one.",
+   "limits": "One venue, one year (ACL 2017 long papers).",
+   "candidates": [
+    "anchor-gated-evaluator-replacement",
+    "ten-run-spread-coding-agent",
+    "narrow-fuzzer-passed-wrong-kernels",
+    "significant-gate-still-deletes-costly-safeguards",
+    "reviewer-approved-half-wrong"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Choose the test by a decision tree: known statistic distribution gets a parametric test; unknown distribution with small data gets bootstrap or randomization; unknown with large data gets a sampling-free test (sign, McNemar, Wilcoxon).",
+   "quote": "A known distribution gets a parametric test. An unknown distribution with small data gets bootstrap or randomization. Unknown with large data gets a sampling-free test.",
+   "limits": "The paper says bootstrap is less effective for small test sets; covers one comparison of two systems on one test set.",
+   "candidates": [
+    "weighted-parents-and-bandit-beat-greedy",
+    "stats-code-misnames-its-test",
+    "bootstrap-budget-curves",
+    "frozen-self-tests-trailed-revisable",
+    "clt-interval-undercovers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For paired pass/fail outcomes of two systems on the same items, use McNemar's test; with few discordant cells its exact form is a binomial (sign) test on the discordant cells.",
+   "quote": "When discordant counts are small, the exact form of McNemar is the binomial test on the discordant cells, which is our exact sign test.",
+   "limits": "The equivalence is the note author's reasoning, not stated by the paper.",
+   "candidates": [
+    "discordant-items-test",
+    "pair-only-identical-setups",
+    "sign-flip-over-items",
+    "partial-credit-sign-test",
+    "ordered-sign-test-ladder"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "State a one-sided null hypothesis and alpha before running a comparison.",
+   "quote": "State the one-sided H0 and alpha in the ledger before each run (Section 2.1).",
+   "limits": null,
+   "candidates": [
+    "headroom-check-before-power-run",
+    "sequential-rule-holds-alpha-at-small-n",
+    "exact-power-table-before-runs",
+    "cluster-every-failure-before-proposing",
+    "underpowered-is-no-verdict"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When several variants are tested against one baseline, correct for multiple comparisons (e.g. Bonferroni) or treat one split as a screen and another as the single confirmatory test; uncorrected, some variant passes by luck.",
+   "quote": "Uncorrected, the chance that some variant passes by luck grows with their number. Either use Bonferroni per generation, or treat the training split as a screen and the promotion split as the one confirmatory test",
+   "limits": null,
+   "candidates": [
+    "holm-across-round-comparisons",
+    "many-comparisons-inflate-the-best",
+    "bisect-then-repeat-suspect",
+    "witness-test-per-planted-bug",
+    "buggy-variants-still-gave-oracles"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Test items are rarely independent (e.g. sentences from one article, bugs from one module) and cross-validation folds overlap, which standard tests ignore; report results per cluster or use replicability analysis.",
+   "quote": "Test items are rarely independent (sentences from one article), and cross-validation folds overlap. For folds they suggest per-fold p-values plus replicability analysis (K-Bonferroni, Dror et al. 2017).",
+   "limits": "Left open by the paper.",
+   "candidates": [
+    "clustered-standard-errors",
+    "small-n-paired-clustered-undercover",
+    "reader-answers-clustered-per-question",
+    "flake-independence-model-overshot",
+    "find-ambiguity-by-divergent-readings"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Significance recipes that treat each system as deterministic miss run-to-run variance of LLM agents, where a rerun changes which items succeed.",
+   "quote": "The paper treats each system as deterministic. Ours are LLM agents, so a rerun changes which bugs get caught. The paper gives no guidance on run-to-run variance",
+   "limits": null,
+   "candidates": [
+    "significance-in-k-of-n-runs",
+    "batch-variance-drives-temperature-zero-drift",
+    "anchored-scorer-cut-variance",
+    "file-search-agent-locomo-74",
+    "verifier-free-harness-edits-gained"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A one-sided exact sign test at alpha 0.05 needs at least 5 of 5 discordant wins, so with small splits many real gains will not reach significance.",
+   "quote": "a one-sided exact test at alpha 0.05 needs at least 5 of 5 discordant wins. With small splits, many real gains will not reach significance.",
+   "limits": "Note author's arithmetic.",
+   "candidates": [
+    "underpowered-is-no-verdict",
+    "discordant-items-test",
+    "exact-power-table-before-runs",
+    "power-by-simulation",
+    "claimed-wins-below-detectable-effect"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reading the paper's reference significance-test script found an inverted permutation p-value, in-place mutation of caller data, a miscounted McNemar contingency cell, and inconsistent one- vs two-sided tests.",
+   "quote": "`rand_permutation` counts `delta <= delta_orig`. A clear win for A then gives p near 1, so I infer the p-value is inverted.",
+   "limits": "Found by reading the code, none of them run.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "filter-suite-before-mutation-score",
+    "spec-and-code-pbt-found-different-bugs",
+    "reference-run-oracles-to-coverage",
+    "invariants-before-reading-code"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-02783.md",
+ "in_scope": true,
+ "summary": "Study note on EarlyEval, which predicts an agent run's pass/fail from its trajectory prefix to halt runs early and cut evaluation cost.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Cut agent-evaluation cost inside each task by halting a run once its pass/fail outcome is predictable from the trajectory prefix; use it for relative comparison during development, not headline scores.",
+   "quote": "The authors want to cut the cost inside each task by stopping a run once its pass/fail outcome is already clear. They aim it at relative comparison during development, not at headline scores",
+   "limits": null,
+   "candidates": [
+    "shared-advantage-across-compaction-segments",
+    "trajectory-skills-raised-score",
+    "agent-benchmarks-mostly-invalid",
+    "provider-errors-rose-by-time-of-day",
+    "strong-model-writes-frozen-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Train two calibrated classifiers on labeled trajectory prefixes, one for will-succeed and one for will-fail, and halt at the first step either passes its threshold (default 0.95), with a min-step and consecutive-hit streak.",
+   "quote": "two LightGBM classifiers, one for \"will succeed\" and one for \"will fail\", Platt-calibrated on a task-split validation fold. A run is halted at the first step where either head passes its threshold.",
+   "limits": null,
+   "candidates": [
+    "rewrite-one-heuristic-per-failure",
+    "trajectory-classifiers-failed-silently",
+    "stop-threshold-did-not-transfer",
+    "futility-stop-count",
+    "pass-fail-pass-across-main-commits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When training on trajectory prefixes, weight each prefix 1/(T+1) so long runs do not dominate the training set.",
+   "quote": "Each prefix is weighted 1/(T+1), so long runs do not dominate.",
+   "limits": null,
+   "candidates": [
+    "guard-matches-option-prefixes",
+    "secret-prefixes-with-length-floor",
+    "prefix-monitor-confirms-not-foresees",
+    "weight-sorted-index-under-budget",
+    "drop-flaky-items-from-selection-split"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Early outcome prediction saved 13-26% of steps and 33-44% of input tokens, with 0.9-2 pp mean resolve-rate error and Spearman rho 0.959-0.994 across agents.",
+   "quote": "the dual operating point saves 13-26% of steps and 33-44% of input tokens. Mean per-agent resolve-rate error is 0.9-2 pp, and Spearman rho is 0.959-0.994.",
+   "limits": "Savings replayed over recorded trajectories, not live (inferred from code); needs about 21k labeled trajectories from many agents.",
+   "candidates": [
+    "harness-releases-raise-tokens-not-resolve",
+    "edit-late-validate-more-across-agents",
+    "prompt-guards-left-resolve-flat",
+    "agents-missed-unnamed-defects",
+    "tokens-track-turns"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Behavioral trajectory features carry most of the outcome signal; gold-patch reference features add little, and the success head is weak without a gold patch.",
+   "quote": "behavioral features carry most of the signal, and the reference features add little. The success head is weak without a gold patch",
+   "limits": null,
+   "candidates": [
+    "repair-tasks-instructions-first",
+    "summaries-lost-behavior-signal",
+    "withheld-hunk-flags-mostly-false",
+    "corroborated-success-as-reference",
+    "intermediate-gold-edits-passed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Outcome predictors transfer worse to an unseen scaffold than an unseen model: success precision fell from 82.7% to 69.0%.",
+   "quote": "An unseen scaffold costs more than an unseen model: success precision falls from 82.7% to 69.0%.",
+   "limits": null,
+   "candidates": [
+    "retrieval-diagnostics-diverge-from-success",
+    "presubmit-pass-predicts-landing",
+    "ngram-detector-beat-transformer-on-false-success",
+    "model-scaffold-interaction",
+    "reviewer-approved-half-wrong"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A LoRA Qwen-0.5B judge matched the classifier's fidelity but saved about half as many steps, at a per-step forward-pass cost.",
+   "quote": "A LoRA Qwen-0.5B judge (V-D) matched fidelity but saved about half as many steps, at a per-step forward-pass cost.",
+   "limits": null,
+   "candidates": [
+    "installed-skills-opened-half-the-time",
+    "trained-stop-monitor-beat-step-count",
+    "preamble-times-steps-sets-bill",
+    "summed-test-form-reward-regressed-half",
+    "inherited-trace-raises-step-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect a stalled agent run with cheap deterministic signals: the same action repeated against unchanged feedback, a no-edit streak, and an unchanged failure count.",
+   "quote": "Examples are the same action repeated against unchanged feedback, a no-edit streak, and an unchanged failure count.",
+   "limits": null,
+   "candidates": [
+    "allow-reuse-nudge-mediator",
+    "same-file-repeat-stuck-signal",
+    "nudge-once-then-stop",
+    "deterministic-fixers-before-agent-fixers",
+    "localize-the-edit-site"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a deterministic stall signal (repeated edit, failure count flat for k steps) as the event that triggers injecting feedback or extra context into the builder.",
+   "quote": "For example, the tester-feedback gene could be shown when the builder repeats an edit or its failure count stops falling for k steps.",
+   "limits": "Inferred by the note author; not tested.",
+   "candidates": [
+    "same-file-repeat-stuck-signal",
+    "deterministic-misbehavior-triggers",
+    "idle-by-unchanged-output-hash",
+    "count-leftover-scratch-lines",
+    "journal-consumed-signal-ids"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Per-run early-halting errors concentrate on the discordant cells that decide a paired comparison; a 3-6% wrong-label rate plus 1-2 pp bias can swamp small variant effects.",
+   "quote": "A 3-6% wrong-label rate per halted run, plus a systematic 1-2 pp bias, lands right on the discordant cells that decide promotion.",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "provider-errors-rose-by-time-of-day",
+    "single-run-cells-flip-both-ways",
+    "discordant-items-test",
+    "self-vs-self-noise-floor",
+    "effective-size-per-comparison"
+   ]
+  }
+ ]
+}

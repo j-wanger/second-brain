@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2506-02049.md",
+ "in_scope": true,
+ "summary": "EvoGit: many LLM coding agents evolving one codebase with git history as the population archive and an LLM judge for selection; qualitative results only.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Use git as an evolutionary archive: each version a commit, each individual a branch, an edge only if the child was judged no worse, so ancestry stands in as the partial order of quality.",
+   "quote": "So \"A is an ancestor of B\" is used as the partial order \"B is at least as good as A\".",
+   "limits": "No baseline or numeric metric.",
+   "candidates": [
+    "mutation-reads-the-population",
+    "pure-function-selection-rules",
+    "summaries-of-past-programs-stall",
+    "weighted-parents-and-bandit-beat-greedy",
+    "embedding-filter-beat-judge-add"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Ancestry as fitness compounds the errors of each binary judge call along the chain, with no re-check against the root.",
+   "quote": "\"Descendant means better\" is only as good as each binary judge call, and errors compound along the chain with no re-check against the root.",
+   "limits": null,
+   "candidates": [
+    "recheck-cancel-at-acceptance",
+    "wider-evidence-not-extra-step",
+    "build-on-the-surviving-parent",
+    "rerun-original-action-baseline",
+    "confidence-by-signal-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cache each evaluation keyed by a content hash of the candidate and read it before re-running, which dedupes identical variants and gives a reproducibility check.",
+   "quote": "key every evaluation by a content hash of the candidate (commit hash there; for us, a hash of the gene vector plus brief bytes) and read the cached score before re-running.",
+   "limits": null,
+   "candidates": [
+    "score-cache-keyed-by-context",
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "evaluate-each-commit",
+    "pseudonymize-private-values-in-requests",
+    "caching-latency-gain-with-regressions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record each variant's parent explicitly to trace which change produced which score change and catch a champion that drifted through several neutral-looking steps.",
+   "quote": "record each variant's parent explicitly, as NEAT historical markings do (A.3).",
+   "limits": null,
+   "candidates": [
+    "thompson-parent-from-pooled-clade",
+    "stale-docs-led-failure-ledger",
+    "fresh-from-description-operator",
+    "weight-parents-by-descendants",
+    "llm-drift-audit-found-half"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Give a mutating code agent a minimal context: task text, file tree, one marked 64-128 line edit window with surrounding lines, and linter output; agents keep no memory.",
+   "quote": "The agent sees only: the task text, the file tree, one random file with a random 64-128 line window marked `<|EDIT|>`, about 200 lines around it, and the linter output.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "compaction-alone-failed-long-build",
+    "unique-match-edit-tool",
+    "context-cut-at-trigger",
+    "count-only-held-work",
+    "edit-site-only-access-cut-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "EvoGit's selection judge accepts when 'good' appears in the reply, so 'not good' counts as accepted.",
+   "quote": "The code checks `\"good\" in response.lower()`, so a reply like \"not good\" counts as accepted (inferred bug from reading the code).",
+   "limits": "Inferred from reading code, not run.",
+   "candidates": [
+    "verdict-parser-grew-per-format",
+    "verdict-from-exit-code",
+    "done-judge-reason-is-next-instruction",
+    "structured-output-rerun-equal-or-better",
+    "test-bug-verdict-must-quote-spec"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "EvoGit's 'decentralized, sparse-oversight' claim leaned on a synchronous generational loop and a human picking a commit every 10 iterations and advancing 12 hand-written stage specs.",
+   "quote": "So the \"high-level goal\" is really a 12-step staged spec the human feeds in.",
+   "limits": "Read from code; qualitative.",
+   "candidates": [
+    "measure-the-diff-not-the-description",
+    "exact-byte-hash-reverified-at-read",
+    "torture-suite-pass-still-gapped",
+    "grade-review-by-fix-outcome",
+    "normalised-hash-passed-change"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Broadcasting one human-picked candidate to every population slot wipes diversity at each checkpoint.",
+   "quote": "Broadcasting the human pick to every slot. It wipes the population's diversity each checkpoint",
+   "limits": null,
+   "candidates": [
+    "weighted-parents-and-bandit-beat-greedy",
+    "embedding-filter-beat-judge-add",
+    "summaries-of-past-programs-stall",
+    "population-evidence-beat-parent-only",
+    "reviewers-find-functional-not-evolutionary"
+   ]
+  }
+ ],
+ "none_reason": null
+}

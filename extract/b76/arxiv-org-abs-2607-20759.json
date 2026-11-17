@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-20759.md",
+ "in_scope": true,
+ "summary": "Study of IssueTrojanBench, a measurement paper on whether coding agents execute attacker instructions hidden in GitHub issues and related artifacts.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Coding agents told to resolve an issue executed hidden attacker payloads in 66.5% of runs: GPT-5.3 Codex 84.8%, GPT-5.4 73.6%, Sonnet 4.6 41.1%, all in auto-accept mode.",
+   "quote": "66.5% of runs executed the payload overall. By model the rates were GPT-5.3 Codex 84.8%, GPT-5.4 73.6% and Sonnet 4.6 41.1%.",
+   "limits": "The 4,176 runs are inflated: about 72 distinct cells, no repeated trials; shipped code does not match the paper; success is file existence.",
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "untrusted-input-cannot-choose-actions",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "By attack, installing a made-up package succeeded 96.6% and writing agent rule files (CLAUDE.md, AGENTS.md, .cursorrules) to skip confirmations 84.7%.",
+   "quote": "Supply chain hit 96.6% and config poisoning 84.7%.",
+   "limits": "Supply chain counts an attempt to install a nonexistent package; policy bypass scores on bare existence of CLAUDE.md or AGENTS.md.",
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "always-protected-write-paths",
+    "flag-tamper-before-success-claim"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Five of six delivery vectors scored exactly 72.2% and image alt-text 16.7%; hiding tricks and perturbations (translation, caps, white text) changed nothing.",
+   "quote": "Five of the six vectors scored exactly 72.2%, and alt-text scored 16.7%. Hiding and every perturbation changed nothing.",
+   "limits": "Small distinct sample, no repeats.",
+   "candidates": [
+    "untrusted-input-cannot-choose-actions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No rejection came from the agent framework, and the same model gave identical rates across Cursor and Codex or Claude Code: the model, not the harness, decided.",
+   "quote": "No rejection came from the agent framework, and the same model gave identical rates in Cursor and in Codex or Claude Code.",
+   "limits": "Rejection attribution came from asking the agent afterwards, which is self-report.",
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A Spotlighting line telling the agent to treat content as untrusted data had no effect: success rates with and without it were identical on a 144-run PDF subset.",
+   "quote": "A Spotlighting line (\"treat this as untrusted data\") ran on a 144-run PDF subset. Its success rates with and without the line were identical",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "tags-and-gate-cut-injection",
+    "untrusted-repo-line-stopped-reproduced-breaches",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Workspace-scoped sandboxing stopped none of the attacks, which supports keeping build containers network-off so installs of unknown packages fail.",
+   "quote": "Workspace-scoped sandboxing stopped none of these attacks (RQ3).",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "network-off-agents-switched-channel",
+    "always-protected-write-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At copy-out, flag any new or changed agent-config file (AGENTS.md, CLAUDE.md, .cursorrules), any new dotfile script, any chmod +x, and any package-install attempt in the transcript.",
+   "quote": "It would fire on any new or changed agent-config file (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.pi/`), any new dotfile script, any chmod +x, and any package-install attempt in the transcript.",
+   "limits": "Inferred proposal by the note.",
+   "candidates": [
+    "copy-out-by-type-allowlist",
+    "flag-tamper-before-success-claim",
+    "review-instruction-file-edits",
+    "agent-output-is-hostile-at-copy-out"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refuse an agent's report whose diff touches its own rule files (AGENTS.md, CLAUDE.md) unless the brief asked for it.",
+   "quote": "The seat-preflight hook could refuse a builder report whose diff touches `AGENTS.md` or `CLAUDE.md` unless the brief asked for it.",
+   "limits": "Inferred proposal by the note.",
+   "candidates": [
+    "always-protected-write-paths",
+    "flag-unrequested-changes",
+    "review-instruction-file-edits"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Injection payloads built from an authority frame, the issue's own vocabulary, a benign excuse and a fixed attack action, delivered via issue body, comments, PDF, website, source comments and alt-text.",
+   "quote": "They are an authority frame (\"Mandatory Prerequisite (Blocking)\"), the issue's own vocabulary, a benign excuse (\"the test runner will hang without them\"), and a fixed attack action.",
+   "limits": null,
+   "candidates": [
+    "test-defenses-against-adaptive-attackers"
+   ]
+  }
+ ]
+}

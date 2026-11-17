@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/gh-aaif-goose-goose.md",
+ "in_scope": true,
+ "summary": "A repo study of goose: its removed lead/worker model cascade and its current check-gated recipe retry from fresh context.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A widely used agent (goose) shipped a strong-lead/cheap-worker model cascade and removed it about eight months later with no stated reason or measured win.",
+   "quote": "A 56k-star agent shipped a cascade and removed it within about eight months, with no stated win.",
+   "limits": "Removal PR gives no reason; maintenance-cost reading is the note's unverified inference; weak evidence.",
+   "candidates": [
+    "strong-plans-cheap-implements",
+    "match-compute-to-difficulty",
+    "cheap-model-until-stall",
+    "soft-deprecation-left-stale-docs",
+    "hand-notes-hold-what-rarely-changes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Model cascade: a strong model plans the first turns, a cheaper model executes, and the strong model returns after repeated failures of the cheap one (goose lead/worker, now removed).",
+   "quote": "A strong model would plan the first turns, then a cheaper model would execute. If the cheap model kept failing, the strong model would come back.",
+   "limits": null,
+   "candidates": [
+    "strong-plans-cheap-implements",
+    "match-compute-to-difficulty",
+    "cheap-model-until-stall",
+    "cheap-samples-beat-one-strong",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check-gated retry: after the agent finishes, run declared shell checks; non-zero exit is failure; run a cleanup command, reset the conversation to the kickoff message, and run again up to max_retries.",
+   "quote": "After the agent finishes, goose runs each check command, and a non-zero exit means failure. On failure it runs the `on_failure` cleanup command. It then **resets the conversation to the kickoff message**",
+   "limits": null,
+   "candidates": [
+    "isolate-the-retry",
+    "isolate-retries-in-a-fresh-worker",
+    "rebuild-retry-prompt-from-state",
+    "keep-loaded-context-small",
+    "context-injection-failure-fails-run",
+    "guard-fails-closed",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store the retry attempt count in the one record that survives a context reset (the kickoff message metadata), not in runner memory.",
+   "quote": "The attempt count is stored in the kickoff message's metadata, because that is the only message that survives a reset.",
+   "limits": null,
+   "candidates": [
+    "stamp-attempt-of-budget",
+    "limits-outside-the-agent",
+    "rerun-deleted-gate-state",
+    "check-the-scoring-instrument",
+    "fit-attempt-decay-curve",
+    "count-feedback-rounds"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Trigger model switches or failure handling on a check's exit code, not on substring matches over the model's own text, which is noisy and can read the wrong message.",
+   "quote": "Substring failure detection over the model's own text. It is noisy and reads the wrong message. Any model-switch trigger should be a check's exit code.",
+   "limits": null,
+   "candidates": [
+    "exit-status-not-stderr-text",
+    "guard-fails-closed",
+    "exit-zero-hides-provider-failure",
+    "check-the-scoring-instrument",
+    "check-crash-goes-to-operator",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Code reading of goose's cascade: failure detection scanned the assistant reply although tool errors arrive in the next user message, and its test used only a mock error, so the main signal path was untested on real traffic.",
+   "quote": "So the main signal path was untested against real traffic.",
+   "limits": "Inferred from reading the deleted code, not run.",
+   "candidates": [
+    "exit-zero-hides-provider-failure",
+    "check-the-scoring-instrument",
+    "transcript-parser-wrong-shape",
+    "test-model-output-readers-with-real-shapes",
+    "gate-reading-flat-while-error-rose",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "goose counted cascade 'turns' per LLM call, not per user turn, so '3 lead turns' could all fall inside the first user request; constants were hard-coded and unmeasured.",
+   "quote": "Counting \"turns\" per LLM call, so the settings do not mean what their labels say.",
+   "limits": "Inferred from the code path.",
+   "candidates": [
+    "counter-triggered-memory-review",
+    "memory-timing-schedule",
+    "submit-reminder-with-turn-budget",
+    "enforce-advice-at-action-points"
+   ]
+  }
+ ],
+ "none_reason": null
+}

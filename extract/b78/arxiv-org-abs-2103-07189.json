@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2103-07189.md",
+ "in_scope": true,
+ "summary": "Google ICSE 2021 longitudinal study of diff-scoped mutation testing in code review: effect on tests, mutant-bug coupling, and per-line redundancy.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Diff-scoped mutation in review: mutate only changed, covered lines, one mutant per line, at most seven per file, after suppression rules, and show live mutants as review findings.",
+   "quote": "Mutants are made only on changed, covered lines, one per line, at most seven shown per file, after suppression rules.",
+   "limits": null,
+   "candidates": [
+    "diff-scoped-covered-mutants",
+    "lenses-stand-down-for-scanners",
+    "lint-changed-lines-only",
+    "grow-mutants-where-suite-is-blind",
+    "mutate-one-chunk-with-whole-context"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Developers exposed to surviving mutants in review wrote more tests: exposure vs mean test hunks Spearman 0.9 with mutants, -0.24 coverage only; test hunks added in review median 1 vs 0.",
+   "quote": "Exposure versus mean test hunks: Spearman 0.9 with mutants, -0.24 with coverage only. Test hunks added during review: median 1 with mutants, 0 without.",
+   "limits": "Not randomized, one company; projects opted in, so self-selection is possible (inferred); human learning over years.",
+   "candidates": [
+    "gate-model-test-rewrite-by-code",
+    "survivors-on-unrun-or-unchecked-code",
+    "kill-surviving-wrong-mutants",
+    "unproductive-mutants-majority",
+    "coverage-preserving-cuts-lost-kills"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Test quality rose with mutant exposure: survival of new mutants fell (Spearman -0.50) and so did the reviewer \"Please fix\" rate (-0.34); three confounders tested and rejected.",
+   "quote": "Survival of new mutants falls as exposure rises (Spearman -0.50), and so does the reviewer \"Please fix\" rate (-0.34). Three confounders were tested and rejected.",
+   "limits": "Not randomized, one company.",
+   "candidates": [
+    "context-selection-raised-fix-rate",
+    "effort-grew-speculative-review-findings",
+    "self-test-quality-rose-over-iterations",
+    "kill-surviving-wrong-mutants",
+    "finding-feedback-links"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mutants couple to real bugs: of 1,502 high-priority bug fixes, 1,043 (70%) had a mutant live in the buggy version and killed only by the fix's triggering tests; statement block removal produced most.",
+   "quote": "1,043 bugs (70%) had one. SBR, the most prolific operator, produced most coupled mutants.",
+   "limits": "Uses all mutants per line, so the shipped one-per-line system would flag fewer; mutation was enabled for only 10.8% of bug-fixing changes, so it measures potential, not prevented bugs.",
+   "candidates": [
+    "llm-mutants-reproduced-real-bugs",
+    "llm-mutants-realistic-but-less-valid",
+    "real-faults-mostly-coupled-to-mutants",
+    "mine-bugs-at-peak-release",
+    "retrieved-bug-fixes-as-mutant-examples"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 50 sampled uncoupled bugs, 23 had no possible mutation operator (config, spec, protocol), 13 needed a missing operator (wrong identifier), and 14 hit weak operators.",
+   "quote": "Of 50 sampled uncoupled bugs, 23 had no possible operator (config, spec, protocol), 13 needed a missing operator (wrong identifier), and 14 hit weak operators",
+   "limits": "Sample of 50.",
+   "candidates": [
+    "mutation-operator-declines-when-unsure",
+    "test-aware-variants-find-more-gaps",
+    "survivors-split-input-and-assertion",
+    "merged-agent-prs-hid-human-fixes",
+    "planted-defects-cite-real-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One mutant per line suffices: on lines with several mutants, over 90% had every mutant killed or every mutant survive.",
+   "quote": "On lines with several mutants, over 90% of lines had every mutant killed or every mutant survive.",
+   "limits": null,
+   "candidates": [
+    "mutants-per-change-cut",
+    "grow-mutants-where-suite-is-blind",
+    "specificity-from-kill-matrix",
+    "implicit-kills-without-asserts",
+    "severity-ordered-mutant-skip"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plant bugs that standard mutation operators miss: a same-type wrong identifier, a removed return, break or continue, a changed declaration initializer, and spec-level errors.",
+   "quote": "a wrong identifier of the same type, a removed return, break or continue, a changed declaration initializer, and spec-level errors.",
+   "limits": null,
+   "candidates": [
+    "plant-bugs-by-named-type",
+    "llm-mutants-reproduced-real-bugs",
+    "mutation-operator-declines-when-unsure",
+    "least-attended-mutation-sites",
+    "statement-removal-rediscovered-test-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag a planted bug that a suite killing every standard mutant on its lines also kills: it measures nothing beyond mutation-guided testing.",
+   "quote": "If a suite that kills every Stryker mutant on a planted bug's lines also kills the bug, that bug measures nothing beyond Stryker-guided testing. Flag it.",
+   "limits": "Inferred, not tested.",
+   "candidates": [
+    "plants-disjoint-from-tool-mutants",
+    "mutation-shield-ratio",
+    "tests-that-kill-nothing",
+    "uncovered-kill-flags-grader-noise",
+    "per-bug-kill-record"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not give surviving mutants to model builders as test goals: without human reviewers rejecting change-detector tests, mutant goals push test lines up.",
+   "quote": "Google relied on human reviewers to reject change-detector tests; with model builders in a test diet, mutant goals would push test lines up.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "survivor-list-in-test-prompt",
+    "gate-model-test-rewrite-by-code",
+    "kill-surviving-wrong-mutants",
+    "one-survivor-per-prompt",
+    "survivor-feedback-raised-kill-rate"
+   ]
+  }
+ ]
+}

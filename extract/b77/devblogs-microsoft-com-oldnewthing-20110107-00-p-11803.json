@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/devblogs-microsoft-com-oldnewthing-20110107-00-p-11803.md",
+ "in_scope": true,
+ "summary": "Study note on Raymond Chen's post on when Windows reuses a process ID, applied to how harnesses identify and kill child processes.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A bare PID is not a stable process identity: the OS frees it once the last handle closes, so a recorded PID can later name a stranger.",
+   "quote": "The point for readers: a bare PID is not a stable name.",
+   "limits": null,
+   "candidates": [
+    "process-identity-before-signal",
+    "forge-identity-to-test-guard",
+    "unknown-identity-read-as-reuse",
+    "test-state-machine-files-and-closes-tickets",
+    "kill-the-tree-while-the-child-lives"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A runner that kills by PID should hold a handle or child object and check its exit status; use PID plus creation time only across process boundaries.",
+   "quote": "any runner that kills by recorded PID should keep a handle (in Node, keep the ChildProcess and check `exitCode`). Use PID plus creation time only across process boundaries.",
+   "limits": null,
+   "candidates": [
+    "process-identity-before-signal",
+    "kill-the-tree-while-the-child-lives",
+    "forge-identity-to-test-guard",
+    "verdict-from-exit-code",
+    "unknown-identity-read-as-reuse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Never signal a child's PID after the runtime has observed that child exit, since the PID may already be reused.",
+   "quote": "never signal `child.pid` after Node has seen that child exit.",
+   "limits": null,
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "process-identity-before-signal",
+    "post-exit-check-wrapper",
+    "boundary-scan-false-success-paths",
+    "done-signal-never-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect a stale parent PID by comparing creation times: a \"parent\" created after its child is not the parent.",
+   "quote": "A creation-time comparison detects this: a \"parent\" created after its child is not the parent.",
+   "limits": "Only detects, and needs query rights; Chen prefers holding a handle or a job object.",
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "forge-identity-to-test-guard",
+    "index-tree-unchanged-check",
+    "parent-resumes-on-child-result",
+    "funded-candidate-wealth"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "PID-only liveness checks are not proof: for kills they fail in the unsafe direction, for test assertions in the noisy direction.",
+   "quote": "For kills it fails in the unsafe direction. For test assertions it fails in the noisy direction.",
+   "limits": null,
+   "candidates": [
+    "kill-minus-reference-failures",
+    "unsafe-acts-follow-blocking-evidence",
+    "multi-source-liveness",
+    "classify-test-assertions-by-ast",
+    "implicit-kills-without-asserts"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Container-based agent runs sidestep PID reuse because the kill target is a container ID.",
+   "quote": "Docker runs avoid this, since the kill target is a container ID.",
+   "limits": null,
+   "candidates": [
+    "guarded-process-tree-kill",
+    "unknown-identity-read-as-reuse",
+    "kill-the-tree-while-the-child-lives",
+    "forge-identity-to-test-guard",
+    "nested-vm-sandbox"
+   ]
+  }
+ ]
+}

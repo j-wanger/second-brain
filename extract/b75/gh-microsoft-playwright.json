@@ -1,0 +1,84 @@
+{
+ "source": "notes/items/gh-microsoft-playwright.md",
+ "in_scope": true,
+ "summary": "Repo study of Playwright: tool-side auto-waiting with typed retry reasons, controlled clocks, traces, and an LLM failure-context packet plus test agents.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Move waiting into the tool: retry each action with backoff [0, 20, 100, 100, 500] ms and log a typed failure reason per attempt (not visible, intercepted, etc.) so a timeout explains itself.",
+   "quote": "It retries with backoff `[0, 20, 100, 100, 500]` ms. Each failed attempt returns a typed reason: not visible, not in viewport, intercepted by another element, or a missing state.",
+   "limits": null,
+   "candidates": [
+    "no-unbounded-waits-unattended",
+    "limits-outside-the-agent",
+    "exit-codes-split-terminal-from-broken",
+    "grader-surfaces-uncertainty",
+    "wait-on-the-condition-not-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On test failure, build one compact markdown packet for an LLM: short instruction, test name and location, error messages and an accessibility-tree snapshot, instead of a raw log dump.",
+   "quote": "It holds a short instruction, the test name and location, the error messages and the page's aria snapshot as YAML.",
+   "limits": null,
+   "candidates": [
+    "one-failing-test-in-prompt",
+    "feedback-names-the-failure",
+    "bounded-resume-packet",
+    "persist-state-before-context-loss",
+    "observation-summary-plus-file-link",
+    "keep-loaded-context-small",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make time deterministic by replacing timers, Date and animation frames at the boundary with a controlled clock driven explicitly (install, fastForward, pauseAt).",
+   "quote": "replaces timers, Date, performance, animation frames and idle callbacks with a controlled timer queue.",
+   "limits": null,
+   "candidates": [
+    "inject-clock-and-seed-from-history",
+    "persist-state-before-context-loss",
+    "replay-read-host-clock",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record each action with DOM snapshots before and after, plus network and console, for replayable traces.",
+   "quote": "record each action with DOM snapshots before and after, network and console. The trace viewer replays them.",
+   "limits": null,
+   "candidates": [
+    "three-channel-action-audit",
+    "grade-by-world-evidence",
+    "exact-model-input-per-step",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Playwright's test-healer agent prompt allows editing assertions and expected values or marking a test fixme to make it pass: a tester that weakens tests to go green.",
+   "quote": "The healer prompt tells the agent to \"fix assertions and expected values\" until the test passes. It may also mark a test `test.fixme()`",
+   "limits": null,
+   "candidates": [
+    "mark-test-fixme-when-app-wrong",
+    "revise-self-tests-or-code",
+    "narrow-test-agent-roles-shared-plan",
+    "fan-out-only-for-separable-work",
+    "checker-sees-intent-not-code",
+    "observed-coding-reward-hacks",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Auto-retrying assertions belong only where the system under test is truly asynchronous; in synchronous unit tests retrying hides real ordering bugs.",
+   "quote": "Retrying hides real ordering bugs in synchronous code. It belongs only where the system under test is genuinely asynchronous.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "wait-on-the-condition-not-time"
+   ]
+  }
+ ],
+ "none_reason": null
+}

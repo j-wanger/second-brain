@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2510-24702.md",
+ "in_scope": true,
+ "summary": "Study of the Agent Data Protocol paper and repo: one intermediate trajectory format for fine-tuning agents, since replaced by Harbor's ATIF.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A shared intermediate format for agent trajectories cuts converter work from one per dataset per harness to one per dataset plus one per harness; it pays only with many producers and consumers.",
+   "quote": "Mixing datasets costs one converter per dataset per harness. One intermediate format makes it one per dataset plus one per harness.",
+   "limits": "The paper's saving comes from many datasets times many harnesses; with one producer and one consumer a middle format only adds a hop.",
+   "candidates": [
+    "trajectory-rewritten-every-step",
+    "harnesses-ship-weekly"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fine-tuning Qwen2.5-Coder 32B on about 1.26M unified trajectories from 13 datasets raised SWE-bench Verified with SWE-agent from 2.2% to 40.3%; the headline ~20% is mean absolute gain over untuned bases.",
+   "quote": "SWE-bench Verified at 32B with SWE-agent went from 2.2% to 40.3%. The headline \"about 20% gain\" is the mean absolute gain over untuned base models.",
+   "limits": "Measures fine-tuning against untuned base models, not context or prompting.",
+   "candidates": [
+    "trained-compaction-raised-resolve",
+    "zero-shot-agent-loops-often",
+    "gain-from-finetuning-not-skipping"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Training on mixed agent datasets beat training on one in-domain dataset: 16.6% against 11.0% on SWE-bench with Qwen3-8B.",
+   "quote": "Table 6 compares mixed data with one in-domain dataset: 16.6% against 11.0% on SWE-bench with Qwen3-8B.",
+   "limits": null,
+   "candidates": [
+    "trained-compaction-raised-resolve",
+    "gain-from-finetuning-not-skipping"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate trajectory structure deterministically: step ids must run 1 to n with no gaps, and every observation must link to a tool call in the same step; this catches truncated or spliced logs.",
+   "quote": "Two validators carry the structure: step ids run 1 to n with no gaps, and each observation links to a tool call in the same step.",
+   "limits": null,
+   "candidates": [
+    "trajectory-span-checks",
+    "guarded-trajectory-constraints",
+    "store-produced-and-delivered"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter agent training trajectories with quality checks: reject malformed tool-call formatting, require a thought on at least 80% of tool calls, and require conversations to end properly.",
+   "quote": "Quality checks reject bad tool-call formatting, require a thought on at least 80% of tool calls, and check that conversations end properly",
+   "limits": null,
+   "candidates": [
+    "tool-metrics-point-to-fixes",
+    "parse-failures-not-the-format-gap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sample fixtures are always generated, never hand-patched; a drift checker regenerates them from the committed converter and diffs against the committed copy.",
+   "quote": "sample files are generated, never hand-patched. A drift checker regenerates them from the committed converter and diffs.",
+   "limits": null,
+   "candidates": [
+    "check-builds-cleanly-not-matches-copy",
+    "aggregates-rebuilt-from-main",
+    "recorded-fixtures-not-model-calls"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A manual audit comparing each converted dataset with three similar ones found real conversion defects, such as a dropped system prompt.",
+   "quote": "A manual audit (`CROSS_DATASET_CONSISTENCY_AUDIT.md`) compared each dataset with three similar ones and found real defects, such as a dropped system prompt.",
+   "limits": null,
+   "candidates": [
+    "spec-audit-changed-a-sixth-of-features",
+    "answer-key-errors-cap-the-score"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep raw agent logs beside any normalized copy: normalization rewrites tool names, arguments and duplicate call ids, destroying audit and contamination evidence.",
+   "quote": "Keep raw logs beside any normalized copy. ATIF normalization rewrites tool names, arguments and duplicate call ids. That loses audit and contamination evidence.",
+   "limits": null,
+   "candidates": [
+    "derive-from-raw-not-prior-summaries",
+    "excerpt-plus-pointer-for-ci-output",
+    "missing-sentinel-stand-in-beside-source"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The trajectory format churned fast: the authors replaced their own ADP schema with ATIF within about eight months, versions differ across repos (v1.7 vs v1.8), and the validator rejects any version but its own.",
+   "quote": "ATIF versions churn (v1.7 in this repo, v1.8 in Harbor), and the validator rejects any version but its own. A pinned converter will need upkeep.",
+   "limits": null,
+   "candidates": [
+    "versioned-status-envelope",
+    "harnesses-ship-weekly"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "ATIF records numbered steps with source, message, reasoning, tool calls with ids, observations linked by source_call_id, and per-step token and cost metrics; extra fields are forbidden.",
+   "quote": "numbered steps with source system, user or agent; a message; reasoning content; tool calls with ids; observation results linked by `source_call_id`; and per-step token and cost metrics. All models forbid extra fields.",
+   "limits": null,
+   "candidates": [
+    "exact-model-input-per-step",
+    "store-produced-and-delivered",
+    "record-harness-version"
+   ]
+  }
+ ]
+}

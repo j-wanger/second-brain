@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/icml-cc-virtual-2026-74528.md",
+ "in_scope": true,
+ "summary": "Study note on the ICML 2026 workshop poster of Bayesian optimal stopping for LLM evaluations (optstop), stopping when a score's credible interval is narrow.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Stop sampling when the 97% credible interval width drops below delta (default 0.05), applied per item across epochs and per grouping across items.",
+   "quote": "stop when the width of the 97% credible interval falls below delta (default 0.05). It applies at two levels: per item across epochs (`delta_item`) and per grouping across items (`delta_cap`).",
+   "limits": null,
+   "candidates": [
+    "clt-interval-undercovers",
+    "prediction-interval-stopping-rule",
+    "paired-difference-comparison",
+    "seed-spread-below-item-interval",
+    "skill-layout-gap-within-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fallback stop rule: watch the slope of recent interval widths in a sliding window and stop when progress flattens.",
+   "quote": "A fallback stopping rule watches the slope of recent interval widths in a sliding window and stops when progress flattens.",
+   "limits": null,
+   "candidates": [
+    "bounded-recent-memory",
+    "stated-flake-and-failing-criteria",
+    "staged-elision-thresholds",
+    "harness-gain-vanished-wide-window",
+    "reset-context-to-break-fixation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When estimated performance is below 1%, multiply interval width by 5 and tighten the slope rule to keep sampling where rare successes could still appear.",
+   "quote": "when estimated performance is below 1%, the interval width is multiplied by 5 and the slope rule is tightened. This keeps sampling where rare successes could still appear.",
+   "limits": "The conservatism path was never exercised in the main grid.",
+   "candidates": [
+    "prediction-interval-stopping-rule",
+    "clt-interval-undercovers",
+    "anneal-thompson-toward-greedy",
+    "futility-stop-count",
+    "skill-layout-gap-within-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Shadow-mode validation on a 3 x 3 grid (200 items, 10 epochs each): savings 57% to 97%, mean 81%, mean absolute score deviation 0.006; binary scores saved least (59-84%).",
+   "quote": "Savings ranged from 57% to 97%, with a mean of 81%. Mean absolute score deviation was 0.006.",
+   "limits": "Validation covers one configuration; leaner designs leave less to cut; per-item stopping is rare with binary scores.",
+   "candidates": [
+    "interquartile-mean-aggregate",
+    "marginal-credit-over-combinations",
+    "monitor-release-gate",
+    "skipped-waste-saved-its-reasoning-too",
+    "normalize-per-task-deviation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Coverage of the stopping intervals was about 80% at a 94% nominal level in simulation.",
+   "quote": "Coverage was about 80% at a 94% nominal level in a simulation.",
+   "limits": "Simulation only; one configuration.",
+   "candidates": [
+    "clt-interval-undercovers",
+    "small-n-paired-clustered-undercover",
+    "llm-step-attribution-accuracy-low",
+    "hybrid-coverage-separated-flakes-better",
+    "compare-within-one-judge-paired"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before building early stopping, replay full recorded runs (shadow mode) to see where a stop rule would fire and whether any selection decision would change.",
+   "quote": "Run the full planned grading, then replay the ledger and ask where a stopping rule would have fired and whether selection would have changed.",
+   "limits": null,
+   "candidates": [
+    "replay-with-runs-before-cutoff",
+    "dry-run-rule-over-history",
+    "replay-history-against-new-code",
+    "shadow-full-suite-for-selector",
+    "replay-code-diff-to-score-test-selector"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For a paired comparison, stop when the decision is settled: curtailment skips only cells whose results cannot change the verdict, so it is exact and costs nothing in error rate; a Wald SPRT is a second option.",
+   "quote": "Curtailment is exact, because it only skips cells whose results cannot matter. It costs nothing in error rate.",
+   "limits": "Inferred by the note author; neither is in the paper.",
+   "candidates": [
+    "one-parser-for-retry-and-verdict",
+    "significant-gate-still-deletes-costly-safeguards",
+    "stop-hook-gate-with-release",
+    "oracle-invariants",
+    "skills-mostly-change-nothing"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Monte Carlo credible intervals make a stopping rule non-deterministic: the same data can give slightly different stopping points, which hurts auditability.",
+   "quote": "It also uses Monte Carlo intervals, so the same data can give slightly different stopping points.",
+   "limits": null,
+   "candidates": [
+    "few-tasks-detect-only-huge-effects",
+    "sequential-rule-holds-alpha-at-small-n",
+    "loaded-description-replaced-looking",
+    "stratified-context-hunters",
+    "temperature-zero-answers-flip"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Precision-based early-stopping savings scale with how much the planned budget over-samples; small grids leave little to cut.",
+   "quote": "Savings scale with how much the planned budget over-samples.",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "sample-then-debug-on-public-tests",
+    "annealed-edit-budget",
+    "verifier-vote-lost-real-bugs",
+    "depth-mutation-score",
+    "compute-strategy-flips-with-difficulty"
+   ]
+  }
+ ]
+}

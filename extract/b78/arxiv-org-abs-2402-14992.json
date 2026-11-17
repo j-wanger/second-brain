@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2402-14992.md",
+ "in_scope": true,
+ "summary": "tinyBenchmarks (2024): estimating full LLM benchmark scores from about 100 items per scenario via anchor points and IRT.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "About 100 well-chosen items per scenario estimate full-benchmark scores with about 2 percent mean absolute error; most test models stay under 4 percent.",
+   "quote": "100 items per scenario give about 2 percent mean absolute error. Most test models stay under 4 percent.",
+   "limits": "Learned from 30 to 395 past models per benchmark; severe model shifts break item parameters and subsets need refreshing.",
+   "candidates": [
+    "adoptions-on-flat-test-scores",
+    "item-subsets-raise-variance",
+    "long-policy-compliance-low",
+    "coverup-ablation-error-fixing-most",
+    "read-set-selection-ran-few-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pick an evaluation subset by clustering items on correctness vectors across past models or on IRT item embeddings, keeping each centroid's nearest item weighted by cluster size.",
+   "quote": "clusters items by their correctness vectors across training models with K-means, an \"anchor points\" method; each centroid's nearest item is kept, weighted by cluster size.",
+   "limits": null,
+   "candidates": [
+    "cluster-plans-for-diversity",
+    "model-clustering-rounds",
+    "fit-item-response-model",
+    "audit-items-by-fitted-parameters",
+    "multi-family-jury-agreed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "IRT anchors held up on newer and specialized models, while correctness-vector clustering broke on the specialized models.",
+   "quote": "IRT anchors hold up when test models are newer (\"by date\" split) or specialized (40 domain models on MMLU). Correctness-vector clustering breaks on the specialized models.",
+   "limits": null,
+   "candidates": [
+    "compressed-output-broke-exact-edits",
+    "hybrid-stack-latency",
+    "anchored-evaluators-beat-fixed",
+    "added-prompt-test-sometimes-broke-answer",
+    "removable-lines-in-passing-patches"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Item properties learned on earlier, weaker models drift as models improve; refit item weightings or reselect subsets rather than reuse them on later splits.",
+   "quote": "The limitations (section 6.2) say severe shifts in models break the item parameters, and the subsets need refreshing as models improve.",
+   "limits": null,
+   "candidates": [
+    "topic-disjoint-split",
+    "item-subsets-raise-variance",
+    "freeze-dependencies-after-first-install",
+    "unknown-diff-runs-the-suite",
+    "confined-bugs-harder-for-learned-models"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Shrinking an eval set only saves when each item needs an expensive model call; when grading items is cheap and deterministic, use all items and report observed counts, not predicted scores.",
+   "quote": "tinyBenchmarks saves money because each item needs its own expensive model call. In na-na the expensive step is the agent run that writes the tests.",
+   "limits": "Inferred from the owner's setup, not measured.",
+   "candidates": [
+    "cheap-tier-first-break-even",
+    "judge-matches-code-scores",
+    "pause-on-no-progress-counts",
+    "grading-cascade",
+    "harm-not-noncompliance-retires-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit an eval item set with classical item statistics: catch rate (difficulty) and correlation with total score (discrimination); flag items no one or everyone passes, and negative discrimination.",
+   "quote": "A bug caught by nobody may be an equivalent or unfair mutant. A bug caught by everyone carries no signal. A bug with negative discrimination is worth a human look.",
+   "limits": "Proposed, not run.",
+   "candidates": [
+    "per-item-catch-statistics",
+    "fit-item-response-model",
+    "item-subsets-raise-variance",
+    "audit-items-by-fitted-parameters",
+    "difficulty-band-reward"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not choose audit or promotion items by discrimination measured on training runs: it overfits the yardstick to past variants and breaks the audit split's independence.",
+   "quote": "Choosing promotion or audit bugs by discrimination measured on training runs. That overfits the yardstick to past variants. It also breaks the independence of the audit split",
+   "limits": null,
+   "candidates": [
+    "time-ordered-splits",
+    "decision-accuracy-pair-order",
+    "split-enforced-by-the-run-tool",
+    "drop-flaky-items-from-selection-split",
+    "novelty-decayed-parent-weight"
+   ]
+  }
+ ]
+}

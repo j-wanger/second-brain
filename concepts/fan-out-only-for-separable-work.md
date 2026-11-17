@@ -29,7 +29,6 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - notes/items/gh-sisyphuslabs-dori-superagent.md: a lead pane is the only voice to the person; lanes get the brief plus a fixed footer: report milestones with evidence, never talk to the human, never merge (unmeasured)
 - notes/items/code-claude-com-docs-en-agent-teams.md: agent teams cost more tokens than one session or subagents; the docs fit them to split-lens review, competing hypotheses and separate files, not sequential work or same-file edits (vendor guidance, unmeasured)
 - notes/items/code-claude-com-docs-en-agent-teams.md: teammates self-claim the next unblocked task from a shared list with dependencies under a file lock; dependents unblock when a task completes
-- notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: an HN user saw subagents make Codex tasks about ten times slower with worse results (anecdote, unverified)
 - notes/items/arxiv-org-abs-2606-14066.md: FastContext hands repository exploration to a separate read-only conversation that returns only path:line-range citations, keeping raw reads out of the solver's context
 - bound: notes/items/arxiv-org-abs-2606-14066.md: savings grow with repo size and time spent exploring before the first edit; small codebases leave little to explore
 - bound: notes/items/arxiv-org-abs-2606-14066.md: telling the solver to trust the explorer's listing and not re-search makes any explorer miss stick; no failure analysis of misses (unmeasured)

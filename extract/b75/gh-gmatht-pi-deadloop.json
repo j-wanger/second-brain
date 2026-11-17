@@ -1,0 +1,78 @@
+{
+ "source": "notes/items/gh-gmatht-pi-deadloop.md",
+ "in_scope": true,
+ "summary": "Repo study of pi-deadloop, a one-file pi extension that detects agent loops at turn end and injects a steer message.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Deterministic loop detection at turn end over a sliding window of recent turns: repeated tool-call patterns, the same path read 4 or more times, repeated paragraphs; on a hit inject one steer message and drop the flagged turns.",
+   "quote": "It then drops the flagged turns from its own window so the same loop does not fire again at once.",
+   "limits": "Thresholds hand-picked, unmeasured.",
+   "candidates": [
+    "stuck-detector-equality-patterns",
+    "limits-outside-the-agent",
+    "tool-call-fingerprint-loop-detector",
+    "stuck-loop-from-failed-repeats",
+    "deterministic-misbehavior-triggers",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Code reading found pi-deadloop summarises tool arguments from the wrong field, so call summaries are likely just tool names and detectors would fire on normal exploration (six same-name calls).",
+   "quote": "So every call summary is likely just the tool name (inferred).",
+   "limits": "Inferred from reading against pi types; not run; no tests.",
+   "candidates": [
+    "transcript-parser-wrong-shape",
+    "test-model-output-readers-with-real-shapes",
+    "rules-listed-on-never-fire",
+    "guard-fails-closed",
+    "tool-call-fingerprint-loop-detector",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Log loop/stall counters per run first to learn whether agents actually loop, before building an intervention to stop it.",
+   "quote": "That lets us measure whether builders actually loop before we build anything to stop it.",
+   "limits": null,
+   "candidates": [
+    "log-compaction-summaries-before-fixing",
+    "error-analysis-before-evaluators",
+    "log-whether-policy-fired",
+    "separate-retrieval-from-use",
+    "flag-repeated-commands-in-transcripts",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep only exact, deterministic loop checks (identical tool call with full arguments; same path re-read with no edit between); avoid similarity heuristics with unmeasured thresholds.",
+   "quote": "exact repeated tool call with full arguments, and exact repeated read of one path without an edit between. Both are deterministic and easy to test.",
+   "limits": "Note's judgement, unmeasured.",
+   "candidates": [
+    "tool-call-fingerprint-loop-detector",
+    "limits-outside-the-agent",
+    "stuck-loop-from-failed-repeats",
+    "flag-repeated-commands-in-transcripts",
+    "deterministic-baseline-first",
+    "loop-detector-missed-confident-wrong",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A loop notice to an agent should state specifically what repeated and how many times, not generic motivational advice.",
+   "quote": "its wording is itself a gene and should be specific (what repeated, how many times), not motivational.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "deterministic-misbehavior-triggers",
+    "deterministic-baseline-first",
+    "block-reason-names-the-way-out",
+    "feedback-names-the-failure",
+    "lint-message-names-the-fix"
+   ]
+  }
+ ],
+ "none_reason": null
+}

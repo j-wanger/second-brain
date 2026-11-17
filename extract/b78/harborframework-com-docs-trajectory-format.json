@@ -1,0 +1,79 @@
+{
+ "source": "notes/items/harborframework-com-docs-trajectory-format.md",
+ "in_scope": true,
+ "summary": "A study of Harbor's ATIF, a JSON interchange format for single agent-run trajectories, with its validator and 30 agent adapters including pi.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "One interchange JSON record per agent run (steps with source, message, tool calls, observations linked by call id, metrics) lets viewers and training pipelines skip per-agent log parsers; 30 adapters convert native logs after the run.",
+   "quote": "ATIF (Agent Trajectory Interchange Format) is one JSON record of a single agent run, so viewers, datasets and SFT/RL pipelines need no per-agent log parser.",
+   "limits": null,
+   "candidates": [
+    "trajectory-rewritten-every-step",
+    "guarded-trajectory-constraints",
+    "probe-text-then-check-behaviour",
+    "marker-strings-graded-by-grep"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record context management in the trajectory as a system step typed compaction, pruning or injection with a replace, append or truncate boundary, and flag carried-over context, so an audit can rebuild what the agent saw at each step.",
+   "quote": "a system step can carry `extra.context_management = {type, boundary}`. The type is compaction, pruning or injection. The boundary is replace, append or truncate.",
+   "limits": "Use for auditing exposure is inferred and untested.",
+   "candidates": [
+    "trajectory-rewritten-every-step",
+    "compaction-alone-failed-long-build",
+    "overflow-read-becomes-retry-notice",
+    "log-compaction-per-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When converting a branching session log, walk back from the last entry to get the kept branch for the trajectory, but sum cost over every entry including abandoned branches.",
+   "quote": "So cost covers all model calls while the trajectory shows only the kept path.",
+   "limits": null,
+   "candidates": [
+    "undo-comments-on-agent-prs",
+    "price-build-with-break-even",
+    "closed-choice-needs-escape-option",
+    "branches-seeded-from-one-step"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Read from code: the validator accepts versions v1.0 through v1.8 but checks every file against the v1.8 model, so a file labelled v1.0 using v1.8 fields still passes; valid does not mean matches the stated version.",
+   "quote": "The version field accepts v1.0 through v1.8, but every file is checked against the v1.8 model.",
+   "limits": "Inferred from the code, not run.",
+   "candidates": [
+    "versioned-status-envelope",
+    "discovered-schema-matched-hand-written",
+    "requirement-with-scenarios-grammar",
+    "promotion-ledger-no-free-restarts"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Pin one version of a fast-moving record format: eight versions in about seven months, including one breaking change, means drift.",
+   "quote": "Pin one version. Eight versions in about seven months, including one breaking change, means drift.",
+   "limits": null,
+   "candidates": [
+    "pin-metric-tool-version",
+    "refuse-untested-format-version",
+    "pin-result-to-item-version",
+    "typed-versioned-record-names"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make every record model forbid unknown fields and route custom data into an extra field.",
+   "quote": "Every model forbids unknown fields, so custom data goes in `extra`.",
+   "limits": null,
+   "candidates": [
+    "decision-first-schema-locked-choice",
+    "drop-impossible-checks-by-spec-rule",
+    "fact-fields-plus-checked-model-notes",
+    "strict-schema-cut-finder-recall"
+   ]
+  }
+ ]
+}

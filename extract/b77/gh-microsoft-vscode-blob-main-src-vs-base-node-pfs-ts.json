@@ -1,0 +1,59 @@
+{
+ "source": "notes/items/gh-microsoft-vscode-blob-main-src-vs-base-node-pfs-ts.md",
+ "in_scope": true,
+ "summary": "VS Code's rename-aside-then-delete rimraf mode, read against a Vitest issue measuring its Windows failure under open handles.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Under concurrent processes on Windows, rename-aside failed with EPERM 15 of 40 rounds when another process held a handle; the in-place fallback then threw ENOTEMPTY 10 of 15 times. A short rename retry gave 60 of 60 passes.",
+   "quote": "Over 40 rounds the rename failed with EPERM 15 times when another process held a handle inside the tree. Each EPERM took the in-place fallback, which threw ENOTEMPTY 10 of 15 times.",
+   "limits": "One machine (Vitest issue 11901); retry was 10 tries, 10 ms times the attempt.",
+   "candidates": [
+    "cleanup-failure-code-to-cause",
+    "retry-delete-only-transient-own-path",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Rename-aside before delete does not cure open handles: the rename itself fails while a handle is open, and retrying is what fixes it. Whether a fast fallback is acceptable depends on what the rename was for.",
+   "quote": "Treating rename-aside as a cure for open handles. Vitest shows the rename itself fails with EPERM while a handle is open. Waiting, by retry, is what fixed it.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "wait-on-the-condition-not-time"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not fire-and-forget deletes with swallowed errors: a leaked tree is never reported. Counting a busy temp folder as a test failure is how leaked child processes surface.",
+   "quote": "Fire-and-forget delete with swallowed errors. A leaked tree is never reported.",
+   "limits": null,
+   "candidates": [
+    "busy-folder-was-a-leak",
+    "cleanup-failure-lists-leftovers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A retry on the rename made VS Code deletes hang while a file watcher held the folder, so the retry was removed.",
+   "quote": "A comment removed in commit 00f0f260b said why: a retry made deletes hang while a file watcher held the folder (issue 139908).",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "isolate-the-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rename to a sibling path on the same volume, not the temp folder: a cross-volume rename fails with EXDEV and silently falls back to the slow in-place delete.",
+   "quote": "Use a sibling path on the same volume.",
+   "limits": "EXDEV fallback on Windows runners inferred from runner layout, not verified.",
+   "candidates": [
+    "leave-folder-before-removing",
+    "wait-only-on-accepted-delete"
+   ]
+  }
+ ],
+ "none_reason": null
+}

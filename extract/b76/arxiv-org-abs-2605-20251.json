@@ -1,0 +1,108 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-20251.md",
+ "in_scope": true,
+ "summary": "Study of ProcCtrlBench, a paper defining 11 process-level defects detected from coding-agent logs and comparing harnesses on execution quality.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Outcome metrics hide how an agent got there; score process defects (waste, loops, unused steps) from the agent's log so harnesses can be compared on execution quality, not only success.",
+   "quote": "Outcome metrics (tests pass, task solved) hide how an agent got there. Two runs with the same result can differ a lot in waste, looping and how easy they are to supervise.",
+   "limits": null,
+   "candidates": [
+    "trajectory-span-checks",
+    "per-task-consistency-score",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Map each raw agent log deterministically to one ordered event list, then run defect detectors (counts, similarity, dependency graph) that fire past a threshold unless an exemption applies, such as a rerun after an edit.",
+   "quote": "A finding fires when the score passes a threshold and no exemption applies. Exemptions cover legitimate reruns after edits, persistent rule text, and memory.",
+   "limits": null,
+   "candidates": [
+    "guarded-trajectory-constraints",
+    "stuck-detector-equality-patterns",
+    "mechanical-repeat-detection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Locally visible defects detected well (Duplicate Step F1 0.85, Ghost Context 0.85, Dead Step 0.82, Long Chain 0.81); structural ones were weak (Weak Tool 0.53, Wrapper Workflow 0.59).",
+   "quote": "locally visible defects detect well (Duplicate Step F1 0.85, Ghost Context 0.85, Dead Step 0.82, Long Chain 0.81). Structural ones are weak (Weak Tool 0.53, Wrapper Workflow 0.59).",
+   "limits": "Table 1 has a column-label mismatch; treat exact numbers with caution. 200 cases, 80 eval.",
+   "candidates": [
+    "stuck-detector-equality-patterns",
+    "repeated-calls-predict-failure",
+    "trajectory-span-checks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Among process defects, Long Chain and Dead Step correlated most with task failure.",
+   "quote": "Long Chain and Dead Step correlate most with task failure.",
+   "limits": null,
+   "candidates": [
+    "repeated-calls-predict-failure",
+    "turns-tokens-did-not-predict-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Process-defect ranking of agent harnesses mostly kept the outcome ranking (top 3 unchanged), so process scores echo outcomes and should be a diagnostic, not replace outcome grading in selection.",
+   "quote": "The process ranking mostly keeps the outcome ranking (top 3 unchanged, Appendix C.5).",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "process-up-accuracy-down",
+    "grader-fixes-kept-the-ranking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Calibrating defect scores to risk cut expected calibration error from 0.227 to 0.138.",
+   "quote": "Calibration cuts ECE from 0.227 to 0.138.",
+   "limits": "Rests on 40 calibration cases with human labels.",
+   "candidates": []
+  },
+  {
+   "kind": "finding",
+   "text": "The control-preservation sub-scores (interruptibility, reversibility etc.) have no stated method, sit within about 0.03 of each other and follow the overall rank exactly, suggesting they are derived, not separately measured.",
+   "quote": "The Table 7 sub-scores sit within about 0.03 of each other for every system and follow the overall rank exactly.",
+   "limits": "Derivation is the note's inference.",
+   "candidates": [
+    "agent-benchmarks-mostly-invalid"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use count-based loop detectors on the tool log (near-identical calls with no state change, A-B-A-B call chains) as a measurable stuck signal.",
+   "quote": "Duplicate Step (near-identical calls with no state change), Tool Call Chain (A-B-A-B loops)",
+   "limits": null,
+   "candidates": [
+    "stuck-detector-equality-patterns",
+    "repeated-calls-predict-failure",
+    "mechanical-repeat-detection",
+    "tool-error-circuit-breaker"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A sub-agent or skill that only passes its input through (Wrapper Workflow) adds a hop and nothing else; it is a named process defect.",
+   "quote": "Wrapper Workflow (a skill or sub-agent that only passes through)",
+   "limits": null,
+   "candidates": [
+    "concurrent-run-failure-classes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Large static prompt prefixes (Oversized Rules) and large stale context segments that persist unreferenced (Ghost Context) are named process defects measuring context cost.",
+   "quote": "Ghost Context (large, stale, rarely referenced segments that persist), Oversized Rules (big static prompt prefix)",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "offloading-cut-prompt-and-cost"
+   ]
+  }
+ ]
+}

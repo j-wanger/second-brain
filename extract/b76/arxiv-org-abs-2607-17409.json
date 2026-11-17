@@ -1,0 +1,73 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-17409.md",
+ "in_scope": true,
+ "summary": "Study of a stat.ML paper on anytime-valid sequential evaluation of LLM accuracy using confidence sequences built from e-values.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A fixed-n test is valid only when the sample size is set in advance with no peeking; to stop an evaluation early, use an anytime-valid confidence sequence or e-process instead.",
+   "quote": "That test is valid only when the number of cells is fixed in advance and there is no peeking.",
+   "limits": "At small cell counts (tens of items) no sequential method can stop meaningfully early.",
+   "candidates": [
+    "sequential-rule-holds-alpha-at-small-n",
+    "discordant-items-test",
+    "underpowered-is-no-verdict"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a confidence sequence by keeping a running product of one-step e-values per candidate accuracy on a grid and dropping a candidate once its wealth reaches 1/alpha; Ville's inequality keeps it valid at any stopping time.",
+   "quote": "keep a running product of one-step e-values W_t(m). Drop m once W_t(m) reaches 1/alpha. Ville's inequality makes the surviving set valid at any stopping time.",
+   "limits": null,
+   "candidates": [
+    "sequential-rule-holds-alpha-at-small-n"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For a paired comparison, a betting e-process on discordant pairs (+1/-1, wealth product of 1 + lambda*x, stop at 1/alpha) gives an anytime-valid early-stopping rule.",
+   "quote": "each discordant cell is a +1 or -1. Wealth is the product of 1 + lambda*x, and the run stops at 1/alpha.",
+   "limits": "Inferred by the note; the paper does not derive the paired case.",
+   "candidates": [
+    "discordant-items-test",
+    "sequential-rule-holds-alpha-at-small-n",
+    "paired-copula-comparison"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No query rule won in every setting; plain uniform sampling with the betting band was competitive everywhere, and growth-oriented sampling with betting did much worse than uniform even in the oracle setting.",
+   "quote": "No query rule wins in every setting.",
+   "limits": "Synthetic data only: N = 500 questions from a factor model fitted on MMLU-Pro, 5 to 8 ground-truth draws and 2 to 10 query runs each; authors call it preliminary.",
+   "candidates": [
+    "adaptive-eval-allocation-matched-uniform",
+    "item-subsets-raise-variance"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A new model unlike the past models used for prediction slowed every sequential evaluator down.",
+   "quote": "A new model unlike the past models slows everything down.",
+   "limits": "Synthetic data only.",
+   "candidates": [
+    "adaptive-eval-allocation-matched-uniform"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Using a prediction fixed before each query (e.g. from past models) never breaks validity of the band; it only affects speed.",
+   "quote": "Any prediction known before the query keeps validity. So validity never depends on the prediction being good. Only speed does.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "When sampling items non-uniformly, keep a floor on each item's sampling probability: spiky query distributions slow the band, especially for betting.",
+   "quote": "if the harness ever samples cells non-uniformly, keep a floor on each cell's probability (h). Spiky sampling is the documented failure.",
+   "limits": null,
+   "candidates": [
+    "uniform-plus-softmax-parent-pick"
+   ]
+  }
+ ]
+}

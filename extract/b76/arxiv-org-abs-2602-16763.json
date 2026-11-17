@@ -1,0 +1,100 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-16763.md",
+ "in_scope": true,
+ "summary": "Study of an observational paper on 60 text benchmarks that defines a saturation index and tests which design choices delay saturation.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Measure benchmark saturation as a signal-to-noise ratio: gap between the top-1 and top-5 leaderboard scores divided by the gap's standard error, mapped to S_index = exp(-R_norm^2) and binned.",
+   "quote": "R_norm = (s1 - s5) / SE_delta, a signal-to-noise ratio. S_index = exp(-R_norm^2).",
+   "limits": "n_eff = sqrt(n) is a deliberate fudge; assumes independent binomial scores.",
+   "candidates": [
+    "judge-eval-by-signal-to-noise",
+    "leaderboard-top-cannot-be-ordered",
+    "snr-predicts-decision-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 60 text benchmarks, 29 were high or very high on saturation and 14 very high.",
+   "quote": "Results: 29 of 60 benchmarks are high or very high, and 14 are very high.",
+   "limits": "Observational study of 60 benchmarks from one coalition.",
+   "candidates": [
+    "leaderboard-top-cannot-be-ordered",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Benchmark age and test-set size were the only consistent predictors of saturation (Bayesian regression R^2 = 0.884); larger test sets saturate less.",
+   "quote": "A Bayesian regression (Section 4.2, Appendix F) gives R^2 = 0.884. Age and test-set size are the only consistent predictors.",
+   "limits": null,
+   "candidates": [
+    "judge-eval-by-signal-to-noise",
+    "effective-size-per-comparison"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Private and public benchmarks showed no meaningful saturation difference, nor did open- vs closed-ended (p=0.40) or templated vs non-templated (p=0.10); secrecy alone did not keep a set fresh.",
+   "quote": "Public (N=56) and private (N=4) benchmarks show no meaningful difference. Open-ended and closed-ended formats show none either (p=0.40), nor do templated and non-templated (p=0.10).",
+   "limits": "The private-set result rests on only 4 private benchmarks.",
+   "candidates": [
+    "benchmark-contamination",
+    "benchmark-canary-and-gated-posting",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The claim that expert-curated benchmarks saturate less is qualitative and confounded by age; the p=0.0017 result shows curation categories differ in age, not in saturation.",
+   "quote": "The p=0.0017 result says curation categories differ in age, not in saturation.",
+   "limits": "Qualitative, age-confounded.",
+   "candidates": [
+    "benchmark-contamination"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Saturation ranks were stable under parameter changes (Spearman 0.88-0.92) but only 18-48% of benchmarks stayed in the same bin, so binned dashboards are fragile.",
+   "quote": "ranks hold (Spearman 0.88-0.92), but only 18-48% of benchmarks stay in the same bin.",
+   "limits": null,
+   "candidates": [
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Plan a benchmark's lifecycle: use larger or harder sets, report per-subskill results and confidence intervals, rotate hidden subsets or refresh pools, and write retirement criteria at design time.",
+   "quote": "use larger or harder sets, report per-subskill results, rotate hidden subsets or refresh pools, report confidence intervals and compression, and write retirement criteria at design time.",
+   "limits": null,
+   "candidates": [
+    "fixed-plus-fresh-iteration-set",
+    "prune-saturated-dev-cases",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A held-out split reused under repeated selection becomes fitted by the search; refresh it with newly made items after a fixed number of generations rather than hiding it longer.",
+   "quote": "So the audit split should be replaced with newly planted bugs, from a different generator or person, after a fixed number of generations. Hiding it longer does not help",
+   "limits": "Inferred transfer: the paper studies frontier models on public leaderboards, not search over prompts.",
+   "candidates": [
+    "validation-overstates-held-out-gain",
+    "holdout-matches-the-claim",
+    "fixed-plus-fresh-iteration-set"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before trusting paired verdicts on a small split, count how many discordant cells it can yield: an exact sign test needs at least 6 discordant cells, all one way, for p below 0.05 two-sided.",
+   "quote": "An exact sign test needs at least 6 discordant cells, all one way, to reach p below 0.05 two-sided. Count this before trusting audit verdicts.",
+   "limits": null,
+   "candidates": [
+    "exact-power-table-before-runs",
+    "discordant-items-test",
+    "underpowered-is-no-verdict"
+   ]
+  }
+ ]
+}

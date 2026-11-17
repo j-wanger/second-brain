@@ -1,0 +1,97 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-39417.md",
+ "in_scope": true,
+ "summary": "Study note on ExLabel, a self-evolving LLM labeller that judges whether SWE-bench-style tasks are well specified and well tested.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "The most common bad tests in SWE-bench-style datasets are over-specified: they typically assert an exact error or warning string the issue never gave, so a valid fix can fail.",
+   "quote": "the most common bad tests are over-specified. Typically they assert an exact error or warning string the issue never gave.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "generated-tests-reject-valid-fixes",
+    "decouple-tests-from-reference",
+    "swe-bench-passes-leak-or-weak"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge test adequacy by listing what the issue requires against what tests enforce, flagging unstated APIs, names or messages, and trying to construct a concrete alternative correct patch that fails the tests; no counterexample means reasonable.",
+   "quote": "It must also try to construct a concrete alternative correct patch that fails the tests.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "ask-alternatives-after-plausible",
+    "repaired-variants-as-differential-oracle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each hidden test against a second independent correct implementation, and grep for exact-string assertions on messages the brief does not state, to catch over-specified tests without an LLM.",
+   "quote": "Run each holdout test against a second independent correct implementation, as track T already does for false failures.",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "deterministic-baseline-first",
+    "second-implementation-differs-on-purpose"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Experience bank: reflection compares prediction with gold and writes perspective, experience and mistakes fields, then an LLM applies insert, modify or delete operations; retrieval mixes BM25 and dense scores 0.5/0.5, top 10 reranked to top 3.",
+   "quote": "Retrieval mixes BM25 and dense cosine scores, each max-normalized, weighted 0.5/0.5",
+   "limits": "Bank depends on completion order under concurrent accumulation; banks not released.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "hybrid-retrieval",
+    "induce-routines-from-successes",
+    "memory-index-retrieve-read"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "ExLabel had the best F1 in all 12 settings; test-coverage F1 about 72-80 on Python against 38-76 for SPICE; Claude Code and Codex scored F1 at most 52.6 at 10-40x the tokens; clarity F1 stayed 25-38 on multilingual.",
+   "quote": "Claude Code and Codex scored F1 at most 52.6 at 10-40x the tokens.",
+   "limits": "Few positives (18 underspecified Python instances, 56-62 inadequate); no variance, seeds or repeats; temperature 0.7; benchmark cleaning may inflate F1 on the authors' own patterns.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "small-gaps-need-intervals",
+    "memory-can-raise-task-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: removing the experience bank cut coverage F1 by 49-84%; removing the mistakes field cut clarity F1 by about 24%.",
+   "quote": "removing the bank cut coverage F1 by 49-84%. Removing the mistakes field cut clarity F1 by about 24%.",
+   "limits": "Few positives, no variance reported.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "memory-can-raise-task-outcomes",
+    "failure-lessons-mixed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An SFT model trained on ExLabel-filtered SWE-rebench data reached 66.2% on SWE-bench Verified, against 57.8% for the best baseline.",
+   "quote": "an SFT model trained on ExLabel-filtered SWE-rebench data reached 66.2% on SWE-bench Verified, against 57.8% for the best baseline.",
+   "limits": null,
+   "candidates": [
+    "benchmark-graders-faulty",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell a test designer not to assert details the intent does not state, such as exact messages or internal names.",
+   "quote": "a context element \"do not assert details the intent does not state (exact messages, internal names)\", exposed at start.",
+   "limits": "Inferred, untested.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "checker-states-input-domain",
+    "assert-weakest-guaranteed-property"
+   ]
+  }
+ ],
+ "none_reason": null
+}

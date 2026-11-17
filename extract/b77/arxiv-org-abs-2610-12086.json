@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-12086.md",
+ "in_scope": true,
+ "summary": "Study note on EvoAlloc, an LLM allocator that learns during program evolution which candidates deserve full evaluation.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "In LLM program evolution the evaluation filter should adapt during the run, because what is worth evaluating changes as search matures.",
+   "quote": "The authors want the filter itself to learn during the run, because what is worth evaluating changes as the search matures",
+   "limits": null,
+   "candidates": [
+    "search-on-denser-proxy",
+    "novelty-rejection-before-evaluation",
+    "seed-default-as-search-baseline",
+    "context-gain-task-prompt-drifted",
+    "actionability-filter-beat-llm-judge"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A filter that skips candidates suffers selective feedback: you never learn whether skipping was a mistake, so it needs a way to observe skipped outcomes.",
+   "quote": "if the filter skips a candidate, you never learn whether skipping it was a mistake.",
+   "limits": null,
+   "candidates": [
+    "actionability-filter-beat-llm-judge",
+    "skipped-waste-saved-its-reasoning-too",
+    "reproducibility-precheck-skips-tester",
+    "gain-from-finetuning-not-skipping",
+    "aggregate-job-counts-skips-as-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Counterfactual exploration: fully evaluate a discarded or stopped candidate anyway with fixed probability (default 0.3) and label those outcomes separately.",
+   "quote": "every discarded or stopped candidate is fully evaluated anyway with probability 0.3 (default; swept 0 to 0.7). Explored outcomes are marked separately",
+   "limits": null,
+   "candidates": [
+    "prose-rule-moved-nothing",
+    "report-unfiltered-pass",
+    "three-zone-probability-policy",
+    "edit-manifest-scored-by-sets",
+    "stop-reason-sensitivity-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate a challenger strategy in shadow against the incumbent, counting only disagreements and executing the union of both sides' requested evaluations so neither is censored.",
+   "quote": "Only candidates where the two disagree count. The union of both strategies' requested evaluations is executed and shared, so neither side's outcomes are censored.",
+   "limits": "Window closes after only 2 disagreements.",
+   "candidates": [
+    "anchor-gated-evaluator-replacement",
+    "spec-by-retrieval-on-both-fronts",
+    "verifier-disputes-were-about-criteria",
+    "fragments-clear-appends-not-edits",
+    "offline-validation-on-fresh-trees"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Adopt a new strategy lexicographically: fewer missed new-best candidates first, then fewer full evaluations, then fewer partial; ties keep the incumbent.",
+   "quote": "Adoption is lexicographic on realized consequences: fewer missed new-best candidates, then fewer full evaluations, then fewer partial ones. A tie keeps the incumbent.",
+   "limits": null,
+   "candidates": [
+    "best-per-goal-archive",
+    "execution-first-best-of-n",
+    "staged-evaluation",
+    "anchor-gated-evaluator-replacement",
+    "fixed-parent-accumulated-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep learned lessons as Experiences with indices of supporting and contradicting cases and a tentative/active/stale status, under a small capacity.",
+   "quote": "Each one stores the indices of supporting and contradicting cases and a status: tentative, active or stale.",
+   "limits": null,
+   "candidates": [
+    "long-context-failures-after-retrieval",
+    "compaction-dropped-constraint-text",
+    "status-query-start-brief",
+    "merge-lessons-keep-exact-names",
+    "bounded-recent-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Turn each candidate into a short structured case card (name, lineage scores, sibling outcomes, matched experiences, allocation path, results) to feed past history to an LLM.",
+   "quote": "each candidate becomes a short structured record: proposal name, lineage scores, sibling outcomes, matched experiences, allocation path, partial and full results.",
+   "limits": null,
+   "candidates": [
+    "weight-parents-by-descendants",
+    "structured-output-rerun-equal-or-better",
+    "text-log-parsing-misattributes",
+    "lineage-of-elites-to-mutator",
+    "test-asserts-its-own-precondition"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "EvoAlloc needed 59-82% fewer full evaluations and 61-89% fewer tokens to reach the baseline's final score, and scored 8.7-12.0% higher at equal budget.",
+   "quote": "59-82% fewer full evaluations and 61-89% fewer tokens to reach the baseline's final score; 8.7-12.0% higher final score at equal budget.",
+   "limits": "Two benchmarks, five seeds; initial strategy built from 50 baseline cases whose cost is excluded; no public code.",
+   "candidates": [
+    "frugal-search-beat-baselines-per-dollar",
+    "search-read-fewer-tokens-than-full-context",
+    "mutation-shield-ratio",
+    "answer-prompt-beat-memory-system",
+    "trajectory-skills-raised-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A one-step LLM allocator without an explicit strategy cannot confidently decline and sends most candidates to full evaluation; random discard at matched rate does worse; removing exploration or hiding its feedback hurts.",
+   "quote": "a one-step LLM allocator without a strategy \"cannot confidently decline\" and sends most candidates to full evaluation. Random discard at a matched rate does worse.",
+   "limits": null,
+   "candidates": [
+    "skill-validation-step-helped-every-model",
+    "plateau-masks-shared-factors",
+    "guards-ablation-voting-backtracking",
+    "adaptive-eval-allocation-matched-uniform",
+    "per-change-fragments-compiled-once"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Strategy adoptions were driven by lower cost, not by fewer missed candidates.",
+   "quote": "Table 8 reports that adoptions were driven by lower cost, not by fewer misses.",
+   "limits": null,
+   "candidates": [
+    "adoptions-on-flat-test-scores",
+    "min-cost-gate-promoted-fewer",
+    "trajectory-skills-raised-score",
+    "healthy-code-fewer-turns-per-finding",
+    "trial-metric-passively-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Evaluation savings turned into wider search: 124 vs 75 proposals on ADAS-AIME and 302 vs 150 on circle packing at the same seed.",
+   "quote": "Savings turn into wider search: 124 vs 75 proposals on ADAS-AIME, 302 vs 150 on circle packing, same seed.",
+   "limits": null,
+   "candidates": [
+    "frugal-search-beat-baselines-per-dollar",
+    "weighted-parents-and-bandit-beat-greedy",
+    "embedding-filter-beat-judge-add",
+    "learned-context-pays-after-six-tasks",
+    "reviewer-proposals-limited-not-search"
+   ]
+  }
+ ]
+}

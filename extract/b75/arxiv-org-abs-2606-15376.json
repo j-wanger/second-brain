@@ -1,0 +1,117 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-15376.md",
+ "in_scope": true,
+ "summary": "Study note on CoAgent, a concurrency-control protocol (MTPO) for multiple agents acting on one live shared system, plus a ToolSmith tool-table result.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Parallel agents on one live shared system can each finish correctly yet leave a state no serial order would produce; the defect is in reads, so disjoint write sets and fork-and-merge catch only textual conflicts.",
+   "quote": "disjoint write sets fix writes but the bug is in reads; fork-and-merge (worktrees plus git merge or an LLM reviewer) gives roughly read-committed isolation, catches only textual conflicts",
+   "limits": null,
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "single-writer-agents",
+    "merge-gate-placement-by-merge-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each concurrent agent a fixed rank at launch; reads see only lower-rank writes, and notifications flow only low to high so the dependency graph cannot cycle (plain broadcast-on-write livelocks).",
+   "quote": "Notifications only flow low to high, so the dependency graph cannot cycle. Sec. 5.2 shows plain broadcast-on-write livelocks without this.",
+   "limits": null,
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "single-writer-agents",
+    "deliver-messages-when-agent-idle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Instead of locking or aborting, when a write touches an object another agent already read, append a message to that agent's context naming the object and new value; the agent patches only the affected steps.",
+   "quote": "when a lower-rank write touches an object a higher-rank agent already read, the runtime appends a message to that agent's context naming the object and new value.",
+   "limits": "Relies on the LLM judging relevance; that step failed about 5% of the time.",
+   "candidates": [
+    "propagate-invalidation",
+    "deliver-messages-when-agent-idle",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every tool call declares the objects it reads and writes through typed parameters; bash is disallowed because it has no footprint.",
+   "quote": "every tool call declares the objects it reads and writes via typed parameters. Bash is not allowed, because it has no footprint.",
+   "limits": "Banning bash changes the agent under study.",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "tool-interface-is-context",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Three-phase undoable tools: prepare (capture undo data), exec, reverse (self-contained restore script); the framework undoes and replays misordered writes without the LLM, and irreversible tools wait until all lower ranks commit.",
+   "quote": "Irreversible tools (send mail, payment) wait until all lower ranks commit.",
+   "limits": null,
+   "candidates": [
+    "snapshot-before-destructive-action",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On ten hand-built contended pairs, MTPO came within 5% of serial correctness, 1.4x faster, about 1.15x serial tokens; 2PL had 0.81 deadlocks per trial and 1.04x speedup; OCC 0.95 aborts, 0.93x speed, 1.83x tokens; uncoordinated runs pass 13%.",
+   "quote": "MTPO is within 5% of serial correctness, 1.4x faster, about 1.15x serial tokens. 2PL: 0.81 deadlocks per trial, 1.04x speedup. OCC: 0.95 aborts per trial, 0.93x speed, 1.83x tokens. Uncoordinated runs pass 13%.",
+   "limits": "Ten hand-constructed pairs, one cheap model (DeepSeek v4 flash), invariants written by the authors, no public code. The 5% miss is agents misjudging a notification.",
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "single-writer-agents",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 71 AIOpsLab tasks with one worker, a ToolSmith-grown table of 25 tools lifted pass rate from 45/71 to 63/71 against a bash-only agent, at 0.80x time and 0.86x cost; half the table existed after 13 tasks.",
+   "quote": "a ToolSmith-grown table of 25 tools lifts pass rate from 45/71 to 63/71 against a bash-only agent, at 0.80x time and 0.86x cost. Half the table exists after 13 tasks.",
+   "limits": "Baseline is a bash agent with no prior knowledge, so the result mixes structured tools with accumulated domain hints.",
+   "candidates": [
+    "write-tools-during-the-task",
+    "grow-the-harness-from-agent-asks",
+    "tool-interface-is-context",
+    "bash-only-agent-matched-aci"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A privileged agent that may read the target but never write it builds tools on request (from plain words or a desired bash command), returning footprint-bound undoable tools and deduplicating against the table.",
+   "quote": "a privileged agent that may read the target freely but never write it. Workers ask it for a tool in plain words or as the bash command they want",
+   "limits": null,
+   "candidates": [
+    "write-tools-during-the-task",
+    "grow-the-harness-from-agent-asks",
+    "consolidate-tools-by-task"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A list of named, task-specific tools works as a checklist: a tool's name suggests a check the agent would otherwise not think to make.",
+   "quote": "The authors attribute it to the tool list acting as a checklist (\"list_service_ports suggests comparing ports\").",
+   "limits": "Authors' attribution, not isolated by an experiment.",
+   "candidates": [
+    "tool-interface-is-context",
+    "consolidate-tools-by-task",
+    "write-tools-during-the-task"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent that only reads the shared target and never writes it needs no concurrency control.",
+   "quote": "the read-only-agent asymmetry (an agent that never writes needs no concurrency control)",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  }
+ ],
+ "none_reason": null
+}

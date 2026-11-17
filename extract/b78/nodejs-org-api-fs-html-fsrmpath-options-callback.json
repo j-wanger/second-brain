@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/nodejs-org-api-fs-html-fsrmpath-options-callback.md",
+ "in_scope": true,
+ "summary": "Study of Node fs.rm maxRetries/retryDelay semantics across versions, read in docs and source, with lessons for test and harness cleanup.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Retry budgets nest per entry: async fs.rm gives each child its own retry loop with linear backoff, so maxRetries 1 and retryDelay 5000 took about 15 s, not 5 s; retries are not a time bound.",
+   "quote": "Node issue 64016 shows this: `maxRetries: 1`, `retryDelay: 5000` took about 15 s, not 5 s.",
+   "limits": "Observed in a Node issue; the per-file bound in the note's own suite is inferred, not measured.",
+   "candidates": [
+    "no-unbounded-waits-unattended",
+    "retry-delete-only-transient-own-path",
+    "in-loop-oracle-tripled-time",
+    "retry-flag-never-set",
+    "retry-only-failed-tests-with-caps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Node 23 and later, POSIX rmSync sleeps in integer seconds, so with the default 100 ms every retry below the tenth waits zero seconds.",
+   "quote": "With the default 100 ms, every retry below the tenth waits zero seconds on macOS and Linux.",
+   "limits": "Read in source on main and v24.x, not run.",
+   "candidates": [
+    "retry-only-where-no-test-ran",
+    "deflake-retry-caused-later-race",
+    "no-unbounded-waits-unattended",
+    "reject-malformed-test-counts",
+    "retry-flag-never-set"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Library docs and code disagree on delete retries: docs say recursive retries on failure, yet with maxRetries 0 recursive alone retries nothing; check retry semantics in source, not docs.",
+   "quote": "The `recursive` text says \"operations are retried on failure\", but with `maxRetries: 0` recursive alone retries nothing.",
+   "limits": "Single-file retry behaviour inferred from source, not run.",
+   "candidates": [
+    "isolate-retries-in-a-fresh-worker",
+    "docs-disagree-with-code",
+    "short-review-guidance",
+    "retry-matched-failure-first-attempt-only",
+    "freeze-accepted-stages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Robust temp-folder cleanup: remove with bounded retries plus recursive and force, change the working directory out of the folder first to avoid EBUSY, and on failure print the blocking files and rethrow.",
+   "quote": "Before the exit cleanup it changes directory out of the temp folder \"to avoid possible EBUSY\". On failure it prints the blocking files and rethrows.",
+   "limits": null,
+   "candidates": [
+    "leave-folder-before-removing",
+    "cleanup-failure-lists-leftovers",
+    "per-test-file-temp-folder",
+    "save-then-apply-copy-out",
+    "retry-missed-persistent-hold"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A harness that removes a run folder must report a failed cleanup, not swallow it, because a leftover folder can contaminate the next run.",
+   "quote": "A failed cleanup must be reported, not swallowed. A leftover folder can contaminate the next run.",
+   "limits": "Silent best-effort removal is acceptable where leftovers do not change a later result.",
+   "candidates": [
+    "busy-folder-was-a-leak",
+    "cleanup-spares-unmerged-work",
+    "cleanup-failure-lists-leftovers",
+    "count-leftover-scratch-lines",
+    "per-test-file-temp-folder"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Add flake hardening such as delete retries per file only when a recorded failure names that error class, not as a repo-wide sweep no recorded failure asks for.",
+   "quote": "A repo-wide sweep adding `maxRetries` to 208 files. No recorded failure asks for it. The rulings ask for hardening only after a real-run failure.",
+   "limits": null,
+   "candidates": [
+    "tag-timing-failures-load-bound",
+    "pass-fail-pass-across-main-commits",
+    "three-fixture-shapes-for-flake-labeler",
+    "fix-the-class-at-a-shared-point",
+    "new-test-names-its-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 16 failed or re-run CI runs sampled, none was an rm cleanup error; the runner's temp-folder-not-removed line appeared zero times, contradicting a claim that most flakes are temp cleanup.",
+   "quote": "I read the first-attempt logs of 16 main CI runs on Nov 8 and 9 that failed or needed a re-run. Fifteen named a failing test. None was an rm cleanup error.",
+   "limits": "One project, 16 runs over two days.",
+   "candidates": [
+    "cleanup-failure-lists-leftovers",
+    "per-test-file-temp-folder",
+    "leave-folder-before-removing",
+    "green-ci-jobs-silently-failed",
+    "last-test-run-before-claim"
+   ]
+  }
+ ]
+}

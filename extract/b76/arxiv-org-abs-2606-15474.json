@@ -1,0 +1,73 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-15474.md",
+ "in_scope": true,
+ "summary": "Study of a paper on attributing a score drop in LLM-judged monitoring to the system or to a drifted judge, using a frozen anchor set and anytime-valid e-processes.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When the scorer itself can change, re-score a frozen set of items with fixed labels using the current scorer: only scorer drift can move those scores, so it separates scorer drift from system drift.",
+   "quote": "Because the items and labels never change, only the judge can move the anchor scores. This is the whole idea: system drift moves new items, judge drift moves both new items and anchors.",
+   "limits": "Anchors go stale if the rubric meaning shifts; pooled anchors miss drift local to one kind of item.",
+   "candidates": [
+    "judge-grader-on-anchor-not-downstream",
+    "anchor-gated-evaluator-replacement",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attribute alarms by first-alarm times: if the anchor monitor fires within a guard window W of the main alarm, blame the judge; if the main fires more than W earlier, blame the system; report 'both' as judge.",
+   "quote": "If the anchors fire within a guard window W of the main alarm, the verdict is judge; if the main fires more than W before the anchors, system.",
+   "limits": null,
+   "candidates": [
+    "anchor-gated-evaluator-replacement"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A real silent judge bump was attributed to the judge 60/60 with zero judge-to-system errors; a strict-prompt judge change was attributed correctly 110/120 at W=300.",
+   "quote": "real silent bump to a newer flash model detected as judge 60/60, zero judge-to-system errors; strict-prompt change attributed correctly 110/120 at W=300.",
+   "limits": "All experiments replay a one-time cached score set; two public rated datasets, 60 seeds, horizon 1200.",
+   "candidates": [
+    "same-day-noise-and-provider-drift",
+    "judge-grader-on-anchor-not-downstream"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under-provisioned anchors collapse attribution: with k=50 and rate 1/20, 48-50/60 judge drifts were blamed on the system. Anchors must be sampled often enough to out-run the main monitor.",
+   "quote": "Under-provisioned anchors (k=50, rate 1/20) collapse attribution: 48-50/60 judge drifts land as system.",
+   "limits": "Replayed cached scores.",
+   "candidates": [
+    "judge-grader-on-anchor-not-downstream"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A rolling z-test drift detector false-alarmed on 75% of drift-free streams; calibrated Page-Hinkley held alpha but missed the subtle real judge bump.",
+   "quote": "A rolling z-test (the common default) false-alarms on 75% of drift-free streams; calibrated Page-Hinkley holds alpha but misses the subtle real bump.",
+   "limits": "Replayed cached scores.",
+   "candidates": [
+    "same-day-noise-and-provider-drift"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Strong-judging a sampled share plus anchors cost about 0.64 of strong-judging every item.",
+   "quote": "Cost about 0.64 of strong-judging everything.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "idea",
+   "text": "Comparing a champion and variants side by side in one run controls for silent model drift; the risk is in comparisons across days, so record the pinned model version per run and rerun a frozen anchor when comparing across time.",
+   "quote": "Within-generation selection is already safe because champion and variants run side by side; the risk is only in archive comparisons across days.",
+   "limits": "Inferred by the note; one anchor run per generation cannot separate drift from run-to-run noise.",
+   "candidates": [
+    "record-harness-version",
+    "same-day-noise-and-provider-drift",
+    "vary-noise-sources-across-repeats"
+   ]
+  }
+ ]
+}

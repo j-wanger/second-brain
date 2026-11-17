@@ -1,0 +1,87 @@
+{
+ "source": "notes/items/gh-allenai-sera.md",
+ "in_scope": true,
+ "summary": "A repo-plus-paper study of AI2's SERA, which makes SFT data for a coding agent using soft (patch-agreement) verification instead of tests.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "SERA: training on data filtered at patch-recall thresholds 0, 0.25, 0.75 and 1 gave no significant difference (Kruskal-Wallis p = .066, up to 7,400 samples); unverified trajectories did about as well.",
+   "quote": "Thresholds 0, 0.25, 0.75 and 1 trained models with no significant difference (Kruskal-Wallis p = .066, up to 7,400 samples). Unverified rollout-1 trajectories did about as well.",
+   "limits": "SFT training data only; authors warn it may stop holding for larger models or more data; even 'hard' is agent self-agreement, not correctness.",
+   "candidates": [
+    "search-strategies-no-difference-mle",
+    "match-compute-to-difficulty",
+    "clean-small-beats-noisy-large",
+    "judge-eval-by-signal-to-noise",
+    "survival-filter-beat-learned-critic",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Soft verification: run two independent rollouts and count how many changed lines of the first patch appear verbatim in the second; pass if recall meets a threshold. No tests run.",
+   "quote": "counts how many changed lines of P1 appear verbatim in P2. The instance passes if recall is at least `eval.compare_patch_threshold`",
+   "limits": "Even 'hard' means agent-agrees-with-agent, not correctness.",
+   "candidates": [
+    "stage-from-trace-against-patch",
+    "separate-retrieval-from-use",
+    "contrast-runs-as-edit-signal",
+    "select-changes-with-the-deployed-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate repo-local tasks by picking a function from a call graph and prompting an agent with a vague 'possible bug related to this function or upstream/downstream' plus a generic bug category.",
+   "quote": "The \"bug near this function or upstream or downstream\" prompt plus a call graph is a cheap way to make many repo-local tasks.",
+   "limits": null,
+   "candidates": [
+    "mine-bugs-at-peak-release",
+    "planted-ground-truth",
+    "related-tasks-from-cross-references",
+    "label-independent-of-compared-systems"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Noisy, unverified examples can still teach an imitation learner, but that says nothing about measurement: weakening a scorer used for selection adds selection noise.",
+   "quote": "SERA's result is about *training data*: noisy examples still teach an imitation learner. It says nothing about *measurement*.",
+   "limits": "Note's inference from the paper's section 9 caveat.",
+   "candidates": [
+    "clean-small-beats-noisy-large",
+    "judge-eval-by-signal-to-noise",
+    "survival-filter-beat-learned-critic",
+    "deterministic-baseline-first",
+    "unverified-refinement-needs-good-start",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a builder twice under the same setup and measure line recall between the two patches as a diagnostic for erratic behaviour, never as a grade.",
+   "quote": "running a builder twice under one gene and measuring line recall between the two patches could flag genes that make builders erratic. This is diagnostic only, never a grade.",
+   "limits": "Inferred proposal, untested; doubles builder spend.",
+   "candidates": [
+    "run-agreement-under-nine-in-ten",
+    "small-gaps-need-intervals",
+    "contrast-runs-as-edit-signal",
+    "select-changes-with-the-deployed-agent",
+    "red-twice-same-commit-label",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Patch-agreement used as a gate rewards copying the same edit and would punish legitimate alternative fixes.",
+   "quote": "Line-recall agreement rewards copying the same edit. Used as a gate, it would punish legitimate alternative fixes.",
+   "limits": null,
+   "candidates": [
+    "ask-alternatives-after-plausible",
+    "refine-to-green-overfits",
+    "decouple-tests-from-reference",
+    "measure-checker-on-a-panel",
+    "exact-line-check-rejected-reformatting"
+   ]
+  }
+ ],
+ "none_reason": null
+}

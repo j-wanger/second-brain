@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-01660.md",
+ "in_scope": true,
+ "summary": "Study note on a single-author paper measuring how LLM agent success decays with the number of dependent steps (horizon) on synthetic exact-oracle tasks.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent success falls roughly geometrically as r^H with per-step reliability r and dependent-step count H; benchmarks sample short horizons and so miss the drop.",
+   "quote": "The claim is that success falls roughly as r^H, where r is per-step reliability and H is the number of dependent steps. Benchmarks sample short horizons, so they miss the drop.",
+   "limits": null,
+   "candidates": [
+    "sequential-defect-sample",
+    "per-task-consistency-score",
+    "step-accuracy-not-loop-success",
+    "failure-count-curriculum-hurt",
+    "state-view-rebuilt-each-step"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A geometric decay curve fit best (by AIC) in 28 of 36 model-task cells; the released summary says 27 geometric and 9 threshold.",
+   "quote": "Geometric fits best in 28 of 36 model-task cells in the paper text. The released summary says 27 geometric and 9 threshold, a small mismatch.",
+   "limits": "Older models; toy state-tracking tasks; paper text and released data disagree slightly.",
+   "candidates": [
+    "fit-attempt-decay-curve",
+    "instruction-decay-shape-by-model-class",
+    "cross-commit-flips-no-better-than-rule",
+    "geometric-mean-cost-ratio",
+    "budget-aware-auc"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a ReAct hop-following task every model fell to 0.33 success or less by horizon 16; Qwen2.5-72B went 1.00, 1.00, 0.87, 0.13.",
+   "quote": "ToolQA: every model falls to 0.33 or less by H=16. Qwen2.5-72B goes 1.00, 1.00, 0.87, 0.13.",
+   "limits": "Each cell has 15 trials, so intervals are wide; older models.",
+   "candidates": [
+    "pre-write-gates-raised-success",
+    "runtime-rules-blocked-unsafe-tasks",
+    "view-edit-helpers-cut-cost-raised-resolve",
+    "retrieval-diagnostics-diverge-from-success",
+    "top-one-memory-beat-top-four"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A hard sliding window keeping only the agent's last output and the new instruction steepened decay: logit slope per doubling -0.69 vs -0.44 with full history (p=3e-6); all-in-one prompt -0.40 (p=0.51).",
+   "quote": "Logit slope per doubling: natural -0.44, compressed -0.69 (p=3e-6), padded -0.40 (p=0.51).",
+   "limits": "Neither regime cleanly isolates context length; summary-based compaction was not tested.",
+   "candidates": [
+    "last-five-observations-beat-full-history",
+    "collapse-old-observations",
+    "anti-slop-prompt-shifted-level-not-slope",
+    "compaction-keeps-evicted-on-disk",
+    "threshold-triggered-compression"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Error hazard rises within a trajectory: per-step accuracy 0.58 in the first third vs 0.44 in the last third, and errors rarely recover without step feedback.",
+   "quote": "Hazard rises inside a trajectory: per-step accuracy 0.58 in the first third, 0.44 in the last third. Errors rarely recover.",
+   "limits": "No per-step correctness feedback was given.",
+   "candidates": [
+    "label-first-unrecoverable-step",
+    "instruction-files-only-grow",
+    "experience-copying",
+    "self-judged-repair-dropped",
+    "replay-from-flagged-step"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Format or tool-call drift (an unparseable action) hit 21% of trajectories and grew with horizon.",
+   "quote": "Format or tool-call drift (an unparseable action) hits 21% of trajectories and grows with horizon.",
+   "limits": null,
+   "candidates": [
+    "skill-judge-failed-own-format",
+    "verdict-parser-grew-per-format",
+    "redundant-actions-share-by-harness",
+    "heartbeat-hang-limit-scaled-to-job",
+    "action-selector-pattern"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure horizon decay with synthetic tasks that have exact oracles: each turn returns a JSON state the oracle checks, giving per-step accuracy and the first-error step without an LLM judge.",
+   "quote": "Each streaming turn returns a JSON state that the oracle checks, which gives per-step accuracy and first-error step.",
+   "limits": null,
+   "candidates": [
+    "model-plans-code-compiles-tests",
+    "names-carry-intent",
+    "three-part-step-error-definition",
+    "skill-judge-failed-own-format",
+    "agents-script-around-code-size"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Step-level checks or feedback should catch compounding failures early in long dependent chains.",
+   "quote": "it argues that step-level checks catch failure early (section 4.6). That is the author's argument, not a measured result, because no feedback arm was run.",
+   "limits": "Unmeasured: no feedback arm was run.",
+   "candidates": [
+    "chain-tasks-on-own-output",
+    "more-context-left-test-smells",
+    "impacted-test-feedback-cut-regressions",
+    "unproductive-mutants-majority",
+    "early-hint-helped-one-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log turn count, tool-call count and malformed-action count per run so outcome can be plotted against run length from existing data before running a horizon experiment.",
+   "quote": "record turn count, tool-call count and malformed-action count in each ledger cell. Then we can plot catch rate against turns without a new experiment.",
+   "limits": null,
+   "candidates": [
+    "gate-audit-line-per-call",
+    "inject-missing-fact-at-fixed-points",
+    "requery-malformed-action-drop-turn",
+    "per-tool-plan-injection-cost",
+    "repair-request-before-each-call"
+   ]
+  }
+ ]
+}

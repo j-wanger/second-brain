@@ -1,0 +1,89 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-00594.md",
+ "in_scope": true,
+ "summary": "Study of a paper applying item response theory to agentic coding benchmarks to predict task difficulty and agent ability for unseen tasks and agents.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Fit a Rasch model, P(success) = sigmoid(ability - difficulty), to the agent-by-task pass grid to get a difficulty per task and an ability per agent.",
+   "quote": "Rasch model, P(success) = sigmoid(ability - difficulty), fitted by stochastic variational inference with hierarchical priors.",
+   "limits": null,
+   "candidates": [
+    "fit-item-response-model",
+    "difficulty-from-fixed-panel-miss-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Items every compared variant passes or every variant fails produce no discordant cells and carry no signal for a paired test; identify them (per-item rates or IRT difficulty) and replace them.",
+   "quote": "Item difficulty would show which mutants every variant catches or every variant misses. Those mutants never produce discordant cells, so they carry no signal for the sign test.",
+   "limits": "Inferred application by the note; a per-item caught-rate table gives most of this without a model.",
+   "candidates": [
+    "effective-size-per-comparison",
+    "prune-saturated-dev-cases"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Predict difficulty for unseen tasks in two stages: fit plain IRT, freeze the difficulties, then ridge-regress from task features (embeddings or LLM-judge rubric scores) to difficulty; two-stage beat joint training.",
+   "quote": "First fit plain IRT, then freeze the difficulties and fit ridge regression from features to difficulty.",
+   "limits": "Needs hundreds of items with response data.",
+   "candidates": [
+    "fit-item-response-model",
+    "author-difficulty-moderate",
+    "behaviour-features-predict-merge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Predicting held-out task difficulty on SWE-bench Verified reached AUC 0.841 with combined features, against a 0.718 baseline and 0.945 oracle; SWE-bench Pro rose from 0.656 to 0.763.",
+   "quote": "SWE-bench Verified: baseline 0.718, combined features 0.841, oracle IRT 0.945. The other three benchmarks show smaller gains, for example SWE-bench Pro 0.656 to 0.763.",
+   "limits": null,
+   "candidates": [
+    "pooled-auc-measures-difficulty",
+    "author-difficulty-moderate",
+    "behaviour-features-predict-merge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On held-out benchmarks, difficulty prediction fell to AUC 0.67 to 0.74 against an oracle of about 0.91, which the authors call a coarse first estimate.",
+   "quote": "Held-out benchmarks (Table 5) do worse: 0.67 to 0.74 against an oracle of about 0.91. The authors call that \"a coarse first estimate\".",
+   "limits": null,
+   "candidates": [
+    "author-difficulty-moderate",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent ability split additively into LLM ability plus scaffold ability with no interaction term; held-out LLM-scaffold pairs reached AUC 0.93, close to the oracle.",
+   "quote": "Held-out LLM-scaffold pairs reach 0.93, close to the oracle.",
+   "limits": "Additive form checked in Appendix C.5; scale is dozens to over a hundred leaderboard agents.",
+   "candidates": [
+    "improve-scaffold-before-weights",
+    "bash-scaffold-matched-graph-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In adaptive testing, a predicted-ability prior started the ability error at 0.79, a level random selection needs about 10 tasks to reach; all methods converged by about 40 tasks.",
+   "quote": "In adaptive testing, the prior starts the ability error at 0.79, which random selection needs about 10 tasks to reach. The methods converge by about 40 tasks.",
+   "limits": "Gain fades by about 40 items.",
+   "candidates": [
+    "adaptive-eval-allocation-matched-uniform",
+    "item-subsets-raise-variance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Describe tasks with a fixed rubric of difficulty features such as fix_localization, verification_difficulty, test_edge_case_coverage and solution_hint, scored on small integer scales.",
+   "quote": "Examples: solution_hint, fix_localization, verification_difficulty, test_edge_case_coverage, debugging_complexity.",
+   "limits": null,
+   "candidates": [
+    "author-difficulty-moderate",
+    "audit-tasks-by-defect-class"
+   ]
+  }
+ ]
+}

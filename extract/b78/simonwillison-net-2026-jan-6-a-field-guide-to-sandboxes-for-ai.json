@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/simonwillison-net-2026-jan-6-a-field-guide-to-sandboxes-for-ai.md",
+ "in_scope": true,
+ "summary": "Willison's link post on Cardoso's field guide to AI sandboxes, with the Lobsters thread; guide body unread, taxonomy taken from the summary.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Withhold ambient authority (credentials, network, host mounts) from an agent rather than granting it and cleaning up after; holding credentials while reading untrusted input is the confused-deputy problem.",
+   "quote": "the safer design withholds ambient authority (credentials, network, host mounts) rather than granting it and cleaning up after. Holding ambient credentials while reading untrusted input is the confused-deputy problem.",
+   "limits": "From a forum comment; unmeasured.",
+   "candidates": [
+    "agent-inherits-ambient-capabilities",
+    "phase-scoped-network",
+    "agent-output-is-hostile-at-copy-out",
+    "read-only-overlays-on-writable-mounts",
+    "untrusted-input-cannot-choose-actions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Choose the isolation layer by threat model: containers share the host kernel, microVMs and gVisor guard against kernel escape; for honest contamination rather than hostile escape a container boundary is enough.",
+   "quote": "Our H threat model is honest contamination, not a hostile escape. An agent reading the hidden bugs, the other implementation or the grader is contamination. A kernel escape is not in scope. On that model a container boundary is enough.",
+   "limits": "Guide body unverified; taxonomy from Willison's summary.",
+   "candidates": [
+    "misconfigured-containers-escaped",
+    "refuse-run-on-escape-surfaces",
+    "agent-output-is-hostile-at-copy-out",
+    "fixed-boundary-over-approvals",
+    "probe-reads-back-isolation-settings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Turn each withheld authority into a deterministic probe: the grader path is absent, egress to a non-API host fails, and no credential environment variables exist.",
+   "quote": "Each withheld authority becomes one probe: the grader path is absent, egress to a non-API host fails, no credential env vars exist. The probe list is deterministic and cheap.",
+   "limits": null,
+   "candidates": [
+    "context-injection-failure-fails-run",
+    "agent-inherits-ambient-capabilities",
+    "egress-locked-no-push-pod",
+    "egress-log-as-isolation-evidence",
+    "credentials-held-by-proxy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Detect contamination by checking what the agent could reach, not by scanning the shell commands it typed.",
+   "quote": "Do not detect contamination by scanning shell commands. The capability framing supports the brief's current choice: check what the agent could reach, not what it typed.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "trajectory-scans-missed-cheating",
+    "shell-grammar-classifies-commands",
+    "bound-eval-sandbox-by-information",
+    "skill-read-from-trace",
+    "publish-only-allowlisted-executable-names"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tell the agent its sandbox limits at start (no network except the model, the work folder is all it has) to cut wasted tool calls on blocked actions.",
+   "quote": "One possible gene tells the agent its sandbox limits at start, for example \"no network except the model; the work folder is all you have\". It would cut wasted tool calls on blocked actions.",
+   "limits": "Inferred and untested.",
+   "candidates": [
+    "seccomp-closes-side-channels",
+    "fixed-boundary-over-approvals",
+    "judge-without-agent-prose-missed-less",
+    "probe-isolation-with-real-connect",
+    "save-then-apply-copy-out"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Whole workstation VM with default-deny outbound traffic as a practical agent sandbox setup.",
+   "quote": "One practical setup: a whole workstation VM with default-deny outbound traffic. The poster said he was not confident he had it right.",
+   "limits": "Poster not confident it is right.",
+   "candidates": [
+    "lethal-trifecta",
+    "probe-isolation-with-real-connect",
+    "always-protected-write-paths",
+    "egress-proxy-outside-sandbox",
+    "prefix-cache-expires-after-idle-gaps"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/gh-livecodebench-livecodebench.md",
+ "in_scope": true,
+ "summary": "LiveCodeBench, a code benchmark that dates every problem to score models only on post-cutoff items, with its grader, feedback format and known errata.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Give every benchmark item a release date and keep cumulative named releases; score a model on items dated after its training cutoff beside the full set.",
+   "quote": "The authors wanted a benchmark whose problems carry a release date. Any model can then be scored only on problems that appeared after its training cutoff.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "post-cutoff-and-leak-filter"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LiveCodeBench reports score drops on problems released after a model's cutoff (for example DeepSeek after August 2023), and models strong on HumanEval doing poorly on it, read as contamination and overfitting.",
+   "quote": "The paper's evidence is the score drop for problems released after a model's cutoff (for example, DeepSeek after August 2023).",
+   "limits": "No per-problem probe of whether a model saw a problem.",
+   "candidates": [
+    "benchmark-contamination",
+    "post-cutoff-passes-mostly-wrong"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Date filtering is post-hoc and statistical and shows nothing about any single run; keep isolation evidence as the per-run proof and treat dates as a second, cheap signal.",
+   "quote": "Do not rely on date filtering as contamination detection. It is post-hoc and statistical, and it shows nothing for any single run.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LiveCodeBench's errata list about 12 problems accepting multiple correct outputs, 2 interactive problems and 4 erroneous tests; the grader still fails correct answers, and these were found after release via user reports.",
+   "quote": "`ERRATA.md` lists problems that accept multiple correct outputs (about 12), interactive problems (2) and erroneous tests (4). The grader still marks correct answers to these as wrong.",
+   "limits": null,
+   "candidates": [
+    "benchmark-graders-faulty",
+    "diff-references-for-spec-gaps",
+    "audit-reliably-failed-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-repair feedback: each failure returns an error code (wrong answer at line index, timeout, runtime error) with expected and actual values, truncated to 300 characters, fed back to the model.",
+   "quote": "Each failure returns an error code and a message (-2 wrong answer at a line index, -3 timeout, -4 runtime error), truncated to 300 characters. The self-repair scenario feeds this feedback back to the model.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "repair-feedback-loop-more-fixes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test output prediction: give the model the spec and an input, never a solution, have it write the expected-output assertion, and grade that as its own oracle skill separate from choosing inputs.",
+   "quote": "gives the model a problem statement and a test input, never a solution. The model writes the assertion with the expected output.",
+   "limits": null,
+   "candidates": [
+    "output-vote-filter",
+    "checker-states-input-domain",
+    "generated-test-oracles-fail-last"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare program output line by line: exact match first, then a Decimal comparison per token, since float closeness checks treat 5e16 and 5e16+1 as equal.",
+   "quote": "stdin problems compare output line by line: an exact match first, then a `Decimal` comparison of each token (a comment notes that `np.isclose` treats 5e16 and 5e16+1 as equal).",
+   "limits": null,
+   "candidates": [
+    "test-model-output-readers-with-real-shapes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An in-process guard that blanks dangerous functions and sets rlimits is not a security sandbox; isolate graded code at the container or VM layer.",
+   "quote": "`reliability_guard` blanks functions in-process and its own docstring warns against trusting it. Our Docker or WSL2 isolation is the right layer.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Pruning hidden tests for speed trades accuracy without per-problem proof; measure the score change before adopting a pruned test set.",
+   "quote": "Pruned \"lite\" test sets trade accuracy for speed without per-problem proof. If we prune hidden tests, measure the change in the score first.",
+   "limits": "The authors say lite gives similar estimates; unmeasured here.",
+   "candidates": [
+    "judge-a-change-by-its-measured-effect",
+    "holdout-matches-the-claim"
+   ]
+  }
+ ],
+ "none_reason": null
+}

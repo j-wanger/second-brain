@@ -1,0 +1,79 @@
+{
+ "source": "notes/items/gh-nodejs-node-pull-61747.md",
+ "in_scope": true,
+ "summary": "A merged Node.js PR adding seeded test-order randomization to node:test, with a printed seed for replay.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Randomize test order to expose tests that pass only through declaration order or shared state, but record the seed so any failing order can be replayed and fixed.",
+   "quote": "Expose tests that pass only because of declaration order or shared state, while keeping any failing order replayable so it can be fixed. One flag shuffles; a printed seed replays.",
+   "limits": "Sequentially awaited subtests keep declaration order; with concurrency above 1 only start order is seeded, so a seed does not replay a timing failure (inferred).",
+   "candidates": [
+    "weights-change-only-printed-score",
+    "randomize-and-rerun-each-in-ci",
+    "flake-fixes-add-condition-waits",
+    "flaky-mark-blinds-the-report"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Draw a seed when none is given, print it in the summary, and pass the same seed flag to every per-file child process so every file replays under it.",
+   "quote": "`getRunArgs` passes `--test-randomize --test-random-seed=<seed>` to each per-file child. Every file replays under the same seed.",
+   "limits": null,
+   "candidates": [
+    "watchdog-on-child-cpu",
+    "busy-folder-was-a-leak",
+    "inject-clock-and-seed-from-history",
+    "select-by-recorded-file-reads"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Review of the shuffling change found the first declared test always ran before shuffling; deferring the first start to a microtask fixed it, and a test pins seeds 0, 1 and 2 to exact orders.",
+   "quote": "Review found the first declared test always ran before shuffling. The fix defers the first start to a microtask (`schedulePendingSubtests`).",
+   "limits": null,
+   "candidates": [
+    "repeat-and-shuffle-suite",
+    "length-matched-placebo-text",
+    "pin-seed-of-random-tests-in-grading",
+    "subtask-memory-gain-shrinks-with-model"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not randomize a gating test leg: it adds red runs from latent order bugs and breaks the premise that a same-commit re-run repeats the same run. Any order a runner adds must be recorded and replayable.",
+   "quote": "Randomizing a gating leg. It adds red runs from latent order bugs and breaks the \"same commit, same run\" premise of the re-run rule.",
+   "limits": null,
+   "candidates": [
+    "only-deterministic-checks-resume-the-agent",
+    "tag-timing-failures-load-bound",
+    "main-ci-reds-rerun-green",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To grade agent-written tests, run them against correct implementations under two or three fixed seeds, so an order-dependent suite fails the false-failure check deterministically; log the seeds.",
+   "quote": "run them against both correct implementations under two or three fixed seeds. An order-dependent suite then fails the existing false-failure check deterministically. Log the seeds in the ledger.",
+   "limits": "Proposed, not run.",
+   "candidates": [
+    "designer-self-runs-on-one-correct-impl",
+    "second-implementation-differs-on-purpose",
+    "spec-written-suites-failed-correct-code",
+    "no-snapshots-from-test-designer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Seeded shuffling without a dependency takes Mulberry32, Fisher-Yates and one printed seed line, about 25 lines.",
+   "quote": "Mulberry32, Fisher-Yates and one printed seed line, about 25 lines, no dependency.",
+   "limits": "Estimate, not built.",
+   "candidates": [
+    "length-matched-placebo-text",
+    "stuck-agent-deleted-tests",
+    "shuffle-arms-from-fresh-state",
+    "criteria-order-changed-half-the-answers"
+   ]
+  }
+ ]
+}

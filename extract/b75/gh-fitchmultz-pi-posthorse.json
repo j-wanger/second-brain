@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/gh-fitchmultz-pi-posthorse.md",
+ "in_scope": true,
+ "summary": "Repo study of Posthorse, a pi extension that replaces model-written compaction summaries with a deterministic recovery record, task notes and history search.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Replace a model-written compaction summary, which can invent progress and lose exact evidence, with a deterministic record of selected inputs plus a recent-message tail and history search (Posthorse; no measured benefit).",
+   "quote": "Posthorse replaces it with a deterministic \"recovery record\" of selected inputs plus a recent-message tail",
+   "limits": "Docs say no cost or quality improvement over stock compaction is measured.",
+   "candidates": [
+    "checked-facts-ledger-not-summary",
+    "write-provenance-gate",
+    "summary-free-rollover-with-recall",
+    "learn-the-context-policy",
+    "compaction-carries-the-next-action",
+    "append-extracted-ids-to-summary",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Checkpoint nudge: when context usage enters a band of min(32,000 tokens, 10% of usable) below the rollover line, steer one message telling the agent to update its current-state note; at most once per window, never on a run-ending turn.",
+   "quote": "When usage enters a band of min(32,000 tokens, 10% of usable) below the line, it steers one message into the run: update the task's current-state note (goal, progress, decisions, next steps), then keep working.",
+   "limits": null,
+   "candidates": [
+    "nudge-once-then-stop",
+    "limits-outside-the-agent",
+    "deterministic-misbehavior-triggers",
+    "deterministic-baseline-first",
+    "continue-with-time-left",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Recovery record: a preamble saying it preserves inputs, not progress; anchor first and latest owner input and latest entry; hard caps (4,000 chars per record, 1,500 per tool result); keep tool calls paired with results.",
+   "quote": "It anchors the first owner input, the latest owner input and the latest entry, then adds other inputs and short tool-result excerpts under hard caps",
+   "limits": null,
+   "candidates": [
+    "half-life-tool-output-view",
+    "keep-loaded-context-small",
+    "compress-call-and-result-together",
+    "summary-ranks-below-rebuilt-prompt",
+    "content-keeps-its-trust-tier",
+    "per-file-context-budgets"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "If building the deterministic record fails, cancel compaction rather than fall back to a model summarizer.",
+   "quote": "If building the record throws, it cancels compaction rather than let pi fall back to its summarizer.",
+   "limits": null,
+   "candidates": [
+    "summarizer-no-tool-calls-guard",
+    "persist-state-before-context-loss",
+    "compaction-strategy-changes-hurt-some-models",
+    "select-changes-with-the-deployed-agent",
+    "small-model-for-narrow-helpers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell the agent not to guess remaining context space and give it a tool that reports it.",
+   "quote": "\"do not guess remaining space, call get_context_remaining\"",
+   "limits": null,
+   "candidates": [
+    "summary-free-rollover-with-recall",
+    "learn-the-context-policy",
+    "continue-with-time-left",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No-summary rollover can raise cached-input volume and cost: one owner session with 20 rollovers spent about 16% of cost on overlapping tokens.",
+   "quote": "It reports one owner session with 20 rollovers and about 16% of cost on overlapping tokens (owner-reported, not measured by the author).",
+   "limits": "One session, owner-reported; no quality benefit measured anywhere in the repo.",
+   "candidates": [
+    "compaction-costs-success-and-tokens",
+    "persist-state-before-context-loss",
+    "token-cuts-raised-billed-cost",
+    "cost-beside-accuracy",
+    "cache-credited-input"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Loaded agent extensions silently change what the model sees, so a run's isolation manifest should record loaded extensions and compaction settings.",
+   "quote": "The harness's isolation manifest should list loaded pi extensions and compaction settings per run.",
+   "limits": null,
+   "candidates": [
+    "log-compaction-per-run",
+    "record-harness-version",
+    "absent-everything-control",
+    "ablation-ladder",
+    "hash-tool-surface-per-run",
+    "explicit-context-per-arm"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,96 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-00053.md",
+ "in_scope": true,
+ "summary": "Study note on SWE-Router: routing between a cheap and a strong coding model using a value head over the cheap model's first K turns.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Route between a cheap and a strong model on early-turn evidence (files found, failing tests, stack traces) from the cheap model, not the task text alone, which cannot reveal task difficulty.",
+   "quote": "Its early observations (files found, failing tests, stack traces) reveal how hard the task is. A router can then decide on that evidence.",
+   "limits": null,
+   "candidates": [
+    "match-compute-to-difficulty",
+    "spend-before-the-run",
+    "cheap-model-until-stall",
+    "strong-plans-cheap-implements"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the weak model for K turns (1-4); if it submits, return its patch; otherwise a LoRA value head scores the partial trajectory and one validation-tuned threshold decides continue or escalate.",
+   "quote": "Otherwise a value head scores the partial trajectory. It continues the weak model if the score passes one threshold, else it escalates.",
+   "limits": null,
+   "candidates": [
+    "match-compute-to-difficulty",
+    "cheap-model-until-stall",
+    "judge-run-monitors-within-task"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "On escalation, restart the strong model from the original prompt without the weak model's turns, because seeing the weak model's reasoning biases it toward the same mistakes.",
+   "quote": "seeing the weak model's reasoning biases the strong model toward the same mistakes (cited, not measured here).",
+   "limits": "Cited, not measured in this paper.",
+   "candidates": [
+    "reset-context-to-break-fixation",
+    "raw-trace-hurt-escalation",
+    "share-full-traces-between-agents",
+    "own-unchecked-output-compounds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On held-out SWE-bench Verified, Route-AUC rose from 0.627 (K=0) to 0.780 (K=2) for deepseek-v3.2 escalating to gemini-3-pro, and from 0.565 to 0.709 (K=4) for gpt-5-mini; AUROC stayed around 0.59 to 0.62.",
+   "quote": "Route-AUC goes from 0.627 (K=0) to 0.780 (K=2) for deepseek-v3.2 escalating to gemini-3-pro. For gpt-5-mini it goes from 0.565 (best baseline) to 0.709 (K=4).",
+   "limits": "Held-out slice is only 100 instances; no confidence intervals; value-head AUROC near 0.6 is weak.",
+   "candidates": [
+    "match-compute-to-difficulty",
+    "small-gaps-need-intervals",
+    "budget-aware-auc"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On the SWE-smith test split the gpt-5-mini router did worse than prompt-only baselines (0.48 to 0.55 against 0.63), which the authors blame on distribution shift between repositories.",
+   "quote": "On the SWE-smith test split, the gpt-5-mini router does **worse** than the prompt-only baselines (0.48 to 0.55 against 0.63).",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "match-compute-to-difficulty",
+    "harness-router-below-best-head"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An optimality theorem for the ideal Bayes rule (more information never hurts) gives no practical guarantee for a learned approximator.",
+   "quote": "It holds for the ideal Bayes rule, not for a learned head. It adds no practical guarantee.",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use deterministic signals from the first turns (did the agent find the module, how many test runs failed, how many files touched) instead of a learned head to judge difficulty or trigger feedback.",
+   "quote": "For us, deterministic signals from the first turns would do. Examples: whether the builder found the module, how many test runs failed, how many files it touched.",
+   "limits": "Inferred; untested on small modules.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "stuck-loop-from-failed-repeats",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log per-turn cost and the turn where each run's decisive observation appears, to check offline from logged runs whether partial trajectories predict pass or fail before building a router.",
+   "quote": "Record per-turn cost and the turn where each run's decisive observation appears. That lets us check offline, from logged runs, whether partial trajectories predict pass or fail before building any router.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "judge-run-monitors-within-task",
+    "label-first-unrecoverable-step"
+   ]
+  }
+ ],
+ "none_reason": null
+}

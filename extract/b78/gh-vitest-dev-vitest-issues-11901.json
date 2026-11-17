@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/gh-vitest-dev-vitest-issues-11901.md",
+ "in_scope": true,
+ "summary": "A Vitest bug report showing that rename-aside cache cleanup falls back to a racy delete on Windows, with error-code counts and a proposed rename retry.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Parallel cache cleanup on Windows failed 3 of 10 e2e runs and 5 of 40 script rounds; across those the rename failed with EPERM 15 times and ENOENT 13 times, and 10 of the 15 EPERM fallbacks threw ENOTEMPTY.",
+   "quote": "Over 40 rounds the rename failed with EPERM 15 times and ENOENT 13 times. 10 of the 15 EPERM fallbacks threw ENOTEMPTY.",
+   "limits": "One reporter, one machine, Node 24.16.",
+   "candidates": [
+    "busy-folder-was-a-leak",
+    "mutant-workers-thread-bound-no-cache",
+    "claim-task-by-lock-commit",
+    "keep-prompt-cache-warm"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retrying the rename on EPERM, EACCES and EBUSY, 10 tries waiting 10 ms times the attempt number (450 ms at most), passed 10 of 10 and 60 of 60; the rename always succeeded on its second try.",
+   "quote": "Result: 10 of 10 and 60 of 60. The rename always succeeded on its second try.",
+   "limits": "One reporter's runs; issue still open.",
+   "candidates": [
+    "retry-delete-only-transient-own-path",
+    "cleanup-failure-code-to-cause",
+    "retry-missed-persistent-hold",
+    "vendor-main-failures-mostly-transient"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Diagnose a flake by counting error codes per code branch across many runs, turning an intermittent failure rate into a cause.",
+   "quote": "The reporter turned a 3-in-10 flake into a diagnosis by counting error codes per branch.",
+   "limits": null,
+   "candidates": [
+    "exact-failing-run-sets-suffice",
+    "exit-code-precedence-over-parsed-results",
+    "diagnosed-problem-statement-then-self-edit",
+    "one-test-flaky-and-real"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When a fix's main path can fail on one platform, review what its fallback does there, since here the fallback was the bug; a fallback should fail loudly, not quietly return to the old path.",
+   "quote": "When a fix's main path can fail on one platform, ask what its fallback does there. Here the fallback was the bug.",
+   "limits": null,
+   "candidates": [
+    "assert-served-model",
+    "grader-surfaces-uncertainty",
+    "fail-to-pass-validates-synthetic-bug",
+    "per-function-bug-scoring"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Rename-then-delete does not fix a race over a shared cache or ledger: the rename claims a path, not the generation judged stale, so a peer can remove a freshly rebuilt copy.",
+   "quote": "Do not adopt move-then-delete for shared ledgers or caches as a race fix. The rename claims a path, not the generation judged stale.",
+   "limits": null,
+   "candidates": [
+    "claim-task-by-lock-commit",
+    "move-commit-shows-only-renames",
+    "cap-skipped-generated-inputs",
+    "drop-flaky-items-from-selection-split"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not use a very long retry window on file-lock errors: it hides a live holder, which is the signal worth surfacing.",
+   "quote": "Do not copy graceful-fs's 60 s retry. It hides a live holder, which is the signal decision 1 wants.",
+   "limits": null,
+   "candidates": [
+    "retry-missed-persistent-hold",
+    "three-cause-targeted-retries",
+    "retry-without-diff-when-prompt-too-long",
+    "split-repeats-before-diagnosis"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each parallel run its own output file or folder and prune by count, so no process clears a shared folder and a failed delete leaves one extra file, not a failed run.",
+   "quote": "It writes a unique file per run and prunes by count. No process ever clears a shared folder, and a failed delete leaves one extra file, not a failed run.",
+   "limits": "Inferred.",
+   "candidates": [
+    "worktree-hook-never-runs",
+    "one-run-unique-successes-are-flips",
+    "per-change-fragments-compiled-once",
+    "fix-the-class-at-a-shared-point"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The guarding e2e test, 4 CLI processes over 1,000 stale files, passes on POSIX, so the regression showed only as a Windows flake.",
+   "quote": "It passes on POSIX, so the regression shows only as a Windows flake.",
+   "limits": null,
+   "candidates": [
+    "declared-skip-not-early-return",
+    "environment-evidence-scale",
+    "count-flakes-per-run-not-leg",
+    "test-asserts-its-own-precondition"
+   ]
+  }
+ ]
+}

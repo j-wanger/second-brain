@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2406-04531.md",
+ "in_scope": true,
+ "summary": "TESTEVAL (NAACL 2025 Findings): benchmark of LLM unit-test generation for coverage and targeted line, branch and path reach on 210 LeetCode programs.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "LLM-written tests reach code far more reliably than they predict outputs: line coverage about 86-98 percent for strong models but assertion correctness only 31-56 percent.",
+   "quote": "Overall line coverage is about 86-98 percent for strong models (Table 1). Assertion correctness is only 31-56 percent there, and at most about 70 percent on any task",
+   "limits": "LeetCode programs likely in training data; code-visible prompts; 2024-era models.",
+   "candidates": [
+    "generated-tests-trigger-not-detect",
+    "coverage-blind-to-correctness",
+    "llm-tests-beat-random-generator-coverage",
+    "executed-selection-beat-predicted-outputs",
+    "tests-in-prompt-raised-correctness"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Score generated tests by whether their assertions catch bugs, not by coverage; tests can run code while asserting wrongly or nothing.",
+   "quote": "Coverage as a score. Their own numbers show high coverage beside wrong assertions. A test that runs code but asserts nothing kills no mutant.",
+   "limits": null,
+   "candidates": [
+    "assertion-depends-on-code-under-test",
+    "obligations-before-prohibitions",
+    "redundant-means-no-unique-kill",
+    "assertions-plus-trace-markers",
+    "generated-suites-weak-on-real-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Naming a target line helped GPT-4-class models by about 10 points over the control, while eight of sixteen models gained little or nothing on branches.",
+   "quote": "Naming the target line helps GPT-4-class models by about 10 points over the control (Table 2). Eight of sixteen models gain little or nothing on branches (Table 3).",
+   "limits": null,
+   "candidates": [
+    "bare-bit-weak-for-gpt",
+    "recite-then-solve-gain-by-model",
+    "multi-agent-helped-only-weak-model",
+    "early-hint-helped-one-model",
+    "planning-tool-helped-weak-model-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "More specific guidance can hurt: naming a target path helped no model by more than 5 points, and nine of sixteen did worse than the control.",
+   "quote": "Naming the target path helps no model by more than 5 points. Nine of sixteen do worse than the control (Table 4).",
+   "limits": null,
+   "candidates": [
+    "location-answers-helped-weak-models",
+    "negative-instruction-worsened-shape",
+    "count-helped-unchanged-hurt",
+    "unverified-refinement-needs-good-start",
+    "tracebacks-help-shallow-bugs-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two-step reasoning (list conditions to reach the line, then write the test) added about 2-8 line-coverage points for most models and slightly hurt two.",
+   "quote": "Two-step reasoning adds about 2-8 line-coverage points for most models, and slightly hurts two (Table 5).",
+   "limits": "Measured on code-visible prompts.",
+   "candidates": [
+    "orchestration-sign-by-model-habit",
+    "compaction-strategy-changes-hurt-some-models",
+    "coverup-ablation-error-fixing-most",
+    "unmet-list-every-step",
+    "step-accuracy-not-loop-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure one added context element with a control arm: compare each targeted task with the same model's untargeted output, isolating the effect of the one added piece.",
+   "quote": "every targeted task is compared with the same model's first untargeted test. That isolates the effect of the one added piece of context, the target.",
+   "limits": null,
+   "candidates": [
+    "perturb-to-confirm-eval-sees-element",
+    "absent-arm-leaves-no-history",
+    "absent-everything-control",
+    "encountered-loaded-consulted-recurred",
+    "content-free-turn-control"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not grade by exec() in the grader's own process with a signal timeout: it is Unix-only, can leak state between tests, and gives no isolation.",
+   "quote": "In-process `exec()` grading with globals and SIGALRM. It is Unix-only, can leak state between tests, and gives no isolation.",
+   "limits": null,
+   "candidates": [
+    "abandon-unstopped-trial",
+    "refuse-pass-without-run-evidence",
+    "grade-replayed-tool-log",
+    "regrade-flip-count",
+    "retry-leak-gate"
+   ]
+  }
+ ]
+}

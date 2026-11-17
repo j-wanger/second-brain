@@ -1,0 +1,72 @@
+{
+ "source": "notes/items/gh-eunomia-bpf-agentsight.md",
+ "in_scope": true,
+ "summary": "AgentSight, an eBPF tracer that observes coding agents from outside (TLS plaintext, process and file events), studied as a source of isolation evidence.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An agent's own logs can be incomplete, switched off or wrong; observe what it actually did from outside the agent (kernel-level process, file and network events) without SDK or vendor hooks.",
+   "quote": "Agent logs are written by the agent itself. They can be incomplete, switched off or wrong, and closed-source CLIs expose little. The authors wanted one tracer that sits outside the agent.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "records-out-of-the-agents-reach",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record a per-run file-open manifest from the kernel (security_file_open hook with real path, scoped to the agent's cgroup, deduped by inode) and mark a run contaminated if it opened anything outside the allowed set.",
+   "quote": "A run whose manifest shows an open of anything outside the allowed set, such as the hidden mutants, the two reference implementations or grader files, is marked contaminated. The evidence comes from the kernel",
+   "limits": "Linux only, needs root eBPF; an inferred design, not run.",
+   "candidates": [
+    "file-open-log-as-isolation-evidence",
+    "denied-reads-flag-contamination",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count dropped events when the trace buffer fills, so an evidence manifest can say it is incomplete instead of looking clean.",
+   "quote": "When the ring buffer is full, a drop counter goes up, so missing events are counted rather than hidden.",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "grader-surfaces-uncertainty",
+    "file-open-log-as-isolation-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label each trace record exact or inferred (e.g. request-response pairing without a transport handle is inferred), so a verdict carries whether its evidence was complete.",
+   "quote": "Captures without a transport handle (rustls, so Codex) are labelled `inferred`. The docs say not to read them as exact.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prefer never exposing hidden grading material to the agent (mounts, egress allowlist) over tracing its access; access tracing earns its cost only if material must share a filesystem or a real run shows a leak.",
+   "quote": "The cheaper design is to never mount hidden material into the agent container. The mount manifest and a no-network or allowlisted-egress setting then already prove isolation.",
+   "limits": "Author's judgement for one harness; unmeasured.",
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "grade-in-a-separate-container",
+    "carry-forward-hidden-grading"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not capture model-traffic payloads in agent tracing: they carry API keys and add nothing to a contamination verdict; hostnames suffice for egress evidence.",
+   "quote": "They carry API keys and add nothing to a contamination verdict.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "egress-log-as-isolation-evidence"
+   ]
+  }
+ ],
+ "none_reason": null
+}

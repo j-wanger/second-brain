@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-20789.md",
+ "in_scope": true,
+ "summary": "Paper study of SERA (Ai2): cheap SFT of a 32B coding agent via two-rollout soft-verified data generation, with ablations and evaluation-noise analysis.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Two-rollout generation: a teacher makes a change from a vague bug prompt, writes a synthetic PR description from its trajectory, then a fresh run reproduces the change from the description alone; patches compared by line recall.",
+   "quote": "Rollout 2: the teacher sees only that PR description and tries to reproduce the change.",
+   "limits": null,
+   "candidates": [
+    "fresh-from-description-operator",
+    "search-from-an-archive",
+    "stage-from-trace-against-patch",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Verification thresholds for training data, even none, showed no significant difference in trained coding-agent quality up to 7,400 samples.",
+   "quote": "Verification thresholds, even none, show no significant difference up to 7,400 samples.",
+   "limits": "SFT data at their scale; not about grading.",
+   "candidates": [
+    "search-strategies-no-difference-mle",
+    "match-compute-to-difficulty",
+    "clean-small-beats-noisy-large",
+    "judge-eval-by-signal-to-noise",
+    "survival-filter-beat-learned-critic",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 78 conditions x 3 seeds, benchmark score standard deviation ran 0.5-3.0%, median 1.2%, and single seeds sometimes flipped the conclusion; authors suggest treating SNR < 2 as preliminary.",
+   "quote": "Across 78 conditions × 3 seeds, the standard deviation runs 0.5-3.0%, median 1.2%. Single seeds sometimes flip the conclusion. They suggest treating SNR < 2 as preliminary.",
+   "limits": null,
+   "candidates": [
+    "seed-spread-below-item-interval",
+    "small-gaps-need-intervals",
+    "ten-run-spread-coding-agent",
+    "seed-flips-shared-across-arms",
+    "check-the-scoring-instrument",
+    "snr-predicts-decision-accuracy",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Repo specialization by SFT reached or beat the teacher on Django and Sympy with 8,000 trajectories, about $1,300.",
+   "quote": "Repo specialization reaches or beats the teacher on Django and Sympy with 8,000 trajectories, about $1,300 (Section 4.3).",
+   "limits": "Django, Sympy and Sphinx are public and likely in pretraining; not proven for private code.",
+   "candidates": [
+    "fine-tuned-small-localizer-near-frontier",
+    "cost-beside-accuracy",
+    "git-history-leaked-task-fixes",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SFT ablations: ordered truncation of long trajectories beat random slicing; removing reasoning traces hurt; filters helped some repos but not others.",
+   "quote": "Ordered truncation beats random slicing. Removing reasoning traces hurts. Filters help some repos, not others.",
+   "limits": null,
+   "candidates": [
+    "fixed-context-tricks-vary-by-repo",
+    "keep-loaded-context-small",
+    "learn-the-context-policy",
+    "half-trace-kept-accuracy",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A fine-tuned agent is sensitive to tool-output format: small format mismatches through a tool-translation proxy sent the model into loops, and it called a submit tool that did not exist.",
+   "quote": "The authors say small format mismatches send the model into loops. It also tries to call a `submit` tool that does not exist (Section 9).",
+   "limits": "Authors' report; for pinned frontier models the note infers it is minor.",
+   "candidates": [
+    "zero-shot-agent-loops-often",
+    "limits-outside-the-agent",
+    "did-you-mean-on-bad-lookup",
+    "tool-interface-is-context",
+    "fine-tuned-small-localizer-near-frontier",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SERA's '26x cheaper' than RL is data-generation plus training cost versus SkyRL, estimated by scaling-law extrapolation, not inference cost.",
+   "quote": "\"26x cheaper\" is the cost of *making training data and training* compared with SkyRL (RL), measured by scaling-law extrapolation",
+   "limits": "Extrapolated, not directly measured.",
+   "candidates": [
+    "snr-predicts-decision-accuracy",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test a brief's quality by giving only the brief to an independent agent and scoring line recall of its patch against a known reference patch.",
+   "quote": "Pair a reference patch with a brief, run a builder on the brief alone, and score line recall against the reference.",
+   "limits": "Inferred use, not in the paper; untested.",
+   "candidates": [
+    "alignment-judging-harder-than-clarity",
+    "measure-checker-on-a-panel",
+    "stage-from-trace-against-patch",
+    "separate-retrieval-from-use",
+    "fresh-from-description-operator",
+    "search-from-an-archive"
+   ]
+  }
+ ],
+ "none_reason": null
+}

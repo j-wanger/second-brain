@@ -1,0 +1,47 @@
+{
+ "source": "notes/items/gh-eslint-rewrite-pull-59.md",
+ "in_scope": true,
+ "summary": "An ESLint PR fixing a Windows cross-drive bug in a path-containment check, with a note on cheaper fixes and testing Windows path logic off Windows.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "The common containment check path.relative(base, file).startsWith('..') says 'inside' for a file on another Windows drive, because relative returns the absolute target; it also misclassifies a file named '..file.js'.",
+   "quote": "Across drives, Node's `path.relative` returns the absolute target, such as `D:\\dir\\f.js`, with no leading `..`. So the check says \"inside\".",
+   "limits": "Windows only; confirmed with path.win32 on macOS.",
+   "candidates": [
+    "agent-output-is-hostile-at-copy-out",
+    "pass-on-one-platform-not-another"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check path containment as rel === '..' or rel starts with '..'+sep or isAbsolute(rel); this covers both the cross-drive and '..file' bugs in one line.",
+   "quote": "`rel === \"..\" || rel.startsWith(\"..\" + sep) || isAbsolute(rel)`. That covers both of ESLint's bugs in one line.",
+   "limits": null,
+   "candidates": [
+    "agent-output-is-hostile-at-copy-out",
+    "export-regular-files-with-manifest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pass the platform as a parameter and pick path.win32 or path.posix from it, so Windows path-logic tests run on macOS and Linux as a fast check.",
+   "quote": "takes a `platform` argument and picks `path.win32` or `path.posix`. Its comment says the Windows branch \"is checkable on a Mac\".",
+   "limits": "Covers pure path logic only, not filesystem behaviour.",
+   "candidates": [
+    "pass-on-one-platform-not-another",
+    "fast-leg-reproduces-slow-leg-class"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Converting a file URL with new URL(...).pathname on Windows yields '/C:/...' with percent-escapes; fileURLToPath gives the correct path.",
+   "quote": "`new URL(\"file:///C:/Users/a%20b/x.mjs\").pathname` returns `/C:/Users/a%20b/x.mjs`.",
+   "limits": "Checked with path.win32 emulation on macOS, not on a Windows host.",
+   "candidates": [
+    "pass-on-one-platform-not-another"
+   ]
+  }
+ ],
+ "none_reason": null
+}

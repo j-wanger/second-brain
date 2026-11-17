@@ -1,0 +1,79 @@
+{
+ "source": "notes/items/gist-github-com-flamerix-ai-c3905705cc4205e5de3011fa2e74efce.md",
+ "in_scope": true,
+ "summary": "A gist describing Claude Code's agent_summary side query for background agents, its cost, and a preload that disables it.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A harness side query that summarizes each background agent's transcript every 30 seconds took 16.4 % of spend and 19.7 % of requests, about 9,000 input tokens per output token, 96 % on Opus; four other users report 18-26 %.",
+   "quote": "They report 16.4 % of spend and 19.7 % of requests under `query_source = agent_summary`, about 9,000 input tokens per output token, 96 % on Opus. Four other users in the issue report 18-26 %.",
+   "limits": "Authors' telemetry plus user reports in an issue; not independently verified.",
+   "candidates": [
+    "status-query-start-brief",
+    "intent-tester-raised-skill-pass",
+    "status-signals-labelled-by-source",
+    "derive-from-raw-not-prior-summaries"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Ledger every model request by source and compare counts and input tokens to the role's expected shape; hidden side queries and context flow show in telemetry grouped by source, not in reading prompts.",
+   "quote": "The finding came from grouping telemetry by `query_source`, not from reading prompts.",
+   "limits": null,
+   "candidates": [
+    "grader-invocation-witness",
+    "pooled-auc-hides-small-pr-precision",
+    "skill-read-from-trace",
+    "diagnosis-beats-random-requests"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Define an agent's context by what actually reaches the model, not by what the brief says: harness-injected text such as a post-compaction progress line is a context element nobody wrote; list it in the run manifest or turn it off.",
+   "quote": "The `Progress:` line after compaction is a context element nobody wrote.",
+   "limits": "The gist shows one small parent-side leak, not extra text in the child's own context; route confirmed in the binary, not a live capture.",
+   "candidates": [
+    "self-injected-compaction-summaries",
+    "injected-skill-induced-trace-deletion",
+    "compaction-quadrupled-rule-violations",
+    "probe-text-then-check-behaviour"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use three arms to test a change that needs a loader: no hook, hook loaded but passive, hook active; forks per run were 5 / 5 / 0, showing loading alone changes nothing.",
+   "quote": "The result is 5 / 5 / 0 on 2.1.301 to 2.1.317, so loading the hook alone changes nothing.",
+   "limits": null,
+   "candidates": [
+    "encountered-loaded-consulted-recurred",
+    "content-free-turn-control",
+    "instruction-only-control-arm",
+    "short-loaded-prose-held"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A runtime patch that matches string anchors in a closed binary fails open: on a rename the hook matches nothing and the behaviour silently returns, so only outside telemetry by source catches every case.",
+   "quote": "If the anchors are renamed, a callback is bound, or the timer moves off the global setTimeout, the hook matches nothing and summaries silently return.",
+   "limits": null,
+   "candidates": [
+    "critic-hook-fails-open",
+    "extra-verify-stage-mostly-recalibrates",
+    "collision-truth-table-as-data",
+    "proof-of-work-log-reruns"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The vendor's config option to disable the summaries is one term of an OR and never disables anything; the only working setting removes background agents.",
+   "quote": "The SDK option `agentProgressSummaries: false` is one term of an OR, so it never disables anything.",
+   "limits": null,
+   "candidates": [
+    "quiet-env-for-observations",
+    "skip-rules-hid-tests",
+    "cut-at-entry-then-delete-unreachable",
+    "declared-skip-not-early-return"
+   ]
+  }
+ ]
+}

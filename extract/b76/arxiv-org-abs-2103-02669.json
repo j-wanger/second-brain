@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2103-02669.md",
+ "in_scope": true,
+ "summary": "ICSE 2021 empirical study of 235 UI flaky tests from web and Android projects, coding root causes, manifestation and fixes.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Async Wait (network loading, rendering, animation timing) is about 45% of root causes of UI flaky tests in 235 samples from 62 projects.",
+   "quote": "Async Wait about 45% (network resource loading, resource rendering, animation timing).",
+   "limits": "Keyword-mined, closed, fixed reports in popular UI repos; biased sample per the authors' threats; no inter-rater agreement reported.",
+   "candidates": [
+    "async-wait-leads-flake-causes",
+    "js-flake-causes-concurrency-led",
+    "flaky-root-causes-timing-and-shared-state",
+    "flake-fixes-add-condition-waits",
+    "wait-on-the-condition-not-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "141 of 235 flaky-test reports give no reproduction method.",
+   "quote": "141 of 235 reports give no reproduction method.",
+   "limits": null,
+   "candidates": [
+    "flaky-builds-shipped-more-crashes",
+    "green-rerun-cleared-unfixed-flakes",
+    "fault-tests-lack-flake-history",
+    "flaky-mark-blinds-the-report",
+    "flakes-share-of-master-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The most common flaky-test 'fix' is removing or marking the test; among other fixes, refactoring logic is 46% and adding or increasing a delay or fixing an await 39.3%.",
+   "quote": "Remove or mark the test (the largest single bucket, 75 by my reading of the table), refactor logic (46% of non-removal fixes",
+   "limits": "75 is the note author's reading of Table VI.",
+   "candidates": [
+    "in-source-suppression-raised-pass-rate",
+    "tests-pass-gate-runs-suite",
+    "claimed-flake-fixes-often-inadequate",
+    "exact-status-map-reward",
+    "flaky-tests-hid-product-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Root cause predicts the flaky-test fix; manifestation predicts neither cause nor fix.",
+   "quote": "Root cause predicts fix; manifestation predicts neither. Detection is left open.",
+   "limits": "Manual coding, agreement unreported.",
+   "candidates": [
+    "root-cause-comments-preceded-fixes",
+    "group-tests-by-failing-run-set",
+    "flaky-suite-runs-fail-together",
+    "flake-notices-in-review-rarely-opened",
+    "drop-exception-with-the-fix"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Adding or increasing a delay lowers the chance of a flaky failure without fixing its cause.",
+   "quote": "The paper itself says it lowers the chance of failure without fixing the cause; in a grader it would just slow runs.",
+   "limits": null,
+   "candidates": [
+    "wait-on-the-condition-not-time",
+    "prove-flake-fix-with-forcing-delay",
+    "flake-fixes-add-condition-waits",
+    "run-alone-did-not-cure-flake",
+    "root-cause-comments-preceded-fixes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Screen agent-written tests for flakiness: run each suite against correct implementations twice, once shuffled or reversed and once with frozen clock and fixed seed; a verdict that changes is flaky and its kills do not count.",
+   "quote": "run each candidate suite against the correct implementations twice, once in reverse or shuffled order and once with a frozen clock and fixed seed. A verdict that changes is flaky, and its kills should not count.",
+   "limits": "Note author's proposal; passes only if real runs show verdict changes.",
+   "candidates": [
+    "wait-on-produced-state",
+    "repeat-and-shuffle-suite",
+    "inject-clock-and-seed-from-history",
+    "flake-fixes-add-condition-waits",
+    "stress-rerun-exposed-known-flakes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give test writers a determinism checklist: no strict wall-clock equality, seed random input, no state shared across tests, await every promise.",
+   "quote": "A short \"determinism checklist\" context element for the test designer: no strict wall-clock equality, seed any random input, no state shared across tests, await every promise.",
+   "limits": "Unmeasured; note proposes testing it.",
+   "candidates": [
+    "three-cause-targeted-retries",
+    "generated-flakes-row-order-and-state",
+    "inject-clock-and-seed-from-history",
+    "wait-on-produced-state",
+    "tests-own-their-data"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "If a tester agent gives a builder live feedback, a flaky test sends the builder chasing noise, so a flakiness screen should gate which tests reach the builder.",
+   "quote": "If a tester agent gives the builder live feedback, a flaky tester test sends the builder chasing noise. The same screen should gate which tester tests reach the builder (inferred).",
+   "limits": "Inferred.",
+   "candidates": [
+    "flaky-results-mislead-agents",
+    "label-known-flakes-in-agent-feedback",
+    "agent-chased-flake-four-rounds",
+    "rerun-deleted-gate-state",
+    "confirm-failure-before-repair"
+   ]
+  }
+ ],
+ "none_reason": null
+}

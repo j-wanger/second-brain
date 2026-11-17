@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/devblogs-microsoft-com-oldnewthing-20131018-00-p-2893.md",
+ "in_scope": true,
+ "summary": "Study note on Raymond Chen's post on redirected stdout pipes that stay open after a child exits because another process inherited the write end.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A pipe reader gets end of file only after every write handle closes, so any descendant or sibling holding a copy can stall a supervisor reading a child's output.",
+   "quote": "A pipe read returns end of file only after every write handle is closed. Any process holding a copy of the write end keeps the reader waiting.",
+   "limits": null,
+   "candidates": [
+    "ignore-stdin-at-the-launcher",
+    "child-session-limits-held-by-server",
+    "inherited-stdin-hang-windows-only",
+    "exit-cuts-piped-output",
+    "index-tree-unchanged-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A runner reading a child's or container's output through pipes should settle on process exit plus a bounded drain, not wait for end of file alone.",
+   "quote": "a runner that reads a container's or a pi child's output through pipes should settle on process exit plus a bounded drain. Waiting for end of file alone can stall on a stray daemon (inferred).",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "results-via-file-not-stdout",
+    "agent-rpc-over-pipes",
+    "read-checker-exit-status-directly",
+    "wait-ends-when-head-moves",
+    "verdict-from-exit-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On Windows, pass an explicit inherited-handle list (PROC_THREAD_ATTRIBUTE_HANDLE_LIST) when spawning so concurrent launches do not inherit each other's pipe ends.",
+   "quote": "Fix (Vista and later): pass `PROC_THREAD_ATTRIBUTE_HANDLE_LIST` in a `STARTUPINFOEX`.",
+   "limits": null,
+   "candidates": [
+    "ignore-stdin-at-the-launcher",
+    "take-launches-out-of-timed-window",
+    "inherited-stdin-hang-windows-only",
+    "agent-count-budget-with-reserve",
+    "thread-as-typed-event-log"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Sleeps or longer retry windows do not fix spawn races or held-handle hangs; they only move the race.",
+   "quote": "Do not treat `Sleep` or longer retry windows as fixes. Chen's point applies: they move the race.",
+   "limits": null,
+   "candidates": [
+    "stress-repeat-with-per-run-timeout",
+    "wait-only-on-accepted-delete",
+    "off-machine-dead-mans-switch",
+    "ignore-stdin-at-the-launcher",
+    "deflake-retry-caused-later-race"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a Windows-only EBUSY or hang appears, ask which descendant is still alive holding a kernel object before widening a retry window.",
+   "quote": "When an EBUSY or a hang shows up, ask which descendant is still alive before widening a retry window.",
+   "limits": "Effect on fix lanes is unmeasured.",
+   "candidates": [
+    "retry-only-where-no-test-ran",
+    "retry-missed-persistent-hold",
+    "compare-like-windows",
+    "before-after-windows-must-match",
+    "parse-ladder-keyed-object"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Read a timeout together with child exit status 0 from a bounded synchronous spawn as the signature of a descendant holding the pipe.",
+   "quote": "`ETIMEDOUT` together with exit status 0 from `spawnSync` means the child finished and a descendant held the pipe.",
+   "limits": null,
+   "candidates": [
+    "results-via-file-not-stdout",
+    "ignore-stdin-at-the-launcher",
+    "child-session-limits-held-by-server",
+    "read-checker-exit-status-directly",
+    "exit-cuts-piped-output"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Hooks invoked by other tools must finish in the foreground and leave no background process holding stdout or stderr, or any caller piping them blocks until timeout or forever.",
+   "quote": "The hook must finish in the foreground and leave no background process holding stdout or stderr. Otherwise any caller that pipes `git push` blocks until its timeout, or forever without one.",
+   "limits": null,
+   "candidates": [
+    "multi-source-liveness",
+    "verify-at-stop-before-pr",
+    "subagents-wait-in-foreground",
+    "run-log-as-git-notes",
+    "hook-factory-drifted-from-schema"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Node async spawn fires exit when the child ends but close waits for all stdio streams, so a descendant holding a pipe delays close with no limit.",
+   "quote": "A descendant holding a pipe delays `'close'` with no limit. This holds on POSIX too.",
+   "limits": null,
+   "candidates": [
+    "ignore-stdin-at-the-launcher",
+    "results-via-file-not-stdout",
+    "child-session-limits-held-by-server",
+    "exit-cuts-piped-output",
+    "spawn-depth-cap-in-control-plane"
+   ]
+  }
+ ]
+}

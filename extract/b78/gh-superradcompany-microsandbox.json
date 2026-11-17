@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/gh-superradcompany-microsandbox.md",
+ "in_scope": true,
+ "summary": "A repo study of microsandbox, a beta local microVM runtime for running AI agents and untrusted code with secret placeholders and deny-by-default egress.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A sandbox for agents gives each run its own microVM kernel rather than a shared-kernel container, to defend against container escapes through the host kernel, with a fixed virtio device surface.",
+   "quote": "They want a sandbox for AI agents and other untrusted code with a VM boundary instead of a shared kernel.",
+   "limits": "Beta; breaking changes expected. Nothing was run.",
+   "candidates": [
+    "same-sandbox-for-every-harness",
+    "sandbox-provisioned-per-tool-call",
+    "sandbox-daemon-kept-captured-socket",
+    "grade-in-a-separate-container"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep secrets out of the sandbox: the guest sees a placeholder; a host proxy checks SNI against an allow list and pins the IP before swapping in the real key; a placeholder sent elsewhere is blocked and logged.",
+   "quote": "The guest sees a placeholder such as `$MSB_OPENAI_API_KEY`. The host proxy terminates TLS, checks SNI against an allow list, pins the destination IP to a DNS answer it resolved itself",
+   "limits": "Needs the guest to trust a host CA for TLS interception.",
+   "candidates": [
+    "credentials-held-by-proxy",
+    "keep-private-values-out-of-context",
+    "single-file-container-egress-proxy",
+    "internal-network-key-gateway"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Treat a blocked placeholder send or a denied egress connection as isolation evidence of an exfiltration attempt, rather than scanning the agent's shell commands.",
+   "quote": "Any attempt to send the placeholder to a non-allowed host becomes a blocked, logged event. That is isolation evidence of an exfiltration attempt, not a scan of shell commands.",
+   "limits": "Unmeasured; no structured log of denials was found.",
+   "candidates": [
+    "marker-based-command-completion",
+    "review-reads-check-tally-from-run-record",
+    "weight-loops-over-one-off-failures",
+    "kill-escalating-timeouts-and-slots"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route all guest network packets through a user-space stack in the host process; deny private ranges, loopback, link-local, cloud metadata and the host, with an exhaustive classifier putting each IP in one group.",
+   "quote": "By default egress allows the public internet only. Private ranges, loopback, link-local, cloud metadata and the host itself are denied.",
+   "limits": "The default still allows the whole public internet; grading runs would need an explicit allow list.",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "strongest-verdict-wins",
+    "egress-locked-no-push-pod",
+    "daily-live-deny-probe"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce read-only mounts on the host side so the guest cannot remount around them.",
+   "quote": "The docs say read-only mounts are enforced on the host side, so the guest cannot remount around them",
+   "limits": null,
+   "candidates": [
+    "read-only-overlays-on-writable-mounts",
+    "shadow-mount-hides-paths",
+    "agent-output-is-hostile-at-copy-out",
+    "agent-works-on-private-clone"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The in-guest agent is driven by the host over framed messages and can only answer; it cannot ask the host to run anything.",
+   "quote": "The guest can only answer; it cannot ask the host to run anything.",
+   "limits": null,
+   "candidates": [
+    "phase-scoped-network",
+    "isolation-probe-controls",
+    "sandbox-daemon-kept-captured-socket",
+    "agent-works-on-private-clone"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Start every run from one prepared snapshot fork so each starts from byte-identical state, with content hashes and verify() as a manifest.",
+   "quote": "**Fork from one prepared snapshot** so every cell starts from byte-identical state, with `verify()` hashes as a manifest",
+   "limits": "Inferred use; start-state drift not measured.",
+   "candidates": [
+    "fork-state-per-stage",
+    "crash-snapshot-at-next-start",
+    "fork-at-compaction-boundary",
+    "transfer-snapshot-fresh-baseline"
+   ]
+  }
+ ]
+}

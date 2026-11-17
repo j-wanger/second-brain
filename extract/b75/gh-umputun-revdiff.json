@@ -1,0 +1,70 @@
+{
+ "source": "notes/items/gh-umputun-revdiff.md",
+ "in_scope": true,
+ "summary": "Repo study of revdiff, a TUI diff reviewer that lets a human annotate lines and return the annotations to a coding agent.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Return human review to the agent as plain markdown records '## path:line (type)' plus comment, sorted, with body lines starting '## ' escaped and a parser for the inverse.",
+   "quote": "Body lines that start with `## ` get one leading space so a parser splitting on record headers cannot be fooled.",
+   "limits": null,
+   "candidates": [
+    "anchored-review-comments-follow-up",
+    "feedback-names-the-failure",
+    "quote-anchored-failure-records",
+    "quote-bound-judgment"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plan-review hook: on the agent's exit-plan step, open the plan for review; with annotations, deny with the annotations as the reason so the agent must revise; revisions carry a pointer to diff against the last version.",
+   "quote": "With annotations it returns `permissionDecision: deny` with the annotations as the reason, so the agent must revise. Without annotations it returns `ask`.",
+   "limits": null,
+   "candidates": [
+    "stop-hook-blocks-with-reason",
+    "enforce-advice-at-action-points",
+    "exit-2-shows-command-deny-shows-reason",
+    "feedback-names-the-failure",
+    "hook-messages-never-reached-model",
+    "review-delta-carry-findings",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify review annotations as questions ('??' or 'explain', 'what is') versus change instructions; answer questions first and hold code changes until then.",
+   "quote": "An annotation containing `??` or starting with \"explain\", \"what is\" and similar is a question.",
+   "limits": null,
+   "candidates": [
+    "answer-in-prose-then-convert",
+    "answers-code-reads-go-through-typed-tools",
+    "fixed-index-approval-form"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A review hook only trusts snapshot paths under its own temp prefix, so a plan cannot point the diff at arbitrary files.",
+   "quote": "The hook only trusts snapshot paths under `$TMPDIR` with its own prefix, which blocks a plan from pointing the diff at arbitrary files.",
+   "limits": null,
+   "candidates": [
+    "refuse-out-of-bounds-written-test",
+    "guard-the-boundary-out-of-reach",
+    "diff-persistent-state",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A loop rule (e.g. stop after a review with no annotations) should be a deterministic check, not prompt guidance.",
+   "quote": "Its loop policy lives in prompt guidelines (\"stop after no annotations\"), not in code.",
+   "limits": "Note's posture; unmeasured.",
+   "candidates": [
+    "pause-on-no-progress-counts",
+    "limits-outside-the-agent",
+    "deterministic-misbehavior-triggers",
+    "deterministic-baseline-first"
+   ]
+  }
+ ],
+ "none_reason": null
+}

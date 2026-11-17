@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/arxiv-org-abs-2506-02153.md",
+ "in_scope": true,
+ "summary": "NVIDIA position paper arguing small language models suffice for most narrow, repetitive agent calls, with a conversion procedure from large to small models; no experiments.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Most agent calls are narrow, repetitive and format-bound, so a small model can handle them more cheaply; keep large models for open-ended parts and mix models per call.",
+   "quote": "Their claim is that most agent calls are narrow, repetitive and format-bound.",
+   "limits": "Position paper with no experiment; 40-70% replacement estimates have no method.",
+   "candidates": [
+    "small-model-for-narrow-helpers",
+    "pin-delivered-agent-model-calls",
+    "compaction-strategy-changes-hurt-some-models",
+    "forked-review-agent",
+    "lost-context-shows-as-extra-work"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Code agency (controller code orchestrates, the model fills slots) makes every model call a candidate for a small specialist, unlike language-model agency where the model orchestrates.",
+   "quote": "Figure 1 contrasts \"language model agency\" (the model orchestrates tools) with \"code agency\" (controller code orchestrates and the model fills slots).",
+   "limits": "Long open-ended coding agents fall in the case left to large models.",
+   "candidates": [
+    "factor-guided-search-results",
+    "forecast-then-admit-budget",
+    "model-controllers-near-fixed-restatement",
+    "code-picks-sites-model-fills",
+    "controller-cut-cost-held-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Convert an agent to small models: log all non-human calls, curate 10k-100k examples, cluster prompts into recurring tasks, pick candidate small models, fine-tune with LoRA or distil, retrain periodically.",
+   "quote": "S5 fine-tunes with LoRA or QLoRA, or distils from the large model. S6 retrains periodically and returns to S2 or S4.",
+   "limits": "Router model named but not described; needs 10k-100k examples per task.",
+   "candidates": [
+    "tune-judge-at-divergences",
+    "fine-tuned-small-localizer-near-frontier",
+    "training-on-blind-rejects-collapsed",
+    "adaptive-compute-4x-cheaper",
+    "json-fine-on-classification"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Log every model and tool call with role and task tags; it yields training data for free and makes later model-choice questions answerable from real data.",
+   "quote": "A7 says a logger on every model and tool call produces training data for free.",
+   "limits": null,
+   "candidates": [
+    "log-tokens-not-dollars",
+    "per-attempt-receipt",
+    "action-selector-pattern",
+    "verification-steps-track-success",
+    "tee-before-parse"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When testing a cheaper model for a role, vary model choice separately from context changes; changing both together breaks attribution.",
+   "quote": "Do not mix model swaps into the context experiment. Changing model and context together breaks attribution.",
+   "limits": null,
+   "candidates": [
+    "replay-recorded-model-run",
+    "llm-step-attribution-accuracy-low",
+    "blame-only-defect-labels-wrong",
+    "replicate-split-direction",
+    "tracer-change-broke-per-test-attribution"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Serving a 7bn model is claimed 10-30x cheaper than a 70-175bn one, and a LoRA fine-tune takes a few GPU-hours.",
+   "quote": "A2 says serving a 7bn model is 10-30x cheaper than serving a 70-175bn one, and a LoRA fine-tune takes a few GPU-hours.",
+   "limits": "Argued claim, not measured in the paper.",
+   "candidates": [
+    "cheaper-tier-slower-wall-time",
+    "harness-lifted-cheap-model-only",
+    "full-tools-helped-small-bash-won-large",
+    "cheap-samples-beat-one-strong",
+    "mask-then-summarize-hybrid"
+   ]
+  }
+ ],
+ "none_reason": null
+}

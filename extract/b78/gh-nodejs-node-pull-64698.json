@@ -1,0 +1,79 @@
+{
+ "source": "notes/items/gh-nodejs-node-pull-64698.md",
+ "in_scope": true,
+ "summary": "A merged Node.js PR fixing fs.rmSync on Windows: retry permission_denied for files held open and correct a retry delay that was divided by 1000.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Since Node 23, fs.rmSync on Windows failed at once on a file held open by another process (permission_denied was not retried), and a 5-second retryDelay waited about 5 ms.",
+   "quote": "First, a file held open by another process failed at once, because std::filesystem reports it as permission_denied and that code was not in the retry list.",
+   "limits": "Windows only; Node 22 and async fs.rm were never affected.",
+   "candidates": [
+    "runtime-evidence-exposed-own-bug",
+    "fault-versus-bad-answer",
+    "auto-claimed-handoff-hit-wrong-session",
+    "status-marker-on-settled-event"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Read from source: each rmSync retry repeats the whole remove_all, and the loop sleeps after the last failed attempt, so 5 retries at 100 ms wait about 2.1 s, not 1.5 s.",
+   "quote": "The loop also sleeps after the last failed attempt, so 5 retries at 100 ms wait about 2.1 s, not 1.5 s.",
+   "limits": "Read from source, not run.",
+   "candidates": [
+    "retry-delete-only-transient-own-path",
+    "no-unbounded-waits-unattended",
+    "linear-ci-wait-flat-as-suite-grew",
+    "evaluator-epochs-at-spaced-checkpoints"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Inferred from source: on macOS and Linux, Node 23+ rmSync computes whole-second sleeps, so a sub-second retryDelay retries back to back with no wait.",
+   "quote": "On Node 23 and later, rmSync with a sub-second delay retries back to back with no wait. I found no Node issue for it.",
+   "limits": "Inferred from source, not run.",
+   "candidates": [
+    "difficulty-band-reward",
+    "record-only-passing-attempts",
+    "retry-once-suppress-with-expiry",
+    "retry-delete-only-transient-own-path"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make a deterministic Windows file lock for a test: a child process opens the file with exclusive share flag 0x10000000 and prints a ready line, instead of relying on a timing race.",
+   "quote": "A child that opens a file with flag `0x10000000` and prints a ready line gives a deterministic Windows lock.",
+   "limits": null,
+   "candidates": [
+    "fail-exit-with-live-child",
+    "inherited-stdin-hang-windows-only",
+    "busy-folder-was-a-leak",
+    "kill-the-tree-while-the-child-lives"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not copy wall-clock lower and upper bounds into tests that run on loaded CI runners; timing asserts are a recurring flake source.",
+   "quote": "On a loaded Windows runner, timing asserts are one of nana-pi's own recurring flake sources.",
+   "limits": null,
+   "candidates": [
+    "locked-tests-with-diagnosis",
+    "run-alone-did-not-cure-flake",
+    "wait-on-the-condition-not-time",
+    "flake-notices-in-review-rarely-opened"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test a retry path by first proving the lock holds with zero retries, then timing a fixed number of retries against a minimum expected wait.",
+   "quote": "The parent proves the lock with `maxRetries: 0`. It then times 4 retries at 100 ms and asserts at least 1000 ms minus 64 ms slack, and under ten times that.",
+   "limits": null,
+   "candidates": [
+    "isolate-retries-in-a-fresh-worker",
+    "log-no-edit-retries",
+    "stamp-attempt-of-budget",
+    "summaries-add-unsupported-permissions"
+   ]
+  }
+ ]
+}

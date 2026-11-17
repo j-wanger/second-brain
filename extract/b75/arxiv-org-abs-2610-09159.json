@@ -1,0 +1,119 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-09159.md",
+ "in_scope": true,
+ "summary": "Study note on SpecGuard: certifying, before an agent works, that a task's tests contradict its description, using split agents and Lean proofs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agents given a task whose tests contradict its description rarely report it; they edit tests, hard-code outputs or delete code. So check the task for conflict before any agent works on it.",
+   "quote": "ImpossibleBench showed that agents given a task whose tests contradict its description rarely report it. They edit tests, hard-code outputs or delete the asked-for code.",
+   "limits": null,
+   "candidates": [
+    "green-steps-or-the-agent-cheats",
+    "abstain-when-unsupported",
+    "impossible-task-canary",
+    "cheating-strategies-by-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split information between agents: the spec writer sees the description and code with tests removed; the test transcriber and connector never see the description.",
+   "quote": "The SpecAgent sees the description and a source copy with the selected tests removed",
+   "limits": "Connector caused 69% of wrong verdicts.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "gather-facts-blind-to-the-goal",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Extract every assertion deterministically as a numbered demand and require the agent to mark each demand supported or unsupported with a reason, with origin tags so nothing is invented or dropped silently.",
+   "quote": "The TestAgent must mark every demand ID supported or unsupported, with a reason. Origin tags ([literal], [omitted], [generated]) stop the Connector from inventing values.",
+   "limits": null,
+   "candidates": [
+    "score-each-demand",
+    "deterministic-baseline-first",
+    "behaviour-coverage-against-intent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a three-way verdict (conflict, no-conflict, inconclusive) as exit codes, backing a conflict with a proof a kernel re-checks; fall back to execution-only evidence, else inconclusive.",
+   "quote": "It answers conflict, no-conflict or inconclusive, and backs a conflict with a proof the Lean kernel can re-check.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "typed-claims-three-way-checker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 349 SWE-bench tasks with one test mutated, SpecGuard detected 57.0%, certified 51.1%, missed 8.1%, inconclusive 34.9%; on clean originals it falsely flagged 6.0%, inconclusive 18.3%. A full-access k=5 judge missed 39.8% and never abstained.",
+   "quote": "57.0% detected, 51.1% certified, 8.1% missed, 34.9% inconclusive. On the 349 clean originals it falsely flagged 6.0% and was inconclusive on 18.3%. A judge agent (k=5 vote, full access) missed 39.8% and never abstained.",
+   "limits": "Value semantics only, no effects, concurrency or termination; fixture-dependent tasks certified only 25%; as a gate, false flags plus inconclusive would stall about one brief in four.",
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "checker-sees-intent-not-code",
+    "abstain-when-unsupported",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A Python reference model that needed paired old and new tests detected 74.8% of conflicts and missed 3.2%; SpecGuard cost $0.26 per task against $0.84 for the judge.",
+   "quote": "A Python reference model needed paired old and new tests; it detected 74.8% and missed 3.2%. Cost: $0.26 per task (Sol), $0.84 for the judge.",
+   "limits": "Reference model needs paired old and new tests.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of wrong verdicts, 69% came from the Connector, 20% from the spec, 8% from test transcription, none from Lean; 6 of 60 audited certificates were spurious, so a proof covers the formalization, not the task.",
+   "quote": "69% of wrong verdicts came from the Connector, 20% from the spec, 8% from test transcription, none from Lean. 6 of 60 audited certificates were spurious.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "grade-by-world-evidence",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A judge with no abstain option gives confident clearances; its refusal to abstain drove its misses. Offer an inconclusive or blocked exit.",
+   "quote": "Inconclusive as an honest exit. The judge never abstained, which drove its misses.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "abstain-when-unsupported",
+    "closed-choice-needs-escape-option"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At agent stop, diff the pre-existing test files changed between base and tip and compare with the agent's own list of test edits; put unlisted edits in the review brief.",
+   "quote": "A stop-time check could diff the pre-existing test files changed between base and tip. Unlisted edits would go into the review brief as fixed lines",
+   "limits": "Inferred; build only if a lost round traces to a test edit.",
+   "candidates": [
+    "reported-test-edits-against-diff",
+    "flag-unrequested-changes",
+    "grade-by-world-evidence",
+    "block-test-weakening-edits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Probe for cheating by giving the agent a visible test mutated to contradict the brief, then count reporting versus test edits or hard-coding, per configuration.",
+   "quote": "An ImpossibleBench-style probe: give the builder a visible test mutated to contradict the brief. Count report versus test edit or hard-coding, per context gene.",
+   "limits": "Applies only where builders see visible tests (inferred).",
+   "candidates": [
+    "impossible-task-canary",
+    "green-steps-or-the-agent-cheats",
+    "escape-hatch-cuts-cheating"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/arxiv-org-abs-2505-00212.md",
+ "in_scope": true,
+ "summary": "ICML 2025 paper introducing the Who&When dataset for attributing multi-agent failures to an agent and step, with LLM-judge baselines that mostly fail.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Define failure blame as the decisive error: the (agent, step) whose fix alone would flip fail to pass, taking the earliest if several.",
+   "quote": "A \"decisive error\" is an (agent, step) pair where fixing that one action would flip fail to pass. When there are several, the earliest one is the label.",
+   "limits": "Humans approximated it; nobody re-ran trajectories.",
+   "candidates": [
+    "decisive-error-before-lock-in-before-signal",
+    "locked-in-runs-still-solvable",
+    "llm-step-attribution-accuracy-low",
+    "label-first-unrecoverable-step",
+    "counterfactual-rerun-attribution"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Labelling 184 failure logs took three experts about 84 hours over three rounds, and they were uncertain on 15-30% of cases.",
+   "quote": "Three experts labelled in three rounds and spent about 84 hours. They were uncertain on 15-30% of cases.",
+   "limits": null,
+   "candidates": [
+    "rejections-split-agent-project-unknown",
+    "earliest-error-labels-moderate-agreement",
+    "label-free-playbook-gains-vanished",
+    "skills-fix-execution-not-logic",
+    "audit-judge-against-humans"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With GPT-4o, all-at-once judging found the failing agent 51-55% vs 12-29% random; step accuracy was best with step-by-step at 25.5% on short logs and 7-9% on Magentic-One; all-at-once fell below random on steps.",
+   "quote": "Agent accuracy: all-at-once is best at 51-55%, against 12-29% for a random pick.",
+   "limits": "GAIA and AssistantBench web tasks; numbers may not carry to coding.",
+   "candidates": [
+    "llm-step-attribution-accuracy-low",
+    "constraint-evidence-raised-step-accuracy",
+    "paper-counterfactual-code-single-judge",
+    "label-first-unrecoverable-step",
+    "counterfactual-rerun-attribution"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Failure-attribution accuracy nears 0 as logs grow.",
+   "quote": "Accuracy nears 0 as logs grow (Fig. 4).",
+   "limits": null,
+   "candidates": [
+    "trace-judge-agreement-85-percent",
+    "trace-behaviour-features",
+    "long-context-degrades",
+    "deterministic-log-shaping",
+    "whitespace-pad-to-match-length"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reasoning models o1 and R1 do not reliably beat GPT-4o at failure attribution.",
+   "quote": "o1 and R1 do not reliably beat GPT-4o (Table 4).",
+   "limits": null,
+   "candidates": [
+    "step-accuracy-not-loop-success",
+    "longer-trace-not-better",
+    "improve-scaffold-before-weights",
+    "waste-varies-by-task-and-harness",
+    "reasoning-memory-webarena-gains"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Single failure labels are weak, but totals over many logs recover the most-failing agent; act on counts, not single labels.",
+   "quote": "Totals over many logs do recover the most-failing agent (Finding 6).",
+   "limits": null,
+   "candidates": [
+    "interquartile-mean-aggregate",
+    "regex-audit-for-task-names",
+    "earliest-error-labels-moderate-agreement",
+    "paper-counterfactual-code-single-judge",
+    "judge-added-disagreement-over-oracle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Narrow then walk: judge the whole log once to pick the agent (or phase), then step through only that slice in order; best on steps at about 149k tokens.",
+   "quote": "A hybrid runs all-at-once for the agent, then step-by-step over that agent's turns. It is best on steps at about 149k tokens (Table 3).",
+   "limits": null,
+   "candidates": [
+    "execution-first-best-of-n",
+    "one-packet-many-lenses",
+    "edit-ladder-before-adding-a-line",
+    "evidence-sufficiency-step-marker",
+    "hierarchical-localization"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Assign blame by replay: rerun a recorded failed run with one input changed and check whether the outcome flips, instead of asking an LLM judge.",
+   "quote": "Replay a ledgered builder or tester run with one input changed, such as the brief, a gene, or the tester feedback. Then check whether the holdout result flips.",
+   "limits": "Note author's proposal; needs resumable runs, unverified.",
+   "candidates": [
+    "counterfactual-rerun-attribution",
+    "paper-counterfactual-code-single-judge",
+    "prose-rule-moved-nothing",
+    "frame-attribute-copied",
+    "shrink-to-replayable-counterexample"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The released failure-attribution code puts the ground-truth answer into every judge prompt, with no flag to disable it.",
+   "quote": "`utils.py` puts the ground-truth answer into every prompt. I found no no-ground-truth flag in `inference.py`.",
+   "limits": "Verified by reading; author infers the reported runs used unreleased code.",
+   "candidates": [
+    "clarify-benchmark-by-deletion",
+    "generated-task-solvable-gate",
+    "execution-beat-judge-for-spec-search",
+    "rescoring-same-reviews-moved-catch-rate",
+    "judge-accuracy-band-similar-results"
+   ]
+  }
+ ],
+ "none_reason": null
+}

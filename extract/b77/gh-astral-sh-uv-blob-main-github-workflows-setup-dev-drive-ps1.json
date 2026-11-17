@@ -1,0 +1,58 @@
+{
+ "source": "notes/items/gh-astral-sh-uv-blob-main-github-workflows-setup-dev-drive-ps1.md",
+ "in_scope": true,
+ "summary": "uv's CI script that picks the fastest writable drive on GitHub Windows runners, with its measured effects and the runner-layout instability it guards against.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Moving Python installs onto a faster runner drive cut nine installs from 43 s to 2.2 s median over six paired runs on Windows CI.",
+   "quote": "PR #21630 moved Python installs to the drive and measured, over six paired runs, nine installs falling from 43 s to 2.2 s median.",
+   "limits": "One project's CI; six paired runs.",
+   "candidates": [
+    "dev-drive-cut-windows-disk-time",
+    "windows-runner-disk-gap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Moving standard Windows runners to the D: drive gave mixed timings: one step slowed from 4m12s to 6m7s, another sped from 6m44s to 5m35s; do not cite 'as fast or faster' as measured.",
+   "quote": "Its timings were mixed (one step 4m12s to 6m7s, another 6m44s to 5m35s).",
+   "limits": "Single PR's timings; direction differed by step.",
+   "candidates": [
+    "ci-run-variance-exceeds-speed-gain",
+    "dev-drive-cut-windows-disk-time"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A CI runner's layout (such as a D: drive) is not a stable contract; probe for the resource at run time and keep a fallback, since the provider can remove it.",
+   "quote": "The D: drive is not a stable contract. GitHub removed it from the Windows Server 2025 image in July 2025 (runner-images #12416), users reported slower suites (#12647), and GitHub restored it",
+   "limits": null,
+   "candidates": [
+    "pass-on-one-platform-not-another",
+    "time-bound-measures-the-platform"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not move CI temp or other paths tests read to a friendlier location for speed: it hides failure classes (e.g. 8.3 short paths) that real users' machines can still hit.",
+   "quote": "Moving TEMP would hide that class from CI while users' machines can still hit it",
+   "limits": "How often real users get a short TEMP path is unverified (inferred).",
+   "candidates": [
+    "test-under-users-conditions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A change-based CI planner runs costly legs on pull requests only when matching paths change or a label asks, always on main, and must fail safe when the diff cannot be read rather than skip required jobs.",
+   "quote": "a `git diff` failure inside a substitution would hide its exit status \"allowing required jobs to be skipped\".",
+   "limits": null,
+   "candidates": [
+    "selector-push-and-empty-diff-fixture",
+    "coverage-then-selection",
+    "guard-fails-closed"
+   ]
+  }
+ ],
+ "none_reason": null
+}

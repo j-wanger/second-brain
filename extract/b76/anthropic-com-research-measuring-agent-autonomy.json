@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/anthropic-com-research-measuring-agent-autonomy.md",
+ "in_scope": true,
+ "summary": "Anthropic field study of how much autonomy users give agents in Claude Code and the public API, using LLM labelling validated against staff grades.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Median Claude Code turn stayed about 45 s, while the 99.9th percentile turn grew from under 25 to over 45 minutes between Oct 2025 and Jan 2026.",
+   "quote": "Median turn about 45 s, stable. The 99.9th percentile turn went from under 25 to over 45 minutes between Oct 2025 and Jan 2026.",
+   "limits": "Authors attribute tail growth partly to trust and product changes, not capability.",
+   "candidates": [
+    "builder-sessions-tool-time-majority",
+    "inject-missing-fact-at-fixed-points",
+    "four-questions-before-unattended-run",
+    "continue-with-time-left",
+    "constraint-share-rose-as-rate-fell"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Experienced users auto-approve more: full auto-approve rises from about 20% of sessions for new users to over 40% by 750 sessions, while interrupt rate also rises from 5% to about 9% of turns.",
+   "quote": "Full auto-approve is about 20% of sessions for new users, over 40% by 750 sessions. Interrupt rate also rises, from 5% to about 9% of turns.",
+   "limits": "Interactive Claude Code with humans present.",
+   "candidates": [
+    "approval-prompts-mostly-approved",
+    "measure-tool-benefit-not-perceived",
+    "monitor-release-gate",
+    "delete-and-resume-shift-test",
+    "cot-monitor-recall"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Oversight of agents should rely on monitoring plus easy intervention rather than mandated per-action approval.",
+   "quote": "they argue against mandating per-action approval, and for monitoring plus easy intervention.",
+   "limits": "Policy argument; unmeasured as an outcome.",
+   "candidates": [
+    "approval-prompts-mostly-approved",
+    "tool-output-names-next-action",
+    "approval-names-head-sha",
+    "closed-exit-status-set",
+    "check-required-action-happened"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The agent stops itself more often than humans interrupt; its reasons: offer a choice 35%, gather diagnostics or test results 21%, clarify 13%, credentials 12%, approval 11%. Humans interrupt for missing context or correction 32%, slow or excessive 17%.",
+   "quote": "Claude stops itself more often than humans interrupt. Its reasons: offer a choice of approach 35%, gather diagnostics or test results 21%, clarify the request 13%, get credentials 12%, ask approval 11%.",
+   "limits": "LLM-labelled; interactive sessions.",
+   "candidates": [
+    "stop-gate-fires-on-questions",
+    "pause-on-no-progress-counts",
+    "pr-under-prompter-identity",
+    "seed-test-as-setup-and-exemplar",
+    "scope-permission-wording"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On public API tool calls, 80% have a safeguard, 73% appear to have a human in the loop, 0.8% appear irreversible, about half are software engineering.",
+   "quote": "API: 80% of calls have a safeguard, 73% \"appear\" to have a human in the loop, 0.8% appear irreversible, and about half are software engineering.",
+   "limits": "73% is a loose upper bound (46% precision on 'yes'); 0.8% rests on a validation set with almost no high-consequence actions.",
+   "candidates": [
+    "three-channel-action-audit",
+    "permission-classifier-missed-scope-escalation",
+    "log-rulings-stop-only-on-irreversible",
+    "action-classifier-miss-and-block-rates",
+    "test-model-output-readers-with-real-shapes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The LLM labeller's 'human in the loop: yes' was right only 46% of the time on 200 graded calls; it over-read programmatic 'Human:' turns as people.",
+   "quote": "When the labeller said \"human in the loop: yes\", it was right only 46% of the time on 200 graded calls. It over-read programmatic \"Human:\" turns as people.",
+   "limits": "200 graded calls.",
+   "candidates": [
+    "audit-judge-against-humans",
+    "comment-leak-hid-equivalence",
+    "test-weakening-judge-mimics-rule",
+    "patch-judge-rejected-good-patches",
+    "judge-added-disagreement-over-oracle"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM-scored 1-10 autonomy and risk scales were within \u00b11 of a grader 99% of the time, and a stop-reason labeller reached 97.5% agreement, but on a skewed, low-stakes sample.",
+   "quote": "They score within \u00b11 of a grader 99% of the time, but on a skewed, low-stakes sample, and they are judges, not deterministic checks.",
+   "limits": "Skewed, low-stakes validation sample.",
+   "candidates": [
+    "audit-judge-against-humans",
+    "objective-climbed-as-grader-agreement-fell",
+    "trace-judge-agreement-85-percent",
+    "fitted-audit-rules-matched-all",
+    "judge-added-disagreement-over-oracle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have an LLM labeller emit confidence and reflection fields per item; low-confidence labels during prompt development expose underspecified prompt dimensions.",
+   "quote": "The authors report that low-confidence labels during prompt development reliably exposed underspecified prompt dimensions.",
+   "limits": "Reported qualitatively.",
+   "candidates": [
+    "executed-selection-beat-predicted-outputs",
+    "confidence-from-outcome-records",
+    "ask-judge-for-borderline-cases",
+    "optimizer-copied-judge-rubric",
+    "distinguishing-inputs-pairwise-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure deployed agent behaviour by LLM-labelling sampled items into a fixed form, clustering with Clio, dropping small clusters for privacy, and validating labels on staff-graded samples; use mechanical telemetry where no LLM is needed.",
+   "quote": "Clio clusters the labelled calls; means per cluster; small clusters are dropped for privacy.",
+   "limits": null,
+   "candidates": [
+    "transcript-monitors-miss-cheats",
+    "one-writer-per-source-read-only-queries",
+    "model-clustering-rounds",
+    "simple-harnesses-beat-rca-agents",
+    "runtime-evidence-beat-transcript-detector"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Longer agent turns are not a quality goal; turn length reflects trust and product changes, not capability.",
+   "quote": "Do not read \"longer turns\" as a goal. The authors attribute the tail growth partly to trust and product changes, not capability.",
+   "limits": null,
+   "candidates": [
+    "good-edits-overwritten",
+    "higher-mcc-more-missed-faults",
+    "estimate-campaign-before-launch",
+    "chunked-file-reading-discipline",
+    "trajectory-length-sign-flips"
+   ]
+  }
+ ],
+ "none_reason": null
+}

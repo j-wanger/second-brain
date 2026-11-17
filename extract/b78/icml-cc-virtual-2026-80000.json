@@ -1,0 +1,115 @@
+{
+ "source": "notes/items/icml-cc-virtual-2026-80000.md",
+ "in_scope": true,
+ "summary": "An ICML 2026 workshop paper, CELEUS, on anytime-valid LLM evaluation via betting e-processes with a surrogate model and uncertainty sampling.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Stopping when a confidence interval is narrow enough, while peeking at it, breaks coverage: in a synthetic test the earlier certified method Cer-Eval missed 16.1% of the time against a 5% target.",
+   "quote": "Peeking at the interval to decide when to stop breaks its coverage guarantee. Their synthetic test shows Cer-Eval missing 16.1% of the time against a 5% target.",
+   "limits": "Synthetic test.",
+   "candidates": [
+    "peeking-raised-false-positives",
+    "early-stop-metric-credits-useless-critic",
+    "sample-then-debug-on-public-tests",
+    "loaded-description-replaced-looking"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "If an evaluation peeks or stops adaptively, use an anytime-valid test such as a betting e-process; with a fixed budget and one look, a fixed-sample exact test is simpler and stronger.",
+   "quote": "Use it only if the harness really peeks or stops adaptively. With a fixed budget, keep the exact test.",
+   "limits": null,
+   "candidates": [
+    "sequential-rule-holds-alpha-at-small-n",
+    "peeking-raised-false-positives",
+    "early-stop-metric-credits-useless-critic",
+    "sample-then-debug-on-public-tests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a surrogate and uncertainty sampling, median labels to reach interval width 0.05 fell from 6,889 to 3,156 on SST-2 (54% fewer), 8,144 to 3,242 on MMLU (60%), 15,336 to 5,840 on AG News (62%).",
+   "quote": "SST-2: 6,889 down to 3,156, 54% fewer.",
+   "limits": "50 runs, alpha 0.05; pools of 68k-128k items; needs about 3,000+ labels; fewer labels does not always mean less compute; workshop poster.",
+   "candidates": [
+    "naming-the-question-moved-retries",
+    "phase-scoped-network",
+    "headroom-check-before-power-run",
+    "time-ordered-splits"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The surrogate model alone accounts for 10-23% of the label saving; uncertainty sampling gives the rest.",
+   "quote": "The surrogate alone accounts for 10-23% of the saving; uncertainty sampling gives the rest.",
+   "limits": null,
+   "candidates": [
+    "anneal-thompson-toward-greedy",
+    "thompson-pick-who-gets-next-eval-task",
+    "thompson-parent-from-pooled-clade",
+    "uncertainty-gates-degrade-on-long-outputs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Betting confidence sequence: for each candidate mean on a grid, run hedged up and down log-wealth bets with capped sizes, reject a candidate forever once wealth reaches 1/alpha; the interval is the surviving range.",
+   "quote": "A candidate is rejected forever once its hedged wealth reaches 1/alpha (Ville's inequality). The interval is the surviving grid range.",
+   "limits": null,
+   "candidates": [
+    "off-machine-dead-mans-switch",
+    "loop-detector-missed-confident-wrong",
+    "confidence-from-outcome-records",
+    "deletion-confidence-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each round's estimate uses observed losses, cheap-surrogate scores for unlabelled items, and an inverse-probability-weighted correction from the new item's residual; sample items by label-free proxies of surrogate error with a positive floor.",
+   "quote": "Each round's signal is the observed losses, plus surrogate scores for the unlabelled items, plus an inverse-probability-weighted correction from the new item's residual (Eq. 1).",
+   "limits": "Population claim needs an i.i.d. pool; importance weights clipped at 20 may bias the point estimate slightly (inferred).",
+   "candidates": [
+    "aim-model-at-least-covered",
+    "cache-convention-double-counted-cost",
+    "residual-risk-register",
+    "time-split-with-residual-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sequential sign test for promoting a variant: start wealth at 1, multiply by (1 + lambda * (2X - 1)) per discordant cell where X = 1 on a variant win, and promote when wealth reaches 1/alpha.",
+   "quote": "Start wealth at 1 and multiply by (1 + lambda * (2X - 1)) on each discordant cell, where X = 1 when the variant wins. Promote when wealth reaches 1/alpha.",
+   "limits": "Proposed, not built.",
+   "candidates": [
+    "sequential-rule-holds-alpha-at-small-n",
+    "discordant-items-test",
+    "self-vs-self-noise-floor",
+    "sign-flip-over-items"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Anytime validity costs power at small n: an exact one-sided sign test at 5% rejects after 5 of 5 discordant wins, while a betting e-process with lambda = 0.5 needs about 8 straight wins.",
+   "quote": "An exact one-sided sign test at 5% rejects after 5 of 5 discordant wins. A betting e-process with lambda = 0.5 multiplies wealth by 1.5 per win, so it needs about 8 straight wins to pass 20",
+   "limits": "Inferred arithmetic.",
+   "candidates": [
+    "sequential-rule-holds-alpha-at-small-n",
+    "effective-size-per-comparison",
+    "sequential-test-sample-tradeoff",
+    "stats-code-misnames-its-test"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Spend early stopping on the costly unit: when grading is cheap but each agent run is expensive, run the stopping rule over agent replicates so a clear loser is dropped after a few runs.",
+   "quote": "So the stopping rule should run over agent replicates, not over bugs. A clear loser can then be dropped after a few runs instead of a full budget.",
+   "limits": "Inferred.",
+   "candidates": [
+    "thompson-pick-who-gets-next-eval-task",
+    "stop-savings-from-few-runs",
+    "after-chain-fencing",
+    "stop-reason-sensitivity-check"
+   ]
+  }
+ ]
+}

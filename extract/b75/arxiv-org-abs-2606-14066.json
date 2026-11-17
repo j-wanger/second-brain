@@ -1,0 +1,109 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-14066.md",
+ "in_scope": true,
+ "summary": "Study note on FastContext (withdrawn paper): delegating repository exploration to a separate read-only explorer that returns compact file:line citations to the coding agent.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Split repository exploration off into a separate read-only agent conversation that returns only compact path:line-range citations, so raw reads and searches never enter the solver's context.",
+   "quote": "The main agent gets back only a `<final_answer>` block of `path:start-end` lines, with optional short reasons and at most 50 words of summary. Internal observations go to separate logs.",
+   "limits": null,
+   "candidates": [
+    "small-model-for-narrow-helpers",
+    "fan-out-only-for-separable-work",
+    "keep-loaded-context-small",
+    "give-the-located-target",
+    "viewer-returns-line-ranges"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 300 GPT-5.4 Mini-SWE-Agent runs on SWE-bench Multilingual, reads and searches took 56% of tool turns and 46.5% of main-agent tokens; the first edit came at turn 8.5 on average.",
+   "quote": "Reads and searches took 56% of tool turns and 46.5% of main-agent tokens. The first edit came at turn 8.5 on average.",
+   "limits": "One model, one benchmark, 300 runs.",
+   "candidates": [
+    "understanding-not-editing-limits-agents",
+    "tool-output-dominates-agent-tokens",
+    "fan-out-only-for-separable-work"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a same-model explorer (GPT-5.4 exploring for itself, no training), SWE-bench Pro rose from 46.0 to 51.5 and SWE-QA tokens fell 60.3%.",
+   "quote": "GPT-5.4 on SWE-bench Pro went from 46.0 to 51.5. SWE-QA tokens fell 60.3%.",
+   "limits": "Augmented runs also used explorer guidance and strict read rules; the w/o-Explore prompt is not printed, so savings may partly come from read rules alone. No seeds or repeat runs; gains on 200-300 instances may be within noise. Paper withdrawn, code 404.",
+   "candidates": [
+    "fan-out-only-for-separable-work",
+    "small-model-for-narrow-helpers",
+    "small-gaps-need-intervals",
+    "folded-subagent-fewer-calls"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A trained 4B-RL explorer gave +0.7 to +5.0 points and saved 9-50% of main-agent tokens, costing about $4.52 against $282 to $209 of main-agent spend.",
+   "quote": "The trained 4B-RL model gave +0.7 to +5.0 points and saved 9-50% of main-agent tokens.",
+   "limits": "No seeds or repeat runs; weights and data unavailable; savings grow with repo size, so small repos may gain little.",
+   "candidates": [
+    "small-model-for-narrow-helpers",
+    "cost-beside-accuracy",
+    "fine-tuned-small-localizer-near-frontier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Train an explorer with a deterministic reward: file-level F1 plus line-level F1 against ranges parsed from the reference patch, a small bonus for bounded parallel calls, and penalties for empty, malformed or too-long output.",
+   "quote": "The reward is deterministic: file-level F1 plus line-level F1 against ranges parsed from the reference patch. A small bonus rewards bounded parallel calls.",
+   "limits": null,
+   "candidates": [
+    "small-model-for-narrow-helpers",
+    "multi-level-f1-for-localization",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Read-discipline prompt rules for the main agent: skip the explorer when the issue names the file, trust the listing, read only the 1-2 most relevant ranges of 80 lines or fewer, never re-read.",
+   "quote": "It must read only the 1-2 most relevant ranges, with `sed -n` windows of 80 lines or fewer, and never re-read.",
+   "limits": "Untested as a separate variable; confounded with the explorer in the paper.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "chunked-file-reading-discipline",
+    "viewer-returns-line-ranges"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Telling an agent to trust a delegated search result and not re-search makes any miss by the searcher permanent; delegation needs a failure analysis of misses.",
+   "quote": "If the explorer misses a file, this rule makes the miss stick. The paper gives no failure analysis of explorer misses.",
+   "limits": "Unmeasured caution from the note author.",
+   "candidates": [
+    "tool-output-states-its-limits",
+    "own-unchecked-output-compounds",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The benefit of a separate exploration step grows with repository size and with how long the agent explores before its first edit; small codebases leave little to explore.",
+   "quote": "The savings grow with repo size and with how long the agent explores before its first edit.",
+   "limits": "Application to small modules is inferred by the note author.",
+   "candidates": [
+    "fan-out-only-for-separable-work",
+    "code-structure-sets-agent-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade an agent by whether its cited evidence lines cover the known fault lines (e.g. planted mutant lines), as a cheap deterministic signal beside catch rate.",
+   "quote": "So we could score \"did the agent's cited evidence cover the bug lines\" as a cheap, deterministic signal beside catch rate (inferred fit).",
+   "limits": "Inferred, untested.",
+   "candidates": [
+    "planted-ground-truth",
+    "separate-retrieval-from-use",
+    "fix-must-touch-the-corrupted-site"
+   ]
+  }
+ ],
+ "none_reason": null
+}

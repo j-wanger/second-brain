@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-35297.md",
+ "in_scope": true,
+ "summary": "Study note on a large within-repository comparison of testing activity in agent-supported versus human-authored merged Java pull requests.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Pooled, agent and human PRs touch tests equally (60.1% vs 59.4%); within repositories at equal size, agent PRs touch tests more often, odds ratio 1.65, 55.0% vs 45.8%.",
+   "quote": "pooled, both groups touch tests equally often, 60.1% against 59.4%. Within repositories the odds ratio is 1.65, 55.0% against 45.8%.",
+   "limits": "Observational, Java only, merged PRs only, median project has 3 stars; agent detection from traces has misclassification bias of unknown direction.",
+   "candidates": [
+    "aggregate-hides-opposite-type-effects",
+    "no-weighted-composite-score",
+    "agent-test-patches-mostly-assert-nothing"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Compare within units (e.g. per repository) rather than pooled: pooling can hide an effect or reverse it, and when spread between units exceeds the average effect, report effects per unit.",
+   "quote": "pooled comparison hid an effect, and in other outcomes it reversed one. The within-unit model found it.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "compare-like-windows",
+    "aggregate-hides-opposite-type-effects",
+    "pooled-auc-hides-small-pr-precision"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent PRs add tests more (OR 1.50 to 1.58), modify less (0.70 to 0.76), delete less (0.51 to 0.77); the deletion gap is smallest for linked tests (0.77), largest for test-only cleanup (0.51).",
+   "quote": "Agent PRs add a test more often (OR 1.50 to 1.58). They modify one less often (0.70 to 0.76) and delete one less often (0.51 to 0.77).",
+   "limits": "Measures whether a PR adds, modifies or deletes tests, not suite growth; forced-deletion reading not verified by authors.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "flag-unrequested-changes",
+    "agent-tests-miss-own-changes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The between-repository spread exceeds the average agent effect for every RQ1 test outcome.",
+   "quote": "The between-repository spread exceeds the average effect for every RQ1 outcome.",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "report-the-tail-beside-the-median"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent-added tests have an assertion slightly more often, coverage of production changes shows no difference, and in test-only PRs agent tests cover 11.1 points less of the class.",
+   "quote": "Coverage of production changes shows no difference. Smell differences are borderline. In test-only PRs, agent tests cover 11.1 points less of the class, but that rests on 11 repositories.",
+   "limits": "The 11.1-point result rests on 11 repositories.",
+   "candidates": [
+    "agent-tests-miss-own-changes",
+    "behaviour-coverage-against-intent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After a change, report which existing tests exercise the changed code and whether the change updated them.",
+   "quote": "the paper's practical advice (6.4) is to report which existing tests exercise the changed code and whether the change updated them.",
+   "limits": null,
+   "candidates": [
+    "reported-test-edits-against-diff",
+    "changed-lines-mostly-unrun",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Link a test to a change statically: a test counts as linked when it calls a production method the same PR changed.",
+   "quote": "A test counts as linked when it calls a production method the same PR changed.",
+   "limits": null,
+   "candidates": [
+    "path-compare-changed-collected-tests",
+    "completeness-query-before-work"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Losing every assertion hit under 0.2% of modified tests in both agent and human groups, concentrated in a few projects.",
+   "quote": "Losing every assertion hit under 0.2% of modified tests in both groups, concentrated in a few projects.",
+   "limits": null,
+   "candidates": [
+    "block-test-weakening-edits",
+    "lint-tests-that-check-nothing"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Test smells and coverage do not measure fault detection; score a test suite by the planted bugs it catches.",
+   "quote": "Its note that smells and coverage do not measure fault detection supports scoring track T by planted bugs.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "planted-ground-truth",
+    "mutation-score-beats-coverage-on-real-faults"
+   ]
+  }
+ ],
+ "none_reason": null
+}

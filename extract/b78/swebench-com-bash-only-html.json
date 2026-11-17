@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/swebench-com-bash-only-html.md",
+ "in_scope": true,
+ "summary": "SWE-bench Bash Only leaderboard: every run uses mini-SWE-agent so scores compare models, with per-instance cost and call data.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "To compare models, hold the harness fixed (one tool, fixed prompt, same caps and images) and vary only the model, so scores compare models rather than harnesses.",
+   "quote": "The authors wanted a board where only the model changes. Every Bash Only run uses mini-SWE-agent: one bash tool, a fixed prompt, a step and cost cap, and the same Docker images.",
+   "limits": null,
+   "candidates": [
+    "vary-only-the-topology",
+    "harness-pass-rates-indistinguishable",
+    "timeout-as-normal-result",
+    "paraphrase-fixed-task-prompts",
+    "precondition-held-in-tool-hook"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under a fixed minimal harness, the cheap tier (DeepSeek V3.2 Reasoner 60.0% at $0.03) sits about 15 points below the top (Claude 4.5 Opus 76.8% at $0.75) at a twentieth of the cost.",
+   "quote": "the cheap tier on this board sits about 15 points below the top at a twentieth of the cost.",
+   "limits": "SWE-bench Verified, Python-only, likely contaminated; newest entry February 2026.",
+   "candidates": [
+    "general-agent-below-pipeline-at-higher-cost",
+    "cheap-tier-first-break-even",
+    "large-read-gate-cut-cost-above-floor",
+    "harness-moved-score-like-retriever",
+    "long-session-cost-six-times"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Call counts per instance vary threefold at similar scores (28 vs 88 calls), so report cost and calls per instance beside the score.",
+   "quote": "Call counts vary threefold at similar scores (GPT 5.2 Codex 28 calls, DeepSeek V3.2 88 calls).",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "cost-split-by-outcome",
+    "harness-prefix-5-30x-cost",
+    "performance-profile-and-improvement-probability",
+    "report-unfiltered-pass"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Paired per-instance comparison shows a tie where the board shows a ranking: two models split 28 to 28 on discordant instances; many top gaps of one to three points are within paired noise.",
+   "quote": "Gemini 3 Flash and MiniMax M2.5 split 28 to 28 on discordant instances: a tie, not a ranking.",
+   "limits": "500 instances of SWE-bench Verified.",
+   "candidates": [
+    "paired-copula-comparison",
+    "single-run-cells-flip-both-ways",
+    "significance-in-k-of-n-runs",
+    "compare-within-one-judge-paired",
+    "count-per-task-when-seeds-share-noise"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Publish per-instance outcomes (resolved, cost, calls), not just a rate, so paired sign tests on discordant items are possible.",
+   "quote": "publish per-instance outcomes, not just a rate. That is what makes na-na's sign test on discordant cells possible.",
+   "limits": null,
+   "candidates": [
+    "discordant-items-test",
+    "hash-sampling-repeats-subsets",
+    "mandatory-regression-runs-raised-resolution",
+    "sign-flip-over-items",
+    "tests-passed-contracts-unresolved"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Minimal agent loop: query the model, run each bash action in a fresh subshell, append the observation; check step, cost, wall-time and consecutive-format-error limits before each query; save the trajectory after every step.",
+   "quote": "Limits are checked before each query: `step_limit`, `cost_limit` (default $3), `wall_time_limit_seconds`, and three format errors in a row. The trajectory is saved after every step, with cost and call counts.",
+   "limits": null,
+   "candidates": [
+    "trajectory-rewritten-every-step",
+    "stuck-detector-equality-patterns",
+    "closed-exit-status-set",
+    "exact-model-input-per-step",
+    "same-sandbox-for-every-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Truncate tool output over 10,000 characters to the first and last 5,000, with a warning telling the model to narrow its command.",
+   "quote": "The observation template truncates output over 10,000 characters to the first and last 5,000, with a warning telling the model to narrow its command.",
+   "limits": null,
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "truncate-with-next-step",
+    "nudge-skips-long-output",
+    "tool-output-states-its-limits",
+    "cap-output-with-removed-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fixed task prompt with boundaries (do not modify tests), a five-step recommended workflow, and a submit sentinel command that ends the run.",
+   "quote": "a task template with boundaries (do not modify tests), a five-step recommended workflow, and a submit sentinel",
+   "limits": null,
+   "candidates": [
+    "commit-blocked-until-steps-settled",
+    "send-back-announced-next-step",
+    "archive-remove-smoke-test-config",
+    "fixed-stage-todo-in-prompt",
+    "fixed-reproduce-step-overfit-less"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Score with the exit status: a run stopped by a cost or step cap must be recorded as capped, since a scorer that ignores exit status counts it as a plain failure.",
+   "quote": "Cost caps hide in the exit status (`LimitsExceeded`); a scorer that ignores exit status counts a capped run as a plain failure.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "fail-loud-on-truncated-reply",
+    "trajectory-rewritten-every-step",
+    "gate-pass-stamped-after-last-invalidator",
+    "rerun-matches-recorded-exit",
+    "agent-rpc-over-pipes"
+   ]
+  }
+ ]
+}

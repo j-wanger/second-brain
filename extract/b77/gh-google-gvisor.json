@@ -1,0 +1,50 @@
+{
+ "source": "notes/items/gh-google-gvisor.md",
+ "in_scope": true,
+ "summary": "gVisor, a user-space kernel and OCI runtime, studied for hardening a grading container and for syscall traces as contamination evidence.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A kernel-isolating sandbox narrows kernel-escape risk but does not stop leaks through the mounts and network you grant the container; for agent evals the realistic exposure is mount and network configuration.",
+   "quote": "gVisor stops kernel-exploit escapes. It does not stop leaks through mounts we choose to give the container. Our real exposure is likely mount and network configuration",
+   "limits": "Partly inferred by the author.",
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "hardened-container-flags",
+    "classify-leaks-by-channel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stream structured trace points (every open, execve, connect) from the sandbox kernel to a monitor outside the sandbox, and ledger deterministic checks such as files opened outside the workspace = 0 and connect attempts = 0.",
+   "quote": "A run could ledger \"files opened outside the workspace = 0\" and \"connect attempts = 0\" as deterministic checks.",
+   "limits": "Proposed, not run; runsc needs a Linux 5.6+ host.",
+   "candidates": [
+    "file-open-log-as-isolation-evidence",
+    "denied-reads-flag-contamination",
+    "records-out-of-the-agents-reach"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "gVisor's experimental sandboxexec API for running agent code defaults to external networking off, a 5 s start timeout and an env-var allowlist, with snapshot restore.",
+   "quote": "Defaults in `sandboxexec/proto/defaults.textproto`: external networking off, 5 s start timeout, an env-var allowlist. It supports snapshots for restore.",
+   "limits": "Experimental; its README says not production-ready and not a security target.",
+   "candidates": [
+    "provision-sandbox-on-demand",
+    "hardened-container-flags"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Harden a grading container with a user-space kernel runtime, no network and an in-memory writable overlay so writes never touch the host disk.",
+   "quote": "Run the grader container under `runsc --network=none --overlay2=root:memory`.",
+   "limits": "Unmeasured; syscall- and file-heavy work is slower; author judged it fails the subtraction test without an observed escape.",
+   "candidates": [
+    "hardened-container-flags",
+    "grade-in-a-separate-container"
+   ]
+  }
+ ],
+ "none_reason": null
+}

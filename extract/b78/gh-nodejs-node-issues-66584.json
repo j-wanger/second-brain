@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/gh-nodejs-node-issues-66584.md",
+ "in_scope": true,
+ "summary": "A Node.js issue with a patch measuring that the per-module compile cache costs more than it saves on Windows with Defender, and proposing a packed cache file.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On Windows 11 in %TEMP% with Defender, warm npx took 535 ms with no cache, 554 ms with per-file compile cache, 457 ms packed; on a Dev Drive 537, 520 and 454 ms.",
+   "quote": "In `%TEMP%` with Defender: no cache 535 ms, per-file 554 ms, packed 457 ms. On a Dev Drive: 537, 520 and 454 ms.",
+   "limits": "Only the packed gap carries a 95% interval; the 19 ms loss has none. One machine, a custom build without LTO.",
+   "candidates": [
+    "cold-first-launch-spread",
+    "windows-runner-disk-gap",
+    "windows-install-15x-slower",
+    "probe-isolation-with-real-connect"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Read-op counts showed per-file cache 4,049 ops vs packed 2,335 and no cache 2,333; CPU profiles had missed this, since they omit kernel and filter-driver time, and had judged per-file reads fast enough.",
+   "quote": "A CPU profile of node misses kernel and filter-driver time; wall time and OS I/O counts show it. The tracking issue (#52696) had called per-file reads fast enough from profiles.",
+   "limits": null,
+   "candidates": [
+    "watchdog-on-child-cpu",
+    "take-launches-out-of-timed-window",
+    "cheaper-tier-slower-wall-time",
+    "reasoning-effort-cost-wall-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For a Windows cold-start or timeout problem, count process starts and I/O operations per test, interleave paired runs, and report medians with an interval; a timeout is wall time and CPU time hides filter cost.",
+   "quote": "count process starts and I/O ops per test, interleave paired runs, report medians with an interval. A timeout is a wall-time event, and CPU time hides filter cost.",
+   "limits": null,
+   "candidates": [
+    "significance-in-k-of-n-runs",
+    "paired-difference-comparison",
+    "two-runs-paired-bootstrap-not-measured",
+    "replay-mrr-gain-within-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a real workflow, packing the compile cache into one file saved 20–24 ms per cache-enabled process, 2–3% overall.",
+   "quote": "Comments: on a real workflow, packing saved 20–24 ms per cache-enabled process, 2–3% overall.",
+   "limits": "Reported in an issue comment; one workflow.",
+   "candidates": [
+    "efficiency-win-needs-both-pass",
+    "inherited-stdin-hang-windows-only",
+    "terminal-verdicts-only-ci-consumer",
+    "per-turn-rule-beat-startup-file"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When a Windows file-lock failure repeats, look first for a held handle (a stream, watcher or live child) and fix by not holding it, such as reading whole and closing at once, rather than retrying.",
+   "quote": "On Windows, an open handle blocks another process's rename over that file. The author fixed it by reading whole and closing at once, not by retrying.",
+   "limits": null,
+   "candidates": [
+    "wait-only-on-accepted-delete",
+    "platform-fix-moved-the-flake",
+    "resolve-named-paths-suggest-renames",
+    "inherited-stdin-hang-windows-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Keeping a pack file open made another process's rename over it fail with EPERM on Windows; rewriting the pack on every change churned because all scripts shared one key.",
+   "quote": "Keeping the pack open made another process's rename over it fail with EPERM, because `uv_fs_rename` uses `MoveFileExW` without POSIX semantics.",
+   "limits": null,
+   "candidates": [
+    "cleanup-failure-code-to-cause",
+    "inherited-stdin-hang-windows-only",
+    "test-asserts-its-own-precondition",
+    "resolve-named-paths-suggest-renames"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For a CLI on a Mac, a warm compile cache took 0.15 s against 0.20 s with no cache for a version command; a fresh cache wrote 21 files (2.3 MB).",
+   "quote": "In three interleaved pairs, warm cache took 0.15 s and no cache 0.20 s. Full sessions were not measured.",
+   "limits": "Three interleaved pairs, one Mac, version command only; full sessions not measured.",
+   "candidates": [
+    "cold-first-launch-spread",
+    "per-turn-rule-beat-startup-file",
+    "sweep-orphaned-running-records",
+    "measure-tool-benefit-not-perceived"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not set a cost-moving environment knob (such as a cache enable or disable) in CI or a test runner without measuring on the affected platform; a one-line change moves cost silently.",
+   "quote": "Do not set `NODE_COMPILE_CACHE` or `NODE_DISABLE_COMPILE_CACHE` in CI or the test runner without a Windows-leg measurement. Either is a one-line change that moves cost silently.",
+   "limits": null,
+   "candidates": [
+    "queue-arrival-vs-service-rate",
+    "cwd-relative-rule-path-disables-rules",
+    "judge-part-changes-by-whole-run",
+    "check-agent-config-in-code"
+   ]
+  }
+ ]
+}

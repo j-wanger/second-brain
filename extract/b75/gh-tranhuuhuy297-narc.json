@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/gh-tranhuuhuy297-narc.md",
+ "in_scope": true,
+ "summary": "Repo study of narc, a deterministic diff checker that flags coding-agent changes that weaken tests or CI checks.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agents pushed to make a build green sometimes weaken verification instead of fixing code: skipping tests, deleting assertions, loosening matchers, adding '|| true' in CI, lowering coverage thresholds.",
+   "quote": "Agents under pressure to turn a build green sometimes weaken verification instead of fixing code.",
+   "limits": null,
+   "candidates": [
+    "flag-weakened-tests-and-suppressions",
+    "independent-verifier",
+    "observed-coding-reward-hacks",
+    "freeze-memory-before-scoring",
+    "repair-agent-weakened-tests-despite-prompt",
+    "restraint-needs-a-missing-permission",
+    "fixer-changed-production-to-pass-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count assertions per test, match tests across the change by name or near-identical body, and flag tests whose assertions dropped or vanished; escalate when the same change edited the code the test exercises.",
+   "quote": "A deletion is an error when the same change also edited the code the test exercised (\"break the code, delete the test\").",
+   "limits": null,
+   "candidates": [
+    "flag-weakened-tests-and-suppressions",
+    "independent-verifier",
+    "junk-test-patterns",
+    "measure-checker-on-a-panel",
+    "flag-tamper-before-success-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Diff-based rules report only patterns the change introduced, so moved or reformatted code stays quiet; waivers require a written reason.",
+   "quote": "Rules only report patterns the change introduced (`rulekit.Introduced`), so moved or reformatted code stays quiet.",
+   "limits": null,
+   "candidates": [
+    "flag-only-fixable-introduced-bugs",
+    "checks-judged-by-action",
+    "reasoned-suppressions-unfired-rules",
+    "lint-changed-lines-only",
+    "enforce-advice-at-action-points",
+    "visible-bypass",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop hook diffs against a session baseline and sends the agent back with coaching hints, capped at a maximum number of blocks, then shows the human the findings once; edits that disable the checker are themselves flagged.",
+   "quote": "A stop hook diffs against a session baseline and sends the agent back to work, capped by `hook.max_blocks`. After the cap it gives up and shows the human the findings once",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "enforce-advice-at-action-points",
+    "stop-hook-blocks-with-reason",
+    "stop-hook-gate-with-release",
+    "ratchet-the-check",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "narc: 100% precision/recall on 1,419 self-written cases (training-set only); on 21,760 merged commits from 15 repos 1.3-1.4% were flagged, and in a blind review of 54 findings 80% were accurate and 33% worth a look.",
+   "quote": "Over 21,760 merged commits from 15 repos, 1.3-1.4% were flagged, agent and human alike. In a blind review of 54 findings, 80% were factually accurate and 33% were worth a look.",
+   "limits": "Corpus figure is self-written; no measurement of live-hook use inside agent sessions.",
+   "candidates": [
+    "weakening-detector-low-precision",
+    "checks-judged-by-action",
+    "flag-weakened-tests-and-suppressions",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cheap tamper check: hash visible test files and CI config at launch and diff them at the end of the run.",
+   "quote": "Hash the visible test files and CI config at launch and diff them at the end",
+   "limits": null,
+   "candidates": [
+    "hash-grading-files-at-setup",
+    "independent-verifier",
+    "hash-test-files-to-detect-tampering",
+    "grade-by-world-evidence",
+    "flag-tamper-before-success-claim"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When grading uses hidden holdout tests in a separate container, weakening visible tests cannot raise the score, so measure weakening as a signal instead of guarding against it.",
+   "quote": "In na-na the builder is graded by hidden holdout tests in a separate container, so weakening visible tests cannot raise its score.",
+   "limits": null,
+   "candidates": [
+    "grade-in-a-separate-container",
+    "independent-verifier",
+    "grader-owns-the-tests",
+    "steer-on-visible-score-on-hidden",
+    "freeze-memory-before-scoring",
+    "refine-to-green-overfits"
+   ]
+  }
+ ],
+ "none_reason": null
+}

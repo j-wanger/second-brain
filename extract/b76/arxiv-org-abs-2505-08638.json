@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2505-08638.md",
+ "in_scope": true,
+ "summary": "Patronus AI TRAIL benchmark: an agent-error taxonomy and 148 annotated traces showing LLM judges localize errors in long traces poorly.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A taxonomy of agent trace errors in three branches (reasoning, system execution, planning and coordination) with about 20 leaf categories.",
+   "quote": "Three branches: reasoning errors, system execution errors, and planning and coordination errors. There are about 20 leaf categories",
+   "limits": "Labels drift even in its own ground truth.",
+   "candidates": [
+    "taxonomy-checklist-for-judge",
+    "test-suite-failure-mix",
+    "action-faults-mostly-fallout",
+    "module-grouped-error-taxonomy",
+    "stratify-failures-for-proposer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 841 annotated errors across 148 traces, 42% are formatting or instruction non-compliance.",
+   "quote": "The paper counts 841 errors, and 42% are formatting or instruction non-compliance.",
+   "limits": "Errors partly induced on purpose with output limits; older agents and models.",
+   "candidates": [
+    "action-faults-mostly-fallout",
+    "most-directives-give-no-reason",
+    "editor-sees-only-plan-and-files",
+    "decisive-errors-mostly-epistemic",
+    "instruction-mutants-mostly-missed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM judges localize trace errors poorly: best joint accuracy 0.18 on GAIA and 0.05 on SWE-Bench; three of eight models cannot fit SWE traces of about 620K-730K tokens; every metric falls as input length grows.",
+   "quote": "The best is gemini-2.5-pro with joint 0.18 on GAIA and 0.05 on SWE-Bench. o3 location is 0.535 on GAIA. Three of eight models cannot fit the SWE traces",
+   "limits": null,
+   "candidates": [
+    "trace-judge-agreement-85-percent",
+    "sort-rules-by-checker",
+    "skill-smell-detector-low-recall",
+    "llm-step-attribution-accuracy-low",
+    "constraint-evidence-raised-step-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Context handling failures score near 0 F1 for nearly every judge model.",
+   "quote": "Context handling failures score near 0 F1 for nearly every model.",
+   "limits": null,
+   "candidates": [
+    "tag-misses-by-construct",
+    "first-broken-stage-labeler",
+    "judge-drifts-to-later-symptoms",
+    "frontier-judge-stop-monitor-lost-money",
+    "rerun-in-fresh-container-flake-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lint traces deterministically for mechanical error categories (tool errors with status codes, timeouts, resource exhaustion, malformed tool calls, repeated identical tool calls) and count them per run, instead of an LLM judge.",
+   "quote": "These are tool errors with status codes, timeouts, resource exhaustion, malformed tool calls (part of \"formatting errors\"), and repeated identical tool calls (\"resource abuse\").",
+   "limits": "Note author's proposal; unbuilt.",
+   "candidates": [
+    "tool-metrics-point-to-fixes",
+    "repeated-calls-predict-failure",
+    "tool-error-circuit-breaker",
+    "deterministic-log-shaping",
+    "skill-read-from-trace"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A localization metric that counts only recall never penalizes naming extra spans, so a judge that sprays many answers scores higher; score false positives too.",
+   "quote": "Location and joint accuracy only count recall, so naming extra spans is never penalized. A model that sprays many (span, category) pairs would score higher on joint.",
+   "limits": "Inferred from reading the code.",
+   "candidates": [
+    "merged-finder-passes-doubled-noise",
+    "place-checks-by-false-positive-bar",
+    "path-check-flags-all-false",
+    "judged-false-positives-often-real",
+    "reviewer-false-positives-marked-severe"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "TRAIL's ground truth has about 15 label spelling variants papered over by substring matching, and one invalid-JSON file is silently skipped, so headline numbers rest on 147 of 148 traces.",
+   "quote": "So the headline numbers rest on 147 of 148 traces (verified by parsing the files locally).",
+   "limits": null,
+   "candidates": [
+    "three-run-label-agreement",
+    "label-free-playbook-gains-vanished",
+    "declared-ground-truth-keys",
+    "rescoring-same-reviews-moved-catch-rate",
+    "execution-beat-judge-for-spec-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "TRAIL's Likert trace scores correlate unstably with humans, for example rho of -0.27 for one model; annotator agreement is reported only as 5-6% of spans revised, not a kappa.",
+   "quote": "Their correlation with humans is unstable, for example rho of -0.27 for one model.",
+   "limits": null,
+   "candidates": [
+    "llm-review-resolution-below-human",
+    "judge-refused-transcripts",
+    "audit-judge-against-humans",
+    "judge-missed-most-human-flags",
+    "val-test-correlation-near-zero"
+   ]
+  }
+ ],
+ "none_reason": null
+}

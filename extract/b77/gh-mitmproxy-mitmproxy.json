@@ -1,0 +1,59 @@
+{
+ "source": "notes/items/gh-mitmproxy-mitmproxy.md",
+ "in_scope": true,
+ "summary": "mitmproxy, a scriptable intercepting proxy, studied as an egress allowlist and flow log for agent-run contamination evidence.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Route the agent container's only egress through a proxy sidecar that blocks every host but the model API and writes every flow to a file; the grader checks every flow's host is allowlisted and the blocked count is zero.",
+   "quote": "A grader then checks one deterministic rule: every flow's host is in the allowlist, and the blocklisted count is zero.",
+   "limits": "Proposed, not run.",
+   "candidates": [
+    "egress-log-as-isolation-evidence",
+    "egress-proxy-outside-sandbox",
+    "contamination-audit-traces-and-overlap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail-closed evidence log: if the flow log cannot be written, the proxy exits rather than let traffic through unrecorded (no log, no traffic).",
+   "quote": "The code comment says they would rather crash than let traffic through unrecorded. That is a fail-closed evidence log.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "file-open-log-as-isolation-evidence"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Verify that a host-list option actually blocks: mitmproxy's allow_hosts only decides interception, so unlisted hosts are tunnelled untouched; using it as a blocklist leaves egress open.",
+   "quote": "these decide whether a connection is intercepted or passed through raw. They do not block. A host outside `allow_hosts` is tunnelled untouched",
+   "limits": "Read in the code, not run.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "network-block-held-hook-ignored"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not intercept TLS to the model API: saved flows would hold the API key and full prompts; host plus SNI is enough to prove no other egress.",
+   "quote": "Do not intercept TLS to the model API. The saved flows would contain the API key in the Authorization header and full prompts.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "credentials-held-by-proxy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A plain internal network plus a host:port log gives the same no-other-egress evidence as a full intercepting proxy with less code; add body interception only when a real run raises a question host names cannot answer.",
+   "quote": "A Docker internal network plus a plain CONNECT proxy that logs host:port (or simply `--network none` if pi could reach the model through one forwarded port) gives the same \"no other egress\" evidence with less moving code.",
+   "limits": "Author's judgement; unmeasured.",
+   "candidates": [
+    "egress-log-as-isolation-evidence",
+    "phase-scoped-network"
+   ]
+  }
+ ],
+ "none_reason": null
+}

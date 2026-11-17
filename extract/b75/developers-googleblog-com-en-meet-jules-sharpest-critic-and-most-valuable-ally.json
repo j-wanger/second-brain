@@ -1,0 +1,94 @@
+{
+ "source": "notes/items/developers-googleblog-com-en-meet-jules-sharpest-critic-and-most-valuable-ally.md",
+ "in_scope": true,
+ "summary": "Study note on Google's Jules critic agent: a tool-free LLM critic that reviews a patch before the user sees it and hands feedback back to the coding agent.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Jules runs a critic after the patch is built and before submission: it reads the patch and description in one pass, only flags, and the actor replans and revises, repeating until no issues remain; the user still reviews.",
+   "quote": "The critic only flags. It does not fix. Jules takes the feedback, may replan, and revises.",
+   "limits": "Version one critic has no tools and sees no execution results; no precision, round or cost figures published.",
+   "candidates": [
+    "independent-verifier",
+    "self-correction-needs-external-signal",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Google claims its Planning Critic, which reviews plans that skip human approval before code runs, gave a 9.5% reduction in task failure rates, with no baseline, task set or method.",
+   "quote": "Google claims \"a 9.5% reduction in task failure rates\", with no baseline, task set or method given.",
+   "limits": "No baseline, task set or method; vendor claim.",
+   "candidates": [
+    "agree-done-before-work",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An LLM asked to find problems tends to find some, so a critic loop run until no issues remain can churn a correct patch; cap the handback rounds.",
+   "quote": "An LLM asked to find problems tends to find some (see the LivePlan note, arxiv-org-abs-2608-06701). An uncapped loop can churn a correct patch.",
+   "limits": null,
+   "candidates": [
+    "review-loop-round-cap",
+    "refine-to-green-overfits",
+    "fix-rounds-breed-next-findings"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A same-family critic cannot stand in for an independent reviewer at the gate: same-model judges favour their own output and similar models share mistakes.",
+   "quote": "Same-model judges favour their own output (note arxiv-org-abs-2404-13076), and similar models share mistakes.",
+   "limits": null,
+   "candidates": [
+    "same-model-swarms-fail-together",
+    "independent-verifier",
+    "cross-model-pair-union-beat-same-model-pair"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cited from ContextCov: an LLM critic gave 50.3% clean patches, against 67.0% for prompt only and 88.3% for a violation trace.",
+   "quote": "In ContextCov (note gh-resharma-contextcov), an LLM critic gave 50.3% clean patches, against 67.0% for prompt only and 88.3% for a violation trace.",
+   "limits": "Cited from another note, not this source's own measurement.",
+   "candidates": [
+    "violation-trace-beat-model-critic",
+    "deterministic-baseline-first",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A patch-only critic cannot see failures that come from tests outside the change, repo-wide readers or other platforms.",
+   "quote": "The lost rounds came from tests outside the change, repo-wide readers and Windows. A patch-only reader cannot see any of them.",
+   "limits": null,
+   "candidates": [
+    "run-the-change-to-verify",
+    "patch-only-review-accepts-omissions",
+    "pass-on-one-platform-not-another"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When replaying missed reviews, label whether each finding was visible in the patch alone, to decide by evidence whether a patch-only critic could have caught it.",
+   "quote": "While replaying the lanes that lost a round, also mark whether the reviewer's finding was visible in the patch alone.",
+   "limits": null,
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "patch-only-review-accepts-omissions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Place checks at the moment the builder stops and hand results back to the same agent, filled with deterministic checks rather than an LLM critic, with one capped resume.",
+   "quote": "Jules checks at the moment the builder finishes and hands the result back to the same agent, which replans.",
+   "limits": null,
+   "candidates": [
+    "only-deterministic-checks-resume-the-agent",
+    "deterministic-baseline-first",
+    "feedback-names-the-failure"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-14425.md",
+ "in_scope": true,
+ "summary": "Study note on a Bayesian optimal-stopping paper (optstop) that cuts repeated LLM eval trials once a score's credible interval is narrow enough.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Stop re-running an eval item, or a model-task group, once the posterior credible interval width for its score falls below a threshold; two thresholds, per item and per grouping.",
+   "quote": "compute a posterior credible interval (default 97%) for the performance parameter. Stop when its width falls below a threshold delta.",
+   "limits": null,
+   "candidates": [
+    "prediction-interval-stopping-rule",
+    "clt-interval-undercovers",
+    "sequential-defect-sample",
+    "score-ratchet-against-base",
+    "skill-layout-gap-within-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fallback stopping rule: track a sliding window of recent interval widths and stop when their slope is near zero, i.e. precision stopped improving.",
+   "quote": "A sliding window over recent interval widths; stop when the slope is near zero.",
+   "limits": null,
+   "candidates": [
+    "bounded-recent-memory",
+    "per-guard-fire-and-precision",
+    "staged-elision-thresholds",
+    "replay-mrr-gain-within-noise",
+    "models-ask-too-few-and-stop-at-one-gap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Be conservative near zero: when observed success rate is below 1%, inflate the effective interval width (default factor 5) so rare successes get more chances to appear, the pass@k concern.",
+   "quote": "When the observed success rate is below 1%, the effective interval width is multiplied by a factor (default 5), so rare successes get more chances to appear.",
+   "limits": null,
+   "candidates": [
+    "futility-stop-count",
+    "beta-interval-per-rate",
+    "prediction-interval-stopping-rule",
+    "pass-hat-k-estimator",
+    "clt-interval-undercovers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate a stopping rule in shadow mode: run every planned trial, have the rule record where it would have stopped, then compare truncated and full results.",
+   "quote": "run in \"shadow mode\": all 2,000 trials run, and the rule records when it would have stopped.",
+   "limits": null,
+   "candidates": [
+    "shadow-full-suite-for-selector",
+    "reorder-before-deselect",
+    "selector-recall-excludes-fallbacks",
+    "shadow-runs-on-live-sample",
+    "overlay-restart-kept-false-alarm-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In shadow-mode validation over nine cells (200 items x 10 epochs), the stopping rule saved 57% to 97% of trials, mean 81%, with mean absolute score change 0.006; continuous scores saved most, binary least.",
+   "quote": "Trials saved: 57% to 97%, mean 81%. Mean absolute score change 0.006. Continuous scores save the most, binary the least.",
+   "limits": "One experimental setup only; three cells individually undecided in the equivalence meta-analysis; savings shrink with leaner designs.",
+   "candidates": [
+    "marginal-credit-over-combinations",
+    "adoptions-on-flat-test-scores",
+    "monitor-release-gate",
+    "interquartile-mean-aggregate",
+    "staged-evaluation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The Bayesian stopping intervals undercover: about 80% coverage at 94% nominal in the author's own simulation, and undercoverage near 0% or 100%.",
+   "quote": "intervals undercover near 0% or 100%; their own simulation found about 80% coverage at 94% nominal (Section 4).",
+   "limits": "Needs exchangeable observations and shuffled item order.",
+   "candidates": [
+    "clt-interval-undercovers",
+    "small-n-paired-clustered-undercover",
+    "small-n-needs-exact-intervals",
+    "pickers-plateau-below-coverage",
+    "vendor-harness-no-measurable-gain"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Stopping when a score is precise differs from stopping when a comparison is settled: a variant's score can be imprecise while the comparison is decided, and the reverse; select the stop target to match the decision.",
+   "quote": "A variant's score can be imprecise while the comparison is already settled, and the reverse.",
+   "limits": null,
+   "candidates": [
+    "weaker-model-stopped-on-red",
+    "model-gap-claims-imprecise",
+    "reverse-dependency-test-selection",
+    "input-controls-stopped-faults",
+    "culprit-priors-cut-cost-not-error"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Curtail an exact sign test: once wins or losses make the final one-sided p-value decided whatever the remaining cells show, stop scoring that variant; selection is unchanged by construction.",
+   "quote": "once the variant's wins or losses make the final one-sided p-value decided whatever the remaining cells show, stop scoring that variant.",
+   "limits": "Inferred by the note author, not from the paper.",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "discordant-items-test",
+    "underpowered-is-no-verdict",
+    "exact-power-table-before-runs",
+    "sign-flip-over-items"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A data-dependent prior that uses the observed rate to set itself narrows intervals early and can stop on lucky streaks; avoid it in stopping rules.",
+   "quote": "It uses the observed rate to set its own prior, which can stop early on lucky streaks.",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "loaded-description-replaced-looking",
+    "early-stop-metric-credits-useless-critic",
+    "weaker-model-stopped-on-red",
+    "rotate-and-audit-approval-streaks",
+    "proactive-prompt-model-dependent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Any early-stopping eval must score items in random order, or stopping will correlate with item difficulty.",
+   "quote": "If we curtail, cells must be scored in random order, or stopping will correlate with bug difficulty.",
+   "limits": null,
+   "candidates": [
+    "early-stop-metric-credits-useless-critic",
+    "judge-run-monitors-within-task",
+    "restart-gain-is-between-task",
+    "canary-isolation-calibration",
+    "first-run-is-the-score"
+   ]
+  }
+ ]
+}

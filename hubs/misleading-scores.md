@@ -45,10 +45,10 @@ When a single reported score is taken at face value, it overstates the system (l
 - sequential-test-trades-samples
 - small-gaps-need-intervals
 - small-n-needs-exact-intervals
+- stop-losers-early
 - stop-repeats-on-the-decision
 - success-decays-with-horizon
 - surrogate-scores-cut-eval-labels
-- stop-losers-early
 - test-defenses-against-adaptive-attackers
 - test-model-output-readers-with-real-shapes
 - test-under-users-conditions

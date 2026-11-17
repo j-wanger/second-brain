@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-24928.md",
+ "in_scope": true,
+ "summary": "Study note on a paper selecting 5-10% subsets of SWE-bench Verified whose resolve rate tracks the full suite across agent reruns.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "To estimate a full-benchmark resolve rate cheaply across reruns, pick a small subset stratified by each item's past pass count rather than at random or by repo.",
+   "quote": "If we ever need a trend number from a sample, stratify by past pass count, not by repo or folder.",
+   "limits": null,
+   "candidates": [
+    "sequential-defect-sample",
+    "hash-sampling-repeats-subsets",
+    "power-before-running",
+    "cost-warning-changed-process",
+    "spec-repair-small-overall-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Group benchmark items by exact pass count over prior runs (consistency groups), allocate subset slots proportional to group size by largest remainder.",
+   "quote": "Group instances by exact pass count over prior runs, the \"consistency groups\"",
+   "limits": "Needs at least one prior run; three or more recommended.",
+   "candidates": [
+    "adaptive-kept-item-count",
+    "flaky-tests-fail-in-groups",
+    "group-failures-by-first-line",
+    "spec-repair-small-overall-gain",
+    "randomise-by-interacting-clusters"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Grouping by past pass count alone beat random subsets by 31 to 51% RMSE; at 10% on model changes RMSE went 0.0730 to 0.0498.",
+   "quote": "Grouping by pass count alone (Consist-Strat) beats random by 31 to 51% RMSE. At 10% on the model-change set it goes from 0.0730 to 0.0498.",
+   "limits": "P-values optimistic because samples overlap (Jaccard 0.35); code-repair benchmarks only.",
+   "candidates": [
+    "compare-test-writers-at-matched-size",
+    "random-cuts-lost-quarter-of-kills",
+    "merged-review-runs-raised-f1",
+    "distilled-lessons-below-no-memory",
+    "critic-flips-below-random-on-new-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Within each stratum, take the items nearest the group's mean trajectory embedding (centroid pick), deterministic.",
+   "quote": "Inside each group, take the k instances nearest the group's mean embedding",
+   "limits": null,
+   "candidates": [
+    "reward-similarity-to-real-bugs",
+    "cluster-plans-for-diversity",
+    "retrieved-bug-fixes-as-mutant-examples",
+    "uniform-plus-softmax-parent-pick",
+    "did-you-mean-on-bad-lookup"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The embedding centroid pick added only 3 to 11% over grouping at 5 to 10%, less on framework changes, and was 3.2% worse at 30% on framework change.",
+   "quote": "The centroid pick adds 3 to 11% more at 5 to 10%.",
+   "limits": "Embedding takes 7 to 300 hours; gain fades past 20% and on framework changes.",
+   "candidates": [
+    "over-defensive-review-added-complexity",
+    "ci-router-bugs-all-under-tested",
+    "embedding-filter-beat-judge-add",
+    "exact-failing-run-sets-suffice",
+    "spec-change-as-delta"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dropping the pass-count grouping cost +31 to 37% RMSE; repo strata did nothing and crossing repo with outcome made it worse.",
+   "quote": "Dropping the grouping costs +31 to 37%.",
+   "limits": null,
+   "candidates": [
+    "reason-needs-outcome-and-recurrence",
+    "inherited-trace-raises-step-cost",
+    "edit-site-and-repeat-runs-ablation",
+    "model-change-disclosure-little-gain",
+    "exact-failing-run-sets-suffice"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Even the best 10% subset had a worst-case error of about 8.6 to 9 percentage points against the full resolve rate.",
+   "quote": "Worst case at 10% is still about 8.6 to 9 percentage points.",
+   "limits": null,
+   "candidates": [
+    "deleted-facts-cut-pass-despite-asking",
+    "asking-recovered-most-of-full-issue",
+    "same-agent-review-cut-resolve",
+    "sequential-milestones-score-far-lower",
+    "ten-run-spread-coding-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scrub pass/fail words from trajectories before embedding them for selection, checked by keyness and a classifier, to avoid outcome leakage.",
+   "quote": "Scrub pass/fail words before embedding: G² keyness, hand removal, a TF-IDF classifier check",
+   "limits": null,
+   "candidates": [
+    "actionability-classifier-before-fix",
+    "bloated-candidates-regressed",
+    "pre-failure-features-or-escalate",
+    "flake-history-rule-matched-classifier",
+    "scrub-history-abort-if-dirty"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Representative subsets keep typical items and drop odd ones, so they suit trend estimation but not gates that must catch any failure.",
+   "quote": "It keeps typical items and drops odd ones on purpose.",
+   "limits": null,
+   "candidates": [
+    "regression-set-by-confirmation",
+    "reflect-on-train-select-on-val",
+    "gates-added-record-not-catch",
+    "checkable-conditions-only",
+    "loop-detector-missed-confident-wrong"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rerun the unchanged baseline several times and bucket items by catch count (always, sometimes, never); treat discordances on flip-prone items as weaker evidence.",
+   "quote": "na-na should rerun the champion a few times and bucket each planted bug by catch count (always, sometimes, never).",
+   "limits": "Inferred by the note author.",
+   "candidates": [
+    "screen-for-discriminative-tasks",
+    "repeat-new-tests-before-merge",
+    "check-new-tests-for-flakiness",
+    "asymmetric-flake-rule",
+    "rerun-on-known-good-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit a paper's claims with a table giving each reported number one row: location, claim, recomputed value, and source file and key.",
+   "quote": "Their `reproduced_values.md` gives each paper number one row: location, claim, recomputed value, file and key.",
+   "limits": null,
+   "candidates": [
+    "dataset-manifest-with-row-counts",
+    "location-answers-helped-weak-models",
+    "verdict-carries-its-counts",
+    "verifier-no-false-accepts",
+    "generated-docs-held-most-merge-hunks"
+   ]
+  }
+ ]
+}

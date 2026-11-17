@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-23670.md",
+ "in_scope": true,
+ "summary": "Study note on a paper that builds directly-follows automata from agent traces for next-step and failure prediction, with the note author's check of its monitor on local session logs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agents use few distinct actions, so a whole trace corpus collapses into a tiny automaton, and the harness shapes that automaton more than the model does.",
+   "quote": "Their bet is that agents use few distinct actions, so a whole trace corpus collapses into a tiny automaton. They also claim the harness shapes that automaton more than the model does.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "single-harness-changes-shift-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Map each message to one symbol (tool name, action tag, first command token mapped to a category, else role plus content type) and build a directly-follows graph, dropping transitions seen once.",
+   "quote": "A tool call gives its tool name. An action tag gives its label. A code block gives its first command token, mapped to a category.",
+   "limits": "Construction is classical; raw bash first tokens give hundreds of symbols, so a category map is needed.",
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "trace-behaviour-features"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Given next-action probabilities plus the top 15 continuations from the current state, an LLM scored 65.1% top-1 next-action prediction, against 52.2% for the full graph and 52.9% for Agent Workflow Memory.",
+   "quote": "It scored 65.1% top-1 against 52.2% for the full graph and 52.9% for Agent Workflow Memory, on one tau2 suite.",
+   "limits": "One tau2 suite; measures predicting the logged next action, not task success.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "induce-routines-from-successes",
+    "ranked-capped-search-output"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 200-tree gradient-boosted classifier on per-state and surprise features, trained on outcome labels, predicted failure at AUROC 0.94 (tau2 telecom) and about 0.80 on SWE-agent.",
+   "quote": "Per-state features and five surprise features feed a 200-tree gradient-boosted classifier trained on outcome labels. That gives the headline AUROC of 0.94 (tau2 telecom); SWE-agent reaches about 0.80.",
+   "limits": "Needs labels and a trained classifier; not model-free.",
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "trace-behaviour-features",
+    "pre-failure-features-or-escalate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The model-free online monitor (cycle-rate threshold, unique-state minimum, stuck at 5+ steps in one state) reached rank-AUROC 0.66 at the 25% checkpoint, but lift was 1.02 on SWE-agent, 0.95 on tau2 retail, precision 16% on SWE-smith.",
+   "quote": "On SWE-agent its precision is 85.9% where 84% of runs fail, a lift of 1.02 over flagging everything. Lift is 0.95 on tau2 retail; precision is 16% on SWE-smith.",
+   "limits": "Paper says small alphabets make it over-trigger; thresholds are percentiles of labelled training traces.",
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "trivial-baseline-beside-skewed-scores",
+    "stuck-detector-equality-patterns",
+    "loop-detector-missed-confident-wrong"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 3,197 local coding-agent session logs dominated by six tools, the paper's 5-in-a-row stuck rule would fire on 2,054 of 3,006 sessions with tool calls, mostly on runs of reads; 69% of 10+ step sessions exceed the 0.778 cycle threshold.",
+   "quote": "The paper's 5-in-a-row stuck rule would fire on 2,054 of 3,006 sessions with tool calls, mostly on runs of reads.",
+   "limits": "Cycle rate inferred by the note author; no outcome labels joined, so precision unknown.",
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "stuck-detector-equality-patterns",
+    "mirrored-detector-thresholds-drifted"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "97% of SWE-agent failures are sudden, and one automaton fits four models' traces on tau2.",
+   "quote": "Side findings: 97% of SWE-agent failures are sudden (H.4.1); one automaton fits four models' traces on tau2 (\u00a74.2).",
+   "limits": null,
+   "candidates": [
+    "prefix-monitor-confirms-not-foresees",
+    "judge-run-monitors-within-task",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Diff the directly-follows graphs of a champion and a variant to see whether a change altered behaviour at all before grading.",
+   "quote": "a run's directly-follows graph is a cheap behaviour fingerprint. Diffing champion and variant graphs could show whether a gene changed behaviour at all before grading (inferred, untested).",
+   "limits": "Inferred, untested.",
+   "candidates": [
+    "merge-variants-by-behaviour",
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Trace replay fitness cannot detect contamination or forgery: forged traces with matching bigrams replay cleanly.",
+   "quote": "the paper admits forged traces with matching bigrams replay cleanly (\u00a76).",
+   "limits": null,
+   "candidates": [
+    "records-out-of-the-agents-reach",
+    "benchmark-contamination",
+    "agents-tamper-with-own-traces"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect a stuck builder with a simple counter of repeated identical test failures rather than a trace automaton.",
+   "quote": "A counter of repeated identical test failures is enough (inferred).",
+   "limits": "Inferred.",
+   "candidates": [
+    "stuck-loop-from-failed-repeats",
+    "retry-only-on-the-cause",
+    "deterministic-baseline-first"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2402-09745.md",
+ "in_scope": true,
+ "summary": "WEFix (WWW 2024): generating explicit waits from recorded DOM mutations to fix flaky web end-to-end tests, plus a read of its incomplete public code.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Fixed sleeps are a costly flake fix: a 2-second sleep after each command cost 2.4x to 4.5x suite time.",
+   "quote": "The usual fix is a fixed sleep after each command, which the authors measured at 2.4x to 4.5x suite time for a 2-second sleep.",
+   "limits": null,
+   "candidates": [
+    "wait-on-produced-state",
+    "bounded-jittered-retry",
+    "wait-on-the-condition-not-time",
+    "stress-repeat-with-per-run-timeout",
+    "pass-streak-accepts-flake-fix"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Waiting on the observed settled state fixed 120 of 122 flaky tests at 16% per-file overhead, versus a 2-second sleep fixing 122 of 122 at 784% and a 1-second sleep fixing 118.",
+   "quote": "WEFix fixed 120 of 122, with 16% average per-file overhead. A 2-second sleep fixed 122 of 122 at 784% overhead, and a 1-second sleep fixed 118.",
+   "limits": "Flaky set made by deleting developers' own waits; \"fixed\" means 10 green reruns; the two misses were state inside third-party libraries that never reaches the DOM.",
+   "candidates": [
+    "flaky-root-causes-timing-and-shared-state",
+    "status-marker-on-settled-event",
+    "wait-on-the-condition-not-time",
+    "commit-blocked-until-steps-settled",
+    "flake-fixes-add-condition-waits"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "65.7% of 1,743 web test commands were flaky-prone: a mutation landed after the command's promise settled.",
+   "quote": "65.7% of 1,743 commands across 7 projects were flaky-prone.",
+   "limits": "7 projects.",
+   "candidates": [
+    "deny-list-sandbox-leaked-answer",
+    "block-stop-after-background-launch",
+    "status-marker-on-settled-event",
+    "re-enabling-suppressed-tests-hard",
+    "condense-command-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wait for the settled state you assert on, or for a quiet period with no change for a window, rather than sleeping a fixed time.",
+   "quote": "When an assertion depends on async work, wait for a quiet period (no change for a window) rather than a fixed sleep.",
+   "limits": "Inferred application.",
+   "candidates": [
+    "bounded-pr-follow-through",
+    "wait-on-the-condition-not-time",
+    "wait-on-produced-state",
+    "commit-blocked-until-steps-settled",
+    "marker-based-command-completion"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify a test as flaky if it fails in any of k reruns; rerunning a false-failure check k times separates a wrong test from a nondeterministic one.",
+   "quote": "A test counts as flaky if it fails in any of k reruns.",
+   "limits": "Only matters if the code has async or timing behaviour.",
+   "candidates": [
+    "rerun-threshold-from-costs",
+    "failure-history-mostly-flakes",
+    "check-new-tests-for-flakiness",
+    "flaky-results-mislead-agents",
+    "crashes-never-forgiven-by-retry"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A wait helper must fail on timeout, not return false; swallowing a timeout turns a real failure into a later, confusing one.",
+   "quote": "`waitUntil` returns `false` on timeout instead of throwing, so a wait that never resolves passes silently into the assertion.",
+   "limits": null,
+   "candidates": [
+    "rerun-and-env-change-states",
+    "three-reruns-mislabel-flakes",
+    "busy-folder-was-a-leak",
+    "stub-swap-every-listed-test-fails",
+    "gate-in-worktree-before-cleanup"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An oracle learned from recording the current implementation encodes current behaviour as expected and leaks implementation knowledge to a test designer meant to catch bugs.",
+   "quote": "The oracle asserts final DOM values seen in one recording run. That can encode the current behaviour as the expected one.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "no-snapshots-from-test-designer",
+    "scan-learned-text-for-training-specifics",
+    "bugfix-spec-keeps-unchanged-behavior",
+    "keep-only-observable-planted-bugs"
+   ]
+  }
+ ]
+}

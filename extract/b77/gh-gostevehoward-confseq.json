@@ -1,0 +1,50 @@
+{
+ "source": "notes/items/gh-gostevehoward-confseq.md",
+ "in_scope": true,
+ "summary": "confseq, a library for time-uniform confidence sequences and betting-based anytime-valid tests, studied for early stopping of variant comparisons.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Fixed-sample tests are valid only at one pre-chosen size; peeking and stopping when results look good inflates the error rate. If comparisons are scored item by item with early stopping, use anytime-valid confidence sequences or e-processes.",
+   "quote": "Classical tests and intervals are valid only at one pre-chosen sample size. If you look at results as they arrive and stop when they look good, the error rate inflates.",
+   "limits": null,
+   "candidates": [
+    "peeking-raised-false-positives",
+    "many-comparisons-inflate-the-best",
+    "sequential-rule-holds-alpha-at-small-n"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Anytime-valid paired comparison: wealth K_t = prod(1 + lambda (x_i - 1/2)) with x_i = 1 for a variant win on a discordant item, bets chosen only from past data; reject when K_t >= 1/alpha (Ville's inequality).",
+   "quote": "wealth `K_t = prod(1 + lambda (x_i - 1/2))` with `x_i` = 1 for a variant win, reject at `K_t >= 1/alpha`.",
+   "limits": null,
+   "candidates": [
+    "discordant-items-test",
+    "sequential-rule-holds-alpha-at-small-n"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Anytime validity costs power at tiny n: the exact one-sided sign test rejects at 5 of 5 wins (p = 0.031); clipped betting wealth grows at most 1.5 per win, needing about 8 straight wins to reach 20.",
+   "quote": "The exact one-sided sign test rejects at 5 of 5 wins (p = 0.031). The betting wealth with bets clipped at `0.5 / 0.5 = 1` grows by at most 1.5 per win",
+   "limits": "Author's arithmetic from code defaults, not a run; alpha 0.05.",
+   "candidates": [
+    "exact-power-table-before-runs",
+    "discordant-items-test",
+    "power-by-simulation"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "E-values (betting wealth) multiply across independent batches and can be averaged, a way to pool evidence across generations of variants instead of rerunning fixed-n tests.",
+   "quote": "e-values (wealth values) multiply across independent batches and can be averaged across variants. That is a cleaner way to carry evidence across generations of the archive than re-running fixed-n tests.",
+   "limits": "Inferred by the author; not in this repo.",
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "confidence-from-outcome-records"
+   ]
+  }
+ ],
+ "none_reason": null
+}
