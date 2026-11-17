@@ -61,6 +61,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/gh-eunomia-bpf-agentsight.md: AgentSight observes what an agent did from outside it, with kernel process, file and TLS events, since the agent's own logs can be incomplete, switched off or wrong
 - notes/items/gh-mitmproxy-mitmproxy.md: mitmproxy's allow_hosts only decides interception, so unlisted hosts tunnel through untouched; an option read as a block list leaves egress open unless blocking is checked (read in code, not run)
 - notes/items/arxiv-org-abs-2611-02383.md: a generated instruction file or brief is checked by its claims against the repository, not by section presence, since a checklist rewards filling headings, not true claims (the note's rule)
+- notes/items/arxiv-org-abs-2606-26924.md: phase receipts, trace files and a guardian report all passed code whose tests would not run, so running the tests is the hard gate (the note's reading)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -207,3 +208,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b81: refined with the instruction-file template study; heading-coverage-not-intent and checklist-invents-sections (evidence+) attached; statement unchanged
 - 2026-11-17 b83: unadopted-ai-suggestion-reasons (evidence+) and closed-finding-names-its-hunk (technique) attached from Zhong et al.; statement unchanged
 - 2026-11-17 b83: keyword-severity-score-false-hits (evidence+) attached from the MSR '26 code review agents study; statement unchanged
+- 2026-11-17 b84: refined with the Rel(AI)Build control plane paper; governed-build-reports-passed-broken-suite (evidence+) attached; statement unchanged

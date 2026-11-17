@@ -12,6 +12,7 @@ On later pushes, review only the change since the last reviewed state and carry 
 - notes/items/epho-io-blog-code-review-agent-in-ci.md: follow-up review diffs from the last reviewed SHA to HEAD after an ancestor check, falls back to the whole diff after a force push, and never reposts a thread (unmeasured)
 - notes/items/gh-google-elephant-goldfish-model.md: a zero-findings exit was replaced because fresh reviewers resample and re-raise contested findings (no round counts given); the note proposes confirming only the change since the last round
 - notes/items/arxiv-org-abs-2508-18771.md: coderabbit's review action tracks the last reviewed commit, so later rounds review only the change since then (unmeasured)
+- notes/items/arxiv-org-abs-2606-05391.md: full re-review after each fix round burdens developers (interviews)
 
 ## History
 - 2026-11-16 b52: created from Cognition's multi-agents-working post
@@ -19,3 +20,4 @@ On later pushes, review only the change since the last reviewed state and carry 
 - 2026-11-17 b72: Sources line from the epho CI review post
 - 2026-11-17 f-b68: elephant-goldfish Sources line reworded (verifier b68, log 10573): the source gives the reason the exit was replaced, not that it never converged; statement unchanged
 - 2026-11-17 b82: Sources line from the AI code review GitHub Actions study
+- 2026-11-17 b84: Sources line from the human oversight interview study

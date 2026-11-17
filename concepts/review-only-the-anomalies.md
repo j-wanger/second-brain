@@ -21,6 +21,7 @@ When tools make many similar changes cheap, human review becomes the binding cos
 - notes/items/arxiv-org-abs-2610-21144.md: the survey authors warn that blanket extra checks on every agent-authored change waste effort (unmeasured)
 - notes/items/gh-bloopai-vibe-kanban.md: Vibe Kanban's premise: engineers now spend most of their time planning and reviewing agents, so it speeds review over many parallel runs (unmeasured)
 - notes/items/docs-github-com-en-repositories-working-with-files-managing-files-customizing-ho.md: hide a file from reviewers only when a deterministic regenerate-and-compare check owns it, so a hand edit still fails (unmeasured)
+- notes/items/codeberg-org-mergiraf-mergiraf.md: a merge driver that resolves a conflict exits 0 and keeps its audit in a local cache neither reviewer nor CI sees, so its judgment never reaches review (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b32: created from the Google SWE book ch. 22; no idea covered review load from cheap mass changes; anomaly-only-global-approver also attached here as technique
@@ -34,3 +35,4 @@ When tools make many similar changes cheap, human review becomes the binding cos
 - 2026-11-17 f-b65: 2610-21144 line keeps only the authors' warning (verifier b65, log 10091): 'block only on material problems' was the owner's ruling, not the source's; statement unchanged
 - 2026-11-17 b82: refined with the GitHub linguist-generated docs study; tag-generated-paths-for-git (technique) and collapsed-lockfile-hid-lines (evidence+) attached; statement unchanged
 - 2026-11-17 b83: human-review-comments-beside-bot (evidence+) attached from the Beko case study; statement unchanged
+- 2026-11-17 b84: refined with mergiraf; statement unchanged

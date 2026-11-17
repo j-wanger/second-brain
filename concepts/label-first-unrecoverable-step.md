@@ -29,3 +29,4 @@ Applied to one failed run: label the earliest step the run never recovers from, 
 - 2026-11-17 b76: refined with Who&When; statement unchanged
 - 2026-11-17 b79: inject-failure-into-passing-run (technique), whole-trace-read-beat-stepwise (evidence+), judges-name-symptom-not-cause, attribution-falls-with-trace-length and gold-answer-pulled-judge-to-symptom (evidence-) attached from Who&When Pro; statement unchanged
 - 2026-11-17 b83: statement restored to the signed-off text (lint: the Atlas sign-off holds the wording without "if any"); the b42 wording filed as a rewording proposal
+- 2026-11-17 b84: statement restored to the signed-off text (lint: signed-off statement changed); b42's 'if any' filed with ./sb propose

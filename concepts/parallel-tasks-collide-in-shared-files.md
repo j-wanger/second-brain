@@ -44,6 +44,8 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/gh-ataraxy-labs-weave.md: advisory claims stored per git worktree are invisible to agents in other worktrees, so they cannot coordinate them; a check of a task's files against open tasks when it is briefed is cheaper (the case to avoid, inferred)
 - notes/items/gh-ataraxy-labs-weave.md: replaying five refused merges against the tool's rules, two were overlapping work on the same change that no merge tool should settle (read, not run)
 - notes/items/arxiv-org-abs-2604-03551.md: from the conflict-by-size curve the note infers that keeping parallel lane diffs small matters more than counting lanes; the paper does not test this (inferred)
+- notes/items/codeberg-org-mergiraf-mergiraf.md: a clean textual merge can still be wrong, so mergiraf parses the merged file and checks for duplicate keys, the one case where it adds a conflict git would not
+- notes/items/gh-dicklesworthstone-mcp-agent-mail-rust.md: one project rejects worktrees for parallel agents, saying they create reconciliation debt, and coordinates agents in one shared checkout with leased reservations instead (unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -89,3 +91,5 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-17 b82: refined with the weave repo study (per-worktree claims); statement unchanged
 - 2026-11-17 b82: refined with the weave repo study (overlapping work); entity-level-merge, list-inserts-conflict-unless-set and replay-refusals-against-landed (technique) attached; statement unchanged
 - 2026-11-17 b83: refined with AgenticFlict; unmerged-agent-prs-conflict-rate and conflict-rate-rises-with-churn (evidence+) and parse-conflict-regions (technique) attached; statement unchanged
+- 2026-11-17 b84: refined with mergiraf; statement unchanged
+- 2026-11-17 b84: refined with MCP Agent Mail; file-reservation-leases (technique) attached; statement unchanged
