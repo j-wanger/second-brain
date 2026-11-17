@@ -7,6 +7,7 @@ hubs:
   - {hub: misleading-scores, role: primary}
 relations:
   - {to: guard-the-boundary-out-of-reach, type: borrows_from, why: "one enforced boundary instead of rules the actor can route around"}
+  - {to: close-easier-paths-to-the-goal, type: overlaps, why: "shared: an agent reaches the goal by a route the eval did not intend; differs: this one bounds information reach, that one any easier route"}
 ---
 Applied to the eval environment: decide what information the question permits and enforce that at one boundary, such as the workspace. An agent searches its whole environment, so a list of denied commands always lags its routes to the answer.
 
@@ -125,3 +126,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-17 b104: refined with the SWE-Gym repo study; statement unchanged
 - 2026-11-17 b105: refined with the LibraryDesignBench repo study; statement unchanged
 - 2026-11-17 b106: refined with the SkillHone repo study; statement unchanged
+- 2026-11-17 b107: overlaps relation added to the new close-easier-paths-to-the-goal; statement unchanged

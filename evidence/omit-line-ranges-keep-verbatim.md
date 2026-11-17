@@ -8,6 +8,8 @@ Compress a tool output by omitting line ranges, each shown as one summary line, 
 
 ## Sources
 - notes/items/arxiv-org-abs-2607-02911.md: src/eval/compressing_agent.py, src/config/prompts.py
+- sources/repos/TsinghuaISE__CoACT.md: repo prompts.py and output_parser.py; omitted spans become one summary marker each; skip_compression_max_tokens 512
 
 ## History
 - 2026-11-17 b81: created from CoACT (action-preserving observation compression)
+- 2026-11-17 b107: Sources line from the CoACT repo (paper already stored)

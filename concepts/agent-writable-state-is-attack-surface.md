@@ -33,6 +33,7 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - sources/repos/Human-Agent-Society__reef.md: an evolved release touching executable extension code stays inactive until a person activates it, since it runs with the user's privileges; prompt and skill edits publish automatically (unmeasured)
 - sources/repos/NVIDIA__OpenShell.md: a maintenance agent's supervisor assembles the task prompt in memory and sends it on stdin each cycle, never from an agent-writable file; the docs say this is not a security boundary (unmeasured)
 - sources/repos/OthmanAdi__planning-with-files.md: a plan file re-injected before every tool call could receive web content through allowed fetch and search tools, so those tools were removed (observed path, unmeasured)
+- bound: sources/repos/UCSC-VLAA__CIK-Bench.md: an agent runtime that cached bootstrap files in memory left memory and identity edits invisible to new sessions until restart, so a write reaches later sessions only where state is reloaded (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -71,3 +72,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-17 b101: refined with the planning-with-files security fix; statement unchanged
 - 2026-11-17 b101: attested-plan-injection (technique) attached from the planning-with-files repo; statement unchanged
 - 2026-11-17 b101: ledger-summary-no-free-text (technique) attached from the planning-with-files repo; statement unchanged
+- 2026-11-17 b107: bound line from the CIK-Bench repo; statement unchanged

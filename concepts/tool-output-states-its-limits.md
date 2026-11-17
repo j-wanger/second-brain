@@ -46,6 +46,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/SAILResearch__mcp-tool-description-augmentation.md: tool responses over the token cap drop leading JSON list entries until they fit, with no notice, and plain text keeps the tail behind a bare '...' (the case to avoid)
 - sources/repos/SWE-agent__SWE-agent.md: a command with empty output returns a message that it ran successfully and produced no output, so silence is not read as failure (unmeasured)
 - sources/repos/T90REAL__PROBE.md: code over 12000 characters is cut in the middle with a marker, and the prompt tells the model the code may be truncated there (unmeasured)
+- sources/repos/UKGovernmentBEIS__inspect_ai.md: Inspect cuts tool output over 16 KiB and tells the model the output was too long to display and what follows is a truncated version
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -94,3 +95,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 f-b101: patch-cuts-point-to-the-rest (technique) attached, moved from summary-hides-the-gap (verifier b101, log 14538); signed-off statement unchanged
 - 2026-11-17 f-b102: warm-language-server-inline-hits detached, moved to tool-interface-is-context (verifier b102, log 14687); signed-off statement unchanged
 - 2026-11-17 f-b102: estimated-from-truncated-reads attached as evidence-; rewording filed with ./sb propose (verifier b102, log 14735); signed-off statement unchanged
+- 2026-11-17 b107: Implementations line from the Inspect repo; statement unchanged

@@ -13,6 +13,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - benchmark-contamination
 - bound-eval-sandbox-by-information
 - check-the-scoring-instrument
+- close-easier-paths-to-the-goal
 - cost-beside-accuracy
 - count-feedback-rounds
 - count-only-held-work

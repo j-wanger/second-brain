@@ -65,6 +65,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/QoderAI__better-harness.md: after a fix, one fresh read-only subagent given no parent conclusions judges the repair from the locked pre-fix findings and actual outputs, and may not rescan, edit or rescore (unmeasured)
 - sources/repos/SongT-50__ccr.md: each review is a new session given only the artifact, with no conversation history, since a reviewer sharing the producer's context shares its blind spots (unmeasured in the repo)
 - sources/repos/SongT-50__ccr.md: an optional mode has a different verifier check each worker's findings, seeing only the artifact and that worker's output, and the merger sees verification reports, not raw reviews (unmeasured)
+- sources/repos/UKGovernmentBEIS__inspect_ai.md: Inspect's policy for AI-written contributions requires disclosing the reviewing model, whether review ran in a fresh context or on a different model, the pass count, and each finding's disposition (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -242,3 +243,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b105: refined with the ccr repo study (fresh-session review; verifiers that see one worker's findings each); statement unchanged
 - 2026-11-17 f-b100: same-product-review-not-quieter dropped (verifier b100, log 14451); signed-off statement unchanged
+- 2026-11-17 b107: Implementations line from the Inspect repo; statement unchanged
