@@ -19,6 +19,7 @@ The best way to spend extra inference compute (parallel samples, search against 
 - notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: a planner model picks the implementation model and escalates to a stronger one when the agent struggles (unmeasured)
 - notes/items/arxiv-org-abs-2604-07494.md: Triage proposes routing each software task to a model tier by a precomputed code-health score, the worst touched file deciding, erring toward the expensive tier (proposal, no results)
 - notes/items/gh-aaif-goose-goose.md: goose's lead/worker cascade let a strong model plan the first turns, a cheaper one execute, and the strong one return after repeated failures; it was removed about eight months later with no stated reason or measured win
+- notes/items/arxiv-org-abs-2606-22902.md: the authors frame routers as failing from missing information, not weak reasoning, and feed the deciding model per-dimension pass rates from a probing set, information beyond the task text for choosing per task (framing claim)
 
 ## History
 - 2026-11-16 b16: created from Snell et al. on test-time compute; no idea covered choosing a compute strategy per task
@@ -40,3 +41,4 @@ The best way to spend extra inference compute (parallel samples, search against 
 - 2026-11-17 b75: refined with goose; statement unchanged
 - 2026-11-17 b79: fix-structure-predicted-task-success (evidence+) attached from the issue-resolution difficulty paper; statement unchanged
 - 2026-11-17 b81: regret-against-per-task-oracle (technique) and router-beat-fixed-model-in-distribution (evidence+) attached from the Agent-as-a-Router paper; statement unchanged
+- 2026-11-17 f-b81: refined with Agent-as-a-Router (verifier b81, log 12301); router-gained-from-past-pass-rates (evidence+) and single-strong-model-beat-router (evidence-) moved here from route-on-early-turn-evidence (logs 12302, 12305); statement unchanged

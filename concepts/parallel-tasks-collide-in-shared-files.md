@@ -42,7 +42,6 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/arxiv-org-abs-2610-07261.md: NP-Bench: parallel agents each pass their own tests yet the merge is broken, so coordination is graded on the real integrated merge, never on each agent's report
 - notes/items/gh-wedow-ticket.md: field edits run read, sed into a temp file, then move over the original with no locking, so parallel agents can overwrite each other's edits; needs one writer per file or per-run folders (inferred, the case to avoid)
 - notes/items/gh-ataraxy-labs-weave.md: advisory claims stored per git worktree are invisible to agents in other worktrees, so they cannot coordinate them; a check of a task's files against open tasks when it is briefed is cheaper (the case to avoid, inferred)
-- notes/items/gh-ataraxy-labs-weave.md: replaying five refused merges against the tool's rules, two were overlapping work on the same change that no merge tool should settle (read, not run)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -87,3 +86,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-17 b81: guarded-writes-to-shared-git-store and swarm-folder-file-protocol (technique) attached from the Agent Memory Repo spec; statement unchanged
 - 2026-11-17 b82: refined with the weave repo study (per-worktree claims); statement unchanged
 - 2026-11-17 b82: refined with the weave repo study (overlapping work); entity-level-merge, list-inserts-conflict-unless-set and replay-refusals-against-landed (technique) attached; statement unchanged
+- 2026-11-17 f-b82: weave replay line moved to the consumption layer (verifier b82, log 12511): the five refused merges are a project's own land records; statement unchanged

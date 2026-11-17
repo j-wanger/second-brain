@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b79, log 12168: a null on 10 requirements with one model rater cannot tell a poor rater from no effect and compares no divergence method"
 name: Model-rated requirement ambiguity did not predict oracle accuracy
 kind: finding
 attached_to:
@@ -11,3 +13,4 @@ A model's 1-5 ratings of each requirement's ambiguity and technicality showed no
 
 ## History
 - 2026-11-17 b79: created from the business-requirements oracle pilot
+- 2026-11-17 f-b79: dropped (verifier b79, log 12168: a null on 10 requirements with one model rater cannot tell a poor rater from no effect and compares no divergence method)

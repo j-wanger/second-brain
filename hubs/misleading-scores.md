@@ -8,6 +8,7 @@ When a single reported score is taken at face value, it overstates the system (l
 
 ## Ideas
 - agents-add-more-test-doubles
+- agents-skip-test-cleanup
 - anchor-subset-predicts-full-eval
 - benchmark-contamination
 - bound-eval-sandbox-by-information

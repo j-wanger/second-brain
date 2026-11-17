@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b81, log 12404: building each agent's memory once per context in a benchmark loop is eval-harness cost amortization, not precompute-before-the-question"
 name: Build memory once per context, then ask all its questions
 kind: technique
 attached_to:
@@ -11,3 +13,4 @@ Build each agent's memory from a long context once, then ask all of that context
 
 ## History
 - 2026-11-17 b81: created from the MemoryAgentBench repo
+- 2026-11-17 f-b81: dropped (verifier b81, log 12404: building each agent's memory once per context in a benchmark loop is eval-harness cost amortization, not precompute-before-the-question)

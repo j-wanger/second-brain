@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b82, log 12453: LLM-labelled stated purposes from differing populations are not evidence that agents build their own state instead of workspace helpers"
 name: Agents rarely stated duplication removal or reuse as a refactoring purpose
 kind: finding
 attached_to:
@@ -11,3 +13,4 @@ Agents' stated refactoring purposes were duplication removal 1.1% and reuse 4.6%
 
 ## History
 - 2026-11-17 b82: created from the agentic refactoring study (arXiv 2511.04824 v2)
+- 2026-11-17 f-b82: dropped (verifier b82, log 12453: LLM-labelled stated purposes from differing populations are not evidence that agents build their own state instead of workspace helpers)

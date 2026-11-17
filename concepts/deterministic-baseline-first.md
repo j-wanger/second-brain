@@ -39,7 +39,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/epho-io-blog-code-review-agent-in-ci.md: do not make a model review a CI pass/fail leg: a same-commit rerun gives a different review, not a flake signal, and a vendor timeout turns main red (unmeasured)
 - notes/items/gh-automazeio-ccpm.md: CCPM's script-first rule answers status, next, blocked and standup with bash over task frontmatter, not the model (unmeasured; two of the scripts read as wrong)
 - notes/items/arxiv-org-abs-2607-09996.md: since model judges' error-type labels are mostly wrong and biased toward reasoning, feed a grader or reflective optimizer deterministic per-item outcomes, not a judge's causal story (the note's inference)
-- notes/items/gh-bubbleptr-awesome-pi.md: a cluster of pi packages puts a small judge model on every tool call, the ecosystem trend in late 2026, with no deterministic baseline shown (the case to avoid, unmeasured)
+- notes/items/gh-bubbleptr-awesome-pi.md: a cluster of pi packages puts a small judge model on every tool call, the ecosystem trend in late 2026; known only from README descriptions, the packages were not opened (the case to avoid, unmeasured)
 - notes/items/gh-bubbleptr-awesome-pi.md: live LSP, lint and type-check feedback after edits is listed as a deterministic feedback source, a cheap baseline arm before paying for a separate tester agent (inferred, unmeasured)
 
 ## History
@@ -185,3 +185,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b81: refined with the Awesome Pi index (two lines); statement unchanged
 - 2026-11-17 b81: deterministic-copy-task-scoring (technique) attached from Chroma's context-rot repo; statement unchanged
 - 2026-11-17 b81: normalized-max-over-gold-scoring (technique) attached from the MemoryAgentBench repo; statement unchanged
+- 2026-11-17 f-b81: awesome-pi line no longer asserts an absent baseline (verifier b81, log 12391): the packages were known only from README descriptions; statement unchanged

@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b79, log 12106: the drop is confounded with complexity and the note gives no leaked-versus-decontaminated comparison, so it does not support benchmark-contamination; kept as an Implementations line there"
 name: Test generation scored far lower on complex, decontaminated functions
 kind: finding
 attached_to:
@@ -11,3 +13,4 @@ On high-complexity functions filtered for leaked tests, 12 open models scored Pa
 
 ## History
 - 2026-11-17 b79: created from the ULT benchmark paper
+- 2026-11-17 f-b79: dropped (verifier b79, log 12106: the drop is confounded with complexity and the note gives no leaked-versus-decontaminated comparison, so it does not support benchmark-contamination; kept as an Implementations line there)
