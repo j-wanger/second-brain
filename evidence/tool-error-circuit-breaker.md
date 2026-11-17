@@ -8,6 +8,8 @@ In the harness, stop issuing a tool call after 3 consecutive errors from one too
 
 ## Sources
 - notes/items/arxiv-org-abs-2608-02464.md: derail/experiments/demo.py; unmeasured
+- notes/items/gh-anthropics-claude-code-issues-100595.md: users proposed a circuit breaker on repeated no-op Bash calls after a stuck subagent polled with thousands of identical calls
 
 ## History
 - 2026-11-16 b33: created from Real-Time Detection and Repair of LLM Agent Failures
+- 2026-11-16 b65: Sources line from the Claude Code subagent background-stall issue

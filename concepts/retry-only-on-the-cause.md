@@ -39,6 +39,8 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: each extra retry attempt raises the chance a real intermittent bug passes (stated, unmeasured)
 - notes/items/arxiv-org-abs-2409-05001.md: a repair loop that repeats the same code or error is stuck on a wrong plan, so it switches plan instead of patching again
 - notes/items/arxiv-org-abs-2609-30725.md: a hard never-re-run-an-unchanged-test rule is wrong where a same-code re-run carries signal, such as flaky or timed-out checks; the paper's tasks were mostly deterministic (unmeasured)
+- notes/items/arxiv-org-abs-2302-10594.md: using a test's flake history to dismiss its next failure hides regressions, since 38.3% of fault-revealing tests also flaked elsewhere; history-based ignore lists are the paper's central negative result (the case to avoid)
+- notes/items/docs-mergify-com-merge-queue-two-step.md: letting a later passing batch stand in for an earlier failed one it was built on merges past a failure that may be real (the case to avoid)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -125,3 +127,5 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b52: refined with the cost-inefficient behaviours paper; save-test-output-rerun-on-change (technique) attached; statement unchanged
 - 2026-11-16 f-b47: overlaps relation to the new idea isolate-the-retry (verifier b47, log 6929); statement unchanged
 - 2026-11-16 f-b48: Playwright extra-retry line: bound: label removed (verifier b48, log 7211): it supports the idea; statement unchanged
+- 2026-11-16 b65: refined with the arXiv version of the Chromium flaky-versus-fault study; statement unchanged
+- 2026-11-16 b65: refined with Mergify's two-step CI docs; statement unchanged

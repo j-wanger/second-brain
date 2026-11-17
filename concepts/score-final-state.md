@@ -7,6 +7,7 @@ hubs:
   - {hub: misleading-scores, role: primary}
 relations:
   - {to: grade-by-world-evidence, type: supports, why: "the world's end state is what the user gets"}
+  - {to: count-only-held-work, type: overlaps, why: "shared: credit only what still holds later; differs: that one also requires an evaluator the agents cannot edit"}
 ---
 In a multi-turn run, judge what holds at the end. Crediting a check that passed in any turn rewards work that was right once and later broken.
 
@@ -32,3 +33,4 @@ In a multi-turn run, judge what holds at the end. Crediting a check that passed 
 - 2026-11-16 b52: accepted-witnesses-become-regression-suite and regression-replay-kept-features attached from Gungnir; statement unchanged
 - 2026-11-16 b52: evidence attached from BOBA; statement unchanged
 - 2026-11-16 b54: good-edits-overwritten attached from TRAJEVAL; statement unchanged
+- 2026-11-16 b65: overlaps relation to the new idea count-only-held-work; statement unchanged

@@ -8,6 +8,8 @@ Raw single-call code review, 50 PRs: one model at low, default and xhigh effort 
 
 ## Sources
 - notes/items/gh-ironbee-ai-code-review-benchmarks.md: reports/full-r123; cost per PR $0.28, $0.32, $0.48, median time 11 s, 28 s, 101 s; public PRs possibly in training data, incomplete goldens, and a tool-using reviewer may respond to effort differently (inferred)
+- conflicts with: cheap-reviewer-tier-below-self-review
 
 ## History
 - 2026-11-16 b37: created from the raw LLM code review benchmark
+- 2026-11-16 b65: conflicts-with line to cheap-reviewer-tier-below-self-review (a smaller reviewer did as well here, worse there)

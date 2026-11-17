@@ -39,6 +39,8 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/arxiv-org-abs-2411-07091.md: RevMate study argues for an acted-on rate per reviewer finding rather than a count of findings
 - notes/items/gh-anthropics-claude-code-security-review.md: a model security-review action treats alert fatigue, not detection, as the problem: most of its code cuts plausible but low-value findings (unmeasured)
 - notes/items/gh-kunchenguid-no-mistakes.md: no-mistakes' review prompt requires each finding to give a concrete sequence in intended usage, not a hypothetical path (unmeasured)
+- notes/items/code-claude-com-docs-en-monitoring-usage.md: a deny-only guard shows no prompt, so telemetry never records a human override of it; counting overrides needs the transcript (inferred)
+- notes/items/code-claude-com-docs-en-monitoring-usage.md: hook telemetry names the matcher, not the command, so it cannot say which of several hooks refused; a per-check count needs the guard's own record (the case to avoid)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -103,3 +105,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b58: refined with the testsmells.org catalogue; statement unchanged
 - 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
 - 2026-11-16 b60: refined with slopcheck-deslop; statement unchanged
+- 2026-11-16 b65: refined with Claude Code's monitoring docs (two lines); guard-log-record-shape (technique) attached; statement unchanged

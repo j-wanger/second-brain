@@ -8,6 +8,8 @@ A wait on an agent returns a timeout as a normal result (success status, timed o
 
 ## Sources
 - notes/items/gh-ark0n-codeman.md: waits clamped to 600 s; read, not run
+- notes/items/gh-anthropics-claude-code-issues-100595.md: a bounded foreground wait re-armed as needed, timeout 590 around an until-check sleep loop, instead of backgrounding the wait
 
 ## History
 - 2026-11-16 b36: created from Codeman
+- 2026-11-16 b65: Sources line from the Claude Code subagent background-stall issue

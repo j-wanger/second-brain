@@ -14,6 +14,7 @@ Applied to repeats: holding a noise source fixed across runs, such as one data s
 - notes/items/arxiv-org-abs-2103-03098.md: Bouthillier et al., Eq. 7: a fixed source gives estimator variance a floor of rho times the per-run variance; randomizing more sources lowers rho
 - notes/items/arxiv-org-abs-2103-03098.md: re-run the baseline each round beside the variants instead of reusing its cached results (the note's inference, unmeasured)
 - notes/items/arxiv-org-abs-2408-02442.md: a result measured under one prompt wording is one draw; test a winner under at least two wordings before promoting it (the note's inference)
+- notes/items/arxiv-org-abs-2603-25764.md: per-task outcomes are bimodal, so more distinct tasks buy more statistical power than more repeats of the same tasks (inferred)
 
 ## History
 - 2026-11-16 b25: created from Accounting for Variance in ML Benchmarks as a child of small-gaps-need-intervals (adds: repeats help only when the noise sources vary across them); cheap-estimator-near-full and fresh-seed-per-pair attached
@@ -21,3 +22,4 @@ Applied to repeats: holding a noise source fixed across runs, such as one data s
 - 2026-11-16 b32: refined with "Let Me Speak Freely?"; wording-moved-scores-more-than-format (evidence+) attached; statement unchanged
 - 2026-11-16 b39: flake-independence-model-overshot (evidence+) attached from the flaky-test cost case study; statement unchanged
 - 2026-11-16 b43: evidence attached from Lam et al. 2020 (flaky-test reruns); statement unchanged
+- 2026-11-16 b65: refined with the silent semantic failures preprint; statement unchanged
