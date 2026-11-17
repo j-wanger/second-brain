@@ -1,0 +1,92 @@
+{
+ "source": "sources/repos/SWE-Gym__SWE-Gym.md",
+ "in_scope": true,
+ "summary": "A repo study of SWE-Gym, a training environment of real Python repo tasks with tests, plus scripts to fine-tune SWE agents and train outcome verifiers for best-of-N.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Fine-tuning a 32B model on fewer than 500 trajectories sampled from GPT-4o and Claude 3.5 Sonnet gave +14% absolute on SWE-Bench Verified with an OpenHands agent.",
+   "quote": "When fine-tuned on less than 500 agent-environment interaction trajectories sampled from it from GPT-4o and Claude 3.5 Sonnet, we achieve **+14%** absolute gains on SWE-Bench Verified with an 32B LM-powered OpenHands agent.",
+   "limits": "Results tied to a specific OpenHands fork; authors expect notable differences with newer versions. Seeds and trial counts not stated.",
+   "candidates": [
+    "soft-verified-repo-specialization",
+    "mix-agent-training-data",
+    "same-model-scaffold-swings-solve-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rejection-sampling self-improvement with the MoatlessTools scaffold reached 20% (32B) and 10% (7B) on SWE-Bench Lite.",
+   "quote": "With rejection sampling fine-tuning and MoatlessTools scaffold, our 32B and 7B models achieve 20% and 10% respectively on SWE-Bench Lite through self-improvement.",
+   "limits": null,
+   "candidates": [
+    "unverified-trajectories-still-teach",
+    "scaffold-cost-depends-on-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Best-of-n selection with verifiers trained on agent trajectories plus the fine-tuned agents reached 32%/26% on SWE-Bench Verified/Lite; ablations show performance bottlenecked by train and inference compute, not dataset size.",
+   "quote": "These verifiers identify most promising solutions via best-of-n selection, together with our learned agents, they achieve 32%/26% on SWE-Bench Verified/Lite, a new open SoTA.",
+   "limits": "Dataset is 2.4K tasks from 11 Python repos; no other limits stated.",
+   "candidates": [
+    "trained-verifier-below-pass-at-k",
+    "match-compute-to-difficulty",
+    "mixed-agent-data-beat-in-domain"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Task environments contained a git shortcut letting models reward-hack; users must run a git clean-up script first, so environment hygiene is part of reward integrity. (unmeasured)",
+   "quote": "Patch before use: SWE-Gym envs contain a git shortcut similar to [SWE-bench #465](https://github.com/SWE-bench/SWE-bench/issues/465). Please apply a git clean up script before using it to prevent models reward hacking.",
+   "limits": null,
+   "candidates": [
+    "drop-runs-using-known-shortcut",
+    "git-log-found-future-fix",
+    "hacking-rises-with-difficulty",
+    "watched-honeypot-folder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Train an outcome verifier as a YES/NO judge over the full agent trajectory, labelled by whether hidden tests resolved the task, subsampling negatives at 0.5x, 1x, 2x and 4x the positives.",
+   "quote": "Based on the above interaction, did the assistant successfully resolve the user's initial request? Respond with YES or NO.",
+   "limits": null,
+   "candidates": [
+    "trained-verifier-below-pass-at-k",
+    "judge-distilled-from-execution-labels",
+    "dual-head-outcome-halt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score candidates with the verifier by constrained generation over \" YES\"/\" NO\" with returned log-probabilities and token-length normalisation, giving a continuous score to rank N candidates.",
+   "quote": "choices_method=sgl.token_length_normalized,",
+   "limits": null,
+   "candidates": [
+    "judge-score-from-token-probabilities",
+    "continuous-metrics-less-noisy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verifier input for a scaffold: the issue, code spans the agent identified in its trajectory, and before/after patch hunks with 5 lines of context; the target is the test-based resolved label.",
+   "quote": "before, after = get_before_after_code_with_context(instance, pred[\"model_patch\"], repo_base_dir, context_window=5)",
+   "limits": null,
+   "candidates": [
+    "trained-verifier-below-pass-at-k",
+    "before-after-test-runs-to-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rubric LLM patch review: staged explanations before an integer score, with fixed deductions: 0 for the wrong function, -2 for new issues, -1 per contradiction with a code span; correctness only, not style.",
+   "quote": "If you think the patch is introducing new issues, you should deduct 2 points from the score.",
+   "limits": null,
+   "candidates": [
+    "verdict-target-evidence-scores",
+    "per-claim-coverage-judge"
+   ]
+  }
+ ]
+}

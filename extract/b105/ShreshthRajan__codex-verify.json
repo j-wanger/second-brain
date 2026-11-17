@@ -1,0 +1,55 @@
+{
+ "source": "sources/repos/ShreshthRajan__codex-verify.md",
+ "in_scope": true,
+ "summary": "Repo study of codex-verify, a static multi-analyzer verifier for LLM-generated Python code whose own ablation undercuts its multi-agent headline.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A static four-analyzer verifier on 99 curated samples scored 68.7% accuracy, 76.1% TPR and 50.0% FPR, versus 8.6% FPR for a test-execution baseline on a different dataset.",
+   "quote": "| FPR (false alarms) | 50.0% | Higher than Meta (8.6%), static vs dynamic tradeoff |",
+   "limits": "n=99 curated samples, 70/99 Claude-generated not manually verified; CI ±9.1%; Python only; baselines from different datasets.",
+   "candidates": [
+    "execution-beat-static-verifier-on-compiled-code",
+    "peeking-raised-false-positives",
+    "solver-refinement-trades-error-types",
+    "lsp-gain-tracks-grep-false-positives"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The ablation contradicts the multi-agent headline: on 29 samples the correctness analyzer alone scored 75.9%, all four 72.4%, the best pair 79.3%; the +39.7pp gain is an average over configurations by count.",
+   "quote": "| 6 | Full-All4 | C+S+P+St | 72.4% | 75.0% | 40.0% | 60.0% |",
+   "limits": "29 samples per configuration; single deterministic run; per-count averages include configurations without the correctness analyzer (17.2-24.1%); not stated as a limit by the source.",
+   "candidates": [
+    "real-test-feedback-beat-generated-tests",
+    "no-best-description-part-set",
+    "leave-one-out-from-champion",
+    "harness-component-gains-not-additive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Aggregate analyzer verdicts by fixed weights (security 0.45, correctness 0.35, performance 0.15, style 0.05) and raise a critical issue when listed issue types co-occur, such as SQL injection plus hardcoded secret.",
+   "quote": "('sql_injection', 'hardcoded_secret'): 3.0, # DB + credentials",
+   "limits": null,
+   "candidates": [
+    "reviewer-prompt-confidence-floor",
+    "ai-commits-net-issue-balance",
+    "ai-commits-introduced-issues",
+    "footprint-misreads-crafted-edits"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 300 Claude Sonnet 4.5 SWE-bench patches the static verifier passed only 2.0% (72.0% FAIL, 23.0% WARNING), with no ground truth to judge those verdicts.",
+   "quote": "- **PASS**: 6 samples (2.0%)",
+   "limits": "No ground truth; 9 samples (3.0%) errored; authors treat it as an ecological check, not quantitative validation.",
+   "candidates": [
+    "debloaters-cut-needed-or-kept-bloat",
+    "location-rubric-penalised-reference",
+    "label-free-playbook-gains-vanished",
+    "render-document-and-truth-from-one-list"
+   ]
+  }
+ ]
+}

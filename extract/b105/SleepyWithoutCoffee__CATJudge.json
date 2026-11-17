@@ -1,0 +1,67 @@
+{
+ "source": "sources/repos/SleepyWithoutCoffee__CATJudge.md",
+ "in_scope": true,
+ "summary": "Repo study of CATJudge, an agent-as-judge toolkit that explores running web apps via Playwright, reports bugs with a binary verdict and optionally reproduces them; no numbers.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Second-pass bug verification: tear down the session, start a fresh one, and give a separate agent only the bug report to reproduce each bug and mark it confirmed or rejected.",
+   "quote": "\"\"\"Teardown current session, setup fresh env, and run a confirm agent.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "replay-reported-bug-to-confirm",
+    "fresh-session-from-gathered-file",
+    "same-session-second-review-worst",
+    "opt-in-diff-overlay-restart"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attach a fresh screenshot to every tool result automatically, with an option to strip all but the latest image from history after each turn.",
+   "quote": "A screenshot is automatically captured every turn. You do NOT need to write any screenshot logic yourself.",
+   "limits": null,
+   "candidates": [
+    "debug-from-runtime-facts",
+    "offline-dependency-closure",
+    "carry-forward-hidden-grading",
+    "post-action-state-on-request"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Snapshot agent state before each iteration; on an LLM read timeout restore the conversation to the snapshot and retry, up to 5 times.",
+   "quote": "self.readtimeout_cnt = {\"current\": 0, \"limit\": 5}",
+   "limits": null,
+   "candidates": [
+    "snapshot-before-destructive-action",
+    "roll-back-to-best-snapshot",
+    "diff-persistent-state",
+    "idle-timeout-from-median-cycle"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Judge rubric in the prompt: judge actual behaviour over documentation conformance, cap severity of bugs users cannot perceive, retry an action up to 2 more times before calling it a bug, strictly binary verdict.",
+   "quote": "* **Retry** — If an action fails, retry up to 2 more times before concluding it's a bug.",
+   "limits": null,
+   "candidates": [
+    "bounded-judge-retry-then-raise",
+    "verdict-target-evidence-scores",
+    "graded-verdicts-when-judge-is-reward",
+    "verdict-with-user-answer-label"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The judge's reference specification is itself agent-generated from the source code, with an instruction to base every claim on actual code.",
+   "quote": "Base every claim on the ACTUAL CODE you see under ``/workspace/src/``. Do not invent features that aren't implemented.",
+   "limits": null,
+   "candidates": [
+    "qa-agent-judges-by-effects",
+    "recompute-report-numbers-from-data",
+    "check-edit-boundary-on-real-diff",
+    "scope-decided-by-base"
+   ]
+  }
+ ]
+}

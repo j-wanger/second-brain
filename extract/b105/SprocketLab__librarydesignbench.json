@@ -1,0 +1,133 @@
+{
+ "source": "sources/repos/SprocketLab__librarydesignbench.md",
+ "in_scope": true,
+ "summary": "A repo study of LibraryDesignBench, a runner where an author agent designs a library and fresh implementor agents solve 242 problems with it; no results are published in the repo.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge an agent-built artifact such as a library by how well other fresh agents can build with it, against a no-library floor and a production-library comparator, not by inspecting it.",
+   "quote": "An authored library helps when its score beats the floor; it is competitive when it approaches the existing library. Compare like with like: same implementor, same problems.",
+   "limits": null,
+   "candidates": [
+    "fresh-consumer-tests-library",
+    "fresh-consumer-design-small-gain",
+    "library-arms-differed-in-simplicity",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Trial score is pass_rate squared times the mean of four static-metric ratios (reference over actual), each capped at 1.0, so passing dominates and only code no longer than the reference earns full simplicity.",
+   "quote": "| `score` (= `reward`) | `pass_rate^2 x` mean of the four ratios each capped at 1.0; range 0..1 | higher |",
+   "limits": null,
+   "candidates": [
+    "simplicity-gamed-without-correctness",
+    "library-arms-differed-in-simplicity",
+    "reuse-prompt-raised-simplicity"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On resume, classify each trial slot: verifier failures regrade the saved workspace without rerunning the agent; timeouts with no model turn or a stalled network rerun; cost or turn-limit stops count as fair finished outcomes.",
+   "quote": "`rerun` is everything else, including a timeout that took no model turn or",
+   "limits": null,
+   "candidates": [
+    "regrade-without-rerunning-agent",
+    "named-infra-failure-classes",
+    "regrade-from-recorded-artifacts",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A watchdog reads the agent log every 300 seconds and aborts with a retryable error when the last 10 lines show only network waiting, instead of idling until the agent timeout.",
+   "quote": "only visible in the log it streams. Polling that log lets the trial",
+   "limits": null,
+   "candidates": [
+    "stall-watchdog-killed-or-hung",
+    "per-test-hang-watchdog",
+    "recovery-by-stall-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry only infrastructure and provider errors (rate limit, overload, 5xx, connection, stall), at most 3 retries with waits of 60s, 120s, 240s sized to outlast rate-limit windows; other exceptions are not retried.",
+   "quote": "# Waits outlast a provider's rate-limit window: 60s, 120s, 240s.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "count-infra-failures-apart",
+    "bounded-jittered-retry",
+    "retry-budget-not-a-time-bound"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prevent condition contamination across eval arms: mount the authored library read-only, and fail a healthcheck if any comparator production library is importable in non-comparator arms.",
+   "quote": "print('comparator leakage: '+', '.join(found), file=sys.stderr) if found else None; ",
+   "limits": null,
+   "candidates": [
+    "soft-isolation-leaked-source",
+    "host-canary-outside-mounts",
+    "freeze-memory-before-scoring",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reprice agent cost from retained token counts at list prices (uncached input, output, cache read) so provider discounts and promotions do not skew cross-arm comparisons; keep the reported cost alongside.",
+   "quote": "# List prices only: standardization exists to take provider discounts and",
+   "limits": null,
+   "candidates": [
+    "log-tokens-not-dollars",
+    "cost-beside-accuracy",
+    "client-dropped-reasoning-tokens-from-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute the benchmark score as a stratified mean with each task a fixed stratum and each library run a replicate, tasks weighted equally; its interval covers reruns of this fixed benchmark only, not new tasks.",
+   "quote": "`stratified_mean` owns the benchmark score estimator. It treats a task as a",
+   "limits": null,
+   "candidates": [
+    "stratified-bootstrap-over-runs",
+    "proposer-reads-score-intervals",
+    "subset-stratified-by-past-outcome"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Design library APIs for agent consumers rather than humans: one call per intent, defaults matching the common case, edge cases handled inside the call, and dense examples over prose.",
+   "quote": "Dense examples over prose. A model finds the example nearest its task and copies it; it reads reference docs only when no example fits.",
+   "limits": "Prompt guidance only; unmeasured in the repo.",
+   "candidates": [
+    "tool-interface-is-context",
+    "consolidate-tools-by-task",
+    "few-canonical-examples-over-edge-rules"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Validate a library during design by handing fresh subagents only the task text and README, with no design memory, and fixing the library wherever their program is longer, guesses a name wrong, or needs reference docs (unmeasured).",
+   "quote": "Where its program is longer than the sketch, guesses a name wrong, or has to read reference docs, fix the library, then ask again.",
+   "limits": null,
+   "candidates": [
+    "fresh-consumer-tests-library",
+    "fresh-consumer-design-small-gain",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The no-library baseline arm necessarily uses a different prompt from the library arms, and the docs say to report that confound alongside scores (unmeasured).",
+   "quote": "This necessary prompt difference should be reported alongside scores.",
+   "limits": null,
+   "candidates": [
+    "feature-off-and-outside-baseline-arms",
+    "absent-everything-control",
+    "length-matched-placebo-text"
+   ]
+  }
+ ],
+ "none_reason": null
+}

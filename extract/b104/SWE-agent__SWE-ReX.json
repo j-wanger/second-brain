@@ -1,0 +1,81 @@
+{
+ "source": "sources/repos/SWE-agent__SWE-ReX.md",
+ "in_scope": true,
+ "summary": "A repo study of SWE-ReX, the sandboxed shell-execution layer behind SWE-agent driving persistent bash sessions locally or in remote containers via one Runtime interface.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Separate agent logic from the execution environment behind one runtime interface, so local and remote sandboxes swap without agent code changes. (unmeasured)",
+   "quote": "Whether commands are executed locally or remotely in Docker containers, AWS remote machines, Modal, or something else, your agent code remains the same.",
+   "limits": null,
+   "candidates": [
+    "provision-sandbox-on-demand",
+    "backend-conformance-suite",
+    "runtime-neutral-guard-core"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Persistent agent shell driven via pexpect with a sentinel PS1; after each command the exit code is echoed between unique start/end markers and parsed by regex.",
+   "quote": "self.shell.sendline(f\"\\necho {_exit_code_prefix}$?{_exit_code_suffix}\")",
+   "limits": null,
+   "candidates": [
+    "marker-based-command-completion",
+    "exit-marker-regex-misreads"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Syntax-check agent-issued bash with `bash -n` before running it; a failure raises an error carrying bash's stderr instead of hanging the session.",
+   "quote": "cmd = f\"/usr/bin/env bash -n << '{_unique_string}'\\n{command}\\n{_unique_string}\"",
+   "limits": null,
+   "candidates": [
+    "reject-edit-raising-parse-errors",
+    "requery-malformed-action-drop-turn"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split multi-line agent commands with a bash parser and join them with `;` so one prompt returns; if parsing fails, append a unique terminator string and wait for it.",
+   "quote": "# because we get multiple PS1s back to back. Instead we just join them with ;",
+   "limits": null,
+   "candidates": [
+    "single-line-agent-prompts",
+    "check-command-per-subcommand"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Drive interactive programs (gdb, ipython) with caller-supplied expect strings and skip exit-code checks; interrupt stuck commands with retried SIGINT, then Ctrl-Z and `kill -9 %1`.",
+   "quote": "# Fall back to putting job to background and killing it there:",
+   "limits": null,
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "bound-every-child-wait",
+    "kill-escalating-timeouts-and-slots"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Remote sandbox calls retry with exponential backoff plus jitter capped at 5 s, each carrying a request ID as idempotency key; the server replays the cached last response so a retried command is not re-run.",
+   "quote": "headers[\"X-Request-ID\"] = request_id  # idempotency key for the request",
+   "limits": "Server notes idempotency is not guaranteed with multiple concurrent clients.",
+   "candidates": [
+    "request-id-idempotent-retry",
+    "idempotency-key-replays-or-conflicts",
+    "retry-only-unsent-requests",
+    "retry-budget-not-a-time-bound"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Serialize sandbox-side exceptions (class, message, traceback) and re-raise the same class on the agent side, so agent code catches identical errors locally and remotely.",
+   "quote": "\"\"\"We catch exceptions that are thrown by the runtime, serialize them to JSON and",
+   "limits": null,
+   "candidates": [
+    "tool-error-shows-correct-input",
+    "closed-exit-status-set"
+   ]
+  }
+ ]
+}

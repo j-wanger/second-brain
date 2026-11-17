@@ -1,0 +1,62 @@
+{
+ "source": "sources/repos/SKYLENAGE-AI__SWE-CI.md",
+ "in_scope": true,
+ "summary": "A repo study of SWE-CI, a benchmark scoring coding agents on maintaining a codebase across many iterations with an architect/programmer agent loop.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge coding agents on whether correctness is sustained across a sequence of changes, not on one-shot fixes, because good maintenance also lowers the cost of staying correct later.",
+   "quote": "The core insight behind SWE-CI is that **good maintenance not only ensures the functional correctness of the current code, but also minimizes the difficulty of keeping the code functionally correct in the future.**",
+   "limits": null,
+   "candidates": [
+    "fix-rounds-breed-next-findings",
+    "agents-missed-unnamed-defects",
+    "self-test-quality-rose-over-iterations",
+    "erosion-rose-in-most-trajectories"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-role loop: an architect agent turns failing test reports into 1 to 5 prioritized small-step requirements; a programmer implements them; the harness reruns tests, up to 20 epochs or until the gap is 0.",
+   "quote": "Follow the principle of small-step iterations and consider the programmer's workload; do not attempt to fix too many failed tests or propose too many requirements at once.",
+   "limits": null,
+   "candidates": [
+    "failing-tests-to-prioritized-requirements",
+    "requirement-coverage-patch-audit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agents are forbidden to run tests; only the harness verifies in a fresh container, and an epoch whose test run yields no report is recorded as invalid (gap -1) rather than trusted.",
+   "quote": "You are strictly PROHIBITED from actively executing pytest, unittest, or any other test commands or scripts. Verification work is completed by an external system; you do not need to consider it.",
+   "limits": null,
+   "candidates": [
+    "grade-replayed-tool-log",
+    "classify-repeats-before-comparing",
+    "refuse-pass-without-run-evidence",
+    "test-hook-faked-perfect-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In requirement-driven mode the tests folder is removed from the programmer's container, so the architect must write a self-contained spec with no test references and the programmer cannot overfit or edit tests.",
+   "quote": "The programmer's workspace contains NO test files. You MUST NOT mention, reference, or imply the existence of any tests, test paths, nodeids, or test frameworks in the requirement document.",
+   "limits": null,
+   "candidates": [
+    "failing-tests-to-prioritized-requirements",
+    "hidden-body-placeholders",
+    "test-writing-injector-gamed-reward"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Average Normalized Change scores each iteration: gains normalized by the gap to the reference pass count, regressions by the initial pass count, and early-ending runs padded with their last value.",
+   "quote": "fill_value = evo_seq[-1] if actual_len > 0 else init_pass",
+   "limits": null,
+   "candidates": [
+    "paper-gamma-score-code-plain-mean",
+    "record-first-pass-checkpoint"
+   ]
+  }
+ ]
+}

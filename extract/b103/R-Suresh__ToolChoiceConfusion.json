@@ -1,0 +1,67 @@
+{
+ "source": "sources/repos/R-Suresh__ToolChoiceConfusion.md",
+ "in_scope": true,
+ "summary": "Reproducibility package for a paper on tool choice confusion: how the tools an agent is shown per step affect wrong-tool calls, premature risky actions and tokens, on a synthetic 102-task, 100-tool mock benchmark.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A bigger tool menu can lower agent reliability: plausible but causally unnecessary tools draw wrong-tool calls and premature actions and cost tokens, so expose only the tools the current state needs.",
+   "quote": "exposing a model to a larger tool menu can reduce reliability by increasing wrong-tool calls, premature actions, and token cost.",
+   "limits": null,
+   "candidates": [
+    "expose-next-tool-on-contract-path",
+    "server-instructions-from-live-tools",
+    "browser-tool-raised-cost-not-reliability",
+    "state-gated-agent-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Causal minimal tool filtering: each tool declares requires/produces state keys; a BFS over known state finds the shortest tool path to the goal keys, and only the first tool on that path is exposed each step.",
+   "quote": "path = find_minimal_causal_path(tools, state, goal_state)",
+   "limits": null,
+   "candidates": [
+    "expose-next-tool-on-contract-path",
+    "causal-one-tool-filter-on-oracle-goal",
+    "fixed-step-compaction-rarely-fired",
+    "retrieved-tools-beat-all-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Premature-action metric: a call counts as premature when its action type is write, delete or send and its required inputs are not yet in the state before the call.",
+   "quote": "risky_actions = {\"write\", \"delete\", \"send\"}",
+   "limits": null,
+   "candidates": [
+    "register-waiter-before-send",
+    "destructive-call-inside-the-guard",
+    "unequal-arms-broke-sequential-error-rate",
+    "intended-test-plan-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 408 task runs, exposing all 100 tools gave 0.83 success, 1.25 wrong-tool calls and 24569.38 tokens per task; CMTF (1.00 tool per step) gave 0.99 success, 0.01 wrong, 2404.97 tokens; keyword top-5 gave 0.61.",
+   "quote": "all_tools & 0.83 & 1.25 & 0.03 & 100.00 & 24569.38 \\\\",
+   "limits": "102 synthetic tasks x 4 models, one run each at temperature 0.0, mock tool outputs, max 6 steps; 52 of the 100 tools are templated distractors; CMTF uses hand-declared requires/produces graphs matching gold chains, close to an oracle",
+   "candidates": [
+    "causal-one-tool-filter-on-oracle-goal",
+    "tool-exposure-timing",
+    "retrieved-tools-beat-all-tools",
+    "verifier-runs-gave-no-verdict"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Keyword tool retrieval did not help per model: claude-3-5-haiku succeeded 0.4803921568627451 with all tools, 0.37254901960784315 with keyword top-5, 0.9411764705882353 with CMTF; claude-sonnet-4 fell from 1.0 to 0.5882352941176471 with keyword top-5.",
+   "quote": "us.anthropic.claude-3-5-haiku-20241022-v1:0,keyword_top_5,102,0.37254901960784315,3.3627450980392157,0.0,5.0,4228.813725490196,4.46078431372549",
+   "limits": "102 tasks per model-method, one run each, temperature 0.0, synthetic mock environment; a dropped gold tool cannot be called at all; CMTF is oracle-like",
+   "candidates": [
+    "causal-one-tool-filter-on-oracle-goal",
+    "one-offered-tool-answered-in-text",
+    "instruction-following-falls-past-250",
+    "tool-exposure-timing"
+   ]
+  }
+ ]
+}

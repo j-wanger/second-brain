@@ -1,0 +1,124 @@
+{
+ "source": "sources/repos/TianyuCodings__S1-Arena.md",
+ "in_scope": true,
+ "summary": "Repo study of S1-Arena, a benchmark of discrete decisions (routing, tool choice, memory write, context pruning, step judgments) that scores fast decision models and LLMs on probability-distribution outputs with accuracy, Brier, latency and cost.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Many agent sub-decisions (next tool, did the agent finish, is this phishing) are discrete choices; pose them as typed questions answered with probability distributions so cheap fast models and LLMs can be compared on accuracy and calibration.",
+   "quote": "the agent finish the task. S1-Arena measures how well models make such decisions and how good their probabilities",
+   "limits": null,
+   "candidates": [
+    "step-accuracy-not-loop-success",
+    "ban-held-discrete-action",
+    "category-questions-answered-with-cited-ranges",
+    "judge-fork-gain-confounded",
+    "json-fine-on-classification"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On non-agentic decision tasks Claude Opus 5.5 led at 81.1% accuracy (Brier 0.232, 2,293 ms, $10.38 per thousand requests); Gemma-4-31B reached 73.9% at 60 ms and Jev 1.13 72.6% at $0.05.",
+   "quote": "| 8 | Jev 1.13 | System-1 | 72.6% | 0.349 | 321 ms | $0.05 |",
+   "limits": "closed LLMs give verbalized probabilities while open LLMs are read from label-token log-probabilities; reasoning could not be turned off for some closed models; unanswered questions score 0; open-model cost in GPU-seconds; LLM configuration marked provisional.",
+   "candidates": [
+    "step-accuracy-not-loop-success",
+    "fine-tuned-small-localizer-near-frontier",
+    "priciest-rarely-on-frontier",
+    "cost-accuracy-hull-with-origin",
+    "optimized-compression-kept-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give every chat LLM one shared, untuned prompt asking for per-option probabilities in JSON; parse the last JSON object naming a question; an unparsable reply or missing question scores 0 (uniform for Brier).",
+   "quote": "\"\"\"One prompt template for every LLM, so no model gets a hand-tuned prompt.",
+   "limits": null,
+   "candidates": [
+    "val-test-correlation-near-zero",
+    "attribution-code-leaks-ground-truth",
+    "known-wrong-answers-calibrate-judge",
+    "untuned-judge-dismissed-found-issues",
+    "tags-and-gate-cut-injection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Answer local-model decisions in one forward pass: end the prompt at the answer slot and softmax the label-token log-probabilities (A, B, ...; equal-length padded numbers past 26 options) into the distribution.",
+   "quote": "forward pass then gives the log-probability of every label token at that position (vLLM's logprob_token_ids), and a",
+   "limits": null,
+   "candidates": [
+    "small-judge-saved-half-the-steps",
+    "retrieve-token-threshold",
+    "check-posterior-ranked-wrong-outputs-better",
+    "judge-both-orders",
+    "surrogate-corrected-by-weighted-residual"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sweep thinking budgets from one thought per question: sample up to the largest budget, cut the thought at each smaller budget, close it and read the answer, since an autoregressive model's first tokens do not depend on the cap.",
+   "quote": "the thought at budget B is its first B tokens.",
+   "limits": null,
+   "candidates": [
+    "thinking-model-empty-at-reply-cap",
+    "longer-trace-not-better",
+    "prompt-wording-multiplied-reasoning",
+    "reasoning-gain-small-at-cost",
+    "thinking-did-not-help-clarifying"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For DiffusionGemma after a thought, reading a fixed answer slot left median label mass 0.002 on 93 pilot questions; reading the first token after the closed thought gave 1.000; without a thought the two reads agree (0.806 vs 0.817 accuracy).",
+   "quote": "layout of dgemma: does, leaves a median label mass of 0.002 on 93 pilot questions, with the close tag itself on top.",
+   "limits": "93 pilot questions; one model (DiffusionGemma); no trial count stated.",
+   "candidates": [
+    "truncation-beat-compaction-on-bloated-trace",
+    "half-trace-kept-accuracy",
+    "keep-own-reasoning-in-turn-history",
+    "longer-trace-not-better",
+    "retired-reference-trace-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute context-pruning gold labels by leave-one-out ablation: remove each paragraph and re-solve a generated multi-hop question over fictional entities; a paragraph is needed only if its removal breaks the answer.",
+   "quote": "Fictional people, companies, cities and countries, so world knowledge cannot fill a gap.",
+   "limits": null,
+   "candidates": [
+    "leave-producer-out-scoring",
+    "label-needed-context-from-trace-reads",
+    "sidecar-record-keyed-by-own-hash",
+    "exclude-environment-faults-from-comparisons",
+    "strip-boilerplate-then-ordered-regex-labels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare models with a paired bootstrap over items stratified by task for 95% intervals and rank intervals, plus rescoring on the common subset every model answered to show how much counting failures as wrong moves a model.",
+   "quote": "items. Both show how much scoring failed answers as wrong moves a model.",
+   "limits": null,
+   "candidates": [
+    "stratified-bootstrap-over-runs",
+    "paired-bootstrap-keep-threshold",
+    "bootstrap-rank-stability-biased",
+    "compare-within-one-judge-paired",
+    "small-n-paired-clustered-undercover"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Memory write and memory retrieval are benchmarked as separate binary decisions (store this turn? use stored memories for this reply?) with crowdworker behaviour as gold. (unmeasured)",
+   "quote": "Write: should the latest dialogue turn be stored in long-term memory? Gold is whether",
+   "limits": null,
+   "candidates": [
+    "gate-writes-by-expected-lifespan",
+    "curator-writes-only-memory-and-commits",
+    "counter-triggered-memory-review",
+    "no-hint-cases-for-model-downgrade",
+    "memory-timing-schedule"
+   ]
+  }
+ ]
+}

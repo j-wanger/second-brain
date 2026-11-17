@@ -1,0 +1,151 @@
+{
+ "source": "sources/repos/SohailTSM__Requirements-as-the-Oracle.md",
+ "in_scope": true,
+ "summary": "Repo study of a student project building an LLM agent (Llama 3.1 8B) that writes REST API tests from vague requirements, with one-component ablations and a decision log.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Refining a test by running it against a possibly buggy system and showing the model the output teaches it the bug: the model copies observed values into expected values.",
+   "quote": "On vague requirements this costs 6–20 points: the LLM copies the buggy output into the expected values.",
+   "limits": "Stated about RESTestBench's refinement; vague requirements.",
+   "candidates": [
+    "witness-fails-with-expected-signature",
+    "refiner-copied-observed-values",
+    "observed-coding-reward-hacks",
+    "mutate-expected-outputs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strengthen-only refinement guard: locked meaning checks are restored if changed or dropped, and any new or changed expected value equal to a value seen in recent responses is rejected, except spec-documented status codes.",
+   "quote": "- Locked (meaning) checks are restored exactly if the new plan changed or dropped them.",
+   "limits": null,
+   "candidates": [
+    "refiner-blind-to-observed-values",
+    "tag-checks-meaning-or-format",
+    "anti-adaptation-did-not-beat-unrestricted",
+    "locked-tests-with-diagnosis"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evidence-gated judge: a test-bug verdict counts only if the judge quotes the requirement or spec; without a quote it becomes an API-bug verdict and the test is kept.",
+   "quote": "- Why: what the service returns is never evidence that an expectation is wrong.",
+   "limits": null,
+   "candidates": [
+    "test-bug-verdict-must-quote-spec",
+    "fold-then-fuzzy-quote-check",
+    "quote-bound-judgment",
+    "failure-classifier-quotes-verbatim"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With an 8B model, a structured JSON plan compiled deterministically to pytest caught 12.0% of planted bugs; raw pytest generation caught 0.0%, every test failing on the correct service.",
+   "quote": "With raw pytest generation every test fails on the correct service (0\\%).",
+   "limits": "FastAPI only, vague wording, 63 requirements, 141 planted bugs; single runs per variant; Llama 3.1 8B Q4_K_M; mid-project report.",
+   "candidates": [
+    "regex-noise-filter-before-model-judge",
+    "test-aware-mutant-generation",
+    "quadratic-redaction-scan",
+    "answer-in-prose-then-convert"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With an 8B model a fixed pipeline (12.0%) beat agentic control: single ReAct agent with tools 5.0% (−7.1), multi-persona plus blackboard 3.5% (−8.5); the model wrote tool calls as plain text or stopped early.",
+   "quote": "The 8B model often writes tool calls as plain text or stops early.",
+   "limits": "FastAPI vague, 63 requirements, single runs; Llama 3.1 8B; differences within about ±2.5 points treated as noise; preliminary.",
+   "candidates": [
+    "fixed-pipeline-matched-agents",
+    "deployed-labelling-pipeline",
+    "autonomous-only-without-human-commits",
+    "pull-status-not-pushed-nudges"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retrieval beat putting the whole specification in context: full specification scored 7.1% (−5.0) versus the top-5 retrieval default; dense retrieval scored 16.3% (+4.3).",
+   "quote": "& full specification (no retrieval) & 7.1 & \\down{$-$5.0} & 12.4\\\\\\midrule",
+   "limits": "FastAPI vague, single runs; Llama 3.1 8B with 24k context; preliminary.",
+   "candidates": [
+    "memory-trades-accuracy-for-cost",
+    "expand-hits-to-whole-units",
+    "policy-channel-rules-held",
+    "reset-with-structured-handoff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The 8B LLM judge always blamed the API (17/17 rounds, and 36/36 for a baseline), and removing the judge scored +5 points.",
+   "quote": "\\textbf{The 8B judge always blames the API} (ours 17/17 rounds, B3 36/36).",
+   "limits": "Llama 3.1 8B; single sweep run per variant; preliminary.",
+   "candidates": [
+    "judge-took-escape-answer-every-time",
+    "outcome-classifier-beat-exit-code",
+    "test-bug-verdict-must-quote-spec",
+    "turn-budget-from-successes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cross-encoder reranker hurt long requirements (precise C@5 0.573 versus 0.798 for plain hybrid) while helping short ones; reranking only requirements of 30 words or fewer matched the best variant on both.",
+   "quote": "**D-78 · Default retrieval = \"adaptive\": rerank short requirements only (≤ 30 words)**",
+   "limits": "Threshold chosen on FastAPI only; 106 requirements, non-auth operations; offline retrieval metrics.",
+   "candidates": [
+    "regularized-search-gains-in-and-out",
+    "unregularized-search-overfit-evolve-set",
+    "fixed-cohort-rules-out-mix-shift",
+    "reranker-gain-at-300x-latency"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Run-to-run noise was large: the same logic scored 21–64% on a 5-requirement smoke test, and the default scored 13.5 / 11.3 / 11.3% over 63 requirements (sd 1.3).",
+   "quote": "The same logic scored 21--64\\% on a 5-requirement smoke test.",
+   "limits": "Llama 3.1 8B Q4_K_M; 3 runs of the default.",
+   "candidates": [
+    "repo-tests-smoke-check",
+    "stuck-agent-deleted-tests",
+    "archive-remove-smoke-test-config",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The eval harness silently skipped one of three services in every run while exiting normally, so a reported 35.0% covered two services; fixed by failing any run missing an evaluation file for a requested service.",
+   "quote": "The B1 \"35.0%\" reported last night covers FastAPI and TodoApp only.",
+   "limits": "One project's harness; observed outcome, no rate.",
+   "candidates": [
+    "harness-only-evolution-frozen-small-model",
+    "benchmark-harness-leaks-found",
+    "fail-run-on-effort-downgrade",
+    "non-native-harness-often-best"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Validate the evaluation environment before scoring the agent: hand-written reference tests ran through the executor and caught planted bugs, so failures point at the LLM side.",
+   "quote": "A failure therefore points at the LLM side, not the executor.",
+   "limits": null,
+   "candidates": [
+    "offline-validation-on-fresh-trees",
+    "keep-only-observable-planted-bugs",
+    "planted-ground-truth",
+    "injected-bugs-pass-as-historical"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Lint the LLM's plan statically against the spec with one repair round before any execution, because errors found without calling the system cannot teach the model a bug.",
+   "quote": "- Why: these errors can be found without calling the service, so fixing them can never teach the model a bug.",
+   "limits": null,
+   "candidates": [
+    "drop-impossible-checks-by-spec-rule",
+    "verify-scaffold-cut-unsupported-closure",
+    "lint-errors-in-enclosing-scope",
+    "holm-across-round-comparisons"
+   ]
+  }
+ ]
+}

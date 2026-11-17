@@ -1,0 +1,78 @@
+{
+ "source": "sources/repos/SongT-50__ccr.md",
+ "in_scope": true,
+ "summary": "A repo study of a CLI that reviews an artifact with N fresh, context-free LLM calls plus a director merge, with an optional verifier/meta-reviewer mode.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An LLM reviewing output in the same context that produced it anchors on the producer's intent; review in a fresh session that sees only the artifact, not the conversation.",
+   "quote": "As long as the reviewer shares context with the producer, blind spots are inevitable.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "fresh-context-review-before-pr",
+    "fresh-model-done-judge",
+    "diff-only-review-misses-outside-knowledge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cross-context review beat same-context review, F1 28.6% vs 24.6% (p=0.008); critical-error detection 40% vs 29%; a second same-context review did not help (p=0.11); 360 reviews, 30 artifacts, 150 ground-truth errors.",
+   "quote": "CCR outperforms same-context review: **F1 28.6% vs 24.6%** (p=0.008)",
+   "limits": "From the author's arXiv paper, not reproducible from the repo (no experiment code or data); model(s) not stated; author calls gains \"modest\"; absolute F1 under 30% in both arms.",
+   "candidates": [
+    "same-session-second-review-worst",
+    "reviewer-ranking-flipped-by-artifact-type",
+    "cross-model-pair-union-beat-same-model-pair",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Repeating review over multiple rounds in the same thread raised false positives by 62%; the author claims one independent round is optimal.",
+   "quote": "Proves that repeating reviews *hurts* (FP +62%). One independent round is optimal.",
+   "limits": "Setup, n and model are only in the linked paper, not in the repo.",
+   "candidates": [
+    "fix-rounds-breed-next-findings",
+    "same-session-second-review-worst",
+    "review-delta-carry-findings",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run N reviewers as separate parallel calls with the same user prompt but rotating perspective system prompts (security, logic, design); a director call merges, dedups, drops false positives, does its own gap check, and marks consensus at 2+ agreeing reviewers.",
+   "quote": "# Each call creates a brand new session — CCR core principle",
+   "limits": "Consensus comes from the director LLM's own \"Agreed by\" attribution, not a programmatic match; mixes perspective diversity with isolation, so it is not the pure isolation setup the cited result measures.",
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "extra-verify-stage-mostly-recalibrates",
+    "other-vendor-reviewer-found-after-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Information restriction: a separate verifier checks each worker's findings seeing only the artifact and that worker's output; the director sees verification reports, not raw reviews; a meta-reviewer gates, falling back to director findings.",
+   "quote": "The verifier sees ONLY the artifact and that worker's findings —",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "same-information-reflection-arm",
+    "required-findings-only-reach-worker",
+    "verifier-ablation-trace-mattered-most"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Force each reviewer finding into one line of a pipe-delimited schema (severity, axis, location, description, suggestion) so findings can be parsed by regex and merged.",
+   "quote": "IMPORTANT: You MUST output each finding as exactly one line in the format above.",
+   "limits": null,
+   "candidates": [
+    "one-finding-schema",
+    "reviewer-schema-verdict-backend-exit-codes",
+    "strict-parse-typed-error-fallback"
+   ]
+  }
+ ],
+ "none_reason": null
+}

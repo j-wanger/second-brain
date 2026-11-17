@@ -1,0 +1,91 @@
+{
+ "source": "sources/repos/R2E-Gym__R2E-Gym.md",
+ "in_scope": true,
+ "summary": "A gym of executable SWE environments mined from commits, with an agent scaffold, trajectory collection for training open-weight SWE agents, and execution-based plus execution-free verifiers for best-of-N selection.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Hybrid test-time scaling combining execution-based and execution-free verifiers over multiple rollouts reached 51% pass@1 on SWE-Bench Verified; training on commit-derived environments alone gave 34.4% pass@1.",
+   "quote": "both execution-based and execution-free verifiers elicit inference-time gains; they exchit complementary strengths and weakness.",
+   "limits": "none stated in the README (model sizes, rollout counts and seeds are in the paper, not restated)",
+   "candidates": [
+    "combined-env-datasets-mostly-gained",
+    "execution-first-best-of-n",
+    "filtered-training-tasks-raised-resolve",
+    "sealed-verifiers-held-against-exploits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hybrid best-of-N selection: keep the top half of rollouts by execution-free verifier probability, then those passing the most regression tests, then the best reproduction-test score, breaking ties by verifier probability.",
+   "quote": "sub_trajs = sorted(sub_trajs, key=lambda x: x.verifier_prob, reverse=True)[:n]",
+   "limits": null,
+   "candidates": [
+    "execution-first-best-of-n",
+    "test-filtered-patch-vote",
+    "consensus-weighted-self-test-score",
+    "code-selects-with-reason-string"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Execution-free verifier: an LLM judge reads the full trajectory and final patch and is scored as P(YES)/(P(YES)+P(NO)) from top-20 logprobs at temperature 0, rather than a sampled verdict.",
+   "quote": "yes_prob = (np.exp(p_yes)) / (np.exp(p_yes) + np.exp(p_no))",
+   "limits": "the note flags a code bug: scores collected with as_completed then zipped in input order, so probabilities can attach to the wrong trajectory",
+   "candidates": [
+    "execution-first-best-of-n",
+    "judge-score-from-token-probabilities",
+    "reference-judge-matched-execution-training",
+    "llm-judges-rank-false-success-backwards"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a trajectory exceeds the verifier's token budget, the longest assistant thought blocks (never the first) are replaced one by one with a placeholder until it fits, keeping actions and observations.",
+   "quote": "uncondensed_matches.sort(key=lambda m: len(m.group(2)), reverse=True)",
+   "limits": null,
+   "candidates": [
+    "forecast-then-admit-budget",
+    "drop-template-parts-to-budget",
+    "summary-in-users-voice-keeps-names",
+    "thought-action-result-steps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mine training tasks from commits: keep a commit only if no previously passing test breaks and some failing test now passes; an LLM then writes a human-style issue from it without revealing the fix.",
+   "quote": "Do not reveal the solution to the problem in the issue. Only describe the bug and the expected behavior.",
+   "limits": null,
+   "candidates": [
+    "execution-validated-task",
+    "invert-fix-real-fault-set",
+    "kill-gated-test-admission",
+    "post-cutoff-and-leak-filter"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The agent loop appends a Steps Remaining: N line to the latest message each turn and a submit-now instruction at zero, and records why each run ended (agent, step, token or time limit).",
+   "quote": "You have reached the maximum number of steps. Please submit your answer NOW.",
+   "limits": null,
+   "candidates": [
+    "reinject-state-every-call",
+    "continue-with-time-left",
+    "content-free-turn-control",
+    "submit-reminder-with-turn-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For Anthropic models the scaffold marks the tool list and the last 3 user/tool messages with ephemeral cache_control, so cache breakpoints roll forward with the conversation.",
+   "quote": "breakpoints_remaining = 3  # remaining 1 for system/tool (above)",
+   "limits": null,
+   "candidates": [
+    "stub-low-relevance-messages",
+    "forked-review-agent",
+    "stable-prefix-for-cache",
+    "debugger-as-persistent-agent-tool"
+   ]
+  }
+ ]
+}

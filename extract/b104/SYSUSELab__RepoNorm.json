@@ -1,0 +1,218 @@
+{
+ "source": "sources/repos/SYSUSELab__RepoNorm.md",
+ "in_scope": true,
+ "summary": "RepoNorm mines repository-specific development norms from a snapshot and its Git history, falsifies them against counterexamples, and delivers them as static Markdown to coding agents; RepoNormBench (121 tasks, 6 Python repos) measures norm compliance against no-knowledge and CodeWiki baselines.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Mined repository norms raised DeepSeek's task-averaged norm compliance rate from 65.57761451511452 to 73.03938422688422 percent (+7.461769711769712 pp, BCa 95% CI 5.679501118777061 to 9.186312362168911, n 120) over no knowledge.",
+   "quote": "Each interval uses 100,000 paired BCa bootstrap resamples at 95% confidence.",
+   "limits": "121 tasks, 6 Python repositories, 14 snapshots; three models, one execution per model-condition-task; hosted reruns not deterministic; paper used an earlier test variant; automatic checks; arms also differ in prompt templates.",
+   "candidates": [
+    "norm-package-gain-was-one-rule",
+    "rule-file-in-context-still-broken",
+    "norm-record-with-pinned-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The compliance gain came from contribution norms (tests, docs, changelog, style, typing): DeepSeek +15.5 pp (33.81944444444444 to 49.31944444444444), while behavioural norms already near 96.45833333333333 moved 0.2361111111111111 pp (CI -1.0833333333333335 to 1.2083333333333335).",
+   "quote": "Contribution (authored tests, documentation, changelog,",
+   "limits": "DeepSeek vs raw shown; same task set, models and single-execution design as the overall result.",
+   "candidates": [
+    "norm-package-gain-was-one-rule",
+    "agent-prs-add-tests-skip-cleanup"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Functional success barely moved: DeepSeek solved 72 (no knowledge), 81 (CodeWiki), 83 (RepoNorm) of 121; joint tests-plus-all-norms success was 4, 5, 10, and the 6-0 joint gain (p 0.03125) was not significant after Holm correction (0.375).",
+   "quote": "exact McNemar with Holm correction jointly over 12 comparisons; one execution per task and condition.",
+   "limits": "exact McNemar with Holm correction over 12 comparisons; one execution per task and condition.",
+   "candidates": [
+    "norm-package-gain-was-one-rule",
+    "stated-rule-still-broken-by-strong-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mined-norm quality: 258 of 300 and 451 of 600 sampled claims judged correct; the accepted-only view fully covered 35 of 160 reference norms (63 fully or partially) vs 84/125 after review; human reviewers agreed on 126 of 140 (90.00%).",
+   "quote": "Coverage over 160 reference norms: 35/63 fully/fully-or-partially covered for",
+   "limits": "sampled precision; the coding experiments use the Accepted-Only view, the smaller and lower-coverage one.",
+   "candidates": [
+    "norm-record-with-pinned-evidence",
+    "audit-judge-against-humans",
+    "judge-matches-code-scores"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Automatic norm checkers calibrated on 455 patches and 1,351 checks: 1,010 expected-compliant checks passed, 302 expected-violating checks failed, and 39 expected-violating checks wrongly passed.",
+   "quote": "455 calibration patches and 1,351 norm checks: 1,010 expected-compliant checks",
+   "limits": null,
+   "candidates": [
+    "norm-checks-calibrated-on-planted-violations",
+    "violate-each-checked-requirement",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before accepting a mined rule, a separate LLM stage tries to falsify it against repository counterexamples and rates whether it is repo-specific, concrete, well scoped and sufficiently evidenced, citing evidence IDs in strict JSON.",
+   "quote": "Independently assess four quality axes: whether the claim is repository-specific",
+   "limits": null,
+   "candidates": [
+    "norm-record-with-pinned-evidence",
+    "fix-adds-nearby-counterexamples"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deliver mined knowledge as a static read-only Markdown tree: a short START file linking a rule catalog and a by-path index, with per-rule detail files; START warns when the package is partial or entries are unconfirmed.",
+   "quote": "This collection may omit repository conventions.",
+   "limits": null,
+   "candidates": [
+    "docs-as-one-line-directory-index",
+    "weight-sorted-index-under-budget",
+    "unknown-gaps-need-always-loaded-pointers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag each rule with a strength (required, recommended, observed, reference_only) and tell the agent to apply rules only within scope and conditions; an observed convention does not prohibit a change the task requests.",
+   "quote": "an observed convention describes existing practice and does not by itself",
+   "limits": null,
+   "candidates": [
+    "norm-record-with-pinned-evidence",
+    "match-instruction-form-to-failure",
+    "stale-file-beat-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The compliance gain replicated on two other models: Qwen +5.015061327561328 pp (63.92528767528768 to 68.940349002849, CI 3.1278437367776606 to 6.960557960557962) and Gemini +5.229863507174431 pp (CI 2.4837177306423963 to 8.153882357036261) over no knowledge.",
+   "quote": "\"delta_pp\": 5.015061327561328,",
+   "limits": "same 121-task, one-execution-per-condition design; n 120 and 119 eligible tasks; arms also differ in prompt templates.",
+   "candidates": [
+    "norm-package-gain-was-one-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A generic generated repository wiki did not substitute for targeted norms: RepoNorm beat CodeWiki by 6.983152293069648 pp (DeepSeek), 6.486908408396012 (Qwen), 4.744799182299182 (Gemini); DeepSeek's CodeWiki mean 65.65921222946017 sat near its no-knowledge 65.57761451511452.",
+   "quote": "\"delta_pp\": 6.983152293069648,",
+   "limits": "CodeWiki and raw comparisons use different common eligible task sets (n 121 vs 120), so the CodeWiki-vs-raw closeness is a cross-row reading, not a paired test; one execution per task; CodeWiki arm received only a one-line pointer.",
+   "candidates": [
+    "norm-package-gain-was-one-rule",
+    "wiki-plus-search-beat-search",
+    "stale-if-source-newer-than-generation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Gains held on norms the task statement never mentions (670 associations): DeepSeek +9.363146113146113 pp (52.07488807488807 to 61.43803418803419), Qwen +6.032127594627594, Gemini +5.88889401914612, all with CIs above zero.",
+   "quote": "The 670 Prompt-omitted associations consist of 651 already absent in the original",
+   "limits": "single execution per model-condition-task; omitted label fixed from the original prompt-explicitness annotation; arms' system prompts differ.",
+   "candidates": [
+    "norm-package-gain-was-one-rule",
+    "unknown-gaps-need-always-loaded-pointers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mining norms took a mean 9.18 minutes per snapshot (2.14 h for 14 snapshots), 3.2% of the 67.12 coding hours, shared across models; all 14 packages ended with status partial.",
+   "quote": "\"generation_over_coding_time_percent\": 3.2,",
+   "limits": "wall time only; token totals in receipts are marked partial where usage was incomplete.",
+   "candidates": [
+    "norm-mining-and-use-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before the agent starts, cut the container's Git history at the task snapshot: delete all refs but base, expire reflogs, gc prune, then verify reachable objects equal base ancestry so no future fix commit is visible.",
+   "quote": "\"\"\"Remove post-snapshot Git objects in the disposable solver container only.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "scrub-history-abort-if-dirty",
+    "git-log-found-future-fix",
+    "git-history-leaked-task-fixes",
+    "refuse-start-on-workspace-leaks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The knowledge arms also replaced the agent's system and instance prompt templates (adding a workflow asking for tests, docs and diff review) while baseline arms kept defaults; the docs do not report this as a confound.",
+   "quote": "\"\"\"Replace both initial templates only for the Norm4Code consumer arms.\"\"\"",
+   "limits": "observed in code; the effect of the prompt difference is not measured.",
+   "candidates": [
+    "identical-arms-differ-at-temp-zero",
+    "absent-everything-control",
+    "prompt-tip-gain-vanished-at-five-repeats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the agent read the knowledge START file once, consult rules only for the affected area, not force code to fit a contradicted entry; reading a rule is not satisfying it, so verify with the repository's own checks.",
+   "quote": "it: use the repository's own evidence and validation practices to assess",
+   "limits": null,
+   "candidates": [
+    "serve-a-working-default",
+    "affected-tests-per-edit-full-suite-at-end",
+    "tiered-memory-readback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap agent runs with a harness-neutral budget of logical LLM calls (default 300) counting each top-level solver or compaction request once, not provider retries, and raise before the call that would exceed it.",
+   "quote": "The default budget is 300 logical calls, with a separate safety step limit.",
+   "limits": null,
+   "candidates": [
+    "agent-count-budget-with-reserve",
+    "stamp-attempt-of-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each agent shell command in its own process group with a deadline: on timeout SIGTERM then SIGKILL the group and return exit 124; a command that fails to start returns 126 with the error as feedback.",
+   "quote": "them as command feedback so the agent can correct the tool call.",
+   "limits": null,
+   "candidates": [
+    "kill-escalating-timeouts-and-slots",
+    "per-test-hang-watchdog",
+    "truncated-failure-code-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mount knowledge as a digest-pinned, Markdown-only, symlink-free read-only tree; check the no-knowledge arm exposes nothing, and reject submitted patches that modify the mounted docs.",
+   "quote": "raise KnowledgeError(\"raw handoff must not expose knowledge or skill\")",
+   "limits": null,
+   "candidates": [
+    "read-only-overlays-on-writable-mounts",
+    "agent-works-on-private-clone"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Let the miner consult Git history for a candidate rule only after it states a specific historical question, the gap in cited current evidence and how the answer will be used; generic uncertainty does not qualify.",
+   "quote": "Use affirmative only for a specific historical question, a concrete",
+   "limits": null,
+   "candidates": [
+    "history-only-for-a-blocking-question",
+    "focus-question-per-tool-call"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pass the authored-test check only if the patch has author-owned test changes, the selected test nodes are bound to those paths, and they run more than zero tests and pass on the patch.",
+   "quote": "return result(\"fail\", \"authored_test_execution_has_no_tests\")",
+   "limits": null,
+   "candidates": [
+    "run-only-agent-added-tests",
+    "diff-test-manifest-against-runner",
+    "reviewed-paths-coverage-record"
+   ]
+  }
+ ],
+ "none_reason": null
+}

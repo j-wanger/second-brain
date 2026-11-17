@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/TianyuCodings__JevHarness.md",
+ "in_scope": true,
+ "summary": "Repo study of JevHarness, where a strong LLM authors a task-specific decision harness (code plus structured questions to a small fast judgment model), evolves it by reflection, then freezes it for runtime.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Spend deep LLM reasoning at development time to write explicit harness code and questions, then freeze it; at runtime code computes facts and a cheap fast model makes the remaining fuzzy decisions.",
+   "quote": "**Reason deeply during development. Freeze the strategy. Let Jev make fast, fuzzy decisions.**",
+   "limits": null,
+   "candidates": [
+    "strong-model-writes-frozen-harness",
+    "freeze-experiment-then-seal",
+    "strong-plans-cheap-implements",
+    "cheap-model-until-stall",
+    "review-filter-traded-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a Pokemon battle task, 5 reflection rounds raised Eval win rate from 25% (3/12) to 75% (9/12); the retained best harness was the round-3 candidate.",
+   "quote": "The reported improvement is an example result on the selection Eval set, not an independent estimate of performance on unseen games.",
+   "limits": "12 Eval games; Eval was also the selection set, so not an independent estimate on unseen games; single run.",
+   "candidates": [
+    "evolution-erased-earlier-gains",
+    "harness-only-evolution-frozen-small-model",
+    "population-solves-more-than-best",
+    "harness-adapter-evolution-officeqa",
+    "evolved-harness-gain-one-seed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The frozen harness made a full decision in 568 ms median (657 ms P95, 113 decisions) versus 678 ms median (1,495 ms P95) for the initial harness; single judgment-model requests took 269 ms median.",
+   "quote": "These observations are not a controlled speed comparison; this experiment did not benchmark an LLM making every runtime decision.",
+   "limits": "successful timings from 12 Eval games per harness, cache misses only; not a controlled speed comparison; no every-step-LLM baseline.",
+   "candidates": [
+    "strong-model-writes-frozen-harness",
+    "harness-only-evolution-frozen-small-model",
+    "judge-took-escape-answer-every-time",
+    "frozen-decision-point-scenario-eval",
+    "pure-function-selection-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the reflector the complete trajectories of selected episodes, archived to disk, with a byte cap (default 1_000_000); over-cap input raises an error with no truncation and no model call.",
+   "quote": "# Keep arbitrary task trajectory fields; no sampling, summarization or slicing.",
+   "limits": null,
+   "candidates": [
+    "refuse-over-cap-not-truncate",
+    "post-hoc-turn-cap-changed-success",
+    "bounded-resume-packet",
+    "prompt-only-cap-drifted",
+    "long-output-to-file-not-truncated"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lossless trace compression for the reflector: intern repeated JSON containers and strings of 80+ chars into an object pool referenced by {\"$ref\": N}, with an in-band guide telling the model how to resolve refs.",
+   "quote": "\"\"\"Intern containers and long text; retain all numbers, fields and records.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "lossless-trace-interning",
+    "rule-log-folding-cut-size",
+    "compression-lengthened-the-run",
+    "typed-moves-kept-retention",
+    "five-handoff-erosion-codes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evolve the harness with GEPA: instance-level frontier, strict-improvement acceptance on a shared parent/child training batch, full validation of accepted candidates; the reflector is told outcomes are hindsight and not to change evaluator or model.",
+   "quote": "Training episode outcomes are hindsight feedback, never runtime observations. Do not change the Jev model, task contracts or evaluator.",
+   "limits": null,
+   "candidates": [
+    "dedupe-and-log-rejected-proposals",
+    "batched-reflective-proposals",
+    "paper-pareto-code-scalar",
+    "zero-seed-stalls-greedy",
+    "evolved-skill-claimed-gains"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The candidate harness is walled off from reward and hidden state: a trusted task adapter owns observations, legal actions, side effects and scoring, so self-modification cannot rewrite its own reward. (unmeasured)",
+   "quote": "That boundary makes it possible to change the harness without letting it rewrite its own reward or read hidden task state.",
+   "limits": null,
+   "candidates": [
+    "keyless-agent-budget-gateway",
+    "harness-failure-pattern-held-across-models",
+    "validity-gate-before-scoring",
+    "self-rewriting-generation-test",
+    "self-edit-removed-grader-markers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run LLM-written code nodes only in an OS sandbox process with fixed limits (65536-byte source, 5 s wall, 2 CPU s, 512 MiB) and no host-execution fallback when the sandbox is unavailable.",
+   "quote": "\"\"\"Functional Python in a fresh macOS OS sandbox; no host execution fallback.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "filter-tool-results-in-code",
+    "seed-workspace-from-committed-head",
+    "fixed-boundary-over-approvals",
+    "sandbox-daemon-kept-captured-socket",
+    "decision-point-off-shadow-active"
+   ]
+  }
+ ]
+}

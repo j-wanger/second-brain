@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/SWE-bench__SWE-smith.md",
+ "in_scope": true,
+ "summary": "A repo study of SWE-smith, a toolkit that turns a GitHub repo into an executable training environment by synthesizing test-breaking bugs, issue text and fine-tuning trajectories.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Keep a synthesized task only if running tests before and after the bug patch shows at least one pass-to-fail test and at least one still-passing test, with no timeout.",
+   "quote": "if not pr_exception and (KEY_TIMED_OUT in results or n_f2p == 0 or n_p2p == 0):",
+   "limits": null,
+   "candidates": [
+    "fail-to-pass-validates-synthetic-bug",
+    "execution-validated-task",
+    "planted-bug-consistency-gates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Synthesize bugs per code entity with AST-level procedural modifiers that fire only when the entity has the needed properties and complexity of at least 3, sampled at likelihood 0.2 with a fixed seed.",
+   "quote": "DEFAULT_PM_LIKELIHOOD = 0.2",
+   "limits": null,
+   "candidates": [
+    "procedural-bug-transforms",
+    "plant-bugs-by-named-type"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mine realistic tasks by having an LM undo a merged pull request file by file (PR mirroring), accepting PRs without test changes because validation uses existing tests.",
+   "quote": "Your task is to rewrite the entire source code while reversing the changes indicated by the diff patch.",
+   "limits": null,
+   "candidates": [
+    "synthetic-tasks-cheap-at-scale",
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build harder multi-location tasks by combining already-validated single-entity bugs in the same file or module, merging only when all patches apply cleanly.",
+   "quote": "If they all apply cleanly, we combine them into a single patch.",
+   "limits": null,
+   "candidates": [
+    "combine-validated-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate synthetic issue text with an LM shown the bug patch, failing test output and test source, told to mimic real issue style and never reveal the fix or mention failing tests.",
+   "quote": "- DO NOT GIVE AWAY THE FIX! THE SOLUTION CODE SHOULD NEVER APPEAR IN YOUR RESPONSE.",
+   "limits": null,
+   "candidates": [
+    "weakened-tests-hide-planted-bug",
+    "chaos-monkey-bug-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A difficulty rater LoRA-tuned on 1.5k human ratings scored SWE-bench Verified 3.960 and SWE-smith subsets from 3.304 (LM Modify) to 5.720 (Combine); combining bugs gave the hardest tasks.",
+   "quote": "we LoRA Fine-Tuned a [Qwen 2.5 32B Coder Instruct](https://github.com/QwenLM/Qwen2.5-Coder) model on 1.5k human ratings of the difficulty of real world bugs.",
+   "limits": "1000 instances per SWE-smith method; difficulty judged by the rater model, not by humans or agent solve rates.",
+   "candidates": [
+    "combine-validated-bugs",
+    "instructed-bugs-easier-than-accidental",
+    "author-difficulty-moderate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fine-tuning Qwen 2.5 Coder on 5k SWE-agent trajectories from synthetic tasks gave SWE-agent-LM-32B 40.2% pass@1 on SWE-bench Verified, described as a +32% jump.",
+   "quote": "* Fine-tune Qwen 2.5 Coder into SWE-agent-LM-32B (A +32% jump on SWE-bench Verified!) using [SWE-agent](https://github.com/SWE-agent/SWE-agent) [[Tutorial](https://swesmith.com/guides/train_swe_agent/)]",
+   "limits": "Trial counts and baseline details are in the paper, not the repo.",
+   "candidates": [
+    "synthetic-tasks-cheap-at-scale",
+    "soft-verified-repo-specialization",
+    "combined-env-datasets-mostly-gained"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rejection-sampling fine-tuning data: evaluate expert trajectories in the task harness and tag each SFT record with the resolved flag from the eval report, keeping unresolved ones flagged rather than dropped.",
+   "quote": "We'll now determine which trajectories correspond to resolved instances, convert them to a format that can be used for SFT, and then train a model with them.",
+   "limits": null,
+   "candidates": [
+    "unverified-trajectories-still-teach",
+    "training-trajectory-quality-filter",
+    "verification-threshold-no-sft-difference"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Authors report LM-generated issue text was the best proxy for real issue text among alternatives (static templates, a random failing test, original PR issue); no numbers given. (unmeasured)",
+   "quote": "While our experiments suggest that LM generated issue text is the best proxy for real issue text, we provide instructions for the alternatives below.",
+   "limits": null,
+   "candidates": [
+    "asking-recovered-most-of-full-issue"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "source": "sources/repos/RinCloud__TrickCatcher.md",
+ "in_scope": true,
+ "summary": "Replication package for an ACL 2025 paper on LLM-generated tests that find bugs in plausible programs, using LLM-made program variants as differential-testing oracles.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Get a test oracle without trusting LLM-predicted outputs: have the LLM repair the program under test into variants and write an input generator, then flag inputs where variants and the original disagree.",
+   "quote": "please write an input generator for this problem (DO NOT generate outputs), use the generator to generate 100 inputs",
+   "limits": null,
+   "candidates": [
+    "repaired-variants-as-differential-oracle",
+    "disagreeing-variant-oracle",
+    "grade-output-prediction-as-oracle-skill",
+    "see-and-use-rubric-on-discordant-pairs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On TrickyBugs (C++), LLM-written tests with predicted outputs (CHAT) reached F1 0.047290005886425956; differential testing against k=10 repair variants (TC) reached F1 0.4131287852019906.",
+   "quote": "\"k=10:   0.2937987576038061 0.6956932845146728 0.4131287852019906\\n\"",
+   "limits": "recall averaged over PUTs and repeated rounds; LLM model and version not stated; one dataset language (C++)",
+   "candidates": [
+    "trickcatcher-beat-test-generation-baselines",
+    "executed-selection-beat-predicted-outputs",
+    "repaired-variants-as-differential-oracle",
+    "buggy-variants-still-gave-oracles"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Variants conditioned on the buggy program beat from-scratch solutions as oracles: at k=2, precision 0.6991469199396292 (repair variants) vs 0.2636987240299441 (solutions from the problem description only).",
+   "quote": "\"k=2:   0.25064899043199457 0.6991469199396292 0.3690065786405434\\n\",",
+   "limits": "TrickyBugs C++ subset; the two methods also differ in input source (direct vs generator inputs), a confound; model not stated",
+   "candidates": [
+    "buggy-variants-still-gave-oracles",
+    "dedupe-bugs-by-behaviour",
+    "unrepairable-generated-tests-wrong-oracles",
+    "per-check-and-union-kill-score"
+   ]
+  }
+ ]
+}

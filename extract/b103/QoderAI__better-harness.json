@@ -1,0 +1,391 @@
+{
+ "source": "sources/repos/QoderAI__better-harness.md",
+ "in_scope": true,
+ "summary": "A coding-agent plugin that audits the harness around a coding agent from project and session evidence and emits evidence-bounded findings with scoped repair prompts; design rationale and rules, no measured results.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Harness review fans out to exactly three fresh read-only evidence agents, each given only its own evidence lane and none of the others' conclusions; specialists propose candidates and only the lead assigns severity and scores.",
+   "quote": "Launch exactly three fresh, read-only agents in parallel.",
+   "limits": null,
+   "candidates": [
+    "isolated-evidence-lanes-lead-reconciles",
+    "two-lane-harness-proposals",
+    "proposer-sees-each-candidates-worst-runs",
+    "verify-finding-before-severity"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A configured capability, file or asset count is not evidence of use; an audit should credit only mechanisms tied to observed task episodes and mark unobservable behaviour Unobserved rather than guess.",
+   "quote": "A configured capability is not observed use.",
+   "limits": null,
+   "candidates": [
+    "evidence-state-caps-score",
+    "abstain-when-unsupported",
+    "exposure-status-per-change",
+    "file-open-log-as-isolation-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Dimension scores are capped by the strongest evidence state reached: Missing/Unobserved 59, Present 74, Wired 84, Exercised 94, Outcome-supported 100 (unmeasured).",
+   "quote": "| `Present` | 74 |",
+   "limits": null,
+   "candidates": [
+    "evidence-state-caps-score",
+    "judge-per-dimension-with-insufficient-label",
+    "penalise-each-defect-once",
+    "fact-fields-plus-checked-model-notes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A report validator rejects any dimension score below 70 that has no linked finding pointing back to that dimension, so low scores must be justified by a concrete finding.",
+   "quote": "export const AGENT_WORK_LOOP_LOW_SCORE_FINDING_THRESHOLD = 70;",
+   "limits": null,
+   "candidates": [
+    "low-score-needs-linked-finding",
+    "per-criterion-hard-threshold",
+    "material-finding-test-for-reviewer",
+    "context-file-labeler-weak-on-abstract"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An agent Stop hook computes change blast radius and test mapping; a non-trivial change with no changed test files becomes a finding, and the hook skips itself when stop_hook_active is set to avoid re-trigger loops.",
+   "quote": "if (options.input?.stop_hook_active) {",
+   "limits": null,
+   "candidates": [
+    "block-stop-once-by-host-flag",
+    "prompt-matrix-by-specificity-and-blast",
+    "flag-implied-scope-missed-by-probes",
+    "review-brief-ranked-by-blast"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After a fix bound to a finding, one fresh read-only subagent without parent conclusions judges the repair from the locked pre-fix findings, actual outputs and validation results; it may not rescan, edit or rescore.",
+   "quote": "Launch exactly one fresh read-only subagent. Do not pass parent conclusions and do not let it delegate.",
+   "limits": null,
+   "candidates": [
+    "isolated-evidence-lanes-lead-reconciles",
+    "lint-each-edit-return-unfixable",
+    "tag-findings-pre-existing-by-blame",
+    "secret-rules-tiered-with-version-rescan"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Validating a fix in the same window proves repair state, not effectiveness; an effectiveness claim needs a later comparable task showing the repaired mechanism was used and improved the result without regressions.",
+   "quote": "Same-window validation proves repair state, not later effectiveness.",
+   "limits": null,
+   "candidates": [
+    "before-after-windows-must-match",
+    "compare-like-windows",
+    "failure-bit-repair-stopped-compounding",
+    "gains-without-planned-repair"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A strong agent harness is judged by executable, mechanically enforced feedback (repeatable, verifiable, recoverable, auditable), not by amount of docs or CI files; AGENTS.md/CLAUDE.md are only context entrypoints.",
+   "quote": "Strong Harness Engineering is not \"many docs\" or \"many CI files\". It makes agent work repeatable, verifiable, recoverable, and auditable.",
+   "limits": null,
+   "candidates": [
+    "instruction-file-under-read-limit",
+    "harness-scoped-child-agent",
+    "state-precedence-between-instruction-files",
+    "deny-silently-discarded-by-harness"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A Skill existing, being discovered, loaded, executed and improving results are five separate facts; routed-but-not-applied (Skill read, required steps never done) needs trace-level process coverage as well as outcome checks.",
+   "quote": "Outcome improvement and process coverage are both required; neither alone is enough.",
+   "limits": null,
+   "candidates": [
+    "second-critic-before-full-coverage",
+    "debug-from-runtime-facts",
+    "coverage-deps-include-mocks",
+    "required-set-from-pinned-source"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill evaluation holds task, model, tools, permissions and environment constant and runs three arms (no Skill, current, candidate), tracking time, tokens and side effects; static-only evidence is capped at 59 (unmeasured).",
+   "quote": "Holding the task, model, tools, permissions, and test environment constant, we run three arms: no Skill, current Skill version, candidate Skill version.",
+   "limits": null,
+   "candidates": [
+    "grow-suite-with-discordant-tasks",
+    "search-best-overstates-remeasured",
+    "reinject-state-every-call",
+    "explicit-stop-tools-with-goal-id"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A test builds the Markdown link graph of a Skill directory and fails if any shipped reference doc is unreachable from SKILL.md, so progressive-disclosure routing cannot silently break.",
+   "quote": "SKILL.md, otherwise agents can never be routed to it.",
+   "limits": null,
+   "candidates": [
+    "flaky-builds-shipped-more-crashes",
+    "judge-fork-gain-confounded",
+    "root-file-with-open-triggers",
+    "critic-hook-fails-open"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Contract tests run every CLI help path under a guard module that throws on out-of-root reads, writes, stdin, child processes and network, testing what an entry point may do rather than its text.",
+   "quote": "If a program can decide it, do not make the model guess. If it needs semantic judgment, do not force it into a string assertion.",
+   "limits": null,
+   "candidates": [
+    "ignore-stdin-at-the-launcher",
+    "select-by-recorded-file-reads",
+    "test-imports-public-entry-only",
+    "tests-as-reachability-entries"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Specs and tests for agent behaviour should constrain observable behaviour, not wording; over-fine acceptance criteria make AI-written tests match Skill text word by word, passing while the feature is broken.",
+   "quote": "A spec should constrain observable behavior, not freeze specific wording.",
+   "limits": null,
+   "candidates": [
+    "generated-tests-mostly-structural",
+    "properties-from-acceptance-criteria",
+    "text-plan-fell-behind-on-long-tasks",
+    "agree-done-before-work"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "End-to-end plugin tests should launch the real agent host from a neutral directory so it cannot borrow the repo's config or context; the model's answer is behaviour evidence only, and pass/fail is decided deterministically.",
+   "quote": "Starting from a neutral directory prevents the Agent from accidentally borrowing configuration, context, or undeclared dependencies from the current repository",
+   "limits": null,
+   "candidates": [
+    "read-only-overlays-on-writable-mounts",
+    "leak-attempt-tiers-from-commands",
+    "headless-host-with-three-tools",
+    "raw-output-per-session-not-transcribed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Spec review runs at least two different agent CLIs on the same read-only prompt returning P1/P2/P3 findings; reviewers never edit, the lead merges, and acceptance requires no P1/P2 rather than an average score.",
+   "quote": "Do not declare acceptance from an average score. Acceptance requires no `P1`/`P2` findings from the required review surface.",
+   "limits": null,
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "acceptance-rate-depends-on-review-ui",
+    "line-gate-undercounted-reviews",
+    "review-delta-carry-findings"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When distilling Skills from sessions, frequency is a poor signal (rereads from thin context, retries of failing commands); keep work paths that recur across similar tasks and are supported by final output and verification.",
+   "quote": "What is worth keeping is usually a work path that recurs across similar tasks *and* is supported by the final output and verification result",
+   "limits": null,
+   "candidates": [
+    "freezing-stages-beat-final-check",
+    "script-exits-nonzero-while-failing",
+    "locked-tests-with-diagnosis",
+    "retry-with-test-output-gain"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "MCP review treats a high server/tool count as inventory, not a finding; remedies like Tool Search or MCP-to-CLI follow only demonstrated pressure, and gains are claimed only from like-for-like runs including correctness and latency (unmeasured).",
+   "quote": "A high configured Server or tool count is an inventory signal, not by itself a finding that MCP is \"too many.\"",
+   "limits": null,
+   "candidates": [
+    "defer-tool-definitions-to-search",
+    "material-finding-test-for-reviewer",
+    "advisory-hook-never-blocks",
+    "root-cause-without-location-sweep"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Changing the model-facing execution shape (MCP to CLI, Code Mode) changes context and orchestration, not privilege; keep auth, audit and confirmations, and keep large data out of context only with a reviewable receipt.",
+   "quote": "Changing the model-facing execution shape changes context and orchestration, not the underlying privilege.",
+   "limits": null,
+   "candidates": [
+    "ask-for-files-to-edit-until-stable",
+    "search-observation-with-ancestor-path",
+    "harness-moved-score-like-retriever",
+    "agent-facing-tool-output"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Memory ranks below current instructions and verified state; it is a recall lead, conflicting memory is marked stale-or-conflicting rather than merged, and learning is tracked as capture, relevance, adoption, outcome (unmeasured).",
+   "quote": "Memory is a recall lead, not the source of mandatory rules or current facts.",
+   "limits": null,
+   "candidates": [
+    "state-view-rebuilt-each-step",
+    "state-precedence-between-instruction-files",
+    "memory-fit-for-use",
+    "drop-stale-before-exposure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Learning-loop detection needs two independent comparable task episodes with the same reviewed signature, pairs each pattern with a negative control, and counts protective hook blocks as successful controls, not friction (unmeasured).",
+   "quote": "Two independent, comparable Task Episodes with the same reviewed signature are the default recurrence threshold.",
+   "limits": null,
+   "candidates": [
+    "promote-recurring-friction-signals",
+    "stop-gate-on-run-keyed-artifact",
+    "stop-on-repeated-failure-signature",
+    "compare-like-windows"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Self-improvement that edits prompts, memory, tools or Skills is scaffold improvement, never a capability gain; published methods that reliably improve add an acceptance gate, and loosely controlled self-revision is the failure mode.",
+   "quote": "Every published result that reliably improves over its starting point adds an acceptance gate. Loosely controlled self-revision is reported as the failure mode, not the baseline.",
+   "limits": null,
+   "candidates": [
+    "improve-scaffold-before-weights",
+    "scaffold-self-improvement-varies-by-task",
+    "retained-proposals-task-specific",
+    "transfer-one-directional"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "AGENTS.md/CLAUDE.md review treats every line as context cost: 80 lines or fewer healthy, 121-180 borderline, over 180 overloaded, 200+ a finding; commands and risk rules go early (unmeasured).",
+   "quote": "Put commands and critical risk rules early; long sessions are more likely to lose low-signal middle content.",
+   "limits": null,
+   "candidates": [
+    "healthy-code-fewer-turns-per-finding",
+    "residual-risk-register",
+    "unneeded-tool-passed-every-review",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Session latency analysis splits a tool call's lifecycle into dispatch wait, approval, hooks and shell execution, and unions overlapping intervals so concurrent tools are not double counted; a 349.182 s Bash lifecycle held 108 ms of shell.",
+   "quote": "A Bash lifecycle of 349.182 seconds with a 108 ms shell interval shows both values, with dispatch wait and hooks distinct.",
+   "limits": null,
+   "candidates": [
+    "timestamp-gap-overstates-tool-time",
+    "reviewer-has-no-write-tools",
+    "forked-review-agent",
+    "agent-tool-payloads-shift"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Harness/model A-B experiments attribute a verdict only when two lanes differ on exactly one axis; zero moved axes measures noise, more is confounded, a historical session is a baseline only under full identity, and verdicts need two matched pairs.",
+   "quote": "exactly two lanes, differing on exactly one axis, is attributable",
+   "limits": null,
+   "candidates": [
+    "rule-study-baseline-drifted",
+    "harness-moved-pass-rate-8-points",
+    "one-test-pair-coverage-control",
+    "minimal-ml-harness-matched-elaborate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent verify loops use four verdicts (pass, fail, unobserved, blocked): missing evidence is never pass, a run judging zero cases fails, flaky counts as unobserved, and the probe checks the environment, not the agent's claim (unmeasured).",
+   "quote": "Never map missing evidence to `pass`: \"no error found\" without the required evidence is `unobserved`, and only `pass` counts as acceptance.",
+   "limits": null,
+   "candidates": [
+    "evidence-state-caps-score",
+    "default-fail-evidence-verifier",
+    "not-applicable-outside-denominator",
+    "tests-pass-gate-runs-suite"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "After a failing check the agent attributes its source before editing; repair rounds are bounded, each tests a different hypothesis, and at the bound the case goes to a human with the round record (unmeasured).",
+   "quote": "Every round must advance a *different* hypothesis; re-testing the same hypothesis with a slightly different edit is not a round of progress",
+   "limits": null,
+   "candidates": [
+    "deterministic-test-suite-repair",
+    "counterfactual-rerun-attribution",
+    "staged-activation-with-repair-base",
+    "repair-ladder-rules-then-model"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent's verification oracle must not be invented from the changed implementation: prove sensitivity with a known-good pass and known-bad fail, and never let the step that changed code approve a new baseline.",
+   "quote": "A newly generated baseline must not be approved by the same automated step that changed the implementation.",
+   "limits": null,
+   "candidates": [
+    "reference-solution-run",
+    "known-green-known-red-harness-check",
+    "known-answer-controls-for-oracle",
+    "baseline-known-violations"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Writes to project-control surfaces (config, specs, scripts, hooks, CI) need explicit, current, scoped confirmation; approval does not carry over, and a task authorizes a protected write only by naming the surface (unmeasured).",
+   "quote": "A task instruction authorizes a protected write only when it names the surface.",
+   "limits": null,
+   "candidates": [
+    "scope-permission-wording",
+    "always-protected-write-paths",
+    "eval-runs-under-production-hooks",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An analysis agent may emit only proposed claims; a validator rejects any claim whose evidence strength exceeds its strongest cited edge, and only a human or deterministic workflow may confirm or reject.",
+   "quote": "The model owns only `proposed`.",
+   "limits": null,
+   "candidates": [
+    "tier-claim-strength-by-coverage",
+    "one-component-edit-gate",
+    "typed-evidence-atoms-with-locators",
+    "validator-rejects-by-named-categories"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Token-usage analysis: a long session alone proves nothing about waste or model fit; a model recommendation needs at least two reviewed samples per model in the same task family, and missing usage is never zero cost (unmeasured).",
+   "quote": "A long session alone does not prove wasted tokens, poor decomposition, bad tooling, or a model mismatch.",
+   "limits": null,
+   "candidates": [
+    "waste-varies-by-task-and-harness",
+    "run-cost-varies-2x",
+    "agents-cannot-predict-own-cost",
+    "prompt-tip-gain-vanished-at-five-repeats"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Hooks are the deterministic constraint layer: promote session evidence to hooks via log-only, warn, ask, block; p95 latency at most 500 ms for tool hooks and 2 s for others; never make security hooks async (unmeasured).",
+   "quote": "Never convert security, permission, approval, or blocking hooks to async only to improve latency.",
+   "limits": null,
+   "candidates": [
+    "time-based-promotion-promoted-nothing",
+    "cache-clean-verdict-by-input-hash",
+    "degrade-to-estimate-never-fake",
+    "final-answer-at-budget-without-tools"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The evaluation model was calibrated by four model families reviewing 30 real GitHub projects (120 reports) plus human calibration; authors say static assets cannot prove an agent completed a task (unmeasured).",
+   "quote": "We soon learned that static assets cannot prove that an agent actually completed a task.",
+   "limits": null,
+   "candidates": [
+    "anchored-confidence-levels",
+    "confidence-from-outcome-records",
+    "defect-risk-calibration",
+    "agent-proposes-next-task"
+   ]
+  }
+ ]
+}

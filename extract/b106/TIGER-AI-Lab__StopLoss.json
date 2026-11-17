@@ -1,0 +1,163 @@
+{
+ "source": "sources/repos/TIGER-AI-Lab__StopLoss.md",
+ "in_scope": true,
+ "summary": "Repo study of StopLoss, a small fine-tuned external monitor that predicts coding-agent run failure from trajectory windows and stops runs early, compared against frontier LLM judges on cost per retained solve.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Train a run-failure monitor without step labels: every window of a failed run is labelled ABORT; on successful runs the last two tool steps are DELIVER and earlier ones CONTINUE.",
+   "quote": "Labels come from the final outcome only: every window of a failed run is ABORT; on a successful run the windows at",
+   "limits": null,
+   "candidates": [
+    "outcome-labelled-stop-monitor",
+    "trained-stop-monitor-beat-step-count",
+    "dual-head-outcome-halt",
+    "stop-monitor-caught-few-failures",
+    "hindsight-ranked-trace-embeddings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Monitor input is a bounded window: step count plus the 3 most recent action/observation pairs, truncated per field; over a 1,600-token budget the middle is dropped, keeping a quarter from the start.",
+   "quote": "If the templated window exceeds the token budget (1,600 tokens in the paper), the middle of the window body is",
+   "limits": null,
+   "candidates": [
+    "trajectory-summary-hurt-monitor",
+    "staged-elision-thresholds",
+    "judge-history-head-tail-summary",
+    "status-query-start-brief",
+    "bounded-recent-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Read a classifier score from one forward pass without generation: softmax over next-token logits of the first tokens of the answer labels, read at the failure label.",
+   "quote": "s(k) = softmax over the next-token logits of the first tokens of CONTINUE, DELIVER and ABORT, read at ABORT.",
+   "limits": null,
+   "candidates": [
+    "small-judge-saved-half-the-steps",
+    "retrieve-token-threshold",
+    "check-posterior-ranked-wrong-outputs-better",
+    "judge-both-orders",
+    "surrogate-corrected-by-weighted-residual"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Calibrate the stop threshold only on successful runs so at most a nominal share of successes would be killed; check from tool step 5 every 3 steps; count a stopped success as a lost solve.",
+   "quote": "Calibration: for each successful calibration run that reaches a checkpoint take its maximum checkpoint score;",
+   "limits": null,
+   "candidates": [
+    "stop-threshold-did-not-transfer",
+    "stop-rule-cost-per-retained-solve",
+    "replay-recorded-attempts",
+    "one-stop-path-escalates",
+    "exclude-incidental-lines-from-kill-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 7-8B outcome-trained monitor costs about $0.00024 per check; on Verified with GPT-5.6 Luna it keeps 99% of successes and cuts cost per retained solve 4.5%; on Pro savings reach 31% (48% with Qwen3-8B).",
+   "quote": "On Verified with GPT-5.6 Luna, StopLoss keeps 99% of successful runs and lowers the cost per",
+   "limits": "ensembles of 5, 4 and 4 seeds; trained on SWE-rebench runs of GPT-5.6 Luna and Terra; evaluated on SWE-bench Verified (425 runs per executor) and a SWE-bench Pro subset (213 runs); per-check cost is estimated; on Verified with Claude Sonnet 4.6 the primary ensemble's ΔCPS is +0.2 with 0.0% failure capture.",
+   "candidates": [
+    "stop-monitor-failed-across-model-family",
+    "frontier-judge-stop-monitor-lost-money",
+    "stop-savings-from-few-runs",
+    "stop-monitor-caught-few-failures",
+    "trained-stop-monitor-beat-step-count"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The best failure ranker was not the cheapest stopper: Claude Opus 5 had the top tier AUC (0.747) but its checks cost 44.9% of the execution budget while avoiding only 16.0%, raising cost per solve (+34.7%).",
+   "quote": "On Verified/Sonnet, Claude Opus 5 has the highest tier AUC in the study (0.747), but its checks cost 44.9% of the execution budget while it avoids only 16.0%, so cost per solve rises by a third.",
+   "limits": "one setting (SWE-bench Verified, Claude Sonnet 4.6 executor, 425 runs); judges read only Claude-executor runs.",
+   "candidates": [
+    "frontier-judge-stop-monitor-lost-money",
+    "stop-savings-from-few-runs",
+    "early-stop-pays-above-break-even",
+    "stop-monitor-failed-across-model-family",
+    "stop-monitor-caught-few-failures"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Early stopping lowers cost per solve only when the share of execution cost avoided exceeds monitoring cost (as a share of execution) plus the share of successes stopped; the monitor must be cheap, not just accurate.",
+   "quote": "Stopping lowers cost per solve only when the share of execution cost it avoids (<i>g</i>) exceeds monitoring cost as a share of full execution cost (<i>m</i>) plus the share of successful runs it stops (<i>r</i>).",
+   "limits": null,
+   "candidates": [
+    "early-stop-pays-above-break-even",
+    "stop-savings-from-few-runs",
+    "outcome-predictor-weak-on-new-scaffold",
+    "select-before-merge-revert-after",
+    "stop-monitor-caught-few-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A frozen stop threshold did not transfer across benchmarks: with similar tier AUC on Verified (0.622) and Pro (0.614), it stopped 1.0% vs 27.8% of successful runs.",
+   "quote": "yet its frozen threshold stops 1.0% and 27.8% of successful runs. One plausible contributor: successful Pro runs are longer (median 16 vs 13 tool steps), so they face more checks.",
+   "limits": "GPT-5.6 Luna executor only; the cause (longer successful Pro runs) is offered as one plausible contributor, not tested.",
+   "candidates": [
+    "stop-threshold-did-not-transfer",
+    "exclude-incidental-lines-from-kill-rate",
+    "sequential-defect-sample",
+    "behaviour-gated-merge-no-better",
+    "dual-head-outcome-halt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Outcome training lifted first-check failure prediction from chance: at tool step 5 the trained ensemble's AUC was 0.642 (Verified/Luna) and 0.645 (Pro/Luna) versus 0.494 and 0.450 for the untuned base.",
+   "quote": "an ordinary AUC (one observation per run reaching step 5) of 0.642 on Verified/Luna and 0.645 on Pro/Luna, against 0.494 and 0.450 for its untuned base.",
+   "limits": "primary Qwen2.5-7B-Instruct ensemble (5 seeds), Luna executor only; gain combines training and seed ensembling.",
+   "candidates": [
+    "early-stop-pays-above-break-even",
+    "outcome-predictor-weak-on-new-scaffold",
+    "trained-stop-monitor-beat-step-count",
+    "judge-run-monitors-within-task",
+    "benchmark-signals-fail-on-real-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When using an LLM judge as scorer, never accept a truncated answer, cap requests per item at six, stop after a streak of invalid scores, and bill from the per-request call ledger including failed calls.",
+   "quote": "The bill comes from calls.jsonl (every request is paid, failed and truncated ones included), never from the score rows.",
+   "limits": null,
+   "candidates": [
+    "rule-judge-flagged-compliant-answers",
+    "void-failed-judge-result-for-retry",
+    "truncated-curator-voided-arm",
+    "generous-judge-passed-vague-answers",
+    "retry-flag-never-set"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A metering gateway between agent and model provider logs one ledger line per call and enforces a per-run spend cap: once booked spend reaches it, further calls get HTTP 402.",
+   "quote": "enforces the executor's per-run spend valve: once a run's booked spend reaches the valve, further calls get",
+   "limits": null,
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "internal-network-key-gateway",
+    "limits-outside-the-agent",
+    "hard-cap-by-default",
+    "keyless-agent-budget-gateway"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Paired repository-cluster bootstrap: cluster tasks by repository and share one resample matrix across all methods and executors so method differences are paired per resample.",
+   "quote": "Tasks are clustered by repository. For each benchmark one matrix of cluster multiplicities is drawn and shared by",
+   "limits": null,
+   "candidates": [
+    "compare-within-one-judge-paired",
+    "small-n-paired-clustered-undercover",
+    "partial-credit-sign-test",
+    "clustered-standard-errors",
+    "paired-bootstrap-keep-threshold"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "source": "sources/repos/SprocketLab__slop-code-bench.md",
+ "in_scope": true,
+ "summary": "A repo study of SlopCodeBench, a harness that runs coding agents through multi-checkpoint problems extending their own code and scores correctness plus code-quality degradation; paper numbers are not in the repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Long-horizon coding eval keeps the agent's workspace across spec checkpoints but resets its context at each one, swaps in a continuation prompt, and stops the run once a checkpoint fails its pass policy.",
+   "quote": "self.agent.finish_checkpoint(reset_context=True)",
+   "limits": null,
+   "candidates": [
+    "carry-only-workspace-between-checkpoints",
+    "all-checkpoints-passed-erosion-varied",
+    "regression-breakage-sinks-strict-pass",
+    "reset-context-to-break-fixation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A code-quality LLM judge uses a JSONL rubric where each criterion is typed (verbosity or erosion) and carries positive and negative indicator examples rendered into the judge prompt.",
+   "quote": "{% for indicator in item.positive_indicators -%}",
+   "limits": null,
+   "candidates": [
+    "judge-criteria-over-judge-model",
+    "erosion-and-verbosity-metrics",
+    "judge-per-dimension-with-insufficient-label"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tune the judge prompt for recall over precision: demand every occurrence, flag doubtful spans at the lowest confidence, and record a 1-5 confidence per flagged line span.",
+   "quote": "2. **No False Negatives**: When in doubt, flag the span with the lowest confidence level. We WILL NOT accept any missed flags.",
+   "limits": null,
+   "candidates": [
+    "labeller-confidence-flags-prompt-gaps",
+    "grader-surfaces-uncertainty",
+    "remove-finding-only-on-refutation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Carry judge flags from the previous checkpoint forward, with shifted line numbers, when the unified diff shows their span unchanged and the judge did not re-flag it, so judge noise does not erase persistent issues.",
+   "quote": "4. If unchanged and not re-flagged, carry it forward",
+   "limits": null,
+   "candidates": [
+    "carry-verification-across-changes",
+    "review-delta-carry-findings",
+    "judge-sees-the-cited-span"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Track structural degradation of agent code as complexity mass (cyclomatic complexity times sqrt of SLOC per function), the share of mass in functions with CC over 10, and per-checkpoint churn ratio.",
+   "quote": "mass = symbol.get(\"complexity\", 0) * math.sqrt(sloc)",
+   "limits": null,
+   "candidates": [
+    "erosion-and-verbosity-metrics",
+    "check-refactor-by-mass-accounting",
+    "ratio-metric-rewards-splitting",
+    "code-structure-sets-agent-cost"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Prompting against known agent-code smells is an experimental axis: an anti_slop prompt variant lists gotchas (abnormal defensive try/catch, casts, trivial wrappers, extra comments) beside just-solve and plan-first variants (unmeasured).",
+   "quote": "Extra defensive checks or try/catch blocks that are abnormal.",
+   "limits": null,
+   "candidates": [
+    "anti-slop-prompt-shifted-level-not-slope",
+    "quality-list-reinjected-each-checkpoint"
+   ]
+  }
+ ],
+ "none_reason": null
+}

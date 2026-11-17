@@ -1,0 +1,139 @@
+{
+ "source": "sources/repos/SkeinRank__claim-plane.md",
+ "in_scope": true,
+ "summary": "Repo study of Claim Plane, a deterministic admission layer for parallel coding agents with CooperBench reproduction harnesses from two preprints.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Keep the LLM out of coordination: agents plan probabilistically, but write authority between parallel agents is decided by a local deterministic model-free check, not agent negotiation or a supervisor model.",
+   "quote": "Claim Plane separates **probabilistic planning** from **deterministic authority**.",
+   "limits": null,
+   "candidates": [
+    "exact-contract-notice-fixed-migration",
+    "up-front-scope-plan-cleaned-merges",
+    "delegation-never-raises-authority",
+    "supervisor-checks-stay-out-of-inboxes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 30 CooperBench pairs x 3 seeds x 4 arms (360 runs), static pre-write admission raised pair pass from 23.3% to 50.0% (+26.7 pp, CI 9.6 to 60.0), integration success 65.6% to 96.7%, mostly by serializing.",
+   "quote": "Static admission improved pair pass by **+26.7 percentage points** with a paired task-cluster",
+   "limits": "Gain came largely from serializing 96.7% of executions, no wall-clock speedup claimed; dynamic admission 22.2% with scope-undercoverage failures; oracle-localized planner context; frozen declarations; preprint.",
+   "candidates": [
+    "up-front-scope-plan-cleaned-merges",
+    "probe-conflicts-before-work",
+    "replay-merges-to-count-conflicts",
+    "concurrent-agents-conflict-through-reads"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Preliminary six-pair check: pair pass 2/6 unconstrained parallel, 6/6 static admission, 3/6 dynamic admission, 4/6 always-serial.",
+   "quote": "The paper reports a preliminary six-pair CooperBench mechanism check.",
+   "limits": "n=6 pairs, single coder seed; oracle-localized context; API calls physically sequential so parallel arm is logical; live APIs may drift.",
+   "candidates": [
+    "static-admission-matched-serial",
+    "exact-contract-notice-fixed-migration",
+    "loops-over-parallelize-serial-work",
+    "merge-queue-kept-throughput"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-tool-use hook classifies each agent tool call and denies writes outside the admitted intent; opaque shell, unknown and MCP tools fail closed, with a model-visible denial reason.",
+   "quote": "fail closed because their repository effects cannot be proven from the hook input.",
+   "limits": null,
+   "candidates": [
+    "unparsed-command-fails-closed",
+    "missing-hook-script-denies-everything",
+    "deny-pattern-kills-near-control-plane",
+    "worktree-escape-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify what the agent actually changed, not what it declared: parse the integrated commit's zero-context diff and flag every changed path outside the admitted scope.",
+   "quote": "Declared line regions are only plans. The verifier must compare the plan with observed edits.",
+   "limits": null,
+   "candidates": [
+    "flag-unrequested-changes",
+    "flag-files-outside-target-paths",
+    "worktree-escape-hook",
+    "zero-unreachable-task-deltas"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each worker a machine-built context pack: its permissions, contracts, canonical terminology, dependency status and fixed rules such as requesting an amendment before widening scope.",
+   "quote": "\"Request an intent amendment before expanding the write surface or changing a contract.\",",
+   "limits": null,
+   "candidates": [
+    "few-canonical-examples-over-edge-rules",
+    "integrity-rules-checked-on-diff",
+    "pull-status-not-pushed-nudges",
+    "declared-scope-merge-plan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dispatch runnable work by descending downstream dependency-chain height, ties broken by topological rank, capped by the maximum active workers in the budget policy.",
+   "quote": "work that can release the longest remaining dependency chain while preserving the",
+   "limits": null,
+   "candidates": [
+    "retrieve-skills-by-past-effect",
+    "own-earlier-code-order-hurt",
+    "event-driven-capped-reminders",
+    "guard-stage-error-or-budget-denies"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The planner cannot raise its own limits: worker, retry, token, cost and wall-time budgets are normalized into a fingerprinted policy object the scheduler enforces without consulting the model.",
+   "quote": "retry, token, cost, or wall-time capacity.  This module normalizes a conservative",
+   "limits": null,
+   "candidates": [
+    "watchdog-on-child-cpu",
+    "fenced-lease-writes",
+    "cheaper-tier-slower-wall-time",
+    "time-only-the-agent-process"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The model's calibration step may only select among candidate scope regions produced by deterministic repository analysis; it cannot invent paths or ranges.",
+   "quote": "it cannot invent additional paths or ranges.",
+   "limits": null,
+   "candidates": [
+    "verify-top-memory-or-inject-nothing",
+    "viewer-returns-line-ranges",
+    "protected-regions-in-evolved-text",
+    "strong-model-tests-lift-weak-selection"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "When a producer changes a premise, mark consumers stale and propagate staleness transitively, so only the affected dependency frontier is repaired rather than restarting unrelated work.",
+   "quote": "Once a consumer is stale, its own outputs are no longer trustworthy, so stale state propagates transitively.",
+   "limits": null,
+   "candidates": [
+    "propagate-invalidation",
+    "notify-reader-instead-of-lock",
+    "handoff-names-likely-wrong-assumption",
+    "conflict-rate-grows-with-concurrency"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Freeze the worker's tree into an immutable commit before verification and integrate only the verified bytes, closing the time-of-check/time-of-use gap of a mutable worktree.",
+   "quote": "A mutable worktree creates a time-of-check/time-of-use gap",
+   "limits": null,
+   "candidates": [
+    "freeze-delivery-by-tree-digest",
+    "chained-diffs-name-modifying-check",
+    "temp-index-tree-snapshot",
+    "watchdog-on-child-cpu"
+   ]
+  }
+ ]
+}

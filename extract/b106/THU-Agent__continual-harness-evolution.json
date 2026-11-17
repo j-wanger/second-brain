@@ -1,0 +1,410 @@
+{
+ "source": "sources/repos/THU-Agent__continual-harness-evolution.md",
+ "in_scope": true,
+ "summary": "Repo study of an empirical study of continual harness self-evolution: AHE and Meta-Harness evolve a Mini-SWE-Agent harness on one task type and then another, measuring forgetting, with both methods vendored under a locked evaluation.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Injecting one harness conflict into the best SWE-bench harness: a verification conflict dropped pass rate from 96.0% to 0.0%, a workflow conflict to 66.0% (time 245.5s to 821.5s); a budget strategy kept 96.0% but raised time to 439.7s.",
+   "quote": "Verification conflicts (e.g., a submission gate that rejects any change outside test files) can disable a previously solved task type entirely; workflow conflicts degrade both accuracy and efficiency; budget strategies mainly affect execution time.",
+   "limits": "one harness, one injected conflict at a time; 50-task SWE-bench Verified split; DeepSeek-V4-Flash-0731 at temperature 0, 2 rollouts per task; results may differ with the current Flash model.",
+   "candidates": [
+    "search-on-never-solved-tasks",
+    "periodic-advisor-more-regressions",
+    "vendor-harness-no-measurable-gain",
+    "waste-varies-by-task-and-harness",
+    "evolution-erased-earlier-gains"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Continuing harness evolution on a second task type causes catastrophic forgetting on the first; from 520+ analysed trajectories, forgetting is driven by verification, workflow and budget-strategy conflicts, and is much larger when test generation is involved.",
+   "quote": "Forgetting is smaller between closely related tasks (SWE-bench ↔ FeatureBench, both of which modify source code) and much larger whenever SWT-bench (test generation) is involved.",
+   "limits": "per-direction numbers only in figures; six transfer directions, 5 rounds of target evolution; splits of 50/50/30 tasks; DeepSeek-V4-Flash-0731 at temperature 0; results may differ with the current Flash model.",
+   "candidates": [
+    "rescore-earlier-tasks-after-evolving",
+    "evolution-erased-earlier-gains",
+    "measure-forward-transfer",
+    "flaky-root-causes-timing-and-shared-state",
+    "dev-selected-checkpoint-not-best"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A harness evolved for one task type encodes task-specific rules (verification gates, workflows, budgets) that can conflict with another; harness self-improvement needs a retention check on earlier task sets, not just the new target score.",
+   "quote": "- Continuing evolution on a second task type causes **catastrophic forgetting** on the first.",
+   "limits": null,
+   "candidates": [
+    "rescore-earlier-tasks-after-evolving",
+    "self-set-budget-under-hard-termination",
+    "self-improvement-gains-fade-up-the-ladder",
+    "accepted-witnesses-become-regression-suite",
+    "retained-proposals-task-specific"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Vendored upstream AHE claim: ten evaluate-analyze-improve iterations lift Terminal-Bench 2 pass@1 from 69.7% to 77.0% on GPT-5.4, above hand-written Codex at 71.9%.",
+   "quote": "Across ten `evaluate → analyze → improve` iterations, **AHE (Agentic Harness Engineering)** lifts Terminal-Bench 2 pass@1 from **69.7% to 77.0%** on GPT-5.4, surpasses the hand-written Codex (71.9%)",
+   "limits": "no limits stated in the README; a claim of the upstream AHE project, not of this study.",
+   "candidates": [
+    "evolved-harness-gain-one-seed",
+    "generated-guard-quality-by-model",
+    "regularized-search-gains-in-and-out",
+    "harness-moved-cost-more-than-success",
+    "evolution-erased-earlier-gains"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Locked evaluation for harness evolution: a policy lists evolvable and forbidden paths, a lock fixes model, sampling, step limit 250 and 1800 s wall time, and a git pre-commit hook runs the validator so the evolver cannot commit around it.",
+   "quote": "wall_time_limit_seconds: 1800",
+   "limits": null,
+   "candidates": [
+    "freeze-the-evolvable-surface",
+    "leakage-denylist-before-critic",
+    "hook-gate-caught-what-instruction-file-missed",
+    "recreate-branch-on-current-base",
+    "test-writing-injector-gamed-reward"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run evolved tool code under a host audit boundary: a Python audit hook raises on file, process, socket and env events, and a profile hook blocks calls into fixed host infrastructure modules while the candidate code runs.",
+   "quote": "raise PermissionError(f\"candidate Mini utility attempted blocked host audit event: {event}\")",
+   "limits": null,
+   "candidates": [
+    "seccomp-closes-side-channels",
+    "stop-hook-blocks-with-reason",
+    "block-stop-once-by-host-flag",
+    "preview-mass-change-diffs",
+    "wrong-exit-code-gate-never-blocks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make harness edits falsifiable: each change names predicted fixes and risk tasks; after the next evaluation predictions are scored against actual flips and regressions and labelled EFFECTIVE to HARMFUL, with unattributed regressions listed.",
+   "quote": "risk_realized = [t for t in risks if t in regressed_set]",
+   "limits": null,
+   "candidates": [
+    "edit-manifest-scored-by-sets",
+    "cheap-baselines-before-crediting-search",
+    "selective-retrieval-same-quality-faster",
+    "workflow-plugin-tied-or-blocked",
+    "frozen-outcome-predictions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "With several rollouts per task, treat partial-pass tasks as the most useful signal: compare passing and failing rollouts of the same task at the divergence point and make the winning strategy the default.",
+   "quote": "- **Partial-pass tasks** (some rollouts pass, some fail) are the most valuable. Compare the passing and failing rollouts of the *same task*, find the divergence point, and make the successful strategy the *reliable default*.",
+   "limits": null,
+   "candidates": [
+    "diff-repeated-runs-for-first-divergence",
+    "first-divergence-of-pass-and-fail-traces",
+    "divergence-types",
+    "same-model-untargeted-control",
+    "agent-passes-often-carry-no-bug-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cut long tool outputs over 10000 characters to head and tail with the full text saved to a file; compact the context at 0.75 of the token limit, keeping 10 iterations.",
+   "quote": "max_output_chars: 10000",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "truncate-with-next-step",
+    "head-tail-cut-memory-writer-input",
+    "long-output-to-file-not-truncated",
+    "half-life-tool-output-view"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a per-task frontier (best candidate per task) plus an overall best by average pass rate; only candidates whose full task-by-attempt matrix completed may update it.",
+   "quote": "trials make the evaluation incomplete and cannot update the frontier.",
+   "limits": null,
+   "candidates": [
+    "paper-pareto-code-scalar",
+    "learned-allocator-cut-evaluations",
+    "pareto-parent-selection",
+    "harness-lifted-cheap-model-only",
+    "bloated-candidates-regressed"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Paraphrase a benchmark's shared instruction wrapper because an identical template across tasks could act as a shortcut for an evolving harness. (unmeasured)",
+   "quote": "(the original template is identical across tasks and could act as a shortcut)",
+   "limits": null,
+   "candidates": [
+    "harness-only-evolution-frozen-small-model",
+    "no-natural-blind-attack-found",
+    "frozen-acceptance-fields-diff",
+    "shortcut-taxonomy-audit",
+    "rescore-earlier-tasks-after-evolving"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A proposer is told that parameter variants are the usual failure: a candidate whose logic differs from its base only in constants must be rewritten with a new mechanism. (unmeasured)",
+   "quote": "The most common failure mode is creating systems that are just parameter variants of existing ones.",
+   "limits": null,
+   "candidates": [
+    "require-the-arm-fired",
+    "mean-up-all-trials-down",
+    "tune-judge-at-divergences",
+    "validity-gate-before-scoring",
+    "next-batch-and-family-guards"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Two proposer setups disagree on delegation: one requires all work in the main session because constraints get lost in delegation; another runs one analysis and one implementation subagent. (unmeasured)",
+   "quote": "Constraints get lost when you delegate, leading to parameter-only changes and skipped prototyping.",
+   "limits": null,
+   "candidates": [
+    "share-full-traces-between-agents",
+    "process-and-scope-rules-lost-most",
+    "delegation-lowered-medal-rate",
+    "constraints-stored-outside-summary",
+    "fresh-consumer-design-small-gain"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Anti-overfitting rules for harness edits: no task names in code or prompts, one mechanism per candidate, and a rule is general only if it would help a human developer on many unfamiliar tasks. (unmeasured)",
+   "quote": "One mechanism per candidate. Each candidate tests exactly one hypothesis.",
+   "limits": null,
+   "candidates": [
+    "regularize-search-moves",
+    "next-batch-and-family-guards",
+    "mean-up-all-trials-down",
+    "validity-gate-before-scoring",
+    "verifier-free-harness-edits-gained"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Leakage gate for generated harnesses: the trusted controller rejects any candidate source containing a universal denylist (tests, verifier, solution, task.toml) or per-task forbidden strings before scoring, and never imports candidate code.",
+   "quote": "It is never imported by the long-lived outer Harbor agent or controller.",
+   "limits": null,
+   "candidates": [
+    "mutated-references-exposed-false-passes",
+    "pass-correct-only-reward-lets-wrong-pass",
+    "review-cascade-code-before-reviewer",
+    "lint-task-image-for-test-leaks",
+    "reject-tests-naming-invented-symbols"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make evaluation a scarce, budgeted tool: the harness-improving agent gets an evaluate tool limited to eval_budget calls (8 per suite), is told to prefer local checks, and every result is appended to a frozen history.",
+   "quote": "Each collection suite uses `eval_budget = 8`; CodePDE and TB2 Easy also set `child_timeout_sec`.",
+   "limits": null,
+   "candidates": [
+    "runtime-matched-reference-on-subset",
+    "per-turn-tool-call-rules",
+    "bind-frozen-harness-to-hashes",
+    "optimizer-sees-aggregates-only",
+    "question-steered-agent-passed-reference"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Meta-Harness pilot with gpt-5.4-nano as child model: seed to best observed suite score went 0.0 to 0.5 on TB2 Easy (4 tasks), 0.0 to 0.7 on HumanEvalFix lite (10 tasks), 0.0 to at least 0.75 on CodePDE (4 tasks).",
+   "quote": "They are exploratory results from the same tasks used during optimization.",
+   "limits": "exploratory probe runs; scored on the same tasks used for optimization (no held-out set); 4, 10 and 4 tasks; one child model.",
+   "candidates": [
+    "search-arm-confounded-small-gain",
+    "evolved-harness-gain-one-seed",
+    "harness-and-policy-gains-compound",
+    "search-on-never-solved-tasks",
+    "promote-loosely-select-at-the-end"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a handmade three-task suite, a one-turn harness scores 0, while a 6-turn harness that inspects inputs and runs a local validation before stopping can score 1 on all three.",
+   "quote": "An inspect-and-validate harness can score 1 on all three tasks.",
+   "limits": "three handmade tasks; \"can score\" with no trial count stated; default child model gpt-5.4-nano.",
+   "candidates": [
+    "completion-hook-blocks-done",
+    "tier-turns-before-waking",
+    "validated-all-or-nothing-edits",
+    "stage-copy-out-from-manifest",
+    "validated-write-requests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select on validation only; run the held-out test once at an explicit finalization step that permanently blocks further evolution under that run name (operational isolation, not access control).",
+   "quote": "Finalization permanently blocks more evolution under that run name. The test",
+   "limits": "the test data is public in the repo, so this is operational isolation, not access control.",
+   "candidates": [
+    "single-run-gate-ended-worse",
+    "validation-overstates-held-out-gain",
+    "fixed-plus-fresh-iteration-set",
+    "scalar-feedback-hurts-transfer",
+    "set-cover-suite-reduction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rank memory-system candidates on a Pareto frontier of accuracy versus injected context length, where each system reports the characters it actually injects per query rather than its stored state.",
+   "quote": "\"\"\"Return the character length of context actually injected per query.",
+   "limits": null,
+   "candidates": [
+    "cost-accuracy-hull-with-origin",
+    "four-tool-harness-on-frontier",
+    "memory-trades-accuracy-for-cost",
+    "paper-pareto-code-scalar",
+    "priciest-rarely-on-frontier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reference MCE results (Qwen3.5-27B): on Symptom2Disease few-shot N=64 scores 79.7 with 17455 avg context chars, ACE 77.8 with 202968, MCE 83.0 with 114028; on LawBench ACE 29.0 beats MCE 23.0; on USPTO ACE 16.0, MCE 14.0.",
+   "quote": "(\"Symptom2Disease\", \"MCE\"): 83.0,",
+   "limits": "hardcoded reference values reproduced from MCE, not this repo's runs; Qwen3.5-27B; 3 datasets; context chars averaged across datasets; seeds or trials not stated.",
+   "candidates": [
+    "longer-trace-not-better",
+    "memory-trades-accuracy-for-cost",
+    "memory-systems-differ-in-coverage",
+    "memory-replay-caused-idle-loop",
+    "memory-ingest-cost-vs-raw-index"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make structured files context-sized when the agent reads them: cut arrays to 10 items and dicts to 10 keys, truncate long strings with a remaining-count marker, reduce depth until under a byte budget, and sample tables with a total-rows note.",
+   "quote": "# Iteratively reduce depth until size fits",
+   "limits": null,
+   "candidates": [
+    "compaction-keeps-evicted-on-disk",
+    "event-stream-omits-system-prompt",
+    "schema-in-prompt-cut-math-scores",
+    "deletion-ledger",
+    "reporter-writes-structured-results"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "One-shot environment probe: before the first model call, run cheap shell probes (OS, runtimes, git, package managers, directory listing) within 5000 ms per probe and 30000 ms total, and inject the result so the agent skips manual discovery.",
+   "quote": "the agent can skip manual environment discovery.",
+   "limits": null,
+   "candidates": [
+    "frozen-capped-memory-snapshot",
+    "baseline-test-status-at-start",
+    "weight-sorted-index-under-budget",
+    "test-under-users-conditions",
+    "gate-passes-only-on-literal-true"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Truncated-turn recovery: when the model hit the output token limit before producing a tool call, the error tells it so and asks for a more concise reply ending in exactly one tool call, instead of a generic format error.",
+   "quote": "Respond more concisely and finish with exactly one bash tool call. If you need to think more, do so briefly.",
+   "limits": null,
+   "candidates": [
+    "truncated-message-fails-its-tool-calls",
+    "truncated-failure-code-feedback",
+    "repair-unoffered-tool-calls",
+    "focus-question-per-tool-call",
+    "summarize-tool-output-in-side-call"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before evolution, run two explore subagents in parallel (framework source and web research) that distill findings into skill files for the evolver, which is assumed to have no framework knowledge.",
+   "quote": "**The Evolution Agent has NO pre-existing NexAU framework knowledge.** Your output will be its **sole reference**. Focus on:",
+   "limits": null,
+   "candidates": [
+    "unknown-gaps-need-always-loaded-pointers",
+    "retry-without-diff-when-prompt-too-long",
+    "explore-change-run-tree",
+    "exposure-checkpoints",
+    "scanners-missed-dependency-steering"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The evolver is barred from changing model configuration because such changes cause broad, hard-to-diagnose regressions, and must read pre-built failure analyses before raw traces. (unmeasured)",
+   "quote": "LLM config changes consistently cause broad, hard-to-diagnose regressions.",
+   "limits": null,
+   "candidates": [
+    "raw-traces-beat-summaries-for-optimizer",
+    "split-repeats-before-diagnosis",
+    "scoped-regression-test-tool",
+    "handoff-view-failure-modes",
+    "fixed-field-failure-diagnosis"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A harness spec splits a harness into 7 orthogonal components, warns against putting long-term memory in system rules because it bloats every load, and says to start minimal; the seed agent registers a single shell tool. (unmeasured)",
+   "quote": "其他组件（Middleware、Skills、Sub-Agents、Long-Term Memory）应**在需要时才添加**。",
+   "limits": null,
+   "candidates": [
+    "grow-prompt-after-weak-result",
+    "grow-the-harness-from-agent-asks",
+    "minimal-ml-harness-matched-elaborate",
+    "leave-one-out-from-champion",
+    "long-session-cost-six-times"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Automated harness search pays off when tasks are long-horizon and repeated, the base model is fixed, and a measurable evaluation loop exists; it fits poorly when the gain must come from the model or no stable evaluation exists.",
+   "quote": "Meta-Harness is usually a poor fit when most of the gain would need to come from changing the base model or when solving a task that has no stable evaluation loop.",
+   "limits": null,
+   "candidates": [
+    "perf-harness-doubled-expert-matches",
+    "score-cache-keyed-by-context",
+    "fixed-plus-fresh-iteration-set",
+    "demos-beat-instructions-in-prompt-search",
+    "evolved-harness-gain-one-seed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One Meta-Harness Terminal-Bench 2 search iteration (89 tasks x 2 trials, Opus 4.6, concurrency 50) takes about 4-6 hours and roughly $500; many failures at high concurrency are API-throughput timeouts, not reasoning failures.",
+   "quote": "- Many failures at higher concurrency are timeout failures caused by insufficient API throughput, not necessarily reasoning failures.",
+   "limits": "depends on API tier and key sharing; no counts of timeout failures given.",
+   "candidates": [
+    "missing-stays-null",
+    "tri-state-gate-result",
+    "count-infra-failures-apart",
+    "split-branch-failures-from-infra-flakes",
+    "charge-harness-errors-to-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Model-provider failover: on 500, 502 or 503 try fallback providers in order, and a circuit breaker skips the primary for 60 s after 3 consecutive failures.",
+   "quote": "recovery_timeout_seconds: float = 60.0",
+   "limits": null,
+   "candidates": [
+    "llm-check-timeout-from-stale-reading",
+    "advisory-call-breaker-never-blocks",
+    "no-progress-circuit-breaker",
+    "tool-error-circuit-breaker",
+    "liveness-as-pure-functions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mark the most recent 3 messages with ephemeral cache_control so the growing conversation prefix is served from prompt cache.",
+   "quote": "# Add cache_control to the most recent 3 messages",
+   "limits": null,
+   "candidates": [
+    "system-prefix-cache-left-tail-uncached",
+    "bounded-recent-memory",
+    "session-file-named-by-timestamp",
+    "editor-sees-only-plan-and-files",
+    "mine-chat-corrections-into-rules"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "source": "sources/repos/SALT-NLP__SWE-chat.md",
+ "in_scope": true,
+ "summary": "Repo study of SWE-chat, a dataset of real open-source coding-agent sessions with human vs agent code authorship, and its descriptive analysis notebook.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Label each coding session by the agent-authored share of committed code: 0% is human-only, 99% or more is vibe coding, anything between is collaborative.",
+   "quote": "mode[pct >= VIBE_THRESHOLD] = \"Vibe coding\"",
+   "limits": null,
+   "candidates": [
+    "vibe-coding-cost-more-per-kept-line",
+    "code-survival-label",
+    "agent-code-survival-in-real-sessions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In real open-source developer sessions, the 14-day rolling share of vibe-coding sessions (agent wrote nearly all committed code) rose from 18.3% in February to 52.6% on September 4.",
+   "quote": "The 14-day rolling vibe-coding share rose from a February low of 18.3% to 52.6% on September 4 (Figure 25).",
+   "limits": "v2 snapshot, 707 public GitHub repositories; analyses exclude one machine-generated repository and sessions without conversation rows (17,262 sessions); share depends on the 99% threshold.",
+   "candidates": [
+    "vibe-coding-cost-more-per-kept-line",
+    "measure-oversight-in-deployment",
+    "agent-code-survival-in-real-sessions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 2,028,951 real agent tool calls, shell was the largest category (bash 15.7%, file-shell 12.3%, git/gh 10.5%), then read 14.7%, edit 14.0%, grep 7.7%, sub-agent 5.7%, MCP 1.4%.",
+   "quote": "Agent tool calls   2,028,951",
+   "limits": "categories from the repo's own mapping of tool names and first shell word (grep/rg inside bash count as grep); mixture of agent harnesses; v2 snapshot through September 4, 2026.",
+   "candidates": [
+    "keep-frequent-tools-static",
+    "search-share-overstated-by-label",
+    "shell-grammar-classifies-commands"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify agent shell tool calls by the first non-comment word of the command into file, build, network, git and grep buckets, so shell use can be compared with dedicated tools.",
+   "quote": "if line and not line.startswith(\"#\"):",
+   "limits": null,
+   "candidates": [
+    "shell-grammar-classifies-commands",
+    "count-shell-writes-as-edits"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "87.5% of real coding-agent sessions scored 50 or above on the dataset's session-success rating.",
+   "quote": "87.5% of sessions score 50 or above",
+   "limits": "how session_success is rated is not stated in this repo; 17,262 sessions after exclusions.",
+   "candidates": [
+    "measure-oversight-in-deployment",
+    "agent-code-survival-in-real-sessions"
+   ]
+  }
+ ],
+ "none_reason": null
+}

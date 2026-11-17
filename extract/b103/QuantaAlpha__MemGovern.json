@@ -1,0 +1,79 @@
+{
+ "source": "sources/repos/QuantaAlpha__MemGovern.md",
+ "in_scope": true,
+ "summary": "An experience-memory layer for SWE-agent that distills past issue/PR/patch triples into generalized experience cards exposed as search and read tools, with SWE-bench Verified results.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Adding retrievable experience memory raised SWE-bench Verified resolve rate over plain SWE-Agent for all 7 tabled models, from +2.4 (GPT5-Medium, 65.0% to 67.4%) to +9.4 (GPT-4o, 23.2% to 32.6%).",
+   "quote": "| **GPT-4o** | 23.2% | **32.6%** | +9.4 |",
+   "limits": "none stated (no seeds, trial counts or variance given; the figure caption says 9 LLMs but the table lists 7; the gains are larger for weaker models)",
+   "candidates": [
+    "fix-cards-raised-every-backbone",
+    "execution-state-layer-raised-resolve",
+    "view-edit-helpers-cut-cost-raised-resolve",
+    "subtask-memory-gain-shrinks-with-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-stage memory retrieval: a search tool returns only IDs plus a short preview, and a separate read tool fetches the full experience for one chosen ID, so the agent pays context only for entries it judges relevant.",
+   "quote": "Returns a ranked list of candidates. Each candidate contains an `ID` and an `Issue Content` preview.",
+   "limits": null,
+   "candidates": [
+    "recall-paths-then-read-at-depth",
+    "structure-tool-returns-id-tree",
+    "read-few-short-ranges-no-reread",
+    "agentic-card-search-beat-one-shot-rag"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memories are written as six-field experience cards (Problem Summary, Signals, Root Cause, Fix Strategy, Patch Digest, Verification) stripped of repo names, hashes and paths so they transfer; Signals holds 10-18 retrieval keywords.",
+   "quote": "Generalizable only: NO repository/user names, commit hashes, URLs, full file paths, exact internal identifiers, or version/build numbers.",
+   "limits": null,
+   "candidates": [
+    "de-identified-fix-card",
+    "four-field-experience-record",
+    "governed-cards-beat-raw-fix-records",
+    "skill-description-as-retrieval-key"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM relevance gate on memory reads: the read tool takes the problem statement from the environment, asks a strict temperature-0 classifier HELPFUL/NOT_HELPFUL, and returns only NOT_HELPFUL when the memory is unrelated.",
+   "quote": "Given a SWE problem statement and a candidate fix-experience document, decide if the document could plausibly help solve the problem.",
+   "limits": null,
+   "candidates": [
+    "clarify-benchmark-by-deletion",
+    "ask-expert-tool",
+    "check-snippet-for-duplicates-before-writing",
+    "judge-relevance-compaction-failed-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The prompt makes memory retrieval agentic: the agent decides when to search, splits multi-aspect problems into separate queries, rewrites noisy queries, follows up on hit terms, and stops at diminishing returns.",
+   "quote": "If the problem has multiple aspects, split it into several focused queries and search each one.",
+   "limits": null,
+   "candidates": [
+    "self-set-budget-under-hard-termination",
+    "replay-mrr-gain-within-noise",
+    "agent-search-over-memory-backend",
+    "retrieval-dominated-first-turn"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Memory retrieval as a sub-agent that searches and reads past experiences over several rounds and returns only a compact guidance summary (unmeasured).",
+   "quote": "Run an LLM-driven subagent that iteratively searches and reads historical bug-fix experiences",
+   "limits": null,
+   "candidates": [
+    "agent-search-over-memory-backend",
+    "memory-needs-more-retrieval-rounds",
+    "observation-summary-plus-file-link",
+    "recall-paths-then-read-at-depth"
+   ]
+  }
+ ]
+}

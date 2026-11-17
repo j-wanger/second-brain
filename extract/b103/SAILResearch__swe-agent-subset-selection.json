@@ -1,0 +1,126 @@
+{
+ "source": "sources/repos/SAILResearch__swe-agent-subset-selection.md",
+ "in_scope": true,
+ "summary": "Repo study of a replication package for choosing small coding-agent benchmark subsets for regression testing by past pass/fail strata and trajectory embeddings, with cost analysis.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "For cheap agent regression testing, pick a benchmark subset stratified by each instance's historical pass/fail record; the outcome grouping, not repository or content clustering, carries most of the accuracy.",
+   "quote": "instances are grouped by their historical pass/fail outcomes, and within each group the subset is chosen",
+   "limits": null,
+   "candidates": [
+    "subset-stratified-by-past-outcome",
+    "anchor-subset-predicts-full-eval",
+    "repo-strata-did-not-help-subsets"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stratifying by exact past pass count cut median RMSE vs random subsets by 51% (single-setup), 31-32% (multi-model), 40-42% (multi-agent); at a 5% subset multi-model RMSE fell from 0.11 to 0.07.",
+   "quote": "| Finding 1.1 | 5% subset, Consist-Strat median RMSE, Multi-model | 0.07 | 0.0746 | rmse.median |",
+   "limits": "1,000 synthetic distributions of 250 instances for multi-model and multi-agent; single-setup over 9 window sizes with Holm p=0.0273, W/T/L=8/0/0, not the paper's printed p<0.001; random baseline uses 500 seeds.",
+   "candidates": [
+    "past-outcome-strata-beat-random-subset",
+    "subset-stratified-by-past-outcome"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stratifying a benchmark subset by repository gave negligible benefit over random (<2% on multi-model and multi-agent) and was erratic on single-setup (-17.3% to +7.9%); crossing repository with pass count made multi-model 5% RMSE 11% worse.",
+   "quote": "| Finding 1.2 | Multi-model 5%: degradation of Repo x Consist vs Consist-Strat (%) | 11 | 11.3945 | 100*(RepoConsist - Consist)/Consist, medians |",
+   "limits": "none stated beyond the dataset setup (SWE-Bench Verified runs and SWE-rebench reruns of OpenHands with Qwen3-Coder).",
+   "candidates": [
+    "repo-strata-did-not-help-subsets",
+    "subset-stratified-by-past-outcome"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make one stratum per exact number of training runs an instance passed, allot subset slots proportionally by largest remainder, and within each stratum take the k instances nearest the stratum's mean embedding.",
+   "quote": "\"\"\"One group per exact number of passed training runs.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "consistency-group-quotas",
+    "centroid-pick-within-stratum"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score subsets with temporal splits: every combination of W earlier runs is training data, all later runs are test runs, and error is the signed gap between subset and full-population resolve rate per test run (RMSE, MaxErr).",
+   "quote": "\"\"\"Signed difference between the subset's and the population's resolve rate, per test run.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "best-subset-worst-case-nine-points",
+    "subset-stratified-by-past-outcome",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Centroid-nearest trajectory picks within outcome strata beat the best stratified-random baseline by 3-11% mean RMSE at 5% and 10% subsets and cut worst-case error 38-46%; gains narrow at 20-30%.",
+   "quote": "| Abstract / RQ2 headline | Centroid Pooled reduces mean RMSE at 5% and 10% by (%) | 3-11 | 3.09-11.40 | stored imp_rmse, both datasets |",
+   "limits": "multi-model and multi-agent only; in single-setup reruns Centroid Pooled is 24.9% worse than Consist-Strat at 5% (n=8 window sizes, Holm p=0.078); on par in multi-agent at 20-30%; only 7 of 128 non-centroid Table 6 cells reproduce.",
+   "candidates": [
+    "embedding-pick-added-little",
+    "centroid-pick-within-stratum",
+    "subset-stratified-by-past-outcome"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Against the outcome-stratified centroid method, removing outcome grouping (pure embedding) raised RMSE 30-37%, replacing it with clustering 9-16%, and shortlist-then-random 21-26%.",
+   "quote": "| Summary box / Finding titles | Replacing outcome grouping with clustering raises RMSE by (%) | 9-16 | 9.04-15.73 | Table 7 values |",
+   "limits": "best configuration of each family on multi-model and multi-agent, 1,000 synthetic distributions; all Holm p<0.001 with large Cliff's delta.",
+   "candidates": [
+    "repo-strata-did-not-help-subsets",
+    "subset-stratified-by-past-outcome",
+    "embedding-pick-added-little"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pooled trajectory embeddings (first/middle/last step, mean, std) beat time-series embeddings in 31 of 40 cells by mean RMSE but only 17 of 40 by median RMSE.",
+   "quote": "pooled lower in 17, tie in 0, time-series lower in 23 of 40 cells",
+   "limits": "the 'match or outperform in most' claim holds by mean but not by median; Nomic Embed v1.5 only.",
+   "candidates": [
+    "centroid-pick-within-stratum",
+    "embedding-pick-added-little"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before embedding agent trajectories, mask tokens that leak the outcome (found by G2 keyness between passing and failing runs), then confirm with a TF-IDF plus logistic-regression probe that pass/fail is no longer predictable.",
+   "quote": "computes the log-likelihood ratio G2. Tokens with G2 above the chi-square critical value for p < 0.001 are",
+   "limits": null,
+   "candidates": [
+    "scrub-outcome-words-before-embedding",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Estimate agent token cost triangularly: each assistant turn pays the whole prior conversation as input plus its own message as output, with tool outputs capped at 10,000 tokens and tokens counted as characters / 4.",
+   "quote": "the triangular cost, in which every assistant turn pays for the whole conversation before it as input and for",
+   "limits": null,
+   "candidates": [
+    "history-reread-dominates-cost",
+    "pessimistic-token-estimate-then-count",
+    "cost-beside-accuracy",
+    "split-run-cost-into-phases"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 3000 OpenHands trajectories, 99.3% of tokens were input; per-instance cost varied up to 492x; Sonnet 4 took 69.7 steps and 1.89M tokens per instance vs GPT-5's 31.2 steps and 0.70M; a k% subset cost about k%.",
+   "quote": "| Section 6.4 text | Input share of the token volume (%) | 99.3 | 99.3000 | aggregate.input_share_pct |",
+   "limits": "multi-model dataset only (six OpenHands runs on SWE-Bench Verified); tokens estimated as characters / 4 with tool outputs capped at 10,000 tokens, not provider-billed.",
+   "candidates": [
+    "history-reread-dominates-cost",
+    "scaffold-cost-depends-on-model",
+    "cost-beside-accuracy",
+    "report-the-tail-beside-the-median"
+   ]
+  }
+ ],
+ "none_reason": null
+}

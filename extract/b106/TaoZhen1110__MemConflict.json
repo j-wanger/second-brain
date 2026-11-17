@@ -1,0 +1,85 @@
+{
+ "source": "sources/repos/TaoZhen1110__MemConflict.md",
+ "in_scope": true,
+ "summary": "Repo study of MemConflict, a benchmark and scoring toolkit for long-term agent memory systems under conflicting user memories across sessions; it ships data and scripts but no result numbers.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent memory retrieval must pick the item that is temporally valid, factually correct and contextually applicable; tests should separate true updates (latest wins), false contradictions (earlier fact wins) and condition-dependent values.",
+   "quote": "| Static conflict | Factual correctness | Preserve stable user facts despite later false contradictions. |",
+   "limits": null,
+   "candidates": [
+    "memory-fit-for-use",
+    "two-sided-condition-scoring",
+    "guard-corpus-by-bucket",
+    "false-accept-claim-panel",
+    "three-valued-gate-conditions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split failed memory answers into retrieval failures (gold memory not in top-3) and utilization failures (gold retrieved but answer wrong); the evidence-utilization gap is Hit@3 minus answer accuracy.",
+   "quote": "stats[conflict_type][\"Utilization_Failure\"] += 1",
+   "limits": null,
+   "candidates": [
+    "coverage-utilization-split",
+    "retrieval-hijack-below-no-memory",
+    "retrieval-width-decides-composition",
+    "memory-systems-differ-in-coverage",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "White-box memory scoring: an LLM judge gives the rank of the first retrieved memory supporting the gold answer, scored 1/log2(rank+1) within top-K (K in 2, 3, 5), 0 if absent.",
+   "quote": "log_rank_metric: 1.0 / math.log2(float(support_rank) + 1.0),",
+   "limits": null,
+   "candidates": [
+    "weights-change-only-printed-score",
+    "filter-eligibility-then-rank-by-product",
+    "rank-memory-by-reconfirmation-decay",
+    "verify-top-memory-or-inject-nothing",
+    "rank-memory-with-stale-down-weight"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate static memory conflicts as triples: a true fact, a false contradiction that is explicit (value replaced) or implicit (a statement that logically rules it out), roughly 1:1, plus an optional same-field distractor.",
+   "quote": "It should be a transformed natural statement that logically implies Point A cannot be true.",
+   "limits": null,
+   "candidates": [
+    "split-kills-explicit-implicit",
+    "list-inserts-conflict-unless-set",
+    "skill-update-strategy-ablation",
+    "tool-routing-falls-with-catalog-size",
+    "unchecked-parallel-agents-amplify-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject distractors from related people's memories chosen for semantic closeness, creating retrieval competition without changing the target user's gold memory.",
+   "quote": "The benchmark also injects semantically similar distractors from related entities, creating realistic retrieval competition without changing the target user's gold memory.",
+   "limits": null,
+   "candidates": [
+    "similar-distractors-hurt-picking",
+    "oracle-shortlist-splits-retrieval-from-confusion",
+    "resolved-patches-overfit-tests",
+    "retrieve-by-current-step",
+    "retrieval-hijack-below-no-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect whether an answer acknowledges a memory update or conflict with keyword rules (change markers, conflict words), not an LLM.",
+   "quote": "\"inconsisten\", \"conflict\", \"contradict\", \"cannot confirm\", \"uncertain\", \"mismatch\",",
+   "limits": null,
+   "candidates": [
+    "read-guard-decisions-from-its-log",
+    "keyword-baseline-over-half",
+    "kernel-checked-conflict-verdict",
+    "force-first-search-end-on-answer-tool",
+    "purge-answer-leaks-from-workspace"
+   ]
+  }
+ ]
+}

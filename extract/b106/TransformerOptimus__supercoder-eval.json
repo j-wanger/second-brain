@@ -1,0 +1,98 @@
+{
+ "source": "sources/repos/TransformerOptimus__supercoder-eval.md",
+ "in_scope": true,
+ "summary": "Repo study of a released study of whether a persistent structural code index in a coding-agent harness changes resolve rate, localization and cost, with the model fixed and the index ablated in the same harness.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Ablating a structural code index within one harness: resolve 50.4% vs 41.9% (+7.9 pp paired, n = 80, p = 0.003), localization acc@5 84.5% vs 44.3%, turns 28.3 vs 36.2, per-cell cost null (p = 0.73), $/solved $2.30 vs $2.84.",
+   "quote": "- **Resolve ON vs. OFF:** **Δ = +7.9 pp paired, n = 80, p = 0.003**;",
+   "limits": "one model (Claude Opus 4.7), three seeds, 91 instances, paired n = 80; Go/Java/Python only; localization View B; resolve-level paired tests have limited power at these sizes; traces and harness not released.",
+   "candidates": [
+    "code-index-tools-raised-resolve",
+    "bash-scaffold-matched-graph-tools",
+    "graph-added-little-over-name-search",
+    "index-gain-split-by-file-count",
+    "stronger-model-feedback-no-help"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Against an agentic-grep harness without an index, the indexed harness was +6.0 pp on resolve (n = 78, p = 0.087, marginal) and 84.5 vs 75.3 on acc@5 (p = 0.080).",
+   "quote": "- **Resolve ON vs. OpenCode:** **Δ = +6.0 pp paired, n = 78, p = 0.087**;",
+   "limits": "paired n = 78; not significant at conventional levels; cross-harness, so differences beyond the index are confounded; three seeds, one model.",
+   "candidates": [
+    "retrieval-dominated-first-turn",
+    "same-setting-two-tables-disagree",
+    "grep-retrieval-beat-indexed-retrieval",
+    "faster-search-barely-moved-wall-clock",
+    "search-share-overstated-by-label"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The index's localization gain was largest when the fix spans 3+ files (acc@5 91.3% vs 44.9%); resolve was directionally higher in every file-count bucket.",
+   "quote": "(91.3\\% ON vs.\\ 44.9\\% OFF), consistent with the call-graph intuition: when the change",
+   "limits": "stratified subsets of 91 instances; no significance test for per-bucket resolve.",
+   "candidates": [
+    "index-gain-split-by-file-count",
+    "index-tree-unchanged-check",
+    "human-oracle-wins-maintainability-index",
+    "skill-upkeep-mostly-additive",
+    "generated-tests-mostly-structural"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When scoring an agent's localization, a retrieval tool's result list is a pointer, not the agent reaching a file; count only files the agent itself targeted, and report both views.",
+   "quote": "the engine handing the model a pointer, not the agent itself reaching a file. So there are two",
+   "limits": null,
+   "candidates": [
+    "arrival-not-pointer-localization",
+    "optional-analysis-hints",
+    "summarized-search-ablation",
+    "turn-metric-not-portable",
+    "match-claimed-counts-to-tool-results"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Benchmark contamination control: strip the gold-fix commit and descendants, run git gc --prune=now so objects cannot be recovered, verify the object set, and abort the cell before the agent runs if anything remains. (unmeasured)",
+   "quote": "alone is not sufficient: \\texttt{git show <hash>} still recovers any object reachable in",
+   "limits": null,
+   "candidates": [
+    "git-log-found-future-fix",
+    "scrub-history-abort-if-dirty",
+    "rebuild-repo-as-one-commit",
+    "git-history-leaked-task-fixes",
+    "effort-raises-answer-lookup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Post-hoc leak audit over agent traces flags web fetches, network commands and git-history spelunking, exits non-zero so it can gate a run wave, and flagged cells are excluded outcome-blind.",
+   "quote": "Exit code 1 if any cell is flagged (wave-gate friendly).",
+   "limits": null,
+   "candidates": [
+    "outcome-blind-exclusion-ledger",
+    "infra-deaths-scored-as-zero",
+    "fatal-and-advisory-leak-scan",
+    "context-file-smells-lint-leakage",
+    "redundant-verification-18x-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A harness that rebuilds its full prompt every turn defeats prefix caching: Aider's cache-reads-per-write was roughly 0.01 against 19-25 for tool-using loops, an effective ~10x cost overhead.",
+   "quote": "(repo-map plus file contents) on every turn, which defeats stable-prefix prompt",
+   "limits": "50-instance pilot slice; the pilot is marked deprecated and caveated in the README.",
+   "candidates": [
+    "stable-prefix-for-cache",
+    "stable-prefix-first-for-caching",
+    "prefix-stable-template-cache-reuse",
+    "mask-in-steps-for-cache",
+    "fix-prefix-across-variants-log-cache"
+   ]
+  }
+ ]
+}

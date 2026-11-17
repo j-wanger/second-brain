@@ -1,0 +1,76 @@
+{
+ "source": "sources/repos/T90REAL__PROBE.md",
+ "in_scope": true,
+ "summary": "A repo study of PROBE, an LLM pipeline generating Hypothesis property-based tests for Python functions, hardened by a generator/validator loop with adversarial wrong implementations.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Adversarial refinement: an LLM writes up to 3 plausible-but-wrong counter-implementations, each run against the test suite; any survivor drives a new strengthened property, for up to max_refinement_rounds (default 3), treating an observed escape as hard evidence.",
+   "quote": "If the execution feedback says the counter-implementation really passed the suite, treat that as hard evidence",
+   "limits": null,
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "adversary-raised-property-mutation-score",
+    "adversarial-rounds-killed-most-candidates",
+    "adversary-ablation-cost-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM triage step classifies each failing generated test as code_defect (repair the test), property_defect (replan the property, with loop detection) or library_defect (report a bug); unparseable triage output defaults to code_defect.",
+   "quote": "Given a failing execution and the testing task, classify the failure into exactly one:",
+   "limits": null,
+   "candidates": [
+    "triage-failing-generated-test",
+    "triage-each-failing-property",
+    "property-pipeline-bug-reports-confirmed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Catch passing-but-weak generated tests with static heuristics (pytest.skip, st.functions, 3 or more assume() calls, broad try/except) and send them back for repair with the reasons, rather than accepting them because they pass.",
+   "quote": "The test relies on too many assume() calls and may be vacuous.",
+   "limits": null,
+   "candidates": [
+    "unchecked-cause-sent-back",
+    "static-findings-feedback-cut-issues",
+    "implicit-kills-without-asserts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cut code placed in a prompt to 12000 chars by keeping the first two thirds and last third with a truncation marker, and tell the model the code may be truncated.",
+   "quote": "The provided combined_pbt_code may be truncated around the middle to fit the prompt budget; focus on the visible assertions and properties.",
+   "limits": null,
+   "candidates": [
+    "head-tail-clip-with-marker",
+    "cap-persisted-output-head-tail",
+    "truncate-with-next-step",
+    "head-tail-cut-memory-writer-input"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "PROBE-generated tests reached 80.15% overall mutation score vs 71.61% for a baseline (82.80% vs 72.14% on the passing intersection); the largest gap was simplejson, 52.00% vs 23.00%.",
+   "quote": "| Overall | 80.15% | 71.61% |",
+   "limits": "Not the paper's original data, rerun after implementation changes; mutants from mutmut 3.4.0; baseline not described in the repo; model, trials and seeds not stated.",
+   "candidates": [
+    "adversary-raised-property-mutation-score",
+    "general-agent-below-pipeline-at-higher-cost",
+    "pbt-prompt-doubled-bug-recall"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Every LLM-proposed property must cite evidence (docstring, code, cross-function contract or a named mathematical convention), and the model may return none rather than invent one (unmeasured).",
+   "quote": "If no more justified properties exist, return {\"properties\": []}.",
+   "limits": null,
+   "candidates": [
+    "property-cites-its-evidence",
+    "quote-bound-judgment",
+    "proposal-schema-with-evidence-ids"
+   ]
+  }
+ ],
+ "none_reason": null
+}

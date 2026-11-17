@@ -1,0 +1,43 @@
+{
+ "source": "sources/repos/ScalingIntelligence__large_language_monkeys.md",
+ "in_scope": true,
+ "summary": "Repo study of the Large Language Monkeys code for scaling inference compute by repeated sampling with automatic verifiers; no numbers in the repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Repeated sampling with per-sample verification: draw many samples per problem (temperature 0.6, top_p 0.95), store each, and mark every sample correct or not with a verifier so coverage at any k is computed afterwards.",
+   "quote": "- `is_correct`: a list of booleans indicating whether each sample is correct, `is_correct[i]` is True if and only if `samples[i]` is correct",
+   "limits": null,
+   "candidates": [
+    "pass-at-k-estimator",
+    "coverage-grows-with-samples",
+    "bootstrap-budget-curves",
+    "dual-execution-agreement"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify Lean proofs tactic by tactic with a 10-second timeout per tactic; a sample counts only if the proof state reaches finished.",
+   "quote": "correct = state == \"Finished\"",
+   "limits": null,
+   "candidates": [
+    "child-session-limits-held-by-server",
+    "checks-cluster-on-easy-code",
+    "settled-state-wait-beat-sleeps",
+    "ppi-budget-planner"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify generated code in a separate Dockerised execution server with a memory cap and subprocess timeout; the client retries failed calls 3 times with exponential backoff.",
+   "quote": "cmd = f\"ulimit -v {memory_limit_kb} && python {code_file_name}\"",
+   "limits": null,
+   "candidates": [
+    "tool-side-retry-with-typed-reasons",
+    "no-unbounded-waits-unattended",
+    "retry-budget-not-a-time-bound",
+    "multi-source-liveness"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "source": "sources/repos/SWE-rebench__SWE-bench-fork.md",
+ "in_scope": true,
+ "summary": "A fork of the SWE-bench harness that grades automatically mined SWE-rebench tasks using per-instance environment specs and pre-built images, with an optional parallel backend.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "One model with mini-swe-agent 1.14.4 on 105 SWE-rebench instances scored resolved_rate 42.9, 39.0 and 44.8 across 3 runs (mean 42.2, sample SD 3.0); a single run moved about 6 points.",
+   "quote": "Mean `resolved_rate`: 42.2; sample standard deviation: 3.0.",
+   "limits": "internal example run; 3 runs; one model (MiniMax M2.5) and one scaffold; 128k context, 300 step limit; 105 instances from the 2026_01 and 2026_02 splits.",
+   "candidates": [
+    "ten-run-spread-coding-agent",
+    "edit-benchmark-rerun-noise-two-points",
+    "report-repeat-success",
+    "subset-stratified-by-past-outcome"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Let each mined task instance carry its own install config (test command, log parser name, docker specs) that overrides the hand-written per-repo/version spec table, so tasks from arbitrary repositories can be built and graded.",
+   "quote": "specs = MAP_REPO_VERSION_TO_SPECS[repo][version]",
+   "limits": null,
+   "candidates": [
+    "execution-validate-mined-defect",
+    "collision-truth-table-as-data",
+    "expected-test-names-exactly-once"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade a patch FULL only when all fail-to-pass tests now pass and all pass-to-pass tests still pass; label partial resolution separately instead of counting it.",
+   "quote": "If (fail-to-pass (Resolution) < 1 and > 0) and pass-to-pass (Maintenance) = 1 -> PARTIAL",
+   "limits": null,
+   "candidates": [
+    "full-partial-no-resolution",
+    "more-hidden-tests-fewer-spurious-passes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

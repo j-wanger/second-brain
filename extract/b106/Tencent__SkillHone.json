@@ -1,0 +1,137 @@
+{
+ "source": "sources/repos/Tencent__SkillHone.md",
+ "in_scope": true,
+ "summary": "Repo study of SkillHone, a harness that continually repairs and improves Agent Skills through issue-plus-regression-test filing, isolated repair agents, host re-verification, and an optional frozen-benchmark evolution mode.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "The SkillHone paper reports +15.8 points on GAIA and +3.2 points on WebWalkerQA-EN over a commercially backed deep-research baseline, without a pre-integrated search stack.",
+   "quote": "**Accepted at EMNLP 2026 Industry Track.** The paper reports **+15.8 points on",
+   "limits": "only headline deltas in the repo; sample sizes, models, trials and baseline details deferred to the paper.",
+   "candidates": [
+    "rule-reinjection-null-result",
+    "prompt-caching-cut-agent-cost",
+    "self-edited-context-results",
+    "localized-skill-edits-fewer-regressions",
+    "programmatic-tool-calls-cut-tokens"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skill-evolution selection gate: a candidate must raise the probe score by at least a minimum (default 0.02) before the held-out validation split is spent, validation may regress at most 0.02, and the test split is never read during optimization.",
+   "quote": "const selected = probePassed && validationRegression <= 0.02",
+   "limits": null,
+   "candidates": [
+    "warn-on-untrusted-run-settings",
+    "staged-evaluation",
+    "validation-overstates-held-out-gain",
+    "protected-group-score-log",
+    "optimizer-sees-aggregates-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The optimizer agent sees only redacted probe questions and aggregate failure categories and is told to infer failure shapes, not solve questions; the eval repo is pinned to a clean commit and fingerprinted, aborting on any change.",
+   "quote": "`init` pins the Eval Git commit and fingerprints every registered split. A",
+   "limits": null,
+   "candidates": [
+    "optimizer-sees-aggregates-only",
+    "taxonomy-checklist-for-judge",
+    "one-hypothesis-then-yield",
+    "golden-replay-byte-identical",
+    "stratify-failures-for-proposer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the repair agent in a temporary git clone with its remote removed under a 5-minute limit; fetch back only a clean, new commit, otherwise fail the run.",
+   "quote": "throw new Error('DeepSeek Harness exited successfully but created no commit')",
+   "limits": "the note says this is not container- or VM-grade isolation against an adversarial local process.",
+   "candidates": [
+    "repair-in-detached-clone",
+    "prove-a-guard-with-a-planted-failure",
+    "staged-activation-with-repair-base",
+    "review-lineage-label",
+    "fresh-clone-for-agent-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Host-side completion gate for an agent repair: the assignment stores sha256 digests of the reproduction tests; completion requires the exact commit, unchanged base, clean tree and unmodified tests, then the host reruns the tests itself.",
+   "quote": "unchanged reproduction contract, then independently reruns the test gate.",
+   "limits": null,
+   "candidates": [
+    "lint-each-edit-return-unfixable",
+    "immutable-grading-files",
+    "read-only-overlays-on-writable-mounts",
+    "independent-tests-filter-fixes",
+    "agents-cannot-author-human-notes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep decision history in iterative optimization: record each rejected candidate with scores, feed a validation regression back as a failure category, ask for a different improvement next, and stop on a patience counter (max 20 iterations).",
+   "quote": "if (evaluation.validationRegression > 0.02) categories.push({ category: 'pr-validation-regression', count: 1 })",
+   "limits": null,
+   "candidates": [
+    "keep-change-trajectory-with-inverses",
+    "reviewer-verdicts-as-generator-examples",
+    "candidate-case-cards",
+    "bloated-candidates-regressed",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget the repair agent: cap at five minutes and twelve tool calls, and when timeouts appear among failure categories add guidance to cap expensive tool calls, since more steps are not progress.",
+   "quote": "More steps or more sources are not progress when they prevent an answer.",
+   "limits": null,
+   "candidates": [
+    "capped-input-recovery-record",
+    "thought-action-result-steps",
+    "long-tool-calls-hold-most-tool-time",
+    "trajectory-span-checks",
+    "judge-part-changes-by-whole-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A separate read-only explorer agent surveys public community skills without executing downloaded code; its report reaches the developer agent labelled untrusted, and the developer must re-fetch and verify the chosen candidate.",
+   "quote": "'Read each candidate SKILL.md, scripts, references, provenance, and license. Never execute downloaded code or install its dependencies during exploration. ' +",
+   "limits": null,
+   "candidates": [
+    "third-party-marker-shows-start-only",
+    "material-rewrite-needs-untouched-verifier",
+    "quarantined-api-description",
+    "skill-code-examples-executed",
+    "tool-descriptions-are-untrusted-input"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent that hits a reproducible defect in a skill stops and files a sanitized issue with a regression test before any repair, instead of working around it; transient provider failures are excluded. (unmeasured)",
+   "quote": "Once normal work establishes a reproducible target-skill defect, stop the",
+   "limits": null,
+   "candidates": [
+    "take-launches-out-of-timed-window",
+    "skill-prose-regression-tests",
+    "harness-only-evolution-frozen-small-model",
+    "run-checker-over-real-repos",
+    "flat-skill-retrieval-degrades-with-size"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A fresh subagent or limited inherited context is not data isolation; hidden evaluations must live in a genuinely separate environment. (unmeasured)",
+   "quote": "conversation context; it does not prevent filesystem access to evaluation data.",
+   "limits": null,
+   "candidates": [
+    "fresh-consumer-tests-library",
+    "isolation-rerun-diff",
+    "two-kind-hidden-suites",
+    "torture-suite-pass-still-gapped",
+    "offline-validation-on-fresh-trees"
+   ]
+  }
+ ]
+}

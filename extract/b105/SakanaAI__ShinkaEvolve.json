@@ -1,0 +1,115 @@
+{
+ "source": "sources/repos/SakanaAI__ShinkaEvolve.md",
+ "in_scope": true,
+ "summary": "Repo study of ShinkaEvolve, an LLM-driven evolutionary program search framework with novelty gating, meta-memory, bandit model routing and prompt co-evolution; no numbers of its own.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Novelty gate before evaluation: a candidate too similar by code embedding to programs on its island goes to an LLM judge (NOVEL/NOT_NOVEL, ignoring trivial differences); rejected candidates are resampled up to a fixed number of attempts.",
+   "quote": "- **NOT_NOVEL**: If the codes are essentially the same with only trivial differences",
+   "limits": null,
+   "candidates": [
+    "novelty-rejection-before-evaluation",
+    "embedding-filter-beat-judge-add",
+    "judge-filtered-review-rejections-trivial-or-wrong",
+    "pareto-parent-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Three-stage meta-memory in evolutionary search: per-program summaries, a running global-insights scratchpad that carries forward earlier insights, then recommendations appended to the mutation system prompt, refreshed periodically; it must not recommend changing evaluation code.",
+   "quote": "\"Make sure to incorporate the previous insights into the new insights.\\n\\n\"",
+   "limits": null,
+   "candidates": [
+    "search-memory-as-tested-factors",
+    "summaries-of-past-programs-stall",
+    "rewrite-scratchpad-not-append",
+    "evolve-the-mutation-instructions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Confine edits to marked editable regions, redact other code from context as placeholders, and on a failed search/replace return the closest matching block, a diff and its editability, fed back verbatim into the retry.",
+   "quote": "* You may only modify text that lies below a line containing \"EVOLVE-BLOCK-START\" and above the next \"EVOLVE-BLOCK-END\". Everything outside those markers is read-only.",
+   "limits": null,
+   "candidates": [
+    "redact-tainted-error-feedback",
+    "search-replace-blocks-code-builds-diff",
+    "search-replace-beat-unified-diff",
+    "atomic-checked-edit-blocks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route mutations across an LLM ensemble with a UCB bandit whose reward score is blended with a normalized cheapness score by a cost coefficient (0 reward only, 1 cost only), with epsilon mass on other models.",
+   "quote": "# additive blend: at k=1, only cost matters; at k=0, only reward",
+   "limits": null,
+   "candidates": [
+    "asymmetric-bandit-over-mutators",
+    "reward-against-same-generation-random",
+    "weighted-parents-and-bandit-beat-greedy",
+    "skill-prose-regression-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Co-evolve the system prompt: an LLM rewrites the task prompt from the top programs it produced, and prompts are drawn from an archive by UCB on average improvement plus epsilon-greedy exploration.",
+   "quote": "\"Your goal is to improve the system prompt so that future code \"",
+   "limits": null,
+   "candidates": [
+    "plateau-masks-shared-factors",
+    "asymmetric-bandit-over-mutators",
+    "search-from-an-archive",
+    "zero-seed-stalls-greedy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a separate fix mode when no correct parent exists: give the model the failing program with its error output and tell it correctness comes before performance.",
+   "quote": "* Focus on making the program correct first - performance optimization is secondary.",
+   "limits": null,
+   "candidates": [
+    "gate-proposed-tasks-run-twice",
+    "judge-per-dimension-with-insufficient-label",
+    "disagreeing-variant-oracle",
+    "dedupe-bugs-by-behaviour"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An open-ended search run without a generation count must carry a dollar cap; the runner asserts a maximum API cost is set and stops at it.",
+   "quote": "\"Max API costs must be specified if num_generations is not specified\"",
+   "limits": null,
+   "candidates": [
+    "frugal-search-beat-baselines-per-dollar",
+    "shuffle-arms-from-fresh-state",
+    "spawn-depth-cap-in-control-plane",
+    "per-claim-coverage-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give coding agents a context bundle: top-k correct programs by score written to one Markdown file with truncated feedback and code, instead of browsing the run database.",
+   "quote": "- Writes one Markdown bundle with metadata, ranking table, feedback, and code snippets",
+   "limits": null,
+   "candidates": [
+    "fresh-session-from-gathered-file",
+    "human-feedback-raised-repair",
+    "memory-folder-raised-clbench-reward",
+    "generated-inputs-break-constraints"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent skill runs a long search as human-gated batches, asking budget and config before each and turning user feedback into a revised system prompt unless told to run autonomously.",
+   "quote": "- Default mode: human-in-the-loop between batches.",
+   "limits": null,
+   "candidates": [
+    "autonomous-only-without-human-commits",
+    "inject-missing-fact-at-fixed-points",
+    "gate-writes-by-expected-lifespan",
+    "agent-count-budget-with-reserve"
+   ]
+  }
+ ]
+}

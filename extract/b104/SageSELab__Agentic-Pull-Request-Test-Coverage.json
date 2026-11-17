@@ -1,0 +1,50 @@
+{
+ "source": "sources/repos/SageSELab__Agentic-Pull-Request-Test-Coverage.md",
+ "in_scope": true,
+ "summary": "Research artifact (ICSME 2026) measuring how much tests added by coding agents in their pull requests raise diff coverage of the PR's own changed lines in Python and Java projects, and which statement kinds stay uncovered.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Isolate an agent's test contribution: filter the PR patch to test-file chunks, run coverage with and without them, and intersect each coverage report with the PR's added lines to get diff coverage before vs after.",
+   "quote": "\"\"\"Filter git patches to keep only chunks that touch Python test files.",
+   "limits": null,
+   "candidates": [
+    "diff-coverage",
+    "run-only-agent-added-tests",
+    "discrimination-gates-coverage-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent-added tests raised diff coverage of agent PRs from 24.8% to 34.5% (+9.6 pp, 136 of 605 improved) in Python and from 70.5% to 86.1% (+15.6 pp, 23 of 64 improved) in Java, both p < 0.001.",
+   "quote": "\\textit{Before} denotes diff-coverage with only existing (pre-agent) tests; \\textit{After} includes agent-added or agent-modified tests.",
+   "limits": "only PRs whose projects built (605 Python, 64 Java); one-sided Wilcoxon signed-rank; per-category gains not significant for several categories (e.g. Python test, refactor, docs); agents pooled.",
+   "candidates": [
+    "agent-tests-miss-own-changes",
+    "changed-lines-mostly-unrun",
+    "diff-coverage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent test-only PRs in Python did not raise project coverage: 26.2% before vs 21.0% after (-5.2 pp, 182 of 386 improved, p = 1.000, not significant).",
+   "quote": "\\newcommand{\\PythonTestOnlyOverallP}{1.000}",
+   "limits": "Python only, 386 built PRs; project-level coverage, not diff coverage; the repo gives no explanation for the mean decrease.",
+   "candidates": [
+    "agent-tests-miss-own-changes",
+    "agent-prs-add-tests-skip-cleanup"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In agent PR diffs, error-handling lines were least covered by existing tests: Python try-catch 81.0% and throw 82.3% missed, Java try-catch 86.0% missed, versus assignments 63.1% (Python) and 16.1% (Java).",
+   "quote": "\\newcommand{\\JavaMissCatTryCatchMiss}{86.0}",
+   "limits": "Miss% is relative to existing tests over merged PR diffs; Java try-catch total is only 43 lines; srcML-based categorization.",
+   "candidates": [
+    "changed-lines-mostly-unrun",
+    "agent-tests-miss-own-changes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

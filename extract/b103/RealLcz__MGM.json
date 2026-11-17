@@ -1,0 +1,79 @@
+{
+ "source": "sources/repos/RealLcz__MGM.md",
+ "in_scope": true,
+ "summary": "A self-improving coding-agent research system extending the Huxley Godel Machine line: it grows a tree of agent versions, each made by an LLM diagnosing run logs and patching the agent's code, evaluated on SWE-bench and Polyglot.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Cross-lineage self-improvement: when exactly one of two agent versions solved a shared task, improve the failing version using the succeeding one's logs as capability donor, and attach the child to the failing lineage.",
+   "quote": "side is Primary (the one we want to upgrade) and the",
+   "limits": null,
+   "candidates": [
+    "paired-peer-transcripts-for-reflector",
+    "two-task-reflection",
+    "seed-children-from-one-printed-seed",
+    "transfer-one-directional"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Choose which agent version to expand by Thompson sampling over its descendants' pass/fail evaluations (clade-level, not the node's own score), expanding only when evaluations^alpha exceeds tree size, otherwise spending budget on measuring.",
+   "quote": "selected_node = nodes[TS_sample(decendant_evals)]",
+   "limits": null,
+   "candidates": [
+    "thompson-parent-from-pooled-clade",
+    "expand-when-evals-pow-0-6-reach-nodes",
+    "weight-parents-by-descendants",
+    "thompson-pick-who-gets-next-eval-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-improvement prompt forbids overfitting to the diagnosed task: no hard-coded repo/file names or keyword tables, no copying the donor's diff, decisions computed at runtime, change wired into the live tool path.",
+   "quote": "The mechanism must be GENERAL: it may NOT hard-code repo/file/library names or static \"bug-category\" keyword tables derived from this task, and it must NOT copy Context's exact diff.",
+   "limits": null,
+   "candidates": [
+    "scope-check-on-diff-at-stop",
+    "telemetry-schema-forbids-content",
+    "requirement-coverage-patch-audit",
+    "diff-only-review-misses-outside-knowledge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Logs fed to the diagnosing model are clipped by keeping head and tail halves and omitting the middle, with caps of 60000 chars for agent logs, 30000 for eval logs and 20000 for patches.",
+   "quote": "return s[:half] + \"\\n\\n... [log truncated: middle omitted] ...\\n\\n\" + s[-half:]",
+   "limits": null,
+   "candidates": [
+    "head-tail-cut-test-log",
+    "cap-persisted-output-head-tail",
+    "head-tail-clip-with-marker",
+    "half-life-tool-output-view"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "When comparing self-improvement strategies, the baseline is kept on the same task-grounded diagnosis path as the new ones rather than special failure-type prompts, so the comparison isolates the strategy (unmeasured).",
+   "quote": "Fairness across self-improvement strategies: keep Strategy A on the same",
+   "limits": null,
+   "candidates": [
+    "practice-on-self-made-tasks",
+    "cheating-strategies-by-model",
+    "compare-within-one-judge-paired",
+    "diagnosis-beats-random-requests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An evolved agent node scored 210 / 225 (93.3%) on the full Polyglot evaluation, by language from C++ 25/26 to Java 43/47.",
+   "quote": "| **Overall** | **210 / 225 resolved (93.3%)** |",
+   "limits": "README labels the table Example; no node, model, run or selection stated; no baseline or seed-agent comparison; single evaluation",
+   "candidates": [
+    "keep-problems-few-models-solve",
+    "lita-polyglot-best-variant-shown",
+    "harness-component-gains-not-additive",
+    "haskell-agent-libraries-below-none"
+   ]
+  }
+ ]
+}

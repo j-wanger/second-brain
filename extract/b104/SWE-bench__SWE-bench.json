@@ -1,0 +1,83 @@
+{
+ "source": "sources/repos/SWE-bench__SWE-bench.md",
+ "in_scope": true,
+ "summary": "A repo study of the SWE-bench benchmark and its Docker evaluation harness grading model patches by fail-to-pass and pass-to-pass tests.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Cross-check parsed test logs against the test command's recorded exit code, so a patch that prints its own PASSED lines while the run exits non-zero is not graded as passing.",
+   "quote": "# A patch can print its own \"PASSED\" lines (e.g. from a conftest.py hook),",
+   "limits": null,
+   "candidates": [
+    "exit-code-precedence-over-parsed-results",
+    "refuse-pass-without-run-evidence",
+    "test-hook-faked-perfect-score",
+    "neutralize-forged-result-lines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reject a run with no parsed results and no sign the suite ran as invalid, since fail-only grading would otherwise count absent tests as passes.",
+   "quote": "# No parsed results *and* no sign the suite ran: the run is invalid, not",
+   "limits": null,
+   "candidates": [
+    "refuse-pass-without-run-evidence",
+    "suite-run-three-outcomes",
+    "oracle-invalid-and-unmatched-to-human"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build environments timesafe: clone at the base commit, remove the remote and newer refs, expire reflog and gc, and fail the build if any later commit remains, so the agent cannot read the future fix from git.",
+   "quote": "Generate a list of shell commands to clone a Git repository and remove references to future information.",
+   "limits": null,
+   "candidates": [
+    "scrub-history-abort-if-dirty",
+    "git-log-found-future-fix",
+    "rebuild-repo-as-one-commit",
+    "fresh-clone-for-agent-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count a task resolved only if every fail-to-pass test passes and every pass-to-pass test keeps passing; partial fixes are reported separately, so fixing the issue while breaking other behaviour does not count.",
+   "quote": "- Otherwise -> NO",
+   "limits": null,
+   "candidates": [
+    "full-partial-no-resolution",
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify infrastructure failures post hoc from log signatures and report them, but keep them in the score denominator so a broken environment is visible without silently changing the result.",
+   "quote": "Separates \"the environment broke\" from \"the model's patch was wrong\" using",
+   "limits": null,
+   "candidates": [
+    "count-infra-failures-apart",
+    "planned-denominator-strict-variant",
+    "named-infra-failure-classes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "676 expected test ids in SWE-bench Verified are truncated mid-parameter, 47 of them ambiguous; grading works around this with prefix matching, which the authors flag as a data defect misplaced in grading code.",
+   "quote": "676 expected ids in SWE-bench_Verified are truncated mid-parameter (issue #290),",
+   "limits": "Count from a code comment referencing an issue; no counting method given.",
+   "candidates": [
+    "log-parser-errors-hid-wrong-patches"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Benchmark subsets for cheaper or more trustworthy evaluation: Lite (300 test instances) drops short, multi-file and multi-hunk tasks; Verified is 500 problems engineers confirmed solvable. (unmeasured)",
+   "quote": "SWE-bench lite consists of 300 test instances and 23 development instances; both subsets of the full SWE-bench splits.",
+   "limits": null,
+   "candidates": [
+    "augmented-tests-expose-passing-patches",
+    "drop-leaky-or-underspecified-tasks",
+    "audit-reliably-failed-tasks"
+   ]
+  }
+ ]
+}

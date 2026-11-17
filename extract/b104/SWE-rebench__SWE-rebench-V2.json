@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/SWE-rebench__SWE-rebench-V2.md",
+ "in_scope": true,
+ "summary": "Builder for the SWE-rebench V2 task collection: LLM prompts that set up per-repo Docker environments, synthesize test-log parsers, filter and annotate tasks for RL validity, plus a FAIL_TO_PASS/PASS_TO_PASS eval harness; no measured results in the repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "An environment-installer agent explores freely, then emits a replayable install recipe holding only the commands that succeeded and were necessary, dropping failed or superseded ones; it sees command output truncated to 64 lines of 500 characters.",
+   "quote": "Only include commands in \"install\" that were **necessary** and **succeeded** in this run",
+   "limits": null,
+   "candidates": [
+    "environment-faults-led-first-try-failures",
+    "practice-on-self-made-tasks",
+    "agent-works-on-private-clone"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Instruct the agent to keep tool output cheap: quiet install flags, no color, and pipe noisy builds through tail -n 30 while preserving the exit code.",
+   "quote": "2>&1 | tail -n 30 (or a tool's --tail option, if it exists) to show only the last lines while preserving the exit code.",
+   "limits": null,
+   "candidates": [
+    "quiet-env-for-observations",
+    "truncate-with-next-step",
+    "cap-output-with-removed-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have an LLM write a stdlib-only log parser per test runner from example raw logs, converting test output into a per-test PASSED/FAILED/SKIPPED map that serves as the grader.",
+   "quote": "Your task is to write a Python log parser that converts this log into a structured per-test status map.",
+   "limits": null,
+   "candidates": [
+    "log-parser-errors-hid-wrong-patches",
+    "expected-test-names-exactly-once",
+    "conflicting-status-to-error-bucket"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before using a mined task for RL, an LLM judge classifies it as solvable or as one of eleven environment/spec defects (B1-B11), e.g. tests expecting names or strings not stated in the problem statement.",
+   "quote": "Tests expect specific names, signatures, error message strings, or output values derived from the patch implementation but not specified in the problem statement",
+   "limits": null,
+   "candidates": [
+    "spec-and-tests-cover-each-other",
+    "blind-reimplementation-check",
+    "benchmark-validity-rubric",
+    "terminal-bench-tasks-mostly-flawed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To cut unfair coupling to hidden tests, an LLM extracts only the new or changed interfaces the test patch explicitly calls and appends them to the issue text given to the solver.",
+   "quote": "3. Use the test patch to see which of them, if any, are explicitly called in the new test code",
+   "limits": null,
+   "candidates": [
+    "spec-and-tests-cover-each-other",
+    "blind-reimplementation-check",
+    "reject-tests-naming-invented-symbols"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rewrite each task statement from the gold patch as a PR description stating the problem and required behaviour while omitting file names, symbols, line numbers and code, so the statement does not leak the solution.",
+   "quote": "Produce a PR description that explains the problem and what correctness requires, without revealing details unique to this patch.",
+   "limits": null,
+   "candidates": [
+    "swe-bench-passes-leak-or-weak",
+    "blind-reimplementation-check",
+    "gold-context-from-patch-dependencies"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strip timing suffixes from expected and actual test names before comparing, so runs that print durations do not produce spurious FAIL_TO_PASS/PASS_TO_PASS mismatches.",
+   "quote": "# Normalize expected names so timing differences between runs don't cause",
+   "limits": null,
+   "candidates": [
+    "expected-test-names-exactly-once",
+    "log-parser-errors-hid-wrong-patches",
+    "more-hidden-tests-fewer-spurious-passes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

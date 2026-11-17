@@ -1,0 +1,79 @@
+{
+ "source": "sources/repos/ShengranHu__ADAS.md",
+ "in_scope": true,
+ "summary": "Repo study of ADAS (Meta Agent Search): a meta agent programs new agent designs as code from a scored archive, with results files for several benchmarks.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Represent agent designs as code so a meta agent can search prompts, control flow and tool use together, programming new agents from an archive of earlier scored discoveries.",
+   "quote": "In Meta Agent Search, a \"meta\" agent iteratively *programs* interesting new agents in code based on previous discoveries.",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "evolve-the-mutation-instructions",
+    "context-editing-vendor-eval-gain",
+    "factor-guided-search-results"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each generation put the full scored archive in the meta agent's prompt, asked for a new design, then ran two self-reflection turns (interestingness versus archive, implementation mistakes) before evaluation.",
+   "quote": "1. **Interestingness**: Assess whether your proposed architecture is interesting or innovative compared to existing methods in the archive.",
+   "limits": null,
+   "candidates": [
+    "staged-evaluation",
+    "self-requested-help-beat-pushed",
+    "validity-gate-before-scoring",
+    "frozen-self-tests-trailed-revisable"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Execute generated agent code; on an exception or accuracy below 0.01, append the error and have the meta agent debug, up to 3 times; a context-overflow error becomes a design instruction to shorten context.",
+   "quote": "raise AssertionError(\"The context is too long. Please try to design the agent to have shorter context.\")",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "done-judge-reason-is-next-instruction",
+    "triage-doc-lines-after-enforcing",
+    "overflow-read-becomes-retry-notice"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report fitness as a bootstrap confidence interval plus median, on a 128-example validation split during search and a held-out 800-example test split afterwards.",
+   "quote": "fitness_str = bootstrap_confidence_interval(acc_list)",
+   "limits": null,
+   "candidates": [
+    "proposer-reads-score-intervals",
+    "small-seed-effect-shrank",
+    "harness-adapter-evolution-officeqa",
+    "split-enforced-by-the-run-tool"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On MGSM the best discovered agent reached a 53.4% test median (CI 49.9-56.9%) versus 39.0% for the best hand-designed baseline, and transferred to GSM8K at 69.5% versus Chain-of-Thought's 34.9%.",
+   "quote": "\"test_fitness\": \"95% Bootstrap Confidence Interval: (49.9%, 56.9%), Median: 53.4%\"",
+   "limits": "One search run per domain; gpt-3.5 agent model; search not monotonic (later generations 6.8% to 47.4%); best design found at generation 4 of 30; no limits stated in the repo.",
+   "candidates": [
+    "searched-designs-beat-hand-designs",
+    "aci-beat-shell-only",
+    "discovered-schema-matched-hand-written",
+    "agent-refined-tools-beat-hand-written"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The search executes untrusted model-generated code with a bare exec and ships no sandbox, only a README warning.",
+   "quote": "The code in this repository involves executing untrusted model-generated code. We strongly advise users to be aware of this safety concern.",
+   "limits": null,
+   "candidates": [
+    "untrusted-repo-resources-ignored",
+    "sandbox-kernel-trace-zero-checks",
+    "untrusted-input-isolation-patterns",
+    "validate-copy-out-paths"
+   ]
+  }
+ ]
+}

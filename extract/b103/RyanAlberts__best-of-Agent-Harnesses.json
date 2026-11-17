@@ -1,0 +1,115 @@
+{
+ "source": "sources/repos/RyanAlberts__best-of-Agent-Harnesses.md",
+ "in_scope": true,
+ "summary": "A curated list and comparison pages about agent harnesses plus agent skills with scripts that audit coding-agent transcripts and install guard hooks (claim checking, loop/spend limits, waste reports, rule-to-hook conversion, harness test drives).",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Stop hook blocks the agent from finishing (once per reply) if the last test run failed or files changed after the last passing run, and allows the stop on any guard error.",
+   "quote": "except Exception:  # a guard bug must never trap a session: allow the stop",
+   "limits": null,
+   "candidates": [
+    "stop-hook-gate-with-release",
+    "stop-block-needs-progress-since-last",
+    "block-stop-once-by-host-flag",
+    "verify-on-stop-veto"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "PreToolUse loop guard blocks the 3rd identical call (tool name plus input fingerprint) with no state-changing call between; read-only tools neither reset nor end a run; subagent spawns and polls never count.",
+   "quote": "Starting several subagents with the same prompt is a deliberate pattern.",
+   "limits": null,
+   "candidates": [
+    "sidecar-fingerprint-stop-after-three",
+    "tool-call-fingerprint-loop-detector",
+    "loop-detector-read-wrong-argument-field",
+    "label-each-guard-refusal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-session dollar cap ($10 default) computed from transcript usage at list prices, unknown models priced as the most expensive of their family, blocking all calls but stop tools so the agent cannot lift its own cap.",
+   "quote": "The estimate is too high rather than $0, so the cap still holds.",
+   "limits": null,
+   "candidates": [
+    "run-by-default-skip-needs-reason",
+    "agents-cannot-predict-own-cost",
+    "published-stuck-rule-fired-on-most-sessions",
+    "cost-over-every-branch"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The loop rule (3 identical calls, any non-read call resets) would have fired twice over 19,625 calls in 400 transcripts and 0 times replaying 14,663 calls; an edit-only-resets rule fired 71 times in 200 transcripts.",
+   "quote": "Over 19,625 tool calls in 400 local Claude Code transcripts, the rule would have fired twice, both in one session that ran the same browser script three and four times in a row.",
+   "limits": "one author's local Claude Code transcripts; no labels for which firings were true loops; alternating A, B, A, B patterns are never caught",
+   "candidates": [
+    "flag-repeated-commands-in-transcripts",
+    "tool-call-fingerprint-loop-detector",
+    "replayed-guard-over-recorded-calls",
+    "published-stuck-rule-fired-on-most-sessions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Transcript waste report ranks token/dollar waste: same file read 3+ times unchanged, tool results over 10000 tokens kept in context, cache rewrites after gaps over the 300-second cache lifetime, and polling loops.",
+   "quote": "REREAD_MIN = 3          # reads of the same file, the same way, with no change between",
+   "limits": null,
+   "candidates": [
+    "long-runs-mostly-context-replay",
+    "waste-varies-by-task-and-harness",
+    "stubbing-stale-results-broke-cache",
+    "offload-large-results-to-file"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A context-file rule can become an enforcing hook only when a single tool call shows whether it was broken; order-dependent or judgment rules stay as advice.",
+   "quote": "A rule is **checkable** when one tool call, on its own, shows whether the rule was broken",
+   "limits": null,
+   "candidates": [
+    "guardable-when-one-call-shows-the-break",
+    "per-turn-rule-beat-startup-file",
+    "rank-guard-candidates-by-polarity-and-habit",
+    "rule-file-in-context-still-broken"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mine harness eval tasks from a repo's git history: commits touching source and tests (at most 30 files, 1000 lines), tests hidden, kept only if tests fail before and pass after, twice.",
+   "quote": "at the parent commit plus the hidden tests the test command must fail, and with the whole commit it must pass, twice (a changing result is flaky).",
+   "limits": null,
+   "candidates": [
+    "execution-validated-task",
+    "rebuild-repo-as-one-commit",
+    "carry-forward-hidden-grading",
+    "pass-set-diff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With model weights fixed, changing only the harness moves scores widely: ARC-AGI-3 30% to 95.5%, SWE-bench Pro 23% to 52%; harness rankings barely transfer across models (rank correlation about -0.05).",
+   "quote": "Harness-Bench](https://arxiv.org/abs/2605.27922) measured a rank correlation of about -0.05 between harness rankings on different models.",
+   "limits": "secondhand compilation of external sources; no trial counts or setups given; result is a model-harness pairing",
+   "candidates": [
+    "mutant-generator-swap-barely-moved",
+    "val-test-correlation-near-zero",
+    "harness-moved-cost-more-than-success",
+    "unique-coverage-score-tracks-coverage"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prefer thin harnesses that expose capabilities the model lacks (compaction, persistent REPL, sub-agents) over imposed procedure, and set explicit time and token budgets per goal for long-horizon runs.",
+   "quote": "Prefer thin harnesses that expose capabilities over thick ones that impose procedure, and expect the right amount of harness to shrink as models improve.",
+   "limits": null,
+   "candidates": [
+    "repl-over-query-facade",
+    "objective-survives-replay",
+    "rules-outlived-facts-in-compaction",
+    "agents-quit-early-or-repeat-failed-action"
+   ]
+  }
+ ]
+}

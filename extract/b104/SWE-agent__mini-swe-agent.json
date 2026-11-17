@@ -1,0 +1,113 @@
+{
+ "source": "sources/repos/SWE-agent__mini-swe-agent.md",
+ "in_scope": true,
+ "summary": "A repo study of mini-swe-agent, a deliberately minimal bash-only coding agent with linear history and stateless subprocess execution, used as a baseline scaffold.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "As models get more capable, special tools and custom interfaces stop paying for themselves; a minimal bash-only scaffold keeps the model central and avoids overfitting fine-tuning or RL to one scaffold.",
+   "quote": "However, one year later, as LMs have become more capable, a lot of this is not needed at all to build a useful agent!",
+   "limits": null,
+   "candidates": [
+    "bash-only-agent-matched-aci",
+    "bash-scaffold-matched-graph-tools",
+    "tool-interface-is-context",
+    "controlled-study-rejected-gap-shrinks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The minimal bash-only agent is reported to score over 74% on SWE-bench Verified; the news log attributes 74% to Gemini 3 Pro.",
+   "quote": "* Nov 19: [Gemini 3 Pro reaches 74% on SWE-bench verified with mini-swe-agent!](https://x.com/KLieret/status/1991164693839270372)",
+   "limits": "No trial count or config given; headline number linked to an external post.",
+   "candidates": [
+    "fixed-harness-board-cost-and-calls",
+    "minimal-agent-trails-on-swe-bench",
+    "bash-only-agent-matched-aci"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run every action as an independent subprocess, not a persistent shell, killing the whole process group on timeout; persistent shells made detecting command termination flaky.",
+   "quote": "We've experimented with various heuristics (watching PIDs, watching for the shell to go back to the prompt, etc.) but all of them were flaky.",
+   "limits": null,
+   "candidates": [
+    "group-leader-tree-kill",
+    "guarded-process-tree-kill",
+    "marker-based-command-completion"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a linear, append-only history so the saved trajectory is exactly what the model was prompted with, useful for debugging and fine-tuning.",
+   "quote": "So there's no difference between the trajectory and the messages that you pass on to the LM.",
+   "limits": null,
+   "candidates": [
+    "trajectory-rewritten-every-step",
+    "stable-prefix-for-cache"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace command output of 10000+ characters with its first and last 5000 characters, an elided-character count, and a warning suggesting narrower commands or redirecting to a file.",
+   "quote": "If you really need to see something from the full command's output, you can redirect output to a file and then search in that file.",
+   "limits": null,
+   "candidates": [
+    "truncate-with-next-step",
+    "head-tail-cut-test-log",
+    "graded-fallback-output-cap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The loop enforces step, cost (default 3.0) and wall-clock limits and exits after 3 consecutive format errors; calls billed but unparseable are still charged to the cost.",
+   "quote": "# The call was billed before parsing failed, so query() never got to charge it.",
+   "limits": null,
+   "candidates": [
+    "tool-error-circuit-breaker",
+    "limits-outside-the-agent",
+    "closed-exit-status-set"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Format-error feedback distinguishes output-token truncation from a malformed tool call, telling the model to respond more concisely instead of re-explaining the format.",
+   "quote": "Respond more concisely and finish with exactly one bash tool call. If you need to think more, do so briefly.",
+   "limits": null,
+   "candidates": [
+    "fail-loud-on-truncated-reply",
+    "tool-error-shows-correct-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Submission is a sentinel string on the first output line, counted only if the command exits 0; creating, inspecting and submitting the patch must be separate commands.",
+   "quote": "- Creating/viewing the patch and submitting it MUST be separate commands (not combined with &&).",
+   "limits": null,
+   "candidates": [
+    "submission-checks-as-tool-output",
+    "no-submit-reminder-scored-near-zero"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A meta-model picks one of several configured models at random on every call (or in a fixed interleave); docs link a post saying random GPT-5/Sonnet 4 switching boosts performance, with no numbers in the repo.",
+   "quote": "\"\"\"This \"meta\"-model randomly selects one of the models at every call\"\"\"",
+   "limits": "No numbers in the repo; claim is in a linked blog post.",
+   "candidates": [
+    "cheap-samples-beat-one-strong"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For prompt caching with an append-only history, clear all cache-control marks and place a single ephemeral mark on the last message each turn.",
+   "quote": "for i_entry, entry in enumerate(reversed(messages)):",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "prefix-stable-template-cache-reuse",
+    "stable-prefix-first-for-caching"
+   ]
+  }
+ ]
+}

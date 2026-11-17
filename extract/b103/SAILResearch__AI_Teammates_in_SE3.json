@@ -1,0 +1,40 @@
+{
+ "source": "sources/repos/SAILResearch__AI_Teammates_in_SE3.md",
+ "in_scope": true,
+ "summary": "Repo study of AIDev replication notebooks: merge rates and turnaround of agent-authored GitHub pull requests by agent, plus a PR-type classifier.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On AIDev-pop (repos over 100 stars), 361296 agent-authored PRs merged at 68.30% overall; by agent from 57.91% (Cursor) to 75.22% (OpenAI Codex), Claude Code 71.75%, Copilot 60.59%.",
+   "quote": "\"Total         361296       68.30       23.70      8.00            0.88   \\n\",",
+   "limits": "observational merge rates, not task-matched across agents; AIDev v5 AIDev-pop subset only; merged share is not a correctness measure; paper numbers refer to the v3 snapshot.",
+   "candidates": [
+    "agent-prs-merged-within-a-minute",
+    "count-only-held-work",
+    "agent-test-patches-mostly-assert-nothing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent PRs merge fast but are rejected slowly: median hours to merge range 0.07 (Codex) to 2.36 (Copilot), while median hours to close unmerged PRs reach 91.70 (Devin) and 33.87 (Jules).",
+   "quote": "\"Devin                  91.70  \\n\",",
+   "limits": "AIDev v5 AIDev-pop subset; turnaround from PR creation to merge or close; closed-PR effect sizes vs Codex negligible to small (Mann-Whitney U, Cliff's delta); observational.",
+   "candidates": [
+    "agent-prs-merged-within-a-minute",
+    "report-the-tail-beside-the-median"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cheap-first labeling: a regex on Conventional-Commit title prefixes labels PRs with confidence 10; only unmatched PRs go to gpt-4.1-mini with a strict JSON schema, body truncated to 10000 tokens, checkpointing every 50.",
+   "quote": "title_labeled = df[df[\"type\"].notnull()]",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "repair-ladder-rules-then-model",
+    "rule-match-classifier-overcredited"
+   ]
+  }
+ ],
+ "none_reason": null
+}

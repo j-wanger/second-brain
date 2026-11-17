@@ -1,0 +1,128 @@
+{
+ "source": "sources/repos/SAILResearch__mcp-tool-description-augmentation.md",
+ "in_scope": true,
+ "summary": "Repo study of a replication package grading MCP tool descriptions with a six-component LLM rubric, rewriting them (optionally grounded in source code or executions), and ablating components against agent success.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "An LLM judge scores each tool description 1-5 on six components (purpose, usage guideline, limitation, parameter explanation, examples balance, length); overall = ((sum - 6) / 24) * 100; any component below 3 marks it Bad.",
+   "quote": "A description is Bad if:",
+   "limits": null,
+   "candidates": [
+    "six-part-tool-description-rubric",
+    "mcp-descriptions-mostly-smelly",
+    "multi-family-jury-agreed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A tool description should say what the tool does, when to use it and when not, what each parameter does, and what it does not return, with prose prioritised over examples.",
+   "quote": "Offer  enough context for the LLM to decide when and how to call the tool effectively. Prioritise descriptions over examples.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "five-pattern-tool-descriptions",
+    "test-tool-descriptions-name-when",
+    "tool-description-for-a-new-hire"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ground rewritten tool descriptions in the tool's source code: extract the implementation, paste it into the optimizer prompt, and instruct it to prefer conservative wording and invent nothing when the code is ambiguous.",
+   "quote": "\"code is incomplete or ambiguous, prefer conservative wording and do not \"",
+   "limits": null,
+   "candidates": [
+    "code-grounded-descriptions-no-success-gain",
+    "tool-interface-is-context",
+    "deterministic-tool-description-smells"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Derive a tool's examples and limitations from execution: generate hard-first synthetic tasks targeting edge cases, run them with a ReAct agent, and have an LLM write bullets each backed by an observed call.",
+   "quote": "Every bullet must be backed by something actually seen in the observations.",
+   "limits": null,
+   "candidates": [
+    "ground-examples-from-agent-traces",
+    "six-part-tool-description-rubric"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Append a recency-weighted tool success rate (decay 0.8 per day of age, last 50 runs) to the description as a performance score; tools whose failure rate exceeds 0.5 can be filtered out.",
+   "quote": "sections.append(f\"TOOL PERFORMANCE SCORE: {score}\")",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "tool-output-states-its-limits",
+    "description-dimensions-raised-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Truncate tool responses over a token cap (example 16000) by structure: JSON lists drop leading entries until they fit; plain text keeps the tail behind a \"...\" prefix.",
+   "quote": "keep_tokens = tokens[-available:]",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "head-tail-cut-memory-writer-input",
+    "long-output-to-file-not-truncated",
+    "rare-truncation-went-unnoticed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Original MCP-Universe tool descriptions scored medians 1.0-2.0 per rubric component; grounded augmentation raised every median to 4.7-5.0 across 197 paired tools (Wilcoxon, every p far below the 5 percent level).",
+   "quote": "usage_guideline,197,0.0,2.9908446017447897e-35,1.0,5.0,4.0,1.0",
+   "limits": "LLM judges grade against the same rubric the optimizer was prompted with, so the gain partly measures rubric compliance, not agent benefit; n=197; no agent-outcome measure in this table.",
+   "candidates": [
+    "augmented-descriptions-gain-and-steps",
+    "six-part-tool-description-rubric",
+    "multi-family-jury-agreed",
+    "mcp-descriptions-mostly-smelly"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing examples from augmented tool descriptions made no significant difference to agent task success in any of 5 domains (McNemar; e.g. web_search GLM-4.5: 9 vs 4 discordant wins, p=0.2672574931543847).",
+   "quote": "web_search,GLM-4.5,9,4,0.2672574931543847,False,No Significant Impact (Examples Redundant)",
+   "limits": "one model per domain; small per-domain task counts (discordant pairs 1 to 13); non-significance is not evidence of equivalence; 'Examples Redundant' is the authors' interpretation.",
+   "candidates": [
+    "no-best-description-part-set",
+    "ground-examples-from-agent-traces",
+    "augmented-descriptions-gain-and-steps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Full augmented descriptions vs the post-hoc best component subset: no significant success difference by McNemar (financial_analysis GPT-4.1: 23 vs 27, p=0.2890625), though a chi-squared file flags BC_more_than_FR (3d_design p=0.001762661785974913).",
+   "quote": "financial_analysis,GPT-4.1,23,27,2,6,21,11,0.2890625,0.5911561035156879,False",
+   "limits": "one model per domain, 19 to 55 tasks per domain; chi-squared on a paired 2x2 tests association, not difference, so McNemar is the relevant test; best combo chosen post hoc.",
+   "candidates": [
+    "no-best-description-part-set",
+    "augmented-descriptions-gain-and-steps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A second version of rewritten descriptions (linked to source-code grounding) cut Parameter_Explanation hallucination from 0.7474226804123711 to 0.20618556701030927 (n=194) and raised faithfulness from 0.6678332263383809 to 0.9101693838807241, by DeepEval.",
+   "quote": "The script compares two DeepEval detail CSVs, usually version 1 and version 2,",
+   "limits": "results file does not say what changed between versions; DeepEval scores are LLM-judged; Examples component had only 45 pairs and no significant change.",
+   "candidates": [
+    "code-grounded-descriptions-no-success-gain",
+    "deterministic-tool-description-smells"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Grading descriptions with vs without source-code grounding materially shifted only parameter_explanation (mean 1.401507537688442 to 1.9819095477386934, 146 of 199 tools improved); purpose fell slightly.",
+   "quote": "parameter_explanation_score,199,12265.5,1.2447519746623187e-17,8.468323363519888",
+   "limits": "n=199 paired tools; one-sided test, so purpose's decrease is not a tested decline; LLM-judged rubric scores; judge model not stated.",
+   "candidates": [
+    "code-grounded-descriptions-no-success-gain",
+    "six-part-tool-description-rubric"
+   ]
+  }
+ ],
+ "none_reason": null
+}

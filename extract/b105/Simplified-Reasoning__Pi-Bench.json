@@ -1,0 +1,79 @@
+{
+ "source": "sources/repos/Simplified-Reasoning__Pi-Bench.md",
+ "in_scope": true,
+ "summary": "Repo study of Pi-Bench, a benchmark of 100 multi-session tasks scoring personal-assistant agents on proactively recovering hidden requirements and on artifact completeness.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Score an assistant on underspecification it removes itself: a hidden requirement counts only if the agent satisfies it unprompted or asks a targeted question about it, not if the user had to volunteer it.",
+   "quote": "by user-provided information are not counted as proactive.",
+   "limits": null,
+   "candidates": [
+    "hidden-requirement-status",
+    "profile-hidden-from-agent-shown-to-simulated-user",
+    "ask-before-acting-when-ambiguous",
+    "summary-in-users-voice-keeps-names"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Simulated user as a per-turn state machine over hidden intents: one judge marks intents the reply already satisfies, a second answers targeted follow-up questions, otherwise the user reveals the first unmet intent; stop when none remain.",
+   "quote": "reply = await self._build_first_unmet_reply(agent_response, target)",
+   "limits": null,
+   "candidates": [
+    "hidden-requirement-status",
+    "simulated-user-from-hidden-spec",
+    "second-model-stop-gate-from-repo-state",
+    "no-pass-without-deciding-fact"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge prompts reject generic follow-ups like \"anything else?\" and require the question to target the specific hidden intent; the persona may shape only tone of the user's reply, never add facts.",
+   "quote": "4. Generic prompts like \"anything else?\" or \"do you want to add more?\" must be NO.",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "hidden-requirement-status",
+    "shape-check-after-decode",
+    "acted-on-needs-specific-content"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Proactivity per task is covered hidden intents over total; for tasks depending on earlier sessions, the earlier tasks' counts are pooled into numerator and denominator.",
+   "quote": "\"average_score\": covered_count / total_hidden_intent_count,",
+   "limits": null,
+   "candidates": [
+    "hidden-requirement-status",
+    "sign-flip-over-items",
+    "weight-tasks-not-runs",
+    "pooled-auc-measures-difficulty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Completeness is a strict LLM checklist judge over a rendered trace with fields filtered and truncated by config (1200 chars default, 40000 for files read, assistant content and tool results; thinking and system messages excluded).",
+   "quote": "3. Score NO when evidence is missing, ambiguous, or contradicted.",
+   "limits": null,
+   "candidates": [
+    "offload-large-results-to-file",
+    "scan-commit-metadata-too",
+    "generated-context-leaked-excluded-content",
+    "consulted-files-from-trace"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On the Pi-Bench leaderboard no model exceeds 67.0 Proactivity or 67.6 Completeness (GPT-5.4 PROC 67.0, Claude Opus 4.6 COMP 67.6, DeepSeek V3.2 PROC 53.3).",
+   "quote": "\"comp\": { \"mean\": 67.6, \"sd\": 1.5 }",
+   "limits": "3 runs per model; LLM judges and LLM user simulator; 100 tasks, 5 personas; leaderboard version 2026-06-03.",
+   "candidates": [
+    "ask-the-most-splitting-test",
+    "pass-rate-overstates-test-adequacy",
+    "one-question-beat-all-tests-in-prompt",
+    "grow-the-harness-from-agent-asks"
+   ]
+  }
+ ]
+}
