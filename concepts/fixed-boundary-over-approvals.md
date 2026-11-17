@@ -32,6 +32,10 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/docker-com-blog-why-microvms-the-architecture-behind-docker-sandboxes.md: one microVM per agent sandbox with its own kernel and private Docker daemon, so an agent can build containers without Docker-in-Docker or a host socket mount (vendor post, unmeasured)
 - notes/items/arxiv-org-abs-2506-08837.md: the injection design-patterns paper lists user confirmation among general practices and says it suffers from fatigue and stealthy attacks (unmeasured)
 - notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: command permissions are checked by static analysis against allowlists with project, user and company tiers, so allowlisted commands need no approval (unmeasured)
+- notes/items/gh-nolabs-ai-nono.md: one unprivileged binary wraps any coding agent in a deny-default kernel sandbox (Seatbelt, Landlock) with one writable workdir, no container, VM or root
+- notes/items/gh-nolabs-ai-nono.md: sandbox profiles allow network by default, so a profile left unlocked lets the agent reach anything; set block or an explicit allowlist and probe it (the case to avoid)
+- notes/items/gh-smol-machines-smolvm.md: a per-workload VM with its own kernel is the boundary, not a prompt, so a coding agent can run with full permissions inside it
+- notes/items/arxiv-org-abs-2610-10610.md: agents run in Docker with a fresh temp workdir bind mount, non-root uid, all capabilities dropped and no-new-privileges, trace copied out after; its bridge network left egress open (the case to avoid for network)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -86,3 +90,6 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 b54: refined with Docker's microVM sandboxes post; statement unchanged
 - 2026-11-16 b55: refined, Implementations line from the injection design-patterns paper
 - 2026-11-16 b61: refined with the Pragmatic Engineer interview on building Claude Code; statement unchanged
+- 2026-11-16 b63: refined with nono; statement unchanged
+- 2026-11-16 b63: refined with smolvm; statement unchanged
+- 2026-11-16 b63: refined with CABRA; statement unchanged

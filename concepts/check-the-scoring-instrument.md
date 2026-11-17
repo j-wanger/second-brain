@@ -168,3 +168,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b55: refined, two Implementations lines from SWR-Bench
 - 2026-11-16 b57: refined with the Agentless repo study; statement unchanged
 - 2026-11-16 f-b51: exit-code gate line cut to its proposal, marked unmeasured (verifier b51, log 7764): the mislabel is already exit-code-gate-stripped-real-repros; statement unchanged
+- 2026-11-16 b63: benchmark-harness-leaks-found (evidence+) attached from Sourcegraph's large-codebase post; statement unchanged

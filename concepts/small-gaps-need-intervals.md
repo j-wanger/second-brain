@@ -25,6 +25,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - notes/items/tenki-cloud-blog-benchmarking-ai-code-reviewers.md: the benchmark's own authors call its 7 critical bugs too small to rank reviewers on critical recall
 - notes/items/gh-sohailtsm-requirements-as-the-oracle.md: 27 sweep configurations each run once, with most deltas inside the noise the authors measured (the case to avoid)
 - notes/items/arxiv-org-abs-2604-11088.md: with 58 discriminative tasks a paired McNemar test detects only about 15-point differences, so smaller instruction effects need repeat runs (the note's power reading, unmeasured)
+- notes/items/arxiv-org-abs-2610-34027.md: run several seeds before believing a configuration effect; the biggest single-seed catastrophes disappeared on rerun
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -114,3 +115,5 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 f-b48: refined with Tenki's reviewer benchmark, moved from small-n-needs-exact-intervals (verifier b48, log 7186); statement unchanged
 - 2026-11-16 b57: refined with requirements-as-the-oracle; statement unchanged
 - 2026-11-16 f-b58: refined with the 58-task McNemar power reading, moved from the dropped finding mcnemar-n58-detects-15-points (verifier b58, log 8933); statement unchanged
+- 2026-11-16 b63: merge-config-winners-within-seed-noise (evidence+) attached and refined with the GEPA merge diagnostic; statement unchanged
+- 2026-11-16 b63: repeats-shrank-search-provider-lead (evidence+) attached from Sourcegraph's large-codebase post; statement unchanged

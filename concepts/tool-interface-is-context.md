@@ -22,6 +22,8 @@ A tool's name, description, parameters, output and error text are context the ag
 - notes/items/gh-kucherenko-jscpd.md: a reporter for agents prints one line per clone with path-prefix compression; the docs claim about 79% fewer tokens than the console reporter (vendor claim, unverified)
 - notes/items/gh-microsoft-playwright-mcp.md: pages as a text tree with element refs, not pixels (unmeasured)
 - notes/items/gh-swe-agent-swe-agent.md: failures traced to a human-built interface; one config file holds all context
+- notes/items/gh-apple-container.md: a tool-specific skill for coding agents holds a short command map plus 'never infer a subcommand from Docker, run --help' (unmeasured)
+- notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: tool capability and adoption are separate; count calls per session and check whether a call changed a decision, since an offered tool may never be used (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -37,3 +39,5 @@ A tool's name, description, parameters, output and error text are context the ag
 - 2026-11-16 b57: refined with jscpd; statement unchanged
 - 2026-11-16 b60: refined with Playwright MCP; action-reply-echoes-code and fixed-section-tool-replies attached; statement unchanged
 - 2026-11-16 b60: refined with the SWE-agent repo study; statement unchanged
+- 2026-11-16 b63: refined with apple/container; statement unchanged
+- 2026-11-16 b63: all-caps-tool-push-death-spiral (evidence+) attached and refined with Sourcegraph's large-codebase post; statement unchanged

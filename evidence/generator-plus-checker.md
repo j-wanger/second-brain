@@ -12,9 +12,11 @@ Fixed expected outputs invite encoding whatever the code does, so the test becom
 - notes/items/gh-evalplus-evalplus.md: EvalPlus asks a model for complex or corner-case seed inputs, multiplies them by type-aware mutation, and takes expected outputs from the reference; seed choice is random, with no feedback loop
 - notes/items/gh-dubzzz-fast-check.md: fast-check generates inputs biased toward small values and range edges (min, max, near zero), which is why it finds boundary bugs fast; failing inputs shrink to small counterexamples
 - notes/items/red-anthropic-com-2026-property-based-testing.md: property-based testing as the vehicle: a property such as a round trip is checked over many generated inputs without knowing each right answer
+- notes/items/arxiv-org-abs-2610-10610.md: edited functions must match the ground-truth version on five random inputs
 
 ## History
 - 2026-11-16 b4: created from Dan Luu's agentic testing post
 - 2026-11-16 b27: Sources line from EvalPlus
 - 2026-11-16 b57: Sources line from fast-check
 - 2026-11-16 b58: Sources line from the Anthropic red team property-based testing post; statement unchanged
+- 2026-11-16 b63: Sources line from CABRA

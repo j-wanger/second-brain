@@ -18,3 +18,5 @@ Applied to retrieve: how the agent runs it (writing its own queries, searching u
 ## History
 - 2026-11-16 b61: created from Letta's LoCoMo benchmarking post; no idea covered backend versus agent query loop
 - 2026-11-16 b61: refined with the Pragmatic Engineer interview on building Claude Code; statement unchanged
+- 2026-11-16 b63: agentic-pack-beat-rerank-rag (evidence+) attached from the progressive-disclosure paper; statement unchanged
+- 2026-11-16 b63: agents-favour-read-and-keyword-search (evidence+) attached from Sourcegraph's large-codebase post; statement unchanged

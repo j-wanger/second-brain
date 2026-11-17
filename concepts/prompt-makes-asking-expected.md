@@ -15,3 +15,4 @@ Applied to getting the question asked: a way to ask is not enough, since agents 
 
 ## History
 - 2026-11-16 b49: created from Ambig-SWE; ask-before-acting-when-ambiguous is the general case, this adds that the prompt must make asking expected
+- 2026-11-16 b63: models-ask-rarely-and-late (evidence+) attached from the clarification-timing paper; statement unchanged

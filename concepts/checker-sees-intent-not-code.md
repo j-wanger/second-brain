@@ -84,3 +84,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b58: refined with PROBE (property-based testing); statement unchanged
 - 2026-11-16 f-b51: intent-tester-raised-skill-pass detached (verifier b51, log 7663): no arm gives a tester the code; statement unchanged
 - 2026-11-16 f-b57: requirements-as-the-oracle line removed (verifier b57, log 8748): the finding refiner-copied-observed-values already carries bug adaptation on this idea; statement unchanged
+- 2026-11-16 b63: shadow-mount-hides-paths (technique) attached from Gondolin; statement unchanged

@@ -157,3 +157,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b61: refined with Anthropic's Components of Agent Memory note; statement unchanged
 - 2026-11-16 f-b58: 2510.05381 bound line cut to its inferred general point (verifier b58, log 8896): the measured part is closed-models-small-length-penalty (evidence-), and the compaction remark was a seat observation; statement unchanged
 - 2026-11-16 f-fix-b55: PR-Agent line removed (verifier fix-b55, log 8998): a one-shot review prompt is not context loaded every turn; now the technique extend-hunk-to-signature-from-header on deterministic-baseline-first; statement unchanged
+- 2026-11-16 b63: concatenated-merge-bloat-drop (evidence+) attached from the GEPA merge diagnostic; statement unchanged
+- 2026-11-16 b63: always-loaded-descriptions-collapsed (evidence+) attached from the progressive-disclosure paper; statement unchanged

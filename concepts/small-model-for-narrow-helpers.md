@@ -8,7 +8,7 @@ hubs:
 relations:
   - {to: match-compute-to-difficulty, type: overlaps, why: "shared: spend model capacity where the job needs it; differs: that one picks samples, search or revision per task, this one the model size per role"}
 ---
-A helper doing one narrow job for a main agent, such as returning the line ranges or edit blocks it asks for, can run on a smaller model than the main agent with little loss. Size models per role.
+A helper doing one narrow job for a main agent, such as returning the line ranges or edit blocks it asks for, can often run on a smaller model than the main agent with little loss. Size models per role.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2604-26102.md: SWE-Edit's viewer and editor are stateless calls to GPT-5-mini under a GPT-5 main agent
@@ -16,3 +16,5 @@ A helper doing one narrow job for a main agent, such as returning the line range
 
 ## History
 - 2026-11-16 f-fix-b55: created (verifier fix-b55, log 8953): the f-b51 drop of small-model-helper-enough carried the store_gap 'no idea covers sizing the model per helper role', which makes the outcome new; the superpowers line moved here from cost-beside-accuracy (verifier b57, log 8728)
+- 2026-11-16 b63: small-model-labels-tool-calls (evidence+) attached from CABRA; statement unchanged
+- 2026-11-16 b63: compaction-strategy-changes-hurt-some-models (evidence-) attached; statement reworded 'can run' to 'can often run', since a cheaper compaction summarizer hurt two of three models

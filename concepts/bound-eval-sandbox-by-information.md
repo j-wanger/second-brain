@@ -19,6 +19,9 @@ Applied to the eval environment: decide what information the question permits an
 - +11 more like these: notes/items/arxiv-org-abs-2507-02825.md (locked archive; avoid); notes/items/gh-tintinweb-pi-subagents.md (shared host and network; avoid); notes/items/gh-dagger-container-use.md (privileged nesting; avoid); notes/items/gh-harbor-framework-terminal-bench-2.md (grading in agent's container; avoid); notes/items/gh-maximerobeyns-self-improving-coding-agent.md (experiment dir writable; avoid); notes/items/gh-metr-task-standard.md; notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md (file-name leak check; avoid); notes/items/gh-openai-codex.md (keyword denial heuristic); notes/items/gh-langchain-ai-open-swe.md (history ban by prompt only; avoid); notes/items/arxiv-org-abs-2607-24882.md (frozen at pre-fix commit); notes/items/dikrana-dev-blog-agent-memory-revisited.md (sealed git history; second-hand)
 - notes/items/arxiv-org-abs-2604-01687.md: CoEvoSkills enforces its verifier's independence by string-matching forbidden paths in its responses inside a shared container, which any unlisted path spelling gets past (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2607-17937.md: keep a read-boundary gate (mounts, manifests, access logs) as a strict-fail condition even when the artifact scores perfectly (inferred from one run)
+- notes/items/gh-apple-container.md: with one VM per container that sees only explicit mounts, the run's command line plus inspect output lists everything the agent could read, isolation evidence without scanning shell commands (inferred; network isolation unverified)
+- notes/items/gh-nolabs-ai-nono.md: store the sandbox's resolved capability set and its version in each run's record, a cheap deterministic manifest of what the agent could reach (inferred)
+- notes/items/gh-smol-machines-smolvm.md: networking off by default, egress only to listed hosts, LAN and cloud metadata blocked, so the machine record states what was reachable
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -67,3 +70,9 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b51: carry-only-workspace-between-checkpoints (technique) attached from SlopCodeBench; statement unchanged
 - 2026-11-16 b51: refined with CoEvoSkills; statement unchanged
 - 2026-11-16 b59: refined with the context-rot white-box study; statement unchanged
+- 2026-11-16 b63: refined with apple/container; statement unchanged
+- 2026-11-16 b63: shadow-mount-hides-paths and file-open-log-as-isolation-evidence (technique) attached from Gondolin; statement unchanged
+- 2026-11-16 b63: refined with nono; statement unchanged
+- 2026-11-16 b63: refined with smolvm; statement unchanged
+- 2026-11-16 b63: agents-read-other-sessions-in-eval (evidence+) attached from CABRA; statement unchanged
+- 2026-11-16 b63: benchmark-harness-leaks-found (evidence+) attached from Sourcegraph's large-codebase post; statement unchanged

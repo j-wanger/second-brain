@@ -24,6 +24,9 @@ A private value in an agent's context can surface in its tool calls, such as com
 - notes/items/gh-re-cinq-shift-log.md: writes the absolute project path, which carries the home folder name, and full unredacted transcripts, and pushes them automatically (the case to avoid)
 - notes/items/gh-trufflesecurity-trufflehog.md: verifying found credentials in a hook sends them to provider APIs over the network (the case to avoid)
 - notes/items/gh-uw-syfi-tracelab.md: the sanitizer's default pseudonym seed is a public constant, so pseudonyms are repeatable for anyone holding the originals (inferred; the case to avoid)
+- notes/items/gh-earendil-works-gondolin.md: a random placeholder per secret sits in the sandbox env, and the host swaps in the real value only on requests to that secret's allowed hosts, so the agent never sees the key
+- notes/items/gh-nolabs-ai-nono.md: a local proxy with domain allow and deny lists injects credentials, so the agent sees a placeholder token, not the real key
+- notes/items/gh-smol-machines-smolvm.md: the guest gets a placeholder env var and the host swaps in the real secret only in HTTPS headers to allowed hosts, so the key never enters the VM or a checkpoint
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -54,3 +57,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-16 f-b47: refined with TruffleHog (verifier b47, log 7026: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b47: refined with TraceLab (verifier b47, log 7036: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b48: heal-dev-verification-harness count entry marked as the note's warning, not Heal's practice (verifier b48, log 7088); statement unchanged
+- 2026-11-16 b63: agent-coauthored-commits-secret-rate (evidence+) attached from GitGuardian's 2026 report; statement unchanged
+- 2026-11-16 b63: refined with Gondolin; statement unchanged
+- 2026-11-16 b63: refined with nono; statement unchanged
+- 2026-11-16 b63: refined with smolvm; statement unchanged

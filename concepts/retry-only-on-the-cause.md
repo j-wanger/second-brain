@@ -39,6 +39,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: each extra retry attempt raises the chance a real intermittent bug passes (stated, unmeasured)
 - notes/items/arxiv-org-abs-2409-05001.md: a repair loop that repeats the same code or error is stuck on a wrong plan, so it switches plan instead of patching again
 - notes/items/arxiv-org-abs-2609-30725.md: a hard never-re-run-an-unchanged-test rule is wrong where a same-code re-run carries signal, such as flaky or timed-out checks; the paper's tasks were mostly deterministic (unmeasured)
+- notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: a lookup tool that errors fails once with a plain message, so a retrying agent does not burn its context on a broken tool (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -125,3 +126,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b52: refined with the cost-inefficient behaviours paper; save-test-output-rerun-on-change (technique) attached; statement unchanged
 - 2026-11-16 f-b47: overlaps relation to the new idea isolate-the-retry (verifier b47, log 6929); statement unchanged
 - 2026-11-16 f-b48: Playwright extra-retry line: bound: label removed (verifier b48, log 7211): it supports the idea; statement unchanged
+- 2026-11-16 b63: refined with Sourcegraph's large-codebase post; statement unchanged
