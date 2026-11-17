@@ -31,6 +31,7 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - sources/repos/DeepSoftwareAnalytics__swe-factory.md: successful environment setups go to a shared pool; a new task gets the same repository's exact or closest earlier-version Dockerfile as an optional reference (unmeasured)
 - sources/repos/GAIR-NLP__OpenSWE.md: OpenSWE offers the writer agent a working Dockerfile from the closest earlier version of the same repo as an optional reference (unmeasured)
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit counts repairs on each learned tool and on the third deletes it, with every briefing line routing to it, and puts its content back into prose (unmeasured)
+- sources/repos/NJU-LINK__CodeTracer.md: for an unknown log format a model writes a parser and skill file, the parser is run in a subprocess with errors fed back up to 3 times, and the passing skill is cached for reuse (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with capture-now-organize-later
@@ -77,3 +78,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-17 b91: Implementations line from the SWE-Factory repository
 - 2026-11-17 b94: refined with the OpenSWE repo note; statement unchanged
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
+- 2026-11-17 b99: refined with the CodeTracer repo study; statement unchanged

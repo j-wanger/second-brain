@@ -26,6 +26,7 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - notes/items/arxiv-org-abs-2601-10343.md: the note proposes a short rule list, each rule checked deterministically from the session log (tool names, arguments, paths, commands) as held, broken or not triggered (proposed, unmeasured)
 - sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: each model runs with and without the constraint in the prompt, and both functional and constraint tests are graded in both conditions (unmeasured)
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: each rubric rule carries a provenance tag; skill and generic rules are scored as compliance and boundary buckets, task completion is reported apart, and gate rules only mark a trace evaluable
+- sources/repos/MiniMax-AI__mini-vela.md: OctoBench's harness has a model judge at temperature 0 mark each checklist item success or fail over assistant text, reasoning and tool calls; reward is the fraction passed, binary reward only when all pass (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from One Skill Too Many; partial overlap with no-weighted-composite-score
@@ -54,3 +55,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-17 f-b80: 'per track' removed from the rule-compliance line (verifier b80, log 12239): project vocabulary; statement unchanged
 - 2026-11-17 b91: Implementations line from SWE-Gate
 - 2026-11-17 b96: refined with the Skill-Use-Bench repo; statement unchanged
+- 2026-11-17 b99: refined with the mini-vela repo study; statement unchanged

@@ -71,6 +71,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/K9i-0__ccpocket.md: a long-running goal's 'complete' is shown as the agent's own record; the client states it does not verify the outcome independently (unmeasured)
 
 - sources/repos/Human-Agent-Society__reef.md: an agent's rules file says to judge a step by something that differs when the behaviour is right, not by exit zero or a 200, and that sandbox trials always taking the fallback branch show nothing (unmeasured)
+- sources/repos/MarioMagdy__foreman.md: the orchestrator verifies every piece from git and by running it, never delegating the check to the worker, since workers report false success and false failure (unmeasured)
+- sources/repos/MicTx__spec-harness.md: gates read disk state and command exit codes, never intent; scripts aim at a model that forgets and miscounts, leaving deception to host permissions and human review (unmeasured)
+
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
 - 2026-11-15 b2: supports relation to independent-verifier turned into parent (the agent's account is the maker judging itself); statement cut to what it adds
@@ -227,3 +230,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b94: refined with the WitnessGym repo note; statement unchanged
 - 2026-11-17 b95: refined, Implementations line from the Reef repo study
 - 2026-11-17 b97: refined with ccpocket; statement unchanged
+- 2026-11-17 b99: refined with the foreman repo study; statement unchanged
+- 2026-11-17 b99: refined with the spec-harness repo study; statement unchanged

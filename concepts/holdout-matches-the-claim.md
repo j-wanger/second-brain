@@ -32,6 +32,7 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - notes/items/gh-felipemaiapolo-tinybenchmarks.md: the gpirt blend weights are tuned on the same leaderboard population they are applied to, the overfitting a held-out audit split exists to catch (unmeasured)
 - notes/items/arxiv-org-abs-2401-15788.md: a TF-IDF flaky classifier repeats each failure row by its frequency before a shuffled 10-fold split, so identical failures sit in train and test folds (the case to avoid; inflation inferred)
 - notes/items/gh-winnin-farol.md: a merge-risk tool retuned its weights on the same commit histories it then reported AUC on, so its calibration is in-sample (the case to avoid)
+- sources/repos/MrZoyo__deslop-GPT.md: field trials on real repositories stay out of skill tuning, and their reviewed patches are not golden solutions (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
@@ -89,3 +90,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-17 b82: refined with the flaky failure classifier evaluation; statement unchanged
 - 2026-11-17 b85: refined with farol; statement unchanged
 - 2026-11-17 b95: train-reward-up-heldout-collapsed (evidence+) attached from the Reef repo study; statement unchanged
+- 2026-11-17 b99: refined with the deslop repo study; statement unchanged

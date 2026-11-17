@@ -18,6 +18,7 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - sources/repos/BoundaryML__baml.md: agent-built SDKs needed hand-written docs stating the recursive correctness rules, since no finite set of test cases steered agents to a recursively correct implementation (unmeasured)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: a coach loop may propose a rule change only from the same kind of signal seen at least twice, citing it: a pattern, not a case (unmeasured)
 - sources/repos/KangsanKim07__MemoryTransferLearning.md: the authors conclude that high-level insights generalize across domains while low-level traces anchor the agent on the wrong implementation (authors' reading of their results)
+- sources/repos/NJU-LINK__CodeTracer.md: a background extractor every 8 steps or 30000 new tokens keeps only new reusable insights about the agent type, never task file or variable names, in a per-type file capped at 50,000 characters (unmeasured)
 
 ## History
 - 2026-11-16 b62: created from CLR-Bench (arXiv 2610.40758); fix-the-class-at-a-shared-point covers code fixes, not the text of learned lessons
@@ -25,3 +26,4 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - 2026-11-17 b90: refined with the BAML repo; statement unchanged
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
 - 2026-11-17 b97: refined with the Memory Transfer Learning code repo; statement unchanged
+- 2026-11-17 b99: refined with the CodeTracer repo study; statement unchanged

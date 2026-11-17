@@ -8,6 +8,8 @@ Replace a file read in context with a marker once that file is edited later (sta
 
 ## Sources
 - notes/items/gh-headroomlabs-ai-headroom.md: read_lifecycle.py; its gain is stale-reads-dominate-read-bytes
+- sources/repos/MaximeRobeyns__self_improving_coding_agent.md: SICA builds context as a view of its event bus; file opens and edits older than the last consolidation become a notice pointing to the live file viewer
 
 ## History
 - 2026-11-16 b60: created from the Headroom repo study
+- 2026-11-17 b99: Sources line from the SICA repo study

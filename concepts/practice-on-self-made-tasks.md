@@ -14,6 +14,7 @@ Applied to a new environment with no labelled tasks: the agent invents practice 
 ## Implementations
 - notes/items/gh-illuin-tech-daedalus.md: DAEDALUS explores a sandbox copy, emits grounded tasks with success conditions, and banks a heuristic only for tasks solved after at least one failure
 - bound: notes/items/gh-illuin-tech-daedalus.md: a lesson banked from successes on the same task can fit only that task; the method trusts a model consolidation step to strip task detail instead of checking transfer (unmeasured)
+- sources/repos/MineDojo__Voyager.md: the curriculum prompt bans tasks the critic cannot verify from player state, such as placing, building, planting and trading (unmeasured)
 
 ## History
 - 2026-11-16 b28: created from DAEDALUS as a child of verbal-reflection-on-failure (adds self-made tasks and a turn-around gate in place of labelled tasks and an oracle)
@@ -24,3 +25,4 @@ Applied to a new environment with no labelled tasks: the agent invents practice 
 - 2026-11-16 b28: merge-lessons-keep-exact-names (technique) attached; statement unchanged
 - 2026-11-16 b28: novelty-by-tool-path-overlap (technique) attached; statement unchanged
 - 2026-11-17 b95: hint-regret-task-curriculum (technique) attached from the Reef repo study; statement unchanged
+- 2026-11-17 b99: refined with the Voyager repo study; statement unchanged

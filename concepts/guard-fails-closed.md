@@ -86,6 +86,8 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/HKUDS__nanobot.md: nanobot's rule: a configured shell sandbox backend that cannot start must fail, not run the command without isolation (unmeasured)
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit's preflight checklist tool holds per-action prerequisites in code and resolves every failure mode, such as unparseable facts or an unknown action, to NO-GO (unmeasured)
 - sources/repos/METR__inspect-agents.md: second study of the action monitor: an unscorable action escalates to a human under an UNSCORED banner, and a missing monitor model raises, since a run that looks gated while nothing was judged is worse (unmeasured)
+- sources/repos/MicTx__spec-harness.md: a spec project whose convergence checker cannot run is treated as not converged, and the Stop hook blocks once with the failure so the agent surfaces it (unmeasured)
+- sources/repos/MykytaStel__repopilot.md: RepoPilot's stop guard exits 0 with a diagnostic when its CLI, snapshot or review is unavailable; the docs say this is not a clean result, but the agent continues (the case to avoid; unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -263,3 +265,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
 - 2026-11-17 b98: refined with a second METR inspect-agents study; statement unchanged
 - 2026-11-17 f-b93: one failproofai repository line removed (verifier b93, log 13751): it restated the reason behind truncation-only-withdraws-clears, already stored as a technique on this idea; statement unchanged
+- 2026-11-17 b99: refined with the spec-harness repo study; statement unchanged
+- 2026-11-17 b99: refined with the RepoPilot repo study; statement unchanged

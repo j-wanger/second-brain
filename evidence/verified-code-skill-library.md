@@ -8,6 +8,8 @@ Save the code of each task that passes verification, have a model write a descri
 
 ## Sources
 - notes/items/arxiv-org-abs-2305-16291.md: section 2.2, voyager/agents/skill.py
+- sources/repos/MineDojo__Voyager.md: repo study; a program is added only when info success is true, its description embedded, retrieval top-k 5 by default
 
 ## History
 - 2026-11-16 b49: created from Voyager
+- 2026-11-17 b99: Sources line from the Voyager repo study

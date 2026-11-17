@@ -40,6 +40,8 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: list tools paginate at 20, bodies cut at 10000 characters end with a truncated marker, and a truncated result names which limits were reached (unmeasured)
 - sources/repos/Intelligent-CAT-Lab__Agent-Planner.md: LivePlan shows the advisor any observation over 5000 characters as its first and last 2500 with a truncated marker between
 - sources/repos/JonathanGabor__evilgenie_inspect.md: bash and python tool output is middle-truncated to 3000 characters, head and tail kept, the budget halved between stdout and stderr when both appear
+- sources/repos/MykytaStel__repopilot.md: each RepoPilot finding given to an agent carries an evidence card with source, scope and a Limits line saying what static evidence cannot prove (unmeasured)
+- sources/repos/MykytaStel__repopilot.md: an MCP tool result over 1 MiB becomes a small in-band error naming how to narrow the call (filters, offset and limit, compact detail), and every result carries the workspace revision (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -77,3 +79,5 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b90: refined with the chrome-devtools-mcp repo; statement unchanged
 - 2026-11-17 b96: refined with the LivePlan repo; statement unchanged
 - 2026-11-17 b96: refined with the evilgenie_inspect repo; statement unchanged
+- 2026-11-17 b99: refined with the RepoPilot repo study (evidence cards); statement unchanged
+- 2026-11-17 b99: refined with the RepoPilot repo study (result bound); statement unchanged
