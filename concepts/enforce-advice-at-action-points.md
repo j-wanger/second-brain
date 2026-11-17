@@ -273,3 +273,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b95: executable-intervention-paired-gain (evidence+) attached from the dsh-harness-evolution repo study; statement unchanged
 - 2026-11-17 b95: review-delivers-not-substitutes (technique) attached from the Reef repo study; statement unchanged
 - 2026-11-17 b97: refined with BPlusTree3; statement unchanged
+- 2026-11-17 b98: gate-submit-on-budget-used (technique) attached from METR inspect-agents; statement unchanged

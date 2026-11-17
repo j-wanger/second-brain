@@ -12,6 +12,8 @@ When a reasoning model works over several turns, send its earlier reasoning back
 
 ## Implementations
 - sources/repos/Chuw1__handoff-audit.md: the audit's runs on gpt-oss-20b send its reasoning back between turns after history without it broke later tool calls
+- sources/repos/MSR-Orchard__Self-HPO.md: Self-HPO strips reasoning blocks from the assistant history when the trained policy serves as harness proposer through a proxy; reason and effect not stated (unmeasured)
 
 ## History
 - 2026-11-17 f-b90: created (verifier b90, log 13428): b90's store_gap said no idea covers a single agent's own turn history, and share-full-traces-between-agents is stated for several agents, so the outcome is new; dropped-reasoning-broke-tool-format moved here as evidence+
+- 2026-11-17 b98: refined with the Self-HPO repo study; statement unchanged

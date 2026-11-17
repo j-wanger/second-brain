@@ -8,6 +8,8 @@ Across frontier agents, the 80% time horizon was 4 to 6 times shorter than the 5
 
 ## Sources
 - notes/items/arxiv-org-abs-2503-14499.md: METR, 170-task suite, ordinary least squares of log horizon on release date; a frontier trend, not a design input
+- sources/repos/METR__eval-analysis-public.md: README headline: horizons doubling about every 7 months; setup and caveats only in the cited paper
 
 ## History
 - 2026-11-17 b79: created from the METR time horizon paper; success at a higher reliability bar falls fast with task length
+- 2026-11-17 b98: Sources line from the METR eval-analysis-public repo study

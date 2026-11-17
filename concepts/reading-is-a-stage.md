@@ -35,3 +35,4 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 - 2026-11-17 b74: correct-graph-shallow-traversal attached as evidence+ from RIG; statement unchanged
 - 2026-11-17 b81: ranked-shortlist-primacy-bias (evidence+) attached from the enterprise tool-routing paper; statement unchanged
 - 2026-11-17 b81: refined with Cognition's SWE-grep post; statement unchanged
+- 2026-11-17 b98: judge-history-head-tail-summary (technique) attached from METR inspect-agents; statement unchanged

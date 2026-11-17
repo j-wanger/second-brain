@@ -26,3 +26,4 @@ Applied to records that grading or audit read: trust only those written where th
 - 2026-11-17 f-b63: Claude Code issue 40117 line removed (verifier b63, log 9765): the post-exit launcher check is the owner's project practice, not something the issue reports; it stays in the project's applies line; statement unchanged
 - 2026-11-17 f-b63: nono line marked tamper-evidence only (verifier b63, log 9786): the note does not say the log sits out of the agent's reach; statement unchanged
 - 2026-11-17 b75: refined with the agent-trace automata paper; statement unchanged
+- 2026-11-17 b98: protected-group-score-log (technique) attached from the METR task-standard repo study; statement unchanged

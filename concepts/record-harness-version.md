@@ -159,3 +159,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b95: refined, Implementations line from the HarnessTax site repo
 - 2026-11-17 b95: reproduction-other-runtime-kept-apart (evidence+) attached from the dsh-harness-evolution repo study; statement unchanged
 - 2026-11-17 b96: refined with the Skill-Use-Bench repo; statement unchanged
+- 2026-11-17 b98: perf-harness-doubled-expert-matches (evidence+) attached from the PerfAgent repo; statement unchanged

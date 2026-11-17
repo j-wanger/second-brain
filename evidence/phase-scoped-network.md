@@ -11,8 +11,10 @@ Give the agent phase and the grading phase separate network policies. The agent'
 - notes/items/gh-harbor-framework-harbor.md: Harbor's network policy, enforced in Docker by an egress-control sidecar
 - notes/items/gh-metr-task-standard.md: packages install at build time with internet; while the agent runs, only an LLM API, a proxy or a hardened local server, enforced by a per-container network and host firewall drop rules, Linux only
 - notes/items/gh-zlab-princeton-sweeper-bench.md: an HTTPS CONNECT proxy permits only model-provider hosts during prediction; the verifier keeps host network (stated as not enforced)
+- sources/repos/METR__task-standard.md: second study of the standard: without full_internet, only an LLM API, an API proxy or a hardened local progress server
 
 ## History
 - 2026-11-16 b8: created from Harbor
 - 2026-11-16 b22: Sources line from the METR Task Standard
 - 2026-11-16 b24: gained a Sources line from SWEeper-Bench
+- 2026-11-17 b98: Sources line from a second METR task-standard study

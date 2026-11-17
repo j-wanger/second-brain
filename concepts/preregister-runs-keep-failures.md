@@ -30,6 +30,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - notes/items/swebench-com-bash-only-html.md: a run stopped by a cost or step cap shows only in its exit status, so a scorer that ignores exit status counts it as a plain failure (unmeasured)
 - notes/items/arxiv-org-abs-2508-00408.md: ULT averages its mutation score only over tasks whose suite passed the baseline step, which hides failing suites; score them as zero or report the failure rate beside it (the case to avoid)
 - notes/items/arxiv-org-abs-2607-10277.md: the requirement-oracle pilot excludes non-compiling oracles from its metrics, which inflates weak models; count output that does not run as a failure (the case to avoid)
+- sources/repos/MSR-Orchard__execcritic.md: ExecCritic counts a run only from persisted artifacts, not a live process, keeps the full denominator, and reports gate passes, official outcomes and infrastructure errors as separate buckets (unmeasured)
 
 - sources/repos/Homy-Xu__MemTrace.md: eval receipts record launcher, provider, container and evaluator failures as infrastructure-or-agent failure, never a model score; reruns and regrades stay distinct provenance (unmeasured)
 ## History
@@ -97,3 +98,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b95: refined, Implementations line from the MemTrace repo study
 - 2026-11-17 b97: unresolved-scored-as-penalty and rerun-only-invalid-runs (technique) attached from AsynCodeBench; statement unchanged
 - 2026-11-17 b97: prereg-then-scan-variant-workspaces (technique) attached from open-agent-harness; statement unchanged
+- 2026-11-17 b98: refined with the ExecCritic repo study; statement unchanged

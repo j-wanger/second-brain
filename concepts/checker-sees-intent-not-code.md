@@ -52,6 +52,7 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - sources/repos/Amocy-Wang__MUTGEN.md: MUTGEN's assertion-repair prompt lets the model change only the assertion name or parameters to match the failure message, fitting the test to the code's observed output (the case to avoid, unmeasured)
 - sources/repos/ExpertiseModel__MuTAP.md: the repo's functional repair runs each failing assertion's input on the program and rewrites the expected value to what it prints, so the tests encode the current code (the case to avoid, unmeasured)
 - sources/repos/Agile-V__agile_v_skills.md: Agile V's red-team verifier designs test vectors from requirements only, never from implementation, and a regression test pins that phrase in the skill (unmeasured)
+- sources/repos/MSR-Orchard__execcritic.md: ExecCritic's test agent is told a clean failure on the buggy base is necessary but not sufficient: it must argue the assertion is the behaviour the issue requires (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -122,3 +123,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-17 b87: refined with the MUTGEN repo note; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the MuTAP repo study
 - 2026-11-17 f-b87: verifier b87 (missed item): Implementations line from the Agile V skills repo note, whose design-from-requirements half b87 dropped; statement unchanged
+- 2026-11-17 b98: refined with the ExecCritic repo study; statement unchanged

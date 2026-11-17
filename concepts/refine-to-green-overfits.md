@@ -25,6 +25,7 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - notes/items/gh-huangd1999-agentcoder.md: AgentCoder's MBPP path gates on the benchmark's own asserts, which are also pasted into the programmer prompt (the case to avoid)
 - notes/items/arxiv-org-abs-2503-21557.md: debug-gym's trust note says agents can special-case visible tests, so grading uses hidden tests (unmeasured)
 - sources/repos/AgentToolkit__toolguard.md: ToolGuard writes tests from the spec's examples, then revises each guard until those tests pass, up to 5 rounds (unmeasured)
+- sources/repos/MITIBM-FastCoder__PerfAgent.md: PerfAgent repo: in-loop validation runs only tests whose coverage overlaps the change, via testmon force-select, and returns failures to the agent; the full suite is not part of the loop
 
 ## History
 - 2026-11-16 b13: created from the SWE-bench test-overfitting study, as a child of self-correction-needs-external-signal (adds that the signal used to stop the loop cannot also judge it)
@@ -57,3 +58,5 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - 2026-11-17 b70: refined with the AgentCoder repo; statement unchanged
 - 2026-11-17 b74: refined with debug-gym; statement unchanged
 - 2026-11-17 b86: refined with the ToolGuard repo note; statement unchanged
+- 2026-11-17 b98: refined with the PerfAgent repo study; statement unchanged
+- 2026-11-17 b98: hidden-test-output-only-repair (technique) attached from the ExecCritic repo; statement unchanged

@@ -16,6 +16,7 @@ Applied to changes made for a stated purpose, such as a security fix: count one 
 - notes/items/ampcode-com-news-todos-are-done.md: a vendor's scaffold-removal posts carry no ablation numbers, so they are not evidence a cut is safe; one's own run logs are (unmeasured)
 - sources/repos/BoundaryML__baml.md: a release-notes prompt forbids treating a passing compile check or a noisy benchmark as proof that a crash is fixed or a release improved (unmeasured)
 - sources/repos/EveryInc__compound-engineering-plugin.md: a harness that freezes upstream output, pins a model, fixes a seed or stubs a service cannot measure a change to that variable, and reports a normal-looking null instead of an error (unmeasured)
+- sources/repos/LiveCodeBench__LiveCodeBench.md: second study of the repo: the lite set pruned many test cases, claimed to give similar estimates much faster, with no measure shown (unmeasured, the case to avoid)
 
 - sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: an adopted change does not make its stated cause true, and delivered text experience is not changed behaviour; judge experience by whether it changes the next round's decisions (unmeasured)
 ## History
@@ -27,3 +28,4 @@ Applied to changes made for a stated purpose, such as a security fix: count one 
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b95: gains-without-planned-repair (evidence+) attached from the dsh-harness-evolution repo study; statement unchanged
 - 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study
+- 2026-11-17 b98: refined with a second LiveCodeBench repo study; statement unchanged

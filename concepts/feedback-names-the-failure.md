@@ -148,3 +148,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b91: Implementations line from the SWE-Factory repository
 - 2026-11-17 b91: Implementations line from destructive_command_guard
 - 2026-11-17 b94: refined with the AFlow repo note; statement unchanged
+- 2026-11-17 b98: branch-feedback-on-measured-effect (technique) attached from the PerfAgent repo; statement unchanged

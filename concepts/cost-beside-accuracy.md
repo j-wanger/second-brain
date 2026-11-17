@@ -154,3 +154,5 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study (auxiliary calls)
 - 2026-11-17 b97: higher-effort-longer-not-better (evidence+) attached from ReasoningEffortLLM; statement unchanged
 - 2026-11-17 b97: equal-tests-four-times-cost (evidence+) attached from AsynCodeBench; statement unchanged
+- 2026-11-17 b98: split-run-cost-into-phases and regress-accuracy-on-cost-rank (techniques) attached from the agent token consumption analysis repo; statement unchanged
+- 2026-11-17 b98: same-tier-turn-penalty (technique) attached from the ExecCritic repo; statement unchanged

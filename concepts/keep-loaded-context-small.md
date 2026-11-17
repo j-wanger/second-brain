@@ -215,3 +215,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b95: context-pressure-on-effective-limit (technique) attached from the MemTrace repo study; statement unchanged
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
 - 2026-11-17 b97: refined with open-agent-harness; instruction-file-under-read-limit (technique), per-chunk-rule-reload-multiplied-tokens and slim-index-cut-diagnosis-tokens (evidence+) attached; statement unchanged
+- 2026-11-17 b98: pessimistic-token-estimate-then-count (technique) attached from METR inspect-agents; statement unchanged
+- 2026-11-17 b98: summarize-tool-output-in-side-call (technique) attached from the PerfAgent repo; statement unchanged

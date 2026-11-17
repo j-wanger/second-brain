@@ -216,3 +216,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b95: thinking-model-empty-at-reply-cap (evidence+) attached from the Reef repo study; statement unchanged
 - 2026-11-17 b95: verifier-checks-raised-solvable-share (evidence+) attached from the Reef repo study; statement unchanged
 - 2026-11-17 b96: refined with the Skill-Use-Bench repo; statement unchanged
+- 2026-11-17 b98: grader-timeouts-move-pass-rate (evidence+) attached from the LiveCodeBench repo study; statement unchanged
+- 2026-11-17 b98: first-timed-run-cut-caching-hacks (evidence+) attached from the PerfAgent repo; statement unchanged

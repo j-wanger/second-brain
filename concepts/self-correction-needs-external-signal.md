@@ -37,6 +37,7 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - notes/items/arxiv-org-abs-2503-14713.md: in TestForge's action log, edit and run-tests actions dominate and navigation is rare and early; the authors infer the edit-run loop matters more than dependency analysis (unmeasured)
 - notes/items/arxiv-org-abs-2604-03515.md: Aider's inner loop re-prompts with lint and test errors up to max_reflections, a deterministic generate-test-repair loop with no second agent
 - sources/repos/KangsanKim07__MemoryTransferLearning.md: with no ground truth, runs are labelled success or failure for memory writing by a strict model judge told to distrust agent claims and default to FAIL when unsure (unmeasured)
+- sources/repos/LeapLabTHU__Absolute-Zero-Reasoner.md: Absolute Zero Reasoner, one model proposes and solves code tasks; a Python executor validates the tasks and checks the solutions, with no curated data
 
 ## History
 - 2026-11-15 b1: created from Reflexion; widened with AWM from revising to learning across runs (bad labels corrupt stored lessons); further evidence from Dynamic Cheatsheet, the memory-management study (cleanest: four agents) and SWE-Bench-CL (weak)
@@ -89,3 +90,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-17 b80: refined with the scaffold taxonomy; statement unchanged
 - 2026-11-17 b95: scoped-regression-test-tool (technique) attached from the Issue-Test-Localizer repo study; statement unchanged
 - 2026-11-17 b97: refined with the Memory Transfer Learning code repo; statement unchanged
+- 2026-11-17 b98: refined with the Absolute Zero Reasoner repo study; executor-self-play-beat-curated-data and self-play-gain-grew-with-model-size attached; statement unchanged

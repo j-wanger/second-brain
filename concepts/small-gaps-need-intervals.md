@@ -150,3 +150,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b95: optimizer-port-sign-flip-by-seed (evidence+) attached from the Reef repo study; statement unchanged
 - 2026-11-17 b97: refined with deep-significance; bootstrap-power-by-lifted-scores and spend-runs-where-estimate-tightens-most (technique) attached; statement unchanged
 - 2026-11-17 b97: ten-task-footprint-intervals-overlap (evidence+) attached from Parsimony; statement unchanged
+- 2026-11-17 b98: monitor-scores-noisy-between-runs (evidence+) attached from METR inspect-agents; statement unchanged

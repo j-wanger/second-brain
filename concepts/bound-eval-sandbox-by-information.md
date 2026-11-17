@@ -37,6 +37,8 @@ Applied to the eval environment: decide what information the question permits an
 - sources/repos/DeepCommit-ai__SWE-Milestone.md: instead of an open registry minus the answer package, the agent gets only its repository's third-party dependency closure locally, with registries cut off, since a name denylist misses sibling packages
 - sources/repos/KaiserWhoLearns__ReasoningEffortLLM.md: the corrected environment keeps one base commit with no unreachable object and puts tasks on an internal network whose only exit is a package-registry allowlist proxy (unmeasured here)
 - sources/repos/KaituoZhang__AsynCodeBench.md: the hidden final evaluator is deliberately not a stopping oracle during coding, since repeated hidden evaluation would leak evaluation feedback (unmeasured)
+- sources/repos/METR__task-standard.md: second study of the standard: the agent gets only the instructions, never get_tasks data, runs as an unprivileged user, and root-owned checkers can be called but not inspected (unmeasured)
+- sources/repos/MSR-Orchard__execcritic.md: ExecCritic closes git as an answer route twice: history pruned to HEAD with no unreachable objects, and a wrapper refusing history-mining commands (unmeasured)
 
 - sources/repos/IBM__TDD-Bench-Verified.md: a test-generation benchmark says solutions must predict tests without looking at the fixed code; the rule binds the test generator, which runs outside the harness, so nothing enforces it (unmeasured)
 ## History
@@ -112,3 +114,5 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-17 b97: refined with ReasoningEffortLLM; statement unchanged
 - 2026-11-17 b97: refined with AsynCodeBench; statement unchanged
 - 2026-11-17 b97: prereg-then-scan-variant-workspaces (technique) attached from open-agent-harness; statement unchanged
+- 2026-11-17 b98: refined with a second METR task-standard study; statement unchanged
+- 2026-11-17 b98: refined with the ExecCritic repo study; statement unchanged
