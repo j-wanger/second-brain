@@ -11,7 +11,8 @@ relations:
 Tooling that queues or runs an agent's commands can copy the submitting shell's whole environment into its saved state, writing any token there to disk in plain text, where it outlives the session.
 
 ## Implementations
-- notes/items/gh-nukesor-pueue.md: the note judges pueue's environment snapshot a credential risk that counts against adopting it (read in code)
+- notes/items/gh-nukesor-pueue.md: pueue add copies the whole client environment into the task, and Task.envs is serialized into state.json as plain text (read in code)
 
 ## History
 - 2026-11-17 f-fix-b87: created (verifier fix-b87, log 13477): f-b85 dropped env-snapshot-persisted-tokens on a 'no idea covers secret values persisted to disk by tooling around an agent' store_gap, which PROCESS resolves as new; the finding restored as evidence+; placed in agent-oversteps-its-limits, the closest hub
+- 2026-11-17 f-fix-b91: pueue line restated as what the tool does (verifier fix-b91, log 13936): the note's adoption verdict and credential ruling are project-specific and do not belong in this layer; statement unchanged

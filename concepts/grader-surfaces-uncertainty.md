@@ -56,6 +56,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - sources/repos/Fission-AI__OpenSpec.md: a verification skill reports Not verified with a reason for every skipped check and never scores a skipped check as passing (unmeasured)
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: its model judge answers YES or NO over truncated tool results and answer, and an unparsable verdict counts as a fail (the case to avoid)
 - sources/repos/KenSuh__open-agent-harness.md: each judge choice is paired with a yes/no on whether any option fits, read as yes at 0.7 or above, no at 0.3 or below and uncertain between; the code calls the thresholds uncalibrated
+- sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: the agent queue records infra signals (429s, query and action-format errors, timeouts), exit reason and step count per trajectory (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -174,3 +175,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 b96: refined with the Skill-Use-Bench repo (case to avoid); statement unchanged
 - 2026-11-17 b97: per-condition-return-lines and oracle-invalid-and-unmatched-to-human (technique) attached from open-agent-harness; statement unchanged
 - 2026-11-17 b97: refined with open-agent-harness; statement unchanged
+- 2026-11-17 f-b91: Implementations line from the SWE-Gate repository, moved from named-infra-failure-classes (verifier b91, log 13553)

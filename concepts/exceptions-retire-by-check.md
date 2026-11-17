@@ -30,6 +30,7 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - notes/items/gh-thoughtworks-talisman.md: ignore_detectors and allowed_patterns entries check no checksum and never expire (the case to avoid; read in code)
 - notes/items/gh-guidepup-virtual-screen-reader.md: test/wpt-jsdom/to-run.yaml maps each expected failing, timing-out or skipped test file to a status and a one-line reason, with no stated retirement condition
 - notes/items/doi-org-10-1145-3468264-3468609.md: a test that runs on no leg is deleted, not kept as skipped (the note's reading)
+- sources/repos/Dicklesworthstone__destructive_command_guard.md: each exception a human grants is scoped to the exact command and working directory and retires by time limit or, by default, single use (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)
@@ -80,3 +81,4 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-17 b80: refined with virtual-screen-reader; statement unchanged
 - 2026-11-17 b82: refined with the disabled-tests study; four findings and two techniques attached; statement unchanged
 - 2026-11-17 f-b82: disabled-tests line cut to the delete-not-skip rule (verifier b82, log 12500): the return and deletion rates are already in disabled-tests-rarely-return; statement unchanged
+- 2026-11-17 f-b91: Implementations line from the destructive_command_guard repository, moved from self-granted-gate-exceptions-pile-up (verifier b91, log 13601); statement unchanged

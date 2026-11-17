@@ -9,9 +9,9 @@ Hand-classify benchmark tasks and drop those whose description contains the exac
 ## Sources
 - notes/items/arxiv-org-abs-2407-01489.md: Lite-S, section 6.2
 - notes/items/gh-openautocoder-agentless.md: repo study: the hand classification of SWE-bench Lite problems and the filtered subset are published in classification/
-- sources/repos/EuniAI__ContextBench.md: the vendored Agentless classification README states the same filter
 
 ## History
 - 2026-11-16 b49: created from Agentless
 - 2026-11-16 b57: Sources line from the Agentless repo study
 - 2026-11-17 b92: Sources line from the ContextBench repo study
+- 2026-11-17 f-b92: ContextBench line removed (verifier b92, log 13692): a vendored copy of the Agentless classification README already cited by the b57 line

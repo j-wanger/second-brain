@@ -31,7 +31,6 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - notes/items/arxiv-org-abs-2506-02049.md: EvoGit keeps every version as a git commit, each individual a branch, with an edge only when a judge found the child no worse, so ancestry stands in for quality; no baseline or metric (unmeasured)
 - notes/items/arxiv-org-abs-2506-02049.md: every 10 iterations the human's pick is broadcast to all 16 slots, wiping the population's diversity at each checkpoint (the case to avoid)
 - sources/repos/ANative-Lab__EvoAgentX.md: EvoAgentX's MAP-Elites keeps the best config per cell of binned behaviour features, mutates a random elite, and samples a fresh random config with probability 0.2
-- sources/repos/FoundationAgents__AFlow.md: AFlow's code samples a parent from the top rounds plus round 1 by a uniform-and-softmax mix, so lower-scoring workflows keep a chance
 
 - sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: one selection variant keeps up to three validation-good branches, prefers the less-explored parent, and changes the champion only on a strict validation gain (unmeasured)
 ## History
@@ -84,3 +83,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-17 b86: refined with the EvoAgentX repo note; statement unchanged
 - 2026-11-17 b94: refined with the AFlow repo note; statement unchanged; shuffle-and-vote-selector created for independent-verifier
 - 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study
+- 2026-11-17 f-b94: AFlow repository line removed (verifier b94, log 13803): it restated the parent rule stored as uniform-plus-softmax-parent-pick, and AFlow is already a counted line; the b94 History line's shuffle-and-vote note concerns independent-verifier, not this idea; statement unchanged

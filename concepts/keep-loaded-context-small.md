@@ -217,3 +217,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b97: refined with open-agent-harness; instruction-file-under-read-limit (technique), per-chunk-rule-reload-multiplied-tokens and slim-index-cut-diagnosis-tokens (evidence+) attached; statement unchanged
 - 2026-11-17 b98: pessimistic-token-estimate-then-count (technique) attached from METR inspect-agents; statement unchanged
 - 2026-11-17 b98: summarize-tool-output-in-side-call (technique) attached from the PerfAgent repo; statement unchanged
+- 2026-11-17 f-b92: mcp_agent_mail_rust repository line removed (verifier b92, log 13604): the b84 line from the same repository already records the no-broadcast rule; statement unchanged

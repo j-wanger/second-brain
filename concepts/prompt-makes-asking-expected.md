@@ -12,9 +12,9 @@ Applied to getting the question asked: a way to ask is not enough, since agents 
 
 ## Implementations
 - notes/items/arxiv-org-abs-2502-13069.md: the interaction prompt says the issue is incomplete and to ask specific non-code questions first, at most three times; one model also needed a mandatory clarification phase
-- sources/repos/ControllableModel__SWE-Skills-Bench.md: headless benchmark runs prepend an instruction forbidding plans or clarifying questions, setting the expectation the other way (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Ambig-SWE; ask-before-acting-when-ambiguous is the general case, this adds that the prompt must make asking expected
 - 2026-11-16 b63: models-ask-rarely-and-late (evidence+) attached from the clarification-timing paper; statement unchanged
 - 2026-11-17 b91: Implementations line from SWE-Skills-Bench
+- 2026-11-17 f-b91: SWE-Skills-Bench line removed (verifier b91, log 13515): a headless harness that forbids questions by design realizes neither the advice nor the failure

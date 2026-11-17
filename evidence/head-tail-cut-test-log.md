@@ -4,7 +4,7 @@ kind: technique
 attached_to:
   - {to: keep-loaded-context-small, as: technique}
 ---
-Before an analysis agent reads a test log over 600 lines, keep the first and last halves of that budget with an omission marker; show the eval script without its test patch and patches over 10000 characters as touched-file lists.
+Before an analyst reads a test log over 600 lines, keep the first and last halves of that budget, numbered, with an omission marker; show the eval script without its test patch and patches over 10000 characters as touched-file lists.
 
 ## Sources
 - sources/repos/DeepSoftwareAnalytics__swe-factory.md: test_analysis_agent.py, MAX_LINE_NUM
@@ -13,3 +13,4 @@ Before an analysis agent reads a test log over 600 lines, keep the first and las
 ## History
 - 2026-11-17 b91: created from the SWE-Factory repository
 - 2026-11-17 m-b91: shrink-logs-and-patches-for-analyser (b94, OpenSWE, which reuses the same test_analysis_agent.py) merged in: the same 600-line head-tail log cut; its Sources line moved here and the statement widened by its patch-to-file-list rule
+- 2026-11-17 f-m-b91: 'numbered' restored to the statement (verifier m-b91, log 13944): the merge dropped a claim SWE-Factory states and the pre-merge statement carried; 'an analysis agent' shortened to 'an analyst' for the word cap
