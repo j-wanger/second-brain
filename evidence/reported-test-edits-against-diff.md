@@ -8,6 +8,8 @@ Compare the existing test files changed in the actual git diff with the test edi
 
 ## Sources
 - notes/items/arxiv-org-abs-2605-18583.md: proposed by the note; would not catch an in-file rewrite of a file legitimately touched
+- notes/items/arxiv-org-abs-2610-09159.md: proposed stop-time check diffing pre-existing test files changed between base and tip against the agent's listed edits, unlisted ones going into the review brief (inferred)
 
 ## History
 - 2026-11-16 b33: created from Overeager Coding Agents
+- 2026-11-17 b75: Sources line from SpecGuard

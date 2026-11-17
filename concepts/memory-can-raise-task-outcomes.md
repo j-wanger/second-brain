@@ -24,3 +24,4 @@ Memory an agent keeps across sessions can raise its task outcomes, not only its 
 - 2026-11-16 b61: refined with claude-mem; statement unchanged
 - 2026-11-16 b61: refined with Liao's agent-memory post; statement unchanged
 - 2026-11-17 b72: fix-cards-raised-every-backbone and governed-cards-beat-raw-fix-records (evidence+) attached from MemGovern; statement unchanged
+- 2026-11-17 b75: evidence attached from ExLabel; statement unchanged

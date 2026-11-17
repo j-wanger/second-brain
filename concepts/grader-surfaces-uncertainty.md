@@ -158,3 +158,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 b73: refined with the accessibility temporal-monitor paper; statement unchanged
 - 2026-11-17 b73: refined with the ChatUniTest repo study; statement unchanged
 - 2026-11-17 b74: blind-checker-verdict-contract (technique) attached from claude-code-lean-agents; statement unchanged
+- 2026-11-17 b75: evidence attached from SpecGuard; statement unchanged

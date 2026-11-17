@@ -14,6 +14,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - count-feedback-rounds
 - count-only-held-work
 - error-analysis-before-evaluators
+- failure-prediction-needs-outcome-labels
 - few-visible-examples-for-builders
 - flag-unrequested-changes
 - freeze-memory-before-scoring

@@ -197,3 +197,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b73: refined with the Trail of Bits Claude Code config study; statement unchanged
 - 2026-11-17 b74: refined with claude-code-lean-agents; statement unchanged
 - 2026-11-17 b74: refined with Agent-C; statement unchanged
+- 2026-11-17 b75: evidence attached from the agent-versus-human testing PR study; statement unchanged
+- 2026-11-17 b75: evidence attached from Playwright; statement unchanged

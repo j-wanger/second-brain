@@ -26,3 +26,4 @@ Build the harness an agent checks its work with (tools to run and test code, con
 - 2026-11-16 f-b54: overlaps relation to write-tools-during-the-task added, the reverse side of the b54 partial (verifier b54, log 8072); statement unchanged
 - 2026-11-16 b60: refined with gbrain's friction log; statement unchanged
 - 2026-11-16 b61: refined with OpenAI's harness engineering post; statement unchanged
+- 2026-11-17 b75: requested-tool-table-raised-pass-rate and read-only-tool-builder-on-request attached from CoAgent; statement unchanged

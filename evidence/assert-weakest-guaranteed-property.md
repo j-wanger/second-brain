@@ -10,6 +10,7 @@ A generated test asserts the weakest observable property the issue guarantees, a
 - notes/items/arxiv-org-abs-2609-09133.md: ExecCritic test-writing prompt
 - notes/items/arxiv-org-abs-2610-34487.md: Agentic-PBT tests only properties the code claims in its docstrings, comments or callers
 - notes/items/red-anthropic-com-2026-property-based-testing.md: "only test properties that the code is explicitly claiming to have", from docstrings, comments, type hints or callers, the grounding rule for few false alarms
+- notes/items/arxiv-org-abs-2610-39417.md: proposed telling a test designer not to assert details the intent does not state, such as exact messages or internal names (inferred, untested)
 
 ## History
 - 2026-11-16 f4: added from a miss found by verifier b4
@@ -17,3 +18,4 @@ A generated test asserts the weakest observable property the issue guarantees, a
 - 2026-11-16 f-b9: SWE-bench Verified retirement Sources line removed (verifier b9: a merge-judgment grader listed as a future direction does not support asserting the weakest guaranteed property; same topic only); statement unchanged
 - 2026-11-16 b56: Sources line from the property-test writers study; statement unchanged
 - 2026-11-16 b58: Sources line from the Anthropic red team property-based testing post; statement unchanged
+- 2026-11-17 b75: Sources line from ExLabel

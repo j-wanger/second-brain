@@ -25,6 +25,7 @@ Applied to finding the gap: produce several independent readings of the task, su
 - notes/items/gh-msv-lab-specfix.md: a cross-model experiment checks that a description repaired with one model also helps another (no number in the note)
 - notes/items/arxiv-org-abs-2404-10100.md: 100 sampled programs and 50 generated tests per task are cross-executed; disagreement among programs marks what the intent leaves open
 - bound: notes/items/arxiv-org-abs-2404-10100.md: pruning candidates hard on one answer lets a single wrong answer delete every correct candidate; rank them instead (unmeasured)
+- notes/items/arxiv-org-abs-2601-20789.md: an independent agent given only a brief could rebuild a known reference patch, and line recall against it would score whether the brief carries enough intent (inferred, untested)
 
 ## History
 - 2026-11-16 b26: created from SpecFix; child of ask-before-acting-when-ambiguous (detection of the specific unknown before asking)
@@ -33,3 +34,4 @@ Applied to finding the gap: produce several independent readings of the task, su
 - 2026-11-16 b49: Implementations line and ask-the-most-splitting-test from TiCoder; statement unchanged
 - 2026-11-16 b49: bound line from TiCoder; statement unchanged
 - 2026-11-16 f-b46: three SpecFix-artifact lines removed (verifier b46, logs 6692, 6694, 6695): the bound and the test-designer line duplicate lines from the SpecFix paper note, and the cross-model experiment is about repair transfer with no result; statement unchanged
+- 2026-11-17 b75: refined with the SERA paper; statement unchanged

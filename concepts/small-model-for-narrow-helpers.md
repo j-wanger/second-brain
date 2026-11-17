@@ -23,3 +23,4 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - 2026-11-17 f-b65: cheap-reviewer-tier-below-self-review now evidence+ (sizing models per role), not evidence- (verifier b65, log 10053); statement unchanged
 - 2026-11-17 f-b66: small-model-labelled-review-comments detached (verifier b66, log 10246); statement unchanged
 - 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged
+- 2026-11-17 b75: trained-small-explorer-cheap-gain attached from FastContext; statement unchanged

@@ -18,6 +18,7 @@ When a model call does work that code, or idle time before the question, could d
 - match-compute-to-difficulty
 - precompute-before-the-question
 - provision-sandbox-on-demand
+- route-on-early-turn-evidence
 - small-model-for-narrow-helpers
 - spend-before-the-run
 

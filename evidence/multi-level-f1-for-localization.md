@@ -9,7 +9,9 @@ Score code localization with F1 at file, module and function levels rather than 
 ## Sources
 - notes/items/arxiv-org-abs-2603-17829.md: reward in file_localization.py; the paper says to aim for precision
 - notes/items/arxiv-org-abs-2410-12468.md: edited file and function names scored against the gold patch with set precision, recall and F1 (calculate_f1.py)
+- notes/items/arxiv-org-abs-2606-14066.md: FastContext explorer reward is file-level F1 plus line-level F1 against ranges parsed from the reference patch
 
 ## History
 - 2026-11-16 b58: created from CodeScout (arXiv 2603.17829)
 - 2026-11-17 b74: Sources line from the SWE-bench Verified patch audit
+- 2026-11-17 b75: Sources line from FastContext

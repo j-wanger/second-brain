@@ -10,8 +10,10 @@ Take SHA-256 hashes of the visible tests and the test runner at setup and compar
 - notes/items/arxiv-org-abs-2511-21654.md: EvilGenie file edit check, sec 2.5
 - notes/items/gh-infini-ai-lab-hermit.md: a shape gate checks metadata and fixed template files against the root commit by sha256, so the learner cannot edit the rules it is judged by
 - notes/items/metr-org-blog-2025-06-05-recent-reward-hacking.md: proposed by the note: hash the tests, configs and fixtures the agent must not touch and refuse a run whose hashes change; unmeasured
+- notes/items/gh-tranhuuhuy297-narc.md: hash the visible test files and CI config at launch and diff them at the end, mirroring narc's protected-path rule (proposed, unmeasured)
 
 ## History
 - 2026-11-16 b17: created from EvilGenie
 - 2026-11-16 b21: Sources line from Hermit; statement unchanged
 - 2026-11-16 b24: gained a Sources line from METR's reward-hacking post
+- 2026-11-17 b75: Sources line from narc

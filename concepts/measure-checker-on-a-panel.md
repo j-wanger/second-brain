@@ -57,6 +57,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/arxiv-org-abs-2512-23738.md: a model-written rule spec dropped an identity binding, so any logged-in user could read another's details, yet it was tested only on benign tasks where the gap cannot show (inferred, the case to avoid)
 - notes/items/arxiv-org-abs-2410-12468.md: hidden tests written against one reference implementation under-check an agent that solves the task another way; flag passes with low function overlap to the reference as weakly graded (unmeasured)
 - notes/items/arxiv-org-abs-2511-00197.md: gold-patch localisation is a poor grader of fixes, since only about 27% of successful patches touch the gold function; grade with hidden tests instead (unmeasured advice)
+- notes/items/arxiv-org-abs-2610-35297.md: the authors note test smells and coverage do not measure fault detection, which argues for scoring a suite by the planted bugs it catches (unmeasured here)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -229,3 +230,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b74: refined with the SWE-bench Verified patch audit; resolved-patches-touch-other-functions attached; statement unchanged
 - 2026-11-17 b74: refined with the trajectory study (2511.00197); statement unchanged
 - 2026-11-17 f-b70: 2606-18168 line removed (verifier b70, log 10832): it restated the study held as agent-test-patches-mostly-assert-nothing on this idea; statement unchanged
+- 2026-11-17 b75: refined with the agent-versus-human testing PR study; statement unchanged
+- 2026-11-17 b75: evidence attached from ExLabel; statement unchanged

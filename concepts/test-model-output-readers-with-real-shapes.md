@@ -20,3 +20,5 @@ Code that consumes model output is a large, weakly tested share of agent harness
 - 2026-11-16 f-b42: statement corrected and parent removed (verifier b42, log 5981): the source says the code's branches, not its tests, check presence or shape; the idea does not specialise answers-code-reads-go-through-typed-tools
 - 2026-11-16 f-b42: contract-test-generator-found-past-bugs (evidence+) attached (verifier b42, log 5987); statement unchanged by this line
 - 2026-11-16 b67: refined with Qodo Cover; statement unchanged
+- 2026-11-17 b75: evidence attached from goose; statement unchanged
+- 2026-11-17 b75: evidence attached from pi-deadloop; statement unchanged

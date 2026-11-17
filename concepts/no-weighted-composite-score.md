@@ -28,6 +28,7 @@ Report a result per question or task class, not as one combined score. Weights a
 - notes/items/arxiv-org-abs-2401-04621.md: report debugging results split by bug kind, since feedback that helps only shallow bugs is averaged away in one score (unmeasured)
 - notes/items/gh-withmartian-code-review-benchmark.md: reviewers are scored under category profiles (Strict, Core, All); a match outside the active profile is neutral, neither rewarded nor penalized (unmeasured)
 - notes/items/arxiv-org-abs-2401-04621.md: report debugging results split by bug kind (unmeasured)
+- notes/items/arxiv-org-abs-2610-35297.md: compares agent and human PRs within each repository with its own baseline and agent effect; the pooled comparison hid one effect and reversed others, so effects are reported per unit
 
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
@@ -69,3 +70,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-17 b72: refined with Martian's Code Review Bench; statement unchanged
 - 2026-11-17 b74: review-recall-by-bug-class attached as evidence+ from CR-Bench; statement unchanged
 - 2026-11-17 f-b70: DebugBench line trimmed (verifier b70, log 10792): its reason clause restated tracebacks-help-shallow-bugs-only, attached here; statement unchanged
+- 2026-11-17 b75: refined with the agent-versus-human testing PR study; pooled-hid-within-repo-agent-effect attached; statement unchanged

@@ -11,6 +11,7 @@ relations:
   - {to: note-what-the-record-lacks, type: overlaps, why: "shared: derived views such as generated docs are rebuilt, not committed; differs: here the cost of committing them is merge conflicts between parallel changes"}
   - {to: bind-check-to-hash, type: supports, why: "a clean merge is a new state no branch check saw, so the check must run on the merged commit"}
   - {to: merge-gate-placement-by-merge-rate, type: overlaps, why: "shared: many agents merging into one repository; differs: this one is about conflicts at merge, that one about where tests run as merges grow"}
+  - {to: concurrent-agents-conflict-through-reads, type: overlaps, why: "shared: agents working at once leave a combined result no one checked; differs: this one is textual merge conflicts in a repository, that one read dependencies on live shared state"}
 ---
 When agents work on separate tasks in one repository at once, their changes often conflict at merge, both in source and in shared bookkeeping files (generated docs, ledgers, lockfiles). Keep derived files uncommitted and check the merged result.
 
@@ -80,3 +81,4 @@ Implementations
 - 2026-11-17 b72: refined with NP-Bench; declared-scope-merge-plan (technique), up-front-scope-plan-cleaned-merges and exact-contract-notice-fixed-migration (evidence+) attached; statement unchanged
 notes/items/gh-wedow-ticket.md: field edits run read, sed into a temp file, then move over the original with no locking, so two parallel agents can overwrite each other's edits; needs one writer per file or per-run folders (inferred, the case to avoid)
 - 2026-11-17 f-b69: Claude Squad line removed (verifier b69, log 10665): separate worktrees with human diff review show neither the merge-conflict failure nor this idea's remedy; statement unchanged
+- 2026-11-17 b75: overlaps relation to concurrent-agents-conflict-through-reads added; statement unchanged

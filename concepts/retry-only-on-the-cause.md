@@ -143,3 +143,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b68: refined with LangGraph; statement unchanged
 - 2026-11-16 b69: refined with the HAL harness repo; statement unchanged
 - 2026-11-17 f-b64: DeFlaker study bound removed (verifier b64, log 9931): it limits one coverage technique, not classifying failures by evidence; moved as a Sources line to label-flake-by-changed-code-coverage; statement unchanged
+- 2026-11-17 b75: evidence attached from goose; statement unchanged

@@ -46,6 +46,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - show-machine-fix-to-who-acts
 - small-diffs-for-review
 - union-of-checkers-catches-more
+- unverified-trajectories-still-teach
 
 ## Also relevant
 - check-the-scoring-instrument

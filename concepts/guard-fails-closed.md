@@ -215,3 +215,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b72: refined with the Agent Client Protocol spec; statement unchanged
 - 2026-11-17 b72: refined with dcg (Destructive Command Guard); statement unchanged
 - 2026-11-17 b73: refined with the hooks-mastery repo study; statement unchanged
+- 2026-11-17 b75: evidence attached from Posthorse; statement unchanged

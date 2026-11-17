@@ -8,6 +8,8 @@ At compaction, hide the old suffix without summarizing it, only if every fingerp
 
 ## Sources
 - notes/items/gh-narumiruna-pi-extensions.md: pi-context-management; off by default, the README warns it can lose detail, and it depends on the model saving notes
+- notes/items/gh-fitchmultz-pi-posthorse.md: Posthorse returns a deterministic recovery record plus a recent tail instead of a summary, with new_context, get_context_remaining, notes and history tools; guidance says do not guess remaining space; no cost or quality gain measured
 
 ## History
 - 2026-11-16 b53: created from pi-extensions
+- 2026-11-17 b75: Sources line from Posthorse

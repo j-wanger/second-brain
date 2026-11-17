@@ -34,3 +34,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-16 f-b41: refined with the multi-agent research system post, moved from the dropped finding twenty-queries-while-effects-large (verifier b41, log 5588); statement unchanged
 - 2026-11-16 b54: partial-credit-sign-test (technique) attached from Same Model, Different Harness; statement unchanged
 - 2026-11-17 b74: swe-bench-170-unsolved-by-all attached as evidence+ from the SWE-bench Verified patch audit; statement unchanged
+- 2026-11-17 b75: evidence attached from the SERA paper; statement unchanged
