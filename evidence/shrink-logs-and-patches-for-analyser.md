@@ -1,4 +1,5 @@
 ---
+merged_into: head-tail-cut-test-log
 name: Cut logs to head and tail and patches to file lists for an analyser
 kind: technique
 attached_to:
@@ -11,3 +12,4 @@ Before logs and patches enter an analysing agent's context, cut logs over 600 li
 
 ## History
 - 2026-11-17 b94: created from the OpenSWE repo note
+- 2026-11-17 m-b91: merged into head-tail-cut-test-log (b91, SWE-Factory: the same 600-line head-tail cut in the same test_analysis_agent.py)
