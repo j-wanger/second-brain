@@ -8,6 +8,8 @@ After a rewrite, re-sample and re-cluster programs; keep the rewrite only if exa
 
 ## Sources
 - notes/items/arxiv-org-abs-2505-07270.md: SpecFix specfix_repair, _clusters_solved, _clusters_improved
+- notes/items/gh-msv-lab-specfix.md: the artifact repo's _clusters_improved, a greedy hill-climb with a deterministic fitness
 
 ## History
 - 2026-11-16 b26: created from SpecFix
+- 2026-11-16 b46: Sources line from the SpecFix repo

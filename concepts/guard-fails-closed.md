@@ -30,6 +30,10 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-betterleaks-betterleaks-issues-347.md: in a pre-push hook, a malformed ref line or non-hex id exits with the blocking code instead of being skipped (the note's rule, unmeasured)
 - notes/items/gh-gitleaks-gitleaks-issues-2129.md: a log-and-move-on callback swallowed a whole-source failure; skipping one bad item is fine, but a failed source must reach the exit code
 - notes/items/gh-gitleaks-gitleaks-issues-2129.md: in a pre-push check, any ref line that cannot be mapped to a range must block, not skip; a delete line pushes no content and may pass (inferred)
+- notes/items/gh-kenn-io-agentsview.md: the commit hook silently does nothing when its command is missing (the case to avoid; read in code)
+- notes/items/gh-kornysietsma-tool-gate-hook.md: a config error turns every call into ask with the error text, loud but never locked out; the note says unattended runs should fail closed instead (unmeasured)
+- notes/items/gh-lemonadesaltbagel-veil.md: one agent CLI ignores a hook's rewritten output when its shape is wrong, so redaction in a hook fails open (the case to avoid; the project's README)
+- notes/items/gh-prateekmedia-pi-hooks.md: a checkpoint error silently disables checkpointing for the session, and a diagnostics timeout reads as clean (the case to avoid; read in code)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -130,3 +134,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b44: pin-fail-closed-edge-with-broken-checker and injectable-exit-for-failure-tests (technique) attached from betterleaks issue 383; statement unchanged
 - 2026-11-16 b45: Implementations line from the gitleaks issue 2129 study (swallowed source)
 - 2026-11-16 b45: Implementations line from the gitleaks issue 2129 study (unmapped ref)
+- 2026-11-16 b46: refined with agentsview; statement unchanged
+- 2026-11-16 b46: refined with tool-gate-hook; warn-rule-path-agent-never-sends (technique) attached; statement unchanged
+- 2026-11-16 b46: refined with veil; redact-every-field-by-default (technique) attached; statement unchanged
+- 2026-11-16 b46: refined with pi-hooks; statement unchanged

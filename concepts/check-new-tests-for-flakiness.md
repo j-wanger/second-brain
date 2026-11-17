@@ -18,6 +18,7 @@ Applied to admitting a new test: run it several times, under load, before it cou
 - notes/items/arxiv-org-abs-2207-01047.md: async wait being a top cause, a test-designer agent's tests may flake; run each generated test at least twice on a correct implementation, and count a split result as a defect (inferred)
 - notes/items/slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression.md: counting tests with no history as flaky let broken new tests reach main; a new test needs reruns (the case to avoid)
 - notes/items/dropbox-tech-tech-2019-05-athena-our-automated-build-health-management-system.md: new tests are stress-run before they can block others; flakiness can come from production code, not only the test (third-party summary of a talk, unverified)
+- notes/items/gh-kubernetes-community-blob-main-contributors-devel-sig-testing-flaky-tests-md.md: before a generated test counts a planted bug as caught, run it several times against correct implementations with a timeout; a flip marks a flake, not a catch (the note's proposal, untested)
 
 ## History
 - 2026-11-16 b35: created from the flaky-test survey; no idea covered checking a test for flakiness when it is added; child of measure-checker-on-a-panel (adds: the checker's own nondeterminism, checked at admission)
@@ -25,3 +26,4 @@ Applied to admitting a new test: run it several times, under load, before it cou
 - 2026-11-16 b41: refined with the JavaScript flaky-test study; statement unchanged
 - 2026-11-16 b40: refined with Slack's flaky-test post; statement unchanged
 - 2026-11-16 b44: refined with Dropbox's Athena post; statement unchanged
+- 2026-11-16 b46: refined with Kubernetes' flaky-test policy; statement unchanged

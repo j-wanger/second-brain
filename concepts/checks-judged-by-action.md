@@ -27,6 +27,8 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/dropbox-tech-tech-2019-05-athena-our-automated-build-health-management-system.md: inaccurate notifications train people to ignore them, automatic decisions end arguments, and an opaque bot drew doubt that it did anything (the post's lessons, unmeasured)
 - notes/items/gh-bmad-code-org-bmad-method.md: BMAD-METHOD forces a minimum finding count on one reviewer, producing findings triage must then reject (the case to avoid, unmeasured)
 - notes/items/gh-changesets-changesets.md: changesets docs call blocking a merge on a missing change file not recommended and prefer a bot comment; an empty escape would likely become boilerplate (unmeasured)
+- notes/items/gh-kornysietsma-tool-gate-hook.md: a hook that returns ask never learns the person's answer, so overrides cannot be counted; record each gate's outcome, not only its decision (inferred)
+- notes/items/gh-nodejs-node-issues-31710.md: a general rule on import(variable) would fire on correct code holding URLs in variables, so the check keeps only the two shapes that failed
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -80,3 +82,5 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b44: ration-push-notifications (technique) attached from Agent of Empires; statement unchanged
 - 2026-11-16 b45: Implementations line from BMAD-METHOD
 - 2026-11-16 b45: Implementations line from changesets
+- 2026-11-16 b46: refined with tool-gate-hook; gate-audit-line-per-call (technique) and regex-gate-fires-on-message-text (evidence+) attached; statement unchanged
+- 2026-11-16 b46: refined with Node issue 31710; statement unchanged

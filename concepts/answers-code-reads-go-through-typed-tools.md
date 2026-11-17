@@ -24,6 +24,9 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - notes/items/nodejs-org-api-test-html.md: the Node docs say reporter text should not be relied on programmatically; programs read the structured test event stream instead
 - notes/items/gh-azimuth-labs-git-agent-trace-integrity.md: where the report format is controlled, require structured claims (a claim line plus the command or event behind it), not a prose claim finder (inferred)
 - notes/items/gh-bekirefeoglu-proof-of-green.md: a regex catalogue of test runners and a 533-line shell-edit parser are an arms race; a harness pinning a few commands avoids parsing (inferred)
+- notes/items/gh-mariomagdy-foreman.md: workers end with a fixed STATUS line parsed by one anchored regex, last match wins; a missing line is recorded, not refused (unmeasured)
+- notes/items/gh-mariomagdy-foreman.md: reviewer verdicts reach code through a field holding a model's reading of the report, not a parse of it (the case to avoid; unmeasured)
+
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
 - 2026-11-16 b8: refined with revmux; statement unchanged
@@ -68,3 +71,5 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b43: evidence attached from the Claude Code hooks reference; statement unchanged
 - 2026-11-16 b44: refined with agent-trace-integrity; regex-claim-finder-half-recall (evidence+) attached; statement unchanged
 - 2026-11-16 b44: refined with proof-of-green; statement unchanged
+- 2026-11-16 b46: refined with foreman; statement unchanged
+- 2026-11-16 b46: refined with foreman (reviewer verdict field); statement unchanged

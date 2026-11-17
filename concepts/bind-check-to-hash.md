@@ -29,6 +29,8 @@ Hash what was checked before and after the check, and attach the result to that 
 - bound: notes/items/chromium-googlesource-com-chromium-src-main-docs-infra-cq-md.md: a pass is reused across trivial rebases for up to 800 commits or 24 hours, trading merge-skew risk for cycle time (unmeasured)
 - notes/items/gh-electric-dragon-80000v-pi-cowboy.md: pi-cowboy releases fire only after a green push run and check out that run's exact head commit
 - notes/items/gh-electric-dragon-80000v-pi-cowboy.md: pi-cowboy's pre-commit hook exports the staged index to a ramdisk and runs unit tests there, testing what is committed, not the working tree
+- notes/items/gh-pre-commit-pre-commit.md: a hook fails if it exits non-zero or changed any file, so a fixer that fixed something still fails and the person sees the change
+- bound: notes/items/gh-pre-commit-pre-commit.md: a check whose output is not deterministic, such as one writing a timestamp, turns fail-on-modify into a flake (inferred)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -80,3 +82,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b44: main-green-half-before-merge-queue, merge-queue-wait-near-oracle (evidence+) and speculative-merge-builds (technique) attached from the SubmitQueue paper; statement unchanged
 - 2026-11-16 b45: Implementations line from the pi-cowboy study (release)
 - 2026-11-16 b45: Implementations line from the pi-cowboy study (pre-commit)
+- 2026-11-16 b46: refined and bounded with pre-commit; chained-diffs-name-modifying-check (technique) attached; statement unchanged

@@ -26,6 +26,8 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: the reference loop holds turn and token budgets, a batch cap, a required write gate, and a verifier allowing one retry before withholding the answer
 - notes/items/cursor-com-blog-scaling-agents.md: every agent command runs under timeout -k through a wrapper script, and test runs are scoped to one crate or test binary
 - notes/items/gh-electric-dragon-80000v-pi-cowboy.md: pi-cowboy has no watchdog, turn limit or liveness probe by design, since a person watches the panes; unattended, a hung run never ends (avoid)
+- notes/items/gh-mariomagdy-foreman.md: three failed gate rounds stop the loop and become a question for the owner (unmeasured)
+- notes/items/gh-prateekmedia-pi-hooks.md: a diagnostics hook re-wakes the agent after every run that touched a file, with no loop cap (the case to avoid; inferred from code)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -87,3 +89,5 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b44: fix-rounds-breed-next-findings (evidence+) and one-review-round-then-ship (technique) attached from Claude Code issue 78346; statement unchanged
 - 2026-11-16 b44: standing-order-safeguards (technique) attached from agent-deck; statement unchanged
 - 2026-11-16 b45: Implementations line from the pi-cowboy study; statement unchanged
+- 2026-11-16 b46: refined with foreman; heartbeat-hang-limit-scaled-to-job (technique) attached; statement unchanged
+- 2026-11-16 b46: refined with pi-hooks; statement unchanged

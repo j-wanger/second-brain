@@ -12,6 +12,7 @@ Every stop check returns pass when the host's stop-hook-active flag is set, so a
 - notes/items/gh-mictx-spec-harness.md: hooks/claude_stop_guard.py, 30-second timeout, blocks only on unfinished tasks or an open decision; read, not run
 - notes/items/gh-bekirefeoglu-proof-of-green.md: blocks once, so an agent that cannot get green can finish by saying why; the note: a nudge, not proof, since a second stop leaves untested code
 - notes/items/gh-cyrusagents-cyrus.md: buildStopHook blocks the first stop on a dirty tree or unpushed commits with a reason; stop_hook_active lets the second through
+- notes/items/gh-mykytastel-repopilot.md: the stop hook reviews since a session baseline, blocks only for weakening signals, passes once the flag is set, and raises each signal once per session
 
 ## History
 - 2026-11-16 b14: created from claudekit
@@ -20,3 +21,4 @@ Every stop check returns pass when the host's stop-hook-active flag is set, so a
 - 2026-11-16 m-b35: History blocks from two lanes joined after the union merge
 - 2026-11-16 b44: Sources line added from proof-of-green
 - 2026-11-16 b45: Sources line from the Cyrus study
+- 2026-11-16 b46: Sources line from RepoPilot

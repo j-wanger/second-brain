@@ -37,6 +37,9 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/gh-evilmartians-lefthook.md: any git hook is skipped by push --no-verify, and lefthook adds LEFTHOOK=0, so a hook check stays advisory (unmeasured)
 - notes/items/gh-evilmartians-lefthook.md: lefthook installs hooks through the common git dir so linked worktrees share one hook, and refuses when core.hooksPath is set (inferred)
 - notes/items/gh-k9i-0-ccpocket.md: CC Pocket lets agents push to main without asking; risky changes get only a same-family reviewer subagent (the case to avoid, unmeasured)
+- notes/items/gh-kornysietsma-tool-gate-hook.md: an agent CLI's built-in shell permission rules did not hold against chained commands such as a && b (the case to avoid; unmeasured)
+- notes/items/gh-newren-git-filter-repo.md: a history rewriter refuses unless the repo looks like a fresh clone (one pack, one remote, clean tree, branches equal origin); --force overrides
+- notes/items/gh-pre-commit-pre-commit.md: SKIP and --no-verify make local git hooks advisory, so the contract belongs in the launcher and CI (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -121,3 +124,6 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b45: Implementations line from the lefthook study (skippable hook)
 - 2026-11-16 b45: Implementations line from the lefthook study (common-dir install)
 - 2026-11-16 b45: Implementations line from the CC Pocket study; statement unchanged
+- 2026-11-16 b46: refined with tool-gate-hook; installer-never-replaces-foreign-hook (technique, agentsview) attached earlier in b46; statement unchanged
+- 2026-11-16 b46: refined with git-filter-repo; scan-every-identity-surface (technique) attached; statement unchanged
+- 2026-11-16 b46: refined with pre-commit; statement unchanged

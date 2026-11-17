@@ -28,6 +28,8 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - notes/items/chromium-googlesource-com-chromium-src-main-docs-infra-cq-md.md: any non-pass without the change exonerates it, so a change turning a 5% flaky test into a constant failure would pass (the case to avoid, unmeasured)
 - notes/items/gh-dotnet-arcade-blob-main-documentation-build-20analysis-knownissues-md.md: generic hand-written failure patterns, such as a bare test name, over-match; matching the console log pins every failure in it on one issue (avoid, unmeasured)
 - notes/items/gh-gotestyourself-gotestsum.md: an exit code from the last attempt alone lets a pass hide the red, and each extra rerun attempt turns more real low-rate failures green (unmeasured)
+- notes/items/gh-kubernetes-community-blob-main-contributors-devel-sig-testing-flaky-tests-md.md: Kubernetes bans automatic test retries inside a job, since they let flakes hide in some jobs and block others; visible whole-job reruns stay allowed (unmeasured)
+- notes/items/gh-nodejs-node-issues-31710.md: a Windows-only path failure is deterministic, so a rerun stays red; a flake record could mark such error codes so nobody files them as flakes (inferred)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -101,3 +103,5 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b44: rerun-on-known-good-commit and flake-on-touching-commit-is-suspect (technique) attached from Dropbox's Athena post; statement unchanged
 - 2026-11-16 b45: Implementations line from dotnet Build Analysis Known Issues; statement unchanged
 - 2026-11-16 b45: Implementations line from the gotestsum study; statement unchanged
+- 2026-11-16 b46: refined with Kubernetes' flaky-test policy; uncapped-rerun-bot-17-retests (evidence+) attached; statement unchanged
+- 2026-11-16 b46: refined with Node issue 31710; statement unchanged

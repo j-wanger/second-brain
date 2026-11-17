@@ -3,6 +3,7 @@ name: Key a recorded pass by its environment
 kind: technique
 attached_to:
   - {to: bind-check-to-hash, as: technique}
+  - {to: pass-on-one-platform-not-another, as: technique}
 ---
 Key any "already passed" record by OS platform and version, architecture and runtime version, so a pass in one environment never stands in for another.
 
@@ -13,3 +14,4 @@ Key any "already passed" record by OS platform and version, architecture and run
 ## History
 - 2026-11-16 b35: created from the Datadog Test Impact Analysis docs
 - 2026-11-16 b35: Sources line added from the Ekstazi paper
+- 2026-11-16 b46: also attached to pass-on-one-platform-not-another (created b46), whose failure it guards against

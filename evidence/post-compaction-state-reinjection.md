@@ -13,3 +13,8 @@ After context compaction, a hook re-injects the workflow step statuses, worktree
 ## History
 - 2026-11-16 b37: created from nirecom agents
 - 2026-11-16 b43: Sources line from the Claude Code hooks reference; statement unchanged
+- notes/items/gh-mariomagdy-foreman.md: a session-start hook on startup, resume and compact prints at most 1,500 bytes of run state (each stage's last event, unanswered owner questions, re-arm the monitor)
+
+## History
+- 2026-11-16 b37: created from nirecom agents
+- 2026-11-16 b46: Sources line from foreman

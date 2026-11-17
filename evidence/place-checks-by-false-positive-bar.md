@@ -12,6 +12,7 @@ Blocking checks have zero effective false positives, cover correctness only and 
 - notes/items/doi-org-10-1145-3188720.md: compiler errors versus code-review warnings; the 10% review bar was "chosen somewhat arbitrarily"
 - notes/items/aider-chat-docs-usage-lint-test-html.md: aider's automatic fix loop runs only fatal lint codes (parse errors, undefined names); style rules stay out
 - notes/items/arxiv-org-abs-2606-26300.md: the evaluator metric depends on use: filtering needs few false positives, a small candidate pool also few false negatives, RL good ranking and spread (unmeasured)
+- notes/items/gh-mykytastel-repopilot.md: do not gate on test-weakening signals with 20 to 70% precision on small samples; feed the reviewer instead (the note's judgement)
 
 ## History
 - 2026-11-16 b11: created from the Google static analysis study
@@ -19,3 +20,4 @@ Blocking checks have zero effective false positives, cover correctness only and 
 - 2026-11-16 b17: Sources line from The Verification Horizon; statement unchanged
 - 2026-11-16 b32: Sources line added, from OpenAI's code-verification post
 - 2026-11-16 f-b32: OpenAI code-verification Sources line removed (verifier b32, log 4238): splitting training-time from human-facing verifiers shares the topic, not the blocking-versus-advisory statement; now an unmeasured gloss on checks-judged-by-action
+- 2026-11-16 b46: Sources line from RepoPilot

@@ -542,3 +542,17 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - checks-judged-by-action: track B's tester feedback could tag findings pre-existing or introduced by blame against the lane's base; candidate gene 'feedback scope = diff only' versus whole file
 - guard-the-boundary-out-of-reach: any brief or rule file a builder can edit should be read from the base branch, not the change under review
 - retry-only-on-the-cause: rerun only discordant or kill-deciding cells two or three times, each in a fresh container; a cell that both passes and fails is noise (inferred)
+- ci-job-time-queue-setup-work: the harness ledger could split each run into queue, setup and work time, separating isolation start-up from agent time
+- gate-audit-line-per-call: a raw tool-call log with truncation is cheap contamination evidence of what an agent tried (inferred fit)
+- check-new-tests-for-flakiness: before a generated test counts a planted bug as caught, run it several times against correct implementations with a timeout
+- canary-scan-with-decoded-views: plant canary strings in hidden mutants and holdout tests and scan builder transcripts in plain, URL, JSON-escaped and base64 views as direct contamination evidence
+- check-the-scoring-instrument: fix any leak or contamination checker before the system it checks, as veil's checker went from 15 to 9 of 20 bypasses contained
+- frozen-decision-point-scenario-eval: seat and context tracks could freeze one decision point, stub builders and reviewers, run one seat turn and score from the files and events it leaves
+- same-commit-group-flake-label: an agent-written test that both passes and fails on the same correct implementation across two runs could be labelled unstable and excluded from the false-failure check (inferred fit)
+- reader-answers-clustered-per-question: seat-preflight could have K cheap readers answer fixed questions about a brief and flag questions with more than one answer cluster; measure on briefs with recorded blocking issues first
+- find-ambiguity-by-divergent-readings: Track T could sample implementations from each module intent and count output clusters to see whether a planted bug is detectable from the intent alone
+- temp-index-tree-snapshot: the H track could snapshot a dirty tree through a temporary index to diff exactly what an agent changed (inferred fit)
+- exceptions-retire-by-check: a per-cell status line could let a grader drop known-noisy cells from the sign test (inferred use)
+- flake-label-by-cross-pr-failures: call a harness cell noisy only after it flips in two unrelated runs on one platform with one signature (inferred use for sign-test exclusions)
+- temp-index-tree-snapshot: the H track's output manifest could record what an agent left in the worktree as one content-addressed tree through a temp index, about ten git plumbing calls
+- diagnostics-at-agent-end-follow-up: diagnostics after each edit versus at agent end is a ready gene with an exposure timing; node --check or a linter may be the cheaper element

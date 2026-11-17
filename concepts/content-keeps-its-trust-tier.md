@@ -21,6 +21,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - notes/items/gh-langchain-ai-open-swe.md: Open SWE's reviewer prompt is thin ("How you review is up to you") and supplies existing PR threads as untrusted data beside the diff and guidelines (unmeasured)
 - notes/items/gh-akitaonrails-ai-memory.md: all injected memory sits inside an explicit untrusted-data fence; current instructions and checkout state stay authoritative (unmeasured)
 - notes/items/code-claude-com-docs-en-hooks.md: write injected context as facts, not commands; text framed as system commands can trip prompt-injection defenses (unmeasured)
+- notes/items/gh-kenn-io-agentsview.md: a recall skill treats past-session snippets as leads, separates proposals from user acceptance, and grants archived instructions no authority (unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -37,3 +38,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-16 b31: refined with OpenClaw (counted line); statement unchanged
 - 2026-11-16 f-b31: OpenClaw counted entry removed (verifier b31, log 4165): ranking owner-written bootstrap files against each other is not a trust-tier boundary on untrusted input; moved to state-precedence-between-instruction-files; statement unchanged
 - 2026-11-16 b43: refined with the Claude Code hooks reference; statement unchanged
+- 2026-11-16 b46: refined with agentsview; recall-block-labelled-historical (technique) attached; statement unchanged
