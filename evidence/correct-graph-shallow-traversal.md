@@ -9,6 +9,8 @@ On four hard dependency questions an agent given a correct dependency graph regr
 
 ## Sources
 - notes/items/arxiv-org-abs-2601-10112.md: RIG; all four regressions from one agent (Cursor) on medium or hard questions
+- sources/repos/Greenfuze__Spade.md: RIG_REGRESSION_ANALYSIS.md; 4 regressions, all Cursor; asking to find ALL transitive dependents recursively fixed the 2 cases checked
 
 ## History
 - 2026-11-17 b74: created from RIG (2601.10112)
+- 2026-11-17 b94: Sources line from the Spade repo note

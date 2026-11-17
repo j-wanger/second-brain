@@ -44,6 +44,7 @@ The outside check should return the failing case and why it failed, not only a p
 - sources/repos/Ataraxy-Labs__weave.md: a merge conflict carries a refused_by line naming the guard that declined to auto-merge and quoting the disputed lines, usually enough to resolve on the spot (unmeasured)
 - sources/repos/DeepSoftwareAnalytics__swe-factory.md: the analysis agent's JSON carries a finish flag and guidance per builder agent; only agents given guidance re-open, with it as a user message (unmeasured)
 - sources/repos/Dicklesworthstone__destructive_command_guard.md: each denial carries typed suggestions (safer alternative, workflow fix, documentation), each with a concrete command (unmeasured)
+- sources/repos/FoundationAgents__AFlow.md: AFlow shows the optimizer 3 sampled failure logs (question, right answer, model output, extracted output), and its test operator feeds the failing case back for up to 3 rewrites
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -146,3 +147,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 f-b84: reviewer-bot study line removed (verifier b84, log 12764): a top-k cap on findings is not naming the failure, and the paper only motivates it; statement unchanged
 - 2026-11-17 b91: Implementations line from the SWE-Factory repository
 - 2026-11-17 b91: Implementations line from destructive_command_guard
+- 2026-11-17 b94: refined with the AFlow repo note; statement unchanged

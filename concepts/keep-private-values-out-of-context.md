@@ -39,6 +39,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - notes/items/agent-trace-dev.md: Agent Trace's reference hook stores file:// transcript URLs and raw shell commands in records; home paths carry the username and commands can carry tokens (the case to avoid)
 - sources/repos/AlexITC__expense-tracker.md: the expense tracker runs a code check on branch commit messages beside its model reviewers, flagging any that leak the agent session link or refer to the conversation (unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: an opt-in session-bound identity lets a session act as agents it created without a registration token in the model-visible transcript (unmeasured)
+- sources/repos/GitGuardian__ggshield.md: on a blocked prompt the hook asks the agent to suppress the original prompt, which it would otherwise append to the block message, and censors matches in messages (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -88,3 +89,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-17 b83: refined with the Agent Trace spec; pre-push-refuses-other-refs (technique) attached; statement unchanged
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
 - 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged
+- 2026-11-17 b94: refined with the ggshield AI-hook repo note; statement unchanged; scan-secrets-at-three-hook-points and scan-reads-that-skip-tool-events attached

@@ -83,6 +83,8 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: a supervisor treats an agent missing from its bounded roster snapshot as unknown, never dead, and evidence lost to buffer pressure makes an outcome inconclusive, never successful (unmeasured)
 - sources/repos/FailproofAI__failproofai.md: five review rounds tried to stop attackers hiding text past a cap and each next spelling got through, since a bounded view of an unbounded string drops what the attacker picks; a cut now only removes clears
 - sources/repos/FailproofAI__failproofai.md: hook evaluation denies when the evaluator daemon is unreachable or its protocol mismatches, but prompt submission only instructs, so the agent that could fix the guard is not locked out (unmeasured)
+- bound: sources/repos/GitGuardian__ggshield.md: ggshield's agent hook allows the action when it cannot scan (no token, server down) and warns through the agent, since agents read a non-zero exit as a block and the user never learns scanning broke (unmeasured)
+- sources/repos/HKUDS__nanobot.md: nanobot's rule: a configured shell sandbox backend that cannot start must fail, not run the command without isolation (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -255,3 +257,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the failproofai repo study
 - 2026-11-17 b93: refined, Implementations line from the failproofai repo study
+- 2026-11-17 b94: bound from the ggshield AI-hook repo note; statement unchanged
+- 2026-11-17 b94: refined with the nanobot repo note; statement unchanged

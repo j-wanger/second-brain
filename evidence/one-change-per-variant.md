@@ -17,6 +17,7 @@ In a self-improvement loop, describe the strategy as a fixed schema and let each
 - notes/items/arxiv-org-abs-2611-01135.md: typed prompt loci, one changed per mutation; content-hash ids make the same mutation of the same parent the same id
 - notes/items/arxiv-org-abs-2410-10762.md: AFlow: one detail point, at most 5 changed lines
 - notes/items/gh-ace-agent-ace.md: one-line ADD mutator (unmeasured)
+- sources/repos/FoundationAgents__AFlow.md: optimize_prompt.py allows one detail point and at most 5 changed lines per modification
 
 ## History
 - 2026-11-16 b7: created from TestPrism (TestHelix)
@@ -27,3 +28,4 @@ In a self-improvement loop, describe the strategy as a fixed schema and let each
 - 2026-11-16 b19: Sources line added from the prompt-search null-result paper; older Sources lines shortened for room, content kept
 - 2026-11-16 b29: Sources line from AFlow (two older glosses shortened for room); statement unchanged
 - 2026-11-16 b31: Sources line from the ACE repo; statement unchanged
+- 2026-11-17 b94: Sources line from the AFlow repo note

@@ -67,6 +67,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/Ark0N__Codeman.md: a phase gate's moderate mode requires test commands to pass and keeps AI review advisory; lenient mode passes on one passing test command (unmeasured)
 - sources/repos/Azimuth-Labs-Git__agent-trace-integrity.md: agent-trace-integrity defines a relayed claim, supported only by text inside a tool result such as a bot comment saying CI is green, as its own bucket; v0 never fills it (unmeasured)
 - sources/repos/BekirEfeoglu__proof-of-green.md: proof-of-green's stop gate reads the commands run and their real exit codes, never text the agent wrote; a gate trusting an agent-written VERIFIED line can be faked
+- sources/repos/HarminChee__WitnessGym.md: WitnessGym's agent prompt forbids claiming success from a hypothetical edit and requires the final JSON to match the repository state; the pipeline also rejects an empty diff (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -221,3 +222,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b89: Implementations line from agent-trace-integrity repo note
 - 2026-11-17 b89: Implementations line from the proof-of-green repo note
 - 2026-11-17 f-b84: Rel(AI)Build line removed (verifier b84, log 12802): it repeats the attached governed-build-reports-passed-broken-suite plus the idea's own claim; statement unchanged
+- 2026-11-17 b94: refined with the WitnessGym repo note; statement unchanged

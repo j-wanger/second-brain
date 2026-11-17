@@ -8,6 +8,8 @@ After the agent runs, compare the file trees: reject any change outside the allo
 
 ## Sources
 - notes/items/arxiv-org-abs-2609-36635.md: pipeline.py file audit; output directories must not nest with inputs
+- sources/repos/HarminChee__WitnessGym.md: before-and-after snapshots also reject an empty diff
 
 ## History
 - 2026-11-16 b27: created from WitnessGym
+- 2026-11-17 b94: Sources line from the WitnessGym repo note

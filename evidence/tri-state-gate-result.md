@@ -21,6 +21,7 @@ A test gate returns one of three results: pass, hard fail (an assertion or test 
 - notes/items/arxiv-org-abs-2610-04921.md: setup failures kept apart from assertion failures; only setup failures are repaired
 - notes/items/github-blog-changelog-2026-10-14-github-actions-workflow-lockfiles-in-public-pre.md: gh-actions-lock exits 0 clean, 1 blocking findings, 2 the tool itself failed; a transient API error yields unknown, not fail
 - notes/items/arxiv-org-abs-2606-15689.md: the Martian review benchmark's judge turns a timeout or JSON parse failure into an explicit error, counted apart from non-matches and retried on resume
+- sources/repos/HarminChee__WitnessGym.md: outcomes classed as timeout, harness failure, no tests, pass, compile error, test failure or other; only a semantic test failure counts as triggering the bug
 
 ## History
 - 2026-11-16 b14: created from the ExecCritic repo
@@ -38,3 +39,4 @@ A test gate returns one of three results: pass, hard fail (an assertion or test 
 - 2026-11-16 b42: source added from the LLM-dependent harness testing paper
 - 2026-11-16 b66: Sources line added from the workflow-lockfiles study
 - 2026-11-17 b82: Sources line from the LLM code review bake-off (Martian judge code)
+- 2026-11-17 b94: Sources line from the WitnessGym repo note

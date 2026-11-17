@@ -8,6 +8,8 @@ With a deterministic build-and-test graph pasted into the prompt, coding agents'
 
 ## Sources
 - notes/items/arxiv-org-abs-2601-10112.md: RIG; near-circular, since the prompt pastes what answers are scored against; 8 repos, 7 synthetic; manual runs, no significance test
+- sources/repos/Greenfuze__Spade.md: analysis_v14.md; relative gains over 8 repos and 3 agents; benefit rose with repo complexity, R²=0.46
 
 ## History
 - 2026-11-17 b74: created from RIG (2601.10112)
+- 2026-11-17 b94: Sources line from the Spade repo note

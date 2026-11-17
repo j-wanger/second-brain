@@ -52,6 +52,8 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - notes/items/gh-vitest-dev-vitest-issues-11901.md: do not copy a 60 s rename retry on lock errors; so long a window hides a live holder, the signal worth surfacing (unmeasured)
 - notes/items/nodejs-org-api-fs-html-fsrmpath-options-callback.md: add delete retries to a file only when a recorded failure names that error class, not as a repo-wide sweep no recorded failure asks for (unmeasured)
 - sources/repos/Balanov__verdict.md: Verdict labels each CLI call success, failure, blocked or unknown from command, exit code and output, because exit codes alone mislead before a retry, stop or completion claim
+- sources/repos/HKUDS__nanobot.md: nanobot fails over to a backup model only on rate limit, overload, timeout or quota, never on refusal, content filter or context length, and not once content has streamed (unmeasured)
+- sources/repos/HKUDS__nanobot.md: a scheduled result is saved before delivery, retries resend the saved text without rerunning the model, and a send of unknown outcome is not retried, since the service may have accepted it (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -159,3 +161,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b78: refined with the Node fs.rm docs study; nested-retries-tripled-the-wait (evidence+) attached; statement unchanged
 - 2026-11-17 f-b78: nested-retries-tripled-the-wait detached (verifier b78, log 11928); statement unchanged
 - 2026-11-17 b89: Implementations line from the verdict repo note
+- 2026-11-17 b94: refined with the nanobot repo note (two lines); statement unchanged

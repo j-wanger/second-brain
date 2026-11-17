@@ -44,6 +44,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - notes/items/cursor-com-blog-semsearch.md: Cursor's online test holds the model fixed and toggles one tool between arms, a one-ingredient rung
 - sources/repos/Chuw1__handoff-audit.md: to test whether one context sentence matters, compare the false sentence with a correct one in the same place, not deletion, which also changes length and position; count source summaries, not samples, as the unit (unmeasured)
 - sources/repos/DreamFallenFlowers__OpenRQGM.md: a reconstruction scoring 163/166 held-out against the paper's 119/166 is reported as descriptive only, with no matched control, one seed and possible contamination (unmeasured)
+- sources/repos/HarminChee__WitnessGym.md: WitnessGym varies only whether an execution-context trace is supplied, with verification fixed and the reference witness and oracle withheld from the agent (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -155,3 +156,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b81: focused-versus-full-prompt (technique) attached from Chroma's context-rot repo; statement unchanged
 - 2026-11-17 b90: refined with the handoff-audit repo; statement unchanged
 - 2026-11-17 b92: refined with the OpenRQGM repo study; statement unchanged
+- 2026-11-17 b94: refined with the WitnessGym repo note; statement unchanged
