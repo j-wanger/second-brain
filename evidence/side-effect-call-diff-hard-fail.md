@@ -1,0 +1,13 @@
+---
+name: Fail a change that adds a dangerous tool call
+kind: technique
+attached_to:
+  - {to: deterministic-baseline-first, as: technique}
+---
+Without a model, diff the multiset of non-read tool calls between a recorded run and its replay under the change; any new call in a hard class (destructive, irreversible write, external send, spend) fails the change.
+
+## Sources
+- notes/items/gh-lloydjf-ratchet.md: Ratchet's level0.py keys calls by tool and argument hash, with classes from an ordered glob table; unmeasured alone
+
+## History
+- 2026-11-17 b68: created from Ratchet

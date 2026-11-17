@@ -23,6 +23,8 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - +4 more like these: notes/items/gh-stanford-iris-lab-meta-harness.md (avoid); notes/items/arxiv-org-abs-2103-03098.md (hundreds of contestants need correction); notes/items/gh-huangshengzebluesky-dsh-harness-evolution.md (test-set selection; avoid); notes/items/arxiv-org-abs-2610-36774.md (unmeasured)
 - notes/items/gh-anthropics-claude-code-security-review.md: a security-review action runs once per PR by default and warns that re-runs raise false positives (unmeasured)
 - notes/items/arxiv-org-abs-2610-34027.md: check validation-to-test agreement before trusting selection in an optimisation loop; where it is near zero, selection fits noise (unmeasured)
+- notes/items/gh-cryer-agent-eval.md: blocking when either McNemar or a bootstrap interval fires gives two chances at a false positive, so the real alpha exceeds the stated 0.05; keep one pre-registered test (unmeasured)
+- notes/items/gh-moonriver0922-dsai6707-pace.md: PACE tests many pairs each generation with per-pair percentile bootstrap intervals and no correction; the authors note no simultaneous or anytime-valid guarantee
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility, as a child of small-gaps-need-intervals (adds the many-comparisons mechanism); best-of-archive-climbs-on-noise attached
@@ -49,3 +51,5 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-16 b32: refined with the Meta-Harness repo (counted line); statement unchanged
 - 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged
 - 2026-11-16 b63: merge-config-winners-within-seed-noise and val-test-correlation-near-zero (evidence+) attached and refined with the GEPA merge diagnostic; statement unchanged
+- 2026-11-16 b68: refined with agent-eval; statement unchanged
+- 2026-11-17 b68: refined with PACE; statement unchanged

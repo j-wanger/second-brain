@@ -14,6 +14,7 @@ Report the minimum detectable effect beside every promote or reject call, and ma
 - notes/items/arxiv-org-abs-2608-13867.md: codeprobe refuses a verdict below 3 shared tasks and drops infrastructure casualties instead of scoring them 0.0
 - notes/items/arxiv-org-abs-2610-04433.md: exact_power() treats the discordant count as binomial; under 6 discordant cells the exact test cannot reject
 - notes/items/gh-skillberry-ai-cap-evolve.md: the gate returns indecisive when coverage is low and prints the resolvable effect (2 SE) before the delta
+- notes/items/gh-cryer-agent-eval.md: no power report beside the gate verdict
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility
@@ -22,3 +23,4 @@ Report the minimum detectable effect beside every promote or reject call, and ma
 - 2026-11-16 b18: Sources line from What Does a Harness Buy?; statement unchanged
 - 2026-11-16 f-b18: Holm mention moved from the codeprobe Sources line to holm-across-round-comparisons (verifier b18)
 - 2026-11-16 b23: Sources line from cap-evolve; statement unchanged
+- 2026-11-16 b68: Sources line from agent-eval

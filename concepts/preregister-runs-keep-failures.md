@@ -22,6 +22,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - +17 more like these: notes/items/harnesstax-github-io.md; notes/items/gh-facebookresearch-swe-sweep.md; notes/items/swe-agent-com-latest-usage-trajectories.md (resume silently deletes damaged records, avoid); notes/items/arxiv-org-abs-2610-38610.md (tests pre-specified in a dated analysis plan, Holm-corrected); notes/items/docs-github-com-en-actions-how-tos-manage-workflow-runs-re-run-workflows-and-job.md (newest-attempt view hides the first failure, avoid); notes/items/arxiv-org-abs-2609-17394.md (pre-register how missing verdicts count); notes/items/gh-controllablemodel-swe-skills-bench.md (newest clean report may pick a lucky rerun); notes/items/gh-harbor-framework-harbor.md (per-run lock pins inputs); notes/items/developer-microsoft-com-blog-your-ai-coding-agent-evaluation-is-only-as-good-as-.md (read full trajectories; surprising passes are hypotheses); notes/items/gh-commit-0-commit0.md (silent scope cuts hide what was never attempted, avoid); notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md (frozen pre-registrations, replay script); notes/items/arxiv-org-abs-2410-03492.md (inferred); notes/items/arxiv-org-abs-2510-11977.md (unmeasured); notes/items/parsimony-lasu-dev.md (tasks frozen before scoring); notes/items/gh-infini-ai-lab-hermit.md (invalid variants kept); notes/items/gh-meridianlabs-ai-inspect-scout.md; notes/items/gh-tianyucodings-jevharness.md (rejected proposals kept)
 - notes/items/arxiv-org-abs-2610-41433.md: the analysis plan, task list and code were frozen before the first run, each deviation recorded, and an interim peek disclosed
 - notes/items/arxiv-org-abs-2610-29823.md: the harness deleted failed or answerless trials and reran them up to four rounds, which hides failure rates (the case to avoid)
+- notes/items/gh-moonriver0922-dsai6707-pace.md: PACE froze its config with 'do not retune' before 15 fixed seeds, kept 3 exploratory seeds labelled, and wrote down the NO-GO when its first idea failed a pre-registered gate
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -76,3 +77,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 b52: refined with the failure-memory study; statement unchanged
 - 2026-11-16 b59: refined with MemoryTax; statement unchanged
 - 2026-11-16 b64: stop-reason-sensitivity-check (technique) attached from the CodeHealth token-cost study; statement unchanged
+- 2026-11-17 b68: refined with PACE; statement unchanged

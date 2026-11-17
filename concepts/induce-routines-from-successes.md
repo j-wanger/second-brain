@@ -26,6 +26,7 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - notes/items/arxiv-org-abs-2305-16291.md: verified task code becomes a growing skill library, so a black-box model improves without fine-tuning
 - +8 more like these: notes/items/gh-rtk-ai-rtk.md (fail-then-succeed command pairs mined into rules, unmeasured); notes/items/arxiv-org-abs-2509-19349.md (periodic summaries of results become prompt recommendations, unmeasured); notes/items/gh-sentient-agi-evoskill.md (skill folders, not a tuned prompt); notes/items/arxiv-org-abs-2607-10113.md (curated or verified skills beat unverified self-generated ones; write-time abstraction beats read-time summarization; graded survey patterns, second-hand); notes/items/gh-anthropics-skills.md (repeated helper bundled); notes/items/arxiv-org-abs-2504-07952.md (cheatsheet rewritten after each query); notes/items/codescene-com-blog-case-study-refactoring-at-scale-with-agents.md (recipes with failed attempts, unmeasured); notes/items/arxiv-org-abs-2509-25140.md (ReasoningBank (short lessons from judged successes and failures))
 - notes/items/gh-google-research-reasoning-bank.md: the repo distils at most 3 strategy items per judged run, from successes and failures alike, and injects the nearest past task's items at start
+- notes/items/gh-deepsoftwareanalytics-swe-factory.md: SWE-Factory gives a new task the closest-version successful setup from the same repo as a reference Dockerfile and eval script, picking randomly among ties (unmeasured as a context element)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with capture-now-organize-later
@@ -66,3 +67,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 f-b56: GSE line removed (verifier b56, log 8545): GSE skills come from diagnosed failures, not successful runs; moved to reflect-only-on-fixable-failures; statement unchanged
 - 2026-11-16 f-b60: self-contrast-lesson-extraction detached and dropped (verifier b60, log 9211): it was a rival of contrastive-pair-reflection; statement unchanged
 - 2026-11-16 f-b62: overlaps relation to lesson-states-the-class-not-the-case (verifier b62, log 9530); statement unchanged
+- 2026-11-16 b68: refined with SWE-Factory; statement unchanged

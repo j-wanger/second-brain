@@ -26,6 +26,9 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - notes/items/gh-sohailtsm-requirements-as-the-oracle.md: 27 sweep configurations each run once, with most deltas inside the noise the authors measured (the case to avoid)
 - notes/items/arxiv-org-abs-2604-11088.md: with 58 discriminative tasks a paired McNemar test detects only about 15-point differences, so smaller instruction effects need repeat runs (the note's power reading, unmeasured)
 - notes/items/arxiv-org-abs-2610-34027.md: run several seeds before believing a configuration effect; the biggest single-seed catastrophes disappeared on rerun
+- notes/items/gh-google-research-rliable.md: the note's report rule: any reported gain carries an interval and the run count, not a single number (unmeasured)
+- notes/items/gh-metr-eval-analysis-public.md: METR fits each model on its own, so its intervals ignore the pairing and run too wide on a difference; the note wants a paired interval on effect size beside the sign test that selects (inferred, unmeasured)
+- notes/items/gh-mohsenhariri-scorio.md: scorio ranks models from posteriors computed one model at a time, ignoring that compared systems face the same items, so a paired test is stronger (inferred, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -118,3 +121,6 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b63: merge-config-winners-within-seed-noise (evidence+) attached and refined with the GEPA merge diagnostic; statement unchanged
 - 2026-11-16 b63: repeats-shrank-search-provider-lead (evidence+) attached from Sourcegraph's large-codebase post; statement unchanged
 - 2026-11-16 b64: subsample-rerun-agreement (evidence+) attached from the CodeHealth token-cost study; statement unchanged
+- 2026-11-17 b68: refined with the rliable repo; statement unchanged
+- 2026-11-17 b68: refined with METR eval-analysis-public; statement unchanged
+- 2026-11-17 b68: refined with scorio; statement unchanged

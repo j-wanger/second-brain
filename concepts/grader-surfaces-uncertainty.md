@@ -43,6 +43,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/arxiv-org-abs-2610-01471.md: a failed or unreadable review call is not a review; count it as a failed call, never as a round with no findings
 - notes/items/arxiv-org-abs-2604-08455.md: the hybrid grader's model judge returns 0.5 on judge error, a silent fallback score (the case to avoid)
 - notes/items/arxiv-org-abs-2605-22534.md: a study of agent PRs labels each rejection agent fault, project or environment cause, or unknown, since a merge or rejection label says little about the agent
+- notes/items/gh-google-elephant-goldfish-model.md: a reviewer that failed twice is recorded as not run, never as zero findings, and makes the round unclean (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -144,3 +145,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b65: refined with the cross-model review paper; statement unchanged
 - 2026-11-16 b66: refined with KnowU-Bench; statement unchanged
 - 2026-11-16 b66: refined with the agent-PR merge and rejection study; statement unchanged
+- 2026-11-17 b68: refined with Elephant-Goldfish Model; statement unchanged

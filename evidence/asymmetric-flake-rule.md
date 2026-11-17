@@ -8,6 +8,8 @@ Rerun each candidate test 20 times under both versions; count it as telling them
 
 ## Sources
 - notes/items/arxiv-org-abs-2503-15223.md: PatchDiff framework.py filter_flaky
+- notes/items/gh-microsoft-swe-bench-live.md: validation runs pre-fix tests once but post-fix three times, so a flaky test passing once before the fix drops out of fail-to-pass; the note says filter both sides
 
 ## History
 - 2026-11-16 b25: created from the PatchDiff study
+- 2026-11-17 b68: Sources line from SWE-bench-Live

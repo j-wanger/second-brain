@@ -36,6 +36,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/gh-sisyphuslabs-dori-superagent.md: the loop caps lanes at 3 and starts at 2, refuses to start when load exceeds core count or free memory is under 10%, and turns an item lost twice into a question for the person
 - notes/items/anthropic-com-engineering-managed-agents.md: a session can carry a hard cost budget set by the caller; at the limit it goes idle with stop reason budget_reached (unmeasured)
 - notes/items/gh-anthropics-claude-code-issues-92264.md: a parked worker runs no timers and holds notifications, so a park defeats a timer wake and a notification wake together; the wake must live outside that process (inferred)
+- notes/items/gh-e2b-dev-e2b.md: E2B sets a hard sandbox lifetime at create time, capped by plan, rather than a watchdog added later, which bounds a stuck agent run (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -114,3 +115,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b64: nag-then-stop-on-repeated-call (technique) attached from the CodeHealth token-cost study; statement unchanged
 - 2026-11-16 b65: refined with the Claude Code idle-session park issue; statement unchanged
 - 2026-11-16 f-b62: Ralph supervisor line, moved from the dropped technique restart-on-silence-or-context-errors (verifier b62, log 9597); statement unchanged
+- 2026-11-16 b68: refined with E2B; statement unchanged

@@ -21,6 +21,7 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - +10 more like these, each the note's judgement and the case to avoid: notes/items/gh-stanford-iris-lab-meta-harness.md; notes/items/gh-proteus-evolve-proteus.md (ties accepted, no test, unpaired); notes/items/gh-quqxui-rsi-flow.md (summed gain over threshold, no test); notes/items/gh-simple-agent-lab-rsihub.md (non-decreasing gate, small split, no test); notes/items/gh-stanfordnlp-dspy.md (assumes separately optimized components combine); notes/items/gh-tencent-skillhone.md (whole-bundle edits, fixed 0.02 gain, no test); notes/items/gh-tianyucodings-jevharness.md (whole-spec rewrite kept on one minibatch win); notes/items/arxiv-org-abs-2610-36774.md; notes/items/gh-sentient-agi-evoskill.md (any-margin entry; large skill edits); notes/items/gh-microsoft-skillopt.md (any strictly higher mean on a small split, no test)
 - notes/items/gh-caoshiyi-eat.md: one free structural search produced 42 distinct roles over 73 iterations, with no per-change attribution (the case to avoid; attribution loss inferred)
 - notes/items/gh-langchain-ai-deepagents.md: better-harness keeps a change if train plus holdout passes strictly rise, with the holdout hidden from the proposer; on small splits this accepts noise (the case to avoid, inferred)
+- notes/items/gh-moonriver0922-dsai6707-pace.md: PACE drops a prompt only if a no-costlier one shares 8+ scored samples with it and beats it on a paired bootstrap lower bound; other pairs stay undecided; held-out gain not significant
 
 ## History
 - 2026-11-16 b21: created from RRSI; no idea held constraining a search's moves to keep out-of-distribution gains; hub self-improvement-stalls (noise reported as a gain)
@@ -50,3 +51,4 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
 - 2026-11-16 b53: refined with EAT; statement unchanged
 - 2026-11-16 b60: refined with Deep Agents; statement unchanged
+- 2026-11-17 b68: refined with PACE; statement unchanged

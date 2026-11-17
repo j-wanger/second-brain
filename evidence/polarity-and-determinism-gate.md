@@ -17,6 +17,7 @@ Before scoring, check each grading environment: the gold patch passes and the ba
 - notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md: oracle twice (same reward), no-op once (scores 0)
 - notes/items/gh-scaleapi-swe-bench-pro-os.md: gold resolves 642/642, empty 0/642; files pinned by sha256
 - notes/items/preferencemodel-com-blog-terminal-bench-4-is-saturated.md: failing reference raises a grading error; work run twice and byte-compared
+- notes/items/gh-microsoft-swe-bench-live.md: gold patch run in three fresh containers, a test passes only if all three do; instances with no fail-to-pass test dropped
 
 ## History
 - 2026-11-16 b18: created from Harness or Model?
@@ -31,3 +32,4 @@ Before scoring, check each grading environment: the gold patch passes and the ba
 - 2026-11-16 b28: Sources line added, from OpenSWE
 - 2026-11-16 b29: Sources line from the Terminal Bench 4 audit post (three glosses shortened for room); statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
+- 2026-11-17 b68: Sources line from SWE-bench-Live

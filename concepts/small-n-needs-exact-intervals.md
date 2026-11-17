@@ -13,9 +13,11 @@ Applied to evals of fewer than a few hundred items: mean plus or minus 1.96 stan
 ## Implementations
 - notes/items/arxiv-org-abs-2503-01747.md: Bowyer et al. show by simulation that CLT and bootstrap intervals under-cover at small N, and give Bayesian versions for paired, clustered and F1 cases
 - notes/items/gh-anthropics-skills.md: skill-creator reports mean and standard deviation over a few runs with no significance test; with 3 runs and pass rates near 0 or 1 this misleads (the note's judgment; the case to avoid)
+- notes/items/gh-mohsenhariri-scorio.md: scorio's Bayes@N adds a Dirichlet(+1) pseudo-count per question and gives posterior mean and sigma in closed form; the note warns the uniform prior shrinks scores toward the middle at small N, so report raw counts beside it (unmeasured)
 
 ## History
 - 2026-11-16 b16: created from Bowyer et al. on small-eval error bars, as a child of small-gaps-need-intervals: it adds that the common interval itself fails at small N
 - 2026-11-16 b31: refined with anthropics/skills; statement unchanged
 - 2026-11-16 b48: refined with Tenki's per-bug reviewer benchmark; statement unchanged
 - 2026-11-16 f-b48: Tenki line moved to the parent small-gaps-need-intervals (verifier b48, log 7186); statement unchanged
+- 2026-11-17 b68: refined with scorio; statement unchanged

@@ -22,6 +22,7 @@ Applied to the eval environment: decide what information the question permits an
 - notes/items/gh-apple-container.md: with one VM per container that sees only explicit mounts, the run's command line plus inspect output lists everything the agent could read, isolation evidence without scanning shell commands (inferred; network isolation unverified)
 - notes/items/gh-nolabs-ai-nono.md: store the sandbox's resolved capability set and its version in each run's record, a cheap deterministic manifest of what the agent could reach (inferred)
 - notes/items/gh-smol-machines-smolvm.md: networking off by default, egress only to listed hosts, LAN and cloud metadata blocked, so the machine record states what was reachable
+- notes/items/gh-microsoft-swe-bench-live.md: SWE-bench-Live forbids future commits and fetching the PR, enforced only by human review of submitted trajectories, while reusing an image built at a later commit may carry later git history (inferred; the case to avoid)
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -76,3 +77,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b63: refined with smolvm; statement unchanged
 - 2026-11-16 b63: agents-read-other-sessions-in-eval (evidence+) attached from CABRA; statement unchanged
 - 2026-11-16 b63: benchmark-harness-leaks-found (evidence+) attached from Sourcegraph's large-codebase post; statement unchanged
+- 2026-11-17 b68: refined with SWE-bench-Live; statement unchanged

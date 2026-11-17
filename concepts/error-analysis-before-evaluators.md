@@ -26,6 +26,7 @@ Before building evaluators, read real traces, note the first thing that went wro
 - notes/items/gh-dotnet-arcade-blob-main-documentation-build-20analysis-knownissues-md.md: the note proposes grouping a flake report by a normalised first error line, paths and digits stripped, so one cause across files is one class (inferred, unmeasured)
 - notes/items/ghuntley-com-ralph.md: the Ralph operator watches the agent's stream and fixes bad behaviour by tuning the prompt, not by adding machinery (unmeasured)
 - notes/items/arxiv-org-abs-2601-19287.md: tag each review finding with one of about eight fixed themes, by hand or rule rather than a model at a scale of tens, to see which kinds of finding tests miss (the note's plan)
+- notes/items/gh-nodejs-node-pull-63361.md: the note declines a sweep or lint over 13 fixed sleeps in live tests, ruling on one only after a real-run failure (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from evals-skills; no idea in the store covers choosing what to measure
@@ -52,3 +53,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-16 b51: environment-faults-led-first-try-failures (evidence+) attached from the reasoning-effort study; statement unchanged
 - 2026-11-16 b52: evidence attached from the cost-inefficient behaviours paper; statement unchanged
 - 2026-11-16 b66: refined with the MSR review-themes study; statement unchanged
+- 2026-11-17 b68: refined with Node PR 63361; statement unchanged
