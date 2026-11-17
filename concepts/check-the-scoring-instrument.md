@@ -42,6 +42,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/arxiv-org-abs-2511-04824.md: a per-entity before-after size delta skips new and deleted classes, so extraction that shrinks one class and grows another hides the net change; measure reduction at repo level (the case to avoid)
 - notes/items/arxiv-org-abs-2511-04824.md: a commit-intent regex over stems such as add, fix and change makes 'states refactoring intent' close to 'contains a refactoring' (the case to avoid, inferred from the code)
 - sources/repos/CUHK-Shenzhen-SE__UTBoost.md: the benchmark's annotations carried labelling errors from defects of its test-log parser; the repo re-collects them with a refined parser (unmeasured in the repo)
+- sources/repos/EveryInc__compound-engineering-plugin.md: a watch loop's all-checks-ok, read from one status API that omits approval-gated runs, went green on a pull request whose CI never ran; it now cross-checks a second source (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -208,3 +209,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b82: refined with the agentic refactoring study (keyword intent regex); statement unchanged
 - 2026-11-17 b83: keyword-severity-score-false-hits (evidence+) attached from the MSR '26 code review agents study; statement unchanged
 - 2026-11-17 b90: refined with the UTBoost repo; statement unchanged
+- 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study

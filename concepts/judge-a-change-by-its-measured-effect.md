@@ -15,6 +15,7 @@ Applied to changes made for a stated purpose, such as a security fix: count one 
 - notes/items/gh-livecodebench-livecodebench.md: a lite set prunes many hidden tests for speed, with the authors saying estimates stay similar but no per-problem proof; measure the score change before adopting a pruned set (unmeasured)
 - notes/items/ampcode-com-news-todos-are-done.md: a vendor's scaffold-removal posts carry no ablation numbers, so they are not evidence a cut is safe; one's own run logs are (unmeasured)
 - sources/repos/BoundaryML__baml.md: a release-notes prompt forbids treating a passing compile check or a noisy benchmark as proof that a crash is fixed or a release improved (unmeasured)
+- sources/repos/EveryInc__compound-engineering-plugin.md: a harness that freezes upstream output, pins a model, fixes a seed or stubs a service cannot measure a change to that variable, and reports a normal-looking null instead of an error (unmeasured)
 
 ## History
 - 2026-11-17 f-b64: created (verifier b64, log 9911): b64's store_gap said no idea states that a change made for a motive must show its effect on a measure, which makes the outcome new; security-commits-rarely-cut-scanned-risk moved here from compare-like-windows
@@ -22,3 +23,4 @@ Applied to changes made for a stated purpose, such as a security fix: count one 
 - 2026-11-17 b77: refined with LiveCodeBench; statement unchanged
 - 2026-11-17 b82: refined with Amp's TODOs-are-done post; unmeasured-cut-reversed (evidence+) attached; statement unchanged
 - 2026-11-17 b90: refined with the BAML repo; statement unchanged
+- 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study

@@ -37,6 +37,8 @@ Implementations
 - sources/repos/BoundaryML__baml.md: proposes giving the agent combinators over tools (sequence, forEach, bind) so it emits a small program per turn instead of one call per loop iteration (unmeasured)
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: design principles: return semantic summaries (LCP was 3.2s, not 50k lines of JSON) and a file path or URI for heavy assets, never the raw stream (unmeasured)
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: AGENTS.md checklist: a description states exact behaviour, an error path still returns the partial results the agent needs, and an identifier is issued only if a tool can resolve it later (unmeasured)
+- sources/repos/Fission-AI__OpenSpec.md: in JSON mode the CLI prints exactly one JSON document on stdout, prose goes to stderr, and every problem comes in one envelope with a stable code and a one-sentence fix (unmeasured)
+- sources/repos/Fission-AI__OpenSpec.md: the project's agent guide holds that good human UX is usually good agent UX: clear intent, discoverable state, unambiguous next actions and structured output (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -69,3 +71,5 @@ Implementations
 - 2026-11-17 b90: refined with the BAML repo; overlaps relation to represent-prompt-data-for-the-model added; statement unchanged
 - 2026-11-17 b90: refined with the chrome-devtools-mcp repo (design principles); statement unchanged
 - 2026-11-17 b90: refined with the chrome-devtools-mcp repo (review checklist); statement unchanged
+- 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
+- 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study

@@ -1,0 +1,14 @@
+---
+name: Agents opened references named at the point of use; a front-loading host defeated late reads
+kind: finding
+attached_to:
+  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: small-always-loaded-layer, as: evidence-}
+---
+Over 44 scored runs on five skills and three harnesses, no run failed to open a reference named where needed; but a host reading every reference at load made a late-read safety path unreachable (Claude 0/1; Codex 1/1, Grok 1/1).
+
+## Sources
+- sources/repos/EveryInc__compound-engineering-plugin.md: the front-loading host read 15 reference files before acting, losing the context saving the split exists for; front-loading result is one run per host
+
+## History
+- 2026-11-17 b93: created from the compound-engineering plugin repo study; evidence- because a host that loads every reference at once removes the saving and the late-read path

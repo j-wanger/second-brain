@@ -79,6 +79,8 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/AlexITC__expense-tracker.md: the expense tracker raises an error when the model stopped at its max-token limit instead of parsing the truncated JSON (unmeasured)
 - sources/repos/BretFisher__agent-concurrency.md: pruning is opt-in per workflow, read from a trusted revision; a missing, invalid or changed declaration preserves every run (unmeasured)
 - sources/repos/Agile-V__agentic_agile_v.md: Agile-V's control-matrix hook fails open by default when its CLI is missing and blocks only in strict mode (the case to avoid)
+- sources/repos/FailproofAI__failproofai.md: five review rounds tried to stop attackers hiding text past a cap and each next spelling got through, since a bounded view of an unbounded string drops what the attacker picks; a cut now only removes clears
+- sources/repos/FailproofAI__failproofai.md: hook evaluation denies when the evaluator daemon is unreachable or its protocol mismatches, but prompt submission only instructs, so the agent that could fix the guard is not locked out (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -247,3 +249,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
 - 2026-11-17 b90: refined with the agent-concurrency repo; statement unchanged
 - 2026-11-17 f-b86: staged-rollout clause cut from the Agile-V line (verifier b86, log 12977): stage 3's fail-closed means policy violations block high-risk tasks, not how the guard behaves when it cannot run its check; statement unchanged
+- 2026-11-17 b93: refined, Implementations line from the failproofai repo study
+- 2026-11-17 b93: refined, Implementations line from the failproofai repo study
